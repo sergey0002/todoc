@@ -2,6 +2,11 @@
   "cursor.invalid": "Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа.",
   "change.delta_target_outside_root": "Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета.",
   "docs.invalid_scope": "Укажите путь относительно DATA_ROOT, например ideas.",
+  "docs.read.metadata_budget": {
+    "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
+    "skills": ["docs/todoc-docs"],
+    "docs": ["doc:state-search-read"]
+  },
   "docs.multiple_roots": "Укажите один --root для обзора документов.",
   "docs.unknown_type": {
     "hint": "Сверьте --type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --type <тип> --filter-fields.",

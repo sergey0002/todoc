@@ -168,6 +168,29 @@ def probe_bug_018(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"read --budget 100 text_len={len(text)} truncated={r.get('truncated')}")
 
 
+def probe_bug_068(ctx: Ctx) -> tuple[str, str]:
+    doc_id = "doc:plan/bmad-wave-planning-skills.md"
+    code, body, _ = call(ctx.live, "docs", "read", "--id", doc_id, "--budget", "120")
+    data = result(body)
+    budget = meta(body).get("budget") or {}
+    compact = not {"headings", "tags", "related"}.intersection(data)
+    actions = (body or {}).get("next_actions") or []
+    argv = actions[0]["argv"] if actions else []
+    code2, explicit, _ = call_args(argv[1:]) if argv else (None, None, "")
+    metadata = result(explicit)
+    hints = ((body or {}).get("guidance") or {}).get("items") or []
+    ok = (code == 0 and compact and len(data.get("text", "")) == 120
+          and budget.get("unit") == "unicode_characters"
+          and set(budget.get("omitted_fields") or []) == {"headings", "tags", "related"}
+          and any(hint.get("code") == "docs.read.metadata_budget" for hint in hints)
+          and code2 == 0 and len(metadata.get("headings") or []) >= 20
+          and "tags" in metadata and "related" in metadata and "text" not in metadata)
+    output_bytes = len(json.dumps(body, ensure_ascii=False, indent=2).encode("utf-8")) + 1
+    return (FIXED if ok else OPEN,
+            f"budget=120 text_chars={len(data.get('text', ''))} output_bytes={output_bytes} "
+            f"compact={compact} retry_exit={code2} headings={len(metadata.get('headings') or [])}")
+
+
 def probe_bug_019(ctx: Ctx) -> tuple[str, str]:
     code, body, _ = call(ctx.live, "docs", "search", "--query", "", "--limit", "2")
     ok = code == 2 and "usage.error" in codes(body)
@@ -722,6 +745,8 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-058", "bugs/bug-058-routing-docs-gap.md", "any", probe_bug_058),
         Probe("BUG-059", "bugs/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
         Probe("BUG-060", "bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
+        Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
+        Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", manual("BMAD portfolio and after-plan status migration pending")),
         Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
         Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]

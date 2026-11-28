@@ -624,7 +624,9 @@ Options:
   --columns TEXT
   --rows INTEGER RANGE            [x>=1]
   --where TEXT
-  --budget INTEGER RANGE          Maximum number of Unicode characters of text content.  [x>=1]
+  --budget INTEGER RANGE          Maximum Unicode characters of text (not JSON bytes). With an
+                                  explicit budget, headings/tags/related require --fields;
+                                  coordinates and lines are preserved.  [x>=1]
   --fields TEXT
   --exclude-fields TEXT
   --help                          Show this message and exit.
