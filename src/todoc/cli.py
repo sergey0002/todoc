@@ -2174,7 +2174,8 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
 @click.option("--rows", type=click.IntRange(min=1), default=None)
 @click.option("--where", default=None)
 @click.option("--budget", type=click.IntRange(min=1), default=None,
-              help="Maximum number of Unicode characters of text content.")
+              help="Maximum Unicode characters of text (not JSON bytes). With an explicit budget, "
+                   "headings/tags/related require --fields; coordinates and lines are preserved.")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str | None, section: str | None,
@@ -2327,8 +2328,25 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
     if include is not None and doc["format"] in ("markdown", "json"):
         data["attributes"] = doc["attributes"]
     fields = selected_fields(tuple(data), include, exclude, structural=provenance)
+    omitted = []
+    if budget is not None and include is None:
+        omitted = [name for name in fields if name in ("headings", "tags", "related")]
+        fields = tuple(name for name in fields if name not in omitted)
+    result = project_fields(data, fields)
     meta.update(scope={"dataset_id": ctx.dataset_id, "path": doc["path"]})
-    emit(Envelope.result(meta, project_fields(data, fields)), output)
+    if budget is not None:
+        meta["budget"] = {"limit": budget, "unit": "unicode_characters",
+                          "text_used": len(result.get("text", "")),
+                          "text_truncated": data["truncated"], "omitted_fields": omitted}
+    response = Envelope.result(meta, result)
+    if omitted:
+        response.guidance = guidance_for([], codes=("docs.read.metadata_budget",))
+        response.next_actions = [{
+            "argv": ["todoc", "docs", "read", "--root", str(ctx.root), "--id", doc_id,
+                     "--budget", str(budget), "--fields", ",".join(omitted)],
+            "purpose": "docs.read.metadata_budget",
+        }]
+    emit(response, output)
 
 
 @docs.command("suggest", cls=UnifiedCommand)

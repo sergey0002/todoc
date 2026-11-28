@@ -5,6 +5,7 @@ import pytest
 from todoc.config import init_dataset, load_dataset, load_rules
 from todoc.errors import ValidationError
 from todoc.output.envelope import emit, make_envelope
+from todoc.output.guidance import guidance_for
 from todoc.typing_system.descriptors import TypeRegistry, load_json_file, require_schema_version
 
 
@@ -101,6 +102,19 @@ def test_registry_missing_type_id(root, tmp_path):
     registry = TypeRegistry()
     with pytest.raises(ValidationError):
         registry._load_dir(base, "entity_type", registry.entity_types)
+
+
+def test_success_guidance_codes_do_not_turn_into_error_diagnostics():
+    code = "docs.read.metadata_budget"
+    success = guidance_for([], codes=(code, code))
+    assert success["mode"] == "compact"
+    assert [item["code"] for item in success["items"]] == [code]
+    assert "--fields" in success["items"][0]["hint"]
+    mixed = guidance_for([{"code": "fields.unknown", "severity": "error"},
+                          {"code": code, "severity": "warning"}], codes=(code, "fields.unknown"))
+    assert mixed["mode"] == "on_error"
+    assert [item["code"] for item in mixed["items"]] == ["fields.unknown", code]
+    assert guidance_for([{"code": code, "severity": "info"}])["items"] == []
 
 
 def test_envelope_json_stdout(capsys):
