@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:tsa-04-demo-todocignore",
+  "entity_type": "task",
+  "title": "Задача 4: Генерация .todocignore в todoc init и устранение шума скилов в demo/ (BUG-024)",
+  "source": "user",
+  "status": "done",
+  "stage": "phase-1",
+  "created": "2026-11-28",
+  "description": "План plan/todocignore-state-and-archive-taxonomy.md, раздел 5, Задача 4.",
+  "origin": {
+    "project": "todocignore-state-and-archive-taxonomy"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-todocignore-state-archive"
+      }
+    }
+  ]
+}

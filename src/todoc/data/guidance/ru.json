@@ -4,8 +4,12 @@
   "docs.invalid_scope": "Укажите путь относительно DATA_ROOT, например ideas.",
   "docs.read.metadata_budget": {
     "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
-    "skills": ["docs/todoc-docs"],
-    "docs": ["doc:state-search-read"]
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
   },
   "docs.multiple_roots": "Укажите один --root для обзора документов.",
   "docs.unknown_type": {
@@ -464,6 +468,87 @@
     ],
     "docs": [
       "doc:plan/docs-move-implementation.md"
+    ]
+  },
+  "ignore.unreadable": {
+    "hint": "Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "write.path_ignored": {
+    "hint": "Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "markdown.link.target_ignored": {
+    "hint": "Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "config.invalid_type_id": {
+    "hint": "Имя нового типа должно быть из 1–2 слов в snake_case: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$ (например state_doc, api_endpoint).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "config.legacy_type_id": {
+    "hint": "Двусловный дефисный идентификатор типа (kebab-case) сохранён для обратной совместимости; новые типы создавайте в snake_case через todoc types create.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "config.type_dir_mismatch": {
+    "hint": "Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "usage.unknown_value": {
+    "hint": "Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "usage.empty_filter": {
+    "hint": "В списке альтернатив через | встретился пустой элемент. Укажите непустые значения без ведущих и завершающих |.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "usage.scope_conflict": {
+    "hint": "Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search"
     ]
   }
 }

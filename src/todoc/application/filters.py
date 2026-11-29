@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from datetime import date
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 from typing import Any
 
@@ -15,10 +15,92 @@ from todoc.errors import EXIT_USAGE, TodocError
 MISSING = object()
 OPERATORS = ("eq", "in", "has_any", "has_all", "exists", "gte", "lte")
 DATE_FIELDS = frozenset({"created", "updated", "date"})
+SCOPES: tuple[str, ...] = ("active", "archive", "all")
 
 
 def _invalid(message: str) -> TodocError:
     return TodocError(message, EXIT_USAGE, "filter.invalid")
+
+
+def parse_pipe_filter(
+    values: Iterable[str],
+    *,
+    allowed: Collection[str] | None = None,
+    unknown_code: str = "usage.unknown_value",
+) -> tuple[str, ...]:
+    """Split ``|``-separated CLI filter values, validating non-empty items and optional ``allowed`` set."""
+    items = [part.strip() for raw in values for part in raw.split("|")]
+    if any(part == "" for part in items):
+        raise TodocError("A filter list contains an empty value.", EXIT_USAGE, "usage.empty_filter")
+    unique = tuple(sorted(set(items)))
+    if allowed is not None:
+        unknown = [item for item in unique if item not in allowed]
+        if unknown:
+            raise TodocError(
+                f"Unknown filter value(s): {', '.join(unknown)}.",
+                EXIT_USAGE,
+                unknown_code,
+            )
+    return unique
+
+
+def _path_in_archive(rel_path: str, folder_types: Mapping[str, str] | None) -> bool:
+    if not folder_types or rel_path in ("", "."):
+        return False
+    cur = PurePosixPath(rel_path)
+    while str(cur) not in ("", "."):
+        if folder_types.get(cur.as_posix()) == "archive":
+            return True
+        cur = cur.parent
+    return False
+
+
+def resolve_archive_scope(
+    scope: str | None,
+    *,
+    explicit_scope: bool,
+    dir_types: tuple[str, ...] = (),
+    within_paths: tuple[str, ...] = (),
+    folder_types: Mapping[str, str] | None = None,
+) -> str:
+    """Resolve effective archive visibility scope and reject conflicting ``--scope`` combinations."""
+    within_archived = any(_path_in_archive(p, folder_types) for p in within_paths)
+    if not explicit_scope:
+        if within_archived:
+            raise TodocError(
+                "Target --within path is inside an archive folder; pass --scope archive or --scope all explicitly.",
+                EXIT_USAGE,
+                "usage.scope_conflict",
+            )
+        if "archive" in dir_types:
+            return "archive" if dir_types == ("archive",) else "all"
+        return "active"
+    effective = scope or "active"
+    if effective not in SCOPES:
+        raise TodocError(f"Unknown scope {effective!r}. Expected one of {', '.join(SCOPES)}.", EXIT_USAGE, "usage.unknown_value")
+    if effective == "active" and ("archive" in dir_types or within_archived):
+        raise TodocError(
+            "Conflicting --scope active with archive target; use --scope archive or --scope all.",
+            EXIT_USAGE,
+            "usage.scope_conflict",
+        )
+    return effective
+
+
+def matches_scope(is_archived: bool, scope: str) -> bool:
+    """Return True when ``is_archived`` matches ``scope`` (``active`` | ``archive`` | ``all``)."""
+    if scope == "all":
+        return True
+    if scope == "archive":
+        return bool(is_archived)
+    return not bool(is_archived)
+
+
+def matches_dir_types(dir_type: str, is_archived: bool, dir_types: tuple[str, ...]) -> bool:
+    """Match effective ``dir_type`` (plus ``archive`` ancestor flag) against ``--dir-type`` filter."""
+    if not dir_types:
+        return True
+    return dir_type in dir_types or ("archive" in dir_types and bool(is_archived))
 
 
 def split_values(arguments: Iterable[str]) -> tuple[str, ...]:

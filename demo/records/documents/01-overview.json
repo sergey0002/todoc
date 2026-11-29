@@ -3,15 +3,15 @@
   "record_id": "document:01-overview",
   "entity_type": "document",
   "title": "Состояние: обзор продукта и статус MVP",
-  "source_path": "references/state/01-overview.md",
-  "doc_type": "reference",
+  "source_path": "state/01-overview.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/01-overview.md",
   "lines": 70,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

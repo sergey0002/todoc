@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 69.
+Справочник сгенерирован из дерева Click. Листовых команд: 71.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -43,6 +43,8 @@
 - [`history adopt`](#history-adopt)
 - [`history export`](#history-export)
 - [`history gc`](#history-gc)
+- [`ignore`](#ignore)
+- [`ignore check`](#ignore-check)
 - [`index`](#index)
 - [`index rebuild`](#index-rebuild)
 - [`index status`](#index-status)
@@ -81,6 +83,7 @@
 - [`tag`](#tag)
 - [`timeline`](#timeline)
 - [`types`](#types)
+- [`types create`](#types-create)
 - [`types guide`](#types-guide)
 - [`types list`](#types-list)
 - [`types metadata`](#types-metadata)
@@ -116,6 +119,7 @@ Commands:
   explain-path  Show resolved type/rule for a path — документы И папки (с .config.json-метой...
   fix           Preview/apply a supported fix (review-first).
   history       Обслуживание истории: сборка мусора, миграция, бэкап.
+  ignore        Диагностика каскадных правил .todocignore и системных исключений.
   index         Index status/rebuild (derived, rebuildable).
   init          Create portable .todoc/ control files (never scans/moves user data).
   interop       Экспорт витрин во внешние форматы (DMN 1.3 / ASL / Rasa NLU YML).
@@ -515,6 +519,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --type TEXT                     Effective document type; separate alternatives by |.
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --within TEXT
   --tag TEXT
   --tag-in TEXT                   Match at least one tag, separated by |.
@@ -644,6 +650,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --type TEXT                     Effective document type; separate alternatives by |.
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --query TEXT
   --budget INTEGER RANGE          Maximum UTF-8 bytes of the serialized result items (envelope
                                   excluded).  [x>=1]
@@ -698,6 +706,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --within TEXT
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
@@ -716,6 +726,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --within TEXT
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --depth, --max-depth INTEGER RANGE
                                   [x>=0]
   --limit INTEGER RANGE           [1<=x<=1000]
@@ -851,6 +863,38 @@ Options:
   --dry-run, --preview            Preview without modifying history.
   --apply                         Apply history cleanup.
   --if-plan-hash TEXT
+  --help                          Show this message and exit.
+```
+
+### ignore
+
+```text
+Usage: todoc ignore [OPTIONS] [COMMAND] [ARGS]...
+
+  Диагностика каскадных правил .todocignore и системных исключений.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --help                          Show this message and exit.
+
+Commands:
+  check  Проверить, какие пути исключены каскадом .todocignore или системными правилами.
+```
+
+### ignore check
+
+```text
+Usage: todoc ignore check [OPTIONS] [PATHS]...
+
+  Проверить, какие пути исключены каскадом .todocignore или системными правилами.
+
+Options:
+  --stdin                         Читать пути построчно из stdin.
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
   --help                          Show this message and exit.
 ```
 
@@ -1027,6 +1071,7 @@ Options:
   --metric TEXT                   [required]
   --group-by TEXT
   --type TEXT                     [required]
+  --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --view TEXT
   --fields TEXT
   --exclude-fields TEXT
@@ -1084,6 +1129,7 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --type TEXT
+  --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --since TEXT
   --until TEXT
   --relation TEXT
@@ -1110,6 +1156,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --query-file TEXT
+  --scope [active|archive|all]    Archive visibility scope (overrides QuerySpec scope; default:
+                                  active).
   --as-of TEXT                    Только записи, бывшие правдой на этот момент.
   --filter-file FILE
   --tag-in TEXT                   Match at least one tag, separated by |.
@@ -1598,11 +1646,33 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
+  create    Создать дескриптор нового типа (строго snake_case, preview по умолчанию).
   guide     Generated type reference (stdout or --out).
   list      List registered types with their kind and descriptor summary.
   metadata  Preview adoption of the common document metadata schema.
   prompt    Starter prompt of a type for one CRUD operation (read/create/edit/delete).
   show
+```
+
+### types create
+
+```text
+Usage: todoc types create [OPTIONS]
+
+  Создать дескриптор нового типа (строго snake_case, preview по умолчанию).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --kind [dir_type|doc_type|entity_type|relation_type]
+                                  [required]
+  --id TEXT                       1–2 слова в snake_case (<= 40 символов).  [required]
+  --description TEXT              Краткое описание типа.
+  --preview
+  --apply
+  --if-plan-hash TEXT
+  --help                          Show this message and exit.
 ```
 
 ### types guide
