@@ -232,3 +232,14 @@ def test_existing_type_under_other_folder_never_creates_duplicate(root):
     assert exc.value.code == 'queue.bundle_conflict'
     assert snapshot(root) == before
     assert not (base / 'work_queue').exists()
+
+
+def test_install_preview_binds_ignore_rules_even_when_visible_files_match(root):
+    remove_bundle(root)
+    ctx = DatasetContext(root)
+    plan = plan_queue_type_install(ctx)
+    (root / '.todocignore').write_text('# new configuration, same visible source files\n')
+    with pytest.raises(ConflictError) as exc:
+        apply_queue_type_install(ctx, if_plan_hash=plan.plan_hash)
+    assert exc.value.code == 'queue.plan_stale'
+    assert not ctx.history_store.read_events(strict=True)

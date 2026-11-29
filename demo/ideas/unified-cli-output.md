@@ -188,7 +188,7 @@ status: done
 - [Идея хранилища скилов](skills-engine.md).
 - [Самоописание папок](folder-config.md).
 - [Контракт CLI для агента](../notes/agent-contract.md).
-- [Справочник CLI](../references/state/03-cli-reference.md).
+- [Справочник CLI](../state/03-cli-reference.md).
 
 ## Реализация
 

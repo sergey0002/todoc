@@ -110,7 +110,8 @@ def _plan_type_install(ctx: DatasetContext) -> QueueInstallPlan:
         raise ConflictError('Partial or modified work_queue bundle: ' + ', '.join(sorted(set(different))),
                             'queue.bundle_conflict')
     folders, files = ctx.scan()
-    return QueueInstallPlan(dataset['dataset_id'], source_fingerprint(ctx.root, folders, files), tuple(changes))
+    return QueueInstallPlan(dataset['dataset_id'], source_fingerprint(
+        ctx.root, folders, files, ignore_files=ctx.ignore_matcher.ignore_files), tuple(changes))
 
 
 def apply_queue_type_install(ctx: DatasetContext, *, if_plan_hash: str) -> dict:

@@ -286,6 +286,17 @@
         "dir_type": "ops"
       },
       "priority": 100
+    },
+    {
+      "id": "reserved-archive",
+      "match": {
+        "kind": "directory",
+        "glob": "**/archive"
+      },
+      "assign": {
+        "dir_type": "archive"
+      },
+      "priority": 100
     }
   ]
 }

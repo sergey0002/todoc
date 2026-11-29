@@ -96,9 +96,9 @@ def test_validate_relations_ok():
 def test_validate_glossary_front_matter(root):
     path = root / "docs" / "glossary.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("---\ndoc_type: glossary-entry\n---\n\n# Term\n", encoding="utf-8")
+    path.write_text("---\ndoc_type: glossary_entry\n---\n\n# Term\n", encoding="utf-8")
     _diags, info = _validate(root)
-    assert info["docs/glossary.md"]["doc_type"] == "glossary-entry"
+    assert info["docs/glossary.md"]["doc_type"] == "glossary_entry"
 
 
 # --- P1-8: позиции у диагностик отношений -----------------------------------

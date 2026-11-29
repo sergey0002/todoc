@@ -4,14 +4,14 @@ title: "BUG-024: индекс демо зашумлён 51 unknown-докуме�
 doc_type: bug-report
 lang: ru
 bug_id: BUG-024
-status: open
+status: fixed
 severity: minor
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 8000
 component: engine
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [bugs, bug-report, engine, scanner, todocignore, index, noise]
 ---
 
@@ -104,5 +104,7 @@ $ rg -n "def tree" src/todoc
 ## Заметки
 
 Поиск перед созданием (2026-11-28): `--type bug-report --query "todocignore индексация"` — совпадений нет.
-Связанные: идея [`ideas/todocignore.md`](../ideas/todocignore.md) (не реализована),
+Связанные: идея [`ideas/todocignore.md`](../ideas/todocignore.md),
 BUG-003 (счётчики демо расходятся с фактом), BUG-017 (дерево усечено).
+
+- 2026-11-28: `fixed` (по явному подтверждению пользователя) — реализовано по плану [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md) (Задачи 1–4, коммиты `b1259a0`..`e6014e4`): каскадный `IgnoreMatcher` на `pathspec>=1.0`, `todoc ignore check`, защита записи `write.path_ignored`, `warning` `markdown.link.target_ignored`, добавлены `demo/.todocignore` и `demo/skills/process/superpowers/.todocignore` (`74` вспомогательных файла скилов исключены из индекса, `documents: 471`, `diagnostic_count: 0`).

@@ -4,6 +4,9 @@
 
 На рабочей ветке реализации move (2026-11-28) набор расширен до **1923 тестов**. Добавлены проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback и безопасного whole-event revert. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert. Результаты финального полного coverage-гейта — в §8 плана docs-move-implementation; исторические измерения выпуска выше не заменяют этот гейт.
 
+
+При интеграции очередей T1–T4 с актуальным master (2026-11-28): **2083 теста**, полный branch coverage **10641 statements / 4138 branches / 100%**. Сохранены .todocignore, state/archive taxonomy и совместимый docs move; добавлен регрессионный тест привязки queue installer preview к ignore rules. Это не приёмка очередей целиком: T5–T12 и queues CLI ещё не реализованы.
+
 ## Проверки перед коммитом
 
 ```bash

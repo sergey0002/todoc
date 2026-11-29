@@ -3,11 +3,11 @@ id: doc:ideas/type-naming-and-state-dir.md
 title: "Идея: стандарт именования типов (1–2 слова snake_case) и тип папки state как реальная картина мира (AS-IS)"
 doc_type: idea
 lang: ru
-status: captured
+status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, types, naming, snake-case, dir-type, state, таксономия]
-related: ["[[constitution.md]]", "[[documentation-system]]", "[[agent-state]]", "[[entity-to-folder]]", "[[docs-move]]"]
+related: ["[[todocignore-state-and-archive-taxonomy]]", "[[constitution.md]]", "[[documentation-system]]", "[[agent-state]]", "[[entity-to-folder]]", "[[docs-move]]"]
 ---
 
 # Идея: стандарт именования типов (`1–2` слова `snake_case`) и тип папки `state` (реальная картина мира `AS-IS`)
@@ -15,7 +15,7 @@ related: ["[[constitution.md]]", "[[documentation-system]]", "[[agent-state]]", 
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/type-naming-and-state-dir.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть
 

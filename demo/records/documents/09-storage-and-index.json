@@ -3,15 +3,15 @@
   "record_id": "document:09-storage-and-index",
   "entity_type": "document",
   "title": "Состояние: индекс, поколения, кэш",
-  "source_path": "references/state/09-storage-and-index.md",
-  "doc_type": "reference",
+  "source_path": "state/09-storage-and-index.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/09-storage-and-index.md",
   "lines": 89,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []
