@@ -24,7 +24,7 @@ from todoc.application.validator import build_mentions, stable_id, validate_data
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
 from todoc.domain.models import Document, Folder
-from todoc.errors import EXIT_USAGE, IncompleteError, TodocError, ValidationError
+from todoc.errors import EXIT_USAGE, IncompleteError, TodocError
 from todoc.typing_system.descriptors import TypeRegistry
 from todoc.typing_system.resolver import RESERVED_DIR_TYPES, resolve_type
 
@@ -59,12 +59,14 @@ class HistoryRecorder:
     """
 
     def __init__(self, root: Path, backend: Any | None = None, git_head: str | None = None,
-                 change_id: str | None = None, store: HistoryStore | None = None) -> None:
+                 change_id: str | None = None, store: HistoryStore | None = None,
+                 *, degraded: bool = False) -> None:
         self.root = root
         self.backend = backend
         self.git_head = git_head
         self.change_id = change_id
         self.store = store if store is not None else default_history_store(root)
+        self.degraded = degraded
 
     def record(self, rel_path: str, before: bytes | None, after: bytes, kind: str, basis: str = "") -> str | None:
         return record_write(self.root, rel_path, before, after, kind=kind, basis=basis,
@@ -205,8 +207,8 @@ class DatasetContext:
     def history_recorder(self, change_id: str | None = None) -> HistoryRecorder:
         """Рекодер с бэкендом из конфигурации; деградация в embedded видна в `degraded`."""
         backend, degraded = open_backend(self.root, self.dataset)
-        recorder = HistoryRecorder(self.root, backend=backend, change_id=change_id, store=self.history_store)
-        recorder.degraded = degraded  # type: ignore[attr-defined]
+        recorder = HistoryRecorder(self.root, backend=backend, change_id=change_id,
+                                   store=self.history_store, degraded=degraded)
         return recorder
 
     def observe_history(self, scanned_files: tuple[Any, ...]) -> list[str]:

@@ -397,8 +397,6 @@ def section_bounds(text: str, selector: str) -> tuple[int, int] | None:
     следующим заголовком того же или более высокого уровня, иначе — концом файла.
     Возвращает None, когда раздел не найден: вызывающий решает, ошибка это или нет.
     """
-    from todoc.typing_system.descriptors import parse_heading_selector
-
     doc = parse_markdown(text)
     wanted = selector.strip()
     total = len(text.splitlines())
