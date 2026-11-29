@@ -33,13 +33,13 @@ def test_archived_records_excluded_by_default_in_list_query_and_aggregate(root: 
     )
 
     runner = CliRunner()
-    lst = json.loads(runner.invoke(cli, ["--root", str(root), "records", "list", "--type", "workout"]).output)
+    lst = json.loads(runner.invoke(cli, ["--root", str(root), "records", "list", "--type", "workout"]).stdout)
     assert [r["record_id"] for r in lst["data"]["result"]["items"]] == ["workout:active"]
 
     lst_arch = json.loads(
         runner.invoke(
             cli, ["--root", str(root), "records", "list", "--type", "workout", "--scope", "archive", "--fields", "record_id,path,dir_type,archived"]
-        ).output
+        ).stdout
     )
     assert lst_arch["data"]["result"]["items"] == [{
         "record_id": "workout:done",
@@ -65,14 +65,14 @@ def test_archived_records_excluded_by_default_in_list_query_and_aggregate(root: 
     assert bad_q.exit_code != 0
 
     agg_active = json.loads(
-        runner.invoke(cli, ["--root", str(root), "records", "aggregate", "--type", "workout", "--metric", "volume"]).output
+        runner.invoke(cli, ["--root", str(root), "records", "aggregate", "--type", "workout", "--metric", "volume"]).stdout
     )
     assert agg_active["data"]["result"]["items"][0]["value"] == 100.0
 
     agg_all = json.loads(
         runner.invoke(
             cli, ["--root", str(root), "records", "aggregate", "--type", "workout", "--metric", "volume", "--scope", "all"]
-        ).output
+        ).stdout
     )
     assert agg_all["data"]["result"]["items"][0]["value"] == 350.0
 

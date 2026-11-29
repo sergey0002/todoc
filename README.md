@@ -8,6 +8,7 @@
 | Показатель | Значение |
 |---|---|
 | Команд CLI | 74 листовые (включая скрытый alias `docs mv`, 31 верхнего уровня, 12 групп) |
+| Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
 | Тестов | 2113 |
 | Покрытие | 100% — 11331 инструкций, 4348 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
@@ -290,7 +291,7 @@ demo/                 демо-датасет (DATA_ROOT) — живой при�
 | Норматив (что строить) | [`docs/plan/constitution.md`](docs/plan/constitution.md) |
 | План реализации (как строить) | [`docs/plan/implementation-plan.md`](docs/plan/implementation-plan.md) |
 | Конкурентный анализ | [`docs/plan/competitive-analysis.md`](docs/plan/competitive-analysis.md) |
-| Аудит реализации | [`docs/plan/audit-implementation.md`](docs/plan/audit-implementation.md) |
+| Аудит реализации (завершённый снимок, в state) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md) |
 | Пост-MVP направления | `docs/plan/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | `docs/guides/cli-for-agents.md`, `docs/guides/mcp-for-agents.md`, `docs/guides/markdown-knowledge-for-agents.md` |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |

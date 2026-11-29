@@ -462,6 +462,38 @@ def revert_plan(root: Path, rev: str | None, rel_path: str, backend: Any | None 
             "range_conflict": bool(at_rev) and current != at_rev}
 
 
+def history_unavailable_error(status: str, path: str) -> IncompleteError:
+    """Read-history error: text says what happened, code from the plan (§8)."""
+    if status == "object_missing":
+        return IncompleteError(f"Снимок содержимого для {path} утрачен: нужна пересборка истории",
+                               "history.object_missing")
+    if status == "no_before":
+        return IncompleteError(f"У события нет состояния «до» для {path}: это создание файла или базовая "
+                               f"линия — откатывать некуда", "history.revision_unknown")
+    if status == "unreadable":
+        return IncompleteError(f"Содержимое {path} не читается как текст", "history.journal_unreadable")
+    return IncompleteError(f"Содержимое для {path} на этой ревизии недоступно ({status})",
+                           "history.revision_unknown")
+
+
+def revert_warnings(plan: dict[str, Any], dataset_id: str, path: str, rev: str) -> list[dict[str, Any]]:
+    """Warnings for a revert plan: a range conflict is surfaced, not decided.
+
+    The file changed after the reverted revision; the revert will wipe later
+    edits. Not an error (the user decides), but not a silent action either.
+    """
+    warnings: list[dict[str, Any]] = []
+    if plan.get("range_conflict"):
+        warnings.append({
+            "dataset_id": dataset_id, "id": f"history.range_conflict:{path}:{rev}",
+            "code": "history.range_conflict", "severity": "warning", "path": path,
+            "message": f"Файл {path} изменён после {rev}: откат сотрёт более поздние правки",
+            "location": {}, "evidence": f"текущий хеш {plan['current_hash'][:19]}…",
+            "suggested_fixes": [],
+        })
+    return warnings
+
+
 EXTERNAL_CHANGE = "external.change"
 
 

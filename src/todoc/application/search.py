@@ -11,6 +11,7 @@ from todoc.adapters.filesystem.scanner import read_verified_text
 from todoc.adapters.formats.markdown import Heading, heading_path_for, parse_markdown
 from todoc.application.filters import matches_dir_types, matches_scope
 from todoc.application.folder_config import load_folder_configs
+from todoc.application.ranker import DEFAULT_RANKER_REGISTRY, RankingContext
 from todoc.domain.models import SearchHit
 
 _TOKEN_RE = re.compile(r"[a-zA-Z0-9_\u0400-\u04ff]+")
@@ -136,6 +137,7 @@ def search_documents(
     tag: str | None = None,
     *,
     verify_sources: bool = False,
+    projection_cache: dict[tuple[str, str], tuple[str, str, dict[str, Any], list[Heading]]] | None = None,
     scope: str = "active",
     dir_types: tuple[str, ...] = (),
 ) -> tuple[list[SearchHit], int, bool]:
@@ -144,6 +146,11 @@ def search_documents(
     ``offset`` implements cursor pagination: ``total`` always describes the whole
     result set, ``hits`` only the requested page, and ``truncated`` says whether
     more pages follow the returned one.
+
+    ``projection_cache`` is an optional session-level cache keyed by
+    ``(rel_path, content_hash)`` holding the parsed projection
+    ``(match_text, source_text, front_matter, headings)``; SDK sessions use it so
+    repeated search within one session skips re-parsing.
     """
     terms = _terms(query)
     if not terms:
@@ -175,10 +182,23 @@ def search_documents(
         # из дефолтной выдачи; мьют — свойство хранилища, не параметр запроса.
         if any(part.startswith("!") for part in Path(str(doc.get("path", ""))).parts):
             continue
-        match_text, source_text, front_matter, headings = _document_text(
-            root, str(doc.get("path", "")), str(doc.get("format", "")),
-            doc["hash"] if verify_sources else None, doc if verify_sources else None,
-        )
+        rel_path = str(doc.get("path", ""))
+        doc_hash = str(doc.get("hash", ""))
+        if projection_cache is not None:
+            cache_key = (rel_path, doc_hash)
+            cached = projection_cache.get(cache_key)
+            if cached is None:
+                cached = _document_text(
+                    root, rel_path, str(doc.get("format", "")),
+                    doc_hash if verify_sources else None, doc if verify_sources else None,
+                )
+                projection_cache[cache_key] = cached
+            match_text, source_text, front_matter, headings = cached
+        else:
+            match_text, source_text, front_matter, headings = _document_text(
+                root, rel_path, str(doc.get("format", "")),
+                doc_hash if verify_sources else None, doc if verify_sources else None,
+            )
         tags = [x for x in (front_matter.get("tags") or []) if isinstance(x, str)]
         if tag is not None and tag.lower() not in {t.lower() for t in tags}:
             continue  # план doc-tags З2: --tag — точный пост-фильтр по тегу
@@ -191,24 +211,13 @@ def search_documents(
         mirrors_document = (doc.get("format") == "json" and attributes.get("entity_type") == "document"
                             and isinstance(attributes.get("source_path"), str))
         # A catalog record repeats a source title; that repetition should not
-        # receive the authoring document's title boost.
-        title_hits = 0 if mirrors_document else sum(1 for t in matched if t in title.lower())
-        score = title_hits * 10 + len(matched)
-        # План doc-tags З2: тег exact ×8, пословно внутри kebab-тега ×3 — аддитивно
-        # поверх базового score (title ×10 + len(matched) + cfg-буст folder-config);
-        # документы без тегов — прежний score.
-        lowered_tags = {t.lower() for t in tags}
-        tag_exact = sum(1 for t in lowered_tags if t in set(matched))
-        tag_partial = sum(1 for t in lowered_tags for part in t.split("-")
-                          if part and part in set(matched) and t not in set(matched))
-        score += tag_exact * 8 + tag_partial * 3
-        if cfg_tokens:
-            rel_path = Path(str(doc.get("path", "")))
-            for anc in rel_path.parents:
-                key = anc.as_posix()
-                if key != "." and key in cfg_tokens:
-                    if any(term in tok for tok in cfg_tokens[key] for term in terms):
-                        score += 2  # несколько конфигов-предков суммируются
+        # receive the authoring document's title boost (handled in LexicalRanker).
+        ctx = RankingContext(
+            title=title, matched=set(matched), terms=set(terms), tags=tags,
+            mirrors_document=mirrors_document, rel_path=str(doc.get("path", "")),
+            cfg_tokens={k: set(v) for k, v in cfg_tokens.items()},
+        )
+        score = DEFAULT_RANKER_REGISTRY.score(ctx)
         candidates.append((score, doc, source_text, matched, headings))
     candidates.sort(key=lambda c: (-c[0], str(c[1].get("document_id", ""))))
     total = len(candidates)

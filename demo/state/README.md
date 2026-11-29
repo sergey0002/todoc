@@ -29,8 +29,7 @@ tags: [state, as-is, оглавление, состояние]
 | [01-overview.md](01-overview.md) | Что такое `todoc`, границы продукта, статус | человек + агент |
 | [02-architecture.md](02-architecture.md) | Слои, модули, поток данных, порты | человек + агент |
 | [03-cli-reference.md](03-cli-reference.md) | Контракт CLI, фильтры, конверт и примеры | агент (основной) |
-| cli.md | Полный справочник CLI: путь, атрибуты, вывод, примеры, применение в скилах/правилах/сущностях | человек + агент |
-| cli.md | Полный справочник команд и опций из Click | человек + агент |
+| cli.md | Полный справочник CLI: путь, атрибуты, вывод, примеры, применение в скилах/правилах/сущностях; команда и опции из Click | человек + агент |
 | [04-config-and-types.md](04-config-and-types.md) | `dataset.json`, правила, типы, резолвер, статусы | человек + агент |
 | [05-formats.md](05-formats.md) | Адаптеры Markdown/JSON/CSV, контракт YAML-lite | человек + агент |
 | [06-validation-and-diagnostics.md](06-validation-and-diagnostics.md) | Каталог диагностик, фиксы | агент |
@@ -59,7 +58,9 @@ tags: [state, as-is, оглавление, состояние]
 - Установка и первый запуск: docs/installation.md.
 - Индекс всей документации: docs/README.md.
 - Норматив: [конституция](../plan/constitution.md), [план реализации](../plan/implementation-plan.md).
-- Аудит с полным списком находок: [аудит реализации](../plan/audit-implementation.md).
+- Аудит с полным списком находок (завершённый снимок 2026-11-24, перенесён в state):
+  аудит реализации; открытые на данный момент
+  дефекты — в [11-known-issues.md](11-known-issues.md).
 - Живой пример: [`demo/`](../README.md) — полноценный DATA_ROOT, проверяемый тем же CLI.
 - Точка входа навыка: [SKILL.md](../skill/SKILL.md) и [`references/`](../references/workflow.md).
 

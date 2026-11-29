@@ -26,7 +26,7 @@ def _run(runner, args):
 
 
 def _json(result):
-    return json.loads(result.output)
+    return json.loads(result.stdout)
 
 
 def _init_with_types(runner, tmp_path):

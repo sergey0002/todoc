@@ -995,3 +995,41 @@ def test_revert_of_old_revision_reports_range_conflict(doc):
     plan = H.revert_plan(root, old_rev, "notes/a.md")
     assert plan["range_conflict"] is True
     assert plan["status"] == "ok", "конфликт — предупреждение, а не отказ"
+
+
+# --- Stage 12: history error mapping and revert warnings -----------------------
+
+
+def test_history_unavailable_object_missing():
+    exc = H.history_unavailable_error("object_missing", "a.md")
+    assert exc.code == "history.object_missing"
+
+
+def test_history_unavailable_no_before():
+    exc = H.history_unavailable_error("no_before", "a.md")
+    assert exc.code == "history.revision_unknown"
+
+
+def test_history_unavailable_unreadable():
+    exc = H.history_unavailable_error("unreadable", "a.md")
+    assert exc.code == "history.journal_unreadable"
+
+
+def test_history_unavailable_generic():
+    exc = H.history_unavailable_error("other", "a.md")
+    assert exc.code == "history.revision_unknown"
+
+
+def test_revert_warnings_empty_when_no_conflict():
+    plan = {"current_hash": "sha256:abc"}
+    assert H.revert_warnings(plan, "ds", "a.md", "r1") == []
+
+
+def test_revert_warnings_reports_range_conflict():
+    plan = {"current_hash": "sha256:abcdef", "range_conflict": True}
+    warnings = H.revert_warnings(plan, "ds", "a.md", "r1")
+    assert len(warnings) == 1
+    assert warnings[0]["code"] == "history.range_conflict"
+    assert warnings[0]["severity"] == "warning"
+    assert warnings[0]["id"] == "history.range_conflict:a.md:r1"
+    assert warnings[0]["path"] == "a.md"

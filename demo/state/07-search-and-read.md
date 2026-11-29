@@ -13,7 +13,7 @@ tags: [state, as-is, состояние, чтение]
 
 # 07. Обзор, поиск и чтение
 
-`docs list` возвращает карточки документов. `docs search` ранжирует лексические совпадения и возвращает сниппет с путём и координатами. При наличии фильтров запрос можно опустить. Пустой вызов `docs search` возвращает discovery. Ранжирование учитывает структуру Markdown и теги. `docs suggest` оценивает папки по их `.config.json`. `docs tree` возвращает иерархию или плоскую страницу, `docs links` находит недоступные локальные цели.
+`docs list` возвращает карточки документов. `docs search` ранжирует лексические совпадения и возвращает сниппет с путём и координатами; поиск идёт через **Retriever-порт** (`Retriever` Protocol, `LexicalRetriever` — дефолтная lexical реализация в `application/read.py`), ранжирование — через Ranker-registry (`application/ranker.py`: lexical/tag_boost/folder_config). При наличии фильтров запрос можно опустить. Пустой вызов `docs search` возвращает discovery. Ранжирование учитывает структуру Markdown и теги. `docs suggest` оценивает папки по их `.config.json`. `docs tree` возвращает иерархию или плоскую страницу, `docs links` находит недоступные локальные цели.
 
 Обе выборки отдают `doc_type` и `status` (статус жизненного цикла из front matter; `null`, если его нет). `docs list` дополнительно различает `origin`: `document` — авторский файл, `record` — JSON-зеркало из `records/documents/`. Фильтр `--origin document` оставляет только md; `--status-missing` показывает зеркала без статуса. Неизвестные `--type`/`--status` в `docs list` дают `docs.unknown_type`/`docs.unknown_status` с подсказкой.
 
@@ -31,6 +31,25 @@ tags: [state, as-is, состояние, чтение]
   {"field":"tags","op":"has_all","value":["cli","metadata"]}
 ]}
 ```
+
+Фильтр-файл также принимает явную **operator-tree** (AND/OR/NOT) через ключ
+`expression` (аддитивная грамматика; прежний массив `conditions` — implicit
+AND):
+
+```json
+{"schema_version":1,"expression":{
+  "or":[
+    {"condition":{"field":"doc_type","op":"eq","value":"idea"}},
+    {"and":[
+      {"condition":{"field":"doc_type","op":"eq","value":"plan"}},
+      {"condition":{"field":"tags","op":"has_all","value":["cli"]}}
+    ]}
+  ]
+}}
+```
+
+Условия `--attr` AND-ятся с expression. Недопустимые узлы (не `condition`/
+`and`/`or`/`not`) и unknown-operator — `filter.invalid` (exit 2).
 
 ## Чтение части источника
 

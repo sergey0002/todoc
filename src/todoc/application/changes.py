@@ -21,7 +21,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root
+from todoc.adapters.filesystem.scanner import atomic_write, file_hash
+from todoc.application.policy import within_root
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.markdown import parse_markdown, section_bounds
 from todoc.application.history import add_tag, first_before
@@ -131,7 +132,7 @@ def contained_delta_target(root: Path, target: str) -> Path | None:
     if Path(target).is_absolute() or re.match(r"^[A-Za-z]:", target):
         return None
     candidate = root / target
-    if not is_within_root(root, candidate):
+    if not within_root(root, candidate):
         return None
     return candidate
 
@@ -731,7 +732,7 @@ def revert_change(root: Path, change_id: str, *, apply: bool = False,
     files: list[dict[str, Any]] = []
     for artifact in record.get("artifacts") or []:
         path = root / str(artifact)
-        if not is_within_root(root, path):
+        if not within_root(root, path):
             raise ValidationError(f"Artifact is outside the dataset: {artifact}", "change.target_outside_root")
         files.append({"path": str(artifact), "exists": path.is_file(),
                       "current_hash": file_hash(path) if path.is_file() else "",

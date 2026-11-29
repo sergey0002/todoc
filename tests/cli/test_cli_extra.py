@@ -20,7 +20,7 @@ def _run(runner, args):
 
 
 def _json(result):
-    return json.loads(result.output)
+    return json.loads(result.stdout)
 
 
 def test_init_command(tmp_path):

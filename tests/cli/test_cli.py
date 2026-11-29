@@ -14,7 +14,7 @@ def _run(runner, args):
 
 
 def _json(result):
-    return json.loads(result.output)
+    return json.loads(result.stdout)
 
 
 def test_help_and_version():
@@ -316,6 +316,18 @@ def test_doctor_status(root, sample_md):
     assert result.exit_code == 0
     result = _run(runner, ["--root", str(root), "status", "--output", "json"])
     assert result.exit_code == 0
+
+
+def test_doctor_reports_deprecated_todoc_root(root, sample_md, monkeypatch):
+    # Stage 16: TODOC_ROOT keeps working but is reported as deprecated.
+    monkeypatch.setenv("TODOC_ROOT", str(root))
+    runner = CliRunner()
+    result = _run(runner, ["doctor", "--output", "json"])
+    assert result.exit_code == 0, result.output
+    checks = _json(result)["data"]["result"]["datasets"][0]["checks"]
+    todoc_root = next(c for c in checks if c["id"] == "todoc_root")
+    assert todoc_root["status"] == "warn"
+    assert "deprecated" in todoc_root["message"]
 
 
 def test_multi_root(root, tmp_path):

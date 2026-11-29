@@ -5,18 +5,193 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root
+from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
+from todoc.adapters.formats.markdown import parse_markdown
+from todoc.application.changes import TRANSLIT
 from todoc.application.history import previous_relation_state
+from todoc.application.metadata_patch import plan_metadata_patch, rewrite_markdown_attributes
+from todoc.application.policy import within_root, resolve_output_within
 from todoc.application.storage import HistoryStore, ParseCache
 from todoc.composition import default_parse_cache
 from todoc.domain.models import WritePlan
 from todoc.errors import (EXIT_OPERATION, EXIT_USAGE, AccessError, ConflictError, IncompleteError, TodocError,
                      ValidationError)
+from todoc.typing_system.descriptors import template_file
+from todoc.typing_system.document_metadata import metadata_errors, normalize_markdown_attributes
+
+
+def slugify(title: str) -> str:
+    """File slug from a title (BUG-006): Cyrillic translit, [a-z0-9-], latin."""
+    lowered = title.strip().lower()
+    translit = "".join(TRANSLIT.get(ch, ch) for ch in lowered)
+    slug = re.sub(r"[^a-z0-9]+", "-", translit).strip("-")
+    return slug or "untitled"
+
+
+def utc_date() -> str:
+    """UTC calendar date for the ``{date}`` template placeholder (per day)."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def rel_todoc(root: Path, path: Path) -> str:
+    """Path as the user sees it: ``.todoc/...`` when inside DATA_ROOT, else absolute."""
+    try:
+        return f".todoc/{path.relative_to(root / '.todoc').as_posix()}"
+    except ValueError:
+        return str(path)
+
+
+def load_patch_file(path: str) -> dict[str, Any]:
+    """Load a patch JSON object from ``path`` (validation happens in the plan)."""
+    try:
+        text = Path(path).read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise TodocError(f"Не удалось прочитать --patch-file {path}: {exc}",
+                         EXIT_USAGE, "usage.error") from exc
+    value, errors = parse_json(text)
+    if errors or not isinstance(value, dict):
+        raise ValidationError("Patch file must contain a valid JSON object.", "edit.invalid_patch")
+    return value
+
+
+def execute_metadata_patch(
+    ctx_root: Path, dataset_id: str, entry: dict[str, Any], file_format: str,
+    operations: Any, schemas: list[tuple[dict[str, Any], str]], history: Any,
+    parse_cache: Any, output: str, if_hash: str | None, apply_: bool,
+    *, record: bool = False, allowed_statuses: list[str] | None = None,
+    schema_path: str = "", check_meta_fields=None,
+) -> None:
+    """Preview or apply a metadata patch through the review-first write path.
+
+    Use-case: plans the patch (with schema validation), checks CAS via
+    ``--if-hash``, applies atomically when asked, and emits the unified
+    result envelope. ``check_meta_fields`` is an optional callable
+    ``(dataset_id, path, attributes) -> issues``.
+    """
+    import difflib
+    import json
+
+    from todoc.output.envelope import Envelope, emit
+
+    plan, previous, attributes = plan_metadata_patch(
+        ctx_root, dataset_id, entry, file_format, operations, schemas, record=record,
+        allowed_statuses=allowed_statuses,
+    )
+    if not record and not any(source == schema_path for _schema, source in schemas):
+        if check_meta_fields is not None:
+            findings = check_meta_fields(dataset_id, entry["path"], attributes)
+            if findings:
+                raise ValidationError(findings[0].message, findings[0].code)
+    if if_hash is not None and if_hash != plan.expected_hash:
+        raise ConflictError("The metadata preview is stale.", "write.hash_mismatch")
+    if apply_ and if_hash is None:
+        raise TodocError("Pass the preview hash with --if-hash.", EXIT_USAGE, "usage.error")
+    if apply_ and plan.expected_hash != plan.new_hash:
+        apply_write_plan(ctx_root, plan, expected_hash=if_hash, history=history,
+                         parse_cache=parse_cache)
+    before = json.dumps(previous, ensure_ascii=False, indent=2).splitlines()
+    after = json.dumps(attributes, ensure_ascii=False, indent=2).splitlines()
+    meta = {"command": "records edit" if record else "docs edit",
+            "scope": {"dataset_id": dataset_id, "path": entry["path"]}}
+    result = {"preview": not apply_, "applied": apply_, "attributes": attributes,
+              "expected_hash": plan.expected_hash, "new_hash": plan.new_hash,
+              "diff": "\n".join(difflib.unified_diff(before, after, "before", "after", lineterm=""))}
+    emit(Envelope.result(meta, result), output)
+
+
+def resolve_document_template(ctx_root: Path, registry_types: Any, doc_type: str | None,
+                              template: str | None, dataset: dict[str, Any]) -> tuple[str | None, str | None, str]:
+    """Resolve (doc_type_id, template_text, source) for ``docs new``.
+
+    ``--template`` accepts either a doc_type id (uses that type's ``template.<ext>``)
+    or a path inside DATA_ROOT. A type that declares no template yields no text: the
+    document starts as a bare title heading. A type that declares a template which is
+    missing on disk is refused rather than silently degraded.
+    """
+    type_id = doc_type
+    if template:
+        if template in registry_types:
+            type_id = template
+        else:
+            path = resolve_output_within(ctx_root, template)
+            if not path.is_file():
+                raise ValidationError(f"Template not found: {template}", "types.template_missing")
+            return type_id, path.read_text(encoding="utf-8"), template
+    if type_id is not None and type_id not in registry_types:
+        raise ValidationError(f"Unknown doc_type: {type_id!r}", "types.unknown")
+    if type_id is None:
+        return None, None, "none"
+    descriptor = registry_types[type_id]
+    declared = template_file(ctx_root, dataset, "doc_type", descriptor)
+    if declared is None:
+        return type_id, None, "type-without-template"
+    if not declared.is_file():
+        raise ValidationError(
+            f"doc_type {type_id!r} declares template {declared.name}, which is missing",
+            "types.template_missing")
+    return type_id, declared.read_text(encoding="utf-8"), rel_todoc(ctx_root, declared)
+
+
+def plan_document_creation(
+    *, dataset_id: str, dataset: dict[str, Any], registry_types: dict[str, Any],
+    title: str, rel: str, is_json: bool, type_id: str | None, template_text: str | None,
+    extra: dict[str, Any], schemas: list[tuple[dict[str, Any], str]],
+    slug: str, today: str, template_is_path: bool,
+) -> tuple[WritePlan, dict[str, Any]]:
+    """Build a creation WritePlan and the normalized metadata for ``docs new``.
+
+    Pure use-case: resolves templates, validates identity-protection, applies
+    JSON or Markdown metadata handling, schema validation and status checks,
+    and returns ``(plan, metadata)``. Raises ValidationError/ConflictError on
+    refusal — the CLI handler only applies the plan.
+    """
+    if is_json:
+        metadata = {"id": f"doc:{rel}", "title": title, "lang": "ru", "created": today, "updated": today}
+        if type_id is not None:
+            metadata["doc_type"] = type_id
+        metadata.update(extra)
+        body: Any = {}
+        if template_is_path:
+            body, errors = parse_json(template_text or "")
+            if errors:
+                raise ValidationError("The JSON document template must contain valid JSON.",
+                                      "types.template_invalid")
+        content = json.dumps({"meta": metadata, "body": body}, indent=2, ensure_ascii=False,
+                             allow_nan=False) + "\n"
+        plan = WritePlan(dataset_id=dataset_id, target_path=rel, new_content=content,
+                         expected_hash=None,
+                         new_hash="sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest(),
+                         basis="Create JSON document")
+    else:
+        values = {"title": title, "slug": slug, "date": today, "type_id": type_id or "",
+                  "id": f"doc:{rel}", "format": "markdown"}
+        plan = create_document_plan(dataset, registry_types, type_id, title, rel,
+                                    template_text, values)
+        original = parse_markdown(plan.new_content).front_matter
+        metadata = normalize_markdown_attributes(original, schemas)
+        if extra:
+            metadata.update(extra)
+            content = rewrite_markdown_attributes(plan.new_content, original, metadata)
+            if normalize_markdown_attributes(parse_markdown(content).front_matter, schemas) != metadata:
+                raise ValidationError("Some attributes cannot be represented in Markdown.",
+                                      "metadata.invalid_patch")
+            plan = replace(plan, new_content=content,
+                           new_hash="sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest())
+    descriptor = registry_types.get(type_id, {})
+    statuses = descriptor.get("allowed_statuses") or []
+    if "status" in metadata and statuses and metadata["status"] not in statuses:
+        raise ValidationError(f"status must be one of {statuses}.", "docs.status_not_allowed")
+    findings = [f"{pointer}: {message}" for schema, _ in schemas
+                for pointer, message in metadata_errors(metadata, schema, "/meta" if is_json else "")]
+    if findings:
+        raise ValidationError("; ".join(findings), "document.schema_violation")
+    return plan, metadata
 
 
 def _sha(text: str) -> str:
@@ -118,7 +293,7 @@ def apply_write_plan(root: Path, plan: WritePlan, expected_hash: str | None = No
     keeps the previous behaviour and is what tests that do not care about history use.
     """
     target = root / plan.target_path
-    if target.is_symlink() or not is_within_root(root, target):
+    if target.is_symlink() or not within_root(root, target):
         raise AccessError(f"Target is outside the dataset or is a symlink: {plan.target_path}",
                           "access.outside_data_root")
     if plan.expected_hash is None:
@@ -211,7 +386,7 @@ def plan_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected
     - ``{"op": "delete", "line": N[, "to": M]}`` — удаление строки N или диапазона N–M.
     """
     target = root / rel_path
-    if not is_within_root(root, target):
+    if not within_root(root, target):
         raise ValidationError(f"Unsafe target path: {rel_path}", "docs.unsafe_path")
     if not target.is_file():
         raise ValidationError(f"File not found: {rel_path}", "edit.file_missing")

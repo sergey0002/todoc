@@ -56,19 +56,21 @@ DELINK = {
     "../../demo/.todoc/document-metadata.schema.json",
     # The history/changes plan is deliberately not mirrored into the demo dataset.
     "../plan/history-and-changes.md",
+    # The historical audit snapshot lives repo-only (docs/state), no demo mirror.
+    "audit-implementation-2026-11-24.md",
     # Repo source is not copied into the demo dataset either.
     "../../src/todoc/adapters/formats/jsonfmt.py",
 }
 
 #: Prefixes whose targets never exist inside the demo dataset.
-DELINK_PREFIXES = ("../../src/", "../guides/")
+DELINK_PREFIXES = ("../../src/", "../guides/", "../../refactoring-cli/")
 
 LINK = re.compile(r"\[(?P<text>[^\]]*)\]\((?P<target>[^)\s]+)(?P<rest>[^)]*)\)")
 
 #: Generated sources that deliberately have no demo mirror: ``cli.md`` is rendered
 #: from the Click tree by ``tools/render_cli_reference.py``, so requiring a copy
 #: here would block every refresh.
-EXCLUDE = {"cli.md"}
+EXCLUDE = {"cli.md", "audit-implementation-2026-11-24.md"}
 
 
 def sources() -> list[pathlib.Path]:

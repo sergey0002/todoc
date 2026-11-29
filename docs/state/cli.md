@@ -29,7 +29,6 @@
 - [`docs links`](#docs-links)
 - [`docs list`](#docs-list)
 - [`docs move`](#docs-move)
-- [`docs mv`](#docs-mv)
 - [`docs new`](#docs-new)
 - [`docs read`](#docs-read)
 - [`docs search`](#docs-search)
@@ -52,6 +51,8 @@
 - [`interop`](#interop)
 - [`interop export`](#interop-export)
 - [`log`](#log)
+- [`plan`](#plan)
+- [`plan apply`](#plan-apply)
 - [`records`](#records)
 - [`records aggregate`](#records-aggregate)
 - [`records create`](#records-create)
@@ -133,6 +134,7 @@ Commands:
   init          Create portable .todoc/ control files (never scans/moves user data).
   interop       Экспорт витрин во внешние форматы (DMN 1.3 / ASL / Rasa NLU YML).
   log           List matching history events in reverse journal order.
+  plan          Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17).
   records       Typed records operations.
   relations     Typed relations.
   revert        Откат файла к ревизии.
@@ -241,7 +243,8 @@ Options:
   --tag TEXT
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -291,7 +294,8 @@ Options:
   --artifact TEXT
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -562,7 +566,8 @@ Options:
   --write TEXT                    Материализовать витрину в файл (fm derived_from).
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -628,7 +633,8 @@ Options:
   --root TEXT
   --output [json|table|markdown]
   --no-input
-  --type TEXT                     Effective document type; separate alternatives by |.
+  --doc-type TEXT                 Effective document type; separate alternatives by |.
+  --type TEXT                     Deprecated: use --doc-type. (DEPRECATED)
   --dir-type TEXT                 Effective directory type; separate alternatives by |.
   --scope [active|archive|all]    Archive visibility scope (default: active).
   --within TEXT
@@ -636,6 +642,7 @@ Options:
   --tag-in TEXT                   Match at least one tag, separated by |.
   --tag-all TEXT                  Match every tag, separated by |.
   --file-format [markdown|json|csv|opaque]
+  --attribute <TEXT TEXT>...
   --filter-file FILE
   --filter-fields                 List declared and observed metadata fields in this scope.
   --status TEXT
@@ -671,37 +678,8 @@ Options:
   --to TEXT                       [required]
   --preview
   --apply
-  --if-plan-hash TEXT
-  --if-hash TEXT
-  --keep-id
-  --pin-type
-  --verbose
-  --log-level off|error|warning|notice|all
-                                  Operational log level.
-  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
-  --log-stderr                    Mirror operational JSONL log line to stderr.
-  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
-  --help                          Show this message and exit.
-```
-
-### docs mv
-
-```text
-Usage: todoc docs mv [OPTIONS]
-
-  Preview or apply a single Markdown move with automatic link rewrites.
-
-Options:
-  --root TEXT
-  --output [json|table|markdown]
-  --no-input
-  --from TEXT
-  --id TEXT
-  --to TEXT                       [required]
-  --preview
-  --apply
-  --if-plan-hash TEXT
-  --if-hash TEXT
+  --if-hash TEXT                  Canonic CAS precondition hash (plan).
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --keep-id
   --pin-type
   --verbose
@@ -727,12 +705,14 @@ Options:
   --title TEXT                    [required]
   --dir TEXT
   --path TEXT                     Явный относительный путь вместо --dir + slug.
-  --type TEXT                     Тип документа: шаблон и структура из папки типа.
+  --doc-type TEXT                 Тип документа: шаблон и структура из папки типа.
+  --type TEXT                     Deprecated: use --doc-type. (DEPRECATED)
   --template TEXT                 Тип документа или путь к файлу шаблона.
   --attributes-file TEXT          JSON object with custom document metadata.
   --preview                       Show the write plan without creating the file.
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -784,7 +764,8 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --type TEXT                     Effective document type; separate alternatives by |.
+  --doc-type TEXT                 Effective document type; separate alternatives by |.
+  --type TEXT                     Deprecated: use --doc-type. (DEPRECATED)
   --dir-type TEXT                 Effective directory type; separate alternatives by |.
   --scope [active|archive|all]    Archive visibility scope (default: active).
   --query TEXT
@@ -797,6 +778,7 @@ Options:
   --tag-in TEXT                   Match at least one tag, separated by |.
   --tag-all TEXT                  Match every tag, separated by |.
   --file-format [markdown|json|csv|opaque]
+  --attribute <TEXT TEXT>...
   --filter-file FILE
   --fields TEXT
   --exclude-fields TEXT
@@ -828,7 +810,8 @@ Options:
   --set TEXT                      Новое значение статуса (без --set — чтение).
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -911,7 +894,8 @@ Options:
   --fix                           Preview rebuilding a missing, stale, or corrupt index.
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -953,8 +937,8 @@ Options:
   --diagnostic TEXT               [required]
   --preview
   --apply
-  --if-hash TEXT
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonic CAS precondition hash (plan).
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1000,7 +984,8 @@ Options:
   --no-input
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1023,7 +1008,8 @@ Options:
   --to TEXT                       [required]
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1047,7 +1033,8 @@ Options:
   --purge-before TEXT
   --dry-run, --preview            Preview without modifying history.
   --apply                         Apply history cleanup.
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1176,7 +1163,8 @@ Options:
   --document-metadata             Install the shared schema for managed documents.
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1228,7 +1216,8 @@ Options:
                                   артефакт печатается в stdout.
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1260,6 +1249,51 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### plan
+
+```text
+Usage: todoc plan [OPTIONS] [COMMAND] [ARGS]...
+
+  Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17).
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  apply  Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+```
+
+### plan apply
+
+```text
+Usage: todoc plan apply [OPTIONS]
+
+  Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --plan-file TEXT                JSON batch plan saved from todoc.sdk (BatchPlan.to_dict()).
+                                  [required]
+  --expected-digest TEXT          CAS digest the plan must match.
+  --idempotency-key TEXT          Replay guard: same key re-applies idempotently.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1310,7 +1344,8 @@ Options:
   --no-input
   --metric TEXT                   [required]
   --group-by TEXT
-  --type TEXT                     [required]
+  --entity-type TEXT              Entity type to aggregate.
+  --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --view TEXT
   --fields TEXT
@@ -1336,11 +1371,13 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --type TEXT                     [required]
+  --entity-type TEXT              Entity type of the new record.
+  --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --input-file TEXT               [required]
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1383,12 +1420,14 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --type TEXT
+  --entity-type TEXT
+  --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --since TEXT
   --until TEXT
   --relation TEXT
   --limit INTEGER RANGE           [1<=x<=1000]
+  --attribute <TEXT TEXT>...
   --filter-file FILE
   --tag-in TEXT                   Match at least one tag, separated by |.
   --tag-all TEXT                  Match every tag, separated by |.
@@ -1419,6 +1458,7 @@ Options:
   --scope [active|archive|all]    Archive visibility scope (overrides QuerySpec scope; default:
                                   active).
   --as-of TEXT                    Только записи, бывшие правдой на этот момент.
+  --attribute <TEXT TEXT>...
   --filter-file FILE
   --tag-in TEXT                   Match at least one tag, separated by |.
   --tag-all TEXT                  Match every tag, separated by |.
@@ -1475,7 +1515,8 @@ Options:
   --set TEXT                      Новое значение статуса (без --set — чтение).
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1499,8 +1540,9 @@ Options:
   --pointer TEXT                  Путь ребра: /relations/N  [required]
   --preview
   --apply
-  --if-plan-hash TEXT
-  --expected-hash TEXT
+  --if-hash TEXT                  Canonic CAS precondition hash (plan).
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --expected-hash TEXT            Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1544,7 +1586,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --from TEXT                     [required]
-  --type TEXT
+  --entity-type TEXT
+  --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --depth INTEGER RANGE           [0<=x<=100]
   --limit INTEGER RANGE           [1<=x<=1000]
   --cursor TEXT
@@ -1571,7 +1614,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --from TEXT                     [required]
-  --type TEXT
+  --entity-type TEXT
+  --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --depth INTEGER RANGE           [default: 1; 0<=x<=100]
   --limit INTEGER RANGE           [default: 100; 1<=x<=1000]
   --cursor TEXT
@@ -1596,10 +1640,11 @@ Options:
   --no-input
   --path TEXT
   --change TEXT
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonic CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --preview
   --apply
-  --expected-hash TEXT
+  --expected-hash TEXT            Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1693,7 +1738,8 @@ Options:
   --no-input
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1720,7 +1766,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1800,7 +1847,8 @@ Options:
   --reason TEXT                   Why the drift is not relevant (required with --ack).
   --preview
   --apply                         Write the acknowledgement (default: preview).
-  --expected-hash TEXT
+  --if-hash TEXT                  Canonic CAS precondition hash.
+  --expected-hash TEXT            Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1891,7 +1939,8 @@ Options:
   --no-input
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1913,7 +1962,8 @@ Options:
   --no-input
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1982,7 +2032,8 @@ Options:
   --message TEXT
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -2189,7 +2240,8 @@ Options:
   --out TEXT
   --preview
   --apply
-  --if-plan-hash TEXT
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

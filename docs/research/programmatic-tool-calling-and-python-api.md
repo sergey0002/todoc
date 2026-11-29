@@ -2,6 +2,13 @@
 
 **Статус:** исследовательский и архитектурный документ с рекомендациями к внедрению (нормативные постулаты и полная спецификация пакета `src/todoc/sdk/` вынесены в парное руководство [`docs/guides/python-api-for-agents.md`](../guides/python-api-for-agents.md)).  
 **Дата:** 2026-11-28 (UTC).  
+**Сверка (2026-11-28):** число «64 команды» в этом документе — срез на
+дату аудита (до Этапов 16/17). После Этапов 16/17 и финальной сверки
+дерево CLI содержит **69 листовых команд** (alias `docs mv` удалён,
+добавлен `plan apply`); физические величины замера (465 документов,
+205 записей и т.д.) — на корпусе `demo/` на тот срез и остаются
+актуальными для методики. Текущие гейтовые цифры — в
+[`docs/refactoring-cli/baseline-results.md`](../refactoring-cli/baseline-results.md).
 **Основание:** аудит исходного кода [`src/todoc/`](../../src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../plan/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](../plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/mcp-adapter.after.md).
 
 ---
