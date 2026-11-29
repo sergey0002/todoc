@@ -63,7 +63,7 @@ DELINK = {
 }
 
 #: Prefixes whose targets never exist inside the demo dataset.
-DELINK_PREFIXES = ("../../src/", "../guides/", "../../refactoring-cli/")
+DELINK_PREFIXES = ("../../src/", "../guides/", "../refactoring-cli/", "../../refactoring-cli/")
 
 LINK = re.compile(r"\[(?P<text>[^\]]*)\]\((?P<target>[^)\s]+)(?P<rest>[^)]*)\)")
 
