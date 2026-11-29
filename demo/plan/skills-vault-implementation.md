@@ -6,7 +6,7 @@ lang: ru
 status: done
 tags: [skills, agent-skills, cli, validation, import, routing, dispatcher]
 updated: 2026-11-26
-related: ["[[skills-engine]]", "[[documentation-system]]", "[[constitution]]"]
+related: ["[[skills-engine]]", "[[documentation-system]]", "[[constitution]]", "[[plan-skill-manager]]", "[[context-marking-and-session-mining]]"]
 created: 2026-11-26
 ---
 
@@ -767,6 +767,15 @@ git commit -m "docs(skills): README/HOME/план — документирова
 | coverage 100% недостижим на CLI-обвязке | Н×С | тесты на каждый флаг tree/read/attach/import (§4 — детерминированные ветки); fallback: `# pragma: no cover` с комментарием-обоснованием в §8 | агент |
 | Кириллица в разделе `--query` не матчится | Н×Н | решение §4: lowercase-подстрока; тест с кириллическим описанием в Задаче 2 | агент |
 | Целый пакет (15+ скилов как superpowers) в один раздел → свалка | С×Н | агент выбирает `--into` по дереву доменов; отчёт imported/skipped; `--skill` для выборочного; обвязка не переносится (§2); реальная проба: 15/15 валидны, конфликтов имён нет | агент |
+
+## Связанные планы
+
+- **`skill-manager.md`** (`doc:plan/skill-manager`) — **вынос** скил-механики из
+  этого плана в **общий модуль** (single source of truth). Этот план — todoc-сторонний
+  источник логики; skill-manager — shared-dependency todoc и session-mining.
+  При внедрении skill-manager todoc skills-команды становятся thin-wrapper над ним.
+- **`folder-config-implementation.md`** — конфиг папок, дерево с описаниями.
+- **`agent-flow-queue-implementation.md`** — привязки к флоу/скил/CLI.
 
 ## 8. Прогресс и отклонения
 
