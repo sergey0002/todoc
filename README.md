@@ -8,10 +8,10 @@
 | Показатель | Значение |
 |---|---|
 | Команд CLI | 69 листовых (включая скрытый alias `docs mv`) (29 верхнего уровня, 10 групп) |
-| Тестов | 1923 |
-| Покрытие | 100% — 8971 инструкций, 3376 ветвей |
+| Тестов | 2034 |
+| Покрытие | 100% — 10172 инструкций, 3948 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py` |
-| Демо-датасет | [`demo/`](demo/README.md): 529 документов, 205 записей, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/README.md): 536 документов, 205 записей, 0 диагностик |
 
 ## Установка
 
@@ -286,6 +286,18 @@ demo/                 демо-датасет (DATA_ROOT) — живой при�
 | Гайды для агентов | `docs/guides/cli-for-agents.md`, `docs/guides/mcp-for-agents.md`, `docs/guides/markdown-knowledge-for-agents.md` |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |
 
+## Очереди работ — в реализации
+
+[План](demo/plan/agent-flow-queue-implementation.md): выполнены T1–T4 — общий
+механизм source/history commit с откатом, metadata событий, пакет `work_queue`
+(schema/template/CRUD prompts) и application API безопасной установки. Добавлены
+pure модель, общая валидация и расчёт готовности этапов: DAG/развилки/joins, попытки и incidents, read-through task, честная unverified
+conformance. Новый `init` включает пакет; существующие датасеты автоматически не изменяются.
+
+Это **не готовый движок очередей**: переходы исполнения, обработка ошибок,
+resolver привязок, `todoc queues` и скил появятся в следующих задачах T5–T12.
+До их реализации не используйте generic `records` как замену queue-переходам.
+
 ## Тесты
 
 ```bash
@@ -306,7 +318,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-1923 тестов и покрытие 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+Текущий набор — 2034 теста, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

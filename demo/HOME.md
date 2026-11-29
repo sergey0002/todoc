@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [moc, содержимого, датасета]
 ---
 
@@ -35,6 +35,7 @@ tags: [moc, содержимого, датасета]
 - [Пакет скилов волнового планирования без переделок (`BMAD v6/v7` + `GSD` + `Spec Kit` + `OpenSpec`) и CLI-механика волн](plan/bmad-wave-planning-skills.md) — **активен** (`status: active`, 9 задач): `doc_type: roadmap`, CLI-команды `todoc stale anchor/reanchor`, `todoc plan portfolio/bind`, секционный `docs edit` и 6 скилов `process/bmad/*` со связкой из `todoc-plan`.
 - [Закрытие открытого бэклога багов: волны 0–4](plan/open-bug-backlog-closure.md) — **активен** (`status: active`): 50 репортов (`open` 46 + `in_progress` 4), волны «сверка → безопасность → платформа → контракт CLI → демо», приёмочная матрица и DoD на каждый репорт.
 - [Транзакционный перенос документов `todoc docs move`](plan/docs-move-implementation.md) — **исполнен и закрыт** (`status: done`, 10/10 задач; явное подтверждение пользователя 2026-11-28). Безопасные edit-spans, полный read-set, overlay, история удаления, CAS-revert; границы v1 и матрица всех 25 идей/14 планов — внутри. BUG-070–074 исправлены, проверены и закрыты (`fixed`). Пакетная миграция проектов требует отдельного gate.
+- [Живая очередь работ: формат, попытки, привязки, скил и CLI](plan/agent-flow-queue-implementation.md) — **активен** (`status: active`, 12 задач), реализация начата по поручению пользователя; **T1–T4 выполнены** (baseline, общий commit/history metadata, пакет типа/application installer, pure модель/shared validation/readiness). Следующая T5 — переходы и error policy. CLI очередей пока не реализован. Error policy: ветка исправления/вопрос/явный retry; успешные шаги повторяются добавлением новых. Очередь не требует agent_flow; task_ref только read-through, mandatory unverified conformance блокирует done.
 - [Единый CLI: выпуск и приёмка](notes/unified-cli-release.md) — метаданные, фильтры, виды вывода и порты хранения.
 - [Исследование BUG‑022](plan/metadata-overview-and-harness-efficiency.md) — исторический материал со статусом superseded. [Результаты приёмки](notes/unified-cli-release.md).
 - [Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах](plan/direct-edit-and-sync.md) — **исполнен** (Задачи 1–5, DoD 7/7; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-26): ядро `sync_files` и команда `todoc sync`, защита автособираемых витрин (`"generated": true` + `guidance` `P15`), скрытие `.todoc/history/` из Git (`BUG-012` → `fixed`) и перевод всех правил, скилов и 56 типов на прямую правку + `todoc sync`.
@@ -55,10 +56,12 @@ import`, оставлен на постоянку). Разделы описан�
 
 ### Баг-репорты (`bugs/`, doc_type `bug-report`)
 
-Срез после аудита move (2026-11-28): **529 индексируемых документов, 205 записей**
-(`todoc status --root demo`); **75 Markdown-баг-репортов**
+Срез после аудита плана очередей (2026-11-28): **536 индексируемых документов, 205 записей**
+(`todoc status --root demo`); **80 Markdown-баг-репортов**
 (`docs list --type bug-report --origin document --limit 1000`, полный результат).
-Отчёты аудита плана (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
+Аудит плана очередей: [BUG-075–079](plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — открытые обязательства реализации; контракты уточнены, runtime ещё не реализован.
+
+Отчёты аудита move (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
 
 - [BUG-070: недоказанные координаты ссылок](bugs/bug-070-move-link-spans.md).
 - [BUG-071: история удаления и безопасность отката](bugs/bug-071-move-history-transaction-contract.md).
@@ -135,6 +138,7 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 - [Прямое редактирование файлов без дорогого `docs edit`, короткая команда финализации `todoc sync --apply <path>` и замена правил/промптов](ideas/direct-edit-and-git-sync.md) — отказ от принудительного построчного `docs edit --patch-file` во всех правилах/скилах/`prompts/edit.md` (`56` типов) в пользу прямой правки и одной короткой команды `todoc sync --apply <path>` (`updated:`, `history`, `parse_cache`, защита витрин + `guidance` `P15`, исключение `.todoc/history/` из Git). **Реализована** (Этап 1, fm **done**, 2026-11-26 — [план](plan/direct-edit-and-sync.md) исполнен; Этап 2 `--from-git`/`auto-docs`/`auto-review` отложен).
 - [Агентные флоу (`agent_flow`) — исполняемые деревья решений для агента поверх `flow`, квиз из рёбер и скил `flow-runner`](ideas/agent-flows.md) — специализированный исполняемый наследник `flow` (в любой папке по `P4`, с `enabled: bool` и `todoc flows clone`), пошаговый навигатор `todoc flows step` (`~100` токенов/шаг), стандартный квиз `ask-user` прямо из рёбер `edges` и универсальный скил `flow-runner` для любых доменов (ТРИЗ, Карпаты, ресёрч, штурм, разработка). **Зафиксирована** (fm captured, 2026-11-27).
 - [Сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize` (от идеи до петли аудита полноты)](ideas/dev-lifecycle-flow.md) — модульный граф `agent_flow:dev-lifecycle` с превращением идеи и плана в изолированные папки-домены (`todoc folderize` + `--within`), двойным аудитом свежести против мира, четырёхтактным циклом задачи (`task-exec`) и обязательной обратной петлёй аудита полноты перед `done`. **Зафиксирована** (fm captured, 2026-11-27).
+- [Живая флоу-очередь: маршрут конкретного выполнения со статусами этапов](ideas/agent-flow-queue.md) — изменяемые рабочие данные отдельно от методики agent_flow; граф этапов, результаты и продолжение между сессиями. **Запланирована** (fm planned, 2026-11-28; [12 задач](plan/agent-flow-queue-implementation.md)); план прошёл аудит, реализация начата: T1–T4 проверены, T5–T12 впереди; error policy и CLI ещё не реализованы.
 - [Независимая маркировка контекста и майнинг сессий (`#session-…#`/`#skill-…#`/`#rules-…#`)](ideas/context-marking-and-session-mining.md) — переносимое правило-указатель в рулесах харнеса + документ скила, обязательный к чтению; парсер транскриптов с драйверами Kilo/Cursor/OpenCode/Claude, древовидный `session.json`, подсчёт токенов, `feed.json` под бюджет и детекторы тупиковых шагов. **Зафиксирована** (fm captured, 2026-11-28).
 
 ## Гайды

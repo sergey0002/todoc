@@ -226,70 +226,22 @@ def _current(path: Path) -> bytes | None:
 
 def commit_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, kind: str,
                  change_id: str, reverts_rev: str | None = None) -> dict:
-    """Caller owns move-lock. History publication is the only commit point."""
-    from todoc.adapters.filesystem.scanner import atomic_write
-    from todoc.application.history import _record_event_locked
-    result = {'applied': False, 'committed': False, 'index_published': False, 'change_id': change_id}
-    touched = []
-    phase = 'write'
-    with ctx.history_store.transaction():
-        ctx.history_store.read_events(strict=True)
-        for f in files:
-            if _current(checked_path(ctx.root, f.path)) != f.before:
-                raise ConflictError('Affected path changed.', 'move.hash_mismatch')
-        try:
-            # Publish the destination first, remove sources only after all writes.
-            ordered = [f for f in files if f.after is not None] + [f for f in files if f.after is None]
-            for f in ordered:
-                path = checked_path(ctx.root, f.path)
-                try:
-                    if f.after is None:
-                        path.unlink()
-                    else:
-                        atomic_write(path, f.after, exclusive=f.before is None)
-                except FileExistsError:
-                    # Never claim ownership of another writer's newly created file.
-                    raise ConflictError('Target created concurrently.', 'move.target_exists')
-                except BaseException:
-                    touched.append(f)
-                    raise
-                touched.append(f)
-            phase = 'history'
-            entries = [{'path': f.path, 'before': f.before, 'after': f.after} for f in files]
-            rev = _record_event_locked(ctx.root, entries, kind=kind, change_id=change_id,
-                                       backend=ctx.history_recorder().backend, store=ctx.history_store,
-                                       reverts_rev=reverts_rev)
-        except (OSError, TodocError) as exc:
-            failed = []
-            for f in reversed(touched):
-                try:
-                    path = checked_path(ctx.root, f.path)
-                    current = _current(path)
-                    if current == f.before:
-                        continue
-                    if current != f.after:
-                        failed.append(f.path)
-                        continue
-                    if f.before is None:
-                        path.unlink()
-                    else:
-                        atomic_write(path, f.before, exclusive=current is None)
-                except (OSError, TodocError):
-                    failed.append(f.path)
-            if failed:
-                raise MoveFailure('move.rollback_failed', {**result, 'applied': None, 'recovery_required': True,
-                                                           'recovery_paths': failed}, str(exc)) from exc
-            if isinstance(exc, ConflictError):
-                raise
-            raise MoveFailure('move.history_failed' if phase == 'history' else 'move.write_failed', result, str(exc)) from exc
-    result.update(applied=True, committed=True, rev=rev)
+    """Compatible move facade; caller owns move-lock, shared helper owns history."""
+    from todoc.application.source_commit import (
+        SourceChange, SourceCommitFailure, commit_sources, publish_sources,
+    )
+    changes = tuple(SourceChange(f.path, f.before, f.after) for f in files)
+    result = {}
     try:
-        for f in files:
-            ctx.parse_cache.invalidate(f.path)
-        index = ctx.rebuild_index(observe=False)
-    except (OSError, TodocError) as exc:
-        raise MoveFailure('move.index_failed', result, str(exc)) from exc
-    return {**result, 'index_published': True, 'index': index}
+        result = commit_sources(ctx, changes, kind=kind, change_id=change_id,
+                                reverts_rev=reverts_rev)
+        published = publish_sources(ctx, changes)
+    except SourceCommitFailure as exc:
+        raise MoveFailure(exc.code.replace('source.', 'move.', 1),
+                          {**result, **exc.result}, str(exc)) from exc
+    except (ConflictError, AccessError, ValidationError) as exc:
+        raise type(exc)(str(exc), exc.code.replace('source.', 'move.', 1)) from exc
+    return {**result, **published}
 
 
 def apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
