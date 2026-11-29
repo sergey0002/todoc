@@ -146,6 +146,15 @@ def test_ignore_check_explain_path_status_and_write_guard(
     assert blocked_sys_code == 3
     assert blocked_sys_payload["diagnostics"][0]["code"] == "write.path_ignored"
 
+    # docs links reports non-skill links to ignored targets, while allowing skills/ links to existing ignored helpers
+    (root / "skills" / "demo-skill").mkdir(parents=True, exist_ok=True)
+    (root / "skills" / "demo-skill" / "SKILL.md").write_text(
+        "---\nname: demo-skill\ndescription: Demo\n---\n\nSee [draft](../../scratch/draft.md).\n",
+        encoding="utf-8",
+    )
+    dlinks = json.loads(runner.invoke(cli, ["--root", str(root), "docs", "links"]).output)
+    assert [b["source"] for b in dlinks["data"]["result"]["items"]] == ["notes/ok.md"]
+
     # linkcheck skips broken links inside scratch/draft.md while accepting notes/ok.md -> ../scratch/draft.md
     lc = subprocess.run(
         [sys.executable, "tools/linkcheck.py", str(root)],

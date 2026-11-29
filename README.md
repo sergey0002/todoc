@@ -7,11 +7,11 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 69 листовых (30 верхнего уровня, 11 групп) |
-| Тестов | 1857 |
-| Покрытие | 100% — 9425 инструкций, 3558 ветвей |
+| Команд CLI | 71 листовая (включая скрытый alias `docs mv`) (30 верхнего уровня, 11 групп) |
+| Тестов | 1971 |
+| Покрытие | 100% — 10096 инструкций, 3844 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/README.md): 471 документ (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/README.md): 476 документов (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
 
 ## Установка
 
@@ -115,6 +115,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 
 | Команда | Назначение |
 |---|---|
+| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-plan-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
 | `docs new --title T [--dir D\|--path P] [--type T] [--template T\|FILE]` | создать документ из шаблона типа (create-only) |
 | `docs search --query Q [--type T] [--dir-type D] [--scope active\|archive\|all] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами (по умолчанию `--scope active` скрывает `archive`); слова из конфига папки-предка дают буст +2 |
 | `docs read --id ID[#раздел] [--section S\|--anchor A\|--line-range N-M\|--pointer P\|--columns C --rows R --where K=V]` | чтение с проекцией; fragment в id — синоним `--section` (конфликт — usage.error) |
@@ -248,7 +249,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                1857 тестов: unit, cli, integration (покрытие 100%)
+tests/                1971 тестов: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет
@@ -307,7 +308,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-1821 тестов и покрытие 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+1971 тестов и покрытие 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

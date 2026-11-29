@@ -97,17 +97,6 @@ def remap_link(match: re.Match[str]) -> str:
     return f"[{text}]({target}{rest})"
 
 
-def _parse_front_matter(text: str) -> dict[str, str]:
-    end = text.find("\n---\n", 4)
-    head = text[4:end] if end != -1 else text[4:]
-    fields: dict[str, str] = {}
-    for line in head.splitlines():
-        key, sep, value = line.partition(":")
-        if sep:
-            fields[key.strip()] = value.strip()
-    return fields
-
-
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -131,30 +120,23 @@ def main(argv: list[str] | None = None) -> int:
         if not original.startswith("---\n"):
             print(f"{target}: no front matter to preserve", file=sys.stderr)
             return 1
-        fields = _parse_front_matter(original)
+        head, separator, _tail = original[4:].partition("\n---\n")
+        if not separator:
+            print(f"{target}: unterminated front matter", file=sys.stderr)
+            return 1
+        fields: dict[str, str] = {}
+        for line in head.splitlines():
+            key, sep, value = line.partition(":")
+            if sep:
+                fields[key.strip()] = value.strip()
         for key in ("id", "title"):
             if key not in fields:
                 print(f"{target}: front matter has no {key!r}", file=sys.stderr)
                 return 1
 
-        # Dates belong to the copy: keep them so a refresh is not a history event.
-        front_lines = ["---"]
-        for key in ("created", "updated"):
-            if key in fields:
-                front_lines.append(f"{key}: {fields[key]}")
-        front_lines.extend([
-            f"id: {fields['id']}",
-            f"title: {fields['title']}",
-            "doc_type: state_doc",
-            f"status: {fields.get('status', 'active')}",
-            f"lang: {fields.get('lang', 'ru')}",
-            f"source: docs/state/{source.name}",
-            "copied: true",
-        ])
-        if "tags" in fields:
-            front_lines.append(f"tags: {fields['tags']}")
-        front_lines.append("---")
-        rendered = "\n".join(front_lines) + "\n\n" + new_body.lstrip("\n")
+        # Metadata belongs to the copy, not the generated body. Preserve every
+        # field (including unknown extensions), order and comments verbatim.
+        rendered = "---\n" + head + "\n---\n\n" + new_body.lstrip("\n")
         if rendered != original:
             changed.append(source.name)
             if not args.check:

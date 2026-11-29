@@ -59,6 +59,35 @@ def test_dates_and_second_run_are_stable(layout):
     assert target.read_bytes() == first
 
 
+def test_refresh_preserves_entire_front_matter_and_ignores_body_metadata(layout):
+    src, dst = layout
+    (src / "01-a.md").write_text("# New body\n", encoding="utf-8")
+    target = _copy(dst, "01-a.md")
+    header = target.read_text(encoding="utf-8").split("\n---\n", 1)[0]
+    header += '\ntags: [reference, чтение]\nrelated: ["[[other]]"]\nstatus: draft\n# custom comment\nx-owner: team'
+    target.write_text(header + '\n---\n\n# Old\ntitle: body is not metadata\n', encoding="utf-8")
+    before = target.read_bytes()
+    assert refresh.main(["--check"]) == 1
+    assert target.read_bytes() == before
+    assert refresh.main([]) == 0
+    expected = (header + '\n---\n\n# New body\n').encode("utf-8")
+    assert target.read_bytes() == expected
+    assert refresh.main(["--check"]) == 0
+    assert refresh.main([]) == 0
+    assert target.read_bytes() == expected
+
+
+def test_refresh_refuses_unterminated_front_matter_without_writing(layout, capsys):
+    src, dst = layout
+    (src / "01-a.md").write_text("# New\n", encoding="utf-8")
+    target = dst / "01-a.md"
+    target.write_text('---\nid: doc:copy\ntitle: Broken\n# No closing delimiter\n', encoding="utf-8")
+    before = target.read_bytes()
+    assert refresh.main([]) == 1
+    assert "unterminated front matter" in capsys.readouterr().err
+    assert target.read_bytes() == before
+
+
 def test_link_remap_delink_and_after_plan(layout):
     src, dst = layout
     (dst.parent / "ideas").mkdir(parents=True, exist_ok=True)

@@ -109,6 +109,111 @@ def test_tree_rejects_multiple_roots(root):
     assert json.loads(result.output)["diagnostics"][0]["code"] == "docs.multiple_roots"
 
 
+@pytest.fixture()
+def large_read_document(root):
+    tags = [f"tag-{index}" for index in range(160)]
+    related = [f"[[source-{index}]]" for index in range(160)]
+    text = ('---\ntitle: Большой документ\ntags: ' + json.dumps(tags) + '\nrelated: '
+            + json.dumps(related) + '\n---\n\n# Большой документ\n\n'
+            + ''.join(f'## Глава {index}\n\nКириллица 🐍 и текст раздела.\n\n' for index in range(300)))
+    path = root / "large.md"
+    path.write_text(text, encoding="utf-8")
+    return text, tags, related
+
+
+@pytest.mark.parametrize("selector", [(), ("--section", "Глава 0"), ("--line-range", "9-15")])
+def test_read_explicit_budget_omits_bulk_metadata_by_default(root, large_read_document, selector):
+    before = _snapshot(root)
+    args = ["docs", "read", "--root", str(root), "--id", "doc:large.md", "--budget", "120", *selector]
+    response = CliRunner().invoke(cli, args)
+    assert response.exit_code == 0, response.output
+    body = json.loads(response.output)
+    Draft202012Validator(V2_SCHEMA).validate(body)
+    data = body["data"]["result"]
+    assert not {"headings", "tags", "related"}.intersection(data)
+    assert len(data["text"]) <= 120
+    assert data["path"] == "large.md" and data["hash"].startswith("sha256:")
+    if selector:
+        assert "\n".join(data["lines"]) == data["text"]
+        assert data["line_start"] <= data["line_end"]
+    budget = body["data"]["meta"]["budget"]
+    assert budget == {
+        "limit": 120, "unit": "unicode_characters", "text_used": len(data["text"]),
+        "text_truncated": data["truncated"],
+        "omitted_fields": ["tags", "related"] + ([] if selector else ["headings"]),
+    }
+    assert body["ok"] is True and body["diagnostics"] == []
+    assert body["guidance"]["mode"] == "compact"
+    assert body["guidance"]["items"][0]["code"] == "docs.read.metadata_budget"
+    assert len(response.output.encode("utf-8")) < 5000
+    # The suggested projection must be executable, read-only, and recover every omitted field.
+    action = body["next_actions"][0]["argv"]
+    assert action == ["todoc", "docs", "read", "--root", str(root), "--id", "doc:large.md",
+                      "--budget", "120", "--fields", ",".join(budget["omitted_fields"])]
+    retry = CliRunner().invoke(cli, action[1:])
+    assert retry.exit_code == 0, retry.output
+    retried = json.loads(retry.output)
+    recovered = retried["data"]["result"]
+    assert recovered["tags"] == large_read_document[1]
+    assert recovered["related"] == large_read_document[2]
+    if not selector:
+        assert len(recovered["headings"]) == 301
+    assert "text" not in recovered
+    assert retried["data"]["meta"]["budget"]["text_used"] == 0
+    assert retried["guidance"]["items"] == [] and retried["next_actions"] == []
+    assert _snapshot(root) == before
+
+
+@pytest.mark.parametrize("flags", [(), ("--budget", "120", "--fields", "text,headings,tags,related")])
+def test_read_bulk_metadata_remains_available_without_budget_or_with_explicit_fields(root, large_read_document, flags):
+    response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:large.md", *flags])
+    assert response.exit_code == 0, response.output
+    body = json.loads(response.output)
+    data = body["data"]["result"]
+    assert len(data["headings"]) == 301
+    assert data["tags"] == large_read_document[1] and data["related"] == large_read_document[2]
+    assert body["guidance"]["items"] == [] and body["next_actions"] == []
+    if flags:
+        assert data["text"] == large_read_document[0][:120]
+        assert body["data"]["meta"]["budget"]["omitted_fields"] == []
+    else:
+        assert "budget" not in body["data"]["meta"]
+
+
+def test_read_budget_exclusion_is_validated_before_compact_defaults(root, large_read_document):
+    response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:large.md",
+                                        "--budget", "120", "--exclude-fields", "headings,tags,related"])
+    assert response.exit_code == 0, response.output
+    body = json.loads(response.output)
+    assert not {"headings", "tags", "related"}.intersection(body["data"]["result"])
+    assert body["data"]["meta"]["budget"]["omitted_fields"] == []
+    assert body["guidance"]["items"] == [] and body["next_actions"] == []
+
+
+@pytest.mark.parametrize("output", ["table", "markdown"])
+def test_read_budget_human_output_explains_compact_metadata(root, large_read_document, output):
+    response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:large.md",
+                                        "--budget", "120", "--output", output])
+    assert response.exit_code == 0, response.output
+    assert "docs.read.metadata_budget" in response.output
+    assert "--fields tags,related,headings" in response.output
+    assert "tag-159" not in response.output and "Глава 299" not in response.output
+    assert "unicode_characters" in response.output
+
+
+def test_read_budget_opaque_text_is_not_metadata_truncated(root):
+    (root / "source.txt").write_text("Короткий текст 🐍", encoding="utf-8")
+    response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:source.txt",
+                                        "--budget", "120"])
+    assert response.exit_code == 0, response.output
+    body = json.loads(response.output)
+    assert body["data"]["meta"]["budget"] == {
+        "limit": 120, "unit": "unicode_characters", "text_used": 16,
+        "text_truncated": False, "omitted_fields": [],
+    }
+    assert body["guidance"]["items"] == [] and body["next_actions"] == []
+
+
 def test_read_projection_keeps_section_coordinates(root, sample_md):
     args = ["docs", "read", "--root", str(root), "--id", "doc:notes/design.md", "--section", "Decision"]
     response = CliRunner().invoke(cli, [*args, "--exclude-fields", "lines"])
