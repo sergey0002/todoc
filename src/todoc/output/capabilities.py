@@ -131,7 +131,9 @@ class UnifiedCommand(click.Command):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.params.extend(global_log_options())
+        self.params = list(self.params)
+        if not any(param.name == "log_level" for param in self.params):
+            self.params.extend(global_log_options())
 
     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
         try:

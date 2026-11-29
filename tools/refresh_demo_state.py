@@ -120,9 +120,12 @@ def main(argv: list[str] | None = None) -> int:
         if not original.startswith("---\n"):
             print(f"{target}: no front matter to preserve", file=sys.stderr)
             return 1
-        head, _, _tail = original.partition("---\n---\n")
+        head, separator, _tail = original[4:].partition("\n---\n")
+        if not separator:
+            print(f"{target}: unterminated front matter", file=sys.stderr)
+            return 1
         fields: dict[str, str] = {}
-        for line in head.splitlines()[1:]:
+        for line in head.splitlines():
             key, sep, value = line.partition(":")
             if sep:
                 fields[key.strip()] = value.strip()
@@ -131,21 +134,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{target}: front matter has no {key!r}", file=sys.stderr)
                 return 1
 
-        # Dates belong to the copy: keep them so a refresh is not a history event.
-        front_lines = ["---"]
-        for key in ("created", "updated"):
-            if key in fields:
-                front_lines.append(f"{key}: {fields[key]}")
-        front_lines.extend([
-            f"id: {fields['id']}",
-            f"title: {fields['title']}",
-            f"doc_type: {fields.get('doc_type', 'reference')}",
-            f"lang: {fields.get('lang', 'ru')}",
-            f"source: docs/state/{source.name}",
-            "copied: true",
-            "---",
-        ])
-        rendered = "\n".join(front_lines) + "\n\n" + new_body.lstrip("\n")
+        # Metadata belongs to the copy, not the generated body. Preserve every
+        # field (including unknown extensions), order and comments verbatim.
+        rendered = "---\n" + head + "\n---\n\n" + new_body.lstrip("\n")
         if rendered != original:
             changed.append(source.name)
             if not args.check:

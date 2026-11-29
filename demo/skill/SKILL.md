@@ -6,7 +6,7 @@ lang: en
 source: SKILL.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [skill, agent, todoc]
 ---
 
@@ -62,3 +62,7 @@ Before any non-trivial task run `todoc skills tree --root <PATH>`; pick a skill 
 - [Type system (generated)](../references/type-system.generated.md)
 - [Ingest/query/write/lint](../references/ingest-query-lint.md)
 - [Page templates](../references/page-templates.md)
+
+## Safe document moves
+
+Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

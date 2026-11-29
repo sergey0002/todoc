@@ -7,11 +7,11 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 70 листовых (30 верхнего уровня, 11 групп) |
-| Тестов | 1851 |
-| Покрытие | 100% — 9660 инструкций, 3586 ветвей |
+| Команд CLI | 72 листовые (включая скрытый alias `docs mv`, 30 верхнего уровня, 11 групп) |
+| Тестов | 1965 |
+| Покрытие | 100% — 10332 инструкции, 3872 ветви |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py` |
-| Демо-датасет | [`demo/`](demo/README.md): 525 документов, 205 записей, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/README.md): 530 документов, 205 записей, 0 диагностик |
 
 ## Установка
 
@@ -114,6 +114,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 
 | Команда | Назначение |
 |---|---|
+| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-plan-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
 | `docs new --title T [--dir D\|--path P] [--type T] [--template T\|FILE]` | создать документ из шаблона типа (create-only) |
 | `docs search --query Q [--type T] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами; слова из конфига папки-предка дают буст +2 |
 | `docs read --id ID[#раздел] [--section S\|--anchor A\|--line-range N-M\|--pointer P\|--columns C --rows R --where K=V]` | чтение с проекцией; fragment в id — синоним `--section` (конфликт — usage.error) |
@@ -253,7 +254,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                1851 тест: unit, cli, integration (покрытие 100%)
+tests/                1965 тестов: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет
@@ -312,7 +313,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-1851 тест и покрытие 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+1965 тестов и покрытие 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

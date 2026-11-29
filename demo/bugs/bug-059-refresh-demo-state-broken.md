@@ -11,7 +11,7 @@ tokens_extra_est: 4000
 component: docs
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [bugs, bug-report, docs, demo, tooling, refresh-demo-state]
 ---
 
@@ -114,3 +114,11 @@ demo-копий), BUG-007 (`docs links` вместо linkcheck), BUG-024 (шум
 и проверены `validate` (0 диагностик).
 
 - 2026-11-28: `fixed` — коммит `8c79559`. Preflight больше не требует demo-копию сгенерированного `cli.md`; `created`/`updated` копии сохраняются; повторный запуск не меняет ни одного байта (`refreshed 0 of 20`); ссылки без документной цели (`cli.md`, `../guides`, `../../src`, папки, `.todoc`-схема) де-линкуются, поэтому `validate` и `linkcheck` чистые. Тесты: `tests/unit/test_refresh_demo_state.py`.
+
+### Повторный эпизод 2026-11-28: потеря остальных полей front matter
+
+При выполнении A4 плана закрытия бэклога штатный `.venv/bin/python tools/refresh_demo_state.py` изменил все 20 копий вместо двух: из каждой удалён `tags`. Причина та же — пересборка шапки по белому списку (`tools/refresh_demo_state.py:134–148` в базе `8b5d281`); прежний фикс сохранил даты, но не произвольные поля. Дополнительно разделитель в `:123` искал две соседние строки `---`, поэтому текст тела с `title:` мог подменить заголовок копии. Новый дубликат BUG-059 не создан; прежняя запись о закрытии не переписана.
+
+Ожидание: обновляется только производное тело; все метаданные, порядок полей и комментарии копии сохраняются. Воспроизведение закреплено в `tests/unit/test_refresh_demo_state.py::test_refresh_preserves_entire_front_matter_and_ignores_body_metadata`: шапка с tags/related/status/x-owner и строка `title:` в теле; до исправления тест падал на сравнении байтов шапки. Второй тест `test_refresh_refuses_unterminated_front_matter_without_writing` до исправления получал exit 0 вместо 1.
+
+В рабочем дереве исправлено: разбор ограничен настоящим front matter, шапка сохраняется целиком; незакрытый блок отклоняется без записи. Удалённые этим запуском теги восстановлены из исходных версий; повторная генерация меняет только 03/07. `.venv/bin/python -m pytest tests/unit/test_refresh_demo_state.py` — 8 passed; `refresh_demo_state.py --check` — 20 copies up to date. Эпизод потребовал просмотра diff, восстановления и повторной генерации (agent_impact: friction/token_overrun; оценка дополнительных затрат около 2000 токенов). Реализация пока без нового коммита; статус репорта этим дополнением не меняется.

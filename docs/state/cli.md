@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 70.
+Справочник сгенерирован из дерева Click. Листовых команд: 72.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -28,6 +28,8 @@
 - [`docs flow walk`](#docs-flow-walk)
 - [`docs links`](#docs-links)
 - [`docs list`](#docs-list)
+- [`docs move`](#docs-move)
+- [`docs mv`](#docs-mv)
 - [`docs new`](#docs-new)
 - [`docs read`](#docs-read)
 - [`docs search`](#docs-search)
@@ -483,6 +485,7 @@ Commands:
   flow     Витрина и навигатор дерева решений флоу (entity-catalog T1/T2).
   links    Audit broken local Markdown links with source coordinates.
   list     List current document metadata.
+  move     Preview or apply a single Markdown move with automatic link rewrites.
   new      Create a document from its type's starter template (create-only, no-overwrite).
   read     Bounded projection read (section/pointer/columns).
   search   Search document text or apply metadata filters with --attr-NAME 'value1|value2'.
@@ -646,6 +649,64 @@ Options:
   --help                          Show this message and exit.
 ```
 
+### docs move
+
+```text
+Usage: todoc docs move [OPTIONS]
+
+  Preview or apply a single Markdown move with automatic link rewrites.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]
+  --no-input
+  --from TEXT
+  --id TEXT
+  --to TEXT                       [required]
+  --preview
+  --apply
+  --if-plan-hash TEXT
+  --if-hash TEXT
+  --keep-id
+  --pin-type
+  --verbose
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### docs mv
+
+```text
+Usage: todoc docs mv [OPTIONS]
+
+  Preview or apply a single Markdown move with automatic link rewrites.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]
+  --no-input
+  --from TEXT
+  --id TEXT
+  --to TEXT                       [required]
+  --preview
+  --apply
+  --if-plan-hash TEXT
+  --if-hash TEXT
+  --keep-id
+  --pin-type
+  --verbose
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
 ### docs new
 
 ```text
@@ -693,7 +754,9 @@ Options:
   --columns TEXT
   --rows INTEGER RANGE            [x>=1]
   --where TEXT
-  --budget INTEGER RANGE          Maximum number of Unicode characters of text content.  [x>=1]
+  --budget INTEGER RANGE          Maximum Unicode characters of text (not JSON bytes). With an
+                                  explicit budget, headings/tags/related require --fields;
+                                  coordinates and lines are preserved.  [x>=1]
   --fields TEXT
   --exclude-fields TEXT
   --log-level off|error|warning|notice|all
@@ -1465,7 +1528,7 @@ Options:
 ### revert
 
 ```text
-Usage: todoc revert [OPTIONS] REV
+Usage: todoc revert [OPTIONS] [REV]
 
   Откат файла к ревизии. Без --apply — только план (review-first).
 
@@ -1473,7 +1536,9 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --path TEXT                     [required]
+  --path TEXT
+  --change TEXT
+  --if-plan-hash TEXT
   --preview
   --apply
   --expected-hash TEXT
