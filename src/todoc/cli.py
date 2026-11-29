@@ -42,6 +42,21 @@ from todoc.application.filters import OPERATORS, compile_conditions, matches_con
 from todoc.application.query import (aggregate_records, build_tree, graph_neighbors, query_records,
                                      slice_relation_tree)
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
+from todoc.application.action_log import (
+    TRACE_ENTRY_FIELDS,
+    apply_trace_clear,
+    begin_call,
+    current_call,
+    finalize_call,
+    log_file_for,
+    plan_trace_clear,
+    preparse_log_flags,
+    read_trace_entries,
+    resolve_logging_config,
+    summarize_trace,
+    suppress_current_file_log,
+    update_call_options,
+)
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.search import search_documents
 from todoc.application.skills import scan_skills
@@ -59,7 +74,8 @@ from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_U
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
 from todoc.output.envelope import Envelope, emit
 from todoc.output.guidance import guidance_for
-from todoc.output.capabilities import (UnifiedCommand, command_name, command_preferences, group_discovery,
+from todoc.output.capabilities import (UnifiedCommand, candidate_roots_from_ctx, command_name,
+                                       command_preferences, global_log_options, group_discovery,
                                        resolved_output)
 from todoc.output.filter_options import AttributeFilterCommand
 from todoc.output.views import mermaid_graph, project_fields, selected_fields
@@ -192,16 +208,62 @@ class DiscoverableGroup(click.Group):
                 click.Option(["--root", "roots"], multiple=True, help="Dataset root (repeatable)."),
                 click.Option(["--output"], type=click.Choice(["json", "table", "markdown"])),
                 click.Option(["--no-input"], is_flag=True),
+                *global_log_options(),
             ))
+
+    def main(self, args=None, prog_name=None, complete_var=None, standalone_mode=True,
+             windows_expand_args=True, **extra):
+        if current_call() is not None:
+            return super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+        raw_argv = list(sys.argv[1:] if args is None else args)
+        trace, token = begin_call(raw_argv, default_level="off", **preparse_log_flags(raw_argv))
+        exit_code = 0
+        try:
+            result = super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+            if isinstance(result, int):
+                exit_code = result
+            return result
+        except SystemExit as exc:
+            exit_code = exc.code if isinstance(exc.code, int) else 1
+            raise
+        except (TodocError, click.ClickException) as exc:
+            exit_code = exc.exit_code
+            raise
+        finally:
+            finalize_call(trace, token, exit_code=exit_code)
 
     def invoke(self, ctx: click.Context):
         if ctx.parent is None:
             return super().invoke(ctx)
         ctx.obj = command_preferences(ctx.parent)
-        for name in ("roots", "output", "no_input"):
+        for name in ("roots", "output", "no_input", "log_level", "log_file", "log_stderr", "session_id"):
             value = ctx.params.pop(name)
             if value:
                 ctx.obj[name] = value
+        try:
+            update_call_options(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                command=command_name(ctx),
+            )
+            resolve_logging_config(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+            )
+        except TodocError as exc:
+            exc.cli_context = ctx
+            raise
         result = super().invoke(ctx)
         if ctx.invoked_subcommand is None:
             _emit_group_discovery(self, ctx, ctx.obj["output"])
@@ -224,14 +286,41 @@ def _emit_group_discovery(group: click.Group, ctx: click.Context, output: str) -
 @click.option("--root", "roots", multiple=True, help="DATA_ROOT (repeatable). Or set TODOC_ROOT.")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True, help="Non-interactive mode (never prompts).")
+@click.option("--log-level", type=str, default=None, metavar="off|error|warning|notice|all",
+              help="Operational log level.")
+@click.option("--log-file", type=str, default=None, help="Explicit JSONL path outside DATA_ROOT.")
+@click.option("--log-stderr", is_flag=True, help="Mirror operational JSONL log line to stderr.")
+@click.option("--session-id", type=str, default=None, help="Session correlation ID (or TODOC_SESSION_ID).")
 @click.version_option(__version__, prog_name="todoc")
 @click.pass_context
-def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool) -> None:
+def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool,
+        log_level: str | None, log_file: str | None, log_stderr: bool, session_id: str | None) -> None:
     """todoc — portable typed knowledge substrate (validator + bounded search/read)."""
     ctx.ensure_object(dict)
     ctx.obj["roots"] = roots
     ctx.obj["output"] = output
     ctx.obj["no_input"] = no_input
+    ctx.obj["log_level"] = log_level
+    ctx.obj["log_file"] = log_file
+    ctx.obj["log_stderr"] = log_stderr
+    ctx.obj["session_id"] = session_id
+    try:
+        update_call_options(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+        )
+        resolve_logging_config(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+            active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+        )
+    except TodocError as exc:
+        exc.cli_context = ctx
+        raise
     if ctx.invoked_subcommand is None:
         _emit_group_discovery(cli, ctx, output)
 
@@ -4087,6 +4176,152 @@ def state_unset(roots: tuple[str, ...], output: str, no_input: bool, key: str,
                                         "purpose": "Оставшиеся переменные"}] if removed else None)
 
 
+def _resolve_trace_target(
+    roots: tuple[str, ...], global_scope: bool
+) -> tuple[DatasetContext | None, dict[str, Any], Path]:
+    click_ctx = click.get_current_context()
+    prefs = command_preferences(click_ctx)
+    explicit_roots = roots or prefs.get("roots") or ()
+    if global_scope and explicit_roots:
+        raise ValidationError(
+            "Cannot combine --root with --global in trace commands.",
+            "trace.invalid_filter",
+        )
+    active = current_call()
+    cli_file = active.cli_file if active is not None else None
+    if global_scope:
+        cfg = resolve_logging_config(cli_file=cli_file)
+        return None, {"dataset_id": "global", "root": None}, log_file_for(None, cfg.log_file)
+    ds_ctx = _single_context(roots, "trace")
+    cfg = resolve_logging_config(
+        cli_file=cli_file,
+        dataset_id=ds_ctx.dataset_id,
+        dataset_logging=ds_ctx.dataset.get("logging"),
+        active_roots=[ds_ctx.root],
+    )
+    return ds_ctx, {"dataset_id": ds_ctx.dataset_id, "root": str(ds_ctx.root)}, log_file_for(ds_ctx.dataset_id, cfg.log_file)
+
+
+@cli.group("trace", cls=DiscoverableGroup)
+def trace() -> None:
+    """Просмотр, агрегация и очистка операционного журнала вызовов CLI."""
+
+
+@trace.command("tail", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Read global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--fields", "include", default=None)
+@click.option("--exclude-fields", "exclude", default=None)
+@click.option("--fields-help", is_flag=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
+@click.option("--cursor", default=None)
+@click.option("--view", default="flat", show_default=True)
+def trace_tail(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, include: str | None, exclude: str | None,
+    fields_help: bool, limit: int, cursor: str | None, view: str,
+) -> None:
+    """Bounded newest-first tail of operational CLI trace entries."""
+    if fields_help:
+        suppress_current_file_log()
+        emit(Envelope(
+            True,
+            {"meta": {"command": "trace tail", "scope": None}, "executed": False,
+             "result": {"fields": TRACE_ENTRY_FIELDS, "structural": ["call_id"]}},
+            schema_version=2, guidance={"profile": "ru", "mode": "compact", "items": []},
+        ), output)
+        return
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    wanted_cmds = sorted(split_values(commands))
+    wanted_sessions = sorted(split_values(sessions))
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=wanted_cmds,
+        sessions=wanted_sessions,
+        since=since,
+        until=until,
+    )
+    fields = selected_fields(TRACE_ENTRY_FIELDS, include, exclude, structural=("call_id",))
+    meta = _collection_meta("trace tail")
+    meta["requested_view"] = view
+    meta["scope"] = {**scope, "log_file": str(log_path)}
+    meta["corrupted_lines"] = corrupted
+    suppress_current_file_log()
+    _emit_flat_page(
+        meta, rows,
+        [1, "trace tail", scope["dataset_id"], str(log_path), level, wanted_cmds, wanted_sessions,
+         since, until, [row.get("call_id") for row in rows]],
+        fields, limit, cursor, output,
+    )
+
+
+@trace.command("stats", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Aggregate global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--top", "top_n", type=click.IntRange(1, 100), default=10, show_default=True)
+def trace_stats(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, top_n: int,
+) -> None:
+    """Aggregate operational trace statistics (errors, truncation, duration, sessions)."""
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=sorted(split_values(commands)),
+        sessions=sorted(split_values(sessions)),
+        since=since,
+        until=until,
+    )
+    summary = summarize_trace(rows, top_n=top_n, corrupted_lines=corrupted)
+    summary["log_file"] = str(log_path)
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace stats", "scope": scope}, summary), output)
+
+
+@trace.command("clear", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Clear global.jsonl instead of dataset trace.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-plan-hash", default=None)
+def trace_clear(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    preview: bool, apply_: bool, if_plan_hash: str | None,
+) -> None:
+    """Review-first removal of operational log and rotated backups."""
+    _check_action_flags(preview, apply_)
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    plan = plan_trace_clear(log_path)
+    plan_hash = selection_key(["trace.clear", scope["dataset_id"], str(log_path), plan["files"], plan["bytes_total"]])
+    if if_plan_hash is not None and if_plan_hash != plan_hash:
+        raise ConflictError("The trace clear plan is stale.", "write.hash_mismatch")
+    result = apply_trace_clear(log_path) if apply_ else {**plan, "files_removed": 0}
+    result["plan_hash"] = plan_hash
+    result["applied"] = apply_
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace clear", "scope": scope}, result), output)
+
+
 def _emit_unified_error(ctx: click.Context, code: str, message: str, exit_code: int) -> None:
     name = command_name(ctx) or "todoc"
     default = {"docs tree": "tree", "skills tree": "tree", "relations tree": "tree", "relations graph": "graph"}
@@ -4100,22 +4335,31 @@ def _click_error_output(ctx: click.Context | None) -> str:
 
 
 def main() -> None:
+    raw_argv = sys.argv[1:]
+    trace, token = begin_call(raw_argv, default_level="notice", **preparse_log_flags(raw_argv))
+    exit_code = 0
     try:
-        result = cli(standalone_mode=False)
-        if isinstance(result, int):
-            sys.exit(result)
-    except TodocError as exc:
-        ctx = getattr(exc, "cli_context", None)
-        if ctx is not None:
-            _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
-        _emit_error(exc.code, exc.message, exc.exit_code)
-    except click.ClickException as exc:
-        ctx = getattr(exc, "ctx", None)
-        if (isinstance(exc, click.UsageError) and ctx is not None
-                and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
-            _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
-        _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
-                    command_name(ctx) if ctx is not None else None)
+        try:
+            result = cli(standalone_mode=False)
+            if isinstance(result, int):
+                sys.exit(result)
+        except TodocError as exc:
+            ctx = getattr(exc, "cli_context", None)
+            if ctx is not None:
+                _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
+            _emit_error(exc.code, exc.message, exc.exit_code)
+        except click.ClickException as exc:
+            ctx = getattr(exc, "ctx", None)
+            if (isinstance(exc, click.UsageError) and ctx is not None
+                    and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
+                _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
+            _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
+                        command_name(ctx) if ctx is not None else None)
+    except SystemExit as exc:
+        exit_code = exc.code if isinstance(exc.code, int) else 1
+        raise
+    finally:
+        finalize_call(trace, token, exit_code=exit_code)
 
 
 if __name__ == "__main__":

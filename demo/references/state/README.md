@@ -7,7 +7,6 @@ doc_type: reference
 lang: ru
 source: docs/state/README.md
 copied: true
-tags: [references, reference, оглавление, состояние]
 ---
 
 # Состояние системы `todoc` — документация
@@ -18,8 +17,8 @@ tags: [references, reference, оглавление, состояние]
 реализованного кода: каждой подсистеме и каждой команде есть раздел, у каждой возможности —
 ссылка на источник (план → задача → идея/баг).
 
-Документация сверена с объединённым деревом `2c0085a` и текущим демо.
-Справочник содержит 67 листовых команд. Приёмка и измерения приведены отдельно.
+Документация сверена с текущим деревом и демо-датасетом.
+Справочник содержит 70 листовых команд. Приёмка и измерения приведены отдельно.
 
 ## Разделы
 
@@ -44,7 +43,7 @@ tags: [references, reference, оглавление, состояние]
 | [15-benchmark.md](15-benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами | человек |
 | [16-leftovers-report.md](16-leftovers-report.md) | Отчёт по остаткам: что открыто и в каком порядке | человек |
 | [17-skills-and-vault.md](17-skills-and-vault.md) | Скилы: vault, Agent Skills, жизненный цикл | агент |
-| [18-agent-state-and-context.md](18-agent-state-and-context.md) | state.json, context, би-темпоральность | агент |
+| [18-agent-state-and-context.md](18-agent-state-and-context.md) | state.json, операционный лог trace, context, би-темпоральность | агент |
 | [19-interop-exports.md](19-interop-exports.md) | Экспорты DMN 1.3 / ASL / Rasa NLU | агент |
 
 ## Источники состояния

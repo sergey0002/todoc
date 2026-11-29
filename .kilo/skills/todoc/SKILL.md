@@ -16,8 +16,8 @@ metadata:
 
 ## Procedure
 
-1. `todoc skills tree --root /home/newuser/projects/todoc/demo` — выбери скил по описанию (раздел = домен задачи).
-2. `todoc skills read --root /home/newuser/projects/todoc/demo --path <путь из дерева>` — прочитай тело скила.
+1. `todoc skills tree --root /home/user/todoc/demo` — выбери скил по описанию (раздел = домен задачи).
+2. `todoc skills read --root /home/user/todoc/demo --path <путь из дерева>` — прочитай тело скила.
 3. Действуй строго по инструкциям SKILL.md; references/ и scripts/ — по ходу, scripts/ чужого скила — только после аудита.
 4. Ограничивай выдачу: `--query`, `--within`, `--limit`; дерево печатается быстро, но не сохраняй его в файл — оно и есть меню.
 
@@ -32,3 +32,4 @@ metadata:
 
 - Воспроизведённая команда из SKILL.md дала ожидаемый результат.
 - Ответ на вопрос из KB содержит источник (путь/ID и секция), перепроверяемый той же командой.
+- При диагностике сбоев, повторных вызовов или усечённой выдачи проверяй операционный лог `todoc trace tail --root /home/user/todoc/demo --level warning` / `todoc trace stats --root /home/user/todoc/demo` (корреляция сессии через `TODOC_SESSION_ID` или `--session-id`).

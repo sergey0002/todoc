@@ -91,7 +91,8 @@ class ScannedFolder:
 
 def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int = 10485760,
                  hash_cache: dict[str, dict[str, object]] | None = None,
-                 *, strict: bool = False) -> tuple[list[ScannedFolder], list[ScannedFile]]:
+                 *, strict: bool = False,
+                 stats_out: dict[str, int] | None = None) -> tuple[list[ScannedFolder], list[ScannedFile]]:
     """Walk root deterministically (sorted). Returns (folders, files).
 
     Hard-excludes apply before classification and cannot be lifted by config.
@@ -104,8 +105,10 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
     root_resolved = root.resolve()
     folders: list[ScannedFolder] = [ScannedFolder(".", root_resolved)]
     files: list[ScannedFile] = []
+    cache_hits = 0
 
     def walk(dir_path: Path, rel_dir: str) -> None:
+        nonlocal cache_hits
         try:
             entries = sorted(os.scandir(dir_path), key=lambda e: e.name)
         except OSError:
@@ -145,6 +148,7 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
                 if isinstance(cached, dict) and cached.get("mtime") == mtime and cached.get("size") == size:
                     digest = str(cached.get("hash") or "")
                     if digest.startswith("sha256:"):
+                        cache_hits += 1
                         files.append(ScannedFile(rel, entry_path, fmt, size, digest))
                         continue
                 try:
@@ -159,4 +163,6 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
     walk(root_resolved, ".")
     folders.sort(key=lambda f: f.rel_path)
     files.sort(key=lambda f: f.rel_path)
+    if stats_out is not None:
+        stats_out["hash_cache_hits"] = cache_hits
     return folders, files

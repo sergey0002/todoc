@@ -163,5 +163,26 @@
     "docs": [
       "doc:state-storage"
     ]
+  },
+  "config.invalid_logging": {
+    "hint": "Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100).",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "trace.log_inside_data_root": {
+    "hint": "Укажите путь лога вне DATA_ROOT (по умолчанию используется ~/.local/state/todoc/logs/), чтобы не загрязнять репозиторий данных.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "trace.invalid_filter": {
+    "hint": "Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
   }
 }

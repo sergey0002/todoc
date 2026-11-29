@@ -118,6 +118,14 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 (change open ставит doc_type note без правила) — один симптом, разные
 механизмы и фиксы, перекрёстные ссылки в «Заметках».
 
+## Операционное логирование вызовов (`todoc trace`)
+
+Все вызовы штатного CLI сопровождаются операционной телеметрией строго **вне `DATA_ROOT`** (`$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl`, либо `global.jsonl` до открытия корня) с авторотацией и режимом `fail-open` на read-only окружениях:
+
+- **Приоритет уровня** (`off | error | warning | notice | all`): `--log-level` → `TODOC_LOG_LEVEL` → `state.json:log.level` (`todoc state set log.level all --apply`) → `.todoc/dataset.json:logging` → дефолт `notice` (пишутся сбои, предупреждения, урезанная выдача `truncated`, предпросмотры и мутации).
+- **Корреляция сессии и вывод:** задайте `export TODOC_SESSION_ID=<id>` (или `--session-id <id>`), чтобы связать серию вызовов агента. В `stdout` логгер не пишет никогда; `--log-stderr` (или `TODOC_LOG_STDERR=1`) дублирует JSONL-строку в `stderr`. Передача `--log-file` внутри `DATA_ROOT` запрещена (`trace.log_inside_data_root`).
+- **Анализ и очистка:** `todoc trace tail --root demo [--level warning] [--session ID] [--since D] [--until D]`, `todoc trace stats --root demo [--session ID]` и review-first очистка `todoc trace clear --root demo --preview` → `--apply --if-plan-hash <hash>`.
+
 ## Связи
 
 - [Гайд: CLI для агентов](../guides/cli-for-agents.md).

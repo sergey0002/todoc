@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from todoc.adapters.filesystem.scanner import file_hash, is_within_root
+from todoc.application.action_log import record_history_event
 from todoc.application.storage import HistoryStore
 from todoc.composition import default_history_backend, default_history_store, open_history_backend
 from todoc.domain.models import Diagnostic
@@ -53,7 +54,9 @@ def configured_backend(dataset: dict[str, Any]) -> str | None:
 
 
 def open_backend(root: Path, dataset: dict[str, Any] | None) -> tuple[Any, str | None]:
-    return open_history_backend(root, configured_backend(dataset or {}))
+    backend, degraded = open_history_backend(root, configured_backend(dataset or {}))
+    record_history_event(degraded=bool(degraded))
+    return backend, degraded
 
 
 # --- запись события ----------------------------------------------------------
@@ -112,10 +115,12 @@ def record_write(root: Path, rel_path: str, before: bytes | None, after: bytes, 
         if extra:
             entry.update(extra)
 
-        return storage.append_event({
+        rev = storage.append_event({
             "schema_version": SCHEMA_VERSION, "at": _utc_now(), "kind": kind, "actor": actor,
             "change_id": change_id, "paths": [entry], "basis": basis,
         })
+        record_history_event(rev=rev, change_id=change_id)
+        return rev
 
 
 def _last_revision_for(store: HistoryStore, rel_path: str, *, strict: bool = False) -> str | None:
@@ -602,6 +607,7 @@ def adopt(root: Path, files: list[dict[str, Any]], *, store: HistoryStore | None
         rev = storage.append_event({"schema_version": SCHEMA_VERSION, "at": _utc_now(),
                                           "kind": "snapshot", "actor": "cli", "change_id": None,
                                           "paths": entries, "basis": "history adopt"})
+        record_history_event(rev=rev)
         refs["head"] = rev
         try:
             storage.write_refs(refs)

@@ -10,6 +10,13 @@ import pytest
 from todoc.config import init_dataset
 
 
+@pytest.fixture(autouse=True)
+def _isolate_xdg_state_home(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path_factory.mktemp("xdg-state")))
+
+
 @pytest.fixture()
 def root(tmp_path: Path) -> Path:
     data_root = tmp_path / "knowledge"

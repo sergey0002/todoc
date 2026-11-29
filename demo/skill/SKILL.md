@@ -6,7 +6,7 @@ lang: en
 source: SKILL.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [skill, agent, todoc]
 ---
 
@@ -27,7 +27,7 @@ description: Use this skill when an agent must find, validate, or read documents
 
 1. Run `todoc --root <PATH> check` for a short health summary, `validate --all` for details.
 2. Treat `issues_found` as data, not as a crash. Read stable diagnostic codes + exact locations.
-3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot.
+3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot. Operational CLI calls (level `notice` by default, outside `DATA_ROOT` in `$XDG_STATE_HOME/todoc/logs/`) can be inspected via `todoc trace tail --root <PATH> --level warning` and `todoc trace stats --root <PATH>` (pass `--session-id` or `TODOC_SESSION_ID` to correlate an agent session; `--log-level all` or `state set log.level all --apply` for full read tracing).
 
 ## Search and read (bounded)
 

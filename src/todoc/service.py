@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 from pathlib import Path
+import time
 from typing import Any
 
 from todoc.adapters.filesystem.scanner import scan_dataset
+from todoc.application.action_log import (
+    record_dataset_opened,
+    record_index_usage,
+    record_scan_metrics,
+)
 from todoc.application.history import observe_external_changes, open_backend, record_write
 from todoc.application.fingerprint import source_fingerprint
 from todoc.application.storage import (
@@ -37,9 +43,9 @@ class HistoryRecorder:
         self.change_id = change_id
         self.store = store if store is not None else default_history_store(root)
 
-    def record(self, rel_path: str, before: bytes | None, after: bytes, kind: str, basis: str = "") -> None:
-        record_write(self.root, rel_path, before, after, kind=kind, basis=basis,
-                     backend=self.backend, git_head=self.git_head, change_id=self.change_id, store=self.store)
+    def record(self, rel_path: str, before: bytes | None, after: bytes, kind: str, basis: str = "") -> str | None:
+        return record_write(self.root, rel_path, before, after, kind=kind, basis=basis,
+                            backend=self.backend, git_head=self.git_head, change_id=self.change_id, store=self.store)
 
 
 class DatasetContext:
@@ -48,6 +54,7 @@ class DatasetContext:
         self.root = root.resolve()
         self.dataset = load_dataset(self.root)
         self.dataset_id = self.dataset["dataset_id"]
+        record_dataset_opened(self.dataset_id, self.root, self.dataset.get("logging"))
         self.dir_rules, self.doc_rules = load_rules(self.root, self.dataset)
         self.registry_types = TypeRegistry()
         self.registry_types.load(self.root, self.dataset)
@@ -180,8 +187,15 @@ class DatasetContext:
         """Walk the corpus once, reusing cached hashes for files whose mtime+size held."""
         follow = bool(self.dataset.get("follow_symlinks", False))
         max_bytes = int((self.dataset.get("limits") or {}).get("max_file_bytes", 10485760))
-        return scan_dataset(self.root, follow_symlinks=follow, max_file_bytes=max_bytes,
-                            hash_cache=None if strict else self.store.read_stats(), strict=strict)
+        stats: dict[str, int] = {}
+        t0 = time.perf_counter()
+        folders, files = scan_dataset(
+            self.root, follow_symlinks=follow, max_file_bytes=max_bytes,
+            hash_cache=None if strict else self.store.read_stats(), strict=strict,
+            stats_out=stats,
+        )
+        record_scan_metrics((time.perf_counter() - t0) * 1000.0, len(files), stats.get("hash_cache_hits", 0))
+        return folders, files
 
     def index_status(self) -> IndexStatus:
         return self.store.inspect(self.dataset_id)
@@ -208,8 +222,10 @@ class DatasetContext:
                             and "managed_metadata" in doc
                             for doc in current["documents"])
                     and all("source_path" in edge for edge in current.get("relations", []))):
+                record_index_usage(reused=True)
                 payload = current
             else:
+                record_index_usage(reused=False)
                 folders, documents, records, relations, diagnostics = self.scan_and_validate(
                     scanned, write_cache=False, check_content=read_mentions, verify_sources=True
                 )
@@ -259,6 +275,7 @@ class DatasetContext:
             if meta and meta.get("corpus_digest") == digest:
                 existing = self.store.load_current()
                 if existing is not None and existing.get("dataset_id") == self.dataset_id:
+                    record_index_usage(reused=True)
                     return {"dataset_id": self.dataset_id, "generation_id": existing.get("generation_id"),
                             "corpus_digest": digest, "reused": True,
                             "folders": len(existing.get("folders") or []),
@@ -269,6 +286,7 @@ class DatasetContext:
         gen_id, (folders, documents, records, relations, diagnostics) = self._publish_index(
             scanned, digest, observe=observe,
         )
+        record_index_usage(reused=False)
         return {"dataset_id": self.dataset_id, "generation_id": gen_id, "corpus_digest": digest,
                 "reused": False, "folders": len(folders), "documents": len(documents),
                 "records": len(records), "relations": len(relations), "diagnostics": len(diagnostics)}
@@ -285,8 +303,10 @@ class DatasetContext:
         if meta and meta.get("corpus_digest") == digest:
             payload = self.store.load_current()
             if payload is not None and payload.get("dataset_id") == self.dataset_id:
+                record_index_usage(reused=True)
                 return payload
         self._publish_index(scanned, digest, observe=True)
+        record_index_usage(reused=False)
         payload = self.store.load_current()
         if payload is None:
             raise IncompleteError("Index publish produced no readable snapshot. Run `todoc index rebuild`.")
