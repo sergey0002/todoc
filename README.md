@@ -9,8 +9,8 @@
 |---|---|
 | Команд CLI | 74 листовые (включая скрытый alias `docs mv`, 31 верхнего уровня, 12 групп) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 2113 |
-| Покрытие | 100% — 11331 инструкций, 4348 ветвей |
+| Тестов | 2369 |
+| Покрытие | 100% — 12346 инструкций, 4626 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
 | Демо-датасет | [`demo/`](demo/README.md): 483 документов (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
 
@@ -257,7 +257,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                2113 теста: unit, cli, integration (покрытие 100%)
+tests/                2369 тестов: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет
@@ -328,7 +328,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-Текущий набор — 2113 теста, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+Текущий набор — 2369 тестов, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

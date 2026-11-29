@@ -36,7 +36,6 @@ def rewrite_identity(text: str, doc: dict, target: str, keep_id: bool, pin_type:
 
 import copy
 import posixpath
-import re
 from pathlib import PurePosixPath
 from urllib.parse import quote
 from todoc.adapters.formats.markdown import editable_link_spans, resolve_link_target

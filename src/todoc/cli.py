@@ -5,10 +5,9 @@ from __future__ import annotations
 import difflib
 import json
 import hashlib
-import re
 import shutil
 import sys
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -21,10 +20,9 @@ from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within
 from todoc.application.policy import resolve_output_within, within_root
 from todoc.application.read import (LexicalRetriever, document_read_failures,
                                    fit_search_items, relations_tree_text)
-from todoc.adapters.formats.csvfmt import parse_csv
-from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
-from todoc.adapters.formats.markdown import heading_path_for, parse_markdown, resolve_link_target
-from todoc.application.history import (add_tag, blame as history_blame, content_at, diff_texts,
+from todoc.adapters.formats.jsonfmt import parse_json
+from todoc.adapters.formats.markdown import parse_markdown, resolve_link_target
+from todoc.application.history import (add_tag, blame as history_blame, diff_texts,
                                        history_unavailable_error,
                                        gc as history_gc_run,
                                        adopt as history_adopt_run,
@@ -43,7 +41,6 @@ from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_l
                                          list_documents, matching_documents, normalize_scope,
                                          normalize_scopes, parse_line_range, project_document,
                                          select_document_attributes, within_depth)
-from todoc.application.metadata_patch import plan_metadata_patch, rewrite_markdown_attributes
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
 from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
                                        filter_file_expression, matches_conditions,
@@ -78,7 +75,7 @@ from todoc.application.validator import (_basename_index, _check_meta_fields, _d
                                          stable_id)
 from todoc.application.sync import sync_files
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
-                                     create_document_plan, create_record_plan, execute_metadata_patch,
+                                     create_record_plan, execute_metadata_patch,
                                      load_input_record, load_patch_file, plan_document_creation,
                                      plan_edit_ops, plan_undo_relation, rel_todoc,
                                      resolve_document_template, slugify, utc_date)
