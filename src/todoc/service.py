@@ -276,12 +276,19 @@ class DatasetContext:
                 "reused": False, "folders": len(folders), "documents": len(documents),
                 "records": len(records), "relations": len(relations), "diagnostics": len(diagnostics)}
 
-    def ensure_index(self) -> dict[str, Any]:
+    def ensure_index(self, mode: str = "readwrite") -> dict[str, Any]:
         """The single invalidation point: reuse the snapshot unless the corpus moved.
 
         Read commands call this, not ``rebuild_index``. A command that only reads must
         not publish, otherwise an unchanged corpus accumulates one snapshot per run.
+
+        ``mode="readonly"`` never publishes: it returns the in-memory projection
+        (``read_index`` semantics) even when the index is stale, so sessions can
+        read without touching ``.todoc/index`` or history. ``mode="readwrite"``
+        (the CLI default) publishes when the snapshot is stale, as before.
         """
+        if mode == "readonly":
+            return self.read_index()
         scanned = self.scan(strict=True)
         digest = source_fingerprint(self.root, *scanned)
         meta = self.store.read_current_meta()
@@ -311,3 +318,15 @@ def resolve_roots(roots: tuple[str, ...]) -> list[Path]:
     if paths:
         return paths
     raise TodocError("No --root given and TODOC_ROOT is not set", EXIT_USAGE, "usage.missing_root")
+
+
+def todoc_root_is_used(roots: tuple[str, ...]) -> bool:
+    """True when the process resolves DATA_ROOT via the deprecated ``TODOC_ROOT``.
+
+    ``--root`` is the canonical spelling; ``TODOC_ROOT`` keeps working but is
+    reported as deprecated so callers can migrate.
+    """
+    import os
+    if roots:
+        return False
+    return bool(os.environ.get("TODOC_ROOT"))

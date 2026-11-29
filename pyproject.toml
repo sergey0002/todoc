@@ -48,3 +48,10 @@ source = ["src/todoc"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+# Default coverage excludes + Protocol stub bodies (declarations, not code).
+exclude_lines = [
+  "#\\s*(pragma|PRAGMA)[:\\s]?\\s*(no|NO)\\s*(cover|COVER)",
+  "^\\s*(((async )?def .*?)?[\\])]+(\\s*->.*?)?:\\s*)?\\.\\.\\.\\s*(#|$)",
+  "^\\s*if (typing\\.)?TYPE_CHECKING:",
+  "\\.\\.\\.\\s*$",
+]

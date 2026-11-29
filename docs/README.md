@@ -60,7 +60,7 @@
 | [implementation-plan.md](plan/implementation-plan.md) | План реализации по этапам |
 | [engineering-draft.md](plan/engineering-draft.md) | Инженерный набросок §1–§18 |
 | [competitive-analysis.md](plan/competitive-analysis.md) | Сравнение с аналогами |
-| [audit-implementation.md](plan/audit-implementation.md) | Аудит реализации: находки и их статус |
+| [audit-implementation-2026-11-24.md](state/audit-implementation-2026-11-24.md) | Аудит реализации: находки и их статус (завершённый снимок, в state) |
 
 Пост-MVP направления — шесть планов `*.after.md`:
 [MCP-адаптер](plan/mcp-adapter.after.md),

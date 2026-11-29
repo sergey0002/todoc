@@ -50,17 +50,17 @@ def collections(root, sample_md, sample_record, tmp_path, monkeypatch):
 def test_projection_preserves_selection_and_cursor(collections, base, field, structural, query_spec):
     runner, root, query = collections
     args = [*base, "--query-file", str(query)] if query_spec else [*base, "--limit", "1"]
-    unprojected = json.loads(invoke(runner, root, *args).output)["data"]
+    unprojected = json.loads(invoke(runner, root, *args).stdout)["data"]
     assert field in unprojected["result"]["items"][0]
     expected_cursor = unprojected["meta"]["next_cursor"]
     assert expected_cursor
-    included = json.loads(invoke(runner, root, *args, "--fields", field).output)["data"]
+    included = json.loads(invoke(runner, root, *args, "--fields", field).stdout)["data"]
     assert structural | {field} == set(included["result"]["items"][0])
     assert included["meta"]["next_cursor"] == expected_cursor
-    excluded = json.loads(invoke(runner, root, *args, "--exclude-fields", field).output)["data"]
+    excluded = json.loads(invoke(runner, root, *args, "--exclude-fields", field).stdout)["data"]
     assert field not in excluded["result"]["items"][0]
     assert excluded["meta"]["next_cursor"] == expected_cursor
-    other = json.loads(invoke(runner, root, *args, "--fields", field, "--cursor", expected_cursor).output)["data"]
+    other = json.loads(invoke(runner, root, *args, "--fields", field, "--cursor", expected_cursor).stdout)["data"]
     assert other["meta"]["total"] == unprojected["meta"]["total"]
     assert other["meta"]["next_cursor"] != expected_cursor
 
@@ -70,7 +70,7 @@ def test_flat_collection_fallback_reports_effective_view(collections, formatter)
     runner, root, _ = collections
     result = invoke(runner, root, "change", "list", "--view", "graph", "--output", formatter)
     if formatter == "json":
-        envelope = json.loads(result.output)
+        envelope = json.loads(result.stdout)
         assert envelope["data"]["meta"]["actual_view"] == "flat"
         assert envelope["diagnostics"][0]["code"] == "view.fallback"
         assert envelope["data"]["result"]["items"]
@@ -92,8 +92,8 @@ def test_flat_collection_fallback_reports_effective_view(collections, formatter)
 def test_unavailable_collection_view_keeps_rows_and_explains_fallback(collections, base):
     runner, root, query = collections
     argv = [*base, "--query-file", str(query)] if base == ("records", "query") else list(base)
-    flat = json.loads(invoke(runner, root, *argv).output)["data"]
-    alternate = json.loads(invoke(runner, root, *argv, "--view", "unsupported").output)
+    flat = json.loads(invoke(runner, root, *argv).stdout)["data"]
+    alternate = json.loads(invoke(runner, root, *argv, "--view", "unsupported").stdout)
     assert alternate["data"]["result"]["items"] == flat["result"]["items"]
     assert alternate["data"]["meta"]["requested_view"] == "unsupported"
     assert alternate["data"]["meta"]["actual_view"] == "flat"
@@ -103,7 +103,7 @@ def test_unavailable_collection_view_keeps_rows_and_explains_fallback(collection
 def test_timeline_count_only_rejects_cursor(collections):
     runner, root, _ = collections
     args = ["--root", str(root), "timeline", "--path", "notes/design.md"]
-    first = json.loads(invoke(runner, root, "timeline", "--path", "notes/design.md", "--limit", "1").output)
+    first = json.loads(invoke(runner, root, "timeline", "--path", "notes/design.md", "--limit", "1").stdout)
     cursor = first["data"]["meta"]["next_cursor"]
     assert cursor
     result = runner.invoke(cli, [*args, "--limit", "0", "--cursor", cursor])

@@ -576,9 +576,10 @@ todoc/
 ├── README.md                        # инструкции разработчику по dev/install/test
 ├── docs/                            # документация проекта (не Skill-references)
 │   ├── plan/                        # норматив и планы: constitution, implementation-plan,
-│   │   │                            # competitive-analysis, audit-implementation, *.after.md
+│   │   │                            # competitive-analysis, *.after.md
 │   │   └── engineering-draft.md     # инженерный набросок §1–§18 (первоисточник)
-│   ├── state/                       # текущее состояние системы: 01-overview … 16-leftovers-report
+│   ├── state/                       # текущее состояние системы: 01-overview … 16-leftovers-report,
+│   │   │                            # audit-implementation-2026-11-24 (завершённый снимок)
 │   ├── guides/                      # гайды для агентов: cli, mcp, markdown-knowledge
 │   └── research/                    # исследования и аудиты + skills-audit/ (материалы аудита)
 ├── references/                      # Skill-references: обычные docs, не отдельные skills

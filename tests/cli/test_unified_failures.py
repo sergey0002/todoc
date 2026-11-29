@@ -16,8 +16,8 @@ def call(root, *args):
 
 
 def diagnostic_code(result):
-    if result.output:
-        return json.loads(result.output)["diagnostics"][0]["code"]
+    if result.stdout:
+        return json.loads(result.stdout)["diagnostics"][0]["code"]
     return getattr(result.exception, "code", None)
 
 
@@ -130,7 +130,7 @@ def test_status_preview_binds_candidate_to_source_without_writing(root, sample_m
     before = source.read_bytes()
     preview = call(root, *args)
     assert preview.exit_code == 0, preview.exception
-    plan = json.loads(preview.output)["data"]["result"]
+    plan = json.loads(preview.stdout)["data"]["result"]
     assert not plan["applied"] and source.read_bytes() == before
     refused = call(root, *args, "--apply", "--if-plan-hash", "stale")
     assert diagnostic_code(refused) == "write.hash_mismatch"
@@ -157,7 +157,7 @@ def test_record_create_refuses_unreviewed_plan_without_a_target(root, sample_rec
     assert diagnostic_code(call(root, *args, "--apply", "--preview")) == "usage.error"
     preview = call(root, *args)
     assert preview.exit_code == 0, preview.exception
-    rel = json.loads(preview.output)["data"]["result"]["plan"]["target_path"]
+    rel = json.loads(preview.stdout)["data"]["result"]["plan"]["target_path"]
     assert not (root / rel).exists()
     assert diagnostic_code(call(root, *args, "--apply", "--if-plan-hash", "stale")) == "write.hash_mismatch"
     assert not (root / rel).exists()
@@ -182,7 +182,7 @@ def test_json_creation_uses_content_of_explicit_template(root):
     args = ["docs", "new", "--title", "Review", "--path", "review.json", "--template", "body.json"]
     result = call(root, *args)
     assert result.exit_code == 0, result.exception
-    plan = json.loads(result.output)["data"]["result"]["plan"]
+    plan = json.loads(result.stdout)["data"]["result"]["plan"]
     assert json.loads(plan["new_content"])["body"] == {"body_marker": 42}
     template.write_text("{", encoding="utf-8")
     assert diagnostic_code(call(root, *args)) == "types.template_invalid"
@@ -215,7 +215,7 @@ def test_skill_import_manifest_binds_nested_file_changes(root, tmp_path):
     args = ["skills", "import", "--src", str(source), "--into", "process"]
     result = call(root, *args)
     assert result.exit_code == 0, result.exception
-    plan = json.loads(result.output)["data"]["result"]
+    plan = json.loads(result.stdout)["data"]["result"]
     assert {file["path"] for file in plan["manifest"][0]["files"]} == {"SKILL.md", "scripts/sample.txt"}
     assert not (root / "skills/process/candidate").exists()
     path.write_text("after", encoding="utf-8")
@@ -251,7 +251,7 @@ def test_unreadable_scan_is_returned_as_an_incomplete_result(root, monkeypatch):
 def test_missing_skill_path_returns_discovery_without_scanning(root):
     result = call(root, "skills", "read")
     assert result.exit_code == 0
-    response = json.loads(result.output)
+    response = json.loads(result.stdout)
     assert response["data"]["executed"] is False
     assert response["data"]["result"]["input"] == "Pass --path."
 
@@ -273,7 +273,7 @@ def test_skill_truncation_action_preserves_line_range(root):
     path.write_text("---\nname: example\ndescription: Example\n---\nSome body.\n", encoding="utf-8")
     result = call(root, "skills", "read", "--path", "example", "--line-range", "1-3", "--budget", "2")
     assert result.exit_code == 0, result.exception
-    envelope = json.loads(result.output)
+    envelope = json.loads(result.stdout)
     assert envelope["data"]["result"]["truncated"]
     assert envelope["next_actions"][0]["argv"][-2:] == ["--line-range", "1-3"]
 
@@ -404,7 +404,7 @@ def test_skill_dispatcher_preview_does_not_create_destination(root, tmp_path):
     dest = tmp_path / "dispatcher"
     response = call(root, "skills", "attach", "--to", str(dest))
     assert response.exit_code == 0, response.exception
-    assert json.loads(response.output)["data"]["result"]["applied"] is False
+    assert json.loads(response.stdout)["data"]["result"]["applied"] is False
     assert not dest.exists()
 
 
@@ -434,7 +434,7 @@ def test_section_log_refuses_to_page_a_changed_source(root, monkeypatch, fault, 
     monkeypatch.setattr(entry, "history_log", read_history)
     response = call(root, "log", "--path", rel, "--section", "Plan")
     assert diagnostic_code(response) == code
-    assert json.loads(response.output)["data"]["meta"]["complete"] is False
+    assert json.loads(response.stdout)["data"]["meta"]["complete"] is False
 
 
 @pytest.mark.parametrize(("args", "code"), [
@@ -456,7 +456,7 @@ def test_collection_and_adoption_surface_unreadable_sources(root, args, code):
 def test_incomplete_selection_returns_command_discovery(root, args):
     response = call(root, *args)
     assert response.exit_code == 0
-    assert json.loads(response.output)["data"]["executed"] is False
+    assert json.loads(response.stdout)["data"]["executed"] is False
 
 
 def test_folder_suggestion_reports_a_bad_folder_config(root):
@@ -464,7 +464,7 @@ def test_folder_suggestion_reports_a_bad_folder_config(root):
     (root / "notes" / ".config.json").write_text("{", encoding="utf-8")
     response = call(root, "docs", "suggest", "--query", "design")
     assert response.exit_code
-    assert json.loads(response.output)["data"]["meta"]["complete"] is False
+    assert json.loads(response.stdout)["data"]["meta"]["complete"] is False
 
 
 def test_metadata_preview_reports_violations_on_managed_documents(root):
@@ -474,7 +474,7 @@ def test_metadata_preview_reports_violations_on_managed_documents(root):
     )
     response = call(root, "types", "metadata")
     assert response.exit_code == 0, response.exception
-    result = json.loads(response.output)["data"]["result"]
+    result = json.loads(response.stdout)["data"]["result"]
     managed = next(item for item in result["items"] if item["path"] == "notes/managed.md")
     assert any("created" in issue["message"] for issue in managed["violations"])
 
@@ -509,7 +509,7 @@ def test_fix_refuses_stale_or_ambiguous_link_evidence(root, option, expected):
 def test_unavailable_view_returns_a_fallback_diagnostic(root, args):
     response = call(root, *args, "--view", "unavailable")
     assert response.exit_code == 0, response.exception
-    envelope = json.loads(response.output)
+    envelope = json.loads(response.stdout)
     assert any(issue["code"] == "view.fallback" for issue in envelope["diagnostics"])
     assert envelope["data"]["meta"]["requested_view"] == "unavailable"
     assert envelope["data"]["meta"]["actual_view"] != "unavailable"
@@ -554,7 +554,7 @@ def test_docs_new_checks_attributes_without_common_schema(root, tmp_path, attrib
         assert diagnostic_code(preview) == error
     else:
         assert preview.exit_code == 0, preview.exception
-        assert json.loads(preview.output)["data"]["result"]["attributes"]["tags"] == ["useful"]
+        assert json.loads(preview.stdout)["data"]["result"]["attributes"]["tags"] == ["useful"]
     assert not (root / "example.md").exists()
 
 
@@ -574,14 +574,14 @@ def test_docs_search_omits_ambiguous_follow_up_and_refuses_out_of_range_cursor(r
 def test_preview_keeps_guide_and_change_in_place(root):
     guide = call(root, "types", "guide", "--out", "guide.md")
     assert guide.exit_code == 0, guide.exception
-    assert json.loads(guide.output)["data"]["result"]["applied"] is False
+    assert json.loads(guide.stdout)["data"]["result"]["applied"] is False
     assert not (root / "guide.md").exists()
     created = call(root, "change", "open", "--title", "Keep this change", "--apply")
     assert created.exit_code == 0, created.exception
-    item = json.loads(created.output)["data"]["result"]
+    item = json.loads(created.stdout)["data"]["result"]
     archived = call(root, "change", "archive", item["change_id"])
     assert archived.exit_code == 0, archived.exception
-    assert json.loads(archived.output)["data"]["result"]["applied"] is False
+    assert json.loads(archived.stdout)["data"]["result"]["applied"] is False
     assert (root / item["path"]).is_file()
 
 
@@ -610,7 +610,7 @@ def test_tree_refuses_an_incomplete_scan(root):
     (root / "bad.md").write_bytes(b"\xff")
     response = call(root, "docs", "tree")
     assert diagnostic_code(response) == "file.unreadable"
-    assert json.loads(response.output)["data"]["meta"]["complete"] is False
+    assert json.loads(response.stdout)["data"]["meta"]["complete"] is False
 
 
 def test_docs_links_refuses_unknown_projection(root):
@@ -704,7 +704,7 @@ def test_valid_query_spec_filters_are_accepted(root, tmp_path, filters):
     file.write_text(json.dumps({"entity_type": "workout", "filters": filters}), encoding="utf-8")
     result = call(root, "records", "query", "--query-file", str(file))
     assert result.exit_code == 0, (result.output, result.exception)
-    assert json.loads(result.output)["ok"] is True
+    assert json.loads(result.stdout)["ok"] is True
 
 
 @pytest.mark.parametrize(("args", "code"), [
@@ -737,7 +737,7 @@ def test_collection_error_routes_to_docs_list(capsys):
 def test_unknown_field_routes_to_docs_list_fields_help(root):
     result = call(root, "docs", "search", "--query", "design", "--fields", "ghost")
     assert diagnostic_code(result) == "fields.unknown"
-    envelope = json.loads(result.output)
+    envelope = json.loads(result.stdout)
     assert envelope["next_actions"][0]["argv"] == ["todoc", "docs", "list", "--fields-help"]
 
 
@@ -756,7 +756,7 @@ def test_query_spec_namespace_is_checked_before_index(root, tmp_path, monkeypatc
 def test_known_record_type_without_records_is_an_empty_success(root):
     result = call(root, "records", "list", "--type", "link")
     assert result.exit_code == 0, result.exception
-    envelope = json.loads(result.output)
+    envelope = json.loads(result.stdout)
     assert envelope["ok"] and envelope["data"]["result"]["items"] == []
     assert envelope["data"]["meta"]["total"] == 0
 
@@ -775,7 +775,7 @@ def test_relations_tree_refuses_matching_cursor_beyond_selection(root, sample_md
 def test_type_catalog_limits_rows_to_requested_kind(root):
     response = call(root, "types", "list", "--kind", "doc_type")
     assert response.exit_code == 0
-    data = json.loads(response.output)["data"]
+    data = json.loads(response.stdout)["data"]
     assert data["meta"]["scope"]["kind"] == "doc_type"
     assert all(item["kind"] == "doc_type" for item in data["result"]["items"])
 
@@ -784,7 +784,7 @@ def test_types_metadata_ignores_unmanaged_bare_document(root):
     (root / "legacy.md").write_text("# Legacy note\n", encoding="utf-8")
     response = call(root, "types", "metadata")
     assert response.exit_code == 0
-    assert json.loads(response.output)["data"]["result"]["inspected"] == 0
+    assert json.loads(response.stdout)["data"]["result"]["inspected"] == 0
 
 
 @pytest.mark.parametrize(("arguments", "message"), [

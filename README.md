@@ -7,9 +7,10 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 69 листовых (включая скрытый alias `docs mv`) (29 верхнего уровня, 10 групп) |
-| Тестов | 1923 |
-| Покрытие | 100% — 8971 инструкций, 3376 ветвей |
+| Команд CLI | 69 листовых (29 верхнего уровня, 10 групп, + `plan apply`) |
+| Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
+| Тестов | 2151 |
+| Покрытие | 100% — 10384 инструкций, 3842 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py` |
 | Демо-датасет | [`demo/`](demo/README.md): 529 документов, 205 записей, 0 диагностик |
 
@@ -281,7 +282,7 @@ demo/                 демо-датасет (DATA_ROOT) — живой при�
 | Норматив (что строить) | [`docs/plan/constitution.md`](docs/plan/constitution.md) |
 | План реализации (как строить) | [`docs/plan/implementation-plan.md`](docs/plan/implementation-plan.md) |
 | Конкурентный анализ | [`docs/plan/competitive-analysis.md`](docs/plan/competitive-analysis.md) |
-| Аудит реализации | [`docs/plan/audit-implementation.md`](docs/plan/audit-implementation.md) |
+| Аудит реализации (завершённый снимок, в state) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md) |
 | Пост-MVP направления | `docs/plan/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | `docs/guides/cli-for-agents.md`, `docs/guides/mcp-for-agents.md`, `docs/guides/markdown-knowledge-for-agents.md` |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |

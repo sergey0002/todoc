@@ -7,7 +7,9 @@ import json
 import pytest
 from click.testing import CliRunner
 
-from todoc.cli import SECTION_MAX_LINES, _contained_out, _parse_line_range, _parse_offset, cli
+from todoc.application.documents import SECTION_MAX_LINES, parse_line_range
+from todoc.application.policy import resolve_output_within
+from todoc.cli import _parse_offset, cli
 from todoc.errors import AccessError, TodocError, ValidationError
 
 
@@ -46,27 +48,27 @@ def test_parse_offset_rejects_negative():
 
 
 def test_parse_line_range_single_line():
-    assert _parse_line_range("7") == (7, 7)
+    assert parse_line_range("7") == (7, 7)
 
 
 def test_parse_line_range_span():
-    assert _parse_line_range("7-12") == (7, 12)
+    assert parse_line_range("7-12") == (7, 12)
 
 
 def test_parse_line_range_open_ended():
-    assert _parse_line_range("7-") == (7, 7)
+    assert parse_line_range("7-") == (7, 7)
 
 
 def test_parse_line_range_rejects_garbage():
     with pytest.raises(ValidationError) as exc:
-        _parse_line_range("abc")
+        parse_line_range("abc")
     assert exc.value.code == "usage.invalid_line_range"
 
 
 def test_parse_line_range_rejects_zero_and_reversed():
     for bad in ("0", "0-3", "9-4"):
         with pytest.raises(ValidationError) as exc:
-            _parse_line_range(bad)
+            parse_line_range(bad)
         assert exc.value.code == "usage.invalid_line_range"
 
 
@@ -74,20 +76,20 @@ def test_parse_line_range_rejects_zero_and_reversed():
 
 
 def test_contained_out_resolves_relative_paths(root):
-    out = _contained_out(root, ".todoc/guide.md")
+    out = resolve_output_within(root, ".todoc/guide.md")
     assert out == (root / ".todoc" / "guide.md").resolve()
 
 
 def test_contained_out_rejects_absolute_escape(root, tmp_path):
     with pytest.raises(AccessError) as exc:
-        _contained_out(root, str(tmp_path / "escaped.md"))
+        resolve_output_within(root, str(tmp_path / "escaped.md"))
     assert exc.value.code == "access.outside_data_root"
     assert exc.value.exit_code == 4
 
 
 def test_contained_out_rejects_relative_escape(root):
     with pytest.raises(AccessError):
-        _contained_out(root, "../../escaped.md")
+        resolve_output_within(root, "../../escaped.md")
 
 
 # --- docs read --section -----------------------------------------------------
@@ -97,7 +99,7 @@ def _section(root, doc_id, title):
     result = _run(CliRunner(), ["--root", str(root), "docs", "read", "--id", doc_id,
                                 "--section", title, "--output", "json"])
     assert result.exit_code == 0, result.output
-    return json.loads(result.output)["data"]["result"]
+    return json.loads(result.stdout)["data"]["result"]
 
 
 @pytest.fixture()

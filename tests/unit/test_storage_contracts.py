@@ -194,7 +194,7 @@ def test_history_log_rejects_an_incomplete_journal(root):
     path.write_text('{"paths":[', encoding="utf-8")
     result = CliRunner().invoke(cli, ["log", "--root", str(root)])
     assert result.exit_code == 6
-    data = json.loads(result.output)
+    data = json.loads(result.stdout)
     assert data["diagnostics"][0]["code"] == "history.journal_truncated_line"
     assert data["data"]["meta"]["complete"] is False
     assert path.read_bytes() == b'{"paths":['
@@ -324,7 +324,7 @@ def test_cli_context_uses_composed_history_store(root, monkeypatch):
     monkeypatch.setattr(entry, "DatasetContext", lambda resolved: ctx)
     result = CliRunner().invoke(entry.cli, ["context", "--root", str(root), "--tag", "release"])
     assert result.exit_code == 0, result.output
-    envelope = json.loads(result.output)
+    envelope = json.loads(result.stdout)
     assert envelope["data"]["result"]["events"][0]["rev"] == revision
     assert not (root / ".todoc/history").exists()
 
@@ -740,7 +740,7 @@ def test_cli_storage_composition_matrix(root, sample_md, sample_record, monkeypa
     def call(*args):
         result = runner.invoke(entry.cli, ["--root", str(root), *args])
         assert result.exit_code == 0, (args, result.output, result.exception)
-        envelope = json.loads(result.output)
+        envelope = json.loads(result.stdout)
         assert envelope["ok"] and envelope["schema_version"] == 2
         return envelope["data"]["result"]
 
