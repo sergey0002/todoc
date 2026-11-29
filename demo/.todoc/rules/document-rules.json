@@ -482,6 +482,30 @@
       "priority": 50
     },
     {
+      "id": "state-markdown",
+      "match": {
+        "kind": "file",
+        "glob": "**/state/*.md"
+      },
+      "assign": {
+        "doc_type": "state_doc"
+      },
+      "priority": 50
+    },
+    {
+      "id": "fm-state-doc",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "state_doc"
+        }
+      },
+      "assign": {
+        "doc_type": "state_doc"
+      },
+      "priority": 200
+    },
+    {
       "id": "tasks-by-front-matter",
       "match": {
         "kind": "file",

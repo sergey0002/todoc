@@ -16,14 +16,14 @@ from typing import Any
 import click
 
 from todoc import __version__
-from todoc.adapters.filesystem.scanner import atomic_write, file_hash, read_verified_text
+from todoc.adapters.filesystem.ignore import SYSTEM_CONTROL_FILES, SYSTEM_RESERVED_DIRS
+from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root, read_verified_text
 from todoc.application.policy import resolve_output_within, within_root
-from todoc.application.read import (LexicalRetriever, audit_links, build_tree_items,
-                                   document_read_failures, explain_path_info, fit_search_items,
-                                   relations_tree_text)
+from todoc.application.read import (LexicalRetriever, document_read_failures,
+                                   fit_search_items, relations_tree_text)
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
-from todoc.adapters.formats.markdown import heading_path_for, parse_markdown
+from todoc.adapters.formats.markdown import heading_path_for, parse_markdown, resolve_link_target
 from todoc.application.history import (add_tag, blame as history_blame, content_at, diff_texts,
                                        history_unavailable_error,
                                        gc as history_gc_run,
@@ -40,51 +40,64 @@ from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
 from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_line_start, folder_tree,
-                                         list_documents, matching_documents, normalize_scope, parse_line_range,
-                                         project_document, select_document_attributes, within_depth)
-from todoc.application.metadata_patch import plan_metadata_patch
+                                         list_documents, matching_documents, normalize_scope,
+                                         normalize_scopes, parse_line_range, project_document,
+                                         select_document_attributes, within_depth)
+from todoc.application.metadata_patch import plan_metadata_patch, rewrite_markdown_attributes
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
-from todoc.application.filters import (
-    OPERATORS,
-    compile_conditions,
-    compile_expression,
-    filter_file_expression,
-    matches_conditions,
-    matches_expression,
-    split_values,
-    tag_matches,
-)
+from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
+                                       filter_file_expression, matches_conditions,
+                                       matches_dir_types, matches_expression, matches_scope,
+                                       parse_pipe_filter, resolve_archive_scope, split_values,
+                                       tag_matches)
 from todoc.application.query import (aggregate_records, build_tree, graph_neighbors, query_records,
                                      slice_relation_tree)
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
+from todoc.application.action_log import (
+    TRACE_ENTRY_FIELDS,
+    apply_trace_clear,
+    begin_call,
+    current_call,
+    finalize_call,
+    log_file_for,
+    plan_trace_clear,
+    preparse_log_flags,
+    read_trace_entries,
+    resolve_logging_config,
+    summarize_trace,
+    suppress_current_file_log,
+    update_call_options,
+)
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.skills import scan_skills
 from todoc.application.staleness import check_all, collect_owners, current_hashes, fragment_hash, plan_ack
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
 from todoc.domain.models import WritePlan
-from todoc.application.validator import (_check_meta_fields, _doc_types_of, _entity_types_of,
-                                         _load_schemas, stable_id)
+from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of,
+                                         _entity_types_of, _load_schemas, _wikilink_candidates,
+                                         stable_id)
 from todoc.application.sync import sync_files
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
-                                     create_record_plan, execute_metadata_patch, load_input_record,
-                                     load_patch_file,
-                                     plan_document_creation, plan_edit_ops, plan_undo_relation,
-                                     rel_todoc, resolve_document_template, slugify, utc_date)
-from todoc.config import init_dataset
+                                     create_document_plan, create_record_plan, execute_metadata_patch,
+                                     load_input_record, load_patch_file, plan_document_creation,
+                                     plan_edit_ops, plan_undo_relation, rel_todoc,
+                                     resolve_document_template, slugify, utc_date)
+from todoc.config import build_type_scaffold, init_dataset
 from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
 from todoc.output.envelope import Envelope, emit
 from todoc.output.guidance import guidance_for
-from todoc.output.capabilities import (UnifiedCommand, command_name, command_preferences, group_discovery,
+from todoc.output.capabilities import (UnifiedCommand, candidate_roots_from_ctx, command_name,
+                                       command_preferences, global_log_options, group_discovery,
                                        resolved_output)
 from todoc.output.filter_options import AttributeFilterCommand
 from todoc.output.views import mermaid_graph, project_fields, selected_fields
-from todoc.service import DatasetContext, resolve_roots, todoc_root_is_used
+from todoc.service import DatasetContext, effective_dir_type, is_archived_path, resolve_roots, todoc_root_is_used
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, default_metadata_schema, load_metadata_schema,
                                                  metadata_errors)
 from todoc.typing_system.descriptors import (PROMPT_OPERATIONS, descriptor_diagnostics,
                                              load_json_file, prompt_files, schema_file,
-                                             template_file, type_kind_dir)
+                                             template_file, type_kind_dir, validate_type_id_for_create)
 
 
 def _cas_precondition(canonical: str | None, deprecated: str | None) -> str | None:
@@ -205,16 +218,62 @@ class DiscoverableGroup(click.Group):
                 click.Option(["--root", "roots"], multiple=True, help="Dataset root (repeatable)."),
                 click.Option(["--output"], type=click.Choice(["json", "table", "markdown"])),
                 click.Option(["--no-input"], is_flag=True),
+                *global_log_options(),
             ))
+
+    def main(self, args=None, prog_name=None, complete_var=None, standalone_mode=True,
+             windows_expand_args=True, **extra):
+        if current_call() is not None:
+            return super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+        raw_argv = list(sys.argv[1:] if args is None else args)
+        trace, token = begin_call(raw_argv, default_level="off", **preparse_log_flags(raw_argv))
+        exit_code = 0
+        try:
+            result = super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+            if isinstance(result, int):
+                exit_code = result
+            return result
+        except SystemExit as exc:
+            exit_code = exc.code if isinstance(exc.code, int) else 1
+            raise
+        except (TodocError, click.ClickException) as exc:
+            exit_code = exc.exit_code
+            raise
+        finally:
+            finalize_call(trace, token, exit_code=exit_code)
 
     def invoke(self, ctx: click.Context):
         if ctx.parent is None:
             return super().invoke(ctx)
         ctx.obj = command_preferences(ctx.parent)
-        for name in ("roots", "output", "no_input"):
+        for name in ("roots", "output", "no_input", "log_level", "log_file", "log_stderr", "session_id"):
             value = ctx.params.pop(name)
             if value:
                 ctx.obj[name] = value
+        try:
+            update_call_options(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                command=command_name(ctx),
+            )
+            resolve_logging_config(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+            )
+        except TodocError as exc:
+            exc.cli_context = ctx
+            raise
         result = super().invoke(ctx)
         if ctx.invoked_subcommand is None:
             _emit_group_discovery(self, ctx, ctx.obj["output"])
@@ -237,14 +296,41 @@ def _emit_group_discovery(group: click.Group, ctx: click.Context, output: str) -
 @click.option("--root", "roots", multiple=True, help="DATA_ROOT (repeatable). Or set TODOC_ROOT.")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True, help="Non-interactive mode (never prompts).")
+@click.option("--log-level", type=str, default=None, metavar="off|error|warning|notice|all",
+              help="Operational log level.")
+@click.option("--log-file", type=str, default=None, help="Explicit JSONL path outside DATA_ROOT.")
+@click.option("--log-stderr", is_flag=True, help="Mirror operational JSONL log line to stderr.")
+@click.option("--session-id", type=str, default=None, help="Session correlation ID (or TODOC_SESSION_ID).")
 @click.version_option(__version__, prog_name="todoc")
 @click.pass_context
-def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool) -> None:
+def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool,
+        log_level: str | None, log_file: str | None, log_stderr: bool, session_id: str | None) -> None:
     """todoc — portable typed knowledge substrate (validator + bounded search/read)."""
     ctx.ensure_object(dict)
     ctx.obj["roots"] = roots
     ctx.obj["output"] = output
     ctx.obj["no_input"] = no_input
+    ctx.obj["log_level"] = log_level
+    ctx.obj["log_file"] = log_file
+    ctx.obj["log_stderr"] = log_stderr
+    ctx.obj["session_id"] = session_id
+    try:
+        update_call_options(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+        )
+        resolve_logging_config(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+            active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+        )
+    except TodocError as exc:
+        exc.cli_context = ctx
+        raise
     if ctx.invoked_subcommand is None:
         _emit_group_discovery(cli, ctx, output)
 
@@ -310,13 +396,20 @@ def check_config(roots: tuple[str, ...], output: str, no_input: bool) -> None:
                             ("entity_type", ctx.registry_types.entity_types),
                             ("relation_type", ctx.registry_types.relation_types)):
             for type_id in sorted(store):
-                rel = f".todoc/{type_kind_dir(ctx.dataset, kind)}/{type_id}/type.json"
-                for item in descriptor_diagnostics(ctx.root, ctx.dataset, kind, store[type_id], rel):
+                actual_dir = ctx.registry_types.dir_names.get((kind, type_id), type_id)
+                rel = f".todoc/{type_kind_dir(ctx.dataset, kind)}/{actual_dir}/type.json"
+                for item in descriptor_diagnostics(ctx.root, ctx.dataset, kind, store[type_id], rel,
+                                                   dir_name=actual_dir):
                     findings.append({
                         "dataset_id": ctx.dataset_id, "root": str(ctx.root), "id": stable_id(rel, item["code"], item["message"]),
                         "code": item["code"], "severity": item.get("severity", "error"),
                         "path": item["path"], "location": {},
-                        "evidence": f"type_id: {type_id}", "message": item["message"], "suggested_fixes": [],
+                        "evidence": f"type_id: {type_id}", "message": item["message"],
+                        "suggested_fixes": [
+                            {"kind": "manual", "replacement": fix, "basis": "type-naming",
+                             "autofixable": False, "requires_review": True}
+                            for fix in item.get("suggested_fixes", [])
+                        ],
                     })
         collected.extend(findings)
         errors = [item for item in findings if item["severity"] == "error"]
@@ -467,7 +560,9 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     vault_root = resolve_output_within(ctx.root, vault)
     scope = normalize_scope(within or ".")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "within": scope}
-    skills_list, scan_diags = scan_skills(vault_root)
+    vault_rel = vault_root.relative_to(ctx.root).as_posix()
+    skills_list, scan_diags = scan_skills(vault_root, ignore_matcher=ctx.ignore_matcher,
+                                          vault_rel="" if vault_rel == "." else vault_rel)
     if not vault_root.is_dir():
         raise TodocError(f"Хранилище скилов не найдено: {vault}/ (DATA_ROOT: {ctx.root})",
                          EXIT_OPERATION, "skills.not_found")
@@ -475,7 +570,8 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         sys.stderr.write(f"warning: {len(skills_list)} skills in vault — live scan may be slow\n")
     shown = [s for s in skills_list if show_all or not s.muted]
     shown = [skill for skill in shown if within_depth(skill.path, scope, max_depth)]
-    vault_configs, config_diags = load_folder_configs(vault_root)
+    vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
+                                                      prefix="" if vault_rel == "." else vault_rel)
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
                     for rel, fc in vault_configs.items()}
     if query:
@@ -1617,6 +1713,53 @@ def _write_whole(ctx: DatasetContext, rel_path: str, text: str, expected_hash: s
     return apply_write_plan(ctx.root, plan, history=history, parse_cache=ctx.parse_cache, event_kind="doc.edit")
 
 
+def _explain_ignored_path(ctx: DatasetContext, rel_path: str) -> dict[str, Any]:
+    parts = [p for p in PurePosixPath(rel_path).parts if p and p != "."]
+    if parts and parts[0] in SYSTEM_RESERVED_DIRS:
+        return {"ignored": True, "source": "system", "line": None, "pattern": f"{parts[0]}/"}
+    if parts and parts[-1] in SYSTEM_CONTROL_FILES:
+        return {"ignored": True, "source": "system", "line": None, "pattern": parts[-1]}
+    hit = ctx.ignore_matcher.explain(rel_path, is_dir=(ctx.root / rel_path).is_dir())
+    if hit is not None and hit.ignored:
+        return {"ignored": True, "source": hit.source_path, "line": hit.line, "pattern": hit.pattern}
+    return {"ignored": False, "source": None, "line": None, "pattern": None}
+
+
+def _ensure_not_ignored(ctx: DatasetContext, rel_path: str) -> None:
+    info = _explain_ignored_path(ctx, rel_path)
+    if info["ignored"]:
+        src = "system" if info["source"] == "system" else f"{info['source']}:{info['line']} ({info['pattern']})"
+        raise ValidationError(f"Target path is ignored ({src}): {rel_path}", "write.path_ignored")
+
+
+@cli.group()
+def ignore() -> None:
+    """Диагностика каскадных правил .todocignore и системных исключений."""
+
+
+@ignore.command("check", cls=UnifiedCommand)
+@click.argument("paths", nargs=-1)
+@click.option("--stdin", "from_stdin", is_flag=True, help="Читать пути построчно из stdin.")
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+def ignore_check(paths: tuple[str, ...], from_stdin: bool, roots: tuple[str, ...],
+                 output: str, no_input: bool) -> None:
+    """Проверить, какие пути исключены каскадом .todocignore или системными правилами."""
+    raw_paths = list(paths)
+    if from_stdin:
+        raw_paths.extend(line.strip() for line in sys.stdin if line.strip())
+    if not raw_paths:
+        raise TodocError("Pass at least one PATH or --stdin with non-empty input.", EXIT_USAGE, "usage.error")
+    ctx = _single_context(roots, "ignore")
+    items: list[dict[str, Any]] = []
+    for raw in raw_paths:
+        rel = normalize_scope(raw)
+        items.append({"path": rel, **_explain_ignored_path(ctx, rel)})
+    ignored_count = sum(1 for item in items if item["ignored"])
+    _emit_command_result(ctx, {"items": items, "ignored_count": ignored_count}, output)
+
+
 @cli.command("explain-path", cls=UnifiedCommand)
 @click.argument("path")
 @click.option("--root", "roots", multiple=True)
@@ -1627,10 +1770,37 @@ def explain_path(path: str, roots: tuple[str, ...], output: str, no_input: bool)
     path = normalize_scope(path)
     for ctx in _contexts(roots):
         payload = ctx.read_index(sections=("folders",))
-        folder_configs, _cfg_diags = load_folder_configs(ctx.root)
-        info = explain_path_info(path, payload["folders"], payload["documents"], folder_configs)
-        if info is not None:
-            _emit_command_result(ctx, info, output)
+        folders, documents = payload["folders"], payload["documents"]
+        folder_configs, _cfg_diags = load_folder_configs(ctx.root, ignore_matcher=ctx.ignore_matcher)
+
+        def _ancestor_fields(p: str) -> dict[str, Any]:
+            cur = Path(p)  # папка — с самой себя; документ — с его папки
+            while str(cur) != ".":
+                fc = folder_configs.get(cur.as_posix())
+                if fc:
+                    return {"title": fc.title, "description": fc.description, "order": fc.order}
+                cur = cur.parent
+            return {"title": None, "description": None, "order": None}
+
+        folder_map = {f["path"]: f for f in folders}
+        fm = folder_map.get(path)
+        if fm is not None:
+            _emit_command_result(ctx, {"path": path, "folder": True,
+                      "dir_type": fm["dir_type"], "rule_source": fm["rule_source"],
+                      **_ancestor_fields(path)}, output)
+            return
+        for doc in documents:
+            if doc["path"] == path:
+                _emit_command_result(ctx, {"path": path, "doc_type": doc["doc_type"],
+                          "format": doc["format"], "rule_source": doc["rule_source"], "document_id": doc["document_id"],
+                          **_ancestor_fields(path)},
+                         output)
+                return
+        ig_info = _explain_ignored_path(ctx, path)
+        if ig_info["ignored"]:
+            rule_src = "system" if ig_info["source"] == "system" else f"{ig_info['source']}:{ig_info['line']}"
+            _emit_command_result(ctx, {"path": path, "ignored": True,
+                                       "rule_source": rule_src, "pattern": ig_info["pattern"]}, output)
             return
     _explain_not_found(roots, path, output)
 
@@ -1696,6 +1866,7 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
     if (ctx.root / rel).is_symlink():
         raise ConflictError(f"Target already exists: {rel}", "docs.target_exists")
     rel = target.relative_to(ctx.root).as_posix()
+    _ensure_not_ignored(ctx, rel)
     if target.exists():
         raise ConflictError(f"Target already exists: {rel}", "docs.target_exists")
     is_json = target.suffix.casefold() == ".json"
@@ -1749,6 +1920,9 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--no-input", is_flag=True)
 @click.option("--doc-type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
 @click.option("--type", "types_deprecated", multiple=True, deprecated=True, help="Deprecated: use --doc-type.")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--within", default=".")
 @click.option("--tag")
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
@@ -1768,7 +1942,9 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
 @click.option("--cursor")
 def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
-              types: tuple[str, ...], types_deprecated: tuple[str, ...], within: str, tag: str | None, tag_in: tuple[str, ...],
+              types: tuple[str, ...], types_deprecated: tuple[str, ...], dir_types_opt: tuple[str, ...],
+              archive_scope: str | None,
+              within: str, tag: str | None, tag_in: tuple[str, ...],
               tag_all: tuple[str, ...], file_format: str | None,
               attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
               filter_fields: bool, statuses: tuple[str, ...], status_missing: bool,
@@ -1788,7 +1964,8 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
         return
     meta["requested_view"] = view
     try:
-        within = normalize_scope(within)
+        within_paths = normalize_scopes(within)
+        within_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
         allowed = DOCUMENT_LIST_FIELDS + ("attributes",)
         fields = selected_fields(allowed, include, exclude, structural=("id", "path"))
         if include is None:
@@ -1801,8 +1978,21 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within}
-        payload = ctx.read_index(sections=())
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within_meta}
+        payload = ctx.read_index(sections=("folders",))
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        dir_types = parse_pipe_filter(
+            dir_types_opt,
+            allowed=_known_dir_types(ctx, payload),
+            unknown_code="usage.unknown_value",
+        )
+        eff_scope = resolve_archive_scope(
+            archive_scope,
+            explicit_scope=archive_scope is not None,
+            dir_types=dir_types,
+            within_paths=within_paths,
+            folder_types=folder_types,
+        )
         known_types = set(ctx.registry_types.doc_types) | {"unknown"}
         known_types.update(doc["doc_type"] for doc in payload["documents"])
         unknown_types = sorted(set(doc_types) - known_types)
@@ -1823,8 +2013,12 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         declared = _document_filter_fields(ctx, doc_types)
+        within_arg: str | tuple[str, ...] = within_paths[0] if len(within_paths) == 1 else within_paths
         if filter_fields:
-            candidates = matching_documents(payload["documents"], within, doc_types, file_format)
+            candidates = matching_documents(
+                payload["documents"], within_arg, doc_types, file_format,
+                dir_types=dir_types, archive_scope=eff_scope,
+            )
             observed = {key for doc in candidates for key in doc["attributes"] if isinstance(key, str)}
             emit(Envelope(True, {"meta": meta, "executed": False,
                                  "result": {"fields": sorted(observed | declared.keys()),
@@ -1832,10 +2026,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                           schema_version=2, guidance=guidance_for([])), output)
             return
         items, total, next_cursor = list_documents(
-            payload, types=doc_types, within=within, tag=tag, any_tags=any_tags, all_tags=all_tags,
+            payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
-            origin=origin,
+            origin=origin, dir_types=dir_types, archive_scope=eff_scope,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
@@ -1850,6 +2044,22 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                              diagnostics=diagnostics), output)
 
 
+def _known_dir_types(ctx: DatasetContext, payload: dict[str, Any]) -> set[str]:
+    known = set(ctx.registry_types.dir_types) | {"unknown"}
+    known.update(f["dir_type"] for f in payload.get("folders") or [])
+    known.update(doc.get("dir_type", "unknown") for doc in payload.get("documents") or [])
+    return known
+
+
+def _document_read_failures(payload: dict[str, Any], within: str | tuple[str, ...]) -> list[dict[str, Any]]:
+    codes = {"file.unsupported", "file.permission_denied", "file.unreadable",
+             "markdown.front_matter.yaml_unsafe"}
+    scopes = (within,) if isinstance(within, str) else within
+    return [
+        {**item, "severity": "error"} for item in payload["diagnostics"]
+        if item["code"] in codes
+        and any(w == "." or item["path"] == w or item["path"].startswith(w + "/") for w in scopes)
+    ]
 def _document_filter_fields(ctx: DatasetContext, types: tuple[str, ...]) -> dict[str, Any]:
     fields = {key: {"type": "string"} for key in ("id", "title", "doc_type", "lang", "status")}
     fields.update({key: {"type": "string", "format": "date"} for key in ("created", "updated")})
@@ -1920,6 +2130,9 @@ _SEARCH_FIELDS = ("id", "path", "title", "doc_type", "status", "heading_path", "
 @click.option("--no-input", is_flag=True)
 @click.option("--doc-type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
 @click.option("--type", "types_deprecated", multiple=True, deprecated=True, help="Deprecated: use --doc-type.")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--query")
 @click.option("--budget", type=click.IntRange(min=1),
               help="Maximum UTF-8 bytes of the serialized result items (envelope excluded).")
@@ -1936,7 +2149,8 @@ _SEARCH_FIELDS = ("id", "path", "title", "doc_type", "status", "heading_path", "
 @click.option("--exclude-fields", "exclude")
 @click.option("--view", default="flat")
 def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
-               types_deprecated: tuple[str, ...], query: str | None,
+               types_deprecated: tuple[str, ...], dir_types_opt: tuple[str, ...],
+               archive_scope: str | None, query: str | None,
                 budget: int | None, limit: int, within: str, cursor: str | None,
                 tag: str | None, tag_in: tuple[str, ...], tag_all: tuple[str, ...], file_format: str | None,
                 attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
@@ -1946,7 +2160,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     meta = _collection_meta("docs search", view)
     meta["actual_view"] = "flat"
     budget_meta: dict[str, Any] | None = None
-    if query is None and not any((types, tag, tag_in, tag_all, file_format, attributes, filter_file, within != ".")):
+    if query is None and not any((types, dir_types_opt, archive_scope, tag, tag_in, tag_all, file_format, attributes, filter_file, within != ".")):
         emit(Envelope(True, {
             "meta": meta, "executed": False,
             "result": {"input": "Pass --query or a metadata filter.", "fields": _SEARCH_FIELDS},
@@ -1955,8 +2169,12 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     try:
         if query is not None and not query.strip():
             raise TodocError("--query must not be empty.", EXIT_USAGE, "usage.error")
-        scope = normalize_scope(within)
-        fields = selected_fields(_SEARCH_FIELDS, include, exclude, structural=("id", "path"))
+        within_paths = normalize_scopes(within)
+        scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
+        allowed_fields = _SEARCH_FIELDS + ("dir_type", "archived")
+        fields = selected_fields(allowed_fields, include, exclude, structural=("id", "path"))
+        if include is None:
+            fields = tuple(f for f in fields if f not in ("dir_type", "archived"))
         doc_types = split_values(types)
         any_tags = split_values(part.casefold() for part in tag_in)
         all_tags = split_values(part.casefold() for part in tag_all)
@@ -1964,8 +2182,21 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
-        payload = ctx.read_index(sections=())
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        payload = ctx.read_index(sections=("folders",))
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        dir_types = parse_pipe_filter(
+            dir_types_opt,
+            allowed=_known_dir_types(ctx, payload),
+            unknown_code="usage.unknown_value",
+        )
+        eff_scope = resolve_archive_scope(
+            archive_scope,
+            explicit_scope=archive_scope is not None,
+            dir_types=dir_types,
+            within_paths=within_paths,
+            folder_types=folder_types,
+        )
         known_types = set(ctx.registry_types.doc_types) | {"unknown"}
         known_types.update(doc["doc_type"] for doc in payload["documents"])
         unknown_types = sorted(set(doc_types) - known_types)
@@ -1973,25 +2204,35 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
             raise TodocError(
                 f"Unknown document types: {', '.join(unknown_types)}. See types list.",
                 EXIT_USAGE, "docs.unknown_type")
-        if scope not in ("", ".") and not (ctx.root / scope).is_dir():
-            raise TodocError(f"Path not found in dataset: {scope}", EXIT_USAGE, "usage.path_not_found")
-        if failures := document_read_failures(payload, scope):
+        for w_path in within_paths:
+            if w_path not in ("", ".") and not (ctx.root / w_path).is_dir():
+                raise TodocError(f"Path not found in dataset: {w_path}", EXIT_USAGE, "usage.path_not_found")
+        if failures := _document_read_failures(payload, within_paths):
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
-        candidates = matching_documents(payload["documents"], scope, doc_types, file_format)
+        within_arg: str | tuple[str, ...] = within_paths[0] if len(within_paths) == 1 else within_paths
+        candidates = matching_documents(
+            payload["documents"], within_arg, doc_types, file_format,
+            dir_types=dir_types, archive_scope=eff_scope,
+        )
         candidates, conditions = select_document_attributes(
             candidates, _document_filter_fields(ctx, doc_types), attributes, filter_file, tag, any_tags, all_tags,
         )
         metadata = {doc["document_id"]: doc for doc in candidates}
-        selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], scope,
-                     doc_types, file_format, tag, any_tags, all_tags, conditions, query]
+        selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], within_arg,
+                     doc_types, dir_types, eff_scope, file_format, tag, any_tags, all_tags, conditions, query]
         if query is None:
             candidates.sort(key=lambda doc: (doc["path"], doc["document_id"]))
             selected, next_cursor = page(candidates, selection, limit, cursor)
             total = len(candidates)
             items = [
-                {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
-                 "doc_type": doc["doc_type"], "status": doc.get("lifecycle_status")}
+                project_fields(
+                    {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
+                     "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
+                     "archived": bool(doc.get("archived", False)),
+                     "status": doc.get("lifecycle_status")},
+                    fields,
+                )
                 for doc in selected
             ]
         else:
@@ -2001,14 +2242,20 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
             hits, total, _ = LexicalRetriever(ctx.root).search(
                 searchable, query, limit=limit, budget=None,
                 offset=offset, verify_sources=True,
+                scope=eff_scope, dir_types=dir_types,
             )
             if cursor is not None and offset >= total:
                 raise TodocError("Cursor is outside this selection.", EXIT_USAGE, "cursor.invalid")
             items = []
             for hit in hits:
                 doc = metadata.get(hit.id, {})
-                items.append({**hit.to_dict(), "doc_type": doc.get("doc_type"),
-                              "status": doc.get("lifecycle_status")})
+                items.append(project_fields(
+                    {**hit.to_dict(), "doc_type": doc.get("doc_type"),
+                     "dir_type": doc.get("dir_type", "unknown"),
+                     "archived": bool(doc.get("archived", False)),
+                     "status": doc.get("lifecycle_status")},
+                    fields,
+                ))
             next_cursor = next_page_cursor(key, offset + len(items), total)
             if budget is not None:
                 items, used_bytes, exhausted = fit_search_items(items, budget)
@@ -2028,8 +2275,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view for docs search is flat."})
-    response = Envelope.collection(meta, [project_fields(item, fields) for item in items],
-                                   diagnostics=diagnostics)
+    response = Envelope.collection(meta, items, diagnostics=diagnostics)
     if items:
         first_id = items[0]["id"]
         if sum(doc["document_id"] == first_id for doc in payload["documents"]) == 1:
@@ -2136,11 +2382,15 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
 @click.option("--within", default=".")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str, no_input: bool,
-                 within: str, include: str | None, exclude: str | None, cursor: str | None) -> None:
+                 within: str, dir_types_opt: tuple[str, ...], archive_scope: str | None,
+                 include: str | None, exclude: str | None, cursor: str | None) -> None:
     """Rank folders using their declared titles, tags and aliases."""
     meta = _collection_meta("docs suggest")
     if q is None:
@@ -2150,11 +2400,37 @@ def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str,
     if not q.strip():
         raise TodocError("Пустой запрос: укажите --query.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "docs")
-    scope = normalize_scope(within)
-    meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
+    within_paths = normalize_scopes(within)
+    scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+    payload = ctx.read_index(sections=("folders",))
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    dir_types = parse_pipe_filter(
+        dir_types_opt,
+        allowed=_known_dir_types(ctx, payload),
+        unknown_code="usage.unknown_value",
+    )
+    eff_scope = resolve_archive_scope(
+        archive_scope,
+        explicit_scope=archive_scope is not None,
+        dir_types=dir_types,
+        within_paths=within_paths,
+        folder_types=folder_types,
+    )
     folder_configs, findings = load_folder_configs(ctx.root)
-    related = {key: config for key, config in folder_configs.items()
-               if scope == "." or key == scope or key.startswith(scope + "/")}
+    related = {}
+    for key, config in folder_configs.items():
+        if not any(w == "." or key == w or key.startswith(w + "/") for w in within_paths):
+            continue
+        f_arch = is_archived_path(key, folder_types)
+        f_dtype = folder_types.get(key, "unknown")
+        if f_dtype == "unknown":
+            f_dtype = effective_dir_type(key, folder_types)
+        if not matches_scope(f_arch, eff_scope):
+            continue
+        if not matches_dir_types(f_dtype, f_arch, dir_types):
+            continue
+        related[key] = config
     if findings:
         errors = [{**finding, "severity": "error"} for finding in findings]
         emit(Envelope.collection(meta, [], diagnostics=errors), output)
@@ -2162,8 +2438,10 @@ def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str,
     candidates, discarded = score_folder_configs(related, q)
     fields = selected_fields(("path", "title", "description", "score", "reason", "order"),
                              include, exclude, structural=("path",))
-    selected, next_cursor = page(candidates, [2, "docs suggest", ctx.dataset_id, scope, q, candidates, discarded],
-                                 limit, cursor)
+    selected, next_cursor = page(
+        candidates, [2, "docs suggest", ctx.dataset_id, within_paths, dir_types, eff_scope, q, candidates, discarded],
+        limit, cursor,
+    )
     meta.update(complete=True, total=len(candidates), returned=len(selected), truncated=next_cursor is not None,
                 next_cursor=next_cursor, query=q, threshold=0.25, discarded_total=len(discarded))
     response = Envelope.result(meta, {"items": [project_fields(row, fields) for row in selected],
@@ -2201,7 +2479,34 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         documents = payload["documents"]
         record_ids = {record["record_id"] for record in payload["records"]}
-        broken, total_links = audit_links(ctx.root, documents, record_ids, scope)
+        paths = {doc["path"] for doc in documents}
+        by_basename, _ = _basename_index(paths)
+        total_links = 0
+        broken = []
+        for doc in matching_documents(documents, scope, (), "markdown"):
+            source = doc["path"]
+            text = read_verified_text(ctx.root, source, doc["hash"])
+            for link in parse_markdown(text).links:
+                if link.is_wikilink:
+                    if not link.target:
+                        continue
+                    kind = "wikilink"
+                    exists = link.target in record_ids or bool(_wikilink_candidates(link.target, by_basename))
+                else:
+                    target = resolve_link_target(source, link.target, parsed=True)
+                    if target is None:
+                        continue
+                    kind = "md"
+                    exists = target in paths or link.target in record_ids
+                    if (not exists and ctx.ignore_matcher.has_rules
+                            and (source.startswith(("skills/", "skill/"))
+                                 or doc.get("doc_type") in {"agent-skill", "agent_skill", "skill"})):
+                        disk_target = ctx.root / target
+                        exists = is_within_root(ctx.root, disk_target) and disk_target.exists()
+                total_links += 1
+                if not exists:
+                    broken.append({"source": source, "target": link.target, "kind": kind,
+                                   "line": link.line, "column": link.column})
         selected, next_cursor = page(broken, [2, "docs links", ctx.dataset_id, payload["corpus_digest"], scope],
                                      limit, cursor)
     except TodocError as exc:
@@ -2217,6 +2522,9 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
 @click.option("--within", default=None)
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--depth", "--max-depth", "max_depth", type=click.IntRange(min=0), default=3)
 @click.option("--limit", type=click.IntRange(1, 1000), default=50)
 @click.option("--cursor")
@@ -2226,6 +2534,7 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--match", "match_q", default=None,
               help="Фильтр папок Фазой A скоринга (.config.json): score ≥ 0.25, порядок score → order → путь.")
 def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None,
+              dir_types_opt: tuple[str, ...], archive_scope: str | None,
               max_depth: int, limit: int, cursor: str | None, match_q: str | None,
               view: str, include: str | None, exclude: str | None) -> None:
     """Compact derived outline (folders + documents)."""
@@ -2233,9 +2542,11 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
     actual_view = view if view in ("tree", "flat") else "tree"
     meta["actual_view"] = actual_view
     try:
-        scope = normalize_scope(within or ".")
+        within_paths = normalize_scopes(within or ".")
+        tree_root = within_paths[0] if len(within_paths) == 1 else "."
+        scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
         fields = selected_fields(
-            ("id", "path", "kind", "title", "description", "order", "dir_type", "doc_type",
+            ("id", "path", "kind", "title", "description", "order", "dir_type", "archived", "doc_type",
              "format", "status", "parse_status", "tags", "updated", "hash"),
             include, exclude, structural=("id", "path", "kind"),
         )
@@ -2243,14 +2554,15 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
-        payload = ctx.read_index(sections=("folders",))
-        items, cfg_diags, digest = build_tree_items(payload, ctx.root, scope, max_depth, match_q)
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        items, cfg_diags, digest, eff_scope, dir_types = _tree_items(
+            ctx, within_paths, max_depth, match_q, dir_types_opt=dir_types_opt, archive_scope=archive_scope,
+        )
         if any(diagnostic["severity"] == "error" for diagnostic in cfg_diags):
             emit(Envelope.collection(meta, [], diagnostics=cfg_diags), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         rows, next_cursor = page(
-            items, [2, "docs tree", ctx.dataset_id, digest, scope, max_depth, match_q, items, cfg_diags],
+            items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q, items, cfg_diags],
             limit, cursor,
         )
     except TodocError as exc:
@@ -2262,8 +2574,69 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         cfg_diags.append({"code": "view.fallback", "severity": "info", "path": "",
                           "message": "The available views for docs tree are tree and flat."})
     projected = [project_fields(row, fields) for row in rows]
-    result = {"items": projected} if actual_view == "flat" else {"root": folder_tree(scope, projected)}
+    result = {"items": projected} if actual_view == "flat" else {"root": folder_tree(tree_root, projected)}
     emit(Envelope.result(meta, result, diagnostics=cfg_diags), output)
+
+
+def _tree_items(
+    ctx: DatasetContext,
+    within_paths: tuple[str, ...],
+    depth: int,
+    match_q: str | None,
+    *,
+    dir_types_opt: tuple[str, ...] = (),
+    archive_scope: str | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str, str, tuple[str, ...]]:
+    payload = ctx.read_index(sections=("folders",))
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    dir_types = parse_pipe_filter(
+        dir_types_opt,
+        allowed=_known_dir_types(ctx, payload),
+        unknown_code="usage.unknown_value",
+    )
+    eff_scope = resolve_archive_scope(
+        archive_scope,
+        explicit_scope=archive_scope is not None,
+        dir_types=dir_types,
+        within_paths=within_paths,
+        folder_types=folder_types,
+    )
+    folders = []
+    for raw_f in payload["folders"]:
+        if not any(within_depth(raw_f["path"], w, depth) for w in within_paths):
+            continue
+        f_arch = is_archived_path(raw_f["path"], folder_types)
+        f_dtype = raw_f["dir_type"] if raw_f["dir_type"] != "unknown" else effective_dir_type(raw_f["path"], folder_types)
+        if not matches_scope(f_arch, eff_scope):
+            continue
+        if not matches_dir_types(f_dtype, f_arch, dir_types):
+            continue
+        f = dict(raw_f)
+        f["archived"] = f_arch
+        folders.append(f)
+    documents = [
+        d for d in payload["documents"]
+        if any(within_depth(d["path"], w, depth) for w in within_paths)
+        and matches_scope(bool(d.get("archived", False)), eff_scope)
+        and matches_dir_types(str(d.get("dir_type", "unknown")), bool(d.get("archived", False)), dir_types)
+    ]
+    folder_configs, cfg_diags = load_folder_configs(ctx.root)
+    for f in folders:  # плоские поля из .config.json ближайшего СВОЕГО конфига (null без него)
+        fc = folder_configs.get(f["path"])
+        f["title"] = fc.title if fc else None
+        f["description"] = fc.description if fc else None
+        f["order"] = fc.order if fc else None
+    if match_q:
+        candidates, _discarded = score_folder_configs(folder_configs, match_q)
+        rank = {c["path"]: i for i, c in enumerate(candidates)}
+        folders = [f for f in folders if f["path"] in rank]
+        folders.sort(key=lambda f: rank[f["path"]])
+    items = [{"id": f["folder_id"], "kind": "folder", **f} for f in folders]
+    items.extend({
+        **d, "id": d["document_id"], "kind": "document", "parse_status": d["status"],
+        "status": d.get("lifecycle_status"),
+    } for d in documents)
+    return items, cfg_diags + _document_read_failures(payload, within_paths), payload["corpus_digest"], eff_scope, dir_types
 
 
 _FLOW_SECTIONS = ("state", "table", "mermaid", "lineage", "terms")
@@ -2600,6 +2973,7 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     schema = _record_schema(ctx, entity_type)
     plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types, record, existing_ids, existing_paths,
                               schema)
+    _ensure_not_ignored(ctx, plan.target_path)
     plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], plan.to_dict()])
     if_hash = _cas_precondition(if_hash, if_plan_hash)
     if if_hash is not None and if_hash != plan_hash:
@@ -2658,6 +3032,8 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--no-input", is_flag=True)
 @click.option("--entity-type", "entity_type", default=None)
 @click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="active", show_default=True,
+              help="Archive visibility scope.")
 @click.option("--since", default=None)
 @click.option("--until", default=None)
 @click.option("--relation", default=None)
@@ -2671,7 +3047,7 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None,
-                 entity_type_deprecated: str | None, since: str | None,
+                 entity_type_deprecated: str | None, archive_scope: str, since: str | None,
                  until: str | None, relation: str | None, limit: int,
                  attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                  tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
@@ -2686,7 +3062,8 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
         filters["date"] = {"$gte": since}
     if until:
         filters.setdefault("date", {})["$lte"] = until
-    candidates, predicate = _select_records(ctx, payload["records"], entity_type,
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), archive_scope)]
+    candidates, predicate = _select_records(ctx, scoped_records, entity_type,
                                              attributes, filter_file, tag_in, tag_all)
     if relation:
         rel_type, equals, target = relation.partition("=")
@@ -2696,11 +3073,11 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
                        if edge["type_id"] == rel_type and edge["target_id"] == target}
         candidates = [record for record in candidates if record["record_id"] in allowed_ids]
     try:
-        items, _total, _truncated = query_records(candidates, entity_type, filters, len(candidates))
+        items, _total, _truncated = query_records(candidates, entity_type, filters, len(candidates), scope=archive_scope)
     except TypeError as exc:
         raise ValidationError(f"Cannot compare record dates: {exc}", "filter.invalid") from exc
     _emit_records_page(ctx, payload, items, "records list", output, limit, cursor, view,
-                       include, exclude, [entity_type, since, until, relation, predicate])
+                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate])
 
 
 @records.command("status", cls=UnifiedCommand)
@@ -2778,6 +3155,8 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--query-file")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (overrides QuerySpec scope; default: active).")
 @click.option("--as-of", "as_of", default=None, help="Только записи, бывшие правдой на этот момент.")
 @click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
@@ -2788,27 +3167,30 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_file: str | None,
-                  as_of: str | None, attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
-                  tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
+                  archive_scope: str | None, as_of: str | None, attributes: tuple[tuple[str, str], ...],
+                  filter_file: Path | None, tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
                   include: str | None, exclude: str | None, cursor: str | None) -> None:
     """Run a saved QuerySpec and optional metadata conditions."""
-    if query_file is None and not any((attributes, filter_file, tag_in, tag_all)):
+    if query_file is None and not any((attributes, filter_file, tag_in, tag_all, archive_scope)):
         raise TodocError("Pass --query-file or a metadata filter.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
     spec = _query_spec(query_file) if query_file is not None else {}
+    eff_scope = archive_scope if archive_scope is not None else str(spec.get("scope", "active"))
     _require_record_type(ctx, spec.get("entity_type"))
     payload = ctx.read_index(sections=("records",))
-    candidates, predicate = _select_records(ctx, payload["records"], spec.get("entity_type"),
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), eff_scope)]
+    candidates, predicate = _select_records(ctx, scoped_records, spec.get("entity_type"),
                                              attributes, filter_file, tag_in, tag_all)
     try:
         items, _total, _truncated = query_records(candidates, spec.get("entity_type"),
-                                                  spec.get("filters"), len(candidates), as_of=as_of)
+                                                  spec.get("filters"), len(candidates), as_of=as_of, scope=eff_scope)
     except InvalidInstant as exc:
         raise ValidationError(str(exc), "temporal.invalid_instant") from exc
     except TypeError as exc:
         raise ValidationError(f"Cannot compare QuerySpec operands: {exc}", "query.invalid_file") from exc
     _emit_records_page(ctx, payload, items, "records query", output, spec.get("limit", 200), cursor, view,
-                       include, exclude, [spec.get("entity_type"), spec.get("filters"), as_of, predicate], as_of=as_of)
+                       include, exclude, [spec.get("entity_type"), spec.get("filters"), eff_scope, as_of, predicate],
+                       as_of=as_of)
 
 
 def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
@@ -2830,8 +3212,10 @@ def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list
     if failures := document_read_failures(payload, "."):
         emit(Envelope.collection(meta, [], diagnostics=failures), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
-    fields = selected_fields(("record_id", "entity_type", "dataset_id", "path", "hash", "data"),
-                             include, exclude, structural=("record_id", "path"))
+    allowed_fields = ("record_id", "entity_type", "dataset_id", "path", "hash", "data", "dir_type", "archived")
+    fields = selected_fields(allowed_fields, include, exclude, structural=("record_id", "path"))
+    if include is None:
+        fields = tuple(f for f in fields if f not in ("dir_type", "archived"))
     identities = [(item["path"], item["record_id"]) for item in items]
     rows, next_cursor = page(
         items, [2, command, ctx.dataset_id, payload["corpus_digest"], selection, identities], limit, cursor,
@@ -2857,7 +3241,7 @@ def _query_spec(path: str) -> dict[str, Any]:
     return value
 
 
-_QUERY_SPEC_KEYS = frozenset({"schema_version", "name", "entity_type", "filters", "limit", "sort_hint"})
+_QUERY_SPEC_KEYS = frozenset({"schema_version", "name", "entity_type", "filters", "limit", "sort_hint", "scope"})
 _QUERY_OPERATORS = frozenset({"$in", "$gte", "$lte"})
 
 
@@ -2873,6 +3257,8 @@ def _query_spec_problem(value: Any, errors: list[str] | None) -> str | None:
     for key in ("name", "sort_hint"):
         if key in value and not isinstance(value[key], str):
             return f"{key} must be a string"
+    if "scope" in value and value["scope"] not in SCOPES:
+        return f"scope must be one of {', '.join(SCOPES)}"
     entity_type = value.get("entity_type")
     if entity_type is not None and (not isinstance(entity_type, str) or not entity_type.strip()):
         return "entity_type must be a non-empty string"
@@ -2986,6 +3372,8 @@ def _select_records(
 @click.option("--group-by", default=None)
 @click.option("--entity-type", "entity_type", default=None, help="Entity type to aggregate.")
 @click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="active", show_default=True,
+              help="Archive visibility scope.")
 @click.option("--view", default="flat")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
@@ -2993,7 +3381,7 @@ def _select_records(
 @click.option("--cursor")
 def records_aggregate(roots: tuple[str, ...], output: str, no_input: bool, metric: str,
                       group_by: str | None, entity_type: str | None, entity_type_deprecated: str | None,
-                      view: str, include: str | None,
+                      archive_scope: str, view: str, include: str | None,
                       exclude: str | None, limit: int, cursor: str | None) -> None:
     """Sum a numeric field with units and source records for each group."""
     entity_type = _type_precondition(entity_type, entity_type_deprecated)
@@ -3005,14 +3393,17 @@ def records_aggregate(roots: tuple[str, ...], output: str, no_input: bool, metri
     metric_fields = descriptor.get("metric_fields")
     spec = metric_fields.get(metric) if isinstance(metric_fields, dict) else None
     result = aggregate_records(payload["records"], entity_type, metric, group_by,
-                               metric_spec=spec if isinstance(spec, dict) else None)
+                               metric_spec=spec if isinstance(spec, dict) else None, scope=archive_scope)
     rows = [{"group": key, "value": result["groups"][key], "unit": result["group_units"][key],
              "incoming_ids": result["group_incoming_ids"][key]} for key in sorted(result["groups"])]
     fields = selected_fields(("group", "value", "unit", "incoming_ids"), include, exclude,
                              structural=("group",))
     meta = _collection_meta("records aggregate")
-    meta.update(scope={"dataset_id": ctx.dataset_id, "type": entity_type, "metric": metric, "group_by": group_by},
-                requested_view=view)
+    meta.update(
+        scope={"dataset_id": ctx.dataset_id, "type": entity_type, "metric": metric, "group_by": group_by,
+               "archive_scope": archive_scope},
+        requested_view=view,
+    )
     items, next_cursor = page(rows, [2, "records aggregate", meta["scope"], payload["corpus_digest"], spec],
                               limit, cursor)
     meta.update(complete=True, total=len(rows), returned=len(items),
@@ -3299,6 +3690,41 @@ def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id:
 @click.pass_context
 def types(ctx: click.Context) -> None:
     """Type catalog."""
+
+
+@types.command("create", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--kind", type=click.Choice(["dir_type", "doc_type", "entity_type", "relation_type"]), required=True)
+@click.option("--id", "type_id", required=True, help="1–2 слова в snake_case (<= 40 символов).")
+@click.option("--description", default="", help="Краткое описание типа.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-plan-hash")
+def types_create(roots: tuple[str, ...], output: str, no_input: bool, kind: str, type_id: str,
+                 description: str, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+    """Создать дескриптор нового типа (строго snake_case, preview по умолчанию)."""
+    _check_action_flags(preview, apply_)
+    validate_type_id_for_create(type_id)
+    ctx = _single_context(roots, "types")
+    stores = {"dir_type": ctx.registry_types.dir_types, "doc_type": ctx.registry_types.doc_types,
+              "entity_type": ctx.registry_types.entity_types, "relation_type": ctx.registry_types.relation_types}
+    base = _type_base(ctx, kind, type_id)
+    if type_id in stores[kind] or base.exists():
+        raise ConflictError(f"{kind} {type_id!r} already exists.", "types.exists")
+    files = build_type_scaffold(ctx.dataset, kind, type_id, description)
+    plan_hash = selection_key([ctx.dataset_id, kind, type_id, sorted(files.items())])
+    if if_plan_hash is not None and if_plan_hash != plan_hash:
+        raise ConflictError("The type creation plan is stale.", "write.hash_mismatch")
+    if not apply_:
+        _emit_command_result(ctx, {"kind": kind, "type_id": type_id, "files": sorted(files),
+                                   "plan_hash": plan_hash, "preview": True, "applied": False}, output)
+        return
+    for rel_path, content in sorted(files.items()):
+        atomic_write(ctx.root / rel_path, content)
+    _emit_command_result(ctx, {"kind": kind, "type_id": type_id, "files": sorted(files),
+                               "plan_hash": plan_hash, "preview": False, "applied": True}, output)
 
 
 @types.command("list", cls=UnifiedCommand)
@@ -3658,13 +4084,15 @@ def status(roots: tuple[str, ...], output: str, no_input: bool) -> None:
     """Quick state snapshot (distinct from doctor)."""
     reports = []
     for ctx in _contexts(roots):
+        ctx.scan()
         snapshot = ctx.index_status()
         valid = snapshot.state == "valid"
         published = snapshot.meta or {}
         counts = published.get("counts", {}) if valid else {}
         reports.append({"dataset_id": ctx.dataset_id, "root": str(ctx.root), "index_built": valid, "index_state": snapshot.state,
                         "generation_id": published.get("generation_id"),
-                        "documents": counts.get("documents"), "records": counts.get("records")})
+                        "documents": counts.get("documents"), "records": counts.get("records"),
+                        "ignored": ctx.last_ignored_count})
     meta = {"command": "status", "scope": {"roots": [report["root"] for report in reports]}}
     response = Envelope.result(meta, {"datasets": reports})
     response.next_actions = [
@@ -3827,6 +4255,152 @@ def state_unset(roots: tuple[str, ...], output: str, no_input: bool, key: str,
                                "plan_hash": plan_hash, "applied": apply_}, output,
                          next_actions=[{"argv": _root_argv(roots) + ["state", "list"],
                                         "purpose": "Оставшиеся переменные"}] if removed else None)
+
+
+def _resolve_trace_target(
+    roots: tuple[str, ...], global_scope: bool
+) -> tuple[DatasetContext | None, dict[str, Any], Path]:
+    click_ctx = click.get_current_context()
+    prefs = command_preferences(click_ctx)
+    explicit_roots = roots or prefs.get("roots") or ()
+    if global_scope and explicit_roots:
+        raise ValidationError(
+            "Cannot combine --root with --global in trace commands.",
+            "trace.invalid_filter",
+        )
+    active = current_call()
+    cli_file = active.cli_file if active is not None else None
+    if global_scope:
+        cfg = resolve_logging_config(cli_file=cli_file)
+        return None, {"dataset_id": "global", "root": None}, log_file_for(None, cfg.log_file)
+    ds_ctx = _single_context(roots, "trace")
+    cfg = resolve_logging_config(
+        cli_file=cli_file,
+        dataset_id=ds_ctx.dataset_id,
+        dataset_logging=ds_ctx.dataset.get("logging"),
+        active_roots=[ds_ctx.root],
+    )
+    return ds_ctx, {"dataset_id": ds_ctx.dataset_id, "root": str(ds_ctx.root)}, log_file_for(ds_ctx.dataset_id, cfg.log_file)
+
+
+@cli.group("trace", cls=DiscoverableGroup)
+def trace() -> None:
+    """Просмотр, агрегация и очистка операционного журнала вызовов CLI."""
+
+
+@trace.command("tail", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Read global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--fields", "include", default=None)
+@click.option("--exclude-fields", "exclude", default=None)
+@click.option("--fields-help", is_flag=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
+@click.option("--cursor", default=None)
+@click.option("--view", default="flat", show_default=True)
+def trace_tail(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, include: str | None, exclude: str | None,
+    fields_help: bool, limit: int, cursor: str | None, view: str,
+) -> None:
+    """Bounded newest-first tail of operational CLI trace entries."""
+    if fields_help:
+        suppress_current_file_log()
+        emit(Envelope(
+            True,
+            {"meta": {"command": "trace tail", "scope": None}, "executed": False,
+             "result": {"fields": TRACE_ENTRY_FIELDS, "structural": ["call_id"]}},
+            schema_version=2, guidance={"profile": "ru", "mode": "compact", "items": []},
+        ), output)
+        return
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    wanted_cmds = sorted(split_values(commands))
+    wanted_sessions = sorted(split_values(sessions))
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=wanted_cmds,
+        sessions=wanted_sessions,
+        since=since,
+        until=until,
+    )
+    fields = selected_fields(TRACE_ENTRY_FIELDS, include, exclude, structural=("call_id",))
+    meta = _collection_meta("trace tail")
+    meta["requested_view"] = view
+    meta["scope"] = {**scope, "log_file": str(log_path)}
+    meta["corrupted_lines"] = corrupted
+    suppress_current_file_log()
+    _emit_flat_page(
+        meta, rows,
+        [1, "trace tail", scope["dataset_id"], str(log_path), level, wanted_cmds, wanted_sessions,
+         since, until, [row.get("call_id") for row in rows]],
+        fields, limit, cursor, output,
+    )
+
+
+@trace.command("stats", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Aggregate global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--top", "top_n", type=click.IntRange(1, 100), default=10, show_default=True)
+def trace_stats(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, top_n: int,
+) -> None:
+    """Aggregate operational trace statistics (errors, truncation, duration, sessions)."""
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=sorted(split_values(commands)),
+        sessions=sorted(split_values(sessions)),
+        since=since,
+        until=until,
+    )
+    summary = summarize_trace(rows, top_n=top_n, corrupted_lines=corrupted)
+    summary["log_file"] = str(log_path)
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace stats", "scope": scope}, summary), output)
+
+
+@trace.command("clear", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Clear global.jsonl instead of dataset trace.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-plan-hash", default=None)
+def trace_clear(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    preview: bool, apply_: bool, if_plan_hash: str | None,
+) -> None:
+    """Review-first removal of operational log and rotated backups."""
+    _check_action_flags(preview, apply_)
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    plan = plan_trace_clear(log_path)
+    plan_hash = selection_key(["trace.clear", scope["dataset_id"], str(log_path), plan["files"], plan["bytes_total"]])
+    if if_plan_hash is not None and if_plan_hash != plan_hash:
+        raise ConflictError("The trace clear plan is stale.", "write.hash_mismatch")
+    result = apply_trace_clear(log_path) if apply_ else {**plan, "files_removed": 0}
+    result["plan_hash"] = plan_hash
+    result["applied"] = apply_
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace clear", "scope": scope}, result), output)
 
 
 def _move_failure(exc: TodocError, command: str, output: str, roots: tuple[str, ...]) -> None:
@@ -3992,22 +4566,31 @@ def _configure_utf8_stdio() -> None:
 
 def main() -> None:
     _configure_utf8_stdio()
+    raw_argv = sys.argv[1:]
+    trace, token = begin_call(raw_argv, default_level="notice", **preparse_log_flags(raw_argv))
+    exit_code = 0
     try:
-        result = cli(standalone_mode=False)
-        if isinstance(result, int):
-            sys.exit(result)
-    except TodocError as exc:
-        ctx = getattr(exc, "cli_context", None)
-        if ctx is not None:
-            _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
-        _emit_error(exc.code, exc.message, exc.exit_code)
-    except click.ClickException as exc:
-        ctx = getattr(exc, "ctx", None)
-        if (isinstance(exc, click.UsageError) and ctx is not None
-                and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
-            _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
-        _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
-                    command_name(ctx) if ctx is not None else None)
+        try:
+            result = cli(standalone_mode=False)
+            if isinstance(result, int):
+                sys.exit(result)
+        except TodocError as exc:
+            ctx = getattr(exc, "cli_context", None)
+            if ctx is not None:
+                _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
+            _emit_error(exc.code, exc.message, exc.exit_code)
+        except click.ClickException as exc:
+            ctx = getattr(exc, "ctx", None)
+            if (isinstance(exc, click.UsageError) and ctx is not None
+                    and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
+                _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
+            _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
+                        command_name(ctx) if ctx is not None else None)
+    except SystemExit as exc:
+        exit_code = exc.code if isinstance(exc.code, int) else 1
+        raise
+    finally:
+        finalize_call(trace, token, exit_code=exit_code)
 
 
 if __name__ == "__main__":

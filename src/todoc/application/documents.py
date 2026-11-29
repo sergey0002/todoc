@@ -16,12 +16,15 @@ from todoc.application.filters import (
     compile_expression,
     filter_file_expression,
     matches_conditions,
+    matches_dir_types,
     matches_expression,
+    matches_scope,
+    parse_pipe_filter,
     tag_matches,
 )
 
 
-FIELDS = ("id", "path", "title", "doc_type", "status", "origin", "parse_status", "tags", "updated", "hash")
+FIELDS = ("id", "path", "title", "doc_type", "dir_type", "archived", "status", "origin", "parse_status", "tags", "updated", "hash")
 
 #: Max lines returned for a full (unbudgeted) section projection.
 SECTION_MAX_LINES = 40
@@ -41,12 +44,32 @@ def normalize_scope(within: str) -> str:
     return path.as_posix()
 
 
-def matching_documents(documents: list[dict[str, Any]], within: str, types: tuple[str, ...],
-                       file_format: str | None) -> list[dict[str, Any]]:
+def normalize_scopes(within: str) -> tuple[str, ...]:
+    if "|" not in within:
+        return (normalize_scope(within),)
+    return tuple(dict.fromkeys(normalize_scope(part) for part in parse_pipe_filter([within])))
+
+
+def _within_any(path: str, within: str | tuple[str, ...]) -> bool:
+    scopes = (within,) if isinstance(within, str) else within
+    return any(w == "." or path == w or path.startswith(w + "/") for w in scopes)
+
+
+def matching_documents(
+    documents: list[dict[str, Any]],
+    within: str | tuple[str, ...],
+    types: tuple[str, ...],
+    file_format: str | None,
+    *,
+    dir_types: tuple[str, ...] = (),
+    archive_scope: str = "all",
+) -> list[dict[str, Any]]:
     return [
         doc for doc in documents
-        if (within == "." or doc["path"] == within or doc["path"].startswith(within + "/"))
+        if _within_any(doc["path"], within)
         and (not types or doc["doc_type"] in types)
+        and matches_dir_types(str(doc.get("dir_type", "unknown")), bool(doc.get("archived", False)), dir_types)
+        and matches_scope(bool(doc.get("archived", False)), archive_scope)
         and (file_format is None or doc["format"] == file_format)
     ]
 
@@ -55,7 +78,11 @@ def select_document_attributes(
     candidates: list[dict[str, Any]], declared: dict[str, Any], attributes: tuple[tuple[str, str], ...],
     filter_file: Path | None, tag: str | None, any_tags: tuple[str, ...], all_tags: tuple[str, ...],
 ) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, Any], ...] | list[Any]]:
-    required_tags = (*all_tags, tag.casefold()) if tag is not None else all_tags
+    if tag is not None and "|" in tag:
+        any_tags = tuple(sorted(set(any_tags) | {part.casefold() for part in parse_pipe_filter([tag])}))
+        required_tags = all_tags
+    else:
+        required_tags = (*all_tags, tag.casefold()) if tag is not None else all_tags
     expression = filter_file_expression(filter_file)
     if expression is not None:
         compiled = compile_expression(
@@ -75,22 +102,27 @@ def select_document_attributes(
     ], conditions
 
 
-def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: str,
+def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: str | tuple[str, ...],
                    tag: str | None, any_tags: tuple[str, ...], all_tags: tuple[str, ...],
                    file_format: str | None, statuses: tuple[str, ...], status_missing: bool,
                    attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                    declared: dict[str, Any], limit: int, cursor: str | None,
-                   origin: str | None = None
+                   origin: str | None = None,
+                   dir_types: tuple[str, ...] = (),
+                   archive_scope: str = "active",
                    ) -> tuple[list[dict[str, Any]], int, str | None]:
-    candidates = matching_documents(payload["documents"], within, types, file_format)
+    candidates = matching_documents(
+        payload["documents"], within, types, file_format,
+        dir_types=dir_types, archive_scope=archive_scope,
+    )
     if origin is not None:
         candidates = [doc for doc in candidates if document_origin(doc) == origin]
     candidates, conditions = select_document_attributes(
         candidates, declared, attributes, filter_file, tag, any_tags, all_tags,
     )
     selection = [2, "docs list", payload["dataset_id"], payload["corpus_digest"], within,
-                 types, tag, any_tags, all_tags, file_format, sorted(set(statuses)), status_missing,
-                 conditions, origin]
+                 types, dir_types, archive_scope, tag, any_tags, all_tags, file_format,
+                 sorted(set(statuses)), status_missing, conditions, origin]
     items = []
     for doc in candidates:
         tags = doc.get("tags", [])
@@ -99,7 +131,9 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
             continue
         items.append({
             "id": doc["document_id"], "path": doc["path"], "title": doc["title"],
-            "doc_type": doc["doc_type"], "status": status, "origin": document_origin(doc),
+            "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
+            "archived": bool(doc.get("archived", False)),
+            "status": status, "origin": document_origin(doc),
             "parse_status": doc["status"], "tags": tags, "updated": doc.get("updated"),
             "hash": doc["hash"], "attributes": doc["attributes"],
         })

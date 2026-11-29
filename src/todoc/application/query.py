@@ -7,6 +7,7 @@ from collections import defaultdict, deque
 from typing import Any
 
 from todoc.application import temporal
+from todoc.application.filters import matches_scope
 from todoc.errors import ValidationError
 
 
@@ -38,13 +39,17 @@ def _matches(data: dict[str, Any], filters: dict[str, Any]) -> bool:
 
 def query_records(records: list[dict[str, Any]], entity_type: str | None = None,
                   filters: dict[str, Any] | None = None, limit: int = 200,
-                  as_of: str | None = None) -> tuple[list[dict[str, Any]], int, bool]:
+                  as_of: str | None = None, *, scope: str = "active") -> tuple[list[dict[str, Any]], int, bool]:
     """``as_of`` срезает выборку по времени правды: остаются записи, для которых
     ``valid_from <= T < valid_to`` и которые ещё не закрыты ``superseded_at``.
     Записи без темпоральных полей видны всегда — обратная совместимость (§10).
     """
     selected = temporal.records_as_of(records, as_of)
-    selected = [r for r in selected if entity_type is None or r.get("entity_type") == entity_type]
+    selected = [
+        r for r in selected
+        if (entity_type is None or r.get("entity_type") == entity_type)
+        and matches_scope(bool(r.get("archived", False)), scope)
+    ]
     if filters:
         selected = [r for r in selected if _matches(r.get("data") or {}, filters)]
     selected.sort(key=lambda r: str(r.get("record_id", "")))
@@ -54,7 +59,8 @@ def query_records(records: list[dict[str, Any]], entity_type: str | None = None,
 
 def aggregate_records(records: list[dict[str, Any]], entity_type: str, metric_field: str,
                       group_by: str | None = None,
-                      metric_spec: dict[str, Any] | None = None) -> dict[str, Any]:
+                      metric_spec: dict[str, Any] | None = None,
+                      *, scope: str = "active") -> dict[str, Any]:
     """Sum a numeric field, optionally grouped. Returns units/provenance.
 
     Units are checked **per group**: aggregating metrics measured in ``count``,
@@ -68,7 +74,11 @@ def aggregate_records(records: list[dict[str, Any]], entity_type: str, metric_fi
     says so in ``aggregation`` — a derived metric (``reps × weight_kg``) is a stored
     field or the caller's arithmetic, not something this function will invent.
     """
-    selected = [r for r in records if r.get("entity_type") == entity_type]
+    selected = [
+        r for r in records
+        if r.get("entity_type") == entity_type
+        and matches_scope(bool(r.get("archived", False)), scope)
+    ]
     if not selected:
         raise ValidationError(f"No records of type {entity_type!r}", "query.no_records")
     spec = metric_spec if isinstance(metric_spec, dict) else {}

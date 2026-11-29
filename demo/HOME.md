@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [moc, содержимого, датасета]
 ---
 
@@ -35,6 +35,9 @@ tags: [moc, содержимого, датасета]
 - [Пакет скилов волнового планирования без переделок (`BMAD v6/v7` + `GSD` + `Spec Kit` + `OpenSpec`) и CLI-механика волн](plan/bmad-wave-planning-skills.md) — **активен** (`status: active`, 9 задач): `doc_type: roadmap`, CLI-команды `todoc stale anchor/reanchor`, `todoc plan portfolio/bind`, секционный `docs edit` и 6 скилов `process/bmad/*` со связкой из `todoc-plan`.
 - [Закрытие открытого бэклога багов: волны 0–4](plan/open-bug-backlog-closure.md) — **активен** (`status: active`): 50 репортов (`open` 46 + `in_progress` 4), волны «сверка → безопасность → платформа → контракт CLI → демо», приёмочная матрица и DoD на каждый репорт.
 - [Транзакционный перенос документов `todoc docs move`](plan/docs-move-implementation.md) — **исполнен и закрыт** (`status: done`, 10/10 задач; явное подтверждение пользователя 2026-11-28). Безопасные edit-spans, полный read-set, overlay, история удаления, CAS-revert; границы v1 и матрица всех 25 идей/14 планов — внутри. BUG-070–074 исправлены, проверены и закрыты (`fixed`). Пакетная миграция проектов требует отдельного gate.
+- [Живая очередь работ: формат, попытки, привязки, скил и CLI](plan/agent-flow-queue-implementation.md) — **активен** (`status: active`, 12 задач), реализация начата по поручению пользователя; **T1–T4 выполнены** (baseline, общий commit/history metadata, пакет типа/application installer, pure модель/shared validation/readiness). Следующая T5 — переходы и error policy. CLI очередей пока не реализован. Error policy: ветка исправления/вопрос/явный retry; успешные шаги повторяются добавлением новых. Очередь не требует agent_flow; task_ref только read-through, mandatory unverified conformance блокирует done.
+- [Границы индексации `.todocignore`, таксономия `snake_case` с папкой `state` и семантика архива `archive`](plan/todocignore-state-and-archive-taxonomy.md) — **исполнен** (Задачи 1–10, Фазы 1–3, DoD 5/5; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-28): каскадный `.todocignore` (`pathspec>=1.0`, `74` вспомогательных файла скилов исключены из индекса `demo/`, `BUG-024` → `fixed`), `todoc ignore check` и `warning` на ссылки вне `skills/`, стандарт `1–2` слова `snake_case` (мягкий `warning` для старых типов, `error` для новых, `todoc types create`) + `dir_type: state` / `doc_type: state_doc` с переносом `demo/state/`, зарезервированный `dir_type: archive` с дефолтным скрытием архива `--scope active` в `docs` и `records` и OR-фильтром `--dir-type`.
+- [Настраиваемое логирование действий и вызовов CLI вне данных: `action_log` и `todoc trace`](plan/action-logging-implementation.md) — **исполнен** (Задачи 1–6, DoD 8/8; fm **done**, закрыт по команде пользователя, 2026-11-28): уровни `off/error/warning/notice/all` (дефолт `notice` в `main()`), корреляция `TODOC_SESSION_ID`/`--session-id`, JSONL с ротацией в `~/.local/state/todoc/logs/` (`fail-open`) и CLI-группа `todoc trace tail/stats/clear`.
 - [Единый CLI: выпуск и приёмка](notes/unified-cli-release.md) — метаданные, фильтры, виды вывода и порты хранения.
 - [Исследование BUG‑022](plan/metadata-overview-and-harness-efficiency.md) — исторический материал со статусом superseded. [Результаты приёмки](notes/unified-cli-release.md).
 - [Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах](plan/direct-edit-and-sync.md) — **исполнен** (Задачи 1–5, DoD 7/7; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-26): ядро `sync_files` и команда `todoc sync`, защита автособираемых витрин (`"generated": true` + `guidance` `P15`), скрытие `.todoc/history/` из Git (`BUG-012` → `fixed`) и перевод всех правил, скилов и 56 типов на прямую правку + `todoc sync`.
@@ -55,10 +58,12 @@ import`, оставлен на постоянку). Разделы описан�
 
 ### Баг-репорты (`bugs/`, doc_type `bug-report`)
 
-Срез после аудита move (2026-11-28): **529 индексируемых документов, 205 записей**
-(`todoc status --root demo`); **75 Markdown-баг-репортов**
+Срез после интеграции master и очередей T1–T4 (2026-11-28): **483 индексируемых документа, 216 записей** (ещё 74 файла исключены `.todocignore`)
+(`todoc status --root demo`); **80 Markdown-баг-репортов**
 (`docs list --type bug-report --origin document --limit 1000`, полный результат).
-Отчёты аудита плана (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
+Аудит плана очередей: [BUG-075–079](plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — открытые обязательства реализации; контракты и foundation T1–T4 реализованы, очередь целиком ещё не готова.
+
+Отчёты аудита move (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
 
 - [BUG-070: недоказанные координаты ссылок](bugs/bug-070-move-link-spans.md).
 - [BUG-071: история удаления и безопасность отката](bugs/bug-071-move-history-transaction-contract.md).
@@ -117,12 +122,12 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 - [Агентский стейт — state.json в движке](ideas/agent-state.md) — память рабочего состояния между сессиями вне данных; v1: только `context.current_project`. **Реализована** (fm done, 2026-11-26).
 
 - [Интероп-экспорты: DMN, ASL, Rasa](ideas/interop-exports.md) — конвертеры flow→ASL, rule→DMN 1.3, term→Rasa NLU без новых зависимостей. **Реализована** (fm done, 2026-11-26) — [план](plan/interop-exports-dmn-asl-rasa.md) исполнен (DoD 3/3), витрины в `exports/`.
-- [`.todocignore` — исключение посторонних файлов и папок по синтаксису gitignore](ideas/todocignore.md) — пакет `pathspec` (`GitIgnoreSpec`) и каскадные `.todocignore` вместо жёстких списков в коде; сквозной учёт в сканере, валидаторе, поиске, скилах, `explain-path` и `linkcheck`. **Зафиксирована** (fm captured, 2026-11-26).
+- [`.todocignore` — исключение посторонних файлов и папок по синтаксису gitignore](ideas/todocignore.md) — пакет `pathspec` (`GitIgnoreSpec`) и каскадные `.todocignore` вместо жёстких списков в коде; сквозной учёт в сканере, валидаторе, поиске, скилах, `explain-path` и `linkcheck`. **Реализована** (fm done, 2026-11-28 — [план](plan/todocignore-state-and-archive-taxonomy.md)).
 - [`todoc docs move` — транзакционный перенос документа с автоправкой ссылок и связей](ideas/docs-move.md) — перенос/переименование одной командой (`--preview`/`--apply`) с пересчётом всех входящих/исходящих ссылок, wikilinks, `source_path` записей, `derived_from` и индекса. **v1 реализована, проверена и закрыта**, fm done по подтверждению пользователя (2026-11-28 — [план](plan/docs-move-implementation.md)).
 - [Раздельные часы `valid_at` и `known_at` для би-темпоральных выборок](ideas/bitemporal-clocks.md) — учёт `observed_at`, разделение времени истинности (`--valid-at`) и времени знания (`--known-at`), скрытие закрытых `superseded_at` по умолчанию (`--include-superseded`). **Зафиксирована** (fm captured, 2026-11-26).
 - [`todoc folderize` — преобразование любой сущности в папку-домен с `.config.json`](ideas/entity-to-folder.md) — разворачивание документа или записи в одноимённую папку на том же месте, автогенерация `.config.json`, перенос сущности в корень с автоправкой ссылок и вложенный поиск `--within` по идее/плану/задачам. **Зафиксирована** (fm captured, 2026-11-26).
-- [Настраиваемое логирование действий и вызовов CLI (`error` / `warning` / `notice` / `all`)](ideas/action-logging.md) — структурированный JSONL-лог вне данных (`~/.local/state/todoc/logs/`) с ротацией, метриками всех вызовов для отладки и группой `todoc trace`. **Зафиксирована** (fm captured, 2026-11-26).
-- [Стандарт именования типов (`1–2` слова `snake_case`) и тип папки `state` (`AS-IS`)](ideas/type-naming-and-state-dir.md) — жёсткий формат `^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$` для всех `dir_type`/`entity_type`/`doc_type` и триада `idea → plan → state` для реальной картины мира. **Зафиксирована** (fm captured, 2026-11-26).
+- [Настраиваемое логирование действий и вызовов CLI (`error` / `warning` / `notice` / `all`)](ideas/action-logging.md) — структурированный JSONL-лог вне данных (`~/.local/state/todoc/logs/`) с ротацией, корреляцией `TODOC_SESSION_ID`, метриками всех вызовов для отладки и группой `todoc trace`. **Реализована** (fm **done**, 2026-11-28 — [план](plan/action-logging-implementation.md) исполнен, DoD 8/8).
+- [Стандарт именования типов (`1–2` слова `snake_case`) и тип папки `state` (`AS-IS`)](ideas/type-naming-and-state-dir.md) — жёсткий формат `^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$` для всех `dir_type`/`entity_type`/`doc_type` и триада `idea → plan → state` для реальной картины мира. **Реализована** (fm done, 2026-11-28 — [план](plan/todocignore-state-and-archive-taxonomy.md)).
 - [Сквозная система тегов (`todoc tags`, граф `has_tag` и фильтр `--tag-in`)](ideas/unified-tags-and-tag-graph.md) — единые теги для документов, записей и папок, двухшаговая разметка (`tags list` → `tags set`, порог `200` тегов), рёбра связей по тегам и выборки `--tag-in "x|y|z"` во всех командах. **Зафиксирована** (fm captured, 2026-11-26).
 - [`todoc tree` — типизированная проекция дерева в CLI со схлопыванием промежуточных папок](ideas/typed-tree-projection.md) — выборка в директории по `--dir-type`, `--doc-type`, `--entity-type`, `--format` через `|` со сжатием папок других типов и сохранением иерархии (`--within` / `--lineage-for`). **Зафиксирована** (fm captured, 2026-11-26).
 - [Переключаемые драйверы хранения кэша поиска и истории (`SQLite + FTS5 BM25` vs `JSON`/`JSONL`)](ideas/sqlite-storage-drivers.md) — раздельные БД `index.sqlite` (инкрементальный кэш `O(Δ)`, `FTS5 bm25()` + стемминг `RU+EN`, ранжирование выборок `-q ... --sort relevance --limit 100`) и `history.sqlite` с независимым переключением контуров. **Зафиксирована** (fm captured, 2026-11-26).
@@ -131,10 +136,11 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 - [CLI-команды волнового планирования (`todoc stale anchor/reanchor`, `todoc plan portfolio` и пакетный `todoc plan bind`)](ideas/wave-planning-cli-helpers.md) — детерминированная механика якорей свежести, рентгена сирот/дублей/файловых коллизий волн, секционных правок `docs edit` и сверки `git diff → state/`. **В плане** (fm planned, покрыта [bmad-wave-planning-skills](plan/bmad-wave-planning-skills.md), 2026-11-27).
 - [Самодокументируемое поле `guidance` для моделей во всех выводах CLI и переключаемый `i18n`-каталог подсказок](ideas/cli-model-guidance-and-hint-catalog.md) — принцип Конституции `P15`: коды ситуаций в коде, рекомендации со ссылками на скилы/доки в переключаемом каталоге (`JSON` + `CSV`), минимальный шум на успехе и подробная опора при ошибках. **В плане** (fm planned, покрыта [bmad-wave-planning-skills](plan/bmad-wave-planning-skills.md), 2026-11-27).
 - [Самодокументируемый CLI: единые виды вывода и фильтры](ideas/unified-cli-output.md) — единые виды `flat/tree/graph`, предсказуемые умолчания и подсказки в ответе CLI.
-- [Тип папки `archive` и семантика поиска по архиву в CLI](ideas/archive-dir-type.md) — зарезервированный `dir_type: archive`, правило `**/archive` и query-атрибуты `--dir-type`/`--scope` вместо `--within` для отделения актуального знания от истории. **Зафиксирована** (fm captured, 2026-11-28).
+- [Тип папки `archive` и семантика поиска по архиву в CLI](ideas/archive-dir-type.md) — зарезервированный `dir_type: archive`, правило `**/archive` и query-атрибуты `--dir-type`/`--scope` вместо `--within` для отделения актуального знания от истории. **Реализована** (fm done, 2026-11-28 — [план](plan/todocignore-state-and-archive-taxonomy.md)).
 - [Прямое редактирование файлов без дорогого `docs edit`, короткая команда финализации `todoc sync --apply <path>` и замена правил/промптов](ideas/direct-edit-and-git-sync.md) — отказ от принудительного построчного `docs edit --patch-file` во всех правилах/скилах/`prompts/edit.md` (`56` типов) в пользу прямой правки и одной короткой команды `todoc sync --apply <path>` (`updated:`, `history`, `parse_cache`, защита витрин + `guidance` `P15`, исключение `.todoc/history/` из Git). **Реализована** (Этап 1, fm **done**, 2026-11-26 — [план](plan/direct-edit-and-sync.md) исполнен; Этап 2 `--from-git`/`auto-docs`/`auto-review` отложен).
 - [Агентные флоу (`agent_flow`) — исполняемые деревья решений для агента поверх `flow`, квиз из рёбер и скил `flow-runner`](ideas/agent-flows.md) — специализированный исполняемый наследник `flow` (в любой папке по `P4`, с `enabled: bool` и `todoc flows clone`), пошаговый навигатор `todoc flows step` (`~100` токенов/шаг), стандартный квиз `ask-user` прямо из рёбер `edges` и универсальный скил `flow-runner` для любых доменов (ТРИЗ, Карпаты, ресёрч, штурм, разработка). **Зафиксирована** (fm captured, 2026-11-27).
 - [Сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize` (от идеи до петли аудита полноты)](ideas/dev-lifecycle-flow.md) — модульный граф `agent_flow:dev-lifecycle` с превращением идеи и плана в изолированные папки-домены (`todoc folderize` + `--within`), двойным аудитом свежести против мира, четырёхтактным циклом задачи (`task-exec`) и обязательной обратной петлёй аудита полноты перед `done`. **Зафиксирована** (fm captured, 2026-11-27).
+- [Живая флоу-очередь: маршрут конкретного выполнения со статусами этапов](ideas/agent-flow-queue.md) — изменяемые рабочие данные отдельно от методики agent_flow; граф этапов, результаты и продолжение между сессиями. **Запланирована** (fm planned, 2026-11-28; [12 задач](plan/agent-flow-queue-implementation.md)); план прошёл аудит, реализация начата: T1–T4 проверены, T5–T12 впереди; error policy и CLI ещё не реализованы.
 - [Независимая маркировка контекста и майнинг сессий (`#session-…#`/`#skill-…#`/`#rules-…#`)](ideas/context-marking-and-session-mining.md) — переносимое правило-указатель в рулесах харнеса + документ скила, обязательный к чтению; парсер транскриптов с драйверами Kilo/Cursor/OpenCode/Claude, древовидный `session.json`, подсчёт токенов, `feed.json` под бюджет и детекторы тупиковых шагов. **Зафиксирована** (fm captured, 2026-11-28).
 
 ## Гайды
@@ -156,23 +162,23 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 - [Ingest/query/write/lint](references/ingest-query-lint.md)
 - [Шаблоны страниц](references/page-templates.md)
 
-## Состояние системы (`docs/state/` → `references/state/`)
+## Состояние системы (`docs/state/` → `state/`)
 
-- [Оглавление](references/state/README.md)
-- [Обзор и статус MVP](references/state/01-overview.md)
-- [Архитектура](references/state/02-architecture.md)
-- [Справочник CLI](references/state/03-cli-reference.md)
-- [Конфигурация и типы](references/state/04-config-and-types.md)
-- [Форматы](references/state/05-formats.md)
-- [Валидация и диагностики](references/state/06-validation-and-diagnostics.md)
-- [Поиск и чтение](references/state/07-search-and-read.md)
-- [Записи и отношения](references/state/08-records-and-relations.md)
-- [Индекс и кэш](references/state/09-storage-and-index.md)
-- [Тесты и качество](references/state/10-testing-and-quality.md)
-- [Известные проблемы](references/state/11-known-issues.md)
-- [Работа агента](references/state/12-agent-operations.md)
-- [Демо-датасет](references/state/13-demo-dataset.md)
-- [Глоссарий](references/state/14-glossary.md)
+- [Оглавление](state/README.md)
+- [Обзор и статус MVP](state/01-overview.md)
+- [Архитектура](state/02-architecture.md)
+- [Справочник CLI](state/03-cli-reference.md)
+- [Конфигурация и типы](state/04-config-and-types.md)
+- [Форматы](state/05-formats.md)
+- [Валидация и диагностики](state/06-validation-and-diagnostics.md)
+- [Поиск и чтение](state/07-search-and-read.md)
+- [Записи и отношения](state/08-records-and-relations.md)
+- [Индекс и кэш](state/09-storage-and-index.md)
+- [Тесты и качество](state/10-testing-and-quality.md)
+- [Известные проблемы](state/11-known-issues.md)
+- [Работа агента](state/12-agent-operations.md)
+- [Демо-датасет](state/13-demo-dataset.md)
+- [Глоссарий](state/14-glossary.md)
 
 ## Архитектура
 

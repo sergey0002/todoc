@@ -4,7 +4,7 @@ title: "BUG-068: docs read без --fields отдаёт все headings вне �
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [bugs, bug-report, docs-read, budget]
 bug_id: BUG-068
 status: open

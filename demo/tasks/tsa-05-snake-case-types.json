@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:tsa-05-snake-case-types",
+  "entity_type": "task",
+  "title": "Задача 5: Валидация именования типов 1-2 слова snake_case (мягкий режим) и команда todoc types create",
+  "source": "user",
+  "status": "done",
+  "stage": "phase-2",
+  "created": "2026-11-28",
+  "description": "План plan/todocignore-state-and-archive-taxonomy.md, раздел 5, Задача 5.",
+  "origin": {
+    "project": "todocignore-state-and-archive-taxonomy"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-todocignore-state-archive"
+      }
+    }
+  ]
+}

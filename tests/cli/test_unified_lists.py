@@ -21,7 +21,7 @@ def collections(root, sample_md, sample_record, tmp_path, monkeypatch):
     monkeypatch.setattr("todoc.application.state.ALLOWED_KEYS_V1", ("context.current_project", "context.branch"))
     runner = CliRunner()
     for key in ("context.current_project", "context.branch"):
-        invoke(runner, root, "state", "set", key, "sample", "--apply")
+        invoke(runner, root, "state", "set", key, "sample", "--apply", "--log-level", "all")
     for title in ("Alpha", "Beta"):
         invoke(runner, root, "change", "open", "--title", title, "--apply")
     recorder = DatasetContext(root).history_recorder()
@@ -40,6 +40,7 @@ def collections(root, sample_md, sample_record, tmp_path, monkeypatch):
     (("records", "query"), "data", {"record_id", "path"}, True),
     (("types", "list"), "description", {"kind", "type_id"}, False),
     (("state", "list"), "value", {"key"}, False),
+    (("trace", "tail"), "command", {"call_id"}, False),
     (("change", "list"), "title", {"record_id", "path"}, False),
     (("log", "--path", "notes/design.md"), "kind", {"rev"}, False),
     (("timeline", "--path", "notes/design.md"), "kind", {"entry", "path"}, False),
@@ -84,6 +85,7 @@ def test_flat_collection_fallback_reports_effective_view(collections, formatter)
     ("records", "query"),
     ("types", "list"),
     ("state", "list"),
+    ("trace", "tail"),
     ("log", "--path", "notes/design.md"),
     ("timeline", "--path", "notes/design.md"),
     ("blame", "--path", "notes/design.md"),

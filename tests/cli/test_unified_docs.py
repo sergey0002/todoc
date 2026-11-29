@@ -58,9 +58,12 @@ def _tree(root: Path, *args: str):
 
 
 def test_tree_depth_and_scope(root, sample_md):
-    nested = root / "notes" / "archive"
+    nested = root / "notes" / "sub"
     nested.mkdir()
     (nested / "deep.md").write_text("# Deep\n", encoding="utf-8")
+    archived = root / "notes" / "archive"
+    archived.mkdir()
+    (archived / "old-deep.md").write_text("# Old Deep\n", encoding="utf-8")
     (root / "notes-old").mkdir()
     (root / "notes-old" / "old.md").write_text("# Old\n", encoding="utf-8")
     for flag in ("--depth", "--max-depth"):
@@ -69,7 +72,11 @@ def test_tree_depth_and_scope(root, sample_md):
         data = json.loads(result.stdout)["data"]
         assert data["meta"]["total"] == 3
         nodes = data["result"]["root"]["children"]
-        assert [item["path"] for item in nodes] == ["notes/archive", "notes/design.md"]
+        assert [item["path"] for item in nodes] == ["notes/sub", "notes/design.md"]
+    all_scope = json.loads(_tree(root, "--within", "notes/", "--depth", "1", "--scope", "all").output)["data"]
+    assert [item["path"] for item in all_scope["result"]["root"]["children"]] == [
+        "notes/archive", "notes/sub", "notes/design.md",
+    ]
     zero = json.loads(_tree(root, "--within", "notes", "--depth", "0").output)["data"]
     assert zero["meta"]["total"] == 1 and zero["result"]["root"]["children"] == []
 

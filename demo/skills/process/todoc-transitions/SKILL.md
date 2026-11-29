@@ -4,7 +4,7 @@ title: "Скил: переходы статуса"
 doc_type: agent-skill
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [skill, agent-skill, status, transitions]
 name: todoc-transitions
 description: "Use when any entity changes state — idea realized without a plan, guide outdated, decision cancelled, version replaced. Runs the consistency check first (edge exists, status stale), changes status via docs status / records status, keeps edge+status in one commit, never sets done/rejected/superseded without an explicit user phrase."
@@ -21,7 +21,8 @@ description: "Use when any entity changes state — idea realized without a plan
 1. Консистентность ДО: `todoc relations graph --root KB --from <id> --depth 1` — ребро есть, статус старый → довести переход; статус поменяли, ребра нет → добавить. Пары «ребро+статус» — одним коммитом.
 2. Смена статуса: md → `todoc docs status --root KB --id doc:<id> --set <value>`; JSON → `todoc records status --root KB --id <record_id> --set <value>`; набор — из allowed_statuses/enum типа, чужой статус не выдумывать.
 3. Замена версии: новый документ + ребро `supersedes` на старого → старому `--set superseded`.
-4. Терминальные статусы (`done`/`rejected`/`superseded`) — только после явной фразы пользователя; справочники без статуса не трогать; сомнение → спросить пользователя.
+4. Кристаллизация в `state/` (`idea → plan → state`): перед переводом плана в `done` убедиться, что фактическое поведение `AS-IS` отражено в `state/<slug>.md` (`doc_type: state_doc`) и синхронизировано через `todoc sync --apply`.
+5. Терминальные статусы (`done`/`rejected`/`superseded`) и перенос отработанных планов/задач в `archive/` (`dir_type: archive`, скрыт из дефолтного `--scope active`) — только после явной фразы пользователя; справочники без статуса не трогать; сомнение → спросить пользователя.
 
 ## Pitfalls
 

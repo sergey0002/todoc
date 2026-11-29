@@ -3,15 +3,15 @@
   "record_id": "document:15-benchmark",
   "entity_type": "document",
   "title": "Состояние: бенчмарк качества и сравнение с конкурентами",
-  "source_path": "references/state/15-benchmark.md",
-  "doc_type": "reference",
+  "source_path": "state/15-benchmark.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/15-benchmark.md",
   "lines": 174,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": [

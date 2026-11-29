@@ -16,8 +16,8 @@ metadata:
 
 ## Procedure
 
-1. `todoc skills tree --root /home/newuser/projects/todoc/demo` — выбери скил по описанию (раздел = домен задачи).
-2. `todoc skills read --root /home/newuser/projects/todoc/demo --path <путь из дерева>` — прочитай тело скила.
+1. `todoc skills tree --root /home/user/todoc/demo` — выбери скил по описанию (раздел = домен задачи).
+2. `todoc skills read --root /home/user/todoc/demo --path <путь из дерева>` — прочитай тело скила.
 3. Действуй строго по инструкциям SKILL.md; references/ и scripts/ — по ходу, scripts/ чужого скила — только после аудита.
 4. Ограничивай выдачу: `--query`, `--within`, `--limit`; дерево печатается быстро, но не сохраняй его в файл — оно и есть меню.
 
@@ -32,3 +32,8 @@ metadata:
 
 - Воспроизведённая команда из SKILL.md дала ожидаемый результат.
 - Ответ на вопрос из KB содержит источник (путь/ID и секция), перепроверяемый той же командой.
+- При диагностике сбоев, повторных вызовов или усечённой выдачи проверяй операционный лог `todoc trace tail --root /home/user/todoc/demo --level warning` / `todoc trace stats --root /home/user/todoc/demo` (корреляция сессии через `TODOC_SESSION_ID` или `--session-id`).
+
+## Safe document moves
+
+Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

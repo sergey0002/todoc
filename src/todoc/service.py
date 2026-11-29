@@ -2,10 +2,18 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from collections.abc import Mapping
+from pathlib import Path, PurePosixPath
+import time
 from typing import Any
 
+from todoc.adapters.filesystem.ignore import load_ignore_matcher
 from todoc.adapters.filesystem.scanner import scan_dataset
+from todoc.application.action_log import (
+    record_dataset_opened,
+    record_index_usage,
+    record_scan_metrics,
+)
 from todoc.application.history import observe_external_changes, open_backend, record_write
 from todoc.application.fingerprint import source_fingerprint
 from todoc.application.storage import (
@@ -19,6 +27,27 @@ from todoc.domain.models import Document, Folder
 from todoc.errors import EXIT_USAGE, IncompleteError, TodocError, ValidationError
 from todoc.typing_system.descriptors import TypeRegistry
 from todoc.typing_system.resolver import RESERVED_DIR_TYPES, resolve_type
+
+
+def is_archived_path(rel_path: str, folder_types: Mapping[str, str]) -> bool:
+    """Return True if ``rel_path`` (or any ancestor folder) has ``dir_type == 'archive'``."""
+    cur = PurePosixPath(rel_path)
+    while str(cur) not in ("", "."):
+        if folder_types.get(cur.as_posix()) == "archive":
+            return True
+        cur = cur.parent
+    return False
+
+
+def effective_dir_type(rel_path: str, folder_types: Mapping[str, str]) -> str:
+    """Nearest non-'unknown' ancestor ``dir_type`` for a document or record path."""
+    cur = PurePosixPath(rel_path).parent
+    while str(cur) not in ("", "."):
+        dtype = folder_types.get(cur.as_posix(), "unknown")
+        if dtype != "unknown":
+            return dtype
+        cur = cur.parent
+    return folder_types.get(".", "unknown")
 
 
 class HistoryRecorder:
@@ -37,9 +66,9 @@ class HistoryRecorder:
         self.change_id = change_id
         self.store = store if store is not None else default_history_store(root)
 
-    def record(self, rel_path: str, before: bytes | None, after: bytes, kind: str, basis: str = "") -> None:
-        record_write(self.root, rel_path, before, after, kind=kind, basis=basis,
-                     backend=self.backend, git_head=self.git_head, change_id=self.change_id, store=self.store)
+    def record(self, rel_path: str, before: bytes | None, after: bytes, kind: str, basis: str = "") -> str | None:
+        return record_write(self.root, rel_path, before, after, kind=kind, basis=basis,
+                            backend=self.backend, git_head=self.git_head, change_id=self.change_id, store=self.store)
 
 
 class DatasetContext:
@@ -48,6 +77,7 @@ class DatasetContext:
         self.root = root.resolve()
         self.dataset = load_dataset(self.root)
         self.dataset_id = self.dataset["dataset_id"]
+        record_dataset_opened(self.dataset_id, self.root, self.dataset.get("logging"))
         self.dir_rules, self.doc_rules = load_rules(self.root, self.dataset)
         self.registry_types = TypeRegistry()
         self.registry_types.load(self.root, self.dataset)
@@ -55,6 +85,8 @@ class DatasetContext:
         self.store: IndexStore = index_store if index_store is not None else default_index(self.root)
         self.parse_cache: ParseCache = parse_cache if parse_cache is not None else default_parse_cache(self.root)
         self.history_store: HistoryStore = history_store if history_store is not None else default_history_store(self.root)
+        self.ignore_matcher, self.ignore_diagnostics = load_ignore_matcher(self.root)
+        self.last_ignored_count = 0
 
     def scan_and_validate(self, scanned: tuple[Any, Any] | None = None, *,
                           write_cache: bool = True, check_content: bool = True,
@@ -72,7 +104,15 @@ class DatasetContext:
         diags, doc_info = validate_dataset(self.root, self.dataset, scanned_files, self.dir_rules, self.doc_rules,
                                            registry=self.registry_types, write_cache=write_cache,
                                            parse_cache=self.parse_cache, check_content=check_content,
-                                           verify_sources=verify_sources, overlay=overlay, deleted=deleted)
+                                           verify_sources=verify_sources,
+                                           ignore_matcher=self.ignore_matcher,
+                                           overlay=overlay, deleted=deleted)
+        for ig_diag in self.ignore_diagnostics:
+            diags.append({
+                **ig_diag,
+                "dataset_id": self.dataset_id,
+                "id": stable_id(ig_diag["path"], ig_diag["code"], ig_diag["message"]),
+            })
 
         folders: list[dict[str, Any]] = []
         for folder in scanned_folders:
@@ -91,6 +131,7 @@ class DatasetContext:
             parent = str(Path(folder.rel_path).parent.as_posix()) if folder.rel_path != "." else None
             folders.append(Folder(folder_id, self.dataset_id, folder.rel_path, f"folder:{parent}" if parent and parent != "." else None, dir_type, source).to_dict())
 
+        folder_types = {f["path"]: f["dir_type"] for f in folders}
         documents: list[dict[str, Any]] = []
         for scanned in scanned_files:
             info = doc_info.get(scanned.rel_path, {})
@@ -108,6 +149,8 @@ class DatasetContext:
             updated = front_matter.get("updated")
             tags = front_matter.get("tags")
             documents[-1].update(
+                dir_type=effective_dir_type(scanned.rel_path, folder_types),
+                archived=is_archived_path(scanned.rel_path, folder_types),
                 attributes=front_matter,
                 headings=info.get("headings", []),
                 managed_metadata=info.get("managed_metadata", False),
@@ -126,7 +169,8 @@ class DatasetContext:
                 continue
             value, text = parsed
             records.append({"record_id": str(value["record_id"]), "entity_type": str(value.get("entity_type", "")),
-                            "dataset_id": self.dataset_id, "path": doc["path"], "hash": doc["hash"], "data": value})
+                            "dataset_id": self.dataset_id, "path": doc["path"], "hash": doc["hash"],
+                            "dir_type": doc["dir_type"], "archived": doc["archived"], "data": value})
             record_texts[doc["path"]] = text
             record_relations = value.get("relations") or []
             if not isinstance(record_relations, list):
@@ -177,14 +221,27 @@ class DatasetContext:
             mode = str(section["mode"])
         backend = self.history_recorder().backend
         return observe_external_changes(self.root, [(f.rel_path, f.hash) for f in scanned_files],
-                                        backend=backend, mode=mode, store=self.history_store)
+                                        backend=backend, mode=mode, store=self.history_store,
+                                        ignore_matcher=self.ignore_matcher)
+
+    def _fingerprint(self, scanned: tuple[Any, Any]) -> str:
+        return source_fingerprint(self.root, *scanned, ignore_files=self.ignore_matcher.ignore_files)
 
     def scan(self, *, strict: bool = False) -> tuple[Any, Any]:
         """Walk the corpus once, reusing cached hashes for files whose mtime+size held."""
+        self.ignore_matcher, self.ignore_diagnostics = load_ignore_matcher(self.root)
         follow = bool(self.dataset.get("follow_symlinks", False))
         max_bytes = int((self.dataset.get("limits") or {}).get("max_file_bytes", 10485760))
-        return scan_dataset(self.root, follow_symlinks=follow, max_file_bytes=max_bytes,
-                            hash_cache=None if strict else self.store.read_stats(), strict=strict)
+        stats: dict[str, int] = {}
+        t0 = time.perf_counter()
+        folders, files = scan_dataset(
+            self.root, follow_symlinks=follow, max_file_bytes=max_bytes,
+            hash_cache=None if strict else self.store.read_stats(), strict=strict,
+            ignore_matcher=self.ignore_matcher, stats=stats,
+        )
+        self.last_ignored_count = stats.get("ignored", 0)
+        record_scan_metrics((time.perf_counter() - t0) * 1000.0, len(files), stats.get("hash_cache_hits", 0))
+        return folders, files
 
     def index_status(self) -> IndexStatus:
         return self.store.inspect(self.dataset_id)
@@ -201,18 +258,21 @@ class DatasetContext:
 
         try:
             scanned = self.scan(strict=True)
-            digest = source_fingerprint(self.root, *scanned)
+            digest = self._fingerprint(scanned)
             current = self.store.read_snapshot(SnapshotQuery(self.dataset_id, digest, requested))
             manifest = {file.rel_path: file.hash for file in scanned[1]}
             if (current is not None
                     and {doc.get("path"): doc.get("hash") for doc in current["documents"]} == manifest
-                    and all({"document_id", "path", "hash", "format", "title", "status", "doc_type"} <= doc.keys()
+                    and all({"document_id", "path", "hash", "format", "title", "status", "doc_type",
+                             "dir_type", "archived"} <= doc.keys()
                             and isinstance(doc.get("attributes"), dict) and isinstance(doc.get("headings"), list)
                             and "managed_metadata" in doc
                             for doc in current["documents"])
                     and all("source_path" in edge for edge in current.get("relations", []))):
+                record_index_usage(reused=True)
                 payload = current
             else:
+                record_index_usage(reused=False)
                 folders, documents, records, relations, diagnostics = self.scan_and_validate(
                     scanned, write_cache=False, check_content=read_mentions, verify_sources=True
                 )
@@ -223,7 +283,7 @@ class DatasetContext:
                     if read_mentions else [],
                 }
                 payload = {name: payload[name] for name in requested}
-            if source_fingerprint(self.root, *self.scan(strict=True)) != digest:
+            if self._fingerprint(self.scan(strict=True)) != digest:
                 raise IncompleteError("Dataset changed while reading.")
         except OSError as exc:
             raise IncompleteError(f"Dataset could not be read: {exc.strerror or type(exc).__name__}") from exc
@@ -234,7 +294,7 @@ class DatasetContext:
             collections = self.scan_and_validate(scanned, verify_sources=True)
             folders, documents, records, relations, diagnostics = collections
             mentions = self.build_mentions(scanned, records, folders, documents, verify_sources=True)
-            if source_fingerprint(self.root, *self.scan(strict=True)) != digest:
+            if self._fingerprint(self.scan(strict=True)) != digest:
                 raise IncompleteError("Dataset changed during index construction. Retry the rebuild.", "read.changed")
             generation = self.store.publish(self.dataset, folders, documents, records, relations,
                                             diagnostics, digest, mentions=mentions)
@@ -256,12 +316,13 @@ class DatasetContext:
     def rebuild_index(self, force: bool = True, observe: bool = True) -> dict[str, Any]:
         """Recompute and publish the snapshot. ``force=False`` reuses a valid one."""
         scanned = self.scan(strict=True)
-        digest = source_fingerprint(self.root, *scanned)
+        digest = self._fingerprint(scanned)
         if not force:
             meta = self.store.read_current_meta()
             if meta and meta.get("corpus_digest") == digest:
                 existing = self.store.load_current()
                 if existing is not None and existing.get("dataset_id") == self.dataset_id:
+                    record_index_usage(reused=True)
                     return {"dataset_id": self.dataset_id, "generation_id": existing.get("generation_id"),
                             "corpus_digest": digest, "reused": True,
                             "folders": len(existing.get("folders") or []),
@@ -272,6 +333,7 @@ class DatasetContext:
         gen_id, (folders, documents, records, relations, diagnostics) = self._publish_index(
             scanned, digest, observe=observe,
         )
+        record_index_usage(reused=False)
         return {"dataset_id": self.dataset_id, "generation_id": gen_id, "corpus_digest": digest,
                 "reused": False, "folders": len(folders), "documents": len(documents),
                 "records": len(records), "relations": len(relations), "diagnostics": len(diagnostics)}
@@ -290,13 +352,15 @@ class DatasetContext:
         if mode == "readonly":
             return self.read_index()
         scanned = self.scan(strict=True)
-        digest = source_fingerprint(self.root, *scanned)
+        digest = self._fingerprint(scanned)
         meta = self.store.read_current_meta()
         if meta and meta.get("corpus_digest") == digest:
             payload = self.store.load_current()
             if payload is not None and payload.get("dataset_id") == self.dataset_id:
+                record_index_usage(reused=True)
                 return payload
         self._publish_index(scanned, digest, observe=True)
+        record_index_usage(reused=False)
         payload = self.store.load_current()
         if payload is None:
             raise IncompleteError("Index publish produced no readable snapshot. Run `todoc index rebuild`.")

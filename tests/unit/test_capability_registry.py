@@ -50,7 +50,7 @@ def test_registry_matches_click_tree() -> None:
     click_leaves = {" ".join(path) for path in _leaves()}
     registry_leaves = {" ".join(entry.path) for entry in leaves}
     assert click_leaves == registry_leaves
-    assert len(leaves) == 69
+    assert len(leaves) == 74
 
 
 def test_every_command_has_valid_metadata() -> None:
@@ -84,7 +84,7 @@ def test_registry_vs_cli_reference_document() -> None:
     headings = set(re.findall(r"^### (.+)$", REFERENCE.read_text(encoding="utf-8"), re.M))
     # The reference documents the root plus every leaf/group command.
     assert registry_leaves.issubset(headings)
-    assert len(registry_leaves) == 69
+    assert len(registry_leaves) == 74
 
 
 def test_canonical_launch_keys_exist() -> None:
@@ -131,3 +131,25 @@ def test_metadata_for_default_is_read() -> None:
     meta = metadata_for(("docs", "read"))
     assert meta.effect == EFFECT_READ
     assert meta.next_actions == ()
+
+
+def test_unified_command_keeps_explicit_log_level() -> None:
+    """A command that declares --log-level itself is not given a duplicate."""
+    import click
+    from todoc.output.capabilities import UnifiedCommand
+
+    @click.group()
+    def root_group() -> None:
+        pass
+
+    @root_group.command(cls=UnifiedCommand)
+    @click.option("--log-level", default=None)
+    def read() -> None:
+        click.echo("ok")
+
+    from click.testing import CliRunner
+
+    result = CliRunner().invoke(root_group, ["read"])
+    assert result.exit_code == 0 and result.output == "ok\n"
+    log_levels = [p.name for p in read.params if p.name == "log_level"]
+    assert len(log_levels) == 1

@@ -18,10 +18,11 @@ from pathlib import Path
 from typing import Any
 
 from todoc.adapters.filesystem.scanner import file_hash, is_within_root
+from todoc.application.action_log import record_history_event
 from todoc.application.storage import HistoryStore
 from todoc.composition import default_history_backend, default_history_store, open_history_backend
 from todoc.domain.models import Diagnostic
-from todoc.errors import AccessError, ConflictError, IncompleteError, TodocError
+from todoc.errors import AccessError, ConflictError, IncompleteError, TodocError, ValidationError
 
 SCHEMA_VERSION = 1
 
@@ -53,7 +54,9 @@ def configured_backend(dataset: dict[str, Any]) -> str | None:
 
 
 def open_backend(root: Path, dataset: dict[str, Any] | None) -> tuple[Any, str | None]:
-    return open_history_backend(root, configured_backend(dataset or {}))
+    backend, degraded = open_history_backend(root, configured_backend(dataset or {}))
+    record_history_event(degraded=bool(degraded))
+    return backend, degraded
 
 
 # --- запись события ----------------------------------------------------------
@@ -112,10 +115,12 @@ def record_write(root: Path, rel_path: str, before: bytes | None, after: bytes, 
         if extra:
             entry.update(extra)
 
-        return storage.append_event({
+        rev = storage.append_event({
             "schema_version": SCHEMA_VERSION, "at": _utc_now(), "kind": kind, "actor": actor,
             "change_id": change_id, "paths": [entry], "basis": basis,
         })
+        record_history_event(rev=rev, change_id=change_id)
+        return rev
 
 
 def _last_revision_for(store: HistoryStore, rel_path: str, *, strict: bool = False) -> str | None:
@@ -494,7 +499,8 @@ EXTERNAL_CHANGE = "external.change"
 
 def observe_external_changes(root: Path, files: list[tuple[str, str]], *,
                              backend: Any | None = None, mode: str = "observed",
-                             store: HistoryStore | None = None) -> list[str]:
+                             store: HistoryStore | None = None,
+                             ignore_matcher: Any = None) -> list[str]:
     """Режим ``observed``: внешняя правка фиксируется событием, а не теряется молча.
 
     ``files`` — пары ``(rel_path, hash)`` из сканирования. Событие пишется только когда
@@ -537,6 +543,8 @@ def observe_external_changes(root: Path, files: list[tuple[str, str]], *,
             # Без базовой линии путь просто неизвестен истории: объявлять его внешней
             # правкой нельзя, иначе первый скан после первой записи пометил бы весь корпус.
         for rel_path in last:
+            if ignore_matcher is not None and ignore_matcher.is_ignored(rel_path):
+                continue
             # Внешнее удаление: путь был в журнале, но из корпуса исчез и на диске его нет.
             if rel_path not in seen and last[rel_path] and not (root / rel_path).exists():
                 revs.append(_append_observed(storage, rel_path, "", head))
@@ -641,6 +649,7 @@ def adopt(root: Path, files: list[dict[str, Any]], *, store: HistoryStore | None
         rev = storage.append_event({"schema_version": SCHEMA_VERSION, "at": _utc_now(),
                                           "kind": "snapshot", "actor": "cli", "change_id": None,
                                           "paths": entries, "basis": "history adopt"})
+        record_history_event(rev=rev)
         refs["head"] = rev
         try:
             storage.write_refs(refs)
@@ -669,20 +678,38 @@ def journal_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]:
     return diagnostics
 
 
+def _event_metadata(metadata: dict | None) -> dict | None:
+    """Validate and detach optional event metadata before any source publication."""
+    if metadata is None:
+        return None
+    try:
+        if not isinstance(metadata, dict):
+            raise ValueError('Expected a JSON object.')
+        value = json.loads(json.dumps(metadata, allow_nan=False))
+        if value != metadata:
+            raise ValueError('Metadata must use JSON-native values and string keys.')
+    except (TypeError, ValueError) as exc:
+        raise ValidationError('Invalid event metadata: ' + str(exc), 'history.metadata_invalid') from exc
+    return value
+
+
 def record_event(root: Path, entries: list[dict[str, Any]], *, kind: str,
                  change_id: str | None = None, backend: Any = None,
-                 store: HistoryStore | None = None, basis: str = "") -> str:
+                 store: HistoryStore | None = None, basis: str = "",
+                 metadata: dict | None = None) -> str:
     """Record an exact multi-path operation; existing files always get snapshots."""
     storage = store if store is not None else default_history_store(root)
     with storage.transaction():
         return _record_event_locked(root, entries, kind=kind, change_id=change_id,
-                                    backend=backend, store=storage, basis=basis)
+                                    backend=backend, store=storage, basis=basis, metadata=metadata)
 
 
 def _record_event_locked(root: Path, entries: list[dict[str, Any]], *, kind: str,
                          change_id: str | None, backend: Any, store: HistoryStore,
-                         basis: str = "", reverts_rev: str | None = None) -> str:
+                         basis: str = "", reverts_rev: str | None = None,
+                         metadata: dict | None = None) -> str:
     # Caller already owns the history transaction. Never recursively lock it.
+    metadata = _event_metadata(metadata)
     store.read_events(strict=True)
     backend = backend or default_history_backend(root)
     head = backend.head()
@@ -698,9 +725,13 @@ def _record_event_locked(root: Path, entries: list[dict[str, Any]], *, kind: str
                                                (after or b'').decode('utf-8', 'replace'))})
     event = {'schema_version': SCHEMA_VERSION, 'at': _utc_now(), 'kind': kind, 'actor': 'cli',
              'change_id': change_id, 'paths': paths, 'basis': basis}
+    if metadata is not None:
+        event['metadata'] = metadata
     if reverts_rev is not None:
         event['reverts_rev'] = reverts_rev
-    return store.append_event(event)
+    rev = store.append_event(event)
+    record_history_event(rev=rev, change_id=change_id)
+    return rev
 
 
 def plan_revert_event(ctx: Any, change_id: str) -> dict[str, Any]:

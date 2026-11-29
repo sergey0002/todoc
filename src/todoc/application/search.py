@@ -9,6 +9,7 @@ from typing import Any
 
 from todoc.adapters.filesystem.scanner import read_verified_text
 from todoc.adapters.formats.markdown import Heading, heading_path_for, parse_markdown
+from todoc.application.filters import matches_dir_types, matches_scope
 from todoc.application.folder_config import load_folder_configs
 from todoc.application.ranker import DEFAULT_RANKER_REGISTRY, RankingContext
 from todoc.domain.models import SearchHit
@@ -137,6 +138,8 @@ def search_documents(
     *,
     verify_sources: bool = False,
     projection_cache: dict[tuple[str, str], tuple[str, str, dict[str, Any], list[Heading]]] | None = None,
+    scope: str = "active",
+    dir_types: tuple[str, ...] = (),
 ) -> tuple[list[SearchHit], int, bool]:
     """Return (hits, total, truncated). Deterministic rank, tie-break by id.
 
@@ -164,6 +167,10 @@ def search_documents(
     candidates: list[tuple[int, dict[str, Any], str, list[str], list[Heading]]] = []
     for doc in documents:
         if doc.get("status") not in ("ok", None):
+            continue
+        if not matches_scope(bool(doc.get("archived", False)), scope):
+            continue
+        if not matches_dir_types(str(doc.get("dir_type", "unknown")), bool(doc.get("archived", False)), dir_types):
             continue
         if doc_type is not None and doc.get("doc_type") != doc_type:
             continue

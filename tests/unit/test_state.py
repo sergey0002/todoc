@@ -50,7 +50,7 @@ def test_unknown_key_rejected(tmp_path):
     with pytest.raises(ValidationError) as err:
         set_var("dataset-x", "foo.bar", "x")
     assert err.value.code == "state.unknown_key"
-    assert ALLOWED_KEYS_V1 == ("context.current_project",)
+    assert ALLOWED_KEYS_V1 == ("context.current_project", "log.level")
 
 
 def test_unknown_key_rejected_on_get_and_unset():

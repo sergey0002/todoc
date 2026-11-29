@@ -3,11 +3,11 @@ id: doc:ideas/action-logging.md
 title: "Идея: настраиваемое логирование всех действий и вызовов CLI (error / warning / notice / all) вне данных"
 doc_type: idea
 lang: ru
-status: captured
+status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, logging, trace, debug, cli, observability, отладка]
-related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]"]
+related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[action-logging-implementation]]"]
 ---
 
 # Идея: настраиваемое логирование всех действий и вызовов CLI (`error` / `warning` / `notice` / `all`)
@@ -15,7 +15,7 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-m
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/action-logging.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `planned` (перешла в план [`plan/action-logging-implementation.md`](../plan/action-logging-implementation.md), 2026-11-28)
 
 ## Суть
 
@@ -111,23 +111,20 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-m
    - Команды чтения, фильтрации и агрегации операционного лога для разбора сессий агента.
    - *Acceptance:* `100%` branch coverage, `todoc validate --root demo --all` = `0` диагностик.
 
-## Открытые вопросы
+## Решённые вопросы (закрыты при переходе в план)
 
-- **Дефолтный уровень из коробки:** сделать дефолтом `notice` (сразу логируются ошибки, предупреждения и мутации без ручного включения) или `off`/`error` (нулевой дисковый след в `~/.local/state/todoc/logs/` до явного включения)? Рекомендация — `notice` с компактным лимитом ротации.
-- **Корреляция вызовов одной агентской сессии (`session_id`):** стоит ли поддерживать необязательную переменную окружения `TODOC_SESSION_ID` (которую агент или обёртка может выставить один раз на сессию), чтобы `todoc trace stats` умел группировать вызовы по конкретной сессии?
+- **Дефолтный уровень из коробки (`notice` в `main()`, `off` в прямом `cli()`):** для реальных запусков CLI через `main()` (`todoc …` / `python -m todoc …`) встроенным дефолтом принят уровень **`notice`** с ротацией `max_bytes = 10 МБ`, `backup_count = 3` и строгим `fail-open` при `OSError` (в том числе на read-only файловых системах). При прямом вызове Click-команды `cli()` из Python вне `main()` без явных источников (`--log-level`, `TODOC_LOG_LEVEL`, `state.json:log.level`, `dataset.json:logging.level`) действует `off`, что сохраняет контрактные инварианты in-process `CliRunner`-тестов (`test_cli_contract.py`).
+- **Корреляция вызовов одной агентской сессии (`session_id`):** включена в v1. Поддерживаются необязательная переменная окружения `TODOC_SESSION_ID` и глобальный флаг `--session-id`; в каждую строку JSONL записывается поле `session_id` (`str | null`), а `todoc trace tail` и `todoc trace stats` получают фильтр `--session` и агрегированный срез `sessions[]`.
 
 ## Связанные документы
 
+- [План реализации: настраиваемое логирование действий и вызовов CLI вне данных (`action_log` и `todoc trace`)](../plan/action-logging-implementation.md)
 - [Идея: агентский стейт — `state.json` вне данных (`~/.local/state/todoc/`)](agent-state.md)
 - [BUG-012: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
 - [Конституция `todoc` (§8: тонкий CLI, детерминированный конверт ответа и коды выхода)](../plan/constitution.md)
 
 ## Связь с выпуском единого CLI
 
-Чистый stdout и отсутствие записи при read и preview подтверждены. Операционная трассировка остаётся отдельной идеей.
-[Сводка выпуска единого CLI](../notes/unified-cli-release.md).
-
-Решение по этой идее: **отложена** — в выпуск единого CLI не входит и требует
-отдельного плана с собственными критериями приёмки. Сводка выпуска ссылается на
-эту идею в разделе «Связанные работы»; статус `captured` отражает, что работа не
-начата.
+Чистый stdout и отсутствие записи при read и preview подтверждены. Операционная трассировка вынесена из базового выпуска единого CLI в отдельный план реализации:
+- [Сводка выпуска единого CLI](../notes/unified-cli-release.md)
+- [План реализации: `action-logging-implementation.md`](../plan/action-logging-implementation.md) (статус идеи переведён в `planned` 2026-11-28).
