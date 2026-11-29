@@ -9,6 +9,19 @@ from typing import Any
 
 from todoc.errors import ValidationError
 
+TYPE_ID_MAX: int = 40
+TYPE_ID_RE: re.Pattern[str] = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$")
+LEGACY_TYPE_ID_RE: re.Pattern[str] = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)$")
+
+
+def validate_type_id_for_create(type_id: str) -> None:
+    """Enforce 1–2 word lowercase ASCII snake_case on newly created types."""
+    if not type_id or len(type_id) > TYPE_ID_MAX or not TYPE_ID_RE.fullmatch(type_id):
+        raise ValidationError(
+            f"Invalid type_id {type_id!r}: expected 1–2 lowercase ASCII words in snake_case (<= {TYPE_ID_MAX} chars).",
+            "config.invalid_type_id",
+        )
+
 
 def load_json_file(path: Path) -> Any:
     """Load a JSON file, raising ValidationError on syntax errors."""
@@ -41,6 +54,7 @@ class TypeRegistry:
         self.doc_types: dict[str, dict[str, Any]] = {}
         self.entity_types: dict[str, dict[str, Any]] = {}
         self.relation_types: dict[str, dict[str, Any]] = {}
+        self.dir_names: dict[tuple[str, str], str] = {}
 
     def _load_dir(self, base: Path, kind: str, store: dict[str, dict[str, Any]]) -> None:
         if not base.is_dir():
@@ -58,6 +72,7 @@ class TypeRegistry:
             if type_id in store:
                 raise ValidationError(f"Duplicate {kind} type_id: {type_id}", "config.duplicate_type")
             store[type_id] = data
+            self.dir_names[(kind, type_id)] = type_dir.name
 
     def load(self, root: Path, dataset: dict[str, Any]) -> None:
         todoc_dir = root / ".todoc"
@@ -185,9 +200,22 @@ def prompt_files(root: Path, dataset: dict[str, Any], kind: str, descriptor: dic
 
 
 def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
-                           descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:
+                           descriptor: dict[str, Any], rel_config: str,
+                           *, dir_name: str | None = None) -> list[dict[str, Any]]:
     """Structural diagnostics for one descriptor (unknown keys, shapes, missing files)."""
     out: list[dict[str, Any]] = []
+    type_id = str(descriptor.get("type_id", ""))
+    if dir_name is not None and dir_name != type_id:
+        out.append({"code": "config.type_dir_mismatch", "severity": "error", "path": rel_config,
+                    "message": f"Type directory {dir_name!r} does not match type_id {type_id!r}."})
+    if len(type_id) > TYPE_ID_MAX or (not TYPE_ID_RE.fullmatch(type_id) and not LEGACY_TYPE_ID_RE.fullmatch(type_id)):
+        out.append({"code": "config.invalid_type_id", "severity": "error", "path": rel_config,
+                    "message": f"Invalid type_id {type_id!r}: expected 1–2 lowercase ASCII words in snake_case (<= {TYPE_ID_MAX} chars)."})
+    elif LEGACY_TYPE_ID_RE.fullmatch(type_id):
+        replacement = type_id.replace("-", "_")
+        out.append({"code": "config.legacy_type_id", "severity": "warning", "path": rel_config,
+                    "message": f"Legacy hyphenated type_id {type_id!r}; prefer snake_case {replacement!r}.",
+                    "suggested_fixes": [replacement]})
     allowed = KIND_FIELDS.get(kind, set())
     for key in sorted(set(descriptor) - allowed):
         out.append({"code": "config.unknown_field", "path": rel_config,

@@ -4,7 +4,7 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 status: superseded
 derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:518608bdc1cbfb9b422f0035114fafc6f5dd43cb1a060dde21611cc0b6db071a"]
 tags: [plan, cli, metadata, status, harness, performance]
@@ -13,7 +13,7 @@ related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bm
 
 > **Историческое исследование.** Реализация объединена с единым CLI.
 > Приёмка и ссылка на закрытый план в Git находятся в [сводке выпуска](../notes/unified-cli-release.md).
-> При работе используйте [актуальный CLI](../references/state/03-cli-reference.md).
+> При работе используйте [актуальный CLI](../state/03-cli-reference.md).
 
 
 # Обзор знаний за один запрос: метаданные, статусы и экономный маршрут агента

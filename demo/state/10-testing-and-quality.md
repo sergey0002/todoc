@@ -1,0 +1,40 @@
+---
+created: 2026-11-24
+updated: 2026-11-29
+id: doc:state-testing
+title: "Состояние: тесты и качество"
+doc_type: state_doc
+status: active
+lang: ru
+source: docs/state/10-testing-and-quality.md
+copied: true
+tags: [state, as-is, состояние, качество]
+---
+
+# 10. Тестирование и приёмка
+
+Полный прогон тестового набора насчитывает 2001 тест. Покрытие составляет 10786 строк и 4054 ветви без пропусков (`100%`). Обзор команд, транзакционный перенос `docs move`, каскадный `.todocignore`, операционная трассировка `trace` и токенизация проверены отдельными сценариями. [Выпуск и приёмка](../notes/unified-cli-release.md)
+
+Набор включает проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback, безопасного whole-event revert и операционного JSONL-лога `action_log`/`trace`. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert.
+
+## Проверки перед коммитом
+
+```bash
+PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q
+.venv/bin/python -m coverage report --fail-under=100
+PYTHONPATH=src .venv/bin/python -m todoc --root demo validate --all
+PYTHONPATH=src .venv/bin/python tools/render_cli_reference.py --check
+.venv/bin/python tools/linkcheck.py
+git diff --check
+```
+
+Для изменённых исходников обязателен полный pytest с покрытием 100% строк и ветвей. Валидация демо должна вернуть ноль диагностик. В выводе linkcheck нужна строка `broken 0`. Актуальность генерируемого справочника проверяет `--check`.
+
+## Что проверяют тесты
+
+- `tests/cli/test_cli_contract.py` — дерево Click, конверт и справка, ошибки и форматы.
+- `test_unified_docs.py`, `test_unified_lists.py`, `test_unified_relations.py`, `test_unified_e2e.py`, `test_cli_action_log_intercept.py` и `test_cli_trace.py` в `tests/cli/` — метаданные, страницы, чтение, фильтрация, связи, preview, история и операционный лог `trace`.
+- `tests/unit/test_storage_contracts.py` и `tests/unit/test_action_log_*.py` — встроенные и in-memory реализации, ротация и `fail-open` операционного журнала, отказ записи и чтения, смена источника и конкурентная публикация.
+- Сценарии используют изолированные каталоги. Бенчмарк копирует демо перед проверками.
+
+[Воспроизводимый бенчмарк](15-benchmark.md) · Точный синтаксис команд

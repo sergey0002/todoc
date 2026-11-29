@@ -1,4 +1,4 @@
-"""Contract tests for tools/refresh_demo_state.py (BUG-059)."""
+"""Contract tests for tools/refresh_demo_state.py (BUG-059 & state/ migration)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import refresh_demo_state as refresh  # noqa: E402
 @pytest.fixture()
 def layout(tmp_path, monkeypatch):
     src = tmp_path / "docs" / "state"
-    dst = tmp_path / "demo" / "references" / "state"
+    dst = tmp_path / "demo" / "state"
     src.mkdir(parents=True)
     dst.mkdir(parents=True)
     monkeypatch.setattr(refresh, "SRC", src)
@@ -28,8 +28,8 @@ def _copy(dst: Path, name: str, created: str = "2026-11-24", updated: str = "202
     target = dst / name
     target.write_text(
         f"---\ncreated: {created}\nupdated: {updated}\nid: doc:state-{name[:-3]}\n"
-        f'title: "Состояние"\ndoc_type: reference\nlang: ru\n'
-        f"source: docs/state/{name}\ncopied: true\n---\n\n# Old\n",
+        f'title: "Состояние"\ndoc_type: state_doc\nstatus: active\nlang: ru\n'
+        f"source: docs/state/{name}\ncopied: true\ntags: [state, as-is]\n---\n\n# Old\n",
         encoding="utf-8",
     )
     return target
@@ -52,6 +52,9 @@ def test_dates_and_second_run_are_stable(layout):
     first = target.read_bytes()
     assert b"created: 2026-11-24" in first
     assert b"updated: 2026-11-27" in first
+    assert b"doc_type: state_doc" in first
+    assert b"status: active" in first
+    assert b"tags: [state, as-is]" in first
     assert refresh.main([]) == 0
     assert target.read_bytes() == first
 
@@ -87,7 +90,7 @@ def test_refresh_refuses_unterminated_front_matter_without_writing(layout, capsy
 
 def test_link_remap_delink_and_after_plan(layout):
     src, dst = layout
-    (dst.parents[1] / "ideas").mkdir(parents=True, exist_ok=True)
+    (dst.parent / "ideas").mkdir(parents=True, exist_ok=True)
     (src / "01-a.md").write_text(
         "[asset](../../demo/README.md) [repo](../README.md) "
         "[after](../plan/foo.after.md) [plan](../plan/constitution.md) "
@@ -97,10 +100,10 @@ def test_link_remap_delink_and_after_plan(layout):
     target = _copy(dst, "01-a.md")
     assert refresh.main([]) == 0
     body = target.read_text(encoding="utf-8")
-    assert "[asset](../../README.md)" in body
+    assert "[asset](../README.md)" in body
     assert "[repo](../README.md)" not in body and "repo" in body
-    assert "[after](../../plan/after/foo.after.md)" in body
-    assert "[plan](../../plan/constitution.md)" in body
+    assert "[after](../plan/after/foo.after.md)" in body
+    assert "[plan](../plan/constitution.md)" in body
     assert "[cli](cli.md)" not in body and "cli" in body
     assert "](../../src/" not in body and "code" in body
     assert "](../guides/" not in body and "guide" in body
@@ -134,3 +137,21 @@ def test_check_reports_drift_without_writing(layout, capsys):
     assert refresh.main([]) == 0
     assert refresh.main(["--check"]) == 0
     assert "up to date" in capsys.readouterr().out
+
+
+def test_demo_state_lives_at_root_with_state_doc_and_refresh_check_passes() -> None:
+    from todoc.service import DatasetContext
+
+    demo = REPO / "demo"
+    assert not (demo / "references" / "state").exists()
+    assert (demo / "state" / ".config.json").is_file()
+    assert (demo / "state" / "01-overview.md").is_file()
+    assert refresh.main(["--check"]) == 0
+
+    ctx = DatasetContext(demo)
+    folders, docs, _records, _rels, diags = ctx.scan_and_validate(write_cache=False)
+    assert diags == []
+    state_folder = next(f for f in folders if f["path"] == "state")
+    assert state_folder["dir_type"] == "state"
+    overview = next(d for d in docs if d["path"] == "state/01-overview.md")
+    assert overview["doc_type"] == "state_doc"

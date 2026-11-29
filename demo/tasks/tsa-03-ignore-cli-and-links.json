@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:tsa-03-ignore-cli-and-links",
+  "entity_type": "task",
+  "title": "Задача 3: Ссылки на заигноренные файлы (warning вне skills/), write.path_ignored, explain-path, todoc ignore check и linkcheck",
+  "source": "user",
+  "status": "done",
+  "stage": "phase-1",
+  "created": "2026-11-28",
+  "description": "План plan/todocignore-state-and-archive-taxonomy.md, раздел 5, Задача 3.",
+  "origin": {
+    "project": "todocignore-state-and-archive-taxonomy"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-todocignore-state-archive"
+      }
+    }
+  ]
+}

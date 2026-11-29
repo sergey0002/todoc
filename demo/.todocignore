@@ -1,0 +1,14 @@
+# Окружение и локальные редакторские кэши
+.obsidian/
+.vscode/
+.idea/
+__pycache__/
+node_modules/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Исполняемые скрипты и eval-фикстуры скилов не являются документами базы знаний
+skills/**/scripts/
+skills/**/evals/

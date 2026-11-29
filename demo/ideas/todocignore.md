@@ -3,11 +3,11 @@ id: doc:ideas/todocignore.md
 title: "Идея: .todocignore — исключение посторонних файлов и папок из индексации по синтаксису gitignore"
 doc_type: idea
 lang: ru
-status: captured
+status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, todocignore, gitignore, pathspec, scanner, индексация]
-related: ["[[folder-config]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
+related: ["[[todocignore-state-and-archive-taxonomy]]", "[[folder-config]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
 ---
 
 # Идея: `.todocignore` — исключение посторонних файлов и папок из индексации
@@ -15,7 +15,7 @@ related: ["[[folder-config]]", "[[skills-engine]]", "[[constitution.md]]", "[[ag
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/todocignore.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть
 

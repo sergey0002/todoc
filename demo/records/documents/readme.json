@@ -3,15 +3,15 @@
   "record_id": "document:readme",
   "entity_type": "document",
   "title": "Состояние системы todoc: оглавление",
-  "source_path": "references/state/README.md",
-  "doc_type": "reference",
+  "source_path": "state/README.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/README.md",
   "lines": 48,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

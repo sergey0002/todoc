@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Refresh ``demo/references/state/*`` from ``docs/state/*``.
+"""Refresh ``demo/state/*`` from ``docs/state/*``.
 
 The demo dataset carries a copy of the state documentation inside itself, so an
 agent working in the demo DATA_ROOT can read it without leaving the root. The
 copy is derived, never edited by hand: this script rewrites the body from the
 source, keeps each file's own front matter identity, and re-expresses the links
-for the copy's location (``demo/references/state/`` instead of ``docs/state/``).
+for the copy's location (``demo/state/`` instead of ``docs/state/``).
 
 Links that have no counterpart inside the demo dataset are de-linked to plain
 text rather than pointed at a file that does not exist.
@@ -19,25 +19,25 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 SRC = REPO / "docs" / "state"
-DST = REPO / "demo" / "references" / "state"
+DST = REPO / "demo" / "state"
 
-#: Repo-relative link target -> the same target seen from demo/references/state/.
+#: Repo-relative link target -> the same target seen from demo/state/.
 REMAP = {
-    "../plan/audit-implementation.md": "../../plan/audit-implementation.md",
-    "../plan/competitive-analysis.md": "../../plan/competitive-analysis.md",
-    "../plan/constitution.md": "../../plan/constitution.md",
-    "../plan/implementation-plan.md": "../../plan/implementation-plan.md",
-    "../../SKILL.md": "../../skill/SKILL.md",
-    "../../demo/README.md": "../../README.md",
-    "../../demo/competitors/basic-memory.md": "../../competitors/basic-memory.md",
-    "../../references/workflow.md": "../workflow.md",
+    "../plan/audit-implementation.md": "../plan/audit-implementation.md",
+    "../plan/competitive-analysis.md": "../plan/competitive-analysis.md",
+    "../plan/constitution.md": "../plan/constitution.md",
+    "../plan/implementation-plan.md": "../plan/implementation-plan.md",
+    "../../SKILL.md": "../skill/SKILL.md",
+    "../../demo/README.md": "../README.md",
+    "../../demo/competitors/basic-memory.md": "../competitors/basic-memory.md",
+    "../../references/workflow.md": "../references/workflow.md",
 }
 
-#: Docs reference demo assets as ``../../demo/...``; from the demo copy the same
-#: file is one level shallower (``../../plan/…``, ``../../bugs/…``, …).
+#: Docs reference demo assets as ``../../demo/...``; from ``demo/state/`` the same
+#: file is ``../<rest>`` (``../plan/…``, ``../bugs/…``, …).
 DEMO_ASSET = re.compile(r"^\.\./\.\./demo/(?P<rest>.+)$")
 
-#: AFTER-plans live one level deeper in the demo dataset.
+#: AFTER-plans live under ``plan/after/`` in the demo dataset.
 AFTER = re.compile(r"^\.\./plan/(?P<name>[^/]+\.after\.md)$")
 
 #: No counterpart inside the demo dataset: keep the text, drop the link.
@@ -84,14 +84,14 @@ def remap_link(match: re.Match[str]) -> str:
     after = AFTER.match(target)
     demo_asset = DEMO_ASSET.match(target)
     if after:
-        target = f"../../plan/after/{after.group('name')}"
+        target = f"../plan/after/{after.group('name')}"
     elif demo_asset:
         rest_path = demo_asset.group("rest")
-        if (DST.parents[1] / rest_path).is_dir():
+        if (DST.parent / rest_path).is_dir():
             # The validator resolves links to documents; a folder has no document
             # counterpart in the copy, so keep the text and drop the link.
             return text
-        target = f"../../{rest_path}"
+        target = f"../{rest_path}"
     else:
         target = REMAP.get(target, target)
     return f"[{text}]({target}{rest})"

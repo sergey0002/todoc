@@ -3,15 +3,15 @@
   "record_id": "document:02-architecture",
   "entity_type": "document",
   "title": "Состояние: архитектура, слои и модули",
-  "source_path": "references/state/02-architecture.md",
-  "doc_type": "reference",
+  "source_path": "state/02-architecture.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/02-architecture.md",
   "lines": 86,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []
