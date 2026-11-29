@@ -27,7 +27,8 @@ tags: [demo-readme, датасета, readme]
 | `glossary/` | `glossary` (reserved) | Определения терминов |
 | `guides/` | `guides` | Гайды с постулатами и чек-листами |
 | `references/` | `references` | Справка по подсистемам |
-| `references/state/` | `state` | Снимок фактического состояния (AS-IS): только реализованное и действующее |
+| `state/` | `state` (reserved) | Снимок фактического состояния (AS-IS, `doc_type: state_doc`): только реализованное и действующее |
+| `archive/` | `archive` (reserved) | Холодный архив отработанных планов, спеков и записей (скрыт по умолчанию при `--scope active`) |
 | `competitors/` | `competitors` | Карточки конкурентов и Agent Skills |
 | `records/` | `records` | Типизированные JSON-записи |
 | `notes/` | `notes` | Заметки со свободными связями |
@@ -41,7 +42,7 @@ tags: [demo-readme, датасета, readme]
 ```bash
 todoc validate --root demo --all          # ожидается 0 диагностик
 todoc check --root demo                    # сводка по датасету
-todoc types list --root demo               # 25 dir_types, 31 doc_types, 25 entity_types, 18 relation_types
+todoc types list --root demo               # 26 dir_types, 32 doc_types, 25 entity_types, 18 relation_types
 todoc docs tree --root demo --max-depth 2  # дерево папок с типами
 todoc docs search --root demo --query "портабельность" --limit 3
 todoc docs read --root demo --id "doc:constitution#Принципы"   # fragment в id = --section

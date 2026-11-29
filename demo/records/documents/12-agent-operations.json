@@ -3,15 +3,15 @@
   "record_id": "document:12-agent-operations",
   "entity_type": "document",
   "title": "Состояние: как агенту работать с todoc",
-  "source_path": "references/state/12-agent-operations.md",
-  "doc_type": "reference",
+  "source_path": "state/12-agent-operations.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/12-agent-operations.md",
   "lines": 96,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:tsa-10-records-scope-and-docs",
+  "entity_type": "task",
+  "title": "Задача 10: Скрытие архива в выборках записей (records), каталог guidance, скилы, документация и финальные гейты",
+  "source": "user",
+  "status": "done",
+  "stage": "phase-3",
+  "created": "2026-11-28",
+  "description": "План plan/todocignore-state-and-archive-taxonomy.md, раздел 5, Задача 10.",
+  "origin": {
+    "project": "todocignore-state-and-archive-taxonomy"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-todocignore-state-archive"
+      }
+    }
+  ]
+}

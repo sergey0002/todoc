@@ -32,6 +32,12 @@ import pathlib
 import re
 import sys
 
+REPO_SRC = pathlib.Path(__file__).resolve().parents[1] / "src"
+if str(REPO_SRC) not in sys.path:
+    sys.path.insert(0, str(REPO_SRC))
+
+from todoc.adapters.filesystem.ignore import load_ignore_matcher  # noqa: E402
+
 LINK = re.compile(r"\[(?P<text>[^\]]*)\]\((?P<target>[^)]*)\)")
 
 #: An opening or closing fence: three or more backticks or tildes.
@@ -55,8 +61,12 @@ SKIP_DIRS = {
 
 
 def markdown_files(root: pathlib.Path):
+    matcher, _ = load_ignore_matcher(root)
     for path in sorted(root.rglob("*.md")):
-        if SKIP_DIRS & set(path.relative_to(root).parts[:-1]):
+        rel = path.relative_to(root)
+        if SKIP_DIRS & set(rel.parts[:-1]):
+            continue
+        if matcher.has_rules and matcher.is_ignored(rel.as_posix()):
             continue
         yield path
 

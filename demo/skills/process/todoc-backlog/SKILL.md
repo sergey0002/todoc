@@ -29,8 +29,10 @@ description: "Use when asked «what is still open / what is not fixed / what to 
    ```
 
    Для нескольких типов: `--type 'bug-report|idea'`; для нескольких статусов:
-   `--status 'open|triaged|in_progress'`. Проверь `data.meta.complete`,
-   `truncated`, `next_cursor` и дочитай страницы, если нужно.
+   `--status 'open|triaged|in_progress'`; по типу папки: `--dir-type 'plan|state'`.
+   По умолчанию активен `--scope active` (объекты в папках `archive` исключены);
+   для просмотра отработанных артефактов передай `--scope archive` или `--scope all`.
+   Проверь `data.meta.complete`, `truncated`, `next_cursor` и дочитай страницы, если нужно.
 2. Разделяй источники. `docs list` без `--origin` включает JSON-зеркала
    `records/documents/`: `--origin document` оставляет только md,
    `--status-missing` возвращает ровно зеркала. В ответе подписывай, что считал.

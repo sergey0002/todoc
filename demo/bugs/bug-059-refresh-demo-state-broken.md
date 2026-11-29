@@ -114,3 +114,4 @@ demo-копий), BUG-007 (`docs links` вместо linkcheck), BUG-024 (шум
 и проверены `validate` (0 диагностик).
 
 - 2026-11-28: `fixed` — коммит `8c79559`. Preflight больше не требует demo-копию сгенерированного `cli.md`; `created`/`updated` копии сохраняются; повторный запуск не меняет ни одного байта (`refreshed 0 of 20`); ссылки без документной цели (`cli.md`, `../guides`, `../../src`, папки, `.todoc`-схема) де-линкуются, поэтому `validate` и `linkcheck` чистые. Тесты: `tests/unit/test_refresh_demo_state.py`.
+- 2026-11-28: в рамках плана [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md) (Задача 7) целевой каталог `tools/refresh_demo_state.py` переведён с `demo/references/state/` на `demo/state/` (`doc_type: state_doc`, сохранение `status` и `tags`, пересчёт глубины ссылок).

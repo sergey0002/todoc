@@ -4,9 +4,10 @@
 
 Обе выборки отдают `doc_type` и `status` (статус жизненного цикла из front matter; `null`, если его нет). `docs list` дополнительно различает `origin`: `document` — авторский файл, `record` — JSON-зеркало из `records/documents/`. Фильтр `--origin document` оставляет только md; `--status-missing` показывает зеркала без статуса. Неизвестные `--type`/`--status` в `docs list` дают `docs.unknown_type`/`docs.unknown_status` с подсказкой.
 
-## Фильтры метаданных
+## Фильтры метаданных и область архива (`--scope`)
 
-- `--type 'idea|plan'` отбирает вычисленный тип. `--file-format` отбирает формат.
+- По умолчанию `docs list`, `docs search`, `docs tree`, `docs suggest`, `records list`, `records query` и `records aggregate` выполняются со `--scope active` и полностью скрывают любые папки, документы и записи внутри `dir_type: archive` (на любой глубине, включая `changes/archive/` и `records/*/archive/`). Для чтения архива передайте `--scope archive` или `--scope all`; прямое чтение `docs read --id` и `records read --id` работает всегда.
+- `--type 'idea|plan'` отбирает вычисленный `doc_type`, `--dir-type 'state|plan'` — эффективный `dir_type` папки-предка (`--dir-type archive` без явного `--scope` автоматически переключает выборку на архив, а `--within archive` без `--scope` возвращает `usage.scope_conflict`). `--within 'state|plan'` и `--tag 'auth|cli'` также поддерживают альтернативы через `|`. `--file-format` отбирает формат.
 - `--tag`, `--tag-in` и `--tag-all` задают совпадение тега, хотя бы одного или всех тегов. В `records list/query` доступны `--tag-in` и `--tag-all`.
 - `--attr-status 'captured|planned'` и `--attr-<имя>` отбирают по полям. Внутри одного поля альтернативы объединяются. Условия по разным полям пересекаются. Неизвестный атрибут или неподходящий тип даёт `filter.invalid`.
 - `--filter-file` поддерживает JSON с `schema_version: 1` и массивом `conditions`. Условие содержит `field`, `op` и `value`. Для пути подходят точечная запись и JSON Pointer. Операторы: `eq`, `in`, `has_any`, `has_all`, `exists`, `gte`, `lte`.

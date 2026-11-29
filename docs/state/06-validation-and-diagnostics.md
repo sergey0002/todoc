@@ -11,6 +11,10 @@
 | `record.schema_violation` | Запись не проходит схему сущности |
 | `markdown.front_matter.yaml_unsafe` | Front matter выходит за поддерживаемый профиль |
 | `markdown.link.target_missing` | Не найдена цель локальной Markdown-ссылки |
+| `markdown.link.target_ignored` | Ссылка из документа вне `skills/` ведёт на заигноренный в `.todocignore` файл (`warning`) |
+| `ignore.unreadable`, `write.path_ignored` | Нечитаемый `.todocignore` или попытка записи по заигноренному пути |
+| `config.invalid_type_id`, `config.legacy_type_id`, `config.type_dir_mismatch` | Нарушение конвенции `snake_case` у нового типа, легаси kebab-тип (`warning`) или расхождение имени папки и `type_id` |
+| `usage.unknown_value`, `usage.empty_filter`, `usage.scope_conflict` | Ошибка значения фильтра `--dir-type`/`--scope`, пустой элемент `\|` или конфликт `--scope active` с путём/типом `archive` |
 | `relation.dangling_target` | Цель отношения отсутствует |
 | `filter.invalid`, `fields.unknown` | Неподходящий фильтр или поле проекции |
 | `cursor.invalid` | Курсор не подходит к выборке или снимку |

@@ -10,7 +10,7 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from todoc.adapters.filesystem.scanner import ScannedFile, read_verified_text
+from todoc.adapters.filesystem.scanner import ScannedFile, is_within_root, read_verified_text
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
@@ -343,7 +343,8 @@ def _check_link_targets(dataset_id: str, scanned_files: list[ScannedFile], parse
 
 def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all_paths: set[str],
                           basename_index: tuple[dict[str, list[str]], list[str]] | None = None,
-                          doc: Any = None, record_ids: set[str] | None = None) -> list[Diagnostic]:
+                          doc: Any = None, record_ids: set[str] | None = None,
+                          *, ignore_matcher: Any = None, doc_type: str = "unknown") -> list[Diagnostic]:
     """Report local links whose target is not in the scanned file set.
 
     Targets are normalized by ``resolve_link_target`` (same code path as the
@@ -384,11 +385,28 @@ def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all
         normalized = resolve_link_target(scanned.rel_path, link.target)
         if normalized is None or normalized in all_paths:
             continue
-        if ":" in link.target and normalized is not None and normalized not in all_paths:
+        if ":" in link.target and normalized not in all_paths:
             diags.append(_diag(dataset_id, scanned.rel_path, "markdown.record_not_found",
                                f"Запись не найдена: {link.target}",
                                location={"line": link.line, "column": link.column}))
             continue
+        if ignore_matcher is not None and ignore_matcher.has_rules:
+            disk_target = root / normalized
+            if is_within_root(root, disk_target) and disk_target.exists():
+                hit = ignore_matcher.explain(normalized, is_dir=disk_target.is_dir())
+                if hit is not None and hit.ignored:
+                    if scanned.rel_path.startswith(("skills/", "skill/")) or doc_type in {
+                        "agent-skill", "agent_skill", "skill",
+                    }:
+                        continue
+                    diags.append(_diag(
+                        dataset_id, scanned.rel_path, "markdown.link.target_ignored",
+                        f"Локальная цель ссылки исключена через .todocignore: {normalized}",
+                        severity="warning",
+                        location={"line": link.line, "column": link.column},
+                        evidence=f"{hit.source_path}:{hit.line} ({hit.pattern})",
+                    ))
+                    continue
         basename = Path(normalized).name
         candidates = _wikilink_candidates(basename, by_basename)
         diags.append(_link_diagnostic(dataset_id, scanned, link, candidates, basename, by_basename, basenames))
@@ -547,6 +565,7 @@ def validate_dataset(
     parse_cache: ParseCache | None = None,
     check_content: bool = True,
     verify_sources: bool = False,
+    ignore_matcher: Any = None,
 ) -> tuple[list[Diagnostic], dict[str, dict[str, Any]]]:
     """Validate all scanned files. Returns (diagnostics, doc_info).
 
@@ -616,10 +635,6 @@ def validate_dataset(
             for lineno, message in doc.warnings:
                 diags.append(_diag(dataset_id, scanned.rel_path, "markdown.front_matter.yaml_unsafe",
                                    message, severity="warning", location={"line": lineno, "column": 1}))
-            # Разбор уже в руках — второй раз файл не читается и не парсится.
-            if check_content:
-                diags.extend(_check_markdown_links(dataset_id, scanned, root, all_paths, by_basename,
-                                                   doc=doc, record_ids=record_ids_known))
         elif fmt == "csv":
             csv_doc = parse_csv(text, max_rows=max_rows)
             for err in csv_doc.errors:
@@ -656,6 +671,13 @@ def validate_dataset(
         doc_type, source, conflicts = resolve_type(
             doc_rules, scanned.rel_path, basename, front_matter or None, "doc_type", {}, "unknown"
         )
+        if fmt == "markdown" and check_content:
+            # Разбор уже в руках — второй раз файл не читается и не парсится; doc_type уже разрешён.
+            diags.extend(_check_markdown_links(
+                dataset_id, scanned, root, all_paths, by_basename,
+                doc=doc, record_ids=record_ids_known,
+                ignore_matcher=ignore_matcher, doc_type=doc_type,
+            ))
         for conflict_id in conflicts:
             diags.append(_diag(dataset_id, scanned.rel_path, "config.ambiguous_rule",
                                f"Ambiguous rules {conflicts} for {scanned.rel_path}.", severity="warning"))
@@ -697,12 +719,12 @@ def validate_dataset(
     diags.extend(_check_link_targets(dataset_id, scanned_files, parsed_docs, records[1], all_paths))
     diags.extend(_check_source_anchors(dataset_id, root, records[1], parsed_docs, all_paths))
     diags.extend(records[0])
-    diags.extend(_skills_diagnostics(dataset_id, root))
-    diags.extend(_folder_configs_diagnostics(dataset_id, root))
+    diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
+    diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     return diags, doc_info
 
 
-def _folder_configs_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]:
+def _folder_configs_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None) -> list[Diagnostic]:
     """Merge folder-config diagnostics (codes ``folder.*``) into a dataset run.
 
     Отсутствие конфигов — ноль диагностик и ноль стоимости сверх одного обхода
@@ -712,7 +734,7 @@ def _folder_configs_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]
     from todoc.application.folder_config import validate_folder_configs
 
     out: list[Diagnostic] = []
-    for d in validate_folder_configs(root):
+    for d in validate_folder_configs(root, ignore_matcher=ignore_matcher):
         out.append(Diagnostic(
             dataset_id=dataset_id,
             id=stable_id(d["path"], d["code"], d["message"]),
@@ -726,7 +748,7 @@ def _folder_configs_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]
     return out
 
 
-def _skills_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]:
+def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None) -> list[Diagnostic]:
     """Merge skills-vault diagnostics into a dataset validate run.
 
     The vault is ``<root>/skills``; an absent vault contributes nothing. The
@@ -738,7 +760,7 @@ def _skills_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]:
         return []
     from todoc.application.skills import scan_skills, validate_skills
 
-    skills, vault_diags = scan_skills(vault)
+    skills, vault_diags = scan_skills(vault, ignore_matcher=ignore_matcher, vault_rel="skills")
     vault_diags.extend(validate_skills(vault, skills))
     out: list[Diagnostic] = []
     for d in vault_diags:

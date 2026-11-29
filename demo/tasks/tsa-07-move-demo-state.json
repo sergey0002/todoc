@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:tsa-07-move-demo-state",
+  "entity_type": "task",
+  "title": "Задача 7: Перенос demo/references/state/* -> demo/state/*, обновление refresh_demo_state.py и скилов кристаллизации",
+  "source": "user",
+  "status": "done",
+  "stage": "phase-2",
+  "created": "2026-11-28",
+  "description": "План plan/todocignore-state-and-archive-taxonomy.md, раздел 5, Задача 7.",
+  "origin": {
+    "project": "todocignore-state-and-archive-taxonomy"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-todocignore-state-archive"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 67.
+Справочник сгенерирован из дерева Click. Листовых команд: 69.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -41,6 +41,8 @@
 - [`history adopt`](#history-adopt)
 - [`history export`](#history-export)
 - [`history gc`](#history-gc)
+- [`ignore`](#ignore)
+- [`ignore check`](#ignore-check)
 - [`index`](#index)
 - [`index rebuild`](#index-rebuild)
 - [`index status`](#index-status)
@@ -79,6 +81,7 @@
 - [`tag`](#tag)
 - [`timeline`](#timeline)
 - [`types`](#types)
+- [`types create`](#types-create)
 - [`types guide`](#types-guide)
 - [`types list`](#types-list)
 - [`types metadata`](#types-metadata)
@@ -91,7 +94,7 @@
 ### todoc
 
 ```text
-Usage: todoc [OPTIONS] COMMAND [ARGS]...
+Usage: todoc [OPTIONS] [COMMAND] [ARGS]...
 
   todoc — portable typed knowledge substrate (validator + bounded search/read).
 
@@ -114,6 +117,7 @@ Commands:
   explain-path  Show resolved type/rule for a path — документы И папки (с .config.json-метой...
   fix           Preview/apply a supported fix (review-first).
   history       Обслуживание истории: сборка мусора, миграция, бэкап.
+  ignore        Диагностика каскадных правил .todocignore и системных исключений.
   index         Index status/rebuild (derived, rebuildable).
   init          Create portable .todoc/ control files (never scans/moves user data).
   interop       Экспорт витрин во внешние форматы (DMN 1.3 / ASL / Rasa NLU YML).
@@ -158,7 +162,7 @@ Options:
 ### change
 
 ```text
-Usage: todoc change [OPTIONS] COMMAND [ARGS]...
+Usage: todoc change [OPTIONS] [COMMAND] [ARGS]...
 
   Записи изменений: жизненный цикл, проверка применимости, bundle-применение.
 
@@ -383,7 +387,7 @@ Options:
 ### docs
 
 ```text
-Usage: todoc docs [OPTIONS] COMMAND [ARGS]...
+Usage: todoc docs [OPTIONS] [COMMAND] [ARGS]...
 
   Document operations.
 
@@ -428,7 +432,7 @@ Options:
 ### docs flow
 
 ```text
-Usage: todoc docs flow [OPTIONS] COMMAND [ARGS]...
+Usage: todoc docs flow [OPTIONS] [COMMAND] [ARGS]...
 
   Витрина и навигатор дерева решений флоу (entity-catalog T1/T2).
 
@@ -512,6 +516,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --type TEXT                     Effective document type; separate alternatives by |.
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --within TEXT
   --tag TEXT
   --tag-in TEXT                   Match at least one tag, separated by |.
@@ -591,6 +597,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --type TEXT                     Effective document type; separate alternatives by |.
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --query TEXT
   --budget INTEGER RANGE          Maximum UTF-8 bytes of the serialized result items (envelope
                                   excluded).  [x>=1]
@@ -645,6 +653,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --within TEXT
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
@@ -663,6 +673,8 @@ Options:
   --output [json|table|markdown]
   --no-input
   --within TEXT
+  --dir-type TEXT                 Effective directory type; separate alternatives by |.
+  --scope [active|archive|all]    Archive visibility scope (default: active).
   --depth, --max-depth INTEGER RANGE
                                   [x>=0]
   --limit INTEGER RANGE           [1<=x<=1000]
@@ -731,7 +743,7 @@ Options:
 ### history
 
 ```text
-Usage: todoc history [OPTIONS] COMMAND [ARGS]...
+Usage: todoc history [OPTIONS] [COMMAND] [ARGS]...
 
   Обслуживание истории: сборка мусора, миграция, бэкап.
 
@@ -801,10 +813,42 @@ Options:
   --help                          Show this message and exit.
 ```
 
+### ignore
+
+```text
+Usage: todoc ignore [OPTIONS] [COMMAND] [ARGS]...
+
+  Диагностика каскадных правил .todocignore и системных исключений.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --help                          Show this message and exit.
+
+Commands:
+  check  Проверить, какие пути исключены каскадом .todocignore или системными правилами.
+```
+
+### ignore check
+
+```text
+Usage: todoc ignore check [OPTIONS] [PATHS]...
+
+  Проверить, какие пути исключены каскадом .todocignore или системными правилами.
+
+Options:
+  --stdin                         Читать пути построчно из stdin.
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --help                          Show this message and exit.
+```
+
 ### index
 
 ```text
-Usage: todoc index [OPTIONS] COMMAND [ARGS]...
+Usage: todoc index [OPTIONS] [COMMAND] [ARGS]...
 
   Index status/rebuild (derived, rebuildable).
 
@@ -871,7 +915,7 @@ Options:
 ### interop
 
 ```text
-Usage: todoc interop [OPTIONS] COMMAND [ARGS]...
+Usage: todoc interop [OPTIONS] [COMMAND] [ARGS]...
 
   Экспорт витрин во внешние форматы (DMN 1.3 / ASL / Rasa NLU YML).
 
@@ -939,7 +983,7 @@ Options:
 ### records
 
 ```text
-Usage: todoc records [OPTIONS] COMMAND [ARGS]...
+Usage: todoc records [OPTIONS] [COMMAND] [ARGS]...
 
   Typed records operations.
 
@@ -974,6 +1018,7 @@ Options:
   --metric TEXT                   [required]
   --group-by TEXT
   --type TEXT                     [required]
+  --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --view TEXT
   --fields TEXT
   --exclude-fields TEXT
@@ -1031,6 +1076,7 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --type TEXT
+  --scope [active|archive|all]    Archive visibility scope.  [default: active]
   --since TEXT
   --until TEXT
   --relation TEXT
@@ -1057,6 +1103,8 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --query-file TEXT
+  --scope [active|archive|all]    Archive visibility scope (overrides QuerySpec scope; default:
+                                  active).
   --as-of TEXT                    Только записи, бывшие правдой на этот момент.
   --filter-file FILE
   --tag-in TEXT                   Match at least one tag, separated by |.
@@ -1131,7 +1179,7 @@ Options:
 ### relations
 
 ```text
-Usage: todoc relations [OPTIONS] COMMAND [ARGS]...
+Usage: todoc relations [OPTIONS] [COMMAND] [ARGS]...
 
   Typed relations.
 
@@ -1238,7 +1286,7 @@ Options:
 ### skills
 
 ```text
-Usage: todoc skills [OPTIONS] COMMAND [ARGS]...
+Usage: todoc skills [OPTIONS] [COMMAND] [ARGS]...
 
   Skills vault (open Agent Skills standard): tree/read/attach/import.
 
@@ -1369,7 +1417,7 @@ Options:
 ### state
 
 ```text
-Usage: todoc state [OPTIONS] COMMAND [ARGS]...
+Usage: todoc state [OPTIONS] [COMMAND] [ARGS]...
 
   Агентский стейт сессии (v1): state.json вне данных, XDG_STATE_HOME.
 
@@ -1532,7 +1580,7 @@ Options:
 ### types
 
 ```text
-Usage: todoc types [OPTIONS] COMMAND [ARGS]...
+Usage: todoc types [OPTIONS] [COMMAND] [ARGS]...
 
   Type catalog.
 
@@ -1543,11 +1591,33 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
+  create    Создать дескриптор нового типа (строго snake_case, preview по умолчанию).
   guide     Generated type reference (stdout or --out).
   list      List registered types with their kind and descriptor summary.
   metadata  Preview adoption of the common document metadata schema.
   prompt    Starter prompt of a type for one CRUD operation (read/create/edit/delete).
   show
+```
+
+### types create
+
+```text
+Usage: todoc types create [OPTIONS]
+
+  Создать дескриптор нового типа (строго snake_case, preview по умолчанию).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --kind [dir_type|doc_type|entity_type|relation_type]
+                                  [required]
+  --id TEXT                       1–2 слова в snake_case (<= 40 символов).  [required]
+  --description TEXT              Краткое описание типа.
+  --preview
+  --apply
+  --if-plan-hash TEXT
+  --help                          Show this message and exit.
 ```
 
 ### types guide

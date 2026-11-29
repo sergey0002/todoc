@@ -18,6 +18,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from todoc.adapters.filesystem.ignore import (
+    SYSTEM_RESERVED_DIRS,
+    IgnoreMatcher,
+    load_ignore_matcher,
+)
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
 from todoc.adapters.formats.jsonfmt import parse_json
 
@@ -79,11 +84,13 @@ def _key_line(text: str, key: str) -> int | None:
     return None
 
 
-def _folders_under(root: Path) -> list[Path]:
+def _folders_under(root: Path, *, ignore_matcher: IgnoreMatcher, prefix: str = "") -> list[Path]:
     """Все папки под root (кроме корня), отсортированные по rel-пути; детерминированно (P5)."""
     found: list[Path] = []
     if not root.is_dir():
         return found
+    use_matcher = ignore_matcher.has_rules
+    excluded = SYSTEM_RESERVED_DIRS if use_matcher else HARD_EXCLUDE_DIRS
     stack = [root]
     while stack:
         current = stack.pop()
@@ -92,25 +99,32 @@ def _folders_under(root: Path) -> list[Path]:
         except OSError:
             continue
         for entry in entries:
-            if entry.name in HARD_EXCLUDE_DIRS or entry.name.startswith("."):
+            if entry.name in excluded or entry.name.startswith("."):
                 continue  # служебные и dot-папки не описываем и не обходим
             if not entry.is_dir(follow_symlinks=False):
                 continue
             child = Path(entry.path)
-            found.append(child)
+            rel = child.relative_to(root).as_posix()
+            check_rel = f"{prefix}/{rel}" if prefix else rel
+            if use_matcher and ignore_matcher.can_prune_dir(check_rel):
+                continue
             stack.append(child)
+            if not use_matcher or not ignore_matcher.is_ignored(f"{check_rel}/{CONFIG_NAME}"):
+                found.append(child)
     return sorted(found, key=lambda p: p.relative_to(root).as_posix())
 
 
-def load_folder_configs(root: Path) -> tuple[dict[str, FolderConfig], list[dict[str, Any]]]:
+def load_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = None,
+                        prefix: str = "") -> tuple[dict[str, FolderConfig], list[dict[str, Any]]]:
     """Прочитать все ``.config.json``: ``(configs по rel-пути папки, diagnostics)``.
 
     Конфиг с error-диагностикой в configs не попадает (fail-open на вывод);
     unknown-поля не исключают конфиг — поле игнорируется, но репортуется.
     """
+    matcher = ignore_matcher if ignore_matcher is not None else load_ignore_matcher(root)[0]
     configs: dict[str, FolderConfig] = {}
     diags: list[dict[str, Any]] = []
-    for folder in _folders_under(root):
+    for folder in _folders_under(root, ignore_matcher=matcher, prefix=prefix):
         cfg_file = folder / CONFIG_NAME
         if not cfg_file.is_file():
             continue
@@ -208,9 +222,9 @@ def load_folder_configs(root: Path) -> tuple[dict[str, FolderConfig], list[dict[
     return configs, diags
 
 
-def validate_folder_configs(root: Path) -> list[dict[str, Any]]:
+def validate_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = None) -> list[dict[str, Any]]:
     """Полная валидация конфигов папок: load-диагностики + cross-папочные (alias_collision)."""
-    configs, diags = load_folder_configs(root)
+    configs, diags = load_folder_configs(root, ignore_matcher=ignore_matcher)
     owners: dict[str, list[str]] = {}
     for rel in sorted(configs):
         for alias in configs[rel].aliases:

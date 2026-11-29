@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from todoc.adapters.filesystem.ignore import IgnoreMatcher, load_ignore_matcher
 from todoc.adapters.filesystem.scanner import is_within_root
 from todoc.adapters.formats.markdown import parse_markdown
 
@@ -73,7 +74,8 @@ def _count_dir(folder: Path, name: str) -> int:
     return sum(1 for p in d.iterdir() if p.is_file()) if d.is_dir() else 0
 
 
-def scan_skills(vault_root: Path) -> tuple[list[SkillInfo], list[dict[str, Any]]]:
+def scan_skills(vault_root: Path, *, ignore_matcher: IgnoreMatcher | None = None,
+                vault_rel: str = "skills") -> tuple[list[SkillInfo], list[dict[str, Any]]]:
     """Walk the vault, return ``(skills, per-file diagnostics)``.
 
     Leaf-detect: a directory containing SKILL.md is a skill; any other directory
@@ -85,9 +87,18 @@ def scan_skills(vault_root: Path) -> tuple[list[SkillInfo], list[dict[str, Any]]
     diags: list[dict[str, Any]] = []
     if not vault_root.is_dir():
         return skills, diags
+    if ignore_matcher is None:
+        matcher, _ = load_ignore_matcher(vault_root)
+        eff_prefix = ""
+    else:
+        matcher = ignore_matcher
+        eff_prefix = vault_rel
     for md in sorted(vault_root.rglob("SKILL.md")):
         folder = md.parent
         rel_md = md.relative_to(vault_root).as_posix()
+        check_rel = f"{eff_prefix}/{rel_md}" if eff_prefix else rel_md
+        if matcher.has_rules and matcher.is_ignored(check_rel):
+            continue
         if not is_within_root(vault_root, md):
             diags.append(_diag(rel_md, "access.outside_data_root", "SKILL.md находится за пределами vault."))
             continue

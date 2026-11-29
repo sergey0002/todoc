@@ -24,9 +24,9 @@ For an inventory by document type or lifecycle status, start with metadata:
 Read `data.result.items` and check `data.meta.complete` and `next_cursor`.
 Use one successful probe before repeating a command across many inputs.
 
-1. Search: `todoc --root <PATH> docs search --query "..." --limit 10 --output json`.
-2. Read: `todoc --root <PATH> docs read --id <document_id> --section "..." --output json` (or `--pointer`/`--columns`).
-3. Use `docs tree` for the compact outline. Follow `next_actions` only as hints; verify them against the user goal.
+1. Search: `todoc --root <PATH> docs search --query "..." --limit 10 --output json` (defaults to `--scope active`, hiding `dir_type: archive`; pass `--scope archive|all` or `--dir-type 'state|archive'` when needed).
+2. Read: `todoc --root <PATH> docs read --id <document_id> --section "..." --output json` (or `--pointer`/`--columns`; direct `--id` reads always work regardless of archive scope).
+3. Use `docs tree` for the compact outline and `todoc ignore check <path>` to inspect `.todocignore` rules. Follow `next_actions` only as hints; verify them against the user goal.
 
 ## Skills routing
 

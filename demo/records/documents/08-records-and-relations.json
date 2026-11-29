@@ -3,15 +3,15 @@
   "record_id": "document:08-records-and-relations",
   "entity_type": "document",
   "title": "Состояние: записи, отношения, запросы",
-  "source_path": "references/state/08-records-and-relations.md",
-  "doc_type": "reference",
+  "source_path": "state/08-records-and-relations.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/08-records-and-relations.md",
   "lines": 117,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

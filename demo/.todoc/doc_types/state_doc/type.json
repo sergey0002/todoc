@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "type_id": "state_doc",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Срез актуального состояния системы AS-IS (триада idea -> plan -> state).",
+  "format": "markdown",
+  "template": "template.md",
+  "allowed_statuses": [
+    "active",
+    "deprecated",
+    "superseded"
+  ]
+}

@@ -455,7 +455,8 @@ EXTERNAL_CHANGE = "external.change"
 
 def observe_external_changes(root: Path, files: list[tuple[str, str]], *,
                              backend: Any | None = None, mode: str = "observed",
-                             store: HistoryStore | None = None) -> list[str]:
+                             store: HistoryStore | None = None,
+                             ignore_matcher: Any = None) -> list[str]:
     """Режим ``observed``: внешняя правка фиксируется событием, а не теряется молча.
 
     ``files`` — пары ``(rel_path, hash)`` из сканирования. Событие пишется только когда
@@ -498,6 +499,8 @@ def observe_external_changes(root: Path, files: list[tuple[str, str]], *,
             # Без базовой линии путь просто неизвестен истории: объявлять его внешней
             # правкой нельзя, иначе первый скан после первой записи пометил бы весь корпус.
         for rel_path in last:
+            if ignore_matcher is not None and ignore_matcher.is_ignored(rel_path):
+                continue
             # Внешнее удаление: путь был в журнале, но из корпуса исчез и на диске его нет.
             if rel_path not in seen and not (root / rel_path).exists():
                 revs.append(_append_observed(storage, rel_path, "", head))

@@ -7,11 +7,11 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 67 листовых (29 верхнего уровня, 10 групп) |
-| Тестов | 1821 |
-| Покрытие | 100% — 8971 инструкций, 3376 ветвей |
-| Зависимости | `click`, `jsonschema`, `markdown-it-py` |
-| Демо-датасет | [`demo/`](demo/README.md): 524 документов, 205 записей, 0 диагностик |
+| Команд CLI | 69 листовых (30 верхнего уровня, 11 групп) |
+| Тестов | 1857 |
+| Покрытие | 100% — 9425 инструкций, 3558 ветвей |
+| Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
+| Демо-датасет | [`demo/`](demo/README.md): 471 документ (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
 
 ## Установка
 
@@ -106,7 +106,8 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 | `sync [PATHS...] [--dirty] [--if-hash H] [--allow-derived] [--no-history]` | финализация после прямой правки файлов: бамп `updated:`, фиксация ревизии в `history`, защита автособираемых витрин (`guidance`), пересборка индекса и валидация |
 | `validate [--all]` | полная валидация с точными локациями |
 | `index status` / `index rebuild` | состояние и пересборка поколения индекса |
-| `explain-path PATH` | почему путь получил свой тип (`rule_source`) |
+| `explain-path PATH` | почему путь получил свой тип (`rule_source`) и совпавшее правило `.todocignore` |
+| `ignore check [PATHS...] [--stdin]` | диагностика правил каскадного `.todocignore` (`source_file`, `line`, `pattern`) |
 | `doctor [--check IDS]` | диагностика окружения (только чтение) |
 | `status` | снимок последнего поколения |
 
@@ -115,10 +116,10 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 | Команда | Назначение |
 |---|---|
 | `docs new --title T [--dir D\|--path P] [--type T] [--template T\|FILE]` | создать документ из шаблона типа (create-only) |
-| `docs search --query Q [--type T] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами; слова из конфига папки-предка дают буст +2 |
+| `docs search --query Q [--type T] [--dir-type D] [--scope active\|archive\|all] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами (по умолчанию `--scope active` скрывает `archive`); слова из конфига папки-предка дают буст +2 |
 | `docs read --id ID[#раздел] [--section S\|--anchor A\|--line-range N-M\|--pointer P\|--columns C --rows R --where K=V]` | чтение с проекцией; fragment в id — синоним `--section` (конфликт — usage.error) |
-| `docs tree [--within P] [--match Q] [--max-depth N]` | дерево папок и документов с типами; `--match` фильтрует папки скорингом конфигов |
-| `docs suggest --query Q [--limit N]` | «куда положить / где искать»: скоринг папок по `.config.json` (score ≥ 0.25, reason у каждого кандидата) |
+| `docs tree [--within P] [--dir-type D] [--scope active\|archive\|all] [--match Q] [--max-depth N]` | дерево папок и документов с типами; `--match` фильтрует папки скорингом конфигов |
+| `docs suggest --query Q [--dir-type D] [--scope active\|archive\|all] [--limit N]` | «куда положить / где искать»: скоринг папок по `.config.json` (score ≥ 0.25, reason у каждого кандидата) |
 | `docs edit --id ID --patch-file F [--preview\|--apply] [--if-hash H]` | построчная правка после предпросмотра |
 | `docs flow render --id flow:X [--section state\|table\|mermaid\|lineage\|terms] [--write PATH]` | витрина флоу из записи: state machine, таблица решений (колонка «Режим»), mermaid, lineage, термины по `uses_term`; `--write` — материализация с fm `derived_from` (дрейф ловит `stale`; ручной файл без `derived_from` не перезаписывается) |
 | `docs flow walk --id flow:X [--at NODE] [--all-paths]` | проход дерева решений: ветви по приоритету, props развилок (`mode`/`default_branch`), все ациклические пути до терминалов |
@@ -153,9 +154,9 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | Команда | Назначение |
 |---|---|
 | `records create --type T --input-file F [--preview\|--apply]` | создать запись (create-only) |
-| `records list [--type T] [--since D] [--until D] [--relation TYPE=ID] [--limit N]` | список с фильтрами |
-| `records query --query-file F` | декларативный запрос (`$in`, `$gte`, `$lte`) |
-| `records aggregate --metric FIELD --type T [--group-by F]` | сумма с единицами, формулой и provenance |
+| `records list [--type T] [--scope active\|archive\|all] [--since D] [--until D] [--relation TYPE=ID] [--limit N]` | список с фильтрами (по умолчанию `--scope active`) |
+| `records query --query-file F [--scope active\|archive\|all]` | декларативный запрос (`$in`, `$gte`, `$lte`, `scope`) |
+| `records aggregate --metric FIELD --type T [--scope active\|archive\|all] [--group-by F]` | сумма с единицами, формулой и provenance |
 | `records read --id ID [--view NAME]` | запись целиком или проекция; `mentioned_in{file,line,fragment}` — витрины и упоминания md |
 | `relations graph --from ID [--type T] [--depth N] [--limit N]` | обход типизированного графа; упоминания md — рёбра `via:mention` |
 | `relations tree --from ID [--type T] [--depth N] [--limit N]` | вложенное дерево: группировка по type_id, out/in, cycle-защита, mention помечен |
@@ -166,6 +167,7 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | Команда | Назначение |
 |---|---|
 | `types list` | все типы датасета |
+| `types create --kind K --id TYPE_ID [--description D] [--preview\|--apply]` | создать каркас нового типа (`1–2` слова в `snake_case`) |
 | `types show TYPE_ID` | описатель типа + пути шаблона, CRUD-промптов и схемы записи |
 | `types prompt TYPE_ID [--op read\|create\|edit\|delete]` | стартовый промпт типа под операцию |
 | `types guide [--format markdown\|json] [--out PATH]` | сгенерированное описание типовой системы |
@@ -228,8 +230,8 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 ## Демо-датасет
 
 [`demo/`](demo/README.md) — готовый DATA_ROOT со всей документацией проекта, разложенной по типам
-папок и документов: 25 `dir_types`, 31 `doc_types`, 25 `entity_types`, 18 `relation_types`,
-205 записей, 169 отношений, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
+папок и документов: 26 `dir_types`, 32 `doc_types`, 25 `entity_types`, 18 `relation_types`,
+216 записей, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
 
 ```bash
 todoc validate --root demo --all                       # 0 диагностик
@@ -246,7 +248,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                1821 тестов: unit, cli, integration (покрытие 100%)
+tests/                1857 тестов: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет

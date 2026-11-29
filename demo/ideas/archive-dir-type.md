@@ -3,11 +3,11 @@ id: doc:ideas/archive-dir-type.md
 title: "Идея: тип папки archive и семантика поиска по архиву в CLI"
 doc_type: idea
 lang: ru
-status: captured
+status: done
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, archive, dir-type, search, cli, lifecycle]
-related: ["[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-move]]", "[[todocignore]]", "[[constitution.md]]", "[[agent-contract]]"]
+related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-move]]", "[[todocignore]]", "[[constitution.md]]", "[[agent-contract]]"]
 ---
 
 # Идея: тип папки `archive` и семантика поиска по архиву в CLI
@@ -15,7 +15,7 @@ related: ["[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-
 - Тип: `idea`
 - Создан: 2026-11-28
 - Идентификатор: `doc:ideas/archive-dir-type.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть
 

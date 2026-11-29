@@ -3,15 +3,15 @@
   "record_id": "document:11-known-issues",
   "entity_type": "document",
   "title": "Состояние: известные проблемы",
-  "source_path": "references/state/11-known-issues.md",
-  "doc_type": "reference",
+  "source_path": "state/11-known-issues.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/11-known-issues.md",
   "lines": 141,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []
