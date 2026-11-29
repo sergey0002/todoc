@@ -4,7 +4,7 @@ title: "BUG-072: план docs move может скрыть старый дре�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 status: fixed
 severity: docs
 component: docs

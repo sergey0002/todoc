@@ -294,6 +294,10 @@ def load_dataset(root: Path) -> dict[str, Any]:
     dataset = require_schema_version(load_json_file(dataset_file), dataset_file)
     if not isinstance(dataset.get("dataset_id"), str) or not dataset["dataset_id"]:
         raise ValidationError(f"{dataset_file}: dataset_id is required", "config.invalid_schema")
+    if dataset.get("logging") is not None:
+        from todoc.application.action_log import validate_logging_section
+
+        dataset["logging"] = validate_logging_section(dataset["logging"], str(dataset_file))
     limits = dict(DEFAULT_LIMITS)
     limits.update(dataset.get("limits") or {})
     dataset["limits"] = limits

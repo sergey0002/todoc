@@ -178,6 +178,7 @@ def test_actions_reject_conflicting_modes_before_opening_a_dataset(tmp_path):
         ("skills", "attach", "--to", str(tmp_path / "skills")),
         ("skills", "import", "--src", str(tmp_path / "skills"), "--into", "process"),
         ("stale", "--ack", "review.md", "--reason", "reviewed"),
+        ("trace", "clear"),
     ]
     for argv in actions:
         result = runner.invoke(cli, ["--root", str(root), *argv, "--apply", "--preview"])
@@ -199,6 +200,7 @@ def test_stale_plan_hashes_never_write(root, sample_md, tmp_path, monkeypatch):
         ("history", "export", "--to", "backup"),
         ("history", "gc"),
         ("skills", "attach", "--to", str(tmp_path / "agent-skills")),
+        ("trace", "clear"),
     ]
     before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
     for argv in actions:

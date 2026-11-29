@@ -4,7 +4,7 @@ title: "BUG-070: план docs move доверяет неточным коорд
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 status: fixed
 severity: major
 component: docs

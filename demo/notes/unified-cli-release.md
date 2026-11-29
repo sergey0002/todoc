@@ -4,7 +4,7 @@ title: "Единый CLI: выпуск и результаты приёмки"
 doc_type: note
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [notes, note, cli, release]
 ---
 

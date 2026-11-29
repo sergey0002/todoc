@@ -3,7 +3,7 @@ id: doc:skill-todoc-docs
 title: "Скил: поиск и чтение KB датасета через CLI"
 doc_type: agent-skill
 lang: ru
-updated: 2026-11-28
+updated: 2026-11-29
 name: todoc-docs
 description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB or listing documents by type/status."
 created: 2026-11-26

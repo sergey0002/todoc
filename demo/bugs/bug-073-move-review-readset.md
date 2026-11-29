@@ -4,7 +4,7 @@ title: "BUG-073: план docs move не связывает preview со все�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 status: fixed
 severity: docs
 component: docs

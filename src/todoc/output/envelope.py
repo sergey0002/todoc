@@ -7,6 +7,7 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any
 
+from todoc.application.action_log import record_emitted_envelope
 from todoc.output.guidance import guidance_for
 
 
@@ -117,4 +118,6 @@ def write(text: str, out_path: str | None = None) -> None:
 
 def emit(envelope: Envelope, output: str, out_path: str | None = None) -> None:
     """Render in json/table/markdown mode, then write to stdout or ``out_path``."""
-    write(render(envelope, output), out_path)
+    rendered = render(envelope, output)
+    write(rendered, out_path)
+    record_emitted_envelope(envelope.to_dict(), len(rendered.encode("utf-8")))

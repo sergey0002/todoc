@@ -7,9 +7,9 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 71 листовая (включая скрытый alias `docs mv`) (30 верхнего уровня, 11 групп) |
-| Тестов | 2083 |
-| Покрытие | 100% — 10641 инструкций, 4138 ветвей |
+| Команд CLI | 74 листовые (включая скрытый alias `docs mv`, 31 верхнего уровня, 12 групп) |
+| Тестов | 2113 |
+| Покрытие | 100% — 11331 инструкций, 4348 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
 | Демо-датасет | [`demo/`](demo/README.md): 483 документов (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
 
@@ -173,6 +173,9 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | `types prompt TYPE_ID [--op read\|create\|edit\|delete]` | стартовый промпт типа под операцию |
 | `types guide [--format markdown\|json] [--out PATH]` | сгенерированное описание типовой системы |
 | `fix --diagnostic ID [--preview\|--apply] [--if-hash H]` | применить один предложенный фикс |
+| `trace tail [--level L] [--command C] [--session S] [--since D] [--until D]` | хвост операционного JSONL-лога вызовов CLI (вне `DATA_ROOT`) с фильтрами и курсором |
+| `trace stats [--session S] [--since D] [--until D] [--top N]` | сводка вызовов, ошибок, `truncated`-ответов, индекса и сессий |
+| `trace clear [--preview\|--apply] [--if-plan-hash H] [--global]` | review-first очистка активного и ротированных `.jsonl` логов |
 
 ### Глобальные опции
 
@@ -181,6 +184,10 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | `--root TEXT` | DATA_ROOT (повторяется для нескольких датасетов) или `TODOC_ROOT` |
 | `--output [json\|table\|markdown]` | по умолчанию `json` |
 | `--no-input` | запрет интерактива |
+| `--log-level off\|error\|warning\|notice\|all` | уровень операционного лога (по умолчанию `notice` в CLI; или `TODOC_LOG_LEVEL` / `state set log.level`) |
+| `--log-file PATH` | явный путь к JSONL-логу строго вне `DATA_ROOT` (или `TODOC_LOG_FILE`) |
+| `--log-stderr` | дублировать JSONL-запись вызова в `stderr` (или `TODOC_LOG_STDERR=1`) |
+| `--session-id ID` | идентификатор сессии агента для сквозной корреляции (или `TODOC_SESSION_ID`) |
 | `--version` | версия |
 
 ## Контракт вывода
@@ -249,7 +256,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                2083 теста: unit, cli, integration (покрытие 100%)
+tests/                2113 теста: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет
@@ -320,7 +327,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-Текущий набор — 2083 теста, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+Текущий набор — 2113 теста, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

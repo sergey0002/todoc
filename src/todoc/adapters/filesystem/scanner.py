@@ -113,9 +113,10 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
     files: list[ScannedFile] = []
     use_matcher = ignore_matcher is not None and ignore_matcher.has_rules
     ignored_count = 0
+    cache_hits = 0
 
     def walk(dir_path: Path, rel_dir: str) -> None:
-        nonlocal ignored_count
+        nonlocal ignored_count, cache_hits
         try:
             entries = sorted(os.scandir(dir_path), key=lambda e: e.name)
         except OSError:
@@ -175,6 +176,7 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
                 if isinstance(cached, dict) and cached.get("mtime") == mtime and cached.get("size") == size:
                     digest = str(cached.get("hash") or "")
                     if digest.startswith("sha256:"):
+                        cache_hits += 1
                         files.append(ScannedFile(rel, entry_path, fmt, size, digest))
                         continue
                 try:
@@ -189,6 +191,7 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
     walk(root_resolved, ".")
     if stats is not None:
         stats["ignored"] = ignored_count
+        stats["hash_cache_hits"] = cache_hits
     folders.sort(key=lambda f: f.rel_path)
     files.sort(key=lambda f: f.rel_path)
     return folders, files

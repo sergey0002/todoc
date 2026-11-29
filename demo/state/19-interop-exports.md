@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 id: doc:state-interop-exports
 title: "Состояние: интероп-экспорты DMN/ASL/Rasa"
 doc_type: state_doc
