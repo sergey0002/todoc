@@ -895,6 +895,13 @@ def _validate_records(
                     dataset_id, scanned.rel_path, "record.schema_violation", rest or message,
                     location=location, evidence=evidence,
                 ))
+        if entity_type == "work_queue":
+            from todoc.application.queue_model import validate_queue
+            for finding in validate_queue(value, path=scanned.rel_path):
+                location = {**finding["location"], "entity_type": entity_type}
+                location.update(_key_location(text, _pointer_key(location["pointer"])))
+                diags.append(_diag(dataset_id, scanned.rel_path, finding["code"], finding["message"],
+                                   location=location))
         defect = temporal.interval_defect(value)
         if defect:
             code, message, field = defect

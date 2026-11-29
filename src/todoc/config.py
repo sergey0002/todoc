@@ -268,6 +268,12 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
                                 "required_fields": fields,
                                 "path_template": f"records/{type_id}/{{slug}}.json"})
         _write_type_assets(d, "entity_type", type_id, f"Entity type {type_id}.", descriptor)
+    # The same immutable bundle backs fresh init and the explicit installer.
+    from todoc.application.queue_assets import queue_assets
+    for name, content in queue_assets().items():
+        path = todoc_dir / "entity_types" / "work_queue" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
     for type_id in ("performed_by", "derived_from", "supports", "contradicts", "blocked_by"):
         d = todoc_dir / "relation_types" / type_id
         d.mkdir(parents=True, exist_ok=True)

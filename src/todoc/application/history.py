@@ -22,7 +22,7 @@ from todoc.application.action_log import record_history_event
 from todoc.application.storage import HistoryStore
 from todoc.composition import default_history_backend, default_history_store, open_history_backend
 from todoc.domain.models import Diagnostic
-from todoc.errors import AccessError, ConflictError, IncompleteError, TodocError
+from todoc.errors import AccessError, ConflictError, IncompleteError, TodocError, ValidationError
 
 SCHEMA_VERSION = 1
 
@@ -646,20 +646,38 @@ def journal_diagnostics(dataset_id: str, root: Path) -> list[Diagnostic]:
     return diagnostics
 
 
+def _event_metadata(metadata: dict | None) -> dict | None:
+    """Validate and detach optional event metadata before any source publication."""
+    if metadata is None:
+        return None
+    try:
+        if not isinstance(metadata, dict):
+            raise ValueError('Expected a JSON object.')
+        value = json.loads(json.dumps(metadata, allow_nan=False))
+        if value != metadata:
+            raise ValueError('Metadata must use JSON-native values and string keys.')
+    except (TypeError, ValueError) as exc:
+        raise ValidationError('Invalid event metadata: ' + str(exc), 'history.metadata_invalid') from exc
+    return value
+
+
 def record_event(root: Path, entries: list[dict[str, Any]], *, kind: str,
                  change_id: str | None = None, backend: Any = None,
-                 store: HistoryStore | None = None, basis: str = "") -> str:
+                 store: HistoryStore | None = None, basis: str = "",
+                 metadata: dict | None = None) -> str:
     """Record an exact multi-path operation; existing files always get snapshots."""
     storage = store if store is not None else default_history_store(root)
     with storage.transaction():
         return _record_event_locked(root, entries, kind=kind, change_id=change_id,
-                                    backend=backend, store=storage, basis=basis)
+                                    backend=backend, store=storage, basis=basis, metadata=metadata)
 
 
 def _record_event_locked(root: Path, entries: list[dict[str, Any]], *, kind: str,
                          change_id: str | None, backend: Any, store: HistoryStore,
-                         basis: str = "", reverts_rev: str | None = None) -> str:
+                         basis: str = "", reverts_rev: str | None = None,
+                         metadata: dict | None = None) -> str:
     # Caller already owns the history transaction. Never recursively lock it.
+    metadata = _event_metadata(metadata)
     store.read_events(strict=True)
     backend = backend or default_history_backend(root)
     head = backend.head()
@@ -675,6 +693,8 @@ def _record_event_locked(root: Path, entries: list[dict[str, Any]], *, kind: str
                                                (after or b'').decode('utf-8', 'replace'))})
     event = {'schema_version': SCHEMA_VERSION, 'at': _utc_now(), 'kind': kind, 'actor': 'cli',
              'change_id': change_id, 'paths': paths, 'basis': basis}
+    if metadata is not None:
+        event['metadata'] = metadata
     if reverts_rev is not None:
         event['reverts_rev'] = reverts_rev
     rev = store.append_event(event)

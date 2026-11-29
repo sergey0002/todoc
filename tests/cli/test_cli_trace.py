@@ -217,4 +217,3 @@ def test_trace_reader_and_summarizer_edge_cases(tmp_path: Path) -> None:
     )
     assert summary["calls_total"] == 1 and summary["corrupted_lines"] == 2
     assert summary["top_error_codes"] == []
-

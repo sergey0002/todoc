@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_id": "work_queue:example",
+  "entity_type": "work_queue",
+  "title": "Пример очереди работ",
+  "goal": "Выполнить и проверить работу",
+  "status": "open",
+  "revision": 1,
+  "created": "2000-01-01T00:00:00Z",
+  "updated": "2000-01-01T00:00:00Z",
+  "created_by": {
+    "kind": "human",
+    "id": "example-author"
+  },
+  "tree": {
+    "nodes": [
+      {
+        "id": "prepare",
+        "type": "action",
+        "prompt": "Подготовить входные данные",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Входные данные доступны по ссылке evidence"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review",
+        "type": "action",
+        "prompt": "Проверить результат",
+        "props": {
+          "required": true,
+          "acceptance": "Проверка подтверждена артефактом evidence"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "prepare-review",
+        "from": "prepare",
+        "to": "review",
+        "kind": "requires"
+      }
+    ]
+  },
+  "receipts": [],
+  "incidents": []
+}
