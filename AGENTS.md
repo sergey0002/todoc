@@ -133,7 +133,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    (установка — см. «Запуск CLI»):
    `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q`
    и `.venv/bin/python -m coverage report -m --fail-under=100`.
-   Проверено 2026-11-28: `TOTAL 100%` (8817 строк, 3300 ветвей). Обычный
+   Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей). Обычный
    `env PYTHONPATH=src python3 -m pytest` остаётся быстрым прогоном без покрытия.
 
 7. **Прогрессивная опора и самодокументация ошибок для моделей (`P15`).**
@@ -217,6 +217,10 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m 
 
 # гейт данных: 0 диагностик
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc validate --root demo --all"
+
+# операционный лог вызовов вне DATA_ROOT (дефолт notice; TODOC_SESSION_ID для корреляции сессии)
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc trace stats --root demo"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc trace tail --root demo --level warning --limit 20"
 ```
 
 Подводные камни (проверено на этом чекауте):

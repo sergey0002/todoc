@@ -4,7 +4,7 @@ title: "Самодокументируемый CLI: единые виды выв
 doc_type: idea
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, cli, output]
 status: done
 ---

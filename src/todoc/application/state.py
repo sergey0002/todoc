@@ -21,7 +21,8 @@ from typing import Any
 from todoc.adapters.filesystem.scanner import atomic_write
 from todoc.errors import ValidationError
 
-ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project",)
+ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level")
+_ALLOWED_LOG_LEVELS: tuple[str, ...] = ("off", "error", "warning", "notice", "all")
 _MAX_VALUE = 256
 _MAX_KEYS = 200
 _MAX_BYTES = 64 * 1024
@@ -96,6 +97,10 @@ def set_var(dataset_id: str, key: str, value: str, *, now: str | None = None, ap
     if not isinstance(value, str) or not (1 <= len(value) <= _MAX_VALUE):
         raise ValidationError(f"Значение должно быть строкой 1–{_MAX_VALUE} символов",
                               "state.invalid_value")
+    if key == "log.level" and value not in _ALLOWED_LOG_LEVELS:
+        raise ValidationError(
+            f"log.level должен быть одним из: {', '.join(_ALLOWED_LOG_LEVELS)}",
+            "state.invalid_value")
     _check_limits(dataset_id, extra=0 if key in load_state(dataset_id)["vars"] else 1)
     data = load_state(dataset_id)
     data["schema_version"] = 1

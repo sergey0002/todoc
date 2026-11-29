@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-11-28
+updated: 2026-11-29
 id: doc:state-formats
 title: "Состояние: адаптеры форматов"
 doc_type: state_doc

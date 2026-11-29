@@ -3,12 +3,54 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
+from pathlib import Path
 from typing import Iterator
 
 import click
 
+from todoc.application.action_log import resolve_logging_config, update_call_options
 from todoc.errors import TodocError
 from todoc.output.envelope import Envelope, emit
+
+
+def global_log_options() -> tuple[click.Option, ...]:
+    """Global operational logging flags shared by groups and leaf commands."""
+    return (
+        click.Option(
+            ["--log-level"],
+            type=str,
+            default=None,
+            metavar="off|error|warning|notice|all",
+            help="Operational log level.",
+        ),
+        click.Option(
+            ["--log-file"],
+            type=str,
+            default=None,
+            help="Explicit JSONL path outside DATA_ROOT.",
+        ),
+        click.Option(
+            ["--log-stderr"],
+            is_flag=True,
+            help="Mirror operational JSONL log line to stderr.",
+        ),
+        click.Option(
+            ["--session-id"],
+            type=str,
+            default=None,
+            help="Session correlation ID (or TODOC_SESSION_ID).",
+        ),
+    )
+
+
+def candidate_roots_from_ctx(ctx: click.Context, preferences: dict) -> list[Path]:
+    """Collect active DATA_ROOT candidates from current params, parent prefs, and ENV."""
+    raw_roots = ctx.params.get("roots") or preferences.get("roots") or ()
+    single_root = ctx.params.get("root")
+    env_roots = os.environ.get("TODOC_ROOT") or ""
+    candidates = (*raw_roots, single_root, *env_roots.split(os.pathsep))
+    return [Path(str(item)) for item in candidates if item]
 
 
 @dataclass(frozen=True)
@@ -87,6 +129,12 @@ def resolved_output(ctx: click.Context) -> str:
 class UnifiedCommand(click.Command):
     """Keep the command and renderer available to the application error boundary."""
 
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.params = list(self.params)
+        if not any(param.name == "log_level" for param in self.params):
+            self.params.extend(global_log_options())
+
     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
         try:
             return super().parse_args(ctx, args)
@@ -105,6 +153,14 @@ class UnifiedCommand(click.Command):
 
     def invoke(self, ctx: click.Context):
         preferences = command_preferences(ctx)
+        leaf_level = ctx.params.pop("log_level", None)
+        leaf_file = ctx.params.pop("log_file", None)
+        leaf_stderr = bool(ctx.params.pop("log_stderr", False))
+        leaf_session = ctx.params.pop("session_id", None)
+        eff_level = leaf_level if leaf_level is not None else preferences.get("log_level")
+        eff_file = leaf_file if leaf_file is not None else preferences.get("log_file")
+        eff_stderr = leaf_stderr or bool(preferences.get("log_stderr"))
+        eff_session = leaf_session if leaf_session is not None else preferences.get("session_id")
         if "output" in ctx.params and ctx.get_parameter_source("output") is click.core.ParameterSource.DEFAULT:
             preference = preferences.get("output")
             if preference is not None:
@@ -112,6 +168,20 @@ class UnifiedCommand(click.Command):
         if "no_input" in ctx.params and preferences.get("no_input"):
             ctx.params["no_input"] = True
         try:
+            update_call_options(
+                cli_level=eff_level,
+                cli_file=eff_file,
+                log_stderr=eff_stderr,
+                cli_session_id=eff_session,
+                command=command_name(ctx),
+            )
+            resolve_logging_config(
+                cli_level=eff_level,
+                cli_file=eff_file,
+                log_stderr=eff_stderr,
+                cli_session_id=eff_session,
+                active_roots=candidate_roots_from_ctx(ctx, preferences),
+            )
             return super().invoke(ctx)
         except TodocError as exc:
             exc.cli_context = ctx

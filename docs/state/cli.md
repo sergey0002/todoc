@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 71.
+Справочник сгенерирован из дерева Click. Листовых команд: 74.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -82,6 +82,10 @@
 - [`sync`](#sync)
 - [`tag`](#tag)
 - [`timeline`](#timeline)
+- [`trace`](#trace)
+- [`trace clear`](#trace-clear)
+- [`trace stats`](#trace-stats)
+- [`trace tail`](#trace-tail)
 - [`types`](#types)
 - [`types create`](#types-create)
 - [`types guide`](#types-guide)
@@ -104,6 +108,11 @@ Options:
   --root TEXT                     DATA_ROOT (repeatable). Or set TODOC_ROOT.
   --output [json|table|markdown]  [default: json]
   --no-input                      Non-interactive mode (never prompts).
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --version                       Show the version and exit.
   --help                          Show this message and exit.
 
@@ -136,6 +145,7 @@ Commands:
   sync          Finalize direct file edits: bump updated, record history, refresh index, and...
   tag           Метка на ревизии: привязка истории к релизу.
   timeline      List journal events and fact intervals in chronological order.
+  trace         Просмотр, агрегация и очистка операционного журнала вызовов CLI.
   types         Type catalog.
   validate      Detailed file/rule/location report.
 ```
@@ -158,6 +168,11 @@ Options:
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -172,6 +187,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -199,6 +219,11 @@ Options:
   --preview
   --apply
   --if-hash TEXT                  PATH=sha256:… — отказ, если файл ушёл.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -217,6 +242,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -237,6 +267,11 @@ Options:
   --exclude-fields TEXT
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -257,6 +292,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -273,6 +313,11 @@ Options:
   --no-input
   --preview
   --apply
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -287,6 +332,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -301,6 +351,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -315,6 +370,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -330,6 +390,11 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --strict                        Warnings become failures.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -348,6 +413,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -366,6 +436,11 @@ Options:
   --tag TEXT
   --budget INTEGER RANGE          [default: 8000; x>=1]
   --with-diff
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -383,6 +458,11 @@ Options:
   --path TEXT                     [required]
   --context INTEGER RANGE         [x>=0]
   --budget INTEGER RANGE          [x>=1]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -397,6 +477,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -429,6 +514,11 @@ Options:
   --if-hash TEXT
   --preview
   --apply
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -443,6 +533,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -468,6 +563,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -485,6 +585,11 @@ Options:
   --id TEXT                       [required]
   --at TEXT                       Старт обхода с узла дерева (id узла).
   --all-paths                     Все ациклические пути до терминалов вместо основного.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -504,6 +609,11 @@ Options:
   --cursor TEXT
   --fields TEXT
   --exclude-fields TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -537,6 +647,11 @@ Options:
   --view TEXT
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -561,6 +676,11 @@ Options:
   --keep-id
   --pin-type
   --verbose
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -585,6 +705,11 @@ Options:
   --keep-id
   --pin-type
   --verbose
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -608,6 +733,11 @@ Options:
   --preview                       Show the write plan without creating the file.
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -635,6 +765,11 @@ Options:
                                   coordinates and lines are preserved.  [x>=1]
   --fields TEXT
   --exclude-fields TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -666,6 +801,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -689,6 +829,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -711,6 +856,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -737,6 +887,11 @@ Options:
   --exclude-fields TEXT
   --match TEXT                    Фильтр папок Фазой A скоринга (.config.json): score ≥ 0.25,
                                   порядок score → order → путь.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -757,6 +912,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -771,6 +931,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -790,6 +955,11 @@ Options:
   --apply
   --if-hash TEXT
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -804,6 +974,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -826,6 +1001,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -844,6 +1024,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -863,6 +1048,11 @@ Options:
   --dry-run, --preview            Preview without modifying history.
   --apply                         Apply history cleanup.
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -877,6 +1067,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -895,6 +1090,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -909,6 +1109,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -930,6 +1135,11 @@ Options:
   --no-input
   --preview
   --apply
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -942,6 +1152,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -962,6 +1177,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -976,6 +1196,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1004,6 +1229,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1030,6 +1260,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1044,6 +1279,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1077,6 +1317,11 @@ Options:
   --exclude-fields TEXT
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1096,6 +1341,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1114,6 +1364,11 @@ Options:
   --if-hash TEXT
   --preview
   --apply
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1141,6 +1396,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1166,6 +1426,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1183,6 +1448,11 @@ Options:
   --id TEXT                       [required]
   --view TEXT
   --record-view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1206,6 +1476,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1226,6 +1501,11 @@ Options:
   --apply
   --if-plan-hash TEXT
   --expected-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1240,6 +1520,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1266,6 +1551,11 @@ Options:
   --view TEXT
   --fields TEXT
   --exclude-fields TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1285,6 +1575,11 @@ Options:
   --depth INTEGER RANGE           [default: 1; 0<=x<=100]
   --limit INTEGER RANGE           [default: 100; 1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1305,6 +1600,11 @@ Options:
   --preview
   --apply
   --expected-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1319,6 +1619,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1335,6 +1640,11 @@ Options:
   --no-input
   --path TEXT                     [required]
   --budget INTEGER RANGE          [x>=1]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1349,6 +1659,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1379,6 +1694,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1401,6 +1721,11 @@ Options:
   --no-input
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1420,6 +1745,11 @@ Options:
                                   x>=1]
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1445,6 +1775,11 @@ Options:
   --cursor TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1466,6 +1801,11 @@ Options:
   --preview
   --apply                         Write the acknowledgement (default: preview).
   --expected-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1480,6 +1820,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1500,6 +1845,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1520,6 +1870,11 @@ Options:
   --limit INTEGER RANGE           [1<=x<=1000]
   --cursor TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1537,6 +1892,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1554,6 +1914,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1568,6 +1933,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1589,6 +1959,11 @@ Options:
   --no-history                    Skip writing local history snapshot/journal event.
   --preview
   --apply
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1608,6 +1983,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1629,6 +2009,115 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### trace
+
+```text
+Usage: todoc trace [OPTIONS] [COMMAND] [ARGS]...
+
+  Просмотр, агрегация и очистка операционного журнала вызовов CLI.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  clear  Review-first removal of operational log and rotated backups.
+  stats  Aggregate operational trace statistics (errors, truncation, duration, sessions).
+  tail   Bounded newest-first tail of operational CLI trace entries.
+```
+
+### trace clear
+
+```text
+Usage: todoc trace clear [OPTIONS]
+
+  Review-first removal of operational log and rotated backups.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --global                        Clear global.jsonl instead of dataset trace.
+  --preview
+  --apply
+  --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### trace stats
+
+```text
+Usage: todoc trace stats [OPTIONS]
+
+  Aggregate operational trace statistics (errors, truncation, duration, sessions).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --global                        Aggregate global.jsonl instead of dataset trace.
+  --level TEXT                    Minimum severity filter (error|warning|notice|all).
+  --command TEXT                  Filter by command name (repeatable or '|').
+  --session TEXT                  Filter by session_id (repeatable or '|').
+  --since TEXT                    Lower ISO-8601 date/time bound.
+  --until TEXT                    Upper ISO-8601 date/time bound.
+  --top INTEGER RANGE             [default: 10; 1<=x<=100]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### trace tail
+
+```text
+Usage: todoc trace tail [OPTIONS]
+
+  Bounded newest-first tail of operational CLI trace entries.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --global                        Read global.jsonl instead of dataset trace.
+  --level TEXT                    Minimum severity filter (error|warning|notice|all).
+  --command TEXT                  Filter by command name (repeatable or '|').
+  --session TEXT                  Filter by session_id (repeatable or '|').
+  --since TEXT                    Lower ISO-8601 date/time bound.
+  --until TEXT                    Upper ISO-8601 date/time bound.
+  --fields TEXT
+  --exclude-fields TEXT
+  --fields-help
+  --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
+  --cursor TEXT
+  --view TEXT                     [default: flat]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1643,6 +2132,11 @@ Options:
   --root TEXT                     Dataset root (repeatable).
   --output [json|table|markdown]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 
 Commands:
@@ -1672,6 +2166,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1691,6 +2190,11 @@ Options:
   --preview
   --apply
   --if-plan-hash TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1711,6 +2215,11 @@ Options:
   --limit INTEGER RANGE           [1<=x<=1000]
   --cursor TEXT
   --view TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1726,6 +2235,11 @@ Options:
   --output [json|table|markdown]
   --limit INTEGER RANGE           [1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1742,6 +2256,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1755,6 +2274,11 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```
 
@@ -1770,5 +2294,10 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --all
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
   --help                          Show this message and exit.
 ```

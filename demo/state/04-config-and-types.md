@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-11-28
+updated: 2026-11-29
 id: doc:state-config-types
 title: "Состояние: конфигурация и типовая система"
 doc_type: state_doc
@@ -13,7 +13,7 @@ tags: [state, as-is, конфигурация, состояние]
 
 # 04. Конфигурация, типы и общая схема
 
-`todoc init --root DIR --preview` показывает план, `--apply` создаёт управляющие файлы. Данные и конфигурация лежат в DATA_ROOT. `.todoc/dataset.json` задаёт `dataset_id`, доступные форматы, пути к правилам и хранилищам типов, настройку симлинков и пределы. Файл имеет `schema_version: 1`. Актуальный объявленный набор основных параметров формируется `default_dataset()` в `src/todoc/config.py`.
+`todoc init --root DIR --preview` показывает план, `--apply` создаёт управляющие файлы. Данные и конфигурация лежат в DATA_ROOT. `.todoc/dataset.json` задаёт `dataset_id`, доступные форматы, пути к правилам и хранилищам типов, настройку симлинков, пределы и необязательную секцию `logging` (`level`, `max_bytes`, `backup_count`; ошибки проверяются кодом `config.invalid_logging`). Файл имеет `schema_version: 1`. Актуальный объявленный набор основных параметров формируется `default_dataset()` в `src/todoc/config.py`.
 
 | Назначение | Путь по умолчанию |
 |---|---|

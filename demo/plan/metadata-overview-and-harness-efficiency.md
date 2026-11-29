@@ -4,7 +4,7 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 status: superseded
 derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:518608bdc1cbfb9b422f0035114fafc6f5dd43cb1a060dde21611cc0b6db071a"]
 tags: [plan, cli, metadata, status, harness, performance]

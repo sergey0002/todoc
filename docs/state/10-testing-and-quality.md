@@ -1,8 +1,8 @@
 # 10. Тестирование и приёмка
 
-На объединённом дереве `2c0085a` прошли 1699 тестов. Покрытие составило 8724 строки и 3242 ветви без пропусков. Проверка выполнена в WSL на Python 3.14.4. Обзор команд и токенизация проверены отдельными сценариями. [Выпуск и приёмка](../../demo/notes/unified-cli-release.md)
+Полный прогон тестового набора насчитывает 2001 тест. Покрытие составляет 10786 строк и 4054 ветви без пропусков (`100%`). Обзор команд, транзакционный перенос `docs move`, каскадный `.todocignore`, операционная трассировка `trace` и токенизация проверены отдельными сценариями. [Выпуск и приёмка](../../demo/notes/unified-cli-release.md)
 
-На рабочей ветке реализации move (2026-11-28) набор расширен до **1923 тестов**. Добавлены проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback и безопасного whole-event revert. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert. Результаты финального полного coverage-гейта — в §8 плана docs-move-implementation; исторические измерения выпуска выше не заменяют этот гейт.
+Набор включает проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback, безопасного whole-event revert и операционного JSONL-лога `action_log`/`trace`. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert.
 
 ## Проверки перед коммитом
 
@@ -20,8 +20,8 @@ git diff --check
 ## Что проверяют тесты
 
 - `tests/cli/test_cli_contract.py` — дерево Click, конверт и справка, ошибки и форматы.
-- `test_unified_docs.py`, `test_unified_lists.py`, `test_unified_relations.py` и `test_unified_e2e.py` в `tests/cli/` — метаданные, страницы, чтение, фильтрация, связи, preview и история.
-- `tests/unit/test_storage_contracts.py` — встроенные и in-memory реализации, отказ записи и чтения, смена источника и конкурентная публикация.
+- `test_unified_docs.py`, `test_unified_lists.py`, `test_unified_relations.py`, `test_unified_e2e.py`, `test_cli_action_log_intercept.py` и `test_cli_trace.py` в `tests/cli/` — метаданные, страницы, чтение, фильтрация, связи, preview, история и операционный лог `trace`.
+- `tests/unit/test_storage_contracts.py` и `tests/unit/test_action_log_*.py` — встроенные и in-memory реализации, ротация и `fail-open` операционного журнала, отказ записи и чтения, смена источника и конкурентная публикация.
 - Сценарии используют изолированные каталоги. Бенчмарк копирует демо перед проверками.
 
 [Воспроизводимый бенчмарк](15-benchmark.md) · [Точный синтаксис команд](cli.md)

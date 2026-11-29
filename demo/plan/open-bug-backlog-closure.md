@@ -11,7 +11,7 @@ stack: "Python 3.11+, Click, pytest, todoc CLI (WSL), Markdown/JSON/CSV без �
 tags: [plan, bugs, backlog, cli, security, docs, skills]
 related: ["[[bmad-wave-planning-skills]]", "[[metadata-overview-and-harness-efficiency]]", "[[direct-edit-and-sync]]"]
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Закрытие открытого бэклога багов: волны 0–4
