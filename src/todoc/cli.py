@@ -285,6 +285,19 @@ def _scoped_within(ctx: DatasetContext, scope: EffectiveScope, within_paths: tup
     return tuple(dict.fromkeys(out))
 
 
+def _in_scope(scope: EffectiveScope, rel_path: str) -> bool:
+    """Is a dataset path visible in the scope? Always for a flat dataset."""
+    return scope.layout != "projects" or scope_allows(scope, project_of(rel_path))
+
+
+def _ensure_in_scope(scope: EffectiveScope, rel_path: str) -> None:
+    """Point reads (``docs read``, ``records read``): refuse a path of a closed project."""
+    if not _in_scope(scope, rel_path):
+        owner = project_of(rel_path)
+        raise AccessError(f"{rel_path} belongs to project {owner!r} outside the active scope "
+                          f"(todoc project add {owner}).", "project.out_of_scope")
+
+
 def _closed_project_hint(roots: tuple[str, ...], slug: str | None) -> list[dict[str, Any]]:
     """``next_actions`` when an empty scoped answer has matches in a closed project."""
     if slug is None:
@@ -2411,16 +2424,13 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
         raise ValidationError(f"Multiple documents share {doc_id!r}.", "docs.ambiguous_id")
     doc = matches[0]
     project_scope = _scope(ctx)
-    owner = project_of(doc["path"])
-    if project_scope.layout == "projects" and not scope_allows(project_scope, owner):
-        raise AccessError(f"{doc['path']} belongs to project {owner!r} outside the active scope "
-                          f"(todoc project add {owner}).", "project.out_of_scope")
+    _ensure_in_scope(project_scope, doc["path"])
     text = read_verified_text(ctx.root, doc["path"], doc["hash"])
     data: dict[str, Any] = {"dataset_id": ctx.dataset_id, "id": doc_id, "path": doc["path"],
                             "format": doc["format"], "doc_type": doc["doc_type"], "hash": doc["hash"],
                             "resolved_from": resolved_from}
     if project_scope.layout == "projects":
-        data["project"] = owner
+        data["project"] = project_of(doc["path"])
     data.update(project_document(
         doc, text, section=section, anchor=anchor, line_range=line_range,
         pointer=pointer, columns=columns, rows=rows, where=where, budget=budget))
@@ -3127,6 +3137,7 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 
 
 @records.command("list", cls=AttributeFilterCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3162,7 +3173,9 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
         filters["date"] = {"$gte": since}
     if until:
         filters.setdefault("date", {})["$lte"] = until
-    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), archive_scope)]
+    project_scope = _scope(ctx)
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), archive_scope)
+                      and _in_scope(project_scope, r["path"])]
     candidates, predicate = _select_records(ctx, scoped_records, entity_type,
                                              attributes, filter_file, tag_in, tag_all)
     if relation:
@@ -3177,7 +3190,8 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
     except TypeError as exc:
         raise ValidationError(f"Cannot compare record dates: {exc}", "filter.invalid") from exc
     _emit_records_page(ctx, payload, items, "records list", output, limit, cursor, view,
-                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate])
+                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate],
+                       project_scope=project_scope)
 
 
 @records.command("status", cls=UnifiedCommand)
@@ -3252,6 +3266,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 
 
 @records.command("query", cls=AttributeFilterCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3279,7 +3294,9 @@ def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_fil
     eff_scope = archive_scope if archive_scope is not None else str(spec.get("scope", "active"))
     _require_record_type(ctx, spec.get("entity_type"))
     payload = ctx.read_index(sections=("records",))
-    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), eff_scope)]
+    project_scope = _scope(ctx)
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), eff_scope)
+                      and _in_scope(project_scope, r["path"])]
     candidates, predicate = _select_records(ctx, scoped_records, spec.get("entity_type"),
                                              attributes, filter_file, tag_in, tag_all)
     try:
@@ -3291,7 +3308,7 @@ def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_fil
         raise ValidationError(f"Cannot compare QuerySpec operands: {exc}", "query.invalid_file") from exc
     _emit_records_page(ctx, payload, items, "records query", output, spec.get("limit", 200), cursor, view,
                        include, exclude, [spec.get("entity_type"), spec.get("filters"), eff_scope, as_of, predicate],
-                       as_of=as_of)
+                       as_of=as_of, project_scope=project_scope)
 
 
 def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
@@ -3304,19 +3321,31 @@ def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
 def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list[dict[str, Any]],
                        command: str, output: str, limit: int, cursor: str | None, view: str,
                        include: str | None, exclude: str | None, selection: list[Any], *,
-                       as_of: str | None = None) -> None:
+                       as_of: str | None = None, project_scope: EffectiveScope | None = None) -> None:
     meta = _collection_meta(command, view)
     meta["actual_view"] = "flat"
     meta["scope"] = {"dataset_id": ctx.dataset_id}
+    scoped = project_scope is not None and project_scope.layout == "projects"
+    if scoped:
+        meta["scope"].update(_scope_meta(project_scope))
     if command == "records query":
         meta["as_of"] = as_of
     if failures := document_read_failures(payload, "."):
         emit(Envelope.collection(meta, [], diagnostics=failures), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
-    allowed_fields = ("record_id", "entity_type", "dataset_id", "path", "hash", "data", "dir_type", "archived")
+    allowed_fields = ("record_id", "entity_type", "dataset_id", "path", "hash", "data", "dir_type", "archived",
+                      "project")
     fields = selected_fields(allowed_fields, include, exclude, structural=("record_id", "path"))
     if include is None:
         fields = tuple(f for f in fields if f not in ("dir_type", "archived"))
+    groups = None
+    if scoped:
+        # Задача 11: фокус → остальные → core; внутри проекта прежний порядок.
+        items = sorted(({**item, "project": project_of(item["path"])} for item in items),
+                       key=lambda item: project_rank(project_scope, item["project"]))
+        selection = [*selection, _scope_selection(project_scope)]
+    else:
+        fields = tuple(f for f in fields if f != "project")
     identities = [(item["path"], item["record_id"]) for item in items]
     rows, next_cursor = page(
         items, [2, command, ctx.dataset_id, payload["corpus_digest"], selection, identities], limit, cursor,
@@ -3327,8 +3356,17 @@ def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view is flat."})
-    emit(Envelope.collection(meta, [project_fields(row, fields) for row in rows],
-                             diagnostics=diagnostics), output)
+    projected = [project_fields(row, fields) for row in rows]
+    if scoped:
+        totals: dict[str | None, int] = {}
+        for item in items:
+            totals[item["project"]] = totals.get(item["project"], 0) + 1
+        groups = group_by_project([{**shown, "project": row["project"]} for shown, row in zip(projected, rows)],
+                                  project_scope, totals)
+        if "project" not in fields:
+            for group in groups:
+                group["items"] = [{k: v for k, v in item.items() if k != "project"} for item in group["items"]]
+    emit(Envelope.collection(meta, projected, diagnostics=diagnostics, groups=groups), output)
 
 
 def _query_spec(path: str) -> dict[str, Any]:
@@ -3519,6 +3557,7 @@ def records_aggregate(roots: tuple[str, ...], output: str, no_input: bool, metri
 
 
 @records.command("read", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3538,6 +3577,8 @@ def records_read(roots: tuple[str, ...], output: str, no_input: bool, record_id:
     if record_view is not None and view is not None:
         raise TodocError("Use either --record-view or --view.", EXIT_USAGE, "view.conflict")
     record = matches[0]
+    project_scope = _scope(ctx)
+    _ensure_in_scope(project_scope, record["path"])
     descriptor = ctx.registry_types.entity_types.get(record["entity_type"], {})
     requested = record_view if record_view is not None else view or "full"
     actual = "full"
@@ -3554,10 +3595,13 @@ def records_read(roots: tuple[str, ...], output: str, no_input: bool, record_id:
     mentioned_in = [{"file": item.get("source_file"), "line": item.get("source_line"),
                      "fragment": item.get("source_fragment", "")}
                     for item in payload.get("mentions") or [] if item.get("target") == record_id]
-    meta = {"command": "records read", "scope": {"dataset_id": ctx.dataset_id, "path": record["path"]},
+    meta = {"command": "records read", "scope": {"dataset_id": ctx.dataset_id, "path": record["path"],
+                                                 **_scope_meta(project_scope)},
             "requested_view": requested, "actual_view": actual}
-    emit(Envelope.result(meta, {"record_id": record_id, "path": record["path"], "data": data,
-                                "mentioned_in": mentioned_in}, diagnostics=diagnostics), output)
+    result = {"record_id": record_id, "path": record["path"], "data": data, "mentioned_in": mentioned_in}
+    if project_scope.layout == "projects":
+        result["project"] = project_of(record["path"])
+    emit(Envelope.result(meta, result, diagnostics=diagnostics), output)
 
 
 # --- план «Интероп-экспорты» З2: записи → внешние форматы (derived-артефакты) --
@@ -3694,6 +3738,7 @@ def relations(ctx: click.Context) -> None:
 
 
 @relations.command("graph", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3719,12 +3764,25 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "relations.multiple_roots")
         ctx = DatasetContext(resolved[0])
         meta["scope"] = {"dataset_id": ctx.dataset_id, "from": from_id, "depth": depth}
+        project_scope = _scope(ctx)
+        scoped = project_scope.layout == "projects"
+        meta["scope"].update(_scope_meta(project_scope))
         fields = selected_fields(("type_id", "from", "to", "via", "fragment", "provenance"),
                                  include, exclude, structural=("type_id", "from", "to"))
-        payload = ctx.read_index(sections=("relations", "mentions"))
+        payload = ctx.read_index(sections=("relations", "mentions", "records"))
+        node_paths = {**{doc["path"]: doc["path"] for doc in payload["documents"]},
+                      **{doc["document_id"]: doc["path"] for doc in payload["documents"]},
+                      **{record["record_id"]: record["path"] for record in payload["records"]}}
+
+        def closed(node: str) -> bool:
+            return scoped and node in node_paths and not _in_scope(project_scope, node_paths[node])
+
+        # Задача 11: узел закрытого проекта — граница, его подграф не раскрывается.
         edges = graph_neighbors(payload["relations"], from_id, type_id, depth, None,
-                                mentions=payload.get("mentions"))
+                                mentions=payload.get("mentions"), stop=closed)
         selection = [2, "relations graph", ctx.dataset_id, payload["corpus_digest"], from_id, type_id, depth]
+        if scoped:
+            selection.append(_scope_selection(project_scope))
         selected, next_cursor = page(edges, selection, limit, cursor)
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
@@ -3733,17 +3791,24 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
                 truncated=next_cursor is not None, next_cursor=next_cursor)
     projected = [project_fields(edge, fields) for edge in selected]
     result = {"items": projected}
+    ends = {edge[side] for edge in projected for side in ("from", "to")}
+    nodes = [from_id, *sorted(ends - {from_id})]
     if meta["actual_view"] == "graph":
-        ends = {edge[side] for edge in projected for side in ("from", "to")}
-        nodes = [from_id, *sorted(ends - {from_id})]
         result = {"nodes": nodes, "edges": projected}
         if output == "markdown":
             result["mermaid"] = mermaid_graph(nodes, projected)
+    boundary = [{"id": node, "project": project_of(node_paths[node]), "in_active_scope": False}
+                for node in nodes if closed(node)]
+    if boundary:
+        result["boundary"] = boundary
     diagnostics = []
     if meta["actual_view"] != view:
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available views for relations graph are graph and flat."})
-    emit(Envelope.result(meta, result, diagnostics=diagnostics), output)
+    response = Envelope.result(meta, result, diagnostics=diagnostics)
+    if boundary:
+        response.next_actions = _closed_project_hint(roots, boundary[0]["project"])
+    emit(response, output)
 
 
 @relations.command("tree", cls=UnifiedCommand)

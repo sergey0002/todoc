@@ -381,3 +381,77 @@ def test_relative_within_expands_to_active_projects(projects_root):
     out = _json(_run(projects_root, "docs", "list", "--within", "projects/billing/notes"))
     assert [item["path"] for item in out["result"]["items"]] == ["projects/billing/notes/b.md"]
     assert "within_resolved" not in out["meta"]["scope"]
+
+
+# --- Задача 11: records list/query/read и relations graph ------------------------
+
+
+def _record(root, rel, record_id, relations=()):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        "schema_version": 1, "record_id": record_id, "entity_type": "note", "title": "Note",
+        "relations": [{"type_id": "supports", "target": {"id": target, "kind": "record"}} for target in relations],
+    }), encoding="utf-8")
+
+
+def test_records_list_filters_closed_projects(projects_root):
+    _record(projects_root, "projects/billing/records/note/a.json", "note:billing-a")
+    _record(projects_root, "projects/core/records/note/c.json", "note:core-c")
+    _record(projects_root, "projects/crm/records/note/b.json", "note:crm-b")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "records", "list", "--entity-type", "note"))
+    assert [item["record_id"] for item in out["result"]["items"]] == ["note:billing-a", "note:core-c"]
+    assert out["result"]["items"][0]["project"] == "billing"
+    assert [group["project"] for group in out["result"]["groups"]] == ["billing", "core"]
+    assert out["meta"]["scope"]["focus_project"] == "billing"
+    out = _json(_run(projects_root, "records", "list", "--entity-type", "note", "--all-projects",
+                     "--fields", "record_id"))
+    assert [item["record_id"] for item in out["result"]["items"]] == ["note:billing-a", "note:crm-b", "note:core-c"]
+    assert "project" not in out["result"]["items"][0]
+
+
+def test_records_query_and_read_are_scoped(projects_root, tmp_path):
+    _record(projects_root, "projects/billing/records/note/a.json", "note:billing-a")
+    _record(projects_root, "projects/crm/records/note/b.json", "note:crm-b")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    spec = tmp_path / "q.json"
+    spec.write_text(json.dumps({"schema_version": 1, "entity_type": "note"}), encoding="utf-8")
+    out = _json(_run(projects_root, "records", "query", "--query-file", str(spec)))
+    assert [item["record_id"] for item in out["result"]["items"]] == ["note:billing-a"]
+    assert _code(_run(projects_root, "records", "read", "--id", "note:crm-b")) == "project.out_of_scope"
+    out = _json(_run(projects_root, "records", "read", "--id", "note:billing-a"))
+    assert out["result"]["project"] == "billing" and out["meta"]["scope"]["layout"] == "projects"
+
+
+def test_relations_graph_marks_closed_boundary(projects_root):
+    _record(projects_root, "projects/crm/records/note/b.json", "note:crm-b", relations=("note:billing-a",))
+    _record(projects_root, "projects/billing/records/note/a.json", "note:billing-a", relations=("note:crm-b",))
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    envelope = json.loads(_run(projects_root, "relations", "graph", "--from", "note:crm-b").output)
+    out = envelope["data"]
+    assert out["result"]["nodes"] == ["note:crm-b"]
+    assert out["result"]["boundary"] == [{"id": "note:crm-b", "project": "crm", "in_active_scope": False}]
+    assert out["result"]["edges"] == []
+    assert envelope["next_actions"][0]["argv"][-2:] == ["add", "crm"]
+    out = _json(_run(projects_root, "relations", "graph", "--from", "note:billing-a"))
+    assert out["result"]["nodes"] == ["note:billing-a", "note:crm-b"]
+    assert out["result"]["boundary"] == [{"id": "note:crm-b", "project": "crm", "in_active_scope": False}]
+    out = _json(_run(projects_root, "relations", "graph", "--from", "note:crm-b", "--all-projects"))
+    assert "boundary" not in out["result"] and out["result"]["edges"]
+
+
+def test_relations_graph_does_not_expand_closed_nodes(projects_root):
+    _record(projects_root, "projects/billing/records/note/a.json", "note:billing-a", relations=("note:crm-b",))
+    _record(projects_root, "projects/crm/records/note/b.json", "note:crm-b", relations=("note:crm-c",))
+    _record(projects_root, "projects/crm/records/note/c.json", "note:crm-c")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    envelope = json.loads(_run(projects_root, "relations", "graph", "--from", "note:billing-a",
+                               "--depth", "3").output)
+    out = envelope["data"]
+    assert out["result"]["nodes"] == ["note:billing-a", "note:crm-b"]
+    assert [edge["to"] for edge in out["result"]["edges"]] == ["note:crm-b"]
+    assert envelope["next_actions"][0]["argv"][-2:] == ["add", "crm"]
+    out = _json(_run(projects_root, "relations", "graph", "--from", "note:billing-a", "--depth", "3",
+                     "--all-projects"))
+    assert out["result"]["nodes"] == ["note:billing-a", "note:crm-b", "note:crm-c"]

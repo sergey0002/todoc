@@ -1097,7 +1097,7 @@ git commit -m "feat(docs): scope filter, project field and grouped results"
 - Consumes: `scope_allows`, `group_by_project`.
 - Produces: `records` несут `project`; выборки фильтруются и группируются; `relations graph` для закрытого узла отдаёт `result.boundary = [{id, project, in_active_scope}]`, `nodes` остаются списком строк, подграф не раскрывается.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def _record(root, rel, record_id):
@@ -1127,21 +1127,21 @@ def test_relations_graph_marks_closed_boundary(projects_root):
     assert out["result"]["edges"] == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "records_list_filters or boundary" -v`
 Expected: FAIL — `crm` попадает в выдачу, `boundary` отсутствует.
 
-- [ ] **Шаг 3: применить скоуп к записям и графу**
+- [x] **Шаг 3: применить скоуп к записям и графу**
 
 В `service.py` запись получает `"project": project_of(doc["path"])`. В `records_list`/`records_query` фильтровать `payload["records"]` по `scope_allows` до `_select_records`; в `_emit_records_page` добавить `project` в набор полей (`("record_id","entity_type","dataset_id","path","hash","data","project")`) и передавать `groups` из `group_by_project` по уже отобранной странице. В `records_read` — `project.out_of_scope`. В `relations_graph`: если `project_of` узла не проходит `scope_allows`, вернуть `nodes=[from_id]`, `edges=[]`, `boundary` с записью узла и `next_actions` `todoc project add <slug>`; иначе строить граф как раньше.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_relations.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/service.py src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1752,4 +1752,22 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
   `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
   Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
-- 2026-11-29 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
+- 2026-11-30 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
+- 2026-11-30, фаза 3, задачи 9–11 (поручение «делай дальше по плану»). Отклонения от шагов §5:
+  1. Задача 9: флаги `--project/--projects/--all-projects/--no-core` — общий декоратор
+     `scope_options` (§4.1 E), скоуп резолвится один раз на команду (`_scope`). На плоском
+     датасете `meta.scope` прежний (`{dataset_id, within}`), курсоры побайтно те же: ключ скоупа
+     дописывается в `selection` только при раскладке `projects`.
+  2. Задача 10: относительный `--within` раскрывается по активным проектам
+     (`meta.scope.within_resolved`), `projects/<закрытый>` — `project.out_of_scope`. Поиск
+     сортирует попадания по рангу проекта до пагинации и перенумеровывает `rank`. Пустая
+     выдача при совпадениях в закрытом проекте даёт `next_actions` `project add <slug>`.
+  3. Задача 11: поле `project` вычисляется в CLI-проекции (`project_of(path)`), а не пишется
+     в снапшот через `service.py` (как в задаче 1). `records list|query` фильтруют до
+     `_select_records`; `groups` строятся по странице, а `total` берётся по всей выборке.
+     В `relations graph` границей считается любой узел закрытого проекта, а не только
+     стартовый: в `graph_neighbors` добавлен параметр `stop`, такие узлы попадают в граф,
+     но не раскрываются. Проект узла определяется по путям документов и записей.
+     `next_actions` указывает на первый закрытый проект из `boundary`.
+  Гейты: pytest 2736 passed, покрытие 100 %, validate 0, linkcheck 0, `render_cli_reference
+  --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
