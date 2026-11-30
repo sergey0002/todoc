@@ -515,3 +515,118 @@ def test_stale_filters_closed_projects(projects_root):
     _stale_owner(projects_root, "projects/billing/notes/owner.md", "projects/crm/other.json")
     out = _json(_run(projects_root, "stale"))
     assert out["result"]["stale"] == 1
+
+
+def _status_doc(root, rel):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("---\ntitle: X\ndoc_type: note\nstatus: captured\n---\n\n# X\n", encoding="utf-8")
+    return f"doc:{rel}"
+
+
+def test_docs_new_requires_focus_in_projects_layout(projects_root):
+    result = _run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Idea", "--apply")
+    assert _error(result) == "project.not_selected"
+    assert not (projects_root / "inbox").exists()
+
+
+def test_docs_new_prefixes_focus_project(projects_root):
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    preview = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Retry",
+                         "--path", "ideas/retry.md"))
+    assert preview["result"]["plan"]["target_path"] == "projects/billing/ideas/retry.md"
+    out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Retry",
+                     "--path", "ideas/retry.md", "--apply"))
+    assert out["result"]["path"] == "projects/billing/ideas/retry.md"
+    out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Inbox"))
+    assert out["result"]["plan"]["target_path"] == "projects/billing/inbox/inbox.md"
+
+
+def test_docs_new_explicit_other_active_project(projects_root):
+    _json(_run(projects_root, "project", "use", "billing", "auth", "--apply"))
+    out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Retry",
+                     "--project", "auth", "--path", "ideas/retry.md", "--apply"))
+    assert out["result"]["path"] == "projects/auth/ideas/retry.md"
+    out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Other",
+                     "--path", "projects/auth/ideas/other.md", "--apply"))
+    assert out["result"]["path"] == "projects/auth/ideas/other.md"
+    assert _error(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Crm",
+                       "--path", "projects/crm/ideas/x.md")) == "project.out_of_scope"
+    assert _error(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Core",
+                       "--path", "projects/core/ideas/x.md")) == "project.core_readonly"
+
+
+def test_core_write_requires_explicit_core(projects_root):
+    doc_id = _status_doc(projects_root, "projects/core/notes/x.md")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    result = _run(projects_root, "docs", "status", "--id", doc_id, "--set", "done", "--apply")
+    assert _code(result) == "project.core_readonly"
+    assert "status: captured" in (projects_root / "projects/core/notes/x.md").read_text(encoding="utf-8")
+    out = _json(_run(projects_root, "docs", "status", "--id", doc_id, "--set", "done",
+                     "--projects", "billing|core", "--apply"))
+    assert out["result"]["status"] == "done"
+    out = _json(_run(projects_root, "docs", "status", "--id", doc_id, "--set", "captured",
+                     "--project", "core", "--apply"))
+    assert out["result"]["status"] == "captured"
+
+
+def test_all_projects_is_readonly_for_mutation(projects_root):
+    doc_id = _status_doc(projects_root, "projects/billing/notes/x.md")
+    result = _run(projects_root, "docs", "status", "--id", doc_id, "--set", "done", "--all-projects", "--apply")
+    assert _code(result) == "project.all_projects_readonly"
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    crm = _status_doc(projects_root, "projects/crm/notes/y.md")
+    assert _code(_run(projects_root, "docs", "status", "--id", crm, "--set", "done", "--apply")) \
+        == "project.out_of_scope"
+
+
+def _plain(root, rel, body=""):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\ntitle: Plain\n---\n\n# Plain\n\n{body}\n", encoding="utf-8")
+
+
+def test_sync_checks_write_window(projects_root):
+    _plain(projects_root, "projects/crm/notes/y.md")
+    _plain(projects_root, "loose.md")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    assert _code(_run(projects_root, "sync", "--apply", "projects/crm/notes/y.md")) == "project.out_of_scope"
+    assert _code(_run(projects_root, "sync", "--apply", "loose.md")) == "project.outside_projects"
+    assert _json(_run(projects_root, "sync", "projects/crm/notes/y.md"))["result"]["applied"] is False
+
+
+def test_docs_move_keeps_forced_link_rewrites(projects_root):
+    _plain(projects_root, "projects/billing/ideas/a.md")
+    _plain(projects_root, "projects/crm/notes/ref.md", body="[A](../../billing/ideas/a.md)")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    preview = _json(_run(projects_root, "docs", "move", "--from", "projects/billing/ideas/a.md",
+                         "--to", "projects/billing/ideas/b.md"))
+    out = _json(_run(projects_root, "docs", "move", "--from", "projects/billing/ideas/a.md",
+                     "--to", "projects/billing/ideas/b.md", "--apply",
+                     "--if-hash", preview["result"]["plan_hash"]))
+    assert out["result"]["applied"] is True
+    assert "billing/ideas/b.md" in (projects_root / "projects/crm/notes/ref.md").read_text(encoding="utf-8")
+    preview = _json(_run(projects_root, "docs", "move", "--from", "projects/crm/notes/ref.md",
+                         "--to", "projects/billing/ref.md"))
+    assert _code(_run(projects_root, "docs", "move", "--from", "projects/crm/notes/ref.md",
+                      "--to", "projects/billing/ref.md", "--apply",
+                      "--if-hash", preview["result"]["plan_hash"])) == "project.out_of_scope"
+
+
+def test_change_open_goes_to_focus_project(projects_root):
+    assert _error(_run(projects_root, "change", "open", "--title", "Nowhere")) == "project.not_selected"
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    preview = _json(_run(projects_root, "change", "open", "--title", "Fix billing"))
+    assert preview["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    out = _json(_run(projects_root, "change", "open", "--title", "Fix billing", "--apply"))
+    assert out["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    assert (projects_root / out["result"]["path"]).is_file()
+    shown = _json(_run(projects_root, "change", "show", "change:fix-billing"))
+    assert shown["result"]["record"]["title"] == "Fix billing"
+    assert _error(_run(projects_root, "change", "open", "--title", "Fix billing")) == "change.id_invalid"
+    archived = _json(_run(projects_root, "change", "archive", "change:fix-billing", "--apply"))
+    assert archived["result"]["path"].startswith("projects/billing/changes/archive/")
+    assert _json(_run(projects_root, "change", "show", "change:fix-billing"))["result"]["record"]["status"] \
+        == "archived"
+    assert _code(_run(projects_root, "change", "open", "--title", "Window", "--all-projects")) \
+        == "project.all_projects_readonly"

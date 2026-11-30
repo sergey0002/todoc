@@ -21,6 +21,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from todoc.application.project_scope import check_write_paths
 from todoc.application.write_guard import guard_source_changes
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.application.policy import within_root
@@ -48,6 +49,16 @@ def _utc_now() -> str:
 
 def changes_dir(root: Path) -> Path:
     return root / "changes"
+
+
+def changes_dirs(root: Path) -> list[Path]:
+    """Every folder that holds changes: ``changes/`` and ``projects/<slug>/changes/`` (multi-project task 13).
+
+    Change ids stay unique across the dataset, so lookups scan all of them.
+    """
+    projects = root / "projects"
+    nested = sorted(path for path in projects.glob("*/changes") if path.is_dir()) if projects.is_dir() else []
+    return [changes_dir(root), *nested]
 
 
 #: Транслитерация кириллицы для идентификаторов: без неё любой русский заголовок
@@ -105,16 +116,18 @@ def change_dir(root: Path, change_id: str) -> Path:
     поэтому ``change show`` обязан находить изменение и после переноса.
     """
     slug = require_change_id(change_id).split(":", 1)[-1]
-    active = changes_dir(root) / slug
-    if (active / "change.json").is_file():
-        return active
-    base = archive_dir(root)
-    if base.is_dir():
-        for folder in sorted(base.iterdir()):
-            if folder.is_dir() and folder.name.endswith("-" + slug) \
-                    and (folder / "change.json").is_file():
-                return folder
-    return active
+    bases = changes_dirs(root)
+    for base in bases:
+        if (base / slug / "change.json").is_file():
+            return base / slug
+    for base in bases:
+        archive = base / "archive"
+        if archive.is_dir():
+            for folder in sorted(archive.iterdir()):
+                if folder.is_dir() and folder.name.endswith("-" + slug) \
+                        and (folder / "change.json").is_file():
+                    return folder
+    return changes_dir(root) / slug
 
 
 def deltas_dir(root: Path, change_id: str) -> Path:
@@ -157,19 +170,21 @@ def change_id_for(title: str) -> str:
 def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
                 artifacts: tuple[str, ...] = (), status: str = "proposed",
                 baseline: dict[str, Any] | None = None,
-                history: Any = None) -> dict[str, Any]:
+                history: Any = None, base: Path | None = None) -> dict[str, Any]:
     """Создаёт запись изменения и папку для дельт. Существующее не перезаписывает.
 
     ``baseline`` — снимок состояния на момент открытия: хеши артефактов и коды
     диагностик. Без него ``verify`` не смог бы сказать, появились ли диагностики
-    после открытия, а не были ли они там всегда.
+    после открытия, а не были ли они там всегда. ``base`` — папка изменений
+    (по умолчанию ``changes/``; в раскладке ``projects`` — ``projects/<фокус>/changes``).
     """
     from todoc.errors import ConflictError
 
     change_id = change_id_for(title)
-    folder = change_dir(root, change_id)
     if record_path(root, change_id).is_file():
         raise ConflictError(f"Изменение уже существует: {change_id}", "change.id_invalid")
+    folder = (base or changes_dir(root)) / change_id.split(":", 1)[-1]
+    check_write_paths([(folder / "change.json").relative_to(root).as_posix()])
     (folder / "deltas").mkdir(parents=True, exist_ok=True)
 
     record: dict[str, Any] = {
@@ -181,7 +196,7 @@ def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
     }
     if baseline:
         record["baseline"] = baseline
-    atomic_write(record_path(root, change_id), json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    atomic_write(folder / "change.json", json.dumps(record, indent=2, ensure_ascii=False) + "\n")
 
     # §4: папка изменения — это намерение человека, оно читается в Obsidian и проходит
     # review. proposal.md и tasks.md создаются сразу: verify проверяет задачи, а без
@@ -217,8 +232,12 @@ def load_change(root: Path, change_id: str) -> dict[str, Any] | None:
 
 
 def _change_paths(root: Path, *, strict: bool) -> Iterator[Path]:
-    base = changes_dir(root)
-    archive = archive_dir(root)
+    for base in changes_dirs(root):
+        yield from _change_paths_in(root, base, strict=strict)
+
+
+def _change_paths_in(root: Path, base: Path, *, strict: bool) -> Iterator[Path]:
+    archive = base / "archive"
     for parent in (base, archive):
         if strict and parent.is_symlink():
             raise IncompleteError(f"Change directory is a symlink: {parent.relative_to(root)}",
@@ -282,6 +301,7 @@ def set_status(root: Path, change_id: str, status: str, **extra: Any) -> dict[st
                               "change.id_invalid")
     record["status"] = status
     record.update(extra)
+    check_write_paths([record_path(root, change_id).relative_to(root).as_posix()])
     atomic_write(record_path(root, change_id), json.dumps(record, indent=2, ensure_ascii=False) + "\n")
     return record
 
@@ -689,10 +709,10 @@ def archive_change(root: Path, change_id: str, tag: str | None = None,
 
     # §4: архив — это ``changes/archive/<YYYY-MM-DD>-<change-id>/``. Дата берётся из
     # archived_at, чтобы имя папки не зависело от порядка обхода каталога.
-    source = changes_dir(root) / change_id.split(":", 1)[-1]
-    if source.is_dir():
+    source = change_dir(root, change_id)
+    if source.is_dir() and source.parent.name != "archive":
         day = str(record["archived_at"])[:10]
-        target = archive_dir(root) / f"{day}-{change_id.split(':', 1)[-1]}"
+        target = source.parent / "archive" / f"{day}-{change_id.split(':', 1)[-1]}"
         target.parent.mkdir(parents=True, exist_ok=True)
         try:
             source.rename(target)

@@ -1214,7 +1214,7 @@ git commit -m "feat(tree): scope docs tree and stale"
 - Consumes: `EffectiveScope`, `project_of`, `scope_allows`.
 - Produces: `ensure_writable(scope, rel_path, *, explicit_core=False)`; `resolve_new_path(scope, rel_path)`; `changes_dirs(root) -> list[Path]`; коды `project.not_selected`, `project.core_readonly`, `project.out_of_scope`, `project.all_projects_readonly`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_docs_new_requires_focus_in_projects_layout(projects_root):
@@ -1267,12 +1267,12 @@ def test_change_open_goes_to_focus_project(projects_root):
     assert out["result"]["path"].startswith("projects/billing/changes/")
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "requires_focus or prefixes_focus or core_write or readonly or change_open" -v`
 Expected: FAIL — создание уходит в корень, защиты нет.
 
-- [ ] **Шаг 3: реализовать проверки и разворачивание пути**
+- [x] **Шаг 3: реализовать проверки и разворачивание пути**
 
 `resolve_new_path(scope, rel)`: при `layout == "legacy_flat"` вернуть `rel`; если `rel` начинается с `projects/<slug>/`, проверить `scope_allows` и вернуть как есть; иначе потребовать `focus_project` (`project.not_selected`) и вернуть `projects/<focus>/<rel>`.
 
@@ -1286,12 +1286,12 @@ Expected: FAIL — создание уходит в корень, защиты �
 
 `change open`: `changes_dirs(root)` возвращает `[root/changes, root/projects/*/changes]`; `change_dir` ищет запись во всех; `change_open` пишет в `projects/<focus>/changes/<slug>/` при `layout == "projects"`. `change_apply` перед записью проверяет `ensure_writable` для каждого `record["artifacts"]`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_failures.py tests/cli/test_cli_changes.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/changes.py src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1779,3 +1779,26 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   проекте виден, даже если зависит от файла закрытого проекта. Режимы `--ack|--anchor|--reanchor`
   не фильтруются, это запись и точечное чтение (задача 13). `meta.scope` у `stale` получил
   поля скоупа через `_emit_command_result(scope_extra=…)`. Гейты: pytest 2739, покрытие 100 %.
+- 2026-11-30, задача 13. Защита записи — общий шов (§4.1 G), а не проверки в каждой команде.
+  1. Декоратор `scope_options` на время команды взводит ленивое «окно записи»
+     (`armed_write_scope`, `ContextVar`). `guard_source_changes` и прочие писатели
+     (`sync`, `change open|archive`, статус изменения) вызывают `check_write_paths`. Без
+     взведённого окна (SDK, `project init`, плоский датасет) проверки нет.
+  2. Флаги скоупа получили и пишущие команды: `docs new|edit|status|move`,
+     `records create|edit|status|undo-relation`, `tags set`, `fix`, `sync`, `revert`,
+     `change open|apply|archive|revert`, `plan apply`. Число leaf-команд не изменилось.
+  3. `core` пишется, если он фокус или явно назван во флагах (`--project core`,
+     `--projects billing|core`). Окно `--all-projects` только для чтения, включая создание.
+     Файл вне `projects/<slug>/` даёт `project.outside_projects`.
+  4. `docs move`: основными целями считаются перемещаемые файлы (созданные или удалённые
+     пути). Переписанные входящие ссылки в закрытых проектах разрешены как вынужденные
+     правки. Отдельного поля `updated_cross_project_refs` в превью пока нет.
+  5. `docs new` и `change open` раскрывают путь через `resolve_new_path` уже в превью.
+     `changes_dirs` = `changes/` + `projects/*/changes/`, id изменений уникальны на весь
+     датасет. Архив создаётся рядом с исходной папкой изменений.
+  6. `sync` без путей (грязные файлы) в раскладке `projects` проверяет все пути: правки в
+     `core` или закрытых проектах требуют соответствующего окна. Guidance для новых кодов
+     — в задаче 18.
+  7. `tests/unit/test_state_taxonomy.py`: папка `projects/` делает датасет проектным, поэтому
+     `docs new` там идёт с `--project shop`.
+  Гейты: pytest 2748, покрытие 100 %.

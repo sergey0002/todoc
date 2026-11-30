@@ -74,8 +74,10 @@ from todoc.application.action_log import (
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
-from todoc.application.project_scope import (PROJECTS_DIR, EffectiveScope, group_by_project, project_of, project_rank,
-                                             resolve_scope, scope_allows, scope_meta)
+from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, armed_write_scope,
+                                             check_write_paths, group_by_project, parse_projects, project_of,
+                                             project_rank, resolve_new_path, resolve_scope, scope_allows,
+                                             scope_meta)
 from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
                                           QUEUE_EXTRA_FIELDS, QUEUE_FIELDS, STEP_EXTRA_FIELDS as QUEUE_STEP_EXTRA_FIELDS,
                                           STEP_FIELDS as QUEUE_STEP_FIELDS, STEP_READ_FIELDS as QUEUE_STEP_READ_FIELDS,
@@ -215,8 +217,10 @@ def scope_options(fn):
     """
     @functools.wraps(fn)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
-        click.get_current_context().meta[_SCOPE_FLAGS_KEY] = {name: kwargs.pop(name) for name in _SCOPE_FLAG_NAMES}
-        return fn(*args, **kwargs)
+        flags = {name: kwargs.pop(name) for name in _SCOPE_FLAG_NAMES}
+        click.get_current_context().meta[_SCOPE_FLAGS_KEY] = flags
+        with armed_write_scope(_write_window(kwargs.get("roots") or (), flags)):
+            return fn(*args, **kwargs)
 
     # Click печатает параметры в обратном порядке списка: флаги скоупа идут после своих опций команды.
     wrapper.__click_params__ = [  # type: ignore[attr-defined]
@@ -231,6 +235,23 @@ def scope_options(fn):
         *getattr(fn, "__click_params__", []),
     ]
     return wrapper
+
+
+def _write_window(roots: tuple[str, ...], flags: dict[str, Any]) -> Any:
+    """Lazy write window of a scoped command (§4.1 G): resolved on the first guarded write.
+
+    ``core`` named in ``--project``/``--projects`` is an explicit opt-in to change it.
+    """
+    cache: list[tuple[EffectiveScope, bool]] = []
+
+    def resolve() -> tuple[EffectiveScope, bool]:
+        if not cache:
+            ctx = DatasetContext(resolve_roots(_effective_roots(roots))[0])
+            named = parse_projects("|".join(flags[key] for key in ("scope_project", "scope_projects") if flags[key]))
+            cache.append((_scope(ctx), CORE_PROJECT in named))
+        return cache[0]
+
+    return resolve
 
 
 def _scope(ctx: DatasetContext) -> EffectiveScope:
@@ -864,6 +885,7 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
 
 
 @cli.command("sync", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True, help="Dataset root directory.")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--out", "out_file", default=None, help="Write envelope inside DATA_ROOT.")
@@ -1253,6 +1275,7 @@ def timeline_cmd(roots: tuple[str, ...], output: str, no_input: bool, as_of: str
 
 
 @cli.command("revert", cls=UnifiedCommand)
+@scope_options
 @click.argument("rev", required=False)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
@@ -1509,6 +1532,7 @@ def change_list(roots: tuple[str, ...], output: str, no_input: bool, statuses: t
 
 
 @change.command("open", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -1529,6 +1553,12 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
     path = record_path(ctx.root, change_id)
     if path.exists():
         raise ConflictError(f"Изменение уже существует: {change_id}", "change.id_invalid")
+    project_scope = _scope(ctx)
+    base = None
+    if project_scope.layout == "projects":  # задача 13: изменение открывается в фокус-проекте
+        base = ctx.root / resolve_new_path(project_scope, "changes")
+        path = base / change_id.split(":", 1)[-1] / "change.json"
+        check_write_paths([path.relative_to(ctx.root).as_posix()])
     artifacts = tuple(resolve_output_within(ctx.root, raw).relative_to(ctx.root).as_posix() for raw in artifact)
     _folders, _docs, _records, _relations, diagnostics = ctx.scan_and_validate(write_cache=False)
     baseline = {"artifacts": {item: file_hash(ctx.root / item) if (ctx.root / item).is_file() else ""
@@ -1540,7 +1570,7 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
         raise ConflictError("The change plan is stale.", "write.hash_mismatch")
     if apply_:
         open_change(ctx.root, title, blocked_by=blocked_by, artifacts=artifacts,
-                    baseline=baseline, history=ctx.history_recorder(change_id))
+                    baseline=baseline, history=ctx.history_recorder(change_id), base=base)
     _emit_command_result(ctx, {"change_id": change_id, "path": path.relative_to(ctx.root).as_posix(),
                                "status": "proposed", "artifacts": list(artifacts), "baseline": baseline,
                                "plan_hash": plan_hash, "applied": apply_, "preview": not apply_}, output)
@@ -1598,6 +1628,7 @@ def change_verify(roots: tuple[str, ...], output: str, no_input: bool, change_id
 
 
 @change.command("apply", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -1635,6 +1666,7 @@ def change_apply(roots: tuple[str, ...], output: str, no_input: bool, change_id:
 
 
 @change.command("archive", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -1665,6 +1697,7 @@ def change_archive(roots: tuple[str, ...], output: str, no_input: bool, change_i
 
 
 @change.command("revert", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -1847,6 +1880,7 @@ def docs(ctx: click.Context) -> None:
 
 
 @docs.command("new", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -1870,6 +1904,10 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
     ctx = _single_context(roots, "docs")
     slug = slugify(title)
     rel = path_ or f"{dir_.strip('/')}/{slug}.md"
+    project_scope = _scope(ctx)
+    if project_scope.layout == "projects":  # задача 13: путь относительно фокус-проекта
+        rel = resolve_new_path(project_scope, PurePosixPath(rel).as_posix())
+        check_write_paths([rel])  # и в превью: план, который нельзя применить, не выдаётся
     target = resolve_output_within(ctx.root, rel)
     if (ctx.root / rel).is_symlink():
         raise ConflictError(f"Target already exists: {rel}", "docs.target_exists")
@@ -2894,6 +2932,7 @@ def docs_flow_walk(roots: tuple[str, ...], output: str, no_input: bool, flow_id:
 
 
 @docs.command("status", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -2976,6 +3015,7 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str
 
 
 @docs.command("edit", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3044,6 +3084,7 @@ def records(ctx: click.Context) -> None:
 
 
 @records.command("edit", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--id", "record_id", required=True)
@@ -3075,6 +3116,7 @@ def records_edit(roots: tuple[str, ...], output: str, record_id: str, patch_file
 
 
 @records.command("create", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3119,6 +3161,7 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
 
 
 @records.command("undo-relation", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3217,6 +3260,7 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
 
 
 @records.command("status", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -4127,6 +4171,7 @@ def types_guide(roots: tuple[str, ...], output: str, no_input: bool, fmt: str, o
 
 
 @cli.command("fix", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -5135,6 +5180,7 @@ def _move_failure(exc: TodocError, command: str, output: str, roots: tuple[str, 
 
 
 @docs.command('move', cls=UnifiedCommand)
+@scope_options
 @click.option('--root', 'roots', multiple=True)
 @click.option('--output', type=click.Choice(['json', 'table', 'markdown']), default='json')
 @click.option('--no-input', is_flag=True)
@@ -5226,6 +5272,7 @@ def plan(ctx: click.Context) -> None:
 
 
 @plan.command("apply", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -5386,6 +5433,7 @@ def _tag_schemas(ctx: DatasetContext, target: TagTarget) -> list[tuple[dict[str,
 
 
 @tags.command("set", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)

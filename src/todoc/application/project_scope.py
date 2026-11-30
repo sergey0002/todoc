@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, Mapping
@@ -23,7 +26,8 @@ from todoc.errors import AccessError, ValidationError
 
 __all__ = [
     "CORE_PROJECT", "PROJECTS_DIR", "EffectiveScope", "Layout", "dataset_layout", "group_by_project",
-    "list_projects", "parse_projects", "plan_scope_change", "project_of", "project_rank", "project_relative",
+    "armed_write_scope", "check_write_paths", "ensure_writable", "list_projects", "parse_projects",
+    "plan_scope_change", "project_of", "project_rank", "project_relative", "resolve_new_path",
     "resolve_scope", "scope_allows", "scope_meta",
 ]
 
@@ -148,6 +152,82 @@ def scope_allows(scope: EffectiveScope, project: str | None) -> bool:
     if project is None:
         return scope.layout == "legacy_flat"
     return project in scope.active_projects
+
+
+def resolve_new_path(scope: EffectiveScope, rel_path: str) -> str:
+    """Where a new source lands (plan multi-project, task 13).
+
+    A flat dataset keeps ``rel_path``; the ``--all-projects`` window never
+    creates. ``projects/<slug>/…`` is kept when the project is active; any
+    other value is relative to the focus project and needs one
+    (``project.not_selected``).
+    """
+    if scope.layout != "projects":
+        return rel_path
+    if scope.all_projects:
+        raise AccessError("--all-projects is a read-only window; choose a project for writes.",
+                          "project.all_projects_readonly")
+    owner = project_of(rel_path)
+    if owner is not None:
+        if not scope_allows(scope, owner):
+            raise AccessError(f"Project {owner!r} is outside the active scope (todoc project add {owner}).",
+                              "project.out_of_scope")
+        return rel_path
+    if scope.focus_project is None:
+        raise ValidationError("No focus project: run todoc project use <slug> --apply or pass --project <slug>.",
+                              "project.not_selected")
+    return f"{PROJECTS_DIR}/{scope.focus_project}/{rel_path}"
+
+
+def ensure_writable(scope: EffectiveScope, rel_path: str, *, explicit_core: bool = False) -> None:
+    """Refuse a write outside the writable window (§4.1 E, G).
+
+    The ``--all-projects`` window is read-only; ``core`` is writable only as the
+    focus project or when named explicitly; a closed project is out of scope.
+    """
+    if scope.layout != "projects":
+        return
+    if scope.all_projects:
+        raise AccessError("--all-projects is a read-only window; choose a project for writes.",
+                          "project.all_projects_readonly")
+    owner = project_of(rel_path)
+    if owner is None:
+        raise AccessError(f"{rel_path} lies outside projects/<slug>/ in a projects dataset.",
+                          "project.outside_projects")
+    if owner == CORE_PROJECT and scope.focus_project != CORE_PROJECT and not explicit_core:
+        raise AccessError(f"{rel_path}: core is read-only here; pass --project core to change it.",
+                          "project.core_readonly")
+    if not scope_allows(scope, owner):
+        raise AccessError(f"Project {owner!r} is outside the active scope (todoc project add {owner}).",
+                          "project.out_of_scope")
+
+
+#: Write window of the running command: a lazy ``() -> (scope, explicit_core)``.
+#: Armed by the CLI around commands that carry scope flags; generic writers call
+#: :func:`check_write_paths` through ``write_guard`` (§4.1 G). Unarmed (SDK,
+#: library use, project administration) means no project check.
+_WRITE_SCOPE: ContextVar[Callable[[], tuple[EffectiveScope, bool] | None] | None] = ContextVar(
+    "todoc_write_scope", default=None)
+
+
+@contextmanager
+def armed_write_scope(resolver: Callable[[], tuple[EffectiveScope, bool] | None]) -> Iterator[None]:
+    token = _WRITE_SCOPE.set(resolver)
+    try:
+        yield
+    finally:
+        _WRITE_SCOPE.reset(token)
+
+
+def check_write_paths(paths: Iterable[str]) -> None:
+    """:func:`ensure_writable` for every path against the armed window (no-op when unarmed)."""
+    resolver = _WRITE_SCOPE.get()
+    window = resolver() if resolver is not None else None
+    if window is None:
+        return
+    scope, explicit_core = window
+    for path in paths:
+        ensure_writable(scope, path, explicit_core=explicit_core)
 
 
 def project_rank(scope: EffectiveScope, project: str | None) -> tuple[int, str]:

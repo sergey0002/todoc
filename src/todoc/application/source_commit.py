@@ -67,7 +67,8 @@ def commit_sources(ctx: DatasetContext, changes: tuple[SourceChange, ...], *, ki
                    change_id: str, metadata: dict | None = None,
                    reverts_rev: str | None = None,
                    control_paths: frozenset[str] = frozenset(),
-                   semantic_owner: str | None = None) -> dict:
+                   semantic_owner: str | None = None,
+                   primary: tuple[str, ...] | None = None) -> dict:
     """Publish exact bytes and one event, with rollback before event publication.
 
     Paths are compared to their before bytes before the first source write.
@@ -88,7 +89,7 @@ def commit_sources(ctx: DatasetContext, changes: tuple[SourceChange, ...], *, ki
     # Only an owning use-case (an application capability, never request input) may
     # change owned records; everything else is a generic writer (§4.10).
     guard_source_changes(((change.path, change.before, change.after) for change in changes),
-                         route=kind, owner=semantic_owner)
+                         route=kind, owner=semantic_owner, primary=primary)
     result = {'applied': False, 'committed': False, 'index_published': False, 'change_id': change_id}
     touched: list[SourceChange] = []
     phase = 'history'
