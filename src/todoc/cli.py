@@ -70,7 +70,8 @@ from todoc.application.action_log import (
 )
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.skills import scan_skills
-from todoc.application.staleness import check_all, collect_owners, current_hashes, fragment_hash, plan_ack
+from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
+                                         drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
 from todoc.domain.models import WritePlan
 from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of,
@@ -1048,18 +1049,39 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
 @click.option("--apply", "apply_ack", is_flag=True, help="Write the acknowledgement (default: preview).")
 @click.option("--if-hash", "if_hash", default=None, help="Canonic CAS precondition hash.")
 @click.option("--expected-hash", "expected_hash", default=None, deprecated=True, help="Deprecated: use --if-hash.")
+@click.option("--anchor", "anchor_targets", multiple=True,
+              help="Print the current anchor of path[#/pointer|#section:H] (read-only, repeatable).")
+@click.option("--section", default=None, help="Section heading for a single --anchor target.")
+@click.option("--reanchor", "reanchor_path", default=None,
+              help="Rewrite drifted anchors of this markdown owner to current hashes (preview by default).")
+@click.option("--only", "only_dep", default=None, help="With --reanchor: only dependencies on this path.")
 def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None, severity: str | None,
           ack_path: str | None, reason: str | None, preview: bool, apply_ack: bool,
-          if_hash: str | None, expected_hash: str | None) -> None:
-    """Report documents whose dependencies drifted, or acknowledge a drift."""
+          if_hash: str | None, expected_hash: str | None, anchor_targets: tuple[str, ...],
+          section: str | None, reanchor_path: str | None, only_dep: str | None) -> None:
+    """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011)."""
     _check_action_flags(preview, apply_ack)
-    if apply_ack and not ack_path:
-        raise TodocError("--apply requires --ack.", EXIT_USAGE, "usage.error")
+    if sum(map(bool, (ack_path, anchor_targets, reanchor_path))) > 1:
+        raise TodocError("--ack, --anchor and --reanchor are mutually exclusive.", EXIT_USAGE, "usage.error")
+    if apply_ack and not (ack_path or reanchor_path):
+        raise TodocError("--apply requires --ack or --reanchor.", EXIT_USAGE, "usage.error")
+    if section is not None and len(anchor_targets) != 1:
+        raise TodocError("--section needs exactly one --anchor.", EXIT_USAGE, "usage.error")
+    if only_dep is not None and not reanchor_path:
+        raise TodocError("--only requires --reanchor.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "stale")
     expected_hash = _cas_precondition(if_hash, expected_hash)
+    if anchor_targets:
+        anchors = [{"target": target, "anchor": anchors_for(ctx.root, target, section)}
+                   for target in anchor_targets]
+        _emit_command_result(ctx, {"anchors": anchors}, output)
+        return
     payload = ctx.read_index(sections=("records",))
     if ack_path:
         _stale_ack(ctx, ack_path, reason, apply_ack, expected_hash, output, payload)
+        return
+    if reanchor_path:
+        _stale_reanchor(ctx, reanchor_path, only_dep, apply_ack, expected_hash, output, payload)
         return
     diagnostics = check_all(ctx.dataset_id, ctx.root, payload, only_path=path)
     if severity:
@@ -1096,6 +1118,55 @@ def _stale_ack(ctx: DatasetContext, ack_path: str, reason: str | None, apply_ack
     ctx.ensure_index()
     _emit_command_result(ctx, {"path": ack_path, "applied": True, "new_hash": new_hash,
               "reason": reason, "acknowledged_hashes": current}, output)
+
+
+def _stale_reanchor(ctx: DatasetContext, owner_path: str, only: str | None, apply_: bool,
+                    expected_hash: str | None, output: str, payload: dict[str, Any]) -> None:
+    owner = next((o for o in collect_owners(ctx.root, payload) if o["path"] == owner_path), None)
+    if owner is None:
+        raise TodocError(f"No dependencies declared in {owner_path}", EXIT_OPERATION, "staleness.owner_not_found")
+    source_hash = file_hash(ctx.root / owner_path)
+    if expected_hash is not None and source_hash != expected_hash:
+        raise ConflictError("The re-anchor preview is stale.", "write.hash_mismatch")
+    plan = plan_reanchor(ctx.root, owner, only)
+    result: dict[str, Any] = {"path": owner_path, "only": only, "changes": plan["changes"],
+                              "unresolved": plan["unresolved"]}
+    codes = () if plan["changes"] else ("staleness.nothing_to_reanchor",)
+    if apply_ and plan["changes"]:
+        if expected_hash is None:
+            raise TodocError("Pass the preview hash with --if-hash.", EXIT_USAGE, "usage.error")
+        result.update(applied=True, new_hash=_write_whole(ctx, owner_path, plan["new_text"], source_hash,
+                                                          history=ctx.history_recorder(),
+                                                          basis="stale --reanchor"))
+        ctx.ensure_index()
+        next_actions = [{"argv": ["todoc", "stale", "--root", str(ctx.root), "--path", owner_path],
+                         "purpose": "Проверить, что дрейф владельца снят"}]
+    else:
+        result.update(applied=False, expected_hash=source_hash)
+        next_actions = [{
+            "argv": ["todoc", "stale", "--root", str(ctx.root), "--reanchor", owner_path,
+                     *(["--only", only] if only else []), "--apply", "--if-hash", source_hash],
+            "purpose": "Перепривязать: согласие с новым текстом источника (иначе stale --ack --reason)",
+        }] if plan["changes"] else []
+    envelope = Envelope.result({"command": "stale", "scope": {"dataset_id": ctx.dataset_id, "path": owner_path}},
+                               result)
+    envelope.next_actions = next_actions
+    if codes:
+        envelope.guidance = guidance_for([], codes=codes)
+    emit(envelope, output)
+
+
+def _drift_hint(ctx: DatasetContext, changed_path: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """D10: owners whose anchors on ``changed_path`` drift after a write, plus re-anchor previews."""
+    payload = ctx.read_index(sections=("records",))
+    owners = drifted_dependents(ctx.root, payload, changed_path)
+    if not owners:
+        return {}, []
+    documents = {doc["path"] for doc in payload["documents"] if doc.get("format") == "markdown"}
+    actions = [{"argv": ["todoc", "stale", "--root", str(ctx.root), "--reanchor", owner],
+                "purpose": "Зависимый документ дрейфует: preview перепривязки (или stale --ack)"}
+               for owner in owners if owner in documents][:5]
+    return {"dependents_drifted": owners}, actions
 
 
 # --- история: журнал, откат, метки -------------------------------------------
@@ -2924,9 +2995,11 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str
         return
     apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
     ctx.ensure_index()
-    _emit_command_result(ctx, {"id": doc_id, "status": value, "new_hash": new_hash, "applied": True},
+    drift, drift_actions = _drift_hint(ctx, doc["path"])
+    _emit_command_result(ctx, {"id": doc_id, "status": value, "new_hash": new_hash, "applied": True, **drift},
              output,
-             next_actions=[{"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
+             next_actions=[*drift_actions,
+                           {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
                             "purpose": "Проверить набор после смены статуса"}])
 
 
@@ -2963,17 +3036,21 @@ def docs_edit(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str, 
         execute_metadata_patch(ctx.root, ctx.dataset_id, doc, doc["format"], patch["metadata"], schemas,
                                ctx.history_recorder(), ctx.parse_cache, output, if_hash, apply_,
                                allowed_statuses=descriptor.get("allowed_statuses"),
-                               schema_path=SCHEMA_PATH, check_meta_fields=_check_meta_fields)
+                               schema_path=SCHEMA_PATH, check_meta_fields=_check_meta_fields,
+                               after_apply=lambda: _drift_hint(ctx, doc["path"]))
         return
     ops = patch.get("ops") or []
     if not isinstance(ops, list) or any(not isinstance(op, dict) for op in ops) or (preview and apply_):
         raise ValidationError('Expected one mode and a list of line operations in "ops".', "edit.invalid_patch")
     plan, original, updated_bumped = plan_edit_ops(ctx.root, doc["path"], ops, if_hash,
                                                     bump_updated=True, dataset_id=ctx.dataset_id)
+    drift: dict[str, Any] = {}
+    drift_actions: list[dict[str, Any]] = []
     if apply_:
         apply_write_plan(ctx.root, plan, expected_hash=if_hash, history=ctx.history_recorder(),
                          parse_cache=ctx.parse_cache)
         ctx.ensure_index()
+        drift, drift_actions = _drift_hint(ctx, doc["path"])
     scope = {"dataset_id": ctx.dataset_id, "path": doc["path"]}
     diff = "\n".join(difflib.unified_diff(original.splitlines(), plan.new_content.splitlines(),
                                          doc["path"], doc["path"], lineterm=""))
@@ -2982,8 +3059,10 @@ def docs_edit(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str, 
               "new_hash": plan.new_hash, "updated_bumped": updated_bumped,
               "result_lines": len(plan.new_content.splitlines()),
               "numbered": [{"line": index, "text": text}
-                           for index, text in enumerate(plan.new_content.splitlines(), 1)]}
-    emit(Envelope.result({"command": "docs edit", "scope": scope}, result), output)
+                           for index, text in enumerate(plan.new_content.splitlines(), 1)], **drift}
+    envelope = Envelope.result({"command": "docs edit", "scope": scope}, result)
+    envelope.next_actions = drift_actions
+    emit(envelope, output)
 
 
 @cli.group()

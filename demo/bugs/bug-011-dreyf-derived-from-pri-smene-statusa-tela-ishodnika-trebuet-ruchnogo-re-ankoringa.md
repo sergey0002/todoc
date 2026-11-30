@@ -110,3 +110,13 @@ docs edit → stale 0; без внешних вычислений.
   хотя бы возможен), план «скилы-взаимодействия» §8 (уроки про дрейф якоря).
 - 2026-11-30, план: `stale --anchor`, `stale --reanchor` и подсказки о дрейфе после записи —
   задачи 8–9, фаза C [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.
+- 2026-11-30, фаза C [сводного плана](../plan/overview-tags-reanchor.md) (задачи 8–9):
+  `todoc stale --anchor <путь[#фрагмент]>` печатает текущий якорь (тем же хешированием,
+  что и `stale`); `todoc stale --reanchor <владелец.md> [--only <путь>]` — preview с
+  `changes`/`unresolved`/`expected_hash`, `--apply --if-hash` переписывает только
+  дрейфнувшие разрешимые якоря (тело байт-в-байт, `updated` бампается, history
+  `stale --reanchor`); после `docs status --apply` и `docs edit --apply` результат несёт
+  `dependents_drifted`, а `next_actions` — до 5 команд `stale --reanchor`. Эпизод
+  репорта теперь: смена статуса → подсказка → preview → apply → `stale` 0, без
+  внешнего sha256. Проба `tools/bug_acceptance.py --only BUG-011` → `fixed`.
+  Статус `fixed` — после подтверждения пользователя.

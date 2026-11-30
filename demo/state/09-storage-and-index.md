@@ -173,6 +173,29 @@ front matter полями `stale_acknowledged_at`, `stale_ack_reason`, `stale_ac
 хеши фрагментов **на момент подтверждения**: как только любой из них изменится снова,
 диагностика возвращается.
 
+Якорь и перепривязка без ручного sha256 (BUG-011):
+
+```
+todoc stale --anchor <путь[#/указатель|#section:Заголовок]> [--anchor …] [--section Заголовок]
+todoc stale --reanchor <владелец.md> [--only <путь зависимости>] [--apply --if-hash <expected_hash>]
+```
+
+`--anchor` только читает: печатает якорь фрагмента в его текущем виде тем же хешированием,
+что и `stale` (`--section` — для одной цели). `--reanchor` — для намеренного согласия с новым
+текстом источника: переписывает дрейфнувшие и разрешимые якоря владельца на текущие хеши.
+Без `--apply` — preview с `changes` (`old`/`new`), `unresolved` и `expected_hash`;
+`--apply` требует `--if-hash`. Неразрешимые якоря перечисляются в `unresolved` и не трогаются.
+Замена — точная подстрока старого якоря в блоке front matter (ровно одно вхождение, иначе
+`staleness.reanchor_ambiguous`); тело и окончания строк сохраняются, `updated` бампается,
+history — с основанием `stale --reanchor`; поля `stale_ack_*` не меняются. JSON-владелец —
+`staleness.reanchor_unsupported`; нечего переписывать — `changes: []` с подсказкой
+`staleness.nothing_to_reanchor`. `--ack`, `--anchor`, `--reanchor` взаимоисключающие.
+
+После `docs status --set --apply` и `docs edit --apply` (строки и метаданные) результат
+получает `dependents_drifted` — владельцев, чьи якоря на изменённый файл теперь дрейфуют
+(ключ есть только при непустом списке), а `next_actions` — до 5 команд
+`stale --reanchor <владелец>` (preview, не apply).
+
 ## Кэш парсинга
 
 `ParseCache` проверяет путь, хеш исходника и версию парсера. Схема метаданных

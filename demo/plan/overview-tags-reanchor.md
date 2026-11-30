@@ -575,23 +575,23 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - `plan_reanchor(root: Path, owner: dict, only: str | None = None) -> dict` —
   `{"new_text", "changes": [{"old", "new"}], "unresolved": [anchor]}`.
 
-- [ ] **Шаг 1:** падающие юнит-тесты `plan_reanchor`: whole-file, `#section:`,
+- [x] **Шаг 1:** падающие юнит-тесты `plan_reanchor`: whole-file, `#section:`,
   JSON pointer; два якоря, дрейфует один → меняется один; `--only` ограничивает;
   неразрешимый якорь → `unresolved`, текст не меняется; CRLF-владелец →
   окончания строк сохранены; повторное вхождение старого якоря →
   `staleness.reanchor_ambiguous`.
-- [ ] **Шаг 2:** падающие CLI-тесты — сценарий репорта на временном датасете:
+- [x] **Шаг 2:** падающие CLI-тесты — сценарий репорта на временном датасете:
   идея → план с `derived_from` → `docs status --set` идеи → `stale` = 1 →
   `stale --reanchor plan/x.md` (preview: `changes`, `plan_hash`, файл не изменён) →
   `--apply --if-hash <plan_hash>` → `stale --path plan/x.md` = 0, исходник не
   изменён, в history одна запись `stale --reanchor`. Плюс: `--anchor` даёт якорь,
   равный записанному после apply; JSON-владелец → `staleness.reanchor_unsupported`;
   `--ack` вместе с `--reanchor` → exit 2; устаревший `--if-hash` → `write.hash_mismatch`.
-- [ ] **Шаг 3:** реализация по D9; бамп `updated` и history — через `_write_whole`.
-- [ ] **Шаг 4:** на двух живых дрейфах демо (§4.1) — только `stale --reanchor`
+- [x] **Шаг 3:** реализация по D9; бамп `updated` и history — через `_write_whole`.
+- [x] **Шаг 4:** на двух живых дрейфах демо (§4.1) — только `stale --reanchor`
   preview: записать `changes` в §8. Apply или `stale --ack` — решение
   пользователя по содержанию (перепривязка = согласие с новым текстом источника, R6).
-- [ ] **Шаг 5:** документация (`docs/state/03-cli-reference.md`, `cli.md`), гейты,
+- [x] **Шаг 5:** документация (`docs/state/03-cli-reference.md`, `cli.md`), гейты,
   коммит `feat(stale): --anchor and --reanchor without external sha256 (BUG-011)`.
 
 ### Задача 9: подсказки о дрейфе после записи; закрытие фазы C
@@ -604,13 +604,13 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 **Интерфейсы:** `drifted_dependents(root: Path, payload: dict, changed_path: str) -> list[str]`
 — пути владельцев (через `collect_owners` + `check_owner`), сортированные.
 
-- [ ] **Шаг 1:** падающие тесты: `docs status --set --apply` у идеи с зависимым
+- [x] **Шаг 1:** падающие тесты: `docs status --set --apply` у идеи с зависимым
   планом → `dependents_drifted: ["plan/x.md"]` и `next_actions[0].argv` =
   `stale --reanchor plan/x.md`, повтор этого argv даёт preview с `changes`; то же
   для `docs edit --apply` (строки и метаданные); без зависимых ключа нет;
   больше 5 владельцев → 5 действий, ключ — полный список.
-- [ ] **Шаг 2:** реализация по D10.
-- [ ] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
+- [x] **Шаг 2:** реализация по D10.
+- [x] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
   `fixed`.
 - [ ] **Шаг 4:** заметка в BUG-011; статус — после «да» пользователя; гейты;
   коммит `feat(docs): drift hints after status/edit apply (BUG-011)`; PR фазы C.
@@ -794,6 +794,26 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - 2026-11-30 — BUG-084 исправлен вне задач плана (решение пользователя: до фазы C):
   повтор ключа front matter даёт warning `markdown.front_matter.duplicate_key`;
   проба → `fixed`, статус — после подтверждения.
+
+- 2026-11-30 — Задачи 8–9 (фаза C): `stale --anchor`/`--section`, `stale --reanchor`
+  [`--only`] и подсказки `dependents_drifted` после `docs status --apply` и
+  `docs edit --apply` (строки и метаданные; `execute_metadata_patch(after_apply=…)`).
+  Функции `anchors_for`, `plan_reanchor`, `drifted_dependents` — в `staleness.py`.
+  Отклонения: (1) обе задачи одним коммитом — общий модуль и тесты
+  (`tests/unit/test_reanchor.py`, `tests/cli/test_cli_reanchor.py`); (2) preview
+  отдаёт `expected_hash` (хеш файла владельца, как у `stale --ack`), а не `plan_hash`;
+  `--apply` без `--if-hash` — `usage.error` (у `--ack` хеш необязателен — R6);
+  (3) добавлен код `staleness.anchor_unresolved` (цель `--anchor` не найдена или не
+  разбирается); (4) `--section` — только с одной `--anchor`, фрагмент можно задать и
+  в цели (`путь#section:H`, `путь#/pointer`); (5) `dependents_drifted` включает и
+  JSON-владельцев, `next_actions` — только markdown (для JSON reanchor не
+  поддержан); подтверждённый (`stale_ack_*`) дрейф не подсказывается.
+  Шаг 4 Задачи 8 — preview на двух живых дрейфах демо (только чтение):
+  `plan/interop-exports-dmn-asl-rasa.md` (`status: done`) — `ideas/interop-exports.md@sha256:8d928c77…`
+  → `@sha256:841bcf59…`; `plan/metadata-overview-and-harness-efficiency.md`
+  (`status: superseded`) — `bugs/bug-022-no-type-overview-query.md@sha256:518608bd…`
+  → `@sha256:f48cca98…`; `unresolved` пусты. Apply или `stale --ack` — решение
+  пользователя (R6). Проба BUG-011 → `fixed`.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 

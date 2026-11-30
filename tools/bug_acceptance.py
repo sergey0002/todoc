@@ -731,6 +731,32 @@ def probe_bug_069(ctx: Ctx) -> tuple[str, str]:
             f"status-not exit={code2} rows={len(rows)}")
 
 
+def probe_bug_011(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: idea → plan with derived_from → idea status → stale → reanchor."""
+    root = ctx.fresh("reanchor")
+    (root / "ideas").mkdir()
+    (root / "ideas" / "x.md").write_text('---\ntitle: "Идея"\nupdated: 2020-01-01\nstatus: captured\n---\n\n# Идея\n',
+                                         encoding="utf-8")
+    _code, body, _ = call(root, "stale", "--anchor", "ideas/x.md")
+    anchors = result(body).get("anchors") or [{}]
+    (root / "plan").mkdir()
+    (root / "plan" / "x.md").write_text(f'---\ntitle: "План"\nderived_from: ["{anchors[0].get("anchor")}"]\n---\n\n# План\n',
+                                        encoding="utf-8")
+    _code, body, _ = call(root, "docs", "status", "--id", "doc:ideas/x.md", "--set", "planned")
+    code1, body1, _ = call(root, "docs", "status", "--id", "doc:ideas/x.md", "--set", "planned", "--apply",
+                           "--if-hash", str(result(body).get("plan_hash")))
+    hinted = result(body1).get("dependents_drifted") == ["plan/x.md"]
+    drift = result(call(root, "stale")[1]).get("stale")
+    _code, preview, _ = call(root, "stale", "--reanchor", "plan/x.md")
+    code2, _body2, _ = call(root, "stale", "--reanchor", "plan/x.md", "--apply",
+                            "--if-hash", str(result(preview).get("expected_hash")))
+    after = result(call(root, "stale")[1]).get("stale")
+    ok = code1 == 0 and hinted and drift == 1 and len(result(preview).get("changes") or []) == 1 \
+        and code2 == 0 and after == 0
+    return (FIXED if ok else OPEN,
+            f"status apply exit={code1} dependents_drifted={hinted}; stale {drift} -> reanchor exit={code2} -> {after}")
+
+
 def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
     root = ctx.fresh("duplicate-key")
     target = root / "notes" / "bug-084-probe.md"
@@ -753,7 +779,7 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", manual("phase C of demo/plan/overview-tags-reanchor.md (stale --anchor/--reanchor)")),
+        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
         Probe("BUG-013", "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
         Probe("BUG-014", "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
         Probe("BUG-015", "bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
