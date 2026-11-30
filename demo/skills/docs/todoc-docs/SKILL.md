@@ -19,14 +19,16 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 ## Procedure
 
 1. Для обзора «что открыто / что не закрыто» по любому типу используй один вызов:
-   `todoc docs list --root demo --type bug-report --status open --fields id,path,title,status --limit 1000`.
+   `todoc docs list --root demo --doc-type bug-report --status open --fields id,path,title,status --limit 1000`.
    Проверь `data.meta.complete`/`truncated`, дочитай по `next_cursor`. Отсутствующий
    статус — это `--status-missing` (JSON-зеркала `records/documents/`), а не «нет данных».
    Только md без зеркал: `--origin document`.
    HOME открывай для навигации по незнакомой области.
-   Для нескольких типов используй `--type 'plan|idea|agent-skill'`.
+   Для нескольких типов используй `--doc-type 'plan|idea|agent-skill'`.
+   Исключить закрытые: `--status-not 'done|superseded|rejected'` (документы без статуса входят).
+   Обзор планов и идей с фазами и покрытием: `todoc plan portfolio --root demo` (скил `process/todoc-backlog`).
    Условия по записанным полям передавай как `--attr-<имя> 'значение1|значение2'`.
-   Список полей выбранного типа узнай одним вызовом `docs list --type <тип> --filter-fields`.
+   Список полей выбранного типа узнай одним вызовом `docs list --doc-type <тип> --filter-fields`.
 2. Для поиска по содержимому используй `docs search --query "<термины>" --limit 5`. При наличии фильтра по метаданным `--query` можно опустить. По умолчанию все выборки (`docs search`, `docs list`, `docs tree`, `docs suggest`, `records list/query/aggregate`) работают со `--scope active` и скрывают архивные папки (`dir_type: archive`); для поиска по архиву передай `--scope archive` или `--scope all`, а для фильтра по типу папки — `--dir-type 'state|plan'`.
 3. Читай нужный фрагмент через `docs read --section` или `--line-range A-B` (прямое чтение по `--id` читает и архивные документы). Поля фрагмента находятся в `data.result`. `--budget` ограничивает символы текста. Для диагностики правил `.todocignore` используй `todoc ignore check <path>`.
 4. Записи читай через `records list/query`. Используй сохранённый `--query-file` или общий `--filter-file`. Строки находятся в `data.result.items`. Помни: `records list` не видит документы по `doc_type` — для них только `docs list`.
@@ -41,11 +43,11 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 - Не читай файлы напрямую, если есть CLI-проекция: CLI даёт bounded + метаданные; прямой cat — только когда CLI-пути нет.
 - `docs search` отдаёт `status`/`doc_type` в проекции; для полного обзора по
   статусу всё равно используй `docs list` (пагинация, `--status`, `--origin`).
-- `records list --type <doc_type>` даёт `query.namespace_mismatch` (BUG-020 исправлен), а не пустой `ok`; для документов используй `docs list`.
+- `records list --entity-type <doc_type>` даёт `query.namespace_mismatch` (BUG-020 исправлен), а не пустой `ok`; для документов используй `docs list`.
 - `docs list` без `--origin` смешивает md-документы и JSON-зеркала `records/documents/`:
   `--origin document` оставляет md, `--status-missing` показывает вторые; в ответе
   всегда указывай, что считал.
-- Неизвестные `--type`/`--status` в `docs list` дают `docs.unknown_type`/`docs.unknown_status`
+- Неизвестные `--doc-type`/`--status` в `docs list` дают `docs.unknown_type`/`docs.unknown_status`
   с guidance; сверяй имя с `todoc types list --root demo`.
 
 ## Verification

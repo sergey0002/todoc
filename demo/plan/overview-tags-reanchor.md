@@ -466,7 +466,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 `src/todoc/data/agent-skill/todoc/SKILL.md` + `skills attach --force`;
 создать `tests/unit/test_published_examples.py`; `tools/bug_acceptance.py`.
 
-- [ ] **Шаг 1:** падающий тест по D11: извлечение, подстановка корня, белый
+- [x] **Шаг 1:** падающий тест по D11: извлечение, подстановка корня, белый
   список read-only (`docs list/search/read/tree`, `records list`, `skills tree/read`,
   `types list`, `validate`, `status`, `stale` без `--apply`, `plan portfolio`,
   `tags list`), исполнение через `CliRunner` на копии демо (фикстура уровня
@@ -474,14 +474,14 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   stderr нет `deprecated`; в каждом источнике ≥ 1 исполненный пример; список
   пропущенных — в сообщении теста. Сейчас тест падает на `--type` в `AGENTS.md:197`
   и в `todoc-backlog`.
-- [ ] **Шаг 2:** правка источников: `--type` → `--doc-type`; в шпаргалку
+- [x] **Шаг 2:** правка источников: `--type` → `--doc-type`; в шпаргалку
   `AGENTS.md` и в процедуру `todoc-backlog` — две строки обзора:
   `todoc plan portfolio --root demo` («что из планов и идей открыто, отложено,
   сделано; расхождения покрытия») и
   `todoc docs list --root demo --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status`;
   в `description` скила `todoc-backlog` — слова «plans/ideas overview, portfolio».
   Прямая правка + `todoc sync`. Тест зелёный.
-- [ ] **Шаг 3:** пробы `tools/bug_acceptance.py`: BUG-069 — `plan portfolio`
+- [x] **Шаг 3:** пробы `tools/bug_acceptance.py`: BUG-069 — `plan portfolio`
   exit 0 + наличие фаз у всех `after-plan` + `--status-not`; BUG-058 — запуск
   `pytest tests/unit/test_published_examples.py` (как проба BUG-053).
   Обе дают `fixed`.
@@ -735,6 +735,20 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `ideas/multi-project-workspace.md` — `planned`, а её план
   `plan/multi-project-workspace.md` (`active`) связан с ней только `derived_from`,
   без `covers`. Исправление — добавить в план `covers: ["doc:ideas/multi-project-workspace.md"]`.
+
+- 2026-11-30 — Задача 4, шаги 1–3 исполнены. `tests/unit/test_published_examples.py`
+  (5 тестов): до правки падал на `--type` в `AGENTS.md` (`docs list`, `records list`).
+  **Уточнения D11:** (1) кроме fenced-блоков извлекается inline-код, начинающийся
+  с формы запуска: в диспетчере и в `todoc-docs` fenced-блоков нет вовсе;
+  (2) пример без `--root` (`todoc validate` в диспетчере) исполняется с `--root`
+  копии — так его запускает агент внутри датасета; (3) `records list --type`
+  тоже устарел — заменён на `--entity-type`. Попутно `--doc-type` — в шпаргалке
+  `todoc-docs/references/query-cheatsheet.md` и подсказках `docs.unknown_type` /
+  `docs.unknown_status`. Пакетный диспетчер не менялся — `skills attach` не нужен.
+  Пробы: BUG-069 — `plan portfolio` + фазы всех `after-plan` + `--status-not`;
+  BUG-058 — маршрут в `AGENTS.md` + прогон теста примеров. Обе → `fixed`.
+  Проба BUG-011 указывает на фазу C этого плана. Шаг 4: заметки в BUG-069 и
+  BUG-058 записаны; статусы `fixed` — после подтверждения пользователя.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 

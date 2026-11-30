@@ -13,7 +13,7 @@
   },
   "docs.multiple_roots": "Укажите один --root для обзора документов.",
   "docs.unknown_type": {
-    "hint": "Сверьте --type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --type <тип> --filter-fields.",
+    "hint": "Сверьте --doc-type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --doc-type <тип> --filter-fields.",
     "skills": [
       "docs/todoc-docs"
     ],
@@ -22,7 +22,7 @@
     ]
   },
   "docs.unknown_status": {
-    "hint": "Сверьте --status с наблюдаемыми статусами: docs list --type <тип> --fields status. Для документов без статуса используйте --status-missing.",
+    "hint": "Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing.",
     "skills": [
       "docs/todoc-docs"
     ],

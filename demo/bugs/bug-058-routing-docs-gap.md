@@ -276,3 +276,14 @@ BUG-017 (усечение дерева). Связанные: BUG-057 (CLI-обз
 
 - 2026-11-30, план: маршрут «что из планов и идей не реализовано» и исполняемые примеры
   шпаргалки — задача 4, фаза A [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.
+
+- 2026-11-30, задача 4 [сводного плана](../plan/overview-tags-reanchor.md), доказательства:
+  - в шпаргалке `AGENTS.md` и в скиле `process/todoc-backlog` — маршрут обзора
+    планов и идей: `plan portfolio` и `docs list … --status-not …`;
+  - устаревший `--type` у `docs list/search/new` заменён на `--doc-type`
+    (у `records list` — на `--entity-type`) в `AGENTS.md`, `todoc-backlog`,
+    `todoc-docs` и его шпаргалке, в подсказках `docs.unknown_type` / `docs.unknown_status`;
+  - `tests/unit/test_published_examples.py` исполняет read-only примеры из
+    `AGENTS.md`, диспетчера и двух скилов на копии демо: exit 0, без `deprecated`;
+  - `tools/bug_acceptance.py --only BUG-058` → `fixed`.
+  Статус `open` до подтверждения пользователя.
