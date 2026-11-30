@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-30
 updated: 2026-11-30
 bug_id: "BUG-084"
-status: "open"
+status: fixed
 severity: "minor"
 agent_impact: ["friction"]
 component: "engine"
@@ -90,3 +90,4 @@ related: ["[[bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escap
   отбрасывается. Подсказка `ru.json`, строка в `docs/state/06`. Тесты:
   `tests/unit/test_formats_hardened.py` (парсер и валидатор). Проба
   `tools/bug_acceptance.py --only BUG-084` → `fixed`. На демо повторов нет.
+- 2026-11-30, закрытие по решению пользователя: статус `fixed`.
