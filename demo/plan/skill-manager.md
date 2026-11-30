@@ -756,7 +756,7 @@ IgnorePredicate = Callable[[str], bool]
 фикстуры, `test_boundary.py`).
 `AGENTS.md` пакета: локальные гейты пакета, `check_isolated.py`, запрет ссылок наружу (I3), правило префикса коммитов (I7), «CI не добавлять».
 
-- [ ] **Шаг 1:** падающий тест:
+- [x] **Шаг 1:** падающий тест:
 
 ```python
 # tests/test_smoke.py
@@ -798,16 +798,16 @@ def test_package_does_not_reach_outside():
 срабатывании на фикстурах; ослаблять его можно только списком исключений
 в самом тесте с комментарием.
 
-- [ ] **Шаг 2:** `.venv/bin/python -m pytest -q` → `ModuleNotFoundError: skill_manager`.
-- [ ] **Шаг 3:** создать файлы; в `cli.py` — группа `main` с девятью подкомандами-заглушками,
+- [x] **Шаг 2:** `.venv/bin/python -m pytest -q` → `ModuleNotFoundError: skill_manager`.
+- [x] **Шаг 3:** создать файлы; в `cli.py` — группа `main` с девятью подкомандами-заглушками,
   которые бросают `SkillError("not implemented", "usage.not_implemented", "usage")`; реальные тела
   появятся в Задачах 5–11, и каждая задача заменяет свою заглушку.
-- [ ] **Шаг 4:** `.venv/bin/python -m pytest -q` → `4 passed`; `.venv/bin/python -m mypy --strict src/skill_manager` → `Success`.
-- [ ] **Шаг 5:** проверка выделяемости локально: `rm -rf /tmp/sm && cp -r . /tmp/sm && cd /tmp/sm &&
+- [x] **Шаг 4:** `.venv/bin/python -m pytest -q` → `4 passed`; `.venv/bin/python -m mypy --strict src/skill_manager` → `Success`.
+- [x] **Шаг 5:** проверка выделяемости локально: `rm -rf /tmp/sm && cp -r . /tmp/sm && cd /tmp/sm &&
   python3 -m venv .venv && .venv/bin/pip install -q -e '.[dev]' && .venv/bin/python -m pytest -q` → `4 passed`;
   из корня todoc `env PYTHONPATH=src .venv/bin/python -m pytest -q` не собирает тесты пакета
   (число тестов todoc не изменилось).
-- [ ] **Шаг 6:** `.venv/bin/python tools/check_isolated.py` → exit 0; коммит `chore(skill-manager): package skeleton, errors, local gates`.
+- [x] **Шаг 6:** `.venv/bin/python tools/check_isolated.py` → exit 0; коммит `chore(skill-manager): package skeleton, errors, local gates`.
 
 ### Задача 5: `frontmatter`, `scan_vault`, `check_duplicates` — паритет со сканером todoc
 
@@ -1634,6 +1634,38 @@ envelope. `_skills_diagnostics` в validator — обёртка над `vault_di
 - В `skills tree` `--within` нормализуется в use-case после
   `resolve_output_within(vault)`, как в исходном коде. Обработчик повторяет
   нормализацию после вызова — только для `meta.scope`.
+
+**Задача 4 — выполнена (2026-11-30).** Каркас `packages/skill-manager/`:
+`pyproject.toml` (src-layout, `click>=8.1`, extra `dev`, скрипт `skill-manager`),
+`errors.py` (`SkillError`, `Kind`, `EXIT_CODES`), `model.py` (`SkillInfo`,
+`SectionMeta`, порты), `py.typed`, `cli.py` (девять заглушек `tree router read
+install check attach place index validate` → `usage.not_implemented`, exit 2),
+`README.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `.gitignore`,
+`tools/check_isolated.py`. Шаг 2: 3 failed (`ModuleNotFoundError`), тест границ
+на пустом каталоге прошёл. Гейты пакета: pytest 14 passed, покрытие 100 % branch,
+`mypy --strict` — Success. `check_isolated.py` — exit 0 (копия в `/tmp`, свежий
+venv, 14 passed, `find_spec("todoc") is None`). Негативная проба: файл с
+`from todoc import x` роняет `test_boundary.py`. В todoc по-прежнему собирается
+2789 тестов, linkcheck 0 битых.
+Отклонения:
+- **Число тестов** 14 вместо 4: без `tests/test_cli.py` (заглушки
+  параметризованно и `--version`) покрытие 100 % недостижимо.
+- **Версия** задаётся один раз в `skill_manager.__version__`; `pyproject.toml`
+  читает её через `dynamic = ["version"]`, а не дублирует строку.
+- **Тест границ** получил список исключений `ALLOWED` с одной записью и
+  комментарием: `tools/check_isolated.py`. Это собственный путь пакета, а
+  регулярное выражение `(demo|docs|tools)/` ловило его в `AGENTS.md`.
+- **CLI:** группа `_Group` печатает `SkillError` как `<code>: <message>` в stderr и
+  выходит с кодом его вида. Добавлен `--version`.
+- **Venv:** гейты пакета идут из его собственного `packages/skill-manager/.venv`, а
+  не из venv todoc: там нет mypy, а рецепт venv todoc меняет только Задача 12.
+- **Коммиты:** отметки шагов вынесены в отдельный коммит, а не в коммит шага.
+  Правило I7 не даёт смешивать коммиты пакета с правками todoc.
+- **На будущее (Задачи 6 и 12):** после мульти-проектного плана `skills tree`
+  в todoc собирает несколько слоёв vault (`meta.scope.layers`, `shadowed_by`,
+  `disabled_harness`). Пакет работает с одним `vault_root`. Каскад слоёв
+  остаётся в адаптере todoc: он вызывает `scan_vault` на каждый слой и сам
+  сливает результаты. Эталоны фазы A слоёв не содержат, паритет не нарушается.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
