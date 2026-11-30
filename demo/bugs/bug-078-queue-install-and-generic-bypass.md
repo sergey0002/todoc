@@ -56,3 +56,9 @@ config.py:202–212 устанавливает assets через init, не го
 - Исполнение T3: дополнительно проверен существующий type_id work_queue в пользовательской папке вместо canonical work_queue/. Установщик перечитывает registry и отклоняет создание дубликата до записи (`test_existing_type_under_other_folder_never_creates_duplicate`); отсутствие файла по стандартному пути само по себе не означает отсутствия установленного типа. Generic writer guards остаются будущей T9, репорт не закрывается.
 
 - Интеграция актуального master: установленный там ignore matcher добавляет .todocignore в read-set. Queue type installer теперь включает ignore_files в fingerprint даже при неизменном списке видимых файлов. Regression test_install_preview_binds_ignore_rules_even_when_visible_files_match: RED до адаптации, GREEN после. Обходы generic writers по-прежнему относятся к будущей T9; репорт не закрыт.
+
+- 2026-11-30, сверка обязательств: `test_partial_bundle_refused` реализован в T3
+  как параметризованный `test_modified_or_partial_bundle_refused`
+  (`tests/unit/test_queue_assets.py`), проходит; `test_custom_entity_type_directory_install`
+  проходит. Остались три теста generic-обходов T9. Закрытие — по таблице D12
+  [сводного плана](../plan/overview-tags-reanchor.md) (фаза D). Статус `open`.
