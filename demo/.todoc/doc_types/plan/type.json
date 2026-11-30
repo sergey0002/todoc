@@ -21,5 +21,11 @@
     "in_progress",
     "done",
     "superseded"
-  ]
+  ],
+  "status_phases": {
+    "active": "open",
+    "in_progress": "open",
+    "done": "done",
+    "superseded": "dropped"
+  }
 }

@@ -3,6 +3,7 @@ id: doc:after-memory-llm-wiki
 title: "AFTER: память LLM и wiki-профиль"
 doc_type: after-plan
 lang: ru
+status: deferred
 source: docs/plan/memory-llm-wiki.after.md
 copied: true
 created: 2026-11-26

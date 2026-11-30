@@ -24,5 +24,13 @@
     "done",
     "rejected",
     "superseded"
-  ]
+  ],
+  "status_phases": {
+    "captured": "open",
+    "planned": "open",
+    "in_progress": "open",
+    "done": "done",
+    "rejected": "dropped",
+    "superseded": "dropped"
+  }
 }

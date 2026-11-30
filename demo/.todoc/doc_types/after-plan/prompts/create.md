@@ -5,10 +5,23 @@
 ## Как создавать
 
 1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/after-plan/template.md`.
-2. Создать документ одной командой (create-only, без перезаписи):
-   `todoc docs new --apply --type after-plan --title "<Заголовок>" --dir <папка>`.
+2. Создать документ одной командой (create-only, без перезаписи), сразу со статусом:
+   `todoc docs new --apply --doc-type after-plan --title "<Заголовок>" --path <папка>/<english-slug>.after.md --attributes-file <файл>`,
+   где файл — JSON `{"status": "deferred"}`. Шаблон без front matter, поэтому статус
+   передаётся атрибутом; забытый статус ставится потом `todoc docs status --id doc:<путь> --set deferred --apply --if-hash <hash>`.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.
 3. Заполнить разделы по назначению, убрать подсказки в `<!-- ... -->`.
+
+## Статус
+
+Набор статусов типа: `deferred`, `active`, `in_progress`, `done`, `superseded`.
+Фазы для обзора (`status_phases`): `deferred` → отложено, `active`/`in_progress` → открыто,
+`done` → сделано, `superseded` → снято.
+
+- По умолчанию `deferred`: тип описывает направление «почему НЕ сейчас».
+- `active` или `in_progress` — только если работа реально начата: есть план или код.
+- `done` — только с доказательством реализации (модуль в `src/`, раздел в `docs/state/`).
+- `superseded` — направление поглощено другим документом; сослаться на него.
 
 ## Структура, которую проверит валидатор
 

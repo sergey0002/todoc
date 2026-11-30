@@ -110,7 +110,7 @@ KIND_FIELDS: dict[str, set[str]] = {
     "dir_type": {"schema_version", "type_id", "version", "kind", "description"},
     "doc_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                  "template", "prompts", "required_sections", "section_rules",
-                 "any_of_sections", "schema", "allowed_statuses", "generated"},
+                 "any_of_sections", "schema", "allowed_statuses", "status_phases", "generated"},
     "entity_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                     "required_fields", "path_template", "views", "metric_fields",
                     "template", "prompts", "schema"},
@@ -125,6 +125,27 @@ KIND_FIELDS: dict[str, set[str]] = {
 #: metrics (``reps × weight_kg``) are a stored field or the caller's arithmetic — the
 #: prompt tells an agent what the number means and how to read it.
 METRIC_FIELD_KEYS: set[str] = {"unit", "prompt"}
+
+#: Comparable lifecycle phases a doc_type maps its own statuses onto
+#: (``status_phases``): one vocabulary for "open / deferred / done / dropped"
+#: across types whose status words differ (BUG-069).
+PHASES: tuple[str, ...] = ("open", "deferred", "done", "dropped")
+
+#: Phase reported for a missing status or a status the type does not map.
+UNKNOWN_PHASE = "unknown"
+
+
+def status_phase(descriptor: dict[str, Any], status: str | None) -> str:
+    """Phase of ``status`` under the descriptor's ``status_phases``; ``unknown`` otherwise.
+
+    Unknown is not "not implemented": it means the type gives no comparable answer.
+    """
+    mapping = descriptor.get("status_phases")
+    if not isinstance(mapping, dict) or not isinstance(status, str):
+        return UNKNOWN_PHASE
+    phase = mapping.get(status.strip())
+    return phase if phase in PHASES else UNKNOWN_PHASE
+
 
 #: The four starter prompts every type may ship, one per CRUD operation.
 PROMPT_OPERATIONS: tuple[str, ...] = ("read", "create", "edit", "delete")
@@ -244,6 +265,8 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
                 or not all(isinstance(s, str) and s.strip() for s in allowed_statuses)):
             out.append({"code": "config.invalid_schema", "path": rel_config,
                         "message": "allowed_statuses must be a non-empty list of non-empty strings."})
+    if "status_phases" in descriptor:
+        out.extend(_status_phases_diagnostics(descriptor, rel_config))
     metric_fields = descriptor.get("metric_fields")
     if metric_fields is not None:
         if not isinstance(metric_fields, dict):
@@ -320,6 +343,29 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
         if operation in (prompts if isinstance(prompts, dict) else {}) and not path.is_file():
             out.append({"code": "config.prompt_missing", "path": rel_config,
                         "message": f"Declared prompt for {operation!r} not found: {path.name}."})
+    return out
+
+
+def _status_phases_diagnostics(descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:
+    """Shape of ``status_phases``: a non-empty object ``status -> phase`` over ``allowed_statuses``."""
+    mapping = descriptor["status_phases"]
+    if not isinstance(mapping, dict) or not mapping:
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": "status_phases must be a non-empty object of status -> phase "
+                            f"({', '.join(PHASES)})."}]
+    allowed = descriptor.get("allowed_statuses")
+    if not isinstance(allowed, list):
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": "status_phases requires allowed_statuses: phases map the type's closed status set."}]
+    out: list[dict[str, Any]] = []
+    for status, phase in mapping.items():
+        if status not in allowed:
+            out.append({"code": "config.invalid_schema", "path": rel_config,
+                        "message": f"status_phases.{status}: status is not in allowed_statuses."})
+        elif phase not in PHASES:
+            out.append({"code": "config.invalid_schema", "path": rel_config,
+                        "message": f"status_phases.{status}: unknown phase {phase!r} "
+                                   f"(allowed: {', '.join(PHASES)})."})
     return out
 
 

@@ -3,6 +3,7 @@ id: doc:after-web-ui
 title: "AFTER: веб-интерфейс"
 doc_type: after-plan
 lang: ru
+status: deferred
 source: docs/plan/web-ui.after.md
 copied: true
 created: 2026-11-26

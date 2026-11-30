@@ -376,19 +376,19 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 `status_phase(descriptor: dict, status: str | None) -> str` (вернёт `unknown` для
 `None` и неотображённого статуса) — в `descriptors.py`; потребители — Задачи 3 и 4.
 
-- [ ] **Шаг 1:** падающие тесты: корректное отображение проходит проверку
+- [x] **Шаг 1:** падающие тесты: корректное отображение проходит проверку
   дескриптора; фаза вне `PHASES`, статус вне `allowed_statuses`, ключ без
   `allowed_statuses`, не-объект → `config.invalid_schema`; `status_phase` для
   отображённого, неотображённого и `None`.
-- [ ] **Шаг 2:** реализация: `status_phases` в множестве известных ключей
+- [x] **Шаг 2:** реализация: `status_phases` в множестве известных ключей
   (`descriptors.py:113`), проверка рядом с `allowed_statuses` (`:241`).
-- [ ] **Шаг 3:** `status_phases` в трёх дескрипторах демо по таблице D2;
+- [x] **Шаг 3:** `status_phases` в трёх дескрипторах демо по таблице D2;
   `after-plan` — `allowed_statuses` по D3; шаблон и `prompts/create.md` —
   `status: deferred` и правило выбора. `todoc check-config --root demo` = 0.
-- [ ] **Шаг 4:** миграция шести `after-plan`: по каждому — `docs search` по
+- [x] **Шаг 4:** миграция шести `after-plan`: по каждому — `docs search` по
   предмету и поиск в `src/` и `docs/state/`; статус с доказательством в таблицу §8;
   прямая правка + `todoc sync --root demo <путь>`. `validate --all` = 0.
-- [ ] **Шаг 5:** абзац про `status_phases` в `docs/state/04-config-and-types.md`,
+- [x] **Шаг 5:** абзац про `status_phases` в `docs/state/04-config-and-types.md`,
   `python3 tools/refresh_demo_state.py`; гейты; коммит
   `feat(types): status_phases and after-plan statuses (BUG-069)`.
 
@@ -687,16 +687,30 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   очереди иначе, чем в репортах (сноски D12); в матрице приёмки проб этих
   репортов не было.
 
-Таблица миграции `after-plan` (заполняется в Задаче 1, шаг 4):
+- 2026-11-30 — Задача 1 исполнена. `status_phases` и `status_phase()` в
+  `descriptors.py`, тесты `tests/unit/test_status_phases.py` (16). Фазы заданы у
+  `plan`, `idea`, `after-plan` по D2; у `after-plan` — `allowed_statuses` по D3.
+  **Отклонение от D3:** шаблоны типов не несут front matter (`docs new` ставит
+  его сам и не сливает с шаблоном — проверено: front matter шаблона попадает в
+  тело). Поэтому `status: deferred` в шаблон не положить: шаблон получил строку
+  «Статус: `deferred`» в теле, а `prompts/create.md` — команду `docs new
+  --attributes-file` с `{"status": "deferred"}` и правило выбора статуса
+  (проверено на копии демо: статус пишется, чужой — `docs.status_not_allowed`).
+  Попутно в `prompts/create.md` устаревший `--type` заменён на `--doc-type`.
+  Все шесть `after-plan` — `deferred`: следов реализации ядра направления нет.
+  Источники в `docs/plan/*.after.md` без front matter и не размечены — меняются
+  только копии демо.
+
+Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
 | Документ | Найденные следы реализации | Статус | Доказательство |
 |---|---|---|---|
-| `plan/after/mcp-adapter.after.md` | | | |
-| `plan/after/memory-llm-wiki.after.md` | | | |
-| `plan/after/plugins-formats-import.after.md` | | | |
-| `plan/after/search-embeddings-vector.after.md` | | | |
-| `plan/after/sync-collab-export.after.md` | | | |
-| `plan/after/web-ui.after.md` | | | |
+| `plan/after/mcp-adapter.after.md` | нет: MCP-сервера, tools и resources в `src/` нет; `domain/models.py` только упоминает будущий адаптер | `deferred` | нет MCP-модуля; gate раздела 2 не пройден |
+| `plan/after/memory-llm-wiki.after.md` | частично смежное: закрытые статусы `plan`/`idea` (`allowed_statuses`), агентский стейт (идея `agent-state`, `done`); профиля памяти, wiki-синтеза, сроков и приоритетов нет | `deferred` | профиль из раздела 1 не начат; scope gate раздела 2 не пройден |
+| `plan/after/plugins-formats-import.after.md` | нет: entry points, YAML/XLSX/PDF-адаптеров, импортёров и watch в `src/` нет | `deferred` | форматы — MD/CSV/JSON; плагинов нет |
+| `plan/after/search-embeddings-vector.after.md` | нет: эмбеддингов, векторного поиска и reranking в `src/` нет | `deferred` | поиск — лексический; benchmark-gate раздела 2 не пройден |
+| `plan/after/sync-collab-export.after.md` | частично: `validate --strict` есть (шаг 2.1 документа), интероп-экспорт DMN/ASL/Rasa — другой план; SARIF, sync, ACL, HTML-экспорта нет | `deferred` | gate шага 1 не пройден; ядро направления не начато |
+| `plan/after/web-ui.after.md` | нет: HTTP-сервера и веб-интерфейса в `src/` нет | `deferred` | входной критерий раздела 2 не подтверждён |
 
 ## Связанные планы
 
