@@ -134,5 +134,5 @@ tree --query debug                 3246 /  1157
   свёрнутыми `env/ git/ review/`, `process/superpowers/ (15) ▸`. Проверки:
   полный pytest — 2370 passed, покрытие 100 % branch. Тест:
   `tests/cli/test_cli_skills_tree.py::test_tree_depth_collapses_sections`.
-  Commit: `fix(skills): tree --depth collapses sections, cascade dispatcher (BUG-083)`.
+  Commit: `3d846cd` (`fix(skills): tree --depth collapses sections, cascade dispatcher (BUG-083)`).
   Дубль данных в ответе (п. 5) не входил в исправление — решение 5 ревизии 4 плана.
