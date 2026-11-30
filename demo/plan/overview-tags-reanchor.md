@@ -617,10 +617,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 
 ### Задача 10: документация и сверка
 
-- [ ] **Шаг 1:** `docs/state/11-known-issues.md` — убрать закрытые репорты;
+- [x] **Шаг 1:** `docs/state/11-known-issues.md` — убрать закрытые репорты;
   `refresh_demo_state.py`; `render_cli_reference.py --check` = 0.
-- [ ] **Шаг 2:** полный `tools/bug_acceptance.py` — в §8 итоговая строка счётчиков.
-- [ ] **Шаг 3:** в [плане закрытия бэклога](open-bug-backlog-closure.md) отметить
+- [x] **Шаг 2:** полный `tools/bug_acceptance.py` — в §8 итоговая строка счётчиков.
+- [x] **Шаг 3:** в [плане закрытия бэклога](open-bug-backlog-closure.md) отметить
   B1, B3, B4 выполненными со ссылкой сюда; в [BMAD-плане](bmad-wave-planning-skills.md)
   §8 — какие части Задач 2–3 выпущены и с каким интерфейсом (D9, D5).
 - [ ] **Шаг 4:** статус этого плана `done` — только после явного подтверждения
@@ -814,6 +814,17 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   (`status: superseded`) — `bugs/bug-022-no-type-overview-query.md@sha256:518608bd…`
   → `@sha256:f48cca98…`; `unresolved` пусты. Apply или `stale --ack` — решение
   пользователя (R6). Проба BUG-011 → `fixed`.
+
+- 2026-11-30 — Задача 10: (1) `docs/state/11-known-issues.md` оставлен полным реестром
+  (так он устроен: статусы всех репортов с датасета), закрытые не удалены — статусы
+  сверены с датасетом, добавлены BUG-068…084; `refresh_demo_state.py` и
+  `render_cli_reference.py --check` = 0. (2) Полный `tools/bug_acceptance.py`:
+  `duplicate=1 fixed=45 manual=2 not_applicable=5 open=1 unverified=1` (open — BUG-023,
+  unverified — BUG-028, manual — DESIGN-Q01/Q02; BUG-011 переведён из manual в
+  предметную пробу). (3) В [плане закрытия бэклога](open-bug-backlog-closure.md) B1, B3,
+  B4 отмечены; в [BMAD-плане](bmad-wave-planning-skills.md) §8 записано, что выпущено из
+  Задач 2–3 и с каким интерфейсом. Шаг 4 (статус плана `done`) — после подтверждения
+  пользователя; фаза D (Задача 11) не начата.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
