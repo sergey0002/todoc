@@ -575,23 +575,23 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - `plan_reanchor(root: Path, owner: dict, only: str | None = None) -> dict` —
   `{"new_text", "changes": [{"old", "new"}], "unresolved": [anchor]}`.
 
-- [ ] **Шаг 1:** падающие юнит-тесты `plan_reanchor`: whole-file, `#section:`,
+- [x] **Шаг 1:** падающие юнит-тесты `plan_reanchor`: whole-file, `#section:`,
   JSON pointer; два якоря, дрейфует один → меняется один; `--only` ограничивает;
   неразрешимый якорь → `unresolved`, текст не меняется; CRLF-владелец →
   окончания строк сохранены; повторное вхождение старого якоря →
   `staleness.reanchor_ambiguous`.
-- [ ] **Шаг 2:** падающие CLI-тесты — сценарий репорта на временном датасете:
+- [x] **Шаг 2:** падающие CLI-тесты — сценарий репорта на временном датасете:
   идея → план с `derived_from` → `docs status --set` идеи → `stale` = 1 →
   `stale --reanchor plan/x.md` (preview: `changes`, `plan_hash`, файл не изменён) →
   `--apply --if-hash <plan_hash>` → `stale --path plan/x.md` = 0, исходник не
   изменён, в history одна запись `stale --reanchor`. Плюс: `--anchor` даёт якорь,
   равный записанному после apply; JSON-владелец → `staleness.reanchor_unsupported`;
   `--ack` вместе с `--reanchor` → exit 2; устаревший `--if-hash` → `write.hash_mismatch`.
-- [ ] **Шаг 3:** реализация по D9; бамп `updated` и history — через `_write_whole`.
-- [ ] **Шаг 4:** на двух живых дрейфах демо (§4.1) — только `stale --reanchor`
+- [x] **Шаг 3:** реализация по D9; бамп `updated` и history — через `_write_whole`.
+- [x] **Шаг 4:** на двух живых дрейфах демо (§4.1) — только `stale --reanchor`
   preview: записать `changes` в §8. Apply или `stale --ack` — решение
   пользователя по содержанию (перепривязка = согласие с новым текстом источника, R6).
-- [ ] **Шаг 5:** документация (`docs/state/03-cli-reference.md`, `cli.md`), гейты,
+- [x] **Шаг 5:** документация (`docs/state/03-cli-reference.md`, `cli.md`), гейты,
   коммит `feat(stale): --anchor and --reanchor without external sha256 (BUG-011)`.
 
 ### Задача 9: подсказки о дрейфе после записи; закрытие фазы C
@@ -604,23 +604,23 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 **Интерфейсы:** `drifted_dependents(root: Path, payload: dict, changed_path: str) -> list[str]`
 — пути владельцев (через `collect_owners` + `check_owner`), сортированные.
 
-- [ ] **Шаг 1:** падающие тесты: `docs status --set --apply` у идеи с зависимым
+- [x] **Шаг 1:** падающие тесты: `docs status --set --apply` у идеи с зависимым
   планом → `dependents_drifted: ["plan/x.md"]` и `next_actions[0].argv` =
   `stale --reanchor plan/x.md`, повтор этого argv даёт preview с `changes`; то же
   для `docs edit --apply` (строки и метаданные); без зависимых ключа нет;
   больше 5 владельцев → 5 действий, ключ — полный список.
-- [ ] **Шаг 2:** реализация по D10.
-- [ ] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
+- [x] **Шаг 2:** реализация по D10.
+- [x] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
   `fixed`.
 - [ ] **Шаг 4:** заметка в BUG-011; статус — после «да» пользователя; гейты;
   коммит `feat(docs): drift hints after status/edit apply (BUG-011)`; PR фазы C.
 
 ### Задача 10: документация и сверка
 
-- [ ] **Шаг 1:** `docs/state/11-known-issues.md` — убрать закрытые репорты;
+- [x] **Шаг 1:** `docs/state/11-known-issues.md` — убрать закрытые репорты;
   `refresh_demo_state.py`; `render_cli_reference.py --check` = 0.
-- [ ] **Шаг 2:** полный `tools/bug_acceptance.py` — в §8 итоговая строка счётчиков.
-- [ ] **Шаг 3:** в [плане закрытия бэклога](open-bug-backlog-closure.md) отметить
+- [x] **Шаг 2:** полный `tools/bug_acceptance.py` — в §8 итоговая строка счётчиков.
+- [x] **Шаг 3:** в [плане закрытия бэклога](open-bug-backlog-closure.md) отметить
   B1, B3, B4 выполненными со ссылкой сюда; в [BMAD-плане](bmad-wave-planning-skills.md)
   §8 — какие части Задач 2–3 выпущены и с каким интерфейсом (D9, D5).
 - [ ] **Шаг 4:** статус этого плана `done` — только после явного подтверждения
@@ -631,7 +631,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 **Файлы:** `tools/bug_acceptance.py`; `demo/bugs/bug-075…079-*.md` (заметки);
 таблица D12 в этом плане. Код очереди и [план очереди](agent-flow-queue-implementation.md) здесь не меняются.
 
-- [ ] **Шаг 1:** пять проб в `tools/bug_acceptance.py` по образцу `probe_bug_053`:
+- [x] **Шаг 1:** пять проб в `tools/bug_acceptance.py` по образцу `probe_bug_053`:
   список node id из D12; отсутствующий тест (`pytest --collect-only` по node id
   не находит) → `open` с перечнем недостающих; все есть и `pytest -q` exit 0 →
   `fixed`. Проверка: сейчас все пять дают `open`, а в evidence — ровно
@@ -794,6 +794,48 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - 2026-11-30 — BUG-084 исправлен вне задач плана (решение пользователя: до фазы C):
   повтор ключа front matter даёт warning `markdown.front_matter.duplicate_key`;
   проба → `fixed`, статус — после подтверждения.
+
+- 2026-11-30 — Задачи 8–9 (фаза C): `stale --anchor`/`--section`, `stale --reanchor`
+  [`--only`] и подсказки `dependents_drifted` после `docs status --apply` и
+  `docs edit --apply` (строки и метаданные; `execute_metadata_patch(after_apply=…)`).
+  Функции `anchors_for`, `plan_reanchor`, `drifted_dependents` — в `staleness.py`.
+  Отклонения: (1) обе задачи одним коммитом — общий модуль и тесты
+  (`tests/unit/test_reanchor.py`, `tests/cli/test_cli_reanchor.py`); (2) preview
+  отдаёт `expected_hash` (хеш файла владельца, как у `stale --ack`), а не `plan_hash`;
+  `--apply` без `--if-hash` — `usage.error` (у `--ack` хеш необязателен — R6);
+  (3) добавлен код `staleness.anchor_unresolved` (цель `--anchor` не найдена или не
+  разбирается); (4) `--section` — только с одной `--anchor`, фрагмент можно задать и
+  в цели (`путь#section:H`, `путь#/pointer`); (5) `dependents_drifted` включает и
+  JSON-владельцев, `next_actions` — только markdown (для JSON reanchor не
+  поддержан); подтверждённый (`stale_ack_*`) дрейф не подсказывается.
+  Шаг 4 Задачи 8 — preview на двух живых дрейфах демо (только чтение):
+  `plan/interop-exports-dmn-asl-rasa.md` (`status: done`) — `ideas/interop-exports.md@sha256:8d928c77…`
+  → `@sha256:841bcf59…`; `plan/metadata-overview-and-harness-efficiency.md`
+  (`status: superseded`) — `bugs/bug-022-no-type-overview-query.md@sha256:518608bd…`
+  → `@sha256:f48cca98…`; `unresolved` пусты. Apply или `stale --ack` — решение
+  пользователя (R6). Проба BUG-011 → `fixed`.
+
+- 2026-11-30 — Задача 10: (1) `docs/state/11-known-issues.md` оставлен полным реестром
+  (так он устроен: статусы всех репортов с датасета), закрытые не удалены — статусы
+  сверены с датасетом, добавлены BUG-068…084; `refresh_demo_state.py` и
+  `render_cli_reference.py --check` = 0. (2) Полный `tools/bug_acceptance.py`:
+  `duplicate=1 fixed=45 manual=2 not_applicable=5 open=1 unverified=1` (open — BUG-023,
+  unverified — BUG-028, manual — DESIGN-Q01/Q02; BUG-011 переведён из manual в
+  предметную пробу). (3) В [плане закрытия бэклога](open-bug-backlog-closure.md) B1, B3,
+  B4 отмечены; в [BMAD-плане](bmad-wave-planning-skills.md) §8 записано, что выпущено из
+  Задач 2–3 и с каким интерфейсом. Шаг 4 (статус плана `done`) — после подтверждения
+  пользователя; фаза D (Задача 11) не начата.
+
+- 2026-11-30 — Задача 11, шаг 1 (фаза D): пять проб BUG-075…079 в
+  `tools/bug_acceptance.py` (`QUEUE_REPORT_TESTS` + `queue_report_probe`): тест ищется
+  по имени функции в `tests/`, найденные запускаются pytest по node id. Отклонение:
+  поиск по имени, а не `pytest --collect-only` — быстрее и не зависит от файла, в
+  который исполнитель очереди положит тест. Сейчас все пять → `open`, недостающие
+  совпадают с «нет»-строками D12: BUG-075 0/4, BUG-076 2/4, BUG-077 0/4, BUG-078 2/5,
+  BUG-079 4/5. Попутно для BUG-080/081 добавлены manual-строки (план skill-manager,
+  Задачи 2–3): без них `bug_acceptance.py --gate` падал на «non-terminal reports without
+  a probe»; теперь `--gate` проходит — `duplicate=1 fixed=45 manual=4 not_applicable=5
+  open=6 unverified=1`. Шаги 2–3 ждут задач T5, T7, T8, T9 плана очереди.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 

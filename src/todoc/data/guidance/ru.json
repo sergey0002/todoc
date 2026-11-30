@@ -654,5 +654,41 @@
     "docs": [
       "doc:state-validation"
     ]
+  },
+  "staleness.reanchor_unsupported": {
+    "hint": "--reanchor пишет только front matter markdown-владельца с закрытым блоком ---. JSON-запись правьте напрямую (records edit), якорь возьмите из stale --anchor.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ]
+  },
+  "staleness.reanchor_ambiguous": {
+    "hint": "Старый якорь встречается во front matter не ровно один раз — автоматическая замена небезопасна. Оставьте одну строку с якорем или правьте вручную, новый якорь — stale --anchor.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ]
+  },
+  "staleness.nothing_to_reanchor": {
+    "hint": "Дрейфнувших разрешимых якорей нет: запись не нужна. Неразрешимые (удалённый файл, переименованный заголовок) — в unresolved, правятся вручную.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ]
+  },
+  "staleness.anchor_unresolved": {
+    "hint": "Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ]
   }
 }

@@ -677,6 +677,47 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
             f"contract inventory tests exit={proc.returncode}")
 
 
+#: Queue plan reports (D12 of demo/plan/overview-tags-reanchor.md): test names per report.
+QUEUE_REPORT_TESTS: dict[str, tuple[str, ...]] = {
+    "BUG-075": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
+                "test_used_handler_falls_back_without_losing_error", "test_invalid_queue_mutation_does_not_route"),
+    "BUG-076": ("test_unresolved_branch_is_not_inactive", "test_selected_branch_join",
+                "test_repair_does_not_complete_required_source", "test_human_answer_needs_no_fake_file"),
+    "BUG-077": ("test_replay_uses_original_hash", "test_changed_payload_conflicts_before_replay",
+                "test_apply_clock_only_allowed_pointers", "test_history_gc_does_not_repeat_operation"),
+    "BUG-078": ("test_custom_entity_type_directory_install", "test_modified_or_partial_bundle_refused",
+                "test_docs_json_edit_cannot_bypass", "test_entity_type_change_cannot_bypass",
+                "test_sync_reports_invalid_external_state"),
+    "BUG-079": ("test_queue_metadata_roundtrip", "test_move_error_contract_unchanged", "test_commit_lock_order",
+                "test_control_install_reloads_context", "test_queue_postcommit_failure_and_replay"),
+}
+
+
+def _test_node_ids(names: tuple[str, ...]) -> tuple[list[str], list[str]]:
+    """Node ids ``file::name`` of test functions defined under tests/, and the missing names."""
+    found: dict[str, str] = {}
+    for path in sorted((REPO / "tests").rglob("test_*.py")):
+        text = path.read_text(encoding="utf-8")
+        for name in names:
+            if name not in found and re.search(rf"^(?:async )?def {name}\(", text, re.M):
+                found[name] = f"{path.relative_to(REPO).as_posix()}::{name}"
+    return [found[name] for name in names if name in found], [name for name in names if name not in found]
+
+
+def queue_report_probe(bug_id: str) -> Callable[[Ctx], tuple[str, str]]:
+    """BUG-075…079: fixed when every D12 test exists and passes; else open with the missing names."""
+    def probe(ctx: Ctx) -> tuple[str, str]:
+        del ctx
+        node_ids, missing = _test_node_ids(QUEUE_REPORT_TESTS[bug_id])
+        if missing:
+            return OPEN, f"tests {len(node_ids)}/{len(node_ids) + len(missing)}; missing: {', '.join(missing)}"
+        proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=",
+                               *node_ids], cwd=str(REPO), env=ENV, capture_output=True, text=True)
+        return (FIXED if proc.returncode == 0 else OPEN,
+                f"tests {len(node_ids)}/{len(node_ids)} present; pytest exit={proc.returncode}")
+    return probe
+
+
 # --- static probes (never promoted to fixed) --------------------------------
 
 
@@ -731,6 +772,32 @@ def probe_bug_069(ctx: Ctx) -> tuple[str, str]:
             f"status-not exit={code2} rows={len(rows)}")
 
 
+def probe_bug_011(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: idea → plan with derived_from → idea status → stale → reanchor."""
+    root = ctx.fresh("reanchor")
+    (root / "ideas").mkdir()
+    (root / "ideas" / "x.md").write_text('---\ntitle: "Идея"\nupdated: 2020-01-01\nstatus: captured\n---\n\n# Идея\n',
+                                         encoding="utf-8")
+    _code, body, _ = call(root, "stale", "--anchor", "ideas/x.md")
+    anchors = result(body).get("anchors") or [{}]
+    (root / "plan").mkdir()
+    (root / "plan" / "x.md").write_text(f'---\ntitle: "План"\nderived_from: ["{anchors[0].get("anchor")}"]\n---\n\n# План\n',
+                                        encoding="utf-8")
+    _code, body, _ = call(root, "docs", "status", "--id", "doc:ideas/x.md", "--set", "planned")
+    code1, body1, _ = call(root, "docs", "status", "--id", "doc:ideas/x.md", "--set", "planned", "--apply",
+                           "--if-hash", str(result(body).get("plan_hash")))
+    hinted = result(body1).get("dependents_drifted") == ["plan/x.md"]
+    drift = result(call(root, "stale")[1]).get("stale")
+    _code, preview, _ = call(root, "stale", "--reanchor", "plan/x.md")
+    code2, _body2, _ = call(root, "stale", "--reanchor", "plan/x.md", "--apply",
+                            "--if-hash", str(result(preview).get("expected_hash")))
+    after = result(call(root, "stale")[1]).get("stale")
+    ok = code1 == 0 and hinted and drift == 1 and len(result(preview).get("changes") or []) == 1 \
+        and code2 == 0 and after == 0
+    return (FIXED if ok else OPEN,
+            f"status apply exit={code1} dependents_drifted={hinted}; stale {drift} -> reanchor exit={code2} -> {after}")
+
+
 def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
     root = ctx.fresh("duplicate-key")
     target = root / "notes" / "bug-084-probe.md"
@@ -753,7 +820,7 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", manual("phase C of demo/plan/overview-tags-reanchor.md (stale --anchor/--reanchor)")),
+        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
         Probe("BUG-013", "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
         Probe("BUG-014", "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
         Probe("BUG-015", "bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
@@ -806,6 +873,13 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
         Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
         Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
+        Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", manual("skill-manager plan Task 2 (guidance for skills.* codes)")),
+        Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", manual("skill-manager plan Task 3 (skills use-cases out of cli.py)")),
+        Probe("BUG-075", "bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
+        Probe("BUG-076", "bugs/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
+        Probe("BUG-077", "bugs/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
+        Probe("BUG-078", "bugs/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
+        Probe("BUG-079", "bugs/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
         Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
         Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]

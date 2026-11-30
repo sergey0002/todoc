@@ -65,14 +65,15 @@ def execute_metadata_patch(
     operations: Any, schemas: list[tuple[dict[str, Any], str]], history: Any,
     parse_cache: Any, output: str, if_hash: str | None, apply_: bool,
     *, record: bool = False, allowed_statuses: list[str] | None = None,
-    schema_path: str = "", check_meta_fields=None,
+    schema_path: str = "", check_meta_fields=None, after_apply=None,
 ) -> None:
     """Preview or apply a metadata patch through the review-first write path.
 
     Use-case: plans the patch (with schema validation), checks CAS via
     ``--if-hash``, applies atomically when asked, and emits the unified
     result envelope. ``check_meta_fields`` is an optional callable
-    ``(dataset_id, path, attributes) -> issues``.
+    ``(dataset_id, path, attributes) -> issues``. ``after_apply`` is an optional
+    callable run after a write: ``() -> (extra_result, next_actions)`` (drift hints, D10).
     """
     import difflib
     import json
@@ -92,17 +93,23 @@ def execute_metadata_patch(
         raise ConflictError("The metadata preview is stale.", "write.hash_mismatch")
     if apply_ and if_hash is None:
         raise TodocError("Pass the preview hash with --if-hash.", EXIT_USAGE, "usage.error")
+    extra: dict[str, Any] = {}
+    next_actions: list[dict[str, Any]] = []
     if apply_ and plan.expected_hash != plan.new_hash:
         apply_write_plan(ctx_root, plan, expected_hash=if_hash, history=history,
                          parse_cache=parse_cache)
+        if after_apply is not None:
+            extra, next_actions = after_apply()
     before = json.dumps(previous, ensure_ascii=False, indent=2).splitlines()
     after = json.dumps(attributes, ensure_ascii=False, indent=2).splitlines()
     meta = {"command": "records edit" if record else "docs edit",
             "scope": {"dataset_id": dataset_id, "path": entry["path"]}}
     result = {"preview": not apply_, "applied": apply_, "attributes": attributes,
               "expected_hash": plan.expected_hash, "new_hash": plan.new_hash,
-              "diff": "\n".join(difflib.unified_diff(before, after, "before", "after", lineterm=""))}
-    emit(Envelope.result(meta, result), output)
+              "diff": "\n".join(difflib.unified_diff(before, after, "before", "after", lineterm="")), **extra}
+    envelope = Envelope.result(meta, result)
+    envelope.next_actions = next_actions
+    emit(envelope, output)
 
 
 def resolve_document_template(ctx_root: Path, registry_types: Any, doc_type: str | None,

@@ -20,6 +20,8 @@ from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
 from todoc.adapters.formats.markdown import parse_markdown
 from todoc.application.policy import within_root
 from todoc.domain.models import Diagnostic
+from todoc.application.write import bump_front_matter_updated
+from todoc.errors import ValidationError
 
 DEPENDENCY_MISSING = "staleness.dependency_missing"
 DEPENDENCY_CHANGED = "staleness.dependency_changed"
@@ -298,3 +300,90 @@ def plan_ack(root: Path, rel_path: str, reason: str, at: str,
     fm_lines.append(f"{ACK_HASHES}: [{hashes}]")
     head = "---" + newline + newline.join(fm_lines) + newline + "---" + newline
     return head + "".join(lines[end + 1:])
+
+
+REANCHOR_UNSUPPORTED = "staleness.reanchor_unsupported"
+REANCHOR_AMBIGUOUS = "staleness.reanchor_ambiguous"
+ANCHOR_UNRESOLVED = "staleness.anchor_unresolved"
+
+
+def _target_dep(target: str, section: str | None) -> dict[str, Any]:
+    """``path``, ``path#/pointer`` or ``path#section:H`` → dependency without a hash."""
+    dep = parse_anchor(f"{target}@sha256:")
+    if dep is None:
+        raise ValidationError(f"Цель якоря не разбирается: {target!r} (ожидается путь, "
+                              f"путь#/указатель или путь#section:Заголовок).", ANCHOR_UNRESOLVED)
+    dep.pop("hash")
+    if section is not None:
+        if "pointer" in dep or "section" in dep:
+            raise ValidationError("--section задаётся либо флагом, либо фрагментом цели, не обоими.",
+                                  ANCHOR_UNRESOLVED)
+        dep["section"] = section
+    return dep
+
+
+def anchors_for(root: Path, target: str, section: str | None = None) -> str:
+    """Anchor ``path[#fragment]@sha256:…`` of the fragment as it is now (BUG-011, D9).
+
+    Same hashing as ``stale`` itself, so the agent never computes sha256 by hand.
+    """
+    dep = _target_dep(target, section)
+    actual, status = fragment_hash(root, dep)
+    if status != "ok":
+        raise ValidationError(f"Фрагмент не разрешается ({status}): {target}", ANCHOR_UNRESOLVED)
+    return format_anchor({**dep, "hash": actual})
+
+
+def plan_reanchor(root: Path, owner: dict[str, Any], only: str | None = None) -> dict[str, Any]:
+    """Rewrite drifted, resolvable anchors of a markdown owner to their current hashes.
+
+    Returns ``{"new_text", "changes": [{"old", "new"}], "unresolved": [anchor]}``. Only
+    the exact old anchor string inside the front matter block is replaced (one
+    occurrence, else ``staleness.reanchor_ambiguous``); the body, line endings and
+    ``stale_ack_*`` stay byte-for-byte. ``updated`` is bumped only when something
+    changed. ``only`` limits the rewrite to dependencies on that path.
+    """
+    if owner.get("kind") != "document":
+        raise ValidationError("--reanchor пишет front matter markdown; JSON-записи правятся напрямую.",
+                              REANCHOR_UNSUPPORTED)
+    rel = str(owner["path"])
+    text = (root / rel).read_bytes().decode("utf-8")
+    lines = text.splitlines(keepends=True)
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None) if lines else None
+    if not lines or lines[0].strip() != "---" or end is None:
+        raise ValidationError(f"{rel}: нет закрытого блока front matter.", REANCHOR_UNSUPPORTED)
+    head = "".join(lines[: end + 1])
+    raw = (owner.get("source") or {}).get("derived_from")
+    changes: list[dict[str, str]] = []
+    unresolved: list[str] = []
+    for item in raw if isinstance(raw, list) else []:
+        dep = parse_anchor(item) if isinstance(item, str) else None
+        if dep is None or (only is not None and dep["path"] != only):
+            continue
+        actual, status = fragment_hash(root, dep)
+        if status != "ok":
+            unresolved.append(item)
+            continue
+        if actual == dep["hash"]:
+            continue
+        new = f"{item.rpartition('@')[0]}@{actual}"
+        if head.count(item) != 1:
+            raise ValidationError(f"Якорь встречается в front matter {rel} не ровно один раз: {item}",
+                                  REANCHOR_AMBIGUOUS)
+        head = head.replace(item, new)
+        changes.append({"old": item, "new": new})
+    new_text = head + "".join(lines[end + 1:])
+    if changes:
+        new_text, _bumped = bump_front_matter_updated(new_text)
+    return {"new_text": new_text, "changes": changes, "unresolved": unresolved}
+
+
+def drifted_dependents(root: Path, payload: dict[str, Any], changed_path: str) -> list[str]:
+    """Owner paths whose anchors on ``changed_path`` drift now (D10), sorted."""
+    drifted = []
+    for owner in collect_owners(root, payload):
+        deps = [dep for dep in dependencies_of(owner["source"]) if dep.get("path") == changed_path]
+        if deps and any(diag.code == DEPENDENCY_CHANGED
+                        for diag in check_owner("", owner["path"], {**owner["source"], "derived_from": deps}, root)):
+            drifted.append(owner["path"])
+    return sorted(drifted)

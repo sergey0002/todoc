@@ -145,7 +145,7 @@ Commands:
   scan          Deterministic traversal without writing indexes.
   show          Содержимое файла на ревизии (или текущее, если rev не задан).
   skills        Skills vault (open Agent Skills standard): tree/read/attach/import.
-  stale         Report documents whose dependencies drifted, or acknowledge a drift.
+  stale         Report documents whose dependencies drifted, acknowledge a drift, or re-anchor...
   state         Агентский стейт сессии (v1): state.json вне данных, XDG_STATE_HOME.
   status        Quick state snapshot (distinct from doctor).
   sync          Finalize direct file edits: bump updated, record history, refresh index, and...
@@ -1873,7 +1873,7 @@ Options:
 ```text
 Usage: todoc stale [OPTIONS]
 
-  Report documents whose dependencies drifted, or acknowledge a drift.
+  Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011).
 
 Options:
   --root TEXT
@@ -1887,6 +1887,12 @@ Options:
   --apply                         Write the acknowledgement (default: preview).
   --if-hash TEXT                  Canonic CAS precondition hash.
   --expected-hash TEXT            Deprecated: use --if-hash. (DEPRECATED)
+  --anchor TEXT                   Print the current anchor of path[#/pointer|#section:H] (read-only,
+                                  repeatable).
+  --section TEXT                  Section heading for a single --anchor target.
+  --reanchor TEXT                 Rewrite drifted anchors of this markdown owner to current hashes
+                                  (preview by default).
+  --only TEXT                     With --reanchor: only dependencies on this path.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

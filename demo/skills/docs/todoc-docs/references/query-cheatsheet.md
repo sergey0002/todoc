@@ -28,6 +28,8 @@ tags: [skill, reference, шпаргалка, чтение, обзор, стат�
 | Чтение записи | `todoc records read --root demo --id <record_id>` |
 | Дерево скилов | `todoc skills tree --root demo` |
 | Тело скила | `todoc skills read --root demo --path <путь из дерева>` |
+| Дрейф зависимостей | `todoc stale --root demo` → `todoc stale --root demo --reanchor <владелец.md>` (preview) → `--apply --if-hash <expected_hash>` |
+| Якорь для derived_from | `todoc stale --root demo --anchor ideas/x.md --section Суть` (без ручного sha256) |
 | Финализация правки | `todoc sync --apply --root demo <path>` |
 | Валидация всего | `todoc validate --root demo --all` |
 
