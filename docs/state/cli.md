@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 99.
+Справочник сгенерирован из дерева Click. Листовых команд: 100.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -59,6 +59,7 @@
 - [`project focus`](#project-focus)
 - [`project init`](#project-init)
 - [`project list`](#project-list)
+- [`project migrate-flat`](#project-migrate-flat)
 - [`project remove`](#project-remove)
 - [`project show`](#project-show)
 - [`project use`](#project-use)
@@ -1457,13 +1458,14 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
-  add     Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).
-  focus   Сменить фокус (проект записи по умолчанию) и добавить его в окно.
-  init    Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/,...
-  list    Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.
-  remove  Убрать проекты из окна (core защищён; фокус переходит к следующему активному).
-  show    Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state,...
-  use     Заменить окно: первый проект — фокус, остальные — активные (core подключается сам).
+  add           Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).
+  focus         Сменить фокус (проект записи по умолчанию) и добавить его в окно.
+  init          Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/,...
+  list          Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.
+  migrate-flat  Перенести плоский датасет в projects/<into>/ одной транзакцией (preview →...
+  remove        Убрать проекты из окна (core защищён; фокус переходит к следующему активному).
+  show          Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state,...
+  use           Заменить окно: первый проект — фокус, остальные — активные (core подключается...
 ```
 
 ### project add
@@ -1549,6 +1551,31 @@ Options:
   --exclude-fields TEXT
   --limit INTEGER RANGE           [0<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project migrate-flat
+
+```text
+Usage: todoc project migrate-flat [OPTIONS]
+
+  Перенести плоский датасет в projects/<into>/ одной транзакцией (preview → --apply --if-hash).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --into TEXT                     Slug of the project receiving the flat content.  [required]
+  --extract-core                  Move shared harness/guides/glossary/constitution (and skills/,
+                                  skill/) to projects/core/.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash (required with --apply).
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

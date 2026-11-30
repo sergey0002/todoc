@@ -327,6 +327,34 @@ todoc --root demo queues read --id work_queue:release        # прогресс,
 команд — [`docs/state/03-cli-reference.md`](docs/state/03-cli-reference.md#очереди-работ-todoc-queues),
 план и прогресс — [`demo/plan/agent-flow-queue-implementation.md`](demo/plan/agent-flow-queue-implementation.md).
 
+## Проекты: раскладка `projects/<slug>` и скоуп
+
+Датасет может быть плоским (`legacy_flat`, как `demo/`) или в раскладке
+`projects/<slug>/`, где каждый файл принадлежит проекту. `projects/core/` виден
+всем проектам на чтение. По соглашению в нём лежат только разделяемые `harness/`,
+`guides/`, `glossary/` и `constitution/`, а разработка движка ведётся в отдельном проекте. Плоский датасет работает как раньше, без
+скоупа и без `result.groups`.
+
+```bash
+todoc project show --root ./knowledge                                      # раскладка, фокус, окно и его источник
+todoc project init --root ./knowledge billing --apply --if-hash H          # каркас projects/billing/
+todoc project use --root ./knowledge billing auth --apply                  # фокус billing, окно billing|auth|core
+todoc docs search --root ./knowledge --query релиз                         # result.groups: фокус → активные → core
+todoc project migrate-flat --root ./knowledge --into todoc --extract-core  # превью: карта, ссылки, plan_hash
+todoc project migrate-flat --root ./knowledge --into todoc --extract-core --apply --if-hash H
+```
+
+- Окно: CLI-флаги (`--project`, `--projects "a|b"`, `--all-projects`, `--no-core`)
+  → `TODOC_PROJECT(S)` → `state.json` → дефолт. Путь вне окна — `project.out_of_scope`.
+- Запись идёт в фокус, `record_id` получает префикс проекта (`note:billing-0001`);
+  неявный `core` только читается (`project.core_readonly`).
+- `migrate-flat` — одна транзакция: ссылки, пути в метаданных, `derived_from` и
+  правила `.todocignore` переписываются за один проход, корпус проверяется
+  виртуально до первой записи, конфликт пути → `migration.target_exists`.
+
+Контракт для агента — [`demo/notes/agent-contract.md`](demo/notes/agent-contract.md),
+план и прогресс — [`demo/plan/multi-project-workspace.md`](demo/plan/multi-project-workspace.md).
+
 ## Тесты
 
 ```bash

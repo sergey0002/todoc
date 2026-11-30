@@ -777,3 +777,107 @@ def test_short_links_resolve_inside_own_project(projects_root):
     graph = _json(_run(projects_root, "relations", "graph", "--from", "projects/crm/notes/n.md",
                        "--all-projects"))
     assert "projects/core/specs/overview.md" in json.dumps(graph["result"])
+
+
+def _flat_root(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    root = tmp_path / "kb"
+    root.mkdir()
+    init_dataset(root, dataset_id="dataset-flat")
+    (root / "ideas").mkdir()
+    (root / "plan").mkdir()
+    (root / "ideas" / "a.md").write_text(
+        "---\ntitle: A\n---\n\n# A\n\nСм. [план](../plan/b.md).\n", encoding="utf-8")
+    (root / "plan" / "b.md").write_text("---\ntitle: B\n---\n\n# B\n", encoding="utf-8")
+    return root
+
+
+def test_migrate_flat_moves_files_and_keeps_links_valid(tmp_path, monkeypatch):
+    """Plan task 17 step 1, aligned with the review-first batch contract (apply needs --if-hash)."""
+    root = _flat_root(tmp_path, monkeypatch)
+    preview = _run(root, "project", "migrate-flat", "--into", "billing")
+    assert preview.exit_code == 0, preview.output
+    envelope = json.loads(preview.output)
+    report = envelope["data"]["result"]
+    assert (root / "ideas" / "a.md").exists() and report["applied"] is False
+    assert report["moves_total"] == 2 and report["rewritten_links"] == 0 and report["skipped"] == []
+    assert report["moves"] == [{"from": "ideas/a.md", "to": "projects/billing/ideas/a.md"},
+                               {"from": "plan/b.md", "to": "projects/billing/plan/b.md"}]
+    assert "core_convention" not in report
+    assert envelope["next_actions"][0]["argv"][-5:] == ["--into", "billing", "--apply", "--if-hash",
+                                                         report["plan_hash"]]
+
+    refused = _run(root, "project", "migrate-flat", "--into", "billing", "--apply")
+    assert _error(refused) == "usage.error" and refused.exception.exit_code == 2
+    assert (root / "ideas" / "a.md").exists()
+
+    applied = _run(root, "project", "migrate-flat", "--into", "billing", "--apply", "--if-hash", report["plan_hash"])
+    assert applied.exit_code == 0, applied.output
+    out = json.loads(applied.output)
+    assert out["data"]["result"]["committed"] is True
+    assert [action["argv"][-3:] for action in out["next_actions"]] == [
+        ["use", "billing", "--apply"], [str(root), "validate", "--all"]]
+    moved = root / "projects" / "billing" / "ideas" / "a.md"
+    assert moved.is_file()
+    assert "../plan/b.md" in moved.read_text(encoding="utf-8")
+    assert (root / "projects" / "billing" / "plan" / "b.md").is_file()
+    assert not (root / "ideas").exists()
+
+    validate = _run(root, "validate", "--all")
+    envelope = json.loads(validate.output)
+    assert envelope["data"]["result"]["datasets"][0]["diagnostic_count"] == 0
+    assert _json(_run(root, "project", "show"))["result"]["layout"] == "projects"
+
+
+def test_migrate_flat_extract_core_and_stale_hash(tmp_path, monkeypatch):
+    root = _flat_root(tmp_path, monkeypatch)
+    (root / "guides").mkdir()
+    (root / "guides" / "g.md").write_text("---\ntitle: G\n---\n\n# G\n\n[a](../ideas/a.md)\n", encoding="utf-8")
+    report = _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core"))["result"]
+    assert report["sections"]["guides"] == "projects/core/guides" and "core_convention" in report
+    assert _error(_run(root, "project", "migrate-flat", "--into", "billing", "--if-hash", "0" * 64)) \
+        == "write.hash_mismatch"
+    assert _error(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core", "--apply",
+                       "--if-hash", "0" * 64)) == "write.hash_mismatch"
+    same = _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core",
+                      "--if-hash", report["plan_hash"]))["result"]
+    assert same["plan_hash"] == report["plan_hash"] and (root / "guides" / "g.md").exists()
+    assert _error(_run(root, "project", "migrate-flat", "--into", "core")) == "project.core_protected"
+
+
+def test_dod_scenario_flat_to_projects_end_to_end(tmp_path, monkeypatch):
+    """Plan DoD: migrate-flat → project init → use billing auth → grouped search → docs new →
+    records create → skills tree cascade → change open, then the dataset stays valid."""
+    root = _flat_root(tmp_path, monkeypatch)
+    _skill(root, "skills", "deploy", "Shared deploy skill.")
+    preview = _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core"))["result"]
+    _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core", "--apply",
+               "--if-hash", preview["plan_hash"]))
+    assert (root / "projects/core/harness/skills/deploy/SKILL.md").is_file()
+    init = _json(_run(root, "project", "init", "auth"))["result"]
+    _json(_run(root, "project", "init", "auth", "--apply", "--if-hash", init["plan_hash"]))
+    _skill(root, "projects/auth/harness/skills", "deploy", "Auth deploy skill.")
+    _plain(root, "projects/auth/notes/retry.md", "retry policy")
+    _plain(root, "projects/billing/notes/retry.md", "retry billing")
+    _json(_run(root, "project", "use", "billing", "auth", "--apply"))
+    shown = _json(_run(root, "project", "show"))["result"]
+    assert shown["focus_project"] == "billing" and shown["active_projects"] == ["billing", "auth", "core"]
+    found = _json(_run(root, "docs", "search", "--query", "retry"))["result"]
+    assert [group["project"] for group in found["groups"]] == ["billing", "auth"]
+    new = _json(_run(root, "docs", "new", "--doc-type", "note", "--title", "Plan", "--apply"))["result"]
+    assert new["path"].startswith("projects/billing/")
+    payload = tmp_path / "note.json"
+    payload.write_text(json.dumps({"schema_version": 1, "record_id": "note:0001", "entity_type": "note",
+                                   "title": "Note"}), encoding="utf-8")
+    record = _json(_run(root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                        "--apply"))["result"]
+    assert record["record_id"] == "note:billing-0001" and record["created"].startswith("projects/billing/")
+    tree = _json(_run(root, "skills", "tree", "--limit", "100"))
+    deploy = [item for item in tree["result"]["skills"] if item["name"] == "deploy"]
+    assert [item["project"] for item in deploy] == ["auth", "core"]
+    assert deploy[1]["shadowed_by"] == "projects/auth/harness/skills/deploy"
+    change = _json(_run(root, "change", "open", "--title", "Fix billing", "--apply"))["result"]
+    assert change["path"] == "projects/billing/changes/billing-fix-billing/change.json"
+    assert _error(_run(root, "project", "migrate-flat", "--into", "billing")) == "layout.already_projects"
+    validate = json.loads(_run(root, "validate", "--all").output)
+    assert [d for d in validate["diagnostics"] if d["severity"] == "error"] == []

@@ -16,6 +16,7 @@ from todoc.adapters.formats.metadata import get_attributes
 from todoc.adapters.formats.markdown import (doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
 from todoc.application.project_scope import scoped_link_candidates
+from todoc.domain.projects import project_relative
 from todoc.application.storage import ParseCache
 from todoc.application import temporal
 from todoc.composition import default_parse_cache
@@ -85,6 +86,8 @@ def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
     return candidates if source_path is None else scoped_link_candidates(source_path, candidates)
 
 
+#: Flat skill package roots; their files may link into ignored scripts/references.
+SKILL_PREFIXES: tuple[str, ...] = ("skills/", "skill/")
 FUZZY_CUTOFF = 0.8  # typos score 0.92+; unrelated names ("runbok.md" vs "okf.md") reach 0.67
 
 
@@ -360,6 +363,13 @@ def _check_link_targets(dataset_id: str, scanned_files: list[ScannedFile], parse
     return diags
 
 
+def is_skill_source(rel_path: str) -> bool:
+    """A file of a skill package: flat ``skills/``/``skill/`` or a project ``harness/`` vault (task 15)."""
+    inner = project_relative(rel_path)
+    return rel_path.startswith(SKILL_PREFIXES) or (
+        inner is not None and inner.startswith(tuple(f"harness/{prefix}" for prefix in SKILL_PREFIXES)))
+
+
 def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all_paths: set[str],
                           basename_index: tuple[dict[str, list[str]], list[str]] | None = None,
                           doc: Any = None, record_ids: set[str] | None = None,
@@ -412,10 +422,11 @@ def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all
             continue
         if ignore_matcher is not None and ignore_matcher.has_rules:
             disk_target = root / normalized
-            if is_within_root(root, disk_target) and disk_target.exists():
-                hit = ignore_matcher.explain(normalized, is_dir=disk_target.is_dir())
+            virtual = overlay is not None and normalized in overlay  # a virtual plan (migrate-flat)
+            if virtual or (is_within_root(root, disk_target) and disk_target.exists()):
+                hit = ignore_matcher.explain(normalized, is_dir=not virtual and disk_target.is_dir())
                 if hit is not None and hit.ignored:
-                    if scanned.rel_path.startswith(("skills/", "skill/")) or doc_type in {
+                    if is_skill_source(scanned.rel_path) or doc_type in {
                         "agent-skill", "agent_skill", "skill",
                     }:
                         continue

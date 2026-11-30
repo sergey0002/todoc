@@ -37,6 +37,10 @@ metadata:
 - Ответ на вопрос из KB содержит источник (путь/ID и секция), перепроверяемый той же командой.
 - При диагностике сбоев, повторных вызовов или усечённой выдачи проверяй операционный лог `todoc trace tail --root /home/user/todoc/demo --level warning` / `todoc trace stats --root /home/user/todoc/demo` (корреляция сессии через `TODOC_SESSION_ID` или `--session-id`).
 
+## Projects: session start and scope
+
+Start every session with `todoc project show --root /home/user/todoc/demo`. A flat dataset (`legacy_flat`) behaves as before; skip the rest of this section. In a `projects/<slug>/` dataset set the window first: `todoc project use --root /home/user/todoc/demo <slug> [<slug2>] --apply` (focus = first, `core` joins read-only); one call: `--project <slug>`, `--all-projects` (read-only). Group answers by `result.groups` (focus → active → core). New files and records go to the focus with a project-prefixed id (`note:billing-0001`); implicit `core` holds only shared `harness/`, `guides/`, `glossary/`, `constitution/` and is read-only (`project.core_readonly`). To convert a flat dataset: `todoc project migrate-flat --root /home/user/todoc/demo --into <slug> [--extract-core]`, review the move map, then `--apply --if-hash <plan_hash>`.
+
 ## Safe document moves
 
 Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

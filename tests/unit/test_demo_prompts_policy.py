@@ -39,3 +39,26 @@ def test_rules_contracts_and_skills_reference_todoc_sync_without_patch_file_mand
     ):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         assert "todoc sync" in text, f"{rel} must document todoc sync"
+
+
+def test_agent_contract_mentions_project_start() -> None:
+    """Plan multi-project task 18: the session starts with the project window."""
+    text = (REPO_ROOT / "demo" / "notes" / "agent-contract.md").read_text(encoding="utf-8")
+    assert "todoc project show" in text
+    assert "result.groups" in text
+    for needle in ("project.core_readonly", "migrate-flat", "note:billing-", "projects/core/"):
+        assert needle in text, needle
+
+
+def test_home_mentions_projects_layout() -> None:
+    text = (REPO_ROOT / "demo" / "HOME.md").read_text(encoding="utf-8")
+    assert "projects/<slug>" in text
+    assert "migrate-flat" in text
+
+
+def test_readme_and_dispatcher_skill_describe_projects() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "projects/<slug>" in readme and "migrate-flat" in readme
+    skill = (REPO_ROOT / "src" / "todoc" / "data" / "agent-skill" / "todoc" / "SKILL.md").read_text(encoding="utf-8")
+    for needle in ("todoc project show", "migrate-flat", "--if-hash"):
+        assert needle in skill, needle
