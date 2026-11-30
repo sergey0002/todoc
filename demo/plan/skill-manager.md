@@ -648,7 +648,7 @@ def vault_diagnostics(root: Path, vault_rel: str = "skills", *,
 `src.is_dir()` идёт до фильтра `--skill`, а `skills.path_exists` бросается
 только тогда, когда пропущены все цели.
 
-- [ ] **Шаг 1:** падающий тест тонкости обработчиков и юнит-тест use-case:
+- [x] **Шаг 1:** падающий тест тонкости обработчиков и юнит-тест use-case:
 
 ```python
 # tests/unit/test_skills_usecases.py
@@ -679,16 +679,16 @@ def test_build_skills_tree_counts_whole_vault(tmp_path):
     assert [i["name"] for i in res.items] == ["one", "three"]
 ```
 
-- [ ] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_skills_usecases.py -q` →
+- [x] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_skills_usecases.py -q` →
   `2 failed` (`ImportError: TreeRequest`; в обработчиках найдены `scan_skills`, `shutil`, `hashlib`).
   Сигнатура контекста (сверено 2026-11-29): `DatasetContext(root: Path, *, index_store=None, parse_cache=None, history_store=None)`.
-- [ ] **Шаг 3:** перенести логику в use-cases, обработчики сократить; `_skills_diagnostics`
+- [x] **Шаг 3:** перенести логику в use-cases, обработчики сократить; `_skills_diagnostics`
   переписать как обёртку над `vault_diagnostics` (преобразование в `Diagnostic` остаётся в validator).
-- [ ] **Шаг 4:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_skills_usecases.py tests/cli/test_skills_characterization.py tests/cli/test_cli_skills_tree.py tests/cli/test_cli_skills_import.py tests/cli/test_cli_skills_attach.py tests/unit/test_validator_skills.py -q`
+- [x] **Шаг 4:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_skills_usecases.py tests/cli/test_skills_characterization.py tests/cli/test_cli_skills_tree.py tests/cli/test_cli_skills_import.py tests/cli/test_cli_skills_attach.py tests/unit/test_validator_skills.py -q`
   → 0 failed, **эталоны не перегенерированы** (`git status tests/cli/golden` чистый).
-- [ ] **Шаг 5:** полный pytest и покрытие: `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q && .venv/bin/python -m coverage report --fail-under=100`
+- [x] **Шаг 5:** полный pytest и покрытие: `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q && .venv/bin/python -m coverage report --fail-under=100`
   → `TOTAL … 100%`; `env PYTHONPATH=src python3 tools/render_cli_reference.py --check` → exit 0.
-- [ ] **Шаг 6:** BUG-081 → `status: fixed` + `todoc sync`; коммит
+- [x] **Шаг 6:** BUG-081 → `status: fixed` + `todoc sync`; коммит
   `refactor(skills): move skills use-cases out of cli.py (BUG-081)`.
 
 **Фаза B — пакет `skill-manager` (`packages/skill-manager/` этого репозитория, выделяемый по §4.5).**
@@ -1591,6 +1591,49 @@ markdown-ответ `--depth 1` — 1625 байт, JSON — 3603 байта (б�
   нестабильным. Для текста добавлена замена `dataset-[0-9a-f]{8}` → `<V>`.
 - `aliases` в `.config.json` — строка с разделителем `|` и
   `schema_version: 1` (контракт `folder_config`), а не список из плана.
+
+**Задача 2 — выполнена (2026-11-29).** В `src/todoc/data/guidance/ru.json`
+добавлено 10 записей (`hint` дословно по шагу 3, `skills: []`,
+`docs: ["doc:state-skills-vault"]`). Тест `tests/unit/test_guidance_skills_codes.py`
+сначала упал на первом коде без записи, после правки — 1 passed. Тесты
+guidance — 9 passed. Проба `bug_acceptance.py` для BUG-080 из `manual` стала
+настоящей: каталог покрывает все коды из исходников, а `skills read --path <нет>`
+отдаёт свой hint → `fixed`. BUG-080 → `fixed`.
+Отклонение: эталон `tests/cli/golden/skills/tree_lost_source.json` перегенерирован.
+Изменился только блок guidance: запасной hint заменён записью
+`skills.missing_front_matter`. Это и есть предмет задачи, а не регрессия.
+
+**Задача 3 — выполнена (2026-11-29).** В `src/todoc/application/skills.py`
+добавлены `TreeRequest`/`TreeResult`/`SkillRead`/`AttachPlan`/`ImportPlan` и
+use-cases `build_skills_tree`, `render_tree_text`, `read_skill`,
+`plan_attach`/`apply_attach`, `plan_import`/`apply_import`, `vault_diagnostics`.
+Перенос буквальный, порядок проверок сохранён. Четыре обработчика `skills *`
+в `cli.py` теперь только разбирают опции, проверяют CAS, собирают envelope и
+`next_actions`. `_skills_tree_text`, `_skills_fold` и `_section_sort_key`
+удалены из `cli.py`, они стали `render_tree_text`, `skills_fold` и
+`section_sort_key`; `_annotate_folds` осталась в CLI как сборка дерева
+envelope. `_skills_diagnostics` в validator — обёртка над `vault_diagnostics`.
+Шаг 2: 2 failed (`ImportError`, толстые обработчики). Шаг 4: 161 passed,
+`git status tests/cli/golden` чист. Шаг 5: полный pytest — 2717 passed,
+покрытие 100 % branch, `render_cli_reference.py --check` = 0. Проба BUG-081
+стала настоящей (обработчики тонкие, use-cases есть, `skills tree` exit 0) →
+`fixed`.
+Отклонения:
+- `render_tree_text` получила обязательные keyword-аргументы `cascade` и
+  `collapsed`: без них не нарисовать каскад Задачи 0. Позиционная часть
+  сигнатуры совпадает с планом.
+- У `TreeResult` есть свойства `cascade` и `collapsed`, которые выводятся из
+  `folders` (`path`/`count`/`collapsed`/`title`/`description`). Поля
+  dataclass совпадают с планом.
+- Тест шага 1 из плана создавал `DatasetContext` без датасета и падал на
+  `missing .todoc/dataset.json`. В тест добавлен `init_dataset(tmp_path)`.
+- `tests/cli/test_unified_failures.py`: две гонки (`skills read` и `attach`)
+  патчили `scan_skills`, `file_hash`, `selection_key` и `atomic_write` в
+  `todoc.cli`. Теперь они патчат `todoc.application.skills`, где эти вызовы
+  живут. Сценарии и ожидаемые коды не менялись.
+- В `skills tree` `--within` нормализуется в use-case после
+  `resolve_output_within(vault)`, как в исходном коде. Обработчик повторяет
+  нормализацию после вызова — только для `meta.scope`.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 

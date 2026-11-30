@@ -90,7 +90,7 @@ todoc --root demo docs list --type bug_report --status 'open|triaged|in_progress
 | [BUG-078: Установка типа и generic writers не имеют полного безопасного маршрута](../../demo/bugs/bug-078-queue-install-and-generic-bypass.md) | fixed |
 | [BUG-079: Общий commit и queue history спланированы без достаточного API контракта](../../demo/bugs/bug-079-queue-history-and-commit-contract.md) | fixed |
 | [BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге](../../demo/bugs/bug-080-skills-error-codes-missing-guidance.md) | fixed |
-| [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../../demo/bugs/bug-081-skills-handlers-not-extracted-from-cli.md) | open |
+| [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../../demo/bugs/bug-081-skills-handlers-not-extracted-from-cli.md) | fixed |
 | [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../../demo/bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
 | [BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов](../../demo/bugs/bug-083-skills-tree-depth-hides-sections.md) | fixed |
 | [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../../demo/bugs/bug-084-duplicate-front-matter-key-silent.md) | fixed |
