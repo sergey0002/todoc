@@ -200,3 +200,101 @@ def test_root_files_outside_projects_warn(projects_root):
     assert [item["path"] for item in hits] == ["ideas"]
     assert hits[0]["severity"] == "warning"
     assert "migrate-flat" in hits[0]["suggested_fixes"][0]["replacement"]
+
+
+# --- Задача 9: сквозные флаги скоупа, блок scope и groups -------------------
+
+
+def _code(result) -> str:
+    """Error code whether the command raised it or emitted a collection error envelope."""
+    assert result.exit_code != 0, result.output
+    if isinstance(result.exception, TodocError):
+        return result.exception.code
+    return json.loads(result.output)["diagnostics"][0]["code"]
+
+
+def _note(root, rel, title="Note", body="retry policy"):
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\ntitle: {title}\ndoc_type: note\n---\n\n# {title}\n\n{body}\n", encoding="utf-8")
+
+
+def test_docs_list_has_scope_block_and_project_field(projects_root):
+    _note(projects_root, "projects/billing/ideas/a.md", "A")
+    out = _json(_run(projects_root, "docs", "list", "--project", "billing"))
+    assert out["meta"]["scope"]["focus_project"] == "billing"
+    assert out["meta"]["scope"]["layout"] == "projects"
+    assert out["meta"]["scope"]["active_projects"] == ["billing", "core"]
+    assert out["meta"]["scope"]["scope_source"] == "cli"
+    assert out["meta"]["scope"]["all_projects"] is False
+    assert out["result"]["items"][0]["project"] == "billing"
+    assert out["result"]["groups"][0]["project"] == "billing"
+    assert out["result"]["groups"][0]["total"] == 2
+
+
+def test_closed_project_is_not_listed(projects_root):
+    _note(projects_root, "projects/crm/ideas/x.md", "X")
+    out = _json(_run(projects_root, "docs", "list", "--project", "billing"))
+    assert all(item["project"] in ("billing", "core") for item in out["result"]["items"])
+    out = _json(_run(projects_root, "docs", "list", "--project", "auth"))
+    assert out["result"]["items"] == [] and out["result"]["groups"] == []
+
+
+def test_docs_list_orders_focus_then_others_then_core(projects_root):
+    _note(projects_root, "projects/core/guides/c.md", "C")
+    _note(projects_root, "projects/auth/ideas/b.md", "B")
+    out = _json(_run(projects_root, "docs", "list", "--projects", "auth|billing"))
+    assert [group["project"] for group in out["result"]["groups"]] == ["auth", "billing", "core"]
+    assert [item["project"] for item in out["result"]["items"]] == ["auth", "billing", "core"]
+
+
+def test_all_projects_and_no_core(projects_root):
+    _note(projects_root, "projects/core/guides/c.md", "C")
+    _note(projects_root, "projects/crm/ideas/x.md", "X")
+    out = _json(_run(projects_root, "docs", "list", "--all-projects"))
+    assert {item["project"] for item in out["result"]["items"]} == {"billing", "core", "crm"}
+    assert out["meta"]["scope"]["all_projects"] is True
+    out = _json(_run(projects_root, "docs", "list", "--project", "billing", "--no-core"))
+    assert {item["project"] for item in out["result"]["items"]} == {"billing"}
+
+
+def test_scope_from_state_and_unknown_project(projects_root):
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "docs", "list"))
+    assert out["meta"]["scope"]["scope_source"] == "state"
+    assert {item["project"] for item in out["result"]["items"]} == {"billing"}
+    assert _code(_run(projects_root, "docs", "list", "--project", "nope")) == "project.not_found"
+
+
+def test_cursor_is_bound_to_scope(projects_root):
+    for index in range(3):
+        _note(projects_root, f"projects/billing/ideas/n{index}.md", f"N{index}")
+    first = _json(_run(projects_root, "docs", "list", "--project", "billing", "--limit", "1"))
+    cursor = first["meta"]["next_cursor"]
+    assert _code(_run(projects_root, "docs", "list", "--project", "auth", "--limit", "1",
+                       "--cursor", cursor)).startswith("cursor.")
+
+
+def test_flat_dataset_output_has_no_scope_fields(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    root = tmp_path / "flat"
+    init_dataset(root, dataset_id="dataset-flat")
+    _note(root, "ideas/a.md", "A")
+    out = _json(_run(root, "docs", "list", "--project", "billing"))
+    assert out["meta"]["scope"] == {"dataset_id": "dataset-flat", "within": "."}
+    assert "groups" not in out["result"] and "project" not in out["result"]["items"][0]
+
+
+def test_grouped_table_output(projects_root):
+    result = _run(projects_root, "--output", "table", "docs", "list", "--project", "billing")
+    assert result.exit_code == 0, result.output
+    assert "## billing (1)" in result.output
+
+
+def test_groups_follow_projected_fields_and_root_files(projects_root):
+    (projects_root / "HOME.md").write_text("---\ntitle: Home\n---\n\n# Home\n", encoding="utf-8")
+    out = _json(_run(projects_root, "docs", "list", "--project", "billing", "--fields", "id,title"))
+    assert all("project" not in item for group in out["result"]["groups"] for item in group["items"])
+    result = _run(projects_root, "--output", "table", "docs", "list", "--all-projects")
+    assert result.exit_code == 0, result.output
+    assert "## - (1)" in result.output

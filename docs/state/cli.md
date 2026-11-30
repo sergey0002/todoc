@@ -689,6 +689,11 @@ Options:
   --view TEXT
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

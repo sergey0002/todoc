@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import difflib
+import functools
 import json
+import os
 import hashlib
 import shutil
 import sys
@@ -71,7 +73,8 @@ from todoc.application.action_log import (
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
-from todoc.application.project_scope import EffectiveScope, resolve_scope, scope_meta
+from todoc.application.project_scope import (EffectiveScope, group_by_project, project_of, project_rank,
+                                             resolve_scope, scope_allows, scope_meta)
 from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
                                           QUEUE_EXTRA_FIELDS, QUEUE_FIELDS, STEP_EXTRA_FIELDS as QUEUE_STEP_EXTRA_FIELDS,
                                           STEP_FIELDS as QUEUE_STEP_FIELDS, STEP_READ_FIELDS as QUEUE_STEP_READ_FIELDS,
@@ -194,6 +197,58 @@ def _root_argv(roots: tuple[str, ...]) -> list[str]:
     for r in _effective_roots(roots):
         argv += ["--root", r]
     return argv
+
+
+#: Ключ ``click.Context.meta`` с флагами скоупа проектов текущей команды.
+_SCOPE_FLAGS_KEY = "todoc.scope_flags"
+_SCOPE_FLAG_NAMES = ("scope_project", "scope_projects", "scope_all_projects", "scope_no_core")
+
+
+def scope_options(fn):
+    """Сквозные флаги скоупа проектов (план multi-project, задача 9; §4.1 E).
+
+    Добавляет ``--project``, ``--projects``, ``--all-projects`` и ``--no-core`` и
+    снимает их значения в ``click.Context.meta`` до вызова команды, поэтому
+    сигнатуры команд не растут. Скоуп считается для каждого ``DatasetContext``
+    отдельно (:func:`_scope`); плоский датасет флаги игнорирует.
+    """
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        click.get_current_context().meta[_SCOPE_FLAGS_KEY] = {name: kwargs.pop(name) for name in _SCOPE_FLAG_NAMES}
+        return fn(*args, **kwargs)
+
+    # Click печатает параметры в обратном порядке списка: флаги скоупа идут после своих опций команды.
+    wrapper.__click_params__ = [  # type: ignore[attr-defined]
+        click.Option(["--no-core", "scope_no_core"], is_flag=True,
+                     help="Do not join the core project implicitly."),
+        click.Option(["--all-projects", "scope_all_projects"], is_flag=True,
+                     help="Read every project (read-only window)."),
+        click.Option(["--projects", "scope_projects"], default=None,
+                     help="Active projects separated by |; the first non-core one is the focus."),
+        click.Option(["--project", "scope_project"], default=None,
+                     help="Focus project for this call (overrides TODOC_PROJECT and state)."),
+        *getattr(fn, "__click_params__", []),
+    ]
+    return wrapper
+
+
+def _scope(ctx: DatasetContext) -> EffectiveScope:
+    """Effective project window of one dataset: flags → env → state → default."""
+    flags = click.get_current_context().meta.get(_SCOPE_FLAGS_KEY) or {}
+    return resolve_scope(ctx.root, ctx.dataset_id, project=flags.get("scope_project"),
+                         projects=flags.get("scope_projects"),
+                         all_projects=bool(flags.get("scope_all_projects")),
+                         no_core=bool(flags.get("scope_no_core")), env=os.environ, dataset=ctx.dataset)
+
+
+def _scope_meta(scope: EffectiveScope) -> dict[str, Any]:
+    """Fields added to ``meta.scope``: none for a flat dataset (its output does not change)."""
+    return scope_meta(scope) if scope.layout == "projects" else {}
+
+
+def _scope_selection(scope: EffectiveScope) -> list[Any]:
+    """Cursor slice of the scope: a cursor of one window is never accepted by another."""
+    return ["scope", scope.focus_project, list(scope.active_projects), scope.all_projects]
 
 
 def _record_schema(ctx: "DatasetContext", entity_type: str) -> dict[str, Any] | None:
@@ -1808,6 +1863,7 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 
 
 @docs.command("list", cls=AttributeFilterCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
@@ -1879,6 +1935,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
         meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within_meta}
+        project_scope = _scope(ctx)
+        meta["scope"].update(_scope_meta(project_scope))
+        if project_scope.layout != "projects":
+            fields = tuple(field for field in fields if field != "project")
         payload = ctx.read_index(sections=("folders",))
         folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
         dir_types = parse_pipe_filter(
@@ -1925,11 +1985,13 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                                             "operators": OPERATORS, "declared": declared}},
                           schema_version=2, guidance=guidance_for([])), output)
             return
+        project_totals: dict[str | None, int] = {}
         items, total, next_cursor = list_documents(
             payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
             origin=origin, dir_types=dir_types, archive_scope=eff_scope, statuses_not=statuses_not,
+            scope=project_scope, project_totals=project_totals,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
@@ -1940,8 +2002,15 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view for docs list is flat."})
-    emit(Envelope.collection(meta, [project_fields(item, fields) for item in items],
-                             diagnostics=diagnostics), output)
+    rows = [project_fields(item, fields) for item in items]
+    groups = None
+    if project_scope.layout == "projects":
+        groups = group_by_project([{**row, "project": item["project"]} for row, item in zip(rows, items)],
+                                  project_scope, project_totals)
+        if "project" not in fields:
+            for group in groups:
+                group["items"] = [{k: v for k, v in row.items() if k != "project"} for row in group["items"]]
+    emit(Envelope.collection(meta, rows, diagnostics=diagnostics, groups=groups), output)
 
 
 def _known_dir_types(ctx: DatasetContext, payload: dict[str, Any]) -> set[str]:

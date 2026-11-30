@@ -10,6 +10,7 @@ from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
 from todoc.adapters.formats.markdown import heading_path_for, parse_markdown
 from todoc.errors import TodocError, EXIT_USAGE, ValidationError
+from todoc.domain.projects import project_of
 from todoc.application.paging import page
 from todoc.application.filters import (
     compile_conditions,
@@ -24,7 +25,8 @@ from todoc.application.filters import (
 )
 
 
-FIELDS = ("id", "path", "title", "doc_type", "dir_type", "archived", "status", "origin", "parse_status", "tags", "updated", "hash")
+FIELDS = ("id", "path", "title", "doc_type", "dir_type", "archived", "status", "origin", "parse_status", "tags", "updated", "hash",
+          "project")
 
 #: Max lines returned for a full (unbudgeted) section projection.
 SECTION_MAX_LINES = 40
@@ -128,11 +130,26 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
                    dir_types: tuple[str, ...] = (),
                    archive_scope: str = "active",
                    statuses_not: tuple[str, ...] = (),
+                   scope: Any = None,
+                   project_totals: dict[str | None, int] | None = None,
                    ) -> tuple[list[dict[str, Any]], int, str | None]:
+    """One page of document metadata.
+
+    ``scope`` (an ``EffectiveScope`` of a ``projects`` dataset) keeps only the
+    active projects, adds ``project`` to every item and orders focus → others →
+    ``core`` before paging; ``project_totals`` receives each project's size in
+    the whole filtered selection (for ``result.groups``). A flat dataset passes
+    no scope and gets the old output byte for byte.
+    """
+    from todoc.application.project_scope import project_rank, scope_allows
+
+    scoped = scope is not None and scope.layout == "projects"
     candidates = matching_documents(
         payload["documents"], within, types, file_format,
         dir_types=dir_types, archive_scope=archive_scope,
     )
+    if scoped:
+        candidates = [doc for doc in candidates if scope_allows(scope, project_of(doc["path"]))]
     if origin is not None:
         candidates = [doc for doc in candidates if document_origin(doc) == origin]
     candidates, conditions = select_document_attributes(
@@ -144,6 +161,8 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
     if statuses_not:
         # Appended only when used: cursors of selections without it stay byte-identical.
         selection.append(["status_not", sorted(set(statuses_not))])
+    if scoped:
+        selection.append(["scope", scope.focus_project, list(scope.active_projects), scope.all_projects])
     items = []
     for doc in candidates:
         tags = doc.get("tags", [])
@@ -160,7 +179,15 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
             "parse_status": doc["status"], "tags": tags, "updated": doc.get("updated"),
             "hash": doc["hash"], "attributes": doc["attributes"],
         })
-    items.sort(key=lambda item: (item["path"], item["id"]))
+        if scoped:
+            items[-1]["project"] = project_of(doc["path"])
+    if scoped:
+        items.sort(key=lambda item: (project_rank(scope, item["project"]), item["path"], item["id"]))
+        totals = project_totals if project_totals is not None else {}
+        for item in items:
+            totals[item["project"]] = totals.get(item["project"], 0) + 1
+    else:
+        items.sort(key=lambda item: (item["path"], item["id"]))
     rows, next_cursor = page(items, selection, limit, cursor)
     return rows, len(items), next_cursor
 

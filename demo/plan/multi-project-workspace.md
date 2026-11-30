@@ -941,7 +941,7 @@ git commit -m "feat(cli): project use/add/remove/focus"
 - Consumes: `resolve_scope`, `scope_allows`, `project_rank`.
 - Produces: декоратор `scope_options`; хелперы `_scope(...)` и `_scope_meta(ctx, scope)`; `Envelope.collection(..., groups=None)`; `meta.scope` содержит `dataset_id`, `layout`, `focus_project`, `active_projects`, `scope_source`, `all_projects`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_docs_list_has_scope_block_and_project_field(projects_root):
@@ -963,12 +963,12 @@ def test_closed_project_is_not_listed(projects_root):
     assert out["result"]["items"] == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "scope_block or closed_project" -v`
 Expected: FAIL — неизвестная опция `--project`.
 
-- [ ] **Шаг 3: добавить декоратор, хелперы и `groups`**
+- [x] **Шаг 3: добавить декоратор, хелперы и `groups`**
 
 ```python
 _SCOPE_OPTIONS = (
@@ -989,12 +989,12 @@ def scope_options(fn):
 
 **Курсоры:** в список `selection` каждой коллекции добавить срез скоупа (`focus_project`, `active_projects`, `all_projects`), иначе курсор одной выборки примет выборку другого скоупа.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py src/todoc/output/envelope.py tests/cli/test_cli_project.py
