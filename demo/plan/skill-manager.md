@@ -858,7 +858,7 @@ def check_duplicates(skills: Sequence[SkillInfo]) -> list[Diagnostic]   # skills
 нет на диске → `skills.missing_reference` (warning). При `strict=False`
 этих кодов нет.
 
-- [ ] **Шаг 1:** падающие тесты — перенос 9 тестов из `test_skills_scan.py` и `test_validator_skills.py`
+- [x] **Шаг 1:** падающие тесты — перенос 9 тестов из `test_skills_scan.py` и `test_validator_skills.py`
   (замены: `scan_skills` → `scan_vault`, `validate_skills(root, s)` → `check_duplicates(s)`), плюс:
 
 ```python
@@ -898,9 +898,9 @@ def test_multiline_only_in_default_parser():
 Перенесённые 9 тестов запускаются с `parse_front_matter=parse_yaml_lite` —
 это и есть паритет с todoc.
 
-- [ ] **Шаг 2:** `.venv/bin/python -m pytest tests/test_scan.py tests/test_frontmatter.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать модули.
-- [ ] **Шаг 4:** `12 passed`; покрытие модулей 100 %; коммит `feat(skill-manager): vault scanner with parity to todoc, strict checks, multiline YAML`.
+- [x] **Шаг 2:** `.venv/bin/python -m pytest tests/test_scan.py tests/test_frontmatter.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать модули.
+- [x] **Шаг 4:** `12 passed`; покрытие модулей 100 %; коммит `feat(skill-manager): vault scanner with parity to todoc, strict checks, multiline YAML`.
 
 ### Задача 6: `tree` и `router` — фильтры, счётчики, дерево, дескрипции детей
 
@@ -1666,6 +1666,39 @@ venv, 14 passed, `find_spec("todoc") is None`). Негативная проба:
   `disabled_harness`). Пакет работает с одним `vault_root`. Каскад слоёв
   остаётся в адаптере todoc: он вызывает `scan_vault` на каждый слой и сам
   сливает результаты. Эталоны фазы A слоёв не содержат, паритет не нарушается.
+
+**Задача 5 — выполнена (2026-11-30).** В пакете появились `frontmatter.py`
+(`parse_yaml_lite`, `parse_front_matter`, `split_front_matter`, `body_of`,
+`parse_scalar`), `paths.py` (`within`) и `scan.py` (`scan_vault`,
+`check_duplicates`, `effective_name`, `NAME_RE`/`NAME_MAX`/`DESC_MAX`). Всё это
+экспортируется из `skill_manager`. Шаг 2: оба файла тестов падают на импорте.
+Шаг 4: `tests/test_scan.py` и `tests/test_frontmatter.py` — 12 passed. Весь пакет —
+35 passed, покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` —
+exit 0. Ручная сверка паритета на `demo/skills` (32), `demo/skill` (6) и
+пакетном диспетчере (1): `scan_vault(..., parse_front_matter=parse_yaml_lite)`
+и порт с `parse_markdown` todoc дают те же `SkillInfo`, диагностики (без
+`dataset_id`/`id`) и дубликаты, что `scan_skills`/`validate_skills`. Парсер по
+умолчанию верно читает пять `description: >` в `demo/skill`. Строгий режим на
+`demo/skills` даёт два warning `skills.missing_reference`: это пример
+`scripts/tool.sh` в inline-коде `writing-skills`, для warning допустимо.
+Отклонения:
+- **Порт получает полный текст `SKILL.md`** (§4.3, как `parse_markdown` todoc),
+  поэтому оба парсера ищут блок между `---`. Пример в `test_frontmatter.py`
+  обёрнут в `---`: голый блок по контракту порта — текст без front matter.
+- **Тесты:** перенесено 9 тестов. Девятый (`validate_dataset` склеивает vault)
+  в пакете неприменим, поэтому заменён проверкой «нет vault → пусто, пути
+  относительно vault». Фикстуры строятся в `tmp_path`, как в исходных тестах
+  todoc: каталог `tests/fixtures/vault/` не понадобился. Для покрытия добавлены
+  `tests/test_scan_edges.py` (symlink за пределы vault, не-dict от порта, скил в
+  корне vault, вложенный `.skill-manager/`, каждый строгий код) и четыре теста
+  парсеров.
+- **Имена фикстур:** `docs/…`, `tools/…` и `todoc-docs` переименованы в
+  `writing/`, `tracker/`, `allowed/` и `kb-guide`: тест границ (I3) верно
+  принимал их за пути наружу. Регулярное выражение не ослаблялось.
+- **Пустой `metadata:`** (YAML null; плоский YAML-lite видит `""`) строгий режим
+  считает отсутствующим полем. Иначе диспетчер todoc с вложенным `metadata` под
+  `parse_yaml_lite` получал ложный `skills.bad_metadata`.
+- **Тексты строгих кодов** написаны по-русски, как все сообщения сканера.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
