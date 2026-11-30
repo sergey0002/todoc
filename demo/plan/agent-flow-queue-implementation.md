@@ -543,12 +543,12 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** queue_execution.py, tests/unit/test_queue_execution.py; pure model assertions.
 
-- [ ] Реализовать всю таблицу §4.3 и отказ для остальных пар, инъекцию clock/id derivation; retry pending без новой attempt до start.
-- [ ] Ordered matching/default §4.4, snapshot policy_hash, все четыре action, human decision, одноразовый handler и fallback handler_unavailable. Error attempt и incident сохраняются одним результатом transition.
-- [ ] Safety resolution для unknown/applied; успех handler не закрывает источник; cancellation/paused/report/late_reports без rewrite прошлых outcomes.
-- [ ] Structured edit §4.5, append repeat_of, запрет снижения required/mandatory, edge changes после использования.
-- [ ] Tests `test_attempt_lifecycle_preserves_actor_time_error`, `test_cli_error_routes_to_recovery`, `test_error_rule_order_and_exact_match`, `test_error_falls_back_to_user`, `test_used_handler_falls_back_without_losing_error`, `test_human_answer_needs_no_fake_file`, `test_repair_does_not_complete_required_source`, `test_unknown_effect_requires_resolution`, `test_retry_cannot_bypass_awaiting_user_or_stop`, `test_retry_creates_attempt_only_on_start`, `test_retry_does_not_reopen_success`, `test_late_report_preserves_cancelled_outcome`, `test_edit_preserves_attempts_receipts_and_gates`.
-- [ ] Run `.venv/bin/python -m pytest tests/unit/test_queue_execution.py tests/unit/test_queue_model.py -q` → PASS; parameterized forbidden-transition matrix.
+- [x] Реализовать всю таблицу §4.3 и отказ для остальных пар, инъекцию clock/id derivation; retry pending без новой attempt до start.
+- [x] Ordered matching/default §4.4, snapshot policy_hash, все четыре action, human decision, одноразовый handler и fallback handler_unavailable. Error attempt и incident сохраняются одним результатом transition.
+- [x] Safety resolution для unknown/applied; успех handler не закрывает источник; cancellation/paused/report/late_reports без rewrite прошлых outcomes.
+- [x] Structured edit §4.5, append repeat_of, запрет снижения required/mandatory, edge changes после использования.
+- [x] Tests `test_attempt_lifecycle_preserves_actor_time_error`, `test_cli_error_routes_to_recovery`, `test_error_rule_order_and_exact_match`, `test_error_falls_back_to_user`, `test_used_handler_falls_back_without_losing_error`, `test_human_answer_needs_no_fake_file`, `test_repair_does_not_complete_required_source`, `test_unknown_effect_requires_resolution`, `test_retry_cannot_bypass_awaiting_user_or_stop`, `test_retry_creates_attempt_only_on_start`, `test_retry_does_not_reopen_success`, `test_late_report_preserves_cancelled_outcome`, `test_edit_preserves_attempts_receipts_and_gates`.
+- [x] Run `.venv/bin/python -m pytest tests/unit/test_queue_execution.py tests/unit/test_queue_model.py -q` → PASS; parameterized forbidden-transition matrix.
 
 **Выход:** нет неявного runner/loop/внешнего retry и потери истории.
 
@@ -556,10 +556,10 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** queue_bindings.py, skills.py/shared resolver seam, tests/unit/test_queue_bindings.py; tests/unit/test_skills_scan.py regression.
 
-- [ ] Typed refs §4.6, containment, actual/pinned hash, source changes, отсутствие сети. Повторно использовать skills resolution, не новые path conventions.
-- [ ] Разделить blocking inputs/evidence/task и advisory provenance/procedure/origin. Conformance checker unavailable, mandatory blocks done, advisory warning; без фальшивого verified/violates.
-- [ ] Tests `test_based_on_never_implies_conformance`, `test_procedure_does_not_execute`, `test_origin_is_not_name_match`, `test_binding_missing_changed_unsupported`, `test_skill_vault_hash_and_containment`, `test_unverified_required_blocks_done`, `test_no_obligation_queue_can_finish`.
-- [ ] Run `.venv/bin/python -m pytest tests/unit/test_queue_bindings.py tests/unit/test_skills_scan.py -q` → PASS.
+- [x] Typed refs §4.6, containment, actual/pinned hash, source changes, отсутствие сети. Повторно использовать skills resolution, не новые path conventions.
+- [x] Разделить blocking inputs/evidence/task и advisory provenance/procedure/origin. Conformance checker unavailable, mandatory blocks done, advisory warning; без фальшивого verified/violates.
+- [x] Tests `test_based_on_never_implies_conformance`, `test_procedure_does_not_execute`, `test_origin_is_not_name_match`, `test_binding_missing_changed_unsupported`, `test_skill_vault_hash_and_containment`, `test_unverified_required_blocks_done`, `test_no_obligation_queue_can_finish`.
+- [x] Run `.venv/bin/python -m pytest tests/unit/test_queue_bindings.py tests/unit/test_skills_scan.py -q` → PASS.
 
 **Выход:** текущий контракт не требует будущего agent_flow adapter.
 
@@ -569,11 +569,11 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** queues.py planner/read functions, tests/unit/test_queue_write.py.
 
-- [ ] Request schemas по операциям, canonical digest/QueuePlan §4.7, разрешённые apply-time JSON Pointers. Нет случайного now/uuid в preview, no write cache/observe.
-- [ ] Full source/config+explicit controls read-set, evidence вне scan, source changes invalidate. Shared validator на материализованной validation-копии semantic_after overlay (§4.7).
-- [ ] Receipt lookup exact replay до старых expected_revision; original hash обязателен; create conflict/replay; size cap без silent eviction.
-- [ ] Tests `test_preview_has_no_side_effects`, `test_preview_clock_independent`, `test_apply_clock_only_allowed_pointers`, `test_payload_changed_blocks_apply`, `test_task_evidence_control_change_stales_plan`, `test_replay_uses_original_hash`, `test_changed_payload_conflicts_before_replay`, `test_history_gc_does_not_repeat_operation`, `test_receipt_size_limit_is_prewrite_error`.
-- [ ] Run `.venv/bin/python -m pytest tests/unit/test_queue_write.py -q` → PASS для planner/replay portions.
+- [x] Request schemas по операциям, canonical digest/QueuePlan §4.7, разрешённые apply-time JSON Pointers. Нет случайного now/uuid в preview, no write cache/observe.
+- [x] Full source/config+explicit controls read-set, evidence вне scan, source changes invalidate. Shared validator на материализованной validation-копии semantic_after overlay (§4.7).
+- [x] Receipt lookup exact replay до старых expected_revision; original hash обязателен; create conflict/replay; size cap без silent eviction.
+- [x] Tests `test_preview_has_no_side_effects`, `test_preview_clock_independent`, `test_apply_clock_only_allowed_pointers`, `test_payload_changed_blocks_apply`, `test_task_evidence_control_change_stales_plan`, `test_replay_uses_original_hash`, `test_changed_payload_conflicts_before_replay`, `test_history_gc_does_not_repeat_operation`, `test_receipt_size_limit_is_prewrite_error`.
+- [x] Run `.venv/bin/python -m pytest tests/unit/test_queue_write.py -q` → PASS для planner/replay portions.
 
 **Выход:** apply может recompute без доверия к присланному plan, нет противоречия hash/replay.
 
@@ -583,10 +583,10 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** queues.py apply/install integration, source_commit.py mapping; test_queue_write.py/test_source_commit.py.
 
-- [ ] Operation lock → fresh context → receipt/CAS → validate final candidate → source commit one event → publication. Queue source+receipt+incident — одни bytes, не три независимых записи.
-- [ ] Сохранить outcomes §4.8; index failure committed=true, replay не делает второй event. Recovery next_action с root/change_id, no blind retry внешнего действия.
-- [ ] Tests `test_two_writers_one_revision_wins`, `test_history_failure_rolls_back_queue`, `test_queue_postcommit_failure_and_replay`, `test_queue_rollback_failure_reports_paths`, `test_cancel_never_changes_task`, `test_create_replay_after_response_loss`, `test_error_and_incident_commit_together`.
-- [ ] Run `.venv/bin/python -m pytest tests/unit/test_queue_write.py tests/unit/test_source_commit.py tests/unit/test_history_move.py -q` → PASS; fault matrix §4.8 полностью покрыта.
+- [x] Operation lock → fresh context → receipt/CAS → validate final candidate → source commit one event → publication. Queue source+receipt+incident — одни bytes, не три независимых записи.
+- [x] Сохранить outcomes §4.8; index failure committed=true, replay не делает второй event. Recovery next_action с root/change_id, no blind retry внешнего действия.
+- [x] Tests `test_two_writers_one_revision_wins`, `test_history_failure_rolls_back_queue`, `test_queue_postcommit_failure_and_replay`, `test_queue_rollback_failure_reports_paths`, `test_cancel_never_changes_task`, `test_create_replay_after_response_loss`, `test_error_and_incident_commit_together`.
+- [x] Run `.venv/bin/python -m pytest tests/unit/test_queue_write.py tests/unit/test_source_commit.py tests/unit/test_history_move.py -q` → PASS; fault matrix §4.8 полностью покрыта.
 
 **Выход:** no crash-atomic/external-exactly-once promises beyond tested guarantees.
 
@@ -749,3 +749,35 @@ git diff --check
 - Baseline stale изменился не ради нуля: по отдельному решению пользователя (R6 сводного
   плана `overview-tags-reanchor.md`) один исторический дрейф перепривязан, второй
   подтверждён `stale --ack`; `stale` = 0. T12 сравнивает с этим составом.
+
+### Реализация T5–T8 (2026-11-30)
+
+- Поручение пользователя: «делай п 1» — T5 → T6 → T7 → T8 по §4.12. CLI (T9) не
+  добавлялся; готовность feature не объявляется. BUG-075–079 остаются открытыми.
+- T5: `application/queue_execution.py` — чистая `transition_queue(value, request, *,
+  context, now)` без диска/часов/uuid; slots (JSON Pointers) для apply-time полей,
+  производные `attempt_id`/`incident_id`, `policy_hash` и `matched_rule_id` (§4.12 D–E),
+  операции paused/cancelled и поздние отчёты (§4.12 F–G), edit-операции §4.12 H.
+  `tests/unit/test_queue_execution.py` — 51 тест, все поименованные в T5.
+- T6: `application/queue_bindings.py` — `resolve_queue_context` поверх записей
+  `scan_and_validate(write_cache=False)`; skills через `scan_skills` (путь обязан
+  оканчиваться `SKILL.md`), containment через `checked_source_path`; advisory не
+  блокирует, conformance всегда `unverified` (обязательная блокирует finish);
+  `readset` — точные hashes всех прочитанных файлов. Без сети и subprocess.
+  `tests/unit/test_queue_bindings.py` — 9 тестов.
+- T7/T8: в `application/queues.py` — `plan_queue_operation` (envelope-схема, digest
+  §4.12 I, receipt lookup до expected_revision, validation-копия + общий валидатор
+  через overlay, проверка размера до записи; read-set = `source_fingerprint` + bytes
+  bundle + resolver readset — консервативно, посторонняя правка корпуса тоже
+  инвалидирует план) и `apply_queue_operation` (lock `.todoc/locks/queues.lock` →
+  свежий контекст → повторный план и сравнение `--if-hash` → проверка часов §4.12 J →
+  финальная валидация → `commit_sources` одним событием `queue.<op>` → publish).
+  Коды `source.*` → `queue.*` по §4.12 K; `index_failed` возвращает
+  `next_action` с `--root` и `change_id`. `tests/unit/test_queue_write.py` — 27 тестов,
+  включая все поименованные в T7/T8 и проверку, что у каждого кода очередей есть
+  подсказка.
+- Guidance `ru.json`: +23 кода `queue.*` (переходы, запросы, installer, commit-ошибки,
+  advisory-привязки, `path_invalid`, `type_missing`, `file_too_large`).
+- Отклонение от §4.11: `source_commit.py` не менялся — отображение кодов сделано в
+  `queues.py`. Небезопасный путь создания очереди отдаёт `queue.path_invalid`.
+- Gates: полный pytest — 2561 passed, coverage 100%.
