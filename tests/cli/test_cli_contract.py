@@ -57,7 +57,7 @@ def test_missing_required_input_returns_discovery_without_writes(tmp_path, outpu
     result = CliRunner().invoke(cli, ["--output", output, "init"])
     assert result.exit_code == 0, result.output
     if output == "json":
-        envelope = json.loads(result.output)
+        envelope = json.loads(result.stdout)
         assert envelope["data"]["executed"] is False
         assert envelope["data"]["meta"]["command"] == "init"
         assert any("--root" in item["spellings"] and item["required"]
@@ -97,7 +97,7 @@ def test_discovery_keeps_selected_output_without_a_root(monkeypatch):
     monkeypatch.delenv("TODOC_ROOT", raising=False)
     root = CliRunner().invoke(cli, [])
     assert root.exit_code == 0
-    assert json.loads(root.output)["data"]["meta"]["command"] == "todoc"
+    assert json.loads(root.stdout)["data"]["meta"]["command"] == "todoc"
     nested = CliRunner().invoke(cli, ["--output", "markdown", "docs", "flow"])
     assert nested.exit_code == 0
     assert "guidance:" in nested.output
@@ -137,7 +137,7 @@ def test_init_and_index_rebuild_preview_leave_sources_untouched(tmp_path):
     args = ["init", "--root", str(root)]
     preview = runner.invoke(cli, args)
     assert preview.exit_code == 0, preview.output
-    result = json.loads(preview.output)["data"]["result"]
+    result = json.loads(preview.stdout)["data"]["result"]
     assert result["applied"] is False and not root.exists()
     applied = runner.invoke(cli, [*args, "--apply", "--if-plan-hash", result["plan_hash"]])
     assert applied.exit_code == 0, applied.output
@@ -146,7 +146,7 @@ def test_init_and_index_rebuild_preview_leave_sources_untouched(tmp_path):
     before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
     check = runner.invoke(cli, args)
     assert check.exit_code == 0, check.output
-    assert not json.loads(check.output)["data"]["result"]["datasets"][0]["applied"]
+    assert not json.loads(check.stdout)["data"]["result"]["datasets"][0]["applied"]
     assert {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()} == before
     applied = runner.invoke(cli, [*args, "--apply"])
     assert applied.exit_code == 0, applied.output
@@ -178,6 +178,7 @@ def test_actions_reject_conflicting_modes_before_opening_a_dataset(tmp_path):
         ("skills", "attach", "--to", str(tmp_path / "skills")),
         ("skills", "import", "--src", str(tmp_path / "skills"), "--into", "process"),
         ("stale", "--ack", "review.md", "--reason", "reviewed"),
+        ("trace", "clear"),
     ]
     for argv in actions:
         result = runner.invoke(cli, ["--root", str(root), *argv, "--apply", "--preview"])
@@ -199,6 +200,7 @@ def test_stale_plan_hashes_never_write(root, sample_md, tmp_path, monkeypatch):
         ("history", "export", "--to", "backup"),
         ("history", "gc"),
         ("skills", "attach", "--to", str(tmp_path / "agent-skills")),
+        ("trace", "clear"),
     ]
     before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
     for argv in actions:

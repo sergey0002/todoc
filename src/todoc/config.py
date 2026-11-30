@@ -7,8 +7,15 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from todoc.adapters.filesystem.ignore import DEFAULT_TODOCIGNORE_TEXT
+from todoc.adapters.filesystem.scanner import atomic_write
 from todoc.errors import ValidationError
-from todoc.typing_system.descriptors import load_json_file, require_schema_version
+from todoc.typing_system.descriptors import (
+    load_json_file,
+    require_schema_version,
+    type_kind_dir,
+    validate_type_id_for_create,
+)
 from todoc.typing_system.document_metadata import SCHEMA_PATH, default_metadata_schema
 
 DEFAULT_LIMITS: dict[str, int] = {
@@ -60,6 +67,8 @@ def default_directory_rules() -> dict[str, Any]:
             {"id": "reserved-constitution", "match": {"kind": "directory", "basename": "constitution"}, "assign": {"dir_type": "constitution"}, "priority": 100},
             {"id": "reserved-harness", "match": {"kind": "directory", "basename": "harness"}, "assign": {"dir_type": "harness"}, "priority": 100},
             {"id": "reserved-glossary", "match": {"kind": "directory", "basename": "glossary"}, "assign": {"dir_type": "glossary"}, "priority": 100},
+            {"id": "reserved-state", "match": {"kind": "directory", "glob": "**/state"}, "assign": {"dir_type": "state"}, "priority": 100},
+            {"id": "reserved-archive", "match": {"kind": "directory", "glob": "**/archive"}, "assign": {"dir_type": "archive"}, "priority": 100},
         ],
     }
 
@@ -69,9 +78,11 @@ def default_document_rules() -> dict[str, Any]:
         "schema_version": 1,
         "rules": [
             {"id": "adr-markdown", "match": {"kind": "file", "glob": "**/adr/*.md"}, "assign": {"doc_type": "adr"}, "priority": 50},
+            {"id": "state-markdown", "match": {"kind": "file", "glob": "**/state/*.md"}, "assign": {"doc_type": "state_doc"}, "priority": 50},
             {"id": "change-delta", "match": {"kind": "file", "glob": "**/changes/*/deltas/*.md"}, "assign": {"doc_type": "delta"}, "priority": 150},
-            {"id": "glossary-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "glossary-entry"}}, "assign": {"doc_type": "glossary-entry"}, "priority": 200},
+            {"id": "glossary-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "glossary_entry"}}, "assign": {"doc_type": "glossary_entry"}, "priority": 200},
             {"id": "note-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "note"}}, "assign": {"doc_type": "note"}, "priority": 200},
+            {"id": "state-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "state_doc"}}, "assign": {"doc_type": "state_doc"}, "priority": 200},
         ],
     }
 
@@ -87,8 +98,8 @@ def _type_stub(type_id: str, description: str, kind: str, extra: dict[str, Any] 
 #: Default document types of a fresh dataset: type_id -> required sections.
 DEFAULT_DOC_TYPES: dict[str, list[str]] = {
     "adr": ["## Контекст", "## Решение", "## Последствия"],
-    "glossary-entry": ["## Определение", "## Пример"],
-    "research-note": ["## Вопрос", "## Источники", "## Вывод"],
+    "glossary_entry": ["## Определение", "## Пример"],
+    "research_note": ["## Вопрос", "## Источники", "## Вывод"],
     "note": ["## Суть"],
 }
 
@@ -105,9 +116,36 @@ DEFAULT_ENTITY_TYPES: dict[str, list[str]] = {
 }
 
 
+def build_type_scaffold(dataset: dict[str, Any], kind: str, type_id: str, description: str) -> dict[str, str]:
+    """Build relative_path -> content map for creating a new type descriptor bundle."""
+    validate_type_id_for_create(type_id)
+    from todoc.typing_system.prompts import build_prompts, build_template
+
+    desc = description.strip() or f"{kind} {type_id}."
+    base_rel = f".todoc/{type_kind_dir(dataset, kind)}/{type_id}"
+    extra: dict[str, Any] | None = None
+    if kind == "doc_type":
+        extra = {"format": "markdown", "template": "template.md", "required_sections": ["## Суть"]}
+    elif kind == "entity_type":
+        extra = {"format": "json", "template": "template.json",
+                 "required_fields": ["record_id", "entity_type"],
+                 "path_template": f"records/{type_id}/{{slug}}.json"}
+    descriptor = _type_stub(type_id, desc, kind, extra)
+    files: dict[str, str] = {
+        f"{base_rel}/type.json": json.dumps(descriptor, indent=2, ensure_ascii=False) + "\n",
+    }
+    if kind in ("doc_type", "entity_type"):
+        ext = "md" if kind == "doc_type" else "json"
+        files[f"{base_rel}/template.{ext}"] = build_template(type_id, kind, desc, descriptor)
+        for op, text in build_prompts(type_id, kind, desc, descriptor).items():
+            files[f"{base_rel}/prompts/{op}.md"] = text
+    return files
+
+
 def _write_type_assets(type_dir: Path, kind: str, type_id: str, description: str,
                        descriptor: dict[str, Any]) -> None:
     """Write ``type.json`` + starter template + the four CRUD prompts of a type."""
+    validate_type_id_for_create(type_id)
     from todoc.typing_system.prompts import build_prompts, build_template
 
     (type_dir / "type.json").write_text(
@@ -165,7 +203,7 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
         json.dumps(default_document_rules(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary"):
+    for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive"):
         d = todoc_dir / "dir_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
         (d / "type.json").write_text(
@@ -179,6 +217,29 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
                                {"format": "markdown", "template": "template.md",
                                 "required_sections": sections})
         _write_type_assets(d, "doc_type", type_id, f"Document type {type_id}.", descriptor)
+    state_doc_dir = todoc_dir / "doc_types" / "state_doc"
+    state_doc_dir.mkdir(parents=True, exist_ok=True)
+    state_doc_descriptor = _type_stub(
+        "state_doc",
+        "Срез актуального состояния системы AS-IS (триада idea -> plan -> state).",
+        "doc_type",
+        {"format": "markdown", "template": "template.md",
+         "allowed_statuses": ["active", "deprecated", "superseded"]},
+    )
+    _write_type_assets(state_doc_dir, "doc_type", "state_doc", state_doc_descriptor["description"], state_doc_descriptor)
+    (state_doc_dir / "template.md").write_text(
+        "# {title}\n\n"
+        "- Тип: `state_doc`\n"
+        "- Создан: {date}\n"
+        "- Идентификатор: `{id}`\n\n"
+        "## Назначение\n\n"
+        "<!-- ЗАПОЛНИ: какую часть реальной системы описывает этот срез AS-IS. -->\n\n"
+        "## Реализованное поведение\n\n"
+        "<!-- ЗАПОЛНИ: что реально работает сегодня (без будущих идей и планов). -->\n\n"
+        "## Контракты и инварианты\n\n"
+        "<!-- ЗАПОЛНИ: команды, форматы, диагностические коды и гарантии. -->\n",
+        encoding="utf-8",
+    )
     delta_dir = todoc_dir / "doc_types" / "delta"
     delta_dir.mkdir(parents=True, exist_ok=True)
     delta_descriptor = _type_stub(
@@ -207,6 +268,12 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
                                 "required_fields": fields,
                                 "path_template": f"records/{type_id}/{{slug}}.json"})
         _write_type_assets(d, "entity_type", type_id, f"Entity type {type_id}.", descriptor)
+    # The same immutable bundle backs fresh init and the explicit installer.
+    from todoc.application.queue_assets import queue_assets
+    for name, content in queue_assets().items():
+        path = todoc_dir / "entity_types" / "work_queue" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
     for type_id in ("performed_by", "derived_from", "supports", "contradicts", "blocked_by"):
         d = todoc_dir / "relation_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
@@ -214,6 +281,9 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
             json.dumps(_type_stub(type_id, f"Relation type {type_id}.", "relation_type"), indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
+    ignore_path = root / ".todocignore"
+    if not ignore_path.exists():
+        atomic_write(ignore_path, DEFAULT_TODOCIGNORE_TEXT)
     return dataset
 
 
@@ -224,6 +294,10 @@ def load_dataset(root: Path) -> dict[str, Any]:
     dataset = require_schema_version(load_json_file(dataset_file), dataset_file)
     if not isinstance(dataset.get("dataset_id"), str) or not dataset["dataset_id"]:
         raise ValidationError(f"{dataset_file}: dataset_id is required", "config.invalid_schema")
+    if dataset.get("logging") is not None:
+        from todoc.application.action_log import validate_logging_section
+
+        dataset["logging"] = validate_logging_section(dataset["logging"], str(dataset_file))
     limits = dict(DEFAULT_LIMITS)
     limits.update(dataset.get("limits") or {})
     dataset["limits"] = limits

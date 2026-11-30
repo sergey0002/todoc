@@ -34,7 +34,7 @@ def _run(runner, args):
 
 
 def _json(result):
-    return json.loads(result.output)
+    return json.loads(result.stdout)
 
 
 def test_tree_json_bounded(tmp_path):

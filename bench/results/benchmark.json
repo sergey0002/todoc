@@ -1,22 +1,22 @@
 {
   "meta": {
-    "date": "2026-11-25 18:56:48",
-    "corpus": "/tmp/todoc-bench-corpus",
-    "documents": 266,
-    "records": 161,
-    "relations": 140,
+    "date": "2026-11-29 10:52:16",
+    "corpus": "/tmp/todoc-bench-5othibu4/corpus",
+    "documents": 529,
+    "records": 205,
+    "relations": 169,
     "latency_ms": {
-      "status": 128,
-      "types list": 153,
-      "docs search": 642,
-      "docs read": 150,
-      "records list": 150,
-      "validate": 248
+      "status": 170,
+      "types list": 175,
+      "docs search": 1152,
+      "docs read": 1081,
+      "records list": 1058,
+      "validate": 1741
     },
     "seeded_defects": 9
   },
   "score": {
-    "total": 30.0,
+    "total": 29.9,
     "max": 30.0
   },
   "criteria": [
@@ -39,10 +39,10 @@
     {
       "id": "K3",
       "group": "Контракт",
-      "name": "Ошибка использования → exit 2",
+      "name": "Discovery без --id, ошибка при некорректном флаге",
       "status": "pass",
       "score": 1.0,
-      "detail": "отсутствие обязательного --id → exit 2"
+      "detail": "без --id → exit 0; --budget 0 → exit 2"
     },
     {
       "id": "K4",
@@ -50,7 +50,7 @@
       "name": "next_actions: ключ всегда, подсказка при успехе и при диагностике",
       "status": "pass",
       "score": 1.0,
-      "detail": "ключ есть везде: True; успех→1, validate→1 (диагностик: 11)"
+      "detail": "ключ есть везде: True; успех→1, validate→0 (диагностик: 0)"
     },
     {
       "id": "K5",
@@ -58,7 +58,7 @@
       "name": "Discovery: types guide описывает типовую систему",
       "status": "pass",
       "score": 1.0,
-      "detail": "символов в guide: 3724"
+      "detail": "символов в guide: 9449"
     },
     {
       "id": "K6",
@@ -82,7 +82,7 @@
       "name": "Front matter совместим с внешним YAML-парсером",
       "status": "pass",
       "score": 1.0,
-      "detail": "PyYAML: 98 файлов разобрано, 0 с ошибкой"
+      "detail": "PyYAML: 308 файлов разобрано, 0 с ошибкой"
     },
     {
       "id": "K9",
@@ -106,7 +106,7 @@
       "name": "Повторный scan даёт идентичные данные",
       "status": "pass",
       "score": 1.0,
-      "detail": "совпало: True, размер данных: 102 байт"
+      "detail": "совпало: True, размер данных: 245 байт"
     },
     {
       "id": "K12",
@@ -130,7 +130,7 @@
       "name": "preview не пишет файлы и показывает план",
       "status": "pass",
       "score": 1.0,
-      "detail": "target=records/note/note-bench-safety-fe3639b0.json, файлов изменено: 0"
+      "detail": "target=records/note/note-bench-safety-3a6057b9.json, файлов изменено: 0"
     },
     {
       "id": "K15",
@@ -154,7 +154,7 @@
       "name": "Чтение без селектора: заголовок и оглавление",
       "status": "pass",
       "score": 1.0,
-      "detail": "заголовков: 69, текст: 4000 символов"
+      "detail": "заголовков: 70, текст: 4000 символов"
     },
     {
       "id": "K18",
@@ -167,10 +167,10 @@
     {
       "id": "K19",
       "group": "Чтение",
-      "name": "--budget ограничивает объём ответа",
+      "name": "--budget ограничивает полезный текст в символах Unicode",
       "status": "pass",
       "score": 1.0,
-      "detail": "возвращено 500 символов при бюджете 500"
+      "detail": "Текст: 500 символов, полный stdout: 2726 байт"
     },
     {
       "id": "K20",
@@ -193,8 +193,8 @@
       "group": "Поиск",
       "name": "Recall@3 и MRR на размеченных запросах",
       "status": "pass",
-      "score": 0.97,
-      "detail": "Recall@3=0.94, Precision@3=0.94, MRR=1.00, запросов: 12"
+      "score": 0.92,
+      "detail": "Recall@3=0.89, Precision@3=0.86, MRR=0.96, запросов: 12"
     },
     {
       "id": "K23",
@@ -210,7 +210,7 @@
       "name": "Пагинация через --cursor продолжает выдачу без повторов",
       "status": "pass",
       "score": 1.0,
-      "detail": "cursor=2, вторая страница вернула 2 из total=44, пересечений с первой: 0"
+      "detail": "cursor=ec4e9d30f6388cf671dc1a6476dcc4575cdf4cfe1494c1322ccb43cc21cc4c2c:2, вторая страница вернула 2 из total=133, пересечений с первой: 0"
     },
     {
       "id": "K25",
@@ -226,7 +226,7 @@
       "name": "Некорректные аргументы → конверт, а не traceback",
       "status": "pass",
       "score": 1.0,
-      "detail": "--cursor abc: exit=3, traceback=False; --line-range abc: exit=3, traceback=False"
+      "detail": "--cursor abc: exit=2, traceback=False; --line-range abc: exit=3, traceback=False"
     },
     {
       "id": "K27",
@@ -234,7 +234,7 @@
       "name": "Латентность команд в пределах бюджета",
       "status": "pass",
       "score": 1.0,
-      "detail": "команд вне бюджета: 0 из 6; медианы: status=128мс, types list=153мс, docs search=642мс, docs read=150мс, records list=150мс, validate=248мс"
+      "detail": "команд вне бюджета: 0 из 6; медианы: status=170мс, types list=175мс, docs search=1152мс, docs read=1081мс, records list=1058мс, validate=1741мс"
     },
     {
       "id": "K28",
@@ -242,7 +242,7 @@
       "name": "Тестовый набор проходит",
       "status": "pass",
       "score": 1.0,
-      "detail": "988 passed"
+      "detail": "2078 passed"
     },
     {
       "id": "K29",
@@ -258,7 +258,7 @@
       "name": "8 подкритериев портабельности (максимум 8)",
       "status": "pass",
       "score": 1.0,
-      "detail": "plain-files=да, no-database=да, derived-ignored=да, yaml-front-matter=да, relative-links=да, git-diffable=да, no-vendor-dirs=да, documented-types=да"
+      "detail": "plain-files=да, no-database=да, derived-ignored=да, yaml-front-matter=да, relative-links=да, git-diffable=да, no-vendor-dirs=да, offline=да"
     }
   ],
   "evidence": {
@@ -266,11 +266,12 @@
       "keys": [
         "data",
         "diagnostics",
+        "guidance",
         "next_actions",
         "ok",
         "schema_version"
       ],
-      "stdout_bytes": 469
+      "stdout_bytes": 891
     },
     "K4": {
       "ok_actions": [
@@ -278,7 +279,7 @@
           "argv": [
             "todoc",
             "--root",
-            "/tmp/todoc-bench-corpus",
+            "/tmp/todoc-bench-5othibu4/corpus",
             "docs",
             "read",
             "--id",
@@ -289,18 +290,7 @@
           "purpose": "Прочитать выбранный документ"
         }
       ],
-      "validate_actions": [
-        {
-          "argv": [
-            "todoc",
-            "fix",
-            "--diagnostic",
-            "diag_2195c0a07658",
-            "--preview"
-          ],
-          "purpose": "Показать план исправления первой диагностики"
-        }
-      ]
+      "validate_actions": []
     },
     "K6": {
       "expected": [
@@ -345,7 +335,7 @@
       "unexpected": []
     },
     "K8": {
-      "ok": 98,
+      "ok": 308,
       "bad": 0,
       "files": []
     },
@@ -355,45 +345,136 @@
     },
     "K13": {
       "ids_run1": [
-        "diag_2195c0a07658",
+        "diag_133eacd41214",
         "diag_5c938189a484",
         "diag_f9fd58396ae4",
         "diag_6d295a89050c",
         "diag_dbcf80a700e9"
       ],
       "ids_run2": [
-        "diag_2195c0a07658",
+        "diag_133eacd41214",
         "diag_5c938189a484",
         "diag_f9fd58396ae4",
         "diag_6d295a89050c",
         "diag_dbcf80a700e9"
       ]
     },
+    "K19": {
+      "argv": [
+        "todoc",
+        "docs",
+        "read",
+        "--root",
+        "/tmp/todoc-bench-5othibu4/corpus",
+        "--id",
+        "doc:constitution",
+        "--budget",
+        "500"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.171,
+      "stdout_bytes": 2726,
+      "stderr_bytes": 0,
+      "traceback": false,
+      "json_ok": true,
+      "envelope": {
+        "schema_version": 2,
+        "ok": true,
+        "data": {
+          "meta": {
+            "command": "docs read",
+            "scope": {
+              "dataset_id": "dataset-80c70868",
+              "path": "plan/constitution.md"
+            },
+            "budget": {
+              "limit": 500,
+              "unit": "unicode_characters",
+              "text_used": 500,
+              "text_truncated": true,
+              "omitted_fields": [
+                "tags",
+                "related",
+                "headings"
+              ]
+            }
+          },
+          "result": {
+            "dataset_id": "dataset-80c70868",
+            "id": "doc:constitution",
+            "path": "plan/constitution.md",
+            "format": "markdown",
+            "doc_type": "constitution",
+            "hash": "sha256:ac4be4c60e3ce9529f57ff9ac030820cfd783cbb5cb5bbdaa51263e24dd6e5c0",
+            "resolved_from": null,
+            "updated": "2026-11-27",
+            "title": "Constitution: нормативная конституция todoc",
+            "text": "---\nid: doc:constitution\ntitle: \"Constitution: нормативная конституция todoc\"\ndoc_type: constitution\nlang: ru\nsource: docs/plan/constitution.md\ncopied: true\ncreated: 2026-11-26\nupdated: 2026-11-27\ntags: [plan, constitution, конституция, нормативная]\n---\n\n# todoc — Конституция: итоговый продукт, требования, концепция и принципы\n\n**Статус:** нормативный документ-основа. При конфликте с `plan.md` приоритет имеет этот файл; `plan.md` остаётся подробным инженерным наброском и историей решений.\n**Дата",
+            "truncated": true
+          }
+        },
+        "diagnostics": [],
+        "next_actions": [
+          {
+            "argv": [
+              "todoc",
+              "docs",
+              "read",
+              "--root",
+              "/tmp/todoc-bench-5othibu4/corpus",
+              "--id",
+              "doc:constitution",
+              "--budget",
+              "500",
+              "--fields",
+              "tags,related,headings"
+            ],
+            "purpose": "docs.read.metadata_budget"
+          }
+        ],
+        "guidance": {
+          "profile": "ru",
+          "mode": "compact",
+          "items": [
+            {
+              "code": "docs.read.metadata_budget",
+              "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
+              "skills": [
+                "docs/todoc-docs"
+              ],
+              "docs": [
+                "doc:state-search-read"
+              ]
+            }
+          ]
+        }
+      }
+    },
     "K22": {
       "per_query": [
         {
           "query": "портабельность",
-          "relevant_total": 41,
+          "relevant_total": 39,
           "top3": [
+            "doc:records/decisions/portability.json",
             "competitor:anythingllm",
-            "competitor:astro-han-llm-wiki",
-            "competitor:basic-memory"
+            "competitor:astro-han-llm-wiki"
           ],
-          "relevant_in_top3": 3
+          "relevant_in_top3": 2
         },
         {
           "query": "JSON Pointer",
-          "relevant_total": 60,
+          "relevant_total": 169,
           "top3": [
+            "doc:.research/bm25-ranking-python-libs.md",
             "doc:agent-state-idea",
-            "doc:ref-formats",
-            "doc:folder-config-idea"
+            "doc:ideas/sqlite-storage-drivers.md"
           ],
           "relevant_in_top3": 3
         },
         {
           "query": "конституция",
-          "relevant_total": 29,
+          "relevant_total": 48,
           "top3": [
             "doc:constitution",
             "doc:after-memory-llm-wiki",
@@ -403,7 +484,7 @@
         },
         {
           "query": "MCP",
-          "relevant_total": 31,
+          "relevant_total": 35,
           "top3": [
             "competitor:mem0",
             "doc:after-mcp-adapter",
@@ -413,7 +494,7 @@
         },
         {
           "query": "эмбеддинги",
-          "relevant_total": 4,
+          "relevant_total": 2,
           "top3": [
             "doc:after-search-vector",
             "doc:home",
@@ -423,7 +504,7 @@
         },
         {
           "query": "агрегация единицы",
-          "relevant_total": 16,
+          "relevant_total": 15,
           "top3": [
             "doc:after-mcp-adapter",
             "doc:constitution",
@@ -433,17 +514,17 @@
         },
         {
           "query": "диагностика",
-          "relevant_total": 23,
+          "relevant_total": 55,
           "top3": [
+            "doc:bug-010-config-location-unicode-escape",
             "glossary:diagnostic",
-            "doc:after-mcp-adapter",
-            "doc:competitive-analysis"
+            "doc:records/terms/diagnostic.json"
           ],
-          "relevant_in_top3": 3
+          "relevant_in_top3": 2
         },
         {
           "query": "wikilink",
-          "relevant_total": 18,
+          "relevant_total": 26,
           "top3": [
             "competitor:foam",
             "competitor:obsidian",
@@ -453,17 +534,17 @@
         },
         {
           "query": "поколение индекса",
-          "relevant_total": 29,
+          "relevant_total": 70,
           "top3": [
             "glossary:generation",
-            "doc:architecture-system",
-            "doc:audit-implementation"
+            "doc:records/terms/generation.json",
+            "doc:bugs/bug-052-index-publish-loses-snapshot.md"
           ],
-          "relevant_in_top3": 3
+          "relevant_in_top3": 2
         },
         {
           "query": "token economy",
-          "relevant_total": 17,
+          "relevant_total": 82,
           "top3": [
             "doc:note-token-economy",
             "doc:attachments/docs-inventory.csv",
@@ -473,21 +554,21 @@
         },
         {
           "query": "конкурент",
-          "relevant_total": 52,
+          "relevant_total": 58,
           "top3": [
+            "doc:bugs/bug-051-create-only-concurrent-overwrite.md",
             "doc:competitive-analysis",
-            "doc:state-benchmark",
-            "competitor:anythingllm"
+            "doc:state-benchmark"
           ],
           "relevant_in_top3": 3
         },
         {
           "query": "front matter",
-          "relevant_total": 30,
+          "relevant_total": 87,
           "top3": [
+            "doc:bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md",
             "doc:plan-doc-tags",
-            "competitor:okf",
-            "doc:after-mcp-adapter"
+            "competitor:okf"
           ],
           "relevant_in_top3": 3
         }
@@ -496,50 +577,164 @@
     "K27": [
       {
         "command": "status",
-        "median_ms": 128,
+        "median_ms": 170,
+        "p95_ms": 170,
         "limit_ms": 1500,
+        "samples_ms": [
+          170
+        ],
         "within": true
       },
       {
         "command": "types list",
-        "median_ms": 153,
+        "median_ms": 175,
+        "p95_ms": 175,
         "limit_ms": 1500,
+        "samples_ms": [
+          175
+        ],
         "within": true
       },
       {
         "command": "docs search",
-        "median_ms": 642,
+        "median_ms": 1152,
+        "p95_ms": 1152,
         "limit_ms": 2500,
+        "samples_ms": [
+          1152
+        ],
         "within": true
       },
       {
         "command": "docs read",
-        "median_ms": 150,
+        "median_ms": 1081,
+        "p95_ms": 1081,
         "limit_ms": 2500,
+        "samples_ms": [
+          1081
+        ],
         "within": true
       },
       {
         "command": "records list",
-        "median_ms": 150,
+        "median_ms": 1058,
+        "p95_ms": 1058,
         "limit_ms": 2500,
+        "samples_ms": [
+          1058
+        ],
         "within": true
       },
       {
         "command": "validate",
-        "median_ms": 248,
+        "median_ms": 1741,
+        "p95_ms": 1741,
         "limit_ms": 4000,
+        "samples_ms": [
+          1741
+        ],
         "within": true
       }
     ],
+    "K28": {
+      "exit_code": 0,
+      "failures": [],
+      "skips": [],
+      "failure_excerpt": ""
+    },
+    "K29": {
+      "exit_code": 0,
+      "summary": "TOTAL                                           9985      0   3724      0   100%"
+    },
     "K30": {
-      "plain-files": true,
-      "no-database": true,
-      "derived-ignored": true,
-      "yaml-front-matter": true,
-      "relative-links": true,
-      "git-diffable": true,
-      "no-vendor-dirs": true,
-      "documented-types": true
+      "results": {
+        "plain-files": true,
+        "no-database": true,
+        "derived-ignored": true,
+        "yaml-front-matter": true,
+        "relative-links": true,
+        "git-diffable": true,
+        "no-vendor-dirs": true,
+        "offline": true
+      },
+      "non_plain": [],
+      "databases": [],
+      "git_ignore": {
+        "passed": true,
+        "paths": {
+          "demo/.todoc/index/CURRENT.json": {
+            "ignored": true,
+            "tracked": false,
+            "pattern": ".gitignore:20:**/.todoc/index/\tdemo/.todoc/index/CURRENT.json"
+          },
+          "demo/.todoc/cache/parse/probe.json": {
+            "ignored": true,
+            "tracked": false,
+            "pattern": ".gitignore:21:**/.todoc/cache/\tdemo/.todoc/cache/parse/probe.json"
+          },
+          "demo/.todoc/generated/probe.json": {
+            "ignored": true,
+            "tracked": false,
+            "pattern": ".gitignore:22:**/.todoc/generated/\tdemo/.todoc/generated/probe.json"
+          }
+        }
+      },
+      "yaml": {
+        "ok": 308,
+        "bad": 0,
+        "files": []
+      },
+      "absolute_links": [],
+      "git_diff": {
+        "passed": true,
+        "formats": {
+          ".md": true,
+          ".json": true,
+          ".csv": true
+        }
+      },
+      "vendor_dirs": [],
+      "offline": {
+        "status": "pass",
+        "commands": [
+          {
+            "argv": [
+              "todoc",
+              "validate",
+              "--all",
+              "--root",
+              "/tmp/todoc-bench-5othibu4/corpus"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "todoc",
+              "docs",
+              "list",
+              "--limit",
+              "1",
+              "--root",
+              "/tmp/todoc-bench-5othibu4/corpus"
+            ],
+            "exit": 0
+          },
+          {
+            "argv": [
+              "todoc",
+              "docs",
+              "search",
+              "--query",
+              "план",
+              "--limit",
+              "1",
+              "--root",
+              "/tmp/todoc-bench-5othibu4/corpus"
+            ],
+            "exit": 0
+          }
+        ]
+      }
     }
   },
   "competitors": {

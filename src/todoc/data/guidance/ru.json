@@ -4,8 +4,12 @@
   "docs.invalid_scope": "Укажите путь относительно DATA_ROOT, например ideas.",
   "docs.read.metadata_budget": {
     "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
-    "skills": ["docs/todoc-docs"],
-    "docs": ["doc:state-search-read"]
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
   },
   "docs.multiple_roots": "Укажите один --root для обзора документов.",
   "docs.unknown_type": {
@@ -167,6 +171,27 @@
     "skills": [],
     "docs": [
       "doc:state-storage"
+    ]
+  },
+  "config.invalid_logging": {
+    "hint": "Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100).",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "trace.log_inside_data_root": {
+    "hint": "Укажите путь лога вне DATA_ROOT (по умолчанию используется ~/.local/state/todoc/logs/), чтобы не загрязнять репозиторий данных.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "trace.invalid_filter": {
+    "hint": "Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
     ]
   },
   "move.ack_invalidated": {
@@ -465,5 +490,115 @@
     "docs": [
       "doc:plan/docs-move-implementation.md"
     ]
-  }
+  },
+  "ignore.unreadable": {
+    "hint": "Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "write.path_ignored": {
+    "hint": "Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "markdown.link.target_ignored": {
+    "hint": "Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "config.invalid_type_id": {
+    "hint": "Имя нового типа должно быть из 1–2 слов в snake_case: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$ (например state_doc, api_endpoint).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "config.legacy_type_id": {
+    "hint": "Двусловный дефисный идентификатор типа (kebab-case) сохранён для обратной совместимости; новые типы создавайте в snake_case через todoc types create.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "config.type_dir_mismatch": {
+    "hint": "Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ]
+  },
+  "usage.unknown_value": {
+    "hint": "Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "usage.empty_filter": {
+    "hint": "В списке альтернатив через | встретился пустой элемент. Укажите непустые значения без ведущих и завершающих |.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "usage.scope_conflict": {
+    "hint": "Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search"
+    ]
+  },
+  "queue.schema_invalid": "Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions.",
+  "queue.duplicate_id": "Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки.",
+  "queue.graph_dangling": "Исправьте from/to ребра: оба этапа должны существовать в tree.nodes.",
+  "queue.graph_cycle": "Уберите обратное ребро. Для повторения успешной работы добавьте новый этап с repeat_of; не перезаписывайте прошлый результат.",
+  "queue.graph_component_invalid": "Укажите entry только у корней. Основная компонента содержит normal-корни, обработчик — ровно один on_error-корень.",
+  "queue.graph_branch_invalid": "Развилка требует question с mode и минимум двумя branch-рёбрами. Метки ветвей — данные, не исполняемые условия.",
+  "queue.task_readonly": "task_ref только читается. Меняйте самостоятельную задачу её штатным интерфейсом, не через статус этапа очереди.",
+  "queue.reference_missing": "Проверьте наличие источника ссылки и id этапа. Не заменяйте отсутствующее доказательство фиктивным успешным результатом.",
+  "queue.reference_invalid": "Используйте безопасный относительный путь без абсолютного диска, обратных слешей, dot-segments и служебных каталогов.",
+  "queue.reference_changed": "Источник изменился относительно закреплённого hash. Проверьте изменения и подготовьте новый preview, не подтверждайте старый автоматически.",
+  "queue.reference_unsupported": "Источник или профиль ссылки не поддержан. Не объявляйте отсутствующий resolver или checker реализованным.",
+  "queue.policy_invalid": "Route должен ссылаться на существующий корень on_error. Правила политики проверяются последовательно; их id должны быть уникальны.",
+  "queue.evidence_missing": "Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения.",
+  "queue.time_invalid": "Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок.",
+  "queue.execution_invalid": "Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by.",
+  "queue.incident_invalid": "Не обходите ожидающее решение по ошибке изменением статуса. Сохраните исходную error/attempt и используйте явное решение incident.",
+  "queue.receipt_invalid": "Receipts сохраняются без перезаписи: уникальные request_id/change_id и возрастающие revision не выше текущей revision очереди.",
+  "queue.confirmation_required": "Завершение или отмена очереди требует явного подтверждения человека с причиной. Не подставляйте подтверждение от имени пользователя.",
+  "queue.task_status_unknown": "Сверьте статус отдельной task с open/in_progress/done/cancelled. Не угадывайте соответствие неизвестного статуса.",
+  "queue.branch_unresolved": "Сначала завершите вопрос и явно выберите ветвь. Неразрешённая ветка не равна невыбранной.",
+  "queue.dependency_incomplete": "Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires.",
+  "queue.step_inactive": "Этот этап принадлежит невыбранной ветви или ещё не активированному обработчику. Не помечайте его автоматически cancelled.",
+  "queue.paused": "Очередь приостановлена. Перед новым стартом нужен явный resume; фактический итог уже начатой работы фиксируется отдельно.",
+  "queue.terminal": "Очередь уже завершена или отменена. Новые попытки не начинаются; для позднего факта отменённой попытки предусмотрен отдельный report.",
+  "queue.step_not_pending": "Этап не ожидает нового старта. Проверьте текущую попытку; повтор неуспешной работы должен сохранять её историю.",
+  "queue.required_incomplete": "Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди.",
+  "queue.attempt_open": "Зафиксируйте исход открытой попытки перед закрытием очереди. Не теряйте работающего внешнего исполнителя при паузе или отмене.",
+  "queue.incident_unresolved": "Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап.",
+  "queue.conformance_unverified": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие."
 }

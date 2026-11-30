@@ -50,13 +50,13 @@ def test_skills_read_budget_truncates(tmp_path):
     (d / "SKILL.md").write_text(_skill_md() + "X" * 2000 + "\n", encoding="utf-8")
     r = _run(runner, ["skills", "read", "--root", str(tmp_path), "--path", "big", "--budget", "50"])
     assert r.exit_code == 0, r.output
-    data = json.loads(r.output)["data"]["result"]
+    data = json.loads(r.stdout)["data"]["result"]
     assert data["truncated"] is True
     assert len(data["content"]) == 50
     assert len(data["content"].encode("utf-8")) > 50
     r2 = _run(runner, ["skills", "read", "--root", str(tmp_path), "--path", "big", "--budget", "100000"])
     assert r2.exit_code == 0, r2.output
-    assert json.loads(r2.output)["data"]["result"]["truncated"] is False  # бюджет не достигнут
+    assert json.loads(r2.stdout)["data"]["result"]["truncated"] is False  # бюджет не достигнут
 
 
 def test_skills_attach_requires_root(tmp_path):
@@ -138,13 +138,13 @@ def test_docs_links_edge_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(cli_mod, "parse_markdown", parse_with_empty_wikilink)
     r = _run(runner, ["docs", "links", "--root", str(tmp_path)])
     assert r.exit_code == 0, r.output
-    data = json.loads(r.output)["data"]
+    data = json.loads(r.stdout)["data"]
     assert data["meta"]["total_links"] == 2
     assert data["meta"]["total"] == 1
     broken.write_bytes(b"\xff")
     incomplete = _run(runner, ["docs", "links", "--root", str(tmp_path)])
     assert incomplete.exit_code == 6
-    body = json.loads(incomplete.output)
+    body = json.loads(incomplete.stdout)
     assert body["diagnostics"][0]["path"] == "notes/broken.md"
     assert body["data"]["meta"]["complete"] is False
 
@@ -161,7 +161,7 @@ def test_flow_render_overwrite_and_missing_pointer(tmp_path):
     r = _run(runner, ["docs", "flow", "render", "--apply", "--root", str(tmp_path),
                       "--id", "flow:checkout", "--write", "exports/view.md"])
     assert r.exit_code == 0, r.output
-    data = json.loads(r.output)["data"]["result"]
+    data = json.loads(r.stdout)["data"]["result"]
     assert data["derived_from"] == 2  # /outcomes отсутствует (и /relations в фикстуре нет)
     r2 = _run(runner, ["docs", "flow", "render", "--apply", "--root", str(tmp_path),
                        "--id", "flow:checkout", "--write", "exports/view.md"])
@@ -187,7 +187,7 @@ def test_docs_status_without_updated_bumps_nothing(tmp_path):
         "---\nid: doc:s\ntitle: S\ndoc_type: note\nstatus: draft\n---\n\nТело.\n", encoding="utf-8")
     r = _run(runner, ["docs", "status", "--apply", "--root", str(tmp_path), "--id", "doc:s", "--set", "open"])
     assert r.exit_code == 0, r.output
-    assert json.loads(r.output)["data"]["result"]["status"] == "open"
+    assert json.loads(r.stdout)["data"]["result"]["status"] == "open"
     text = (notes / "s.md").read_text(encoding="utf-8")
     assert "status: open" in text and "updated:" not in text
 

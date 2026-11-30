@@ -3,15 +3,15 @@
   "record_id": "document:10-testing-and-quality",
   "entity_type": "document",
   "title": "Состояние: тесты и качество",
-  "source_path": "references/state/10-testing-and-quality.md",
-  "doc_type": "reference",
+  "source_path": "state/10-testing-and-quality.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/10-testing-and-quality.md",
   "lines": 89,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

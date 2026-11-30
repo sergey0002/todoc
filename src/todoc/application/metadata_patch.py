@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from todoc.adapters.filesystem.scanner import is_within_root
+from todoc.application.policy import within_root
 from todoc.adapters.formats.jsonfmt import parse_json
 from todoc.adapters.formats.markdown import parse_markdown
 from todoc.adapters.formats.metadata import get_attributes
@@ -93,7 +93,7 @@ def plan_metadata_patch(
     allowed_statuses: list[str] | None = None,
 ) -> tuple[WritePlan, dict[str, Any], dict[str, Any]]:
     target = root / entry["path"]
-    if not is_within_root(root, target):
+    if not within_root(root, target):
         raise _invalid("The file is outside the dataset.")
     try:
         raw = target.read_bytes()

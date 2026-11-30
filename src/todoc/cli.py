@@ -5,10 +5,9 @@ from __future__ import annotations
 import difflib
 import json
 import hashlib
-import re
 import shutil
 import sys
-from dataclasses import replace
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -16,17 +15,21 @@ from typing import Any
 import click
 
 from todoc import __version__
+from todoc.adapters.filesystem.ignore import SYSTEM_CONTROL_FILES, SYSTEM_RESERVED_DIRS
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root, read_verified_text
-from todoc.adapters.formats.csvfmt import parse_csv
-from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
-from todoc.adapters.formats.markdown import (heading_path_for, parse_markdown,
-                                           resolve_link_target)
-from todoc.application.history import (add_tag, blame as history_blame, content_at, diff_texts,
+from todoc.application.policy import resolve_output_within, within_root
+from todoc.application.read import (LexicalRetriever, document_read_failures,
+                                   fit_search_items, relations_tree_text)
+from todoc.adapters.formats.jsonfmt import parse_json
+from todoc.adapters.formats.markdown import parse_markdown, resolve_link_target
+from todoc.application.history import (add_tag, blame as history_blame, diff_texts,
+                                       history_unavailable_error,
                                        gc as history_gc_run,
                                        adopt as history_adopt_run,
+                                       revert_warnings,
                                        log as history_log, resolve_rev,
                                        revert_plan, show as history_show)
-from todoc.application.changes import (TRANSLIT, apply_change, archive_change, change_id_for,
+from todoc.application.changes import (apply_change, archive_change, change_id_for,
                                        collect_deltas, list_change_entries, load_change,
                                        open_change, record_path, require_change_id, revert_change,
                                        validate_change, verify_change)
@@ -34,41 +37,96 @@ from todoc.application.flow_view import build_flow_view
 from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl,
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
-from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, folder_tree, list_documents,
-                                         matching_documents, normalize_scope, select_document_attributes, within_depth)
-from todoc.application.metadata_patch import plan_metadata_patch, rewrite_markdown_attributes
+from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_line_start, folder_tree,
+                                         list_documents, matching_documents, normalize_scope,
+                                         normalize_scopes, parse_line_range, project_document,
+                                         select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
-from todoc.application.filters import OPERATORS, compile_conditions, matches_conditions, split_values, tag_matches
+from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
+                                       filter_file_expression, matches_conditions,
+                                       matches_dir_types, matches_expression, matches_scope,
+                                       parse_pipe_filter, resolve_archive_scope, split_values,
+                                       tag_matches)
 from todoc.application.query import (aggregate_records, build_tree, graph_neighbors, query_records,
                                      slice_relation_tree)
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
+from todoc.application.action_log import (
+    TRACE_ENTRY_FIELDS,
+    apply_trace_clear,
+    begin_call,
+    current_call,
+    finalize_call,
+    log_file_for,
+    plan_trace_clear,
+    preparse_log_flags,
+    read_trace_entries,
+    resolve_logging_config,
+    summarize_trace,
+    suppress_current_file_log,
+    update_call_options,
+)
 from todoc.application.state import get_var, load_state, set_var, unset_var
-from todoc.application.search import search_documents
 from todoc.application.skills import scan_skills
 from todoc.application.staleness import check_all, collect_owners, current_hashes, fragment_hash, plan_ack
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
 from todoc.domain.models import WritePlan
-from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of, _entity_types_of,
-                                         _load_schemas, _wikilink_candidates, stable_id)
+from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of,
+                                         _entity_types_of, _load_schemas, _wikilink_candidates,
+                                         stable_id)
 from todoc.application.sync import sync_files
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
-                                     create_document_plan, create_record_plan, load_input_record,
-                                     plan_edit_ops, plan_undo_relation)
-from todoc.config import init_dataset
+                                     create_record_plan, execute_metadata_patch,
+                                     load_input_record, load_patch_file, plan_document_creation,
+                                     plan_edit_ops, plan_undo_relation, rel_todoc,
+                                     resolve_document_template, slugify, utc_date)
+from todoc.config import build_type_scaffold, init_dataset
 from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
 from todoc.output.envelope import Envelope, emit
 from todoc.output.guidance import guidance_for
-from todoc.output.capabilities import (UnifiedCommand, command_name, command_preferences, group_discovery,
+from todoc.output.capabilities import (UnifiedCommand, candidate_roots_from_ctx, command_name,
+                                       command_preferences, global_log_options, group_discovery,
                                        resolved_output)
 from todoc.output.filter_options import AttributeFilterCommand
 from todoc.output.views import mermaid_graph, project_fields, selected_fields
-from todoc.service import DatasetContext, resolve_roots
+from todoc.service import DatasetContext, effective_dir_type, is_archived_path, resolve_roots, todoc_root_is_used
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, default_metadata_schema, load_metadata_schema,
-                                                 metadata_errors, normalize_markdown_attributes)
+                                                 metadata_errors)
 from todoc.typing_system.descriptors import (PROMPT_OPERATIONS, descriptor_diagnostics,
                                              load_json_file, prompt_files, schema_file,
-                                             template_file, type_kind_dir)
+                                             template_file, type_kind_dir, validate_type_id_for_create)
+
+
+def _cas_precondition(canonical: str | None, deprecated: str | None) -> str | None:
+    """Resolve the canonical CAS key --if-hash with its deprecated aliases.
+
+    ``--if-plan-hash`` and ``--expected-hash`` are deprecated spellings that
+    migrate to ``--if-hash`` (Stage 16, item 16). Click emits a deprecation
+    warning for the alias; this helper merges the values and rejects
+    contradictory inputs.
+    """
+    if deprecated is None:
+        return canonical
+    if canonical is not None and canonical != deprecated:
+        raise TodocError("--if-hash and the deprecated CAS spelling disagree.",
+                         EXIT_USAGE, "usage.error")
+    return deprecated
+
+
+def _type_precondition(canonical, deprecated):
+    """Resolve the canonical type key with its deprecated --type alias.
+
+    ``--doc-type`` and ``--entity-type`` are the canonical spellings;
+    ``--type`` is the deprecated alias (Stage 16, item 17). Click emits a
+    deprecation warning for the alias; this helper merges the values and
+    rejects contradictory inputs. Works for scalar strings and tuples.
+    """
+    if not deprecated:
+        return canonical
+    if canonical and canonical != deprecated:
+        raise TodocError("--type and the canonical type spelling disagree.",
+                         EXIT_USAGE, "usage.error")
+    return canonical if canonical else deprecated
 
 
 def _emit_result(data: dict[str, Any], output: str, diagnostics: list[dict[str, Any]], failed: bool) -> None:
@@ -127,20 +185,6 @@ def _record_schema(ctx: "DatasetContext", entity_type: str) -> dict[str, Any] | 
     return loaded[0] if loaded else None
 
 
-def _contained_out(root: Path, out: str) -> Path:
-    """Resolve ``--out`` and refuse targets outside DATA_ROOT.
-
-    Containment is checked on the resolved path, so symlinks and ``..`` cannot
-    be used to write into the operator's home directory or the repository root.
-    """
-    candidate = Path(out)
-    if not candidate.is_absolute():
-        candidate = root / candidate
-    resolved = candidate.resolve()
-    base = Path(root).resolve()
-    if base not in resolved.parents:
-        raise AccessError(f"--out must stay inside DATA_ROOT ({base}): {resolved}", "access.outside_data_root")
-    return resolved
 
 
 def _parse_offset(cursor: str | None) -> int:
@@ -158,27 +202,6 @@ def _parse_offset(cursor: str | None) -> int:
     return offset
 
 
-def _parse_line_range(line_range: str) -> tuple[int, int]:
-    """Parse ``N`` or ``N-M`` into a 1-based inclusive range."""
-    start_s, sep, end_s = line_range.partition("-")
-    try:
-        start = int(start_s)
-        end = int(end_s) if sep and end_s else start
-    except ValueError as exc:
-        raise ValidationError(f"Invalid --line-range: {line_range!r} (expected N or N-M)",
-                              "usage.invalid_line_range") from exc
-    if start < 1 or end < start:
-        raise ValidationError(f"Invalid --line-range: {line_range!r} (expected N or N-M, N >= 1, M >= N)",
-                              "usage.invalid_line_range")
-    return start, end
-
-
-def _check_line_start(start: int, total: int, line_range: str) -> None:
-    """A range starting after the last line is a bad selector, not an empty success."""
-    if start > total:
-        raise ValidationError(
-            f"Invalid --line-range: {line_range!r} starts after the file end ({total} lines).",
-            "usage.invalid_line_range")
 
 
 class DiscoverableGroup(click.Group):
@@ -192,16 +215,62 @@ class DiscoverableGroup(click.Group):
                 click.Option(["--root", "roots"], multiple=True, help="Dataset root (repeatable)."),
                 click.Option(["--output"], type=click.Choice(["json", "table", "markdown"])),
                 click.Option(["--no-input"], is_flag=True),
+                *global_log_options(),
             ))
+
+    def main(self, args=None, prog_name=None, complete_var=None, standalone_mode=True,
+             windows_expand_args=True, **extra):
+        if current_call() is not None:
+            return super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+        raw_argv = list(sys.argv[1:] if args is None else args)
+        trace, token = begin_call(raw_argv, default_level="off", **preparse_log_flags(raw_argv))
+        exit_code = 0
+        try:
+            result = super().main(
+                args=args, prog_name=prog_name, complete_var=complete_var,
+                standalone_mode=standalone_mode, windows_expand_args=windows_expand_args, **extra,
+            )
+            if isinstance(result, int):
+                exit_code = result
+            return result
+        except SystemExit as exc:
+            exit_code = exc.code if isinstance(exc.code, int) else 1
+            raise
+        except (TodocError, click.ClickException) as exc:
+            exit_code = exc.exit_code
+            raise
+        finally:
+            finalize_call(trace, token, exit_code=exit_code)
 
     def invoke(self, ctx: click.Context):
         if ctx.parent is None:
             return super().invoke(ctx)
         ctx.obj = command_preferences(ctx.parent)
-        for name in ("roots", "output", "no_input"):
+        for name in ("roots", "output", "no_input", "log_level", "log_file", "log_stderr", "session_id"):
             value = ctx.params.pop(name)
             if value:
                 ctx.obj[name] = value
+        try:
+            update_call_options(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                command=command_name(ctx),
+            )
+            resolve_logging_config(
+                cli_level=ctx.obj.get("log_level"),
+                cli_file=ctx.obj.get("log_file"),
+                log_stderr=bool(ctx.obj.get("log_stderr")),
+                cli_session_id=ctx.obj.get("session_id"),
+                active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+            )
+        except TodocError as exc:
+            exc.cli_context = ctx
+            raise
         result = super().invoke(ctx)
         if ctx.invoked_subcommand is None:
             _emit_group_discovery(self, ctx, ctx.obj["output"])
@@ -224,14 +293,41 @@ def _emit_group_discovery(group: click.Group, ctx: click.Context, output: str) -
 @click.option("--root", "roots", multiple=True, help="DATA_ROOT (repeatable). Or set TODOC_ROOT.")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True, help="Non-interactive mode (never prompts).")
+@click.option("--log-level", type=str, default=None, metavar="off|error|warning|notice|all",
+              help="Operational log level.")
+@click.option("--log-file", type=str, default=None, help="Explicit JSONL path outside DATA_ROOT.")
+@click.option("--log-stderr", is_flag=True, help="Mirror operational JSONL log line to stderr.")
+@click.option("--session-id", type=str, default=None, help="Session correlation ID (or TODOC_SESSION_ID).")
 @click.version_option(__version__, prog_name="todoc")
 @click.pass_context
-def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool) -> None:
+def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool,
+        log_level: str | None, log_file: str | None, log_stderr: bool, session_id: str | None) -> None:
     """todoc — portable typed knowledge substrate (validator + bounded search/read)."""
     ctx.ensure_object(dict)
     ctx.obj["roots"] = roots
     ctx.obj["output"] = output
     ctx.obj["no_input"] = no_input
+    ctx.obj["log_level"] = log_level
+    ctx.obj["log_file"] = log_file
+    ctx.obj["log_stderr"] = log_stderr
+    ctx.obj["session_id"] = session_id
+    try:
+        update_call_options(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+        )
+        resolve_logging_config(
+            cli_level=log_level,
+            cli_file=log_file,
+            log_stderr=log_stderr,
+            cli_session_id=session_id,
+            active_roots=candidate_roots_from_ctx(ctx, ctx.obj),
+        )
+    except TodocError as exc:
+        exc.cli_context = ctx
+        raise
     if ctx.invoked_subcommand is None:
         _emit_group_discovery(cli, ctx, output)
 
@@ -246,9 +342,10 @@ def cli(ctx: click.Context, roots: tuple[str, ...], output: str, no_input: bool)
 @click.option("--document-metadata", is_flag=True, help="Install the shared schema for managed documents.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def init(root: str, dataset_id: str | None, output: str, no_input: bool, document_metadata: bool,
-         preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+         preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Create portable .todoc/ control files (never scans/moves user data)."""
     _check_action_flags(preview, apply_)
     target = Path(root).resolve()
@@ -264,7 +361,8 @@ def init(root: str, dataset_id: str | None, output: str, no_input: bool, documen
         if not dataset_id:
             raise ValidationError("dataset_id must be a non-empty string", "config.invalid_schema")
     plan_hash = selection_key([str(target), dataset_id, document_metadata])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The initialization plan is stale.", "write.hash_mismatch")
     if apply_:
         dataset_id = init_dataset(target, dataset_id, document_metadata=document_metadata)["dataset_id"]
@@ -295,13 +393,20 @@ def check_config(roots: tuple[str, ...], output: str, no_input: bool) -> None:
                             ("entity_type", ctx.registry_types.entity_types),
                             ("relation_type", ctx.registry_types.relation_types)):
             for type_id in sorted(store):
-                rel = f".todoc/{type_kind_dir(ctx.dataset, kind)}/{type_id}/type.json"
-                for item in descriptor_diagnostics(ctx.root, ctx.dataset, kind, store[type_id], rel):
+                actual_dir = ctx.registry_types.dir_names.get((kind, type_id), type_id)
+                rel = f".todoc/{type_kind_dir(ctx.dataset, kind)}/{actual_dir}/type.json"
+                for item in descriptor_diagnostics(ctx.root, ctx.dataset, kind, store[type_id], rel,
+                                                   dir_name=actual_dir):
                     findings.append({
                         "dataset_id": ctx.dataset_id, "root": str(ctx.root), "id": stable_id(rel, item["code"], item["message"]),
                         "code": item["code"], "severity": item.get("severity", "error"),
                         "path": item["path"], "location": {},
-                        "evidence": f"type_id: {type_id}", "message": item["message"], "suggested_fixes": [],
+                        "evidence": f"type_id: {type_id}", "message": item["message"],
+                        "suggested_fixes": [
+                            {"kind": "manual", "replacement": fix, "basis": "type-naming",
+                             "autofixable": False, "requires_review": True}
+                            for fix in item.get("suggested_fixes", [])
+                        ],
                     })
         collected.extend(findings)
         errors = [item for item in findings if item["severity"] == "error"]
@@ -449,10 +554,12 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         include, exclude, structural=("id", "path"),
     )
     ctx = _single_context(roots, "skills")
-    vault_root = _contained_out(ctx.root, vault)
+    vault_root = resolve_output_within(ctx.root, vault)
     scope = normalize_scope(within or ".")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "within": scope}
-    skills_list, scan_diags = scan_skills(vault_root)
+    vault_rel = vault_root.relative_to(ctx.root).as_posix()
+    skills_list, scan_diags = scan_skills(vault_root, ignore_matcher=ctx.ignore_matcher,
+                                          vault_rel="" if vault_rel == "." else vault_rel)
     if not vault_root.is_dir():
         raise TodocError(f"Хранилище скилов не найдено: {vault}/ (DATA_ROOT: {ctx.root})",
                          EXIT_OPERATION, "skills.not_found")
@@ -460,7 +567,8 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         sys.stderr.write(f"warning: {len(skills_list)} skills in vault — live scan may be slow\n")
     shown = [s for s in skills_list if show_all or not s.muted]
     shown = [skill for skill in shown if within_depth(skill.path, scope, max_depth)]
-    vault_configs, config_diags = load_folder_configs(vault_root)
+    vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
+                                                      prefix="" if vault_rel == "." else vault_rel)
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
                     for rel, fc in vault_configs.items()}
     if query:
@@ -596,7 +704,7 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
         return
     ctx = _single_context(roots, "skills")
     vault = normalize_scope(vault)
-    vault_root = _contained_out(ctx.root, vault)
+    vault_root = resolve_output_within(ctx.root, vault)
     scope = normalize_scope(p)
     if scope.startswith(vault + "/"):
         scope = scope[len(vault) + 1:]
@@ -611,7 +719,7 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
             raise IncompleteError(issue["message"], issue["code"])
         raise TodocError(f"Skill not found: {p}", EXIT_OPERATION, "skills.not_found")
     target = vault_root / skill.skill_md
-    if not is_within_root(vault_root, target):
+    if not within_root(vault_root, target):
         raise AccessError("Skill source is outside its vault.", "access.outside_data_root")
     try:
         expected = file_hash(target)
@@ -624,9 +732,9 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
     if (name, description) != (skill.name, skill.description):
         raise IncompleteError(f"Skill metadata changed while reading: {p}", "read.changed")
     if line_range:
-        start, end = _parse_line_range(line_range)
+        start, end = parse_line_range(line_range)
         lines = source.splitlines(keepends=True)
-        _check_line_start(start, len(lines), line_range)
+        check_line_start(start, len(lines), line_range)
         source = "".join(lines[start - 1:end])
     content = source[:budget]
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": skill.skill_md}
@@ -652,9 +760,10 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
 @click.option("--no-input", is_flag=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str, no_input: bool,
-                  preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                  preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Диспетчер-скил todoc → одна точка входа для любого агента.
 
     Копирует пакетную папку `todoc/` в платформенный каталог скилов, подставляя
@@ -681,7 +790,7 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
                 continue
             rel = src.relative_to(src_dir).as_posix()
             target = dest / rel
-            if target.is_symlink() or not is_within_root(dest, target):
+            if target.is_symlink() or not within_root(dest, target):
                 raise AccessError(f"Target is outside the dispatcher directory: {rel}", "access.outside_data_root")
             content = (src.read_text(encoding="utf-8").replace("{ROOT}", str(root_resolved)).encode("utf-8")
                        if src.name == "SKILL.md" else src.read_bytes())
@@ -690,13 +799,14 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
             files[rel] = (content, before)
             manifest.append({"path": rel, "source_hash": digest, "expected_hash": before})
     plan_hash = selection_key([str(root_resolved), str(dest), manifest])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The dispatcher install plan is stale.", "write.hash_mismatch")
     if apply_:
         dest.mkdir(parents=True, exist_ok=force)
         for rel, (content, expected) in files.items():
             target = dest / rel
-            if target.is_symlink() or not is_within_root(dest, target):
+            if target.is_symlink() or not within_root(dest, target):
                 raise AccessError(f"Target is outside the dispatcher directory: {rel}", "access.outside_data_root")
             if expected is not None and (not target.is_file() or file_hash(target) != expected):
                 raise ConflictError(f"Dispatcher target changed: {target}", "write.hash_mismatch")
@@ -722,10 +832,11 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None, section: str,
                   vault: str, dry_run: bool, adopt: bool, output: str, no_input: bool,
-                  apply_: bool, if_plan_hash: str | None) -> None:
+                  apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Офлайн-импорт чужих скилов: папки со SKILL.md, обвязка пакетов не переносится."""
     from todoc.application.skills import scan_skills, validate_skills, effective_name
 
@@ -733,8 +844,8 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
     ctx = _single_context(roots, "skills")
     vault = normalize_scope(vault)
     section = normalize_scope(section)
-    vault_root = _contained_out(ctx.root, vault)
-    section_root = _contained_out(vault_root, section)
+    vault_root = resolve_output_within(ctx.root, vault)
+    section_root = resolve_output_within(vault_root, section)
     src = Path(src_dir).resolve()
     if not src.is_dir():
         raise TodocError(f"Источник не найден: {src}", EXIT_OPERATION, "skills.not_found")
@@ -757,7 +868,7 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
     for folder in folders:
         name = effective_name(folder.name)
         if adopt:
-            dest = _contained_out(section_root, name)
+            dest = resolve_output_within(section_root, name)
             if not (dest / "SKILL.md").is_file():
                 raise TodocError(f"Скил «{name}» не найден в vault: {section}/{name}/SKILL.md. "
                                  f"Скопируй папку в vault и повтори --adopt.",
@@ -765,14 +876,14 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
             adopted.append(name)
             continue
         dest = section_root / folder.name
-        if dest.is_symlink() or not is_within_root(section_root, dest):
+        if dest.is_symlink() or not within_root(section_root, dest):
             raise AccessError(f"Destination is outside the skill section: {dest}", "access.outside_data_root")
         if (dest / "SKILL.md").exists() or (dest.exists() and any(dest.iterdir())):
             skipped.append({"name": name, "path": str(dest)})
             continue
         files = []
         for source in sorted(folder.rglob("*")):
-            if source.is_symlink() or not is_within_root(folder, source):
+            if source.is_symlink() or not within_root(folder, source):
                 raise AccessError(f"Skill source contains a symlink: {source}", "access.outside_data_root")
             if source.is_dir():
                 continue
@@ -788,7 +899,8 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
                          f"перезапись запрещена (no-overwrite).", EXIT_CONFLICT, "skills.path_exists")
 
     plan_hash = selection_key([ctx.dataset_id, str(src), vault, section, manifest, adopted, skipped])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The import plan is stale.", "write.hash_mismatch")
     diags: list[dict[str, Any]] = []
     if apply_:
@@ -838,7 +950,7 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
     ctx = _single_context(roots, "sync")
     out_target: str | None = None
     if out_file is not None:
-        resolved_out = _contained_out(ctx.root, out_file)
+        resolved_out = resolve_output_within(ctx.root, out_file)
         out_target = str(resolved_out)
     res = sync_files(
         ctx,
@@ -874,14 +986,17 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
 @click.option("--reason", default=None, help="Why the drift is not relevant (required with --ack).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_ack", is_flag=True, help="Write the acknowledgement (default: preview).")
-@click.option("--expected-hash", default=None)
+@click.option("--if-hash", "if_hash", default=None, help="Canonic CAS precondition hash.")
+@click.option("--expected-hash", "expected_hash", default=None, deprecated=True, help="Deprecated: use --if-hash.")
 def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None, severity: str | None,
-          ack_path: str | None, reason: str | None, preview: bool, apply_ack: bool, expected_hash: str | None) -> None:
+          ack_path: str | None, reason: str | None, preview: bool, apply_ack: bool,
+          if_hash: str | None, expected_hash: str | None) -> None:
     """Report documents whose dependencies drifted, or acknowledge a drift."""
     _check_action_flags(preview, apply_ack)
     if apply_ack and not ack_path:
         raise TodocError("--apply requires --ack.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "stale")
+    expected_hash = _cas_precondition(if_hash, expected_hash)
     payload = ctx.read_index(sections=("records",))
     if ack_path:
         _stale_ack(ctx, ack_path, reason, apply_ack, expected_hash, output, payload)
@@ -957,7 +1072,7 @@ def log_cmd(roots: tuple[str, ...], output: str, no_input: bool, path: str | Non
         ctx = DatasetContext(resolved[0])
         if path is not None:
             path = normalize_scope(path)
-            _contained_out(ctx.root, path)
+            resolve_output_within(ctx.root, path)
         if change_id is not None:
             require_change_id(change_id)
         meta["scope"] = {"dataset_id": ctx.dataset_id, "path": path}
@@ -1022,12 +1137,12 @@ def show_cmd(rev: str | None, roots: tuple[str, ...], output: str, no_input: boo
     """Содержимое файла на ревизии (или текущее, если rev не задан)."""
     ctx = _single_context(roots, "history")
     path = normalize_scope(path)
-    _contained_out(ctx.root, path)
+    resolve_output_within(ctx.root, path)
     resolved = resolve_rev(ctx.root, rev, refs=ctx.history_store.read_refs()) if rev else None
     text, status = history_show(ctx.root, resolved, path, backend=ctx.history_recorder().backend,
                                 store=ctx.history_store)
     if text is None:
-        raise _history_unavailable(status, path)
+        raise history_unavailable_error(status, path)
     content = text[:budget]
     _emit_command_result(ctx, {"path": path, "rev": resolved, "content": content,
                                "truncated": len(content) < len(text)}, output)
@@ -1047,7 +1162,7 @@ def diff_cmd(rev_a: str | None, rev_b: str | None, roots: tuple[str, ...], outpu
     """Разница между двумя ревизиями файла; без rev_b — против текущего состояния."""
     ctx = _single_context(roots, "history")
     path = normalize_scope(path)
-    _contained_out(ctx.root, path)
+    resolve_output_within(ctx.root, path)
     backend = ctx.history_recorder().backend
     refs = ctx.history_store.read_refs() if rev_a or rev_b else {}
     left, status_a = history_show(ctx.root, resolve_rev(ctx.root, rev_a, refs=refs) if rev_a else None, path, backend=backend,
@@ -1055,9 +1170,9 @@ def diff_cmd(rev_a: str | None, rev_b: str | None, roots: tuple[str, ...], outpu
     right, status_b = history_show(ctx.root, resolve_rev(ctx.root, rev_b, refs=refs) if rev_b else None, path, backend=backend,
                                    store=ctx.history_store)
     if left is None:
-        raise _history_unavailable(status_a, path)
+        raise history_unavailable_error(status_a, path)
     if right is None:
-        raise _history_unavailable(status_b, path)
+        raise history_unavailable_error(status_b, path)
     lines = diff_texts(left, right, context=ctx_lines)
     text = "\n".join(lines)
     excerpt = text[:budget]
@@ -1083,7 +1198,7 @@ def blame_cmd(roots: tuple[str, ...], output: str, no_input: bool, path: str, se
     """List changes to a file or one of its sections."""
     ctx = _single_context(roots, "history")
     path = normalize_scope(path)
-    _contained_out(ctx.root, path)
+    resolve_output_within(ctx.root, path)
     entries = history_blame(ctx.root, path, section, store=ctx.history_store)
     fields = selected_fields(("rev", "at", "kind", "actor", "change_id", "ranges"), include, exclude,
                              structural=("rev",))
@@ -1111,7 +1226,7 @@ def timeline_cmd(roots: tuple[str, ...], output: str, no_input: bool, as_of: str
     ctx = _single_context(roots, "history")
     if path is not None:
         path = normalize_scope(path)
-        _contained_out(ctx.root, path)
+        resolve_output_within(ctx.root, path)
     payload = ctx.read_index(sections=("records", "relations"))
     events = ctx.history_store.read_events(strict=True)
     try:
@@ -1136,12 +1251,14 @@ def timeline_cmd(roots: tuple[str, ...], output: str, no_input: bool, as_of: str
 @click.option("--no-input", is_flag=True)
 @click.option("--path")
 @click.option("--change")
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonic CAS precondition hash.")
+@click.option("--if-plan-hash", "if_plan_hash", deprecated=True, help="Deprecated: use --if-hash.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_revert", is_flag=True)
-@click.option("--expected-hash", default=None)
+@click.option("--expected-hash", "expected_hash", default=None, deprecated=True, help="Deprecated: use --if-hash.")
 def revert_cmd(rev: str, roots: tuple[str, ...], output: str, no_input: bool, path: str,
-               preview: bool, apply_revert: bool, expected_hash: str | None, change: str | None, if_plan_hash: str | None) -> None:
+               preview: bool, apply_revert: bool, if_hash: str | None, expected_hash: str | None,
+               change: str | None, if_plan_hash: str | None) -> None:
     """Откат файла к ревизии. Без --apply — только план (review-first)."""
     if preview and apply_revert:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
@@ -1149,28 +1266,20 @@ def revert_cmd(rev: str, roots: tuple[str, ...], output: str, no_input: bool, pa
     if change is not None:
         if rev is not None or path is not None or expected_hash is not None:
             raise TodocError('--change excludes REV/--path/--expected-hash.', EXIT_USAGE, 'usage.error')
-        _revert_move(ctx, change, apply_revert, if_plan_hash, roots, output)
+        if_hash = _cas_precondition(if_hash, if_plan_hash)
+        _revert_move(ctx, change, apply_revert, if_hash, roots, output)
         return
     if rev is None or path is None or if_plan_hash is not None:
         raise TodocError('Choose REV --path or --change.', EXIT_USAGE, 'usage.error')
+    expected_hash = _cas_precondition(if_hash, expected_hash)
     path = normalize_scope(path)
-    _contained_out(ctx.root, path)
+    resolve_output_within(ctx.root, path)
     recorder = ctx.history_recorder()
     resolved = resolve_rev(ctx.root, rev, refs=ctx.history_store.read_refs())
     plan = revert_plan(ctx.root, resolved, path, backend=recorder.backend, store=ctx.history_store)
     if plan["status"] != "ok":
-        raise _history_unavailable(plan["status"], path)
-    # Файл менялся после этой ревизии: откат сотрёт более поздние правки. Не ошибка
-    # (решение за пользователем), но и не молчаливое действие — предупреждение в конверте.
-    warnings: list[dict[str, Any]] = []
-    if plan.get("range_conflict"):
-        warnings.append({
-            "dataset_id": ctx.dataset_id, "id": f"history.range_conflict:{path}:{rev}",
-            "code": "history.range_conflict", "severity": "warning", "path": path,
-            "message": f"Файл {path} изменён после {rev}: откат сотрёт более поздние правки",
-            "location": {}, "evidence": f"текущий хеш {plan['current_hash'][:19]}…",
-            "suggested_fixes": [],
-        })
+        raise history_unavailable_error(plan["status"], path)
+    warnings: list[dict[str, Any]] = revert_warnings(plan, ctx.dataset_id, path, rev)
     if not apply_revert:
         _emit_command_result(ctx, {"path": path, "rev": rev, "applied": False,
                   "current_hash": plan["current_hash"], "new_hash": plan["new_hash"],
@@ -1195,9 +1304,10 @@ def revert_cmd(rev: str, roots: tuple[str, ...], output: str, no_input: bool, pa
 @click.option("--message", default="")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def tag_cmd(name: str, roots: tuple[str, ...], output: str, no_input: bool, rev: str | None,
-            message: str, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+            message: str, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Метка на ревизии: привязка истории к релизу."""
     if preview and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
@@ -1209,7 +1319,8 @@ def tag_cmd(name: str, roots: tuple[str, ...], output: str, no_input: bool, rev:
     if target is None or not any(event["rev"] == target for event in events):
         raise IncompleteError("Нет события для этой метки.", "history.revision_unknown")
     plan_hash = selection_key([ctx.dataset_id, refs, name, target, message])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The tag plan is stale.", "write.hash_mismatch")
     entry = {"rev": target, "message": message}
     if apply_:
@@ -1231,9 +1342,10 @@ def history(ctx: click.Context) -> None:
 @click.option("--purge-before", default=None)
 @click.option("--dry-run", "--preview", "dry_run", is_flag=True, help="Preview without modifying history.")
 @click.option("--apply", "apply_", is_flag=True, help="Apply history cleanup.")
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def history_gc(roots: tuple[str, ...], output: str, no_input: bool, keep_objects: int | None,
-               purge_before: str | None, dry_run: bool, apply_: bool, if_plan_hash: str | None) -> None:
+               purge_before: str | None, dry_run: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Удаляет события и снимки согласно плану очистки."""
     if dry_run and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
@@ -1245,7 +1357,8 @@ def history_gc(roots: tuple[str, ...], output: str, no_input: bool, keep_objects
     snapshots = store.list_snapshots()
     limits = ctx.dataset.get("limits") or {}
     plan_hash = selection_key([ctx.dataset_id, manifest, snapshots, keep_objects, purge_before, limits])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The cleanup plan is stale.", "write.hash_mismatch")
     result = history_gc_run(ctx.root, keep_objects=keep_objects, purge_before=purge_before,
                             dry_run=not apply_, limits=limits, events=events, refs=refs,
@@ -1259,21 +1372,23 @@ def history_gc(roots: tuple[str, ...], output: str, no_input: bool, keep_objects
 @click.option("--no-input", is_flag=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def history_adopt(roots: tuple[str, ...], output: str, no_input: bool,
-                  preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                  preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Миграция: снимок текущего состояния как базовая линия журнала."""
     if preview and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "history")
     payload = ctx.read_index(sections=())
-    if _document_read_failures(payload, "."):
+    if document_read_failures(payload, "."):
         raise IncompleteError("The dataset has unreadable source files.", "history.source_unreadable")
     files = [{"path": doc["path"], "hash": doc["hash"]} for doc in payload["documents"]]
     store = ctx.history_store
     history_basis = store.read_events(strict=True), store.read_refs()
     plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], *history_basis])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The adoption plan is stale.", "write.hash_mismatch")
     if apply_:
         result = history_adopt_run(ctx.root, files, store=store, expected_history=history_basis)
@@ -1289,14 +1404,15 @@ def history_adopt(roots: tuple[str, ...], output: str, no_input: bool,
 @click.option("--to", "destination", required=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def history_export(roots: tuple[str, ...], output: str, no_input: bool, destination: str,
-                   preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                   preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Preview a backup manifest and export it into a new directory."""
     if preview and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "history")
-    target = _contained_out(ctx.root, destination)
+    target = resolve_output_within(ctx.root, destination)
     store = ctx.history_store
     store.check_backup_destination(target)
     if target.exists():
@@ -1305,7 +1421,8 @@ def history_export(roots: tuple[str, ...], output: str, no_input: bool, destinat
     store.read_refs()
     manifest = store.backup_manifest()
     plan_hash = selection_key([ctx.dataset_id, target.relative_to(ctx.root).as_posix(), manifest])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The export plan is stale.", "write.hash_mismatch")
     exported = store.write_backup(target, manifest) if apply_ else 0
     _emit_command_result(ctx, {"to": str(target), "files": len(manifest), "exported": exported,
@@ -1390,10 +1507,11 @@ def change_list(roots: tuple[str, ...], output: str, no_input: bool, statuses: t
 @click.option("--artifact", multiple=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
                 blocked_by: tuple[str, ...], artifact: tuple[str, ...], preview: bool,
-                apply_: bool, if_plan_hash: str | None) -> None:
+                apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Открывает изменение и снимает базовую линию."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "change")
@@ -1401,13 +1519,14 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
     path = record_path(ctx.root, change_id)
     if path.exists():
         raise ConflictError(f"Изменение уже существует: {change_id}", "change.id_invalid")
-    artifacts = tuple(_contained_out(ctx.root, raw).relative_to(ctx.root).as_posix() for raw in artifact)
+    artifacts = tuple(resolve_output_within(ctx.root, raw).relative_to(ctx.root).as_posix() for raw in artifact)
     _folders, _docs, _records, _relations, diagnostics = ctx.scan_and_validate(write_cache=False)
     baseline = {"artifacts": {item: file_hash(ctx.root / item) if (ctx.root / item).is_file() else ""
                               for item in artifacts},
                 "diagnostics": sorted(f"{d['code']}:{d['path']}" for d in diagnostics)}
     plan_hash = selection_key([ctx.dataset_id, change_id, title, blocked_by, artifacts, baseline])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The change plan is stale.", "write.hash_mismatch")
     if apply_:
         open_change(ctx.root, title, blocked_by=blocked_by, artifacts=artifacts,
@@ -1513,9 +1632,10 @@ def change_apply(roots: tuple[str, ...], output: str, no_input: bool, change_id:
 @click.option("--tag", default=None)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def change_archive(roots: tuple[str, ...], output: str, no_input: bool, change_id: str,
-                   tag: str | None, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                   tag: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Показывает план архивации и применяет его по --apply."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "change")
@@ -1524,7 +1644,8 @@ def change_archive(roots: tuple[str, ...], output: str, no_input: bool, change_i
         raise IncompleteError(f"Изменение не найдено: {change_id}", "change.not_found")
     scope = record_path(ctx.root, change_id).relative_to(ctx.root).as_posix()
     plan_hash = selection_key([ctx.dataset_id, scope, record, tag])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The archive plan is stale.", "write.hash_mismatch")
     result = {"change_id": change_id, "status": "archived", "tag": tag, "path": scope}
     if apply_:
@@ -1580,21 +1701,6 @@ def context_cmd(roots: tuple[str, ...], output: str, no_input: bool, change_id: 
     _emit_command_result(ctx, result, output)
 
 
-def _history_unavailable(status: str, path: str) -> TodocError:
-    """Ошибка чтения истории: текст говорит, что именно произошло, код — из списка плана (§8)."""
-    if status == "object_missing":
-        return TodocError(f"Снимок содержимого для {path} утрачен: нужна пересборка истории",
-                          EXIT_INCOMPLETE, "history.object_missing")
-    if status == "no_before":
-        return TodocError(f"У события нет состояния «до» для {path}: это создание файла или базовая "
-                          f"линия — откатывать некуда", EXIT_INCOMPLETE, "history.revision_unknown")
-    if status == "unreadable":
-        return TodocError(f"Содержимое {path} не читается как текст", EXIT_INCOMPLETE,
-                          "history.journal_unreadable")
-    return TodocError(f"Содержимое для {path} на этой ревизии недоступно ({status})",
-                      EXIT_INCOMPLETE, "history.revision_unknown")
-
-
 def _write_whole(ctx: DatasetContext, rel_path: str, text: str, expected_hash: str, *,
                  history: Any, basis: str) -> str:
     """Publish a reviewed full-file edit through the same storage path as line edits."""
@@ -1602,6 +1708,53 @@ def _write_whole(ctx: DatasetContext, rel_path: str, text: str, expected_hash: s
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel_path, new_content=text,
                      expected_hash=expected_hash or None, new_hash=digest, basis=basis)
     return apply_write_plan(ctx.root, plan, history=history, parse_cache=ctx.parse_cache, event_kind="doc.edit")
+
+
+def _explain_ignored_path(ctx: DatasetContext, rel_path: str) -> dict[str, Any]:
+    parts = [p for p in PurePosixPath(rel_path).parts if p and p != "."]
+    if parts and parts[0] in SYSTEM_RESERVED_DIRS:
+        return {"ignored": True, "source": "system", "line": None, "pattern": f"{parts[0]}/"}
+    if parts and parts[-1] in SYSTEM_CONTROL_FILES:
+        return {"ignored": True, "source": "system", "line": None, "pattern": parts[-1]}
+    hit = ctx.ignore_matcher.explain(rel_path, is_dir=(ctx.root / rel_path).is_dir())
+    if hit is not None and hit.ignored:
+        return {"ignored": True, "source": hit.source_path, "line": hit.line, "pattern": hit.pattern}
+    return {"ignored": False, "source": None, "line": None, "pattern": None}
+
+
+def _ensure_not_ignored(ctx: DatasetContext, rel_path: str) -> None:
+    info = _explain_ignored_path(ctx, rel_path)
+    if info["ignored"]:
+        src = "system" if info["source"] == "system" else f"{info['source']}:{info['line']} ({info['pattern']})"
+        raise ValidationError(f"Target path is ignored ({src}): {rel_path}", "write.path_ignored")
+
+
+@cli.group()
+def ignore() -> None:
+    """Диагностика каскадных правил .todocignore и системных исключений."""
+
+
+@ignore.command("check", cls=UnifiedCommand)
+@click.argument("paths", nargs=-1)
+@click.option("--stdin", "from_stdin", is_flag=True, help="Читать пути построчно из stdin.")
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+def ignore_check(paths: tuple[str, ...], from_stdin: bool, roots: tuple[str, ...],
+                 output: str, no_input: bool) -> None:
+    """Проверить, какие пути исключены каскадом .todocignore или системными правилами."""
+    raw_paths = list(paths)
+    if from_stdin:
+        raw_paths.extend(line.strip() for line in sys.stdin if line.strip())
+    if not raw_paths:
+        raise TodocError("Pass at least one PATH or --stdin with non-empty input.", EXIT_USAGE, "usage.error")
+    ctx = _single_context(roots, "ignore")
+    items: list[dict[str, Any]] = []
+    for raw in raw_paths:
+        rel = normalize_scope(raw)
+        items.append({"path": rel, **_explain_ignored_path(ctx, rel)})
+    ignored_count = sum(1 for item in items if item["ignored"])
+    _emit_command_result(ctx, {"items": items, "ignored_count": ignored_count}, output)
 
 
 @cli.command("explain-path", cls=UnifiedCommand)
@@ -1615,7 +1768,7 @@ def explain_path(path: str, roots: tuple[str, ...], output: str, no_input: bool)
     for ctx in _contexts(roots):
         payload = ctx.read_index(sections=("folders",))
         folders, documents = payload["folders"], payload["documents"]
-        folder_configs, _cfg_diags = load_folder_configs(ctx.root)
+        folder_configs, _cfg_diags = load_folder_configs(ctx.root, ignore_matcher=ctx.ignore_matcher)
 
         def _ancestor_fields(p: str) -> dict[str, Any]:
             cur = Path(p)  # папка — с самой себя; документ — с его папки
@@ -1640,6 +1793,12 @@ def explain_path(path: str, roots: tuple[str, ...], output: str, no_input: bool)
                           **_ancestor_fields(path)},
                          output)
                 return
+        ig_info = _explain_ignored_path(ctx, path)
+        if ig_info["ignored"]:
+            rule_src = "system" if ig_info["source"] == "system" else f"{ig_info['source']}:{ig_info['line']}"
+            _emit_command_result(ctx, {"path": path, "ignored": True,
+                                       "rule_source": rule_src, "pattern": ig_info["pattern"]}, output)
+            return
     _explain_not_found(roots, path, output)
 
 
@@ -1676,52 +1835,6 @@ def docs(ctx: click.Context) -> None:
     """Document operations."""
 
 
-def _slugify(title: str) -> str:
-    """Слаг файла из заголовка (BUG-006): транслитерация кириллицы, [a-z0-9-], латиница."""
-    lowered = title.strip().lower()
-    translit = "".join(TRANSLIT.get(ch, ch) for ch in lowered)
-    slug = re.sub(r"[^a-z0-9]+", "-", translit).strip("-")
-    return slug or "untitled"
-
-
-def _utc_date() -> str:
-    """UTC calendar date for the ``{date}`` template placeholder (deterministic per day)."""
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-
-def _resolve_document_template(ctx: DatasetContext, doc_type: str | None,
-                               template: str | None) -> tuple[str | None, str | None, str]:
-    """Resolve (doc_type_id, template_text, source) for `docs new`.
-
-    ``--template`` accepts either a doc_type id (uses that type's ``template.<ext>``)
-    or a path inside DATA_ROOT. A type that declares no template yields no text: the
-    document starts as a bare title heading. A type that declares a template which is
-    missing on disk is refused rather than silently degraded.
-    """
-    type_id = doc_type
-    if template:
-        if template in ctx.registry_types.doc_types:
-            type_id = template
-        else:
-            path = _contained_out(ctx.root, template)
-            if not path.is_file():
-                raise ValidationError(f"Template not found: {template}", "types.template_missing")
-            return type_id, path.read_text(encoding="utf-8"), template
-    if type_id is not None and type_id not in ctx.registry_types.doc_types:
-        raise ValidationError(f"Unknown doc_type: {type_id!r}", "types.unknown")
-    if type_id is None:
-        return None, None, "none"
-    descriptor = ctx.registry_types.doc_types[type_id]
-    declared = template_file(ctx.root, ctx.dataset, "doc_type", descriptor)
-    if declared is None:
-        return type_id, None, "type-without-template"
-    if not declared.is_file():
-        raise ValidationError(
-            f"doc_type {type_id!r} declares template {declared.name}, which is missing",
-            "types.template_missing")
-    return type_id, declared.read_text(encoding="utf-8"), _rel_todoc(ctx.root, declared)
-
-
 @docs.command("new", cls=UnifiedCommand)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
@@ -1729,81 +1842,55 @@ def _resolve_document_template(ctx: DatasetContext, doc_type: str | None,
 @click.option("--title", required=True)
 @click.option("--dir", "dir_", default="inbox")
 @click.option("--path", "path_", default=None, help="Явный относительный путь вместо --dir + slug.")
-@click.option("--type", "doc_type", default=None, help="Тип документа: шаблон и структура из папки типа.")
+@click.option("--doc-type", "doc_type", default=None, help="Тип документа: шаблон и структура из папки типа.")
+@click.option("--type", "doc_type_deprecated", default=None, deprecated=True, help="Deprecated: use --doc-type.")
 @click.option("--template", default=None, help="Тип документа или путь к файлу шаблона.")
 @click.option("--attributes-file", help="JSON object with custom document metadata.")
 @click.option("--preview", is_flag=True, help="Show the write plan without creating the file.")
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, dir_: str, path_: str | None,
-             doc_type: str | None, template: str | None, attributes_file: str | None,
-             preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+             doc_type: str | None, doc_type_deprecated: str | None, template: str | None, attributes_file: str | None,
+             preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Create a document from its type's starter template (create-only, no-overwrite)."""
+    doc_type = _type_precondition(doc_type, doc_type_deprecated)
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "docs")
-    slug = _slugify(title)
+    slug = slugify(title)
     rel = path_ or f"{dir_.strip('/')}/{slug}.md"
-    target = _contained_out(ctx.root, rel)
+    target = resolve_output_within(ctx.root, rel)
     if (ctx.root / rel).is_symlink():
         raise ConflictError(f"Target already exists: {rel}", "docs.target_exists")
     rel = target.relative_to(ctx.root).as_posix()
+    _ensure_not_ignored(ctx, rel)
     if target.exists():
         raise ConflictError(f"Target already exists: {rel}", "docs.target_exists")
     is_json = target.suffix.casefold() == ".json"
     if is_json and not title.strip():
         raise ValidationError("Document title must not be empty", "docs.empty_title")
-    type_id, template_text, source = _resolve_document_template(ctx, doc_type, template)
-    extra = _load_patch_file(attributes_file) if attributes_file is not None else {}
+    type_id, template_text, source = resolve_document_template(ctx.root, ctx.registry_types.doc_types, doc_type, template, ctx.dataset)
+    extra = load_patch_file(attributes_file) if attributes_file is not None else {}
     if set(extra) & {"id", "title", "doc_type", "created", "updated", "record_id", "entity_type"}:
         raise ValidationError("--attributes-file cannot override generated identity or dates.", "metadata.protected")
-    today = _utc_date()
+    today = utc_date()
     common = load_metadata_schema(ctx.root)
     typed = _load_schemas(ctx.root, ctx.registry_types, ctx.dataset, "doc_type", _doc_types_of)
     schemas = [(common, SCHEMA_PATH)] if common is not None else []
     if type_id in typed:
         schemas.append(typed[type_id])
-    if is_json:
-        metadata = {"id": f"doc:{rel}", "title": title, "lang": "ru", "created": today, "updated": today}
-        if type_id is not None:
-            metadata["doc_type"] = type_id
-        metadata.update(extra)
-        body: Any = {}
-        if template is not None and template not in ctx.registry_types.doc_types:
-            body, errors = parse_json(template_text or "")
-            if errors:
-                raise ValidationError("The JSON document template must contain valid JSON.", "types.template_invalid")
-        content = json.dumps({"meta": metadata, "body": body}, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-        plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel, new_content=content,
-                         expected_hash=None, new_hash="sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest(),
-                         basis="Create JSON document")
-    else:
-        values = {"title": title, "slug": slug, "date": today, "type_id": type_id or "",
-                  "id": f"doc:{rel}", "format": "markdown"}
-        plan = create_document_plan(ctx.dataset, ctx.registry_types.doc_types, type_id, title, rel,
-                                    template_text, values)
-        original = parse_markdown(plan.new_content).front_matter
-        metadata = normalize_markdown_attributes(original, schemas)
-        if extra:
-            metadata.update(extra)
-            content = rewrite_markdown_attributes(plan.new_content, original, metadata)
-            if normalize_markdown_attributes(parse_markdown(content).front_matter, schemas) != metadata:
-                raise ValidationError("Some attributes cannot be represented in Markdown.", "metadata.invalid_patch")
-            plan = replace(plan, new_content=content,
-                           new_hash="sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest())
-    descriptor = ctx.registry_types.doc_types.get(type_id, {})
-    statuses = descriptor.get("allowed_statuses") or []
-    if "status" in metadata and statuses and metadata["status"] not in statuses:
-        raise ValidationError(f"status must be one of {statuses}.", "docs.status_not_allowed")
-    findings = [f"{pointer}: {message}" for schema, _ in schemas
-                for pointer, message in metadata_errors(metadata, schema, "/meta" if is_json else "")]
-    if findings:
-        raise ValidationError("; ".join(findings), "document.schema_violation")
+    plan, metadata = plan_document_creation(
+        dataset_id=ctx.dataset_id, dataset=ctx.dataset, registry_types=ctx.registry_types.doc_types,
+        title=title, rel=rel, is_json=is_json, type_id=type_id, template_text=template_text,
+        extra=extra, schemas=schemas, slug=slug, today=today,
+        template_is_path=template is not None and template not in ctx.registry_types.doc_types)
     if extra and common is None:
         issues = _check_meta_fields(ctx.dataset_id, rel, metadata)
         if issues:
             raise ValidationError(issues[0].message, issues[0].code)
     plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The document creation plan is stale.", "write.hash_mismatch")
     if not apply_:
         _emit_command_result(ctx, {"plan": plan.preview_dict(), "plan_hash": plan_hash,
@@ -1828,13 +1915,17 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
-@click.option("--type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
+@click.option("--doc-type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
+@click.option("--type", "types_deprecated", multiple=True, deprecated=True, help="Deprecated: use --doc-type.")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--within", default=".")
 @click.option("--tag")
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
 @click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
 @click.option("--file-format", type=click.Choice(["markdown", "json", "csv", "opaque"]))
-@click.option("--attribute", "attributes", type=(str, str), multiple=True, hidden=True)
+@click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--filter-fields", is_flag=True, help="List declared and observed metadata fields in this scope.")
 @click.option("--status", "statuses", multiple=True)
@@ -1848,7 +1939,9 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
 @click.option("--cursor")
 def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
-              types: tuple[str, ...], within: str, tag: str | None, tag_in: tuple[str, ...],
+              types: tuple[str, ...], types_deprecated: tuple[str, ...], dir_types_opt: tuple[str, ...],
+              archive_scope: str | None,
+              within: str, tag: str | None, tag_in: tuple[str, ...],
               tag_all: tuple[str, ...], file_format: str | None,
               attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
               filter_fields: bool, statuses: tuple[str, ...], status_missing: bool,
@@ -1856,6 +1949,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
               include: str | None, exclude: str | None, fields_help: bool,
               view: str, limit: int, cursor: str | None) -> None:
     """List current document metadata. Filter with --attr-NAME 'value1|value2'."""
+    types = _type_precondition(types, types_deprecated)
     meta = _collection_meta()
     if fields_help:
         emit(Envelope(
@@ -1867,7 +1961,8 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
         return
     meta["requested_view"] = view
     try:
-        within = normalize_scope(within)
+        within_paths = normalize_scopes(within)
+        within_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
         allowed = DOCUMENT_LIST_FIELDS + ("attributes",)
         fields = selected_fields(allowed, include, exclude, structural=("id", "path"))
         if include is None:
@@ -1880,8 +1975,21 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within}
-        payload = ctx.read_index(sections=())
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within_meta}
+        payload = ctx.read_index(sections=("folders",))
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        dir_types = parse_pipe_filter(
+            dir_types_opt,
+            allowed=_known_dir_types(ctx, payload),
+            unknown_code="usage.unknown_value",
+        )
+        eff_scope = resolve_archive_scope(
+            archive_scope,
+            explicit_scope=archive_scope is not None,
+            dir_types=dir_types,
+            within_paths=within_paths,
+            folder_types=folder_types,
+        )
         known_types = set(ctx.registry_types.doc_types) | {"unknown"}
         known_types.update(doc["doc_type"] for doc in payload["documents"])
         unknown_types = sorted(set(doc_types) - known_types)
@@ -1898,12 +2006,16 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             raise TodocError(
                 f"Unknown document statuses: {', '.join(unknown_statuses)}.",
                 EXIT_USAGE, "docs.unknown_status")
-        if failures := _document_read_failures(payload, within):
+        if failures := document_read_failures(payload, within):
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         declared = _document_filter_fields(ctx, doc_types)
+        within_arg: str | tuple[str, ...] = within_paths[0] if len(within_paths) == 1 else within_paths
         if filter_fields:
-            candidates = matching_documents(payload["documents"], within, doc_types, file_format)
+            candidates = matching_documents(
+                payload["documents"], within_arg, doc_types, file_format,
+                dir_types=dir_types, archive_scope=eff_scope,
+            )
             observed = {key for doc in candidates for key in doc["attributes"] if isinstance(key, str)}
             emit(Envelope(True, {"meta": meta, "executed": False,
                                  "result": {"fields": sorted(observed | declared.keys()),
@@ -1911,10 +2023,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                           schema_version=2, guidance=guidance_for([])), output)
             return
         items, total, next_cursor = list_documents(
-            payload, types=doc_types, within=within, tag=tag, any_tags=any_tags, all_tags=all_tags,
+            payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
-            origin=origin,
+            origin=origin, dir_types=dir_types, archive_scope=eff_scope,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
@@ -1929,16 +2041,22 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                              diagnostics=diagnostics), output)
 
 
-def _document_read_failures(payload: dict[str, Any], within: str) -> list[dict[str, Any]]:
+def _known_dir_types(ctx: DatasetContext, payload: dict[str, Any]) -> set[str]:
+    known = set(ctx.registry_types.dir_types) | {"unknown"}
+    known.update(f["dir_type"] for f in payload.get("folders") or [])
+    known.update(doc.get("dir_type", "unknown") for doc in payload.get("documents") or [])
+    return known
+
+
+def _document_read_failures(payload: dict[str, Any], within: str | tuple[str, ...]) -> list[dict[str, Any]]:
     codes = {"file.unsupported", "file.permission_denied", "file.unreadable",
              "markdown.front_matter.yaml_unsafe"}
+    scopes = (within,) if isinstance(within, str) else within
     return [
         {**item, "severity": "error"} for item in payload["diagnostics"]
         if item["code"] in codes
-        and (within == "." or item["path"] == within or item["path"].startswith(within + "/"))
+        and any(w == "." or item["path"] == w or item["path"].startswith(w + "/") for w in scopes)
     ]
-
-
 def _document_filter_fields(ctx: DatasetContext, types: tuple[str, ...]) -> dict[str, Any]:
     fields = {key: {"type": "string"} for key in ("id", "title", "doc_type", "lang", "status")}
     fields.update({key: {"type": "string", "format": "date"} for key in ("created", "updated")})
@@ -2003,57 +2121,15 @@ _SEARCH_FIELDS = ("id", "path", "title", "doc_type", "status", "heading_path", "
                   "matched_terms", "snippet")
 
 
-def _search_items_bytes(items: list[dict[str, Any]]) -> int:
-    """UTF-8 bytes of the serialized result items (envelope excluded)."""
-    if not items:
-        return 0
-    return len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
-
-def _trim_first_search_item(item: dict[str, Any], budget: int) -> dict[str, Any] | None:
-    """Largest snippet prefix whose item still fits ``budget``; ``None`` if even metadata does not."""
-    snippet = item.get("snippet")
-    if not isinstance(snippet, dict):
-        return None
-    text = str(snippet.get("text") or "")
-    trial = {**item, "snippet": {**snippet, "text": "", "snippet_truncated": True}}
-    if _search_items_bytes([trial]) > budget:
-        return None
-    best = trial
-    low, high = 0, len(text)
-    while low <= high:
-        middle = (low + high) // 2
-        candidate = {**trial, "snippet": {**trial["snippet"], "text": text[:middle]}}
-        if _search_items_bytes([candidate]) <= budget:
-            best = candidate
-            low = middle + 1
-        else:
-            high = middle - 1
-    return best
-
-
-def _fit_search_items(items: list[dict[str, Any]], budget: int) -> tuple[list[dict[str, Any]], int, bool]:
-    """Keep the highest-ranked hits that fit; trim only the first one when it alone overflows."""
-    kept: list[dict[str, Any]] = []
-    for item in items:
-        candidate = [*kept, item]
-        if _search_items_bytes(candidate) <= budget:
-            kept = candidate
-            continue
-        if not kept:
-            trimmed = _trim_first_search_item(item, budget)
-            if trimmed is not None:
-                kept = [trimmed]
-        break
-    used = _search_items_bytes(kept)
-    return kept, used, used != _search_items_bytes(items)
-
-
 @docs.command("search", cls=AttributeFilterCommand)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
+@click.option("--doc-type", "types", multiple=True, help="Effective document type; separate alternatives by |.")
+@click.option("--type", "types_deprecated", multiple=True, deprecated=True, help="Deprecated: use --doc-type.")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--query")
 @click.option("--budget", type=click.IntRange(min=1),
               help="Maximum UTF-8 bytes of the serialized result items (envelope excluded).")
@@ -2064,21 +2140,24 @@ def _fit_search_items(items: list[dict[str, Any]], budget: int) -> tuple[list[di
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
 @click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
 @click.option("--file-format", type=click.Choice(["markdown", "json", "csv", "opaque"]))
-@click.option("--attribute", "attributes", type=(str, str), multiple=True, hidden=True)
+@click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--view", default="flat")
-def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...], query: str | None,
+def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
+               types_deprecated: tuple[str, ...], dir_types_opt: tuple[str, ...],
+               archive_scope: str | None, query: str | None,
                 budget: int | None, limit: int, within: str, cursor: str | None,
                 tag: str | None, tag_in: tuple[str, ...], tag_all: tuple[str, ...], file_format: str | None,
                 attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                 include: str | None, exclude: str | None, view: str) -> None:
     """Search document text or apply metadata filters with --attr-NAME 'value1|value2'."""
+    types = _type_precondition(types, types_deprecated)
     meta = _collection_meta("docs search", view)
     meta["actual_view"] = "flat"
     budget_meta: dict[str, Any] | None = None
-    if query is None and not any((types, tag, tag_in, tag_all, file_format, attributes, filter_file, within != ".")):
+    if query is None and not any((types, dir_types_opt, archive_scope, tag, tag_in, tag_all, file_format, attributes, filter_file, within != ".")):
         emit(Envelope(True, {
             "meta": meta, "executed": False,
             "result": {"input": "Pass --query or a metadata filter.", "fields": _SEARCH_FIELDS},
@@ -2087,8 +2166,12 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     try:
         if query is not None and not query.strip():
             raise TodocError("--query must not be empty.", EXIT_USAGE, "usage.error")
-        scope = normalize_scope(within)
-        fields = selected_fields(_SEARCH_FIELDS, include, exclude, structural=("id", "path"))
+        within_paths = normalize_scopes(within)
+        scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
+        allowed_fields = _SEARCH_FIELDS + ("dir_type", "archived")
+        fields = selected_fields(allowed_fields, include, exclude, structural=("id", "path"))
+        if include is None:
+            fields = tuple(f for f in fields if f not in ("dir_type", "archived"))
         doc_types = split_values(types)
         any_tags = split_values(part.casefold() for part in tag_in)
         all_tags = split_values(part.casefold() for part in tag_all)
@@ -2096,8 +2179,21 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
-        payload = ctx.read_index(sections=())
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        payload = ctx.read_index(sections=("folders",))
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        dir_types = parse_pipe_filter(
+            dir_types_opt,
+            allowed=_known_dir_types(ctx, payload),
+            unknown_code="usage.unknown_value",
+        )
+        eff_scope = resolve_archive_scope(
+            archive_scope,
+            explicit_scope=archive_scope is not None,
+            dir_types=dir_types,
+            within_paths=within_paths,
+            folder_types=folder_types,
+        )
         known_types = set(ctx.registry_types.doc_types) | {"unknown"}
         known_types.update(doc["doc_type"] for doc in payload["documents"])
         unknown_types = sorted(set(doc_types) - known_types)
@@ -2105,43 +2201,61 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
             raise TodocError(
                 f"Unknown document types: {', '.join(unknown_types)}. See types list.",
                 EXIT_USAGE, "docs.unknown_type")
-        if scope not in ("", ".") and not (ctx.root / scope).is_dir():
-            raise TodocError(f"Path not found in dataset: {scope}", EXIT_USAGE, "usage.path_not_found")
-        if failures := _document_read_failures(payload, scope):
+        for w_path in within_paths:
+            if w_path not in ("", ".") and not (ctx.root / w_path).is_dir():
+                raise TodocError(f"Path not found in dataset: {w_path}", EXIT_USAGE, "usage.path_not_found")
+        if failures := _document_read_failures(payload, within_paths):
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
-        candidates = matching_documents(payload["documents"], scope, doc_types, file_format)
+        within_arg: str | tuple[str, ...] = within_paths[0] if len(within_paths) == 1 else within_paths
+        candidates = matching_documents(
+            payload["documents"], within_arg, doc_types, file_format,
+            dir_types=dir_types, archive_scope=eff_scope,
+        )
         candidates, conditions = select_document_attributes(
             candidates, _document_filter_fields(ctx, doc_types), attributes, filter_file, tag, any_tags, all_tags,
         )
         metadata = {doc["document_id"]: doc for doc in candidates}
-        selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], scope,
-                     doc_types, file_format, tag, any_tags, all_tags, conditions, query]
+        selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], within_arg,
+                     doc_types, dir_types, eff_scope, file_format, tag, any_tags, all_tags, conditions, query]
         if query is None:
             candidates.sort(key=lambda doc: (doc["path"], doc["document_id"]))
             selected, next_cursor = page(candidates, selection, limit, cursor)
             total = len(candidates)
             items = [
-                {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
-                 "doc_type": doc["doc_type"], "status": doc.get("lifecycle_status")}
+                project_fields(
+                    {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
+                     "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
+                     "archived": bool(doc.get("archived", False)),
+                     "status": doc.get("lifecycle_status")},
+                    fields,
+                )
                 for doc in selected
             ]
         else:
             key = selection_key(selection)
             offset = cursor_offset(cursor, key)
             searchable = [doc for doc in candidates if doc["format"] != "opaque"]
-            hits, total, _ = search_documents(ctx.root, searchable, query, limit=limit, budget=None,
-                                             offset=offset, verify_sources=True)
+            hits, total, _ = LexicalRetriever(ctx.root).search(
+                searchable, query, limit=limit, budget=None,
+                offset=offset, verify_sources=True,
+                scope=eff_scope, dir_types=dir_types,
+            )
             if cursor is not None and offset >= total:
                 raise TodocError("Cursor is outside this selection.", EXIT_USAGE, "cursor.invalid")
             items = []
             for hit in hits:
                 doc = metadata.get(hit.id, {})
-                items.append({**hit.to_dict(), "doc_type": doc.get("doc_type"),
-                              "status": doc.get("lifecycle_status")})
+                items.append(project_fields(
+                    {**hit.to_dict(), "doc_type": doc.get("doc_type"),
+                     "dir_type": doc.get("dir_type", "unknown"),
+                     "archived": bool(doc.get("archived", False)),
+                     "status": doc.get("lifecycle_status")},
+                    fields,
+                ))
             next_cursor = next_page_cursor(key, offset + len(items), total)
             if budget is not None:
-                items, used_bytes, exhausted = _fit_search_items(items, budget)
+                items, used_bytes, exhausted = fit_search_items(items, budget)
                 budget_meta = {"limit": budget, "used_bytes": used_bytes, "exhausted": exhausted}
                 if exhausted:
                     next_cursor = (next_page_cursor(key, offset + len(items), total)
@@ -2158,8 +2272,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view for docs search is flat."})
-    response = Envelope.collection(meta, [project_fields(item, fields) for item in items],
-                                   diagnostics=diagnostics)
+    response = Envelope.collection(meta, items, diagnostics=diagnostics)
     if items:
         first_id = items[0]["id"]
         if sum(doc["document_id"] == first_id for doc in payload["documents"]) == 1:
@@ -2230,108 +2343,9 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
     data: dict[str, Any] = {"dataset_id": ctx.dataset_id, "id": doc_id, "path": doc["path"],
                             "format": doc["format"], "doc_type": doc["doc_type"], "hash": doc["hash"],
                             "resolved_from": resolved_from}
-    if budget is not None and doc["format"] in ("json", "csv"):
-        raise TodocError("--budget applies to text projections. Use --pointer or --rows for structured data.",
-                         EXIT_USAGE, "docs.budget_not_applicable")
-    markdown_selections = sum(value is not None for value in (section, anchor, line_range))
-    csv_selection = any(value is not None for value in (columns, rows, where))
-    if (markdown_selections > 1 or (markdown_selections and doc["format"] != "markdown")
-            or (pointer is not None and doc["format"] != "json") or (csv_selection and doc["format"] != "csv")):
-        raise TodocError("Use one selector supported by the file format.", EXIT_USAGE, "docs.invalid_selector")
-    if doc["format"] == "markdown":
-        md = parse_markdown(text)
-        fm = md.front_matter
-        data["tags"] = fm.get("tags")
-        data["updated"] = fm.get("updated")
-        data["related"] = fm.get("related")  # план doc-tags З2: meta-поля в read-выводе
-        if section or anchor:
-            wanted = section or anchor or ""
-            selected = None
-            selected_index = -1
-            for i, h in enumerate(md.headings):
-                if h.title == wanted or h.anchor == wanted:
-                    selected = h
-                    selected_index = i
-                    break
-            if selected is None:
-                raise ValidationError(f"Section not found: {wanted}", "docs.section_not_found")
-            lines = text.splitlines()
-            end_line = len(lines)
-            for h in md.headings[selected_index + 1:]:
-                if h.level <= selected.level:
-                    end_line = h.line - 1
-                    break
-            section_lines = lines[selected.line - 1:end_line]
-            section_text = "\n".join(section_lines)
-            if budget is not None:
-                excerpt = section_text[:budget]
-                window = excerpt.split("\n")
-            else:
-                window = section_lines[:SECTION_MAX_LINES]
-                excerpt = "\n".join(window)
-            data["section"] = selected.title
-            data["heading_path"] = heading_path_for(md.headings, selected_index)
-            data["line_start"] = selected.line
-            data["line_end"] = selected.line + len(window) - 1
-            data["lines"] = window
-            data["section_total_lines"] = len(section_lines)
-            data["truncated"] = len(excerpt) < len(section_text)
-            data["text"] = excerpt
-        elif line_range:
-            start, end = _parse_line_range(line_range)
-            lines = text.splitlines()
-            _check_line_start(start, len(lines), line_range)
-            selected_lines = lines[start - 1:end]
-            requested_text = "\n".join(selected_lines)
-            excerpt = requested_text[:budget]
-            data["lines"] = excerpt.split("\n") if selected_lines else []
-            data["text"] = excerpt
-            data["line_start"] = start
-            data["line_end"] = start + len(data["lines"]) - 1
-            data["line_total"] = len(lines)
-            data["truncated"] = len(excerpt) < len(requested_text)
-        else:
-            data["title"] = md.title
-            data["headings"] = [{"title": h.title, "level": h.level, "line": h.line, "anchor": h.anchor} for h in md.headings]
-            data["text"] = text[: budget or 4000]
-            data["truncated"] = len(data["text"]) < len(text)
-    elif doc["format"] == "json":
-        value, errors = parse_json(text)
-        if errors:
-            raise ValidationError(f"Cannot project invalid JSON: {errors[0]}", "docs.invalid_json")
-        if pointer:
-            try:
-                data["value"] = resolve_pointer(value, pointer)
-            except (KeyError, IndexError, ValueError) as exc:
-                raise ValidationError(f"Pointer not found: {pointer}: {exc}", "docs.pointer_not_found") from exc
-        else:
-            data["value"] = value
-    elif doc["format"] == "csv":
-        csv_doc = parse_csv(text)
-        if csv_doc.errors:
-            raise ValidationError(f"Cannot project invalid CSV: {csv_doc.errors[0]}", "docs.invalid_csv")
-        cols = [c.strip() for c in columns.split(",")] if columns else csv_doc.headers
-        if set(cols) - set(csv_doc.headers):
-            raise TodocError("Unknown CSV column.", EXIT_USAGE, "docs.invalid_selector")
-        # Сначала отбор, потом окно: --rows 3 --where k=v должен вернуть три
-        # подходящие строки, а не три первые с последующей фильтрацией (P1-5).
-        selected_rows = csv_doc.rows
-        if where:
-            key, equals, val = where.partition("=")
-            if not equals or key.strip() not in csv_doc.headers:
-                raise TodocError("--where expects a valid COLUMN=VALUE.", EXIT_USAGE, "docs.invalid_selector")
-            selected_rows = [r for r in selected_rows if str(r.get(key.strip(), "")) == val.strip()]
-        matched = len(selected_rows)
-        if rows is not None:
-            selected_rows = selected_rows[:rows]
-        data["columns"] = cols
-        data["rows"] = [{c: r.get(c, "") for c in cols} for r in selected_rows]
-        data["total"] = len(csv_doc.rows)
-        data["matched"] = matched
-        data["truncated"] = matched > len(selected_rows)
-    else:
-        data["text"] = text[: budget or 4000]
-        data["truncated"] = len(data["text"]) < len(text)
+    data.update(project_document(
+        doc, text, section=section, anchor=anchor, line_range=line_range,
+        pointer=pointer, columns=columns, rows=rows, where=where, budget=budget))
     provenance = ("dataset_id", "id", "path", "format", "doc_type", "hash",
                   "section", "heading_path", "line_start", "line_end", "section_total_lines", "truncated")
     if include is not None and doc["format"] in ("markdown", "json"):
@@ -2365,11 +2379,15 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
 @click.option("--within", default=".")
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str, no_input: bool,
-                 within: str, include: str | None, exclude: str | None, cursor: str | None) -> None:
+                 within: str, dir_types_opt: tuple[str, ...], archive_scope: str | None,
+                 include: str | None, exclude: str | None, cursor: str | None) -> None:
     """Rank folders using their declared titles, tags and aliases."""
     meta = _collection_meta("docs suggest")
     if q is None:
@@ -2379,11 +2397,37 @@ def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str,
     if not q.strip():
         raise TodocError("Пустой запрос: укажите --query.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "docs")
-    scope = normalize_scope(within)
-    meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
+    within_paths = normalize_scopes(within)
+    scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+    payload = ctx.read_index(sections=("folders",))
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    dir_types = parse_pipe_filter(
+        dir_types_opt,
+        allowed=_known_dir_types(ctx, payload),
+        unknown_code="usage.unknown_value",
+    )
+    eff_scope = resolve_archive_scope(
+        archive_scope,
+        explicit_scope=archive_scope is not None,
+        dir_types=dir_types,
+        within_paths=within_paths,
+        folder_types=folder_types,
+    )
     folder_configs, findings = load_folder_configs(ctx.root)
-    related = {key: config for key, config in folder_configs.items()
-               if scope == "." or key == scope or key.startswith(scope + "/")}
+    related = {}
+    for key, config in folder_configs.items():
+        if not any(w == "." or key == w or key.startswith(w + "/") for w in within_paths):
+            continue
+        f_arch = is_archived_path(key, folder_types)
+        f_dtype = folder_types.get(key, "unknown")
+        if f_dtype == "unknown":
+            f_dtype = effective_dir_type(key, folder_types)
+        if not matches_scope(f_arch, eff_scope):
+            continue
+        if not matches_dir_types(f_dtype, f_arch, dir_types):
+            continue
+        related[key] = config
     if findings:
         errors = [{**finding, "severity": "error"} for finding in findings]
         emit(Envelope.collection(meta, [], diagnostics=errors), output)
@@ -2391,8 +2435,10 @@ def docs_suggest(roots: tuple[str, ...], q: str | None, limit: int, output: str,
     candidates, discarded = score_folder_configs(related, q)
     fields = selected_fields(("path", "title", "description", "score", "reason", "order"),
                              include, exclude, structural=("path",))
-    selected, next_cursor = page(candidates, [2, "docs suggest", ctx.dataset_id, scope, q, candidates, discarded],
-                                 limit, cursor)
+    selected, next_cursor = page(
+        candidates, [2, "docs suggest", ctx.dataset_id, within_paths, dir_types, eff_scope, q, candidates, discarded],
+        limit, cursor,
+    )
     meta.update(complete=True, total=len(candidates), returned=len(selected), truncated=next_cursor is not None,
                 next_cursor=next_cursor, query=q, threshold=0.25, discarded_total=len(discarded))
     response = Envelope.result(meta, {"items": [project_fields(row, fields) for row in selected],
@@ -2425,12 +2471,12 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
         fields = selected_fields(("source", "target", "kind", "line", "column"), include, exclude,
                                  structural=("source", "line", "column"))
         payload = ctx.read_index(sections=("records",))
-        if failures := _document_read_failures(payload, scope):
+        if failures := document_read_failures(payload, scope):
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         documents = payload["documents"]
-        paths = {doc["path"] for doc in documents}
         record_ids = {record["record_id"] for record in payload["records"]}
+        paths = {doc["path"] for doc in documents}
         by_basename, _ = _basename_index(paths)
         total_links = 0
         broken = []
@@ -2448,7 +2494,12 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
                     if target is None:
                         continue
                     kind = "md"
-                    exists = target in paths
+                    exists = target in paths or link.target in record_ids
+                    if (not exists and ctx.ignore_matcher.has_rules
+                            and (source.startswith(("skills/", "skill/"))
+                                 or doc.get("doc_type") in {"agent-skill", "agent_skill", "skill"})):
+                        disk_target = ctx.root / target
+                        exists = is_within_root(ctx.root, disk_target) and disk_target.exists()
                 total_links += 1
                 if not exists:
                     broken.append({"source": source, "target": link.target, "kind": kind,
@@ -2468,6 +2519,9 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
 @click.option("--within", default=None)
+@click.option("--dir-type", "dir_types_opt", multiple=True, help="Effective directory type; separate alternatives by |.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (default: active).")
 @click.option("--depth", "--max-depth", "max_depth", type=click.IntRange(min=0), default=3)
 @click.option("--limit", type=click.IntRange(1, 1000), default=50)
 @click.option("--cursor")
@@ -2477,6 +2531,7 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--match", "match_q", default=None,
               help="Фильтр папок Фазой A скоринга (.config.json): score ≥ 0.25, порядок score → order → путь.")
 def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None,
+              dir_types_opt: tuple[str, ...], archive_scope: str | None,
               max_depth: int, limit: int, cursor: str | None, match_q: str | None,
               view: str, include: str | None, exclude: str | None) -> None:
     """Compact derived outline (folders + documents)."""
@@ -2484,9 +2539,11 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
     actual_view = view if view in ("tree", "flat") else "tree"
     meta["actual_view"] = actual_view
     try:
-        scope = normalize_scope(within or ".")
+        within_paths = normalize_scopes(within or ".")
+        tree_root = within_paths[0] if len(within_paths) == 1 else "."
+        scope_meta: str | list[str] = within_paths[0] if len(within_paths) == 1 else list(within_paths)
         fields = selected_fields(
-            ("id", "path", "kind", "title", "description", "order", "dir_type", "doc_type",
+            ("id", "path", "kind", "title", "description", "order", "dir_type", "archived", "doc_type",
              "format", "status", "parse_status", "tags", "updated", "hash"),
             include, exclude, structural=("id", "path", "kind"),
         )
@@ -2494,13 +2551,15 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
-        items, cfg_diags, digest = _tree_items(ctx, scope, max_depth, match_q)
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        items, cfg_diags, digest, eff_scope, dir_types = _tree_items(
+            ctx, within_paths, max_depth, match_q, dir_types_opt=dir_types_opt, archive_scope=archive_scope,
+        )
         if any(diagnostic["severity"] == "error" for diagnostic in cfg_diags):
             emit(Envelope.collection(meta, [], diagnostics=cfg_diags), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         rows, next_cursor = page(
-            items, [2, "docs tree", ctx.dataset_id, digest, scope, max_depth, match_q, items, cfg_diags],
+            items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q, items, cfg_diags],
             limit, cursor,
         )
     except TodocError as exc:
@@ -2512,15 +2571,52 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         cfg_diags.append({"code": "view.fallback", "severity": "info", "path": "",
                           "message": "The available views for docs tree are tree and flat."})
     projected = [project_fields(row, fields) for row in rows]
-    result = {"items": projected} if actual_view == "flat" else {"root": folder_tree(scope, projected)}
+    result = {"items": projected} if actual_view == "flat" else {"root": folder_tree(tree_root, projected)}
     emit(Envelope.result(meta, result, diagnostics=cfg_diags), output)
 
 
-def _tree_items(ctx: DatasetContext, scope: str, depth: int, match_q: str | None
-                ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
+def _tree_items(
+    ctx: DatasetContext,
+    within_paths: tuple[str, ...],
+    depth: int,
+    match_q: str | None,
+    *,
+    dir_types_opt: tuple[str, ...] = (),
+    archive_scope: str | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str, str, tuple[str, ...]]:
     payload = ctx.read_index(sections=("folders",))
-    folders = [dict(f) for f in payload["folders"] if within_depth(f["path"], scope, depth)]
-    documents = [d for d in payload["documents"] if within_depth(d["path"], scope, depth)]
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    dir_types = parse_pipe_filter(
+        dir_types_opt,
+        allowed=_known_dir_types(ctx, payload),
+        unknown_code="usage.unknown_value",
+    )
+    eff_scope = resolve_archive_scope(
+        archive_scope,
+        explicit_scope=archive_scope is not None,
+        dir_types=dir_types,
+        within_paths=within_paths,
+        folder_types=folder_types,
+    )
+    folders = []
+    for raw_f in payload["folders"]:
+        if not any(within_depth(raw_f["path"], w, depth) for w in within_paths):
+            continue
+        f_arch = is_archived_path(raw_f["path"], folder_types)
+        f_dtype = raw_f["dir_type"] if raw_f["dir_type"] != "unknown" else effective_dir_type(raw_f["path"], folder_types)
+        if not matches_scope(f_arch, eff_scope):
+            continue
+        if not matches_dir_types(f_dtype, f_arch, dir_types):
+            continue
+        f = dict(raw_f)
+        f["archived"] = f_arch
+        folders.append(f)
+    documents = [
+        d for d in payload["documents"]
+        if any(within_depth(d["path"], w, depth) for w in within_paths)
+        and matches_scope(bool(d.get("archived", False)), eff_scope)
+        and matches_dir_types(str(d.get("dir_type", "unknown")), bool(d.get("archived", False)), dir_types)
+    ]
     folder_configs, cfg_diags = load_folder_configs(ctx.root)
     for f in folders:  # плоские поля из .config.json ближайшего СВОЕГО конфига (null без него)
         fc = folder_configs.get(f["path"])
@@ -2537,7 +2633,7 @@ def _tree_items(ctx: DatasetContext, scope: str, depth: int, match_q: str | None
         **d, "id": d["document_id"], "kind": "document", "parse_status": d["status"],
         "status": d.get("lifecycle_status"),
     } for d in documents)
-    return items, cfg_diags + _document_read_failures(payload, scope), payload["corpus_digest"]
+    return items, cfg_diags + _document_read_failures(payload, within_paths), payload["corpus_digest"], eff_scope, dir_types
 
 
 _FLOW_SECTIONS = ("state", "table", "mermaid", "lineage", "terms")
@@ -2575,10 +2671,11 @@ def docs_flow() -> None:
 @click.option("--write", "write_path", default=None, help="Материализовать витрину в файл (fm derived_from).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_id: str,
                      section: str | None, write_path: str | None, preview: bool, apply_: bool,
-                     if_plan_hash: str | None) -> None:
+                     if_hash: str | None, if_plan_hash: str | None) -> None:
     """Витрина флоу из записи: state machine, таблица решений (Режим), mermaid, lineage, термины."""
     del no_input
     _check_action_flags(preview, apply_)
@@ -2599,7 +2696,7 @@ def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_i
         return
     if write_path:
         rel = normalize_scope(write_path)
-        _contained_out(ctx.root, rel)  # --write не выходит за DATA_ROOT
+        resolve_output_within(ctx.root, rel)  # --write не выходит за DATA_ROOT
         target = ctx.root / rel
         expected_hash: str | None = None
         if target.is_file():
@@ -2626,7 +2723,8 @@ def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_i
                          expected_hash=expected_hash, new_hash=new_hash,
                          basis=f"flow render --write {flow_id}")
         plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-        if if_plan_hash is not None and if_plan_hash != plan_hash:
+        if_hash = _cas_precondition(if_hash, if_plan_hash)
+        if if_hash is not None and if_hash != plan_hash:
             raise ConflictError("The generated artifact plan is stale.", "write.hash_mismatch")
         if not apply_:
             _emit_command_result(ctx, {"path": rel, "plan": plan.preview_dict(), "plan_hash": plan_hash,
@@ -2678,9 +2776,10 @@ def docs_flow_walk(roots: tuple[str, ...], output: str, no_input: bool, flow_id:
 @click.option("--set", "set_value", default=None, help="Новое значение статуса (без --set — чтение).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str,
-                set_value: str | None, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                set_value: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Чтение/смена статуса md-документа: fm `status`, набор — allowed_statuses его doc_type.
 
     План «скилы-взаимодействия» З2: точечная замена строки статуса без перестройки
@@ -2726,14 +2825,15 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str
     new_lines[status_idx] = f"status: {value}"
     updated_idx = next((i for i in range(1, end) if new_lines[i].startswith("updated:")), None)
     if updated_idx is not None:
-        new_lines[updated_idx] = f"updated: {_utc_date()}"
+        new_lines[updated_idx] = f"updated: {utc_date()}"
     content = "\n".join(new_lines) + ("\n" if text.endswith("\n") else "")
     new_hash = "sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest()
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=doc["path"], new_content=content,
                      expected_hash=file_hash(ctx.root / doc["path"]), new_hash=new_hash,
                      basis=f"docs status --set {doc_id} -> {value}")
     plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The status plan is stale.", "write.hash_mismatch")
     if not apply_:
         _emit_command_result(ctx, {"id": doc_id, "status": value, "plan_hash": plan_hash,
@@ -2746,48 +2846,6 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str
              output,
              next_actions=[{"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
                             "purpose": "Проверить набор после смены статуса"}])
-
-
-def _load_patch_file(path: str) -> dict[str, Any]:
-    try:
-        text = Path(path).read_text(encoding="utf-8")
-    except (OSError, UnicodeError) as exc:
-        raise TodocError(f"Не удалось прочитать --patch-file {path}: {exc}", EXIT_USAGE, "usage.error") from exc
-    value, errors = parse_json(text)
-    if errors or not isinstance(value, dict):
-        raise ValidationError("Patch file must contain a valid JSON object.", "edit.invalid_patch")
-    return value
-
-
-def _execute_metadata_patch(
-    ctx: DatasetContext, entry: dict[str, Any], file_format: str, operations: Any,
-    schemas: list[tuple[dict[str, Any], str]], output: str, if_hash: str | None, apply_: bool,
-    *, record: bool = False, allowed_statuses: list[str] | None = None,
-) -> None:
-    plan, previous, attributes = plan_metadata_patch(
-        ctx.root, ctx.dataset_id, entry, file_format, operations, schemas, record=record,
-        allowed_statuses=allowed_statuses,
-    )
-    if not record and not any(source == SCHEMA_PATH for _schema, source in schemas):
-        findings = _check_meta_fields(ctx.dataset_id, entry["path"], attributes)
-        if findings:
-            raise ValidationError(findings[0].message, findings[0].code)
-    if if_hash is not None and if_hash != plan.expected_hash:
-        raise ConflictError("The metadata preview is stale.", "write.hash_mismatch")
-    if apply_ and if_hash is None:
-        raise TodocError("Pass the preview hash with --if-hash.", EXIT_USAGE, "usage.error")
-    if apply_ and plan.expected_hash != plan.new_hash:
-        apply_write_plan(ctx.root, plan, expected_hash=if_hash, history=ctx.history_recorder(),
-                         parse_cache=ctx.parse_cache)
-        ctx.ensure_index()
-    before = json.dumps(previous, ensure_ascii=False, indent=2).splitlines()
-    after = json.dumps(attributes, ensure_ascii=False, indent=2).splitlines()
-    meta = {"command": "records edit" if record else "docs edit",
-            "scope": {"dataset_id": ctx.dataset_id, "path": entry["path"]}}
-    result = {"preview": not apply_, "applied": apply_, "attributes": attributes,
-              "expected_hash": plan.expected_hash, "new_hash": plan.new_hash,
-              "diff": "\n".join(difflib.unified_diff(before, after, "before", "after", lineterm=""))}
-    emit(Envelope.result(meta, result), output)
 
 
 @docs.command("edit", cls=UnifiedCommand)
@@ -2807,7 +2865,7 @@ def docs_edit(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str, 
     doc = next((d for d in payload["documents"] if d["document_id"] == doc_id), None)
     if doc is None:
         raise ValidationError(f"Document not found: {doc_id}", "docs.not_found")
-    patch = _load_patch_file(patch_file)
+    patch = load_patch_file(patch_file)
     if "metadata" in patch:
         matches = [item for item in payload["documents"] if item["document_id"] == doc_id]
         if len(matches) != 1:
@@ -2820,8 +2878,10 @@ def docs_edit(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str, 
         if doc["doc_type"] in typed:
             schemas.append(typed[doc["doc_type"]])
         descriptor = ctx.registry_types.doc_types.get(doc["doc_type"], {})
-        _execute_metadata_patch(ctx, doc, doc["format"], patch["metadata"], schemas, output,
-                                if_hash, apply_, allowed_statuses=descriptor.get("allowed_statuses"))
+        execute_metadata_patch(ctx.root, ctx.dataset_id, doc, doc["format"], patch["metadata"], schemas,
+                               ctx.history_recorder(), ctx.parse_cache, output, if_hash, apply_,
+                               allowed_statuses=descriptor.get("allowed_statuses"),
+                               schema_path=SCHEMA_PATH, check_meta_fields=_check_meta_fields)
         return
     ops = patch.get("ops") or []
     if not isinstance(ops, list) or any(not isinstance(op, dict) for op in ops) or (preview and apply_):
@@ -2862,7 +2922,7 @@ def records_edit(roots: tuple[str, ...], output: str, record_id: str, patch_file
                  if_hash: str | None, preview: bool, apply_: bool) -> None:
     """Preview or apply a structured patch to a typed record."""
     ctx = _single_context(roots, "records")
-    patch = _load_patch_file(patch_file)
+    patch = load_patch_file(patch_file)
     if set(patch) != {"metadata"} or (preview and apply_):
         raise ValidationError("Expected one metadata patch and one mode.", "edit.invalid_patch")
     matches = [item for item in ctx.read_index(sections=("records",))["records"] if item["record_id"] == record_id]
@@ -2875,21 +2935,29 @@ def records_edit(roots: tuple[str, ...], output: str, record_id: str, patch_file
     schemas: list[tuple[dict[str, Any], str]] = [({"required": required}, "record descriptor")]
     if schema is not None:
         schemas.append((schema, "record schema"))
-    _execute_metadata_patch(ctx, record, "json", patch["metadata"], schemas, output, if_hash, apply_, record=True)
+    execute_metadata_patch(ctx.root, ctx.dataset_id, record, "json", patch["metadata"], schemas,
+                           ctx.history_recorder(), ctx.parse_cache, output, if_hash, apply_,
+                           record=True, schema_path="", check_meta_fields=_check_meta_fields)
 
 
 @records.command("create", cls=UnifiedCommand)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--type", "entity_type", required=True)
+@click.option("--entity-type", "entity_type", default=None, help="Entity type of the new record.")
+@click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
 @click.option("--input-file", required=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
-def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str, input_file: str,
-                   preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
+def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None,
+                   entity_type_deprecated: str | None, input_file: str,
+                   preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Create-only new JSON record (preview default)."""
+    entity_type = _type_precondition(entity_type, entity_type_deprecated)
+    if entity_type is None:
+        raise TodocError("--entity-type is required.", EXIT_USAGE, "usage.error")
     if preview and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
@@ -2902,8 +2970,10 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     schema = _record_schema(ctx, entity_type)
     plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types, record, existing_ids, existing_paths,
                               schema)
+    _ensure_not_ignored(ctx, plan.target_path)
     plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The record creation plan is stale.", "write.hash_mismatch")
     if not apply_:
         _emit_command_result(ctx, {"preview": True, "plan": plan.preview_dict(), "plan_hash": plan_hash}, output)
@@ -2921,11 +2991,12 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
 @click.option("--pointer", required=True, help="Путь ребра: /relations/N")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
-@click.option("--expected-hash", default=None)
+@click.option("--if-hash", "if_hash", default=None, help="Canonic CAS precondition hash (plan).")
+@click.option("--if-plan-hash", "if_plan_hash", deprecated=True, help="Deprecated: use --if-hash.")
+@click.option("--expected-hash", "expected_hash", default=None, deprecated=True, help="Deprecated: use --if-hash.")
 def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, record_id: str,
-                          pointer: str, preview: bool, apply_: bool, expected_hash: str | None,
-                          if_plan_hash: str | None) -> None:
+                          pointer: str, preview: bool, apply_: bool, if_hash: str | None,
+                          expected_hash: str | None, if_plan_hash: str | None) -> None:
     """Точечный откат ребра из ревизий журнала (preview по умолчанию)."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "records")
@@ -2936,7 +3007,8 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
     plan = plan_undo_relation(ctx.root, record["path"], pointer, store=ctx.history_store)
     current_hash = record["hash"]
     plan_hash = selection_key([ctx.dataset_id, current_hash, plan])
-    if ((if_plan_hash is not None and if_plan_hash != plan_hash)
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if ((if_hash is not None and if_hash != plan_hash)
             or (expected_hash is not None and expected_hash != current_hash)):
         raise ConflictError("The relation undo plan is stale.", "write.hash_mismatch")
     if not apply_:
@@ -2955,12 +3027,15 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--type", "entity_type", default=None)
+@click.option("--entity-type", "entity_type", default=None)
+@click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="active", show_default=True,
+              help="Archive visibility scope.")
 @click.option("--since", default=None)
 @click.option("--until", default=None)
 @click.option("--relation", default=None)
 @click.option("--limit", type=click.IntRange(1, 1000), default=200)
-@click.option("--attribute", "attributes", type=(str, str), multiple=True, hidden=True)
+@click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
 @click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
@@ -2968,12 +3043,14 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
-def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None, since: str | None,
+def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None,
+                 entity_type_deprecated: str | None, archive_scope: str, since: str | None,
                  until: str | None, relation: str | None, limit: int,
                  attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                  tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
                  include: str | None, exclude: str | None, cursor: str | None) -> None:
     """List records with optional filters."""
+    entity_type = _type_precondition(entity_type, entity_type_deprecated)
     ctx = _single_context(roots, "records")
     _require_record_type(ctx, entity_type)
     payload = ctx.read_index(sections=("records", "relations"))
@@ -2982,7 +3059,8 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
         filters["date"] = {"$gte": since}
     if until:
         filters.setdefault("date", {})["$lte"] = until
-    candidates, predicate = _select_records(ctx, payload["records"], entity_type,
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), archive_scope)]
+    candidates, predicate = _select_records(ctx, scoped_records, entity_type,
                                              attributes, filter_file, tag_in, tag_all)
     if relation:
         rel_type, equals, target = relation.partition("=")
@@ -2992,11 +3070,11 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
                        if edge["type_id"] == rel_type and edge["target_id"] == target}
         candidates = [record for record in candidates if record["record_id"] in allowed_ids]
     try:
-        items, _total, _truncated = query_records(candidates, entity_type, filters, len(candidates))
+        items, _total, _truncated = query_records(candidates, entity_type, filters, len(candidates), scope=archive_scope)
     except TypeError as exc:
         raise ValidationError(f"Cannot compare record dates: {exc}", "filter.invalid") from exc
     _emit_records_page(ctx, payload, items, "records list", output, limit, cursor, view,
-                       include, exclude, [entity_type, since, until, relation, predicate])
+                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate])
 
 
 @records.command("status", cls=UnifiedCommand)
@@ -3007,9 +3085,10 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
 @click.option("--set", "set_value", default=None, help="Новое значение статуса (без --set — чтение).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_id: str,
-                   set_value: str | None, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                   set_value: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.
 
     План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса
@@ -3052,7 +3131,8 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
                      expected_hash=file_hash(target), new_hash=new_hash,
                      basis=f"records status --set {record_id} -> {value}")
     plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The status plan is stale.", "write.hash_mismatch")
     if not apply_:
         _emit_command_result(ctx, {"id": record_id, "status": value, "plan_hash": plan_hash,
@@ -3072,8 +3152,10 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--query-file")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Archive visibility scope (overrides QuerySpec scope; default: active).")
 @click.option("--as-of", "as_of", default=None, help="Только записи, бывшие правдой на этот момент.")
-@click.option("--attribute", "attributes", type=(str, str), multiple=True, hidden=True)
+@click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
 @click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
@@ -3082,27 +3164,30 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_file: str | None,
-                  as_of: str | None, attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
-                  tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
+                  archive_scope: str | None, as_of: str | None, attributes: tuple[tuple[str, str], ...],
+                  filter_file: Path | None, tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
                   include: str | None, exclude: str | None, cursor: str | None) -> None:
     """Run a saved QuerySpec and optional metadata conditions."""
-    if query_file is None and not any((attributes, filter_file, tag_in, tag_all)):
+    if query_file is None and not any((attributes, filter_file, tag_in, tag_all, archive_scope)):
         raise TodocError("Pass --query-file or a metadata filter.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
     spec = _query_spec(query_file) if query_file is not None else {}
+    eff_scope = archive_scope if archive_scope is not None else str(spec.get("scope", "active"))
     _require_record_type(ctx, spec.get("entity_type"))
     payload = ctx.read_index(sections=("records",))
-    candidates, predicate = _select_records(ctx, payload["records"], spec.get("entity_type"),
+    scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), eff_scope)]
+    candidates, predicate = _select_records(ctx, scoped_records, spec.get("entity_type"),
                                              attributes, filter_file, tag_in, tag_all)
     try:
         items, _total, _truncated = query_records(candidates, spec.get("entity_type"),
-                                                  spec.get("filters"), len(candidates), as_of=as_of)
+                                                  spec.get("filters"), len(candidates), as_of=as_of, scope=eff_scope)
     except InvalidInstant as exc:
         raise ValidationError(str(exc), "temporal.invalid_instant") from exc
     except TypeError as exc:
         raise ValidationError(f"Cannot compare QuerySpec operands: {exc}", "query.invalid_file") from exc
     _emit_records_page(ctx, payload, items, "records query", output, spec.get("limit", 200), cursor, view,
-                       include, exclude, [spec.get("entity_type"), spec.get("filters"), as_of, predicate], as_of=as_of)
+                       include, exclude, [spec.get("entity_type"), spec.get("filters"), eff_scope, as_of, predicate],
+                       as_of=as_of)
 
 
 def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
@@ -3121,11 +3206,13 @@ def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list
     meta["scope"] = {"dataset_id": ctx.dataset_id}
     if command == "records query":
         meta["as_of"] = as_of
-    if failures := _document_read_failures(payload, "."):
+    if failures := document_read_failures(payload, "."):
         emit(Envelope.collection(meta, [], diagnostics=failures), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
-    fields = selected_fields(("record_id", "entity_type", "dataset_id", "path", "hash", "data"),
-                             include, exclude, structural=("record_id", "path"))
+    allowed_fields = ("record_id", "entity_type", "dataset_id", "path", "hash", "data", "dir_type", "archived")
+    fields = selected_fields(allowed_fields, include, exclude, structural=("record_id", "path"))
+    if include is None:
+        fields = tuple(f for f in fields if f not in ("dir_type", "archived"))
     identities = [(item["path"], item["record_id"]) for item in items]
     rows, next_cursor = page(
         items, [2, command, ctx.dataset_id, payload["corpus_digest"], selection, identities], limit, cursor,
@@ -3151,7 +3238,7 @@ def _query_spec(path: str) -> dict[str, Any]:
     return value
 
 
-_QUERY_SPEC_KEYS = frozenset({"schema_version", "name", "entity_type", "filters", "limit", "sort_hint"})
+_QUERY_SPEC_KEYS = frozenset({"schema_version", "name", "entity_type", "filters", "limit", "sort_hint", "scope"})
 _QUERY_OPERATORS = frozenset({"$in", "$gte", "$lte"})
 
 
@@ -3167,6 +3254,8 @@ def _query_spec_problem(value: Any, errors: list[str] | None) -> str | None:
     for key in ("name", "sort_hint"):
         if key in value and not isinstance(value[key], str):
             return f"{key} must be a string"
+    if "scope" in value and value["scope"] not in SCOPES:
+        return f"scope must be one of {', '.join(SCOPES)}"
     entity_type = value.get("entity_type")
     if entity_type is not None and (not isinstance(entity_type, str) or not entity_type.strip()):
         return "entity_type must be a non-empty string"
@@ -3238,6 +3327,25 @@ def _select_records(
     schemas = {name: schema for name, (schema, _source) in loaded.items()
                if entity_type is None or name == entity_type}
     declared = {key: value for schema in schemas.values() for key, value in schema.get("properties", {}).items()}
+    conditions: tuple[tuple[str, str, Any], ...] | list[Any]
+    expression = filter_file_expression(filter_file)
+    if expression is not None:
+        conditions = compile_expression(
+            [item["data"] for item in candidates], declared, attributes, filter_file,
+        )
+        any_tags = split_values(part.casefold() for part in tag_in)
+        all_tags = split_values(part.casefold() for part in tag_all)
+        tag_fields = {key: schema.get("x-todoc-tag-field", "tags") for key, schema in schemas.items()}
+
+        def tags(item: dict[str, Any]) -> list[str]:
+            field = tag_fields.get(item["entity_type"], "tags")
+            values = item["data"].get(field) if isinstance(field, str) else None
+            return [tag for tag in values if isinstance(tag, str)] if isinstance(values, list) else []
+
+        selected = [item for item in candidates
+                    if matches_expression(item["data"], conditions)
+                    and tag_matches(tags(item), any_tags, all_tags)]
+        return selected, [asdict(conditions), any_tags, all_tags]
     conditions = compile_conditions([item["data"] for item in candidates], declared, attributes, filter_file)
     any_tags = split_values(part.casefold() for part in tag_in)
     all_tags = split_values(part.casefold() for part in tag_all)
@@ -3259,30 +3367,40 @@ def _select_records(
 @click.option("--no-input", is_flag=True)
 @click.option("--metric", required=True)
 @click.option("--group-by", default=None)
-@click.option("--type", "entity_type", required=True)
+@click.option("--entity-type", "entity_type", default=None, help="Entity type to aggregate.")
+@click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="active", show_default=True,
+              help="Archive visibility scope.")
 @click.option("--view", default="flat")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
 @click.option("--cursor")
 def records_aggregate(roots: tuple[str, ...], output: str, no_input: bool, metric: str,
-                      group_by: str | None, entity_type: str, view: str, include: str | None,
+                      group_by: str | None, entity_type: str | None, entity_type_deprecated: str | None,
+                      archive_scope: str, view: str, include: str | None,
                       exclude: str | None, limit: int, cursor: str | None) -> None:
     """Sum a numeric field with units and source records for each group."""
+    entity_type = _type_precondition(entity_type, entity_type_deprecated)
+    if entity_type is None:
+        raise TodocError("--entity-type is required.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
     payload = ctx.read_index(sections=("records",))
     descriptor = _entity_types_of(ctx.registry_types).get(entity_type) or {}
     metric_fields = descriptor.get("metric_fields")
     spec = metric_fields.get(metric) if isinstance(metric_fields, dict) else None
     result = aggregate_records(payload["records"], entity_type, metric, group_by,
-                               metric_spec=spec if isinstance(spec, dict) else None)
+                               metric_spec=spec if isinstance(spec, dict) else None, scope=archive_scope)
     rows = [{"group": key, "value": result["groups"][key], "unit": result["group_units"][key],
              "incoming_ids": result["group_incoming_ids"][key]} for key in sorted(result["groups"])]
     fields = selected_fields(("group", "value", "unit", "incoming_ids"), include, exclude,
                              structural=("group",))
     meta = _collection_meta("records aggregate")
-    meta.update(scope={"dataset_id": ctx.dataset_id, "type": entity_type, "metric": metric, "group_by": group_by},
-                requested_view=view)
+    meta.update(
+        scope={"dataset_id": ctx.dataset_id, "type": entity_type, "metric": metric, "group_by": group_by,
+               "archive_scope": archive_scope},
+        requested_view=view,
+    )
     items, next_cursor = page(rows, [2, "records aggregate", meta["scope"], payload["corpus_digest"], spec],
                               limit, cursor)
     meta.update(complete=True, total=len(rows), returned=len(items),
@@ -3357,10 +3475,11 @@ def interop() -> None:
               help="Путь экспорта относительно корня (только exports/…); без него артефакт печатается в stdout.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: str,
                    record_id: str | None, write_path: str | None, preview: bool, apply_: bool,
-                     if_plan_hash: str | None) -> None:
+                     if_hash: str | None, if_plan_hash: str | None) -> None:
     """Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).
 
     Без --write артефакт печатается в stdout; с --write — markdown-документ в
@@ -3378,7 +3497,7 @@ def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: st
         _emit_command_result(ctx, {"kind": kind, "record_id": record_id,
                   "id": doc_id, "artifact": artifact, "anchors": anchors}, output)
         return
-    target = _contained_out(ctx.root, write_path)
+    target = resolve_output_within(ctx.root, write_path)
     rel = target.relative_to(ctx.root).as_posix()
     if not rel.startswith("exports/") or len(rel) <= len("exports/"):
         raise TodocError(f"--write принимает путь только внутри exports/: {rel!r}",
@@ -3394,13 +3513,14 @@ def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: st
                 "interop.target_not_derived")
         expected_hash = file_hash(target)
     content = build_export_doc(doc_id=doc_id, title=title, kind=kind, anchors=anchors,
-                               artifact=artifact, lang=lang, today=_utc_date())
+                               artifact=artifact, lang=lang, today=utc_date())
     new_hash = "sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest()
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel, new_content=content,
                      expected_hash=expected_hash, new_hash=new_hash,
                      basis=f"interop export {kind} {record_id or '(glossary)'}")
     plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The generated artifact plan is stale.", "write.hash_mismatch")
     if not apply_:
         _emit_command_result(ctx, {"path": rel, "plan": plan.preview_dict(), "plan_hash": plan_hash,
@@ -3474,7 +3594,8 @@ def relations(ctx: click.Context) -> None:
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--from", "from_id", required=True)
-@click.option("--type", "type_id", default=None)
+@click.option("--entity-type", "type_id", default=None)
+@click.option("--type", "type_id_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
 @click.option("--depth", type=click.IntRange(0, 100), default=1)
 @click.option("--limit", type=click.IntRange(1, 1000), default=100)
 @click.option("--cursor")
@@ -3482,9 +3603,10 @@ def relations(ctx: click.Context) -> None:
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id: str,
-                    type_id: str | None, depth: int, limit: int, cursor: str | None,
+                    type_id: str | None, type_id_deprecated: str | None, depth: int, limit: int, cursor: str | None,
                     view: str, include: str | None, exclude: str | None) -> None:
     """Browse directed typed relations and source mentions."""
+    type_id = _type_precondition(type_id, type_id_deprecated)
     meta = _collection_meta("relations graph", view)
     meta["actual_view"] = view if view in ("graph", "flat") else "graph"
     try:
@@ -3520,41 +3642,20 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
     emit(Envelope.result(meta, result, diagnostics=diagnostics), output)
 
 
-def _relations_tree_text(tree: dict[str, Any]) -> str:
-    """Компактный текст-рендер дерева связей (план entity-catalog З3/T11)."""
-    lines = [str(tree["root"])]
-
-    def render(groups: list[dict[str, Any]], indent: str) -> None:
-        arrow = {"out": "→", "in": "←"}
-        for group in groups:
-            for edge in group["edges"]:
-                mark = " [mention]" if edge.get("via") == "mention" else ""
-                fragment = f"#{edge['fragment']}" if edge.get("fragment") else ""
-                suffix = " (cycle)" if edge.get("cycle") else ""
-                lines.append(f"{indent}{group['type_id']} {arrow[edge['direction']]} "
-                             f"{edge['id']}{fragment}{mark}{suffix}")
-                render(edge.get("children") or [], indent + "  ")
-            if group.get("truncated"):
-                lines.append(f"{indent}… (обрезано)")
-
-    render(tree["groups"], "  ")
-    if tree.get("truncated"):
-        lines.append("… (лимит рёбер)")
-    return "\n".join(lines)
-
-
 @relations.command("tree", cls=UnifiedCommand)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--from", "from_id", required=True)
-@click.option("--type", "type_id", default=None)
+@click.option("--entity-type", "type_id", default=None)
+@click.option("--type", "type_id_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
 @click.option("--depth", type=click.IntRange(0, 100), default=1, show_default=True)
 @click.option("--limit", type=click.IntRange(1, 1000), default=100, show_default=True)
 @click.option("--cursor")
 def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id: str,
-                   type_id: str | None, depth: int, limit: int, cursor: str | None) -> None:
+                   type_id: str | None, type_id_deprecated: str | None, depth: int, limit: int, cursor: str | None) -> None:
     """Return a page of relation traversal with ancestor context."""
+    type_id = _type_precondition(type_id, type_id_deprecated)
     meta = _collection_meta("relations tree", "tree")
     try:
         resolved = resolve_roots(_effective_roots(roots))
@@ -3578,7 +3679,7 @@ def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id:
                 truncated=next_cursor is not None, next_cursor=next_cursor)
     result = {"tree": tree}
     if output != "json":
-        result["outline"] = _relations_tree_text(tree)
+        result["outline"] = relations_tree_text(tree)
     emit(Envelope.result(meta, result), output)
 
 
@@ -3586,6 +3687,41 @@ def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id:
 @click.pass_context
 def types(ctx: click.Context) -> None:
     """Type catalog."""
+
+
+@types.command("create", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--kind", type=click.Choice(["dir_type", "doc_type", "entity_type", "relation_type"]), required=True)
+@click.option("--id", "type_id", required=True, help="1–2 слова в snake_case (<= 40 символов).")
+@click.option("--description", default="", help="Краткое описание типа.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-plan-hash")
+def types_create(roots: tuple[str, ...], output: str, no_input: bool, kind: str, type_id: str,
+                 description: str, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+    """Создать дескриптор нового типа (строго snake_case, preview по умолчанию)."""
+    _check_action_flags(preview, apply_)
+    validate_type_id_for_create(type_id)
+    ctx = _single_context(roots, "types")
+    stores = {"dir_type": ctx.registry_types.dir_types, "doc_type": ctx.registry_types.doc_types,
+              "entity_type": ctx.registry_types.entity_types, "relation_type": ctx.registry_types.relation_types}
+    base = _type_base(ctx, kind, type_id)
+    if type_id in stores[kind] or base.exists():
+        raise ConflictError(f"{kind} {type_id!r} already exists.", "types.exists")
+    files = build_type_scaffold(ctx.dataset, kind, type_id, description)
+    plan_hash = selection_key([ctx.dataset_id, kind, type_id, sorted(files.items())])
+    if if_plan_hash is not None and if_plan_hash != plan_hash:
+        raise ConflictError("The type creation plan is stale.", "write.hash_mismatch")
+    if not apply_:
+        _emit_command_result(ctx, {"kind": kind, "type_id": type_id, "files": sorted(files),
+                                   "plan_hash": plan_hash, "preview": True, "applied": False}, output)
+        return
+    for rel_path, content in sorted(files.items()):
+        atomic_write(ctx.root / rel_path, content)
+    _emit_command_result(ctx, {"kind": kind, "type_id": type_id, "files": sorted(files),
+                               "plan_hash": plan_hash, "preview": False, "applied": True}, output)
 
 
 @types.command("list", cls=UnifiedCommand)
@@ -3633,7 +3769,7 @@ def _type_bundle(ctx: DatasetContext, kind: str, descriptor: dict[str, Any]) -> 
     path = template_file(ctx.root, ctx.dataset, kind, descriptor)
     template = None
     if path is not None:
-        template = {"path": _rel_todoc(ctx.root, path), "exists": path.is_file()}
+        template = {"path": rel_todoc(ctx.root, path), "exists": path.is_file()}
     prompts = {
         operation: {"path": f".todoc/{kind_dir}/{type_id}/{path.relative_to(_type_base(ctx, kind, type_id)).as_posix()}",
                             "exists": path.is_file()}
@@ -3641,16 +3777,8 @@ def _type_bundle(ctx: DatasetContext, kind: str, descriptor: dict[str, Any]) -> 
     }
     schema = schema_file(ctx.root, ctx.dataset, kind, descriptor)
     return {"template": template, "prompts": prompts,
-            "schema": ({"path": _rel_todoc(ctx.root, schema), "exists": schema.is_file()}
+            "schema": ({"path": rel_todoc(ctx.root, schema), "exists": schema.is_file()}
                        if schema is not None else None)}
-
-
-def _rel_todoc(root: Path, path: Path) -> str:
-    """Path as the user sees it: ``.todoc/...`` when inside DATA_ROOT, else absolute."""
-    try:
-        return f".todoc/{path.relative_to(root / '.todoc').as_posix()}"
-    except ValueError:
-        return str(path)
 
 
 def _type_base(ctx: DatasetContext, kind: str, type_id: str) -> Path:
@@ -3670,7 +3798,7 @@ def types_metadata(roots: tuple[str, ...], output: str, limit: int, cursor: str 
     payload = ctx.read_index(sections=())
     meta = _collection_meta("types metadata")
     meta["scope"] = {"dataset_id": ctx.dataset_id}
-    if failures := _document_read_failures(payload, "."):
+    if failures := document_read_failures(payload, "."):
         emit(Envelope.collection(meta, [], diagnostics=failures), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
     all_findings = []
@@ -3763,9 +3891,10 @@ def types_prompt(type_id: str, operation: str, roots: tuple[str, ...], output: s
 @click.option("--out", default=None)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def types_guide(roots: tuple[str, ...], output: str, no_input: bool, fmt: str, out: str | None,
-                preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Generated type reference (stdout or --out)."""
     _check_action_flags(preview, apply_)
     if apply_ and out is None:
@@ -3789,7 +3918,7 @@ def types_guide(roots: tuple[str, ...], output: str, no_input: bool, fmt: str, o
     if out is None:
         _emit_command_result(ctx, {"guide": text, "format": fmt}, output)
         return
-    target = _contained_out(ctx.root, out)
+    target = resolve_output_within(ctx.root, out)
     rel = target.relative_to(ctx.root).as_posix()
     expected = file_hash(target) if target.is_file() else None
     content = text + "\n"
@@ -3797,7 +3926,8 @@ def types_guide(roots: tuple[str, ...], output: str, no_input: bool, fmt: str, o
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel, new_content=content,
                      expected_hash=expected, new_hash=digest, basis="types guide")
     plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The guide plan is stale.", "write.hash_mismatch")
     if apply_:
         apply_write_plan(ctx.root, plan, parse_cache=ctx.parse_cache)
@@ -3812,8 +3942,8 @@ def types_guide(roots: tuple[str, ...], output: str, no_input: bool, fmt: str, o
 @click.option("--diagnostic", required=True)
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-hash", default=None)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonic CAS precondition hash (plan).")
+@click.option("--if-plan-hash", "if_plan_hash", deprecated=True, help="Deprecated: use --if-hash.")
 def fix(roots: tuple[str, ...], output: str, no_input: bool, diagnostic: str, preview: bool,
         apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Preview/apply a supported fix (review-first)."""
@@ -3839,11 +3969,9 @@ def fix(roots: tuple[str, ...], output: str, no_input: bool, diagnostic: str, pr
     new_target = str(fix0.get("replacement", ""))
     if not old_target or not new_target:
         raise ValidationError("Cannot derive link targets from diagnostic", "fix.cannot_apply")
-    source = _contained_out(ctx.root, rel_path)
+    source = resolve_output_within(ctx.root, rel_path)
     old_bytes = source.read_bytes()
     source_hash = "sha256:" + hashlib.sha256(old_bytes).hexdigest()
-    if if_hash is not None and if_hash != source_hash:
-        raise ConflictError("The source changed before the fix.", "write.hash_mismatch")
     lines = old_bytes.decode("utf-8").splitlines(keepends=True)
     line = target.get("location", {}).get("line")
     if not isinstance(line, int) or line < 1 or line > len(lines) or lines[line - 1].count(evidence) != 1:
@@ -3856,7 +3984,8 @@ def fix(roots: tuple[str, ...], output: str, no_input: bool, diagnostic: str, pr
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel_path, new_content=content,
                      expected_hash=source_hash, new_hash=new_hash, basis=f"fix {diagnostic}")
     plan_hash = selection_key([ctx.dataset_id, diagnostic, plan.to_dict()])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The fix plan is stale.", "write.hash_mismatch")
     if apply_:
         apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache,
@@ -3876,9 +4005,10 @@ def fix(roots: tuple[str, ...], output: str, no_input: bool, diagnostic: str, pr
 @click.option("--fix", "fix_", is_flag=True, help="Preview rebuilding a missing, stale, or corrupt index.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def doctor(roots: tuple[str, ...], output: str, no_input: bool, check: str | None, scope: str | None,
-           fix_: bool, preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+           fix_: bool, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Report checks and optionally repair the derived index."""
     _check_action_flags(preview, apply_)
     if (apply_ or if_plan_hash is not None) and not fix_:
@@ -3910,7 +4040,7 @@ def doctor(roots: tuple[str, ...], output: str, no_input: bool, check: str | Non
         if "config" in selected:
             checks.append(("config", "pass", "Dataset config loads."))
         if "python" in selected:
-            for cid, status, message in _environment_checks((str(ctx.root),)):
+            for cid, status, message in _environment_checks(roots):
                 if cid in selected:
                     checks.append((cid, status, message))
         repair = None
@@ -3922,7 +4052,8 @@ def doctor(roots: tuple[str, ...], output: str, no_input: bool, check: str | Non
                 state = "stale"
             if fix_:
                 plan_hash = selection_key(["doctor", str(ctx.root), ctx.dataset_id, state, snapshot["corpus_digest"]])
-                if if_plan_hash is not None and if_plan_hash != plan_hash:
+                if_hash = _cas_precondition(if_hash, if_plan_hash)
+                if if_hash is not None and if_hash != plan_hash:
                     raise ConflictError("The repair plan is stale.", "write.hash_mismatch")
                 repair = {"operation": "index rebuild" if state != "valid" else None,
                           "index_before": state, "plan_hash": plan_hash, "applied": False}
@@ -3950,13 +4081,15 @@ def status(roots: tuple[str, ...], output: str, no_input: bool) -> None:
     """Quick state snapshot (distinct from doctor)."""
     reports = []
     for ctx in _contexts(roots):
+        ctx.scan()
         snapshot = ctx.index_status()
         valid = snapshot.state == "valid"
         published = snapshot.meta or {}
         counts = published.get("counts", {}) if valid else {}
         reports.append({"dataset_id": ctx.dataset_id, "root": str(ctx.root), "index_built": valid, "index_state": snapshot.state,
                         "generation_id": published.get("generation_id"),
-                        "documents": counts.get("documents"), "records": counts.get("records")})
+                        "documents": counts.get("documents"), "records": counts.get("records"),
+                        "ignored": ctx.last_ignored_count})
     meta = {"command": "status", "scope": {"roots": [report["root"] for report in reports]}}
     response = Envelope.result(meta, {"datasets": reports})
     response.next_actions = [
@@ -3966,7 +4099,7 @@ def status(roots: tuple[str, ...], output: str, no_input: bool) -> None:
     emit(response, output)
 
 
-ENVIRONMENT_CHECKS = ("entrypoint", "python", "venv", "encoding", "data_root")
+ENVIRONMENT_CHECKS = ("entrypoint", "python", "venv", "encoding", "data_root", "todoc_root")
 DOCTOR_SCOPES = {"dataset": ("config", "index"), "environment": ENVIRONMENT_CHECKS,
                  "all": ("config", "index", *ENVIRONMENT_CHECKS)}
 
@@ -4003,6 +4136,9 @@ def _environment_checks(roots: tuple[str, ...]) -> list[tuple[str, str, str]]:
     else:
         missing = [str(p) for p in resolved if p not in existing]
         checks.append(("data_root", "fail", "DATA_ROOT does not exist: " + ", ".join(missing)))
+    if todoc_root_is_used(_effective_roots(roots)):
+        checks.append(("todoc_root", "warn",
+                       "DATA_ROOT comes from TODOC_ROOT (deprecated): pass --root explicitly"))
     return checks
 
 
@@ -4037,15 +4173,17 @@ def state() -> None:
 @click.argument("value")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def state_set(roots: tuple[str, ...], output: str, no_input: bool, key: str, value: str,
-              preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+              preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Показать или применить изменение переменной стейта."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "state")
     previous = get_var(ctx.dataset_id, key)
     plan_hash = selection_key([ctx.dataset_id, "set", key, previous, value])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The state plan is stale.", "write.hash_mismatch")
     data = set_var(ctx.dataset_id, key, value, apply=apply_)
     _emit_command_result(ctx, {"key": key, "value": data["vars"][key], "previous": previous,
@@ -4097,21 +4235,169 @@ def state_list(roots: tuple[str, ...], output: str, no_input: bool, prefix: str 
 @click.argument("key")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
-@click.option("--if-plan-hash")
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def state_unset(roots: tuple[str, ...], output: str, no_input: bool, key: str,
-                preview: bool, apply_: bool, if_plan_hash: str | None) -> None:
+                preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Показать или применить удаление переменной стейта."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "state")
     previous = get_var(ctx.dataset_id, key)
     plan_hash = selection_key([ctx.dataset_id, "unset", key, previous])
-    if if_plan_hash is not None and if_plan_hash != plan_hash:
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The state plan is stale.", "write.hash_mismatch")
     removed = unset_var(ctx.dataset_id, key) if apply_ else False
     _emit_command_result(ctx, {"key": key, "previous": previous, "removed": removed,
                                "plan_hash": plan_hash, "applied": apply_}, output,
                          next_actions=[{"argv": _root_argv(roots) + ["state", "list"],
                                         "purpose": "Оставшиеся переменные"}] if removed else None)
+
+
+def _resolve_trace_target(
+    roots: tuple[str, ...], global_scope: bool
+) -> tuple[DatasetContext | None, dict[str, Any], Path]:
+    click_ctx = click.get_current_context()
+    prefs = command_preferences(click_ctx)
+    explicit_roots = roots or prefs.get("roots") or ()
+    if global_scope and explicit_roots:
+        raise ValidationError(
+            "Cannot combine --root with --global in trace commands.",
+            "trace.invalid_filter",
+        )
+    active = current_call()
+    cli_file = active.cli_file if active is not None else None
+    if global_scope:
+        cfg = resolve_logging_config(cli_file=cli_file)
+        return None, {"dataset_id": "global", "root": None}, log_file_for(None, cfg.log_file)
+    ds_ctx = _single_context(roots, "trace")
+    cfg = resolve_logging_config(
+        cli_file=cli_file,
+        dataset_id=ds_ctx.dataset_id,
+        dataset_logging=ds_ctx.dataset.get("logging"),
+        active_roots=[ds_ctx.root],
+    )
+    return ds_ctx, {"dataset_id": ds_ctx.dataset_id, "root": str(ds_ctx.root)}, log_file_for(ds_ctx.dataset_id, cfg.log_file)
+
+
+@cli.group("trace", cls=DiscoverableGroup)
+def trace() -> None:
+    """Просмотр, агрегация и очистка операционного журнала вызовов CLI."""
+
+
+@trace.command("tail", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Read global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--fields", "include", default=None)
+@click.option("--exclude-fields", "exclude", default=None)
+@click.option("--fields-help", is_flag=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=50, show_default=True)
+@click.option("--cursor", default=None)
+@click.option("--view", default="flat", show_default=True)
+def trace_tail(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, include: str | None, exclude: str | None,
+    fields_help: bool, limit: int, cursor: str | None, view: str,
+) -> None:
+    """Bounded newest-first tail of operational CLI trace entries."""
+    if fields_help:
+        suppress_current_file_log()
+        emit(Envelope(
+            True,
+            {"meta": {"command": "trace tail", "scope": None}, "executed": False,
+             "result": {"fields": TRACE_ENTRY_FIELDS, "structural": ["call_id"]}},
+            schema_version=2, guidance={"profile": "ru", "mode": "compact", "items": []},
+        ), output)
+        return
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    wanted_cmds = sorted(split_values(commands))
+    wanted_sessions = sorted(split_values(sessions))
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=wanted_cmds,
+        sessions=wanted_sessions,
+        since=since,
+        until=until,
+    )
+    fields = selected_fields(TRACE_ENTRY_FIELDS, include, exclude, structural=("call_id",))
+    meta = _collection_meta("trace tail")
+    meta["requested_view"] = view
+    meta["scope"] = {**scope, "log_file": str(log_path)}
+    meta["corrupted_lines"] = corrupted
+    suppress_current_file_log()
+    _emit_flat_page(
+        meta, rows,
+        [1, "trace tail", scope["dataset_id"], str(log_path), level, wanted_cmds, wanted_sessions,
+         since, until, [row.get("call_id") for row in rows]],
+        fields, limit, cursor, output,
+    )
+
+
+@trace.command("stats", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Aggregate global.jsonl instead of dataset trace.")
+@click.option("--level", default=None, help="Minimum severity filter (error|warning|notice|all).")
+@click.option("--command", "commands", multiple=True, help="Filter by command name (repeatable or '|').")
+@click.option("--session", "sessions", multiple=True, help="Filter by session_id (repeatable or '|').")
+@click.option("--since", default=None, help="Lower ISO-8601 date/time bound.")
+@click.option("--until", default=None, help="Upper ISO-8601 date/time bound.")
+@click.option("--top", "top_n", type=click.IntRange(1, 100), default=10, show_default=True)
+def trace_stats(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    level: str | None, commands: tuple[str, ...], sessions: tuple[str, ...],
+    since: str | None, until: str | None, top_n: int,
+) -> None:
+    """Aggregate operational trace statistics (errors, truncation, duration, sessions)."""
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    rows, corrupted = read_trace_entries(
+        log_path,
+        level=level,
+        commands=sorted(split_values(commands)),
+        sessions=sorted(split_values(sessions)),
+        since=since,
+        until=until,
+    )
+    summary = summarize_trace(rows, top_n=top_n, corrupted_lines=corrupted)
+    summary["log_file"] = str(log_path)
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace stats", "scope": scope}, summary), output)
+
+
+@trace.command("clear", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--global", "global_scope", is_flag=True, help="Clear global.jsonl instead of dataset trace.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-plan-hash", default=None)
+def trace_clear(
+    roots: tuple[str, ...], output: str, no_input: bool, global_scope: bool,
+    preview: bool, apply_: bool, if_plan_hash: str | None,
+) -> None:
+    """Review-first removal of operational log and rotated backups."""
+    _check_action_flags(preview, apply_)
+    _, scope, log_path = _resolve_trace_target(roots, global_scope)
+    plan = plan_trace_clear(log_path)
+    plan_hash = selection_key(["trace.clear", scope["dataset_id"], str(log_path), plan["files"], plan["bytes_total"]])
+    if if_plan_hash is not None and if_plan_hash != plan_hash:
+        raise ConflictError("The trace clear plan is stale.", "write.hash_mismatch")
+    result = apply_trace_clear(log_path) if apply_ else {**plan, "files_removed": 0}
+    result["plan_hash"] = plan_hash
+    result["applied"] = apply_
+    suppress_current_file_log()
+    emit(Envelope.result({"command": "trace clear", "scope": scope}, result), output)
 
 
 def _move_failure(exc: TodocError, command: str, output: str, roots: tuple[str, ...]) -> None:
@@ -4135,19 +4421,20 @@ def _move_failure(exc: TodocError, command: str, output: str, roots: tuple[str, 
 @click.option('--to', 'target', required=True)
 @click.option('--preview', is_flag=True)
 @click.option('--apply', 'apply_', is_flag=True)
-@click.option('--if-plan-hash')
-@click.option('--if-hash')
+@click.option('--if-hash', 'if_hash', default=None, help='Canonic CAS precondition hash (plan).')
+@click.option('--if-plan-hash', 'if_plan_hash', deprecated=True, help='Deprecated: use --if-hash.')
 @click.option('--keep-id', is_flag=True)
 @click.option('--pin-type', is_flag=True)
 @click.option('--verbose', is_flag=True)
 def docs_move(roots, output, no_input, source, doc_id, target, preview, apply_,
-              if_plan_hash, if_hash, keep_id, pin_type, verbose):
+              if_hash, if_plan_hash, keep_id, pin_type, verbose):
     """Preview or apply a single Markdown move with automatic link rewrites."""
     from todoc.application.move import plan_move, apply_move, digest
     try:
         _check_action_flags(preview, apply_)
-        if apply_ and not if_plan_hash:
-            raise TodocError('Apply requires --if-plan-hash from preview.', EXIT_USAGE, 'usage.error')
+        if_hash = _cas_precondition(if_hash, if_plan_hash)
+        if apply_ and not if_hash:
+            raise TodocError('Apply requires --if-hash from preview.', EXIT_USAGE, 'usage.error')
         ctx = _single_context(roots, 'docs')
         plan = plan_move(ctx, source=source, doc_id=doc_id, target=target, keep_id=keep_id, pin_type=pin_type)
         result = {'preview': not apply_, 'applied': False, 'plan_hash': plan.plan_hash,
@@ -4164,7 +4451,7 @@ def docs_move(roots, output, no_input, source, doc_id, target, preview, apply_,
                 (f.after or b'').decode('utf-8').splitlines(keepends=True),
                 fromfile=f.path, tofile=f.path)) for f in plan.files)
         if apply_:
-            result.update(apply_move(ctx, plan, if_plan_hash=if_plan_hash, if_hash=if_hash))
+            result.update(apply_move(ctx, plan, if_plan_hash=if_hash))
         response = Envelope.result({'command': 'docs move', 'scope': {'dataset_id': ctx.dataset_id}}, result,
                                    diagnostics=list(plan.diagnostics))
         if apply_:
@@ -4173,16 +4460,12 @@ def docs_move(roots, output, no_input, source, doc_id, target, preview, apply_,
                 {'argv': _root_argv(roots) + ['revert', '--change', result['change_id']], 'purpose': 'Показать план отката'},
                 {'argv': _root_argv(roots) + ['validate', '--all'], 'purpose': 'Проверить весь датасет'}]
         else:
-            args = ['docs', 'move', '--from', plan.source, '--to', plan.target, '--apply', '--if-plan-hash', plan.plan_hash]
+            args = ['docs', 'move', '--from', plan.source, '--to', plan.target, '--apply', '--if-hash', plan.plan_hash]
             args += (['--keep-id'] if keep_id else []) + (['--pin-type'] if pin_type else [])
             response.next_actions = [{'argv': _root_argv(roots) + args, 'purpose': 'Применить проверенный перенос'}]
         emit(response, output)
     except TodocError as exc:
         _move_failure(exc, 'docs move', output, roots)
-
-
-docs.add_command(UnifiedCommand('mv', callback=docs_move.callback, params=docs_move.params,
-                               hidden=True, help=docs_move.help))
 
 
 def _revert_move(ctx, change, apply_, if_plan_hash, roots, output):
@@ -4196,7 +4479,7 @@ def _revert_move(ctx, change, apply_, if_plan_hash, roots, output):
         response = Envelope.result({'command': 'revert', 'scope': {'dataset_id': ctx.dataset_id}}, result)
         if not apply_:
             response.next_actions = [{'argv': _root_argv(roots) + ['revert', '--change', change, '--apply',
-                                      '--if-plan-hash', result['plan_hash']], 'purpose': 'Применить безопасный откат'}]
+                                      '--if-hash', result['plan_hash']], 'purpose': 'Применить безопасный откат'}]
         emit(response, output)
     except TodocError as exc:
         _move_failure(exc, 'revert', output, roots)
@@ -4214,23 +4497,97 @@ def _click_error_output(ctx: click.Context | None) -> str:
     return resolved_output(ctx) if ctx is not None else "json"
 
 
-def main() -> None:
+@cli.group()
+@click.pass_context
+def plan(ctx: click.Context) -> None:
+    """Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17)."""
+
+
+@plan.command("apply", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--plan-file", required=True, help="JSON batch plan saved from todoc.sdk (BatchPlan.to_dict()).")
+@click.option("--expected-digest", default=None, help="CAS digest the plan must match.")
+@click.option("--idempotency-key", default=None, help="Replay guard: same key re-applies idempotently.")
+def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: str,
+               expected_digest: str | None, idempotency_key: str | None) -> None:
+    """Apply a saved batch plan atomically (preview-then-apply is the SDK contract)."""
+    import json
+
+    from todoc.sdk import BatchPlan, PlanOperation, TodocSDKError, open_session
     try:
-        result = cli(standalone_mode=False)
-        if isinstance(result, int):
-            sys.exit(result)
-    except TodocError as exc:
-        ctx = getattr(exc, "cli_context", None)
-        if ctx is not None:
-            _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
-        _emit_error(exc.code, exc.message, exc.exit_code)
-    except click.ClickException as exc:
-        ctx = getattr(exc, "ctx", None)
-        if (isinstance(exc, click.UsageError) and ctx is not None
-                and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
-            _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
-        _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
-                    command_name(ctx) if ctx is not None else None)
+        raw = Path(plan_file).read_text(encoding="utf-8")
+        data = json.loads(raw)
+    except (OSError, ValueError) as exc:
+        raise ValidationError(f"Cannot read plan file {plan_file}: {exc}", "plan.unreadable") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("operations"), list):
+        raise ValidationError("Plan file must be a BatchPlan dict with an 'operations' list.",
+                              "plan.invalid_shape")
+    operations = [
+        PlanOperation(op=str(op.get("op", "")), target=str(op.get("target", "")), payload=op.get("payload") or {})
+        for op in data["operations"]
+    ]
+    batch_plan = BatchPlan(operations)
+    ctx_sd = _single_context(roots, "plan")
+    session = open_session(ctx_sd.root, mode="readwrite")
+    try:
+        result = session.apply_plan(batch_plan, expected_digest=expected_digest,
+                                    idempotency_key=idempotency_key)
+    except TodocSDKError as exc:
+        raise TodocError(str(exc), exc.exit_code, exc.code) from exc
+    _emit_command_result(ctx_sd, {"plan_digest": result.plan_digest, "applied": result.applied,
+                                  "skipped": result.skipped,
+                                  "generation_id": result.generation_id,
+                                  "corpus_digest": result.corpus_digest}, output)
+
+
+def _configure_utf8_stdio() -> None:
+    """Force UTF-8 on stdout/stderr so output never depends on the host locale.
+
+    Non-UTF-8 environments (Windows consoles, ``PYTHONIOENCODING=cp1251``) would
+    otherwise fail or mangle Cyrillic on write. Reconfiguring to UTF-8 keeps the
+    machine-readable contract stable; in an already-UTF-8 environment this is a
+    no-op for content.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError, AttributeError):
+            # Stream not reconfigurable (e.g. replaced/redirected): leave as-is.
+            continue
+
+
+def main() -> None:
+    _configure_utf8_stdio()
+    raw_argv = sys.argv[1:]
+    trace, token = begin_call(raw_argv, default_level="notice", **preparse_log_flags(raw_argv))
+    exit_code = 0
+    try:
+        try:
+            result = cli(standalone_mode=False)
+            if isinstance(result, int):
+                sys.exit(result)
+        except TodocError as exc:
+            ctx = getattr(exc, "cli_context", None)
+            if ctx is not None:
+                _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
+            _emit_error(exc.code, exc.message, exc.exit_code)
+        except click.ClickException as exc:
+            ctx = getattr(exc, "ctx", None)
+            if (isinstance(exc, click.UsageError) and ctx is not None
+                    and isinstance(ctx.command, (UnifiedCommand, DiscoverableGroup))):
+                _emit_unified_error(ctx, "usage.error", exc.format_message(), EXIT_USAGE)
+            _emit_error("usage.error", exc.format_message(), EXIT_USAGE, _click_error_output(ctx),
+                        command_name(ctx) if ctx is not None else None)
+    except SystemExit as exc:
+        exit_code = exc.code if isinstance(exc.code, int) else 1
+        raise
+    finally:
+        finalize_call(trace, token, exit_code=exit_code)
 
 
 if __name__ == "__main__":

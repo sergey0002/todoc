@@ -15,7 +15,7 @@ def root(tmp_path):
 def run(root,*args):return CliRunner().invoke(cli,['--root',str(root),*args])
 def body(result):
     assert result.exit_code==0,(result.output,result.exception)
-    return json.loads(result.output)
+    return json.loads(result.stdout)
 
 
 def test_cli_move_apply_revert_next_actions(root):
@@ -29,7 +29,8 @@ def test_cli_move_apply_revert_next_actions(root):
 
 @pytest.mark.parametrize('fmt',['json','table','markdown'])
 def test_alias_output_and_errors(root,fmt):
-    out=run(root,'--output',fmt,'docs','mv','--from','inbox/a.md','--to','notes/b.md')
+    # Stage 16: the hidden `docs mv` alias was removed; `docs move` is canonical.
+    out=run(root,'--output',fmt,'docs','move','--from','inbox/a.md','--to','notes/b.md')
     assert out.exit_code==0 and 'guidance' in out.output
     out=run(root,'docs','move','--output',fmt,'--from','inbox/a.md','--to','notes/b.md','--apply')
     assert out.exit_code==2 and 'usage.error' in out.output
@@ -38,7 +39,7 @@ def test_alias_output_and_errors(root,fmt):
 def test_selector_and_action_conflicts(root):
     for opts in [[],['--id','doc:inbox/a.md','--from','inbox/a.md'],['--from','inbox/a.md','--preview','--apply']]:
         out=run(root,'docs','move','--to','notes/b.md',*opts)
-        assert out.exit_code==2 and json.loads(out.output)['ok'] is False
+        assert out.exit_code==2 and json.loads(out.stdout)['ok'] is False
 
 
 def test_demo_copy_move_apply_revert(tmp_path):
@@ -89,15 +90,15 @@ def test_move_failure_commit_state_and_revert_error(root,monkeypatch):
     p=body(run(root,'docs','move','--from','inbox/a.md','--to','notes/b.md'))
     out=run(root,'docs','move','--from','inbox/a.md','--to','notes/b.md','--apply','--if-plan-hash',p['data']['result']['plan_hash'])
     assert out.exit_code==6
-    response=json.loads(out.output)
+    response=json.loads(out.stdout)
     assert response['data']['result']['committed'] and str(root) in response['next_actions'][0]['argv']
     out=run(root,'revert','--change','move:missing')
-    assert out.exit_code==6 and json.loads(out.output)['data']['result']['applied'] is False
+    assert out.exit_code==6 and json.loads(out.stdout)['data']['result']['applied'] is False
     for fmt in ['table','markdown']:
         out=run(root,'docs','move','--output',fmt,'--from','inbox/a.md','--to','notes/b.md','--apply','--if-plan-hash',p['data']['result']['plan_hash'])
         assert out.exit_code==6 and 'committed' in out.output and 'guidance' in out.output
     out=run(root,'docs','move','--root',str(root),'--root',str(root),'--from','inbox/a.md','--to','notes/b.md')
-    assert out.exit_code==2 and json.loads(out.output)['data']['result']['applied'] is False
+    assert out.exit_code==2 and json.loads(out.stdout)['data']['result']['applied'] is False
     for args in [('revert','rev','--change','x'),('revert',),('revert','rev','--path','x','--if-plan-hash','h')]:
         out=run(root,*args)
         assert getattr(out.exception,'exit_code',out.exit_code)==2

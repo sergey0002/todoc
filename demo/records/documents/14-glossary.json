@@ -3,15 +3,15 @@
   "record_id": "document:14-glossary",
   "entity_type": "document",
   "title": "Состояние: глоссарий",
-  "source_path": "references/state/14-glossary.md",
-  "doc_type": "reference",
+  "source_path": "state/14-glossary.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/14-glossary.md",
   "lines": 54,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

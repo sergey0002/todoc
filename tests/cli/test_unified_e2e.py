@@ -17,7 +17,7 @@ def _run(root, *args):
 
 def _json(result):
     assert result.exit_code == 0, (result.output, result.exception)
-    envelope = json.loads(result.output)
+    envelope = json.loads(result.stdout)
     assert envelope["ok"] and envelope["schema_version"] == 2 and "guidance" in envelope
     return envelope["data"]
 
@@ -77,7 +77,7 @@ def test_each_group_level_inherits_and_overrides_common_options(root, sample_md,
     discovery = _run(root, "docs", "--output", "markdown")
     assert discovery.exit_code == 0 and "executed: False" in discovery.output
     repeat = _run(root, "docs", "--root", str(root), "--root", str(root), "list")
-    assert json.loads(repeat.output)["diagnostics"][0]["code"] == "docs.multiple_roots"
+    assert json.loads(repeat.stdout)["diagnostics"][0]["code"] == "docs.multiple_roots"
 
 
 def test_projected_read_rejects_changed_or_unreadable_generation_metadata(root, sample_md):

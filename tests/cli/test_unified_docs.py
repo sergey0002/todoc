@@ -58,18 +58,25 @@ def _tree(root: Path, *args: str):
 
 
 def test_tree_depth_and_scope(root, sample_md):
-    nested = root / "notes" / "archive"
+    nested = root / "notes" / "sub"
     nested.mkdir()
     (nested / "deep.md").write_text("# Deep\n", encoding="utf-8")
+    archived = root / "notes" / "archive"
+    archived.mkdir()
+    (archived / "old-deep.md").write_text("# Old Deep\n", encoding="utf-8")
     (root / "notes-old").mkdir()
     (root / "notes-old" / "old.md").write_text("# Old\n", encoding="utf-8")
     for flag in ("--depth", "--max-depth"):
         result = _tree(root, "--within", "notes/", flag, "1")
         assert result.exit_code == 0, result.output
-        data = json.loads(result.output)["data"]
+        data = json.loads(result.stdout)["data"]
         assert data["meta"]["total"] == 3
         nodes = data["result"]["root"]["children"]
-        assert [item["path"] for item in nodes] == ["notes/archive", "notes/design.md"]
+        assert [item["path"] for item in nodes] == ["notes/sub", "notes/design.md"]
+    all_scope = json.loads(_tree(root, "--within", "notes/", "--depth", "1", "--scope", "all").output)["data"]
+    assert [item["path"] for item in all_scope["result"]["root"]["children"]] == [
+        "notes/archive", "notes/sub", "notes/design.md",
+    ]
     zero = json.loads(_tree(root, "--within", "notes", "--depth", "0").output)["data"]
     assert zero["meta"]["total"] == 1 and zero["result"]["root"]["children"] == []
 
@@ -90,16 +97,16 @@ def test_tree_cursor_traverses_every_row_and_rejects_scope_changes(root):
     rows = first["result"]["items"] + last["result"]["items"]
     assert len({item["path"] for item in rows if item["kind"] == "document"}) == 53
     changed_scope = _tree(root, "--depth", "1", "--cursor", cursor)
-    assert json.loads(changed_scope.output)["diagnostics"][0]["code"] == "cursor.invalid"
+    assert json.loads(changed_scope.stdout)["diagnostics"][0]["code"] == "cursor.invalid"
     assert _snapshot(root) == before
     (folder / ".config.json").write_text('{"schema_version":1,"title":"Renamed folder"}', encoding="utf-8")
     changed_corpus = _tree(root, "--cursor", cursor)
-    assert json.loads(changed_corpus.output)["diagnostics"][0]["code"] == "cursor.invalid"
+    assert json.loads(changed_corpus.stdout)["diagnostics"][0]["code"] == "cursor.invalid"
 
 
 def test_tree_rejects_multiple_roots(root):
     result = _tree(root, "--root", str(root))
-    assert json.loads(result.output)["diagnostics"][0]["code"] == "docs.multiple_roots"
+    assert json.loads(result.stdout)["diagnostics"][0]["code"] == "docs.multiple_roots"
 
 
 @pytest.fixture()
@@ -120,7 +127,7 @@ def test_read_explicit_budget_omits_bulk_metadata_by_default(root, large_read_do
     args = ["docs", "read", "--root", str(root), "--id", "doc:large.md", "--budget", "120", *selector]
     response = CliRunner().invoke(cli, args)
     assert response.exit_code == 0, response.output
-    body = json.loads(response.output)
+    body = json.loads(response.stdout)
     Draft202012Validator(V2_SCHEMA).validate(body)
     data = body["data"]["result"]
     assert not {"headings", "tags", "related"}.intersection(data)
@@ -145,7 +152,7 @@ def test_read_explicit_budget_omits_bulk_metadata_by_default(root, large_read_do
                       "--budget", "120", "--fields", ",".join(budget["omitted_fields"])]
     retry = CliRunner().invoke(cli, action[1:])
     assert retry.exit_code == 0, retry.output
-    retried = json.loads(retry.output)
+    retried = json.loads(retry.stdout)
     recovered = retried["data"]["result"]
     assert recovered["tags"] == large_read_document[1]
     assert recovered["related"] == large_read_document[2]
@@ -161,7 +168,7 @@ def test_read_explicit_budget_omits_bulk_metadata_by_default(root, large_read_do
 def test_read_bulk_metadata_remains_available_without_budget_or_with_explicit_fields(root, large_read_document, flags):
     response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:large.md", *flags])
     assert response.exit_code == 0, response.output
-    body = json.loads(response.output)
+    body = json.loads(response.stdout)
     data = body["data"]["result"]
     assert len(data["headings"]) == 301
     assert data["tags"] == large_read_document[1] and data["related"] == large_read_document[2]
@@ -177,7 +184,7 @@ def test_read_budget_exclusion_is_validated_before_compact_defaults(root, large_
     response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:large.md",
                                         "--budget", "120", "--exclude-fields", "headings,tags,related"])
     assert response.exit_code == 0, response.output
-    body = json.loads(response.output)
+    body = json.loads(response.stdout)
     assert not {"headings", "tags", "related"}.intersection(body["data"]["result"])
     assert body["data"]["meta"]["budget"]["omitted_fields"] == []
     assert body["guidance"]["items"] == [] and body["next_actions"] == []
@@ -199,7 +206,7 @@ def test_read_budget_opaque_text_is_not_metadata_truncated(root):
     response = CliRunner().invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:source.txt",
                                         "--budget", "120"])
     assert response.exit_code == 0, response.output
-    body = json.loads(response.output)
+    body = json.loads(response.stdout)
     assert body["data"]["meta"]["budget"] == {
         "limit": 120, "unit": "unicode_characters", "text_used": 16,
         "text_truncated": False, "omitted_fields": [],
@@ -211,10 +218,10 @@ def test_read_projection_keeps_section_coordinates(root, sample_md):
     args = ["docs", "read", "--root", str(root), "--id", "doc:notes/design.md", "--section", "Decision"]
     response = CliRunner().invoke(cli, [*args, "--exclude-fields", "lines"])
     assert response.exit_code == 0, response.output
-    data = json.loads(response.output)["data"]["result"]
+    data = json.loads(response.stdout)["data"]["result"]
     assert "lines" not in data and "refresh token" in data["text"]
     response = CliRunner().invoke(cli, [*args, "--fields", "text"])
-    selected = json.loads(response.output)["data"]["result"]
+    selected = json.loads(response.stdout)["data"]["result"]
     assert selected["line_start"] == data["line_start"]
     assert selected["line_end"] == data["line_end"]
     assert selected["truncated"] is False and selected["hash"] == data["hash"]
@@ -338,7 +345,7 @@ def test_subprocess_errors_keep_v2_and_original_exit_code(root, args, expected):
 def test_fields_discovery_without_root():
     result = CliRunner().invoke(cli, ["docs", "list", "--fields-help"])
     assert result.exit_code == 0
-    data = json.loads(result.output)["data"]
+    data = json.loads(result.stdout)["data"]
     assert data["executed"] is False
     assert "parse_status" in data["result"]["fields"]
 
@@ -450,7 +457,7 @@ def test_common_metadata_selection_and_schema(root):
     (root / "second.json").write_text('{"meta":{"doc_type":"plan"}}', encoding="utf-8")
     result = CliRunner().invoke(cli, ["validate", "--root", str(root), "--all"])
     assert result.exit_code == 3
-    diagnostics = json.loads(result.output)["diagnostics"]
+    diagnostics = json.loads(result.stdout)["diagnostics"]
     assert any(item["code"] == "document.schema_violation"
                and item["location"]["pointer"] == "/meta"
                and "priority" in item["message"] for item in diagnostics)
@@ -504,7 +511,7 @@ def test_structured_metadata_edit_preserves_document_and_validates(root, tmp_pat
     before = target.read_bytes()
     preview = runner.invoke(cli, [*args, "--preview"])
     assert preview.exit_code == 0, (preview.output, preview.exception)
-    review = json.loads(preview.output)["data"]["result"]
+    review = json.loads(preview.stdout)["data"]["result"]
     assert review["attributes"]["priority"] == 5
     assert "unused" not in review["attributes"] and review["diff"]
     assert target.read_bytes() == before
@@ -527,23 +534,23 @@ def test_search_metadata_and_unicode_budget(root, sample_md):
     base = ["docs", "search", "--root", str(root)]
     runner = CliRunner()
     discovery = runner.invoke(cli, ["docs", "search"])
-    response = json.loads(discovery.output)
+    response = json.loads(discovery.stdout)
     Draft202012Validator(V2_SCHEMA).validate(response)
     assert response["data"]["executed"] is False
     result = runner.invoke(cli, [*base, "--file-format", "markdown", "--type", "note|unknown"])
     assert result.exit_code == 0
-    assert any(item["path"] == "notes/design.md" for item in json.loads(result.output)["data"]["result"]["items"])
+    assert any(item["path"] == "notes/design.md" for item in json.loads(result.stdout)["data"]["result"]["items"])
     (root / "unicode.md").write_text("# 🐍пример\n\nпример кириллицы и emoji 🐍\n", encoding="utf-8")
     search = runner.invoke(cli, [*base, "--query", "пример", "--budget", "4"])
     assert search.exit_code == 0
-    body = json.loads(search.output)
+    body = json.loads(search.stdout)
     assert body["data"]["result"]["items"] == []
     assert body["data"]["meta"]["budget"] == {"limit": 4, "used_bytes": 0, "exhausted": True}
     assert body["data"]["meta"]["truncated"] is True
     read = runner.invoke(cli, ["docs", "read", "--root", str(root), "--id", "doc:unicode.md",
                                "--line-range", "1-1", "--budget", "4"])
     assert read.exit_code == 0
-    data = json.loads(read.output)["data"]["result"]
+    data = json.loads(read.stdout)["data"]["result"]
     assert data["text"] == "# 🐍п" and data["truncated"] is True
 
 
@@ -582,7 +589,7 @@ def test_document_schema_install_preview_and_create_in_both_formats(tmp_path):
     schema["properties"]["priority"] = {"type": "integer"}
     schema_path.write_text(json.dumps(schema), encoding="utf-8")
     body = runner.invoke(cli, ["types", "show", "note", "--kind", "doc_type", *args])
-    assert "priority" in json.loads(body.output)["data"]["result"]["document_metadata"]["required"]
+    assert "priority" in json.loads(body.stdout)["data"]["result"]["document_metadata"]["required"]
     attributes = tmp_path / ".todoc" / "custom.json"
     attributes.write_text('{"priority":2}', encoding="utf-8")
     for extension in ("md", "json"):
@@ -593,12 +600,12 @@ def test_document_schema_install_preview_and_create_in_both_formats(tmp_path):
         preview = runner.invoke(cli, [*command, "--preview"])
         assert preview.exit_code == 0, preview.exception
         assert not (tmp_path / path).exists()
-        assert json.loads(preview.output)["data"]["result"]["attributes"]["priority"] == 2
+        assert json.loads(preview.stdout)["data"]["result"]["attributes"]["priority"] == 2
         created = runner.invoke(cli, [*command, "--apply"])
         assert created.exit_code == 0, created.exception
     report = runner.invoke(cli, ["types", "metadata", *args])
     assert report.exit_code == 0, report.exception
-    assert json.loads(report.output)["data"]["result"]["items"] == []
+    assert json.loads(report.stdout)["data"]["result"]["items"] == []
     code, selected = _list(tmp_path, "--attr-priority", "2")
     assert code == 0 and selected["data"]["meta"]["total"] == 2
 
@@ -618,7 +625,7 @@ def test_records_metadata_filters_and_review_first_edit(root, sample_record):
         result = runner.invoke(cli, ["records", cmd, *root_args, "--filter-file", str(filters),
                                       "--tag-all", "health|running"])
         assert result.exit_code == 0, result.exception
-        assert [item["record_id"] for item in json.loads(result.output)["data"]["result"]["items"]] == [record_id]
+        assert [item["record_id"] for item in json.loads(result.stdout)["data"]["result"]["items"]] == [record_id]
     patch = root / ".todoc" / "patch.json"
     patch.write_text('{"metadata":[{"op":"remove_item","field":"tags","value":"running"}]}', encoding="utf-8")
     args = ["records", "edit", *root_args, "--id", record_id, "--patch-file", str(patch)]
@@ -626,7 +633,7 @@ def test_records_metadata_filters_and_review_first_edit(root, sample_record):
     preview = runner.invoke(cli, [*args, "--preview"])
     assert preview.exit_code == 0, preview.exception
     assert sample_record.read_bytes() == before
-    review = json.loads(preview.output)["data"]["result"]
+    review = json.loads(preview.stdout)["data"]["result"]
     assert review["attributes"]["tags"] == ["health"]
     applied = runner.invoke(cli, [*args, "--apply", "--if-hash", review["expected_hash"]])
     assert applied.exit_code == 0, applied.exception
@@ -668,7 +675,7 @@ def test_docs_search_projects_lifecycle_status_and_type(root):
         "--limit", "5", "--fields", "id,path,status,doc_type",
     ])
     assert result.exit_code == 0, result.output
-    items = json.loads(result.output)["data"]["result"]["items"]
+    items = json.loads(result.stdout)["data"]["result"]["items"]
     assert items and set(items[0]) == {"id", "path", "status", "doc_type"}
     assert {item["doc_type"] for item in items} == {"idea"}
     assert {item["status"] for item in items} <= {"captured", "planned", "done", None}

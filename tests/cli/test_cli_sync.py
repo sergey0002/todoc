@@ -33,12 +33,12 @@ def test_cli_sync_direct_edit_dirty_derived_block_out_and_conflicts(tmp_path: Pa
     before = note.read_bytes()
     preview = _run(runner, ["sync", "--root", "kb", "kb/notes/n1.md", "--out", ".todoc/generated/preview.json"])
     assert preview.exit_code == 0, preview.output
-    assert json.loads(preview.output)["data"]["result"]["preview"] is True
+    assert json.loads(preview.stdout)["data"]["result"]["preview"] is True
     assert note.read_bytes() == before
     assert not (kb / ".todoc/generated/preview.json").exists()
     res_sync = _run(runner, ["sync", "--apply", "--root", "kb", "kb/notes/n1.md"])
     assert res_sync.exit_code == 0, res_sync.output
-    payload = json.loads(res_sync.output)
+    payload = json.loads(res_sync.stdout)
     assert payload["ok"] is True
     assert payload["data"]["result"]["synced"][0]["path"] == "notes/n1.md"
     assert payload["guidance"]["items"] == []
@@ -64,7 +64,7 @@ def test_cli_sync_direct_edit_dirty_derived_block_out_and_conflicts(tmp_path: Pa
 
     res_blocked = _run(runner, ["sync", "--apply", "--root", "kb", "notes/rendered.md"])
     assert res_blocked.exit_code == 3
-    blocked_json = json.loads(res_blocked.output)
+    blocked_json = json.loads(res_blocked.stdout)
     assert blocked_json["ok"] is False
     assert any(item["code"] == "sync.derived_view_blocked" for item in blocked_json["guidance"]["items"])
 

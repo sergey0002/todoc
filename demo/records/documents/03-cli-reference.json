@@ -3,15 +3,15 @@
   "record_id": "document:03-cli-reference",
   "entity_type": "document",
   "title": "Состояние: справочник CLI, 25 команд",
-  "source_path": "references/state/03-cli-reference.md",
-  "doc_type": "reference",
+  "source_path": "state/03-cli-reference.md",
+  "doc_type": "state_doc",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/state/03-cli-reference.md",
   "lines": 157,
   "tags": [
     "copied",
-    "reference",
+    "state_doc",
     "ru"
   ],
   "relations": []

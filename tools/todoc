@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Thin wrapper: run the todoc CLI via the bootstrap launcher.
+# Preserves exit codes and argument quoting (passes "$@" through unchanged).
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/bootstrap.sh" "$@"

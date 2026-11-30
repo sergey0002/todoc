@@ -4,7 +4,7 @@ title: "Самодокументируемый CLI: единые виды выв
 doc_type: idea
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [ideas, idea, cli, output]
 status: done
 ---
@@ -188,7 +188,7 @@ status: done
 - [Идея хранилища скилов](skills-engine.md).
 - [Самоописание папок](folder-config.md).
 - [Контракт CLI для агента](../notes/agent-contract.md).
-- [Справочник CLI](../references/state/03-cli-reference.md).
+- [Справочник CLI](../state/03-cli-reference.md).
 
 ## Реализация
 

@@ -7,6 +7,11 @@ import os
 import tempfile
 from pathlib import Path
 
+from todoc.adapters.filesystem.ignore import (
+    SYSTEM_CONTROL_FILES,
+    SYSTEM_RESERVED_DIRS,
+    IgnoreMatcher,
+)
 from todoc.errors import IncompleteError
 
 HARD_EXCLUDE_DIRS = {".todoc", ".git", "__pycache__", "node_modules", ".obsidian", ".venv", "venv", "tmp_kb_skills_audit"}
@@ -91,7 +96,9 @@ class ScannedFolder:
 
 def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int = 10485760,
                  hash_cache: dict[str, dict[str, object]] | None = None,
-                 *, strict: bool = False) -> tuple[list[ScannedFolder], list[ScannedFile]]:
+                 *, strict: bool = False,
+                 ignore_matcher: IgnoreMatcher | None = None,
+                 stats: dict[str, int] | None = None) -> tuple[list[ScannedFolder], list[ScannedFile]]:
     """Walk root deterministically (sorted). Returns (folders, files).
 
     Hard-excludes apply before classification and cannot be lifted by config.
@@ -104,8 +111,12 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
     root_resolved = root.resolve()
     folders: list[ScannedFolder] = [ScannedFolder(".", root_resolved)]
     files: list[ScannedFile] = []
+    use_matcher = ignore_matcher is not None and ignore_matcher.has_rules
+    ignored_count = 0
+    cache_hits = 0
 
     def walk(dir_path: Path, rel_dir: str) -> None:
+        nonlocal ignored_count, cache_hits
         try:
             entries = sorted(os.scandir(dir_path), key=lambda e: e.name)
         except OSError:
@@ -114,10 +125,12 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
             return
         for entry in entries:
             name = entry.name
-            if name in HARD_EXCLUDE_DIRS:
-                continue
-            if name.startswith(".") and name in (".todoc.json", ".config.json"):
-                continue
+            if use_matcher:
+                if name in SYSTEM_RESERVED_DIRS or name in SYSTEM_CONTROL_FILES:
+                    continue
+            else:
+                if name in HARD_EXCLUDE_DIRS or name in SYSTEM_CONTROL_FILES:
+                    continue
             rel = name if rel_dir == "." else f"{rel_dir}/{name}"
             entry_path = Path(entry.path)
             if entry.is_symlink():
@@ -126,9 +139,27 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
                 if not is_within_root(root_resolved, entry_path):
                     continue
             if entry.is_dir(follow_symlinks=follow_symlinks):
+                if use_matcher and ignore_matcher is not None:
+                    if ignore_matcher.can_prune_dir(rel):
+                        ignored_count += 1
+                        continue
+                    if ignore_matcher.is_ignored(rel, is_dir=True):
+                        before_f, before_d = len(files), len(folders)
+                        walk(entry_path, rel)
+                        has_cfg = (entry_path / ".config.json").is_file() and not ignore_matcher.is_ignored(
+                            f"{rel}/.config.json"
+                        )
+                        if len(files) > before_f or len(folders) > before_d or has_cfg:
+                            folders.append(ScannedFolder(rel, entry_path))
+                        else:
+                            ignored_count += 1
+                        continue
                 folders.append(ScannedFolder(rel, entry_path))
                 walk(entry_path, rel)
             elif entry.is_file(follow_symlinks=follow_symlinks):
+                if use_matcher and ignore_matcher is not None and ignore_matcher.is_ignored(rel, is_dir=False):
+                    ignored_count += 1
+                    continue
                 try:
                     st = entry.stat(follow_symlinks=follow_symlinks)
                     size, mtime = st.st_size, st.st_mtime_ns
@@ -145,6 +176,7 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
                 if isinstance(cached, dict) and cached.get("mtime") == mtime and cached.get("size") == size:
                     digest = str(cached.get("hash") or "")
                     if digest.startswith("sha256:"):
+                        cache_hits += 1
                         files.append(ScannedFile(rel, entry_path, fmt, size, digest))
                         continue
                 try:
@@ -157,6 +189,9 @@ def scan_dataset(root: Path, follow_symlinks: bool = False, max_file_bytes: int 
                 files.append(ScannedFile(rel, entry_path, fmt, size, digest))
 
     walk(root_resolved, ".")
+    if stats is not None:
+        stats["ignored"] = ignored_count
+        stats["hash_cache_hits"] = cache_hits
     folders.sort(key=lambda f: f.rel_path)
     files.sort(key=lambda f: f.rel_path)
     return folders, files

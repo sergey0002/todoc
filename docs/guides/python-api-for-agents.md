@@ -1,5 +1,12 @@
 # Python API для агентной работы в `todoc`: постулаты, архитектура и спецификация контракта
 
+> **Состояние:** спецификация реализована в Этап 17 (`docs/refactoring-cli/17-python-agent-api-ptc.md`).
+> Пакет `src/todoc/sdk/` существует: `open_session(root, mode)`, `DatasetSession` с
+> пространствами имён docs/records/relations/staleness/types, `resolve()`, `Page[T]`,
+> `BatchPlanBuilder` + `apply_plan()` с CAS/идемпотентностью/откатом, `.todoc/write.lock`,
+> CLI-команда `plan apply --plan-file`. Гейты: `mypy --strict src/todoc/sdk` = 0 ошибок,
+> покрытие 100 %, бенчмарк CLI-цепочка vs PTC-SDK −93.8 % токенов.
+
 ## Цель, задачи и принципы
 
 **Цель.** Задать полные инженерные критерии и проектную архитектуру публичного Python API (`todoc.sdk`) для вызова языковыми моделями — как напрямую из локальной coding-среды, так и через рантаймы **Programmatic Tool Calling (PTC / Code Mode)**. Документ стоит в одном ряду с [`cli-for-agents.md`](cli-for-agents.md) и [`mcp-for-agents.md`](mcp-for-agents.md) и отвечает на практический вопрос проекта `todoc`: **как дать агенту типизированный Python-доступ к базе знаний там, где цепочки вызовов простого CLI перерасходуют токены, время и порождают временные файлы, не нарушив ни одного инварианта конституции [`docs/plan/constitution.md`](../plan/constitution.md) (`P1`–`P15`)**.

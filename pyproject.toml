@@ -16,12 +16,16 @@ dependencies = [
     "click>=8.1",
     "jsonschema>=4.18",
     "markdown-it-py>=3.0",
+    "pathspec>=1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
     "coverage>=7.4",
+    # Offline wheel-content regression test uses the declared build backend.
+    "setuptools>=77",
+    "wheel>=0.45",
     # Бенчмарк: без PyYAML критерий K8 (front matter против внешнего парсера) не измерить.
     "pyyaml>=6.0",
 ]
@@ -48,3 +52,10 @@ source = ["src/todoc"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+# Default coverage excludes + Protocol stub bodies (declarations, not code).
+exclude_lines = [
+  "#\\s*(pragma|PRAGMA)[:\\s]?\\s*(no|NO)\\s*(cover|COVER)",
+  "^\\s*(((async )?def .*?)?[\\])]+(\\s*->.*?)?:\\s*)?\\.\\.\\.\\s*(#|$)",
+  "^\\s*if (typing\\.)?TYPE_CHECKING:",
+  "\\.\\.\\.\\s*$",
+]

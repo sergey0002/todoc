@@ -6,7 +6,7 @@ lang: en
 source: SKILL.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-29
 tags: [skill, agent, todoc]
 ---
 
@@ -27,13 +27,17 @@ description: Use this skill when an agent must find, validate, or read documents
 
 1. Run `todoc --root <PATH> check` for a short health summary, `validate --all` for details.
 2. Treat `issues_found` as data, not as a crash. Read stable diagnostic codes + exact locations.
-3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot.
+3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot. Operational CLI calls (level `notice` by default, outside `DATA_ROOT` in `$XDG_STATE_HOME/todoc/logs/`) can be inspected via `todoc trace tail --root <PATH> --level warning` and `todoc trace stats --root <PATH>` (pass `--session-id` or `TODOC_SESSION_ID` to correlate an agent session; `--log-level all` or `state set log.level all --apply` for full read tracing).
 
 ## Search and read (bounded)
 
 1. Search: `todoc --root <PATH> docs search --query "..." --limit 10 --output json`.
 2. Read: `todoc --root <PATH> docs read --id <document_id> --section "..." --output json` (or `--pointer`/`--columns`).
 3. Use `docs tree` for the compact outline. Follow `next_actions` only as hints; verify them against the user goal.
+
+## When to use the Python Agent API (`todoc.sdk`) instead of the CLI
+
+Pick the Python Agent API (`open_session()`) for: cross-resolver lookups (`ds.resolve(ref)`), multi-step queries (3+ steps), graph/relations work, custom computation, and record batches (`batch_plan()` → `apply_plan()`). Use the plain CLI for single commands, gates, destructive operations (`revert`, `changes`, `history gc/adopt`, `init`, `tag`, `skills`), and for editing prose `.md` files (`Write`/`Edit` + `todoc sync`). SDK sessions are read-only by default; writes need `mode="readwrite"` and plan-first `apply_plan`.
 
 ## Skills routing
 
@@ -62,3 +66,7 @@ Before any non-trivial task run `todoc skills tree --root <PATH>`; pick a skill 
 - [Type system (generated)](../references/type-system.generated.md)
 - [Ingest/query/write/lint](../references/ingest-query-lint.md)
 - [Page templates](../references/page-templates.md)
+
+## Safe document moves
+
+Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

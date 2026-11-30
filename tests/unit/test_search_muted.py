@@ -30,11 +30,11 @@ def test_muted_skill_excluded_from_docs_search(tmp_path):
     assert _run(runner, ["index", "rebuild", "--apply", "--root", str(tmp_path)]).exit_code == 0
     r = _run(runner, ["docs", "search", "--root", str(tmp_path), "--query", "deploy"])
     assert r.exit_code == 0, r.output
-    hits = json.loads(r.output)["data"]["result"]["items"]
+    hits = json.loads(r.stdout)["data"]["result"]["items"]
     paths = [h["path"] for h in hits]
     assert any("active" in p for p in paths), paths
     assert not any("!legacy-deploy" in p for p in paths), paths
     # мьют не ломает validate
     v = _run(runner, ["validate", "--root", str(tmp_path), "--all"])
     assert v.exit_code == 0
-    assert json.loads(v.output)["diagnostics"] == []
+    assert json.loads(v.stdout)["diagnostics"] == []

@@ -15,7 +15,7 @@ description: Use this skill when an agent must find, validate, or read documents
 
 1. Run `todoc --root <PATH> check` for a short health summary, `validate --all` for details.
 2. Treat `issues_found` as data, not as a crash. Read stable diagnostic codes + exact locations.
-3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot.
+3. Run `todoc doctor` for read-only environment diagnostics; `status` is the quick snapshot. Operational CLI calls (level `notice` by default, outside `DATA_ROOT` in `$XDG_STATE_HOME/todoc/logs/`) can be inspected via `todoc trace tail --root <PATH> --level warning` and `todoc trace stats --root <PATH>` (pass `--session-id` or `TODOC_SESSION_ID` to correlate an agent session; `--log-level all` or `state set log.level all --apply` for full read tracing).
 
 ## Search and read (bounded)
 
@@ -24,9 +24,9 @@ For an inventory by document type or lifecycle status, start with metadata:
 Read `data.result.items` and check `data.meta.complete` and `next_cursor`.
 Use one successful probe before repeating a command across many inputs.
 
-1. Search: `todoc --root <PATH> docs search --query "..." --limit 10 --output json`.
-2. Read: `todoc --root <PATH> docs read --id <document_id> --section "..." --output json` (or `--pointer`/`--columns`).
-3. Use `docs tree` for the compact outline. Follow `next_actions` only as hints; verify them against the user goal.
+1. Search: `todoc --root <PATH> docs search --query "..." --limit 10 --output json` (defaults to `--scope active`, hiding `dir_type: archive`; pass `--scope archive|all` or `--dir-type 'state|archive'` when needed).
+2. Read: `todoc --root <PATH> docs read --id <document_id> --section "..." --output json` (or `--pointer`/`--columns`; direct `--id` reads always work regardless of archive scope).
+3. Use `docs tree` for the compact outline and `todoc ignore check <path>` to inspect `.todocignore` rules. Follow `next_actions` only as hints; verify them against the user goal.
 
 ## Skills routing
 

@@ -2,15 +2,32 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from todoc.errors import TodocError, EXIT_USAGE
+from todoc.adapters.formats.csvfmt import parse_csv
+from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
+from todoc.adapters.formats.markdown import heading_path_for, parse_markdown
+from todoc.errors import TodocError, EXIT_USAGE, ValidationError
 from todoc.application.paging import page
-from todoc.application.filters import compile_conditions, matches_conditions, tag_matches
+from todoc.application.filters import (
+    compile_conditions,
+    compile_expression,
+    filter_file_expression,
+    matches_conditions,
+    matches_dir_types,
+    matches_expression,
+    matches_scope,
+    parse_pipe_filter,
+    tag_matches,
+)
 
 
-FIELDS = ("id", "path", "title", "doc_type", "status", "origin", "parse_status", "tags", "updated", "hash")
+FIELDS = ("id", "path", "title", "doc_type", "dir_type", "archived", "status", "origin", "parse_status", "tags", "updated", "hash")
+
+#: Max lines returned for a full (unbudgeted) section projection.
+SECTION_MAX_LINES = 40
 
 
 def document_origin(doc: dict[str, Any]) -> str:
@@ -27,12 +44,32 @@ def normalize_scope(within: str) -> str:
     return path.as_posix()
 
 
-def matching_documents(documents: list[dict[str, Any]], within: str, types: tuple[str, ...],
-                       file_format: str | None) -> list[dict[str, Any]]:
+def normalize_scopes(within: str) -> tuple[str, ...]:
+    if "|" not in within:
+        return (normalize_scope(within),)
+    return tuple(dict.fromkeys(normalize_scope(part) for part in parse_pipe_filter([within])))
+
+
+def _within_any(path: str, within: str | tuple[str, ...]) -> bool:
+    scopes = (within,) if isinstance(within, str) else within
+    return any(w == "." or path == w or path.startswith(w + "/") for w in scopes)
+
+
+def matching_documents(
+    documents: list[dict[str, Any]],
+    within: str | tuple[str, ...],
+    types: tuple[str, ...],
+    file_format: str | None,
+    *,
+    dir_types: tuple[str, ...] = (),
+    archive_scope: str = "all",
+) -> list[dict[str, Any]]:
     return [
         doc for doc in documents
-        if (within == "." or doc["path"] == within or doc["path"].startswith(within + "/"))
+        if _within_any(doc["path"], within)
         and (not types or doc["doc_type"] in types)
+        and matches_dir_types(str(doc.get("dir_type", "unknown")), bool(doc.get("archived", False)), dir_types)
+        and matches_scope(bool(doc.get("archived", False)), archive_scope)
         and (file_format is None or doc["format"] == file_format)
     ]
 
@@ -40,10 +77,24 @@ def matching_documents(documents: list[dict[str, Any]], within: str, types: tupl
 def select_document_attributes(
     candidates: list[dict[str, Any]], declared: dict[str, Any], attributes: tuple[tuple[str, str], ...],
     filter_file: Path | None, tag: str | None, any_tags: tuple[str, ...], all_tags: tuple[str, ...],
-) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, Any], ...]]:
+) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, Any], ...] | list[Any]]:
+    if tag is not None and "|" in tag:
+        any_tags = tuple(sorted(set(any_tags) | {part.casefold() for part in parse_pipe_filter([tag])}))
+        required_tags = all_tags
+    else:
+        required_tags = (*all_tags, tag.casefold()) if tag is not None else all_tags
+    expression = filter_file_expression(filter_file)
+    if expression is not None:
+        compiled = compile_expression(
+            [doc["attributes"] for doc in candidates], declared, attributes, filter_file,
+        )
+        return [
+            doc for doc in candidates
+            if tag_matches(doc.get("tags", []), any_tags, required_tags)
+            and matches_expression(doc["attributes"], compiled)
+        ], [asdict(compiled)]
     conditions = compile_conditions([doc["attributes"] for doc in candidates], declared,
                                     attributes, filter_file)
-    required_tags = (*all_tags, tag.casefold()) if tag is not None else all_tags
     return [
         doc for doc in candidates
         if tag_matches(doc.get("tags", []), any_tags, required_tags)
@@ -51,22 +102,27 @@ def select_document_attributes(
     ], conditions
 
 
-def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: str,
+def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: str | tuple[str, ...],
                    tag: str | None, any_tags: tuple[str, ...], all_tags: tuple[str, ...],
                    file_format: str | None, statuses: tuple[str, ...], status_missing: bool,
                    attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                    declared: dict[str, Any], limit: int, cursor: str | None,
-                   origin: str | None = None
+                   origin: str | None = None,
+                   dir_types: tuple[str, ...] = (),
+                   archive_scope: str = "active",
                    ) -> tuple[list[dict[str, Any]], int, str | None]:
-    candidates = matching_documents(payload["documents"], within, types, file_format)
+    candidates = matching_documents(
+        payload["documents"], within, types, file_format,
+        dir_types=dir_types, archive_scope=archive_scope,
+    )
     if origin is not None:
         candidates = [doc for doc in candidates if document_origin(doc) == origin]
     candidates, conditions = select_document_attributes(
         candidates, declared, attributes, filter_file, tag, any_tags, all_tags,
     )
     selection = [2, "docs list", payload["dataset_id"], payload["corpus_digest"], within,
-                 types, tag, any_tags, all_tags, file_format, sorted(set(statuses)), status_missing,
-                 conditions, origin]
+                 types, dir_types, archive_scope, tag, any_tags, all_tags, file_format,
+                 sorted(set(statuses)), status_missing, conditions, origin]
     items = []
     for doc in candidates:
         tags = doc.get("tags", [])
@@ -75,7 +131,9 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
             continue
         items.append({
             "id": doc["document_id"], "path": doc["path"], "title": doc["title"],
-            "doc_type": doc["doc_type"], "status": status, "origin": document_origin(doc),
+            "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
+            "archived": bool(doc.get("archived", False)),
+            "status": status, "origin": document_origin(doc),
             "parse_status": doc["status"], "tags": tags, "updated": doc.get("updated"),
             "hash": doc["hash"], "attributes": doc["attributes"],
         })
@@ -113,3 +171,149 @@ def folder_tree(scope: str, rows: list[dict[str, Any]], *,
         if path != scope:
             folder(PurePosixPath(path).parent.as_posix())["children"].append(nodes[path])
     return root
+
+
+def project_document(doc: dict[str, Any], text: str, *, section: str | None = None,
+                     anchor: str | None = None, line_range: str | None = None,
+                     pointer: str | None = None, columns: str | None = None,
+                     rows: int | None = None, where: str | None = None,
+                     budget: int | None = None) -> dict[str, Any]:
+    """Project a document's content by format and the requested selectors.
+
+    Pure computation over the already-read ``text``: no I/O. Mirrors the
+    ``docs read`` projection (section/pointer/columns/rows) so the CLI handler
+    only resolves the document and emits the result.
+    """
+    data: dict[str, Any] = {}
+    if budget is not None and doc["format"] in ("json", "csv"):
+        raise TodocError("--budget applies to text projections. Use --pointer or --rows for structured data.",
+                         EXIT_USAGE, "docs.budget_not_applicable")
+    markdown_selections = sum(value is not None for value in (section, anchor, line_range))
+    csv_selection = any(value is not None for value in (columns, rows, where))
+    if (markdown_selections > 1 or (markdown_selections and doc["format"] != "markdown")
+            or (pointer is not None and doc["format"] != "json") or (csv_selection and doc["format"] != "csv")):
+        raise TodocError("Use one selector supported by the file format.", EXIT_USAGE, "docs.invalid_selector")
+    if doc["format"] == "markdown":
+        md = parse_markdown(text)
+        fm = md.front_matter
+        data["tags"] = fm.get("tags")
+        data["updated"] = fm.get("updated")
+        data["related"] = fm.get("related")
+        if section or anchor:
+            wanted = section or anchor or ""
+            selected = None
+            selected_index = -1
+            for i, h in enumerate(md.headings):
+                if h.title == wanted or h.anchor == wanted:
+                    selected = h
+                    selected_index = i
+                    break
+            if selected is None:
+                raise ValidationError(f"Section not found: {wanted}", "docs.section_not_found")
+            lines = text.splitlines()
+            end_line = len(lines)
+            for h in md.headings[selected_index + 1:]:
+                if h.level <= selected.level:
+                    end_line = h.line - 1
+                    break
+            section_lines = lines[selected.line - 1:end_line]
+            section_text = "\n".join(section_lines)
+            if budget is not None:
+                excerpt = section_text[:budget]
+                window = excerpt.split("\n")
+            else:
+                window = section_lines[:SECTION_MAX_LINES]
+                excerpt = "\n".join(window)
+            data["section"] = selected.title
+            data["heading_path"] = heading_path_for(md.headings, selected_index)
+            data["line_start"] = selected.line
+            data["line_end"] = selected.line + len(window) - 1
+            data["lines"] = window
+            data["section_total_lines"] = len(section_lines)
+            data["truncated"] = len(excerpt) < len(section_text)
+            data["text"] = excerpt
+        elif line_range:
+            start, end = parse_line_range(line_range)
+            lines = text.splitlines()
+            check_line_start(start, len(lines), line_range)
+            selected_lines = lines[start - 1:end]
+            requested_text = "\n".join(selected_lines)
+            excerpt = requested_text[:budget]
+            data["lines"] = excerpt.split("\n") if selected_lines else []
+            data["text"] = excerpt
+            data["line_start"] = start
+            data["line_end"] = start + len(data["lines"]) - 1
+            data["line_total"] = len(lines)
+            data["truncated"] = len(excerpt) < len(requested_text)
+        else:
+            data["title"] = md.title
+            data["headings"] = [{"title": h.title, "level": h.level, "line": h.line, "anchor": h.anchor}
+                                for h in md.headings]
+            data["text"] = text[: budget or 4000]
+            data["truncated"] = len(data["text"]) < len(text)
+    elif doc["format"] == "json":
+        value, errors = parse_json(text)
+        if errors:
+            raise ValidationError(f"Cannot project invalid JSON: {errors[0]}", "docs.invalid_json")
+        if pointer:
+            try:
+                data["value"] = resolve_pointer(value, pointer)
+            except (KeyError, IndexError, ValueError) as exc:
+                raise ValidationError(f"Pointer not found: {pointer}: {exc}", "docs.pointer_not_found") from exc
+        else:
+            data["value"] = value
+    elif doc["format"] == "csv":
+        csv_doc = parse_csv(text)
+        if csv_doc.errors:
+            raise ValidationError(f"Cannot project invalid CSV: {errors_csv(csv_doc)}", "docs.invalid_csv")
+        cols = [c.strip() for c in columns.split(",")] if columns else csv_doc.headers
+        if set(cols) - set(csv_doc.headers):
+            raise TodocError("Unknown CSV column.", EXIT_USAGE, "docs.invalid_selector")
+        # Select first, then window: --rows 3 --where k=v returns three matching
+        # rows, not the first three rows filtered afterwards (P1-5).
+        selected_rows = csv_doc.rows
+        if where:
+            key, equals, val = where.partition("=")
+            if not equals or key.strip() not in csv_doc.headers:
+                raise TodocError("--where expects a valid COLUMN=VALUE.", EXIT_USAGE, "docs.invalid_selector")
+            selected_rows = [r for r in selected_rows if str(r.get(key.strip(), "")) == val.strip()]
+        matched = len(selected_rows)
+        if rows is not None:
+            selected_rows = selected_rows[:rows]
+        data["columns"] = cols
+        data["rows"] = [{c: r.get(c, "") for c in cols} for r in selected_rows]
+        data["total"] = len(csv_doc.rows)
+        data["matched"] = matched
+        data["truncated"] = matched > len(selected_rows)
+    else:
+        data["text"] = text[: budget or 4000]
+        data["truncated"] = len(data["text"]) < len(text)
+    return data
+
+
+def errors_csv(csv_doc: Any) -> str:
+    """First CSV parse error message (helper for projection diagnostics)."""
+    return csv_doc.errors[0]
+
+
+def parse_line_range(line_range: str) -> tuple[int, int]:
+    """Parse ``N`` or ``N-M`` into a 1-based inclusive range."""
+    start_s, sep, end_s = line_range.partition("-")
+    try:
+        start = int(start_s)
+        end = int(end_s) if sep and end_s else start
+    except ValueError as exc:
+        raise ValidationError(f"Invalid --line-range: {line_range!r} (expected N or N-M)",
+                              "usage.invalid_line_range") from exc
+    if start < 1 or end < start:
+        raise ValidationError(f"Invalid --line-range: {line_range!r} (expected N or N-M, N >= 1, M >= N)",
+                              "usage.invalid_line_range")
+    return start, end
+
+
+def check_line_start(start: int, total: int, line_range: str) -> None:
+    """A range starting after the last line is a bad selector, not an empty success."""
+    if start > total:
+        raise ValidationError(
+            f"Invalid --line-range: {line_range!r} starts after the file end ({total} lines).",
+            "usage.invalid_line_range")

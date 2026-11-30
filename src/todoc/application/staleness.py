@@ -18,7 +18,7 @@ from typing import Any
 
 from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
 from todoc.adapters.formats.markdown import parse_markdown
-from todoc.adapters.filesystem.scanner import is_within_root
+from todoc.application.policy import within_root
 from todoc.domain.models import Diagnostic
 
 DEPENDENCY_MISSING = "staleness.dependency_missing"
@@ -71,7 +71,7 @@ def fragment_hash(root: Path, dep: dict[str, Any]) -> tuple[str | None, str]:
     """
     rel = str(dep.get("path") or "")
     target = root / rel
-    if not rel or not is_within_root(root, target):
+    if not rel or not within_root(root, target):
         return None, "outside"
     if not target.is_file():
         return None, "missing"

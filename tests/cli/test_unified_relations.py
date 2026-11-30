@@ -24,7 +24,7 @@ def test_graph_retains_edge_direction_multiplicity_and_pagination(root):
     def collection(*args):
         result = runner.invoke(cli, [*command, *args])
         assert result.exit_code == 0, result.exception
-        return json.loads(result.output)["data"]
+        return json.loads(result.stdout)["data"]
 
     zero = collection("--depth", "0")
     assert zero["meta"]["total"] == 0 and zero["result"]["nodes"] == ["note:a"]
@@ -46,7 +46,7 @@ def test_graph_retains_edge_direction_multiplicity_and_pagination(root):
     tree_first = json.loads(runner.invoke(cli, tree_cmd).output)["data"]
     tree_second = runner.invoke(cli, [*tree_cmd, "--cursor", tree_first["meta"]["next_cursor"]])
     assert tree_second.exit_code == 0
-    assert json.loads(tree_second.output)["data"]["meta"]["returned"] == 1
+    assert json.loads(tree_second.stdout)["data"]["meta"]["returned"] == 1
 
 
 def test_mermaid_encodes_directive_and_quote_characters():

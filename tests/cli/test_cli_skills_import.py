@@ -49,7 +49,7 @@ def test_import_whole_package_copies_only_skills(tmp_path):
     r = _run(runner, ["skills", "import", "--apply", "--root", str(demo), "--src", str(src),
                       "--into", "coding/imported"])
     assert r.exit_code == 0, r.output
-    data = json.loads(r.output)["data"]["result"]
+    data = json.loads(r.stdout)["data"]["result"]
     assert [s["name"] for s in data["imported"]] == ["alpha", "beta", "gamma"]
     assert data["audit_note"]
     vault = demo / "skills/coding/imported"
@@ -74,7 +74,7 @@ def test_import_no_overwrite_and_skill_filter_and_dry_run(tmp_path):
     one = _run(runner, ["skills", "import", "--apply", "--root", str(demo2), "--src", str(src),
                         "--skill", "beta", "--into", "process/x"])
     assert one.exit_code == 0
-    assert [s["name"] for s in json.loads(one.output)["data"]["result"]["imported"]] == ["beta"]
+    assert [s["name"] for s in json.loads(one.stdout)["data"]["result"]["imported"]] == ["beta"]
     # dry-run ничего не пишет
     demo3 = _demo(tmp_path / "d3")
     dry = _run(runner, ["skills", "import", "--root", str(demo3), "--src", str(src),
@@ -94,7 +94,7 @@ def test_import_reports_invalid_front_matter(tmp_path):
     r = _run(runner, ["skills", "import", "--apply", "--root", str(demo), "--src", str(src),
                       "--into", "coding/review"])
     assert r.exit_code == 0  # файлы — истина: импорт состоялся
-    data = json.loads(r.output)["data"]["result"]
+    data = json.loads(r.stdout)["data"]["result"]
     codes = {d["code"] for d in data["diagnostics"]}
     assert {"skills.bad_name", "skills.name_mismatch"} <= codes
     assert (demo / "skills/coding/review/bad/SKILL.md").exists()
@@ -107,7 +107,7 @@ def test_adopt_validates_existing_folder(tmp_path):
     r = _run(runner, ["skills", "import", "--root", str(demo), "--src", str(demo / "skills"),
                       "--skill", "manual", "--adopt", "--into", "coding/review"])
     assert r.exit_code == 0, r.output
-    data = json.loads(r.output)["data"]["result"]
+    data = json.loads(r.stdout)["data"]["result"]
     assert data["adopted"] == ["manual"] and data["imported"] == []
     miss = _run(runner, ["skills", "import", "--root", str(demo), "--src", str(demo / "skills"),
                          "--skill", "absent", "--adopt", "--into", "coding/review"])
