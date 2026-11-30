@@ -192,7 +192,7 @@
       "id": "demo-dir-projects",
       "match": {
         "kind": "directory",
-        "basename": "projects"
+        "glob": "projects"
       },
       "assign": {
         "dir_type": "projects"
@@ -203,12 +203,12 @@
       "id": "demo-dir-projects-subdirs",
       "match": {
         "kind": "directory",
-        "glob": "projects/*/"
+        "glob": "projects/*"
       },
       "assign": {
-        "dir_type": "projects"
+        "dir_type": "project"
       },
-      "priority": 90
+      "priority": 110
     },
     {
       "id": "demo-dir-bugs",

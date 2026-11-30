@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-11-29
+updated: 2026-11-30
 id: doc:state-records
 title: "Состояние: записи, отношения, запросы"
 doc_type: state_doc
@@ -50,6 +50,10 @@ JSON-запись содержит `record_id` и `entity_type`. Тип сущн
 - Готовый минимальный пример — `demo/.todoc/queries/tasks-by-project.json`.
 
 Структурированная правка использует массив `metadata` с операциями `set`, `remove`, `add_item` и `remove_item`. Ключ идентификации и обязательные поля защищены контрактом. Для применения передайте хеш предпросмотра.
+
+### Записи с семантическим владельцем
+
+Тип `work_queue` (живая очередь работ) — обычная JSON-запись для чтения: `records list --entity-type work_queue`, `records read`, `docs list` и поиск видят её как любую другую. Менять её можно только через `todoc queues`: generic `records create|edit|status`, `docs edit`, `fix`, `revert`, `records undo-relation` и `change apply` проверяют байты «до» и «после» и отклоняют создание, правку, удаление или смену типа такой записи (`queue.semantic_write_required`, exit 4) с подсказкой нужной команды. Перенос тех же байтов на другой путь (`docs move`) разрешён. Схема очереди: дерево `tree{nodes,edges}` (этапы, ветви, обработчики `on_error`), попытки в `execution.attempts`, `incidents`, `receipts`, привязки `based_on`/`conforms_to`/`task_ref`. Контракт команд — [03. CLI](03-cli-reference.md#очереди-работ-todoc-queues).
 
 ## Связи и время
 

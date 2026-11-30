@@ -1,6 +1,6 @@
 # 03. Контракт CLI и примеры
 
-[Полный справочник из Click](cli.md) перечисляет 74 листовые команды (включая скрытый alias `docs mv`), группы, опции, позиционные аргументы и значения по умолчанию.
+[Полный справочник из Click](cli.md) перечисляет 99 листовых команд, группы, опции, позиционные аргументы и значения по умолчанию.
 
 ## Вызов и ответ
 
@@ -50,6 +50,33 @@ todoc --root demo validate --all
 
 Перепривязка зависимостей (`derived_from`) без ручного sha256: `todoc stale --anchor <путь[#фрагмент]>` печатает текущий якорь (только чтение), `todoc stale --reanchor <владелец.md>` показывает `changes` и `expected_hash`, а `--apply --if-hash <expected_hash>` переписывает дрейфнувшие якоря. После `docs status --apply` и `docs edit --apply` результат перечисляет дрейфующих владельцев в `dependents_drifted`, а `next_actions` предлагает `stale --reanchor` для каждого (до 5). Подробности — [09. Хранилище и индекс](09-storage-and-index.md#устаревание-зависимостей).
 
+## Очереди работ (`todoc queues`)
+
+Живая очередь (`work_queue`, JSON в `queues/<slug>.json`) хранит дерево этапов, все попытки (кто, когда, статус, результат, ошибка), incidents, решения, квитанции запросов и привязки к методикам. Существующий датасет получает тип явно: `queues types install` (preview, затем `--apply`); новый `init` ставит пакет сам. Очередь не требует `agent_flow`.
+
+| Группа | Команды | Что делает |
+|---|---|---|
+| Чтение | `list`, `read`, `status` (без `--set`), `next`, `history`, `validate`, `steps list`, `steps read` | Сводки без попыток и квитанций; полные попытки — `steps read --fields attempts --budget N`. `next` — готовые этапы в порядке дерева, при пустом ответе `meta.empty_reason` объясняет блокировку |
+| Переходы | `create`, `edit`, `status --set`, `steps status --set`, `steps retry`, `steps decide`, `steps report` | Вход — `--input-file` с `{request_id, actor{kind,id}, expected_revision, payload}`; без `--apply` только preview |
+
+```bash
+todoc --root demo queues types install --apply --if-hash "$plan_hash"
+todoc --root demo queues create --input-file draft.json                 # preview: plan_hash, diagnostics, next_actions
+todoc --root demo queues create --input-file draft.json --apply --if-hash "$plan_hash"
+todoc --root demo queues next --id work_queue:release
+todoc --root demo queues steps status --queue work_queue:release --id build --set failed --input-file fail.json
+todoc --root demo queues steps decide --queue work_queue:release --id build --input-file retry.json
+todoc --root demo queues history --id work_queue:release --limit 20
+```
+
+- **Preview и CAS.** Preview возвращает `plan_hash`, `proposed_revision` и готовый `next_actions[0].argv` для применения. `expected_revision` и хеш ловят параллельную правку (`queue.plan_stale`, exit 5). Повтор того же запроса с тем же `request_id` — replay: файл не меняется, ответ `replayed=true` с исходным `change_id`; другой запрос с тем же `request_id` — `queue.request_conflict`.
+- **Ошибки этапа.** `failed` с `error{source,code,message,effect_state}` сверяется с `on_error`: совпавшее правило активирует обработчик (ветку исправления), несовпавшее или уже отработавший обработчик — incident `awaiting_user`. Решение — `steps decide` (`route|retry|stop`); повтор неуспешного этапа сохраняет прошлые попытки, при `effect_state: unknown` нужен `effect_resolution`. Возврат к успешной работе — только новыми узлами `repeat_of` через `edit`.
+- **Закрытие.** `status --set done|cancelled` требует подтверждения человека (`confirmation{actor,reason}`; без него `queue.confirmation_required`, exit 4), а `done` — ещё и пустых `finish_blockers`: незавершённых обязательных этапов и обязательной непроверенной `conforms_to` (`queue.conformance_unverified`; проверяющего модуля в этой поставке нет). `based_on` — только источник: дрейф виден в `bindings`, но не блокирует. `task_ref` читается насквозь и никогда не меняется очередью.
+- **Пауза и отмена.** Отмена сохраняет завершённые попытки; факт по попытке, начатой до отмены, приходит через `steps report` как поздний отчёт.
+- **Отказы.** Exit 6 `queue.index_failed` означает: файл и событие истории уже записаны, нужен `index rebuild --apply` (в `next_action`), сам переход не повторяется. Generic `records edit|status|create`, `docs edit`, `revert`, `fix` и `change apply` очередь не меняют (`queue.semantic_write_required`, exit 4) и подсказывают команду `queues`.
+
+Очередь — данные, а не исполнитель: CLI не запускает этапы и обработчики сам, не обещает exactly-once для внешних эффектов. Порядок работы агента — скил `skills/process/queue-builder`.
+
 ## Операционный лог вызовов (`todoc trace`)
 
 При запуске через точку входа CLI вызовы с уровнем не ниже `notice` (ошибки, предупреждения, урезанная выдача `truncated`, предпросмотры и мутации) автоматически записываются по одной строке JSONL в `$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl` (или `global.jsonl` до открытия датасета) с авторотацией и режимом `fail-open` на read-only файловых системах. В `stdout` логгер никогда не пишет; `--log-stderr` дублирует JSONL-строку в `stderr`. Приоритет настройки уровня (`off|error|warning|notice|all`): `--log-level` → `TODOC_LOG_LEVEL` → `state.json:log.level` → `.todoc/dataset.json:logging` → `notice`. Сквозной идентификатор сессии передаётся через `--session-id` или `TODOC_SESSION_ID`. Путь `--log-file` внутри `DATA_ROOT` отклоняется с кодом `trace.log_inside_data_root`.
@@ -65,7 +92,7 @@ todoc --root demo trace clear --apply --if-plan-hash "$plan_hash"
 
 ## Перенос и обратный перенос документа
 
-`docs move --from old.md --to notes/new.md` (или `--id ID`) возвращает read-only preview и `plan_hash`; применить можно только с `--apply --if-plan-hash H`. Опции `--keep-id`, `--pin-type`, `--if-hash`, `--verbose`. Алиас `docs mv` скрыт из меню. Проверяется весь DATA_ROOT, а не только поисковая видимость. Первые 20 file-summary ограничены честным `files_truncated`; полный diff доступен явно по `--verbose`.
+`docs move --from old.md --to notes/new.md` (или `--id ID`) возвращает read-only preview и `plan_hash`; применить можно только с `--apply --if-plan-hash H`. Опции `--keep-id`, `--pin-type`, `--if-hash`, `--verbose`. Проверяется весь DATA_ROOT, а не только поисковая видимость. Первые 20 file-summary ограничены честным `files_truncated`; полный diff доступен явно по `--verbose`.
 
 `revert --change move:ID` показывает отдельный план; его hash нужен для `--apply`. Последующие изменения затронутых файлов или новые битые ссылки при обратном переносе блокируют откат. Старый `revert REV --path P [--expected-hash H]` сохранён.
 

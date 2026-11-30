@@ -21,6 +21,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from todoc.application.write_guard import guard_source_changes
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.application.policy import within_root
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
@@ -641,6 +642,8 @@ def apply_change(root: Path, change_id: str, *, apply: bool = False,
                 f"Хеш {item['path']} разошёлся: ожидался {expected}, сейчас {item['current_hash']}",
                 "write.hash_mismatch")
 
+    guard_source_changes(((item["path"], (root / item["path"]).read_bytes(), item["content"].encode("utf-8"))
+                          for item in plan["files"]), route="change.apply")
     written: list[tuple[Path, bytes]] = []
     try:
         for item in plan["files"]:
@@ -744,6 +747,7 @@ def revert_change(root: Path, change_id: str, *, apply: bool = False,
     backend = history.backend if store is not None and history is not None else None
     restored: list[tuple[Path, bytes]] = []
     try:
+        planned: list[tuple[dict[str, Any], Path, bytes]] = []
         for item in files:
             path = root / item["path"]
             data, status = first_before(root, item["path"], store=store, events=events, backend=backend)
@@ -752,6 +756,10 @@ def revert_change(root: Path, change_id: str, *, apply: bool = False,
                         else "history.revision_unknown")
                 raise ValidationError(
                     f"Не удалось восстановить {item['path']} из истории ({status})", code)
+            planned.append((item, path, data))
+        guard_source_changes(((item["path"], path.read_bytes() if path.is_file() else None, data)
+                              for item, path, data in planned), route="revert")
+        for item, path, data in planned:
             restored.append((path, path.read_bytes()) if path.is_file() else (path, b""))
             atomic_write(path, data.decode("utf-8"))
             cache = parse_cache if parse_cache is not None else default_parse_cache(root)

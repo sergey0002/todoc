@@ -32,6 +32,8 @@ Use one successful probe before repeating a command across many inputs.
 
 Before any non-trivial task run `todoc skills tree --root <PATH>`; pick a skill by its description (section = domain), read its body with `todoc skills read --root <PATH> --path <path from the tree>`, and follow that SKILL.md (references/ and scripts/ as needed). If nothing matches, work without a skill; never modify third-party skills. The skills vault itself is never mounted into platform skill directories — only the `todoc` dispatcher skill is (`todoc skills attach --apply --to <platform skills dir> --root <PATH>`).
 
+Work queues (`work_queue` records) change only through `todoc queues` (generic `records`/`docs edit` routes answer `queue.semantic_write_required`). To build or adapt a queue, read the vault skill `process/queue-builder` (`todoc skills read --root <PATH> --path process/queue-builder/SKILL.md`).
+
 ## Records: query and aggregate
 
 1. List/query: `todoc --root <PATH> records list --type <entity_type> --output json`.

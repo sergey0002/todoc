@@ -20,6 +20,7 @@ from todoc.application.storage import (
     SNAPSHOT_SECTIONS, HistoryStore, IndexStatus, IndexStore, ParseCache, SnapshotQuery, SnapshotSection,
 )
 from todoc.application import temporal
+from todoc.application.project_scope import dataset_layout
 from todoc.application.validator import build_mentions, stable_id, validate_dataset, validate_relations
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
@@ -79,6 +80,7 @@ class DatasetContext:
         self.root = root.resolve()
         self.dataset = load_dataset(self.root)
         self.dataset_id = self.dataset["dataset_id"]
+        self.layout = dataset_layout(self.root, self.dataset)
         record_dataset_opened(self.dataset_id, self.root, self.dataset.get("logging"))
         self.dir_rules, self.doc_rules = load_rules(self.root, self.dataset)
         self.registry_types = TypeRegistry()

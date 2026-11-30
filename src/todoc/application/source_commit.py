@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
+from todoc.application.write_guard import guard_source_changes
 from todoc.errors import AccessError, ConflictError, TodocError, ValidationError
 
 if TYPE_CHECKING:
@@ -65,7 +66,8 @@ def _current(path: Path) -> bytes | None:
 def commit_sources(ctx: DatasetContext, changes: tuple[SourceChange, ...], *, kind: str,
                    change_id: str, metadata: dict | None = None,
                    reverts_rev: str | None = None,
-                   control_paths: frozenset[str] = frozenset()) -> dict:
+                   control_paths: frozenset[str] = frozenset(),
+                   semantic_owner: str | None = None) -> dict:
     """Publish exact bytes and one event, with rollback before event publication.
 
     Paths are compared to their before bytes before the first source write.
@@ -83,6 +85,10 @@ def commit_sources(ctx: DatasetContext, changes: tuple[SourceChange, ...], *, ki
         raise ValidationError('Duplicate source path in one commit.', 'source.duplicate_path')
     for change in changes:
         checked_source_path(ctx.root, change.path, control_paths=control_paths)
+    # Only an owning use-case (an application capability, never request input) may
+    # change owned records; everything else is a generic writer (§4.10).
+    guard_source_changes(((change.path, change.before, change.after) for change in changes),
+                         route=kind, owner=semantic_owner)
     result = {'applied': False, 'committed': False, 'index_published': False, 'change_id': change_id}
     touched: list[SourceChange] = []
     phase = 'history'

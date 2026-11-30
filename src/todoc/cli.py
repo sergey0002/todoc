@@ -69,6 +69,17 @@ from todoc.application.action_log import (
     update_call_options,
 )
 from todoc.application.state import get_var, load_state, set_var, unset_var
+from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
+                                             run_window_command, scope_summary)
+from todoc.application.project_scope import EffectiveScope, resolve_scope, scope_meta
+from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
+                                          QUEUE_EXTRA_FIELDS, QUEUE_FIELDS, STEP_EXTRA_FIELDS as QUEUE_STEP_EXTRA_FIELDS,
+                                          STEP_FIELDS as QUEUE_STEP_FIELDS, STEP_READ_FIELDS as QUEUE_STEP_READ_FIELDS,
+                                          explain_next, list_queues, load_view as load_queue_view, queue_history,
+                                          queue_read, step_read, step_rows, validate_one)
+from todoc.application.write_guard import guard_text_write, refuse_owned_record
+from todoc.application.queues import (QueueFailure, apply_queue_operation, apply_queue_type_install,
+                                      plan_queue_operation, plan_queue_type_install)
 from todoc.application.skills import scan_skills
 from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
@@ -1410,6 +1421,8 @@ def revert_cmd(rev: str, roots: tuple[str, ...], output: str, no_input: bool, pa
     plan = revert_plan(ctx.root, resolved, path, backend=recorder.backend, store=ctx.history_store)
     if plan["status"] != "ok":
         raise history_unavailable_error(plan["status"], path)
+    current = ctx.root / path
+    guard_text_write(path, current.read_bytes() if current.is_file() else None, plan["content"], route="revert")
     warnings: list[dict[str, Any]] = revert_warnings(plan, ctx.dataset_id, path, rev)
     if not apply_revert:
         _emit_command_result(ctx, {"path": path, "rev": rev, "applied": False,
@@ -1419,7 +1432,7 @@ def revert_cmd(rev: str, roots: tuple[str, ...], output: str, no_input: bool, pa
     if expected_hash is not None and expected_hash != plan["current_hash"]:
         raise ConflictError(f"Hash mismatch for {path}", "write.hash_mismatch")
     new_hash = _write_whole(ctx, path, plan["content"], plan["current_hash"], history=recorder,
-                            basis=f"revert {rev}")
+                            basis=f"revert {rev}", route="revert")
     ctx.ensure_index()
     _emit_command_result(ctx, {"path": path, "rev": rev, "applied": True,
               "new_hash": new_hash, "range_conflict": bool(plan.get("range_conflict"))},
@@ -1833,12 +1846,13 @@ def context_cmd(roots: tuple[str, ...], output: str, no_input: bool, change_id: 
 
 
 def _write_whole(ctx: DatasetContext, rel_path: str, text: str, expected_hash: str, *,
-                 history: Any, basis: str) -> str:
+                 history: Any, basis: str, route: str | None = None) -> str:
     """Publish a reviewed full-file edit through the same storage path as line edits."""
     digest = "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel_path, new_content=text,
                      expected_hash=expected_hash or None, new_hash=digest, basis=basis)
-    return apply_write_plan(ctx.root, plan, history=history, parse_cache=ctx.parse_cache, event_kind="doc.edit")
+    return apply_write_plan(ctx.root, plan, history=history, parse_cache=ctx.parse_cache, event_kind="doc.edit",
+                            route=route)
 
 
 def _explain_ignored_path(ctx: DatasetContext, rel_path: str) -> dict[str, Any]:
@@ -3090,6 +3104,7 @@ def records_edit(roots: tuple[str, ...], output: str, record_id: str, patch_file
     if len(matches) != 1:
         raise ValidationError(f"Expected exactly one match for {record_id!r}.", "records.not_found")
     record = matches[0]
+    refuse_owned_record(record["entity_type"], record_id, route="edit")
     schema = _record_schema(ctx, record["entity_type"])
     descriptor = ctx.registry_types.entity_types.get(record["entity_type"], {})
     required = descriptor.get("required_fields") or []
@@ -3126,6 +3141,7 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     record = load_input_record(Path(input_file))
     if record.get("entity_type") != entity_type:
         record["entity_type"] = entity_type
+    refuse_owned_record(entity_type, str(record.get("record_id", "")), route="create")
     existing_ids = {r["record_id"] for r in payload["records"]}
     existing_paths = {d["path"] for d in payload["documents"]}
     schema = _record_schema(ctx, entity_type)
@@ -3270,6 +3286,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
         _emit_command_result(ctx, {"id": record_id, "status": data.get("status")},
                  output)
         return
+    refuse_owned_record(rec["entity_type"], record_id, route="status")
     value = set_value.strip()
     if not value or value != set_value or "\n" in set_value:
         raise TodocError("--set ждёт одно значение статуса без обрамляющих пробелов",
@@ -4413,6 +4430,537 @@ def state_unset(roots: tuple[str, ...], output: str, no_input: bool, key: str,
                                "plan_hash": plan_hash, "applied": apply_}, output,
                          next_actions=[{"argv": _root_argv(roots) + ["state", "list"],
                                         "purpose": "Оставшиеся переменные"}] if removed else None)
+
+
+PROJECT_LIST_FIELDS = ("project", "path", "title", "description", "related_projects", "focus", "active", "core",
+                       "documents")
+
+
+@cli.group()
+def project() -> None:
+    """Проекты датасета (projects/<slug>/) и окно чтения: фокус, активные проекты, core."""
+
+
+def _project_context(roots: tuple[str, ...]) -> DatasetContext:
+    return _single_context(roots, "project")
+
+
+def _project_scope(ctx: DatasetContext) -> EffectiveScope:
+    return resolve_scope(ctx.root, ctx.dataset_id, dataset=ctx.dataset)
+
+
+@project.command("list", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
+@click.option("--no-input", is_flag=True)
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(0, 1000), default=100)
+@click.option("--cursor")
+def project_list(roots: tuple[str, ...], output: str, no_input: bool, include: str | None, exclude: str | None,
+                 limit: int, cursor: str | None) -> None:
+    """Проекты из projects/*: паспорт, маркеры focus/active/core, число документов."""
+    ctx = _project_context(roots)
+    scope = _project_scope(ctx)
+    rows = project_inventory(ctx, scope)
+    meta = _collection_meta("project list")
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), **scope_meta(scope)}
+    fields = selected_fields(PROJECT_LIST_FIELDS, include, exclude, structural=("project",))
+    _emit_flat_page(meta, rows, [1, "project list", ctx.dataset_id, rows], fields, limit, cursor, output)
+
+
+@project.command("show", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+def project_show(roots: tuple[str, ...], output: str, no_input: bool) -> None:
+    """Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state, default)."""
+    ctx = _project_context(roots)
+    _emit_command_result(ctx, scope_summary(ctx, _project_scope(ctx)), output)
+
+
+@project.command("init", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.argument("slug")
+@click.option("--title", default=None, help="Title in .config.json and HOME.md (default: the slug).")
+@click.option("--description", default=None)
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str, title: str | None,
+                 description: str | None, preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/, state/, tasks/)."""
+    _check_action_flags(preview, apply_)
+    ctx = _project_context(roots)
+    plan = plan_project_init(ctx, slug, title, description)
+    result: dict[str, Any] = {"project": plan.project, "files": [change.path for change in plan.files],
+                              "dirs": list(plan.dirs), "plan_hash": plan.plan_hash, "applied": False}
+    if apply_:
+        result.update(apply_project_init(ctx, plan, if_hash=if_hash))
+    elif if_hash is not None and if_hash != plan.plan_hash:
+        raise ConflictError("The project plan is stale: request a new preview.", "write.hash_mismatch")
+    argv = _root_argv(roots) + ["project"]
+    next_actions = ([{"argv": argv + ["use", plan.project, "--apply"], "purpose": "Сделать проект фокусом"}]
+                    if apply_ else
+                    [{"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash],
+                      "purpose": "Создать проект"}])
+    _emit_command_result(ctx, result, output, next_actions=next_actions)
+
+
+def _project_window_command(action: str, slugs: tuple[str, ...], roots: tuple[str, ...], output: str,
+                            apply_: bool, preview: bool, if_hash: str | None, with_related: bool = False) -> None:
+    _check_action_flags(preview, apply_)
+    ctx = _project_context(roots)
+    result = run_window_command(ctx, action, slugs, with_related=with_related, apply=apply_, if_hash=if_hash)
+    argv = _root_argv(roots) + ["project"]
+    if not apply_:
+        next_actions = [{"argv": argv + [action, *slugs, *(["--with-related"] if with_related else []),
+                                         "--apply", "--if-hash", result["plan_hash"]],
+                         "purpose": "Применить изменение окна"}]
+    elif result["not_connected_related"]:
+        next_actions = [{"argv": argv + ["add", *result["not_connected_related"], "--apply"],
+                         "purpose": "Подключить связанные проекты фокуса (related_projects)"}]
+    else:
+        next_actions = [{"argv": argv + ["show"], "purpose": "Проверить окно чтения"}]
+    _emit_command_result(ctx, result, output, next_actions=next_actions)
+
+
+def _window_options(func: Any) -> Any:
+    for decorator in reversed((
+        click.option("--root", "roots", multiple=True),
+        click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json",
+                     show_default=True),
+        click.option("--no-input", is_flag=True),
+        click.option("--preview", is_flag=True),
+        click.option("--apply", "apply_", is_flag=True),
+        click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash."),
+    )):
+        func = decorator(func)
+    return func
+
+
+@project.command("use", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+@click.option("--with-related", is_flag=True, help="Also connect related_projects of the first project.")
+def project_use(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                if_hash: str | None, slugs: tuple[str, ...], with_related: bool) -> None:
+    """Заменить окно: первый проект — фокус, остальные — активные (core подключается сам)."""
+    _project_window_command("use", slugs, roots, output, apply_, preview, if_hash, with_related)
+
+
+@project.command("add", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+def project_add(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                if_hash: str | None, slugs: tuple[str, ...]) -> None:
+    """Добавить проекты в окно, не меняя фокус (пустой фокус получает первый)."""
+    _project_window_command("add", slugs, roots, output, apply_, preview, if_hash)
+
+
+@project.command("remove", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+def project_remove(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                   if_hash: str | None, slugs: tuple[str, ...]) -> None:
+    """Убрать проекты из окна (core защищён; фокус переходит к следующему активному)."""
+    _project_window_command("remove", slugs, roots, output, apply_, preview, if_hash)
+
+
+@project.command("focus", cls=UnifiedCommand)
+@_window_options
+@click.argument("slug")
+def project_focus(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                  if_hash: str | None, slug: str) -> None:
+    """Сменить фокус (проект записи по умолчанию) и добавить его в окно."""
+    _project_window_command("focus", (slug,), roots, output, apply_, preview, if_hash)
+
+
+# --- queues (queue plan T9 §4.9) -------------------------------------------------
+
+
+@cli.group()
+def queues() -> None:
+    """Очереди работ (work_queue): чтение, превью и применение переходов, история."""
+
+
+@queues.group("types")
+def queues_types() -> None:
+    """Пакет типа work_queue в датасете."""
+
+
+@queues.group("steps")
+def queues_steps() -> None:
+    """Этапы очереди: чтение, статус, повтор, решения по инцидентам, поздние отчёты."""
+
+
+def _queue_options(func: Any) -> Any:
+    for decorator in reversed((
+        click.option("--root", "roots", multiple=True),
+        click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json",
+                     show_default=True),
+        click.option("--no-input", is_flag=True),
+    )):
+        func = decorator(func)
+    return func
+
+
+def _mutation_options(func: Any) -> Any:
+    for decorator in reversed((
+        click.option("--input-file", default=None, help="JSON request: request_id, actor, expected_revision, payload."),
+        click.option("--preview", is_flag=True),
+        click.option("--apply", "apply_", is_flag=True),
+        click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash."),
+        click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash."),
+    )):
+        func = decorator(func)
+    return func
+
+
+def _queue_context(roots: tuple[str, ...]) -> DatasetContext:
+    return _single_context(roots, "queues")
+
+
+def _load_queue_request(input_file: str | None) -> dict[str, Any]:
+    if input_file is None:
+        raise TodocError("This mutation needs --input-file with the JSON request.", EXIT_USAGE, "usage.error")
+    try:
+        value = json.loads(Path(input_file).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValidationError(f"Cannot read the request {input_file}: {exc}", "queue.request_invalid") from exc
+    if not isinstance(value, dict):
+        raise ValidationError("The request must be a JSON object.", "queue.request_invalid")
+    return value
+
+
+def _queue_failure(exc: QueueFailure, output: str, roots: tuple[str, ...]) -> None:
+    """Partial result: the commit state decides the next step (replay/rebuild, never a blind retry)."""
+    result = {key: value for key, value in exc.result.items() if key != "next_action"}
+    response = Envelope.result({"command": command_name(click.get_current_context()), "scope": None}, result,
+                               diagnostics=[{"code": exc.code, "severity": "error", "message": exc.message,
+                                             "path": "", "location": {}, "evidence": "", "suggested_fixes": []}])
+    response.ok = False
+    if result.get("committed"):
+        response.next_actions = [{"argv": _root_argv(roots) + ["index", "rebuild", "--apply"],
+                                  "purpose": "Пересобрать индекс: переход уже сохранён, не повторяйте его"}]
+    elif result.get("recovery_required"):
+        response.next_actions = [{"argv": _root_argv(roots) + ["queues", "validate", "--id",
+                                                               str(result.get("queue_id", ""))],
+                                  "purpose": "Проверить файлы recovery_paths вручную"}]
+    emit(response, output)
+    raise click.exceptions.Exit(exc.exit_code)
+
+
+def _queue_mutation(roots: tuple[str, ...], output: str, *, operation: str, queue_id: str | None,
+                    node_id: str | None, input_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                    if_plan_hash: str | None, argv: list[str], set_status: str | None = None) -> None:
+    _check_action_flags(preview, apply_)
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if apply_ and not if_hash:
+        raise TodocError("Apply requires --if-hash from preview (a replay too).", EXIT_USAGE, "usage.error")
+    ctx = _queue_context(roots)
+    request = _load_queue_request(input_file)
+    if set_status is not None and isinstance(request.get("payload"), dict):
+        current = request["payload"].setdefault("status", set_status)
+        if current != set_status:
+            raise ValidationError(f"--set {set_status} and payload.status {current!r} disagree.",
+                                  "queue.request_invalid")
+    base = _root_argv(roots) + ["queues", *argv, "--input-file", str(input_file)]
+    if apply_:
+        try:
+            result = apply_queue_operation(ctx, operation=operation, queue_id=queue_id, request=request,
+                                           node_id=node_id, if_plan_hash=if_hash)
+        except QueueFailure as exc:
+            _queue_failure(exc, output, roots)
+        result.pop("index", None)
+        target = result["result"].get("queue_id", queue_id)
+        next_actions = [{"argv": _root_argv(roots) + ["queues", "next", "--id", str(target)],
+                         "purpose": "Следующие готовые этапы"},
+                        {"argv": _root_argv(roots) + ["queues", "status", "--id", str(target)],
+                         "purpose": "Статус и условия завершения"}]
+        if result.get("replayed"):
+            next_actions.insert(0, {"argv": _root_argv(roots) + ["index", "status"],
+                                    "purpose": "Повтор вернул сохранённый результат; проверить свежесть индекса"})
+        _emit_command_result(ctx, result, output, next_actions=next_actions)
+        return
+    plan = plan_queue_operation(ctx, operation=operation, queue_id=queue_id, request=request, node_id=node_id)
+    if if_hash is not None and if_hash != plan.plan_hash:
+        raise ConflictError("Preview differs from --if-hash: the queue or its inputs changed.", "queue.plan_stale")
+    summary = {**plan.summary(), "applied": False, "preview": True}
+    _emit_command_result(ctx, summary, output, next_actions=[
+        {"argv": base + ["--apply", "--if-hash", plan.plan_hash],
+         "purpose": "Применить тот же запрос (файл не должен измениться: иначе нужен новый превью)"}])
+
+
+def _queue_collection(ctx: DatasetContext, command: str, rows: list[dict[str, Any]], selection: list[Any],
+                      fields: tuple[str, ...], limit: int, cursor: str | None, output: str,
+                      extra: dict[str, Any] | None = None) -> None:
+    meta = _collection_meta(command)
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), **(extra or {})}
+    _emit_flat_page(meta, rows, selection, fields, limit, cursor, output)
+
+
+@queues_types.command("install", cls=UnifiedCommand)
+@_queue_options
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
+def queues_types_install(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                         if_hash: str | None, if_plan_hash: str | None) -> None:
+    """Установить пакет типа work_queue (только отсутствующий; изменённый — конфликт)."""
+    _check_action_flags(preview, apply_)
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if apply_ and not if_hash:
+        raise TodocError("Apply requires --if-hash from preview.", EXIT_USAGE, "usage.error")
+    ctx = _queue_context(roots)
+    if apply_:
+        try:
+            result = apply_queue_type_install(ctx, if_plan_hash=if_hash)
+        except QueueFailure as exc:
+            _queue_failure(exc, output, roots)
+        result.pop("index", None)
+        _emit_command_result(ctx, result, output, next_actions=[
+            {"argv": _root_argv(roots) + ["types", "show", "work_queue"],
+             "purpose": "Прочитать тип и его подсказки"}])
+        return
+    plan = plan_queue_type_install(ctx)
+    if if_hash is not None and if_hash != plan.plan_hash:
+        raise ConflictError("Preview is stale; request a new preview.", "queue.plan_stale")
+    result = {"preview": True, "applied": False, "plan_hash": plan.plan_hash,
+              "already_installed": plan.already_installed,
+              "files": [change.path for change in plan.files if change.before != change.after]}
+    _emit_command_result(ctx, result, output, next_actions=None if plan.already_installed else [
+        {"argv": _root_argv(roots) + ["queues", "types", "install", "--apply", "--if-hash", plan.plan_hash],
+         "purpose": "Установить пакет"}])
+
+
+@queues.command("list", cls=UnifiedCommand)
+@_queue_options
+@click.option("--status", default=None, help="Queue status: open|in_progress|paused|done|cancelled.")
+@click.option("--actor", default=None, help="Actor id that created the queue or ran an attempt.")
+@click.option("--within", default=None, help="Folder relative to DATA_ROOT.")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(0, 1000), default=50)
+@click.option("--cursor")
+def queues_list(roots: tuple[str, ...], output: str, no_input: bool, status: str | None, actor: str | None,
+                within: str | None, include: str | None, exclude: str | None, limit: int,
+                cursor: str | None) -> None:
+    """Очереди датасета: статус, ревизия, прогресс (без попыток и квитанций)."""
+    ctx = _queue_context(roots)
+    scope = normalize_scope(within) if within is not None else None
+    rows, fingerprint = list_queues(ctx, status=status, actor=actor, within=scope)
+    fields = selected_fields(QUEUE_LIST_FIELDS, include, exclude, structural=("record_id",))
+    _queue_collection(ctx, "queues list", rows, [1, "queues list", ctx.dataset_id, fingerprint, status, actor,
+                                                 scope, list(fields)], fields, limit, cursor, output,
+                      {"status": status, "actor": actor, "within": scope})
+
+
+@queues.command("read", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+@click.option("--fields", "include", help="Extra: tree, on_error, based_on, conforms_to, incidents, receipts, steps.")
+@click.option("--exclude-fields", "exclude")
+@click.option("--budget", type=click.IntRange(1, 10000), default=None,
+              help="Max newest items of incidents/receipts/steps.")
+def queues_read(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, include: str | None,
+                exclude: str | None, budget: int | None) -> None:
+    """Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток и квитанций)."""
+    ctx = _queue_context(roots)
+    if include is not None:
+        fields = selected_fields(QUEUE_FIELDS + QUEUE_EXTRA_FIELDS, include, exclude, structural=("record_id",))
+    else:
+        fields = selected_fields(QUEUE_FIELDS, None, exclude, structural=("record_id",))
+    _emit_command_result(ctx, queue_read(ctx, queue_id, fields, budget), output)
+
+
+@queues.command("status", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+@click.option("--set", "set_status", type=click.Choice(["paused", "in_progress", "done", "cancelled"]),
+              default=None, help="Change the queue status (needs --input-file).")
+@_mutation_options
+def queues_status(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, set_status: str | None,
+                  input_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                  if_plan_hash: str | None) -> None:
+    """Без --set — только чтение статуса; с --set — превью/применение смены статуса очереди."""
+    if set_status is None:
+        if input_file is not None or apply_ or if_hash or if_plan_hash:
+            raise TodocError("Without --set, queues status only reads.", EXIT_USAGE, "usage.error")
+        ctx = _queue_context(roots)
+        view = load_queue_view(ctx, queue_id)
+        _emit_command_result(ctx, {key: value for key, value in view.status.items() if key != "steps"}
+                             | {"path": view.path}, output)
+        return
+    _queue_mutation(roots, output, operation="status", queue_id=queue_id, node_id=None, input_file=input_file,
+                    preview=preview, apply_=apply_, if_hash=if_hash, if_plan_hash=if_plan_hash,
+                    argv=["status", "--id", queue_id, "--set", set_status], set_status=set_status)
+
+
+@queues.command("next", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+@click.option("--limit", type=click.IntRange(0, 1000), default=20)
+@click.option("--cursor")
+def queues_next(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, limit: int,
+                cursor: str | None) -> None:
+    """Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину."""
+    ctx = _queue_context(roots)
+    view = load_queue_view(ctx, queue_id)
+    rows = [row for row in view.status["steps"] if row["ready"]]
+    meta = _collection_meta("queues next")
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), "queue_id": queue_id}
+    meta["empty_reason"] = explain_next(view)
+    fields = ("id", "type", "effective_status", "activation", "attempt_count")
+    _emit_flat_page(meta, rows, [1, "queues next", ctx.dataset_id, view.fingerprint, queue_id], fields, limit,
+                    cursor, output)
+
+
+@queues.command("create", cls=UnifiedCommand)
+@_queue_options
+@_mutation_options
+def queues_create(roots: tuple[str, ...], output: str, no_input: bool, input_file: str | None, preview: bool,
+                  apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+    """Создать очередь из черновика (payload: record_id, title, goal, tree, …)."""
+    _queue_mutation(roots, output, operation="create", queue_id=None, node_id=None, input_file=input_file,
+                    preview=preview, apply_=apply_, if_hash=if_hash, if_plan_hash=if_plan_hash, argv=["create"])
+
+
+@queues.command("edit", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+@_mutation_options
+def queues_edit(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, input_file: str | None,
+                preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+    """Изменить очередь структурированными операциями payload.ops (одна ревизия)."""
+    _queue_mutation(roots, output, operation="edit", queue_id=queue_id, node_id=None, input_file=input_file,
+                    preview=preview, apply_=apply_, if_hash=if_hash, if_plan_hash=if_plan_hash,
+                    argv=["edit", "--id", queue_id])
+
+
+@queues.command("history", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+@click.option("--step", default=None, help="Only events of this step (node id).")
+@click.option("--limit", type=click.IntRange(0, 1000), default=50)
+@click.option("--cursor")
+def queues_history(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, step: str | None,
+                   limit: int, cursor: str | None) -> None:
+    """События очереди: переходы (semantic) и прочие записи её файла (sync, move)."""
+    ctx = _queue_context(roots)
+    rows, digest = queue_history(ctx, queue_id, step)
+    _queue_collection(ctx, "queues history", rows, [1, "queues history", ctx.dataset_id, digest, step],
+                      QUEUE_HISTORY_FIELDS, limit, cursor, output, {"queue_id": queue_id, "step": step})
+
+
+@queues.command("validate", cls=UnifiedCommand)
+@_queue_options
+@click.option("--id", "queue_id", required=True)
+def queues_validate(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str) -> None:
+    """Проверить одну очередь: структура, инварианты, привязки (exit 3 при ошибках)."""
+    ctx = _queue_context(roots)
+    report = validate_one(ctx, queue_id)
+    response = Envelope.result({"command": "queues validate", "scope": {"dataset_id": ctx.dataset_id,
+                                                                        "root": str(ctx.root)}},
+                               {key: value for key, value in report.items() if key != "diagnostics"},
+                               diagnostics=report["diagnostics"])
+    response.ok = report["valid"]
+    emit(response, output)
+    if not report["valid"]:
+        raise click.exceptions.Exit(EXIT_VALIDATION)
+
+
+@queues_steps.command("list", cls=UnifiedCommand)
+@_queue_options
+@click.option("--queue", "queue_id", required=True)
+@click.option("--status", default=None, help="Effective step status.")
+@click.option("--actor", default=None, help="Actor id of the last attempt.")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(0, 1000), default=50)
+@click.option("--cursor")
+def queues_steps_list(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, status: str | None,
+                      actor: str | None, include: str | None, exclude: str | None, limit: int,
+                      cursor: str | None) -> None:
+    """Этапы очереди: статус, активация, готовность, actor последней попытки."""
+    ctx = _queue_context(roots)
+    view = load_queue_view(ctx, queue_id)
+    rows = step_rows(view, status=status, actor=actor)
+    if include is not None:
+        fields = selected_fields(QUEUE_STEP_FIELDS + QUEUE_STEP_EXTRA_FIELDS, include, exclude, structural=("id",))
+    else:
+        fields = selected_fields(QUEUE_STEP_FIELDS, None, exclude, structural=("id",))
+    _queue_collection(ctx, "queues steps list", rows, [1, "queues steps list", ctx.dataset_id, view.fingerprint,
+                                                       queue_id, status, actor, list(fields)],
+                      fields, limit, cursor, output, {"queue_id": queue_id, "status": status, "actor": actor})
+
+
+@queues_steps.command("read", cls=UnifiedCommand)
+@_queue_options
+@click.option("--queue", "queue_id", required=True)
+@click.option("--id", "node_id", required=True)
+@click.option("--fields", "include", help="Add 'attempts' for the full attempt history of this step.")
+@click.option("--exclude-fields", "exclude")
+@click.option("--budget", type=click.IntRange(1, 10000), default=None, help="Max newest attempts.")
+def queues_steps_read(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, node_id: str,
+                      include: str | None, exclude: str | None, budget: int | None) -> None:
+    """Этап: определение, вычисленный статус, блокеры, последняя попытка, инциденты."""
+    ctx = _queue_context(roots)
+    if include is not None:
+        fields = selected_fields(QUEUE_STEP_READ_FIELDS + ("attempts",), include, exclude, structural=("id",))
+    else:
+        fields = selected_fields(QUEUE_STEP_READ_FIELDS, None, exclude, structural=("id",))
+    _emit_command_result(ctx, step_read(load_queue_view(ctx, queue_id), node_id, fields, budget), output)
+
+
+@queues_steps.command("status", cls=UnifiedCommand)
+@_queue_options
+@click.option("--queue", "queue_id", required=True)
+@click.option("--id", "node_id", required=True)
+@click.option("--set", "set_status", type=click.Choice(["in_progress", "waiting", "blocked", "done", "failed",
+                                                         "cancelled"]), default=None,
+              help="Change the step status (needs --input-file).")
+@_mutation_options
+def queues_steps_status(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, node_id: str,
+                        set_status: str | None, input_file: str | None, preview: bool, apply_: bool,
+                        if_hash: str | None, if_plan_hash: str | None) -> None:
+    """Без --set — чтение этапа; с --set — старт, ожидание, завершение, ошибка или отмена этапа."""
+    if set_status is None:
+        if input_file is not None or apply_ or if_hash or if_plan_hash:
+            raise TodocError("Without --set, queues steps status only reads.", EXIT_USAGE, "usage.error")
+        ctx = _queue_context(roots)
+        result = step_read(load_queue_view(ctx, queue_id), node_id, ("effective_status", "activation", "ready", "blockers", "attempt_count", "last_attempt"), None)
+        _emit_command_result(ctx, result, output)
+        return
+    _queue_mutation(roots, output, operation="step.status", queue_id=queue_id, node_id=node_id,
+                    input_file=input_file, preview=preview, apply_=apply_, if_hash=if_hash,
+                    if_plan_hash=if_plan_hash, set_status=set_status,
+                    argv=["steps", "status", "--queue", queue_id, "--id", node_id, "--set", set_status])
+
+
+def _step_mutation_command(name: str, operation: str, doc: str) -> None:
+    @queues_steps.command(name, cls=UnifiedCommand, help=doc)
+    @_queue_options
+    @click.option("--queue", "queue_id", required=True)
+    @click.option("--id", "node_id", required=True)
+    @_mutation_options
+    def command(roots: tuple[str, ...], output: str, no_input: bool, queue_id: str, node_id: str,
+                input_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                if_plan_hash: str | None) -> None:
+        _queue_mutation(roots, output, operation=operation, queue_id=queue_id, node_id=node_id,
+                        input_file=input_file, preview=preview, apply_=apply_, if_hash=if_hash,
+                        if_plan_hash=if_plan_hash, argv=["steps", name, "--queue", queue_id, "--id", node_id])
+
+
+_step_mutation_command("retry", "step.retry",
+                       "Повторить failed/cancelled этап (payload: expected_status, reason, effect_resolution).")
+_step_mutation_command("decide", "step.decide",
+                       "Решение по инциденту этапа: route | retry | stop (payload: incident_id, decision, reason).")
+_step_mutation_command("report", "step.report",
+                       "Отчёт факта по попытке, начатой до паузы/отмены (payload: attempt_id, observed_at, result|error).")
 
 
 def _resolve_trace_target(

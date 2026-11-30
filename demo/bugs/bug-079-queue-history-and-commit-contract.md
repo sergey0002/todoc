@@ -4,7 +4,7 @@ title: "BUG-079: Общий commit и queue history спланированы б�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 status: open
 severity: docs
 agent_impact: friction
@@ -54,3 +54,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 
 - При исполнении T2 обнаружено дополнительное расхождение контракта: §4.8 плана переставлял exit access/conflict/validation. Канон src/todoc/errors.py: validation=3, access=4, conflict=5, usage=2, incomplete=6. Исправлено в плане без изменения действующего CLI API; коды очередей будут использовать существующие классы ошибок.
+- 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
+  в `master` ещё не слито): runtime-обязательства реализованы в задачах T2, T8, T9; все
+  5 тестов из «Предложения» существуют и проходят:
+  `tests/unit/test_source_commit.py::test_queue_metadata_roundtrip`; `tests/unit/test_source_commit.py::test_move_error_contract_unchanged`; `tests/unit/test_source_commit.py::test_commit_lock_order`; `tests/unit/test_queue_write.py::test_queue_postcommit_failure_and_replay`; `tests/unit/test_queue_assets.py::test_control_install_reloads_context`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_index_failure_replay`. Проба `tools/bug_acceptance.py --only BUG-079` → `fixed`
+  (5/5, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
+  Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.

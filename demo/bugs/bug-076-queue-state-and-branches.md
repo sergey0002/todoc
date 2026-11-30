@@ -4,7 +4,7 @@ title: "BUG-076: В плане очереди недоопределены ве�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 status: open
 severity: docs
 agent_impact: friction
@@ -54,3 +54,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 
 - T4: обнаружено, что schema attempt из T3 хранила только стартового actor, а question.mode=ask_user требует зафиксировать человека, закрывшего попытку. Старт агентом и ответ человеком нельзя представить без подмены исходного исполнителя. В attempt добавлено finished_by; для закрытой попытки обязательны finished_at/finished_by, исходный actor не меняется. Regression: test_attempt_invariants_and_decision_evidence, test_action_evidence_result_and_duplicate_attempts. Репорт остаётся open: переходы/decisions будут реализованы в T5.
+- 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
+  в `master` ещё не слито): runtime-обязательства реализованы в задачах T4, T5; все
+  4 теста из «Предложения» существуют и проходят:
+  `tests/unit/test_queue_model.py::test_unresolved_branch_is_not_inactive`; `tests/unit/test_queue_model.py::test_selected_branch_join`; `tests/unit/test_queue_execution.py::test_repair_does_not_complete_required_source`; `tests/unit/test_queue_execution.py::test_human_answer_needs_no_fake_file`. Проба `tools/bug_acceptance.py --only BUG-076` → `fixed`
+  (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
+  Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.

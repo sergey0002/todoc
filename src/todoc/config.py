@@ -69,8 +69,18 @@ def default_directory_rules() -> dict[str, Any]:
             {"id": "reserved-glossary", "match": {"kind": "directory", "basename": "glossary"}, "assign": {"dir_type": "glossary"}, "priority": 100},
             {"id": "reserved-state", "match": {"kind": "directory", "glob": "**/state"}, "assign": {"dir_type": "state"}, "priority": 100},
             {"id": "reserved-archive", "match": {"kind": "directory", "glob": "**/archive"}, "assign": {"dir_type": "archive"}, "priority": 100},
+            # Root-only: masks starting with the container are never project-relative.
+            {"id": "reserved-projects", "match": {"kind": "directory", "glob": "projects"}, "assign": {"dir_type": "projects"}, "priority": 100},
+            {"id": "projects-subdirs", "match": {"kind": "directory", "glob": "projects/*"}, "assign": {"dir_type": "project"}, "priority": 110},
         ],
     }
+
+
+#: Descriptions of default folder types that need more than a stub.
+DIR_TYPE_DESCRIPTIONS: dict[str, str] = {
+    "projects": "Project container: the root folder projects/, each child is a project.",
+    "project": "Project projects/<slug>/: passport .config.json, own harness, ideas, plans and tasks.",
+}
 
 
 def default_document_rules() -> dict[str, Any]:
@@ -203,11 +213,13 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
         json.dumps(default_document_rules(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive"):
+    for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive",
+                    "projects", "project"):
         d = todoc_dir / "dir_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
         (d / "type.json").write_text(
-            json.dumps(_type_stub(type_id, f"Folder type {type_id}.", "dir_type"), indent=2, ensure_ascii=False) + "\n",
+            json.dumps(_type_stub(type_id, DIR_TYPE_DESCRIPTIONS.get(type_id, f"Folder type {type_id}."), "dir_type"),
+                       indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
     for type_id, sections in DEFAULT_DOC_TYPES.items():

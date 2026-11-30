@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from todoc.application.write_guard import guard_source_changes, guard_text_write
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.markdown import parse_markdown
@@ -293,7 +294,7 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
 
 def apply_write_plan(root: Path, plan: WritePlan, expected_hash: str | None = None,
                      history: Any | None = None, *, parse_cache: ParseCache | None = None,
-                     event_kind: str | None = None) -> str:
+                     event_kind: str | None = None, route: str | None = None) -> str:
     """Apply a WritePlan atomically. Returns new hash.
 
     ``history`` (a ``HistoryRecorder``) receives one journal event when given; passing None
@@ -303,6 +304,9 @@ def apply_write_plan(root: Path, plan: WritePlan, expected_hash: str | None = No
     if target.is_symlink() or not within_root(root, target):
         raise AccessError(f"Target is outside the dataset or is a symlink: {plan.target_path}",
                           "access.outside_data_root")
+    current_bytes = target.read_bytes() if target.is_file() else None
+    guard_source_changes(((plan.target_path, current_bytes, plan.new_content.encode("utf-8")),),
+                         route=route or ("create" if plan.expected_hash is None else "edit"))
     if plan.expected_hash is None:
         before = None
         try:
@@ -352,6 +356,7 @@ def apply_fix(root: Path, rel_path: str, old_target: str, new_target: str, expec
         raise ValidationError(f"Target {old_target!r} not found in {rel_path}", "fix.target_not_found")
     new_text = text.replace(old_target, new_target, 1)
     before = target.read_bytes()
+    guard_text_write(rel_path, before, new_text, route="fix")
     atomic_write(target, new_text)
     default_parse_cache(root).invalidate(rel_path)
     if history is not None:
@@ -599,6 +604,7 @@ def apply_undo_relation(root: Path, rel_path: str, pointer: str, previous: dict[
         raise ValidationError(f"Ребро отсутствует: {pointer} вне массива relations", "edit.relation_missing")
     new_text = _splice_element(text, spans, previous)
     before = target.read_bytes()
+    guard_text_write(rel_path, before, new_text, route="undo-relation")
     atomic_write(target, new_text)
     default_parse_cache(root).invalidate(rel_path)
     if history is not None:

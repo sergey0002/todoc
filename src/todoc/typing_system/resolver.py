@@ -15,6 +15,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from todoc.domain.projects import PROJECTS_DIR, project_relative
+
 # Reserved basenames (exact segment match at any depth).
 RESERVED_DIR_TYPES: dict[str, str] = {
     ".research": "research",
@@ -88,6 +90,24 @@ class RuleMatch:
         return str(self.rule.get("id", ""))
 
 
+def _glob_specificity(glob: str, path: str) -> int | None:
+    """Match a mask against the full path, then against the project-relative path.
+
+    Inside ``projects/<slug>/`` the corpus masks (``specs/**``, ``bugs/**``)
+    apply as if the project were the root, so one rule file serves a flat and
+    a projects layout alike. Masks anchored with a leading ``/`` and masks of
+    the ``projects`` container itself stay root-only: otherwise a nested
+    ``projects/a/projects/b`` would become a project.
+    """
+    if glob_match(glob, path):
+        return literal_segments(glob)
+    inner = project_relative(path)
+    anchored = glob.startswith("/") or glob.split("/", 1)[0] == PROJECTS_DIR
+    if inner is not None and not anchored and glob_match(glob, inner):
+        return literal_segments(glob)
+    return None
+
+
 def _match_one(rule: dict[str, Any], path: str, basename: str, front_matter: dict[str, Any] | None) -> int | None:
     """Return specificity if rule matches, else None."""
     match = rule.get("match") or {}
@@ -96,13 +116,11 @@ def _match_one(rule: dict[str, Any], path: str, basename: str, front_matter: dic
         if "basename" in match:
             return 100 if basename == match["basename"] else None
         if "glob" in match:
-            glob = str(match["glob"])
-            return literal_segments(glob) if glob_match(glob, path) else None
+            return _glob_specificity(str(match["glob"]), path)
         return None
     if kind == "file":
         if "glob" in match:
-            glob = str(match["glob"])
-            return literal_segments(glob) if glob_match(glob, path) else None
+            return _glob_specificity(str(match["glob"]), path)
         if "front_matter" in match:
             if not front_matter:
                 return None

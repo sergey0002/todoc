@@ -3,5 +3,5 @@
   "type_id": "projects",
   "version": "0.1",
   "kind": "dir_type",
-  "description": "Проекты: папка проекта с конфигом (.config.json) и своими задачами, документами и записями."
+  "description": "Контейнер проектов: корневая папка projects/, каждая её подпапка — проект (dir_type project)."
 }

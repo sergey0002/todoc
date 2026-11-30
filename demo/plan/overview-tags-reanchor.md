@@ -292,29 +292,32 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - **D12. Трассировка BUG-075…079.** Репорт закрывается, когда все его тесты
   существуют, проходят и соответствующие задачи плана очереди отмечены. Снимок
   2026-11-30 (`master` `9674fa0`): 8 из 22 тестов есть (один — под другим именем), прогон — 11 passed с параметризацией.
+  Обновлено 2026-11-29 по ветке `arena/a2e79220-todoc` (`3ca3a88`, T1–T11 очереди, в `master`
+  ещё не слито): 22 из 22 тестов есть, пробы `bug_acceptance.py` дают `fixed` для всех пяти
+  репортов; статусы репортов остаются `open` до слияния и явного «да» пользователя (шаг 3).
 
   | Репорт | Задачи очереди | Тест | Состояние |
   |---|---|---|---|
-  | BUG-075 политика ошибок | T5, T9 | `test_cli_error_routes_to_recovery` | нет (T5) |
-  | | | `test_error_falls_back_to_user` | нет (T5) |
-  | | | `test_used_handler_falls_back_without_losing_error` ¹ | нет (T5) |
-  | | | `test_invalid_queue_mutation_does_not_route` | нет (T9) |
+  | BUG-075 политика ошибок | T5, T9 | `test_cli_error_routes_to_recovery` | есть, `tests/unit/test_queue_execution.py` |
+  | | | `test_error_falls_back_to_user` | есть, `tests/unit/test_queue_execution.py` |
+  | | | `test_used_handler_falls_back_without_losing_error` ¹ | есть, `tests/unit/test_queue_execution.py` |
+  | | | `test_invalid_queue_mutation_does_not_route` | есть, `tests/cli/test_cli_queues.py` |
   | BUG-076 ветвления и статусы | T4, T5 | `test_unresolved_branch_is_not_inactive` | есть, `tests/unit/test_queue_model.py` |
   | | | `test_selected_branch_join` | есть, `tests/unit/test_queue_model.py` |
-  | | | `test_repair_does_not_complete_required_source` | нет (T5) |
-  | | | `test_human_answer_needs_no_fake_file` | нет (T5) |
-  | BUG-077 preview и replay | T7 | `test_replay_uses_original_hash` | нет |
-  | | | `test_changed_payload_conflicts_before_replay` | нет |
-  | | | `test_apply_clock_only_allowed_pointers` | нет |
-  | | | `test_history_gc_does_not_repeat_operation` | нет |
+  | | | `test_repair_does_not_complete_required_source` | есть, `tests/unit/test_queue_execution.py` |
+  | | | `test_human_answer_needs_no_fake_file` | есть, `tests/unit/test_queue_execution.py` |
+  | BUG-077 preview и replay | T7 | `test_replay_uses_original_hash` | есть, `tests/unit/test_queue_write.py` |
+  | | | `test_changed_payload_conflicts_before_replay` | есть, `tests/unit/test_queue_write.py` |
+  | | | `test_apply_clock_only_allowed_pointers` | есть, `tests/unit/test_queue_write.py` |
+  | | | `test_history_gc_does_not_repeat_operation` | есть, `tests/unit/test_queue_write.py` |
   | BUG-078 установка и generic-обходы | T3, T9 | `test_custom_entity_type_directory_install` | есть, `tests/unit/test_queue_assets.py` |
   | | | `test_modified_or_partial_bundle_refused` ² | есть, `tests/unit/test_queue_assets.py` |
-  | | | `test_docs_json_edit_cannot_bypass` | нет (T9) |
-  | | | `test_entity_type_change_cannot_bypass` | нет (T9) |
-  | | | `test_sync_reports_invalid_external_state` | нет (T9) |
+  | | | `test_docs_json_edit_cannot_bypass` | есть, `tests/cli/test_cli_queues.py` |
+  | | | `test_entity_type_change_cannot_bypass` | есть, `tests/cli/test_cli_queues.py` |
+  | | | `test_sync_reports_invalid_external_state` | есть, `tests/cli/test_cli_queues.py` |
   | BUG-079 history и commit | T2, T8 | `test_queue_metadata_roundtrip`, `test_move_error_contract_unchanged`, `test_commit_lock_order` | есть, `tests/unit/test_source_commit.py` |
   | | | `test_control_install_reloads_context` | есть, `tests/unit/test_queue_assets.py` |
-  | | | `test_queue_postcommit_failure_and_replay` | нет (T8) |
+  | | | `test_queue_postcommit_failure_and_replay` | есть, `tests/unit/test_queue_write.py` |
 
   ¹ Репорт называет `test_repeated_handler_has_distinct_activation`; план очереди
   выбрал контракт «отработавший обработчик повторно не используется» (§1, §4.4),
@@ -861,3 +864,11 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [BMAD-план](bmad-wave-planning-skills.md) — Задачи 2–3 частично переданы сюда.
 - [План скил-менеджера](skill-manager.md) — `--tag-in` в `skills tree` остаётся там.
 - [план очереди](agent-flow-queue-implementation.md) — владелец реализации по BUG-075…079 (фаза D только принимает).
+
+- 2026-11-29 — Задача 11, сверка D12 на ветке `arena/a2e79220-todoc` (план очереди T1–T11
+  выполнены, финальный аудит T12; слияния в `master` пока нет): все 22 теста D12 существуют
+  и проходят (34 passed вместе с тестами матрицы §1 плана очереди);
+  `tools/bug_acceptance.py --only BUG-075,…,BUG-079` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5,
+  pytest exit 0). Столбец «Состояние» D12 обновлён. Шаг 2 не отмечен: его условие —
+  слияние задач очереди; после слияния повторить пробы. Шаг 3: в репорты добавлены
+  заметки с доказательствами, статусы `open` не менялись — `fixed` только после явного «да».

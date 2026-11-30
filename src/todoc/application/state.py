@@ -21,7 +21,7 @@ from typing import Any
 from todoc.adapters.filesystem.scanner import atomic_write
 from todoc.errors import ValidationError
 
-ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level")
+ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects")
 _ALLOWED_LOG_LEVELS: tuple[str, ...] = ("off", "error", "warning", "notice", "all")
 _MAX_VALUE = 256
 _MAX_KEYS = 200
@@ -91,9 +91,7 @@ def _now(now: str | None) -> str:
     return now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def set_var(dataset_id: str, key: str, value: str, *, now: str | None = None, apply: bool = True) -> dict[str, Any]:
-    """Записать значение переменной стейта (whitelist + лимиты), вернуть новый стейт."""
-    _check_key(key)
+def _check_value(key: str, value: str) -> None:
     if not isinstance(value, str) or not (1 <= len(value) <= _MAX_VALUE):
         raise ValidationError(f"Значение должно быть строкой 1–{_MAX_VALUE} символов",
                               "state.invalid_value")
@@ -101,10 +99,37 @@ def set_var(dataset_id: str, key: str, value: str, *, now: str | None = None, ap
         raise ValidationError(
             f"log.level должен быть одним из: {', '.join(_ALLOWED_LOG_LEVELS)}",
             "state.invalid_value")
-    _check_limits(dataset_id, extra=0 if key in load_state(dataset_id)["vars"] else 1)
+
+
+def set_var(dataset_id: str, key: str, value: str, *, now: str | None = None, apply: bool = True) -> dict[str, Any]:
+    """Записать значение переменной стейта (whitelist + лимиты), вернуть новый стейт."""
+    _check_key(key)
+    _check_value(key, value)  # None is "unset" only in set_vars, never here
+    return set_vars(dataset_id, {key: value}, now=now, apply=apply)
+
+
+def set_vars(dataset_id: str, values: dict[str, str | None], *, now: str | None = None,
+             apply: bool = True) -> dict[str, Any]:
+    """Set (str) or remove (None) several keys with one atomic file write.
+
+    Related keys such as ``context.current_project`` and ``context.projects``
+    must change together: two writes would expose a half-updated scope to a
+    concurrent reader.
+    """
+    for key, value in values.items():
+        _check_key(key)
+        if value is not None:
+            _check_value(key, value)
+    current = load_state(dataset_id)["vars"]
+    added = sum(1 for key, value in values.items() if value is not None and key not in current)
+    _check_limits(dataset_id, extra=added)
     data = load_state(dataset_id)
     data["schema_version"] = 1
-    data["vars"][key] = value
+    for key, value in values.items():
+        if value is None:
+            data["vars"].pop(key, None)
+        else:
+            data["vars"][key] = value
     if apply:
         data["updated_at"] = _now(now)
         _save(dataset_id, data)

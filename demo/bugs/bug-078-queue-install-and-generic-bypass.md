@@ -4,7 +4,7 @@ title: "BUG-078: Установка типа и generic writers не имеют 
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 status: open
 severity: docs
 agent_impact: friction
@@ -62,3 +62,9 @@ config.py:202–212 устанавливает assets через init, не го
   (`tests/unit/test_queue_assets.py`), проходит; `test_custom_entity_type_directory_install`
   проходит. Остались три теста generic-обходов T9. Закрытие — по таблице D12
   [сводного плана](../plan/overview-tags-reanchor.md) (фаза D). Статус `open`.
+- 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
+  в `master` ещё не слито): runtime-обязательства реализованы в задачах T2, T3, T8, T9; все
+  5 тестов из «Предложения» (с переименованиями из заметок выше) существуют и проходят:
+  `tests/unit/test_queue_assets.py::test_custom_entity_type_directory_install`; `tests/unit/test_queue_assets.py::test_modified_or_partial_bundle_refused`; `tests/cli/test_cli_queues.py::test_docs_json_edit_cannot_bypass`; `tests/cli/test_cli_queues.py::test_entity_type_change_cannot_bypass`; `tests/cli/test_cli_queues.py::test_sync_reports_invalid_external_state`. Проба `tools/bug_acceptance.py --only BUG-078` → `fixed`
+  (5/5, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
+  Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.

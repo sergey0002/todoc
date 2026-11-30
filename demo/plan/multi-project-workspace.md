@@ -9,7 +9,7 @@ related: ["[[multi-project-workspace]]", "[[agent-state]]", "[[folder-config]]",
 covers: ["doc:ideas/multi-project-workspace.md"]
 derived_from: ["ideas/multi-project-workspace.md@sha256:f96d3df175b41018eee2c1bf06aefb6a798f5ba8cfb541189eac7edff5a9c10b"]
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Мульти-проектное рабочее пространство: projects/*, системный проект core и параллельный скоуп CLI (план реализации) — план реализации
@@ -34,8 +34,8 @@ updated: 2026-11-29
 ## 2. Вне скоупа
 
 - **SQLite-драйвер и FTS5/BM25.** Идея ссылается на `index.sqlite` из [`sqlite-storage-drivers`](../ideas/sqlite-storage-drivers.md), но драйвер в коде отсутствует. План добавляет поле `project` в строки JSON-снапшота и фильтрует в Python; SQLite-колонка `items.project` с индексами — отдельная волна.
-- **Публичный `todoc docs move`.** Команды нет; её активный план — [docs-move-implementation](docs-move-implementation.md) (`src/todoc/application/move.py`: `plan_move`, `apply_move`). Задача 17 переиспользует этот движок и выполняется после его влития; второй движок ссылок не создаётся.
-- **`todoc tags` и `todoc tree`.** Команд нет; скоуп применяется к существующим `--tag/--tag-in/--tag-all` у `docs`/`records` и к `docs tree`. Новые команды тегов — из [`unified-tags-and-tag-graph`](../ideas/unified-tags-and-tag-graph.md).
+- **Пакетный `todoc docs move`.** Публичный `docs move` переносит один Markdown ([docs-move-implementation](docs-move-implementation.md), выполнен). Задача 17 переиспользует его чистые помощники переписывания ссылок и общий `commit_sources` (§4.1 L); второй движок ссылок не создаётся.
+- **`todoc tree`.** Команды нет; скоуп применяется к `docs tree`. Команды `tags list|set` уже есть и получают скоуп по §4.1 F; граф тегов — из [`unified-tags-and-tag-graph`](../ideas/unified-tags-and-tag-graph.md).
 - **`rules disable/enable` и `--include-disabled`.** Команд нет. План только хранит, валидирует и учитывает `disabled_harness`; переключение `enabled` в файлах правил — из [`toggleable-rules`](../ideas/toggleable-rules.md), отдельная волна.
 - **Автоподключение `related_projects`.** Решение пользователя (2026-11-28): связанные проекты подключаются только явным `--with-related`.
 - **Жёсткий лимит числа проектов.** Решение пользователя (2026-11-28): вместо warning при `>5` проектов каждый результат обязан показывать `project` и группироваться по проектам.
@@ -124,11 +124,185 @@ def scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]
 - `demo/.todoc/rules/directory-rules.json:202-212`, `demo/.todoc/rules/document-rules.json` — глубинные маски.
 - `demo/notes/agent-contract.md`, `demo/HOME.md`, `README.md` — контракт и карта.
 
+### 4.1. Уточнения аудита перед реализацией (2026-11-30)
+
+Раздел **имеет приоритет** над §4 и над шагами §5, где они расходятся. Решения
+пользователя 2026-11-30: проектно-относительное сопоставление масок; команды
+`project use|add|remove|focus` следуют схеме «сначала превью» как `state set`;
+фазы 1–2 — сейчас, фаза 3 — после T9 очереди и задач 2–3 скил-менеджера;
+`disabled_harness` в v1 — только для скилов; `core` при неявном подключении виден
+целиком (пункт **P**).
+
+**A. Порядок и зависимости.**
+- Фаза 1–2 (задачи 1–8) независимы и исполняются первыми.
+- Фаза 3 (задачи 9–16) начинается после T9 плана
+  [очереди](agent-flow-queue-implementation.md) (общий шов защиты записи и
+  инвентарь всех мест записи) и после задач 2–3 [скил-менеджера](skill-manager.md)
+  (use-cases `skills *` вынесены из `cli.py` в `application/skills.py`, BUG-081).
+- Задача 17 — после фазы 3. Отсутствие пакетного `docs move` её больше не
+  блокирует: см. **L**.
+- Ветки не ведутся параллельно с T9: обе добавляют leaf-команды и меняют счётчик
+  в `test_capability_registry.py` и `docs/state/02`.
+
+**B. Типизация внутри проекта (задача 2).** Маски `document-rules.json` и дефолты
+**не переписываются** на `**/`. `typing_system/resolver.py::_match_one` для пути
+`projects/<slug>/<rest>` сопоставляет `glob` и с полным путём, и с `<rest>`;
+`literal_segments` берётся у сработавшего варианта; правила `path` и `basename`
+не меняются (`basename` и так не зависит от глубины). Добавляются только:
+дескриптор `dir_type: project` (демо и `init_dataset`), правило контейнера
+`projects` по точному корневому пути (не `basename`: вложенная папка `projects`
+внутри проекта контейнером не становится) и `projects/*` → `project`. Демо-правило
+`demo-dir-projects-subdirs` (`projects/*/` → `projects`) исправляется на
+`projects/*` → `project`. Тесты: `projects/billing/specs/a.md` получает тот же
+`doc_type`, что `specs/a.md`; тип каждого документа и папки плоского демо до и
+после задачи совпадает (сравнение снапшота).
+
+**C. Поле `project` вычисляется при чтении (задача 1).** В строки снапшота и в
+модели оно не записывается: опубликованный индекс старой версии не содержал бы
+поля, а смена `PARSER_VERSION` ради него сбросила бы кэш разбора. Проекции
+(`documents.FIELDS`, поля записей, хиты поиска, папки дерева) получают
+`project = project_of(path)`. Задача 1 не меняет `models.py`/`service.py`;
+записи и так собираются словарями в `service.py`, а не через `Record`.
+
+**D. Стейт и команды `project` (задачи 5, 7, 8).**
+- `ALLOWED_KEYS_V1` **дополняется**: `("context.current_project", "log.level",
+  "context.projects")`; `log.level` уже есть, шаг 3 задачи 5 его не удаляет.
+- Новый `set_vars(dataset_id, values, *, apply)` меняет несколько ключей одной
+  атомарной записью: `use`/`remove` меняют фокус и окно вместе, двух
+  последовательных `set_var` недостаточно.
+- `project use|add|remove|focus`: без `--apply` — превью (новый `EffectiveScope`,
+  `plan_hash`, `applied: false`); `--apply` пишет; `--if-hash` необязателен и
+  проверяется, если передан (как у `state set`). Все четыре и `init`,
+  `migrate-flat` — в `_WRITE_COMMANDS` реестра возможностей.
+- `project init --apply` создаёт файлы одним `commit_sources` (одно событие
+  истории), затем `publish_sources`.
+- В плоском датасете ранее установленный `context.current_project` скоуп не
+  включает.
+
+**E. Контракт CLI для тестов §5.** Фрагменты тестов в §5 — эскизы; при
+реализации привести к текущему контракту:
+- ошибки под `CliRunner` проверять через `result.exception.code`, а не
+  `json.loads(result.output)["diagnostics"]`;
+- опции: `docs new --doc-type`, `records list|create --entity-type` (`--type`
+  устарел); `--if-hash` там, где команда его требует;
+- глобальные опции стоят на группе (`cli --root R …`). Флаги скоупа добавляет один
+  декоратор, который снимает их в `ctx.obj` (как `DiscoverableGroup.invoke` снимает
+  глобальные опции); сигнатуры команд не растут на четыре параметра;
+- классы ошибок: `project.out_of_scope`, `project.core_readonly`,
+  `project.core_protected`, `project.all_projects_readonly`,
+  `project.outside_projects` — `AccessError` (exit 4); `project.not_selected`,
+  `project.invalid_slug`, `project.not_found`, `layout.*` — `ValidationError`
+  (exit 3); `project.exists`, `migration.target_exists` — `ConflictError` (exit 5);
+- несколько `--root`: скоуп вычисляется для каждого `DatasetContext` отдельно
+  (стейт привязан к `dataset_id`); плоские корни флаги скоупа игнорируют;
+  отсутствующий проект — диагностика `project.not_found` своего корня;
+- `meta.scope` уже содержит `dataset_id`, `root` — поля **добавляются**. Опция
+  `--scope active|archive|all` — видимость архива, к проектам не относится;
+- в `result.groups` поле `total` — число элементов проекта во всей отфильтрованной
+  выборке, `items` — элементы текущей страницы.
+
+**F. Инвентарь команд (77 leaf на 2026-11-30).** План писался при меньшем наборе.
+- *Чтение со скоупом* (фильтр, `project`, `groups`): `docs list|search|tree|links|
+  suggest`, `records list|query|aggregate`, `relations graph|tree`, `tags list`,
+  `plan portfolio`, `stale`, `context`, `skills tree|read`. Точечное чтение
+  (`docs read`, `records read`, `docs flow walk`, а также `log|timeline|blame|diff|
+  show` с `--path`) — проверка `scope_allows` и `project.out_of_scope`.
+- *Без скоупа* (уровень датасета): `validate`, `check`, `check-config`, `doctor`,
+  `status`, `scan`, `index *`, `history *`, `trace *`, `types *`, `state *`,
+  `explain-path`, `ignore check`, `init`, `tag`; `log|timeline` без `--path` в v1 не
+  фильтруются (документируется).
+- *Запись под защитой*: `docs new|edit|status|move`, `records create|edit|status|
+  undo-relation`, `tags set`, `fix`, `sync`, `change open|apply|archive|revert`,
+  `revert`, `plan apply`, `skills import`, `docs flow render --write` и
+  `interop export` (путь вывода через `resolve_new_path`), `queues *` (после T9).
+  `skills attach` — проверить при реализации, куда пишет.
+- `_WRITE_COMMANDS` не содержит `docs status`, `records status`, `tags set`,
+  `plan apply`, `types create` (запись по флагу), поэтому защита ставится на пути
+  записи, а не на списке команд (**G**).
+
+**G. Защита записи — общий шов.** `ensure_writable` вызывается в общем слое записи
+для каждого пути (`commit_sources`, писатели `write.py`, `move.commit_files`,
+`change apply`, `sync`), а не в каждой команде; шов и инвентарь мест записи
+делаются в T9 очереди и переиспользуются. Проверяются **основные** цели
+операции. Вынужденные правки — входящие ссылки при `docs move`/`migrate-flat` в
+закрытых проектах и в `core` — разрешены и показываются в превью как
+`updated_cross_project_refs` (принцип 5 и камень 7 идеи: целостность графа
+глобальна).
+
+**H. Ссылки (задача 16).** Сужение кандидатов встраивается в **один** резолвер —
+`_wikilink_candidates(target, by_basename, source_path=…)` — и действует во всех
+местах: `validator.py` (`build_mentions`, `_check_link_targets`,
+`_check_markdown_links` и проверка basename-кандидатов), `read.py` (`docs links`),
+обработчик в `cli.py`, переписывание ссылок в `move_rewrite.py`. Иначе `validate`
+и `docs links` разойдутся. Диагностика `markdown.link.project_closed` **убирается**:
+результат `validate` не должен зависеть от `state.json`; ссылка на существующий
+файл другого проекта валидна.
+
+**I. Относительный `--within` (задача 10, матрица идеи).** В раскладке `projects`
+значение без префикса `projects/` разворачивается в `projects/<p>/<within>` для
+каждого активного проекта; явный `projects/<slug>/…` проверяется `scope_allows`.
+
+**J. Пути и id новых записей (задача 14).** Один помощник
+`record_target(scope, descriptor, record_id)` (префикс id и путь по
+`path_template`) используют `records create`, `change open`
+(`changes/{slug}/change.json`) и планировщик очередей: `queues._create_path` сейчас
+повторяет `path_template` (`queues/{slug}.json`) вручную и в T9 переходит на
+помощник; id `work_queue` получают тот же префикс. Схемы демо не ограничивают
+`record_id` шаблоном. Существующие id при миграции не переименовываются.
+
+**K. Слои харнеса (задача 15).** Слово «каскад» уже занято свёрткой `skills tree`
+по глубине (BUG-083, задача 0 скил-менеджера); здесь — «слои» (`layer`,
+`shadowed_by`). `scan_skill_layers` — композиция `scan_skills(vault)` по активным
+проектам в `application/skills.py`; пакет skill-manager остаётся с одним
+хранилищем, адаптер его задачи 12 обязан сохранить композицию. `disabled_harness`
+в v1 — только скилы (`doc:<путь к SKILL.md>`); флоу и правила — после задач 16–17
+скил-менеджера. Скил скрыт, если его отключает паспорт проекта или профиль
+хранилища. Счётчики свёртки `skills tree` считаются после фильтра слоёв.
+
+**L. Миграция (задача 17).** Технически разблокирована: `source_commit.commit_sources`
+(T2 очереди) пишет пачку созданий и удалений одним событием с откатом.
+Миграция строит **полный** набор `SourceChange` (перенос = создание + удаление,
+переписанные ссылки), переписывает ссылки помощниками `move_rewrite.py`,
+обобщёнными с пары (source, target) на карту old→new, применяет одним
+`commit_sources` и один раз публикует индекс. Превью и apply — через `--if-hash`
+(apply без хеша — usage error). `migration.target_exists` проверяется до записи;
+байты JSON и ассетов переносятся без изменений; `.todoc/` не трогается; файлы
+корня (кроме `.todoc`, `.todocignore`) уходят в `projects/<into>/`.
+
+**M. Документы и гейты (задача 18).** Дополнительно: диспетчер
+`src/todoc/data/agent-skill/todoc/SKILL.md` (копия `.kilo/` через
+`skills attach --force`), `docs/state/*` + `tools/refresh_demo_state.py`,
+`tools/render_cli_reference.py` (+8 leaf: `project list|show|init|use|add|remove|
+focus|migrate-flat`), счётчик leaf в `test_capability_registry.py` и
+`docs/state/02`, подсказки для всех кодов `project.*`/`layout.*`/`migration.*` с
+тестом «у каждого кода есть подсказка» (как в очереди). Гейты — по AGENTS.md,
+включая `tools/bug_acceptance.py --gate` и `stale`.
+
+**N. Поправки к «Вне скоупа».** `todoc docs move` существует (перенос одного
+Markdown, план выполнен); `tags list|set` и `plan portfolio` существуют и
+получают скоуп (**F**). `TODOC_STATE_SESSION` из камня 8 — вне v1 (переменных
+`TODOC_PROJECT(S)` достаточно). Уведомление плоскому датасету о миграции — вне v1:
+вывод плоского датасета не меняется.
+
+**O. Номера строк** в файловой карте и шагах устарели (`cli.py` ~4,8 тыс. строк,
+`init_dataset` ~162–215); искать по именам функций.
+
+**P. Видимость `core` при неявном подключении (камень 1 идеи)** — решение
+пользователя 2026-11-30: **весь `core`**, без фильтра по разделам (как в шагах
+§5). Механизм скрытия рабочих разделов `core` не вводится. Порядок держится
+организационно: в `projects/core/` — только разделяемое (`harness/`, `guides/`,
+`glossary/`, `constitution/`), разработка самого движка ведётся в отдельном
+прикладном проекте (например, `projects/todoc/`). Это правило — в агентском
+контракте и `HOME.md` (задача 18) и в отчёте `migrate-flat --extract-core`
+(задача 17): в `core` переносятся только перечисленные разделы.
+
 ## 5. Задачи
 
 ### Фаза 1 — Геометрия и типы
 
 ### Задача 1: `project_of` и поле `project` в снапшоте
+
+**Уточнения:** §4.1 C, O.
 
 **Файлы:**
 - Create: `src/todoc/application/project_scope.py`
@@ -140,7 +314,7 @@ def scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]
 - Consumes: ничего.
 - Produces: `project_of(rel_path: str) -> str | None`; поля `project` в `Folder.to_dict()`, `Document.to_dict()`, `Record.to_dict()`; строки `folders/documents/records` снапшота содержат `"project": <slug> | None`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import project_of
@@ -158,21 +332,21 @@ def test_project_of_is_none_outside_projects_and_for_container():
     assert project_of(".") is None
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -v`
 Expected: FAIL — `ModuleNotFoundError: No module named 'todoc.application.project_scope'`
 
-- [ ] **Шаг 3: реализовать `project_of` и добавить поле в модели**
+- [x] **Шаг 3: реализовать `project_of` и добавить поле в модели**
 
 `project_of` разбирает путь через `PurePosixPath`, возвращает `parts[1]`, если `parts[0] == "projects"` и длина ≥ 2, иначе `None`. В моделях добавить `project: str | None = None` и включить в `to_dict()`. В `service.py` при сборке `folders`, `documents`, `records` передавать `project=project_of(rel_path)`.
 
-- [ ] **Шаг 4: убедиться, что тест проходит**
+- [x] **Шаг 4: убедиться, что тест проходит**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -v`
 Expected: PASS (2 passed)
 
-- [ ] **Шаг 5: проверить снапшот и закоммитить**
+- [x] **Шаг 5: проверить снапшот и закоммитить**
 
 Run: `env PYTHONPATH=src python3 -m todoc index rebuild --root demo --apply`, затем `env PYTHONPATH=src python3 -m pytest tests/unit/test_scanner_registry.py -q`
 Expected: PASS; в `demo/.todoc/index/current/documents.json` у всех элементов `project: null`.
@@ -183,6 +357,8 @@ git commit -m "feat(projects): compute project for snapshot rows"
 ```
 
 ### Задача 2: `dir_type: project`, глубинные маски и дефолты `init_dataset`
+
+**Уточнения:** §4.1 B.
 
 **Файлы:**
 - Create: `demo/.todoc/dir_types/project/type.json`
@@ -196,7 +372,7 @@ git commit -m "feat(projects): compute project for snapshot rows"
 - Consumes: `resolve_type`, `load_rules`, `init_dataset`.
 - Produces: `projects` → `dir_type: projects`; `projects/<slug>` → `dir_type: project`; правила `**/specs/**`, `**/flows/**`, `**/contracts/**`, `**/reports/**`, `**/ops/**`, `**/rules/**` работают на любой глубине; свежий датасет сразу знает оба типа.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from pathlib import Path
@@ -230,12 +406,12 @@ def test_fresh_dataset_has_projects_types(tmp_path):
     assert _dir_type(root, "projects/billing") == "project"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_rules.py -v`
 Expected: FAIL — `projects/billing` возвращает `unknown`.
 
-- [ ] **Шаг 3: добавить дескриптор, правила и дефолты**
+- [x] **Шаг 3: добавить дескриптор, правила и дефолты**
 
 `demo/.todoc/dir_types/project/type.json`:
 
@@ -266,7 +442,7 @@ Expected: FAIL — `projects/billing` возвращает `unknown`.
 - в `default_directory_rules()` добавить правила `reserved-projects` (`basename: projects` → `projects`, priority 100) и `projects-subdirs` (`glob: projects/*` → `project`, priority 110);
 - в `init_dataset` добавить `"projects"` и `"project"` в кортеж создаваемых `dir_types` (строка 166).
 
-- [ ] **Шаг 4: убедиться, что тест проходит и демо не сломалось**
+- [x] **Шаг 4: убедиться, что тест проходит и демо не сломалось**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_rules.py -q`
 Expected: PASS (2 passed)
@@ -274,7 +450,7 @@ Expected: PASS (2 passed)
 Run: `env PYTHONPATH=src python3 -m todoc validate --root demo --all && env PYTHONPATH=src python3 -m todoc check-config --root demo`
 Expected: `0` ошибок в обеих командах.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add demo/.todoc/dir_types/project/type.json demo/.todoc/rules src/todoc/config.py tests/unit/test_project_rules.py
@@ -282,6 +458,8 @@ git commit -m "feat(projects): project dir type, depth-independent masks and ini
 ```
 
 ### Задача 3: паспорт проекта — `related_projects` и `disabled_harness`
+
+**Уточнения:** §4.1 K.
 
 **Файлы:**
 - Modify: `src/todoc/application/folder_config.py:26-45` (`_KNOWN_FIELDS`, `FolderConfig`)
@@ -292,7 +470,7 @@ git commit -m "feat(projects): project dir type, depth-independent masks and ini
 - Consumes: `load_folder_configs(root)`.
 - Produces: `FolderConfig.related_projects: tuple[str, ...]`, `FolderConfig.disabled_harness: tuple[str, ...]`; невалидные значения дают существующий код `folder.config.bad_type`; неизвестный id в `disabled_harness` — `folder.config.unknown_harness_id` уровня `warning` (проверка в задаче 15).
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 import json
@@ -317,12 +495,12 @@ def test_project_config_reads_related_and_disabled(tmp_path):
     assert diags == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_folder_config.py -k related_and_disabled -v`
 Expected: FAIL — `AttributeError: 'FolderConfig' object has no attribute 'related_projects'`
 
-- [ ] **Шаг 3: расширить `_KNOWN_FIELDS` и разбор**
+- [x] **Шаг 3: расширить `_KNOWN_FIELDS` и разбор**
 
 Добавить в `_KNOWN_FIELDS` ключи `related_projects`, `disabled_harness`. В `FolderConfig` — поля-кортежи. В разборе:
 - `related_projects` — список строк по regex `^[a-z0-9]+(-[a-z0-9]+)*$`; иначе `_bad("related_projects", ...)`;
@@ -330,12 +508,12 @@ Expected: FAIL — `AttributeError: 'FolderConfig' object has no attribute 'rela
 
 Невалидный конфиг, как и раньше, исключается из `configs` (`broken`), диагностика видна в `validate`.
 
-- [ ] **Шаг 4: убедиться, что тест проходит**
+- [x] **Шаг 4: убедиться, что тест проходит**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_folder_config.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/folder_config.py tests/unit/test_folder_config.py
@@ -343,6 +521,8 @@ git commit -m "feat(projects): passport fields related_projects and disabled_har
 ```
 
 ### Задача 4: топология датасета и предупреждение о файлах вне `projects/`
+
+**Уточнения:** §4.1 E.
 
 **Файлы:**
 - Modify: `src/todoc/application/project_scope.py` (`dataset_layout`)
@@ -354,7 +534,7 @@ git commit -m "feat(projects): passport fields related_projects and disabled_har
 - Consumes: `project_of`.
 - Produces: `dataset_layout(root: Path) -> Layout`; `DatasetContext.layout: Layout`; диагностика `layout.outside_projects` (severity `warning`) для папок/файлов верхнего уровня вне `projects/` при `layout == "projects"`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import dataset_layout
@@ -401,23 +581,23 @@ def test_root_files_outside_projects_warn(tmp_path):
     assert "layout.outside_projects" in codes
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k layout -v`
 Expected: FAIL — `ImportError: cannot import name 'dataset_layout'`
 
-- [ ] **Шаг 3: реализовать топологию и диагностику**
+- [x] **Шаг 3: реализовать топологию и диагностику**
 
 `dataset_layout` читает `.todoc/dataset.json` (если `layout` — одно из двух значений, вернуть его), иначе проверяет каталог `projects/`. `DatasetContext.__init__` сохраняет `self.layout`.
 
 `_layout_diagnostics(dataset_id, root) -> list[Diagnostic]`: если `dataset_layout(root) != "projects"` — пусто. Иначе для каждого элемента верхнего уровня, кроме `.todoc`, `.todocignore`, `projects`, выпускать `layout.outside_projects` с `suggested_fixes=["Перенесите файл в projects/<slug>/: todoc project migrate-flat --into <slug>"]`. Вызвать рядом с `_skills_diagnostics` и `_folder_configs_diagnostics` в `validate_dataset`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py tests/unit/test_validator.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/service.py src/todoc/application/validator.py tests/unit/test_project_scope.py tests/unit/test_validator.py
@@ -428,6 +608,8 @@ git commit -m "feat(projects): dataset layout detection and outside-projects war
 
 ### Задача 5: `context.projects` в `state.json`
 
+**Уточнения:** §4.1 D.
+
 **Файлы:**
 - Modify: `src/todoc/application/state.py:24` (`ALLOWED_KEYS_V1`)
 - Test: `tests/unit/test_state.py`
@@ -436,7 +618,7 @@ git commit -m "feat(projects): dataset layout detection and outside-projects war
 - Consumes: `set_var`, `get_var`, `load_state`.
 - Produces: разрешённый ключ `context.projects` (строка `1–256` символов, формат `slug|slug|...`).
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_projects_key_roundtrip():
@@ -451,25 +633,25 @@ def test_projects_key_still_validates_length():
     assert err.value.code == "state.invalid_value"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_state.py -k projects_key -v`
 Expected: FAIL — `state.unknown_key`.
 
-- [ ] **Шаг 3: расширить whitelist**
+- [x] **Шаг 3: расширить whitelist**
 
 ```python
-ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "context.projects")
+ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects")
 ```
 
 Обновить `test_unknown_key_rejected` (строка 53), который сравнивает кортеж целиком.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_state.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/state.py tests/unit/test_state.py
@@ -477,6 +659,8 @@ git commit -m "feat(state): allow context.projects"
 ```
 
 ### Задача 6: резолвер `EffectiveScope`
+
+**Уточнения:** §4.1 E, P.
 
 **Файлы:**
 - Modify: `src/todoc/application/project_scope.py`
@@ -486,7 +670,7 @@ git commit -m "feat(state): allow context.projects"
 - Consumes: `load_state`/`get_var` (задача 5), `dataset_layout` (задача 4).
 - Produces: `EffectiveScope`, `parse_projects`, `resolve_scope`, `scope_allows`, `project_rank`, `group_by_project`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import resolve_scope
@@ -562,21 +746,21 @@ def test_scope_allows_legacy_and_projects(tmp_path, monkeypatch):
 
 Добавить импорты `EffectiveScope`, `scope_allows`.
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k "scope or core or env" -v`
 Expected: FAIL — `ImportError: cannot import name 'resolve_scope'`
 
-- [ ] **Шаг 3: реализовать резолвер**
+- [x] **Шаг 3: реализовать резолвер**
 
 Порядок источников: CLI (`project`/`projects`/`all_projects`/`no_core`) → env (`TODOC_PROJECT`/`TODOC_PROJECTS`) → `state.json` → дефолт. Инварианты: `core` добавляется последним, если `projects/core` существует и не задан `no_core`; фокус всегда первый среди прикладных; `all_projects=True` выставляет все существующие slug. `parse_projects` режет строку по `|`, убирает пустые и дубли, проверяет slug-regex (иначе `project.invalid_slug`). `project_rank`: фокус → `(0, "")`, остальные активные → `(1, slug)`, `core` → `(2, "core")`, `None` → `(3, "")`. `group_by_project` возвращает группы в этом порядке, внутри — исходный порядок элементов.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py tests/unit/test_project_scope.py
@@ -584,6 +768,8 @@ git commit -m "feat(projects): effective scope resolver"
 ```
 
 ### Задача 7: `todoc project list|show|init`
+
+**Уточнения:** §4.1 D, E.
 
 **Файлы:**
 - Modify: `src/todoc/cli.py` (новая группа `project` после `state`, ~строка 4000)
@@ -593,7 +779,7 @@ git commit -m "feat(projects): effective scope resolver"
 - Consumes: `resolve_scope`, `dataset_layout`, `load_folder_configs`, `init_dataset`.
 - Produces: `todoc project list`, `todoc project show`, `todoc project init <slug> [--title] [--preview/--apply]`.
 
-- [ ] **Шаг 1: написать падающий тест (с фикстурой)**
+- [x] **Шаг 1: написать падающий тест (с фикстурой)**
 
 ```python
 import json
@@ -650,21 +836,21 @@ def test_project_init_is_create_only(projects_root):
     assert json.loads(result.output)["diagnostics"][0]["code"] == "project.exists"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "show or init" -v`
 Expected: FAIL — `No such command 'project'`.
 
-- [ ] **Шаг 3: реализовать группу и три команды**
+- [x] **Шаг 3: реализовать группу и три команды**
 
 `list` обходит `projects/*`, читает `.config.json`, показывает `slug`, `title`, `description`, `related_projects`, маркеры `focus/active/core`, счётчики документов из снапшота. `show` печатает `EffectiveScope` (`layout`, `focus_project`, `active_projects`, `source`) и сводку. `init` проверяет slug-regex (`project.invalid_slug`), создаёт `.config.json`, `HOME.md`, `harness/{skills,flows,rules}/`, `ideas/`, `plan/`, `state/`, `tasks/`; по умолчанию `--preview`, запись — `--apply`; существующий проект → `project.exists`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -672,6 +858,8 @@ git commit -m "feat(cli): project list/show/init"
 ```
 
 ### Задача 8: `todoc project use|add|remove|focus`
+
+**Уточнения:** §4.1 D, E.
 
 **Файлы:**
 - Modify: `src/todoc/cli.py` (группа `project`)
@@ -681,7 +869,7 @@ git commit -m "feat(cli): project list/show/init"
 - Consumes: `resolve_scope`, `set_var`, `unset_var`, `load_folder_configs`.
 - Produces: команды меняют `context.current_project` и `context.projects`; `use --with-related` добавляет `related_projects`; `remove core` → `project.core_protected`; `remove` фокуса переводит фокус на следующий активный или сбрасывает.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_project_use_sets_focus_and_active(projects_root):
@@ -717,21 +905,21 @@ def test_project_remove_focus_moves_focus(projects_root):
     assert out["result"]["focus_project"] == "auth"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "use or remove" -v`
 Expected: FAIL — `No such command 'use'`.
 
-- [ ] **Шаг 3: реализовать четыре команды**
+- [x] **Шаг 3: реализовать четыре команды**
 
 `use` проверяет существование папок, пишет оба ключа; без `--with-related` добавляет в `next_actions` подсказку о связанных проектах. `add` добавляет в `context.projects`, не меняя фокус (если фокус пуст — ставит первый). `remove` защищает `core` и переносит фокус. `focus` меняет только `context.current_project` и добавляет проект в активные. Все команды возвращают новый `EffectiveScope`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -741,6 +929,8 @@ git commit -m "feat(cli): project use/add/remove/focus"
 ### Фаза 3 — Скоуп, группировка и харнес
 
 ### Задача 9: сквозные флаги скоупа, блок `scope` и `groups` в конверте
+
+**Уточнения:** §4.1 A, E, F.
 
 **Файлы:**
 - Modify: `src/todoc/cli.py:74-130` (хелперы), команды чтения
@@ -812,6 +1002,8 @@ git commit -m "feat(cli): scope flags, scope block and grouped results"
 ```
 
 ### Задача 10: `docs list/search/read` — фильтр, `project`, группировка, подсказка
+
+**Уточнения:** §4.1 C, F, I, P.
 
 **Файлы:**
 - Modify: `src/todoc/application/documents.py:7-86`
@@ -894,6 +1086,8 @@ git commit -m "feat(docs): scope filter, project field and grouped results"
 
 ### Задача 11: `records list/query/read` и `relations graph` — скоуп и границы
 
+**Уточнения:** §4.1 C, E, F.
+
 **Файлы:**
 - Modify: `src/todoc/service.py:120-150` (поле `project` у записей)
 - Modify: `src/todoc/cli.py:2927-3334` (`records_list`, `records_query`, `records_read`), `3445-3519` (`relations_graph`)
@@ -956,6 +1150,8 @@ git commit -m "feat(records): scope records and relation graph boundaries"
 
 ### Задача 12: `docs tree` и `stale` — скоуп
 
+**Уточнения:** §4.1 F.
+
 **Файлы:**
 - Modify: `src/todoc/cli.py:2439-2552` (`docs_tree`), `867-929` (`stale`)
 - Test: `tests/cli/test_cli_project.py`
@@ -1005,6 +1201,8 @@ git commit -m "feat(tree): scope docs tree and stale"
 ```
 
 ### Задача 13: запись — фокус, защита `core`, `out_of_scope`, изменения
+
+**Уточнения:** §4.1 F, G, J.
 
 **Файлы:**
 - Modify: `src/todoc/application/project_scope.py` (`ensure_writable`, `resolve_new_path`)
@@ -1102,6 +1300,8 @@ git commit -m "feat(write): focus path resolution, core protection and project c
 
 ### Задача 14: неймспейсинг `record_id` и `path_template` для новых записей
 
+**Уточнения:** §4.1 J.
+
 **Файлы:**
 - Modify: `src/todoc/application/project_scope.py` (`namespace_record_id`)
 - Modify: `src/todoc/application/write.py:63-109` (`create_record_plan(..., project=None)`)
@@ -1161,6 +1361,8 @@ git commit -m "feat(records): namespace record ids and paths by project"
 ```
 
 ### Задача 15: каскадный харнес — скилы, `disabled_harness` и валидация
+
+**Уточнения:** §4.1 A, K.
 
 **Файлы:**
 - Modify: `src/todoc/application/skills.py` (новые `scan_skill_layers`, `SkillLayer`)
@@ -1239,6 +1441,8 @@ git commit -m "feat(skills): cascade scan with project shadowing and disabled_ha
 
 ### Задача 16: проектный резолв ссылок
 
+**Уточнения:** §4.1 H.
+
 **Файлы:**
 - Modify: `src/todoc/application/project_scope.py` (`scoped_link_candidates`)
 - Modify: `src/todoc/application/validator.py:183-210,300-400`
@@ -1305,6 +1509,8 @@ git commit -m "feat(links): project-local link resolution with core fallback"
 ### Фаза 4 — Миграция и контракт
 
 ### Задача 17: `todoc project migrate-flat`
+
+**Уточнения:** §4.1 A, G, L.
 
 **Файлы:**
 - Create: `src/todoc/application/migrate.py`
@@ -1385,6 +1591,8 @@ git commit -m "feat(projects): migrate-flat transactional migration"
 ```
 
 ### Задача 18: агентский контракт, HOME, README и стартовый скил
+
+**Уточнения:** §4.1 M.
 
 **Файлы:**
 - Modify: `demo/notes/agent-contract.md` (раздел «Старт сессии» и «Раскладка датасета»)
@@ -1497,4 +1705,50 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   13. Тест задачи 17 собирал `dataset.json` вручную без типов и правил; переведён на `init_dataset`.
   14. Группировка и `--budget` в `docs search` не были согласованы; зафиксировано правило построения групп по усечённому списку.
   15. `--all-projects` не был запрещён на мутациях; добавлен `project.all_projects_readonly`.
-- Задачи ещё не начаты. Отклонения фиксируются здесь: что не собралось, какой тест оказался неверным, какой подход выбран вместо планового и почему. Шаги задним числом не переписываются.
+- Отклонения фиксируются здесь: что не собралось, какой тест оказался неверным, какой подход выбран вместо планового и почему. Шаги задним числом не переписываются.
+- 2026-11-30, второй аудит перед реализацией (поручение пользователя: «сделай аудит плана,
+  подготовь к реализации, сверься с остальными планами»). Код не менялся. Итог — §4.1 (A–P)
+  и строки «Уточнения» в каждой задаче. Главное: фазы 1–2 независимы, фаза 3 — после T9
+  очереди и задач 2–3 скил-менеджера; маски типов сопоставляются относительно проекта
+  вместо переписывания; поле `project` вычисляется при чтении; `ALLOWED_KEYS_V1`
+  дополняется, а не заменяется (иначе терялся `log.level`); команды `project` — сначала
+  превью; защита записи — общий шов на пути записи; один резолвер ссылок для всех мест,
+  без зависящей от стейта диагностики; инвентарь из 77 команд; миграция разблокирована
+  общим `commit_sources`. Сверка с планами: очередь (шов записи T9, пути и id
+  `work_queue`), скил-менеджер (вынос skills, термин «каскад», `profile.json`), BMAD и
+  обзор (`plan portfolio`, `tags` уже есть — нужен скоуп), бэклог багов (несколько
+  `--root`). Пункт P решён пользователем: `core` виден целиком.
+- 2026-11-30, реализация фаз 1–2 (задачи 1–8; поручение «реализуй»). Отклонения от шагов §5:
+  1. Задача 1 (по §4.1 C): `project_of` живёт в чистом `domain/projects.py` (ре-экспорт из
+     `application/project_scope.py`, нужен резолверу типов без импорта application-слоя);
+     `models.py`/`service.py` не менялись, поле `project` в снапшот не пишется. Проекции
+     `project` в выдачах `docs/records/search/tree` — вместе с фильтром скоупа в задачах 10–12,
+     иначе выдача меняется дважды; в фазе 2 поле уже есть в `project list`.
+  2. Задача 2 (по §4.1 B): `document-rules.json` не переписан; `_match_one` сопоставляет glob и с
+     путём внутри проекта (`_glob_specificity`), маски с ведущим `/` и маски контейнера
+     `projects…` — только от корня (вложенный `projects/a/projects/b` проектом не становится).
+     Правило контейнера и в демо, и в дефолтах — `glob: projects`, а не `basename`. Снапшот
+     типов плоского демо до/после совпал (79 папок, 494 документа).
+  3. Задача 3: поля `related_projects`/`disabled_harness` — списки (как `aliases`/`tags`), а не
+     кортежи; дубликаты схлопываются; `doc:` без пути — `folder.config.bad_type`.
+  4. Задача 4: `dataset_layout(root, dataset=None)` принимает уже загруженный `dataset.json`;
+     `layout.outside_projects` пропускает `.config.json`, жёстко исключённые каталоги и пути из
+     `.todocignore`.
+  5. Задача 5: кроме ключа — `set_vars(dataset_id, values, *, apply)` (§4.1 D): одна атомарная
+     запись, `None` удаляет ключ; `set_var` по-прежнему отвергает `None` (`state.invalid_value`).
+  6. Задача 6: устаревший slug из env/стейта не блокирует команды — отбрасывается и
+     показывается в `EffectiveScope.missing` / `meta.scope.missing_projects`; slug из флага CLI
+     обязан существовать (`project.not_found`). `no_core` отменяет только неявное подключение
+     `core`; явно названный `core` остаётся. Флаги CLI появятся в задаче 9 (декоратор §4.1 E),
+     сейчас `project show|list` читают env и стейт.
+  7. Задачи 7–8: use-cases в `application/project_admin.py`, CLI — тонкий слой. `init`, `use`,
+     `add`, `remove`, `focus` — сначала превью (`plan_hash`), запись по `--apply`, `--if-hash`
+     необязателен и проверяется (`write.hash_mismatch`); все пять в `_WRITE_COMMANDS`.
+     `init --apply` пишет `.config.json` и `HOME.md` одним `commit_sources` (событие
+     `project.init`) под `.todoc/locks/projects.lock`, создаёт пустые папки каркаса и публикует
+     индекс. Ошибки проверяются через `result.exception.code` (§4.1 E). Подсказки guidance —
+     для `project.invalid_slug|not_found|exists|core_protected`, `layout.not_projects|outside_projects`.
+     Leaf-команд стало 84 (+7; `migrate-flat` — задача 17).
+  Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
+  `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
+  Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
