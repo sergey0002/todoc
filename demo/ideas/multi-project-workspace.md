@@ -3,9 +3,9 @@ id: doc:ideas/multi-project-workspace.md
 title: "Идея: мульти-проектное рабочее пространство (projects/*, системный проект core и параллельный скоуп CLI через state.json)"
 doc_type: idea
 lang: ru
-status: planned
+status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [ideas, idea, projects, workspace, harness, state, cli, микросервисы]
 related: ["[[agent-state]]", "[[folder-config]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[typed-tree-projection]]", "[[sqlite-storage-drivers]]", "[[unified-tags-and-tag-graph]]", "[[docs-move]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]"]
 ---

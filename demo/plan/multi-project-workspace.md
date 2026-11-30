@@ -3,7 +3,7 @@ id: doc:plan/multi-project-workspace.md
 title: "Мульти-проектное рабочее пространство: projects/*, системный проект core и параллельный скоуп CLI (план реализации)"
 doc_type: plan
 lang: ru
-status: active
+status: done
 tags: [plan, projects, workspace, scope, cli, state, harness, migration]
 related: ["[[multi-project-workspace]]", "[[agent-state]]", "[[folder-config]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
 covers: ["doc:ideas/multi-project-workspace.md"]
