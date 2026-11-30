@@ -538,7 +538,7 @@ def test_attach_plan_hash_formula(tmp_path):
 - Consumes: `todoc.output.guidance.guidance_for(diagnostics, *, codes=()) -> dict`.
 - Produces: записи каталога формата `{"hint": str, "skills": [], "docs": ["doc:state-skills-vault"]}`.
 
-- [ ] **Шаг 1:** падающий тест:
+- [x] **Шаг 1:** падающий тест:
 
 ```python
 # tests/unit/test_guidance_skills_codes.py
@@ -567,9 +567,9 @@ def test_every_skills_code_has_own_guidance():
         assert item["docs"] == ["doc:state-skills-vault"], code
 ```
 
-- [ ] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_guidance_skills_codes.py -q`
+- [x] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/unit/test_guidance_skills_codes.py -q`
   → `1 failed` (`AssertionError: attach.exists`).
-- [ ] **Шаг 3:** добавить в `ru.json` записи (hint дословно; `skills: []`, `docs: ["doc:state-skills-vault"]`):
+- [x] **Шаг 3:** добавить в `ru.json` записи (hint дословно; `skills: []`, `docs: ["doc:state-skills-vault"]`):
   - `skills.not_found` — «Скил или хранилище не найдены. Посмотрите пути через skills tree --vault <vault> и передайте --path относительно vault.»
   - `skills.path_exists` — «Цель импорта уже существует: импорт не перезаписывает. Выберите другой --into или удалите папку вручную после ревью.»
   - `skills.unsupported_source` — «В источнике есть не обычный файл (сокет, устройство). Скопируйте только папку скила с обычными файлами.»
@@ -580,8 +580,8 @@ def test_every_skills_code_has_own_guidance():
   - `skills.long_description` — «description длиннее 1024 символов: перенесите детали в тело SKILL.md или references/.»
   - `skills.duplicate_name` — «Имя скила должно быть уникальным во всём vault. Переименуйте один из скилов из диагностики.»
   - `attach.exists` — «Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview.»
-- [ ] **Шаг 4:** тест проходит (`1 passed`); `python3 -m pytest tests/cli -q -k guidance` — 0 failed.
-- [ ] **Шаг 5:** BUG-080: `status: fixed`, в «Заметках» `fixed <дата>, commit <hash>`;
+- [x] **Шаг 4:** тест проходит (`1 passed`); `python3 -m pytest tests/cli -q -k guidance` — 0 failed.
+- [x] **Шаг 5:** BUG-080: `status: fixed`, в «Заметках» `fixed <дата>, commit <hash>`;
   `todoc sync --root demo demo/bugs/bug-080-skills-error-codes-missing-guidance.md`;
   коммит `fix(guidance): catalog entries for skills.* and attach.exists (BUG-080)`.
 

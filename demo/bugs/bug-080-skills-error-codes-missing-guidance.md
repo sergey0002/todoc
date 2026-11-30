@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
-status: open
+status: fixed
 severity: minor
 agent_impact: friction
 tokens_extra_est: 600
@@ -78,3 +78,4 @@ guidance = {'profile': 'ru', 'mode': 'on_error', 'items': [{'code': 'skills.not_
 ## Заметки
 
 - Поиск перед созданием (2026-11-29): `docs search --type bug_report --query "guidance каталог skills"` и `--query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет; BUG-021 (usage-ошибки без guidance) закрыт и касался отсутствия поля, а не пропуска кодов в каталоге.
+- fixed 2026-11-29, коммит `fix(guidance): catalog entries for skills.* and attach.exists (BUG-080)` (skill-manager, Задача 2): 10 записей `hint/skills/docs` с `docs: [doc:state-skills-vault]` в `src/todoc/data/guidance/ru.json`; тест `tests/unit/test_guidance_skills_codes.py` перечисляет коды `skills.*`/`attach.*` из исходников (10 шт.). Проба `bug_acceptance.py --only BUG-080` → `fixed` (`skills read --path <нет>` отдаёт свой hint). Эталон `tests/cli/golden/skills/tree_lost_source.json` обновлён: изменился только guidance (запасной hint → hint `skills.missing_front_matter`).
