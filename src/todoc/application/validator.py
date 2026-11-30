@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import difflib
 import hashlib
-import json
 import posixpath
 import re
 from pathlib import Path, PurePosixPath
@@ -22,7 +21,7 @@ from todoc.composition import default_parse_cache
 from todoc.domain.models import Diagnostic, SuggestedFix
 from todoc.errors import IncompleteError, ValidationError
 from todoc.typing_system.descriptors import load_json_file, parse_heading_selector, schema_file
-from todoc.typing_system.resolver import RESERVED_DIR_TYPES, resolve_type
+from todoc.typing_system.resolver import resolve_type
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, load_metadata_schema, metadata_errors,
                                                  normalize_markdown_attributes)
 

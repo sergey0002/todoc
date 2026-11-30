@@ -25,7 +25,7 @@ related: ["[[docs-move]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]
 **Не делаем:** перенос папок, JSON/CSV-источников, миграцию всего датасета, SQLite, `.todocignore`, новый проектный резолвер или общий автоматический ре-анкоринг.
 
 **Цель:** одиночный перенос Markdown внутри одного явно заданного DATA_ROOT с пересчётом поддержанных ссылок, идентичности, путевых полей записей и механически изменённых якорей, с preview/apply и multi-path revert.
-**Спецификация:** [идея docs move](../ideas/docs-move.md), [конституция](constitution.md), [контракт агента](../notes/agent-contract.md), [текущая архитектура](../state/02-architecture.md), [форматы](../state/05-formats.md), [хранилище](../state/09-storage-and-index.md).
+**Спецификация:** [идея docs move](../ideas/docs-move.md), [конституция](constitution.md), [контракт агента](../notes/agent-contract.md), [текущая архитектура](../state/02-cli-architecture.md), [форматы](../state/05-formats.md), [хранилище](../state/09-storage-and-index.md).
 **Стек:** Python 3.11+, click, markdown-it-py, jsonschema; без новых runtime-зависимостей. Coverage — 100% всего `src/todoc`, включая ветви, не только нового модуля.
 
 ## 1. Критерии успеха

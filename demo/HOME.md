@@ -166,7 +166,7 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 
 - [Оглавление](state/README.md)
 - [Обзор и статус MVP](state/01-overview.md)
-- [Архитектура](state/02-architecture.md)
+- [Архитектура](state/02-cli-architecture.md)
 - [Справочник CLI](state/03-cli-reference.md)
 - [Конфигурация и типы](state/04-config-and-types.md)
 - [Форматы](state/05-formats.md)
