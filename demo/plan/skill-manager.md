@@ -56,7 +56,7 @@ bounded-чтение, установку диспетчера, импорт ск
 Источник логики — `src/todoc/application/skills.py` и `src/todoc/cli.py:529–935`
 (`skills tree/read/attach/import`), план
 [skills-vault-implementation.md](skills-vault-implementation.md). Архитектура —
-[state/02-architecture.md](../state/02-architecture.md),
+[state/02-cli-architecture.md](../state/02-cli-architecture.md),
 `docs/refactoring-cli/README.md` (корень репозитория).
 
 **Стек:** Python ≥ 3.11 (CI: 3.11 и 3.12); setuptools ≥ 77; Click ≥ 8.1 (только
@@ -301,7 +301,7 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
 - Modify: `pyproject.toml` — зависимость `skill-manager>=0.1,<0.2` по имени дистрибутива, без path-ссылки (C).
 - Modify: `.github/workflows/tests.yml` — шаг Install ставит `-e packages/skill-manager` перед `-e ".[dev]"` (C).
 - Create: `tests/cli/test_skills_characterization.py`, `tests/cli/golden/skills/*.json`, `tests/unit/test_guidance_skills_codes.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_skills_adapter.py`.
-- Modify (docs): `docs/state/17-skills-and-vault.md`, `docs/state/02-architecture.md`, `docs/installation.md`; затем `python tools/refresh_demo_state.py` для копий в `demo/state/`.
+- Modify (docs): `docs/state/17-skills-and-vault.md`, `docs/state/02-cli-architecture.md`, `docs/installation.md`; затем `python tools/refresh_demo_state.py` для копий в `demo/state/`.
 
 **skill-manager (фаза B), всё внутри `packages/skill-manager/`:**
 `src/skill_manager/` (модули из 4.2, `py.typed`), `tests/` (свои фикстуры),
@@ -1316,7 +1316,7 @@ def test_error_mapping_keeps_code(kind, exit_code):
 
 **Файлы:**
 - Modify: `docs/state/17-skills-and-vault.md` — раздел «Реализация»: пакет `skill-manager`, адаптер `application/skills.py`, какие возможности пакета не выставлены в CLI todoc и почему.
-- Modify: `docs/state/02-architecture.md` — строка таблицы слоёв: «Скилы | `application/skills.py` → `skill_manager` | адаптер над внешним пакетом».
+- Modify: `docs/state/02-cli-architecture.md` — строка таблицы слоёв: «Скилы | `application/skills.py` → `skill_manager` | адаптер над внешним пакетом».
 - Modify: `docs/installation.md` — зависимость `skill-manager`; установка из клона: `pip install ./packages/skill-manager .`; офлайн — `pip download skill-manager==0.1.*` (после публикации).
 - Modify: `demo/state/*` — `python3 tools/refresh_demo_state.py`.
 
@@ -1330,7 +1330,7 @@ def test_error_mapping_keeps_code(kind, exit_code):
 - [ ] **Шаг 2:** `diff /tmp/tree.до.json /tmp/tree.после.json` и тот же diff для validate → пусто
   (ожидаемые счётчики: `skills` — 31 скил, 3 раздела, 1 мьют; `skill` — 6 скилов).
 - [ ] **Шаг 3:** обновить документы, `python3 tools/refresh_demo_state.py`,
-  `todoc sync --root demo demo/state/17-skills-and-vault.md demo/state/02-architecture.md`.
+  `todoc sync --root demo demo/state/17-skills-and-vault.md demo/state/02-cli-architecture.md`.
 - [ ] **Шаг 4:** `validate --root demo --all` = 0, `tools/linkcheck.py` = 0 broken; отметить
   итог в разделе 8; коммит `docs(skills): skill-manager architecture and parity report`.
 
