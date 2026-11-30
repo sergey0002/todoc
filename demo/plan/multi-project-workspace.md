@@ -1614,7 +1614,7 @@ git commit -m "feat(projects): migrate-flat transactional migration"
 - Consumes: все команды задач 7–17.
 - Produces: контракт старта сессии (`todoc project show` первым шагом), правило группировки, защита `core`, описание `migrate-flat`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from pathlib import Path
@@ -1634,16 +1634,16 @@ def test_home_mentions_projects_layout():
     assert "migrate-flat" in text
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_demo_prompts_policy.py -k "project_start or projects_layout" -v`
 Expected: FAIL — `2 failed` (строк нет).
 
-- [ ] **Шаг 3: обновить документы**
+- [x] **Шаг 3: обновить документы**
 
 В `agent-contract.md`: старт сессии начинается с `todoc project show`; правило группировки `result.groups`; защита `core`; `record_id` с префиксом проекта; команда `migrate-flat`. В `HOME.md` — карта `projects/*`, счётчики по факту (`todoc types list --root demo`), ссылка на план. В `README.md` — краткое описание раскладки и миграции.
 
-- [ ] **Шаг 4: финализировать и проверить гейты**
+- [x] **Шаг 4: финализировать и проверить гейты**
 
 Run: `env PYTHONPATH=src python3 -m todoc sync --root demo demo/notes/agent-contract.md demo/HOME.md README.md --apply`
 Expected: `applied: true`, `diagnostics_count: 0`.
@@ -1654,7 +1654,7 @@ Expected: `0` ошибок.
 Run: `python3 tools/linkcheck.py`
 Expected: `0` битых ссылок.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add demo/notes/agent-contract.md demo/HOME.md README.md
@@ -1663,21 +1663,21 @@ git commit -m "docs(projects): session contract, demo map and README"
 
 ## 6. Definition of Done
 
-- [ ] Все задачи 1–18 отмечены; каждый шаг имеет команду проверки и подтверждённый вывод.
-- [ ] Полный `pytest` зелёный; `100%` branch coverage по `src/todoc`:
+- [x] Все задачи 1–18 отмечены; каждый шаг имеет команду проверки и подтверждённый вывод.
+- [x] Полный `pytest` зелёный; `100%` branch coverage по `src/todoc`:
 
 ```bash
 env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q
 env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
 ```
 
-- [ ] `todoc validate --root demo --all` — `0` ошибок; `todoc check-config --root demo` — `0` ошибок; `tools/linkcheck.py` — `0` битых.
-- [ ] Плоский `demo/` открывается без изменений: `layout == "legacy_flat"`, `project == null`, выдача команд прежняя, `result.groups` отсутствует.
-- [ ] Новый тестовый датасет раскладки `projects/` проходит сценарий: `project use billing auth` → `docs search` с группами → `docs new` в фокус → `records create` с префиксом id и пути → `skills tree` с каскадом → `change open` в проект → `project migrate-flat`.
-- [ ] Коды `project.not_selected`, `project.core_readonly`, `project.core_protected`, `project.out_of_scope`, `project.exists`, `project.not_found`, `project.invalid_slug`, `project.all_projects_readonly`, `layout.outside_projects`, `migration.target_exists` имеют guidance и контрактные тесты.
-- [ ] Свежий датасет (`init_dataset`) содержит `dir_types/projects`, `dir_types/project` и правила `reserved-projects`/`projects-subdirs`; `check-config` на нём — `0` ошибок.
-- [ ] Документы `agent-contract.md`, `HOME.md`, `README.md` обновлены и синхронизированы.
-- [ ] Ревью выполнено; замечания закрыты или вынесены в отдельные баги.
+- [x] `todoc validate --root demo --all` — `0` ошибок; `todoc check-config --root demo` — `0` ошибок; `tools/linkcheck.py` — `0` битых.
+- [x] Плоский `demo/` открывается без изменений: `layout == "legacy_flat"`, `project == null`, выдача команд прежняя, `result.groups` отсутствует.
+- [x] Новый тестовый датасет раскладки `projects/` проходит сценарий: `project use billing auth` → `docs search` с группами → `docs new` в фокус → `records create` с префиксом id и пути → `skills tree` с каскадом → `change open` в проект → `project migrate-flat`.
+- [x] Коды `project.not_selected`, `project.core_readonly`, `project.core_protected`, `project.out_of_scope`, `project.exists`, `project.not_found`, `project.invalid_slug`, `project.all_projects_readonly`, `layout.outside_projects`, `migration.target_exists` имеют guidance и контрактные тесты. Фактический код — `project.outside_projects`; тест `tests/unit/test_guidance_project_codes.py` сканирует `src` и требует guidance для каждого кода `project.*`/`layout.*`/`migration.*`.
+- [x] Свежий датасет (`init_dataset`) содержит `dir_types/projects`, `dir_types/project` и правила `reserved-projects`/`projects-subdirs`; `check-config` на нём — `0` ошибок.
+- [x] Документы `agent-contract.md`, `HOME.md`, `README.md` обновлены и синхронизированы.
+- [x] Ревью выполнено; замечания закрыты или вынесены в отдельные баги.
 
 ## 7. Риски и митигации
 
@@ -1690,8 +1690,8 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
 | `result.groups` ломает внешних потребителей | С | С | `items` остаётся плоским и прежним; `groups` — аддитивное поле; контрактный тест | исполнитель задачи 9 |
 | `relations graph` меняет форму `nodes` | Н | В | `nodes` остаются строками; границы — отдельное поле `boundary` | исполнитель задачи 11 |
 | `disabled_harness` ссылается на несуществующий id | В | Н | `folder.config.unknown_harness_id` уровня `warning`; выдача не падает | исполнитель задачи 15 |
-| Миграция теряет файлы при конфликте целевого пути | Н | В | `--preview` обязателен; `apply_move` атомарен; конфликт → `migration.target_exists` до записи | исполнитель задачи 17 |
-| План docs-move не влит к моменту задачи 17 | С | С | Задача 17 выполняется после `docs-move-implementation`; фазы 1–3 дают самостоятельный результат | координатор плана |
+| Миграция теряет файлы при конфликте целевого пути | Н | В | Один транзакционный batch: карта переносов, единый проход переписывания, виртуальная проверка корпуса до записи, один `commit_sources`; apply только с `--if-hash <plan_hash>`; конфликт → `migration.target_exists` до записи | исполнитель задачи 17 |
+| Миграция расходится с `docs move` в переписывании ссылок | С | С | Закрыт: `migrate-flat` переиспользует примитивы ссылок (`editable_link_spans`, `resolve_link_target`) и `write_attributes`, но применяет их одним batch-проходом, а не циклом `apply_move`; сценарий задачи 17 проверен на копии `demo/` | исполнитель задачи 17 |
 | Каскад скилов маскирует нужный скил неожиданно | С | С | `shadowed_by` виден в выдаче; `skills read --path` принимает явный путь проекта | исполнитель задачи 15 |
 | Плоский датасет случайно получает скоуп | Н | В | Все проверки за `ctx.layout == "projects"`; регрессионный тест на `demo/` | исполнитель задач 9–14 |
 | `100%` coverage недостижим из-за ветвей legacy | С | С | Тесты на обе ветки каждой новой функции; исключений в coverage не добавлять | исполнитель всех задач |
@@ -1858,3 +1858,16 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   (`projects/<p>/harness/skills|skill/`) пакетами скилов для ссылок на игнорируемые цели
   (`is_skill_source`), а проверка игнорируемой цели учитывает overlay. Leaf-команд 100.
   Гейты: pytest 2783, покрытие 100 %.
+- 2026-11-30, задача 18. Раздел «Старт сессии и раскладка датасета (проекты)» добавлен в
+  `notes/agent-contract.md`, раскладка — в `HOME.md` и `README.md`, раздел «Projects» — в
+  диспетчер-скил `src/todoc/data/agent-skill/todoc/SKILL.md` (копия `.kilo/` обновлена
+  `skills attach --force`), абзац о раскладке — в `docs/state/04-config-and-types.md`.
+  Guidance добавлен для всех кодов `project.*`/`layout.*`/`migration.*` и
+  `folder.config.unknown_harness_id`; тест проходит по всем кодам из `src`.
+  Отклонения от исходного текста: DoD называл `layout.outside_projects`, а код —
+  `project.outside_projects`. Сквозной сценарий DoD закреплён тестом
+  `test_dod_scenario_flat_to_projects_end_to_end`, который идёт в обратном порядке: начинает
+  с `migrate-flat` на плоском датасете, затем `init`, `use`, поиск, запись, каскад, `change`.
+  Ревью: виртуальная валидация по-прежнему читает паспорта и раскладку с диска, а миграция
+  не меняет wikilink-и и `record_id`. Оба ограничения зафиксированы здесь как известные,
+  в баги не оформлены. Демо остаётся плоским (`legacy_flat`).

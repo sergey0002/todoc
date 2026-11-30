@@ -771,5 +771,20 @@
     "skills": [],
     "docs": ["doc:state-skills-vault"]
   },
-  "project.out_of_scope": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение)."
+  "project.out_of_scope": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение).",
+  "project.not_selected": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
+  "project.core_readonly": "core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core.",
+  "project.all_projects_readonly": "--all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply.",
+  "project.outside_projects": "В раскладке projects новые файлы создаются только внутри projects/<slug>/. Укажите путь внутри проекта или перенесите плоский контент: todoc project migrate-flat --into <slug>.",
+  "layout.already_projects": "Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>.",
+  "layout.explicit_flat": "В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat.",
+  "migration.target_exists": "Целевой путь миграции уже занят (или два файла попадают в один путь, например skills/x и harness/skills/x). Ничего не записано: разведите пути и запросите новое превью.",
+  "migration.baseline_invalid": "Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat.",
+  "migration.validation_failed": "После переноса корпус был бы невалиден; ничего не записано. Частая причина — схема типа фиксирует старый путь (например pattern ^glossary/ для source_path): ослабьте её до projects-совместимого вида и повторите превью.",
+  "migration.link_unsupported": "Ссылку, которую нужно переписать, нельзя безопасно отредактировать (на строке есть < или \\ ). Перепишите её в простом виде [текст](путь) и повторите превью.",
+  "migration.active_change_conflict": "Открытое изменение (changes/*) целится в файл, байты которого миграция переписывает, и его base_hash устарел бы. Примените или архивируйте изменение, затем повторите превью.",
+  "migration.owned_record_paths_kept": "Запись с владельцем (work_queue) перенесена без изменения байтов: пути внутри неё обновите её собственными командами (todoc queues ...).",
+  "migration.ignore_rules_kept": "Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/.",
+  "migration.ignore_changed": "После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply.",
+  "folder.config.unknown_harness_id": "disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение."
 }

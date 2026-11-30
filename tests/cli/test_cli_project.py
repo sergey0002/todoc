@@ -843,3 +843,41 @@ def test_migrate_flat_extract_core_and_stale_hash(tmp_path, monkeypatch):
                       "--if-hash", report["plan_hash"]))["result"]
     assert same["plan_hash"] == report["plan_hash"] and (root / "guides" / "g.md").exists()
     assert _error(_run(root, "project", "migrate-flat", "--into", "core")) == "project.core_protected"
+
+
+def test_dod_scenario_flat_to_projects_end_to_end(tmp_path, monkeypatch):
+    """Plan DoD: migrate-flat → project init → use billing auth → grouped search → docs new →
+    records create → skills tree cascade → change open, then the dataset stays valid."""
+    root = _flat_root(tmp_path, monkeypatch)
+    _skill(root, "skills", "deploy", "Shared deploy skill.")
+    preview = _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core"))["result"]
+    _json(_run(root, "project", "migrate-flat", "--into", "billing", "--extract-core", "--apply",
+               "--if-hash", preview["plan_hash"]))
+    assert (root / "projects/core/harness/skills/deploy/SKILL.md").is_file()
+    init = _json(_run(root, "project", "init", "auth"))["result"]
+    _json(_run(root, "project", "init", "auth", "--apply", "--if-hash", init["plan_hash"]))
+    _skill(root, "projects/auth/harness/skills", "deploy", "Auth deploy skill.")
+    _plain(root, "projects/auth/notes/retry.md", "retry policy")
+    _plain(root, "projects/billing/notes/retry.md", "retry billing")
+    _json(_run(root, "project", "use", "billing", "auth", "--apply"))
+    shown = _json(_run(root, "project", "show"))["result"]
+    assert shown["focus_project"] == "billing" and shown["active_projects"] == ["billing", "auth", "core"]
+    found = _json(_run(root, "docs", "search", "--query", "retry"))["result"]
+    assert [group["project"] for group in found["groups"]] == ["billing", "auth"]
+    new = _json(_run(root, "docs", "new", "--doc-type", "note", "--title", "Plan", "--apply"))["result"]
+    assert new["path"].startswith("projects/billing/")
+    payload = tmp_path / "note.json"
+    payload.write_text(json.dumps({"schema_version": 1, "record_id": "note:0001", "entity_type": "note",
+                                   "title": "Note"}), encoding="utf-8")
+    record = _json(_run(root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                        "--apply"))["result"]
+    assert record["record_id"] == "note:billing-0001" and record["created"].startswith("projects/billing/")
+    tree = _json(_run(root, "skills", "tree", "--limit", "100"))
+    deploy = [item for item in tree["result"]["skills"] if item["name"] == "deploy"]
+    assert [item["project"] for item in deploy] == ["auth", "core"]
+    assert deploy[1]["shadowed_by"] == "projects/auth/harness/skills/deploy"
+    change = _json(_run(root, "change", "open", "--title", "Fix billing", "--apply"))["result"]
+    assert change["path"] == "projects/billing/changes/billing-fix-billing/change.json"
+    assert _error(_run(root, "project", "migrate-flat", "--into", "billing")) == "layout.already_projects"
+    validate = json.loads(_run(root, "validate", "--all").output)
+    assert [d for d in validate["diagnostics"] if d["severity"] == "error"] == []

@@ -15,6 +15,22 @@ tags: [moc, содержимого, датасета]
 У каждого документа во front matter есть `created`/`updated`/`tags` (папка + тип + тематические),
 а `docs search --tag <тег>` фильтрует выдачу по тегу.
 
+## Раскладка датасета: плоская и `projects/<slug>`
+
+`demo/` — **плоский** датасет (`legacy_flat`): разделы лежат прямо в корне, выдача команд без
+скоупа. Тот же движок поддерживает раскладку **`projects/<slug>/`**: каждый файл принадлежит
+проекту, `projects/core/` — разделяемый проект (только `harness/`, `guides/`, `glossary/`,
+`constitution/`; виден всем проектам на чтение), прикладная работа — в своих проектах
+(`projects/todoc/`, `projects/billing/`, …). Окно задаёт `todoc project show|use|add|remove|focus`,
+списки группируются в `result.groups` (фокус → активные → `core`), новые записи получают префикс
+проекта (`note:billing-0001`). Плоский датасет переносится одной транзакцией:
+`todoc project migrate-flat --into <slug> [--extract-core]` → превью → `--apply --if-hash <plan_hash>`.
+Правила для агента — в [контракте CLI](notes/agent-contract.md), реализация —
+[план мульти-проектного пространства](plan/multi-project-workspace.md).
+
+Счётчики `demo/` (`todoc types list`, `docs list`, `records list`): 496 документов, 216 записей;
+типы — 27 `dir_type`, 32 `doc_type`, 25 `entity_type`, 18 `relation_type`.
+
 ## Нормативный слой
 
 - [Конституция](plan/constitution.md) — что строить.
