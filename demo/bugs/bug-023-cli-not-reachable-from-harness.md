@@ -114,3 +114,16 @@ logging|todoc: line 1: action: command not found
 Связанные: BUG-012 (гигиена `git status`), идея
 [`ideas/action-logging.md`](../ideas/action-logging.md) (отладка сессий агента
 невозможна без рабочего entrypoint).
+
+- 2026-11-30, сверка статуса: исправлено частично, статус остаётся `open`.
+  Сделано: `tools/todoc` (bash, `"$@"` без пересборки строки) и `tools/todoc.ps1`;
+  `tools/bootstrap.sh` выбирает `.venv/bin/python` или `python3` и ставит
+  `PYTHONPATH=src`; `todoc doctor` проверяет `entrypoint`, `python`, `venv`,
+  `encoding`, `data_root` (BUG-026); в `AGENTS.md` — раздел «Запуск CLI».
+  Не сделано: `bootstrap.sh` не создаёт `.venv` и не ставит зависимости —
+  в чистом клоне без `click` в системном Python `tools/todoc --version` падает
+  с `ModuleNotFoundError: No module named 'click'` (проверено клоном в `/tmp`).
+  Критерий «в чистом клоне после `tools/bootstrap.sh` работает `todoc --version`»
+  не выполнен. Проба `tools/bug_acceptance.py --only BUG-023` переписана:
+  искала несуществующий `tools/todoc-wsl.sh`, теперь проверяет лаунчеры и
+  установку зависимостей в `bootstrap.sh`.

@@ -7,7 +7,7 @@ created: 2026-11-28
 updated: 2026-11-29
 tags: [bugs, bug-report, docs-read, budget]
 bug_id: BUG-068
-status: open
+status: fixed
 severity: minor
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 12000
@@ -82,3 +82,10 @@ $ todoc docs read --root demo --id 'doc:plan/bmad-wave-planning-skills.md' --fie
 Регрессии: `tests/cli/test_unified_docs.py` — 300 разделов и большие tags/related, полное чтение/section/line-range, явная проекция, exclude-fields, read-only snapshot, opaque-текст и table/markdown. Исходные тесты сначала падали на наличии неограниченных метаданных/отсутствии budget meta; после реализации проходят. Общий прогон: 1833 теста, покрытие src/todoc 100% (8983 инструкции, 3382 ветви). `tools/bug_acceptance.py --only BUG-068` подтверждает 120 символов текста, **2324 байта вместо 9030** для BMAD-плана, получение всех 24 headings по next_action. `--gate` проходит; это результат приёмки поведения, не автоматическая смена статуса репорта.
 
 Статус остаётся open до разрешённого закрытия с коммитом реализации. Коммит в этой сессии не создавался. Следующие работы — B1/B2 и согласование BMAD-зависимостей в том же плане; Windows-блок исключён из текущей поставки по запросу пользователя.
+
+- 2026-11-30: `fixed` по указанию пользователя «обнови статус». Реализация —
+  коммит `e51190a` (`fix(docs): bound read metadata and preserve mirrored front matter`).
+  Повторная приёмка: `tools/bug_acceptance.py --only BUG-068` → `fixed`
+  (`budget=120 text_chars=120 output_bytes=2324 headings=24`, получение headings
+  по `next_action` — exit 0); `docs read --path plan/skill-manager.md --budget 120` —
+  927 байт JSON против 9–13 КБ в репорте.
