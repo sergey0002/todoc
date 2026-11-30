@@ -87,8 +87,9 @@ from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELD
 from todoc.application.write_guard import guard_text_write, refuse_owned_record
 from todoc.application.queues import (QueueFailure, apply_queue_operation, apply_queue_type_install,
                                       plan_queue_operation, plan_queue_type_install)
-from todoc.application.skills import (TreeRequest, apply_attach, apply_import, build_skills_tree, plan_attach,
-                                     plan_import, read_skill, render_tree_text, section_sort_key)
+from todoc.application.skills import (TreeRequest, apply_attach, apply_import, build_skills_tree,
+                                     find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
+                                     render_tree_text, section_sort_key)
 from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
@@ -679,6 +680,7 @@ def skills() -> None:
 
 
 @skills.command("tree", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--vault", default="skills", show_default=True, help="Vault dir relative to DATA_ROOT.")
 @click.option("--within", default=None, help="Срез раздела: префикс пути секции (напр. coding/git).")
@@ -700,13 +702,20 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     actual_view = view if view in ("tree", "flat") else "tree"
     meta["actual_view"] = actual_view
     fields = selected_fields(
-        ("id", "path", "name", "section", "description", "muted", "refs", "scripts", "assets"),
+        ("id", "path", "name", "section", "description", "muted", "refs", "scripts", "assets",
+         "project", "shadowed_by"),
         include, exclude, structural=("id", "path"),
     )
     ctx = _single_context(roots, "skills")
-    _, tree = build_skills_tree(ctx, TreeRequest(vault, within or ".", query, show_all, max_depth))
+    layered = _skill_layers(ctx)
+    if layered is None:
+        fields = tuple(field for field in fields if field not in ("project", "shadowed_by"))
+    _, tree = build_skills_tree(ctx, TreeRequest(vault, within or ".", query, show_all, max_depth, layered))
     scope = normalize_scope(within or ".")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "within": scope}
+    if layered is not None:
+        meta["scope"].update(_scope_meta(layered), vault=None,
+                             layers=[project_vault(slug) for slug in layered.active_projects])
     if tree.large_vault:  # порог идеи: живой скан всегда, предупреждение вместо индекса
         sys.stderr.write(f"warning: {tree.counts['skills']} skills in vault — live scan may be slow\n")
     items, section_meta = tree.items, tree.section_meta
@@ -716,7 +725,7 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
     rows, next_cursor = page(
         items, [2, "skills tree", ctx.dataset_id, vault, scope, query, show_all, max_depth,
-                items, section_meta], limit, cursor,
+                items, section_meta, *([_scope_selection(layered)] if layered is not None else [])], limit, cursor,
     )
     truncated = next_cursor is not None
     meta.update(complete=True, total=len(items), returned=len(rows),
@@ -760,12 +769,21 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     actions = [{"argv": _root_argv(roots) + ["skills", "tree", *vault_argv, "--within", path, "--depth", "1"],
                 "purpose": "Развернуть раздел"} for path in expand]
     if rows:
+        read_vault = [] if layered is not None else ["--vault", vault]
         actions.append(
-            {"argv": _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", rows[0]["path"]],
+            {"argv": _root_argv(roots) + ["skills", "read", *read_vault, "--path", rows[0]["path"]],
              "purpose": "Прочитать SKILL.md выбранного скила"})
     if actions:
         response.next_actions = actions
     emit(response, output)
+
+
+def _skill_layers(ctx: DatasetContext) -> EffectiveScope | None:
+    """Scope for project skill layers: a projects dataset with the default ``--vault`` (task 15)."""
+    if click.get_current_context().get_parameter_source("vault") != click.core.ParameterSource.DEFAULT:
+        return None
+    scope = _scope(ctx)
+    return scope if scope.layout == "projects" else None
 
 
 def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: set[str]) -> None:
@@ -778,6 +796,7 @@ def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: se
 
 
 @skills.command("read", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--vault", default="skills", show_default=True)
 @click.option("--path", "p", help="Skill folder or relative path to SKILL.md.")
@@ -796,11 +815,24 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
         return
     ctx = _single_context(roots, "skills")
     vault = normalize_scope(vault)
+    layered = _skill_layers(ctx)
+    extra: dict[str, Any] = {}
+    if layered is not None:  # задача 15: скил ищется по слоям активных проектов
+        if project_of(normalize_scope(p)) is not None:
+            _ensure_in_scope(layered, normalize_scope(p))
+        layer = find_layered_skill(ctx, layered, p)
+        if layer is None:
+            raise TodocError(f"Skill not found in active projects: {p}", EXIT_OPERATION, "skills.not_found")
+        vault, p = layer.vault, layer.skill.path[len(layer.vault) + 1:]
+        extra = {"project": layer.project}
     skill = read_skill(ctx, vault=vault, path=p, line_range=line_range, budget=budget)
-    meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": skill.skill_md}
+    shown_path = f"{vault}/{skill.skill_md}" if layered is not None else skill.skill_md
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": shown_path,
+                     **(_scope_meta(layered) if layered is not None else {})}
     response = Envelope.result(meta, {
-        "path": skill.skill_md, "name": skill.name, "description": skill.description,
+        "path": shown_path, "name": skill.name, "description": skill.description,
         "muted": skill.muted, "content": skill.content, "hash": skill.hash, "truncated": skill.truncated,
+        **extra,
     })
     if skill.truncated:
         args = _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", skill.skill_path,

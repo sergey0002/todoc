@@ -810,10 +810,21 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
     scanner returns vault-relative dict diagnostics — here they become house
     Diagnostic objects with dataset binding and root-relative paths.
     """
-    from todoc.application.skills import vault_diagnostics
+    from todoc.application.project_scope import dataset_layout, list_projects
+    from todoc.application.skills import project_vault, vault_diagnostics
 
+    vaults = ["skills"]
+    found: list[dict[str, Any]] = []
+    if dataset_layout(root) == "projects":
+        # Multi-project task 15: every project vault is validated on its own; the
+        # same skill name in two projects is a layer, not a conflict.
+        projects = list_projects(root)
+        vaults += [project_vault(slug) for slug in projects]
+        found += _unknown_harness_ids(root, projects, ignore_matcher)
+    for vault in vaults:
+        found += vault_diagnostics(root, vault, ignore_matcher=ignore_matcher)
     out: list[Diagnostic] = []
-    for d in vault_diagnostics(root, "skills", ignore_matcher=ignore_matcher):
+    for d in found:
         path = d["path"]
         out.append(Diagnostic(
             dataset_id=dataset_id,
@@ -825,6 +836,22 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
                              autofixable=False, requires_review=True)
                 for fix in d["suggested_fixes"]),
         ))
+    return out
+
+
+def _unknown_harness_ids(root: Path, projects: tuple[str, ...], ignore_matcher: Any) -> list[dict[str, Any]]:
+    """``disabled_harness`` ids of project passports that name no file (warning)."""
+    from todoc.application.folder_config import load_folder_configs
+
+    configs, _diags = load_folder_configs(root / "projects", ignore_matcher=ignore_matcher, prefix="projects")
+    out = []
+    for slug in projects:
+        for item in configs[slug].disabled_harness if slug in configs else ():
+            if not (root / item.removeprefix("doc:")).is_file():
+                out.append({"code": "folder.config.unknown_harness_id", "severity": "warning",
+                            "path": f"projects/{slug}/.config.json", "message": f"disabled_harness: {item} не найден.",
+                            "location": {}, "evidence": item,
+                            "suggested_fixes": ["Уберите id или исправьте путь к SKILL.md."]})
     return out
 
 
