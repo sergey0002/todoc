@@ -837,6 +837,13 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   a probe»; теперь `--gate` проходит — `duplicate=1 fixed=45 manual=4 not_applicable=5
   open=6 unverified=1`. Шаги 2–3 ждут задач T5, T7, T8, T9 плана очереди.
 
+- 2026-11-30 — R6, решение пользователя по двум живым дрейфам демо:
+  `plan/interop-exports-dmn-asl-rasa.md` перепривязан (`stale --reanchor … --apply`,
+  `8d928c77…` → `841bcf59…`; в идее добавлен только раздел-ссылка на выпуск единого CLI);
+  `plan/metadata-overview-and-harness-efficiency.md` (`superseded`) получил
+  `stale --ack` с причиной «план заменён, источник закрыт; план не сопровождается».
+  `todoc stale --root demo` = 0. BUG-011 закрыт (`fixed`, PR #116).
+
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
 | Документ | Найденные следы реализации | Статус | Доказательство |
