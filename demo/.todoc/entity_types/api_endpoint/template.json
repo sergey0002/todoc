@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "api_endpoint:orders:post:/orders",
+  "entity_type": "api_endpoint",
+  "title": null,
+  "method": null,
+  "path": null,
+  "auth": null,
+  "errors": [
+    {
+      "code": null
+    }
+  ],
+  "relations": []
+}

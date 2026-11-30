@@ -1,9 +1,9 @@
 ---
 id: doc:skill-commit-message
 title: "Скил: commit message из staged diff"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: commit-message
 description: "Пишет commit message из staged diff по конвенции репозитория. Use when committing."
 created: 2026-11-26

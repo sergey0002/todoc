@@ -1,12 +1,12 @@
 # 11. Реестр известных дефектов
 
-Ниже статусы из `docs list --type bug-report` на момент обновления документации.
+Ниже статусы из `docs list --type bug_report` на момент обновления документации.
 Даты, доказательства и условия закрытия хранятся в репортах. BUG‑022 закрыт
 после проверки общего обзора и пагинации.
 
 ```bash
-todoc --root demo docs list --type bug-report --fields id,path,title,status
-todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress' --status-missing
+todoc --root demo docs list --type bug_report --fields id,path,title,status
+todoc --root demo docs list --type bug_report --status 'open|triaged|in_progress' --status-missing
 ```
 
 | Репорт | Статус в датасете |
@@ -78,7 +78,7 @@ todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress
 | [BUG-066: derived_from читает файлы вне DATA_ROOT без проверки границы](../../demo/bugs/bug-066-derived-from-outside-root.md) | fixed |
 | [BUG-067: stale --ack перезаписывает CRLF и завершающий newline тела](../../demo/bugs/bug-067-stale-ack-line-endings.md) | fixed |
 | [BUG-068: docs read без --fields отдаёт все headings вне бюджета — шапка плана стоит 9-13 КБ при --budget 120](../../demo/bugs/bug-068-docs-read-headings-bypass-budget.md) | fixed |
-| [BUG-069: нет обзора планов и идей с признаком реализации — статусы типов несравнимы, after-plan без status](../../demo/bugs/bug-069-no-plans-ideas-implementation-overview.md) | fixed |
+| [BUG-069: нет обзора планов и идей с признаком реализации — статусы типов несравнимы, after_plan без status](../../demo/bugs/bug-069-no-plans-ideas-implementation-overview.md) | fixed |
 | [BUG-070: план docs move доверяет неточным координатам ссылок](../../demo/bugs/bug-070-move-link-spans.md) | fixed |
 | [BUG-071: план docs move не задаёт безопасную историю удаления и отката](../../demo/bugs/bug-071-move-history-transaction-contract.md) | fixed |
 | [BUG-072: план docs move может скрыть старый дрейф зависимостей](../../demo/bugs/bug-072-move-provenance-reanchoring.md) | fixed |

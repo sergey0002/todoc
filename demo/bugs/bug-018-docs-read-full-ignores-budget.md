@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-018-docs-read-full-ignores-budget.md
 title: "BUG-018: docs read без --section игнорирует --budget"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-018
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 3000
 component: cli
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, read, budget, truncation]
 ---
 
@@ -104,7 +104,7 @@ else:
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "budget"` — найден BUG-005
+Поиск перед созданием (2026-11-28): `--type bug_report --query "budget"` — найден BUG-005
 (`docs read --section игнорирует --budget`), другой код-путь (секция уже исправлена,
 полное чтение и line-range — нет), поэтому отдельный репорт.
 Связанные: BUG-005 (исправлен), BUG-017 (тот же класс молчаливого усечения).

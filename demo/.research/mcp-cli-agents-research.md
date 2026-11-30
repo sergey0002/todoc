@@ -1,12 +1,12 @@
 ---
 id: doc:mcp-cli-agents-research
 title: "Research: MCP и CLI для агентов"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 source: docs/research/mcp-cli-agents.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [research, research-report, агентов, cli]
 ---
 

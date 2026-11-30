@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-022-no-type-overview-query.md
 title: "BUG-022: нет обзорной выборки по типу документа"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-022
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 15000
 component: cli
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, projection, status, overview]
 ---
 
@@ -107,14 +107,14 @@ front matter и в усечённом дереве. Это ~15k токенов �
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "status проекция docs list"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "status проекция docs list"` — совпадений нет.
 Связанные: BUG-017 (дерево усечено), BUG-019 (пустой query), BUG-020 (неймспейс записей),
 идея [`ideas/unified-cli-output.md`](../ideas/unified-cli-output.md).
 
 ### Повторный эпизод 2026-11-28: вопрос «какие идеи не выполнены?»
 
 Дедуп: повторно прочитан BUG-022; ранее в этой же сессии поиски
-`docs search --root demo --type bug-report --query статус --limit 5`
+`docs search --root demo --type bug_report --query статус --limit 5`
 и `--query guidance --limit 5` нашли BUG-022 и BUG-021.
 Корневая причина обзора совпадает с BUG-022; новый номер не создаётся.
 

@@ -1,7 +1,7 @@
 ---
 id: doc:bug-002-change-open-note-unknown
 title: "BUG-002: change open создаёт файлы с doc_type note без правила — резолвится в unknown"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-002
 status: fixed

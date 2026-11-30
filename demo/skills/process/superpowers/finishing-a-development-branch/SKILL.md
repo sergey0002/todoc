@@ -3,10 +3,10 @@ name: finishing-a-development-branch
 description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
 id: doc:skills/process/superpowers/finishing-a-development-branch/SKILL.md
 title: "Finishing a Development Branch"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [skill, agent-skill, development, finishing]
 ---
 

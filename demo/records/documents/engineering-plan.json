@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Engineering plan: исходный инженерный набросок",
   "source_path": ".research/engineering-plan.md",
-  "doc_type": "research-report",
+  "doc_type": "research_report",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "plan.md",

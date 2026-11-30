@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-048-invalid-utf8-search-crash.md
 title: "BUG-048: Поиск падает на файле с невалидным UTF-8"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, search, utf-8]
 bug_id: BUG-048
 status: fixed

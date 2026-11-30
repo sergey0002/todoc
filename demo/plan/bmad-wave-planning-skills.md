@@ -4,11 +4,11 @@ title: "Пакет скилов волнового планирования ид
 doc_type: plan
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 status: active
 wave: 0
 covers: ["doc:ideas/wave-planning-cli-helpers.md", "doc:ideas/cli-model-guidance-and-hint-catalog.md"]
-derived_from: [".research/bmad-v6-wave-planning-skills.md#section:4. Итоговая архитектура адаптации под todoc и анализ сущностей@sha256:e0b942f44e04559ef6751bf1a1a453e9eb9e6def5ba3c8bcac9a644cf4bbad09", ".research/bmad-v6-wave-planning-skills.md#section:5. Калибровка под сильные и слабые модели и стандарт читаемости волны для занятого человека@sha256:0b675f34e2b62ad483abb3a15dade2ace0b0852dfad5cd4957ffbb09efd504cc", "ideas/skills-engine.md#section:Предложение@sha256:9c7ffd3896853242e604ce249e0cc6d86182834d2c5dec888e305304111090a9", "ideas/wave-planning-cli-helpers.md#section:Предложение@sha256:ad7dd083f7b0d1494bba62527c5d756633b49cb6e4df512754bd78a502a7824a", "ideas/cli-model-guidance-and-hint-catalog.md#section:Предложение@sha256:144a217da54e33ba356493d29189b53e707e3d170322047ce15b9260ee88cbe4"]
+derived_from: [".research/bmad-v6-wave-planning-skills.md#section:4. Итоговая архитектура адаптации под todoc и анализ сущностей@sha256:e0b942f44e04559ef6751bf1a1a453e9eb9e6def5ba3c8bcac9a644cf4bbad09", ".research/bmad-v6-wave-planning-skills.md#section:5. Калибровка под сильные и слабые модели и стандарт читаемости волны для занятого человека@sha256:0b675f34e2b62ad483abb3a15dade2ace0b0852dfad5cd4957ffbb09efd504cc", "ideas/skills-engine.md#section:Предложение@sha256:5694513806f4564879573af4d2c05fba7164d079331e425110f546197df13ec5", "ideas/wave-planning-cli-helpers.md#section:Предложение@sha256:ad7dd083f7b0d1494bba62527c5d756633b49cb6e4df512754bd78a502a7824a", "ideas/cli-model-guidance-and-hint-catalog.md#section:Предложение@sha256:144a217da54e33ba356493d29189b53e707e3d170322047ce15b9260ee88cbe4"]
 tags: [plan, bmad, gsd, spec-kit, skills, roadmap, planning, cli]
 related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "[[cli-model-guidance-and-hint-catalog]]", "[[constitution]]", "[[skills-engine]]", "[[скилы-взаимодействия--захват--план--исполнение--переходы--жизненный-цикл]]", "[[type-naming-and-state-dir]]", "[[entity-to-folder]]", "[[multi-project-workspace]]", "[[toggleable-rules]]"]
 ---
@@ -60,7 +60,7 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 | Сущность процесса | Решение в `todoc` | Почему не заводим лишний тип |
 |---|---|---|
 | **Идея** | Существующий **`doc_type: idea`** | Полностью покрывает статусы `captured → planned → in_progress → done \| rejected \| superseded`. |
-| **Архитектурный хребет** | Существующий **`doc_type: architecture-doc`** (`architecture/architecture-spine.md`) | Хранит сквозные решения `AD-1..N` (`Binds / Prevents / Rule`) и таблицу швов прямой совместимости (`Forward Seams`). |
+| **Архитектурный хребет** | Существующий **`doc_type: architecture_doc`** (`architecture/architecture-spine.md`) | Хранит сквозные решения `AD-1..N` (`Binds / Prevents / Rule`) и таблицу швов прямой совместимости (`Forward Seams`). |
 | **Дорожная карта волн** | **НОВЫЙ `doc_type: roadmap`** (`plan/roadmap-<slug>.md`, статусы `active \| in_progress \| done \| superseded`) | **Единственный новый тип!** Держит все будущие тонкие волны в одном документе и позволяет двигать идеи между волнами при `replan` правкой одной секции без каскада по десятку файлов. |
 | **Активная волна в работе** | Существующий **`doc_type: plan`** (`plan/wave-01-<slug>.md`) с опциональными полями front matter `roadmap`, `wave`, `covers`, `depends_on_waves`, `files_touched` и массивом `derived_from` | Отдельные `entity_type: wave` и `doc_type: wave_plan` дублировали бы `plan` и `roadmap`. Если волна крупная и делится на `wave-02a`/`wave-02b` с локальным ресёрчем — штатно используется папка-сущность (`[[entity-to-folder]]`). |
 

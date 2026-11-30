@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-056-no-tag-listing-or-record-filter.md
 title: "BUG-056: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-056
 status: fixed

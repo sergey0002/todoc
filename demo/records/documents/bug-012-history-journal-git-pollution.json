@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-012: history-ревизии мутирующих команд загрязняют git-статус",
   "source_path": "bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

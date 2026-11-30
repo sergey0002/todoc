@@ -4,10 +4,10 @@ title: "Прямое редактирование файлов, команда �
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-30
 status: done
 covers: ["doc:ideas/direct-edit-and-git-sync.md"]
-derived_from: ["ideas/direct-edit-and-git-sync.md#section:Суть@sha256:1505299b674277e48f5ea8a2592df3c3d93618ecc032f4c69bf42d11ab9df0c5", "ideas/direct-edit-and-git-sync.md#section:Предложение@sha256:885618969a8d226b352d3e58468f182fbf6d711a560f10d3839c956328f7909f", "ideas/direct-edit-and-git-sync.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:9335031491c3e57caf2040d9e061f3c2afc0bb6751adf3abfc88631cf70f9d66"]
+derived_from: ["ideas/direct-edit-and-git-sync.md#section:Суть@sha256:1505299b674277e48f5ea8a2592df3c3d93618ecc032f4c69bf42d11ab9df0c5", "ideas/direct-edit-and-git-sync.md#section:Предложение@sha256:885618969a8d226b352d3e58468f182fbf6d711a560f10d3839c956328f7909f", "ideas/direct-edit-and-git-sync.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:bef7a0348ea4ca8dd14e10235e206a82b8e16c0b563ff0d8a13d499d77618052"]
 tags: [plan, direct-edit, sync, cli, prompts, rules, history, guidance]
 related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[agent-contract]]", "[[constitution.md]]", "[[bug-004--docs-edit-не-умеет-вставку-и-удаление-строк]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata]]"]
 ---
@@ -259,8 +259,8 @@ git commit -m "feat(core): fix subdir GitBackend.read_at, isolate .todoc/history
    - Файл признаётся автособираемой витриной, если выполняется хотя бы одно из трёх условий:
      1) дескриптор его `doc_type` в `ctx.registry_types.doc_types` содержит `"generated": True` (например, `export`);
      2) во `front_matter` явно указано `"generated": True`;
-     3) в теле присутствует генераторная метка `"<!-- СГЕНЕРИРОВАНО:"` (либо `doc_type == "flow-doc"` и во `front_matter` есть `"derived_from"`).
-   - Авторские документы (`doc_type: plan`, `spec-doc`, `idea` и др.) без `"generated": True` и без метки `"<!-- СГЕНЕРИРОВАНО:"` **не блокируются**, даже когда несут `derived_from` для контроля свежести.
+     3) в теле присутствует генераторная метка `"<!-- СГЕНЕРИРОВАНО:"` (либо `doc_type == "flow_doc"` и во `front_matter` есть `"derived_from"`).
+   - Авторские документы (`doc_type: plan`, `spec_doc`, `idea` и др.) без `"generated": True` и без метки `"<!-- СГЕНЕРИРОВАНО:"` **не блокируются**, даже когда несут `derived_from` для контроля свежести.
    - Если автособираемая витрина изменена (`prev_hash != current_disk_hash`) и `allow_derived is False`, файл **не перезаписывается**, добавляется диагностика `code="docs.derived_edited_directly"`, `severity="error"`, `path=rel_path`, а в `guidance` пишется `{"code": "sync.derived_view_blocked", "sources": derived_sources, "fix_hint": "..."}`.
 5. **Автобамп `updated:`, история, кэш и диагностики:**
    - Если файл удалён с диска (`not target.exists()`): вызывается `invalidate_parse_cache(ctx.root, rel_path)`, при `record_history` пишется `record_write(..., before_bytes, b"", kind="file.delete", basis="todoc sync")`, статус элемента `{"path": rel_path, "status": "deleted", "hash": None, "updated_bumped": False}`.
@@ -598,7 +598,7 @@ git commit -m "feat(prompts): switch default type create/edit prompts from docs 
 **Файлы:**
 - Modify: `AGENTS.md`, `SKILL.md`, `demo/skill/SKILL.md`, `demo/notes/agent-contract.md`
 - Modify: `demo/skills/docs/todoc-docs/SKILL.md`, `demo/skills/process/todoc-capture/SKILL.md`, `demo/skills/process/todoc-plan/SKILL.md`, `demo/skills/process/todoc-execute/SKILL.md`, `demo/skill/doc-flow-capture/SKILL.md`, `demo/skill/doc-spec-write/SKILL.md`
-- Modify: `demo/.todoc/doc_types/*/prompts/{create,edit}.md` (`31` тип) и `demo/.todoc/entity_types/*/prompts/{create,edit}.md` (`25` типов): `12` стандартных перегенерируются из `build_prompts`; в `43` кастомных хирургически заменяется только блок `docs edit --patch-file` / `records create` при правке на прямую правку + `todoc sync --root KB <path>`, с полным сохранением секций `Правила`, `Типичные правки`, `Запрещено`; для `export` и `flow-doc` в `edit.md` явно прописывается запрет ручной правки автособираемой витрины и пересборка из записи-источника
+- Modify: `demo/.todoc/doc_types/*/prompts/{create,edit}.md` (`31` тип) и `demo/.todoc/entity_types/*/prompts/{create,edit}.md` (`25` типов): `12` стандартных перегенерируются из `build_prompts`; в `43` кастомных хирургически заменяется только блок `docs edit --patch-file` / `records create` при правке на прямую правку + `todoc sync --root KB <path>`, с полным сохранением секций `Правила`, `Типичные правки`, `Запрещено`; для `export` и `flow_doc` в `edit.md` явно прописывается запрет ручной правки автособираемой витрины и пересборка из записи-источника
 - Modify: `demo/bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md` (`status: fixed`)
 - Modify: `README.md`
 - Test: `tests/unit/test_demo_prompts_policy.py`
@@ -631,7 +631,7 @@ def test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file() -> No
         text = edit_md.read_text(encoding="utf-8")
         if "--patch-file" in text:
             offenders.append(str(edit_md.relative_to(REPO_ROOT)))
-        if tdir.name not in {"export", "flow-doc"}:
+        if tdir.name not in {"export", "flow_doc"}:
             assert "todoc sync" in text, f"{edit_md} must instruct running todoc sync"
     assert offenders == [], f"Prompts still mandating --patch-file: {offenders}"
 

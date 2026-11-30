@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type_id": "research_note",
+  "version": "0.1",
+  "description": "Document type research_note.",
+  "format": "markdown",
+  "template": "template.md"
+}

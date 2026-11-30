@@ -1,12 +1,12 @@
 ---
 id: competitor:open-notebook
 title: Open Notebook
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: rag-platform
 portability: mostly-portable
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, notebook, open]
 ---
 

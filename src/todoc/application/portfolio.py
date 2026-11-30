@@ -18,7 +18,12 @@ from todoc.application.documents import document_origin
 from todoc.typing_system.descriptors import PHASES, UNKNOWN_PHASE, status_phase
 
 #: Types reported when ``--doc-type`` is not given.
-DEFAULT_TYPES: tuple[str, ...] = ("plan", "idea", "after-plan")
+DEFAULT_TYPES: tuple[str, ...] = ("plan", "idea", "after_plan")
+
+
+def _type_key(type_id: str) -> str:
+    """Legacy kebab spelling (``after-plan``) matches its snake_case form (``after_plan``)."""
+    return type_id.replace("-", "_")
 
 #: Every phase an item can carry, in reporting order.
 ALL_PHASES: tuple[str, ...] = (*PHASES, UNKNOWN_PHASE)
@@ -102,7 +107,8 @@ def build_portfolio(documents: list[dict[str, Any]], descriptors: dict[str, dict
         for target in entry.get("covers", []):
             if target in by_id:
                 by_id[target].setdefault("covered_by", []).append(entry["id"])
-    items = [entry for entry in entries if entry["doc_type"] in types]
+    wanted = {_type_key(type_id) for type_id in types}
+    items = [entry for entry in entries if _type_key(entry["doc_type"]) in wanted]
     unmapped: dict[tuple[str, str | None], list[str]] = {}
     by_phase = dict.fromkeys(ALL_PHASES, 0)
     for item in items:

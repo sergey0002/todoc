@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-045-docs-search-budget-not-honest.md
 title: "BUG-045: docs search --budget не ограничивает ответ — считается только текст сниппета"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-045
 status: fixed
 severity: minor
@@ -98,7 +98,7 @@ $ todoc docs search --root demo --query "контракт" --limit 1 --budget 50
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "docs search budget"` — найден BUG-018 (`docs read` без `--section`), другой
 код-путь; BUG-005 — секция. Связанные: BUG-018, BUG-005, BUG-043.
 

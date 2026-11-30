@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [ideas, idea, документирования, типизированные]
 related: ["[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md]]"]
 ---
@@ -119,7 +119,7 @@ OpenSpec/Spec Kit, но хранятся в todoc и связываются с �
 | 5. Черновики | задания | `docs new` / `records create --preview` | файлы-черновики, план записи без применения |
 | 6. Ревью | дифф черновиков | человек читает PR | `--apply`, коммит в том же PR |
 | 7. Релиз-запись | merge-forward релиза | сводка задач + затронутых флоу | запись `release:X.Y.Z` со связями |
-| 8. Отчёты | шаги 3–7 | агент собирает `task-report` | человекочитаемый отчёт для стейкхолдеров |
+| 8. Отчёты | шаги 3–7 | агент собирает `task_report` | человекочитаемый отчёт для стейкхолдеров |
 
 Очередь материализуется как файл заданий (JSON) или записи в `records/queue/` —
 важно, чтобы шаги были возобновляемыми (черновик не теряется при обрыве) и наблюдаемыми
@@ -143,7 +143,7 @@ OpenSpec/Spec Kit, но хранятся в todoc и связываются с �
 
 ### Флоу-документ: эталон (оформление заказа)
 
-Каждый флоу описывается **четырьмя артефактами в одном документе** (`doc_type: flow-doc`).
+Каждый флоу описывается **четырьмя артефактами в одном документе** (`doc_type: flow_doc`).
 Истина — таблица решений (б); остальные — проекции: state machine (а) для навигации по
 статусам, flowchart (в) — визуализация таблицы для чтения, lineage (г) — поток данных.
 Пример — оформление заказа, тот самый случай «нет денег → нет заказа».
@@ -205,7 +205,7 @@ change-записи. Валидатор проверяет: секции на м
 
 | type_id | Назначение | Обязательные поля | path_template |
 |---|---|---|---|
-| `task-snapshot` | снимок задачи Jira на момент захвата | `record_id`, `entity_type`, `jira_key`, `title`, `status_at_fetch`, `url`, `fetched_at`, `origin` | `records/tasks/{slug}.json` |
+| `task_snapshot` | снимок задачи Jira на момент захвата | `record_id`, `entity_type`, `jira_key`, `title`, `status_at_fetch`, `url`, `fetched_at`, `origin` | `records/tasks/{slug}.json` |
 | `release` | релиз: версия, дата, задачи, бизнес-сводка | `record_id`, `entity_type`, `version`, `date`, `jira`, `summary`, `origin` | `records/releases/{slug}.json` |
 | `flow` | бизнес-флоу: участники, состояния, исходы | `record_id`, `entity_type`, `title`, `actor`, `states`, `outcomes`, `origin` | `records/flows/{slug}.json` |
 | `rule` | бизнес-правило с примерами-тестами | `record_id`, `entity_type`, `statement`, `examples`, `origin`, `status` | `records/rules/{slug}.json` |
@@ -216,13 +216,13 @@ change-записи. Валидатор проверяет: секции на м
 `added` / `modified` / `removed` с формулировками SHALL, поэтому change-запись
 конвертируется в `proposal.md` и обратно без потери структуры (см. «Импорт/экспорт»).
 
-Типы документов (doc_types): `idea` (введён), `flow-doc` — эталон из раздела выше:
+Типы документов (doc_types): `idea` (введён), `flow_doc` — эталон из раздела выше:
 `required_sections` («Жизненный цикл», «Таблица решений», «Диаграмма исходов», «Lineage»),
-таблица решений = истина, flowchart = визуализация; `release-note` (формат релизной
-сводки), `task-report` (человекочитаемый отчёт по задачам — ниже отдельный раздел),
-`spec-doc` (capability-спека в нотации OpenSpec: требования SHALL + сценарии).
+таблица решений = истина, flowchart = визуализация; `release_note` (формат релизной
+сводки), `task_report` (человекочитаемый отчёт по задачам — ниже отдельный раздел),
+`spec_doc` (capability-спека в нотации OpenSpec: требования SHALL + сценарии).
 
-Типы папок (dir_types): `idea` (введён), `flows` (флоу-документы), `reports` (task-report),
+Типы папок (dir_types): `idea` (введён), `flows` (флоу-документы), `reports` (task_report),
 `specs` (capability-спеки).
 
 Типы связей (relation_types): `belongs_to` (правило → флоу), `affects` (задача/релиз → флоу),
@@ -239,11 +239,11 @@ enforced схемой); `change.state` — enum `proposed | applied | archived`;
 Отдельный doc_type для стейкхолдеров и будущих членов команды: «что сделано, зачем,
 как проверялось» — по старым и новым задачам, собирается агентом из уже имеющихся данных.
 
-Источники отчёта: `task-snapshot` (зачем — текст задачи), git-диф ветки (что изменилось —
+Источники отчёта: `task_snapshot` (зачем — текст задачи), git-диф ветки (что изменилось —
 файлы и модули), записи `change`/`rule`/`incident` (как это легло в бизнес-логику),
 `release` (в каком релизе поехало). Ничего не набирается руками.
 
-Формат `task-report` (`reports/YYYY-MM-<slug>.md`), `required_sections`:
+Формат `task_report` (`reports/YYYY-MM-<slug>.md`), `required_sections`:
 
 ```markdown
 ## Задача            ← jira_key, title, ссылка, статус на момент захвата
@@ -253,15 +253,15 @@ enforced схемой); `change.state` — enum `proposed | applied | archived`;
 ## Риски и уроки     ← из инцидентов и открытых вопросов
 ```
 
-Промпт `create` для `task-report` (эталон, детализация как у `idea`):
+Промпт `create` для `task_report` (эталон, детализация как у `idea`):
 
 ```markdown
-# Создание: `task-report`
+# Создание: `task_report`
 1. Источники — только существующие данные; ничего не выдумывай:
    todoc records read --root KB --id task:<N>            # снимок задачи
    git log --oneline features/#<N> ^main                 # коммиты задачи
    todoc records list --root KB --relation affects=task:<N>   # затронутое
-2. Черновик: todoc docs new --root KB --type task-report --title "..." --dir reports
+2. Черновик: todoc docs new --root KB --type task_report --title "..." --dir reports
 3. Раздел «Что изменилось» — по модулям и флоу, не построчный дифф.
 4. Каждый факт — со ссылкой на источник (запись/документ/коммит).
 5. todoc validate --root KB --all    # 0 диагностик
@@ -284,7 +284,7 @@ Spec Kit vs BMAD), andrew.ooo (OpenSpec Review). Общие практики, к
 3. **Жизненный цикл с архивом**: у OpenSpec изменение — папка `proposal.md + specs/ +
    design.md + tasks.md`; после внедрения `openspec archive` переносит её в
    `changes/archive/YYYY-MM-DD-slug/` и **обновляет основные спеки**. Аналог в нашем
-   процессе: `change.state = archived` + рёбра к релизу; основные спеки (`spec-doc`)
+   процессе: `change.state = archived` + рёбра к релизу; основные спеки (`spec_doc`)
    обновляются применённым change.
 4. **Гейты качества**: у Spec Kit это `/speckit.clarify` (до 5 точных вопросов по
    недоопределённым местам, ответы вшиваются обратно в спеку), `/speckit.checklist`
@@ -322,12 +322,12 @@ Markdown-папки; front matter todoc (id/doc_type) добавляется т�
 мешает OpenSpec — у него нет требований к front matter.
 
 **Импорт OpenSpec → todoc**: парсер читает `openspec/changes/<slug>/` → создаёт черновики
-`change` (+ `task-snapshot`, если в proposal есть Task: #N) через `records create --preview`;
+`change` (+ `task_snapshot`, если в proposal есть Task: #N) через `records create --preview`;
 `### Requirement:` → элементы дельты, `#### Scenario:` → `examples`-строки. Спеки из
-`openspec/specs/<capability>/spec.md` импортируются как `spec-doc` документы с рёбрами
+`openspec/specs/<capability>/spec.md` импортируются как `spec_doc` документы с рёбрами
 `documents`/`derived_from` на затронутые флоу.
 
-**Spec Kit → todoc**: `spec.md` (user stories + FR + success criteria) → `spec-doc` +
+**Spec Kit → todoc**: `spec.md` (user stories + FR + success criteria) → `spec_doc` +
 запись `change`; `tasks.md` (фазы) → сохраняется как документ-приложение; `constitution.md`
 сверяется с нашей конституцией вручную (не сливать автоматически). Обратный экспорт —
 те же артефакты из записей change/flow/rule.
@@ -385,7 +385,7 @@ CLI: `uv tool install specify-cli`; `specify init <dir> --integration <agent>`;
 |---|---|---|
 | `/openspec-propose` → change-папка | сущность `change` с дельтой требований | `records create --type change --preview`; папки не нужны — связи рёбрами |
 | `## ADDED/MODIFIED/REMOVED` | поле `requirements_delta` | списки SHALL-строк в JSON записи |
-| `openspec archive` → обновление спек | `change.state: archived` + `spec-doc` | применённый change обновляет `spec-doc`, старая спека — `derived_from` |
+| `openspec archive` → обновление спек | `change.state: archived` + `spec_doc` | применённый change обновляет `spec_doc`, старая спека — `derived_from` |
 | `openspec validate` (структура) | `todoc validate` (схемы+связи+ссылки) | у нас проверка сильнее: dangling-рёбра, обязательные поля, секции |
 | `openspec instructions` / `templates` | `todoc types prompt` / `template.md` | уже есть; дополнить промпты шагами clarify/конституцией |
 | `openspec doctor` / `context` | `todoc doctor` / `status` | уже есть |
@@ -420,19 +420,19 @@ CLI: `uv tool install specify-cli`; `specify init <dir> --integration <agent>`;
 - **Фаза 0 — ручной процесс (сейчас).** `docs/process/branching.md`: конвенции веток и
   merge-forward. DoD: PR трогает правило/флоу → в том же PR обновляется документация.
 - **Фаза 1 — профиль типов.** Ввести entity_types `rule`, `release`, `incident`, `flow`,
-  `task-snapshot`, `change` + relation_types `belongs_to/affects/fixes/contradicts/implements`
+  `task_snapshot`, `change` + relation_types `belongs_to/affects/fixes/contradicts/implements`
   + doc_types `flow-doc/release-note/task-report/spec-doc` с промптами. Приёмка:
   `validate --all` — 0 диагностик; `types prompt rule --op create` даёт рабочую инструкцию.
 - **Фаза 2 — collector по git.** Скрипт: ветки/мержи → файл заданий → черновики через
   `--preview`, дедуп по `origin.task`. Приёмка: повторный прогон не создаёт дублей.
 - **Фаза 3 — Jira-фетчер.** Официальный Atlassian Rovo MCP (Cloud) или REST + API-токен
-  (Server/DC): снимок задачи → `task-snapshot`. Приёмка: снимок реальной задачи без ручного
+  (Server/DC): снимок задачи → `task_snapshot`. Приёмка: снимок реальной задачи без ручного
   набора текста.
 - **Фаза 4 — fixture-тесты правил.** Тесты читают `examples` записей `rule` и таблицы
   решений флоу-документов, прогоняют через код. Приёмка: сломанное правило роняет CI.
 - **Фаза 5 — релизный цикл.** Release-запись за 5 минут из мержей + Jira; параллельные
   релизы не конфликтуют в записях.
-- **Фаза 6 — task-report.** Генерация отчётов по старым (архивным) и новым задачам из
+- **Фаза 6 — task_report.** Генерация отчётов по старым (архивным) и новым задачам из
   snapshot+diff+change; промпт create из этого документа. Приёмка: отчёт по закрытой
   задаче собирается одной командой, человек вносит только ревью.
 - **Фаза 7 — интероп.** Экспортёр todoc→OpenSpec (change → `openspec/changes/<slug>/`)

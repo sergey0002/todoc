@@ -5,7 +5,7 @@ doc_type: plan
 lang: ru
 status: done
 tags: [skills, agent-skills, cli, validation, import, routing, dispatcher]
-updated: 2026-11-26
+updated: 2026-11-30
 related: ["[[skills-engine]]", "[[documentation-system]]", "[[constitution]]", "[[plan-skill-manager]]", "[[context-marking-and-session-mining]]"]
 created: 2026-11-26
 ---
@@ -215,7 +215,7 @@ suggested_fix в духе существующих): `skills.missing_front_matte
 | `src/todoc/application/search.py` | Modify (пост-фильтр рядом с :146-148) | исключение `!`-сегментов из результатов `docs search` |
 | `src/todoc/data/agent-skill/todoc/SKILL.md` | Create | диспетчер-скил: entry gate, `{ROOT}`-плейсхолдер, tier-инструкции |
 | `pyproject.toml` | Modify | `[tool.setuptools.package-data]` — packages.find без package-data НЕ пакует SKILL.md в wheel; чтение через `importlib.resources.files("todoc")` |
-| `demo/.todoc/rules/document-rules.json` | Modify | правило `vault-skills-glob` (priority 60) + fm-правило `agent-skill` (priority 200) |
+| `demo/.todoc/rules/document-rules.json` | Modify | правило `vault-skills-glob` (priority 60) + fm-правило `agent_skill` (priority 200) |
 | `demo/.todoc/doc_types/agent-skill/type.json` | Create (условное, см. Задача 1) | doc_type БЕЗ required_sections для чужих SKILL.md |
 | `demo/skills/**` | Create | демо-хранилище: **11 скилов**, 3 раздела, 1 мьют, references/ |
 | `SKILL.md`, `demo/notes/agent-contract.md`, `AGENTS.md` | Modify | роутинг-правило (канон в системе, AGENTS.md — указатель) |
@@ -320,7 +320,7 @@ def test_all_skill_codes(tmp_path):
   `validate_skills`; мерж в общий список диагностик. Тест: vault с плохим
   скилом → `validate --all` отдаёт `skills.*`; без vault — ноль новых диагностик.
 
-- [x] **Шаг 7: правила doc_type и doc_type `agent-skill`** — условно: если
+- [x] **Шаг 7: правила doc_type и doc_type `agent_skill`** — условно: если
   `demo/.todoc/doc_types/agent-skill/type.json` уже существует (softdoc-план,
   Задача 6) — НЕ создавать, только правила. Иначе создать минимальный type.json
   (копия структуры соседнего doc_type, `required_sections` отсутствует —
@@ -333,13 +333,13 @@ def test_all_skill_codes(tmp_path):
 ```json
 {"id": "vault-skills-glob",
  "match": {"kind": "file", "glob": "skills/**/SKILL.md"},
- "assign": {"doc_type": "agent-skill"}, "priority": 60}
+ "assign": {"doc_type": "agent_skill"}, "priority": 60}
 ```
 
 ```json
 {"id": "fm-agent-skill",
- "match": {"kind": "file", "front_matter": {"doc_type": "agent-skill"}},
- "assign": {"doc_type": "agent-skill"}, "priority": 200}
+ "match": {"kind": "file", "front_matter": {"doc_type": "agent_skill"}},
+ "assign": {"doc_type": "agent_skill"}, "priority": 200}
 ```
 
 - [x] **Шаг 8: полный прогон и коммит**
@@ -349,7 +349,7 @@ Expected: PASS; 0 диагностик (vault `demo/skills` ещё не созд
 
 ```bash
 git add src/todoc/application/skills.py src/todoc/application/validator.py tests/unit/test_skills_scan.py tests/unit/test_validator_skills.py demo/.todoc/rules/document-rules.json demo/.todoc/doc_types/agent-skill
-git commit -m "feat(skills): сканер хранилища скилов + валидация skills.* + правила agent-skill"
+git commit -m "feat(skills): сканер хранилища скилов + валидация skills.* + правила agent_skill"
 ```
 
 ### Задача 2: CLI `todoc skills tree` + `todoc skills read`
@@ -520,7 +520,7 @@ git commit -m "feat(skills): мьют !-папки исключён из docs se
 
 - [x] **Шаг 1: создать 10 SKILL.md** — front matter в ОДНОМ YAML-блоке
   (образец структуры — `demo/skill/SKILL.md`): todoc-поля `id: doc:skill-<name>`,
-  `title` (русский — конвенция именования), `doc_type: agent-skill` (явно →
+  `title` (русский — конвенция именования), `doc_type: agent_skill` (явно →
   работает fm-правило 200; glob-правило 60 — страховка для чужих без fm),
   `lang: ru`, `updated: <дата>` + стандартные `name` (латиница, = имени папки;
   у `!legacy-deploy` name = `legacy-deploy`) и `description` — лишние для
@@ -598,7 +598,7 @@ git commit -m "feat(skills-demo): демо-хранилище 11 скилов + 
 name: todoc
 description: "Маршрутизатор скилов todoc: найти и исполнить нужный скил из хранилища через CLI. Use before any non-trivial task."
 metadata:
-  doc_type: agent-skill
+  doc_type: agent_skill
 ---
 # todoc — диспетчер скилов
 ## When to Use
@@ -649,7 +649,7 @@ def test_attach_copies_and_embeds_root(tmp_path):
 
 - [x] **Шаг 2: убедиться, что падает** (команды нет)
 - [x] **Шаг 3: реализовать** — чтение пакетной папки:
-  `importlib.resources.files("todoc") / "data" / "agent-skill" / "todoc"`;
+  `importlib.resources.files("todoc") / "data" / "agent_skill" / "todoc"`;
   `pyproject.toml`: секция `[tool.setuptools.package-data]` →
   `todoc = ["data/**/*"]` (packages.find без package-data не пакует данные —
   иначе в wheel нет SKILL.md); `{ROOT}` → абсолютный `--root`; copytree
@@ -757,9 +757,9 @@ git commit -m "docs(skills): README/HOME/план — документирова
 | Риск | В×В | Митигация | Владелец |
 |---|---|---|---|
 | Параллельный мерж четырёх планов (softdoc, doc-tags, lifecycle, skills) конфликтует в `cli.py`, `validator.py`, `document-rules.json` | С×В | мержить последовательно: doc-tags → softdoc Задача 1 → skills → lifecycle; rebase перед каждым PR; конфликтные зоны перечислены в §4 | агент |
-| doc_type `agent-skill` создаётся и softdoc-планом (Задача 6), и этим (Задача 1) | С×С | условное создание: «если type.json существует — не создавать»; id правил уникальны | агент |
+| doc_type `agent_skill` создаётся и softdoc-планом (Задача 6), и этим (Задача 1) | С×С | условное создание: «если type.json существует — не создавать»; id правил уникальны | агент |
 | Мьют-переименование ломает `docs search`-индекс до `index rebuild` | С×Н | движок в `next` предлагает rebuild; правило в agent-contract упоминает rebuild после мьюта/импорта | агент |
-| Чужой SKILL.md резолвится в doc_type `skill` (с required_sections) → 5×`markdown.section.missing` | В×С | glob-правило `skills/**/SKILL.md` + doc_type `agent-skill` без required_sections (Задача 1, шаг 7); проба-доказательство в аудите от 25.11.2026 | агент |
+| Чужой SKILL.md резолвится в doc_type `skill` (с required_sections) → 5×`markdown.section.missing` | В×С | glob-правило `skills/**/SKILL.md` + doc_type `agent_skill` без required_sections (Задача 1, шаг 7); проба-доказательство в аудите от 25.11.2026 | агент |
 | Диспетчер вшивает абсолютный root — перенос датасета ломает argv | Н×С | root вшит в одном месте ({ROOT}); `skills attach --force` перепечатывает; заметка в README Задачи 7 | агент |
 | Витрину всё же смонтируют в платформу целиком → L1 всех скилов в контексте | Н×В | README/agent-contract пишут анти-паттерн явно (§3, §4); монтируется только `todoc/` | агент |
 | Чужой скил из недоверенного источника содержит вредоносные инструкции/скрипты | С×В | импорт офлайн и только локальные пути; отчёт несёт `audit_note` (Anthropic security); движок scripts не исполняет | агент |

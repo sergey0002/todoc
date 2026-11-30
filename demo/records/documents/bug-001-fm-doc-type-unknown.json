@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-001: Явный doc_type без fm-правила резолвится в unknown",
   "source_path": "bugs/bug-001--явный-doc_type-без-fm-правила-резолвится-в-unknown.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-025-idea-plan-deferral-unlinked.md
 title: "BUG-025: решение плана об отложенной идее не связано с самой идеей"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-025
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 2000
 component: demo
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, demo, ideas, plan, status, links]
 ---
 
@@ -99,7 +99,7 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-...]]"]
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "action-logging"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "action-logging"` — совпадений нет.
 Связанные: идея [`ideas/action-logging.md`](../ideas/action-logging.md),
 история выпуска [`notes/unified-cli-release.md`](../notes/unified-cli-release.md),
 BUG-022 (нет обзорной выборки по статусу — из-за чего статус читается по одному документу).

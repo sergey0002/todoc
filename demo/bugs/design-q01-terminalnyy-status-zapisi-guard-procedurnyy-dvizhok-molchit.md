@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md
 title: "DESIGN-Q01: терминальный статус записи — guard процедурный, движок молчит"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, design-question, lifecycle]
 bug_id: DESIGN-Q01
 status: open

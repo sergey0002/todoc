@@ -1,7 +1,7 @@
 ---
 id: doc:bug-001-fm-doc-type-unknown
 title: "BUG-001: Явный doc_type без fm-правила резолвится в unknown"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-001
 status: fixed
@@ -79,7 +79,7 @@ unknown | default
 Два уровня:
 
 1. Данные демо: fm-правила для реально используемых типов (`plan`, `note`,
-   `bug-report` — последний добавлен сразу с типом). Внесено в план
+   `bug_report` — последний добавлен сразу с типом). Внесено в план
    `doc:plan-softdoc-profile`, задача 1, шаг 2.
 2. Системно (варианты из 16-leftovers-report): C — диагностика «явный doc_type
    без правила» (предупреждение, не отказ), затем B — явные правила

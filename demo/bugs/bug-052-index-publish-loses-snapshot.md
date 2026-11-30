@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-052-index-publish-loses-snapshot.md
 title: "BUG-052: Сбой rename при публикации уничтожает предыдущий снимок индекса"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, index, snapshot]
 bug_id: BUG-052
 status: fixed

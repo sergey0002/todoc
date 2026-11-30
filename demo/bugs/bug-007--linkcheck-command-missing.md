@@ -1,7 +1,7 @@
 ---
 id: doc:bug-007-linkcheck-command-missing
 title: "BUG-007: linkcheck из DoD планов не существует как команда CLI"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-007
 status: fixed
@@ -11,7 +11,7 @@ agent_impact: friction, token_overrun
 tokens_extra_est: 1500
 found: 2026-11-25
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [bugs, bug-report, существует, linkcheck]
 ---
 

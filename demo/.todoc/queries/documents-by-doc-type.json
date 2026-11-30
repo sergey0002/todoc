@@ -7,7 +7,7 @@
       "$in": [
         "guide",
         "reference",
-        "after-plan"
+        "after_plan"
       ]
     }
   },

@@ -4,9 +4,9 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-11-30
 status: superseded
-derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:518608bdc1cbfb9b422f0035114fafc6f5dd43cb1a060dde21611cc0b6db071a"]
+derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:40ca8450638d4e8cd05e7ea71fd5a48a979cdb0c9ee75eaa3c9ba099c1b1dccd"]
 tags: [plan, cli, metadata, status, harness, performance]
 related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]
 stale_acknowledged_at: "2026-11-30T12:58:19Z"

@@ -1,7 +1,7 @@
 ---
 id: doc:bug-004-docs-edit-line-ops
 title: "BUG-004: docs edit не умеет вставку и удаление строк"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-004
 status: fixed

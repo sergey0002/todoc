@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-034-history-tests-windows-chmod-line-endings.md
 title: "BUG-034: Тесты истории падают на Windows из-за chmod и line endings"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, history, tests]
 bug_id: BUG-034
 status: open
@@ -98,5 +98,5 @@ FAILED tests/unit/test_history.py::test_events_bytes_matches_journal_on_disk - A
 
 - Пересекается с BUG-033 (history revert line endings) — корневая причина одна.
 - Связан с BUG-028 (Windows runtime контракт).
-- Поиск перед созданием: `--type bug-report --query history` → BUG-012/026/033, `--query test` → BUG-031, `--query windows` → BUG-017/018/019/020/028/031/032/033.
+- Поиск перед созданием: `--type bug_report --query history` → BUG-012/026/033, `--query test` → BUG-031, `--query windows` → BUG-017/018/019/020/028/031/032/033.
 - 10 из 111 тестов истории падают на Windows (~9%).

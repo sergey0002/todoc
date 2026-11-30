@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-081-skills-handlers-not-extracted-from-cli.md
 title: "BUG-081: логика skills tree/read/attach/import осталась в cli.py — Этап 10 рефакторинга заявлял вынос skills tree"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
@@ -81,4 +81,4 @@ $ grep -n '^@skills.command\|^def _skills_tree_text\|^@cli.command("sync"' src/t
 
 ## Заметки
 
-- Поиск перед созданием (2026-11-29): `docs search --type bug-report --query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет.
+- Поиск перед созданием (2026-11-29): `docs search --type bug_report --query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет.

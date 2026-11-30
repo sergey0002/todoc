@@ -92,7 +92,7 @@ def _ok(root: Path, *args: str) -> dict:
 
 def test_builder_skill_is_discoverable(vault):
     meta = _front_matter(_text())
-    assert meta['name'] == 'queue-builder' == SKILL_DIR.name and meta['doc_type'] == 'agent-skill'
+    assert meta['name'] == 'queue-builder' == SKILL_DIR.name and meta['doc_type'] == 'agent_skill'
     assert len(meta['name']) <= 64 and len(meta['description']) <= 1024
     assert 'work queue' in meta['description'] and 'Not for' in meta['description']
     for query in ('queue', 'очередь'):

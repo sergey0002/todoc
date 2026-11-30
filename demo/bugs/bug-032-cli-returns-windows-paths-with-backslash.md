@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-032-cli-returns-windows-paths-with-backslash.md
 title: "BUG-032: CLI возвращает Windows-пути с backslash в JSON вместо POSIX"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, windows, paths]
 bug_id: BUG-032
 status: open
@@ -96,4 +96,4 @@ record_path(root, change_id).relative_to(root).as_posix()
 - Дублирует по сути BUG-031 (тест падает из-за того же корневого причины).
 - BUG-031 — про конкретный тест, BUG-032 — про общий контракт CLI.
 - Связан с BUG-028 (Windows runtime контракт) — нормализация путей часть кроссплатформенного контракта.
-- Поиск перед созданием: `--type bug-report --query path` → BUG-006/010/012, `--query windows` → BUG-017/018/019/020/028/031, `--query separator` → 0.
+- Поиск перед созданием: `--type bug_report --query path` → BUG-006/010/012, `--query windows` → BUG-017/018/019/020/028/031, `--query separator` → 0.

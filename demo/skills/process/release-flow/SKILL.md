@@ -1,9 +1,9 @@
 ---
 id: doc:skill-release-flow
 title: "Скил: merge-forward релиза"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: release-flow
 description: "Проводит merge-forward релиза без конфликтов: порядок мержей, rebase, проверки. Use when merging release branches."
 created: 2026-11-26

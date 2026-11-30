@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-076-queue-state-and-branches.md
 title: "BUG-076: В плане очереди недоопределены ветвления и согласованность статусов"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
@@ -50,7 +50,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 
 ## Заметки
 
-- Поиск перед созданием 2026-11-28: `docs search --type bug-report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
+- Поиск перед созданием 2026-11-28: `docs search --type bug_report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 
 - T4: обнаружено, что schema attempt из T3 хранила только стартового actor, а question.mode=ask_user требует зафиксировать человека, закрывшего попытку. Старт агентом и ответ человеком нельзя представить без подмены исходного исполнителя. В attempt добавлено finished_by; для закрытой попытки обязательны finished_at/finished_by, исходный actor не меняется. Regression: test_attempt_invariants_and_decision_evidence, test_action_evidence_result_and_duplicate_attempts. Репорт остаётся open: переходы/decisions будут реализованы в T5.

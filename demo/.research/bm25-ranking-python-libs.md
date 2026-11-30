@@ -1,17 +1,17 @@
 ---
 id: doc:.research/bm25-ranking-python-libs.md
 title: "Ресёрч: Python-библиотеки BM25/BM25F и стемминга (RU+EN) для ранжирования поверх JSON-индекса todoc"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [research, research-report, bm25, stemming, search, ranking, json, ранжирование]
 related: ["[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[folder-config]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 ---
 
 # Ресёрч: Python-библиотеки BM25/BM25F и двуязычного стемминга (`RU+EN`) поверх JSON-индекса `todoc`
 
-- Тип: `research-report`
+- Тип: `research_report`
 - Дата среза: 2026-11-26 (живая проверка PyPI JSON API и GitHub API)
 - Идентификатор: `doc:.research/bm25-ranking-python-libs.md`
 

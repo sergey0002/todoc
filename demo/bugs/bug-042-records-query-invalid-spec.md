@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-042-records-query-invalid-spec.md
 title: "BUG-042: records query падает traceback на некорректном QuerySpec"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-042
 status: fixed
 severity: major
@@ -96,7 +96,7 @@ TypeError: '>=' not supported between instances of 'str' and 'int'
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "records query invalid"` — найден только BUG-016 (фильтры не документированы),
 другой корень. Связанные: BUG-016 (документация фильтров), BUG-041
 (пост-лимитные фильтры).

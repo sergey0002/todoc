@@ -7,7 +7,7 @@ status: captured
 tags: [ideas, idea, сессии, маркировка, скилы, токены, тупики]
 related: ["[[doc:ideas/action-logging.md]]", "[[doc:ideas/agent-state.md]]", "[[doc:skills-engine-idea]]"]
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # Идея: независимая маркировка контекста и майнинг сессий (session-mining) для поиска тупиковых шагов агентов
@@ -234,8 +234,8 @@ true|false}` — точность для Claude/Gemini не заявляется
 
 `mine.py report` превращает findings в действие:
 
-- `friction`/`token_overrun` → черновик `bug-report` (`todoc docs new
-  --type bug-report`) с `agent_impact` и `tokens_extra_est`;
+- `friction`/`token_overrun` → черновик `bug_report` (`todoc docs new
+  --type bug_report`) с `agent_impact` и `tokens_extra_est`;
 - повторяющийся тупик → правка правила/скила/справки CLI/документа;
 - базовая линия: метрики сессий класса задач до правки; после правки —
   те же метрики на новых сессиях; улучшение = снижение
@@ -247,7 +247,7 @@ true|false}` — точность для Claude/Gemini не заявляется
   движок начнёт писать `TODOC_SESSION_ID` из окружения, лог и транскрипт
   склеиваются по одному id.
 - `ideas/agent-state.md` — `context.session_id` как точка стыковки.
-- `bug-report` с `agent_impact` — штатный приёмник findings, фильтры
+- `bug_report` с `agent_impact` — штатный приёмник findings, фильтры
   `bugs-agent-friction.json` / `bugs-token-overrun.json` уже есть.
 
 ### 10. Драйверная архитектура: флоу как онтология, скил как проекция
@@ -375,9 +375,9 @@ todoc-интеграция — параллельный, через CLI, на и
    из своей сессии, todoc фиксирует `mentioned_in{file,line,fragment}`.
 3. **Verification (система → todoc).** Система вызывает **strong verifier**:
    `validate --all` (ожидает 0 диагностик), `sync`, `history`. Если не прошло —
-   флоу не пускается, делается bug-report.
+   флоу не пускается, делается bug_report.
 4. **Feedback (система → todoc).** При regression / неверифицированной правке —
-   `bug-report` с `agent_impact` (приёмник findings в todoc, фильтры
+   `bug_report` с `agent_impact` (приёмник findings в todoc, фильтры
    `bugs-agent-friction.json` / `bugs-token-overrun.json`).
 5. **Serve (агент → оба).** Агент читает `index.md` системы + progressive
    disclosure (description → body) и грузит нужный скил/флоу через
@@ -417,7 +417,7 @@ todoc-интеграция — параллельный, через CLI, на и
 | Evidence-граф | `via:mention` / `mentioned_in` | локальная цитата `file:line` |
 | Хранилище флоу | canonical `flows/` + sync/history | скил + index (портативно, но не record) |
 | Поиск покрытия | `docs search` / `skills tree` | локальный index (**слабее**) |
-| Приёмник findings | `bug-report` + фильтры | локальный findings-store |
+| Приёмник findings | `bug_report` + фильтры | локальный findings-store |
 
 **Итог:** автономный режим **функционален** — скил-конвейер работает, но имеет
 **ниже ceiling верификации и доказательности**. todoc-режим — **апгрейд**:
@@ -441,7 +441,7 @@ CLI или коде todoc** — все точки интеграции (§10.2) 
 | Discovery | `docs search`, `docs suggest`, `skills tree` | ✅ |
 | Admission | `docs new`, `docs flow` (`flow render`) | ✅ |
 | Verification | `validate --all`, `sync`, `history` | ✅ |
-| Feedback | **`bug-report` — тип документа** + поле `agent_impact` + фильтры `docs list --type bug-report --status` / `docs search --type bug-report` | ✅ (это **тип документа** с template, не команда) |
+| Feedback | **`bug_report` — тип документа** + поле `agent_impact` + фильтры `docs list --type bug_report --status` / `docs search --type bug_report` | ✅ (это **тип документа** с template, не команда) |
 | Serve | `docs read`, `skills read` | ✅ |
 | Evidence | `relations graph/tree` + `mentioned_in` | ✅ |
 | Чтение сессий | `trace stats/tail` (JSONL-журнал) | ✅ |
@@ -459,7 +459,7 @@ CLI или коде todoc** — все точки интеграции (§10.2) 
 **Опционально, не обязательно:**
 - Если later понадобится first-class «запись анализа сессии» как отдельный тип —
   можно добавить тип документа, но пока этого нет — system использует существующую
-  модель `bug-report`/doc. Не требуется для старта.
+  модель `bug_report`/doc. Не требуется для старта.
 
 ### 11. Анализ сессий: три уровня и разделение CLI/AI
 
@@ -937,7 +937,7 @@ repo/проект, чтобы обновлениями управлять **од
 | Слой | Кладётся в | Содержимое (полный набор) |
 |---|---|---|
 | **Склил-механика** | **skill-manager** | install/import произвольного скил-а из repo; tree + роутер-дескрипции; read (bounded/progressive); attach (экспорт в каталоги); placement/dedup (раздел + дедуп); index regeneration (derived-оглавление) |
-| **Знание-подстилка** | **todoc** | `docs` (search/suggest/tree/read/list/new/edit/move), **поиск и выборка**, **особые правила**, **типы директорий** (dir_type), типы документов/entities/relations, `validate --all`, `sync`, `history`, `flow render/walk`, `relations`, bug-report (тип документа), `trace`. Скил-команды todoc (`skills tree/read/attach/import`) = **тонкие обёртки над skill-manager** |
+| **Знание-подстилка** | **todoc** | `docs` (search/suggest/tree/read/list/new/edit/move), **поиск и выборка**, **особые правила**, **типы директорий** (dir_type), типы документов/entities/relations, `validate --all`, `sync`, `history`, `flow render/walk`, `relations`, bug_report (тип документа), `trace`. Скил-команды todoc (`skills tree/read/attach/import`) = **тонкие обёртки над skill-manager** |
 | **Анализ сессий** | **session-mining** | протокол маркеров (§1), модель событий (§2), детекторы тупиков (§6), success-miner, драйверы сессий (§3), флоу-онтология + драйверы-выводы (§10), правила разметки (AGENTS.md/.cursor/.claude) |
 
 **Что НЕ пересекается (разделение, важно):**
@@ -984,7 +984,7 @@ repo/проект, чтобы обновлениями управлять **од
 - **Фаза 3 — токены, метрики, детекторы, фид.** `findings.json`,
   `feed.json` с бюджетом. Приёмка: на 3 размеченных вручную сессиях
   precision детекторов ≥0.8, recall ≥0.6.
-- **Фаза 4 — цикл упрощения.** Генерация черновиков `bug-report` и
+- **Фаза 4 — цикл упрощения.** Генерация черновиков `bug_report` и
   сравнение «до/после» на 5 классах задач. Приёмка: хотя бы один класс
   показывает снижение `wasted_tokens` без падения успеха.
 

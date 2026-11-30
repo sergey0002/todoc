@@ -111,7 +111,7 @@ def _is_generated_view(ctx: "DatasetContext", rel_path: str, text: str) -> tuple
         descriptor.get("generated") is True
         or fm.get("generated") is True
         or any(line.startswith(GENERATED_MARKER) for line in text.splitlines())
-        or (doc_type == "flow-doc" and "derived_from" in fm)
+        or (doc_type in ("flow_doc", "flow-doc") and "derived_from" in fm)
     )
     return is_gen, sources
 

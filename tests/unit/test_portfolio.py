@@ -7,7 +7,7 @@ from todoc.application.portfolio import build_portfolio, coverage_is_empty
 
 DEMO_TYPES = Path(__file__).resolve().parents[2] / "demo" / ".todoc" / "doc_types"
 DESCRIPTORS = {name: json.loads((DEMO_TYPES / name / "type.json").read_text(encoding="utf-8"))
-               for name in ("plan", "idea", "after-plan")}
+               for name in ("plan", "idea", "after_plan")}
 
 
 def _doc(path, doc_type, status, covers=None, *, fmt="markdown"):
@@ -31,7 +31,7 @@ def _synthetic():
         _doc("ideas/u.md", "idea", "done"),
         _doc("ideas/odd.md", "idea", "wishful"),
         _doc("ideas/bare.md", "idea", None),
-        _doc("plan/after/m.after.md", "after-plan", "deferred"),
+        _doc("plan/after/m.after.md", "after_plan", "deferred"),
         _doc("notes/n.md", "note", None),
         _doc("records/documents/plan-a.json", "plan", None, fmt="json"),
     ]
@@ -53,7 +53,7 @@ def test_items_phases_and_mirrors():
     assert items["doc:ideas/x.md"]["covered_by"] == ["doc:plan/a.md", "doc:plan/c.md"]
     assert "covered_by" not in items["doc:ideas/z.md"]
     assert [item["path"] for item in result["items"]] == sorted(item["path"] for item in result["items"])
-    assert result["types"] == ["plan", "idea", "after-plan"]
+    assert result["types"] == ["plan", "idea", "after_plan"]
     assert result["counts"] == {"total": 14, "by_phase": {
         "open": 8, "deferred": 1, "done": 2, "dropped": 1, "unknown": 2}}
 
@@ -88,3 +88,14 @@ def test_type_without_phases_and_empty_coverage():
     assert coverage_is_empty(result["coverage"])
     assert [w["evidence"] for w in result["warnings"]] == ["doc:notes/n.md"]
     assert build_portfolio([], DESCRIPTORS)["counts"]["total"] == 0
+
+
+def test_legacy_kebab_type_matches_default_snake_case():
+    """A dataset that still names the type ``after-plan`` keeps it in the default overview."""
+    descriptors = {**DESCRIPTORS, "after-plan": DESCRIPTORS["after_plan"]}
+    result = build_portfolio([_doc("plan/after/old.after.md", "after-plan", "deferred")], descriptors)
+    assert [item["id"] for item in result["items"]] == ["doc:plan/after/old.after.md"]
+    assert result["items"][0]["phase"] == "deferred"
+    narrowed = build_portfolio([_doc("plan/after/new.after.md", "after_plan", "deferred")], DESCRIPTORS,
+                               types=("after-plan",))
+    assert narrowed["counts"]["total"] == 1

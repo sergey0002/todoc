@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-036-skills-import-outside-root.md
 title: "BUG-036: skills import --into выходит за пределы DATA_ROOT"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-036
 status: fixed
 severity: critical
@@ -102,7 +102,7 @@ exists
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "skills import into"` — совпадений по containment нет (BUG-027 — падение
 `skills tree`, BUG-029 — два хранилища). Связанные: BUG-034 (change apply),
 BUG-035 (history).

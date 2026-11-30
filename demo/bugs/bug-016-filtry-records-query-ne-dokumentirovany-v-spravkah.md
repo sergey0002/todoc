@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md
 title: "BUG-016: фильтры records query не документированы в справках"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, records-query, docs]
 bug_id: BUG-016
 status: fixed

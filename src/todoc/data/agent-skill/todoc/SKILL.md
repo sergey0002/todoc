@@ -3,7 +3,7 @@ name: todoc
 description: "Маршрутизатор скилов todoc: найти и исполнить нужный скил из хранилища через CLI. Use before any non-trivial task."
 license: MIT
 metadata:
-  doc_type: agent-skill
+  doc_type: agent_skill
   source: "packaged with todoc engine"
 ---
 

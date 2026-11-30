@@ -58,11 +58,11 @@ import`, оставлен на постоянку). Разделы описан�
 платформ: `todoc skills attach`; импорт чужих: копия папки + validate или
 `todoc skills import`. Канон: [agent-contract → «Скилы»](notes/agent-contract.md).
 
-### Баг-репорты (`bugs/`, doc_type `bug-report`)
+### Баг-репорты (`bugs/`, doc_type `bug_report`)
 
 Срез после очередей T1–T11 (2026-11-29): **496 индексируемых документов, 216 записей** (ещё 74 файла исключены `.todocignore`)
 (`todoc status --root demo`); **85 Markdown-баг-репортов**
-(`docs list --type bug-report --origin document --limit 1000`, полный результат).
+(`docs list --type bug_report --origin document --limit 1000`, полный результат).
 Аудит плана очередей: [BUG-075–079](plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — обязательства реализации; T1–T12 выполнены; пробы `bug_acceptance.py` дают `fixed` для всех пяти, но репорты остаются `open` до слияния и явного подтверждения пользователя.
 
 Отчёты аудита move (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
@@ -78,10 +78,10 @@ import`, оставлен на постоянку). Разделы описан�
 токенов против прямого взаимодействия с файлами без CLI. Один файл = один баг;
 `status`, `severity` и `agent_impact` (`none|friction|token_overrun`) во front
 matter; репорты не удаляются. **Перед созданием — поиск дубликата** (`--type
-bug-report` по симптому и компоненту); нашли — сослайтесь на `BUG-NNN`, не
+bug_report` по симптому и компоненту); нашли — сослайтесь на `BUG-NNN`, не
 плодите дубль (канон: `notes/agent-contract.md` → «Баг-репорты», промпт:
-`todoc types prompt bug-report --op create`). Создание: `todoc docs new --apply --type
-bug-report --title "BUG-NNN: суть" --dir bugs`.
+`todoc types prompt bug_report --op create`). Создание: `todoc docs new --apply --type
+bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 Конвенция именования (2026-11-25): русский заголовок — в поле `title`
 (метаданные md/json), имя файла — на английском; канон —
@@ -89,7 +89,7 @@ bug-report --title "BUG-NNN: суть" --dir bugs`.
 
 Фильтрация: `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
 (фрикция) · `…/bugs-token-overrun.json` (перерасход токенов) ·
-`docs search --type bug-report --query "agent_impact friction"` (ранжирующе).
+`docs search --type bug_report --query "agent_impact friction"` (ранжирующе).
 
 - [BUG-001: Явный doc_type без fm-правила резолвится в unknown](bugs/bug-001--явный-doc_type-без-fm-правила-резолвится-в-unknown.md) — `major`, triaged, friction
 - [BUG-002: change open создаёт файлы с doc_type note без правила](bugs/bug-002--change-open-создаёт-файлы-с-doc_type-note-без-правила---резолвится-в-unknown.md) — `major`, triaged, friction

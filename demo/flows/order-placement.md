@@ -1,10 +1,10 @@
 ---
 id: doc:flows-order-placement
 title: Оформление заказа
-doc_type: flow-doc
+doc_type: flow_doc
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [flow-doc, заказ, оплата, витрина]
 related: ["[[flow:order-placement]]", "[[rule:no-funds-v1]]"]
 ---

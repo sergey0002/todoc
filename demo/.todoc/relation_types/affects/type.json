@@ -7,7 +7,7 @@
   "endpoints": {
     "source": [
       "change",
-      "task-snapshot",
+      "task_snapshot",
       "release"
     ],
     "target": [

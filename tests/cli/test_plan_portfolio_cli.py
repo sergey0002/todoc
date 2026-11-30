@@ -24,14 +24,14 @@ DOCS = {
     "ideas/y.md": ("idea", "captured", None),
     "ideas/z.md": ("idea", "captured", None),
     "ideas/w.md": ("idea", "planned", None),
-    "plan/after/m.after.md": ("after-plan", "deferred", None),
+    "plan/after/m.after.md": ("after_plan", "deferred", None),
 }
 
 
 def _dataset(tmp_path: Path, docs: dict = DOCS) -> Path:
     root = tmp_path / "ds"
     assert CliRunner().invoke(cli, ["init", "--apply", "--root", str(root), "--no-input"]).exit_code == 0
-    for name in ("plan", "idea", "after-plan"):
+    for name in ("plan", "idea", "after_plan"):
         target = root / ".todoc" / "doc_types" / name
         target.mkdir(parents=True, exist_ok=True)
         copyfile(DEMO_TYPES / name / "type.json", target / "type.json")
@@ -67,7 +67,7 @@ def test_portfolio_items_coverage_and_read_only(tmp_path):
     code, body = _portfolio(root)
     assert code == 0 and body["ok"] is True
     result = body["data"]["result"]
-    assert result["types"] == ["plan", "idea", "after-plan"]
+    assert result["types"] == ["plan", "idea", "after_plan"]
     assert result["counts"]["by_phase"] == {"open": 7, "deferred": 1, "done": 1, "dropped": 0, "unknown": 0}
     phases = {item["id"]: item["phase"] for item in result["items"]}
     assert phases["doc:plan/after/m.after.md"] == "deferred" and phases["doc:plan/b.md"] == "done"
@@ -128,7 +128,7 @@ def test_portfolio_clean_dataset_has_no_next_actions(tmp_path):
     root = _dataset(tmp_path, {
         "plan/p.md": ("plan", "active", ["doc:ideas/i.md"]),
         "ideas/i.md": ("idea", "planned", None),
-        "plan/after/m.after.md": ("after-plan", "deferred", None),
+        "plan/after/m.after.md": ("after_plan", "deferred", None),
     })
     code, body = _portfolio(root)
     assert code == 0

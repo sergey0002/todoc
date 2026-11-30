@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-019-docs-search-empty-query.md
 title: "BUG-019: docs search с пустым --query возвращает ok:true и total 0"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-019
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 1000
 component: cli
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, search, validation, empty-query]
 ---
 
@@ -93,7 +93,7 @@ if not q.strip():
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "пустой query"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "пустой query"` — совпадений нет.
 Связанные: BUG-022 (отсутствие выборки по типу — истинная потребность, породившая пустой запрос),
 BUG-021 (usage-ошибки без подсказок).
 

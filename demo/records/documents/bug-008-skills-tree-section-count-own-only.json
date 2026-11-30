@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-008: skills tree показывает счётчик только собственных скилов раздела:friction:400",
   "source_path": "bugs/bug-008--skills-tree-section-count-own-only.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "agent_impact": [

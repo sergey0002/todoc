@@ -1,9 +1,9 @@
 ---
 id: doc:skill-adr
 title: "Скил: ADR из обсуждения решения"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: adr
 description: "Пишет Architecture Decision Record из обсуждения: контекст, решение, последствия. Use when a decision is made."
 when_to_use: "Когда зафиксировано архитектурное решение — до первой строки кода."

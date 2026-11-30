@@ -5,7 +5,7 @@
 ## Как создавать
 
 1. Источники — только существующие данные; каждый факт со ссылкой на источник.
-2. Создать (папка по типу: contracts/ для api-contract, ops/runbooks/ для runbook,
+2. Создать (папка по типу: contracts/ для api_contract, ops/runbooks/ для runbook,
    ops/postmortems/ для postmortem):
 
    ```bash
@@ -24,7 +24,7 @@
 ## Самопроверка
 
 - `docs read --section` по каждой обязательной секции; скан заглушек пуст;
-  консистентность ID (api-endpoint:/incident:/dep: с записями).
+  консистентность ID (api_endpoint:/incident:/dep: с записями).
 - `todoc validate --root KB --all` — 0 диагностик.
 
 ## Именование файла

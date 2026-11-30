@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-077-queue-preview-replay.md
 title: "BUG-077: Preview и replay очереди имеют противоречивые предусловия"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
@@ -50,7 +50,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 
 ## Заметки
 
-- Поиск перед созданием 2026-11-28: `docs search --type bug-report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
+- Поиск перед созданием 2026-11-28: `docs search --type bug_report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 - 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
   в `master` ещё не слито): runtime-обязательства реализованы в задачах T7, T8; все

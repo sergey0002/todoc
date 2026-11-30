@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-013: неоднородные id и output-контракты — резолв идентификатора требует ручного grep",
   "source_path": "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

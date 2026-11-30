@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Competitive analysis: конкурентный анализ",
   "source_path": "plan/competitive-analysis.md",
-  "doc_type": "competitive-analysis",
+  "doc_type": "competitive_analysis",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/plan/competitive-analysis.md",

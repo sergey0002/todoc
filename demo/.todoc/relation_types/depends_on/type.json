@@ -7,8 +7,8 @@
   "endpoints": {
     "source": [
       "flow",
-      "api-endpoint",
-      "bounded-context",
+      "api_endpoint",
+      "bounded_context",
       "release"
     ],
     "target": [

@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "AFTER: веб-интерфейс",
   "source_path": "plan/after/web-ui.after.md",
-  "doc_type": "after-plan",
+  "doc_type": "after_plan",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/plan/web-ui.after.md",

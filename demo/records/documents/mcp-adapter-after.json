@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "AFTER: MCP-адаптер",
   "source_path": "plan/after/mcp-adapter.after.md",
-  "doc_type": "after-plan",
+  "doc_type": "after_plan",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/plan/mcp-adapter.after.md",

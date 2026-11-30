@@ -19,7 +19,7 @@ def test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file() -> No
         text = edit_md.read_text(encoding="utf-8")
         if "--patch-file" in text:
             offenders.append(str(edit_md.relative_to(REPO_ROOT)))
-        if tdir.name not in {"export", "flow-doc"}:
+        if tdir.name not in {"export", "flow_doc"}:
             assert "todoc sync" in text, f"{edit_md} must instruct running todoc sync"
     assert offenders == [], f"Prompts still mandating --patch-file: {offenders}"
 

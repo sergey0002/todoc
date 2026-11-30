@@ -1,12 +1,12 @@
 ---
 id: competitor:karpathy-gist
 title: Karpathy LLM Wiki gist
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: llm-wiki
 portability: files-only
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, karpathy, gist]
 ---
 

@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-051-create-only-concurrent-overwrite.md
 title: "BUG-051: Конкурентное создание нарушает гарантию create-only"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, create-only, concurrency]
 bug_id: BUG-051
 status: fixed

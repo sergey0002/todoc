@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-041-records-list-post-limit-filters.md
 title: "BUG-041: records list --until/--relation фильтруют после limit — total и truncated врут"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-041
 status: fixed
 severity: minor
@@ -99,7 +99,7 @@ $ todoc records list --root "$KB" --type note --output json
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "records list until limit"` — совпадений по корневой причине нет (BUG-020 —
 неймспейс, BUG-016 — документация фильтров query). Связанные: BUG-039
 (скрытый дефолт aggregate), BUG-041.

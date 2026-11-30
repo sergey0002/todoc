@@ -1,9 +1,9 @@
 ---
 id: doc:skill-code-review
 title: "Скил: ревью дифа"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: code-review
 description: "Ревью дифа по чеклисту: безопасность, обработка ошибок, тесты, стиль репо. Use when reviewing a diff."
 created: 2026-11-26

@@ -1,14 +1,14 @@
 ---
 id: doc:bugs/bug-067-stale-ack-line-endings.md
 title: "BUG-067: stale --ack перезаписывает CRLF и завершающий newline тела"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 status: fixed
 severity: major
 component: engine
 agent_impact: friction
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, staleness, ack, line-endings]
 ---
 

@@ -434,7 +434,7 @@ with open_session("demo", mode="readonly") as ds:
     bugs = ds.records.query(
         entity_type="document",
         filters={
-            "doc_subtype": "bug-report",
+            "doc_subtype": "bug_report",
             "status": "open",
             "agent_impact": {"$in": [["friction"], ["friction", "token_overrun"]]},
         },
@@ -468,7 +468,7 @@ from statistics import median
 from todoc.sdk import open_session
 
 with open_session("demo", mode="readonly") as ds:
-    bugs = ds.records.query(entity_type="document", filters={"doc_subtype": "bug-report"})["items"]
+    bugs = ds.records.query(entity_type="document", filters={"doc_subtype": "bug_report"})["items"]
     by_component: dict[str, list[int]] = defaultdict(list)
     for b in bugs:
         est = b["data"].get("tokens_extra_est")

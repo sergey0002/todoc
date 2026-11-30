@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md
 title: "BUG-011: дрейф derived_from при смене статуса/тела исходника требует ручного ре-анкоринга"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
 updated: 2026-11-30

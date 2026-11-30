@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-011: дрейф derived_from при смене статуса/тела исходника требует ручного ре-анкоринга",
   "source_path": "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-059-refresh-demo-state-broken.md
 title: "BUG-059: tools/refresh_demo_state.py не запускается и расходится с demo-копиями"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-059
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 4000
 component: docs
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [bugs, bug-report, docs, demo, tooling, refresh-demo-state]
 ---
 
@@ -107,7 +107,7 @@ markdown.link.target_missing: "[ru.json](../../src/todoc/data/guidance/ru.json)"
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "refresh demo
+Поиск перед созданием (2026-11-28): `--type bug_report --query "refresh demo
 state tool"` — совпадений нет. Связанные: BUG-058 (правки docs/state и
 demo-копий), BUG-007 (`docs links` вместо linkcheck), BUG-024 (шум скилов в
 индексе). Инструмент возвращён к HEAD; правки demo-копий 03/07 сделаны вручную

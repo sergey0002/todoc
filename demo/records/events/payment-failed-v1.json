@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_id": "event:payment-failed-v1",
-  "entity_type": "domain-event",
+  "entity_type": "domain_event",
   "title": "Платёж не прошёл",
   "past_tense_name": "PaymentFailed",
   "producer": "payment-gateway",

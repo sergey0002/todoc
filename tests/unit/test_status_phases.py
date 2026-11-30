@@ -79,7 +79,7 @@ def test_status_phase_lookup():
     ("plan", {"active": "open", "in_progress": "open", "done": "done", "superseded": "dropped"}),
     ("idea", {"captured": "open", "planned": "open", "in_progress": "open", "done": "done",
               "rejected": "dropped", "superseded": "dropped"}),
-    ("after-plan", {"deferred": "deferred", "active": "open", "in_progress": "open",
+    ("after_plan", {"deferred": "deferred", "active": "open", "in_progress": "open",
                     "done": "done", "superseded": "dropped"}),
 ])
 def test_demo_descriptors_follow_d2(type_id, expected):

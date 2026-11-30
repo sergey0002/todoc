@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-020-records-list-wrong-namespace.md
 title: "BUG-020: records list по doc_type возвращает пустой успех вместо диагностики неймспейса"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-020
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 800
 component: cli
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, records, types, namespace]
 ---
 
@@ -97,7 +97,7 @@ def records_list(roots, output, no_input, entity_type, since, until, relation, l
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "records list неймспейс"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "records list неймспейс"` — совпадений нет.
 Связанные: BUG-022 (нет выборки по типу), BUG-021 (usage-ошибки без guidance),
 BUG-013 (неоднородные id/контракты).
 

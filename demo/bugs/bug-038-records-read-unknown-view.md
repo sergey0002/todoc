@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-038-records-read-unknown-view.md
 title: "BUG-038: records read --view с неизвестным именем молча возвращает всю запись"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-038
 status: fixed
 severity: minor
@@ -102,7 +102,7 @@ $ todoc records read --root demo --id term:data-root --view nope --output json
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "records read view"` — совпадений по корневой причине нет (BUG-018 — docs read
 budget, BUG-020 — неймспейс records list). Связанные: BUG-022 (нет обзорной
 выборки), BUG-037 (output-контракт).

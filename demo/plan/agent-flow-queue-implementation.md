@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-28
 updated: 2026-11-30
 status: active
-derived_from: ["ideas/agent-flow-queue.md@sha256:e232e1e274a4452e94cc27722842504aa4e085cc02bcfb298de9d923070ccd38"]
+derived_from: ["ideas/agent-flow-queue.md@sha256:4aae0f18ded744b8edfda45abb5d77587e080660eb2320bf365840beade0c0c1"]
 covers: ["doc:ideas/agent-flow-queue.md"]
 tags: [plan, queue, workflow, tasks, agent-flow, cli]
 related: ["[[agent-flow-queue]]", "[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-contract]]"]

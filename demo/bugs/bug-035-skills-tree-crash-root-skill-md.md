@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-035-skills-tree-crash-root-skill-md.md
 title: "BUG-035: DUPLICATE of BUG-027: skills tree падает при наличии SKILL.md в корне vault"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, skills-tree, duplicate]
 bug_id: BUG-035
 status: duplicate

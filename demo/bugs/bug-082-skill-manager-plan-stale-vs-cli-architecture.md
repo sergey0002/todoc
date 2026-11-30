@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md
 title: "BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
@@ -59,7 +59,7 @@ P11 (один application-слой), P15 (коды в коде, подсказк
 ## Доказательства
 
 - `src/todoc/application/skills.py:23-27` — `NAME_RE`, `NAME_MAX = 64`, `DESC_MAX = 1024`.
-- `src/todoc/cli.py:787` — `pkg = resources.files("todoc") / "data" / "agent-skill" / "todoc"` (attach ставит только диспетчер).
+- `src/todoc/cli.py:787` — `pkg = resources.files("todoc") / "data" / "agent_skill" / "todoc"` (attach ставит только диспетчер).
 - `src/todoc/cli.py:827-841` — опции `skills import`.
 - `src/todoc/output/capabilities.py:35-41` — `skills attach`, `skills import` в `_WRITE_COMMANDS`.
 - `docs/refactoring-cli/17-python-agent-api-ptc.md:121-126` — `skills import/attach` вне SDK (Tier D).
@@ -82,5 +82,5 @@ P11 (один application-слой), P15 (коды в коде, подсказк
 
 ## Заметки
 
-- Поиск перед созданием (2026-11-29): `docs search --type bug-report --query "skill-manager план"` и `--query "skills cli.py вынос логики application"` — совпадений нет.
+- Поиск перед созданием (2026-11-29): `docs search --type bug_report --query "skill-manager план"` и `--query "skills cli.py вынос логики application"` — совпадений нет.
 - fixed 2026-11-29: план переписан (ревизия 2, раздел 8 плана). Связанные дефекты кода: BUG-080, BUG-081, оба остаются open до исполнения Задач 1–3.

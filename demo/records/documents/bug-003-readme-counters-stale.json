@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-003: Счётчики демо в README разошлись с фактом",
   "source_path": "bugs/bug-003--счётчики-демо-в-readme-разошлись-с-фактом.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

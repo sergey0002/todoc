@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-064-missing-root-exit-code.md
 title: "BUG-064: usage.missing_root отдаёт exit 3 вместо обещанных 2"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 status: fixed
 severity: minor
@@ -10,7 +10,7 @@ agent_impact: friction
 tokens_extra_est: 300
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, exit-codes, contract]
 ---
 

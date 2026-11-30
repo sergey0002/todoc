@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-026-doctor-environment-checks-hardcoded-pass.md
 title: "BUG-026: doctor --scope environment рапортует pass без проверки окружения"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, doctor, environment]
 bug_id: BUG-026
 status: fixed
@@ -123,6 +123,6 @@ ctx.store.current_generation_id() is not None, ...), ("python", True, ...)]`),
 
 - Прямая причина, почему BUG-023 (CLI недоступен) и BUG-028 (нет runtime-контракта)
   не были замечены автоматически.
-- Поиск перед созданием (2026-11-27): `--type bug-report --query doctor` — 0 совпадений.
+- Поиск перед созданием (2026-11-27): `--type bug_report --query doctor` — 0 совпадений.
 
 - 2026-11-28: `fixed` — коммит `5dd753b`. `doctor --scope environment` выполняет реальные пробы `entrypoint`, `python`, `venv`, `encoding`, `data_root`, работает без `--root` и различает `pass`/`warn`/`fail`; `--fix`/`--apply` требуют проверки индекса. Проверка: `tools/bug_acceptance.py --only BUG-026` → `fixed`. Тесты: `tests/cli/test_cli_extra.py::test_doctor_scope_selects_check_group`, `test_doctor_environment_works_without_root`, `test_doctor_reports_missing_data_root`, `test_doctor_encoding_failure_is_reported`.

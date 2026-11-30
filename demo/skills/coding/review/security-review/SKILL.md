@@ -1,9 +1,9 @@
 ---
 id: doc:skill-security-review
 title: "Скил: аудит зависимостей и секретов"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: security-review
 description: "Аудит изменений на секреты, недоверенные install-скрипты и опасные зависимости. Use before merging external code."
 created: 2026-11-26

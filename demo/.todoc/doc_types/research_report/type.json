@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "type_id": "research_report",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Исследовательский отчёт/срез.",
+  "format": "markdown",
+  "template": "template.md"
+}

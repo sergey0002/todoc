@@ -1,7 +1,7 @@
 ---
 id: doc:bug-010-config-location-unicode-escape
 title: "BUG-010: диагностика конфигов без location при unicode-escape ключе"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-010
 status: fixed
@@ -11,7 +11,7 @@ agent_impact: friction
 tokens_extra_est: 300
 found: 2026-11-25
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [bugs, bug-report, диагностика, location]
 ---
 

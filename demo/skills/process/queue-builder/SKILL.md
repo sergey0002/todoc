@@ -1,7 +1,7 @@
 ---
 id: doc:skills/process/queue-builder/SKILL.md
 title: "Скил: построение и адаптация очереди работ"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30

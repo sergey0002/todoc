@@ -11,7 +11,7 @@ stack: "Python 3.11+, Click, pytest, todoc CLI (WSL), Markdown/JSON/CSV без �
 tags: [plan, bugs, backlog, cli, security, docs, skills]
 related: ["[[bmad-wave-planning-skills]]", "[[metadata-overview-and-harness-efficiency]]", "[[direct-edit-and-sync]]"]
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Закрытие открытого бэклога багов: волны 0–4
@@ -65,7 +65,7 @@ updated: 2026-11-29
 
 ### 0.1. Инвентарь и матрица
 
-- [ ] Выполнить `todoc docs list --root demo --type bug-report --origin document --file-format markdown --fields id,path,status,attributes --limit 1000` **без фильтра статуса**, проверить `ok`, исчерпание страниц, уникальность `id` и сверить исходные 51 путь. Не выводить отсутствие `triaged` из ошибки фильтра: синтаксически правильный статус может быть неизвестен пустому набору.
+- [ ] Выполнить `todoc docs list --root demo --type bug_report --origin document --file-format markdown --fields id,path,status,attributes --limit 1000` **без фильтра статуса**, проверить `ok`, исчерпание страниц, уникальность `id` и сверить исходные 51 путь. Не выводить отсутствие `triaged` из ошибки фильтра: синтаксически правильный статус может быть неизвестен пустому набору.
 - [ ] Перед использованием `tools/bug_acceptance.py` исправить селектор: проверять ключи до исполнения, `--only` ограничивает исполняемые проверки, коллизия по номеру и неизвестный ключ дают ошибку. Матрица хранит `doc_id`, платформу, дату, ожидаемое и наблюдаемое; режим гейта возвращает ненулевой exit для пропусков и неподтверждённых `fixed`. На живом root только read-only. До готовности инструмента доказательства берутся из целевых тестов/ручной приёмки, а не из вывода старого скрипта.
 - [ ] Добавить отдельные строки для BUG-020, 027, 037, 040, 053 и Windows BUG-034. Сверить оба пути BUG-034 как разные открытые репорты; `bug-035-skills-tree-crash-root-skill-md.md` оставить `duplicate` и привязать к каноническому BUG-027 по пути. BUG-035 про историю не смешивать с ним.
 
@@ -320,7 +320,7 @@ updated: 2026-11-29
 Источник инвентаря:
 
 ```bash
-.venv/bin/todoc docs list --root demo --type bug-report --origin document \
+.venv/bin/todoc docs list --root demo --type bug_report --origin document \
   --fields id,path,status,attributes --limit 1000
 ```
 
@@ -345,7 +345,7 @@ updated: 2026-11-29
 | [BUG-056](../bugs/bug-056-no-tag-listing-or-record-filter.md) | **Частично исправлен.** `records list --tag-in authored` и `docs search --tag authored` без query работают, каждый даёт `total: 48` на текущем demo; это число совпадений, не словарь тегов. Нет `tags list`, `tags set`, теговых фильтров `docs tree`. `$in` старого QuerySpec не равен contains: не менять его семантику задним числом. | P2, §3.2 / B1 |
 | [BUG-024](../bugs/bug-024-skills-noise-no-todocignore.md) | **Подтверждён остаток.** `docs list --type unknown --within skills` даёт 65 документов всех форматов, не прежние 51 Markdown. `.todocignore` нет. `tmp_kb_skills_audit` уже исключён сканером и `.gitignore`; эту часть заново не реализовывать. | P2, §4.1 / B2 |
 | [BUG-011](../bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) | **Частично исправлен.** `staleness.check_owner` уже показывает фактический хеш в evidence; это подтверждено на временном источнике. Готовой безопасной перепривязки нет. Дрейф whole-file после смены статуса сам по себе корректен. | P2, §3.6; BMAD задача 2 / B3 |
-| [BUG-069](../bugs/bug-069-no-plans-ideas-implementation-overview.md) | **Частично устарел.** Мульти-тип работает: один `docs list --type 'plan|idea|after-plan'` даёт 45 документов: 14 планов, 25 идей, 6 after-plan. У последних status=null; отрицательного статус-фильтра и `plan portfolio` нет. Не считать отсутствие статуса доказательством нереализованности. | P2, BMAD задача 3 + B4 |
+| [BUG-069](../bugs/bug-069-no-plans-ideas-implementation-overview.md) | **Частично устарел.** Мульти-тип работает: один `docs list --type 'plan|idea|after_plan'` даёт 45 документов: 14 планов, 25 идей, 6 after_plan. У последних status=null; отрицательного статус-фильтра и `plan portfolio` нет. Не считать отсутствие статуса доказательством нереализованности. | P2, BMAD задача 3 + B4 |
 | [BUG-058](../bugs/bug-058-routing-docs-gap.md) | **Основной маршрут уже исправлен.** Есть диспетчер `.kilo/skills/todoc`, профильный backlog-скил, `origin` и статус в метаданных. Остаток — исполнение опубликованных примеров и маршрут к кросс-типовому обзору; не повторять уже сделанные правки. | P2, §3.8 / B4 |
 | [DESIGN-Q01](../bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md) | По самому репорту **не дефект**: подтверждение терминальных статусов — процедурный guard. Engine не должен самостоятельно судить о наличии согласия пользователя в чате. | Решение владельца, C1 |
 | [DESIGN-Q02](../bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md) | По самому репорту **не дефект**: preview→apply — выбранная гарантия. Сокращение вызовов не должно отключать review-first. | Решение владельца, §4.4 / C1 |
@@ -407,8 +407,8 @@ updated: 2026-11-29
 
 > **Передано (2026-11-30):** владелец — [сводный план обзора, тегов и перепривязки](overview-tags-reanchor.md), Задачи 1–4, включая ядро `plan portfolio` (D5); BMAD-план только расширяет его ответ волновыми ключами.
 
-- [x] Владелец модели `plan portfolio` — BMAD задача 3 (`src/todoc/application/portfolio.py` и планируемый `tests/unit/test_wave_cli_helpers.py`); не создавать вторую группу команд в этом плане. Часть BUG-069, не покрытая BMAD, — миграция after-plan и отрицательный фильтр — остаётся здесь.
-- [x] Для `after-plan` согласовать состояния и политику миграции шести документов: отсутствие status не превращать автоматически в active/done. Править type/template/prompts через check-config и данные через sync; если нужна фаза unknown, закрепить её в реестре. Для `docs list` предложен отдельный `--status-not`, а не два конкурирующих синтаксиса; определить missing/null, OR/NOT, комбинации фильтров, пагинацию и ошибки.
+- [x] Владелец модели `plan portfolio` — BMAD задача 3 (`src/todoc/application/portfolio.py` и планируемый `tests/unit/test_wave_cli_helpers.py`); не создавать вторую группу команд в этом плане. Часть BUG-069, не покрытая BMAD, — миграция after_plan и отрицательный фильтр — остаётся здесь.
+- [x] Для `after_plan` согласовать состояния и политику миграции шести документов: отсутствие status не превращать автоматически в active/done. Править type/template/prompts через check-config и данные через sync; если нужна фаза unknown, закрепить её в реестре. Для `docs list` предложен отдельный `--status-not`, а не два конкурирующих синтаксиса; определить missing/null, OR/NOT, комбинации фильтров, пагинацию и ошибки.
 - [x] В `tests/cli/test_unified_docs.py` проверить смешанную выборку plan/idea/after-plan, честное различение done/superseded/unknown и отрицание до лимита. В `tests/unit/test_demo_prompts_policy.py` и `tests/cli/test_cli_contract.py` проверить опубликованные argv и маршрут от диспетчера к профильному скилу. `AGENTS.md`, `SKILL.md`, backlog-скил и guidance должны указывать один рабочий компактный вызов; не обходить все файлы ради статуса.
 - [x] Приёмка до portfolio: одна команда даёт текущие 45 документов с типом и явным смыслом статуса, без вывода «null = не реализован». После portfolio — точные coverage/orphans/collisions и read-only FS по BMAD, а не простой пересказ status. Число 45 — срез, в тестах использовать собственные фикстуры, не зашивать размер demo.
 

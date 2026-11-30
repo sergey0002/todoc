@@ -1,7 +1,7 @@
 ---
 id: doc:bug-003-readme-counters-stale
 title: "BUG-003: Счётчики демо в README разошлись с фактом"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-003
 status: fixed

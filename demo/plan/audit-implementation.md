@@ -1,12 +1,12 @@
 ---
 id: doc:audit-implementation
 title: "Audit: аудит реализации MVP"
-doc_type: audit-report
+doc_type: audit_report
 lang: ru
 source: docs/plan/audit-implementation.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, audit-report, реализации, audit]
 ---
 
@@ -127,7 +127,7 @@ DoD требует «folder-local `.todoc.json` … задокументиров
 ### P1-5. Explicit front matter declaration игнорируется без правила
 
 Приоритет §5.1: explicit declaration (front matter) — №2, выше dataset rules. Реализация знает
-front matter только через rule match (`front_matter` в rules). Документ с `doc_type: glossary-entry`
+front matter только через rule match (`front_matter` в rules). Документ с `doc_type: glossary_entry`
 без правила → `unknown`. Работает только потому, что дефолтные rules содержат
 `glossary-by-front-matter`.
 

@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "DESIGN-Q01: терминальный статус записи — guard процедурный, движок молчит (дизайн-вопрос)",
   "source_path": "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

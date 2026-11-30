@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md
 title: "BUG-013: неоднородные id и output-контракты — резолв идентификатора требует ручного grep"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, identity, output-contract]
 bug_id: BUG-013
 status: fixed
@@ -33,7 +33,7 @@ found: 2026-11-26
 
 ## Шаги воспроизведения
 
-1. `todoc docs new --type bug-report --title T --dir bugs | jq .data.id` →
+1. `todoc docs new --type bug_report --title T --dir bugs | jq .data.id` →
    KeyError `id` (ключа нет; id достаётся повторным чтением файла).
 2. Один документ = два id: `doc:bugs/bug-011-…translit…md` (fm) и
    `document:bug-011-…` (запись); кросс-резолв — только руками по `source_path`.

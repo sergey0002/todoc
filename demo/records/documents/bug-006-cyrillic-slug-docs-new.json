@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-006: docs new создаёт кириллические имена файлов из кириллического заголовка",
   "source_path": "bugs/bug-006--docs-new-создаёт-кириллические-имена-файлов-из-кириллического-заголовка.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "agent_impact": [

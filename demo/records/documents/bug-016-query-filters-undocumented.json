@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-016: фильтры records query не документированы в справках",
   "source_path": "bugs/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

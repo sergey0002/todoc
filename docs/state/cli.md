@@ -1353,7 +1353,7 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --doc-type TEXT                 Document types, separated by | (default: plan|idea|after-plan).
+  --doc-type TEXT                 Document types, separated by | (default: plan|idea|after_plan).
   --phase TEXT                    Keep items in these phases (open|deferred|done|dropped|unknown);
                                   coverage is not filtered.
   --fields TEXT

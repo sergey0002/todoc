@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-079-queue-history-and-commit-contract.md
 title: "BUG-079: Общий commit и queue history спланированы без достаточного API контракта"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
@@ -50,7 +50,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 
 ## Заметки
 
-- Поиск перед созданием 2026-11-28: `docs search --type bug-report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
+- Поиск перед созданием 2026-11-28: `docs search --type bug_report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 
 - При исполнении T2 обнаружено дополнительное расхождение контракта: §4.8 плана переставлял exit access/conflict/validation. Канон src/todoc/errors.py: validation=3, access=4, conflict=5, usage=2, incomplete=6. Исправлено в плане без изменения действующего CLI API; коды очередей будут использовать существующие классы ошибок.
