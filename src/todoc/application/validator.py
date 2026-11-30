@@ -656,8 +656,8 @@ def validate_dataset(
             front_matter, metadata_pointer, document_profile = get_attributes(fmt, doc)
             title = doc.title
             headings = doc.headings
-            for lineno, message in doc.warnings:
-                diags.append(_diag(dataset_id, scanned.rel_path, "markdown.front_matter.yaml_unsafe",
+            for lineno, message, code in doc.warnings:
+                diags.append(_diag(dataset_id, scanned.rel_path, code,
                                    message, severity="warning", location={"line": lineno, "column": 1}))
         elif fmt == "csv":
             csv_doc = parse_csv(text, max_rows=max_rows)

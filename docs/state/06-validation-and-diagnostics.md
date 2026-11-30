@@ -10,6 +10,7 @@
 | `document.schema_violation` | Данные документа не проходят схему |
 | `record.schema_violation` | Запись не проходит схему сущности |
 | `markdown.front_matter.yaml_unsafe` | Front matter выходит за поддерживаемый профиль |
+| `markdown.front_matter.duplicate_key` | Ключ front matter повторяется (warning со строкой повтора): действует последнее значение, первое теряется (BUG-084) |
 | `markdown.link.target_missing` | Не найдена цель локальной Markdown-ссылки |
 | `markdown.link.target_ignored` | Ссылка из документа вне `skills/` ведёт на заигноренный в `.todocignore` файл (`warning`) |
 | `ignore.unreadable`, `write.path_ignored` | Нечитаемый `.todocignore` или попытка записи по заигноренному пути |

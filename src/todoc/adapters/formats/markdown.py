@@ -21,7 +21,7 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 
 # Shared projection/cache version; bump when parsing semantics change.
-PARSER_VERSION = "todoc-0.2.0-move-links2"
+PARSER_VERSION = "todoc-0.2.0-fm-duplicate-key"
 
 _MD = MarkdownIt("commonmark")  # shared parser instance (parse is stateless per call)
 _MD_OUTLINE = MarkdownIt("commonmark").disable("inline")
@@ -61,7 +61,7 @@ class MarkdownDoc:
     links: list[Link]
     text: str
     errors: list[str] = field(default_factory=list)
-    warnings: list[tuple[int, str]] = field(default_factory=list)
+    warnings: list[tuple[int, str, str]] = field(default_factory=list)  # (строка, текст, код)
 
 
 def _slugify(title: str) -> str:
@@ -85,17 +85,22 @@ def _reject_json_constant(name: str) -> None:
     raise ValueError(f'Unsupported JSON constant: {name}')
 
 
-def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple[int, str]]]:
+#: Diagnostic codes of front matter warnings (``MarkdownDoc.warnings``).
+YAML_UNSAFE = "markdown.front_matter.yaml_unsafe"
+DUPLICATE_KEY = "markdown.front_matter.duplicate_key"
+
+
+def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple[int, str, str]]]:
     """Return (front_matter, body, body_start_line_1based, warnings).
 
     YAML-lite subset: ``key: value`` pairs, ``true``/``false`` booleans and
     inline ``[a, b]`` lists and inline JSON objects. Bare numbers stay strings
     for compatibility. Multiline YAML blocks remain unsupported.
-    Duplicate keys: last wins. Warnings carry (1-based line, message) for
-    values a real YAML parser would reject.
+    Duplicate keys: last wins, with a ``duplicate_key`` warning (BUG-084). Warnings
+    carry (1-based line, message, code) for input a real YAML parser would reject.
     """
     lines = text.splitlines()
-    warnings: list[tuple[int, str]] = []
+    warnings: list[tuple[int, str, str]] = []
     if not lines or lines[0].strip() != "---":
         return {}, text, 1, warnings
     end = None
@@ -106,6 +111,7 @@ def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple
     if end is None:
         return {}, text, 1, warnings
     fm: dict[str, Any] = {}
+    first_line: dict[str, int] = {}
     for lineno, raw in enumerate(lines[1:end], start=2):
         if ":" not in raw:
             continue
@@ -113,9 +119,13 @@ def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple
         key = key.strip()
         value = value.strip()
         quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in ("\"", "'")
+        if key in first_line:
+            warnings.append((lineno, f"Ключ {key!r} уже задан в строке {first_line[key]}: действует последнее "
+                                     f"значение, первое теряется — оставьте одну строку.", DUPLICATE_KEY))
+        first_line.setdefault(key, lineno)
         if _yaml_unsafe(value):
             warnings.append((lineno, f"Значение ключа {key!r} нужно взять в кавычки: "
-                                     f"YAML-парсер отклонит незакавыченное {value!r}."))
+                                     f"YAML-парсер отклонит незакавыченное {value!r}.", YAML_UNSAFE))
         if quoted and value.startswith('"'):
             try:
                 fm[key] = json.loads(value, parse_constant=_reject_json_constant)
@@ -421,7 +431,7 @@ def section_bounds(text: str, selector: str) -> tuple[int, int] | None:
 #: Версия формы кэша. Любое изменение состава полей обязано её поднять: кэш
 #: производный и пересобираемый, а молча прочитанная запись старой формы дала бы
 #: диагностику не по тому разбору.
-DOC_PAYLOAD_VERSION = 2  # 2: Link.fragment (план entity-catalog З1)
+DOC_PAYLOAD_VERSION = 3  # 2: Link.fragment (план entity-catalog З1); 3: код предупреждения (BUG-084)
 
 
 def doc_to_payload(doc: MarkdownDoc) -> dict[str, Any]:
@@ -440,7 +450,7 @@ def doc_to_payload(doc: MarkdownDoc) -> dict[str, Any]:
         "headings": [[h.title, h.level, h.line, h.anchor, h.parent_index] for h in doc.headings],
         "links": [[link.text, link.target, link.line, link.column, link.is_wikilink,
                    link.end_column, link.fragment] for link in doc.links],
-        "warnings": [[lineno, message] for lineno, message in doc.warnings],
+        "warnings": [[lineno, message, code] for lineno, message, code in doc.warnings],
         "errors": list(doc.errors),
     }
 
@@ -466,7 +476,7 @@ def doc_from_payload(payload: dict[str, Any]) -> MarkdownDoc:
     return MarkdownDoc(title=payload["title"], front_matter=payload["front_matter"],
                        headings=headings, links=links, text="",
                        errors=list(payload["errors"]),
-                       warnings=[(int(row[0]), str(row[1])) for row in payload["warnings"]])
+                       warnings=[(int(row[0]), str(row[1]), str(row[2])) for row in payload["warnings"]])
 
 
 @dataclass(frozen=True)

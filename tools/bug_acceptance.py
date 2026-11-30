@@ -731,6 +731,18 @@ def probe_bug_069(ctx: Ctx) -> tuple[str, str]:
             f"status-not exit={code2} rows={len(rows)}")
 
 
+def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
+    root = ctx.fresh("duplicate-key")
+    target = root / "notes" / "bug-084-probe.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text('---\ntitle: "BUG-084"\ntags: [a1, b1]\ntags: [c1]\n---\n\n# BUG-084\n', encoding="utf-8")
+    code, body, _ = call(root, "validate", "--all")
+    hits = [d for d in (body or {}).get("diagnostics") or []
+            if d.get("code") == "markdown.front_matter.duplicate_key" and d.get("path", "").endswith("bug-084-probe.md")]
+    ok = len(hits) == 1 and (hits[0].get("location") or {}).get("line") == 4
+    return (FIXED if ok else OPEN, f"validate exit={code} duplicate_key hits={len(hits)}")
+
+
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
     return lambda ctx: (MANUAL, evidence)
 
@@ -793,6 +805,7 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-060", "bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
         Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
         Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
+        Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
         Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
         Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]
