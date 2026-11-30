@@ -34,7 +34,7 @@ todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress
 | [BUG-021: usage-ошибки CLI не содержат suggested_fixes и guidance](../../demo/bugs/bug-021-usage-errors-without-guidance.md) | fixed |
 | [BUG-022: нет обзорной выборки по типу документа](../../demo/bugs/bug-022-no-type-overview-query.md) | fixed |
 | [BUG-023: CLI недоступен из харнеса — нет venv и entrypoint](../../demo/bugs/bug-023-cli-not-reachable-from-harness.md) | open |
-| [BUG-024: индекс демо зашумлён 51 unknown-документом скилов, .todocignore отсутствует](../../demo/bugs/bug-024-skills-noise-no-todocignore.md) | open |
+| [BUG-024: индекс демо зашумлён 51 unknown-документом скилов, .todocignore отсутствует](../../demo/bugs/bug-024-skills-noise-no-todocignore.md) | fixed |
 | [BUG-025: решение плана об отложенной идее не связано с самой идеей](../../demo/bugs/bug-025-idea-plan-deferral-unlinked.md) | fixed |
 | [BUG-026: doctor --scope environment рапортует pass без проверки окружения](../../demo/bugs/bug-026-doctor-environment-checks-hardcoded-pass.md) | fixed |
 | [BUG-027: skills tree падает traceback на vault с SKILL.md в корне](../../demo/bugs/bug-027-skills-tree-crash-on-root-skill-md.md) | fixed |
@@ -68,15 +68,32 @@ todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress
 | [BUG-053: Контрактные тесты пропускают вложенные команды flow](../../demo/bugs/bug-053-contract-tests-missing-nested-leaves.md) | fixed |
 | [BUG-054: Актуальная справка описывает отменённое поведение поиска и CSV](../../demo/bugs/bug-054-current-docs-search-csv-drift.md) | fixed |
 | [BUG-055: Неизвестный --type/--within в docs search даёт тихий пустой результат](../../demo/bugs/bug-055-unknown-search-filter-silent-empty.md) | fixed |
-| [BUG-056: Нет CLI-команды для списка тегов и фильтра записей по тегу](../../demo/bugs/bug-056-no-tag-listing-or-record-filter.md) | open |
+| [BUG-056: Нет CLI-команды для списка тегов и фильтра записей по тегу](../../demo/bugs/bug-056-no-tag-listing-or-record-filter.md) | fixed |
 | [BUG-057: Обзор открытых баг-репортов не получается одной командой](../../demo/bugs/bug-057-open-bugs-list-not-discoverable.md) | fixed |
-| [BUG-058: Инструкции и маршрутизация скилов не выводят на обзор статусов](../../demo/bugs/bug-058-routing-docs-gap.md) | open |
+| [BUG-058: Инструкции и маршрутизация скилов не выводят на обзор статусов](../../demo/bugs/bug-058-routing-docs-gap.md) | fixed |
 | [BUG-059: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](../../demo/bugs/bug-059-refresh-demo-state-broken.md) | fixed |
 | [BUG-060: docs list --status не принимает альтернативы через pipe](../../demo/bugs/bug-060-status-filter-pipe-rejected.md) | fixed |
 | [BUG-064: usage.missing_root отдаёт exit 3 вместо обещанных 2](../../demo/bugs/bug-064-missing-root-exit-code.md) | fixed |
 | [BUG-065: change_id без валидации грамматики](../../demo/bugs/bug-065-change-id-grammar.md) | fixed |
 | [BUG-066: derived_from читает файлы вне DATA_ROOT без проверки границы](../../demo/bugs/bug-066-derived-from-outside-root.md) | fixed |
 | [BUG-067: stale --ack перезаписывает CRLF и завершающий newline тела](../../demo/bugs/bug-067-stale-ack-line-endings.md) | fixed |
+| [BUG-068: docs read без --fields отдаёт все headings вне бюджета — шапка плана стоит 9-13 КБ при --budget 120](../../demo/bugs/bug-068-docs-read-headings-bypass-budget.md) | fixed |
+| [BUG-069: нет обзора планов и идей с признаком реализации — статусы типов несравнимы, after-plan без status](../../demo/bugs/bug-069-no-plans-ideas-implementation-overview.md) | fixed |
+| [BUG-070: план docs move доверяет неточным координатам ссылок](../../demo/bugs/bug-070-move-link-spans.md) | fixed |
+| [BUG-071: план docs move не задаёт безопасную историю удаления и отката](../../demo/bugs/bug-071-move-history-transaction-contract.md) | fixed |
+| [BUG-072: план docs move может скрыть старый дрейф зависимостей](../../demo/bugs/bug-072-move-provenance-reanchoring.md) | fixed |
+| [BUG-073: план docs move не связывает preview со всем прочитанным корпусом](../../demo/bugs/bug-073-move-review-readset.md) | fixed |
+| [BUG-074: проверки плана docs move содержат неверные фикстуры и несовместимый миграционный шов](../../demo/bugs/bug-074-move-plan-execution-fixtures.md) | fixed |
+| [BUG-075: В плане очереди отсутствует политика маршрутизации ошибок](../../demo/bugs/bug-075-queue-error-policy.md) | open |
+| [BUG-076: В плане очереди недоопределены ветвления и согласованность статусов](../../demo/bugs/bug-076-queue-state-and-branches.md) | open |
+| [BUG-077: Preview и replay очереди имеют противоречивые предусловия](../../demo/bugs/bug-077-queue-preview-replay.md) | open |
+| [BUG-078: Установка типа и generic writers не имеют полного безопасного маршрута](../../demo/bugs/bug-078-queue-install-and-generic-bypass.md) | open |
+| [BUG-079: Общий commit и queue history спланированы без достаточного API контракта](../../demo/bugs/bug-079-queue-history-and-commit-contract.md) | open |
+| [BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге](../../demo/bugs/bug-080-skills-error-codes-missing-guidance.md) | open |
+| [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../../demo/bugs/bug-081-skills-handlers-not-extracted-from-cli.md) | open |
+| [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../../demo/bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
+| [BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов](../../demo/bugs/bug-083-skills-tree-depth-hides-sections.md) | fixed |
+| [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../../demo/bugs/bug-084-duplicate-front-matter-key-silent.md) | open |
 | [DESIGN-Q01: терминальный статус записи — guard процедурный, движок молчит](../../demo/bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md) | open |
 | [DESIGN-Q02: review-first двойной вызов — стоимость для агента против контроля](../../demo/bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md) | open |
 | [BUG-001: Явный doc_type без fm-правила резолвится в unknown](../../demo/records/documents/bug-001-fm-doc-type-unknown.json) | поле отсутствует |

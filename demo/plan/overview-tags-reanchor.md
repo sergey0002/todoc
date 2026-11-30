@@ -557,7 +557,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   теги — в ключе курсора.
 - [x] **Шаг 3:** проба BUG-056: `tags list` exit 0 с `count`/`mirrors`, `tags set`
   preview exit 0, `docs tree --tag-in` exit 0 → `fixed`.
-- [ ] **Шаг 4:** заметка в BUG-056, статус — после «да» пользователя; в идее
+- [x] **Шаг 4:** заметка в BUG-056, статус — после «да» пользователя; в идее
   [сквозной системы тегов](../ideas/unified-tags-and-tag-graph.md) — абзац «фазы
   2–3 выпущены, граф и подбор открыты»; гейты; коммит
   `feat(docs): docs tree tag filters (BUG-056)`; PR фазы B.
@@ -787,6 +787,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   (`tags list` 465 тегов, 350 зеркальных вхождений; `tags set` preview,
   `docs tree --tag-in`, `records list --tag-in` — exit 0). Шаг 4: заметки в
   BUG-056 и идее записаны, статус — после «да» пользователя.
+
+- 2026-11-30 — по решению пользователя: BUG-056 закрыт (`fixed`), PR #113 фазы B
+  мержится в `master`; BUG-084 чинится сразу, до фазы C.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 

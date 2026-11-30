@@ -4,12 +4,12 @@ title: "BUG-056: Нужна CLI-команда для списка тегов и
 doc_type: bug-report
 lang: ru
 bug_id: BUG-056
-status: open
+status: fixed
 severity: major
 agent_impact: friction
 tokens_extra_est: 4000
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, tags, cli]
 ---
 
@@ -113,3 +113,5 @@ $ todoc records query --root demo --query-file /tmp/q-tag.json
   (`$contains` в `records query`) покрыт `records list/query --tag-in`.
   Проба `tools/bug_acceptance.py --only BUG-056` → `fixed` (465 тегов, 350 зеркальных
   вхождений). Статус `fixed` — после подтверждения пользователя.
+
+- 2026-11-30, закрытие по решению пользователя: статус `fixed` (PR #113).
