@@ -5,8 +5,8 @@ doc_type: plan
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: active
-derived_from: ["ideas/agent-flow-queue.md@sha256:4aae0f18ded744b8edfda45abb5d77587e080660eb2320bf365840beade0c0c1"]
+status: done
+derived_from: ["ideas/agent-flow-queue.md@sha256:f5c6cf9facf5c44f7d39467e4edc5f3ca221f9550ce75df6c5c6b87a10735af6"]
 covers: ["doc:ideas/agent-flow-queue.md"]
 tags: [plan, queue, workflow, tasks, agent-flow, cli]
 related: ["[[agent-flow-queue]]", "[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-contract]]"]
@@ -643,7 +643,7 @@ bytes bundle — новая `version` и отдельная миграция, и
 - [x] Preview/replay/CAS/fault matrix/shared move regression и generic writes закрыты тестами.
 - [x] Нет скрытого runner/new journal/external-exactly-once claim; ручное редактирование/sync описано честно.
 - [x] Полный pytest и TOTAL 100% **строк и ветвей**, zero diagnostics/config issues/broken links, документация и фактические счётчики актуальны. (check-config: `ok=true`, 21 предупреждение `config.legacy_type_id` старых дефисных типов — мягкое правило плана таксономии `.todocignore`/snake_case, к очереди не относится; см. §8 T12.)
-- [ ] Пользователь отдельно подтвердил terminal statuses; только после этого меняются plan/idea/bug statuses.
+- [x] Пользователь отдельно подтвердил terminal statuses; только после этого меняются plan/idea/bug statuses.
 
 Будущие реализационные гейты (на аудите плана не запускались):
 
@@ -922,3 +922,4 @@ git diff --check
   - Git: в индексе нет `__pycache__`, `.pyc`, `.coverage`, build/dist, scratch и секретов;
     история не переписывалась. План `active`, идея `planned`, BUG-075…079 `open` — до явного
     подтверждения пользователя. Слияния в `master` не было (коммиты T5–T12 на ветке).
+- 2026-11-29 — закрытие по явному подтверждению пользователя («Да, закрыть всё»): после слияния PR #119/#120 (`master` `2877fc1`) пробы BUG-075…079 → `fixed` 5/5. Статусы: BUG-075…079 → `fixed`, этот план → `done`, идея `ideas/agent-flow-queue.md` → `done` (`docs status --apply`). Смена статуса идеи сдвинула якорь `derived_from` плана — перепривязан `stale --reanchor --apply` как часть того же закрытия.

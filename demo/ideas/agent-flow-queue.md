@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: planned
+status: done
 tags: [ideas, agent-flow, queue, workflow, tasks, execution]
 related: ["[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-state]]", "[[wave-planning-cli-helpers]]"]
 ---

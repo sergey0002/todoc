@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, queue, plan, audit]
@@ -58,3 +58,4 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   `tests/unit/test_queue_write.py::test_replay_uses_original_hash`; `tests/unit/test_queue_write.py::test_changed_payload_conflicts_before_replay`; `tests/unit/test_queue_write.py::test_apply_clock_only_allowed_pointers`; `tests/unit/test_queue_write.py::test_history_gc_does_not_repeat_operation`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_index_failure_replay` (тот же argv после отказа индекса → replay). Проба `tools/bug_acceptance.py --only BUG-077` → `fixed`
   (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
   Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
+- 2026-11-29: после слияния в `master` (PR #119, `2877fc1`) проба `bug_acceptance.py --only BUG-077` → `fixed`; статус `fixed` установлен по явному подтверждению пользователя («Да, закрыть всё»).

@@ -97,11 +97,11 @@ todoc --root demo docs list --type bug_report --status 'open|triaged|in_progress
 | [BUG-072: план docs move может скрыть старый дрейф зависимостей](../bugs/bug-072-move-provenance-reanchoring.md) | fixed |
 | [BUG-073: план docs move не связывает preview со всем прочитанным корпусом](../bugs/bug-073-move-review-readset.md) | fixed |
 | [BUG-074: проверки плана docs move содержат неверные фикстуры и несовместимый миграционный шов](../bugs/bug-074-move-plan-execution-fixtures.md) | fixed |
-| [BUG-075: В плане очереди отсутствует политика маршрутизации ошибок](../bugs/bug-075-queue-error-policy.md) | open |
-| [BUG-076: В плане очереди недоопределены ветвления и согласованность статусов](../bugs/bug-076-queue-state-and-branches.md) | open |
-| [BUG-077: Preview и replay очереди имеют противоречивые предусловия](../bugs/bug-077-queue-preview-replay.md) | open |
-| [BUG-078: Установка типа и generic writers не имеют полного безопасного маршрута](../bugs/bug-078-queue-install-and-generic-bypass.md) | open |
-| [BUG-079: Общий commit и queue history спланированы без достаточного API контракта](../bugs/bug-079-queue-history-and-commit-contract.md) | open |
+| [BUG-075: В плане очереди отсутствует политика маршрутизации ошибок](../bugs/bug-075-queue-error-policy.md) | fixed |
+| [BUG-076: В плане очереди недоопределены ветвления и согласованность статусов](../bugs/bug-076-queue-state-and-branches.md) | fixed |
+| [BUG-077: Preview и replay очереди имеют противоречивые предусловия](../bugs/bug-077-queue-preview-replay.md) | fixed |
+| [BUG-078: Установка типа и generic writers не имеют полного безопасного маршрута](../bugs/bug-078-queue-install-and-generic-bypass.md) | fixed |
+| [BUG-079: Общий commit и queue history спланированы без достаточного API контракта](../bugs/bug-079-queue-history-and-commit-contract.md) | fixed |
 | [BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге](../bugs/bug-080-skills-error-codes-missing-guidance.md) | open |
 | [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../bugs/bug-081-skills-handlers-not-extracted-from-cli.md) | open |
 | [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
