@@ -196,3 +196,20 @@ def test_skills_tree_surfaces_an_incomplete_scan_and_empty_scoped_query(tmp_path
     envelope = _json(invalid)
     assert invalid.exit_code == 6 and not envelope["data"]["meta"]["complete"]
     assert envelope["diagnostics"][0]["path"] == "docs/note-search/SKILL.md"
+
+
+def test_tree_depth_collapses_sections(tmp_path):
+    """BUG-083: --depth сворачивает разделы (каскад), а не прячет их вместе со скилами."""
+    _vault(tmp_path)
+    base = ["skills", "tree", "--root", str(tmp_path)]
+    env = _json(_run(CliRunner(), base + ["--depth", "1"]))
+    top = {n["path"]: n for n in env["data"]["result"]["root"]["children"]}
+    assert set(top) == {"coding", "docs"}
+    assert (top["coding"]["count"], top["coding"]["collapsed"]) == (2, True)
+    assert (top["docs"]["count"], top["docs"]["collapsed"]) == (2, True)
+    assert env["data"]["result"]["skills"] == []
+    assert ["skills", "tree", "--within", "coding", "--depth", "1"] in [
+        a["argv"][-6:] for a in env["next_actions"]]
+    text = _run(CliRunner(), base + ["--depth", "2", "--output", "table"]).output
+    assert "coding/" in text and "git/" in text and "▸" in text
+    assert "jira-fetch" in text and "commit-message" not in text

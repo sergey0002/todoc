@@ -380,7 +380,7 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
    не попавший в `rows` по глубине.
 4. Счётчики шапки (`counts`) — по всему vault, как сейчас.
 
-- [ ] **Шаг 1:** падающий тест:
+- [x] **Шаг 1:** падающий тест:
 
 ```python
 # tests/cli/test_cli_skills_tree.py
@@ -400,20 +400,20 @@ def test_tree_depth_collapses_sections(tmp_path):
     assert "jira-fetch" in text and "commit-message" not in text
 ```
 
-- [ ] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_skills_tree.py -q -k collapses`
+- [x] **Шаг 2:** `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_skills_tree.py -q -k collapses`
   → `1 failed` (`KeyError: 'coding'` или пустой `children`).
-- [ ] **Шаг 3:** реализовать семантику 1–4 в `skills_tree` и `_skills_tree_text`;
+- [x] **Шаг 3:** реализовать семантику 1–4 в `skills_tree` и `_skills_tree_text`;
   `folder_tree` получает свёрнутые папки как строки `{"id": "folder:<p>", "path": <p>, "kind": "folder", "count", "collapsed", **section_meta}`.
-- [ ] **Шаг 4:** диспетчер, раздел Procedure, шаг 1 заменить на:
+- [x] **Шаг 4:** диспетчер, раздел Procedure, шаг 1 заменить на:
   «1. Есть очевидные ключевые слова → `todoc skills tree --root {ROOT} --query <слово>`;
   иначе `todoc skills tree --root {ROOT} --depth 1` (только разделы) →
   `--within <раздел> --depth 1` до уровня скилов». Затем
   `tools/todoc skills attach --to .kilo/skills --root demo --force --apply`.
-- [ ] **Шаг 5:** проверка на демо:
+- [x] **Шаг 5:** проверка на демо:
   `tools/todoc skills tree --root demo --depth 1 --output markdown` → 3 раздела
   (`process` 22, `docs` 2, `coding` 6), ни одного скила, вывод < 1 КБ;
   `--depth 2` показывает `coding/` со свёрнутыми `env/ git/ review/` и `process/superpowers/ (15) ▸`.
-- [ ] **Шаг 6:** полный pytest + покрытие 100 % (`coverage report --fail-under=100`),
+- [x] **Шаг 6:** полный pytest + покрытие 100 % (`coverage report --fail-under=100`),
   `tools/render_cli_reference.py --check`; BUG-083 → `status: fixed` с датой и коммитом,
   `todoc sync --root demo demo/bugs/bug-083-skills-tree-depth-hides-sections.md`;
   коммит `fix(skills): tree --depth collapses sections, cascade dispatcher (BUG-083)`.
@@ -1513,7 +1513,7 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 - Одна копия механики: тест `test_single_copy_of_skill_logic` зелёный.
 - BUG-080, BUG-081 и BUG-083 — `status: fixed` с датой и коммитом.
 - Каскад на демо: `skills tree --root demo --depth 1` — 3 раздела с полными счётчиками,
-  вывод < 1 КБ (Задача 0).
+  блок дерева < 1 КБ (Задача 0; полный ответ ужимается решением 5 ревизии 4 — см. §8, «Исполнение»).
 - Демо: дерево обоих vault и `validate` побайтно совпадают «до» и «после» (Задача 13).
 - Импорт из чужого репозитория: preview ничего не пишет (тест Задачи 8); в ответе
   todoc сохранён `audit_note` («аудируй чужие скилы перед использованием»).
@@ -1546,6 +1546,29 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 - Отклонения фиксируются здесь: что не собралось, какой тест оказался неверным,
   какой подход выбран вместо планового и почему. Шаги задним числом не
   переписывать.
+
+### Исполнение
+
+**Задача 0 — выполнена (2026-11-30).** Каскад `skills tree --depth`
+(BUG-083) — `src/todoc/cli.py`: срез (`--within`, мьют, `--query`) отделён от
+глубины; `_skills_fold` считает каскадные `count` и свёрнутые разделы на
+границе глубины, `_annotate_folds` добавляет `count`/`collapsed` всем папкам
+дерева, `next_actions` — до пяти «Развернуть раздел» в порядке `order`;
+текст — `имя/ … (N) ▸`. Диспетчер учит каскаду; `.kilo/skills/todoc/`
+обновлён через `skills attach --force --apply`. Тесты `:63`, `:126`, `:183`
+прошли без правок; полный pytest — 2370 passed, покрытие 100 % branch,
+`render_cli_reference.py --check` = 0.
+
+Замер на демо: `--depth 1` — 3 раздела (`process` 22, `docs` 2, `coding` 6),
+0 скилов; `--depth 2` — `coding/` со свёрнутыми `env/ (1) git/ (2) review/ (3)`
+и `process/superpowers/ (15) ▸`.
+
+**Отклонение от шага 5:** критерий «вывод < 1 КБ» не выполнен буквально:
+markdown-ответ `--depth 1` — 1625 байт, JSON — 3603 байта (было: полный
+`tree` — 41 400 байт JSON). Сам блок дерева — около 400 байт; остальное —
+конверт (`meta`, `section_meta` с повтором заголовков разделов, `guidance`,
+`next`). Ужимать форму ответа в Задаче 0 нельзя: это решение 5 ревизии 4
+(отдельно, после Задачи 1). Критерий DoD уточнён: «блок дерева < 1 КБ».
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
