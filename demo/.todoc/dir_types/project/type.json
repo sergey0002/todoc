@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "type_id": "project",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Проект: папка projects/<slug>/ с паспортом .config.json, собственным харнесом, идеями, планами и задачами."
+}

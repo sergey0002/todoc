@@ -50,7 +50,7 @@ def test_unknown_key_rejected(tmp_path):
     with pytest.raises(ValidationError) as err:
         set_var("dataset-x", "foo.bar", "x")
     assert err.value.code == "state.unknown_key"
-    assert ALLOWED_KEYS_V1 == ("context.current_project", "log.level")
+    assert ALLOWED_KEYS_V1 == ("context.current_project", "log.level", "context.projects")
 
 
 def test_unknown_key_rejected_on_get_and_unset():
@@ -143,3 +143,31 @@ def test_save_file_unavailable_on_readonly_dir(tmp_path):
         assert err.value.code == "state.file_unavailable"
     finally:
         os.chmod(d, 0o700)
+
+
+def test_projects_key_roundtrip():
+    set_var("dataset-x", "context.projects", "core|billing|auth", now="2026-11-28T00:00:00Z")
+    assert get_var("dataset-x", "context.projects") == "core|billing|auth"
+    with pytest.raises(ValidationError) as err:
+        set_var("dataset-x", "context.projects", "x" * 257)
+    assert err.value.code == "state.invalid_value"
+
+
+def test_set_vars_is_one_atomic_update():
+    from todoc.application.state import set_vars
+    set_var("dataset-x", "log.level", "error", now="2026-11-27T00:00:00Z")
+    preview = set_vars("dataset-x", {"context.current_project": "billing", "context.projects": "billing|auth"},
+                       apply=False)
+    assert preview["vars"]["context.projects"] == "billing|auth"
+    assert preview["updated_at"] == "2026-11-27T00:00:00Z"  # a preview does not stamp time
+    assert get_var("dataset-x", "context.projects") is None
+    data = set_vars("dataset-x", {"context.current_project": "billing", "context.projects": "billing|auth",
+                                  "log.level": None}, now="2026-11-28T00:00:00Z")
+    assert data["vars"] == {"context.current_project": "billing", "context.projects": "billing|auth"}
+    assert load_state("dataset-x") == data
+    with pytest.raises(ValidationError) as err:
+        set_vars("dataset-x", {"context.projects": "a", "nope": "b"})
+    assert err.value.code == "state.unknown_key" and get_var("dataset-x", "context.projects") == "billing|auth"
+    with pytest.raises(ValidationError) as err:
+        set_vars("dataset-x", {"context.current_project": ""})
+    assert err.value.code == "state.invalid_value"

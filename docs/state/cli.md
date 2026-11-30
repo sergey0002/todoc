@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 77.
+Справочник сгенерирован из дерева Click. Листовых команд: 84.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -54,6 +54,14 @@
 - [`plan`](#plan)
 - [`plan apply`](#plan-apply)
 - [`plan portfolio`](#plan-portfolio)
+- [`project`](#project)
+- [`project add`](#project-add)
+- [`project focus`](#project-focus)
+- [`project init`](#project-init)
+- [`project list`](#project-list)
+- [`project remove`](#project-remove)
+- [`project show`](#project-show)
+- [`project use`](#project-use)
 - [`records`](#records)
 - [`records aggregate`](#records-aggregate)
 - [`records create`](#records-create)
@@ -139,6 +147,7 @@ Commands:
   interop       Экспорт витрин во внешние форматы (DMN 1.3 / ASL / Rasa NLU YML).
   log           List matching history events in reverse journal order.
   plan          Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17).
+  project       Проекты датасета (projects/<slug>/) и окно чтения: фокус, активные проекты, core.
   records       Typed records operations.
   relations     Typed relations.
   revert        Откат файла к ревизии.
@@ -1332,6 +1341,189 @@ Options:
   --exclude-fields TEXT
   --limit INTEGER RANGE           [default: 200; 1<=x<=1000]
   --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project
+
+```text
+Usage: todoc project [OPTIONS] [COMMAND] [ARGS]...
+
+  Проекты датасета (projects/<slug>/) и окно чтения: фокус, активные проекты, core.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  add     Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).
+  focus   Сменить фокус (проект записи по умолчанию) и добавить его в окно.
+  init    Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/,...
+  list    Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.
+  remove  Убрать проекты из окна (core защищён; фокус переходит к следующему активному).
+  show    Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state,...
+  use     Заменить окно: первый проект — фокус, остальные — активные (core подключается сам).
+```
+
+### project add
+
+```text
+Usage: todoc project add [OPTIONS] SLUGS...
+
+  Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project focus
+
+```text
+Usage: todoc project focus [OPTIONS] SLUG
+
+  Сменить фокус (проект записи по умолчанию) и добавить его в окно.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project init
+
+```text
+Usage: todoc project init [OPTIONS] SLUG
+
+  Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/, state/, tasks/).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --title TEXT                    Title in .config.json and HOME.md (default: the slug).
+  --description TEXT
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project list
+
+```text
+Usage: todoc project list [OPTIONS]
+
+  Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]
+  --no-input
+  --fields TEXT
+  --exclude-fields TEXT
+  --limit INTEGER RANGE           [0<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project remove
+
+```text
+Usage: todoc project remove [OPTIONS] SLUGS...
+
+  Убрать проекты из окна (core защищён; фокус переходит к следующему активному).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project show
+
+```text
+Usage: todoc project show [OPTIONS]
+
+  Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state, default).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### project use
+
+```text
+Usage: todoc project use [OPTIONS] SLUGS...
+
+  Заменить окно: первый проект — фокус, остальные — активные (core подключается сам).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --with-related                  Also connect related_projects of the first project.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

@@ -713,5 +713,11 @@
   "queue.path_invalid": "Путь файла очереди небезопасен (вне DATA_ROOT, служебный компонент или symlink). Укажите относительный POSIX-путь внутри корня, например queues/<id>.json.",
   "queue.binding_missing": "Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit.",
   "queue.binding_changed": "Содержимое привязанного источника изменилось относительно закреплённого hash. Это предупреждение; перепроверьте источник и при необходимости обновите pin через edit.",
-  "queue.binding_unsupported": "Тип привязки не поддерживается текущей версией (например agent_flow без адаптера). Привязка сохраняется как advisory и ничего не проверяет."
+  "queue.binding_unsupported": "Тип привязки не поддерживается текущей версией (например agent_flow без адаптера). Привязка сохраняется как advisory и ничего не проверяет.",
+  "project.invalid_slug": "Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list.",
+  "project.not_found": "Такого проекта нет в projects/. Посмотрите todoc project list или создайте его: todoc project init <slug>.",
+  "project.exists": "Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug.",
+  "project.core_protected": "core всегда остаётся в окне чтения: убрать его нельзя (в core — разделяемые харнес, гайды и словарь). Уберите прикладные проекты или смените фокус: todoc project focus <slug>.",
+  "layout.not_projects": "Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat).",
+  "layout.outside_projects": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore."
 }

@@ -9,7 +9,7 @@ import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from todoc.adapters.filesystem.scanner import ScannedFile, is_within_root, read_verified_text
+from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS, ScannedFile, is_within_root, read_verified_text
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
@@ -745,7 +745,38 @@ def validate_dataset(
     diags.extend(records[0])
     diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
+    diags.extend(_layout_diagnostics(dataset_id, root, dataset, ignore_matcher=ignore_matcher))
     return diags, doc_info
+
+
+#: Top-level entries that belong to the dataset itself, not to any project.
+_LAYOUT_ROOT_ENTRIES = frozenset({".todoc", ".todocignore", ".config.json", "projects"})
+
+
+def _layout_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any], *,
+                        ignore_matcher: Any = None) -> list[Diagnostic]:
+    """``layout.outside_projects`` (warning) for top-level entries of a ``projects`` dataset.
+
+    A flat dataset gets nothing. Ignored entries are not data and are skipped.
+    """
+    from todoc.application.project_scope import dataset_layout
+
+    if dataset_layout(root, dataset) != "projects":
+        return []
+    out: list[Diagnostic] = []
+    for entry in sorted(root.iterdir(), key=lambda item: item.name):
+        name = entry.name
+        if name in _LAYOUT_ROOT_ENTRIES or name in HARD_EXCLUDE_DIRS or (ignore_matcher is not None
+                                            and ignore_matcher.is_ignored(name, is_dir=entry.is_dir())):
+            continue
+        out.append(_diag(
+            dataset_id, name, "layout.outside_projects",
+            f"{name!r} lies outside projects/: in a projects layout every document belongs to a project.",
+            severity="warning",
+            fixes=(SuggestedFix(kind="manual", basis="projects layout", autofixable=False, requires_review=True,
+                                replacement="Перенесите файл в projects/<slug>/: "
+                                            "todoc project migrate-flat --into <slug>"),)))
+    return out
 
 
 def _folder_configs_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None) -> list[Diagnostic]:

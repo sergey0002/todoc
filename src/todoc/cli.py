@@ -69,6 +69,9 @@ from todoc.application.action_log import (
     update_call_options,
 )
 from todoc.application.state import get_var, load_state, set_var, unset_var
+from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
+                                             run_window_command, scope_summary)
+from todoc.application.project_scope import EffectiveScope, resolve_scope, scope_meta
 from todoc.application.skills import scan_skills
 from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
@@ -4413,6 +4416,152 @@ def state_unset(roots: tuple[str, ...], output: str, no_input: bool, key: str,
                                "plan_hash": plan_hash, "applied": apply_}, output,
                          next_actions=[{"argv": _root_argv(roots) + ["state", "list"],
                                         "purpose": "Оставшиеся переменные"}] if removed else None)
+
+
+PROJECT_LIST_FIELDS = ("project", "path", "title", "description", "related_projects", "focus", "active", "core",
+                       "documents")
+
+
+@cli.group()
+def project() -> None:
+    """Проекты датасета (projects/<slug>/) и окно чтения: фокус, активные проекты, core."""
+
+
+def _project_context(roots: tuple[str, ...]) -> DatasetContext:
+    return _single_context(roots, "project")
+
+
+def _project_scope(ctx: DatasetContext) -> EffectiveScope:
+    return resolve_scope(ctx.root, ctx.dataset_id, dataset=ctx.dataset)
+
+
+@project.command("list", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
+@click.option("--no-input", is_flag=True)
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(0, 1000), default=100)
+@click.option("--cursor")
+def project_list(roots: tuple[str, ...], output: str, no_input: bool, include: str | None, exclude: str | None,
+                 limit: int, cursor: str | None) -> None:
+    """Проекты из projects/*: паспорт, маркеры focus/active/core, число документов."""
+    ctx = _project_context(roots)
+    scope = _project_scope(ctx)
+    rows = project_inventory(ctx, scope)
+    meta = _collection_meta("project list")
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), **scope_meta(scope)}
+    fields = selected_fields(PROJECT_LIST_FIELDS, include, exclude, structural=("project",))
+    _emit_flat_page(meta, rows, [1, "project list", ctx.dataset_id, rows], fields, limit, cursor, output)
+
+
+@project.command("show", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+def project_show(roots: tuple[str, ...], output: str, no_input: bool) -> None:
+    """Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state, default)."""
+    ctx = _project_context(roots)
+    _emit_command_result(ctx, scope_summary(ctx, _project_scope(ctx)), output)
+
+
+@project.command("init", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.argument("slug")
+@click.option("--title", default=None, help="Title in .config.json and HOME.md (default: the slug).")
+@click.option("--description", default=None)
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str, title: str | None,
+                 description: str | None, preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/, state/, tasks/)."""
+    _check_action_flags(preview, apply_)
+    ctx = _project_context(roots)
+    plan = plan_project_init(ctx, slug, title, description)
+    result: dict[str, Any] = {"project": plan.project, "files": [change.path for change in plan.files],
+                              "dirs": list(plan.dirs), "plan_hash": plan.plan_hash, "applied": False}
+    if apply_:
+        result.update(apply_project_init(ctx, plan, if_hash=if_hash))
+    elif if_hash is not None and if_hash != plan.plan_hash:
+        raise ConflictError("The project plan is stale: request a new preview.", "write.hash_mismatch")
+    argv = _root_argv(roots) + ["project"]
+    next_actions = ([{"argv": argv + ["use", plan.project, "--apply"], "purpose": "Сделать проект фокусом"}]
+                    if apply_ else
+                    [{"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash],
+                      "purpose": "Создать проект"}])
+    _emit_command_result(ctx, result, output, next_actions=next_actions)
+
+
+def _project_window_command(action: str, slugs: tuple[str, ...], roots: tuple[str, ...], output: str,
+                            apply_: bool, preview: bool, if_hash: str | None, with_related: bool = False) -> None:
+    _check_action_flags(preview, apply_)
+    ctx = _project_context(roots)
+    result = run_window_command(ctx, action, slugs, with_related=with_related, apply=apply_, if_hash=if_hash)
+    argv = _root_argv(roots) + ["project"]
+    if not apply_:
+        next_actions = [{"argv": argv + [action, *slugs, *(["--with-related"] if with_related else []),
+                                         "--apply", "--if-hash", result["plan_hash"]],
+                         "purpose": "Применить изменение окна"}]
+    elif result["not_connected_related"]:
+        next_actions = [{"argv": argv + ["add", *result["not_connected_related"], "--apply"],
+                         "purpose": "Подключить связанные проекты фокуса (related_projects)"}]
+    else:
+        next_actions = [{"argv": argv + ["show"], "purpose": "Проверить окно чтения"}]
+    _emit_command_result(ctx, result, output, next_actions=next_actions)
+
+
+def _window_options(func: Any) -> Any:
+    for decorator in reversed((
+        click.option("--root", "roots", multiple=True),
+        click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json",
+                     show_default=True),
+        click.option("--no-input", is_flag=True),
+        click.option("--preview", is_flag=True),
+        click.option("--apply", "apply_", is_flag=True),
+        click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash."),
+    )):
+        func = decorator(func)
+    return func
+
+
+@project.command("use", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+@click.option("--with-related", is_flag=True, help="Also connect related_projects of the first project.")
+def project_use(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                if_hash: str | None, slugs: tuple[str, ...], with_related: bool) -> None:
+    """Заменить окно: первый проект — фокус, остальные — активные (core подключается сам)."""
+    _project_window_command("use", slugs, roots, output, apply_, preview, if_hash, with_related)
+
+
+@project.command("add", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+def project_add(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                if_hash: str | None, slugs: tuple[str, ...]) -> None:
+    """Добавить проекты в окно, не меняя фокус (пустой фокус получает первый)."""
+    _project_window_command("add", slugs, roots, output, apply_, preview, if_hash)
+
+
+@project.command("remove", cls=UnifiedCommand)
+@_window_options
+@click.argument("slugs", nargs=-1, required=True)
+def project_remove(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                   if_hash: str | None, slugs: tuple[str, ...]) -> None:
+    """Убрать проекты из окна (core защищён; фокус переходит к следующему активному)."""
+    _project_window_command("remove", slugs, roots, output, apply_, preview, if_hash)
+
+
+@project.command("focus", cls=UnifiedCommand)
+@_window_options
+@click.argument("slug")
+def project_focus(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                  if_hash: str | None, slug: str) -> None:
+    """Сменить фокус (проект записи по умолчанию) и добавить его в окно."""
+    _project_window_command("focus", (slug,), roots, output, apply_, preview, if_hash)
 
 
 def _resolve_trace_target(

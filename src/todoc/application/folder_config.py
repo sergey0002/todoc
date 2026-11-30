@@ -25,11 +25,14 @@ from todoc.adapters.filesystem.ignore import (
 )
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
 from todoc.adapters.formats.jsonfmt import parse_json
+from todoc.domain.projects import is_valid_slug
 
 CONFIG_NAME = ".config.json"
 
 _KNOWN_FIELDS = {"schema_version", "title", "aliases", "description",
-                 "order", "icon", "lang", "tags"}
+                 "order", "icon", "lang", "tags",
+                 # Project passport (projects/<slug>/.config.json): read by the project scope.
+                 "related_projects", "disabled_harness"}
 
 _TITLE_MAX = 80
 _ALIASES_MAX = 500
@@ -54,6 +57,8 @@ class FolderConfig:
     icon: str | None = None
     lang: str | None = None
     tags: list[str] = field(default_factory=list)
+    related_projects: list[str] = field(default_factory=list)
+    disabled_harness: list[str] = field(default_factory=list)
 
 
 def _diag(path: str, code: str, message: str, line: int | None = None,
@@ -212,13 +217,31 @@ def load_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = No
                 _bad("tags", f"tags: список строк по 1–{_TAG_MAX} симв.")
             else:
                 tags = list(tags_raw)
+        related_raw = value.get("related_projects")
+        related: list[str] = []
+        if related_raw is not None:
+            if not isinstance(related_raw, list) or any(
+                    not isinstance(slug, str) or not is_valid_slug(slug) for slug in related_raw):
+                _bad("related_projects", "related_projects: список slug проектов ([a-z0-9] через «-»).")
+            else:
+                related = list(dict.fromkeys(related_raw))
+        disabled_raw = value.get("disabled_harness")
+        disabled: list[str] = []
+        if disabled_raw is not None:
+            if not isinstance(disabled_raw, list) or any(
+                    not isinstance(item, str) or not item.startswith("doc:") or len(item) <= 4
+                    for item in disabled_raw):
+                _bad("disabled_harness", "disabled_harness: список id вида doc:<путь>.")
+            else:
+                disabled = list(dict.fromkeys(disabled_raw))
         if broken:
             continue  # fail-open: конфиг с error-диагностикой не участвует в выводе/скоринге
         configs[folder.relative_to(root).as_posix()] = FolderConfig(
             path=folder.relative_to(root).as_posix(),
             title=str(title), aliases=aliases, description=str(description or ""),
             order=order, icon=icon if isinstance(icon, str) else None,
-            lang=lang if isinstance(lang, str) else None, tags=tags)
+            lang=lang if isinstance(lang, str) else None, tags=tags,
+            related_projects=related, disabled_harness=disabled)
     return configs, diags
 
 

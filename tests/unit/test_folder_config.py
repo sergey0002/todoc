@@ -1,6 +1,8 @@
 import json as _jsonlib
 from pathlib import Path
 
+import pytest
+
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
 
 
@@ -200,3 +202,39 @@ def test_folders_under_edge_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(fc.os, "scandir", flaky)
     cfgs, diags = fc.load_folder_configs(tmp_path)
     assert list(cfgs) == ["good"] and diags == []
+
+
+def test_project_config_reads_related_and_disabled(tmp_path):
+    _cfg(tmp_path, "projects/billing", _jsonlib.dumps({
+        "schema_version": 1, "title": "Billing",
+        "related_projects": ["auth", "gateway", "auth"],
+        "disabled_harness": ["doc:projects/core/harness/rules/strict-english-commits.md"],
+    }))
+    configs, diags = load_folder_configs(tmp_path)
+    config = configs["projects/billing"]
+    assert config.related_projects == ["auth", "gateway"]
+    assert config.disabled_harness == ["doc:projects/core/harness/rules/strict-english-commits.md"]
+    assert diags == []
+
+
+def test_project_config_defaults_are_empty(tmp_path):
+    _cfg(tmp_path, "projects/billing", '{"schema_version": 1, "title": "Billing"}')
+    config = load_folder_configs(tmp_path)[0]["projects/billing"]
+    assert config.related_projects == [] and config.disabled_harness == []
+
+
+@pytest.mark.parametrize(("key", "value"), [
+    ("related_projects", "auth"),
+    ("related_projects", ["Auth"]),
+    ("related_projects", [1]),
+    ("disabled_harness", "doc:x.md"),
+    ("disabled_harness", ["skills/x.md"]),
+    ("disabled_harness", ["doc:"]),
+    ("disabled_harness", [None]),
+])
+def test_project_config_bad_values_exclude_config(tmp_path, key, value):
+    _cfg(tmp_path, "projects/billing", _jsonlib.dumps({"schema_version": 1, "title": "B", key: value}))
+    configs, diags = load_folder_configs(tmp_path)
+    assert configs == {}
+    assert [d["code"] for d in diags] == ["folder.config.bad_type"]
+    assert key in diags[0]["message"] and diags[0]["location"].get("line") == 1

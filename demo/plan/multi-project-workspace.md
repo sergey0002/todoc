@@ -314,7 +314,7 @@ Markdown, план выполнен); `tags list|set` и `plan portfolio` сущ
 - Consumes: ничего.
 - Produces: `project_of(rel_path: str) -> str | None`; поля `project` в `Folder.to_dict()`, `Document.to_dict()`, `Record.to_dict()`; строки `folders/documents/records` снапшота содержат `"project": <slug> | None`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import project_of
@@ -332,21 +332,21 @@ def test_project_of_is_none_outside_projects_and_for_container():
     assert project_of(".") is None
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -v`
 Expected: FAIL — `ModuleNotFoundError: No module named 'todoc.application.project_scope'`
 
-- [ ] **Шаг 3: реализовать `project_of` и добавить поле в модели**
+- [x] **Шаг 3: реализовать `project_of` и добавить поле в модели**
 
 `project_of` разбирает путь через `PurePosixPath`, возвращает `parts[1]`, если `parts[0] == "projects"` и длина ≥ 2, иначе `None`. В моделях добавить `project: str | None = None` и включить в `to_dict()`. В `service.py` при сборке `folders`, `documents`, `records` передавать `project=project_of(rel_path)`.
 
-- [ ] **Шаг 4: убедиться, что тест проходит**
+- [x] **Шаг 4: убедиться, что тест проходит**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -v`
 Expected: PASS (2 passed)
 
-- [ ] **Шаг 5: проверить снапшот и закоммитить**
+- [x] **Шаг 5: проверить снапшот и закоммитить**
 
 Run: `env PYTHONPATH=src python3 -m todoc index rebuild --root demo --apply`, затем `env PYTHONPATH=src python3 -m pytest tests/unit/test_scanner_registry.py -q`
 Expected: PASS; в `demo/.todoc/index/current/documents.json` у всех элементов `project: null`.
@@ -372,7 +372,7 @@ git commit -m "feat(projects): compute project for snapshot rows"
 - Consumes: `resolve_type`, `load_rules`, `init_dataset`.
 - Produces: `projects` → `dir_type: projects`; `projects/<slug>` → `dir_type: project`; правила `**/specs/**`, `**/flows/**`, `**/contracts/**`, `**/reports/**`, `**/ops/**`, `**/rules/**` работают на любой глубине; свежий датасет сразу знает оба типа.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from pathlib import Path
@@ -406,12 +406,12 @@ def test_fresh_dataset_has_projects_types(tmp_path):
     assert _dir_type(root, "projects/billing") == "project"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_rules.py -v`
 Expected: FAIL — `projects/billing` возвращает `unknown`.
 
-- [ ] **Шаг 3: добавить дескриптор, правила и дефолты**
+- [x] **Шаг 3: добавить дескриптор, правила и дефолты**
 
 `demo/.todoc/dir_types/project/type.json`:
 
@@ -442,7 +442,7 @@ Expected: FAIL — `projects/billing` возвращает `unknown`.
 - в `default_directory_rules()` добавить правила `reserved-projects` (`basename: projects` → `projects`, priority 100) и `projects-subdirs` (`glob: projects/*` → `project`, priority 110);
 - в `init_dataset` добавить `"projects"` и `"project"` в кортеж создаваемых `dir_types` (строка 166).
 
-- [ ] **Шаг 4: убедиться, что тест проходит и демо не сломалось**
+- [x] **Шаг 4: убедиться, что тест проходит и демо не сломалось**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_rules.py -q`
 Expected: PASS (2 passed)
@@ -450,7 +450,7 @@ Expected: PASS (2 passed)
 Run: `env PYTHONPATH=src python3 -m todoc validate --root demo --all && env PYTHONPATH=src python3 -m todoc check-config --root demo`
 Expected: `0` ошибок в обеих командах.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add demo/.todoc/dir_types/project/type.json demo/.todoc/rules src/todoc/config.py tests/unit/test_project_rules.py
@@ -470,7 +470,7 @@ git commit -m "feat(projects): project dir type, depth-independent masks and ini
 - Consumes: `load_folder_configs(root)`.
 - Produces: `FolderConfig.related_projects: tuple[str, ...]`, `FolderConfig.disabled_harness: tuple[str, ...]`; невалидные значения дают существующий код `folder.config.bad_type`; неизвестный id в `disabled_harness` — `folder.config.unknown_harness_id` уровня `warning` (проверка в задаче 15).
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 import json
@@ -495,12 +495,12 @@ def test_project_config_reads_related_and_disabled(tmp_path):
     assert diags == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_folder_config.py -k related_and_disabled -v`
 Expected: FAIL — `AttributeError: 'FolderConfig' object has no attribute 'related_projects'`
 
-- [ ] **Шаг 3: расширить `_KNOWN_FIELDS` и разбор**
+- [x] **Шаг 3: расширить `_KNOWN_FIELDS` и разбор**
 
 Добавить в `_KNOWN_FIELDS` ключи `related_projects`, `disabled_harness`. В `FolderConfig` — поля-кортежи. В разборе:
 - `related_projects` — список строк по regex `^[a-z0-9]+(-[a-z0-9]+)*$`; иначе `_bad("related_projects", ...)`;
@@ -508,12 +508,12 @@ Expected: FAIL — `AttributeError: 'FolderConfig' object has no attribute 'rela
 
 Невалидный конфиг, как и раньше, исключается из `configs` (`broken`), диагностика видна в `validate`.
 
-- [ ] **Шаг 4: убедиться, что тест проходит**
+- [x] **Шаг 4: убедиться, что тест проходит**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_folder_config.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/folder_config.py tests/unit/test_folder_config.py
@@ -534,7 +534,7 @@ git commit -m "feat(projects): passport fields related_projects and disabled_har
 - Consumes: `project_of`.
 - Produces: `dataset_layout(root: Path) -> Layout`; `DatasetContext.layout: Layout`; диагностика `layout.outside_projects` (severity `warning`) для папок/файлов верхнего уровня вне `projects/` при `layout == "projects"`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import dataset_layout
@@ -581,23 +581,23 @@ def test_root_files_outside_projects_warn(tmp_path):
     assert "layout.outside_projects" in codes
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k layout -v`
 Expected: FAIL — `ImportError: cannot import name 'dataset_layout'`
 
-- [ ] **Шаг 3: реализовать топологию и диагностику**
+- [x] **Шаг 3: реализовать топологию и диагностику**
 
 `dataset_layout` читает `.todoc/dataset.json` (если `layout` — одно из двух значений, вернуть его), иначе проверяет каталог `projects/`. `DatasetContext.__init__` сохраняет `self.layout`.
 
 `_layout_diagnostics(dataset_id, root) -> list[Diagnostic]`: если `dataset_layout(root) != "projects"` — пусто. Иначе для каждого элемента верхнего уровня, кроме `.todoc`, `.todocignore`, `projects`, выпускать `layout.outside_projects` с `suggested_fixes=["Перенесите файл в projects/<slug>/: todoc project migrate-flat --into <slug>"]`. Вызвать рядом с `_skills_diagnostics` и `_folder_configs_diagnostics` в `validate_dataset`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py tests/unit/test_validator.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/service.py src/todoc/application/validator.py tests/unit/test_project_scope.py tests/unit/test_validator.py
@@ -618,7 +618,7 @@ git commit -m "feat(projects): dataset layout detection and outside-projects war
 - Consumes: `set_var`, `get_var`, `load_state`.
 - Produces: разрешённый ключ `context.projects` (строка `1–256` символов, формат `slug|slug|...`).
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_projects_key_roundtrip():
@@ -633,12 +633,12 @@ def test_projects_key_still_validates_length():
     assert err.value.code == "state.invalid_value"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_state.py -k projects_key -v`
 Expected: FAIL — `state.unknown_key`.
 
-- [ ] **Шаг 3: расширить whitelist**
+- [x] **Шаг 3: расширить whitelist**
 
 ```python
 ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects")
@@ -646,12 +646,12 @@ ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "con
 
 Обновить `test_unknown_key_rejected` (строка 53), который сравнивает кортеж целиком.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_state.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/state.py tests/unit/test_state.py
@@ -670,7 +670,7 @@ git commit -m "feat(state): allow context.projects"
 - Consumes: `load_state`/`get_var` (задача 5), `dataset_layout` (задача 4).
 - Produces: `EffectiveScope`, `parse_projects`, `resolve_scope`, `scope_allows`, `project_rank`, `group_by_project`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import resolve_scope
@@ -746,21 +746,21 @@ def test_scope_allows_legacy_and_projects(tmp_path, monkeypatch):
 
 Добавить импорты `EffectiveScope`, `scope_allows`.
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k "scope or core or env" -v`
 Expected: FAIL — `ImportError: cannot import name 'resolve_scope'`
 
-- [ ] **Шаг 3: реализовать резолвер**
+- [x] **Шаг 3: реализовать резолвер**
 
 Порядок источников: CLI (`project`/`projects`/`all_projects`/`no_core`) → env (`TODOC_PROJECT`/`TODOC_PROJECTS`) → `state.json` → дефолт. Инварианты: `core` добавляется последним, если `projects/core` существует и не задан `no_core`; фокус всегда первый среди прикладных; `all_projects=True` выставляет все существующие slug. `parse_projects` режет строку по `|`, убирает пустые и дубли, проверяет slug-regex (иначе `project.invalid_slug`). `project_rank`: фокус → `(0, "")`, остальные активные → `(1, slug)`, `core` → `(2, "core")`, `None` → `(3, "")`. `group_by_project` возвращает группы в этом порядке, внутри — исходный порядок элементов.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py tests/unit/test_project_scope.py
@@ -779,7 +779,7 @@ git commit -m "feat(projects): effective scope resolver"
 - Consumes: `resolve_scope`, `dataset_layout`, `load_folder_configs`, `init_dataset`.
 - Produces: `todoc project list`, `todoc project show`, `todoc project init <slug> [--title] [--preview/--apply]`.
 
-- [ ] **Шаг 1: написать падающий тест (с фикстурой)**
+- [x] **Шаг 1: написать падающий тест (с фикстурой)**
 
 ```python
 import json
@@ -836,21 +836,21 @@ def test_project_init_is_create_only(projects_root):
     assert json.loads(result.output)["diagnostics"][0]["code"] == "project.exists"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "show or init" -v`
 Expected: FAIL — `No such command 'project'`.
 
-- [ ] **Шаг 3: реализовать группу и три команды**
+- [x] **Шаг 3: реализовать группу и три команды**
 
 `list` обходит `projects/*`, читает `.config.json`, показывает `slug`, `title`, `description`, `related_projects`, маркеры `focus/active/core`, счётчики документов из снапшота. `show` печатает `EffectiveScope` (`layout`, `focus_project`, `active_projects`, `source`) и сводку. `init` проверяет slug-regex (`project.invalid_slug`), создаёт `.config.json`, `HOME.md`, `harness/{skills,flows,rules}/`, `ideas/`, `plan/`, `state/`, `tasks/`; по умолчанию `--preview`, запись — `--apply`; существующий проект → `project.exists`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -869,7 +869,7 @@ git commit -m "feat(cli): project list/show/init"
 - Consumes: `resolve_scope`, `set_var`, `unset_var`, `load_folder_configs`.
 - Produces: команды меняют `context.current_project` и `context.projects`; `use --with-related` добавляет `related_projects`; `remove core` → `project.core_protected`; `remove` фокуса переводит фокус на следующий активный или сбрасывает.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_project_use_sets_focus_and_active(projects_root):
@@ -905,21 +905,21 @@ def test_project_remove_focus_moves_focus(projects_root):
     assert out["result"]["focus_project"] == "auth"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "use or remove" -v`
 Expected: FAIL — `No such command 'use'`.
 
-- [ ] **Шаг 3: реализовать четыре команды**
+- [x] **Шаг 3: реализовать четыре команды**
 
 `use` проверяет существование папок, пишет оба ключа; без `--with-related` добавляет в `next_actions` подсказку о связанных проектах. `add` добавляет в `context.projects`, не меняя фокус (если фокус пуст — ставит первый). `remove` защищает `core` и переносит фокус. `focus` меняет только `context.current_project` и добавляет проект в активные. Все команды возвращают новый `EffectiveScope`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1705,7 +1705,7 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   13. Тест задачи 17 собирал `dataset.json` вручную без типов и правил; переведён на `init_dataset`.
   14. Группировка и `--budget` в `docs search` не были согласованы; зафиксировано правило построения групп по усечённому списку.
   15. `--all-projects` не был запрещён на мутациях; добавлен `project.all_projects_readonly`.
-- Задачи ещё не начаты. Отклонения фиксируются здесь: что не собралось, какой тест оказался неверным, какой подход выбран вместо планового и почему. Шаги задним числом не переписываются.
+- Отклонения фиксируются здесь: что не собралось, какой тест оказался неверным, какой подход выбран вместо планового и почему. Шаги задним числом не переписываются.
 - 2026-11-30, второй аудит перед реализацией (поручение пользователя: «сделай аудит плана,
   подготовь к реализации, сверься с остальными планами»). Код не менялся. Итог — §4.1 (A–P)
   и строки «Уточнения» в каждой задаче. Главное: фазы 1–2 независимы, фаза 3 — после T9
@@ -1718,3 +1718,37 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   `work_queue`), скил-менеджер (вынос skills, термин «каскад», `profile.json`), BMAD и
   обзор (`plan portfolio`, `tags` уже есть — нужен скоуп), бэклог багов (несколько
   `--root`). Пункт P решён пользователем: `core` виден целиком.
+- 2026-11-30, реализация фаз 1–2 (задачи 1–8; поручение «реализуй»). Отклонения от шагов §5:
+  1. Задача 1 (по §4.1 C): `project_of` живёт в чистом `domain/projects.py` (ре-экспорт из
+     `application/project_scope.py`, нужен резолверу типов без импорта application-слоя);
+     `models.py`/`service.py` не менялись, поле `project` в снапшот не пишется. Проекции
+     `project` в выдачах `docs/records/search/tree` — вместе с фильтром скоупа в задачах 10–12,
+     иначе выдача меняется дважды; в фазе 2 поле уже есть в `project list`.
+  2. Задача 2 (по §4.1 B): `document-rules.json` не переписан; `_match_one` сопоставляет glob и с
+     путём внутри проекта (`_glob_specificity`), маски с ведущим `/` и маски контейнера
+     `projects…` — только от корня (вложенный `projects/a/projects/b` проектом не становится).
+     Правило контейнера и в демо, и в дефолтах — `glob: projects`, а не `basename`. Снапшот
+     типов плоского демо до/после совпал (79 папок, 494 документа).
+  3. Задача 3: поля `related_projects`/`disabled_harness` — списки (как `aliases`/`tags`), а не
+     кортежи; дубликаты схлопываются; `doc:` без пути — `folder.config.bad_type`.
+  4. Задача 4: `dataset_layout(root, dataset=None)` принимает уже загруженный `dataset.json`;
+     `layout.outside_projects` пропускает `.config.json`, жёстко исключённые каталоги и пути из
+     `.todocignore`.
+  5. Задача 5: кроме ключа — `set_vars(dataset_id, values, *, apply)` (§4.1 D): одна атомарная
+     запись, `None` удаляет ключ; `set_var` по-прежнему отвергает `None` (`state.invalid_value`).
+  6. Задача 6: устаревший slug из env/стейта не блокирует команды — отбрасывается и
+     показывается в `EffectiveScope.missing` / `meta.scope.missing_projects`; slug из флага CLI
+     обязан существовать (`project.not_found`). `no_core` отменяет только неявное подключение
+     `core`; явно названный `core` остаётся. Флаги CLI появятся в задаче 9 (декоратор §4.1 E),
+     сейчас `project show|list` читают env и стейт.
+  7. Задачи 7–8: use-cases в `application/project_admin.py`, CLI — тонкий слой. `init`, `use`,
+     `add`, `remove`, `focus` — сначала превью (`plan_hash`), запись по `--apply`, `--if-hash`
+     необязателен и проверяется (`write.hash_mismatch`); все пять в `_WRITE_COMMANDS`.
+     `init --apply` пишет `.config.json` и `HOME.md` одним `commit_sources` (событие
+     `project.init`) под `.todoc/locks/projects.lock`, создаёт пустые папки каркаса и публикует
+     индекс. Ошибки проверяются через `result.exception.code` (§4.1 E). Подсказки guidance —
+     для `project.invalid_slug|not_found|exists|core_protected`, `layout.not_projects|outside_projects`.
+     Leaf-команд стало 84 (+7; `migrate-flat` — задача 17).
+  Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
+  `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
+  Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
