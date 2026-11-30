@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 74.
+Справочник сгенерирован из дерева Click. Листовых команд: 75.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -53,6 +53,7 @@
 - [`log`](#log)
 - [`plan`](#plan)
 - [`plan apply`](#plan-apply)
+- [`plan portfolio`](#plan-portfolio)
 - [`records`](#records)
 - [`records aggregate`](#records-aggregate)
 - [`records create`](#records-create)
@@ -1278,7 +1279,8 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
-  apply  Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+  apply      Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+  portfolio  Read-only overview of plans and ideas: comparable phases and plan/idea coverage...
 ```
 
 ### plan apply
@@ -1296,6 +1298,32 @@ Options:
                                   [required]
   --expected-digest TEXT          CAS digest the plan must match.
   --idempotency-key TEXT          Replay guard: same key re-applies idempotently.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### plan portfolio
+
+```text
+Usage: todoc plan portfolio [OPTIONS]
+
+  Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --doc-type TEXT                 Document types, separated by | (default: plan|idea|after-plan).
+  --phase TEXT                    Keep items in these phases (open|deferred|done|dropped|unknown);
+                                  coverage is not filtered.
+  --fields TEXT
+  --exclude-fields TEXT
+  --limit INTEGER RANGE           [default: 200; 1<=x<=1000]
+  --cursor TEXT
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

@@ -441,20 +441,20 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 проекция и пагинация — в обработчике). `covers` берётся из front matter
 документа (через `attributes` индекса или разбор, как в `docs list --fields`).
 
-- [ ] **Шаг 1:** падающие юнит-тесты на синтетическом наборе: план A (`active`,
+- [x] **Шаг 1:** падающие юнит-тесты на синтетическом наборе: план A (`active`,
   covers X), план C (`active`, covers X) → `duplicate_assignments`; план B
   (`done`, covers Y; Y `captured`) → `done_plan_open_ideas`; идея Z (`captured`,
   без плана) → `orphan_ideas`; идея W (`planned`, без плана) →
   `planned_without_plan` и `orphan_ideas`; план D covers `doc:ideas/missing.md` →
   `dangling_covers`; `after-plan` `deferred` → фаза `deferred`; статус без
   отображения → `unknown` + предупреждение.
-- [ ] **Шаг 2:** CLI-тест на временном датасете (`init --apply`, копия трёх
+- [x] **Шаг 2:** CLI-тест на временном датасете (`init --apply`, копия трёх
   дескрипторов из `demo/.todoc/doc_types/`, документы из шага 1): точные наборы ID,
   `--phase open` фильтрует `items`, но не `coverage`; `--limit 2` + `--cursor`;
   неизвестный `--doc-type` → `docs.unknown_type`; хеши всех исходников и каталог
   `.todoc/history` после вызова не меняются.
-- [ ] **Шаг 3:** реализация `portfolio.py` и тонкого обработчика; guidance-код.
-- [ ] **Шаг 4:** замер на демо (`--output json | wc -c`, ≤ 16 КБ) и итоговые
+- [x] **Шаг 3:** реализация `portfolio.py` и тонкого обработчика; guidance-код.
+- [x] **Шаг 4:** замер на демо (`--output json | wc -c`, ≤ 16 КБ) и итоговые
   `coverage` — в §8; найденные расхождения статусов не исправлять в этой
   задаче, а перечислить в §8 для решения пользователя. Гейты; коммит
   `feat(plan): plan portfolio — cross-type status overview (BUG-069)`.
@@ -707,6 +707,34 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   прежних выборок не меняются (ограничение 2). Тесты в `tests/cli/test_unified_docs.py`
   (4). На демо `--doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected'
   --origin document` даёт 26 документов: 14 идей, 6 `after-plan`, 6 планов.
+
+- 2026-11-30 — Задача 3 исполнена. `src/todoc/application/portfolio.py`
+  (`build_portfolio`, чистая функция), обработчик `plan portfolio` в `cli.py`,
+  подсказка `portfolio.unmapped_status` в `ru.json`. Тесты: `tests/unit/test_portfolio.py` (4),
+  `tests/cli/test_plan_portfolio_cli.py` (9): точные наборы `coverage`, `--phase`
+  не трогает `coverage` и `counts`, листание курсором, исходники и `.todoc/history`
+  после вызова те же.
+  **Уточнения контракта D5:**
+  1. JSON-зеркала `records/documents/*.json` в обзор не входят: они повторяют свой
+     md-исходник и без статуса дали бы 3 лишних `unknown` на демо.
+  2. `title` по умолчанию не выводится, только по `--fields`. С заголовками ответ
+     на демо — 23 905 байт, без них — **14 965 байт** (критерий 1: ≤ 16 КБ).
+  3. `portfolio.unmapped_status` — одно предупреждение на пару «тип, статус» с
+     числом документов и до 5 примеров, а не по предупреждению на документ.
+  4. `coverage` считается по всем авторским документам базы и не зависит от
+     `--doc-type` и `--phase`: иначе `--doc-type idea` объявлял бы сиротой каждую
+     идею, чей план не попал в выборку. «План» — любой документ с `covers`.
+  **Замер на демо:** 52 документа — `open` 20, `deferred` 6, `done` 25, `dropped` 1,
+  `unknown` 0. `coverage`: `orphan_ideas` — 10 открытых идей без плана, 9 `captured` и 1 `planned`
+  (agent-flows, bitemporal-clocks, context-marking-and-session-mining,
+  dev-lifecycle-flow, entity-to-folder, multi-project-workspace,
+  sqlite-storage-drivers, toggleable-rules, typed-tree-projection,
+  unified-related-entities-search); `planned_without_plan` — 1;
+  `done_plan_open_ideas`, `duplicate_assignments`, `dangling_covers` пусты.
+  **Расхождение для решения пользователя (не исправлено):** идея
+  `ideas/multi-project-workspace.md` — `planned`, а её план
+  `plan/multi-project-workspace.md` (`active`) связан с ней только `derived_from`,
+  без `covers`. Исправление — добавить в план `covers: ["doc:ideas/multi-project-workspace.md"]`.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
