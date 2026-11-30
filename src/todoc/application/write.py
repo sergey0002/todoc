@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from todoc.application.project_scope import namespace_record_id, place_in_project
 from todoc.application.write_guard import guard_source_changes, guard_text_write
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
@@ -245,16 +246,22 @@ def _fill_path_template(template: str, record_id: str, slug: str) -> str:
 
 def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], record: dict[str, Any],
                        existing_ids: set[str], existing_paths: set[str],
-                       schema: dict[str, Any] | None = None) -> WritePlan:
+                       schema: dict[str, Any] | None = None, project: str | None = None) -> WritePlan:
     """Build a WritePlan for a new JSON record (create-only, no-overwrite).
 
     ``schema`` is the entity type's JSON Schema, when the dataset has one: it is
     enforced here so an invalid record cannot be written and only surface on the
     next ``validate``.
+
+    ``project`` (multi-project §4.1 J) namespaces the id (``task:billing-0001``)
+    and places the ``path_template`` result under ``projects/<project>/``.
     """
     dataset_id = dataset["dataset_id"]
     entity_type = str(record.get("entity_type", ""))
     record_id = str(record.get("record_id", ""))
+    if record_id and project is not None:
+        record_id = namespace_record_id(record_id, project)
+        record = {**record, "record_id": record_id}
     if entity_type not in entity_types:
         raise ValidationError(f"Unknown entity_type: {entity_type!r}", "record.unknown_entity_type")
     if not record_id:
@@ -275,7 +282,7 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     # "type:local-part" — split on the first colon only, so an id whose local
     # part itself contains one (``note:2026:11:25``) keeps all of it.
     slug = record_id.split(":", 1)[-1]
-    target = _fill_path_template(path_template, record_id, slug)
+    target = place_in_project(_fill_path_template(path_template, record_id, slug), project)
     if target in existing_paths:
         raise ConflictError(f"Target already exists: {target}", "record.target_exists")
     if target.startswith("../") or "/../" in target or target.startswith("/"):

@@ -75,7 +75,8 @@ from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
 from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, armed_write_scope,
-                                             check_write_paths, group_by_project, parse_projects, project_of,
+                                             check_write_paths, group_by_project, namespace_record_id,
+                                             new_record_project, parse_projects, place_in_project, project_of,
                                              project_rank, resolve_new_path, resolve_scope, scope_allows,
                                              scope_meta)
 from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
@@ -1549,14 +1550,15 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
     """Открывает изменение и снимает базовую линию."""
     _check_action_flags(preview, apply_)
     ctx = _single_context(roots, "change")
-    change_id = change_id_for(title)
+    # Задачи 13–14: изменение открывается в фокус-проекте, id получает его префикс.
+    project = new_record_project(_scope(ctx))
+    change_id = namespace_record_id(change_id_for(title), project)
     path = record_path(ctx.root, change_id)
     if path.exists():
         raise ConflictError(f"Изменение уже существует: {change_id}", "change.id_invalid")
-    project_scope = _scope(ctx)
     base = None
-    if project_scope.layout == "projects":  # задача 13: изменение открывается в фокус-проекте
-        base = ctx.root / resolve_new_path(project_scope, "changes")
+    if project is not None:
+        base = ctx.root / place_in_project("changes", project)
         path = base / change_id.split(":", 1)[-1] / "change.json"
         check_write_paths([path.relative_to(ctx.root).as_posix()])
     artifacts = tuple(resolve_output_within(ctx.root, raw).relative_to(ctx.root).as_posix() for raw in artifact)
@@ -1570,7 +1572,7 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
         raise ConflictError("The change plan is stale.", "write.hash_mismatch")
     if apply_:
         open_change(ctx.root, title, blocked_by=blocked_by, artifacts=artifacts,
-                    baseline=baseline, history=ctx.history_recorder(change_id), base=base)
+                    baseline=baseline, history=ctx.history_recorder(change_id), base=base, change_id=change_id)
     _emit_command_result(ctx, {"change_id": change_id, "path": path.relative_to(ctx.root).as_posix(),
                                "status": "proposed", "artifacts": list(artifacts), "baseline": baseline,
                                "plan_hash": plan_hash, "applied": apply_, "preview": not apply_}, output)
@@ -3145,8 +3147,11 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     existing_ids = {r["record_id"] for r in payload["records"]}
     existing_paths = {d["path"] for d in payload["documents"]}
     schema = _record_schema(ctx, entity_type)
+    project = new_record_project(_scope(ctx))  # задача 14: id и путь — в фокус-проекте
     plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types, record, existing_ids, existing_paths,
-                              schema)
+                              schema, project=project)
+    if project is not None:
+        check_write_paths([plan.target_path])
     _ensure_not_ignored(ctx, plan.target_path)
     plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], plan.to_dict()])
     if_hash = _cas_precondition(if_hash, if_plan_hash)
@@ -3157,7 +3162,10 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
         return
     new_hash = apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
     ctx.ensure_index()
-    _emit_command_result(ctx, {"created": plan.target_path, "new_hash": new_hash, "plan_hash": plan_hash}, output)
+    created = {"created": plan.target_path, "new_hash": new_hash, "plan_hash": plan_hash}
+    if project is not None:
+        created["record_id"] = json.loads(plan.new_content)["record_id"]
+    _emit_command_result(ctx, created, output)
 
 
 @records.command("undo-relation", cls=UnifiedCommand)
@@ -4674,7 +4682,7 @@ def _mutation_options(func: Any) -> Any:
         click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash."),
     )):
         func = decorator(func)
-    return func
+    return scope_options(func)
 
 
 def _queue_context(roots: tuple[str, ...]) -> DatasetContext:
@@ -4711,6 +4719,21 @@ def _queue_failure(exc: QueueFailure, output: str, roots: tuple[str, ...]) -> No
     raise click.exceptions.Exit(exc.exit_code)
 
 
+def _place_new_queue(request: dict[str, Any], project: str | None) -> None:
+    """Multi-project §4.1 J: a new queue gets the focus project's id prefix and folder.
+
+    The request is rewritten before planning, so preview, apply and a replay of the
+    same request agree on the id, the path and the request digest.
+    """
+    payload = request.get("payload")
+    if project is None or not isinstance(payload, dict) or not isinstance(payload.get("record_id"), str):
+        return
+    payload["record_id"] = namespace_record_id(payload["record_id"], project)
+    raw_path = payload.get("path")
+    default = "queues/" + payload["record_id"].split(":", 1)[-1] + ".json"
+    payload["path"] = place_in_project(raw_path if isinstance(raw_path, str) else default, project)
+
+
 def _queue_mutation(roots: tuple[str, ...], output: str, *, operation: str, queue_id: str | None,
                     node_id: str | None, input_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
                     if_plan_hash: str | None, argv: list[str], set_status: str | None = None) -> None:
@@ -4720,6 +4743,8 @@ def _queue_mutation(roots: tuple[str, ...], output: str, *, operation: str, queu
         raise TodocError("Apply requires --if-hash from preview (a replay too).", EXIT_USAGE, "usage.error")
     ctx = _queue_context(roots)
     request = _load_queue_request(input_file)
+    if operation == "create":
+        _place_new_queue(request, new_record_project(_scope(ctx)))
     if set_status is not None and isinstance(request.get("payload"), dict):
         current = request["payload"].setdefault("status", set_status)
         if current != set_status:

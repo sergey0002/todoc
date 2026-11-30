@@ -1312,7 +1312,7 @@ git commit -m "feat(write): focus path resolution, core protection and project c
 - Consumes: `EffectiveScope`, `project_of`.
 - Produces: `namespace_record_id(record_id, project) -> str`; `create_record_plan(..., project: str | None = None)`; в раскладке `projects` `task:0001` → `task:billing-0001`, а `tasks/{slug}.json` → `projects/billing/tasks/billing-0001.json`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import namespace_record_id
@@ -1339,21 +1339,21 @@ def test_records_create_namespaces_id_and_path(projects_root, tmp_path):
     assert out["result"]["created"] == "projects/billing/records/note/billing-0001.json"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k namespace -v`
 Expected: FAIL — `ImportError: cannot import name 'namespace_record_id'`.
 
-- [ ] **Шаг 3: реализовать и подключить**
+- [x] **Шаг 3: реализовать и подключить**
 
 `namespace_record_id`: разделить id по первому `:`, добавить `<project>-` к slug, если префикса ещё нет; `project is None` — no-op. В `create_record_plan` принять `project`; если `project` задан и `path_template` не начинается с `projects/`, итоговый путь — `projects/<project>/<template-result>`; проверки `../` и `existing_paths` выполняются по итоговому пути. В `records_create` определить проект (фокус или `--project`), применить `namespace_record_id` до `create_record_plan` и передать `project`; без фокуса — `project.not_selected`. Тест использует `entity_type: note`, потому что `note` есть в дефолтах `init_dataset`; для `task` из `demo` правило то же (`projects/billing/tasks/billing-0001.json`).
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/write.py src/todoc/cli.py tests/unit/test_project_scope.py tests/cli/test_cli_project.py
@@ -1802,3 +1802,16 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   7. `tests/unit/test_state_taxonomy.py`: папка `projects/` делает датасет проектным, поэтому
      `docs new` там идёт с `--project shop`.
   Гейты: pytest 2748, покрытие 100 %.
+- 2026-11-30, задача 14. Вместо одного `record_target` (§4.1 J) — три маленьких помощника в
+  `project_scope.py`: `new_record_project(scope)` (фокус; `project.not_selected`,
+  `project.all_projects_readonly`), `namespace_record_id` (идемпотентно, режет по первому `:`)
+  и `place_in_project` (префикс `projects/<p>/`, если путь ещё не в проекте). Их используют:
+  1. `records create` — `create_record_plan(..., project=)`; ответ `--apply` несёт итоговый
+     `record_id`.
+  2. `change open` — id `change:<p>-<slug>`, папка `projects/<p>/changes/<p>-<slug>/`. Тест
+     задачи 13 обновлён.
+  3. `queues create` — запрос переписывается до планирования (`payload.record_id` с префиксом,
+     `payload.path` = `projects/<p>/queues/<p>-<slug>.json`), поэтому превью, применение и
+     повтор совпадают по id, пути и дайджесту; `queues._create_path` не менялся. Все мутации
+     очередей получили флаги скоупа через `_mutation_options`.
+  Гейты: pytest 2751, покрытие 100 %.

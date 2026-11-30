@@ -540,6 +540,8 @@ def test_docs_new_prefixes_focus_project(projects_root):
     assert out["result"]["path"] == "projects/billing/ideas/retry.md"
     out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Inbox"))
     assert out["result"]["plan"]["target_path"] == "projects/billing/inbox/inbox.md"
+    assert _error(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Window",
+                       "--all-projects")) == "project.all_projects_readonly"
 
 
 def test_docs_new_explicit_other_active_project(projects_root):
@@ -617,16 +619,57 @@ def test_change_open_goes_to_focus_project(projects_root):
     assert _error(_run(projects_root, "change", "open", "--title", "Nowhere")) == "project.not_selected"
     _json(_run(projects_root, "project", "use", "billing", "--apply"))
     preview = _json(_run(projects_root, "change", "open", "--title", "Fix billing"))
-    assert preview["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    assert preview["result"]["path"] == "projects/billing/changes/billing-fix-billing/change.json"
     out = _json(_run(projects_root, "change", "open", "--title", "Fix billing", "--apply"))
-    assert out["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    assert out["result"]["path"] == "projects/billing/changes/billing-fix-billing/change.json"
     assert (projects_root / out["result"]["path"]).is_file()
-    shown = _json(_run(projects_root, "change", "show", "change:fix-billing"))
+    shown = _json(_run(projects_root, "change", "show", "change:billing-fix-billing"))
     assert shown["result"]["record"]["title"] == "Fix billing"
     assert _error(_run(projects_root, "change", "open", "--title", "Fix billing")) == "change.id_invalid"
-    archived = _json(_run(projects_root, "change", "archive", "change:fix-billing", "--apply"))
+    archived = _json(_run(projects_root, "change", "archive", "change:billing-fix-billing", "--apply"))
     assert archived["result"]["path"].startswith("projects/billing/changes/archive/")
-    assert _json(_run(projects_root, "change", "show", "change:fix-billing"))["result"]["record"]["status"] \
+    assert _json(_run(projects_root, "change", "show", "change:billing-fix-billing"))["result"]["record"]["status"] \
         == "archived"
     assert _code(_run(projects_root, "change", "open", "--title", "Window", "--all-projects")) \
         == "project.all_projects_readonly"
+
+
+def test_records_create_namespaces_id_and_path(projects_root, tmp_path):
+    payload = tmp_path / "note.json"
+    payload.write_text(json.dumps({"schema_version": 1, "record_id": "note:0001",
+                                   "entity_type": "note", "title": "Note"}), encoding="utf-8")
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note",
+                       "--input-file", str(payload))) == "project.not_selected"
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    preview = _json(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload)))
+    assert preview["result"]["plan"]["target_path"] == "projects/billing/records/note/billing-0001.json"
+    out = _json(_run(projects_root, "records", "create", "--entity-type", "note",
+                     "--input-file", str(payload), "--apply"))
+    assert out["result"]["created"] == "projects/billing/records/note/billing-0001.json"
+    assert out["result"]["record_id"] == "note:billing-0001"
+    stored = json.loads((projects_root / out["result"]["created"]).read_text(encoding="utf-8"))
+    assert stored["record_id"] == "note:billing-0001"
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note",
+                       "--input-file", str(payload), "--apply")) == "record.duplicate_id"
+    core = _json(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                      "--project", "core"))
+    assert core["result"]["plan"]["target_path"] == "projects/core/records/note/core-0001.json"
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                       "--all-projects")) == "project.all_projects_readonly"
+
+
+def test_queues_create_goes_to_focus_project(projects_root, tmp_path):
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    request = tmp_path / "queue.json"
+    request.write_text(json.dumps({
+        "request_id": "r1", "actor": {"kind": "agent", "id": "w"}, "expected_revision": 0,
+        "payload": {"record_id": "work_queue:demo", "title": "Demo", "goal": "Check",
+                    "tree": {"nodes": [{"id": "build", "type": "action", "prompt": "Build", "entry": "normal",
+                                        "props": {"required": True, "acceptance": "ok"}}], "edges": []}}}),
+        encoding="utf-8")
+    preview = json.loads(_run(projects_root, "queues", "create", "--input-file", str(request)).output)
+    assert preview["data"]["result"]["queue_id"] == "work_queue:billing-demo"
+    applied = _json(_run(projects_root, *preview["next_actions"][0]["argv"][3:]))
+    assert applied["result"]["applied"] is True
+    stored = json.loads((projects_root / "projects/billing/queues/billing-demo.json").read_text(encoding="utf-8"))
+    assert stored["record_id"] == "work_queue:billing-demo" and "path" not in stored
