@@ -1160,7 +1160,7 @@ git commit -m "feat(records): scope records and relation graph boundaries"
 - Consumes: `scope_allows`, `EffectiveScope`.
 - Produces: дерево и устаревшие документы ограничены активными проектами; `meta.scope` присутствует; закрытые папки не печатаются.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_tree_hides_closed_projects(projects_root):
@@ -1179,21 +1179,21 @@ def test_stale_filters_closed_projects(projects_root):
     assert out["result"]["stale"] == 0
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "tree_hides or stale_filters" -v`
 Expected: FAIL — `projects/crm` присутствует.
 
-- [ ] **Шаг 3: применить скоуп**
+- [x] **Шаг 3: применить скоуп**
 
 В `docs_tree` фильтровать `payload["folders"]` и `payload["documents"]` по `scope_allows` до построения дерева; корень `projects` оставлять только если в нём есть активные дети; `selection` дополнить срезом скоупа. В `stale` фильтровать диагностики по `project_of(diag["path"])`; `--all-projects` отключает фильтр.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_cli_stale.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1771,3 +1771,11 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
      `next_actions` указывает на первый закрытый проект из `boundary`.
   Гейты: pytest 2736 passed, покрытие 100 %, validate 0, linkcheck 0, `render_cli_reference
   --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
+- 2026-11-30, задача 12. `docs tree` фильтрует папки и документы до построения дерева
+  (`_tree_items(project_scope=…)`). Контейнер `projects` остаётся, файлы вне проектов
+  (например, корневой `HOME.md`) скрыты, как в `docs list|search`. Относительный `--within`
+  раскрывается только по существующим папкам активных проектов (`existing_only`, как в
+  поиске). `stale` фильтрует отчёт по проекту владельца (`diag.path`): владелец в активном
+  проекте виден, даже если зависит от файла закрытого проекта. Режимы `--ack|--anchor|--reanchor`
+  не фильтруются, это запись и точечное чтение (задача 13). `meta.scope` у `stale` получил
+  поля скоупа через `_emit_command_result(scope_extra=…)`. Гейты: pytest 2739, покрытие 100 %.

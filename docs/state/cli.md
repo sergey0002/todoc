@@ -924,6 +924,11 @@ Options:
                                   match.
   --tag-in TEXT                   Match at least one tag, separated by |.
   --tag-all TEXT                  Match every tag, separated by |.
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -2589,6 +2594,11 @@ Options:
   --reanchor TEXT                 Rewrite drifted anchors of this markdown owner to current hashes
                                   (preview by default).
   --only TEXT                     With --reanchor: only dependencies on this path.
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

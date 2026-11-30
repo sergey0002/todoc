@@ -455,3 +455,63 @@ def test_relations_graph_does_not_expand_closed_nodes(projects_root):
     out = _json(_run(projects_root, "relations", "graph", "--from", "note:billing-a", "--depth", "3",
                      "--all-projects"))
     assert out["result"]["nodes"] == ["note:billing-a", "note:crm-b", "note:crm-c"]
+
+
+def _tree_paths(node):
+    yield node.get("path")
+    for child in node.get("children", []):
+        yield from _tree_paths(child)
+
+
+def test_tree_hides_closed_projects(projects_root):
+    _note(projects_root, "projects/crm/ideas/c.md", "C")
+    _note(projects_root, "projects/billing/ideas/b.md", "B")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "docs", "tree", "--limit", "1000", "--depth", "10"))
+    paths = set(_tree_paths(out["result"]["root"]))
+    assert {"projects", "projects/billing", "projects/billing/ideas/b.md", "projects/core"} <= paths
+    assert not any(path and path.startswith("projects/crm") for path in paths)
+    assert out["meta"]["scope"]["active_projects"] == ["billing", "core"]
+    flat = _json(_run(projects_root, "docs", "tree", "--view", "flat", "--limit", "1000", "--depth", "10"))
+    assert "projects/crm" not in {item["path"] for item in flat["result"]["items"]}
+    everything = _json(_run(projects_root, "docs", "tree", "--view", "flat", "--limit", "1000",
+                            "--depth", "10", "--all-projects"))
+    assert "projects/crm/ideas/c.md" in {item["path"] for item in everything["result"]["items"]}
+
+
+def test_tree_within_expands_to_active_projects(projects_root):
+    _note(projects_root, "projects/crm/ideas/c.md", "C")
+    _note(projects_root, "projects/billing/ideas/b.md", "B")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "docs", "tree", "--within", "ideas", "--view", "flat"))
+    assert out["meta"]["scope"]["within_resolved"] == ["projects/billing/ideas"]
+    assert [item["path"] for item in out["result"]["items"]] == [
+        "projects/billing/ideas", "projects/billing/ideas/b.md"]
+    assert _code(_run(projects_root, "docs", "tree", "--within", "projects/crm")) == "project.out_of_scope"
+
+
+def _stale_owner(root, owner, source):
+    from todoc.application.staleness import format_anchor, fragment_hash
+
+    target = root / source
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"meta": {"date": "2026-11-01"}}), encoding="utf-8")
+    dep = {"path": source, "pointer": "/meta/date"}
+    anchor = format_anchor({**dep, "hash": fragment_hash(root, dep)[0]})
+    path = root / owner
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f'---\ntitle: Owner\ndoc_type: note\nderived_from: ["{anchor}"]\n---\n\n# Owner\n',
+                    encoding="utf-8")
+    target.write_text(json.dumps({"meta": {"date": "2026-11-30"}}), encoding="utf-8")
+
+
+def test_stale_filters_closed_projects(projects_root):
+    _stale_owner(projects_root, "projects/crm/notes/owner.md", "projects/crm/bench.json")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "stale"))
+    assert out["result"]["stale"] == 0
+    assert out["meta"]["scope"]["active_projects"] == ["billing", "core"]
+    assert _json(_run(projects_root, "stale", "--all-projects"))["result"]["stale"] == 1
+    _stale_owner(projects_root, "projects/billing/notes/owner.md", "projects/crm/other.json")
+    out = _json(_run(projects_root, "stale"))
+    assert out["result"]["stale"] == 1

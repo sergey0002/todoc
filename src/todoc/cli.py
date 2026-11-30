@@ -927,6 +927,7 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
 @click.option("--reanchor", "reanchor_path", default=None,
               help="Rewrite drifted anchors of this markdown owner to current hashes (preview by default).")
 @click.option("--only", "only_dep", default=None, help="With --reanchor: only dependencies on this path.")
+@scope_options
 def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None, severity: str | None,
           ack_path: str | None, reason: str | None, preview: bool, apply_ack: bool,
           if_hash: str | None, expected_hash: str | None, anchor_targets: tuple[str, ...],
@@ -955,11 +956,14 @@ def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None,
     if reanchor_path:
         _stale_reanchor(ctx, reanchor_path, only_dep, apply_ack, expected_hash, output, payload)
         return
-    diagnostics = check_all(ctx.dataset_id, ctx.root, payload, only_path=path)
+    project_scope = _scope(ctx)
+    # Задача 11–12 плана multi-project: отчёт — только по владельцам в активных проектах.
+    diagnostics = [d for d in check_all(ctx.dataset_id, ctx.root, payload, only_path=path)
+                   if _in_scope(project_scope, d.path)]
     if severity:
         diagnostics = [d for d in diagnostics if d.severity == severity]
     _emit_command_result(ctx, {"path": path, "stale": len(diagnostics)}, output,
-             [d.to_dict() for d in diagnostics])
+                         [d.to_dict() for d in diagnostics], scope_extra=_scope_meta(project_scope))
 
 
 def _stale_ack(ctx: DatasetContext, ack_path: str, reason: str | None, apply_ack: bool,
@@ -1119,8 +1123,9 @@ def _check_action_flags(preview: bool, apply_: bool) -> None:
 
 def _emit_command_result(ctx: DatasetContext, result: dict[str, Any], output: str,
                          diagnostics: list[dict[str, Any]] | None = None, *,
-                         next_actions: list[dict[str, Any]] | None = None) -> None:
-    scope = {"dataset_id": ctx.dataset_id, "root": str(ctx.root)}
+                         next_actions: list[dict[str, Any]] | None = None,
+                         scope_extra: dict[str, Any] | None = None) -> None:
+    scope = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), **(scope_extra or {})}
     envelope = Envelope.result({"command": command_name(click.get_current_context()), "scope": scope},
                                result, diagnostics=diagnostics)
     if next_actions is not None:
@@ -2621,6 +2626,7 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--tag", help="Documents with this tag (a|b — any of them); folders stay above a match.")
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
 @click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
+@scope_options
 def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None,
               dir_types_opt: tuple[str, ...], archive_scope: str | None,
               max_depth: int, limit: int, cursor: str | None, match_q: str | None,
@@ -2646,16 +2652,24 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
                                      split_values(part.casefold() for part in tag_all))
         ctx = DatasetContext(resolved[0])
         meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        project_scope = _scope(ctx)
+        meta["scope"].update(_scope_meta(project_scope))
+        scoped_paths = _scoped_within(ctx, project_scope, within_paths, existing_only=True)
+        if scoped_paths != within_paths:
+            meta["scope"]["within_resolved"] = list(scoped_paths)
+            within_paths = scoped_paths
+            tree_root = within_paths[0] if len(within_paths) == 1 else "."
         items, cfg_diags, digest, eff_scope, dir_types = _tree_items(
             ctx, within_paths, max_depth, match_q, dir_types_opt=dir_types_opt, archive_scope=archive_scope,
-            tag_terms=tag_terms,
+            tag_terms=tag_terms, project_scope=project_scope,
         )
         if any(diagnostic["severity"] == "error" for diagnostic in cfg_diags):
             emit(Envelope.collection(meta, [], diagnostics=cfg_diags), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         rows, next_cursor = page(
             items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q,
-                    *([list(tag_terms)] if any(tag_terms) else []), items, cfg_diags],
+                    *([list(tag_terms)] if any(tag_terms) else []), items, cfg_diags,
+                    *([_scope_selection(project_scope)] if project_scope.layout == "projects" else [])],
             limit, cursor,
         )
     except TodocError as exc:
@@ -2680,8 +2694,16 @@ def _tree_items(
     dir_types_opt: tuple[str, ...] = (),
     archive_scope: str | None = None,
     tag_terms: tuple[tuple[str, ...], tuple[str, ...]] = ((), ()),
+    project_scope: EffectiveScope | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str, str, tuple[str, ...]]:
     payload = ctx.read_index(sections=("folders",))
+    if project_scope is not None and project_scope.layout == "projects":
+        # Задача 12: закрытые проекты не печатаются; контейнер ``projects`` остаётся,
+        # пока в нём есть активные дети (у активного проекта всегда есть своя папка).
+        payload = {**payload,
+                   "folders": [f for f in payload["folders"]
+                               if f["path"] == PROJECTS_DIR or _in_scope(project_scope, f["path"])],
+                   "documents": [d for d in payload["documents"] if _in_scope(project_scope, d["path"])]}
     folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
     dir_types = parse_pipe_filter(
         dir_types_opt,
