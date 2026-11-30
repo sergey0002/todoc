@@ -5,7 +5,7 @@ doc_type: bug-report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
-status: open
+status: fixed
 severity: major
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 9000
@@ -125,3 +125,14 @@ tree --query debug                 3246 /  1157
   SKILL.md), BUG-081 (вынос логики) — не дубли.
 - Дубль данных в JSON/markdown (п. 5 фактического поведения) — смена формы
   ответа; вынесено в открытые решения плана skill-manager.
+- 2026-11-30: исправлено Задачей 0 [плана skill-manager](../plan/skill-manager.md)
+  (исполнение по указанию пользователя «делай дальше по плану»). `skills tree`:
+  срез отделён от глубины, папки получают каскадный `count` и `collapsed`,
+  свёрнутые разделы печатаются с `▸`, `next_actions` — «Развернуть раздел»
+  (`skills tree --within <раздел> --depth 1`); диспетчер учит каскаду. Демо:
+  `--depth 1` — 3 раздела (22/2/6), 0 скилов; `--depth 2` — `coding/` со
+  свёрнутыми `env/ git/ review/`, `process/superpowers/ (15) ▸`. Проверки:
+  полный pytest — 2370 passed, покрытие 100 % branch. Тест:
+  `tests/cli/test_cli_skills_tree.py::test_tree_depth_collapses_sections`.
+  Commit: `3d846cd` (`fix(skills): tree --depth collapses sections, cascade dispatcher (BUG-083)`).
+  Дубль данных в ответе (п. 5) не входил в исправление — решение 5 ревизии 4 плана.

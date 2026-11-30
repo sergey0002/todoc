@@ -565,8 +565,11 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
                          EXIT_OPERATION, "skills.not_found")
     if len(skills_list) > 500:  # порог идеи: живой скан всегда, предупреждение вместо индекса
         sys.stderr.write(f"warning: {len(skills_list)} skills in vault — live scan may be slow\n")
-    shown = [s for s in skills_list if show_all or not s.muted]
-    shown = [skill for skill in shown if within_depth(skill.path, scope, max_depth)]
+    base = PurePosixPath(scope)
+    # BUG-083: срез (--within, мьют, --query) отделён от глубины. Глубина
+    # ограничивает только строки скилов, разделы глубже неё сворачиваются.
+    matched = [s for s in skills_list
+               if (show_all or not s.muted) and PurePosixPath(s.path).is_relative_to(base)]
     vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
                                                       prefix="" if vault_rel == "." else vault_rel)
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
@@ -576,9 +579,11 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         matched_sections = {rel for rel, fc in vault_configs.items()
                             if q in " ".join([fc.title, fc.description, "|".join(fc.aliases),
                                               " ".join(fc.tags)]).lower()}
-        shown = [s for s in shown
-                 if q in s.name.lower() or q in s.description.lower() or q in s.path.lower()
-                 or any(s.section == ms or s.section.startswith(ms + "/") for ms in matched_sections)]
+        matched = [s for s in matched
+                   if q in s.name.lower() or q in s.description.lower() or q in s.path.lower()
+                   or any(s.section == ms or s.section.startswith(ms + "/") for ms in matched_sections)]
+    shown = [skill for skill in matched if within_depth(skill.path, scope, max_depth)]
+    cascade, collapsed = _skills_fold(scope, max_depth, [s.path for s in matched])
 
     items = [{"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
               "section": skill.section, "description": skill.description, "muted": skill.muted,
@@ -601,7 +606,7 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     meta.update(complete=True, total=len(items), returned=len(rows),
                 truncated=truncated, next_cursor=next_cursor, max_depth=max_depth)
     projected = [project_fields(item, fields) for item in rows]
-    visible_paths = {item["path"] for item in rows}
+    visible_paths = {item["path"] for item in rows} | (collapsed - {scope})
     visible_section_meta = {
         path: value for path, value in section_meta.items()
         if path in visible_paths or any(found.startswith(path + "/") for found in visible_paths)
@@ -619,28 +624,80 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         data["items"] = projected
     else:
         data["skills"] = projected
+        skill_paths = {item["path"] for item in projected}
+        folder_rows = [{"id": f"folder:{path}", "path": path, "kind": "folder",
+                        "title": PurePosixPath(path).name, **visible_section_meta.get(path, {})}
+                       for path in sorted(collapsed - {scope} - skill_paths)]
         data["root"] = folder_tree(
-            scope, [{**item, "kind": "skill"} for item in projected], folder_metadata=visible_section_meta,
+            scope, [{**item, "kind": "skill"} for item in projected] + folder_rows,
+            folder_metadata=visible_section_meta,
         )
+        _annotate_folds(data["root"], cascade, collapsed)
         if output != "json":
-            data["tree_text"] = _skills_tree_text(rows, data["counts"], truncated, visible_section_meta, fields)
+            data["tree_text"] = _skills_tree_text(rows, data["counts"], truncated, visible_section_meta, fields,
+                                                  cascade=cascade, collapsed=collapsed)
     diagnostics = (config_diags + [{**finding, "severity": "warning"} for finding in relevant_findings])
     if actual_view != view:
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": f"Requested view {view!r}; returned {actual_view!r}."})
     response = Envelope.result(meta, data, diagnostics=diagnostics)
+    vault_argv = [] if vault == "skills" else ["--vault", vault]
+    expand = sorted(collapsed, key=lambda path: _section_sort_key(path, section_meta))[:5]
+    actions = [{"argv": _root_argv(roots) + ["skills", "tree", *vault_argv, "--within", path, "--depth", "1"],
+                "purpose": "Развернуть раздел"} for path in expand]
     if rows:
-        response.next_actions = [
+        actions.append(
             {"argv": _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", rows[0]["path"]],
-             "purpose": "Прочитать SKILL.md выбранного скила"}
-        ]
+             "purpose": "Прочитать SKILL.md выбранного скила"})
+    if actions:
+        response.next_actions = actions
     emit(response, output)
+
+
+def _section_sort_key(section: str, sec_meta: dict[str, dict[str, Any]]) -> tuple[int, str]:
+    order = (sec_meta.get(section) or {}).get("order")
+    return (order if isinstance(order, int) else 10**9, section)
+
+
+def _skills_fold(scope: str, max_depth: int, paths: list[str]) -> tuple[dict[str, int], set[str]]:
+    """BUG-083: каскадные счётчики папок и свёрнутые разделы среза.
+
+    ``cascade[folder]`` — число скилов среза строго внутри папки (по всем
+    глубинам). Свёрнут раздел на границе глубины (относительная глубина ровно
+    ``max_depth``), в поддереве которого есть скил глубже границы; у каждого
+    такого скила ровно один предок на границе, поэтому других свёрнутых узлов нет.
+    """
+    base = PurePosixPath(scope)
+    cascade: dict[str, int] = {}
+    collapsed: set[str] = set()
+    for path in paths:
+        parts = PurePosixPath(path).relative_to(base).parts
+        for depth in range(len(parts)):
+            folder = (base / "/".join(parts[:depth])).as_posix() if depth else scope
+            cascade[folder] = cascade.get(folder, 0) + 1
+        if len(parts) > max_depth:
+            collapsed.add((base / "/".join(parts[:max_depth])).as_posix() if max_depth else scope)
+    return cascade, collapsed
+
+
+def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: set[str]) -> None:
+    """Аддитивно: папкам дерева — ``count`` (каскадный по срезу) и ``collapsed``."""
+    if node["kind"] == "folder":
+        node["count"] = cascade.get(node["path"], 0)
+        node["collapsed"] = node["path"] in collapsed
+    for child in node["children"]:
+        _annotate_folds(child, cascade, collapsed)
 
 
 def _skills_tree_text(shown: list[dict[str, Any]], counts: dict[str, int],
                       truncated: bool, sec_meta: dict[str, dict[str, Any]],
-                      fields: tuple[str, ...]) -> str:
-    """ASCII-дерево как в образце идеи: описания в stdout, [!] для мьюта."""
+                      fields: tuple[str, ...], *, cascade: dict[str, int],
+                      collapsed: set[str]) -> str:
+    """ASCII-дерево как в образце идеи: описания в stdout, [!] для мьюта.
+
+    BUG-083: счётчик раздела — каскадный по всему срезу; раздел на границе
+    глубины со скрытыми скилами печатается свёрнутым: ``имя/ — title (N) ▸``.
+    """
     lines = [f"skills/  ({counts['skills']} skills, {counts['sections']} sections, "
              f"{counts['muted']} muted){' [truncated]' if truncated else ''}"]
     sections: dict[str, list[dict[str, Any]]] = {}
@@ -648,29 +705,27 @@ def _skills_tree_text(shown: list[dict[str, Any]], counts: dict[str, int],
         sections.setdefault(s["section"], []).append(s)
 
     children: dict[str, set[str]] = {}
-    for section in sections.keys() - {""}:
+    for section in (sections.keys() | {c for c in collapsed if c != "."}) - {""}:
         parts = section.split("/")
         for i in range(len(parts)):
             children.setdefault("/".join(parts[:i]), set()).add("/".join(parts[: i + 1]))
 
     def _sec_key(section: str) -> tuple[int, str]:
-        order = (sec_meta.get(section) or {}).get("order")
-        return (order if isinstance(order, int) else 10**9, section)
+        return _section_sort_key(section, sec_meta)
 
     def _render(node: str, depth: int) -> None:
-        # глубина ограничена пре-фильтром shown (_depth < max_depth, P7):
-        # узлы строятся только из префиксов показанных секций — отсечка не нужна
+        # глубина ограничена пре-фильтром shown (P7): узлы строятся только из
+        # префиксов показанных секций и свёрнутых разделов — отсечка не нужна
         own = sorted(sections.get(node, []), key=lambda x: x["path"].lstrip("!"))
         meta = sec_meta.get(node) or {}
-        # BUG-008: счётчик раздела каскадный — own + все скилы подразделов; узел с
-        # непустым поддеревом печатается, даже если собственных скилов/конфига нет
-        cascade = sum(len(v) for k, v in sections.items()
-                      if k == node or k.startswith(node + "/"))
-        if node and (own or meta or cascade):
+        if node:
+            # BUG-008/BUG-083: счётчик раздела каскадный — по всему срезу, включая
+            # скилы глубже границы; узел печатается, даже без своих скилов и конфига
             label = f"{node.split('/')[-1]}/"
             if meta.get("title"):
                 label += f" — {meta['title']}" + (f": {meta['description']}" if meta.get("description") else "")
-            lines.append("  " * depth + f"{label} ({cascade})")
+            fold = " ▸" if node in collapsed else ""
+            lines.append("  " * depth + f"{label} ({cascade.get(node, 0)}){fold}")
         for s in own:
             details = project_fields(s, fields)
             label = details.get("name", details["path"])

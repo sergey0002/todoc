@@ -1,0 +1,248 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "actual_view": "tree",
+        "command": "skills tree",
+        "complete": true,
+        "max_depth": 6,
+        "next_cursor": null,
+        "requested_view": "tree",
+        "returned": 5,
+        "scope": {
+          "dataset_id": "<V>",
+          "vault": "skills",
+          "within": "."
+        },
+        "total": 5,
+        "truncated": false
+      },
+      "result": {
+        "counts": {
+          "muted": 1,
+          "sections": 2,
+          "skills": 5
+        },
+        "dataset_id": "<V>",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "assets": 0,
+                      "children": [],
+                      "context_only": false,
+                      "description": "Пишет commit message.",
+                      "id": "skill:coding/git/commit-message",
+                      "kind": "skill",
+                      "muted": false,
+                      "name": "commit-message",
+                      "path": "coding/git/commit-message",
+                      "refs": 0,
+                      "scripts": 0,
+                      "section": "coding/git"
+                    },
+                    {
+                      "assets": 0,
+                      "children": [],
+                      "context_only": false,
+                      "description": "Мьютнутый: деплой legacy.",
+                      "id": "skill:coding/git/!legacy-deploy",
+                      "kind": "skill",
+                      "muted": true,
+                      "name": "legacy-deploy",
+                      "path": "coding/git/!legacy-deploy",
+                      "refs": 0,
+                      "scripts": 0,
+                      "section": "coding/git"
+                    }
+                  ],
+                  "collapsed": false,
+                  "context_only": true,
+                  "count": 2,
+                  "id": "folder:coding/git",
+                  "kind": "folder",
+                  "path": "coding/git",
+                  "title": "git"
+                },
+                {
+                  "children": [
+                    {
+                      "assets": 0,
+                      "children": [],
+                      "context_only": false,
+                      "description": "Пишет ADR: контекст, решение, последствия.",
+                      "id": "skill:coding/review/adr",
+                      "kind": "skill",
+                      "muted": false,
+                      "name": "adr",
+                      "path": "coding/review/adr",
+                      "refs": 0,
+                      "scripts": 0,
+                      "section": "coding/review"
+                    }
+                  ],
+                  "collapsed": false,
+                  "context_only": true,
+                  "count": 1,
+                  "id": "folder:coding/review",
+                  "kind": "folder",
+                  "path": "coding/review",
+                  "title": "review"
+                }
+              ],
+              "collapsed": false,
+              "context_only": true,
+              "count": 3,
+              "description": "Разработка",
+              "id": "folder:coding",
+              "kind": "folder",
+              "order": 1,
+              "path": "coding",
+              "title": "Кодинг"
+            },
+            {
+              "children": [
+                {
+                  "assets": 0,
+                  "children": [],
+                  "context_only": false,
+                  "description": "Тянет задачу Jira в снимок.",
+                  "id": "skill:docs/jira-fetch",
+                  "kind": "skill",
+                  "muted": false,
+                  "name": "jira-fetch",
+                  "path": "docs/jira-fetch",
+                  "refs": 0,
+                  "scripts": 0,
+                  "section": "docs"
+                },
+                {
+                  "assets": 0,
+                  "children": [],
+                  "context_only": false,
+                  "description": "Ищет заметки по кириллическому запросу.",
+                  "id": "skill:docs/note-search",
+                  "kind": "skill",
+                  "muted": false,
+                  "name": "note-search",
+                  "path": "docs/note-search",
+                  "refs": 0,
+                  "scripts": 0,
+                  "section": "docs"
+                }
+              ],
+              "collapsed": false,
+              "context_only": true,
+              "count": 2,
+              "id": "folder:docs",
+              "kind": "folder",
+              "path": "docs",
+              "title": "docs"
+            }
+          ],
+          "collapsed": false,
+          "context_only": true,
+          "count": 5,
+          "id": "folder:.",
+          "kind": "folder",
+          "path": ".",
+          "title": "."
+        },
+        "section_meta": {
+          "coding": {
+            "description": "Разработка",
+            "order": 1,
+            "title": "Кодинг"
+          }
+        },
+        "skills": [
+          {
+            "assets": 0,
+            "description": "Пишет commit message.",
+            "id": "skill:coding/git/commit-message",
+            "muted": false,
+            "name": "commit-message",
+            "path": "coding/git/commit-message",
+            "refs": 0,
+            "scripts": 0,
+            "section": "coding/git"
+          },
+          {
+            "assets": 0,
+            "description": "Мьютнутый: деплой legacy.",
+            "id": "skill:coding/git/!legacy-deploy",
+            "muted": true,
+            "name": "legacy-deploy",
+            "path": "coding/git/!legacy-deploy",
+            "refs": 0,
+            "scripts": 0,
+            "section": "coding/git"
+          },
+          {
+            "assets": 0,
+            "description": "Пишет ADR: контекст, решение, последствия.",
+            "id": "skill:coding/review/adr",
+            "muted": false,
+            "name": "adr",
+            "path": "coding/review/adr",
+            "refs": 0,
+            "scripts": 0,
+            "section": "coding/review"
+          },
+          {
+            "assets": 0,
+            "description": "Тянет задачу Jira в снимок.",
+            "id": "skill:docs/jira-fetch",
+            "muted": false,
+            "name": "jira-fetch",
+            "path": "docs/jira-fetch",
+            "refs": 0,
+            "scripts": 0,
+            "section": "docs"
+          },
+          {
+            "assets": 0,
+            "description": "Ищет заметки по кириллическому запросу.",
+            "id": "skill:docs/note-search",
+            "muted": false,
+            "name": "note-search",
+            "path": "docs/note-search",
+            "refs": 0,
+            "scripts": 0,
+            "section": "docs"
+          }
+        ],
+        "truncated": false,
+        "vault": "skills"
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [
+      {
+        "argv": [
+          "todoc",
+          "--root",
+          "<ROOT>",
+          "skills",
+          "read",
+          "--vault",
+          "skills",
+          "--path",
+          "coding/git/commit-message"
+        ],
+        "purpose": "Прочитать SKILL.md выбранного скила"
+      }
+    ],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

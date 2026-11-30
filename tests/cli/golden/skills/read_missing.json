@@ -1,0 +1,9 @@
+{
+  "body": {
+    "error": {
+      "code": "skills.not_found",
+      "message": "Skill not found: nope"
+    }
+  },
+  "exit": 1
+}

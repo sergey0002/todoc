@@ -1,0 +1,9 @@
+{
+  "body": {
+    "error": {
+      "code": "attach.exists",
+      "message": "<ROOT>/agent/todoc уже существует; обновление — с --force."
+    }
+  },
+  "exit": 5
+}
