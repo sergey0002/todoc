@@ -233,8 +233,11 @@ def commit_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, kind: str,
     changes = tuple(SourceChange(f.path, f.before, f.after) for f in files)
     result = {}
     try:
+        # §4.1 G: the moved files are the operation's targets; rewritten inbound
+        # links in other (even closed) projects are forced edits and stay allowed.
+        primary = tuple(f.path for f in files if f.before is None or f.after is None)
         result = commit_sources(ctx, changes, kind=kind, change_id=change_id,
-                                reverts_rev=reverts_rev)
+                                reverts_rev=reverts_rev, primary=primary)
         published = publish_sources(ctx, changes)
     except SourceCommitFailure as exc:
         raise MoveFailure(exc.code.replace('source.', 'move.', 1),

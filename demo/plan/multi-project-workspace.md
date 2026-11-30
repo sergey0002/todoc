@@ -941,7 +941,7 @@ git commit -m "feat(cli): project use/add/remove/focus"
 - Consumes: `resolve_scope`, `scope_allows`, `project_rank`.
 - Produces: декоратор `scope_options`; хелперы `_scope(...)` и `_scope_meta(ctx, scope)`; `Envelope.collection(..., groups=None)`; `meta.scope` содержит `dataset_id`, `layout`, `focus_project`, `active_projects`, `scope_source`, `all_projects`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_docs_list_has_scope_block_and_project_field(projects_root):
@@ -963,12 +963,12 @@ def test_closed_project_is_not_listed(projects_root):
     assert out["result"]["items"] == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "scope_block or closed_project" -v`
 Expected: FAIL — неизвестная опция `--project`.
 
-- [ ] **Шаг 3: добавить декоратор, хелперы и `groups`**
+- [x] **Шаг 3: добавить декоратор, хелперы и `groups`**
 
 ```python
 _SCOPE_OPTIONS = (
@@ -989,12 +989,12 @@ def scope_options(fn):
 
 **Курсоры:** в список `selection` каждой коллекции добавить срез скоупа (`focus_project`, `active_projects`, `all_projects`), иначе курсор одной выборки примет выборку другого скоупа.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py src/todoc/output/envelope.py tests/cli/test_cli_project.py
@@ -1015,7 +1015,7 @@ git commit -m "feat(cli): scope flags, scope block and grouped results"
 - Consumes: `scope_allows`, `group_by_project`, `project_rank`.
 - Produces: `FIELDS` содержит `project`; `matching_documents(..., scope=None)`; `list_documents(..., scope=None)`; `search_documents(..., scope=None)`; `result.groups`; `project.out_of_scope`; подсказка `todoc project add <slug>`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def _doc(root, rel, title, body="retry policy"):
@@ -1063,21 +1063,21 @@ def test_explicit_within_closed_project_is_refused(projects_root):
     assert json.loads(result.output)["diagnostics"][0]["code"] == "project.out_of_scope"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "groups or hint or out_of_scope" -v`
 Expected: FAIL — `result.groups` отсутствует.
 
-- [ ] **Шаг 3: применить скоуп и группировку**
+- [x] **Шаг 3: применить скоуп и группировку**
 
 В `matching_documents`/`list_documents` добавить `scope` и фильтровать `scope_allows(scope, doc["project"])`. Сортировать кандидатов по `project_rank` до пагинации. В `docs search` после получения хитов сортировать по `(project_rank, -rank, id)`, строить `groups`; `items` остаётся плоским в том же порядке. `--budget` применяется к `items`; `groups` строятся из уже усечённого списка, `meta.truncated` отражает усечение. Для `docs read` — проверка `scope_allows` до чтения (`project.out_of_scope`). Явный `--within`, называющий закрытый проект, — `project.out_of_scope`. При нулевой выдаче искать по документам вне скоупа (тот же лексический поиск, `limit=1`) и добавлять `next_actions` `todoc project add <slug>`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_docs.py tests/cli/test_unified_lists.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/documents.py src/todoc/application/search.py src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1097,7 +1097,7 @@ git commit -m "feat(docs): scope filter, project field and grouped results"
 - Consumes: `scope_allows`, `group_by_project`.
 - Produces: `records` несут `project`; выборки фильтруются и группируются; `relations graph` для закрытого узла отдаёт `result.boundary = [{id, project, in_active_scope}]`, `nodes` остаются списком строк, подграф не раскрывается.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def _record(root, rel, record_id):
@@ -1127,21 +1127,21 @@ def test_relations_graph_marks_closed_boundary(projects_root):
     assert out["result"]["edges"] == []
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "records_list_filters or boundary" -v`
 Expected: FAIL — `crm` попадает в выдачу, `boundary` отсутствует.
 
-- [ ] **Шаг 3: применить скоуп к записям и графу**
+- [x] **Шаг 3: применить скоуп к записям и графу**
 
 В `service.py` запись получает `"project": project_of(doc["path"])`. В `records_list`/`records_query` фильтровать `payload["records"]` по `scope_allows` до `_select_records`; в `_emit_records_page` добавить `project` в набор полей (`("record_id","entity_type","dataset_id","path","hash","data","project")`) и передавать `groups` из `group_by_project` по уже отобранной странице. В `records_read` — `project.out_of_scope`. В `relations_graph`: если `project_of` узла не проходит `scope_allows`, вернуть `nodes=[from_id]`, `edges=[]`, `boundary` с записью узла и `next_actions` `todoc project add <slug>`; иначе строить граф как раньше.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_relations.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/service.py src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1160,7 +1160,7 @@ git commit -m "feat(records): scope records and relation graph boundaries"
 - Consumes: `scope_allows`, `EffectiveScope`.
 - Produces: дерево и устаревшие документы ограничены активными проектами; `meta.scope` присутствует; закрытые папки не печатаются.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_tree_hides_closed_projects(projects_root):
@@ -1179,21 +1179,21 @@ def test_stale_filters_closed_projects(projects_root):
     assert out["result"]["stale"] == 0
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "tree_hides or stale_filters" -v`
 Expected: FAIL — `projects/crm` присутствует.
 
-- [ ] **Шаг 3: применить скоуп**
+- [x] **Шаг 3: применить скоуп**
 
 В `docs_tree` фильтровать `payload["folders"]` и `payload["documents"]` по `scope_allows` до построения дерева; корень `projects` оставлять только если в нём есть активные дети; `selection` дополнить срезом скоупа. В `stale` фильтровать диагностики по `project_of(diag["path"])`; `--all-projects` отключает фильтр.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_cli_stale.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1214,7 +1214,7 @@ git commit -m "feat(tree): scope docs tree and stale"
 - Consumes: `EffectiveScope`, `project_of`, `scope_allows`.
 - Produces: `ensure_writable(scope, rel_path, *, explicit_core=False)`; `resolve_new_path(scope, rel_path)`; `changes_dirs(root) -> list[Path]`; коды `project.not_selected`, `project.core_readonly`, `project.out_of_scope`, `project.all_projects_readonly`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def test_docs_new_requires_focus_in_projects_layout(projects_root):
@@ -1267,12 +1267,12 @@ def test_change_open_goes_to_focus_project(projects_root):
     assert out["result"]["path"].startswith("projects/billing/changes/")
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "requires_focus or prefixes_focus or core_write or readonly or change_open" -v`
 Expected: FAIL — создание уходит в корень, защиты нет.
 
-- [ ] **Шаг 3: реализовать проверки и разворачивание пути**
+- [x] **Шаг 3: реализовать проверки и разворачивание пути**
 
 `resolve_new_path(scope, rel)`: при `layout == "legacy_flat"` вернуть `rel`; если `rel` начинается с `projects/<slug>/`, проверить `scope_allows` и вернуть как есть; иначе потребовать `focus_project` (`project.not_selected`) и вернуть `projects/<focus>/<rel>`.
 
@@ -1286,12 +1286,12 @@ Expected: FAIL — создание уходит в корень, защиты �
 
 `change open`: `changes_dirs(root)` возвращает `[root/changes, root/projects/*/changes]`; `change_dir` ищет запись во всех; `change_open` пишет в `projects/<focus>/changes/<slug>/` при `layout == "projects"`. `change_apply` перед записью проверяет `ensure_writable` для каждого `record["artifacts"]`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_failures.py tests/cli/test_cli_changes.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/changes.py src/todoc/cli.py tests/cli/test_cli_project.py
@@ -1752,4 +1752,53 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
   `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
   Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
-- 2026-11-29 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
+- 2026-11-30 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
+- 2026-11-30, фаза 3, задачи 9–11 (поручение «делай дальше по плану»). Отклонения от шагов §5:
+  1. Задача 9: флаги `--project/--projects/--all-projects/--no-core` — общий декоратор
+     `scope_options` (§4.1 E), скоуп резолвится один раз на команду (`_scope`). На плоском
+     датасете `meta.scope` прежний (`{dataset_id, within}`), курсоры побайтно те же: ключ скоупа
+     дописывается в `selection` только при раскладке `projects`.
+  2. Задача 10: относительный `--within` раскрывается по активным проектам
+     (`meta.scope.within_resolved`), `projects/<закрытый>` — `project.out_of_scope`. Поиск
+     сортирует попадания по рангу проекта до пагинации и перенумеровывает `rank`. Пустая
+     выдача при совпадениях в закрытом проекте даёт `next_actions` `project add <slug>`.
+  3. Задача 11: поле `project` вычисляется в CLI-проекции (`project_of(path)`), а не пишется
+     в снапшот через `service.py` (как в задаче 1). `records list|query` фильтруют до
+     `_select_records`; `groups` строятся по странице, а `total` берётся по всей выборке.
+     В `relations graph` границей считается любой узел закрытого проекта, а не только
+     стартовый: в `graph_neighbors` добавлен параметр `stop`, такие узлы попадают в граф,
+     но не раскрываются. Проект узла определяется по путям документов и записей.
+     `next_actions` указывает на первый закрытый проект из `boundary`.
+  Гейты: pytest 2736 passed, покрытие 100 %, validate 0, linkcheck 0, `render_cli_reference
+  --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
+- 2026-11-30, задача 12. `docs tree` фильтрует папки и документы до построения дерева
+  (`_tree_items(project_scope=…)`). Контейнер `projects` остаётся, файлы вне проектов
+  (например, корневой `HOME.md`) скрыты, как в `docs list|search`. Относительный `--within`
+  раскрывается только по существующим папкам активных проектов (`existing_only`, как в
+  поиске). `stale` фильтрует отчёт по проекту владельца (`diag.path`): владелец в активном
+  проекте виден, даже если зависит от файла закрытого проекта. Режимы `--ack|--anchor|--reanchor`
+  не фильтруются, это запись и точечное чтение (задача 13). `meta.scope` у `stale` получил
+  поля скоупа через `_emit_command_result(scope_extra=…)`. Гейты: pytest 2739, покрытие 100 %.
+- 2026-11-30, задача 13. Защита записи — общий шов (§4.1 G), а не проверки в каждой команде.
+  1. Декоратор `scope_options` на время команды взводит ленивое «окно записи»
+     (`armed_write_scope`, `ContextVar`). `guard_source_changes` и прочие писатели
+     (`sync`, `change open|archive`, статус изменения) вызывают `check_write_paths`. Без
+     взведённого окна (SDK, `project init`, плоский датасет) проверки нет.
+  2. Флаги скоупа получили и пишущие команды: `docs new|edit|status|move`,
+     `records create|edit|status|undo-relation`, `tags set`, `fix`, `sync`, `revert`,
+     `change open|apply|archive|revert`, `plan apply`. Число leaf-команд не изменилось.
+  3. `core` пишется, если он фокус или явно назван во флагах (`--project core`,
+     `--projects billing|core`). Окно `--all-projects` только для чтения, включая создание.
+     Файл вне `projects/<slug>/` даёт `project.outside_projects`.
+  4. `docs move`: основными целями считаются перемещаемые файлы (созданные или удалённые
+     пути). Переписанные входящие ссылки в закрытых проектах разрешены как вынужденные
+     правки. Отдельного поля `updated_cross_project_refs` в превью пока нет.
+  5. `docs new` и `change open` раскрывают путь через `resolve_new_path` уже в превью.
+     `changes_dirs` = `changes/` + `projects/*/changes/`, id изменений уникальны на весь
+     датасет. Архив создаётся рядом с исходной папкой изменений.
+  6. `sync` без путей (грязные файлы) в раскладке `projects` проверяет все пути: правки в
+     `core` или закрытых проектах требуют соответствующего окна. Guidance для новых кодов
+     — в задаче 18.
+  7. `tests/unit/test_state_taxonomy.py`: папка `projects/` делает датасет проектным, поэтому
+     `docs new` там идёт с `--project shop`.
+  Гейты: pytest 2748, покрытие 100 %.

@@ -23,8 +23,14 @@ class Envelope:
 
     @classmethod
     def collection(cls, meta: dict[str, Any], items: list[dict[str, Any]], *,
-                   diagnostics: list[dict[str, Any]] | None = None) -> Envelope:
-        return cls.result(meta, {"items": items}, diagnostics=diagnostics)
+                   diagnostics: list[dict[str, Any]] | None = None,
+                   groups: list[dict[str, Any]] | None = None) -> Envelope:
+        """``groups`` (multi-project datasets): ``[{project, total, items}]`` in the
+        same order as the flat ``items``; omitted entirely when ``None``."""
+        result: dict[str, Any] = {"items": items}
+        if groups is not None:
+            result["groups"] = groups
+        return cls.result(meta, result, diagnostics=diagnostics)
 
     @classmethod
     def result(cls, meta: dict[str, Any], result: dict[str, Any], *,
@@ -92,6 +98,11 @@ def render(envelope: Envelope, output: str) -> str:
             lines.extend(("result:", str(value["tree_text"]), "", *_table(value["skills"])))
             lines.extend(f"{name}: {field}" for name, field in value.items()
                          if name not in ("tree_text", "skills", "root"))
+        elif envelope.schema_version == 2 and key == "result" and isinstance(value, dict) and "groups" in value:
+            lines.append("result:")
+            for group in value["groups"]:
+                lines.extend(("", f"## {group['project'] or '-'} ({group['total']})", "", *_table(group["items"])))
+            lines.extend(f"{name}: {field}" for name, field in value.items() if name not in ("items", "groups"))
         elif envelope.schema_version == 2 and key == "result" and isinstance(value, dict) and "items" in value:
             lines.extend(("result:", "", *_table(value["items"])))
             lines.extend(f"{name}: {field}" for name, field in value.items() if name != "items")

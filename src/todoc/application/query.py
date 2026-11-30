@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict, deque
+from collections.abc import Callable
 from typing import Any
 
 from todoc.application import temporal
@@ -138,8 +139,12 @@ def aggregate_records(records: list[dict[str, Any]], entity_type: str, metric_fi
 
 def graph_neighbors(relations: list[dict[str, Any]], from_id: str, type_id: str | None = None,
                     depth: int = 1, limit: int | None = 100,
-                    mentions: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
-    """Traverse incident edges by distance and keep their original direction and occurrence."""
+                    mentions: list[dict[str, Any]] | None = None,
+                    stop: Callable[[str], bool] | None = None) -> list[dict[str, Any]]:
+    """Traverse incident edges by distance and keep their original direction and occurrence.
+
+    ``stop(node)`` marks boundary nodes: they are reached but never expanded further.
+    """
     edges = []
     for relation in relations:
         edge = {"type_id": relation["type_id"], "from": relation["source_id"], "to": relation["target_id"]}
@@ -165,7 +170,7 @@ def graph_neighbors(relations: list[dict[str, Any]], from_id: str, type_id: str 
     result = []
     while queue:
         node, distance = queue.popleft()
-        if distance >= depth:
+        if distance >= depth or (stop is not None and stop(node)):
             continue
         for occurrence, edge, other in adjacent[node]:
             if occurrence not in visited_edges:

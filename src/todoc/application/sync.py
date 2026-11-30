@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash
 from todoc.adapters.formats.markdown import parse_markdown
 from todoc.application.history import open_backend, record_write
+from todoc.application.project_scope import check_write_paths
 from todoc.application.validator import stable_id
 from todoc.application.write import bump_front_matter_updated
 from todoc.errors import AccessError, ConflictError, ValidationError
@@ -136,6 +137,8 @@ def sync_files(
 
     if expected_hash is not None and len(targets) != 1:
         raise ValidationError("--if-hash requires exactly one target path.", "sync.if_hash_multi_target")
+    if apply:  # plan multi-project §4.1 G: before the first write, every target in the write window
+        check_write_paths(targets)
 
     backend, _ = open_backend(ctx.root, ctx.dataset)
     store = ctx.history_store

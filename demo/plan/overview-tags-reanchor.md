@@ -5,7 +5,7 @@ doc_type: plan
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
-status: active
+status: done
 tags: [plan, tags, status, overview, staleness, cli, backlog]
 covers: ["doc:ideas/unified-tags-and-tag-graph.md"]
 derived_from: ["ideas/unified-tags-and-tag-graph.md#section:Предложение@sha256:e41b22d714c9d288568b390a068dfab78627e7805ccb099421a0166c3c2812b9"]
@@ -616,7 +616,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 2:** реализация по D10.
 - [x] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
   `fixed`.
-- [ ] **Шаг 4:** заметка в BUG-011; статус — после «да» пользователя; гейты;
+- [x] **Шаг 4:** заметка в BUG-011; статус — после «да» пользователя; гейты;
   коммит `feat(docs): drift hints after status/edit apply (BUG-011)`; PR фазы C.
 
 ### Задача 10: документация и сверка
@@ -627,7 +627,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 3:** в [плане закрытия бэклога](open-bug-backlog-closure.md) отметить
   B1, B3, B4 выполненными со ссылкой сюда; в [BMAD-плане](bmad-wave-planning-skills.md)
   §8 — какие части Задач 2–3 выпущены и с каким интерфейсом (D9, D5).
-- [ ] **Шаг 4:** статус этого плана `done` — только после явного подтверждения
+- [x] **Шаг 4:** статус этого плана `done` — только после явного подтверждения
   пользователя; `validate --all` = 0, linkcheck = 0.
 
 ### Задача 11: сопровождение BUG-075…079 (фаза D)
@@ -878,3 +878,4 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   BUG-075,…,BUG-079` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5; pytest exit 0). Шаг 2 отмечен.
   Шаг 3 (статусы `fixed`) ждёт явного «да» пользователя.
 - 2026-11-29 — Задача 11, шаг 3: по явному подтверждению пользователя BUG-075…079 переведены в `fixed` (заметки с доказательствами в репортах), план очереди и идея — `done`. Фаза D исполнена; статус этого плана (шаг 4) меняется только по отдельному подтверждению.
+- 2026-11-29 — план закрыт как `done` по явному подтверждению пользователя («переноси в дон»). Все шаги отмечены. Шаг 4 Задачи 9 был исполнен раньше (заметка и `fixed` в BUG-011, коммит `0430c56`, PR #115), а чекбокс отмечен только сейчас. Фазы A–D слиты в `master` (PR #111–#121). Гейты на `master` `c3f8aac`: validate 0, check-config 0, linkcheck 0, stale 0, pytest 2717 passed, покрытие 100 %.

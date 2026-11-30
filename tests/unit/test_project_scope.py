@@ -336,3 +336,28 @@ def test_plan_rejects_unknown_action(tmp_path):
     _layout(tmp_path)
     with pytest.raises(ValueError):
         plan_scope_change(tmp_path, "ds", "drop", ("auth",))
+
+
+def test_write_window_rules():
+    from todoc.application.project_scope import (armed_write_scope, check_write_paths, ensure_writable,
+                                                 resolve_new_path)
+
+    flat = EffectiveScope("legacy_flat", None, (), "default")
+    assert resolve_new_path(flat, "inbox/a.md") == "inbox/a.md"
+    ensure_writable(flat, "inbox/a.md")
+    scope = EffectiveScope("projects", "billing", ("billing", "core"), "state")
+    assert resolve_new_path(scope, "ideas/a.md") == "projects/billing/ideas/a.md"
+    assert resolve_new_path(scope, "projects/core/a.md") == "projects/core/a.md"
+    ensure_writable(scope, "projects/core/a.md", explicit_core=True)
+    for path, code in (("HOME.md", "project.outside_projects"), ("projects/core/a.md", "project.core_readonly"),
+                       ("projects/crm/a.md", "project.out_of_scope")):
+        with pytest.raises(AccessError) as caught:
+            ensure_writable(scope, path)
+        assert caught.value.code == code
+    check_write_paths(["projects/crm/a.md"])  # unarmed: no project check
+    with armed_write_scope(lambda: (scope, False)):
+        check_write_paths(["projects/billing/a.md"])
+        with pytest.raises(AccessError):
+            check_write_paths(["projects/crm/a.md"])
+    with armed_write_scope(lambda: None):
+        check_write_paths(["projects/crm/a.md"])

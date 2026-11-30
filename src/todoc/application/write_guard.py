@@ -10,13 +10,18 @@ records change only through their own use-case, which passes its owner in
 ``owner``. Moving identical bytes to another path is not a semantic change and
 stays allowed. Direct editor changes are not intercepted (see ``sync``).
 
-Multi-project write protection (``ensure_writable``) plugs into this seam later.
+Multi-project write protection plugs into the same seam: every changed path
+(or the caller's ``primary`` paths, e.g. the moved files of ``docs move`` but not
+the inbound links it rewrites) goes through
+:func:`todoc.application.project_scope.check_write_paths`, a no-op unless the
+CLI armed a write window.
 """
 from __future__ import annotations
 
 import json
 from typing import Iterable
 
+from todoc.application.project_scope import check_write_paths
 from todoc.errors import AccessError
 
 #: entity_type → the CLI group that owns its semantic transitions.
@@ -44,14 +49,17 @@ def semantic_entity_type(path: str, data: bytes | None) -> str | None:
     return entity_type if entity_type in SEMANTIC_OWNERS else None
 
 
-def guard_source_changes(changes: Iterable[Change], *, route: str, owner: str | None = None) -> None:
+def guard_source_changes(changes: Iterable[Change], *, route: str, owner: str | None = None,
+                         primary: Iterable[str] | None = None) -> None:
     """Refuse generic semantic changes of owned records (``queue.semantic_write_required``).
 
     ``route`` names the generic writer (``edit``, ``create``, ``delete``,
     ``revert``, ``change.apply``, ``move`` ...) for the message; ``owner`` is the
-    entity type whose own use-case performs the write.
+    entity type whose own use-case performs the write. ``primary`` narrows the
+    project check to the operation's own targets (default: every changed path).
     """
     rows = list(changes)
+    check_write_paths(primary if primary is not None else (path for path, _before, _after in rows))
     deleted = {before for _path, before, after in rows if after is None and before is not None}
     created = {after for _path, before, after in rows if before is None and after is not None}
     for path, before, after in rows:
