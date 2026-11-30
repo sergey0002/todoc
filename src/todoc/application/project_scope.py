@@ -27,7 +27,7 @@ from todoc.errors import AccessError, ValidationError
 __all__ = [
     "CORE_PROJECT", "PROJECTS_DIR", "EffectiveScope", "Layout", "dataset_layout", "group_by_project",
     "armed_write_scope", "check_write_paths", "ensure_writable", "list_projects", "namespace_record_id",
-    "new_record_project", "parse_projects", "place_in_project",
+    "new_record_project", "parse_projects", "place_in_project", "scoped_link_candidates",
     "plan_scope_change", "project_of", "project_rank", "project_relative", "resolve_new_path",
     "resolve_scope", "scope_allows", "scope_meta",
 ]
@@ -210,6 +210,23 @@ def place_in_project(rel_path: str, project: str | None) -> str:
     if project is None or project_of(rel_path) is not None:
         return rel_path
     return f"{PROJECTS_DIR}/{project}/{rel_path}"
+
+
+def scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]:
+    """Short-link candidates seen from ``source_path`` (§4.1 H, task 16).
+
+    Own project first, then ``core``; otherwise every candidate (a cross-project
+    short link stays ambiguous). A source outside any project keeps them all.
+    Pure and state-free: ``validate`` never depends on the active window.
+    """
+    project = project_of(source_path)
+    if project is None:
+        return candidates
+    for owner in (project, CORE_PROJECT):
+        narrowed = [path for path in candidates if project_of(path) == owner]
+        if narrowed:
+            return narrowed
+    return candidates
 
 
 def ensure_writable(scope: EffectiveScope, rel_path: str, *, explicit_core: bool = False) -> None:

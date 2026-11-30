@@ -61,11 +61,11 @@ def rewrite_links(text: str, path: str, source: str, target: str, paths: set[str
         if link.target in records:
             continue
         if link.is_wikilink:
-            candidates = _wikilink_candidates(link.target, old_index)
+            candidates = _wikilink_candidates(link.target, old_index, source_path=path)
             if source not in candidates:
                 continue
             name = PurePosixPath(target).name if link.target.endswith(PurePosixPath(source).suffix) else PurePosixPath(target).stem
-            if len(candidates) != 1 or _wikilink_candidates(name, new_index) != [target]:
+            if len(candidates) != 1 or _wikilink_candidates(name, new_index, source_path=new_path) != [target]:
                 raise ValidationError('Ambiguous wikilink.', 'move.wikilink_ambiguous')
             replacement = name
             original = link.target

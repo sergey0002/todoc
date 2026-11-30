@@ -1452,7 +1452,7 @@ git commit -m "feat(skills): cascade scan with project shadowing and disabled_ha
 - Consumes: `project_of`; существующие `_wikilink_candidates`, `resolve_link_target`.
 - Produces: `scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]` — сужает кандидатов до своего проекта, затем до `core`, иначе возвращает всех (плоский датасет). Новая функция не заменяет `resolve_link_target` из `markdown.py`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import scoped_link_candidates
@@ -1479,12 +1479,12 @@ def test_legacy_dataset_keeps_all_candidates():
     assert scoped_link_candidates("notes/c.md", candidates) == candidates
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k link -v`
 Expected: FAIL — `ImportError: cannot import name 'scoped_link_candidates'`.
 
-- [ ] **Шаг 3: реализовать сужение и подключить**
+- [x] **Шаг 3: реализовать сужение и подключить**
 
 `scoped_link_candidates`:
 - `project = project_of(source_path)`; если `None` — вернуть `candidates`;
@@ -1494,12 +1494,12 @@ Expected: FAIL — `ImportError: cannot import name 'scoped_link_candidates'`.
 
 Подключить в трёх местах `validator.py`: `build_mentions` (строка ~202), `_check_link_targets` (~314), `_check_markdown_links` (~373) — после `_wikilink_candidates(...)` применять `scoped_link_candidates(scanned.rel_path, ...)`. Валидация по-прежнему идёт по всему индексу. Ссылка на файл закрытого проекта не считается битой: `markdown.link.project_closed` (`info`) с подсказкой `todoc project add <slug>`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_validator.py tests/unit/test_project_scope.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/validator.py tests/unit/test_validator.py tests/unit/test_project_scope.py
@@ -1830,3 +1830,12 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
      паспортов окна). `validate` проверяет каждое проектное хранилище отдельно, а
      `folder.config.unknown_harness_id` (warning) выдаёт для id без файла.
   Гейты: pytest 2755, покрытие 100 %.
+- 2026-11-30, задача 16 (по §4.1 H, приоритетнее шага 3). `scoped_link_candidates`
+  встроена в единственный резолвер `_wikilink_candidates(..., source_path=)`. Его
+  используют `build_mentions`, проверка якорей, проверка wikilink- и basename-кандидатов в
+  `validator.py`, `docs links` (`read.py` и `cli.py`) и переписывание ссылок в
+  `move_rewrite.py`. Порядок сужения: свой проект → `core` → все кандидаты. Диагностика
+  `markdown.link.project_closed` не вводится: `validate` не зависит от `state.json`, ссылка
+  на существующий файл другого проекта валидна. Короткая ссылка, раньше неоднозначная
+  между проектами, теперь резолвится в свой проект, поэтому её якорь проверяется.
+  Гейты: pytest 2757, покрытие 100 %. Фаза 3 (задачи 9–16) завершена.

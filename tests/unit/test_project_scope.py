@@ -383,3 +383,16 @@ def test_namespace_record_id_adds_project_once():
         with pytest.raises((AccessError, ValidationError)) as caught:
             new_record_project(scope)
         assert caught.value.code == code
+
+
+def test_scoped_link_candidates_prefers_own_project_then_core():
+    from todoc.application.project_scope import scoped_link_candidates
+
+    candidates = ["projects/billing/specs/overview.md", "projects/auth/specs/overview.md",
+                  "projects/core/specs/overview.md"]
+    assert scoped_link_candidates("projects/billing/specs/api.md", candidates) == [
+        "projects/billing/specs/overview.md"]
+    assert scoped_link_candidates("projects/crm/a.md", candidates) == ["projects/core/specs/overview.md"]
+    other = ["projects/auth/guides/setup.md", "projects/crm/guides/setup.md"]
+    assert scoped_link_candidates("projects/billing/specs/api.md", other) == other
+    assert scoped_link_candidates("notes/c.md", ["notes/a.md", "notes/b.md"]) == ["notes/a.md", "notes/b.md"]

@@ -756,3 +756,24 @@ def test_validate_checks_each_project_vault(projects_root):
     assert [d for d in diagnostics if d["code"] == "folder.config.unknown_harness_id"][0]["evidence"] \
         == "doc:projects/core/harness/skills/gone/SKILL.md"
     assert not any("deploy" in d["path"] for d in diagnostics)
+
+
+def test_short_links_resolve_inside_own_project(projects_root):
+    for slug in ("billing", "auth", "core"):
+        _plain(projects_root, f"projects/{slug}/specs/overview.md", body="## Section\n")
+    _plain(projects_root, "projects/crm/guides/setup.md")
+    _plain(projects_root, "projects/auth/guides/setup.md")
+    _plain(projects_root, "projects/billing/specs/api.md",
+           body="[[overview#Section]] [[overview#Missing]] [[setup]]")
+    _plain(projects_root, "projects/crm/notes/n.md", body="[[overview]]")
+    diagnostics = json.loads(_run(projects_root, "validate").output)["diagnostics"]
+    anchors = [d for d in diagnostics if d["code"] == "markdown.anchor_not_found"]
+    # Без сужения [[overview#…]] неоднозначна и якорь не проверялся бы.
+    assert [d["path"] for d in anchors] == ["projects/billing/specs/api.md"]
+    assert "Missing" in anchors[0]["message"]
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    links = _json(_run(projects_root, "docs", "links", "--within", "projects/billing", "--limit", "100"))
+    assert links["result"]["items"] == []  # [[setup]] неоднозначна между проектами, но не битая
+    graph = _json(_run(projects_root, "relations", "graph", "--from", "projects/crm/notes/n.md",
+                       "--all-projects"))
+    assert "projects/core/specs/overview.md" in json.dumps(graph["result"])
