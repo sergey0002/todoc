@@ -1518,10 +1518,10 @@ git commit -m "feat(links): project-local link resolution with core fallback"
 - Test: `tests/unit/test_migrate.py`, `tests/cli/test_cli_project.py`
 
 **Интерфейсы:**
-- Consumes: `plan_move`, `apply_move` из `src/todoc/application/move.py` (план [docs-move-implementation](docs-move-implementation.md)), `dataset_layout`, `project_of`, `scan_and_validate`.
-- Produces: `plan_migration(root: Path, into: str, *, extract_core: bool) -> dict[str, Any]`, `apply_migration(...)`; CLI `todoc project migrate-flat --into <slug> [--extract-core] [--preview/--apply]`; отчёт `moves`, `rewritten_links`, `skipped`.
+- Consumes: `commit_sources`/`publish_sources` (`source_commit.py`), `write_attributes` (`move_rewrite.py`), `editable_link_spans`/`resolve_link_target`, `parse_anchor`/`format_anchor`/`fragment_hash_text`, `dataset_layout`, `scan_and_validate` (overlay/deleted). `plan_move`/`apply_move` **не** используются (см. gate шага 3).
+- Produces: `plan_migration(ctx, into, *, extract_core) -> MigrationPlan`, `apply_migration(ctx, plan, *, if_hash)`; CLI `todoc project migrate-flat --into <slug> [--extract-core] [--preview | --apply --if-hash <plan_hash>]`; отчёт `moves`/`moves_total`, `sections`, `created`, `rewritten_links`/`rewritten`, `skipped`, `warnings`, `plan_hash`, с `--extract-core` — `core_convention`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 import json
@@ -1550,8 +1550,9 @@ def test_migrate_flat_moves_files_and_keeps_links_valid(tmp_path):
     preview = _run(root, "project", "migrate-flat", "--into", "billing")
     assert preview.exit_code == 0, preview.output
     assert (root / "ideas" / "a.md").exists()
+    plan_hash = json.loads(preview.output)["data"]["result"]["plan_hash"]
 
-    applied = _run(root, "project", "migrate-flat", "--into", "billing", "--apply")
+    applied = _run(root, "project", "migrate-flat", "--into", "billing", "--apply", "--if-hash", plan_hash)
     assert applied.exit_code == 0, applied.output
     moved = root / "projects" / "billing" / "ideas" / "a.md"
     assert moved.is_file()
@@ -1563,27 +1564,36 @@ def test_migrate_flat_moves_files_and_keeps_links_valid(tmp_path):
     assert envelope["data"]["result"]["datasets"][0]["diagnostic_count"] == 0
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_migrate.py -k migrate -v`
 Expected: FAIL — `No such command 'migrate-flat'`.
 
-- [ ] **Шаг 3: реализовать план и применение**
+- [x] **Шаг 3: реализовать план и применение**
 
-**Уточнение аудита 2026-11-28 — gate перед задачей 17:** [пересмотренный план docs move](docs-move-implementation.md) даёт в v1 перенос **одного Markdown** в существующую папку; не даёт переноса JSON/CSV/ассетов, создания каталогов/config, виртуального переноса skills и общей batch-транзакции. Поэтому эта задача **не готова к исполнению только по факту появления `apply_move`**. Фазы 1–3 данного плана независимы; задача 17 ждёт отдельного проверяемого контракта пакетной миграции (см. [BUG-074](../bugs/bug-074-move-plan-execution-fixtures.md)).
+**Уточнение аудита 2026-11-28 — gate перед задачей 17 (снят 2026-11-30 batch-контрактом ниже):** [пересмотренный план docs move](docs-move-implementation.md) даёт в v1 перенос **одного Markdown** в существующую папку; не даёт переноса JSON/CSV/ассетов, создания каталогов/config, виртуального переноса skills и общей batch-транзакции. Поэтому эта задача **не готова к исполнению только по факту появления `apply_move`**. Фазы 1–3 данного плана независимы; задача 17 ждёт отдельного проверяемого контракта пакетной миграции (см. [BUG-074](../bugs/bug-074-move-plan-execution-fixtures.md)).
 
 `plan_migration` строит переносы: `skills/`, `skill/`, `guides/`, `glossary/` → `projects/core/...` при `--extract-core`; остальные папки (`ideas`, `plan`, `tasks`, `records`, `bugs`, `specs`, `architecture`, `contracts`, `notes`, `reports`, `changes`, `state`, `.research`) → `projects/<into>/...`. Для целевых проектов план также создаёт `.config.json` (`schema_version: 1`, `title` из slug) и `HOME.md`, если их нет. Это сохраняемый целевой scope, не обещание уже готового одиночного move.
 
 До реализации дополнить этот шаг batch-контрактом: единая old→new map, виртуальные новые каталоги и полный read-set, переиспользование **чистых rewrite helpers** move, поддержка записей/ассетов/skills и active changes, одно preflight-состояние, одна граница коммита/история, общий rollback и один index publish без observation. Нельзя заранее построить независимые `MovePlan` для каждого документа и последовательно выполнить `apply_move`: после первого коммита fingerprint остальных устарел, а исходящие ссылки могут переписываться несколько раз. Также цикл одиночных move не даёт атомарности всей миграции.
 
+**Batch-контракт (2026-11-30, реализован в `src/todoc/application/migrate.py`):**
+
+1. **Map.** Переносится каждая top-level запись DATA_ROOT, кроме `.todoc/`, `.git/`, корневых `.config.json`/`.todocignore`/`.todoc.json`, симлинков, hard-excluded и игнорируемых корневых записей (они остаются на месте и попадают в `skipped` с `reason`). Внутри перенесённой записи переносится **каждый** обычный файл, включая игнорируемые (references/scripts скилов, вложенные `.todocignore` и `.config.json`); игнорируемые едут байт-в-байт. Хост: `--extract-core` → `harness/`, `guides/`, `glossary/`, `constitution/`, `skills/`, `skill/` в `projects/core/`, остальное в `projects/<into>/`; `skills/` → `harness/skills/` (хранилище слоя, задача 15), `skill/` → `harness/skill/`. `--into core` запрещён (`project.core_protected`).
+2. **Переписывание — один проход по исходным байтам** (ссылка переписывается ровно один раз): относительные Markdown-ссылки пересчитываются от нового пути (на перенесённые файлы и на остающиеся в корне), фрагмент и написание сохраняются; ссылка внутри одного проекта байты не меняет. Строковые значения метаданных, равные пути **файла** или `doc:<path>`, следуют map (front matter, JSON-записи, `target` дельт, корневой `.config.json` с `disabled_harness`); значения-папки (теги вроде `plan`) не трогаются. `derived_from`: путь по map, свежесть решается один раз по исходным байтам, свежие якоря пересчитываются по итоговым текстам до неподвижной точки (цепочки A→B→C), устаревшие остаются устаревшими. Wikilinks и `record_id` не меняются. Заякоренные правила корневого `.todocignore` переякориваются (`skills/**/scripts/` → `projects/core/harness/skills/**/scripts/`); правило с wildcard в первом сегменте → `migration.ignore_rules_kept`, смена ignore-статуса файла → `migration.ignore_changed`.
+3. **Preflight до первой записи.** Предусловия: валидный slug, layout ещё flat (`layout.already_projects`), нет явного `layout: legacy_flat` (`layout.explicit_flat`), baseline без ошибок (`migration.baseline_invalid`). Конфликт пути (существующая цель или две записи в один путь, например `skills/x` и `harness/skills/x`) → `migration.target_exists`. Ссылка без доказанного edit span → `migration.link_unsupported`. Открытое изменение, у дельты которого цель меняет байты (base_hash), → `migration.active_change_conflict`. Owned-записи (work_queue) не переписываются (`migration.owned_record_paths_kept`), `guard_source_changes` проверяет пакет. Виртуальная validate по overlay с виртуальным ignore-матчером (слои `.todocignore` из плановых байтов) → `migration.validation_failed`.
+4. **Commit.** `plan_hash` = `selection_key` по полному read-set (путь + digest before/after каждого изменения, включая ассеты и игнорируемые файлы). Apply только с `--if-hash`, под `projects.lock`, с повторным планированием (`write.hash_mismatch` при расхождении). Один `commit_sources` (`kind=project.migrate`, одно событие истории, общий rollback), затем удаление опустевших старых папок (сбой → `kept_dirs`, не фатально) и один `publish_sources`. При откате пустой `projects/` удаляется, иначе layout переключился бы. Ошибка после commit (`source.index_failed`) сообщает `committed: true`.
+
+Проверено на копии `demo/`: 569 переносов, 54 ссылки, 153 метаданных, 167 JSON, 14 `derived_from`, 2 правила ignore; после migrate `validate --all` = 0 и `stale` = 0. Единственная правка копии — schema `term` в demo фиксирует `source_path` как `^glossary/`, и миграция без правки честно отказывает (`migration.validation_failed`).
+
 Добавить тесты `test_migration_batch_rewrites_cross_links_once`, `test_migration_handles_records_assets_and_skills`, `test_migration_mid_batch_failure_restores_all_bytes_and_history`, `test_migration_preview_apply_binds_full_readset`. Каждый проверяет whole-batch manifest и event-count. Конфликт целевого пути → `migration.target_exists` **до** первой записи; виртуальная validate/relations/skills/folder-config проверяется до commit. Ошибки после commit должны честно сообщать применённое состояние. CLI-пример выше (apply без hash) перед реализацией привести к утверждённому batch review-first контракту; не ослаблять hash-guard одиночного move ради прохождения старой фикстуры.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_migrate.py tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/migrate.py src/todoc/cli.py tests/unit/test_migrate.py tests/cli/test_cli_project.py
@@ -1839,3 +1849,12 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   на существующий файл другого проекта валидна. Короткая ссылка, раньше неоднозначная
   между проектами, теперь резолвится в свой проект, поэтому её якорь проверяется.
   Гейты: pytest 2757, покрытие 100 %. Фаза 3 (задачи 9–16) завершена.
+- 2026-11-30, задача 17. `project migrate-flat` реализован как один транзакционный batch
+  (`src/todoc/application/migrate.py`), а не цикл `apply_move`; контракт записан в шаге 3.
+  Отклонения от исходного текста: `plan_migration` принимает `DatasetContext`, а не `root`;
+  apply требует `--if-hash` (review-first); переносятся и игнорируемые файлы внутри секций
+  (иначе ломаются пакеты скилов с вложенным `.todocignore`); `skills/` и `skill/` уходят
+  в `harness/`. Попутно `validator`/`docs links` признают файлы проектного хранилища
+  (`projects/<p>/harness/skills|skill/`) пакетами скилов для ссылок на игнорируемые цели
+  (`is_skill_source`), а проверка игнорируемой цели учитывает overlay. Leaf-команд 100.
+  Гейты: pytest 2783, покрытие 100 %.

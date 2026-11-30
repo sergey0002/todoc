@@ -72,6 +72,7 @@ from todoc.application.action_log import (
     update_call_options,
 )
 from todoc.application.state import get_var, load_state, set_var, unset_var
+from todoc.application.migrate import apply_migration, plan_migration
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
 from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, armed_write_scope,
@@ -94,7 +95,7 @@ from todoc.application.staleness import (anchors_for, check_all, collect_owners,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
 from todoc.domain.models import WritePlan
-from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of,
+from todoc.application.validator import (_basename_index, is_skill_source, _check_meta_fields, _doc_types_of,
                                          _entity_types_of, _load_schemas, _wikilink_candidates,
                                          stable_id, validate_tag_list)
 from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
@@ -2662,7 +2663,7 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
                     kind = "md"
                     exists = target in paths or link.target in record_ids
                     if (not exists and ctx.ignore_matcher.has_rules
-                            and (source.startswith(("skills/", "skill/"))
+                            and (is_skill_source(source)
                                  or doc.get("doc_type") in {"agent-skill", "agent_skill", "skill"})):
                         disk_target = ctx.root / target
                         exists = is_within_root(ctx.root, disk_target) and disk_target.exists()
@@ -4605,6 +4606,42 @@ def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str,
                     if apply_ else
                     [{"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash],
                       "purpose": "Создать проект"}])
+    _emit_command_result(ctx, result, output, next_actions=next_actions)
+
+
+@project.command("migrate-flat", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--into", "into", required=True, help="Slug of the project receiving the flat content.")
+@click.option("--extract-core", is_flag=True,
+              help="Move shared harness/guides/glossary/constitution (and skills/, skill/) to projects/core/.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash (required with --apply).")
+def project_migrate_flat(roots: tuple[str, ...], output: str, no_input: bool, into: str, extract_core: bool,
+                         preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Перенести плоский датасет в projects/<into>/ одной транзакцией (preview → --apply --if-hash)."""
+    _check_action_flags(preview, apply_)
+    if apply_ and if_hash is None:
+        raise TodocError("Review the preview first, then pass its plan_hash with --if-hash.", EXIT_USAGE,
+                         "usage.error")
+    ctx = _project_context(roots)
+    plan = plan_migration(ctx, into, extract_core=extract_core)
+    if apply_:
+        result: dict[str, Any] = apply_migration(ctx, plan, if_hash=if_hash)
+    else:
+        if if_hash is not None and if_hash != plan.plan_hash:
+            raise ConflictError("The migration plan is stale: request a new preview.", "write.hash_mismatch")
+        result = {**plan.report(), "applied": False}
+    argv = _root_argv(roots)
+    next_actions = ([{"argv": argv + ["project", "use", plan.into, "--apply"], "purpose": "Сделать проект фокусом"},
+                     {"argv": argv + ["validate", "--all"], "purpose": "Проверить датасет после миграции"}]
+                    if apply_ else
+                    [{"argv": argv + ["project", "migrate-flat", "--into", plan.into,
+                                      *(["--extract-core"] if extract_core else []),
+                                      "--apply", "--if-hash", plan.plan_hash],
+                      "purpose": "Применить миграцию после проверки отчёта"}])
     _emit_command_result(ctx, result, output, next_actions=next_actions)
 
 
