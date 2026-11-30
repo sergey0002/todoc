@@ -211,6 +211,12 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m 
 # карта папок; по умолчанию отдаёт 50 узлов — смотри truncated/next_cursor
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs tree --root demo --max-depth 2 --limit 200"
 
+# какие теги есть: каталог со счётчиками документов, записей, папок (перед tags set — не плоди синонимы)
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc tags list --root demo --match sec"
+
+# поставить тег: без --apply — preview с expected_hash, затем --apply --if-hash <hash>
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc tags set --root demo --id 'doc:<путь>' --tags 'a|b' --mode add"
+
 # записи entity_type (json); фильтр — --entity-type, не doc_type
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc records list --root demo --entity-type task"
 

@@ -81,6 +81,43 @@ def test_tree_depth_and_scope(root, sample_md):
     assert zero["meta"]["total"] == 1 and zero["result"]["root"]["children"] == []
 
 
+def test_tree_tag_filters_keep_matches_and_their_folders(root):
+    # Сводный план «обзор статусов, каталог тегов, перепривязка якорей», Задача 7 (BUG-056, D8).
+    def doc(path: str, tags: list[str]) -> None:
+        file = root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(f"---\ntitle: {file.stem}\ntags: {json.dumps(tags)}\n---\n\n# {file.stem}\n",
+                        encoding="utf-8")
+
+    doc("a/one.md", ["Security", "cli"])
+    doc("a/deep/two.md", ["security"])
+    doc("a/three.md", ["cli"])
+    doc("b/four.md", ["ops"])
+
+    def paths(*args: str) -> tuple[list[str], dict]:
+        result = _tree(root, "--view", "flat", "--fields", "id,path,kind", *args)
+        assert result.exit_code == 0, result.output
+        body = json.loads(result.stdout)
+        Draft202012Validator(V2_SCHEMA).validate(body)
+        return [item["path"] for item in body["data"]["result"]["items"]], body["data"]["meta"]
+
+    plain, _ = paths()
+    assert "b" in plain and "b/four.md" in plain
+    assert paths("--tag-in", "SECURITY")[0] == [".", "a", "a/deep", "a/deep/two.md", "a/one.md"]
+    assert paths("--tag-all", "security|cli")[0] == [".", "a", "a/one.md"]
+    assert paths("--tag", "ops|cli")[0] == [".", "a", "b", "a/one.md", "a/three.md", "b/four.md"]
+    # папка за границей глубины остаётся, если совпадение глубже
+    assert paths("--tag", "security", "--depth", "1")[0] == [".", "a"]
+    first, meta = paths("--tag-in", "security", "--limit", "2")
+    assert first == [".", "a"] and meta["total"] == 5 and meta["truncated"] is True
+    assert paths("--tag-in", "nothing")[0] == ["."]
+    assert paths("--within", "b", "--tag-in", "cli")[0] == ["b"]
+    cursor = meta["next_cursor"]
+    changed = _tree(root, "--tag-in", "cli", "--limit", "2", "--cursor", cursor)
+    assert changed.exit_code != 0
+    assert paths()[0] == plain
+
+
 def test_tree_cursor_traverses_every_row_and_rejects_scope_changes(root):
     folder = root / "empty"
     folder.mkdir()

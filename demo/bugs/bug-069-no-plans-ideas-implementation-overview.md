@@ -5,7 +5,6 @@ doc_type: bug-report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-tags: [bugs, bug-report, plans, overview]
 bug_id: BUG-069
 status: fixed
 severity: minor

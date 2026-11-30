@@ -502,17 +502,17 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   — строки `{tag, count, docs, records, folders, mirrors}` по D6, отсортированные;
   папки — из `load_folder_configs(root)` (`folder_config.py:117`).
 
-- [ ] **Шаг 1:** падающие юнит-тесты: md-документ и его зеркало с тем же тегом →
+- [x] **Шаг 1:** падающие юнит-тесты: md-документ и его зеркало с тем же тегом →
   `docs: 1, mirrors: 1, count: 1`; запись с `source_path` на несуществующий файл —
   обычная запись; документ индекса с путём записи не считается дважды; тег папки
   из `.config.json`; `Security` и `security` — один тег; `--kind record`
   исключает документы и папки; `--within` режет по пути; сортировка по `count`,
   затем `tag`.
-- [ ] **Шаг 2:** падающий CLI-тест: точные строки каталога на фикстуре;
+- [x] **Шаг 2:** падающий CLI-тест: точные строки каталога на фикстуре;
   `--limit 2` → `truncated: true` и курсор; `--match sec`; `--sort tag`;
   пустой датасет → `items: []`, `ok: true`.
-- [ ] **Шаг 3:** реализация; `next_actions` — пример `tags set` с первым тегом.
-- [ ] **Шаг 4:** на демо: `tags list --root demo --limit 1000` — записать
+- [x] **Шаг 3:** реализация; `next_actions` — пример `tags set` с первым тегом.
+- [x] **Шаг 4:** на демо: `tags list --root demo --limit 1000` — записать
   `total_tags`, топ-10 и размер ответа в §8; проверить дубль `tags:` у `bug-069`
   (R4) и, если валидатор его не ловит, завести репорт (поиск дублей заранее).
   Документация, гейты, коммит `feat(tags): tags list catalog (BUG-056)`.
@@ -530,32 +530,32 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - `plan_tags(current: list[str], given: list[str], mode: str) -> list[str]` —
   `replace|add|remove`, нормализация, удаление дублей с сохранением порядка.
 
-- [ ] **Шаг 1:** падающие тесты `plan_tags` (три режима, дубли, регистр) и
+- [x] **Шаг 1:** падающие тесты `plan_tags` (три режима, дубли, регистр) и
   `validate_tag_list` (длина, формат, больше 8); прежние тесты валидатора
   проходят без правок.
-- [ ] **Шаг 2:** падающие CLI-тесты на каждую цель D7: md — preview не пишет,
+- [x] **Шаг 2:** падающие CLI-тесты на каждую цель D7: md — preview не пишет,
   apply меняет только строку `tags` и `updated`, тело байт-в-байт; запись —
   меняется только `tags`; папка — `.config.json` остаётся валидным для
   `folder_config`; зеркало → `tags.mirror_record` + `next_actions` на исходник;
   неизвестная цель → `tags.target_not_found`; `--if-hash` устарел →
   `write.hash_mismatch`; неверный тег → `tags.invalid` без записи; новый тег →
   `new_tags`; после apply `tags list` видит изменение.
-- [ ] **Шаг 3:** реализация через писатели §3 п. 3.
-- [ ] **Шаг 4:** документация, гейты, коммит `feat(tags): tags set for documents, records, folders (BUG-056)`.
+- [x] **Шаг 3:** реализация через писатели §3 п. 3.
+- [x] **Шаг 4:** документация, гейты, коммит `feat(tags): tags set for documents, records, folders (BUG-056)`.
 
 ### Задача 7: теговый фильтр `docs tree`; закрытие фазы B
 
 **Файлы:** `src/todoc/cli.py` (`docs_tree`), `src/todoc/application/documents.py`,
 `tests/cli/test_unified_docs.py`, `tools/bug_acceptance.py`.
 
-- [ ] **Шаг 1:** падающие тесты по D8: совпавший документ и его родители
+- [x] **Шаг 1:** падающие тесты по D8: совпавший документ и его родители
   остаются, соседняя папка без совпадений исчезает; `--tag-all` — пересечение;
   регистр не важен; `--limit` считает уже отфильтрованные узлы; без флагов
   ответ прежний (сравнение с выводом до изменения).
-- [ ] **Шаг 2:** реализация: те же `--tag`/`--tag-in`/`--tag-all` и
+- [x] **Шаг 2:** реализация: те же `--tag`/`--tag-in`/`--tag-all` и
   `tag_matches` (`src/todoc/application/filters.py:471`), что у `docs list`;
   теги — в ключе курсора.
-- [ ] **Шаг 3:** проба BUG-056: `tags list` exit 0 с `count`/`mirrors`, `tags set`
+- [x] **Шаг 3:** проба BUG-056: `tags list` exit 0 с `count`/`mirrors`, `tags set`
   preview exit 0, `docs tree --tag-in` exit 0 → `fixed`.
 - [ ] **Шаг 4:** заметка в BUG-056, статус — после «да» пользователя; в идее
   [сквозной системы тегов](../ideas/unified-tags-and-tag-graph.md) — абзац «фазы
@@ -753,6 +753,40 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - 2026-11-30 — по решению пользователя: BUG-069 и BUG-058 закрыты (`fixed`);
   в `plan/multi-project-workspace.md` добавлено `covers: ["doc:ideas/multi-project-workspace.md"]`
   — расхождение `planned_without_plan` из замера Задачи 3 устранено. Фаза A закрыта (PR #112).
+
+- 2026-11-30 — Задачи 5–6 (фаза B): `todoc tags list` и `todoc tags set`
+  (`application/tags.py`; общее правило набора `validate_tag_list` в
+  `validator.py`, front matter и `tags set` вызывают его же). Отклонения:
+  (1) задачи сделаны одним коммитом — обе команды делят модуль, тесты и раздел
+  `docs/state/07`; (2) `next_actions` у `tags list` — исполняемый
+  `docs list --tag-in <самый частый тег>`, форма `tags set` — в `purpose`
+  (без цели пример `tags set` неисполним); (3) leaf-команд стало 77 (+2);
+  (4) `--kind` принимает список через `|`; (5) `tags set` без `--tags` в режиме
+  `replace` очищает набор, в `add|remove` — `usage.error`; повторный `--apply`
+  без изменений ничего не пишет (`applied: false`). Папка пишется через
+  `WritePlan` + `apply_write_plan`: ключи и порядок `.config.json` сохраняются,
+  отступ — как в исходном файле (одна строка или 2 пробела).
+  Замер на демо (`tags list --root demo --limit 1000`): `total` 465 тегов,
+  ответ 78 329 байт; по умолчанию (`--limit 200`) — 33 997 байт. Топ-10
+  (`count`, в скобках `mirrors`): bugs 77, bug-report 76 (18), cli 51 (3),
+  skill 39 (1), plan 36 (2), agent-skill 31, competitor-card 30 (30),
+  competitors 30, ideas 27, idea 26. Риск R4 подтвердился шире: повтор ключа
+  front matter молча перекрывается (last wins), `validate` молчит; в демо три
+  файла — BUG-068 и BUG-069 (`tags`), `plan/interop-exports-dmn-asl-rasa.md`
+  (`derived_from`). Дублей репорта не нашлось — заведён
+  [BUG-084](../bugs/bug-084-duplicate-front-matter-key-silent.md) (open);
+  перекрытые первые строки удалены, итоговые значения не изменились.
+
+- 2026-11-30 — Задача 7: `--tag`/`--tag-in`/`--tag-all` в `docs tree`
+  (`tag_filter_terms` и `folders_with_documents` в `application/documents.py`;
+  `docs list` и `docs tree` разбирают теги одной функцией). Отклонения от D8:
+  (1) папка остаётся, если совпадение лежит глубже `--depth` — иначе свёрнутая
+  ветка с совпадением пропала бы; (2) корень области (`.` или `--within`) остаётся
+  и без совпадений, как пустой корень обычного дерева. Ключ курсора меняется
+  только при заданных тегах — курсоры без флагов прежние. Проба BUG-056 → `fixed`
+  (`tags list` 465 тегов, 350 зеркальных вхождений; `tags set` preview,
+  `docs tree --tag-in`, `records list --tag-in` — exit 0). Шаг 4: заметки в
+  BUG-056 и идее записаны, статус — после «да» пользователя.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 

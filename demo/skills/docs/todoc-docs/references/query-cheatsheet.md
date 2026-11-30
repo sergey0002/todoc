@@ -20,6 +20,9 @@ tags: [skill, reference, шпаргалка, чтение, обзор, стат�
 | Поиск | `todoc docs search --root demo --query "термины" --limit 5` |
 | Секция документа | `todoc docs read --root demo --id <id> --section "8. Прогресс и отклонения"` |
 | Диапазон строк | `todoc docs read --root demo --id <id> --line-range 790-805` (дефис!) |
+| Каталог тегов | `todoc tags list --root demo --match sec` (`count` без JSON-зеркал, зеркала — в `mirrors`) |
+| Поставить тег | `todoc tags set --root demo --id doc:<путь> --tags a --tags b --mode add` → `--apply --if-hash <expected_hash>` |
+| Дерево по тегу | `todoc docs tree --root demo --tag-in security --max-depth 2` |
 | Список записей | `todoc records list --root demo --entity-type task --limit 20` (только `entity_type`, не `doc_type`) |
 | Фильтр багов | `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json` |
 | Чтение записи | `todoc records read --root demo --id <record_id>` |
