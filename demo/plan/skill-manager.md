@@ -943,7 +943,7 @@ def render_tree_text(rows: Sequence[Mapping[str, Any]], counts: Mapping[str, int
 `render_tree_text` — перенос `_skills_tree_text` после Задачи 0 дословно
 (включая свёрнутые узлы `▸`).
 
-- [ ] **Шаг 1:** падающие тесты:
+- [x] **Шаг 1:** падающие тесты:
 
 ```python
 def test_router_returns_children_descriptions_only(vault):
@@ -964,9 +964,9 @@ def test_filter_query_matches_section_alias(vault):
   Плюс `test_render_tree_text_matches_todoc_golden`: вход — `items`/`counts`/`section_meta`
   из `tests/fixtures/golden/tree_table.json` (копия эталона Задачи 1); выход равен
   `body` из эталона, без строк конверта.
-- [ ] **Шаг 2:** `pytest tests/test_tree_router.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(tree): filter, counts, router, text tree`.
+- [x] **Шаг 2:** `pytest tests/test_tree_router.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(tree): filter, counts, router, text tree`.
 
 ### Задача 7: `read` — bounded / progressive disclosure
 
@@ -1699,6 +1699,40 @@ exit 0. Ручная сверка паритета на `demo/skills` (32), `dem
   считает отсутствующим полем. Иначе диспетчер todoc с вложенным `metadata` под
   `parse_yaml_lite` получал ложный `skills.bad_metadata`.
 - **Тексты строгих кодов** написаны по-русски, как все сообщения сканера.
+
+**Задача 6 — выполнена (2026-11-30).** В пакете появились `sections.py`
+(`load_section_meta`) и `tree.py`: `match_skills`, `filter_skills`, `vault_counts`,
+`skills_fold`, `fold_sections`, `router`, `section_dicts`, `section_sort_key`,
+`within_depth`, `render_tree_text`. Шаг 2 — `ImportError`. Шаг 4: пакет — 43 passed,
+покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0.
+Эталоны todoc `tree_table` и `tree_sections` скопированы в
+`tests/fixtures/golden/`. Текстовое дерево совпадает с телом `tree_table` побайтно,
+узлы и каскадные счётчики — с деревом `tree_sections`. Ручная сверка с
+`build_skills_tree` на `demo/skills` (32 скила, 3 раздела) дала совпадение строк,
+`folders`, `counts` и текста во всех 200 комбинациях: `within` × `depth` × `query`
+× `--all`.
+Отклонения:
+- **`match_skills`** — срез без глубины, отдельная публичная функция.
+  `filter_skills` — это она же плюс глубина. Без неё `fold_sections` не получить
+  «все совпавшие скилы», а повторять фильтр в адаптере значило бы держать две
+  копии логики.
+- **`fold_sections`**, как `TreeResult.folders` todoc, возвращает предков на всех
+  глубинах, включая сам `within`, а не только «до `max_depth`». Иначе адаптер
+  Задачи 12 не воспроизведёт `folders` и `_annotate_folds`. Граница глубины видна
+  по `collapsed`.
+- **`render_tree_text`** получила keyword-аргументы `cascade` и `collapsed` (как в
+  todoc после Задачи 3) и `root_label="skills"` для автономного vault с другим
+  именем. `section_dicts` переводит `SectionMeta` в словари, которые принимает
+  дерево.
+- **`load_section_meta`** в автономном режиме снисходителен: `aliases` — строка с
+  `|` или список, неверные поля игнорируются, корень vault разделом не считается,
+  dot-каталоги и symlink-папки не обходятся. Валидация `.config.json` остаётся в
+  todoc: адаптер строит `SectionMeta` из `load_folder_configs`.
+- **Фикстура:** раздел `docs` назван `notes` (тест границ I3). При сравнении с
+  `tree_sections` путь `docs` в эталоне заменяется на `notes`; эталона
+  `tree_table` (`--within coding`) это не касается.
+- **Коммит** `feat(skill-manager): tree, router and text tree with parity to todoc`:
+  область `(skill-manager)` по правилу I7 вместо `(tree)` из шага 4.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
