@@ -9,6 +9,9 @@ status: superseded
 derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:518608bdc1cbfb9b422f0035114fafc6f5dd43cb1a060dde21611cc0b6db071a"]
 tags: [plan, cli, metadata, status, harness, performance]
 related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]
+stale_acknowledged_at: "2026-11-30T12:58:19Z"
+stale_ack_reason: "план заменён, источник закрыт; план не сопровождается"
+stale_ack_hashes: ["sha256:f48cca98dac03086714e5251391f8536a4ca34b9577d1177524ae6d6329f9b3f"]
 ---
 
 > **Историческое исследование.** Реализация объединена с единым CLI.
