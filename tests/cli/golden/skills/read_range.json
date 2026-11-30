@@ -1,0 +1,33 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "command": "skills read",
+        "scope": {
+          "dataset_id": "<V>",
+          "path": "coding/git/commit-message/SKILL.md",
+          "vault": "skills"
+        }
+      },
+      "result": {
+        "content": "---\nname: commit-message\ndescription: Пишет commit message.\n",
+        "description": "Пишет commit message.",
+        "hash": "<V>",
+        "muted": false,
+        "name": "commit-message",
+        "path": "coding/git/commit-message/SKILL.md",
+        "truncated": false
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

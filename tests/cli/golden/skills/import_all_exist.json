@@ -1,0 +1,9 @@
+{
+  "body": {
+    "error": {
+      "code": "skills.path_exists",
+      "message": "Все цели существуют (alpha, beta); перезапись запрещена (no-overwrite)."
+    }
+  },
+  "exit": 5
+}

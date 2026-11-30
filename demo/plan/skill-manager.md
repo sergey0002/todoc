@@ -451,7 +451,7 @@ def test_tree_depth_collapses_sections(tmp_path):
 | `import_apply` | то же с `--apply --if-hash <plan_hash из preview>` | 0 |
 | `import_all_exist` | `import_apply` повторно | 5 |
 
-- [ ] **Шаг 1:** написать тест-модуль (ядро ниже; 14 тестов вызывают `check()` с argv из таблицы):
+- [x] **Шаг 1:** написать тест-модуль (ядро ниже; 14 тестов вызывают `check()` с argv из таблицы):
 
 ```python
 # tests/cli/test_skills_characterization.py
@@ -518,14 +518,14 @@ def test_attach_plan_hash_formula(tmp_path):
     assert res["plan_hash"] == selection_key([res["root_embedded"], res["path"], res["manifest"]])
 ```
 
-- [ ] **Шаг 2:** сгенерировать эталоны и прогнать без генерации:
+- [x] **Шаг 2:** сгенерировать эталоны и прогнать без генерации:
   `TODOC_UPDATE_GOLDEN=1 env PYTHONPATH=src python3 -m pytest tests/cli/test_skills_characterization.py -q`,
   затем `env PYTHONPATH=src python3 -m pytest tests/cli/test_skills_characterization.py -q`.
   Ожидается: `16 passed`; в `tests/cli/golden/skills/` 14 файлов.
-- [ ] **Шаг 3:** проверка чувствительности: временно заменить в `cli.py`
+- [x] **Шаг 3:** проверка чувствительности: временно заменить в `cli.py`
   строку `"Прочитать SKILL.md выбранного скила"` на `"x"` → тест `tree_json`
   падает с diff по `next_actions`; откатить (`git checkout src/todoc/cli.py`).
-- [ ] **Шаг 4:** полный прогон: `env PYTHONPATH=src python3 -m pytest -q` —
+- [x] **Шаг 4:** полный прогон: `env PYTHONPATH=src python3 -m pytest -q` —
   0 failed; коммит `test(skills): characterization goldens for skills tree/read/attach/import`.
 
 ### Задача 2: guidance для кодов `skills.*` и `attach.exists` (BUG-080)
@@ -1569,6 +1569,28 @@ markdown-ответ `--depth 1` — 1625 байт, JSON — 3603 байта (б�
 конверт (`meta`, `section_meta` с повтором заголовков разделов, `guidance`,
 `next`). Ужимать форму ответа в Задаче 0 нельзя: это решение 5 ревизии 4
 (отдельно, после Задачи 1). Критерий DoD уточнён: «блок дерева < 1 КБ».
+
+**Задача 1 — выполнена (2026-11-30).** `tests/cli/test_skills_characterization.py`
+и 14 эталонов `tests/cli/golden/skills/*.json`: 16 passed, три прогона подряд
+без генерации стабильны, в эталонах нет абсолютных путей и `dataset-*`.
+Шаг 3: подмена `purpose` «Прочитать SKILL.md выбранного скила» роняет
+`tree_json` (и ещё `tree_table`, `tree_query_alias`, `tree_page2`), откат —
+16 passed. `tree_sections` фиксирует каскад Задачи 0 (`collapsed`, `count`,
+два «Развернуть раздел»). Полный pytest — 2386 passed, покрытие 100 % branch.
+
+Отклонения от кода шага 1:
+- **Ошибки.** Под `CliRunner` `TodocError` всплывает исключением, а конверт
+  ошибки печатает только `main()` — `run()` из плана давал пустое тело для
+  `read_missing`, `attach_exists`, `import_all_exist`. Эталон ошибки —
+  `{"error": {"code", "message"}}` из исключения плюс `exit`. Полный
+  конверт ошибки эталонами не закреплён: общий контракт конверта проверяет
+  подпроцессом `tests/cli/test_cli_contract.py`, guidance для `skills.*` и
+  `attach.exists` с тестами — Задача 2 (BUG-080).
+- **Текстовые тела.** `scrub` работает только по JSON-ключам; в выводе
+  `--output table` `dataset_id` печатается строкой и делал `tree_table`
+  нестабильным. Для текста добавлена замена `dataset-[0-9a-f]{8}` → `<V>`.
+- `aliases` в `.config.json` — строка с разделителем `|` и
+  `schema_version: 1` (контракт `folder_config`), а не список из плана.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 

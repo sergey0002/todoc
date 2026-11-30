@@ -1,0 +1,37 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "command": "skills attach",
+        "scope": {
+          "root": "<ROOT>"
+        }
+      },
+      "result": {
+        "applied": false,
+        "files": 1,
+        "installed": null,
+        "manifest": [
+          {
+            "expected_hash": null,
+            "path": "SKILL.md",
+            "source_hash": "<V>"
+          }
+        ],
+        "path": "<ROOT>/agent/todoc",
+        "plan_hash": "<V>",
+        "root_embedded": "<ROOT>"
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

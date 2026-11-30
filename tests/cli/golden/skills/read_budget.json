@@ -1,0 +1,50 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "command": "skills read",
+        "scope": {
+          "dataset_id": "<V>",
+          "path": "coding/git/commit-message/SKILL.md",
+          "vault": "skills"
+        }
+      },
+      "result": {
+        "content": "---\nname: commit-mes",
+        "description": "Пишет commit message.",
+        "hash": "<V>",
+        "muted": false,
+        "name": "commit-message",
+        "path": "coding/git/commit-message/SKILL.md",
+        "truncated": true
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [
+      {
+        "argv": [
+          "todoc",
+          "--root",
+          "<ROOT>",
+          "skills",
+          "read",
+          "--vault",
+          "skills",
+          "--path",
+          "coding/git/commit-message",
+          "--budget",
+          "82"
+        ],
+        "purpose": "Дочитать содержимое с увеличенным лимитом"
+      }
+    ],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

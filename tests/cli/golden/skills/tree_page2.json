@@ -1,0 +1,132 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "actual_view": "tree",
+        "command": "skills tree",
+        "complete": true,
+        "max_depth": 6,
+        "next_cursor": null,
+        "requested_view": "tree",
+        "returned": 2,
+        "scope": {
+          "dataset_id": "<V>",
+          "vault": "skills",
+          "within": "."
+        },
+        "total": 4,
+        "truncated": false
+      },
+      "result": {
+        "counts": {
+          "muted": 1,
+          "sections": 2,
+          "skills": 5
+        },
+        "dataset_id": "<V>",
+        "root": {
+          "children": [
+            {
+              "children": [
+                {
+                  "assets": 0,
+                  "children": [],
+                  "context_only": false,
+                  "description": "Тянет задачу Jira в снимок.",
+                  "id": "skill:docs/jira-fetch",
+                  "kind": "skill",
+                  "muted": false,
+                  "name": "jira-fetch",
+                  "path": "docs/jira-fetch",
+                  "refs": 0,
+                  "scripts": 0,
+                  "section": "docs"
+                },
+                {
+                  "assets": 0,
+                  "children": [],
+                  "context_only": false,
+                  "description": "Ищет заметки по кириллическому запросу.",
+                  "id": "skill:docs/note-search",
+                  "kind": "skill",
+                  "muted": false,
+                  "name": "note-search",
+                  "path": "docs/note-search",
+                  "refs": 0,
+                  "scripts": 0,
+                  "section": "docs"
+                }
+              ],
+              "collapsed": false,
+              "context_only": true,
+              "count": 2,
+              "id": "folder:docs",
+              "kind": "folder",
+              "path": "docs",
+              "title": "docs"
+            }
+          ],
+          "collapsed": false,
+          "context_only": true,
+          "count": 4,
+          "id": "folder:.",
+          "kind": "folder",
+          "path": ".",
+          "title": "."
+        },
+        "section_meta": {},
+        "skills": [
+          {
+            "assets": 0,
+            "description": "Тянет задачу Jira в снимок.",
+            "id": "skill:docs/jira-fetch",
+            "muted": false,
+            "name": "jira-fetch",
+            "path": "docs/jira-fetch",
+            "refs": 0,
+            "scripts": 0,
+            "section": "docs"
+          },
+          {
+            "assets": 0,
+            "description": "Ищет заметки по кириллическому запросу.",
+            "id": "skill:docs/note-search",
+            "muted": false,
+            "name": "note-search",
+            "path": "docs/note-search",
+            "refs": 0,
+            "scripts": 0,
+            "section": "docs"
+          }
+        ],
+        "truncated": false,
+        "vault": "skills"
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [
+      {
+        "argv": [
+          "todoc",
+          "--root",
+          "<ROOT>",
+          "skills",
+          "read",
+          "--vault",
+          "skills",
+          "--path",
+          "docs/jira-fetch"
+        ],
+        "purpose": "Прочитать SKILL.md выбранного скила"
+      }
+    ],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

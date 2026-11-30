@@ -1,0 +1,112 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "actual_view": "tree",
+        "command": "skills tree",
+        "complete": true,
+        "max_depth": 1,
+        "next_cursor": null,
+        "requested_view": "tree",
+        "returned": 0,
+        "scope": {
+          "dataset_id": "<V>",
+          "vault": "skills",
+          "within": "."
+        },
+        "total": 0,
+        "truncated": false
+      },
+      "result": {
+        "counts": {
+          "muted": 1,
+          "sections": 2,
+          "skills": 5
+        },
+        "dataset_id": "<V>",
+        "root": {
+          "children": [
+            {
+              "children": [],
+              "collapsed": true,
+              "context_only": false,
+              "count": 2,
+              "description": "Разработка",
+              "id": "folder:coding",
+              "kind": "folder",
+              "order": 1,
+              "path": "coding",
+              "title": "Кодинг"
+            },
+            {
+              "children": [],
+              "collapsed": true,
+              "context_only": false,
+              "count": 2,
+              "id": "folder:docs",
+              "kind": "folder",
+              "path": "docs",
+              "title": "docs"
+            }
+          ],
+          "collapsed": false,
+          "context_only": true,
+          "count": 4,
+          "id": "folder:.",
+          "kind": "folder",
+          "path": ".",
+          "title": "."
+        },
+        "section_meta": {
+          "coding": {
+            "description": "Разработка",
+            "order": 1,
+            "title": "Кодинг"
+          }
+        },
+        "skills": [],
+        "truncated": false,
+        "vault": "skills"
+      }
+    },
+    "diagnostics": [],
+    "guidance": {
+      "items": [],
+      "mode": "compact",
+      "profile": "ru"
+    },
+    "next_actions": [
+      {
+        "argv": [
+          "todoc",
+          "--root",
+          "<ROOT>",
+          "skills",
+          "tree",
+          "--within",
+          "coding",
+          "--depth",
+          "1"
+        ],
+        "purpose": "Развернуть раздел"
+      },
+      {
+        "argv": [
+          "todoc",
+          "--root",
+          "<ROOT>",
+          "skills",
+          "tree",
+          "--within",
+          "docs",
+          "--depth",
+          "1"
+        ],
+        "purpose": "Развернуть раздел"
+      }
+    ],
+    "ok": true,
+    "schema_version": 2
+  },
+  "exit": 0
+}

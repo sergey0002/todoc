@@ -1,0 +1,57 @@
+{
+  "body": {
+    "data": {
+      "meta": {
+        "actual_view": "tree",
+        "command": "skills tree",
+        "complete": false,
+        "next_cursor": null,
+        "requested_view": "tree",
+        "returned": 0,
+        "scope": {
+          "dataset_id": "<V>",
+          "vault": "skills",
+          "within": "."
+        },
+        "total": null,
+        "truncated": false
+      },
+      "result": {
+        "items": []
+      }
+    },
+    "diagnostics": [
+      {
+        "code": "skills.missing_front_matter",
+        "dataset_id": "",
+        "evidence": "",
+        "id": "",
+        "location": {
+          "line": 1
+        },
+        "message": "SKILL.md без валидного front matter (name/description).",
+        "path": "broken/x/SKILL.md",
+        "severity": "error",
+        "suggested_fixes": [
+          "Добавьте YAML front matter: name, description."
+        ]
+      }
+    ],
+    "guidance": {
+      "items": [
+        {
+          "code": "skills.missing_front_matter",
+          "docs": [],
+          "hint": "Проверьте синтаксис в справке команды.",
+          "skills": []
+        }
+      ],
+      "mode": "on_error",
+      "profile": "ru"
+    },
+    "next_actions": [],
+    "ok": false,
+    "schema_version": 2
+  },
+  "exit": 6
+}
