@@ -34,7 +34,7 @@ todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress
 | [BUG-008: skills tree показывает счётчик только собственных скилов раздела](../bugs/bug-008--skills-tree-section-count-own-only.md) | fixed |
 | [BUG-009: docs suggest нормирует score к максимуму — единственный кандидат всегда 1.0](../bugs/bug-009--suggest-score-normalized-to-max.md) | fixed |
 | [BUG-010: диагностика конфигов без location при unicode-escape ключе](../bugs/bug-010--config-location-unicode-escape.md) | fixed |
-| [BUG-011: дрейф derived_from при смене статуса/тела исходника требует ручного ре-анкоринга](../bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) | open |
+| [BUG-011: дрейф derived_from при смене статуса/тела исходника требует ручного ре-анкоринга](../bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) | fixed |
 | [BUG-012: history-ревизии мутирующих команд загрязняют git-статус](../bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md) | fixed |
 | [BUG-013: неоднородные id и output-контракты — резолв идентификатора требует ручного grep](../bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md) | fixed |
 | [BUG-014: docs edit --preview не показывает нумерацию результата](../bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md) | fixed |
