@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, queue, plan, audit]
@@ -60,3 +60,4 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   `tests/unit/test_source_commit.py::test_queue_metadata_roundtrip`; `tests/unit/test_source_commit.py::test_move_error_contract_unchanged`; `tests/unit/test_source_commit.py::test_commit_lock_order`; `tests/unit/test_queue_write.py::test_queue_postcommit_failure_and_replay`; `tests/unit/test_queue_assets.py::test_control_install_reloads_context`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_index_failure_replay`. Проба `tools/bug_acceptance.py --only BUG-079` → `fixed`
   (5/5, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
   Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
+- 2026-11-29: после слияния в `master` (PR #119, `2877fc1`) проба `bug_acceptance.py --only BUG-079` → `fixed`; статус `fixed` установлен по явному подтверждению пользователя («Да, закрыть всё»).

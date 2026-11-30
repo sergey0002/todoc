@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, queue, plan, audit]
@@ -65,3 +65,4 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   `tests/unit/test_queue_execution.py::test_cli_error_routes_to_recovery`; `tests/unit/test_queue_execution.py::test_error_falls_back_to_user`; `tests/unit/test_queue_execution.py::test_used_handler_falls_back_without_losing_error`; `tests/cli/test_cli_queues.py::test_invalid_queue_mutation_does_not_route`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_no_available_step_explains_block` (unmatched → `awaiting_user`, отработавший обработчик → новый узел `repeat_of`). Проба `tools/bug_acceptance.py --only BUG-075` → `fixed`
   (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
   Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
+- 2026-11-29: после слияния в `master` (PR #119, `2877fc1`) проба `bug_acceptance.py --only BUG-075` → `fixed`; статус `fixed` установлен по явному подтверждению пользователя («Да, закрыть всё»).

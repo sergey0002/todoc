@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, queue, plan, audit]
@@ -68,3 +68,4 @@ config.py:202–212 устанавливает assets через init, не го
   `tests/unit/test_queue_assets.py::test_custom_entity_type_directory_install`; `tests/unit/test_queue_assets.py::test_modified_or_partial_bundle_refused`; `tests/cli/test_cli_queues.py::test_docs_json_edit_cannot_bypass`; `tests/cli/test_cli_queues.py::test_entity_type_change_cannot_bypass`; `tests/cli/test_cli_queues.py::test_sync_reports_invalid_external_state`. Проба `tools/bug_acceptance.py --only BUG-078` → `fixed`
   (5/5, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
   Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
+- 2026-11-29: после слияния в `master` (PR #119, `2877fc1`) проба `bug_acceptance.py --only BUG-078` → `fixed`; статус `fixed` установлен по явному подтверждению пользователя («Да, закрыть всё»).

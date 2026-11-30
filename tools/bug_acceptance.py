@@ -810,6 +810,43 @@ def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"validate exit={code} duplicate_key hits={len(hits)}")
 
 
+def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
+    from todoc.output.guidance import _catalog
+
+    emitted: set[str] = set()
+    for py in (REPO / "src" / "todoc").rglob("*.py"):
+        emitted |= set(re.findall(r'"((?:skills|attach)\.[a-z_]+)"', py.read_text(encoding="utf-8")))
+    catalog = _catalog()
+    missing = sorted(code for code in emitted if code not in catalog)
+    code, body, _ = call(ctx.live, "skills", "read", "--path", "no-such-skill-probe")
+    items = ((body or {}).get("guidance") or {}).get("items") or [{}]
+    live_ok = (code != 0 and codes(body) == ["skills.not_found"]
+               and items[0].get("hint") != catalog["usage.error"]
+               and items[0].get("docs") == ["doc:state-skills-vault"])
+    ok = bool(emitted) and not missing and live_ok
+    return (FIXED if ok else OPEN,
+            f"codes={len(emitted)} missing={missing} skills read exit={code} live_hint_ok={live_ok}")
+
+
+def probe_bug_081(ctx: Ctx) -> tuple[str, str]:
+    import inspect
+
+    import todoc.application.skills as skills_mod
+    from todoc import cli as cli_mod
+
+    forbidden = ("scan_skills", "shutil", "hashlib", "rglob", "file_hash", "atomic_write",
+                 "selection_key", "read_verified_text")
+    fat = {name: [t for t in forbidden if t in inspect.getsource(getattr(cli_mod, name).callback)]
+           for name in ("skills_tree", "skills_read", "skills_attach", "skills_import")}
+    fat = {name: tokens for name, tokens in fat.items() if tokens}
+    usecases = ("build_skills_tree", "render_tree_text", "read_skill", "plan_attach", "apply_attach",
+                "plan_import", "apply_import", "vault_diagnostics")
+    missing = [name for name in usecases if not callable(getattr(skills_mod, name, None))]
+    code, body, _ = call(ctx.live, "skills", "tree", "--limit", "1")
+    ok = not fat and not missing and code == 0 and bool(result(body).get("counts", {}).get("skills"))
+    return (FIXED if ok else OPEN, f"fat_handlers={fat} missing_usecases={missing} skills tree exit={code}")
+
+
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
     return lambda ctx: (MANUAL, evidence)
 
@@ -873,8 +910,8 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
         Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
         Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
-        Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", manual("skill-manager plan Task 2 (guidance for skills.* codes)")),
-        Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", manual("skill-manager plan Task 3 (skills use-cases out of cli.py)")),
+        Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
+        Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
         Probe("BUG-076", "bugs/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
         Probe("BUG-077", "bugs/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),

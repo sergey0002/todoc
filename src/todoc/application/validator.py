@@ -810,16 +810,11 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
     scanner returns vault-relative dict diagnostics — here they become house
     Diagnostic objects with dataset binding and root-relative paths.
     """
-    vault = root / "skills"
-    if not vault.is_dir():
-        return []
-    from todoc.application.skills import scan_skills, validate_skills
+    from todoc.application.skills import vault_diagnostics
 
-    skills, vault_diags = scan_skills(vault, ignore_matcher=ignore_matcher, vault_rel="skills")
-    vault_diags.extend(validate_skills(vault, skills))
     out: list[Diagnostic] = []
-    for d in vault_diags:
-        path = f"skills/{d['path']}"
+    for d in vault_diagnostics(root, "skills", ignore_matcher=ignore_matcher):
+        path = d["path"]
         out.append(Diagnostic(
             dataset_id=dataset_id,
             id=stable_id(path, d["code"], d["message"]),

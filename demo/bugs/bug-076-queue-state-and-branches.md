@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, queue, plan, audit]
@@ -60,3 +60,4 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   `tests/unit/test_queue_model.py::test_unresolved_branch_is_not_inactive`; `tests/unit/test_queue_model.py::test_selected_branch_join`; `tests/unit/test_queue_execution.py::test_repair_does_not_complete_required_source`; `tests/unit/test_queue_execution.py::test_human_answer_needs_no_fake_file`. Проба `tools/bug_acceptance.py --only BUG-076` → `fixed`
   (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
   Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
+- 2026-11-29: после слияния в `master` (PR #119, `2877fc1`) проба `bug_acceptance.py --only BUG-076` → `fixed`; статус `fixed` установлен по явному подтверждению пользователя («Да, закрыть всё»).

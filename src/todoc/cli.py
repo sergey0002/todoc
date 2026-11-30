@@ -17,7 +17,7 @@ import click
 from todoc import __version__
 from todoc.adapters.filesystem.ignore import SYSTEM_CONTROL_FILES, SYSTEM_RESERVED_DIRS
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root, read_verified_text
-from todoc.application.policy import resolve_output_within, within_root
+from todoc.application.policy import resolve_output_within
 from todoc.application.read import (LexicalRetriever, document_read_failures,
                                    fit_search_items, relations_tree_text)
 from todoc.adapters.formats.jsonfmt import parse_json
@@ -37,10 +37,10 @@ from todoc.application.flow_view import build_flow_view
 from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl,
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
-from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_line_start, folder_tree,
+from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, folder_tree,
                                          folders_with_documents, list_documents, matching_documents,
                                          normalize_scope, tag_filter_terms,
-                                         normalize_scopes, parse_line_range, project_document,
+                                         normalize_scopes, project_document,
                                          select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
 from todoc.application.portfolio import (ALL_PHASES, DEFAULT_TYPES as PORTFOLIO_TYPES,
@@ -80,7 +80,8 @@ from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELD
 from todoc.application.write_guard import guard_text_write, refuse_owned_record
 from todoc.application.queues import (QueueFailure, apply_queue_operation, apply_queue_type_install,
                                       plan_queue_operation, plan_queue_type_install)
-from todoc.application.skills import scan_skills
+from todoc.application.skills import (TreeRequest, apply_attach, apply_import, build_skills_tree, plan_attach,
+                                     plan_import, read_skill, render_tree_text, section_sort_key)
 from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
@@ -97,7 +98,7 @@ from todoc.application.write import (apply_undo_relation, apply_write_plan,
                                      plan_edit_ops, plan_undo_relation, rel_todoc,
                                      resolve_document_template, slugify, utc_date)
 from todoc.config import build_type_scaffold, init_dataset
-from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
+from todoc.errors import (EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
 from todoc.output.envelope import Envelope, emit
 from todoc.output.guidance import guidance_for
@@ -571,49 +572,15 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         include, exclude, structural=("id", "path"),
     )
     ctx = _single_context(roots, "skills")
-    vault_root = resolve_output_within(ctx.root, vault)
+    _, tree = build_skills_tree(ctx, TreeRequest(vault, within or ".", query, show_all, max_depth))
     scope = normalize_scope(within or ".")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "within": scope}
-    vault_rel = vault_root.relative_to(ctx.root).as_posix()
-    skills_list, scan_diags = scan_skills(vault_root, ignore_matcher=ctx.ignore_matcher,
-                                          vault_rel="" if vault_rel == "." else vault_rel)
-    if not vault_root.is_dir():
-        raise TodocError(f"Хранилище скилов не найдено: {vault}/ (DATA_ROOT: {ctx.root})",
-                         EXIT_OPERATION, "skills.not_found")
-    if len(skills_list) > 500:  # порог идеи: живой скан всегда, предупреждение вместо индекса
-        sys.stderr.write(f"warning: {len(skills_list)} skills in vault — live scan may be slow\n")
-    base = PurePosixPath(scope)
-    # BUG-083: срез (--within, мьют, --query) отделён от глубины. Глубина
-    # ограничивает только строки скилов, разделы глубже неё сворачиваются.
-    matched = [s for s in skills_list
-               if (show_all or not s.muted) and PurePosixPath(s.path).is_relative_to(base)]
-    vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
-                                                      prefix="" if vault_rel == "." else vault_rel)
-    section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
-                    for rel, fc in vault_configs.items()}
-    if query:
-        q = query.lower()
-        matched_sections = {rel for rel, fc in vault_configs.items()
-                            if q in " ".join([fc.title, fc.description, "|".join(fc.aliases),
-                                              " ".join(fc.tags)]).lower()}
-        matched = [s for s in matched
-                   if q in s.name.lower() or q in s.description.lower() or q in s.path.lower()
-                   or any(s.section == ms or s.section.startswith(ms + "/") for ms in matched_sections)]
-    shown = [skill for skill in matched if within_depth(skill.path, scope, max_depth)]
-    cascade, collapsed = _skills_fold(scope, max_depth, [s.path for s in matched])
-
-    items = [{"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
-              "section": skill.section, "description": skill.description, "muted": skill.muted,
-              "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets}
-             for skill in shown]
-    relevant_findings = [
-        finding for finding in scan_diags
-        if within_depth(PurePosixPath(finding["path"]).parent.as_posix(), scope, max_depth)
-    ]
-    lost_source = [finding for finding in relevant_findings
-                   if finding["code"] in ("skills.missing_front_matter", "access.outside_data_root")]
-    if lost_source:
-        emit(Envelope.collection(meta, [], diagnostics=lost_source), output)
+    if tree.large_vault:  # порог идеи: живой скан всегда, предупреждение вместо индекса
+        sys.stderr.write(f"warning: {tree.counts['skills']} skills in vault — live scan may be slow\n")
+    items, section_meta = tree.items, tree.section_meta
+    cascade, collapsed = tree.cascade, tree.collapsed
+    if tree.lost_source:
+        emit(Envelope.collection(meta, [], diagnostics=tree.lost_source), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
     rows, next_cursor = page(
         items, [2, "skills tree", ctx.dataset_id, vault, scope, query, show_all, max_depth,
@@ -631,9 +598,7 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     data = {
         "dataset_id": ctx.dataset_id,
         "vault": vault,
-        "counts": {"skills": len(skills_list),
-                   "sections": len({s.section.split("/")[0] for s in skills_list if s.section}),
-                   "muted": sum(1 for s in skills_list if s.muted)},
+        "counts": tree.counts,
         "section_meta": visible_section_meta,
         "truncated": truncated,
     }
@@ -651,15 +616,15 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         )
         _annotate_folds(data["root"], cascade, collapsed)
         if output != "json":
-            data["tree_text"] = _skills_tree_text(rows, data["counts"], truncated, visible_section_meta, fields,
-                                                  cascade=cascade, collapsed=collapsed)
-    diagnostics = (config_diags + [{**finding, "severity": "warning"} for finding in relevant_findings])
+            data["tree_text"] = render_tree_text(rows, data["counts"], truncated, visible_section_meta, fields,
+                                                 cascade=cascade, collapsed=collapsed)
+    diagnostics = tree.config_diags + tree.warnings
     if actual_view != view:
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": f"Requested view {view!r}; returned {actual_view!r}."})
     response = Envelope.result(meta, data, diagnostics=diagnostics)
     vault_argv = [] if vault == "skills" else ["--vault", vault]
-    expand = sorted(collapsed, key=lambda path: _section_sort_key(path, section_meta))[:5]
+    expand = sorted(collapsed, key=lambda path: section_sort_key(path, section_meta))[:5]
     actions = [{"argv": _root_argv(roots) + ["skills", "tree", *vault_argv, "--within", path, "--depth", "1"],
                 "purpose": "Развернуть раздел"} for path in expand]
     if rows:
@@ -671,32 +636,6 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
     emit(response, output)
 
 
-def _section_sort_key(section: str, sec_meta: dict[str, dict[str, Any]]) -> tuple[int, str]:
-    order = (sec_meta.get(section) or {}).get("order")
-    return (order if isinstance(order, int) else 10**9, section)
-
-
-def _skills_fold(scope: str, max_depth: int, paths: list[str]) -> tuple[dict[str, int], set[str]]:
-    """BUG-083: каскадные счётчики папок и свёрнутые разделы среза.
-
-    ``cascade[folder]`` — число скилов среза строго внутри папки (по всем
-    глубинам). Свёрнут раздел на границе глубины (относительная глубина ровно
-    ``max_depth``), в поддереве которого есть скил глубже границы; у каждого
-    такого скила ровно один предок на границе, поэтому других свёрнутых узлов нет.
-    """
-    base = PurePosixPath(scope)
-    cascade: dict[str, int] = {}
-    collapsed: set[str] = set()
-    for path in paths:
-        parts = PurePosixPath(path).relative_to(base).parts
-        for depth in range(len(parts)):
-            folder = (base / "/".join(parts[:depth])).as_posix() if depth else scope
-            cascade[folder] = cascade.get(folder, 0) + 1
-        if len(parts) > max_depth:
-            collapsed.add((base / "/".join(parts[:max_depth])).as_posix() if max_depth else scope)
-    return cascade, collapsed
-
-
 def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: set[str]) -> None:
     """Аддитивно: папкам дерева — ``count`` (каскадный по срезу) и ``collapsed``."""
     if node["kind"] == "folder":
@@ -704,57 +643,6 @@ def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: se
         node["collapsed"] = node["path"] in collapsed
     for child in node["children"]:
         _annotate_folds(child, cascade, collapsed)
-
-
-def _skills_tree_text(shown: list[dict[str, Any]], counts: dict[str, int],
-                      truncated: bool, sec_meta: dict[str, dict[str, Any]],
-                      fields: tuple[str, ...], *, cascade: dict[str, int],
-                      collapsed: set[str]) -> str:
-    """ASCII-дерево как в образце идеи: описания в stdout, [!] для мьюта.
-
-    BUG-083: счётчик раздела — каскадный по всему срезу; раздел на границе
-    глубины со скрытыми скилами печатается свёрнутым: ``имя/ — title (N) ▸``.
-    """
-    lines = [f"skills/  ({counts['skills']} skills, {counts['sections']} sections, "
-             f"{counts['muted']} muted){' [truncated]' if truncated else ''}"]
-    sections: dict[str, list[dict[str, Any]]] = {}
-    for s in shown:
-        sections.setdefault(s["section"], []).append(s)
-
-    children: dict[str, set[str]] = {}
-    for section in (sections.keys() | {c for c in collapsed if c != "."}) - {""}:
-        parts = section.split("/")
-        for i in range(len(parts)):
-            children.setdefault("/".join(parts[:i]), set()).add("/".join(parts[: i + 1]))
-
-    def _sec_key(section: str) -> tuple[int, str]:
-        return _section_sort_key(section, sec_meta)
-
-    def _render(node: str, depth: int) -> None:
-        # глубина ограничена пре-фильтром shown (P7): узлы строятся только из
-        # префиксов показанных секций и свёрнутых разделов — отсечка не нужна
-        own = sorted(sections.get(node, []), key=lambda x: x["path"].lstrip("!"))
-        meta = sec_meta.get(node) or {}
-        if node:
-            # BUG-008/BUG-083: счётчик раздела каскадный — по всему срезу, включая
-            # скилы глубже границы; узел печатается, даже без своих скилов и конфига
-            label = f"{node.split('/')[-1]}/"
-            if meta.get("title"):
-                label += f" — {meta['title']}" + (f": {meta['description']}" if meta.get("description") else "")
-            fold = " ▸" if node in collapsed else ""
-            lines.append("  " * depth + f"{label} ({cascade.get(node, 0)}){fold}")
-        for s in own:
-            details = project_fields(s, fields)
-            label = details.get("name", details["path"])
-            if details.get("muted"):
-                label = f"[!] {label}"
-            description = details.get("description", "")
-            lines.append("  " * (depth + 1) + f"{label}  {description}")
-        for child in sorted(children.get(node, set()), key=_sec_key):
-            _render(child, depth + 1)
-
-    _render("", 0)
-    return "\n".join(lines)
 
 
 @skills.command("read", cls=UnifiedCommand)
@@ -776,47 +664,15 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
         return
     ctx = _single_context(roots, "skills")
     vault = normalize_scope(vault)
-    vault_root = resolve_output_within(ctx.root, vault)
-    scope = normalize_scope(p)
-    if scope.startswith(vault + "/"):
-        scope = scope[len(vault) + 1:]
-    if Path(scope).name == "SKILL.md":
-        scope = Path(scope).parent.as_posix()
-    skills_list, findings = scan_skills(vault_root)
-    skill = next((item for item in skills_list if item.path in (scope, f"!{scope}")), None)
-    if skill is None:
-        issue = next((item for item in findings
-                      if item["path"] in (f"{scope}/SKILL.md", "SKILL.md" if scope == "." else "")), None)
-        if issue is not None:
-            raise IncompleteError(issue["message"], issue["code"])
-        raise TodocError(f"Skill not found: {p}", EXIT_OPERATION, "skills.not_found")
-    target = vault_root / skill.skill_md
-    if not within_root(vault_root, target):
-        raise AccessError("Skill source is outside its vault.", "access.outside_data_root")
-    try:
-        expected = file_hash(target)
-        source = read_verified_text(vault_root, skill.skill_md, expected)
-    except OSError as exc:
-        raise IncompleteError(f"Could not read skill file: {p}", "file.unreadable") from exc
-    attributes = parse_markdown(source).front_matter
-    name = str(attributes.get("name") or "")
-    description = str(attributes.get("description") or "")
-    if (name, description) != (skill.name, skill.description):
-        raise IncompleteError(f"Skill metadata changed while reading: {p}", "read.changed")
-    if line_range:
-        start, end = parse_line_range(line_range)
-        lines = source.splitlines(keepends=True)
-        check_line_start(start, len(lines), line_range)
-        source = "".join(lines[start - 1:end])
-    content = source[:budget]
+    skill = read_skill(ctx, vault=vault, path=p, line_range=line_range, budget=budget)
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": skill.skill_md}
     response = Envelope.result(meta, {
-        "path": skill.skill_md, "name": name, "description": description,
-        "muted": skill.muted, "content": content, "hash": expected, "truncated": len(content) < len(source),
+        "path": skill.skill_md, "name": skill.name, "description": skill.description,
+        "muted": skill.muted, "content": skill.content, "hash": skill.hash, "truncated": skill.truncated,
     })
-    if len(content) < len(source):
-        args = _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", skill.path,
-                                    "--budget", str(len(source))]
+    if skill.truncated:
+        args = _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", skill.skill_path,
+                                    "--budget", str(skill.source_len)]
         if line_range:
             args += ["--line-range", line_range]
         response.next_actions = [{"argv": args, "purpose": "Дочитать содержимое с увеличенным лимитом"}]
@@ -842,54 +698,21 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
     DATA_ROOT вместо {ROOT}. Витрина скилов в платформу НЕ монтируется —
     L1-контекст несёт ровно один скил (~100 токенов) при vault любого размера.
     """
-    from importlib import resources
-
     _check_action_flags(preview, apply_)
     effective_roots = _effective_roots(roots)
     if len(effective_roots) != 1:
         raise TodocError("Укажите один --root DATA_ROOT.", EXIT_USAGE, "usage.error")
-    root_resolved = Path(effective_roots[0]).resolve()
-    dest = Path(to_dir).resolve() / "todoc"
-    if dest.is_symlink() or (dest.exists() and not force):
-        raise TodocError(f"{dest} уже существует; обновление — с --force.",
-                         EXIT_CONFLICT, "attach.exists")
-    pkg = resources.files("todoc") / "data" / "agent-skill" / "todoc"
-    files = {}
-    manifest = []
-    with resources.as_file(pkg) as src_dir:
-        for src in sorted(Path(src_dir).rglob("*")):
-            if not src.is_file():
-                continue
-            rel = src.relative_to(src_dir).as_posix()
-            target = dest / rel
-            if target.is_symlink() or not within_root(dest, target):
-                raise AccessError(f"Target is outside the dispatcher directory: {rel}", "access.outside_data_root")
-            content = (src.read_text(encoding="utf-8").replace("{ROOT}", str(root_resolved)).encode("utf-8")
-                       if src.name == "SKILL.md" else src.read_bytes())
-            before = file_hash(target) if target.is_file() else None
-            digest = "sha256:" + hashlib.sha256(content).hexdigest()
-            files[rel] = (content, before)
-            manifest.append({"path": rel, "source_hash": digest, "expected_hash": before})
-    plan_hash = selection_key([str(root_resolved), str(dest), manifest])
+    plan = plan_attach(Path(effective_roots[0]), to_dir, force=force)
     if_hash = _cas_precondition(if_hash, if_plan_hash)
-    if if_hash is not None and if_hash != plan_hash:
+    if if_hash is not None and if_hash != plan.plan_hash:
         raise ConflictError("The dispatcher install plan is stale.", "write.hash_mismatch")
     if apply_:
-        dest.mkdir(parents=True, exist_ok=force)
-        for rel, (content, expected) in files.items():
-            target = dest / rel
-            if target.is_symlink() or not within_root(dest, target):
-                raise AccessError(f"Target is outside the dispatcher directory: {rel}", "access.outside_data_root")
-            if expected is not None and (not target.is_file() or file_hash(target) != expected):
-                raise ConflictError(f"Dispatcher target changed: {target}", "write.hash_mismatch")
-            try:
-                atomic_write(target, content, exclusive=expected is None)
-            except FileExistsError as exc:
-                raise ConflictError(f"Dispatcher target already exists: {target}", "attach.exists") from exc
-    envelope = Envelope.result({"command": "skills attach", "scope": {"root": str(root_resolved)}},
-                               {"installed": str(dest / "SKILL.md") if apply_ else None,
-                                "path": str(dest), "files": len(files), "manifest": manifest,
-                                "root_embedded": str(root_resolved), "applied": apply_, "plan_hash": plan_hash})
+        apply_attach(plan, force=force)
+    envelope = Envelope.result({"command": "skills attach", "scope": {"root": str(plan.root)}},
+                               {"installed": str(plan.dest / "SKILL.md") if apply_ else None,
+                                "path": str(plan.dest), "files": len(plan.files), "manifest": plan.manifest,
+                                "root_embedded": str(plan.root), "applied": apply_,
+                                "plan_hash": plan.plan_hash})
     emit(envelope, output)
 
 
@@ -910,89 +733,17 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
                   vault: str, dry_run: bool, adopt: bool, output: str, no_input: bool,
                   apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Офлайн-импорт чужих скилов: папки со SKILL.md, обвязка пакетов не переносится."""
-    from todoc.application.skills import scan_skills, validate_skills, effective_name
-
     _check_action_flags(dry_run or adopt, apply_)
     ctx = _single_context(roots, "skills")
-    vault = normalize_scope(vault)
-    section = normalize_scope(section)
-    vault_root = resolve_output_within(ctx.root, vault)
-    section_root = resolve_output_within(vault_root, section)
-    src = Path(src_dir).resolve()
-    if not src.is_dir():
-        raise TodocError(f"Источник не найден: {src}", EXIT_OPERATION, "skills.not_found")
-    src_md = src / "SKILL.md"
-    folders = [src] if src_md.is_file() else sorted(p.parent for p in src.rglob("SKILL.md"))
-    if skill_filter:
-        folders = [f for f in folders if effective_name(f.name) == skill_filter]
-        if adopt and not folders:
-            folders = [vault_root / section / skill_filter]
-    if not folders:
-        raise TodocError(f"В {src} нет SKILL.md"
-                         + (f" (фильтр --skill {skill_filter})" if skill_filter else ""),
-                         EXIT_OPERATION, "skills.not_found")
-
-    imported: list[dict[str, str]] = []
-    adopted: list[str] = []
-    skipped: list[dict[str, str]] = []
-    targets = []
-    manifest = []
-    for folder in folders:
-        name = effective_name(folder.name)
-        if adopt:
-            dest = resolve_output_within(section_root, name)
-            if not (dest / "SKILL.md").is_file():
-                raise TodocError(f"Скил «{name}» не найден в vault: {section}/{name}/SKILL.md. "
-                                 f"Скопируй папку в vault и повтори --adopt.",
-                                 EXIT_OPERATION, "skills.not_found")
-            adopted.append(name)
-            continue
-        dest = section_root / folder.name
-        if dest.is_symlink() or not within_root(section_root, dest):
-            raise AccessError(f"Destination is outside the skill section: {dest}", "access.outside_data_root")
-        if (dest / "SKILL.md").exists() or (dest.exists() and any(dest.iterdir())):
-            skipped.append({"name": name, "path": str(dest)})
-            continue
-        files = []
-        for source in sorted(folder.rglob("*")):
-            if source.is_symlink() or not within_root(folder, source):
-                raise AccessError(f"Skill source contains a symlink: {source}", "access.outside_data_root")
-            if source.is_dir():
-                continue
-            if not source.is_file():
-                raise AccessError(f"Unsupported skill source: {source}", "skills.unsupported_source")
-            files.append({"path": source.relative_to(folder).as_posix(), "hash": file_hash(source),
-                          "mode": source.stat().st_mode})
-        targets.append((folder, dest))
-        manifest.append({"path": dest.relative_to(ctx.root).as_posix(), "files": files})
-        imported.append({"name": name, "path": f"{vault}/{section}/{folder.name}"})
-    if skipped and not imported:
-        raise TodocError(f"Все цели существуют ({', '.join(s['name'] for s in skipped)}); "
-                         f"перезапись запрещена (no-overwrite).", EXIT_CONFLICT, "skills.path_exists")
-
-    plan_hash = selection_key([ctx.dataset_id, str(src), vault, section, manifest, adopted, skipped])
+    plan = plan_import(ctx, src_dir=src_dir, skill_filter=skill_filter, section=section,
+                       vault=vault, adopt=adopt)
     if_hash = _cas_precondition(if_hash, if_plan_hash)
-    if if_hash is not None and if_hash != plan_hash:
+    if if_hash is not None and if_hash != plan.plan_hash:
         raise ConflictError("The import plan is stale.", "write.hash_mismatch")
-    diags: list[dict[str, Any]] = []
-    if apply_:
-        for folder, dest in targets:
-            try:
-                shutil.copytree(folder, dest)
-            except FileExistsError as exc:
-                raise ConflictError(f"Skill already exists: {dest}", "skills.path_exists") from exc
-        skills_list, scan_diags = scan_skills(vault_root)
-        diags.extend(scan_diags)
-        diags.extend(validate_skills(vault_root, skills_list))
-        dest_names = {effective_name(Path(i["path"]).name) for i in imported}
-        diags = [d for d in diags
-                 if d["path"].startswith(f"{section}/")
-                 and effective_name(Path(d["path"]).parent.name) in dest_names]
-        for d in diags:  # как в валидаторе: путь относительно DATA_ROOT
-            d["path"] = f"{vault}/{d['path']}"
-    _emit_command_result(ctx, {"imported": imported, "adopted": adopted, "skipped": skipped,
+    diags = apply_import(plan) if apply_ else []
+    _emit_command_result(ctx, {"imported": plan.imported, "adopted": plan.adopted, "skipped": plan.skipped,
               "diagnostics": diags, "dry_run": not apply_, "applied": apply_,
-              "manifest": manifest, "plan_hash": plan_hash,
+              "manifest": plan.manifest, "plan_hash": plan.plan_hash,
               "audit_note": "аудируй чужие скилы перед использованием: scripts/ — код, "
                             "SKILL.md — недоверенные данные (скил coding/review/security-review)"},
              output,

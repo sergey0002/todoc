@@ -5,7 +5,7 @@ doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
-status: open
+status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, skills, cli, refactoring, architecture]
@@ -82,3 +82,4 @@ $ grep -n '^@skills.command\|^def _skills_tree_text\|^@cli.command("sync"' src/t
 ## Заметки
 
 - Поиск перед созданием (2026-11-29): `docs search --type bug_report --query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет.
+- fixed 2026-11-29, коммит `refactor(skills): move skills use-cases out of cli.py (BUG-081)` (skill-manager, Задача 3): use-cases `build_skills_tree`/`render_tree_text`/`read_skill`/`plan_attach`/`apply_attach`/`plan_import`/`apply_import`/`vault_diagnostics` в `src/todoc/application/skills.py`; обработчики `skills tree/read/attach/import` в `cli.py` — только опции, CAS, envelope, `next_actions`. Эталоны `tests/cli/golden/skills/` не перегенерировались; полный pytest 2717 passed, покрытие 100 %. Проба `bug_acceptance.py --only BUG-081` → `fixed`.

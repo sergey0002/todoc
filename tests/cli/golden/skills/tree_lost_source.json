@@ -41,8 +41,10 @@
       "items": [
         {
           "code": "skills.missing_front_matter",
-          "docs": [],
-          "hint": "Проверьте синтаксис в справке команды.",
+          "docs": [
+            "doc:state-skills-vault"
+          ],
+          "hint": "SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML).",
           "skills": []
         }
       ],

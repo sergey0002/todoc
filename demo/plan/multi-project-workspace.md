@@ -1752,3 +1752,4 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
   `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
   Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
+- 2026-11-29 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
