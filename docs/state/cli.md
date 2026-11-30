@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 84.
+Справочник сгенерирован из дерева Click. Листовых команд: 99.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -62,6 +62,24 @@
 - [`project remove`](#project-remove)
 - [`project show`](#project-show)
 - [`project use`](#project-use)
+- [`queues`](#queues)
+- [`queues create`](#queues-create)
+- [`queues edit`](#queues-edit)
+- [`queues history`](#queues-history)
+- [`queues list`](#queues-list)
+- [`queues next`](#queues-next)
+- [`queues read`](#queues-read)
+- [`queues status`](#queues-status)
+- [`queues steps`](#queues-steps)
+- [`queues steps decide`](#queues-steps-decide)
+- [`queues steps list`](#queues-steps-list)
+- [`queues steps read`](#queues-steps-read)
+- [`queues steps report`](#queues-steps-report)
+- [`queues steps retry`](#queues-steps-retry)
+- [`queues steps status`](#queues-steps-status)
+- [`queues types`](#queues-types)
+- [`queues types install`](#queues-types-install)
+- [`queues validate`](#queues-validate)
 - [`records`](#records)
 - [`records aggregate`](#records-aggregate)
 - [`records create`](#records-create)
@@ -148,6 +166,7 @@ Commands:
   log           List matching history events in reverse journal order.
   plan          Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17).
   project       Проекты датасета (projects/<slug>/) и окно чтения: фокус, активные проекты, core.
+  queues        Очереди работ (work_queue): чтение, превью и применение переходов, история.
   records       Typed records operations.
   relations     Typed relations.
   revert        Откат файла к ревизии.
@@ -1524,6 +1543,456 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --with-related                  Also connect related_projects of the first project.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues
+
+```text
+Usage: todoc queues [OPTIONS] [COMMAND] [ARGS]...
+
+  Очереди работ (work_queue): чтение, превью и применение переходов, история.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  create    Создать очередь из черновика (payload: record_id, title, goal, tree, …).
+  edit      Изменить очередь структурированными операциями payload.ops (одна ревизия).
+  history   События очереди: переходы (semantic) и прочие записи её файла (sync, move).
+  list      Очереди датасета: статус, ревизия, прогресс (без попыток и квитанций).
+  next      Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.
+  read      Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток и...
+  status    Без --set — только чтение статуса; с --set — превью/применение смены статуса очереди.
+  steps     Этапы очереди: чтение, статус, повтор, решения по инцидентам, поздние отчёты.
+  types     Пакет типа work_queue в датасете.
+  validate  Проверить одну очередь: структура, инварианты, привязки (exit 3 при ошибках).
+```
+
+### queues create
+
+```text
+Usage: todoc queues create [OPTIONS]
+
+  Создать очередь из черновика (payload: record_id, title, goal, tree, …).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues edit
+
+```text
+Usage: todoc queues edit [OPTIONS]
+
+  Изменить очередь структурированными операциями payload.ops (одна ревизия).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues history
+
+```text
+Usage: todoc queues history [OPTIONS]
+
+  События очереди: переходы (semantic) и прочие записи её файла (sync, move).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
+  --step TEXT                     Only events of this step (node id).
+  --limit INTEGER RANGE           [0<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues list
+
+```text
+Usage: todoc queues list [OPTIONS]
+
+  Очереди датасета: статус, ревизия, прогресс (без попыток и квитанций).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --status TEXT                   Queue status: open|in_progress|paused|done|cancelled.
+  --actor TEXT                    Actor id that created the queue or ran an attempt.
+  --within TEXT                   Folder relative to DATA_ROOT.
+  --fields TEXT
+  --exclude-fields TEXT
+  --limit INTEGER RANGE           [0<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues next
+
+```text
+Usage: todoc queues next [OPTIONS]
+
+  Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
+  --limit INTEGER RANGE           [0<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues read
+
+```text
+Usage: todoc queues read [OPTIONS]
+
+  Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток и квитанций).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
+  --fields TEXT                   Extra: tree, on_error, based_on, conforms_to, incidents, receipts,
+                                  steps.
+  --exclude-fields TEXT
+  --budget INTEGER RANGE          Max newest items of incidents/receipts/steps.  [1<=x<=10000]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues status
+
+```text
+Usage: todoc queues status [OPTIONS]
+
+  Без --set — только чтение статуса; с --set — превью/применение смены статуса очереди.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
+  --set [paused|in_progress|done|cancelled]
+                                  Change the queue status (needs --input-file).
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps
+
+```text
+Usage: todoc queues steps [OPTIONS] [COMMAND] [ARGS]...
+
+  Этапы очереди: чтение, статус, повтор, решения по инцидентам, поздние отчёты.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  decide  Решение по инциденту этапа: route | retry | stop (payload: incident_id, decision,...
+  list    Этапы очереди: статус, активация, готовность, actor последней попытки.
+  read    Этап: определение, вычисленный статус, блокеры, последняя попытка, инциденты.
+  report  Отчёт факта по попытке, начатой до паузы/отмены (payload: attempt_id, observed_at,...
+  retry   Повторить failed/cancelled этап (payload: expected_status, reason, effect_resolution).
+  status  Без --set — чтение этапа; с --set — старт, ожидание, завершение, ошибка или отмена...
+```
+
+### queues steps decide
+
+```text
+Usage: todoc queues steps decide [OPTIONS]
+
+  Решение по инциденту этапа: route | retry | stop (payload: incident_id, decision, reason).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --id TEXT                       [required]
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps list
+
+```text
+Usage: todoc queues steps list [OPTIONS]
+
+  Этапы очереди: статус, активация, готовность, actor последней попытки.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --status TEXT                   Effective step status.
+  --actor TEXT                    Actor id of the last attempt.
+  --fields TEXT
+  --exclude-fields TEXT
+  --limit INTEGER RANGE           [0<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps read
+
+```text
+Usage: todoc queues steps read [OPTIONS]
+
+  Этап: определение, вычисленный статус, блокеры, последняя попытка, инциденты.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --id TEXT                       [required]
+  --fields TEXT                   Add 'attempts' for the full attempt history of this step.
+  --exclude-fields TEXT
+  --budget INTEGER RANGE          Max newest attempts.  [1<=x<=10000]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps report
+
+```text
+Usage: todoc queues steps report [OPTIONS]
+
+  Отчёт факта по попытке, начатой до паузы/отмены (payload: attempt_id, observed_at, result|error).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --id TEXT                       [required]
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps retry
+
+```text
+Usage: todoc queues steps retry [OPTIONS]
+
+  Повторить failed/cancelled этап (payload: expected_status, reason, effect_resolution).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --id TEXT                       [required]
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues steps status
+
+```text
+Usage: todoc queues steps status [OPTIONS]
+
+  Без --set — чтение этапа; с --set — старт, ожидание, завершение, ошибка или отмена этапа.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --queue TEXT                    [required]
+  --id TEXT                       [required]
+  --set [in_progress|waiting|blocked|done|failed|cancelled]
+                                  Change the step status (needs --input-file).
+  --input-file TEXT               JSON request: request_id, actor, expected_revision, payload.
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues types
+
+```text
+Usage: todoc queues types [OPTIONS] [COMMAND] [ARGS]...
+
+  Пакет типа work_queue в датасете.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  install  Установить пакет типа work_queue (только отсутствующий; изменённый — конфликт).
+```
+
+### queues types install
+
+```text
+Usage: todoc queues types install [OPTIONS]
+
+  Установить пакет типа work_queue (только отсутствующий; изменённый — конфликт).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### queues validate
+
+```text
+Usage: todoc queues validate [OPTIONS]
+
+  Проверить одну очередь: структура, инварианты, привязки (exit 3 при ошибках).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       [required]
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

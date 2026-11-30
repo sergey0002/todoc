@@ -37,6 +37,8 @@ _WRITE_COMMANDS = frozenset({
     "docs edit", "docs flow render", "docs move", "docs mv", "docs new",
     "fix", "history adopt", "history gc", "index rebuild", "interop export",
     "project add", "project focus", "project init", "project remove", "project use",
+    "queues create", "queues edit", "queues steps decide", "queues steps report", "queues steps retry",
+    "queues types install",
     "records create", "records edit", "records undo-relation", "revert",
     "skills attach", "skills import", "state set", "state unset", "sync", "tag",
 })

@@ -140,7 +140,8 @@ def apply_queue_type_install(ctx: DatasetContext, *, if_plan_hash: str) -> dict:
             result = commit_sources(live, plan.files, kind='queue.types.install',
                                     change_id='queue-install:' + uuid.uuid4().hex,
                                     metadata={'bundle': 'work_queue', 'version': '1.0'},
-                                    control_paths=frozenset(change.path for change in plan.files))
+                                    control_paths=frozenset(change.path for change in plan.files),
+                                    semantic_owner='work_queue')
             # The old registry cannot publish the newly installed control assets.
             live = _fresh_context(live)
             result = {**result, **publish_sources(live, plan.files), 'already_installed': False,
@@ -391,7 +392,7 @@ def apply_queue_operation(ctx: DatasetContext, *, operation: str, queue_id: str 
                 if found is not None:
                     metadata[field] = found
             result = {**result, **commit_sources(live, (change,), kind='queue.' + operation, change_id=change_id,
-                                                 metadata=metadata)}
+                                                 metadata=metadata, semantic_owner='work_queue')}
             result.update(replayed=False, revision=plan.proposed_revision, result=plan.outcome,
                           plan_hash=plan.plan_hash, path=plan.path)
             result.update(publish_sources(live, (change,)))

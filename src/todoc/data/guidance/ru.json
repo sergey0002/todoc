@@ -719,5 +719,6 @@
   "project.exists": "Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug.",
   "project.core_protected": "core всегда остаётся в окне чтения: убрать его нельзя (в core — разделяемые харнес, гайды и словарь). Уберите прикладные проекты или смените фокус: todoc project focus <slug>.",
   "layout.not_projects": "Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat).",
-  "layout.outside_projects": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore."
+  "layout.outside_projects": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore.",
+  "queue.semantic_write_required": "Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён."
 }

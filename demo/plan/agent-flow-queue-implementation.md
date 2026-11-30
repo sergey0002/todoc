@@ -4,7 +4,7 @@ title: "Живая очередь работ: формат, попытки вы�
 doc_type: plan
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 status: active
 derived_from: ["ideas/agent-flow-queue.md@sha256:e232e1e274a4452e94cc27722842504aa4e085cc02bcfb298de9d923070ccd38"]
 covers: ["doc:ideas/agent-flow-queue.md"]
@@ -594,11 +594,11 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** cli.py, write.py и альтернативные source writers по §4.10, guidance catalog, validator/sync integration; tests/cli/test_cli_queues.py, contract tests.
 
-- [ ] Весь argv §4.9, install, decide/report, read-only status без set. Preview/apply, output/no-input, bounded reads/cursors, root propagation, next_actions roundtrip.
-- [ ] Guard before/after work_queue в низком generic write path; records create/edit/status/docs edit JSON не обходят. Generic deletion/revert, если такие маршруты существуют, явно запрещены для queue; move без semantic rewrite допустим. Inventory всех actual write callsites приложить к evidence; если новый маршрут — добавить regression.
-- [ ] Direct edit+sync: validate current snapshot/history sync, не фиктивная queue transition. Не обещать rollback уже выполненной внешней правки.
-- [ ] Tests `test_queue_argv_roundtrip`, `test_json_table_markdown_success_failure_partial`, `test_collection_cursor_binds_source_snapshot`, `test_next_readonly`, `test_invalid_queue_mutation_does_not_route`, `test_generic_record_routes_cannot_bypass_transition`, `test_docs_json_edit_cannot_bypass`, `test_entity_type_change_cannot_bypass`, `test_queue_delete_revert_guidance`, `test_sync_reports_invalid_external_state`, `test_guidance_for_every_queue_code`.
-- [ ] Run `.venv/bin/python -m pytest tests/cli/test_cli_queues.py tests/cli/test_cli_contract.py tests/cli/test_unified_e2e.py tests/unit/test_sync.py tests/unit/test_sync_foundations.py -q` → PASS.
+- [x] Весь argv §4.9, install, decide/report, read-only status без set. Preview/apply, output/no-input, bounded reads/cursors, root propagation, next_actions roundtrip.
+- [x] Guard before/after work_queue в низком generic write path; records create/edit/status/docs edit JSON не обходят. Generic deletion/revert, если такие маршруты существуют, явно запрещены для queue; move без semantic rewrite допустим. Inventory всех actual write callsites приложить к evidence; если новый маршрут — добавить regression.
+- [x] Direct edit+sync: validate current snapshot/history sync, не фиктивная queue transition. Не обещать rollback уже выполненной внешней правки.
+- [x] Tests `test_queue_argv_roundtrip`, `test_json_table_markdown_success_failure_partial`, `test_collection_cursor_binds_source_snapshot`, `test_next_readonly`, `test_invalid_queue_mutation_does_not_route`, `test_generic_record_routes_cannot_bypass_transition`, `test_docs_json_edit_cannot_bypass`, `test_entity_type_change_cannot_bypass`, `test_queue_delete_revert_guidance`, `test_sync_reports_invalid_external_state`, `test_guidance_for_every_queue_code`.
+- [x] Run `.venv/bin/python -m pytest tests/cli/test_cli_queues.py tests/cli/test_cli_contract.py tests/cli/test_unified_e2e.py tests/unit/test_sync.py tests/unit/test_sync_foundations.py -q` → PASS.
 
 **Выход:** runtime доступен целиком, не только happy-path команды из примера.
 
@@ -781,3 +781,39 @@ git diff --check
 - Отклонение от §4.11: `source_commit.py` не менялся — отображение кодов сделано в
   `queues.py`. Небезопасный путь создания очереди отдаёт `queue.path_invalid`.
 - Gates: полный pytest — 2561 passed, coverage 100%.
+- T9 (2026-11-30): группа `todoc queues` — 15 leaf-команд argv §4.9 (`types install`,
+  `list`, `read`, `status`, `next`, `create`, `edit`, `steps list|read|status|retry|decide|report`,
+  `history`, `validate`); всего leaf-команд 99. Чтение — `application/queue_reads.py`:
+  без rebuild/observe/записи кэша, cursor привязан к `source_fingerprint` + фильтрам +
+  проекции (history — к digest выборки событий); `next` с пустым результатом отдаёт
+  `meta.empty_reason` (terminal/paused/awaiting_user/awaiting_retry/in_progress/waiting/
+  blocked/unresolved_branch/can_finish/blocked_by_conditions). History читается и на
+  невалидном snapshot (источник восстановления). Мутаторы: preview по умолчанию,
+  `--apply` без `--if-hash` — `usage.error` (и для replay); status без `--set` — только
+  чтение; `--set` без `--input-file` — `usage.error`; `--set` и `payload.status` должны
+  совпадать. Частичный отказ `QueueFailure` — envelope с exit 6 и next_action
+  (committed → `index rebuild`, recovery_required → `queues validate`).
+- Guard §4.10: `application/write_guard.py` — `guard_source_changes` сравнивает
+  entity_type до и после по точным bytes; владелец (`semantic_owner='work_queue'`)
+  передаётся только из use-case очередей (install и переходы), не из запроса. Перенос
+  тех же bytes на другой путь разрешён. Ранний отказ на preview: `records create/edit/status
+  --set` и `revert REV --path` не выдают пригодный plan_hash.
+- Инвентарь путей записи исходников (evidence T9):
+  | Писатель | Где | Политика |
+  |---|---|---|
+  | `apply_write_plan` (records create/edit/status, docs edit, tags, ack/reanchor, revert REV, SDK session) | `write.py` | guard до записи |
+  | `apply_fix` | `write.py` | guard (`fix`) |
+  | `apply_undo_relation` | `write.py` | guard (`undo-relation`) |
+  | `apply_change` / `revert_change` | `changes.py` | guard всех файлов до первой записи |
+  | `commit_sources` (docs move, `revert --change`, project init, queue install/переходы) | `source_commit.py` | guard; owner только у очередей |
+  | `sync` | `sync.py` | пишет только Markdown (bump `updated`); JSON очереди не трогает, невалидный snapshot — диагностика, событие `record.sync` |
+  | generic delete | — | команды нет; удаление очереди — `queues status --set cancelled` |
+  Не-источники (skills attach, scaffold типов, registry, state, history store, config
+  init, change records) guard не касаются.
+- Отклонения: глобальной preference для limit/budget в CLI нет — взяты местные
+  defaults по образцу `records list` (limit 50, budget без ограничения); `queues status`
+  и `queues steps status` в capability-реестре — read (как `records status`).
+  Guidance `ru.json`: +`queue.semantic_write_required`. С этого момента bundle
+  установлен CLI: любое изменение его bytes — новая `version` (§4.12 M).
+- Gates T9: `tests/cli/test_cli_queues.py` — 22 теста (все поименованные в T9);
+  полный pytest — 2702 passed, coverage 100%.
