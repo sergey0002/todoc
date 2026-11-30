@@ -202,6 +202,8 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 
 ### Задача 2: Стандартное поле `guidance` + `i18n`-каталог подсказок (`P15`), CLI-якоря `stale` и секционный `docs edit`
 
+> **Передано (2026-11-30):** `stale --anchor` и `stale --reanchor` реализует [сводный план обзора, тегов и перепривязки](overview-tags-reanchor.md) (Задача 8, интерфейс D9 — флаги команды `stale`). Здесь остаются `stale --git-range`, `replace_section` / `append_section` и режимы guidance для `skills read`.
+
 **Файлы:**
 - Modify: `src/todoc/output/envelope.py`
 - Create: `src/todoc/application/guidance.py`
@@ -229,6 +231,8 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 - [ ] **Шаг 5: коммит (`feat(cli): добавлены якоря stale, проверка git-range и секционный docs edit`)**
 
 ### Задача 3: CLI-команды `todoc plan portfolio`, `todoc plan bind` и мульти-`--id` в `todoc docs status`
+
+> **Передано (2026-11-30):** ядро `plan portfolio` (`items` с фазами и `coverage`, контракт D5) реализует [сводный план обзора, тегов и перепривязки](overview-tags-reanchor.md) (Задача 3). Здесь остаются `wave_cards_lint`, `file_collisions`, `ready_waves` как дополнительные ключи того же ответа, `plan bind` и мульти-`--id` в `docs status`.
 
 **Файлы:**
 - Create: `src/todoc/application/portfolio.py`
@@ -370,3 +374,4 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 - `2026-11-27` — добавлены практики `GSD / Spec Kit / OpenSpec` и задачи на CLI-механику волн (`[[wave-planning-cli-helpers]]`).
 - `2026-11-27` — по результатам аудита против `Anthropic Agent Skills` и `SkillsBench` (`arXiv:2602.12670`) внедрены адаптивная маршрутизация `Quick / Standard / Full Portfolio`, разделение `High / Medium / Low Freedom` с одноуровневыми `worked-example.md`, а также дословный обязательный стандарт заголовка и 4-пунктного понятного описания волны для занятого человека без погружения в контекст (включая автопроверку `wave_cards_lint` в `todoc plan portfolio`).
 - `2026-11-27` — выполнен финальный предреализационный аудит на актуальном `origin/master` (`3a5753d`): зафиксированы детерминированное переключение `agent.guidance_mode` (`auto/compact/guided` + поведенческая авто-эскалация через `next_actions`), инвариант `No-Write on Read/Preview`, правило `validate-all-before-write` для пакетного `docs status` и шов совместимости с `todoc-master-refactoring-plan.md` и `unified-cli-output`. План полностью готов к реализации с Задачи 1.
+- `2026-11-30` — по просьбе пользователя свести BUG-056/058/069/011 в один план: `stale --anchor/--reanchor` (из Задачи 2) и ядро `plan portfolio` (из Задачи 3) переданы в [сводный план обзора, тегов и перепривязки](overview-tags-reanchor.md). Интерфейс перепривязки выбран там — флаги команды `stale` (детальная сигнатура Задачи 2), подкоманды §4.4 отклонены: `stale` — команда, а не группа. Волновые ключи portfolio, `plan bind`, мульти-`--id`, `--git-range` и секционный `docs edit` остаются здесь.

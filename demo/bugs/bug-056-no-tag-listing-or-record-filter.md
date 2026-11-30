@@ -98,3 +98,6 @@ $ todoc records query --root demo --query-file /tmp/q-tag.json
   (`records list --tag-in` / `--tag-all`); команды списка тегов нет
   (`tools/bug_acceptance.py --only BUG-056` → `open`, `tags list` exit 2).
   Статус `open`.
+
+- 2026-11-30, план: оставшаяся часть (каталог тегов `tags list`, запись `tags set`,
+  `docs tree --tag-in`) — задачи 5–7, фаза B [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.

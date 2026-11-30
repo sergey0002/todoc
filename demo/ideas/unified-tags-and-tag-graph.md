@@ -3,9 +3,9 @@ id: doc:ideas/unified-tags-and-tag-graph.md
 title: "Идея: сквозная система тегов (todoc tags, граф связей по тегам, двухшаговая разметка и фильтр --tag-in во всех выборках)"
 doc_type: idea
 lang: ru
-status: captured
+status: planned
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [ideas, idea, tags, graph, search, navigation, cli, теги]
 related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[folder-config]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[теги-документов-как-aliases-поиска--tags-upd
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/unified-tags-and-tag-graph.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `planned` (каталог и запись тегов — фаза B [сводного плана](../plan/overview-tags-reanchor.md))
 
 ## Суть
 
@@ -147,4 +147,8 @@ todoc tags set --root KB --id folder:ideas --tags "backlog|roadmap" --mode add -
 ## Связь с выпущенным CLI
 
 Фильтры по тегам документов и записей выпущены. Каталог и граф тегов остаются открытыми.
+
+2026-11-30: идея переведена в `planned`. `tags list`, `tags set` и теговый фильтр `docs tree` —
+задачи 5–7 (фаза B) плана [обзор статусов, каталог тегов, перепривязка якорей](../plan/overview-tags-reanchor.md).
+Граф связей по тегам и двухшаговая разметка в план не вошли и остаются идеей.
 [Результаты выпуска](../notes/unified-cli-release.md).

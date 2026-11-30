@@ -96,3 +96,5 @@ $ todoc plan --help
 - Связанные документы: план `plan/bmad-wave-planning-skills.md` (Задача 3), идея `ideas/wave-planning-cli-helpers.md`, идея `ideas/type-naming-and-state-dir.md` (слой `state` как ответ «что реально работает»).
 - Связанный репорт: BUG-068 (стоимость чтения шапок) — вторая половина перерасхода того же эпизода.
 - Причина, по которой `after-plan` без статуса не поймана валидацией: `status` для типа необязателен, `allowed_statuses` не задан — предлагается закрыть вместе с п.1 фикса.
+- 2026-11-30, план: фазы статусов, статусы `after-plan`, `--status-not` и `plan portfolio` —
+  задачи 1–3, фаза A [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.
