@@ -152,3 +152,11 @@ todoc tags set --root KB --id folder:ideas --tags "backlog|roadmap" --mode add -
 задачи 5–7 (фаза B) плана [обзор статусов, каталог тегов, перепривязка якорей](../plan/overview-tags-reanchor.md).
 Граф связей по тегам и двухшаговая разметка в план не вошли и остаются идеей.
 [Результаты выпуска](../notes/unified-cli-release.md).
+
+2026-11-30: фазы 2–3 выпущены (фаза B сводного плана): `todoc tags list` — каталог
+с `count`/`docs`/`records`/`folders`/`mirrors` (JSON-зеркала не удваивают счёт),
+`todoc tags set` — правка тегов документа, записи и папки по review-first, теговые
+`--tag`/`--tag-in`/`--tag-all` в `docs tree`. Граф `has_tag`, `tags show`,
+ранжирование по числу совпавших тегов, `tags suggest` и наследование тегов папок
+остаются открытыми. На демо 465 тегов — порог 200 из принципа 4 уже пройден:
+`tags list` листается курсором (`--limit` 200 по умолчанию).

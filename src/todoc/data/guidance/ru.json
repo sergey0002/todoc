@@ -609,5 +609,41 @@
     "docs": [
       "doc:state-config-types"
     ]
+  },
+  "tags.invalid": {
+    "hint": "Набор тегов нарушает правило: 0–8 kebab-тегов, строки 2–32, [a-z0-9-], кириллица допустима. Исправьте --tags; запись не выполнялась.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
+  },
+  "tags.mirror_record": {
+    "hint": "Цель — JSON-зеркало records/documents: теги живут в исходном документе. Повторите tags set с --id исходника из next_actions.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
+  },
+  "tags.target_not_found": {
+    "hint": "Цель не найдена. Формы --id: doc:<id или путь>, record_id записи, folder:<путь> папки с валидным .config.json. Найти цель: docs list / records list.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
+  },
+  "tags.new_tag": {
+    "hint": "В наборе есть теги, которых ещё нет в базе (new_tags). Проверьте tags list --match <часть>: не плодите синонимы существующих тегов.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ]
   }
 }

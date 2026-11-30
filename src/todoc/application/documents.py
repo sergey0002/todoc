@@ -74,15 +74,32 @@ def matching_documents(
     ]
 
 
+def tag_filter_terms(tag: str | None, any_tags: tuple[str, ...],
+                     all_tags: tuple[str, ...]) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """``(any_tags, required_tags)`` of ``--tag``/``--tag-in``/``--tag-all`` for ``tag_matches``.
+
+    ``--tag 'a|b'`` joins the alternatives; a single ``--tag`` is required.
+    """
+    if tag is not None and "|" in tag:
+        return tuple(sorted(set(any_tags) | {part.casefold() for part in parse_pipe_filter([tag])})), all_tags
+    return any_tags, ((*all_tags, tag.casefold()) if tag is not None else all_tags)
+
+
+def folders_with_documents(folders: list[dict[str, Any]], paths: set[str],
+                           scopes: tuple[str, ...] = (".",)) -> list[dict[str, Any]]:
+    """Folders that are a scope root or an ancestor of at least one of ``paths`` (D8)."""
+    ancestors = {".", *scopes}
+    for path in paths:
+        parts = path.split("/")[:-1]
+        ancestors.update("/".join(parts[:index]) for index in range(1, len(parts) + 1))
+    return [folder for folder in folders if folder["path"] in ancestors]
+
+
 def select_document_attributes(
     candidates: list[dict[str, Any]], declared: dict[str, Any], attributes: tuple[tuple[str, str], ...],
     filter_file: Path | None, tag: str | None, any_tags: tuple[str, ...], all_tags: tuple[str, ...],
 ) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, Any], ...] | list[Any]]:
-    if tag is not None and "|" in tag:
-        any_tags = tuple(sorted(set(any_tags) | {part.casefold() for part in parse_pipe_filter([tag])}))
-        required_tags = all_tags
-    else:
-        required_tags = (*all_tags, tag.casefold()) if tag is not None else all_tags
+    any_tags, required_tags = tag_filter_terms(tag, any_tags, all_tags)
     expression = filter_file_expression(filter_file)
     if expression is not None:
         compiled = compile_expression(

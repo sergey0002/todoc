@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 75.
+Справочник сгенерирован из дерева Click. Листовых команд: 77.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -83,6 +83,9 @@
 - [`status`](#status)
 - [`sync`](#sync)
 - [`tag`](#tag)
+- [`tags`](#tags)
+- [`tags list`](#tags-list)
+- [`tags set`](#tags-set)
 - [`timeline`](#timeline)
 - [`trace`](#trace)
 - [`trace clear`](#trace-clear)
@@ -147,6 +150,7 @@ Commands:
   status        Quick state snapshot (distinct from doctor).
   sync          Finalize direct file edits: bump updated, record history, refresh index, and...
   tag           Метка на ревизии: привязка истории к релизу.
+  tags          Tag catalog and tag writes for documents, records and folders (BUG-056).
   timeline      List journal events and fact intervals in chronological order.
   trace         Просмотр, агрегация и очистка операционного журнала вызовов CLI.
   types         Type catalog.
@@ -873,6 +877,10 @@ Options:
   --exclude-fields TEXT
   --match TEXT                    Фильтр папок Фазой A скоринга (.config.json): score ≥ 0.25,
                                   порядок score → order → путь.
+  --tag TEXT                      Documents with this tag (a|b — any of them); folders stay above a
+                                  match.
+  --tag-in TEXT                   Match at least one tag, separated by |.
+  --tag-all TEXT                  Match every tag, separated by |.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -2064,6 +2072,79 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### tags
+
+```text
+Usage: todoc tags [OPTIONS] [COMMAND] [ARGS]...
+
+  Tag catalog and tag writes for documents, records and folders (BUG-056).
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  list  Tag catalog: each tag with counts of documents, records, folders and JSON mirrors...
+  set   Set, add or remove tags of a document, record or folder (preview by default).
+```
+
+### tags list
+
+```text
+Usage: todoc tags list [OPTIONS]
+
+  Tag catalog: each tag with counts of documents, records, folders and JSON mirrors (read-only).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --kind TEXT                     Entity kinds, separated by | (document|record|folder).
+  --within TEXT                   Only entities under this path.
+  --match TEXT                    Keep tags containing this substring (case-insensitive).
+  --sort [count|tag]              [default: count]
+  --limit INTEGER RANGE           [default: 200; 1<=x<=1000]
+  --cursor TEXT
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### tags set
+
+```text
+Usage: todoc tags set [OPTIONS]
+
+  Set, add or remove tags of a document, record or folder (preview by default).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       doc:<id or path> | <record_id> | folder:<path>.  [required]
+  --tags TEXT                     Tags, separated by |.
+  --mode [replace|add|remove]     [default: replace]
+  --preview                       Show the change without writing (default).
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash from the preview.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

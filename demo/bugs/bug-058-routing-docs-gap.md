@@ -4,14 +4,14 @@ title: "BUG-058: инструкции и маршрутизация скилов
 doc_type: bug-report
 lang: ru
 bug_id: BUG-058
-status: open
+status: fixed
 severity: minor
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 9000
 component: docs
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, docs, skills, agents-md, routing, discoverability, cli]
 ---
 
@@ -287,3 +287,8 @@ BUG-017 (усечение дерева). Связанные: BUG-057 (CLI-обз
     `AGENTS.md`, диспетчера и двух скилов на копии демо: exit 0, без `deprecated`;
   - `tools/bug_acceptance.py --only BUG-058` → `fixed`.
   Статус `open` до подтверждения пользователя.
+
+- 2026-11-30: `fixed` по указанию пользователя «закрывай». Реализация — задача 4
+  сводного плана, коммит `6a69778`, PR #112 (`c4d5599`). Приёмка:
+  `tools/bug_acceptance.py --only BUG-058` → `fixed` (маршрут в `AGENTS.md`,
+  `tests/unit/test_published_examples.py` проходит).

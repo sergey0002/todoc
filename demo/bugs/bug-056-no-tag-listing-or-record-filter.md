@@ -4,12 +4,12 @@ title: "BUG-056: Нужна CLI-команда для списка тегов и
 doc_type: bug-report
 lang: ru
 bug_id: BUG-056
-status: open
+status: fixed
 severity: major
 agent_impact: friction
 tokens_extra_est: 4000
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, tags, cli]
 ---
 
@@ -101,3 +101,17 @@ $ todoc records query --root demo --query-file /tmp/q-tag.json
 
 - 2026-11-30, план: оставшаяся часть (каталог тегов `tags list`, запись `tags set`,
   `docs tree --tag-in`) — задачи 5–7, фаза B [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.
+
+- 2026-11-30, фаза B [сводного плана](../plan/overview-tags-reanchor.md) (задачи 5–7):
+  `todoc tags list` (каталог `tag`/`count`/`docs`/`records`/`folders`/`mirrors`,
+  `--kind`/`--within`/`--match`/`--sort`/`--limit`/`--cursor`), `todoc tags set`
+  (`doc:`/`record_id`/`folder:`, `replace|add|remove`, preview по умолчанию,
+  `--apply --if-hash`, зеркало → `tags.mirror_record`) и `--tag`/`--tag-in`/`--tag-all`
+  в `docs tree`. Пункты «Что нужно» 1–3 закрыты: `docs search --tag-in` без `--query`
+  и тег JSON-записи (`--query qmd --tag authored` → `records/documents/qmd.json`)
+  работали и раньше; `records list --tag-in` есть. Пункт 4 предложения
+  (`$contains` в `records query`) покрыт `records list/query --tag-in`.
+  Проба `tools/bug_acceptance.py --only BUG-056` → `fixed` (465 тегов, 350 зеркальных
+  вхождений). Статус `fixed` — после подтверждения пользователя.
+
+- 2026-11-30, закрытие по решению пользователя: статус `fixed` (PR #113).

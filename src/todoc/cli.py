@@ -38,7 +38,8 @@ from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
 from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_line_start, folder_tree,
-                                         list_documents, matching_documents, normalize_scope,
+                                         folders_with_documents, list_documents, matching_documents,
+                                         normalize_scope, tag_filter_terms,
                                          normalize_scopes, parse_line_range, project_document,
                                          select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
@@ -74,7 +75,9 @@ from todoc.application.temporal import InvalidInstant, timeline as build_timelin
 from todoc.domain.models import WritePlan
 from todoc.application.validator import (_basename_index, _check_meta_fields, _doc_types_of,
                                          _entity_types_of, _load_schemas, _wikilink_candidates,
-                                         stable_id)
+                                         stable_id, validate_tag_list)
+from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
+                                    TagTarget, plan_tag_write, plan_tags, resolve_tag_target, tag_catalog)
 from todoc.application.sync import sync_files
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
                                      create_record_plan, execute_metadata_patch,
@@ -2594,10 +2597,14 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 @click.option("--exclude-fields", "exclude")
 @click.option("--match", "match_q", default=None,
               help="Фильтр папок Фазой A скоринга (.config.json): score ≥ 0.25, порядок score → order → путь.")
+@click.option("--tag", help="Documents with this tag (a|b — any of them); folders stay above a match.")
+@click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
+@click.option("--tag-all", multiple=True, help="Match every tag, separated by |.")
 def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None,
               dir_types_opt: tuple[str, ...], archive_scope: str | None,
               max_depth: int, limit: int, cursor: str | None, match_q: str | None,
-              view: str, include: str | None, exclude: str | None) -> None:
+              view: str, include: str | None, exclude: str | None, tag: str | None,
+              tag_in: tuple[str, ...], tag_all: tuple[str, ...]) -> None:
     """Compact derived outline (folders + documents)."""
     meta = _collection_meta("docs tree", view)
     actual_view = view if view in ("tree", "flat") else "tree"
@@ -2614,16 +2621,20 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         resolved = resolve_roots(_effective_roots(roots))
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
+        tag_terms = tag_filter_terms(tag, split_values(part.casefold() for part in tag_in),
+                                     split_values(part.casefold() for part in tag_all))
         ctx = DatasetContext(resolved[0])
         meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
         items, cfg_diags, digest, eff_scope, dir_types = _tree_items(
             ctx, within_paths, max_depth, match_q, dir_types_opt=dir_types_opt, archive_scope=archive_scope,
+            tag_terms=tag_terms,
         )
         if any(diagnostic["severity"] == "error" for diagnostic in cfg_diags):
             emit(Envelope.collection(meta, [], diagnostics=cfg_diags), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         rows, next_cursor = page(
-            items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q, items, cfg_diags],
+            items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q,
+                    *([list(tag_terms)] if any(tag_terms) else []), items, cfg_diags],
             limit, cursor,
         )
     except TodocError as exc:
@@ -2647,6 +2658,7 @@ def _tree_items(
     *,
     dir_types_opt: tuple[str, ...] = (),
     archive_scope: str | None = None,
+    tag_terms: tuple[tuple[str, ...], tuple[str, ...]] = ((), ()),
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str, str, tuple[str, ...]]:
     payload = ctx.read_index(sections=("folders",))
     folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
@@ -2681,6 +2693,12 @@ def _tree_items(
         and matches_scope(bool(d.get("archived", False)), eff_scope)
         and matches_dir_types(str(d.get("dir_type", "unknown")), bool(d.get("archived", False)), dir_types)
     ]
+    if any(tag_terms):  # D8: documents first, then only folders above a match (any depth below them)
+        tagged = {d["path"] for d in matching_documents(payload["documents"], within_paths, (), None,
+                                                        dir_types=dir_types, archive_scope=eff_scope)
+                  if tag_matches(d.get("tags", []), *tag_terms)}
+        documents = [d for d in documents if d["path"] in tagged]
+        folders = folders_with_documents(folders, tagged, within_paths)
     folder_configs, cfg_diags = load_folder_configs(ctx.root)
     for f in folders:  # плоские поля из .config.json ближайшего СВОЕГО конфига (null без него)
         fc = folder_configs.get(f["path"])
@@ -4658,6 +4676,141 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
         envelope.next_actions = [{
             "argv": ["todoc", "skills", "read", "--root", str(ctx.root), "--path", "process/todoc-transitions"],
             "purpose": "Сверить статусы планов и идей по скилу переходов",
+        }]
+    emit(envelope, output)
+
+
+@cli.group()
+@click.pass_context
+def tags(ctx: click.Context) -> None:
+    """Tag catalog and tag writes for documents, records and folders (BUG-056)."""
+
+
+@tags.command("list", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--kind", "kinds", multiple=True, help="Entity kinds, separated by | (document|record|folder).")
+@click.option("--within", default=".", help="Only entities under this path.")
+@click.option("--match", default=None, help="Keep tags containing this substring (case-insensitive).")
+@click.option("--sort", type=click.Choice(["count", "tag"]), default="count", show_default=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=200, show_default=True)
+@click.option("--cursor")
+def tags_list(roots: tuple[str, ...], output: str, no_input: bool, kinds: tuple[str, ...], within: str,
+              match: str | None, sort: str, limit: int, cursor: str | None) -> None:
+    """Tag catalog: each tag with counts of documents, records, folders and JSON mirrors (read-only)."""
+    meta = _collection_meta("tags list")
+    try:
+        wanted = split_values(kinds) or TAG_KINDS
+        if unknown := sorted(set(wanted) - set(TAG_KINDS)):
+            raise TodocError(f"Unknown kinds: {', '.join(unknown)} (allowed: {'|'.join(TAG_KINDS)}).",
+                             EXIT_USAGE, "usage.unknown_value")
+        scope = normalize_scope(within)
+        ctx = _single_context(roots, "tags")
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope}
+        payload = ctx.read_index(sections=("records",))
+        folders, _diagnostics = load_folder_configs(ctx.root)
+        items = tag_catalog(payload["documents"], payload["records"], folders,
+                            kinds=wanted, within=scope, match=match, sort=sort)
+        selection = [1, "tags list", payload["dataset_id"], payload["corpus_digest"],
+                     wanted, scope, match or "", sort]
+        rows, next_cursor = page(items, selection, limit, cursor)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(items), returned=len(rows),
+                truncated=next_cursor is not None, next_cursor=next_cursor)
+    envelope = Envelope.collection(meta, rows)
+    if rows:
+        envelope.next_actions = [{
+            "argv": ["todoc", "docs", "list", "--root", str(ctx.root), "--tag-in", rows[0]["tag"],
+                     "--fields", "id,path,tags"],
+            "purpose": "Документы с самым частым тегом; поставить тег — tags set --id <цель> --tags <тег> --mode add",
+        }]
+    emit(envelope, output)
+
+
+def _tag_schemas(ctx: DatasetContext, target: TagTarget) -> list[tuple[dict[str, Any], str]]:
+    if target.kind == "record":
+        descriptor = ctx.registry_types.entity_types.get(target.entry["entity_type"], {})
+        schemas: list[tuple[dict[str, Any], str]] = [
+            ({"required": descriptor.get("required_fields") or []}, "record descriptor")]
+        schema = _record_schema(ctx, target.entry["entity_type"])
+        return schemas + ([(schema, "record schema")] if schema is not None else [])
+    if target.kind == "document":
+        common = load_metadata_schema(ctx.root)
+        schemas = [(common, SCHEMA_PATH)] if common is not None and target.entry["managed_metadata"] else []
+        typed = _load_schemas(ctx.root, ctx.registry_types, ctx.dataset, "doc_type", _doc_types_of)
+        return schemas + ([typed[target.entry["doc_type"]]] if target.entry["doc_type"] in typed else [])
+    return []
+
+
+@tags.command("set", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--id", "target_id", required=True, help="doc:<id or path> | <record_id> | folder:<path>.")
+@click.option("--tags", "tags_opt", multiple=True, help="Tags, separated by |.")
+@click.option("--mode", type=click.Choice(list(TAG_MODES)), default="replace", show_default=True)
+@click.option("--preview", is_flag=True, help="Show the change without writing (default).")
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", default=None, help="Canonical CAS precondition hash from the preview.")
+def tags_set(roots: tuple[str, ...], output: str, no_input: bool, target_id: str, tags_opt: tuple[str, ...],
+             mode: str, preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Set, add or remove tags of a document, record or folder (preview by default)."""
+    meta: dict[str, Any] = {"command": "tags set", "scope": None}
+    try:
+        given = [part for value in tags_opt for part in value.split("|")]
+        if preview and apply_:
+            raise TodocError("Choose --preview or --apply.", EXIT_USAGE, "usage.error")
+        if mode != "replace" and not any(part.strip() for part in given):
+            raise TodocError(f"--mode {mode} needs --tags.", EXIT_USAGE, "usage.error")
+        ctx = _single_context(roots, "tags")
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "root": str(ctx.root)}
+        payload = ctx.read_index(sections=("records",))
+        folders, _diagnostics = load_folder_configs(ctx.root)
+        target = resolve_tag_target(target_id, payload["documents"], payload["records"], folders)
+        proposed = plan_tags(target.tags, given, mode)
+        if (problem := validate_tag_list(proposed)) is not None:
+            raise ValidationError(f"{problem} Получено: {proposed}.", "tags.invalid")
+        known = {row["tag"] for row in tag_catalog(payload["documents"], payload["records"], folders)}
+        plan = plan_tag_write(ctx.root, ctx.dataset_id, target, proposed, _tag_schemas(ctx, target))
+        if if_hash is not None and if_hash != plan.expected_hash:
+            raise ConflictError("The tags preview is stale.", "write.hash_mismatch")
+        if apply_ and if_hash is None:
+            raise TodocError("Pass the preview hash with --if-hash.", EXIT_USAGE, "usage.error")
+        changed = plan.expected_hash != plan.new_hash
+        if apply_ and changed:
+            apply_write_plan(ctx.root, plan, expected_hash=if_hash, history=ctx.history_recorder(),
+                             parse_cache=ctx.parse_cache)
+            ctx.ensure_index()
+    except MirrorRecordError as exc:
+        envelope = Envelope.result(meta, {}, diagnostics=[
+            {"code": exc.code, "severity": "error", "message": exc.message, "path": ""}])
+        envelope.next_actions = [{
+            "argv": ["todoc", "tags", "set", "--root", str(ctx.root), "--id", exc.source_id,
+                     *(arg for value in tags_opt for arg in ("--tags", value)), "--mode", mode],
+            "purpose": "Поставить теги на исходный документ зеркала",
+        }]
+        emit(envelope, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    new_tags = [tag for tag in proposed if tag not in known]
+    result = {"id": target_id, "kind": target.kind, "path": target.path, "mode": mode,
+              "tags_before": target.tags, "tags": proposed, "new_tags": new_tags, "changed": changed,
+              "preview": not apply_, "applied": apply_ and changed,
+              "expected_hash": plan.expected_hash, "new_hash": plan.new_hash}
+    envelope = Envelope.result(meta, result)
+    if new_tags:
+        envelope.guidance = guidance_for([], codes=("tags.new_tag",))
+    if not apply_ and changed:
+        envelope.next_actions = [{
+            "argv": ["todoc", "tags", "set", "--root", str(ctx.root), "--id", target_id,
+                     *(arg for value in tags_opt for arg in ("--tags", value)), "--mode", mode,
+                     "--apply", "--if-hash", plan.expected_hash],
+            "purpose": "Применить изменение тегов",
         }]
     emit(envelope, output)
 

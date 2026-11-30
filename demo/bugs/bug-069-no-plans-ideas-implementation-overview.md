@@ -4,10 +4,9 @@ title: "BUG-069: нет обзора планов и идей с признак�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
-tags: [bugs, bug-report, plans, overview]
+updated: 2026-11-30
 bug_id: BUG-069
-status: open
+status: fixed
 severity: minor
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 120000
@@ -108,3 +107,8 @@ $ todoc plan --help
     `done` 25, `dropped` 1, `unknown` 0) и `coverage`; ответ 14 965 байт;
   - `tools/bug_acceptance.py --only BUG-069` → `fixed`.
   Статус `open` до подтверждения пользователя.
+
+- 2026-11-30: `fixed` по указанию пользователя «закрывай». Реализация — фаза A
+  сводного плана, PR #112 (`c4d5599`): коммиты `3f4fd7b` (`status_phases`, статусы
+  `after-plan`), `ddd086f` (`docs list --status-not`), `4d238bf` (`plan portfolio`).
+  Приёмка: `tools/bug_acceptance.py --only BUG-069` → `fixed`.

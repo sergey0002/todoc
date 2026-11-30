@@ -449,6 +449,20 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _WIKILINK_RE = re.compile(r"^\[\[[^\[\]]+\]\]$")
 
 
+#: Message of the shared tag-set rule (front matter validation and ``tags set``).
+TAGS_RULE = "tags: ожидаются 0–8 kebab-тегов (строки 2–32, [a-z0-9-], кириллица допустима)."
+
+
+def validate_tag_list(tags: Any) -> str | None:
+    """One rule for a tag set: front matter validation and ``tags set`` call it alike.
+
+    Returns the error text, or ``None`` when the set is valid.
+    """
+    ok = isinstance(tags, list) and all(
+        isinstance(x, str) and _TAG_RE.match(x) and 2 <= len(x) <= 32 for x in tags)
+    return None if ok and len(tags) <= 8 else TAGS_RULE
+
+
 def _check_meta_fields(dataset_id: str, rel_path: str, front_matter: dict[str, Any]) -> list[Diagnostic]:
     """План doc-tags Задача 1: форма опциональных полей tags/created/updated/related.
 
@@ -457,12 +471,8 @@ def _check_meta_fields(dataset_id: str, rel_path: str, front_matter: dict[str, A
     """
     diags: list[Diagnostic] = []
     tags = front_matter.get("tags")
-    if tags is not None:
-        ok = isinstance(tags, list) and all(
-            isinstance(x, str) and _TAG_RE.match(x) and 2 <= len(x) <= 32 for x in tags)
-        if not ok or len(tags) > 8:
-            diags.append(_diag(dataset_id, rel_path, "markdown.tags_invalid",
-                               "tags: ожидаются 0–8 kebab-тегов (строки 2–32, [a-z0-9-], кириллица допустима)."))
+    if tags is not None and (problem := validate_tag_list(tags)) is not None:
+        diags.append(_diag(dataset_id, rel_path, "markdown.tags_invalid", problem))
     for key, code in (("created", "markdown.created_invalid"),
                       ("updated", "markdown.updated_invalid")):
         value = front_matter.get(key)

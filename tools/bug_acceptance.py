@@ -350,9 +350,22 @@ def probe_bug_055(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_056(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "tags", "list")
-    ok = code == 0 and bool(result(body).get("items"))
-    return (FIXED if ok else OPEN, f"tags list exit={code} codes={codes(body)}")
+    code, body, _ = call(ctx.live, "tags", "list", "--limit", "1000")
+    rows = result(body).get("items") or []
+    catalog = code == 0 and bool(rows) and all({"count", "mirrors"} <= set(row) for row in rows)
+    mirrors = sum(row.get("mirrors", 0) for row in rows)
+    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:bugs/bug-056-no-tag-listing-or-record-filter.md",
+                           "--tags", "tags", "--mode", "add")
+    preview = code2 == 0 and result(body2).get("preview") is True and result(body2).get("applied") is False
+    code3, body3, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,path,kind")
+    tree = code3 == 0 and any(item.get("kind") == "document" for item in result(body3).get("items") or [])
+    code4, body4, _ = call(ctx.live, "records", "list", "--entity-type", "document", "--tag-in", "authored",
+                           "--limit", "1")
+    records = code4 == 0 and bool(result(body4).get("items"))
+    ok = catalog and mirrors > 0 and preview and tree and records
+    return (FIXED if ok else OPEN,
+            f"tags list exit={code} tags={len(rows)} mirrors={mirrors}; tags set preview exit={code2}; "
+            f"docs tree --tag-in exit={code3}; records list --tag-in exit={code4} codes={codes(body4)}")
 
 
 def probe_bug_057(ctx: Ctx) -> tuple[str, str]:
