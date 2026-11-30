@@ -647,6 +647,8 @@ Options:
   --filter-fields                 List declared and observed metadata fields in this scope.
   --status TEXT
   --status-missing
+  --status-not TEXT               Exclude these statuses, separated by |; documents without status
+                                  stay. Not combinable with --status/--status-missing.
   --origin [document|record]      Authored documents or JSON mirrors under records/.
   --fields TEXT
   --exclude-fields TEXT

@@ -1985,6 +1985,9 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--filter-fields", is_flag=True, help="List declared and observed metadata fields in this scope.")
 @click.option("--status", "statuses", multiple=True)
 @click.option("--status-missing", is_flag=True)
+@click.option("--status-not", "statuses_not", multiple=True,
+              help="Exclude these statuses, separated by |; documents without status stay. "
+                   "Not combinable with --status/--status-missing.")
 @click.option("--origin", type=click.Choice(["document", "record"]),
               help="Authored documents or JSON mirrors under records/.")
 @click.option("--fields", "include")
@@ -2000,7 +2003,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
               tag_all: tuple[str, ...], file_format: str | None,
               attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
               filter_fields: bool, statuses: tuple[str, ...], status_missing: bool,
-              origin: str | None,
+              statuses_not: tuple[str, ...], origin: str | None,
               include: str | None, exclude: str | None, fields_help: bool,
               view: str, limit: int, cursor: str | None) -> None:
     """List current document metadata. Filter with --attr-NAME 'value1|value2'."""
@@ -2024,6 +2027,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             fields = tuple(field for field in fields if field != "attributes")
         doc_types = split_values(types)
         statuses = split_values(statuses)
+        statuses_not = split_values(statuses_not)
+        if statuses_not and (statuses or status_missing):
+            raise TodocError("--status-not cannot be combined with --status or --status-missing.",
+                             EXIT_USAGE, "usage.error")
         any_tags = split_values(part.casefold() for part in tag_in)
         all_tags = split_values(part.casefold() for part in tag_all)
         resolved = resolve_roots(_effective_roots(roots))
@@ -2056,7 +2063,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                           for status in (descriptor.get("allowed_statuses") or [])}
         known_statuses.update(doc.get("lifecycle_status") for doc in payload["documents"]
                               if doc.get("lifecycle_status"))
-        unknown_statuses = sorted(set(statuses) - known_statuses)
+        unknown_statuses = sorted((set(statuses) | set(statuses_not)) - known_statuses)
         if unknown_statuses:
             raise TodocError(
                 f"Unknown document statuses: {', '.join(unknown_statuses)}.",
@@ -2081,7 +2088,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
-            origin=origin, dir_types=dir_types, archive_scope=eff_scope,
+            origin=origin, dir_types=dir_types, archive_scope=eff_scope, statuses_not=statuses_not,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)

@@ -731,6 +731,46 @@ def test_docs_list_status_accepts_pipe_and_repeated_flags(root):
     assert bad["diagnostics"][0]["code"] == "docs.unknown_status"
 
 
+def test_docs_list_status_not_keeps_missing_and_filters_before_limit(root):
+    # Сводный план, Задача 2 (BUG-069): ∉ набора, документы без статуса входят;
+    # фильтр до среза, курсор продолжает ту же выборку.
+    _fixture(root)
+    code, first = _list(root, "--status-not", "done", "--fields", "id,status", "--limit", "1")
+    assert code == 0
+    meta = first["data"]["meta"]
+    assert meta["total"] == 14 and meta["truncated"] is True and meta["next_cursor"]
+    code, rest = _list(root, "--status-not", "done", "--fields", "id,status", "--limit", "100",
+                       "--cursor", meta["next_cursor"])
+    assert code == 0
+    rows = first["data"]["result"]["items"] + rest["data"]["result"]["items"]
+    assert len(rows) == 14 and len({row["id"] for row in rows}) == 14
+    statuses = Counter(row["status"] for row in rows)
+    assert statuses == Counter({"captured": 11, "planned": 2, None: 1})
+    pipe = _list(root, "--status-not", "done|planned", "--fields", "id", "--limit", "100")[1]
+    repeat = _list(root, "--status-not", "done", "--status-not", "planned", "--fields", "id",
+                   "--limit", "100")[1]
+    assert pipe["data"]["meta"]["total"] == repeat["data"]["meta"]["total"] == 12
+    plain = _list(root, "--fields", "id", "--limit", "1")[1]
+    assert plain["data"]["meta"]["next_cursor"] != meta["next_cursor"]
+
+
+@pytest.mark.parametrize("other", [("--status", "captured"), ("--status-missing",)])
+def test_docs_list_status_not_conflicts(root, other):
+    _fixture(root)
+    code, body = _list(root, "--status-not", "done", *other)
+    assert code == 2
+    assert body["diagnostics"][0]["code"] == "usage.error"
+    assert "--status-not" in body["diagnostics"][0]["message"]
+
+
+def test_docs_list_status_not_unknown_value(root):
+    _fixture(root)
+    code, body = _list(root, "--status-not", "done|nope")
+    assert code == 2
+    assert body["diagnostics"][0]["code"] == "docs.unknown_status"
+    assert "nope" in body["diagnostics"][0]["message"]
+
+
 @pytest.mark.parametrize(("args", "expected"), [
     (("--type", "ghost"), "docs.unknown_type"),
     (("--within", "no/such/dir"), "usage.path_not_found"),

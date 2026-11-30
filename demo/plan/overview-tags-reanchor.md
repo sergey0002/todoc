@@ -400,7 +400,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 
 **Интерфейсы:** `list_documents(..., statuses_not: tuple[str, ...] = ())`.
 
-- [ ] **Шаг 1:** падающие тесты по таблице D4 (фикстура: три документа со
+- [x] **Шаг 1:** падающие тесты по таблице D4 (фикстура: три документа со
   статусами `active`, `done` и без статуса):
 
   ```python
@@ -422,10 +422,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
       assert r.exception.code == "docs.unknown_status"
   ```
 
-- [ ] **Шаг 2:** реализация: опция `--status-not` (multiple, `|`), проверка
+- [x] **Шаг 2:** реализация: опция `--status-not` (multiple, `|`), проверка
   конфликта до чтения индекса, общее множество известных статусов, фильтр в
   `list_documents` до среза, `status_not` в ключе курсора.
-- [ ] **Шаг 3:** справка опции и абзац в `docs/state/07-search-and-read.md`;
+- [x] **Шаг 3:** справка опции и абзац в `docs/state/07-search-and-read.md`;
   `render_cli_reference.py` (перегенерировать `docs/state/cli.md`); гейты; коммит
   `feat(docs): docs list --status-not (BUG-069)`.
 
@@ -700,6 +700,13 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   Все шесть `after-plan` — `deferred`: следов реализации ядра направления нет.
   Источники в `docs/plan/*.after.md` без front matter и не размечены — меняются
   только копии демо.
+
+- 2026-11-30 — Задача 2 исполнена. `docs list --status-not` (повторяемый, `|`),
+  конфликт с `--status`/`--status-missing` проверяется до чтения индекса. Ключ
+  `status_not` добавляется в выборку курсора только когда флаг задан — курсоры
+  прежних выборок не меняются (ограничение 2). Тесты в `tests/cli/test_unified_docs.py`
+  (4). На демо `--doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected'
+  --origin document` даёт 26 документов: 14 идей, 6 `after-plan`, 6 планов.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
