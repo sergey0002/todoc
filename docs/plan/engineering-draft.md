@@ -8,7 +8,7 @@
 >
 > `todoc` задуман как **переносимый типизированный knowledge substrate**, а не просто поисковик по Markdown и не клон Obsidian. Основа — обычные файлы в пользовательской папке, но поверх них есть общий слой:
 >
-> 1. пользователь сам описывает типы сущностей (`note`, `research`, `link`, `workout`, `product`, `plan`, `person`, `glossary-entry` и любые другие), их поля, схемы, шаблоны, связи, место создания, правила именования и представления;
+> 1. пользователь сам описывает типы сущностей (`note`, `research`, `link`, `workout`, `product`, `plan`, `person`, `glossary_entry` и любые другие), их поля, схемы, шаблоны, связи, место создания, правила именования и представления;
 > 2. каждый тип может нести **декларативное описание workflow для агента**: что спросить, как собрать данные, какие разделы обязательны, что извлечь из внешнего источника и как проверить результат перед сохранением;
 > 3. доверенный агентский Skill и CLI выполняют эти workflows безопасно: создают новые файлы, валидируют их по схеме, строят связи и производные индексы, но не переписывают существующие данные молча;
 > 4. источник истины всегда остаётся в переносимых файлах; кэш, граф, полнотекстовый индекс и будущий веб-интерфейс — производные представления, которые можно пересобрать;
@@ -33,7 +33,7 @@
 1. Устанавливается/запускается как Python CLI из пакета внутри Skill-каталога `todoc/`; Skill объясняет workflow, но не дублирует бизнес-логику CLI.
 2. Открывает один или несколько явно заданных переносимых DATA_ROOT без привязки к текущему каталогу, имени проекта или прежнему абсолютному пути; конфигурация конкретной папки перемещается вместе с ней.
 3. Может подключить уже существующую папку **без обязательной миграции или конвертации**. Исходные документы и вложения остаются источником истины и перемещаются вместе с DATA_ROOT; непарсируемые бинарные assets не читаются как текст, но сохраняются как relative targets. Индексы/кэш — локальные, производные и пересобираемые.
-4. Различает формат файла (`csv`, `json`, `markdown`), семантический тип документа (`adr`, `research-note`, `experiment-results`) и роль папки (`research`, `architecture`, `glossary`). Форматный адаптер отвечает за синтаксис и locations, а не за доменный смысл.
+4. Различает формат файла (`csv`, `json`, `markdown`), семантический тип документа (`adr`, `research_note`, `experiment-results`) и роль папки (`research`, `architecture`, `glossary`). Форматный адаптер отвечает за синтаксис и locations, а не за доменный смысл.
 5. Даёт последовательный workflow `init/scan → check/validate → search → read`; добавление заметки, импорт материалов и запись исправлений вводятся постепенно и только с review.
 6. Возвращает точные проверяемые источники: root-relative path, строку/колонку CSV, JSON Pointer или строку/heading Markdown, digest содержимого и severity. Для поддерживаемых правил может показать вариант исправления и diff.
 7. Даёт навигацию от компактного списка/оглавления к выбранному фрагменту, а не отправляет целую базу или документ в контекст агента. Бюджет вывода, truncation и качество retrieval измеряются на тестовых запросах.
@@ -172,7 +172,7 @@
 | Идея | Насколько отличает продукт | Рекомендация |
 |---|---|---|
 | Переносимые файлы и открытие папки в Obsidian | **Базовая совместимость, не уникальность.** Obsidian/OKF/Open Knowledge/OpenKB и другие уже работают с обычными папками/Markdown. | Источники остаются читаемыми без `todoc`; DATA_ROOT переносим; Obsidian — optional UI. Не использовать «локальные Markdown-файлы» как единственное отличие. |
-| Пользовательские типы документов и папок (`doc_type`, `dir_type`, glob profiles) | **Полезная конфигурация, сама по себе слабое отличие.** Шаблоны, front matter, folder conventions и classifications встречаются в существующих системах. | Сохранить декларативные правила с объяснимым приоритетом: `**/plan/` даёт контекст папки, но не переклассифицирует молча каждый вложенный файл; `glossary-entry` может быть явно задан у документа в любом месте и использовать свой schema/view/workflow. |
+| Пользовательские типы документов и папок (`doc_type`, `dir_type`, glob profiles) | **Полезная конфигурация, сама по себе слабое отличие.** Шаблоны, front matter, folder conventions и classifications встречаются в существующих системах. | Сохранить декларативные правила с объяснимым приоритетом: `**/plan/` даёт контекст папки, но не переклассифицирует молча каждый вложенный файл; `glossary_entry` может быть явно задан у документа в любом месте и использовать свой schema/view/workflow. |
 | Типизированные записи/сущности в простых файлах | **Основная новая продуктовая гипотеза.** Не только найти Markdown, но дать пользователю описать собственный record type (JSON Schema, template, обязательные поля, единицы, ID, destination/view) и работать с ним generic CLI/агентом. Компоненты типовых JSON и schema распространены; именно интеграция с folder routing, Skills, отношениями и проверяемыми операциями ещё требует сравнения. | В качестве reference slice проверить `workout` как один JSON на запись, но не вшивать `Workout` в core. Один файл хранит source of truth; общие create/validate/list/filter/project/aggregate используют type metadata, а новые бизнес-семантики требуют явного проверяемого query contract. |
 | Type-directed capture через Skill | **Возможный UX-выигрыш, не доказанный moat.** Агентные инструкции и шаблоны уже существуют; потенциальная ценность — последовательность «понять intent → выбрать пользовательский тип → уточнить обязательные поля → вычислить разрешённые место/имя → CLI валидирует и создаёт». | Skill ведёт диалог, но не заменяет schema/validator и не получает доверие из DATA_ROOT. Конфиг может ссылаться только на известный trusted Skill ID; если Skill не установлен, остаются generic CLI operations. Не считать чужие Skills проверенными и не копировать их как код/промпты. |
 | Явные typed relations и производный граф поверх файлов | **Перспективное свойство композиции, не требование к graph DB.** Backlinks/graph navigation уже распространены; проверяемые typed edges с stable IDs и generic record queries могут добавить ценность для агентных задач. | Edge хранится в источнике (например, record JSON); CLI валидирует endpoint types/targets/cardinality и пересобирает graph/backlink index. Начать с локальных relations и Markdown links; Graphiti/другие graph-memory системы — только предмет статического изучения/benchmark, не dependency и не готовый дизайн. |
@@ -285,14 +285,14 @@
 | Измерение | Пример | Кто задаёт поведение |
 |---|---|---|
 | Физический формат | `json`, `markdown`, `csv` | Trusted parser/writer adapter из установленного `todoc`; выбирает синтаксис/location model, но не бизнес-смысл. |
-| Тип документа | `adr`, `glossary-entry`, `research-note` | Declarative `doc_type` + schema/profile/view и, если разрешено, trusted workflow reference. Тип документа может встречаться в любом каталоге. |
+| Тип документа | `adr`, `glossary_entry`, `research_note` | Declarative `doc_type` + schema/profile/view и, если разрешено, trusted workflow reference. Тип документа может встречаться в любом каталоге. |
 | Тип папки/профиль | `plan`, `research`, `glossary` | Directory descriptor + explainable path/basename/glob rules; может задавать inherited context и рекомендуемое место создания. |
 | Тип сущности/записи | `note`, `research`, `link`, `workout`, `person`, `project`, `product`, `plan` | User-authored `entity_type`, JSON Schema, field metadata, template/path policy, required sections, optional agent instructions, UI metadata и generic operations. Это не отдельный hard-coded domain class. |
 | Тип связи | `performed_by`, `derived_from`, `supports` | Declarative relation descriptor: допустимые source/target types, cardinality/uniqueness и поведение для missing/ambiguous target. |
 | Запрос/представление | filter, projection, `sum`, month bucket, Markdown view | Versioned safe query contract и registered operations; вывод — производная проекция с source ID/path/hash/pointer, не копия истины. |
 | Хранение/индекс/поиск | source files; derived JSON snapshots/lexical/graph cache | Storage, relation, retrieval/ranking/rendering ports; их индексируется/меняется, но это не определяет семантику исходника. |
 
-Например, `**/plan/` может назначить папке тип `plan` где угодно в дереве и дать плановый контекст/шаблон дочерним workflow; это **не означает** автоматически, что любой лежащий там JSON стал `entity_type=plan`. `glossary-entry` может быть отдельным Markdown `doc_type` в разных местах (через явное front matter или rule) и использовать собственные описание, schema/checks, CLI filters и Skill reference. Расширение `.md`/`.json` выбирает parser, а не смысл.
+Например, `**/plan/` может назначить папке тип `plan` где угодно в дереве и дать плановый контекст/шаблон дочерним workflow; это **не означает** автоматически, что любой лежащий там JSON стал `entity_type=plan`. `glossary_entry` может быть отдельным Markdown `doc_type` в разных местах (через явное front matter или rule) и использовать собственные описание, schema/checks, CLI filters и Skill reference. Расширение `.md`/`.json` выбирает parser, а не смысл.
 
 В первой file-backed модели **одна JSON запись — один самостоятельный file**. Запись имеет стабильный `record_id` и `entity_type`; файл имеет свой document/path identity и может переезжать без переписывания references. Typed edges хранятся рядом с owning record (или в явно объявленном source record), валидируются по relation catalog и индексируются как пересоздаваемый graph/backlink view. Обычные Markdown links могут также становиться нетипизированными `links_to` edges; relation между record и document допускается общим `ObjectRef`, когда у документа есть стабильный ID. Начальный граф — данные + локальный derived index, не обязательная graph database.
 
@@ -465,10 +465,10 @@ todoc/
 │   │   │   └── migration-plan.md
 │   │   ├── architecture/
 │   │   └── docs/
-│   │       └── glossary.md           # doc_type=glossary-entry; тип не зависит от папки
+│   │       └── glossary.md           # doc_type=glossary_entry; тип не зависит от папки
 │   └── service-b/
 │       └── notes/
-│           └── terms.md              # тоже может быть doc_type=glossary-entry
+│           └── terms.md              # тоже может быть doc_type=glossary_entry
 ├── records/
 │   ├── people/sergei.json            # entity_type=person, stable record_id
 │   └── workouts/2026/11/             # путь вычисляет безопасный type template
@@ -708,8 +708,8 @@ Scanner обходит явный root детерминированно, сор�
     },
     {
       "id": "glossary-by-front-matter",
-      "match": {"kind": "file", "front_matter": {"doc_type": "glossary-entry"}},
-      "assign": {"doc_type": "glossary-entry"},
+      "match": {"kind": "file", "front_matter": {"doc_type": "glossary_entry"}},
+      "assign": {"doc_type": "glossary_entry"},
       "priority": 200
     }
   ]
@@ -725,7 +725,7 @@ Scanner обходит явный root детерминированно, сор�
   "schema_version": 1,
   "dir_type": "research",
   "exclude": ["_drafts/"],
-  "doc_type_defaults": {"**/*.md": "research-note"}
+  "doc_type_defaults": {"**/*.md": "research_note"}
 }
 ```
 
@@ -821,7 +821,7 @@ todoc --root ./knowledge records create --type workout --input-file ./draft-work
 
 # Каталог типов и генерация справки по конкретным данным
 todoc --root ./knowledge types list --output json
-todoc --root ./knowledge types show research-note --output json
+todoc --root ./knowledge types show research_note --output json
 todoc --root ./knowledge types guide --format markdown
 todoc --root ./knowledge types guide --format markdown --out .todoc/generated/types-reference.md
 
@@ -1051,7 +1051,7 @@ Raw source import/export — отдельная операция с plan/preview
 - JSON: invalid syntax, duplicate keys, large/deep input, pointer escaping, invalid `$ref`, invalid schema, unsupported keywords/profile; verify JSON Pointer plus parser coordinates; record ID/type/relation extraction for known entity files.
 - Entity/relation types: missing required fields/units/dates, unknown units, invalid relation targets, cardinality violations, ID collision, path template traversal/overwrite, ambiguous targets, dangling references, safe slug generation and invalid characters.
 - Query/aggregate: safe grammar, unknown field/metric, invalid filters, unit mismatch, time-zone/period boundaries, multi-muscle attribution ambiguity, pagination, resource limits and provenance completeness; no arbitrary SQL/Python evaluation.
-- Markdown: ATX/Setext, skipped levels, duplicate names, code fences с `#`, front matter malformed/large, tables/allowed extensions, broken anchors/links, YAML properties, relative attachments, Obsidian wikilinks/embeds and ambiguous/unresolved targets, `glossary-entry` inference across folders.
+- Markdown: ATX/Setext, skipped levels, duplicate names, code fences с `#`, front matter malformed/large, tables/allowed extensions, broken anchors/links, YAML properties, relative attachments, Obsidian wikilinks/embeds and ambiguous/unresolved targets, `glossary_entry` inference across folders.
 - Diagnostic contracts: stable codes, exact range boundaries, evidence excerpts, severity, 0/1/multiple fix candidates, deterministic versus advisory suggestion, JSON schema compatibility, false positives on valid fixtures.
 - Writers: new-document/new-record atomic create with no-overwrite, minimal patch for existing files, preserved unrelated source bytes where promised, `expected_hash` conflict, disk error/corruption, atomic replace; fix/create output is revalidated and never applies without explicit confirmation.
 - Registry/cache: invalidate on source/hash/type/relation/query/parser change, add/delete/rename record/document, cache corruption, crash before pointer swap, concurrent scan/read; deleting every derived index must permit cold rebuild from the moved source root; records/relations snapshots remain consistent with documents/folders.
@@ -1168,7 +1168,7 @@ Raw source import/export — отдельная операция с plan/preview
 - [ ] В release description ясно сказано, что `todoc` — проверяемая архитектурная гипотеза file-native typed knowledge substrate, не доказанно уникальный продукт и не automatic memory magic; `doc_type`/`entity_type` сами по себе не создают полноценный Task/Plan/Idea/workout manager без явных schemas/queries/workflows; если заявлен специальный memory/domain profile, он имеет отдельный утверждённый contract и собственные acceptance tests.
 - [ ] `todoc init --root <PATH>` создаёт переносимые JSON config/type/relation/query templates; scan/check не подразумевают фиксированный путь или неявный CWD.
 - [ ] Повторяемый `--root` принимает несколько переносимых roots; scan/check/validate/query изолируют и помечают отчёт каждого DATA_ROOT, а read/fix/create всегда однозначно привязаны к dataset.
-- [ ] Root config, folder-local `.todoc.json`, relative masks, tie/error policy и reserved basenames задокументированы и протестированы, включая `**/plan/` и `glossary-entry` вне специальной папки.
+- [ ] Root config, folder-local `.todoc.json`, relative masks, tie/error policy и reserved basenames задокументированы и протестированы, включая `**/plan/` и `glossary_entry` вне специальной папки.
 - [ ] `harness` spelling choice зафиксирован; `harnes` включается только при явной конфигурации/alias.
 - [ ] `format`, `doc_type`, `dir_type`, `entity_type`, `relation_type` раздельны; CSV/JSON/Markdown readers проходят contract tests; config/types/queries/templates в DATA_ROOT не загружают произвольный код/prompt; type descriptors допускают необязательные `ui` и `agent_instructions` metadata как неисполняемые данные, не ломая schema validation.
 - [ ] Для поддержанных классов ошибок CSV, JSON, Markdown, records, relations и queries есть stable diagnostic codes, severity и точные locations (`row/column`, `JSON Pointer`, `line/column/anchor`, relation target refs) с unit fixtures.

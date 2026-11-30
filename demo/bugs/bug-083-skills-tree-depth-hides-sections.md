@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-083-skills-tree-depth-hides-sections.md
 title: "BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов — depth 1 пуст, разделы без прямых скилов пропадают, счётчики неполные; каскадной выдачи нет"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30

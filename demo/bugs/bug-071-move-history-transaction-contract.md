@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-071-move-history-transaction-contract.md
 title: "BUG-071: план docs move не задаёт безопасную историю удаления и отката"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 status: fixed
 severity: docs
 component: docs
@@ -68,7 +68,7 @@ record_write(... before: bytes | None, after: bytes, ...); GitBackend.needs_snap
 
 ## Заметки
 
-- Поиск перед созданием (2026-11-28): `docs search --root demo --type bug-report --query "move" --limit 100 --budget 45000 --fields id,path,title` и такой же запрос `--query "план"`; выдачи полны, совпадения по компоненту и корневой причине не найдены.
+- Поиск перед созданием (2026-11-28): `docs search --root demo --type bug_report --query "move" --limit 100 --budget 45000 --fields id,path,title` и такой же запрос `--query "план"`; выдачи полны, совпадения по компоненту и корневой причине не найдены.
 - 2026-11-28: требования исправлены в плане по результатам аудита; код не менялся, статус оставлен `open` до реализации и проверки. Репорт не удалять.
 
 - 2026-11-28: исправлено и закрыто по явному подтверждению пользователя вместе с v1 docs move. Проверки: полный pytest (1923 теста), 100% branch coverage; подробные regression-сценарии — §8 [плана](../plan/docs-move-implementation.md). Commit реализации: `2c0e829` (`feat(docs): implement transactional document moves and safe revert`).

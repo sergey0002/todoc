@@ -67,7 +67,7 @@ todoc validate --root demo --all                              # 0 диагнос
 
 Дефекты и недочёты, найденные при эксплуатации, фиксируются баг-репортами
 в `demo/bugs/` (один документ = один баг, статус и критичность во front matter,
-репорты не удаляются): `todoc docs new --type bug-report --title "BUG-NNN: суть" --dir bugs`.
+репорты не удаляются): `todoc docs new --type bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ### Скилы (открытый стандарт Agent Skills)
 

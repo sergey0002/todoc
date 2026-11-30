@@ -1,13 +1,13 @@
 ---
 id: doc:after-web-ui
 title: "AFTER: веб-интерфейс"
-doc_type: after-plan
+doc_type: after_plan
 lang: ru
 status: deferred
 source: docs/plan/web-ui.after.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, after-plan, интерфейс, after]
 ---
 

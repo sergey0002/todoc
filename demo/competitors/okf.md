@@ -1,12 +1,12 @@
 ---
 id: competitor:okf
 title: OKF (okf / okfctl)
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: cli
 portability: files-only
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, okfctl, okf]
 ---
 

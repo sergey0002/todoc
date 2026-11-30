@@ -4,7 +4,7 @@ title: "Идея: хранилище-движок скилов на todoc (skill
 doc_type: idea
 lang: ru
 status: done
-updated: 2026-11-28
+updated: 2026-11-30
 related: ["[[plan-skills-vault]]"]
 created: 2026-11-26
 tags: [ideas, idea, оглавление, хранилище]
@@ -209,7 +209,7 @@ skills/  (12 skills, 3 sections, 1 muted)
 │       └── adr             Пишет ADR из обсуждения решения.
 ├── docs/ (2)
 │   ├── todoc-docs          Ищет и читает KB датасета через todoc CLI.
-│   └── jira-fetch          Тянет задачу Jira в снимок task-snapshot.
+│   └── jira-fetch          Тянет задачу Jira в снимок task_snapshot.
 └── process/ (1)
     └── release-flow        Проводит merge-forward релиза без конфликтов.
 ```
@@ -315,7 +315,7 @@ skills/  (12 skills, 3 sections, 1 muted)
 ## Связанные документы
 
 - [Идея документирования кодовой базы](documentation-system.md) — collector и
-  task-report; скилы `jira-fetch`/`release-flow` из этого плана — её исполнители.
+  task_report; скилы `jira-fetch`/`release-flow` из этого плана — её исполнители.
 - [SKILL.md](../skill/SKILL.md) — сам todoc как скил (тот же формат).
 - [Конституция](../plan/constitution.md) — P1 (файлы — истина), P7 (bounded context).
 

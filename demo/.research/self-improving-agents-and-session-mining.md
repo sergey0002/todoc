@@ -1,17 +1,17 @@
 ---
 id: doc:.research/self-improving-agents-and-session-mining.md
 title: "Ресёрч: механизмы самоулучшения агентов и связь с session-mining"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [research, self-improvement, hermes, voyager, zep, trace2skill, session-mining, success-miner]
 related: ["[[doc:ideas/context-marking-and-session-mining.md]]"]
 ---
 
 # Ресёрч: механизмы самоулучшения агентов и связь с session-mining
 
-- Тип: `research-report`
+- Тип: `research_report`
 - Создан: 2026-11-29, обновлён: 2026-11-29 (внедрение подробной разборки механизмов)
 - Идентификатор: `doc:.research/self-improving-agents-and-session-mining.md`
 - Связан с идеей: `[[doc:ideas/context-marking-and-session-mining.md]]` (источник постановки)
@@ -23,7 +23,7 @@ related: ["[[doc:ideas/context-marking-and-session-mining.md]]"]
 индустриальных систем: Hermes Agent, Voyager, Trace2Skill, Zep Agent Skills,
 ThakiCloud (chronicle + selfharness) и agent-retro. Ключевой сдвиг постановки:
 идея сфокусирована на **ошибках/тупиках** (детекторы `flailing`, `blind_retry`,
-`token_overrun` и замыкание цикла через `bug-report`); этот ресёрч добавляет
+`token_overrun` и замыкание цикла через `bug_report`); этот ресёрч добавляет
 **конструктивную половину** — выделение **успешно решённых задач** и превращение
 их в переиспользуемые флоу/скилы, чтобы агент в следующий раз «не тупил над теми
 же задачами». Завершается **ретроспективой нашей системы (todoc)**: как связать
@@ -42,7 +42,7 @@ ThakiCloud (chronicle + selfharness) и agent-retro. Ключевой сдвиг
    считает метрики и **детектирует тупики** (`flailing`, `blind_retry`,
    `orientation_loop`, `context_thrash`, `abandoned_skill`, `edit_revert`,
    `dead_end`, `token_overrun`).
-3. **Замыкание цикла** — findings → черновики `bug-report` + правки правил/скилов;
+3. **Замыкание цикла** — findings → черновики `bug_report` + правки правил/скилов;
    замер «до/после» на том же классе задач.
 
 Фокус Идеи — **негативный**: где агент потратил лишние вызовы/токены. Запрос
@@ -481,7 +481,7 @@ full arc, token cost breakdown, tool-result waste, friction analysis + пред�
 - `docs search / read / suggest` + `docs tree` — поиск по задаче/описанию;
 - `relations graph/tree` + `mentioned_in{file,line,fragment}` — рёбра `via:mention`
   для связки флоу ↔ сессия/источник;
-- `bug-report` с `agent_impact` + фильтры `bugs-agent-friction.json` /
+- `bug_report` с `agent_impact` + фильтры `bugs-agent-friction.json` /
   `bugs-token-overrun.json` — штатный приёмник findings (негативный контур);
 - `skills tree / read` + `skills attach` — скил-хранилище на agentskills.io;
 - `sync` + `history` + `validate --all` — верификация: `validate --all` = 0
@@ -517,7 +517,7 @@ full arc, token cost breakdown, tool-result waste, friction analysis + пред�
 9. Служба (serve)            │ progressive disclosure (M5); ранг по trust (M13)
 10. Строга/рекомендательная   │ policy по ветке (§6) — strict vs recommend
 11. Замыкание цикла            │ metric → hypothesis → edit → re-measure;
-                             │ bug-report при regression; проверка на
+                             │ bug_report при regression; проверка на
                              │ sealed/held-in (M15)
 12. Curator                   │ archive-not-delete, snapshot, pin (M6)
 ```
@@ -544,7 +544,7 @@ full arc, token cost breakdown, tool-result waste, friction analysis + пред�
     через `validate --all` + шаг «поправка/feedback».
   - strict-ветка: флоу грузится как «императив», шаг за шагом; deviation →
     считается **пробоем** (тупик-детеркторы Идеи видят это) →
-    `bug-report` с agent_impact — или при объективно обоснованном deviation
+    `bug_report` с agent_impact — или при объективно обоснованном deviation
     отметка «by-design deviation» в фидах.
 - **Trust-промоушен**: branch с low trust → recommend; при N verified successes →
   может стать strict (auto-promotion в curator), и наоборот — regression → strict
@@ -557,14 +557,14 @@ canonize (DF+ambient) → hierarchical merge (prevalence+guardrails) →
 curate+trusted code (claim→evidence) → admit (version+trust, mode strict/recommend)
 → serve (progressive, ranked) → **follow policy (recommend-ветка по ветке)** →
 verification (validate --all, success) → feedback (trust ↑/↓, regression →
-bug-report) → curator (archive/pin) → следующий цикл.
+bug_report) → curator (archive/pin) → следующий цикл.
 
 **RESOLVED DECISION (зафиксировано 2026-11-29):** флоу работает **и как строгие
 инструкции, и как рекомендации** — это не альтернатива, а два режима над одной
 онтологией. Режим (`mode: strict|recommend`) задаётся **по ветке** decision-table
 (основная степень свободы: одна ветка strict, другая recommend),
 **глобальный `flow_policy`** — только стартовый seed для новых веток (ветка
-перекрывает). Enforcement: strict = императив, deviation → `bug-report`;
+перекрывает). Enforcement: strict = императив, deviation → `bug_report`;
 recommend = рекомендация, agent не обязан, но должен показать усвоение.
 **Режим живой:** low trust → recommend; N verified successes → promotion → strict;
 regression/deviation → demotion. Следствие: это отличает **поведенческий паттерн**
@@ -681,7 +681,7 @@ regression/deviation → demotion. Следствие: это отличает *
 | Успех/неуспех | Hermes — самоотчёт (unreliable на неоднозначных); Voyager — critic (галлюцинирует); Trace2Skill — privileged GT; Zep — external verifier (но coverage-limited) | **state-change + strong verifier (`validate --all`=0) + `verdict` поле** — избегаем false success напрямую |
 | Доказательность | Zep claim→cite event (хорошо); others — слабее | **`relations via:mention` + evidence-поле** — claim→event, trusted code reject без evidence |
 | Semantic quality | Hermes — полуавтоматические скилы (широкие); Trace2Skill — volatile +Success; Zep — teacher-limited | **agent-суждение по evidence на 3 уровнях** (session/turn/action) + детерминированные детекторы уровня 3 |
-| Верификация правок | ThakiCloud selfharness — leak-free sealed-test (сильно, но expensive) | **selfharness-gate + `validate --all` + regression → bug-report** — strong, дешевле |
+| Верификация правок | ThakiCloud selfharness — leak-free sealed-test (сильно, но expensive) | **selfharness-gate + `validate --all` + regression → bug_report** — strong, дешевле |
 
 **Эффективность (token economy, cost, scalability, safety):**
 
@@ -705,7 +705,7 @@ regression/deviation → demotion. Следствие: это отличает *
    не обязывает, strict-ветка проверяется.
 4. **Evidence + trusted code** — claim→event, без доказательства → reject (Zep-style,
    но в нашем файл-истинном формате).
-5. **selfharness-gate + validate** — regression → bug-report (leak-free-like, но
+5. **selfharness-gate + validate** — regression → bug_report (leak-free-like, но
    дешевле).
 
 ### 7.4 Наши **риски** (критически важно сдерживать)
@@ -859,7 +859,7 @@ evidence, вредные скилы), но требует строгого сд�
 4. 🟡 **implement deterministic dedupa** — DF-count + ambient filter, чтобы не
    дублировать скилы/флоу. **Используем:** M14.
 5. 🟡 **implement quality-gate правок** — one-mutation-one-mechanism, +20%
-   token-cap, regression → bug-report. **Используем:** M15 + M18.
+   token-cap, regression → bug_report. **Используем:** M15 + M18.
 6. 🟡 **implement progressive disclosure для serve** — по description грузить
    тело флоу. **Используем:** M5.
 7. 🟢 **implement curator** — archive-not-delete, snapshot, pin. **Используем:** M6.
@@ -916,5 +916,5 @@ evidence, вредные скилы), но требует строгого сд�
 ## Связанные документы
 
 - [Идея: независимая маркировка контекста и майнинг сессий (session-mining)](../ideas/context-marking-and-session-mining.md) — источник постановки; этот ресёрч развивает её до конструктивного контура success-miner и ретроспективы строгистной флоу.
-- [Контракт агента](../notes/agent-contract.md) — правила сессии; `bug-report` с `agent_impact` как приёмник findings (из Идеи §9).
+- [Контракт агента](../notes/agent-contract.md) — правила сессии; `bug_report` с `agent_impact` как приёмник findings (из Идеи §9).
 - [Скилы: хранилище-движок](../ideas/skills-engine.md) — формат скила и место `skills/analysis/` (куда ляжет success-miner скил).

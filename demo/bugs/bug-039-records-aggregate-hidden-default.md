@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-039-records-aggregate-hidden-default.md
 title: "BUG-039: records aggregate без --type молча выбирает тип workout"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-039
 status: fixed
 severity: minor
@@ -99,7 +99,7 @@ $ todoc records aggregate --root demo --type metric --metric value --group-by as
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "records aggregate workout"` — совпадений по корневой причине нет (BUG-020 —
 неймспейс `records list`, BUG-016 — фильтры query не документированы).
 Связанные: BUG-022 (нет обзорной выборки по типу).

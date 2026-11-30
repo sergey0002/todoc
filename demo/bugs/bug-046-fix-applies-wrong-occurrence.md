@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-046-fix-applies-wrong-occurrence.md
 title: "BUG-046: fix --apply заменяет первое вхождение цели в тексте, а не сломанную ссылку"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-046
 status: fixed
 severity: major
@@ -126,7 +126,7 @@ $ todoc validate --root "$KB" --all --output json
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "fix apply link"` — совпадений по корневой причине нет (BUG-007 — linkcheck,
 BUG-013 — id). Связанные: BUG-007, BUG-004 (docs edit).
 

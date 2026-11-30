@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-034-change-apply-target-outside-root.md
 title: "BUG-034: change apply пишет за пределы DATA_ROOT по target дельты"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-034
 status: fixed
 severity: critical
@@ -131,7 +131,7 @@ $ cat "$KB/../outside.md"
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "containment path traversal DATA_ROOT"` и `--query "change apply target"` —
 совпадений по корневой причине нет (BUG-031/032 — Windows-пути, BUG-021 — guidance).
 Связанные: BUG-035 (history читает вне корня), BUG-036 (skills import пишет вне корня).

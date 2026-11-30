@@ -1,12 +1,12 @@
 ---
 id: competitor:astro-han-llm-wiki
 title: Astro-Han/karpathy-llm-wiki
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: agent-skill
 portability: files-only
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, karpathy, astro]
 ---
 

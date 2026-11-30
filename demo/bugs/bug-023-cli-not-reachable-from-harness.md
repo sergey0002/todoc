@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-023-cli-not-reachable-from-harness.md
 title: "BUG-023: CLI недоступен из харнеса — нет venv и entrypoint"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-023
 status: open
@@ -11,7 +11,7 @@ tokens_extra_est: 4000
 component: engine
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, harness, environment, entrypoint, wsl]
 ---
 
@@ -110,7 +110,7 @@ logging|todoc: line 1: action: command not found
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "entrypoint PATH venv"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "entrypoint PATH venv"` — совпадений нет.
 Связанные: BUG-012 (гигиена `git status`), идея
 [`ideas/action-logging.md`](../ideas/action-logging.md) (отладка сессий агента
 невозможна без рабочего entrypoint).

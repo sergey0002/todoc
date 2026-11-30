@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-037-global-output-ignored.md
 title: "BUG-037: глобальный --output игнорируется подкомандами"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-037
 status: fixed
 severity: minor
@@ -97,7 +97,7 @@ datasets: [{'dataset_id': 'dataset-80c70868', 'documents': 476, 'diagnostics': [
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "global output option"` — совпадений по корневой причине нет (BUG-013 —
 неоднородные id/envelope, BUG-021 — guidance). Связанные: BUG-040
 (`status.next_actions`), BUG-013 (output-контракты).

@@ -4,7 +4,7 @@ title: "Идея: живая флоу-очередь — изменяемый м
 doc_type: idea
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 status: planned
 tags: [ideas, agent-flow, queue, workflow, tasks, execution]
 related: ["[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-state]]", "[[wave-planning-cli-helpers]]"]
@@ -41,7 +41,7 @@ related: ["[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-state]]", "[[wav
 
 Сверено через `types list/show` и чтение связанных идей:
 
-- Зарегистрирован JSON `entity_type: flow`: actor, states, outcomes; существующие инструменты используют граф `tree.nodes` / `tree.edges`. Markdown `flow-doc` — производная витрина описания бизнес-процесса, не журнал исполнения.
+- Зарегистрирован JSON `entity_type: flow`: actor, states, outcomes; существующие инструменты используют граф `tree.nodes` / `tree.edges`. Markdown `flow_doc` — производная витрина описания бизнес-процесса, не журнал исполнения.
 - Отдельный `agent_flow` и его раннер пока **предложены**, а не реализованы: [агентные флоу](agent-flows.md), статус captured. Эта идея предлагает навигацию по процессу и ссылки на скилы; новая идея отделяет от неё состояние конкретного выполнения.
 - Есть JSON `task` со статусами open / in_progress / done / cancelled, полем stage и отношениями. Не нужно создавать второй независимый источник статуса одной и той же задачи.
 - В [сквозном флоу разработки](dev-lifecycle-flow.md) описаны повторяемый маршрут и возврат на дополнительные задачи после аудита. Флоу-очередь может хранить конкретное прохождение такого маршрута, но не ограничивается разработкой.

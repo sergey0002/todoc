@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-029-two-skill-stores-no-unified-listing.md
 title: "BUG-029: два хранилища скилов без единой команды обзора"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, skills, discovery]
 bug_id: BUG-029
 status: fixed
@@ -28,7 +28,7 @@ found: 2026-11-27
 
 В демо два независимых хранилища скилов: vault `demo/skills` (30 скилов,
 виден в `todoc skills tree`) и папка документов `demo/skill` с типом `skill`
-(6 документов `agent-skill`, не видна ни в `skills tree`, ни в одной сводке).
+(6 документов `agent_skill`, не видна ни в `skills tree`, ни в одной сводке).
 Плюс скилы самого харнесса, которых в датасете нет вовсе. Команды «покажи все
 скилы, доступные агенту» не существует — состав приходится собирать из трёх
 источников вручную.
@@ -42,7 +42,7 @@ found: 2026-11-27
 3. `todoc explain-path --root demo skill/SKILL.md` → `doc_type: skill`,
    `rule_source: rule:fm-skill`.
 4. `todoc explain-path --root demo skill/doc-spec-write/SKILL.md` →
-   `doc_type: agent-skill`, `rule_source: rule:fm-agent-skill`.
+   `doc_type: agent_skill`, `rule_source: rule:fm-agent-skill`.
 5. `todoc skills tree --root demo --vault skill` → падение (BUG-027), то есть
    даже точечный обзор второго хранилища недоступен.
 6. `todoc docs tree --root demo --within skill --output table` → видно папки,
@@ -53,11 +53,11 @@ found: 2026-11-27
 Один из вариантов:
 
 1. Единая команда обзора: `todoc skills list --root demo --store all` (vault +
-   документы типа `skill`/`agent-skill`) с явной пометкой источника каждого скила; или
+   документы типа `skill`/`agent_skill`) с явной пометкой источника каждого скила; или
 2. Явное разделение в документации: `HOME.md` и `notes/agent-contract.md`
    описывают оба хранилища, зачем каждое нужно, и как перечислить каждое
    (`skills tree` для vault, `docs tree --within skill` / `docs search --type
-   agent-skill` для документов) — с готовыми командами.
+   agent_skill` для документов) — с готовыми командами.
 
 Источник ожидания: `AGENTS.md` → «Скилы: подключение движка к агенту»
 («перед нетривиальной задачей — `todoc skills tree` → выбрать скил»);
@@ -66,7 +66,7 @@ found: 2026-11-27
 ## Фактическое поведение
 
 1. `skills tree` знает только vault `skills` (параметр `--vault` по умолчанию
-   `skills`, `src/todoc/cli.py:323`), документы типа `skill`/`agent-skill`
+   `skills`, `src/todoc/cli.py:323`), документы типа `skill`/`agent_skill`
    в обзор не попадают.
 2. `demo/skill` — валидный по структуре vault (корневой `SKILL.md` + 5 подпапок),
    но `--vault skill` падает (BUG-027), а как «документы» он даёт лишь пути без
@@ -92,7 +92,7 @@ $ todoc explain-path --root demo skill/SKILL.md
 {"path": "skill/SKILL.md", "doc_type": "skill", "rule_source": "rule:fm-skill"}
 
 $ todoc explain-path --root demo skill/doc-spec-write/SKILL.md
-{"path": "skill/doc-spec-write/SKILL.md", "doc_type": "agent-skill",
+{"path": "skill/doc-spec-write/SKILL.md", "doc_type": "agent_skill",
  "rule_source": "rule:fm-agent-skill"}
 
 $ todoc skills tree --root demo --vault skill
@@ -114,7 +114,7 @@ ValueError: ... (падение, см. BUG-027)
 ## Предложение по исправлению
 
 1. Добавить режим обзора всех хранилищ: `todoc skills tree --store all`
-   (vault `skills` + документы `doc_type: skill|agent-skill`) с полем `store`
+   (vault `skills` + документы `doc_type: skill|agent_skill`) с полем `store`
    у каждого скила; либо отдельную `todoc skills list`.
 2. Починить падение `--vault skill` (BUG-027) — без этого второй обзор невозможен.
 3. Описать оба хранилища в `HOME.md` и `notes/agent-contract.md`: назначение,
@@ -125,7 +125,7 @@ ValueError: ... (падение, см. BUG-027)
 
 - Связан с BUG-027 (падение на vault с корневым `SKILL.md`), BUG-008 (счётчики
   `skills tree`), BUG-024 (шум индекса от документов скилов).
-- Поиск перед созданием (2026-11-27): `--type bug-report --query vault` →
+- Поиск перед созданием (2026-11-27): `--type bug_report --query vault` →
   только BUG-007 (упоминание `skills-vault` в DoD); `--query skills` →
   BUG-008, BUG-024 — про счётчики и индекс, не про отсутствие единого обзора.
 

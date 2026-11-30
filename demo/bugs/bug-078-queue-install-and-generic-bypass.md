@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-078-queue-install-and-generic-bypass.md
 title: "BUG-078: Установка типа и generic writers не имеют полного безопасного маршрута"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
 updated: 2026-11-30
@@ -50,7 +50,7 @@ config.py:202–212 устанавливает assets через init, не го
 
 ## Заметки
 
-- Поиск перед созданием 2026-11-28: `docs search --type bug-report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
+- Поиск перед созданием 2026-11-28: `docs search --type bug_report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
 
 - Исполнение T3: дополнительно проверен существующий type_id work_queue в пользовательской папке вместо canonical work_queue/. Установщик перечитывает registry и отклоняет создание дубликата до записи (`test_existing_type_under_other_folder_never_creates_duplicate`); отсутствие файла по стандартному пути само по себе не означает отсутствия установленного типа. Generic writer guards остаются будущей T9, репорт не закрывается.

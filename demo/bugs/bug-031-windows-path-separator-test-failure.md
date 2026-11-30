@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-031-windows-path-separator-test-failure.md
 title: "BUG-031: Тест test_open_reports_path_and_status падает на Windows из-за разделителей путей"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, windows, tests]
 bug_id: BUG-031
 status: open
@@ -77,5 +77,5 @@ CLI код: `src/todoc/application/changes.py` (функция `open_change` / `
 ## Заметки
 
 - Аналогичная проблема может встречаться в других тестах, сравнивающих пути.
-- Поиск перед созданием: `--type bug-report --query path` → BUG-006 (cyrillic slug), BUG-010 (unicode escape location), BUG-012 (git status), `--query windows` → BUG-017/018/019/020/028, `--query separator` → 0.
+- Поиск перед созданием: `--type bug_report --query path` → BUG-006 (cyrillic slug), BUG-010 (unicode escape location), BUG-012 (git status), `--query windows` → BUG-017/018/019/020/028, `--query separator` → 0.
 - Связан с BUG-028 (Windows runtime контракт) — нормализация путей часть кроссплатформенного контракта.

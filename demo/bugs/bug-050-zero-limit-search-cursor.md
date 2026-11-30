@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-050-zero-limit-search-cursor.md
 title: "BUG-050: Нулевой limit зацикливает курсор поиска"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, search, cursor]
 bug_id: BUG-050
 status: fixed

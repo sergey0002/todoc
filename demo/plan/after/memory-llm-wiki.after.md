@@ -1,13 +1,13 @@
 ---
 id: doc:after-memory-llm-wiki
 title: "AFTER: память LLM и wiki-профиль"
-doc_type: after-plan
+doc_type: after_plan
 lang: ru
 status: deferred
 source: docs/plan/memory-llm-wiki.after.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, after-plan, профиль, память]
 ---
 

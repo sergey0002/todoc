@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [ideas, idea, справочник, сущностей, глоссарий, термины]
 related: ["[[documentation-system]]", "[[folder-config]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[entity-catalog-implementation]]"]
 ---
@@ -82,15 +82,15 @@ enum term_type, `artifacts` — array of {path, role} (path — строка, н
 
 ### 2. relation_types `uses_term` и `part_of`
 
-- `uses_term`: source [flow, rule, incident, release, change, api-endpoint,
-  domain-event], target [term]. Ребро пишет потребитель (флоу/правило),
+- `uses_term`: source [flow, rule, incident, release, change, api_endpoint,
+  domain_event], target [term]. Ребро пишет потребитель (флоу/правило),
   термин не редактируется при каждом новом использовании.
 - `part_of`: term→term (иерархия: `term:operator` ∈ `term:support`).
 - Существующие `references`/`describes` остаются для документных связей;
   между терминами и документами — поле `source_path` + (опционально, при
   закрытии долга самоописания) ребро на document-запись.
 
-### 3. Генерируемые витрины (flow-doc, glossary-entries)
+### 3. Генерируемые витрины (flow_doc, glossary-entries)
 
 - `docs flow render --id flow:X` → в выводе: state machine, таблица решений
   (с колонкой «Режим»), mermaid flowchart, lineage, ссылки на термины

@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-014: docs edit --preview не показывает нумерацию результата",
   "source_path": "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

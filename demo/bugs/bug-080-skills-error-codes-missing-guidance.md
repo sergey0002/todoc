@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-080-skills-error-codes-missing-guidance.md
 title: "BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге — агент получает подсказку «Проверьте синтаксис»"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
@@ -77,4 +77,4 @@ guidance = {'profile': 'ru', 'mode': 'on_error', 'items': [{'code': 'skills.not_
 
 ## Заметки
 
-- Поиск перед созданием (2026-11-29): `docs search --type bug-report --query "guidance каталог skills"` и `--query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет; BUG-021 (usage-ошибки без guidance) закрыт и касался отсутствия поля, а не пропуска кодов в каталоге.
+- Поиск перед созданием (2026-11-29): `docs search --type bug_report --query "guidance каталог skills"` и `--query "skills cli.py вынос логики application"` — совпадений по компоненту и причине нет; BUG-021 (usage-ошибки без guidance) закрыт и касался отсутствия поля, а не пропуска кодов в каталоге.

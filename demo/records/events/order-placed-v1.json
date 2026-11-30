@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_id": "event:order-placed-v1",
-  "entity_type": "domain-event",
+  "entity_type": "domain_event",
   "title": "Заказ размещён",
   "past_tense_name": "OrderPlaced",
   "producer": "orders-api",

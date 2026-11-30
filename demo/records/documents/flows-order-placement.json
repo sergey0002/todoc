@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Оформление заказа — флоу-документ",
   "source_path": "flows/order-placement.md",
-  "doc_type": "flow-doc",
+  "doc_type": "flow_doc",
   "lang": "ru",
   "origin": "authored",
   "tags": [

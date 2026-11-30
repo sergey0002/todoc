@@ -3,15 +3,15 @@
   "type_id": "belongs_to",
   "version": "0.1",
   "kind": "relation_type",
-  "description": "Правило/событие принадлежит флоу или bounded-context.",
+  "description": "Правило/событие принадлежит флоу или bounded_context.",
   "endpoints": {
     "source": [
       "rule",
-      "domain-event"
+      "domain_event"
     ],
     "target": [
       "flow",
-      "bounded-context"
+      "bounded_context"
     ]
   }
 }

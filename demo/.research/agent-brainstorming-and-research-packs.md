@@ -1,10 +1,10 @@
 ---
 id: doc:agent-brainstorming-and-research-packs
 title: "Ресёрч: лучшие паки скилов и скриптов для мозговых штурмов и исследований агентов"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [research, research-report, brainstorming, deep-research, agent-skills, scripts]
 related: ["[[skills-vault-implementation]]", "[[skills-engine]]", "[[comparative-audit]]"]
 ---
@@ -212,7 +212,7 @@ related: ["[[skills-vault-implementation]]", "[[skills-engine]]", "[[comparative
 3. **Широкая генерация и безжалостный первичный отсев идей:** `ce-ideate` (`EveryInc/compound-engineering-plugin`) или `bmad-brainstorming` (`BMAD-METHOD`) + техника `kill-argument` из `ARIS` / `libertee:pre-mortem` *(отсеять слабые варианты до траты времени на проектирование)*.
 4. **Сократическая доводка выбранной концепции:** `brainstorming` из `obra/superpowers` *(уже есть в `demo/skills/process/superpowers/brainstorming`)*.
 5. **Стресс-тест развилок и допущений:** `grilling` / `grill-with-docs` из `mattpocock/skills` *(проход по фронту дерева решений до нуля белых пятен)* либо последовательный `six-hats` / `council` для спорных архитектурных развилок.
-6. **Защита от потери фактуры на длинных дистанциях:** паттерн `findings.md` из `OthmanAdi/planning-with-files` или нативный слой записей и типизированных отчётов `todoc` (`research-report` + `validate --all`).
+6. **Защита от потери фактуры на длинных дистанциях:** паттерн `findings.md` из `OthmanAdi/planning-with-files` или нативный слой записей и типизированных отчётов `todoc` (`research_report` + `validate --all`).
 
 ---
 

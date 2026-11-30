@@ -19,7 +19,7 @@
         "glob": "contracts/**"
       },
       "assign": {
-        "doc_type": "api-contract"
+        "doc_type": "api_contract"
       },
       "priority": 100
     },
@@ -30,7 +30,7 @@
         "glob": "flows/**"
       },
       "assign": {
-        "doc_type": "flow-doc"
+        "doc_type": "flow_doc"
       },
       "priority": 100
     },
@@ -63,7 +63,7 @@
         "glob": "specs/**"
       },
       "assign": {
-        "doc_type": "spec-doc"
+        "doc_type": "spec_doc"
       },
       "priority": 100
     },
@@ -74,7 +74,7 @@
         "glob": "reports/**"
       },
       "assign": {
-        "doc_type": "task-report"
+        "doc_type": "task_report"
       },
       "priority": 100
     },
@@ -83,11 +83,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "after-plan"
+          "doc_type": "after_plan"
         }
       },
       "assign": {
-        "doc_type": "after-plan"
+        "doc_type": "after_plan"
       },
       "priority": 200
     },
@@ -96,11 +96,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "agent-skill"
+          "doc_type": "agent_skill"
         }
       },
       "assign": {
-        "doc_type": "agent-skill"
+        "doc_type": "agent_skill"
       },
       "priority": 200
     },
@@ -109,11 +109,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "architecture-doc"
+          "doc_type": "architecture_doc"
         }
       },
       "assign": {
-        "doc_type": "architecture-doc"
+        "doc_type": "architecture_doc"
       },
       "priority": 200
     },
@@ -122,11 +122,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "audit-report"
+          "doc_type": "audit_report"
         }
       },
       "assign": {
-        "doc_type": "audit-report"
+        "doc_type": "audit_report"
       },
       "priority": 200
     },
@@ -135,11 +135,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "bug-report"
+          "doc_type": "bug_report"
         }
       },
       "assign": {
-        "doc_type": "bug-report"
+        "doc_type": "bug_report"
       },
       "priority": 200
     },
@@ -148,11 +148,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "competitive-analysis"
+          "doc_type": "competitive_analysis"
         }
       },
       "assign": {
-        "doc_type": "competitive-analysis"
+        "doc_type": "competitive_analysis"
       },
       "priority": 200
     },
@@ -161,11 +161,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "competitor-card"
+          "doc_type": "competitor_card"
         }
       },
       "assign": {
-        "doc_type": "competitor-card"
+        "doc_type": "competitor_card"
       },
       "priority": 200
     },
@@ -187,11 +187,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "demo-readme"
+          "doc_type": "demo_readme"
         }
       },
       "assign": {
-        "doc_type": "demo-readme"
+        "doc_type": "demo_readme"
       },
       "priority": 200
     },
@@ -226,11 +226,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "implementation-plan"
+          "doc_type": "implementation_plan"
         }
       },
       "assign": {
-        "doc_type": "implementation-plan"
+        "doc_type": "implementation_plan"
       },
       "priority": 200
     },
@@ -291,11 +291,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "research-report"
+          "doc_type": "research_report"
         }
       },
       "assign": {
-        "doc_type": "research-report"
+        "doc_type": "research_report"
       },
       "priority": 200
     },
@@ -319,7 +319,7 @@
         "glob": "architecture/**"
       },
       "assign": {
-        "doc_type": "architecture-doc"
+        "doc_type": "architecture_doc"
       },
       "priority": 100
     },
@@ -341,7 +341,7 @@
         "glob": "bugs/**"
       },
       "assign": {
-        "doc_type": "bug-report"
+        "doc_type": "bug_report"
       },
       "priority": 100
     },
@@ -352,7 +352,7 @@
         "glob": "competitors/**"
       },
       "assign": {
-        "doc_type": "competitor-card"
+        "doc_type": "competitor_card"
       },
       "priority": 100
     },
@@ -363,7 +363,7 @@
         "glob": "glossary/**"
       },
       "assign": {
-        "doc_type": "glossary-entry"
+        "doc_type": "glossary_entry"
       },
       "priority": 100
     },
@@ -396,7 +396,7 @@
         "glob": "plan/after/**"
       },
       "assign": {
-        "doc_type": "after-plan"
+        "doc_type": "after_plan"
       },
       "priority": 100
     },
@@ -429,7 +429,7 @@
         "glob": ".research/**"
       },
       "assign": {
-        "doc_type": "research-report"
+        "doc_type": "research_report"
       },
       "priority": 100
     },
@@ -449,11 +449,11 @@
       "match": {
         "kind": "file",
         "front_matter": {
-          "doc_type": "glossary-entry"
+          "doc_type": "glossary_entry"
         }
       },
       "assign": {
-        "doc_type": "glossary-entry"
+        "doc_type": "glossary_entry"
       },
       "priority": 200
     },
@@ -525,7 +525,7 @@
         "glob": "skills/**/SKILL.md"
       },
       "assign": {
-        "doc_type": "agent-skill"
+        "doc_type": "agent_skill"
       },
       "priority": 60
     }

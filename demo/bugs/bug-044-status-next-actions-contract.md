@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-044-status-next-actions-contract.md
 title: "BUG-044: status отдаёт next_actions с ключами action/reason вместо argv/purpose"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-044
 status: fixed
 severity: minor
@@ -91,7 +91,7 @@ next:  (Индекс ещё не опубликован: считать доку
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "next_actions status"` — совпадений по форме next_actions нет (BUG-021 —
 guidance, BUG-013 — output-контракты). Связанные: BUG-037 (глобальный
 `--output`), BUG-013.

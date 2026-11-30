@@ -1,9 +1,9 @@
 ---
 id: doc:skill-todoc-docs
 title: "Скил: поиск и чтение KB датасета через CLI"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-29
+updated: 2026-11-30
 name: todoc-docs
 description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB or listing documents by type/status."
 created: 2026-11-26
@@ -19,12 +19,12 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 ## Procedure
 
 1. Для обзора «что открыто / что не закрыто» по любому типу используй один вызов:
-   `todoc docs list --root demo --doc-type bug-report --status open --fields id,path,title,status --limit 1000`.
+   `todoc docs list --root demo --doc-type bug_report --status open --fields id,path,title,status --limit 1000`.
    Проверь `data.meta.complete`/`truncated`, дочитай по `next_cursor`. Отсутствующий
    статус — это `--status-missing` (JSON-зеркала `records/documents/`), а не «нет данных».
    Только md без зеркал: `--origin document`.
    HOME открывай для навигации по незнакомой области.
-   Для нескольких типов используй `--doc-type 'plan|idea|agent-skill'`.
+   Для нескольких типов используй `--doc-type 'plan|idea|agent_skill'`.
    Исключить закрытые: `--status-not 'done|superseded|rejected'` (документы без статуса входят).
    Обзор планов и идей с фазами и покрытием: `todoc plan portfolio --root demo` (скил `process/todoc-backlog`).
    Условия по записанным полям передавай как `--attr-<имя> 'значение1|значение2'`.

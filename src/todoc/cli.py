@@ -5256,7 +5256,7 @@ def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: s
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--doc-type", "types", multiple=True,
-              help="Document types, separated by | (default: plan|idea|after-plan).")
+              help="Document types, separated by | (default: plan|idea|after_plan).")
 @click.option("--phase", "phases", multiple=True,
               help="Keep items in these phases (open|deferred|done|dropped|unknown); coverage is not filtered.")
 @click.option("--fields", "include")

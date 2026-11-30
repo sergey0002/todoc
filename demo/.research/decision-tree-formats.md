@@ -1,10 +1,10 @@
 ---
 id: doc:decision-tree-formats
 title: "Ресёрч: машиночитаемые форматы деревьев решений и скриптов звонка (развилки с произвольными свойствами)"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [research, research-report, decision-tree, форматы, dmn, asl, bpmn]
 related: ["[[documentation-system]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 ---
@@ -17,7 +17,7 @@ related: ["[[documentation-system]]", "[[теги-документов-как-al
 при этом формат должен быть **валидированным, машиночитаемым, удобно редактируемым**
 и в перспективе — с **CLI-навигацией и чтением**.
 
-**Контекст:** сейчас флоу в этом датасете — `flow-doc` (markdown: state machine +
+**Контекст:** сейчас флоу в этом датасете — `flow_doc` (markdown: state machine +
 таблица решений + mermaid flowchart + lineage, эталон в
 [documentation-system](../ideas/documentation-system.md)); истина — таблица решений,
 mermaid — проекция. Ресёрч отвечает на вопрос, чем дополнить/заменить markdown-таблицу

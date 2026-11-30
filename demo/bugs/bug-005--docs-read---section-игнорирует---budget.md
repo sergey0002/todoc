@@ -1,7 +1,7 @@
 ---
 id: doc:bug-005-section-ignores-budget
 title: "BUG-005: docs read --section игнорирует --budget"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-005
 status: fixed

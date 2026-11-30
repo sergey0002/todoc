@@ -1,13 +1,13 @@
 ---
 id: doc:after-mcp-adapter
 title: "AFTER: MCP-адаптер"
-doc_type: after-plan
+doc_type: after_plan
 lang: ru
 status: deferred
 source: docs/plan/mcp-adapter.after.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, after-plan, адаптер, after]
 ---
 

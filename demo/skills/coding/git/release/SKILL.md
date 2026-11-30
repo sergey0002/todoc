@@ -1,9 +1,9 @@
 ---
 id: doc:skill-release
 title: "Скил: релизный срез (changelog, тег, notes)"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: release
 description: "Режет релиз: changelog, тег и release notes по конвенции репозитория. Use when cutting a release."
 created: 2026-11-26

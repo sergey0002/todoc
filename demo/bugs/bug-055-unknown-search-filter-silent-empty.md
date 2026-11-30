@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-055-unknown-search-filter-silent-empty.md
 title: "BUG-055: Неизвестный --type/--within в docs search даёт тихий пустой результат"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-055
 status: fixed
@@ -9,7 +9,7 @@ severity: major
 agent_impact: friction
 tokens_extra_est: 3000
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, search, validation]
 ---
 
@@ -30,7 +30,7 @@ tags: [bugs, bug-report, search, validation]
 
 1. `PYTHONPATH=src python3 -m todoc docs search --root demo --query "archive" --type no-such-type --limit 1 --output json`
 2. `PYTHONPATH=src python3 -m todoc docs search --root demo --query "archive" --within no/such/dir --limit 1 --output json`
-3. Для контраста — валидный тип: `… --type bug-report` → `total: 76`.
+3. Для контраста — валидный тип: `… --type bug_report` → `total: 76`.
 
 ## Ожидаемое поведение
 
@@ -42,7 +42,7 @@ tags: [bugs, bug-report, search, validation]
 
 1. `--type no-such-type` → `{"ok": true, "total": 0, "items": [], "diagnostics": []}`.
 2. `--within no/such/dir` → то же самое: `ok: true`, `total: 0`, диагностик нет.
-3. `--type "idea|bug-report"` и `--within "ideas|plan"` → `total: 0` без диагностики (значение сравнивается как строка).
+3. `--type "idea|bug_report"` и `--within "ideas|plan"` → `total: 0` без диагностики (значение сравнивается как строка).
 4. Повторный флаг перекрывает предыдущий (last wins): `--within ideas` = 3, `--within plan` = 7, `--within ideas --within plan` = 7.
 
 ## Доказательства
@@ -66,7 +66,7 @@ $ todoc docs search --root demo --query "archive" --within no/such/dir --limit 1
 
 ## Воздействие
 
-Агент задаёт уточняющий фильтр (например, `--type bug-report` при поиске дубликата репорта) и получает пустую выдачу. Без диагностики это читается как «таких документов нет», после чего агент создаёт дубль или отвечает пользователю «не найдено» — неверный результат. Обход: ручная сверка с `types list` и повторный вызов (в этой сессии потребовалось 3 дополнительных вызова: проверка `--type`, `--within`, сравнение с валидным типом), ~3k токенов.
+Агент задаёт уточняющий фильтр (например, `--type bug_report` при поиске дубликата репорта) и получает пустую выдачу. Без диагностики это читается как «таких документов нет», после чего агент создаёт дубль или отвечает пользователю «не найдено» — неверный результат. Обход: ручная сверка с `types list` и повторный вызов (в этой сессии потребовалось 3 дополнительных вызова: проверка `--type`, `--within`, сравнение с валидным типом), ~3k токенов.
 
 ## Предложение по исправлению
 

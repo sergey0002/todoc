@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-043-docs-read-line-range-out-of-bounds.md
 title: "BUG-043: docs read --line-range вне файла возвращает пустой успех"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-043
 status: fixed
 severity: minor
@@ -88,7 +88,7 @@ $ todoc docs read --root demo --id doc:ideas/action-logging.md --line-range 1-5 
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "docs read line-range"` — совпадений по границам диапазона нет (BUG-018 —
 бюджет полного чтения, BUG-005 — бюджет секции). Связанные: BUG-018,
 BUG-040 (skills read range).

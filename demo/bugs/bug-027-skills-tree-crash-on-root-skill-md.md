@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-027-skills-tree-crash-on-root-skill-md.md
 title: "BUG-027: skills tree падает traceback на vault с SKILL.md в корне"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, skills-tree, crash]
 bug_id: BUG-027
 status: fixed
@@ -108,7 +108,7 @@ skills/  (30 skills, 3 sections, 1 muted)
 
 - Связан с BUG-029 (два хранилища скилов: `skills` и `skill/`) и BUG-008
   (`skills tree` — счётчики раздела).
-- Поиск перед созданием (2026-11-27): `--type bug-report --query skills` →
+- Поиск перед созданием (2026-11-27): `--type bug_report --query skills` →
   BUG-008 (счётчики), BUG-024 (шум индекса) — падения нет ни в одном.
 
 - 2026-11-28: `fixed` — коммит `7d32813`. `skills tree` сохраняет корневой `SKILL.md` как узел `.` и не падает. Проверка: `tools/bug_acceptance.py --only BUG-027` → `fixed`. Тест: `tests/cli/test_cli_skills_tree.py::test_skills_tree_keeps_a_root_skill_and_inherits_muting`.

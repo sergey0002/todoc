@@ -1,13 +1,13 @@
 ---
 id: doc:after-plugins-formats
 title: "AFTER: плагины форматов и импорт"
-doc_type: after-plan
+doc_type: after_plan
 lang: ru
 status: deferred
 source: docs/plan/plugins-formats-import.after.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, after-plan, форматов, плагины]
 ---
 

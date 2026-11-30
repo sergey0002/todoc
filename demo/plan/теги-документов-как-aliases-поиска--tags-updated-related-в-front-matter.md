@@ -279,7 +279,7 @@ git commit -m "feat(meta): created/updated в docs new, бамп updated в docs
   коммит, служебные правки счётчиков отсечь), правила related-пар.
 - Produces: у каждого md `created` + `updated` (YYYY-MM-DD), `tags` (2–8),
   `related` wikilinks — только явные пары (планы → спека-идея, after-планы →
-  implementation-plan, идеи → их планы после переходов).
+  implementation_plan, идеи → их планы после переходов).
 
 **Правила тегов (словарь миграции):**
 1. Обязательный тег папки: plan, ideas, architecture, glossary, guides, research,
@@ -293,7 +293,7 @@ git commit -m "feat(meta): created/updated в docs new, бамп updated в docs
 
 **Правила related (пары, wikilinks без .md):**
 - план → его спека-идея: `["[[agent-state]]"]`;
-- after-план → implementation-plan: `["[[implementation-plan]]"]`;
+- after-план → implementation_plan: `["[[implementation-plan]]"]`;
 - copied-доки (docs-mirror) → не заполняются (связь видна в `source`);
 - связей нет → поле опускается.
 
@@ -459,9 +459,9 @@ git commit -m "docs: счётчики и гайды после введения 
   2) **Файл тестов З2**: `tests/cli/test_meta_tags_cli.py` отсутствовал —
   CLI-тесты (`--tag`, meta-поля `docs read`) перенесены из
   `tests/unit/test_meta_tags.py` в него по house-конвенции.
-  3) **Промпты CRUD**: 8 типов, добавленных после З3 (`agent-skill`,
-  `api-contract`, `flow-doc`, `postmortem`, `release-note`, `runbook`,
-  `spec-doc`, `task-report`), не имели правила дат, 9 `edit.md` — правила
+  3) **Промпты CRUD**: 8 типов, добавленных после З3 (`agent_skill`,
+  `api_contract`, `flow_doc`, `postmortem`, `release_note`, `runbook`,
+  `spec_doc`, `task_report`), не имели правила дат, 9 `edit.md` — правила
   `related`. Унифицировано: все 30 `create.md` несут блок «Метаданные»
   (даты — движок, `tags` 2–8, `related`-wikilinks), все 31 `edit.md` — блок
   «Даты и связи»; у `export/edit.md` отдельная пометка, что метаданные витрины

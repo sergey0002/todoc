@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-053-contract-tests-missing-nested-leaves.md
 title: "BUG-053: Контрактные тесты пропускают вложенные команды flow"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, contract-tests, flow]
 bug_id: BUG-053
 status: fixed

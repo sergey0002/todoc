@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-033-history-revert-line-endings-windows.md
 title: "BUG-033: History revert не сохраняет line endings (CRLF на Windows)"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, history, line-endings]
 bug_id: BUG-033
 status: open
@@ -85,5 +85,5 @@ def atomic_write(path: Path, content: str) -> None:
 
 - 10 тестов истории падают на Windows, большинство из-за line endings.
 - Связан с BUG-028 (Windows runtime контракт).
-- Поиск перед созданием: `--type bug-report --query history` → BUG-012 (git status), BUG-026 (doctor), `--query revert` → 0, `--query line` → BUG-004/005/018.
+- Поиск перед созданием: `--type bug_report --query history` → BUG-012 (git status), BUG-026 (doctor), `--query revert` → 0, `--query line` → BUG-004/005/018.
 - `objects.py` уже работает с байтами корректно — проблема в `atomic_write` / текстовой записи.

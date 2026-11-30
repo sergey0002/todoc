@@ -1,10 +1,10 @@
 ---
 id: doc:demo-readme
 title: README демо-датасета todoc
-doc_type: demo-readme
+doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [demo-readme, датасета, readme]
 ---
 

@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-035-history-path-outside-root.md
 title: "BUG-035: history show/diff/blame читают файлы вне DATA_ROOT по --path"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-035
 status: fixed
 severity: major
@@ -105,7 +105,7 @@ $ todoc diff --root demo --path ../README.md --output json
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "history show path outside"` — совпадений по containment нет (BUG-012 — git status,
 BUG-031/032 — Windows-пути). Связанные: BUG-034 (запись вне корня через
 `change apply`), BUG-036 (skills import).

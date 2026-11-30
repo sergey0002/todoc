@@ -1,14 +1,14 @@
 ---
 id: doc:bugs/bug-065-change-id-grammar.md
 title: "BUG-065: change_id без валидации грамматики строит путь из сырого идентификатора"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 status: fixed
 severity: critical
 component: engine
 agent_impact: friction
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, change, containment, ids]
 ---
 

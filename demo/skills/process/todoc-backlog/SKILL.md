@@ -1,10 +1,10 @@
 ---
 id: doc:skills/process/todoc-backlog/SKILL.md
 title: "Скил: обзор бэклога репортов и идей"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [skill, agent-skill, backlog, reports]
 name: todoc-backlog
 description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio. Builds the list in one docs list call with --status/--fields, separates md documents from records/documents JSON mirrors, and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter."
@@ -24,11 +24,11 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 1. Один обзор метаданных, без чтения тел:
 
    ```bash
-   todoc docs list --root demo --doc-type bug-report --status open \
+   todoc docs list --root demo --doc-type bug_report --status open \
      --fields id,path,title,status --limit 1000
    ```
 
-   Для нескольких типов: `--doc-type 'bug-report|idea'`; для нескольких статусов:
+   Для нескольких типов: `--doc-type 'bug_report|idea'`; для нескольких статусов:
    `--status 'open|triaged|in_progress'`; по типу папки: `--dir-type 'plan|state'`.
    По умолчанию активен `--scope active` (объекты в папках `archive` исключены);
    для просмотра отработанных артефактов передай `--scope archive` или `--scope all`.
@@ -38,7 +38,7 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 
    ```bash
    todoc plan portfolio --root demo
-   todoc docs list --root demo --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status
+   todoc docs list --root demo --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status
    ```
 
    `plan portfolio` даёт сравнимую фазу (`open|deferred|done|dropped|unknown`) для
@@ -59,7 +59,7 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 
 ## Pitfalls
 
-- `records list --entity-type bug-report` даёт `query.namespace_mismatch`
+- `records list --entity-type bug_report` даёт `query.namespace_mismatch`
   (BUG-020 исправлен), а не пустой `ok`: для документов используй `docs list`.
 - `docs search` отдаёт `status`/`doc_type`, но для обзора по статусу используй
   `docs list` (пагинация и `--origin`).

@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Research: MCP и CLI для агентов",
   "source_path": ".research/mcp-cli-agents-research.md",
-  "doc_type": "research-report",
+  "doc_type": "research_report",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/research/mcp-cli-agents.md",

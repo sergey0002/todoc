@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-024-skills-noise-no-todocignore.md
 title: "BUG-024: индекс демо зашумлён 51 unknown-документом скилов, .todocignore отсутствует"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-024
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 8000
 component: engine
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [bugs, bug-report, engine, scanner, todocignore, index, noise]
 ---
 
@@ -103,7 +103,7 @@ $ rg -n "def tree" src/todoc
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "todocignore индексация"` — совпадений нет.
+Поиск перед созданием (2026-11-28): `--type bug_report --query "todocignore индексация"` — совпадений нет.
 Связанные: идея [`ideas/todocignore.md`](../ideas/todocignore.md),
 BUG-003 (счётчики демо расходятся с фактом), BUG-017 (дерево усечено).
 

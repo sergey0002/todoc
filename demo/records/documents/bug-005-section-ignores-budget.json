@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-005: docs read --section игнорирует --budget",
   "source_path": "bugs/bug-005--docs-read---section-игнорирует---budget.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

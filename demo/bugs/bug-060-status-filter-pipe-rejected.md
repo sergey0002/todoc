@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-060-status-filter-pipe-rejected.md
 title: "BUG-060: docs list --status не принимает альтернативы через |, хотя примеры справки и скила используют этот синтаксис"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-060
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 1200
 component: cli
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, docs-list, filters, status, documentation]
 ---
 
@@ -39,7 +39,7 @@ tags: [bugs, bug-report, cli, docs-list, filters, status, documentation]
    → `ok: false`, `docs.unknown_status`, `Unknown document statuses: captured|planned`.
 2. `todoc docs list --root demo --type idea --attr-status 'captured|planned' --limit 2`
    → `ok: true`, `total: 16` (pipe работает для атрибута).
-3. `todoc docs list --root demo --type 'bug-report|idea' --limit 2` → `ok: true`
+3. `todoc docs list --root demo --type 'bug_report|idea' --limit 2` → `ok: true`
    (pipe работает для типа).
 4. `todoc docs list --root demo --type idea --status captured --status planned --limit 2`
    → `ok: true`, `total: 16` (работает только повтор флага).
@@ -97,7 +97,7 @@ todoc --root demo docs list --type idea --status 'captured|planned' --status-mis
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "status pipe
+Поиск перед созданием (2026-11-28): `--type bug_report --query "status pipe
 альтернативы docs list"` — точного дубликата нет; найдены BUG-057 (обзор),
 BUG-016 (фильтры не документированы), BUG-055 (`--type` в search). Связанные:
 BUG-013 (контракты фильтров), BUG-016. В плане

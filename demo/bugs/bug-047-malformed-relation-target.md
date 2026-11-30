@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-047-malformed-relation-target.md
 title: "BUG-047: Неверная форма target отношения обрушает валидацию"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, relations, validation]
 bug_id: BUG-047
 status: fixed

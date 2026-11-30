@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md
 title: "BUG-012: history-ревизии мутирующих команд загрязняют git-статус"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, history, git-status]
 bug_id: BUG-012
 status: fixed

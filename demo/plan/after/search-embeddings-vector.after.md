@@ -1,13 +1,13 @@
 ---
 id: doc:after-search-vector
 title: "AFTER: поиск, эмбеддинги и векторный слой"
-doc_type: after-plan
+doc_type: after_plan
 lang: ru
 status: deferred
 source: docs/plan/search-embeddings-vector.after.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, after-plan, эмбеддинги, векторный]
 ---
 

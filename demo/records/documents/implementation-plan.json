@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Implementation plan: план реализации MVP",
   "source_path": "plan/implementation-plan.md",
-  "doc_type": "implementation-plan",
+  "doc_type": "implementation_plan",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/plan/implementation-plan.md",

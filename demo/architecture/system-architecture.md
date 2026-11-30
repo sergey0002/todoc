@@ -1,10 +1,10 @@
 ---
 id: doc:architecture-system
 title: "Архитектура todoc: слои и адаптеры"
-doc_type: architecture-doc
+doc_type: architecture_doc
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [architecture, architecture-doc, архитектура, адаптеры]
 ---
 

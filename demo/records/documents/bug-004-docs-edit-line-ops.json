@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "BUG-004: docs edit не умеет вставку и удаление строк",
   "source_path": "bugs/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md",
-  "doc_type": "bug-report",
+  "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",
   "tags": [

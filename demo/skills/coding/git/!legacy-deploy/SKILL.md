@@ -1,9 +1,9 @@
 ---
 id: doc:skill-legacy-deploy
 title: "Скил: деплой legacy-стенда (замьючен)"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: legacy-deploy
 description: "Мьютнутый скил: деплой на legacy-стенд. Исключён из дерева и поиска; включается --all."
 created: 2026-11-26

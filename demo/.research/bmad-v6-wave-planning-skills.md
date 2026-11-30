@@ -1,17 +1,17 @@
 ---
 id: doc:.research/bmad-v6-wave-planning-skills.md
 title: "Исследование: скилы волнового синтеза идей и защиты от переделок (BMAD Method v6.12.4/v7, GSD, Evolutionary Seams)"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-30
 tags: [research-report, bmad, gsd, spec-kit, openspec, skills, roadmap, планирование]
 related: ["[[skills-engine]]", "[[plan-lifecycle-skills]]", "[[wave-planning-cli-helpers]]", "[[type-naming-and-state-dir]]", "[[entity-to-folder]]", "[[multi-project-workspace]]", "[[toggleable-rules]]", "[[bmad-wave-planning-skills]]"]
 ---
 
 # Исследование: скилы волнового синтеза идей и защиты от переделок (`BMAD Method v6.12.4/v7`, `GSD`, `Spec Kit`, `OpenSpec`)
 
-- Тип: `research-report`
+- Тип: `research_report`
 - Дата среза: 2026-11-27 (живая ревизия репозиториев `bmad-code-org/BMAD-METHOD`, `gsd-build/get-shit-done`, `github/spec-kit`, `Fission-AI/OpenSpec`, `steveyegge/beads` — все под лицензией MIT)
 - Идентификатор: `doc:.research/bmad-v6-wave-planning-skills.md`
 

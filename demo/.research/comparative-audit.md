@@ -1,12 +1,12 @@
 ---
 id: doc:comparative-audit
 title: "Comparative audit: статический аудит Agent Skills"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 source: docs/research/knowledge-base-comparative-audit.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [research, research-report, comparative, статический]
 ---
 

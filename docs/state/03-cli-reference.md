@@ -21,11 +21,11 @@ JSON-ответы команд используют `schema_version: 2`, `ok`, `
 ## Фильтры и выбор ответа
 
 ```bash
-todoc --root demo docs list --type 'idea|plan|bug-report' --attr-lang ru --fields id,path,title,status
+todoc --root demo docs list --type 'idea|plan|bug_report' --attr-lang ru --fields id,path,title,status
 todoc --root demo docs list --type idea --status 'captured|planned' --status-missing
-todoc --root demo docs list --type bug-report --status open --origin document
+todoc --root demo docs list --type bug_report --status open --origin document
 todoc --root demo docs list --type idea --filter-fields
-todoc --root demo docs list --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --origin document
+todoc --root demo docs list --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document
 todoc --root demo plan portfolio --phase 'open|deferred'
 todoc --root demo docs search --query 'единый cli' --tag-in 'cli|metadata' --limit 5
 todoc --root demo docs read --id doc:home --fields text --budget 500

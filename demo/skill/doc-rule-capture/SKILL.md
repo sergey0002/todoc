@@ -4,10 +4,10 @@ title: "Захват правила"
 name: doc-rule-capture
 description: >
   Фиксация бизнес-правила с примерами-тестами {given/when/then}: дедуп по statement, новая версия -vN+1 с ребром supersedes. Применять, когда пользователь формулирует правило или правило изменилось.
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [skill, documentation, agent]
 ---
 

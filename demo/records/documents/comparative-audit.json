@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "Comparative audit: статический аудит Agent Skills",
   "source_path": ".research/comparative-audit.md",
-  "doc_type": "research-report",
+  "doc_type": "research_report",
   "lang": "ru",
   "origin": "copied",
   "repo_source": "docs/research/knowledge-base-comparative-audit.md",

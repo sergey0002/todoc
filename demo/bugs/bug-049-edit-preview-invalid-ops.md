@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-049-edit-preview-invalid-ops.md
 title: "BUG-049: Preview правки одобряет неисполнимый патч"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, preview, edit-ops]
 bug_id: BUG-049
 status: fixed

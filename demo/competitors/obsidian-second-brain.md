@@ -1,12 +1,12 @@
 ---
 id: competitor:obsidian-second-brain
 title: eugeniughelbur/obsidian-second-brain
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: agent-skill
 portability: mostly-portable
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, eugeniughelbur, obsidian]
 ---
 

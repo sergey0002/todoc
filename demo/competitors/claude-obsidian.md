@@ -1,12 +1,12 @@
 ---
 id: competitor:claude-obsidian
 title: AgriciDaniel/claude-obsidian
-doc_type: competitor-card
+doc_type: competitor_card
 lang: ru
 category: agent-skill
 portability: mostly-portable
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [competitors, competitor-card, agricidaniel, obsidian]
 ---
 

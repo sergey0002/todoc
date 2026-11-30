@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-054-current-docs-search-csv-drift.md
 title: "BUG-054: Актуальная справка описывает отменённое поведение поиска и CSV"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, docs, drift]
 bug_id: BUG-054
 status: fixed

@@ -1,7 +1,7 @@
 ---
 id: doc:bug-008-skills-tree-section-count-own-only
 title: "BUG-008: skills tree показывает счётчик только собственных скилов раздела"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-008
 status: fixed
@@ -11,7 +11,7 @@ agent_impact: friction
 tokens_extra_est: 400
 found: 2026-11-25
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [bugs, bug-report, собственных, показывает]
 ---
 

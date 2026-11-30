@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md
 title: "BUG-028: нет runtime-контракта для Windows/WSL-харнесса — пути и кодировка"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, windows, wsl]
 bug_id: BUG-028
 status: open
@@ -43,7 +43,7 @@ found: 2026-11-27
    поверх UNC-пути) → описания вида `"������ ������ �� ��������� �������: Python …"`.
 3. Контроль: `wsl -e bash -lc 'cd ~/projects/todoc && PYTHONPATH=src python3 -m todoc skills tree --root demo'`
    → корректная кириллица.
-4. `wsl -e bash -lc "cd ~/projects/todoc && PYTHONPATH=src python3 -m todoc docs new --root demo --type bug-report --title \"BUG-026: doctor …\" --path bugs/bug-026-….md"`
+4. `wsl -e bash -lc "cd ~/projects/todoc && PYTHONPATH=src python3 -m todoc docs new --root demo --type bug_report --title \"BUG-026: doctor …\" --path bugs/bug-026-….md"`
    → `{"path": "inbox/bug-026.md", "title": "BUG-026:"}` — кавычки потеряны,
    `--path` проигнорирован, создан лишний документ.
 5. Тот же вызов через файл-скрипт (`bash /tmp/mk026.sh`) → корректный путь
@@ -121,7 +121,7 @@ $ wsl -e bash -lc "… --title \"BUG-026: doctor …\" --path bugs/bug-026-….m
 - Связан с BUG-026 (`doctor` не проверяет окружение).
 - Побочный артефакт: `inbox/bug-026.md` удалён в этой же сессии, индекс
   пересобран (`index rebuild --force`), BUG-026 создан с явным `--path`.
-- Поиск перед созданием (2026-11-27): `--type bug-report --query encoding` →
+- Поиск перед созданием (2026-11-27): `--type bug_report --query encoding` →
   только BUG-004 (про `encoding="utf-8"` в коде правок); `--query venv` — 0.
 
 ### Повторный эпизод 2026-11-28: минимальный воспроизводимый пробник

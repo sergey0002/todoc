@@ -4,7 +4,7 @@
   "entity_type": "document",
   "title": "OpenKB",
   "source_path": "competitors/openkb.md",
-  "doc_type": "competitor-card",
+  "doc_type": "competitor_card",
   "lang": "ru",
   "origin": "authored",
   "repo_source": "",

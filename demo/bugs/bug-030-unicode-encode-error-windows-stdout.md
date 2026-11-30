@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-030-unicode-encode-error-windows-stdout.md
 title: "BUG-030: UnicodeEncodeError на Windows при выводе JSON/table с не-ASCII символами"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, windows, unicode]
 bug_id: BUG-030
 status: open
@@ -30,8 +30,8 @@ CLI падает с `UnicodeEncodeError: 'charmap' codec can't encode character 
 
 ## Шаги воспроизведения
 
-1. `python -m todoc docs search --root demo --type bug-report --query "баг" --limit 5`
-2. `python -m todoc docs search --root demo --type bug-report --query "баг" --limit 5 --output table`
+1. `python -m todoc docs search --root demo --type bug_report --query "баг" --limit 5`
+2. `python -m todoc docs search --root demo --type bug_report --query "баг" --limit 5 --output table`
 3. `python -m todoc docs read --root demo --id doc:bug-019-docs-search-empty-query.md --output json`
 
 Все три команды падают с `UnicodeEncodeError` в `envelope.py` при попытке записи в `sys.stdout`.
@@ -56,7 +56,7 @@ UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 
 ## Доказательства
 
 ```
-$ python -m todoc docs search --root demo --type bug-report --query "баг" --limit 5
+$ python -m todoc docs search --root demo --type bug_report --query "баг" --limit 5
 Traceback (most recent call last):
   ...
   File "...\todoc\output\envelope.py", line 43, in emit
@@ -65,7 +65,7 @@ Traceback (most recent call last):
     return codecs.charmap_encode(input,self.errors,encoding_table)[0]
 UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 2817: character maps to <undefined>
 
-$ python -m todoc docs search --root demo --type bug-report --query "баг" --limit 5 --output table
+$ python -m todoc docs search --root demo --type bug_report --query "баг" --limit 5 --output table
 Traceback (most recent call last):
   ...
   File "...\todoc\output\envelope.py", line 60, in emit
@@ -107,4 +107,4 @@ else:
 - Пересекается с BUG-028 (runtime-контракт Windows/WSL) и BUG-026 (doctor не проверяет кодировку stdout).
 - Связан с BUG-023 (CLI недоступен из харнесса без venv/entrypoint) — фикс кодировки нужен для работы entrypoint.
 - Не затрагивает `--out` (файл пишется в UTF-8 корректно, см. `envelope.py:40-41`).
-- Поиск перед созданием: `--type bug-report --query unicode` → BUG-010 (unicode-escape в location), `--query stdout` → BUG-013/026/028, `--query charmap` → 0.
+- Поиск перед созданием: `--type bug_report --query unicode` → BUG-010 (unicode-escape в location), `--query stdout` → BUG-013/026/028, `--query charmap` → 0.

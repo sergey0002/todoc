@@ -3,9 +3,9 @@
   "type_id": "uses_term",
   "version": "0.1",
   "kind": "relation_type",
-  "description": "Запись/документ процесса использует термин глоссария (vitрина-связь: flow, rule, incident, release, change, api-endpoint, domain-event → term).",
+  "description": "Запись/документ процесса использует термин глоссария (vitрина-связь: flow, rule, incident, release, change, api_endpoint, domain_event → term).",
   "endpoints": {
-    "source": ["flow", "rule", "incident", "release", "change", "api-endpoint", "domain-event"],
+    "source": ["flow", "rule", "incident", "release", "change", "api_endpoint", "domain_event"],
     "target": ["term"]
   }
 }

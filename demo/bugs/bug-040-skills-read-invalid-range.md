@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-040-skills-read-invalid-range.md
 title: "BUG-040: skills read падает traceback на некорректном --line-range и принимает --budget -1"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 bug_id: BUG-040
 status: fixed
 severity: minor
@@ -98,7 +98,7 @@ $ todoc skills read --root demo --path process/todoc-plan --budget -1 --output j
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "skills read line-range"` — совпадений по корневой причине нет (BUG-018 —
 docs read budget, BUG-005 — section budget). Связанные: BUG-018 (бюджет),
 BUG-042 (docs read --line-range вне файла).

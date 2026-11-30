@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-058-routing-docs-gap.md
 title: "BUG-058: инструкции и маршрутизация скилов не выводят на обзор статусов — AGENTS.md, описания скилов и CLI расходятся"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-058
 status: fixed
@@ -38,17 +38,17 @@ tags: [bugs, bug-report, docs, skills, agents-md, routing, discoverability, cli]
 ## Шаги воспроизведения
 
 1. Вопрос пользователя: «какие багфиксы не закрыты».
-2. `todoc records list --root demo --type bug-report` → `ok: true`, `total: 0`,
+2. `todoc records list --root demo --type bug_report` → `ok: true`, `total: 0`,
    `items: []`, `guidance.items: []` (BUG-020). Ничего не подсказывает `docs list`.
-3. `todoc docs search --root demo --type bug-report --limit 50` → `total: 79`,
+3. `todoc docs search --root demo --type bug_report --limit 50` → `total: 79`,
    `returned: 50`, `truncated: true`; в элементах только `id`, `path`, `title` —
    `status` нет, поэтому вопрос не решается.
-4. `todoc docs search --root demo --type bug-report --fields path,status` →
+4. `todoc docs search --root demo --type bug_report --fields path,status` →
    `ok: false`, `fields.unknown: status`; `next_actions` ведёт только на
    `docs search --help`, хотя `guidance` уже знает про `docs list --fields-help`.
-5. `todoc docs list --root demo --type bug-report --status open --limit 1000` →
+5. `todoc docs list --root demo --type bug_report --status open --limit 1000` →
    `total: 48` (правильный ответ, но команда найдена только после `docs --help`).
-6. `todoc docs list --root demo --type bug-report --limit 1000 --fields path` →
+6. `todoc docs list --root demo --type bug_report --limit 1000 --fields path` →
    `total: 79`; 18 путей — `records/documents/*.json` (JSON-зеркала тех же
    репортов), `--status-missing` = ровно 18.
 7. `todoc skills attach --root demo --to .kilo/skills --preview` → план
@@ -90,7 +90,7 @@ tags: [bugs, bug-report, docs, skills, agents-md, routing, discoverability, cli]
 - **AGENTS.md не содержит маршрута.** Шпаргалка (`AGENTS.md:163-215`) даёт
   `docs search`, `docs read`, `docs tree`, `records list`, `types`, `sync`,
   `validate` — `docs list` отсутствует. Подводный камень `AGENTS.md:210-212`
-  констатирует «`records list --type bug-report` вернёт пустой `ok` — это
+  констатирует «`records list --type bug_report` вернёт пустой `ok` — это
   BUG-020, не считай результат «нет данных»», но не говорит, чем заменить.
 - **Справка CLI не подсказывает переход.** `todoc --help` перечисляет 30
   команд без карты «намерение → команда»; `docs search --help` упоминает
@@ -121,27 +121,27 @@ $ todoc skills attach --root demo --to .kilo/skills --preview
 "path": "/home/newuser/projects/todoc/.kilo/skills/todoc",
 "files": 1, "applied": false        # маршрут рабочий, но не применён
 
-$ todoc records list --root demo --type bug-report
+$ todoc records list --root demo --type bug_report
 "total": 0, "returned": 0, "items": []   # diagnostics: [], guidance.items: []
 
-$ todoc docs search --root demo --type bug-report --limit 50
+$ todoc docs search --root demo --type bug_report --limit 50
 "total": 79, "returned": 50, "truncated": true
 # item keys: id, path, title — status отсутствует
 
-$ todoc docs search --root demo --type bug-report --fields path,status
+$ todoc docs search --root demo --type bug_report --fields path,status
 "ok": false, diagnostics: [{ "code": "fields.unknown", "message": "Unknown fields: status" }]
 next_actions: [todoc docs search --help]
 guidance: "Для списка документов доступен docs list --fields-help."
 
-$ todoc docs list --root demo --type bug-report --limit 1000 --fields path
+$ todoc docs list --root demo --type bug_report --limit 1000 --fields path
 "total": 79      # 61 md + 18 JSON-зеркал records/documents/*.json
-$ todoc docs list --root demo --type bug-report --status-missing --limit 1000
+$ todoc docs list --root demo --type bug_report --status-missing --limit 1000
 "total": 18
-$ todoc docs list --root demo --type bug-report --status open --limit 1000
+$ todoc docs list --root demo --type bug_report --status open --limit 1000
 "total": 48
 $ grep -l "^status: open" demo/bugs/*.md | wc -l
 48
-$ grep -l "^doc_type: bug-report" demo/bugs/*.md | wc -l
+$ grep -l "^doc_type: bug_report" demo/bugs/*.md | wc -l
 61
 
 $ todoc docs list --root demo --type nope --limit 3
@@ -160,7 +160,7 @@ $ wsl -d Ubuntu -- bash -lc "printf '[%s]' 'a b' --limit 5 --fields path,title"
 [a b][--limit][5][--fields][path,title]
 
 # та же потеря на мутирующей команде: --path/--apply/хвост заголовка исчезли
-$ todoc docs new --root demo --type bug-report --title "BUG-058: инструкции …" --path bugs/bug-058-routing-docs-gap.md --apply
+$ todoc docs new --root demo --type bug_report --title "BUG-058: инструкции …" --path bugs/bug-058-routing-docs-gap.md --apply
 target_path: "inbox/bug-058.md", title: "BUG-058:", applied: false
 ```
 
@@ -176,7 +176,7 @@ target_path: "inbox/bug-058.md", title: "BUG-058:", applied: false
 2 неудачные shell-агрегации, 2 контрольных запроса, 2 обхода через временные
 скрипты) плюс ручной `grep`; правильная команда найдена на 5-м шаге и не
 через документацию, а через `docs --help`. Перерасход ≈ 9000 токенов; прямой
-путь — один `docs list --type bug-report --status open` (48 строк, ~1.2k
+путь — один `docs list --type bug_report --status open` (48 строк, ~1.2k
 токенов) или, без CLI, один `grep -H '^status:' demo/bugs/*.md`.
 
 Отдельный риск — неверный ответ: для «сколько репортов» есть три числа
@@ -197,7 +197,7 @@ Severity `minor`: данные не портятся (в эпизоде — по
    `.kilo/skills/todoc/SKILL.md` — в репозиторий (или в скрипт
    `.kilo/update-from-git.sh`). Проверка: скил `todoc` виден платформе.
 2. `AGENTS.md`, шпаргалка: добавить строку
-   `docs list --type bug-report --status open --fields id,path,title,status`
+   `docs list --type bug_report --status open --fields id,path,title,status`
    и в подводном камне BUG-020 дописать «вместо `records list` используй
    `docs list --type … --status …`».
 3. `demo/skills/docs/todoc-docs/SKILL.md`: в `description` добавить
@@ -235,7 +235,7 @@ Severity `minor`: данные не портятся (в эпизоде — по
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `docs search --type bug-report --query
+Поиск перед созданием (2026-11-28): `docs search --type bug_report --query
 "AGENTS.md docs list cheatsheet missing"` и `--query "skill description
 routing status overview"` — точного дубликата нет; найдены BUG-029 (два
 хранилища скилов), BUG-024 (шум скилов в индексе), BUG-021 (guidance),
@@ -244,7 +244,7 @@ BUG-017 (усечение дерева). Связанные: BUG-057 (CLI-обз
 (ручной grep для резолва), BUG-016 (фильтры не документированы), BUG-028
 (обёртка Windows/WSL).
 
-Числа на 2026-11-28 после BUG-057: 61 md-документ `bug-report`, из них 48
+Числа на 2026-11-28 после BUG-057: 61 md-документ `bug_report`, из них 48
 `open`, 12 `fixed`, 1 `duplicate`; 18 JSON-зеркал в `demo/records/documents/`
 без `status`; `docs list` без фильтра статуса = 79.
 
@@ -270,8 +270,8 @@ BUG-017 (усечение дерева). Связанные: BUG-057 (CLI-обз
 
 ### Дополнение 2026-11-28 (эпизод «список нереализованных планов и идей»)
 
-- Шпаргалка после правки учит только одному `--type`; альтернативы `--type 'plan|idea|after-plan'` не упомянуты, маршрута «что из планов/идей не реализовано» нет. Цена эпизода: ~30 вызовов, 10 дампов `--help`, `types list` 30 306 байт, ~124 тыс. токенов контекста.
-- Разбор вынесен в отдельные репорты: BUG-069 (несравнимые статусы типов, `after-plan` без `status`, нет отрицательного фильтра, нет `todoc plan portfolio`) и BUG-068 (стоимость чтения шапки `docs read`).
+- Шпаргалка после правки учит только одному `--type`; альтернативы `--type 'plan|idea|after_plan'` не упомянуты, маршрута «что из планов/идей не реализовано» нет. Цена эпизода: ~30 вызовов, 10 дампов `--help`, `types list` 30 306 байт, ~124 тыс. токенов контекста.
+- Разбор вынесен в отдельные репорты: BUG-069 (несравнимые статусы типов, `after_plan` без `status`, нет отрицательного фильтра, нет `todoc plan portfolio`) и BUG-068 (стоимость чтения шапки `docs read`).
 - Статус остаётся `open`: правка `AGENTS.md` не покрыла кросс-типовой обзор и отрицательный фильтр статуса.
 
 - 2026-11-30, план: маршрут «что из планов и идей не реализовано» и исполняемые примеры

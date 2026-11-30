@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md
 title: "BUG-015: YAML-lite front matter не обрабатывает backslash-escape кавычек"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, front-matter, yaml]
 bug_id: BUG-015
 status: fixed

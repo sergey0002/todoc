@@ -7,7 +7,7 @@ status: done
 tags: [plan, entity-catalog, термины, u-graph, mentions, undo]
 related: ["[[entity-catalog]]", "[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Справочник сущностей: term-записи, u-graph, undo рёбер, витрины — план реализации
@@ -320,7 +320,7 @@ Run: `todoc records undo-relation --root demo --id < pilot> --pointer /relations
   definition; enum term_type: actor|role|system|component|event|rule|field|
   external|concept; aliases[], responsible, source_path (glossary/<slug>.md),
   artifacts[{path, role}], relations[]); `uses_term` (source: flow|rule|
-  incident|release|change|api-endpoint|domain-event; target: term);
+  incident|release|change|api_endpoint|domain_event; target: term);
   `part_of` (term→term).
 
 - [x] **Шаг 1: дескрипторы** — entity_type + 2 relation-типа по образцу

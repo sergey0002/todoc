@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md
 title: "DESIGN-Q02: review-first двойной вызов — стоимость для агента против контроля"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, design-question, review-first]
 bug_id: DESIGN-Q02
 status: open

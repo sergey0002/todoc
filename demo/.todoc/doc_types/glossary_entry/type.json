@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "type_id": "glossary_entry",
+  "version": "0.1",
+  "description": "Document type glossary_entry.",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Связи"
+  ]
+}

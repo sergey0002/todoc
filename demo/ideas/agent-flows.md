@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [ideas, idea, agent-flow, flow, quiz, harness, skills, cli]
 related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[multi-project-workspace]]", "[[cli-model-guidance-and-hint-catalog]]", "[[decision-tree-formats]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
@@ -114,7 +114,7 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 
 - **`agent_flow:triz`** — поиск технического/продуктового противоречия → формулировка ИКР → выбор приёмов разрешения (`ask-user` квиз из 3 сильных решений) → фиксация заметки/идеи.
 - **`agent_flow:karpathy-wiki`** — приём сырых источников `raw/` → автоматическая сверка тезисов с текущей базой (`auto`) → квиз только при обнаружении противоречий (`ask-user`) → обновление синтез-страниц и ссылок.
-- **`agent_flow:deep-research`** — уточнение рамок исследования (`ask-user`) → сбор источников → матрица сравнения → верификация ссылок → выпуск `research-report`.
+- **`agent_flow:deep-research`** — уточнение рамок исследования (`ask-user`) → сбор источников → матрица сравнения → верификация ссылок → выпуск `research_report`.
 - **`agent_flow:brainstorm`** и **`agent_flow:idea-prep`** — пошаговая распаковка сырой мысли по 1–2 вопроса квиза за ход до чистой структуры документа или решения.
 - **`agent_flow:dev-lifecycle`** — сквозной цикл разработки ПО с папками-доменами и петлёй аудита полноты, выделенный в отдельную связанную идею [`dev-lifecycle-flow`](dev-lifecycle-flow.md).
 
@@ -132,7 +132,7 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 ## Открытые вопросы
 
 - **Хранение нескольких параллельных курсоров флоу в `state.json`:** если агент внутри родительского `agent_flow:dev-lifecycle` провалился в `subflow` (`agent_flow:task-exec`), хранить в `state.json` маленький стек активных узлов (`"agent_flow:dev-lifecycle@implement > agent_flow:task-exec@tests"`) для автоматического возврата при завершении `subflow`? Да — плоская строка со стеком через `>` укладывается в формат строковых значений `state.json` без усложнения схемы!
-- **Витрина `agent_flow`:** переиспользовать для Markdown-витрин агентных флоу существующий `doc_type: flow-doc` (с пометкой типа источника) или завести отдельный `doc_type: agent_flow_doc`, чтобы `docs search --type flow-doc` возвращал строго витрины бизнес-документации? Второй вариант чище продолжает разделение `flow` vs `agent_flow`.
+- **Витрина `agent_flow`:** переиспользовать для Markdown-витрин агентных флоу существующий `doc_type: flow_doc` (с пометкой типа источника) или завести отдельный `doc_type: agent_flow_doc`, чтобы `docs search --type flow_doc` возвращал строго витрины бизнес-документации? Второй вариант чище продолжает разделение `flow` vs `agent_flow`.
 
 ## Связанные документы
 

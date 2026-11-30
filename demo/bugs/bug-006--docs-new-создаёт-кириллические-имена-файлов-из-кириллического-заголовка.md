@@ -1,7 +1,7 @@
 ---
 id: doc:bug-006-cyrillic-slug-docs-new
 title: "BUG-006: docs new создаёт кириллические имена файлов из кириллического заголовка"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-006
 status: fixed

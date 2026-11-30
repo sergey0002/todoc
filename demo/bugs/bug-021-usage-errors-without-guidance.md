@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-021-usage-errors-without-guidance.md
 title: "BUG-021: usage-ошибки CLI не содержат suggested_fixes и guidance"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, guidance, usage-errors]
 bug_id: BUG-021
 status: fixed
@@ -41,7 +41,7 @@ found: 2026-11-27
    → `Error [explain.path_not_found]: Path not found in dataset: demo/skill/doc-spec-write/SKILL.md`,
    `suggested_fixes: []`.
 3. `todoc explain-path --root demo skill/doc-spec-write/SKILL.md` → `ok: true`,
-   `doc_type: agent-skill` (правильная форма: путь позиционный и относителен `DATA_ROOT`).
+   `doc_type: agent_skill` (правильная форма: путь позиционный и относителен `DATA_ROOT`).
 4. `todoc explain-path --help` → `Usage: ... explain-path [OPTIONS] PATH`.
 
 ## Ожидаемое поведение
@@ -85,7 +85,7 @@ Error [explain.path_not_found]: Path not found in dataset: demo/skill/doc-spec-w
 
 $ todoc explain-path --root demo skill/doc-spec-write/SKILL.md
 { "ok": true, "data": {"path": "skill/doc-spec-write/SKILL.md",
-  "doc_type": "agent-skill", "rule_source": "rule:fm-agent-skill"} }
+  "doc_type": "agent_skill", "rule_source": "rule:fm-agent-skill"} }
 
 $ todoc explain-path --help
 Usage: python -m todoc explain-path [OPTIONS] PATH
@@ -117,7 +117,7 @@ Usage: python -m todoc explain-path [OPTIONS] PATH
 
 - Связан с BUG-013 (неоднородные id/output-контракты) и BUG-016 (справки не
   описывают фактический контракт).
-- Поиск перед созданием (2026-11-27): `--type bug-report --query doctor` — 0;
+- Поиск перед созданием (2026-11-27): `--type bug_report --query doctor` — 0;
   `--query explain-path` — только упоминания в BUG-001/002 (там про `unknown`,
   не про пустые подсказки).
 

@@ -1,10 +1,10 @@
 ---
 id: glossary:write-plan
 title: WritePlan
-doc_type: glossary-entry
+doc_type: glossary_entry
 lang: ru
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [glossary, glossary-entry, writeplan]
 ---
 

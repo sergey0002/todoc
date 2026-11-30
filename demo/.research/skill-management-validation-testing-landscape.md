@@ -1,7 +1,7 @@
 ---
 id: doc:.research/skill-management-validation-testing-landscape.md
 title: "Ресёрч: системы управления, валидации и тестирования скилов агентов — стандартные механизмы сред и сторонние инструменты, что взять и что улучшить в skill-manager"
-doc_type: research-report
+doc_type: research_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30
@@ -11,7 +11,7 @@ related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[
 
 # Ресёрч: системы управления, валидации и тестирования скилов агентов — стандартные механизмы сред и сторонние инструменты, что взять и что улучшить в skill-manager
 
-- Тип: `research-report`
+- Тип: `research_report`
 - Срез: 2026-11-29 … 2026-11-30 (веб-поиск, документация, README репозиториев)
 - Идентификатор: `doc:.research/skill-management-validation-testing-landscape.md`
 - Потребитель: [план skill-manager](../plan/skill-manager.md) (ревизия 3), идея

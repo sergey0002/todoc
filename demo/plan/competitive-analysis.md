@@ -1,12 +1,12 @@
 ---
 id: doc:competitive-analysis
 title: "Competitive analysis: конкурентный анализ"
-doc_type: competitive-analysis
+doc_type: competitive_analysis
 lang: ru
 source: docs/plan/competitive-analysis.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [plan, competitive-analysis, конкурентный, competitive]
 ---
 

@@ -14,7 +14,7 @@
 
 `plan.md` описывает **переносимый типизированный knowledge substrate для агентов с будущим человеческим веб-интерфейсом**, а не «ещё один Obsidian» и не RAG-чат. Ядро гипотезы:
 
-1. Пользователь **один раз описывает типы** (`note`, `research`, `link`, `plan`, `product`, `person`, `workout`, `glossary-entry` и любые свои): поля, JSON Schema, шаблоны, место создания, правила именования, допустимые связи, обязательные разделы, `ui`-метаданные (цвет/иконка/вид) и неисполняемые `agent_instructions`.
+1. Пользователь **один раз описывает типы** (`note`, `research`, `link`, `plan`, `product`, `person`, `workout`, `glossary_entry` и любые свои): поля, JSON Schema, шаблоны, место создания, правила именования, допустимые связи, обязательные разделы, `ui`-метаданные (цвет/иконка/вид) и неисполняемые `agent_instructions`.
 2. Затем он просто говорит агенту: «сохрани ссылку», «сделай ресерч конкурентов», «создай тип продукта и заполни его», «сохрани план» — и доверенный Skill + CLI выполняют **предсказуемый проверяемый workflow**: выбрать тип → уточнить пропуски → вычислить путь/имя → preview → валидация → create-only запись → перечитывание → индекс.
 3. Источник истины — **обычные файлы в папке пользователя** (Markdown/CSV/JSON + вложения). Граф, полнотекстовый индекс, кэш и будущий веб — **производные представления**, пересобираемые из файлов.
 4. Сначала продукт решает задачу **для агента** (быстро и проверяемо сохранять, связывать, искать, читать ограниченно). Поверх того же CLI/кэша позже добавляется **красочный веб-интерфейс**: дерево папок + граф связей + фильтры по типам/полям + редактирование через те же write-контракты.
@@ -202,7 +202,7 @@
 
 ### S9. Глоссарий / ADR / проектные документы
 
-`glossary-entry` может жить в любом месте (явный front matter/rule), а не только в `glossary/`. `adr` — Markdown `doc_type` с собственной схемой/вью/workflow. Папка `architecture/`/`plan/` даёт контекст, но не переклассифицирует молча каждый вложенный файл.
+`glossary_entry` может жить в любом месте (явный front matter/rule), а не только в `glossary/`. `adr` — Markdown `doc_type` с собственной схемой/вью/workflow. Папка `architecture/`/`plan/` даёт контекст, но не переклассифицирует молча каждый вложенный файл.
 *Требует:* FR-3.
 
 ### S10. Человекский просмотр через веб (будущее)
@@ -229,7 +229,7 @@
 | Измерение | Пример | Кто задаёт поведение |
 |---|---|---|
 | **Формат** | `json`, `markdown`, `csv` | Trusted parser/writer adapter; синтаксис + locations, не смысл |
-| **Тип документа** | `adr`, `glossary-entry`, `research-note` | Declarative `doc_type` + schema/view + optional trusted workflow |
+| **Тип документа** | `adr`, `glossary_entry`, `research_note` | Declarative `doc_type` + schema/view + optional trusted workflow |
 | **Тип папки / профиль** | `plan`, `research`, `glossary` | Directory descriptor + explainable path/basename/glob rules + inherited context |
 | **Тип сущности/записи** | `note`, `research`, `link`, `workout`, `person`, `product`, `plan` | User-authored `entity_type`: JSON Schema, field metadata, template/path policy, required sections, optional agent instructions, UI metadata |
 | **Тип связи** | `performed_by`, `derived_from`, `supports`, `contradicts` | Declarative relation descriptor: source/target kind+type, cardinality, dangling policy |
@@ -401,7 +401,7 @@ todoc --root ./knowledge docs new --title "Release decision" --dir inbox --templ
 todoc --root ./knowledge records create --type workout --input-file ./draft-workout.json --preview
 todoc --root ./knowledge records create --type workout --input-file ./draft-workout.json --apply
 todoc --root ./knowledge types list --output json
-todoc --root ./knowledge types show research-note --output json
+todoc --root ./knowledge types show research_note --output json
 todoc --root ./knowledge types guide --format markdown
 todoc --root ./knowledge types guide --format markdown --out .todoc/generated/types-reference.md
 todoc --root ./knowledge docs search --type adr --query "refresh token" --budget 1200 --limit 10 --output json
@@ -508,12 +508,12 @@ todoc --root ./knowledge docs edit --id doc_... --patch-file ./change.diff --if-
 
 **Document rules (пример):**
 ```json
-{"schema_version": 1, "rules": [{"id": "adr-markdown", "match": {"kind": "file", "glob": "**/adr/*.md"}, "assign": {"doc_type": "adr"}, "priority": 50}, {"id": "glossary-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "glossary-entry"}}, "assign": {"doc_type": "glossary-entry"}, "priority": 200}]}
+{"schema_version": 1, "rules": [{"id": "adr-markdown", "match": {"kind": "file", "glob": "**/adr/*.md"}, "assign": {"doc_type": "adr"}, "priority": 50}, {"id": "glossary-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "glossary_entry"}}, "assign": {"doc_type": "glossary_entry"}, "priority": 200}]}
 ```
 
 **Локальный override:**
 ```json
-{"schema_version": 1, "dir_type": "research", "exclude": ["_drafts/"], "doc_type_defaults": {"**/*.md": "research-note"}}
+{"schema_version": 1, "dir_type": "research", "exclude": ["_drafts/"], "doc_type_defaults": {"**/*.md": "research_note"}}
 ```
 
 Все `dir_type`/`doc_type`/`entity_type`/`relation_type` IDs должны существовать в соответствующих каталогах. Неизвестные поля/версии — diagnostic + предложение migrate/check, не «примерно совместимо». Дубликаты имён/ID — ошибка. Числа лимитов — стартовые, калибруются на корпусе.
@@ -547,7 +547,7 @@ todoc --root ./knowledge docs edit --id doc_... --patch-file ./change.diff --if-
 - [ ] В release description ясно сказано, что `todoc` — проверяемая гипотеза file-native typed knowledge substrate, не доказанно уникальный продукт и не automatic memory magic; `doc_type`/`entity_type` сами по себе не создают полноценный Task/Plan/Idea/workout manager без явных schemas/queries/workflows.
 - [ ] `todoc init --root <PATH>` создаёт переносимые JSON config/type/relation/query templates; scan/check не подразумевают фиксированный путь или неявный CWD.
 - [ ] Повторяемый `--root` принимает несколько переносимых roots; scan/check/validate/query изолируют и помечают отчёт каждого DATA_ROOT; read/fix/create всегда однозначно привязаны к dataset.
-- [ ] Root config, folder-local `.todoc.json`, relative masks, tie/error policy и reserved basenames задокументированы и протестированы, включая `**/plan/` и `glossary-entry` вне специальной папки.
+- [ ] Root config, folder-local `.todoc.json`, relative masks, tie/error policy и reserved basenames задокументированы и протестированы, включая `**/plan/` и `glossary_entry` вне специальной папки.
 - [ ] `harness` spelling зафиксирован; `harnes` — только при явной конфигурации/alias.
 - [ ] `format`/`doc_type`/`dir_type`/`entity_type`/`relation_type` раздельны; CSV/JSON/Markdown readers проходят contract tests; config/types/queries/templates в DATA_ROOT не загружают произвольный код/prompt; type descriptors допускают необязательные `ui` и `agent_instructions` как неисполняемые данные.
 - [ ] Для поддержанных классов ошибок есть stable diagnostic codes, severity и точные locations с unit fixtures.
@@ -575,8 +575,8 @@ todoc/
 ├── pyproject.toml                   # пакет, зависимости, console entry point, tools
 ├── README.md                        # инструкции разработчику по dev/install/test
 ├── docs/                            # документация проекта (не Skill-references)
-│   ├── plan/                        # норматив и планы: constitution, implementation-plan,
-│   │   │                            # competitive-analysis, *.after.md
+│   ├── plan/                        # норматив и планы: constitution, implementation_plan,
+│   │   │                            # competitive_analysis, *.after.md
 │   │   └── engineering-draft.md     # инженерный набросок §1–§18 (первоисточник)
 │   ├── state/                       # текущее состояние системы: 01-overview … 16-leftovers-report,
 │   │   │                            # audit-implementation-2026-11-24 (завершённый снимок)
@@ -678,10 +678,10 @@ Markdown-файлах, пропуская примеры внутри блоко
 │   │   │   └── migration-plan.md
 │   │   ├── architecture/
 │   │   └── docs/
-│   │       └── glossary.md           # doc_type=glossary-entry; тип не зависит от папки
+│   │       └── glossary.md           # doc_type=glossary_entry; тип не зависит от папки
 │   └── service-b/
 │       └── notes/
-│           └── terms.md              # тоже может быть doc_type=glossary-entry
+│           └── terms.md              # тоже может быть doc_type=glossary_entry
 ├── records/
 │   ├── people/sergei.json            # entity_type=person, stable record_id
 │   └── workouts/2026/11/             # путь вычисляет безопасный type template
@@ -783,7 +783,7 @@ todoc-web/                           # отдельный пакет/репоз�
 | **DATA_ROOT** | Переносимая папка знаний пользователя (один или несколько `--root`). Содержит `.todoc/` конфиг + исходные файлы |
 | **Dataset** | Один DATA_ROOT с `dataset_id`, config/index namespace и identity space |
 | **Format** | Физический синтаксис файла (`markdown`/`csv`/`json`); выбирает parser/writer |
-| **Doc type** | Семантический тип документа (`adr`, `glossary-entry`, `research-note`); может встречаться в любом каталоге |
+| **Doc type** | Семантический тип документа (`adr`, `glossary_entry`, `research_note`); может встречаться в любом каталоге |
 | **Dir type** | Роль/профиль папки (`plan`, `research`, `glossary`); может наследоваться детьми |
 | **Entity type** | Тип file-backed записи (`note`, `research`, `link`, `workout`, `person`, `product`, `plan`); JSON Schema + template + relations + views |
 | **Relation type** | Тип связи между объектами (`performed_by`, `derived_from`, `supports`); source/target constraints + cardinality |

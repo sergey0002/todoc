@@ -199,7 +199,7 @@ def probe_bug_019(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_020(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "records", "list", "--type", "bug-report", "--limit", "1")
+    code, body, _ = call(ctx.live, "records", "list", "--type", "bug_report", "--limit", "1")
     ok = code == 2 and "query.namespace_mismatch" in codes(body)
     return (FIXED if ok else OPEN, f"records list doc_type exit={code} codes={codes(body)}")
 
@@ -369,10 +369,10 @@ def probe_bug_056(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_057(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "docs", "search", "--type", "bug-report",
+    code, body, _ = call(ctx.live, "docs", "search", "--type", "bug_report",
                          "--fields", "path,status", "--limit", "1")
     search_status = code == 0 and bool(result(body).get("items"))
-    code2, body2, _ = call(ctx.live, "docs", "list", "--type", "bug-report", "--origin", "document",
+    code2, body2, _ = call(ctx.live, "docs", "list", "--type", "bug_report", "--origin", "document",
                            "--status", "open", "--limit", "1", "--fields", "path,status,origin")
     origin_ok = code2 == 0 and meta(body2).get("total") is not None
     code3, body3, _ = call(ctx.live, "docs", "list", "--type", "ghost", "--limit", "1")
@@ -380,7 +380,7 @@ def probe_bug_057(ctx: Ctx) -> tuple[str, str]:
     code4, body4, _ = call(ctx.live, "docs", "search", "--query", "x", "--fields", "ghost")
     fields_ok = (code4 == 2 and (body4 or {}).get("next_actions", [{}])[0].get("argv")
                  == ["todoc", "docs", "list", "--fields-help"])
-    code5, body5, _ = call(ctx.live, "records", "list", "--type", "bug-report")
+    code5, body5, _ = call(ctx.live, "records", "list", "--type", "bug_report")
     namespace_ok = (code5 == 2 and (body5 or {}).get("next_actions", [{}])[0].get("argv")
                     == ["todoc", "docs", "list", "--origin", "document"])
     ok = search_status and origin_ok and unknown_ok and fields_ok and namespace_ok
@@ -758,17 +758,17 @@ def probe_bug_058(ctx: Ctx) -> tuple[str, str]:
 def probe_bug_069(ctx: Ctx) -> tuple[str, str]:
     code, body, _ = call(ctx.live, "plan", "portfolio", "--fields", "id,doc_type,status,phase", "--limit", "1000")
     items = (((body or {}).get("data") or {}).get("result") or {}).get("items") or []
-    after = [item for item in items if item.get("doc_type") == "after-plan"]
+    after = [item for item in items if item.get("doc_type") == "after_plan"]
     phased = bool(after) and all(item.get("phase") not in (None, "unknown") for item in after)
     coverage = "coverage" in (((body or {}).get("data") or {}).get("result") or {})
-    code2, body2, _ = call(ctx.live, "docs", "list", "--doc-type", "plan|idea|after-plan",
+    code2, body2, _ = call(ctx.live, "docs", "list", "--doc-type", "plan|idea|after_plan",
                            "--status-not", "done|superseded|rejected", "--fields", "id,status", "--limit", "1000")
     rows = (((body2 or {}).get("data") or {}).get("result") or {}).get("items") or []
     negative = code2 == 0 and bool(rows) and all(row.get("status") not in ("done", "superseded", "rejected")
                                                  for row in rows)
     ok = code == 0 and phased and coverage and negative
     return (FIXED if ok else OPEN,
-            f"portfolio exit={code} after-plan phased={phased} ({len(after)}) coverage={coverage} "
+            f"portfolio exit={code} after_plan phased={phased} ({len(after)}) coverage={coverage} "
             f"status-not exit={code2} rows={len(rows)}")
 
 
@@ -926,7 +926,7 @@ def select_probes(probes: list[Probe], only: str) -> list[Probe]:
 
 
 def inventory(live: Path) -> dict[str, str]:
-    code, body, err = call(live, "docs", "list", "--type", "bug-report", "--origin", "document",
+    code, body, err = call(live, "docs", "list", "--type", "bug_report", "--origin", "document",
                            "--file-format", "markdown", "--fields", "path,status",
                            "--limit", "1000")
     if code != 0 or body is None:

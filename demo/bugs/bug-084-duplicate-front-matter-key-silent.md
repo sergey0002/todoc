@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-084-duplicate-front-matter-key-silent.md
 title: "BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-30
 updated: 2026-11-30

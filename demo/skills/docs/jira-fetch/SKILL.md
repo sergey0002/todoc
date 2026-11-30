@@ -1,11 +1,11 @@
 ---
 id: doc:skill-jira-fetch
 title: "Скил: снимок задачи Jira"
-doc_type: agent-skill
+doc_type: agent_skill
 lang: ru
-updated: 2026-11-25
+updated: 2026-11-30
 name: jira-fetch
-description: "Тянет задачу Jira в снимок-заметку датасета (task-snapshot) для офлайн-работы. Use when starting work on a ticket."
+description: "Тянет задачу Jira в снимок-заметку датасета (task_snapshot) для офлайн-работы. Use when starting work on a ticket."
 created: 2026-11-26
 tags: [skill, agent-skill, задачи, снимок]
 ---

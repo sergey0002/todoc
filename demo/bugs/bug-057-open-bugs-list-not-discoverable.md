@@ -1,7 +1,7 @@
 ---
 id: doc:bugs/bug-057-open-bugs-list-not-discoverable.md
 title: "BUG-057: обзор открытых баг-репортов не получается одной командой — docs list не подсказывается, records list отдаёт пустой успех"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-057
 status: fixed
@@ -11,7 +11,7 @@ tokens_extra_est: 6000
 component: cli
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, cli, discoverability, docs-list, status, overview]
 ---
 
@@ -28,25 +28,25 @@ tags: [bugs, bug-report, cli, discoverability, docs-list, status, overview]
 
 Команда обзора по типу и статусу существует (`docs list --type … --status …`,
 появилась по BUG-022), но ни один очевидный путь к ней не ведёт. `records list
---type bug-report` отвечает `ok: true` с `total: 0` (BUG-020), `docs search
---type bug-report` отдаёт 78 строк без поля `status` (60 md + 18 JSON-зеркал),
+--type bug_report` отвечает `ok: true` с `total: 0` (BUG-020), `docs search
+--type bug_report` отдаёт 78 строк без поля `status` (60 md + 18 JSON-зеркал),
 усечённых до 50, а `docs search --help` упоминает только `--attr-NAME` и не
 подсказывает `docs list`. В итоге вопрос «какие багфиксы не закрыты» решался
 не одной командой, а серией вызовов и ручным `grep` по front matter.
 
 ## Шаги воспроизведения
 
-1. `todoc records list --root demo --type bug-report --output json` — вернул
+1. `todoc records list --root demo --type bug_report --output json` — вернул
    `ok: true`, `total: 0`, `items: []`; ни диагностики, ни подсказки.
-2. `todoc docs search --root demo --type bug-report --limit 50 --output json` —
+2. `todoc docs search --root demo --type bug_report --limit 50 --output json` —
    `total: 78`, `returned: 50`, `truncated: true`; в элементах только
    `id`, `path`, `title` — поля `status` нет, поэтому «что не закрыто» не видно.
 3. `todoc docs --help` — команда `list` есть, но ни один предыдущий вывод на неё
    не сослался; `docs search --help` показывает лишь generic `--attr-NAME`,
    без `--status` и без примера обзора статусов.
-4. `todoc docs list --root demo --type bug-report --status open --limit 1000` —
+4. `todoc docs list --root demo --type bug_report --status open --limit 1000` —
    `total: 47` (правильный ответ найден только после угадывания команды).
-5. `todoc docs list --root demo --type bug-report --limit 1000 --fields path` —
+5. `todoc docs list --root demo --type bug_report --limit 1000 --fields path` —
    `total: 78`; из них 18 путей ведут в `records/documents/*.json`
    (`--status-missing` = ровно 18), то есть в выдачу попадают JSON-зеркала
    тех же репортов без `status`.
@@ -75,7 +75,7 @@ tags: [bugs, bug-report, cli, discoverability, docs-list, status, overview]
 
 - `records list` для `doc_type` — пустой успех без диагностики и без указания
   на `docs list`; выглядит как «репортов нет».
-- `docs search` не отдаёт `status`; кроме того, `--type bug-report` считает
+- `docs search` не отдаёт `status`; кроме того, `--type bug_report` считает
   и JSON-зеркала: 78 = 60 md + 18 `records/documents/*.json`, из-за чего
   число «репортов» в ответе не совпадает с числом файлов в `bugs/`.
 - `docs list` без `--status` тоже возвращает 78, и 18 из них — зеркала без
@@ -88,11 +88,11 @@ tags: [bugs, bug-report, cli, discoverability, docs-list, status, overview]
 ## Доказательства
 
 ```
-$ todoc records list --root demo --type bug-report --output json
+$ todoc records list --root demo --type bug_report --output json
 "total": 0, "returned": 0, "truncated": false
 # diagnostics: [], guidance.items: [] — ни намёка на docs list
 
-$ todoc docs search --root demo --type bug-report --limit 50 --output json
+$ todoc docs search --root demo --type bug_report --limit 50 --output json
 "total": 78, "returned": 50, "truncated": true
 # item keys: id, path, title  (status отсутствует)
 
@@ -105,14 +105,14 @@ $ todoc docs search --help
 $ todoc docs --help
 Commands: edit, flow, links, list, new, read, search, status, suggest, tree
 
-$ todoc docs list --root demo --type bug-report --limit 1000 --fields path
+$ todoc docs list --root demo --type bug_report --limit 1000 --fields path
 "total": 78
 # 18 путей: records/documents/*.json (например bug-001-fm-doc-type-unknown.json)
 
-$ todoc docs list --root demo --type bug-report --status-missing --limit 1000 --fields path
+$ todoc docs list --root demo --type bug_report --status-missing --limit 1000 --fields path
 "total": 18   # ровно JSON-зеркала
 
-$ todoc docs list --root demo --type bug-report --status open --limit 1000
+$ todoc docs list --root demo --type bug_report --status open --limit 1000
 "total": 47
 
 $ grep -l '^status: open' demo/bugs/bug-*.md | wc -l
@@ -165,15 +165,15 @@ Severity `minor`: неверных данных не пишется, но обз
   отсутствующего — `null`, а не выкидывание строки.
 - Справка `docs search --help` и `docs list --help`: перечислить доступные
   `--attr-*`/`--status` и дать пример обзора по типу и статусу (BUG-016).
-- Проверка: `docs list --type bug-report --status open` = 47 без зеркал;
-  `--status-missing` = 18 с `origin: record`; `docs search --type bug-report
+- Проверка: `docs list --type bug_report --status open` = 47 без зеркал;
+  `--status-missing` = 18 с `origin: record`; `docs search --type bug_report
   --limit 5` содержит `status`; пустой `records list` даёт `suggested_fixes`.
 - Для обёртки Windows→WSL: не требовать вложенных `bash -lc` скриптов, дать
   argv-безопасный способ (см. BUG-028).
 
 ## Заметки
 
-Поиск перед созданием (2026-11-28): `--type bug-report --query "список открытых
+Поиск перед созданием (2026-11-28): `--type bug_report --query "список открытых
 баг-репортов одной командой"` и `--query "docs list discoverability help
 status filter"` — точного дубликата нет. Найдены связанные: BUG-022 (обзор по
 типу; `fixed`, команда `docs list` уже есть), BUG-020 (пустой успех
@@ -181,14 +181,14 @@ status filter"` — точного дубликата нет. Найдены с�
 BUG-016 (фильтры не документированы), BUG-021 (usage-ошибки без guidance),
 BUG-028 (runtime-контракт Windows/WSL), BUG-017 (молчаливое усечение дерева).
 
-Числа на 2026-11-28: в `demo/bugs/` 60 md с `doc_type: bug-report`
+Числа на 2026-11-28: в `demo/bugs/` 60 md с `doc_type: bug_report`
 (58 `bug-*` + design-q01/q02); `status`: 47 open, 12 fixed, 1 duplicate;
 плюс 18 JSON-зеркал в `demo/records/documents/` без `status`.
 
 ### Применено 2026-11-28 (рабочее дерево, до коммита)
 
 - `docs search` отдаёт `doc_type` и `status` в проекции (по умолчанию и в
-  `--fields`), проверено на `--type bug-report`.
+  `--fields`), проверено на `--type bug_report`.
 - `docs list` получил поле `origin` (`document` | `record`) и фильтр
   `--origin document`, который исключает JSON-зеркала; `--status-missing`
   по-прежнему показывает ровно зеркала.

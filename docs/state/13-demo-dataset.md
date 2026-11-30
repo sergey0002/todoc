@@ -6,7 +6,7 @@
 todoc --root demo validate --all
 todoc --root demo index rebuild --preview
 todoc --root demo types list
-todoc --root demo docs list --type 'plan|idea|bug-report' --fields id,path,title,status
+todoc --root demo docs list --type 'plan|idea|bug_report' --fields id,path,title,status
 todoc --root demo skills tree
 ```
 

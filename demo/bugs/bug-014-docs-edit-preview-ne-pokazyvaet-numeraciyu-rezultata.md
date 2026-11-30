@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md
 title: "BUG-014: docs edit --preview не показывает нумерацию результата"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, docs-edit, preview]
 bug_id: BUG-014
 status: fixed

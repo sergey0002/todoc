@@ -1,10 +1,10 @@
 ---
 id: doc:bugs/bug-068-docs-read-headings-bypass-budget.md
 title: "BUG-068: docs read без --fields отдаёт все headings вне бюджета — шапка плана стоит 9-13 КБ при --budget 120"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 bug_id: BUG-068
 status: fixed
 severity: minor
@@ -70,7 +70,7 @@ $ todoc docs read --root demo --id 'doc:plan/bmad-wave-planning-skills.md' --fie
 
 ## Заметки
 
-- Поиск перед созданием (2026-11-28): полный инвентарь `docs list --root demo --type bug-report --origin document --limit 1000` (68 репортов). Прямых дублей нет; ближайшие BUG-005, BUG-018, BUG-045 — все `fixed`, но про `text`/`search`, не про метаданные `docs read`.
+- Поиск перед созданием (2026-11-28): полный инвентарь `docs list --root demo --type bug_report --origin document --limit 1000` (68 репортов). Прямых дублей нет; ближайшие BUG-005, BUG-018, BUG-045 — все `fixed`, но про `text`/`search`, не про метаданные `docs read`.
 - Связанный репорт: BUG-069 (обзор планов/идей) — этот дефект был одной из причин перерасхода в том же эпизоде.
 - `docs read --fields` работает и даёт 1,2 КБ — то есть фикс может быть только в подсказке и дефолте, без изменения модели данных.
 

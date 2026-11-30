@@ -1,7 +1,7 @@
 ---
 id: doc:bug-009-suggest-score-normalized-to-max
 title: "BUG-009: docs suggest нормирует score к максимуму — единственный кандидат всегда 1.0"
-doc_type: bug-report
+doc_type: bug_report
 lang: ru
 bug_id: BUG-009
 status: fixed
@@ -11,7 +11,7 @@ agent_impact: friction
 tokens_extra_est: 300
 found: 2026-11-25
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-30
 tags: [bugs, bug-report, единственный, максимуму]
 ---
 
