@@ -361,3 +361,38 @@ def test_write_window_rules():
             check_write_paths(["projects/crm/a.md"])
     with armed_write_scope(lambda: None):
         check_write_paths(["projects/crm/a.md"])
+
+
+def test_namespace_record_id_adds_project_once():
+    from todoc.application.project_scope import namespace_record_id, new_record_project, place_in_project
+
+    assert namespace_record_id("task:0001", "billing") == "task:billing-0001"
+    assert namespace_record_id("flow:login", "auth") == "flow:auth-login"
+    assert namespace_record_id("task:billing-0001", "billing") == "task:billing-0001"
+    assert namespace_record_id("note:2026:11", "crm") == "note:crm-2026:11"
+    assert namespace_record_id("bare", "crm") == "crm-bare"
+    assert namespace_record_id("task:0001", None) == "task:0001"
+    assert place_in_project("tasks/a.json", "billing") == "projects/billing/tasks/a.json"
+    assert place_in_project("projects/auth/a.json", "billing") == "projects/auth/a.json"
+    assert place_in_project("tasks/a.json", None) == "tasks/a.json"
+    assert new_record_project(EffectiveScope("legacy_flat", None, (), "default")) is None
+    assert new_record_project(EffectiveScope("projects", "billing", ("billing",), "cli")) == "billing"
+    for scope, code in ((EffectiveScope("projects", None, ("core",), "default"), "project.not_selected"),
+                        (EffectiveScope("projects", "billing", ("billing",), "cli", True),
+                         "project.all_projects_readonly")):
+        with pytest.raises((AccessError, ValidationError)) as caught:
+            new_record_project(scope)
+        assert caught.value.code == code
+
+
+def test_scoped_link_candidates_prefers_own_project_then_core():
+    from todoc.application.project_scope import scoped_link_candidates
+
+    candidates = ["projects/billing/specs/overview.md", "projects/auth/specs/overview.md",
+                  "projects/core/specs/overview.md"]
+    assert scoped_link_candidates("projects/billing/specs/api.md", candidates) == [
+        "projects/billing/specs/overview.md"]
+    assert scoped_link_candidates("projects/crm/a.md", candidates) == ["projects/core/specs/overview.md"]
+    other = ["projects/auth/guides/setup.md", "projects/crm/guides/setup.md"]
+    assert scoped_link_candidates("projects/billing/specs/api.md", other) == other
+    assert scoped_link_candidates("notes/c.md", ["notes/a.md", "notes/b.md"]) == ["notes/a.md", "notes/b.md"]

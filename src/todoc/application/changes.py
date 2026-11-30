@@ -170,17 +170,19 @@ def change_id_for(title: str) -> str:
 def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
                 artifacts: tuple[str, ...] = (), status: str = "proposed",
                 baseline: dict[str, Any] | None = None,
-                history: Any = None, base: Path | None = None) -> dict[str, Any]:
+                history: Any = None, base: Path | None = None,
+                change_id: str | None = None) -> dict[str, Any]:
     """Создаёт запись изменения и папку для дельт. Существующее не перезаписывает.
 
     ``baseline`` — снимок состояния на момент открытия: хеши артефактов и коды
     диагностик. Без него ``verify`` не смог бы сказать, появились ли диагностики
     после открытия, а не были ли они там всегда. ``base`` — папка изменений
-    (по умолчанию ``changes/``; в раскладке ``projects`` — ``projects/<фокус>/changes``).
+    (по умолчанию ``changes/``; в раскладке ``projects`` — ``projects/<фокус>/changes``),
+    ``change_id`` — готовый id (с префиксом проекта), иначе он выводится из заголовка.
     """
     from todoc.errors import ConflictError
 
-    change_id = change_id_for(title)
+    change_id = change_id or change_id_for(title)
     if record_path(root, change_id).is_file():
         raise ConflictError(f"Изменение уже существует: {change_id}", "change.id_invalid")
     folder = (base or changes_dir(root)) / change_id.split(":", 1)[-1]

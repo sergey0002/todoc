@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib import resources
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -52,6 +52,58 @@ class SkillInfo:
     refs: int
     scripts: int
     assets: int
+
+
+#: Project skills vault inside ``projects/<slug>/`` (multi-project task 15).
+PROJECT_VAULT = "harness/skills"
+
+
+@dataclass(frozen=True)
+class SkillLayer:
+    """A skill of one project layer; ``skill`` paths are DATA_ROOT-relative."""
+
+    skill: SkillInfo
+    project: str
+    vault: str
+    shadowed_by: str | None
+
+
+def project_vault(project: str) -> str:
+    return f"projects/{project}/{PROJECT_VAULT}"
+
+
+def disabled_harness(root: Path, projects: tuple[str, ...], *,
+                     ignore_matcher: IgnoreMatcher | None = None) -> set[str]:
+    """Union of ``disabled_harness`` ids from the passports of ``projects``."""
+    configs, _diags = load_folder_configs(root / "projects", ignore_matcher=ignore_matcher, prefix="projects")
+    return {item for slug in projects for item in (configs[slug].disabled_harness if slug in configs else ())}
+
+
+def scan_skill_layers(root: Path, scope: Any, *, ignore_matcher: IgnoreMatcher | None = None
+                      ) -> tuple[list[SkillLayer], list[dict[str, Any]]]:
+    """Skills of every active project, in scope order (focus → others → core), §4.1 K.
+
+    A skill disabled by a passport (``doc:<SKILL.md>`` in ``disabled_harness``) is
+    left out; the first visible skill of a name wins and later ones carry
+    ``shadowed_by`` (its folder). Diagnostics paths are DATA_ROOT-relative.
+    """
+    disabled = disabled_harness(root, scope.active_projects, ignore_matcher=ignore_matcher)
+    layers: list[SkillLayer] = []
+    diags: list[dict[str, Any]] = []
+    owner: dict[str, str] = {}
+    for project in scope.active_projects:
+        vault = project_vault(project)
+        found, findings = scan_skills(root / vault, ignore_matcher=ignore_matcher, vault_rel=vault)
+        diags.extend({**finding, "path": f"{vault}/{finding['path']}"} for finding in findings)
+        for skill in found:
+            rebased = replace(skill, path=f"{vault}/{skill.path}", skill_md=f"{vault}/{skill.skill_md}",
+                              section=f"{vault}/{skill.section}" if skill.section else vault)
+            if f"doc:{rebased.skill_md}" in disabled:
+                continue
+            shadowed_by = None if skill.muted else owner.setdefault(skill.name, rebased.path)
+            layers.append(SkillLayer(rebased, project, vault,
+                                     None if shadowed_by == rebased.path else shadowed_by))
+    return layers, diags
 
 
 def effective_name(folder: str) -> str:
@@ -207,6 +259,8 @@ class TreeRequest:
     query: str | None
     show_all: bool
     max_depth: int
+    #: ``EffectiveScope`` of a projects dataset → project layers instead of one vault (task 15).
+    scope: Any = None
 
 
 @dataclass
@@ -297,19 +351,33 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     Срез (``within``, мьют, ``query``) отделён от глубины (BUG-083): глубина
     ограничивает только строки скилов, разделы глубже неё сворачиваются.
     """
-    vault_root = resolve_output_within(ctx.root, req.vault)
     scope = normalize_scope(req.within or ".")
-    vault_rel = vault_root.relative_to(ctx.root).as_posix()
-    prefix = "" if vault_rel == "." else vault_rel
-    skills_list, scan_diags = scan_skills(vault_root, ignore_matcher=ctx.ignore_matcher, vault_rel=prefix)
-    if not vault_root.is_dir():
-        raise TodocError(f"Хранилище скилов не найдено: {req.vault}/ (DATA_ROOT: {ctx.root})",
-                         EXIT_OPERATION, "skills.not_found")
+    layer_meta: dict[str, dict[str, Any]] = {}
+    if req.scope is not None:  # слои проектов: пути от DATA_ROOT, корневой vault не нужен
+        vault_root = ctx.root
+        layers, scan_diags = scan_skill_layers(ctx.root, req.scope, ignore_matcher=ctx.ignore_matcher)
+        skills_list = [layer.skill for layer in layers]
+        layer_meta = {layer.skill.path: {"project": layer.project, "shadowed_by": layer.shadowed_by}
+                      for layer in layers}
+        vault_configs, config_diags = {}, []
+        for project in req.scope.active_projects:
+            vault = project_vault(project)
+            configs, diags = load_folder_configs(ctx.root / vault, ignore_matcher=ctx.ignore_matcher, prefix=vault)
+            vault_configs.update({f"{vault}/{rel}": fc for rel, fc in configs.items()})
+            config_diags.extend({**diag, "path": f"{vault}/{diag['path']}"} for diag in diags)
+    else:
+        vault_root = resolve_output_within(ctx.root, req.vault)
+        vault_rel = vault_root.relative_to(ctx.root).as_posix()
+        prefix = "" if vault_rel == "." else vault_rel
+        skills_list, scan_diags = scan_skills(vault_root, ignore_matcher=ctx.ignore_matcher, vault_rel=prefix)
+        if not vault_root.is_dir():
+            raise TodocError(f"Хранилище скилов не найдено: {req.vault}/ (DATA_ROOT: {ctx.root})",
+                             EXIT_OPERATION, "skills.not_found")
+        vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
+                                                          prefix=prefix)
     base = PurePosixPath(scope)
     matched = [s for s in skills_list
                if (req.show_all or not s.muted) and PurePosixPath(s.path).is_relative_to(base)]
-    vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
-                                                      prefix=prefix)
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
                     for rel, fc in vault_configs.items()}
     if req.query:
@@ -324,7 +392,8 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     cascade, collapsed = skills_fold(scope, req.max_depth, [s.path for s in matched])
     items = [{"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
               "section": skill.section, "description": skill.description, "muted": skill.muted,
-              "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets}
+              "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets,
+              **layer_meta.get(skill.path, {})}
              for skill in shown]
     relevant = [finding for finding in scan_diags
                 if within_depth(PurePosixPath(finding["path"]).parent.as_posix(), scope, req.max_depth)]
@@ -391,6 +460,19 @@ def render_tree_text(rows: list[dict[str, Any]], counts: dict[str, int], truncat
 
     _render("", 0)
     return "\n".join(lines)
+
+
+def find_layered_skill(ctx: Any, scope: Any, path: str) -> SkillLayer | None:
+    """Skill by DATA_ROOT path or vault-relative path, first in layer order (task 15)."""
+    wanted = normalize_scope(path)
+    if PurePosixPath(wanted).name == "SKILL.md":
+        wanted = PurePosixPath(wanted).parent.as_posix()
+    layers, _diags = scan_skill_layers(ctx.root, scope, ignore_matcher=ctx.ignore_matcher)
+    for layer in layers:
+        inner = layer.skill.path[len(layer.vault) + 1:]
+        if wanted in (layer.skill.path, inner, inner.lstrip("!")):
+            return layer
+    return None
 
 
 def read_skill(ctx: Any, *, vault: str, path: str, line_range: str | None, budget: int) -> SkillRead:

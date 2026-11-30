@@ -1312,7 +1312,7 @@ git commit -m "feat(write): focus path resolution, core protection and project c
 - Consumes: `EffectiveScope`, `project_of`.
 - Produces: `namespace_record_id(record_id, project) -> str`; `create_record_plan(..., project: str | None = None)`; в раскладке `projects` `task:0001` → `task:billing-0001`, а `tasks/{slug}.json` → `projects/billing/tasks/billing-0001.json`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import namespace_record_id
@@ -1339,21 +1339,21 @@ def test_records_create_namespaces_id_and_path(projects_root, tmp_path):
     assert out["result"]["created"] == "projects/billing/records/note/billing-0001.json"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k namespace -v`
 Expected: FAIL — `ImportError: cannot import name 'namespace_record_id'`.
 
-- [ ] **Шаг 3: реализовать и подключить**
+- [x] **Шаг 3: реализовать и подключить**
 
 `namespace_record_id`: разделить id по первому `:`, добавить `<project>-` к slug, если префикса ещё нет; `project is None` — no-op. В `create_record_plan` принять `project`; если `project` задан и `path_template` не начинается с `projects/`, итоговый путь — `projects/<project>/<template-result>`; проверки `../` и `existing_paths` выполняются по итоговому пути. В `records_create` определить проект (фокус или `--project`), применить `namespace_record_id` до `create_record_plan` и передать `project`; без фокуса — `project.not_selected`. Тест использует `entity_type: note`, потому что `note` есть в дефолтах `init_dataset`; для `task` из `demo` правило то же (`projects/billing/tasks/billing-0001.json`).
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/write.py src/todoc/cli.py tests/unit/test_project_scope.py tests/cli/test_cli_project.py
@@ -1374,7 +1374,7 @@ git commit -m "feat(records): namespace record ids and paths by project"
 - Consumes: `EffectiveScope`, `load_folder_configs`.
 - Produces: `scan_skill_layers(root: Path, scope: EffectiveScope) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]`; элементы несут `project`, `shadowed_by`; `skills tree` по умолчанию сканирует `projects/<p>/harness/skills` активных проектов; `skills read --path` резолвит по каскаду; `_skills_diagnostics` валидирует каждый проектный vault отдельно.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def _skill(root, rel, name):
@@ -1416,23 +1416,23 @@ def test_skills_read_resolves_cascade(projects_root):
     assert out["result"]["path"] == "projects/billing/harness/skills/deploy/SKILL.md"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "shadows or disabled_harness or resolves_cascade" -v`
 Expected: FAIL — сканируется только корневой `skills/`; `skills tree` падает с `skills.not_found`.
 
-- [ ] **Шаг 3: реализовать многослойный скан**
+- [x] **Шаг 3: реализовать многослойный скан**
 
 `scan_skill_layers` обходит `projects/<p>/harness/skills` в порядке `scope.active_projects`, добавляет `project` и `shadowed_by` (путь первого скила с тем же `name` выше по каскаду). `disabled_harness` собирается объединением паспортов всех активных проектов; элемент исключается, если его `id` (`doc:<skill_md>`) в объединении. `skills tree`: при `layout == "projects"` и `vault` на дефолтном значении (`click.get_current_context().get_parameter_source("vault") == "default"`) использовать `scan_skill_layers` и не требовать существования корневого `skills/`; явный `--vault` сохраняет прежнее поведение. В набор полей `skills tree` добавить `project`, `shadowed_by`. `skills read` ищет скил по каскаду и возвращает `project` в результате.
 
 `_skills_diagnostics`: при `layout == "projects"` сканировать каждый `projects/<p>/harness/skills` отдельно (`validate_skills` внутри vault); совпадение имён между проектами ошибкой не считается. Неизвестный id из `disabled_harness` → `folder.config.unknown_harness_id` (`warning`).
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_skills_scan.py tests/unit/test_validator_skills.py tests/cli/test_cli_skills_tree.py tests/cli/test_cli_project.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/skills.py src/todoc/application/validator.py src/todoc/cli.py tests/unit/test_skills_scan.py tests/cli/test_cli_project.py
@@ -1452,7 +1452,7 @@ git commit -m "feat(skills): cascade scan with project shadowing and disabled_ha
 - Consumes: `project_of`; существующие `_wikilink_candidates`, `resolve_link_target`.
 - Produces: `scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]` — сужает кандидатов до своего проекта, затем до `core`, иначе возвращает всех (плоский датасет). Новая функция не заменяет `resolve_link_target` из `markdown.py`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 from todoc.application.project_scope import scoped_link_candidates
@@ -1479,12 +1479,12 @@ def test_legacy_dataset_keeps_all_candidates():
     assert scoped_link_candidates("notes/c.md", candidates) == candidates
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_project_scope.py -k link -v`
 Expected: FAIL — `ImportError: cannot import name 'scoped_link_candidates'`.
 
-- [ ] **Шаг 3: реализовать сужение и подключить**
+- [x] **Шаг 3: реализовать сужение и подключить**
 
 `scoped_link_candidates`:
 - `project = project_of(source_path)`; если `None` — вернуть `candidates`;
@@ -1494,12 +1494,12 @@ Expected: FAIL — `ImportError: cannot import name 'scoped_link_candidates'`.
 
 Подключить в трёх местах `validator.py`: `build_mentions` (строка ~202), `_check_link_targets` (~314), `_check_markdown_links` (~373) — после `_wikilink_candidates(...)` применять `scoped_link_candidates(scanned.rel_path, ...)`. Валидация по-прежнему идёт по всему индексу. Ссылка на файл закрытого проекта не считается битой: `markdown.link.project_closed` (`info`) с подсказкой `todoc project add <slug>`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/unit/test_validator.py tests/unit/test_project_scope.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/project_scope.py src/todoc/application/validator.py tests/unit/test_validator.py tests/unit/test_project_scope.py
@@ -1802,3 +1802,40 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   7. `tests/unit/test_state_taxonomy.py`: папка `projects/` делает датасет проектным, поэтому
      `docs new` там идёт с `--project shop`.
   Гейты: pytest 2748, покрытие 100 %.
+- 2026-11-30, задача 14. Вместо одного `record_target` (§4.1 J) — три маленьких помощника в
+  `project_scope.py`: `new_record_project(scope)` (фокус; `project.not_selected`,
+  `project.all_projects_readonly`), `namespace_record_id` (идемпотентно, режет по первому `:`)
+  и `place_in_project` (префикс `projects/<p>/`, если путь ещё не в проекте). Их используют:
+  1. `records create` — `create_record_plan(..., project=)`; ответ `--apply` несёт итоговый
+     `record_id`.
+  2. `change open` — id `change:<p>-<slug>`, папка `projects/<p>/changes/<p>-<slug>/`. Тест
+     задачи 13 обновлён.
+  3. `queues create` — запрос переписывается до планирования (`payload.record_id` с префиксом,
+     `payload.path` = `projects/<p>/queues/<p>-<slug>.json`), поэтому превью, применение и
+     повтор совпадают по id, пути и дайджесту; `queues._create_path` не менялся. Все мутации
+     очередей получили флаги скоупа через `_mutation_options`.
+  Гейты: pytest 2751, покрытие 100 %.
+- 2026-11-30, задача 15. `scan_skill_layers(root, scope)` в `application/skills.py` собирает
+  `scan_skills` по `projects/<p>/harness/skills` активных проектов (порядок окна) и возвращает
+  `SkillLayer` (пути от DATA_ROOT, `project`, `shadowed_by`). Пакет skill-manager не тронут.
+  1. Слой включается в `skills tree|read`, если датасет проектный и `--vault` не задан;
+     явный `--vault` работает по-старому. Обе команды получили флаги скоупа.
+  2. `skills tree` в слоях: `--within` — путь от DATA_ROOT, в `meta.scope` поле `layers`
+     (`vault: null`), счётчики считаются после фильтра `disabled_harness`. Затенённый скил
+     остаётся в выдаче с `shadowed_by`; мьютнутый скил никого не затеняет.
+  3. `skills read --path` принимает имя внутри хранилища или путь от DATA_ROOT, берёт
+     первый слой и отдаёт путь от DATA_ROOT и `project`. Путь закрытого проекта даёт
+     `project.out_of_scope`.
+  4. `disabled_harness` действует, только пока проект с этим паспортом активен (объединение
+     паспортов окна). `validate` проверяет каждое проектное хранилище отдельно, а
+     `folder.config.unknown_harness_id` (warning) выдаёт для id без файла.
+  Гейты: pytest 2755, покрытие 100 %.
+- 2026-11-30, задача 16 (по §4.1 H, приоритетнее шага 3). `scoped_link_candidates`
+  встроена в единственный резолвер `_wikilink_candidates(..., source_path=)`. Его
+  используют `build_mentions`, проверка якорей, проверка wikilink- и basename-кандидатов в
+  `validator.py`, `docs links` (`read.py` и `cli.py`) и переписывание ссылок в
+  `move_rewrite.py`. Порядок сужения: свой проект → `core` → все кандидаты. Диагностика
+  `markdown.link.project_closed` не вводится: `validate` не зависит от `state.json`, ссылка
+  на существующий файл другого проекта валидна. Короткая ссылка, раньше неоднозначная
+  между проектами, теперь резолвится в свой проект, поэтому её якорь проверяется.
+  Гейты: pytest 2757, покрытие 100 %. Фаза 3 (задачи 9–16) завершена.

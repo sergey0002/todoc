@@ -15,6 +15,7 @@ from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
 from todoc.adapters.formats.markdown import (doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
+from todoc.application.project_scope import scoped_link_candidates
 from todoc.application.storage import ParseCache
 from todoc.application import temporal
 from todoc.composition import default_parse_cache
@@ -68,13 +69,20 @@ def _basename_index(all_paths: set[str]) -> tuple[dict[str, list[str]], list[str
     return index, sorted(basenames)
 
 
-def _wikilink_candidates(target: str, by_basename: dict[str, list[str]]) -> list[str]:
+def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
+                         source_path: str | None = None) -> list[str]:
+    """Files a short link (wikilink or basename) may mean.
+
+    With ``source_path`` the one shared resolver narrows them by project
+    (own project → ``core``, multi-project §4.1 H), so ``validate``,
+    ``docs links`` and link rewriting agree.
+    """
     candidates: list[str] = []
     for name in (target, f"{target}.md", f"{target}.json", f"{target}.csv"):
         for path in by_basename.get(name, ()):
             if path not in candidates:
                 candidates.append(path)
-    return candidates
+    return candidates if source_path is None else scoped_link_candidates(source_path, candidates)
 
 
 FUZZY_CUTOFF = 0.8  # typos score 0.92+; unrelated names ("runbok.md" vs "okf.md") reach 0.67
@@ -204,7 +212,8 @@ def build_mentions(root: Path, scanned_files: list[ScannedFile], records: list[d
             if link.target in record_ids:
                 target_kind, target = "record", link.target
             elif link.is_wikilink:
-                candidates = [c for c in _wikilink_candidates(link.target, by_basename) if c in all_paths]
+                candidates = [c for c in _wikilink_candidates(link.target, by_basename,
+                                                              source_path=scanned.rel_path) if c in all_paths]
                 if len(candidates) == 1:
                     target_kind, target = "doc", candidates[0]
             else:
@@ -320,7 +329,7 @@ def _check_link_targets(dataset_id: str, scanned_files: list[ScannedFile], parse
                 continue
             by_basename, _ = _basename_index(all_paths)
             if link.is_wikilink:
-                candidates = _wikilink_candidates(link.target, by_basename)
+                candidates = _wikilink_candidates(link.target, by_basename, source_path=rel_path)
             else:
                 normalized = resolve_link_target(rel_path, link.target, parsed=True)
                 if normalized is None or normalized not in all_paths:
@@ -382,7 +391,7 @@ def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all
         if link.is_wikilink:
             if not link.target:
                 continue
-            if _wikilink_candidates(link.target, by_basename):
+            if _wikilink_candidates(link.target, by_basename, source_path=scanned.rel_path):
                 continue
             if ":" in link.target:
                 # план entity-catalog З1: формой "type:slug" выглядят record-цели —
@@ -419,7 +428,7 @@ def _check_markdown_links(dataset_id: str, scanned: ScannedFile, root: Path, all
                     ))
                     continue
         basename = Path(normalized).name
-        candidates = _wikilink_candidates(basename, by_basename)
+        candidates = _wikilink_candidates(basename, by_basename, source_path=scanned.rel_path)
         diags.append(_link_diagnostic(dataset_id, scanned, link, candidates, basename, by_basename, basenames))
     return diags
 
@@ -810,10 +819,21 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
     scanner returns vault-relative dict diagnostics — here they become house
     Diagnostic objects with dataset binding and root-relative paths.
     """
-    from todoc.application.skills import vault_diagnostics
+    from todoc.application.project_scope import dataset_layout, list_projects
+    from todoc.application.skills import project_vault, vault_diagnostics
 
+    vaults = ["skills"]
+    found: list[dict[str, Any]] = []
+    if dataset_layout(root) == "projects":
+        # Multi-project task 15: every project vault is validated on its own; the
+        # same skill name in two projects is a layer, not a conflict.
+        projects = list_projects(root)
+        vaults += [project_vault(slug) for slug in projects]
+        found += _unknown_harness_ids(root, projects, ignore_matcher)
+    for vault in vaults:
+        found += vault_diagnostics(root, vault, ignore_matcher=ignore_matcher)
     out: list[Diagnostic] = []
-    for d in vault_diagnostics(root, "skills", ignore_matcher=ignore_matcher):
+    for d in found:
         path = d["path"]
         out.append(Diagnostic(
             dataset_id=dataset_id,
@@ -825,6 +845,22 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
                              autofixable=False, requires_review=True)
                 for fix in d["suggested_fixes"]),
         ))
+    return out
+
+
+def _unknown_harness_ids(root: Path, projects: tuple[str, ...], ignore_matcher: Any) -> list[dict[str, Any]]:
+    """``disabled_harness`` ids of project passports that name no file (warning)."""
+    from todoc.application.folder_config import load_folder_configs
+
+    configs, _diags = load_folder_configs(root / "projects", ignore_matcher=ignore_matcher, prefix="projects")
+    out = []
+    for slug in projects:
+        for item in configs[slug].disabled_harness if slug in configs else ():
+            if not (root / item.removeprefix("doc:")).is_file():
+                out.append({"code": "folder.config.unknown_harness_id", "severity": "warning",
+                            "path": f"projects/{slug}/.config.json", "message": f"disabled_harness: {item} не найден.",
+                            "location": {}, "evidence": item,
+                            "suggested_fixes": ["Уберите id или исправьте путь к SKILL.md."]})
     return out
 
 

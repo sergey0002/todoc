@@ -540,6 +540,8 @@ def test_docs_new_prefixes_focus_project(projects_root):
     assert out["result"]["path"] == "projects/billing/ideas/retry.md"
     out = _json(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Inbox"))
     assert out["result"]["plan"]["target_path"] == "projects/billing/inbox/inbox.md"
+    assert _error(_run(projects_root, "docs", "new", "--doc-type", "note", "--title", "Window",
+                       "--all-projects")) == "project.all_projects_readonly"
 
 
 def test_docs_new_explicit_other_active_project(projects_root):
@@ -617,16 +619,161 @@ def test_change_open_goes_to_focus_project(projects_root):
     assert _error(_run(projects_root, "change", "open", "--title", "Nowhere")) == "project.not_selected"
     _json(_run(projects_root, "project", "use", "billing", "--apply"))
     preview = _json(_run(projects_root, "change", "open", "--title", "Fix billing"))
-    assert preview["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    assert preview["result"]["path"] == "projects/billing/changes/billing-fix-billing/change.json"
     out = _json(_run(projects_root, "change", "open", "--title", "Fix billing", "--apply"))
-    assert out["result"]["path"] == "projects/billing/changes/fix-billing/change.json"
+    assert out["result"]["path"] == "projects/billing/changes/billing-fix-billing/change.json"
     assert (projects_root / out["result"]["path"]).is_file()
-    shown = _json(_run(projects_root, "change", "show", "change:fix-billing"))
+    shown = _json(_run(projects_root, "change", "show", "change:billing-fix-billing"))
     assert shown["result"]["record"]["title"] == "Fix billing"
     assert _error(_run(projects_root, "change", "open", "--title", "Fix billing")) == "change.id_invalid"
-    archived = _json(_run(projects_root, "change", "archive", "change:fix-billing", "--apply"))
+    archived = _json(_run(projects_root, "change", "archive", "change:billing-fix-billing", "--apply"))
     assert archived["result"]["path"].startswith("projects/billing/changes/archive/")
-    assert _json(_run(projects_root, "change", "show", "change:fix-billing"))["result"]["record"]["status"] \
+    assert _json(_run(projects_root, "change", "show", "change:billing-fix-billing"))["result"]["record"]["status"] \
         == "archived"
     assert _code(_run(projects_root, "change", "open", "--title", "Window", "--all-projects")) \
         == "project.all_projects_readonly"
+
+
+def test_records_create_namespaces_id_and_path(projects_root, tmp_path):
+    payload = tmp_path / "note.json"
+    payload.write_text(json.dumps({"schema_version": 1, "record_id": "note:0001",
+                                   "entity_type": "note", "title": "Note"}), encoding="utf-8")
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note",
+                       "--input-file", str(payload))) == "project.not_selected"
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    preview = _json(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload)))
+    assert preview["result"]["plan"]["target_path"] == "projects/billing/records/note/billing-0001.json"
+    out = _json(_run(projects_root, "records", "create", "--entity-type", "note",
+                     "--input-file", str(payload), "--apply"))
+    assert out["result"]["created"] == "projects/billing/records/note/billing-0001.json"
+    assert out["result"]["record_id"] == "note:billing-0001"
+    stored = json.loads((projects_root / out["result"]["created"]).read_text(encoding="utf-8"))
+    assert stored["record_id"] == "note:billing-0001"
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note",
+                       "--input-file", str(payload), "--apply")) == "record.duplicate_id"
+    core = _json(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                      "--project", "core"))
+    assert core["result"]["plan"]["target_path"] == "projects/core/records/note/core-0001.json"
+    assert _error(_run(projects_root, "records", "create", "--entity-type", "note", "--input-file", str(payload),
+                       "--all-projects")) == "project.all_projects_readonly"
+
+
+def test_queues_create_goes_to_focus_project(projects_root, tmp_path):
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    request = tmp_path / "queue.json"
+    request.write_text(json.dumps({
+        "request_id": "r1", "actor": {"kind": "agent", "id": "w"}, "expected_revision": 0,
+        "payload": {"record_id": "work_queue:demo", "title": "Demo", "goal": "Check",
+                    "tree": {"nodes": [{"id": "build", "type": "action", "prompt": "Build", "entry": "normal",
+                                        "props": {"required": True, "acceptance": "ok"}}], "edges": []}}}),
+        encoding="utf-8")
+    preview = json.loads(_run(projects_root, "queues", "create", "--input-file", str(request)).output)
+    assert preview["data"]["result"]["queue_id"] == "work_queue:billing-demo"
+    applied = _json(_run(projects_root, *preview["next_actions"][0]["argv"][3:]))
+    assert applied["result"]["applied"] is True
+    stored = json.loads((projects_root / "projects/billing/queues/billing-demo.json").read_text(encoding="utf-8"))
+    assert stored["record_id"] == "work_queue:billing-demo" and "path" not in stored
+
+
+def _skill(root, rel, name, description="Deploy the service."):
+    folder = root / rel / name
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "SKILL.md").write_text(
+        f"---\nname: {name.lstrip('!')}\ndescription: {description}\n---\n\n# {name}\n", encoding="utf-8")
+
+
+def test_project_skill_shadows_core_skill(projects_root):
+    _skill(projects_root, "projects/core/harness/skills", "deploy")
+    _skill(projects_root, "projects/billing/harness/skills", "deploy")
+    _skill(projects_root, "projects/crm/harness/skills", "deploy")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    envelope = json.loads(_run(projects_root, "skills", "tree", "--limit", "100").output)
+    out = envelope["data"]
+    deploy = [item for item in out["result"]["skills"] if item["name"] == "deploy"]
+    assert [item["project"] for item in deploy] == ["billing", "core"]
+    core = next(item for item in deploy if item["project"] == "core")
+    billing = next(item for item in deploy if item["project"] == "billing")
+    assert core["shadowed_by"] == "projects/billing/harness/skills/deploy"
+    assert billing["shadowed_by"] is None
+    assert out["meta"]["scope"]["layers"] == ["projects/billing/harness/skills", "projects/core/harness/skills"]
+    assert envelope["next_actions"][-1]["argv"][-2:] == ["--path", "projects/billing/harness/skills/deploy"]
+    flat = _json(_run(projects_root, "skills", "tree", "--view", "flat", "--all-projects"))
+    assert {item["project"] for item in flat["result"]["items"]} == {"billing", "core", "crm"}
+
+
+def test_disabled_harness_hides_skill(projects_root):
+    _skill(projects_root, "projects/core/harness/skills", "legacy")
+    _skill(projects_root, "projects/core/harness/skills", "kept")
+    config = projects_root / "projects" / "billing" / ".config.json"
+    config.write_text(json.dumps({
+        "schema_version": 1, "title": "Billing",
+        "disabled_harness": ["doc:projects/core/harness/skills/legacy/SKILL.md"],
+    }), encoding="utf-8")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "skills", "tree", "--limit", "100"))
+    assert [item["name"] for item in out["result"]["skills"]] == ["kept"]
+    assert out["result"]["counts"]["skills"] == 1
+    assert _error(_run(projects_root, "skills", "read", "--path", "legacy")) == "skills.not_found"
+    # Без billing в окне паспорт не действует.
+    out = _json(_run(projects_root, "skills", "tree", "--project", "core"))
+    assert sorted(item["name"] for item in out["result"]["skills"]) == ["kept", "legacy"]
+
+
+def test_skills_read_resolves_cascade(projects_root):
+    _skill(projects_root, "projects/core/harness/skills", "deploy")
+    _skill(projects_root, "projects/core/harness/skills", "!muted")
+    _skill(projects_root, "projects/billing/harness/skills", "deploy")
+    _skill(projects_root, "projects/crm/harness/skills", "crm-only")
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    out = _json(_run(projects_root, "skills", "read", "--path", "deploy"))
+    assert out["result"]["path"] == "projects/billing/harness/skills/deploy/SKILL.md"
+    assert out["result"]["project"] == "billing"
+    out = _json(_run(projects_root, "skills", "read", "--path", "projects/core/harness/skills/deploy/SKILL.md"))
+    assert out["result"]["path"] == "projects/core/harness/skills/deploy/SKILL.md"
+    assert _json(_run(projects_root, "skills", "read", "--path", "muted"))["result"]["muted"] is True
+    assert _error(_run(projects_root, "skills", "read", "--path", "crm-only")) == "skills.not_found"
+    assert _error(_run(projects_root, "skills", "read", "--path",
+                       "projects/crm/harness/skills/crm-only")) == "project.out_of_scope"
+    vault = _json(_run(projects_root, "skills", "read", "--vault", "projects/crm/harness/skills",
+                       "--path", "crm-only"))
+    assert vault["result"]["path"] == "crm-only/SKILL.md"
+
+
+def test_validate_checks_each_project_vault(projects_root):
+    _skill(projects_root, "projects/core/harness/skills", "deploy")
+    _skill(projects_root, "projects/billing/harness/skills", "deploy")
+    _skill(projects_root, "projects/billing/harness/skills", "broken", description="")
+    config = projects_root / "projects" / "billing" / ".config.json"
+    config.write_text(json.dumps({"schema_version": 1, "title": "Billing",
+                                  "disabled_harness": ["doc:projects/core/harness/skills/gone/SKILL.md",
+                                                       "doc:projects/core/harness/skills/deploy/SKILL.md"]}),
+                      encoding="utf-8")
+    result = _run(projects_root, "validate")
+    diagnostics = json.loads(result.output)["diagnostics"]
+    codes = {(d["code"], d["path"]) for d in diagnostics}
+    assert ("skills.empty_description", "projects/billing/harness/skills/broken/SKILL.md") in codes
+    assert ("folder.config.unknown_harness_id", "projects/billing/.config.json") in codes
+    assert [d for d in diagnostics if d["code"] == "folder.config.unknown_harness_id"][0]["evidence"] \
+        == "doc:projects/core/harness/skills/gone/SKILL.md"
+    assert not any("deploy" in d["path"] for d in diagnostics)
+
+
+def test_short_links_resolve_inside_own_project(projects_root):
+    for slug in ("billing", "auth", "core"):
+        _plain(projects_root, f"projects/{slug}/specs/overview.md", body="## Section\n")
+    _plain(projects_root, "projects/crm/guides/setup.md")
+    _plain(projects_root, "projects/auth/guides/setup.md")
+    _plain(projects_root, "projects/billing/specs/api.md",
+           body="[[overview#Section]] [[overview#Missing]] [[setup]]")
+    _plain(projects_root, "projects/crm/notes/n.md", body="[[overview]]")
+    diagnostics = json.loads(_run(projects_root, "validate").output)["diagnostics"]
+    anchors = [d for d in diagnostics if d["code"] == "markdown.anchor_not_found"]
+    # Без сужения [[overview#…]] неоднозначна и якорь не проверялся бы.
+    assert [d["path"] for d in anchors] == ["projects/billing/specs/api.md"]
+    assert "Missing" in anchors[0]["message"]
+    _json(_run(projects_root, "project", "use", "billing", "--apply"))
+    links = _json(_run(projects_root, "docs", "links", "--within", "projects/billing", "--limit", "100"))
+    assert links["result"]["items"] == []  # [[setup]] неоднозначна между проектами, но не битая
+    graph = _json(_run(projects_root, "relations", "graph", "--from", "projects/crm/notes/n.md",
+                       "--all-projects"))
+    assert "projects/core/specs/overview.md" in json.dumps(graph["result"])

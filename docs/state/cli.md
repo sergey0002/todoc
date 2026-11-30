@@ -1668,6 +1668,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1693,6 +1698,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1815,6 +1825,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1868,6 +1883,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1944,6 +1964,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1970,6 +1995,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -1998,6 +2028,11 @@ Options:
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -2606,6 +2641,11 @@ Options:
                                   x>=1]
   --output [json|table|markdown]
   --no-input
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -2636,6 +2676,11 @@ Options:
   --cursor TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

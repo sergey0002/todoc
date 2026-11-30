@@ -177,7 +177,8 @@ def audit_links(
                 if not link.target:
                     continue
                 kind = "wikilink"
-                exists = link.target in record_ids or bool(_wikilink_candidates(link.target, by_basename))
+                exists = link.target in record_ids or bool(_wikilink_candidates(link.target, by_basename,
+                                                                                source_path=source))
             else:
                 target = resolve_link_target(source, link.target, parsed=True)
                 if target is None:
