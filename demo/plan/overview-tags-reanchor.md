@@ -791,6 +791,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - 2026-11-30 — по решению пользователя: BUG-056 закрыт (`fixed`), PR #113 фазы B
   мержится в `master`; BUG-084 чинится сразу, до фазы C.
 
+- 2026-11-30 — BUG-084 исправлен вне задач плана (решение пользователя: до фазы C):
+  повтор ключа front matter даёт warning `markdown.front_matter.duplicate_key`;
+  проба → `fixed`, статус — после подтверждения.
+
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
 | Документ | Найденные следы реализации | Статус | Доказательство |

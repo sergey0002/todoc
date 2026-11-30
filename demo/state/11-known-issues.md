@@ -106,7 +106,7 @@ todoc --root demo docs list --type bug-report --status 'open|triaged|in_progress
 | [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../bugs/bug-081-skills-handlers-not-extracted-from-cli.md) | open |
 | [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
 | [BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов](../bugs/bug-083-skills-tree-depth-hides-sections.md) | fixed |
-| [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../bugs/bug-084-duplicate-front-matter-key-silent.md) | open |
+| [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../bugs/bug-084-duplicate-front-matter-key-silent.md) | fixed |
 | [DESIGN-Q01: терминальный статус записи — guard процедурный, движок молчит](../bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md) | open |
 | [DESIGN-Q02: review-first двойной вызов — стоимость для агента против контроля](../bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md) | open |
 | [BUG-001: Явный doc_type без fm-правила резолвится в unknown](../records/documents/bug-001-fm-doc-type-unknown.json) | поле отсутствует |

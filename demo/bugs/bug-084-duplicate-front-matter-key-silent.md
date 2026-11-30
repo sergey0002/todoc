@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-30
 updated: 2026-11-30
 bug_id: "BUG-084"
-status: "open"
+status: fixed
 severity: "minor"
 agent_impact: ["friction"]
 component: "engine"
@@ -79,3 +79,15 @@ related: ["[[bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escap
 оставьте одну строку»); `validate` уже выводит эти предупреждения. Тест:
 файл с двумя `tags:` → одно предупреждение со строкой второго ключа. Писатель
 `rewrite_markdown_attributes` при правке ключа уже оставляет одну строку.
+
+## Заметки
+
+- 2026-11-30, исправление: `_parse_front_matter` при повторном ключе добавляет
+  предупреждение с кодом `markdown.front_matter.duplicate_key` (строка повтора,
+  ссылка на строку первого вхождения); `validate` выводит его как `warning`.
+  Предупреждения парсера теперь несут код (`(строка, текст, код)`), версии
+  `PARSER_VERSION` и `DOC_PAYLOAD_VERSION` подняты — старый кэш разбора
+  отбрасывается. Подсказка `ru.json`, строка в `docs/state/06`. Тесты:
+  `tests/unit/test_formats_hardened.py` (парсер и валидатор). Проба
+  `tools/bug_acceptance.py --only BUG-084` → `fixed`. На демо повторов нет.
+- 2026-11-30, закрытие по решению пользователя: статус `fixed`.

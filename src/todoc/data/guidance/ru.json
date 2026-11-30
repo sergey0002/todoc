@@ -645,5 +645,14 @@
     "docs": [
       "doc:state-search-read"
     ]
+  },
+  "markdown.front_matter.duplicate_key": {
+    "hint": "Ключ front matter повторяется: индекс берёт последнее значение, первое теряется. Оставьте одну строку (объедините значения), затем sync.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
   }
 }

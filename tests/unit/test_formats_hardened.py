@@ -496,3 +496,24 @@ def test_validator_reports_yaml_unsafe_front_matter(root):
     assert [d.code for d in diags] == ["markdown.front_matter.yaml_unsafe"]
     assert diags[0].severity == "warning"
     assert diags[0].location == {"line": 2, "column": 1}
+
+
+# BUG-084: повторный ключ front matter — предупреждение со строкой повтора, действует последнее значение.
+def test_duplicate_front_matter_key_is_flagged():
+    doc = parse_markdown('---\ntitle: X\ntags: [a, b]\nlang: ru\ntags: [c]\n---\n\n# H\n')
+    assert doc.front_matter["tags"] == ["c"]
+    assert [(line, code) for line, _message, code in doc.warnings] == [
+        (5, "markdown.front_matter.duplicate_key")]
+    assert "'tags'" in doc.warnings[0][1] and "строке 3" in doc.warnings[0][1]
+
+
+def test_validator_reports_duplicate_front_matter_key(root):
+    from todoc.application.validator import validate_dataset
+
+    path = root / "notes" / "dup.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('---\ntitle: "A"\ntitle: "B"\n---\n\n# H\n', encoding="utf-8")
+    scanned = ScannedFile("notes/dup.md", path, "markdown", path.stat().st_size, "sha256:")
+    diags, _info = validate_dataset(root, {"dataset_id": "ds"}, [scanned], [], [])
+    assert [(d.code, d.severity, d.location) for d in diags] == [
+        ("markdown.front_matter.duplicate_key", "warning", {"line": 3, "column": 1})]
