@@ -261,7 +261,7 @@
    sandbox = ["pydantic-monty>=0.1"]
    mcp = ["mcp>=1.0", "pydantic-monty>=0.1"]
    ```
-2. **Строгое направление импортов (`02-architecture.md`):**
+2. **Строгое направление импортов (`02-cli-architecture.md`):**
    ```text
    cli.py (Click) ──────┐
    sdk/ (Python API) ───┼──► application/* ──► domain/ + typing_system/ + ports/

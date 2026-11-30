@@ -12,7 +12,7 @@
 
 **Связанные документы:** [`constitution.md`](constitution.md) — принципы P1–P10, решения C25–C32;
 [`09-storage-and-index.md`](../state/09-storage-and-index.md) — текущее разделение «истина / производное»;
-[`02-architecture.md`](../state/02-architecture.md) — слои и поток данных;
+[`02-cli-architecture.md`](../state/02-cli-architecture.md) — слои и поток данных;
 [`11-known-issues.md`](../state/11-known-issues.md) — P1-1, P1-2, P1-3;
 [`memory-llm-wiki.after.md`](memory-llm-wiki.after.md) — Шаг 5 «Bundle-транзакции»;
 [`competitive-analysis.md`](competitive-analysis.md) — Zep/Graphiti, Mem0, OpenSpec.

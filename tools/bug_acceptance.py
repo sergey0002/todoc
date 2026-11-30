@@ -134,7 +134,7 @@ def probe_bug_016(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_054(ctx: Ctx) -> tuple[str, str]:
-    architecture = (REPO / "docs" / "state" / "02-architecture.md").read_text(encoding="utf-8")
+    architecture = (REPO / "docs" / "state" / "02-cli-architecture.md").read_text(encoding="utf-8")
     formats = (REPO / "docs" / "state" / "05-formats.md").read_text(encoding="utf-8")
     search = (REPO / "docs" / "state" / "07-search-and-read.md").read_text(encoding="utf-8")
     read_only = "не публикуют индекс" in architecture
