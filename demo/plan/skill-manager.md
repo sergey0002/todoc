@@ -36,7 +36,7 @@ related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[
 > вопросам ревизии 3. Главное: пакет живёт **в этом репозитории** —
 > `packages/skill-manager/` — и с первого коммита устроен так, чтобы его
 > можно было выделить в отдельный репозиторий без правок кода (§4.5,
-> инварианты I1–I9 и job `skill-manager-isolated`). Встроенный парсер пакета
+> инварианты I1–I9 и локальная проверка `tools/check_isolated.py`). Встроенный парсер пакета
 > читает многострочный YAML (только автономный режим); `.skill-manager/`
 > исключает сам сканер пакета, а не ignore todoc; правила — формат и
 > генерация в skill-manager. Из ресёрча
@@ -59,7 +59,7 @@ bounded-чтение, установку диспетчера, импорт ск
 [state/02-cli-architecture.md](../state/02-cli-architecture.md),
 `docs/refactoring-cli/README.md` (корень репозитория).
 
-**Стек:** Python ≥ 3.11 (CI: 3.11 и 3.12); setuptools ≥ 77; Click ≥ 8.1 (только
+**Стек:** Python ≥ 3.11 (проверяется локально на 3.11 и 3.12, если обе есть в системе); setuptools ≥ 77; Click ≥ 8.1 (только
 CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --strict. Runtime
 без сети.
 
@@ -107,7 +107,7 @@ CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --stri
   агент.
 - **Выделяемость (§4.5):** копия `packages/skill-manager/` во временном
   каталоге вне репозитория ставится в чистый venv без todoc и проходит
-  свои гейты (job `skill-manager-isolated`); тест границ `test_boundary.py`
+  свои гейты (`packages/skill-manager/tools/check_isolated.py`); тест границ `test_boundary.py`
   зелёный; todoc импортирует только публичный API `skill_manager`.
 - Гейты зелёные в обоих проектах (todoc и `packages/skill-manager/`, каждый
   со своим pytest и покрытием): pytest, coverage 100 % branch, mypy
@@ -194,11 +194,13 @@ CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --stri
   `src/todoc/application/skills.py` и только через публичный API
   (`from skill_manager import …`, без подмодулей).
 - **Граница монорепозитория (§4.5):** всё, что нужно пакету, лежит внутри
-  `packages/skill-manager/`, кроме одного файла CI
-  `.github/workflows/skill-manager.yml`; ни один файл пакета не ссылается на
-  пути вне своего каталога.
+  `packages/skill-manager/` — без исключений; ни один файл пакета не
+  ссылается на пути вне своего каталога.
+- **CI в репозитории нет и не добавляется** (решение пользователя,
+  2026-11-30): `.github/workflows/` удалён; все гейты — локальные, перед
+  коммитом (AGENTS.md, правило 6).
 - **Гейты:** «Изменения кода `src/`: полный `pytest` и гейт покрытия 100 %
-  … — это проектное правило, падение останавливает CI» — AGENTS.md, правило 6.
+  … — это проектное правило, падение останавливает коммит» — AGENTS.md, правило 6.
 - **Коды диагностик и ошибок пакета совпадают с кодами todoc**
   (`skills.not_found`, `skills.path_exists`, `skills.unsupported_source`,
   `skills.missing_front_matter`, `skills.bad_name`, `skills.name_mismatch`,
@@ -299,16 +301,15 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
 - Modify: `src/todoc/application/validator.py:766–792` — `_skills_diagnostics` через `application.skills.vault_diagnostics`.
 - Modify: `src/todoc/data/guidance/ru.json` — 10 записей.
 - Modify: `pyproject.toml` — зависимость `skill-manager>=0.1,<0.2` по имени дистрибутива, без path-ссылки (C).
-- Modify: `.github/workflows/tests.yml` — шаг Install ставит `-e packages/skill-manager` перед `-e ".[dev]"` (C).
+- Modify: `AGENTS.md` — рецепт venv ставит `-e packages/skill-manager` перед `-e '.[dev]'` (C).
 - Create: `tests/cli/test_skills_characterization.py`, `tests/cli/golden/skills/*.json`, `tests/unit/test_guidance_skills_codes.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_skills_adapter.py`.
 - Modify (docs): `docs/state/17-skills-and-vault.md`, `docs/state/02-cli-architecture.md`, `docs/installation.md`; затем `python tools/refresh_demo_state.py` для копий в `demo/state/`.
 
 **skill-manager (фаза B), всё внутри `packages/skill-manager/`:**
 `src/skill_manager/` (модули из 4.2, `py.typed`), `tests/` (свои фикстуры),
 `pyproject.toml`, `README.md`, `CHANGELOG.md`, `LICENSE` (MIT, копия),
-`AGENTS.md` (правила для агентов внутри пакета). Единственный файл вне
-каталога — `.github/workflows/skill-manager.yml` (при выделении переезжает
-в `.github/workflows/tests.yml` нового репозитория).
+`AGENTS.md` (правила для агентов внутри пакета), `tools/check_isolated.py`
+(локальная проверка выделяемости). Файлов вне каталога у пакета нет.
 
 ### 4.5 Монорепозиторий и выделение без боли (ревизия 4, решение 1)
 
@@ -318,14 +319,14 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
 
 | # | Инвариант | Чем проверяется |
 |---|---|---|
-| I1 | Каталог пакета самодостаточен: свой `pyproject.toml` (src-layout), `README.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `tests/` | job `skill-manager-isolated` |
+| I1 | Каталог пакета самодостаточен: свой `pyproject.toml` (src-layout), `README.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `tests/` | `tools/check_isolated.py` |
 | I2 | Пакет не импортирует `todoc` ни в коде, ни в тестах | `tests/test_smoke.py`, `tests/test_boundary.py` |
 | I3 | Ни один файл пакета не ссылается на пути вне каталога: нет `../` за пределы корня пакета, `src/todoc`, `demo/`, `docs/`, `tools/`; ссылки в `*.md` пакета — только внутри каталога | `tests/test_boundary.py`; `tools/linkcheck.py` todoc |
-| I4 | Фикстуры — копии внутри `packages/skill-manager/tests/fixtures/`; тесты пакета не читают `tests/` и `demo/` todoc | `test_boundary.py` + job `isolated` |
-| I5 | todoc зависит от пакета **по имени** (`skill-manager>=0.1,<0.2`), а не по пути; локально и в CI пакет ставится `pip install -e packages/skill-manager` | Задача 12, шаг Install CI |
+| I4 | Фикстуры — копии внутри `packages/skill-manager/tests/fixtures/`; тесты пакета не читают `tests/` и `demo/` todoc | `test_boundary.py` + `tools/check_isolated.py` |
+| I5 | todoc зависит от пакета **по имени** (`skill-manager>=0.1,<0.2`), а не по пути; при разработке пакет ставится `pip install -e packages/skill-manager` | Задача 12, рецепт venv в AGENTS.md |
 | I6 | todoc импортирует только публичный API (`from skill_manager import …`) и только в `application/skills.py` | `test_single_copy_of_skill_logic` (Задача 12) |
 | I7 | Свои версия, CHANGELOG и теги вида `skill-manager-vX.Y.Z`; коммиты пакета — с префиксом области `(skill-manager)` и не смешиваются с правками todoc | ревью; Задача 11 |
-| I8 | Раздельные гейты: pytest todoc собирает только `tests/` (`testpaths`), покрытие todoc — `--source=src/todoc`; пакет меряет своё покрытие и mypy сам; wheel todoc не включает пакет (`packages.find where = ["src"]`) | оба workflow |
+| I8 | Раздельные гейты: pytest todoc собирает только `tests/` (`testpaths`), покрытие todoc — `--source=src/todoc`; пакет меряет своё покрытие и mypy сам; wheel todoc не включает пакет (`packages.find where = ["src"]`) | локальные гейты обоих проектов |
 | I9 | Служебные файлы пакета в vault — только в `<vault>/.skill-manager/`; сканер пакета исключает этот каталог жёстко (как todoc — `.todoc`) | тест Задачи 5 |
 
 **Триггер выделения** (любой): session-mining начинает зависеть от пакета;
@@ -336,11 +337,10 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
 1. `git filter-repo --subdirectory-filter packages/skill-manager` на копии
    репозитория — история пакета сохраняется; теги
    `skill-manager-vX.Y.Z` переименовать в `vX.Y.Z`.
-2. Перенести `.github/workflows/skill-manager.yml` в
-   `.github/workflows/tests.yml` нового репозитория и убрать
-   `working-directory` и фильтр `paths`.
-3. В todoc: удалить `packages/skill-manager/` и workflow пакета; шаг Install
-   CI ставит пакет из PyPI (или `git+https://…@vX.Y.Z`); `pyproject.toml`
+2. В новом репозитории гейты те же, что в `packages/skill-manager/AGENTS.md`;
+   переносить нечего — всё уже внутри каталога.
+3. В todoc: удалить `packages/skill-manager/`; рецепт venv в AGENTS.md
+   ставит пакет из PyPI (или `git+https://…@vX.Y.Z`); `pyproject.toml`
    todoc **не меняется** (I5).
 4. Перенести открытые баги пакета из `demo/bugs/` в issues нового
    репозитория со ссылкой назад.
@@ -701,14 +701,14 @@ def test_build_skills_tree_counts_whole_vault(tmp_path):
 копированием файлов (I4): тесты пакета не импортируют todoc и не читают его
 каталоги.
 
-### Задача 4: каркас пакета, ошибки, CI
+### Задача 4: каркас пакета, ошибки, локальные гейты
 
 **Файлы:**
 - Create (в `packages/skill-manager/`): `pyproject.toml`, `src/skill_manager/__init__.py`,
   `src/skill_manager/errors.py`, `src/skill_manager/model.py`, `src/skill_manager/py.typed`,
   `src/skill_manager/cli.py`, `tests/test_smoke.py`, `tests/test_boundary.py`, `README.md`,
-  `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `.gitignore` (`.venv/`, `dist/`).
-- Create (корень репозитория): `.github/workflows/skill-manager.yml` — единственный файл пакета вне его каталога.
+  `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `.gitignore` (`.venv/`, `dist/`), `tools/check_isolated.py`.
+- Вне каталога пакета ничего не создаётся; `.github/` не заводится (CI в репозитории нет).
 
 **Интерфейсы:**
 - Consumes: —
@@ -745,14 +745,16 @@ IgnorePredicate = Callable[[str], bool]
 `[project.optional-dependencies] dev = ["pytest>=8.0", "coverage>=7.4", "mypy>=1.10"]`,
 `[project.scripts] skill-manager = "skill_manager.cli:main"`,
 `[tool.setuptools.packages.find] where = ["src"]`, `[tool.pytest.ini_options] testpaths = ["tests"]`.
-Workflow `skill-manager.yml`: `on.push/pull_request.paths: ["packages/skill-manager/**",
-".github/workflows/skill-manager.yml"]`, `defaults.run.working-directory: packages/skill-manager`;
-job `gates` — матрица 3.11/3.12 с шагами `pytest`,
-`coverage run --branch --source=skill_manager -m pytest -q`, `coverage report --fail-under=100`,
-`mypy --strict src/skill_manager`; job `isolated` (I1, I4) —
-`cp -r packages/skill-manager "$RUNNER_TEMP/sm" && cd "$RUNNER_TEMP/sm"`, свежий venv,
-`pip install -e '.[dev]'`, `pytest -q`, `python -c "import importlib.util as u; assert u.find_spec('todoc') is None"`.
-`AGENTS.md` пакета: гейты пакета, запрет ссылок наружу (I3), правило префикса коммитов (I7).
+Локальные гейты пакета (из `packages/skill-manager/`, перед каждым коммитом
+пакета): `pytest -q`, `coverage run --branch --source=skill_manager -m pytest -q`,
+`coverage report --fail-under=100`, `mypy --strict src/skill_manager`.
+`tools/check_isolated.py` (только stdlib; I1, I4) копирует каталог пакета во
+временный каталог вне репозитория, создаёт свежий venv, ставит
+`pip install -e '.[dev]'`, гоняет `pytest -q` и проверяет
+`importlib.util.find_spec("todoc") is None`; код выхода ≠ 0 при любой ошибке.
+Запускается перед релизом и после изменений границы (`pyproject.toml`,
+фикстуры, `test_boundary.py`).
+`AGENTS.md` пакета: локальные гейты пакета, `check_isolated.py`, запрет ссылок наружу (I3), правило префикса коммитов (I7), «CI не добавлять».
 
 - [ ] **Шаг 1:** падающий тест:
 
@@ -805,7 +807,7 @@ def test_package_does_not_reach_outside():
   python3 -m venv .venv && .venv/bin/pip install -q -e '.[dev]' && .venv/bin/python -m pytest -q` → `4 passed`;
   из корня todoc `env PYTHONPATH=src .venv/bin/python -m pytest -q` не собирает тесты пакета
   (число тестов todoc не изменилось).
-- [ ] **Шаг 6:** коммит `chore(skill-manager): package skeleton, errors, CI`.
+- [ ] **Шаг 6:** `.venv/bin/python tools/check_isolated.py` → exit 0; коммит `chore(skill-manager): package skeleton, errors, local gates`.
 
 ### Задача 5: `frontmatter`, `scan_vault`, `check_duplicates` — паритет со сканером todoc
 
@@ -1209,7 +1211,7 @@ CLI: `skill-manager <cmd> --vault PATH …`, вывод — JSON
 `check [--skill]` (только чтение, Задача 8),
 `attach --package --to --name [--set KEY=VALUE … --force --apply --if-hash]`,
 `place --name --description`, `index [--format markdown|agents-md --write PATH --apply]`,
-`validate [--index PATH --strict --format json|sarif]` (`sarif` — SARIF 2.1.0 для CI, правило = код
+`validate [--index PATH --strict --format json|sarif]` (`sarif` — SARIF 2.1.0 для внешних систем проверки у пользователей пакета, правило = код
 диагностики; ресёрч §8 п.4).
 Записывающие команды без `--apply` только показывают план; `--if-hash` ≠ `plan_hash` → exit 5
 `write.hash_mismatch`.
@@ -1224,7 +1226,7 @@ CLI: `skill-manager <cmd> --vault PATH …`, вывод — JSON
   major — смена сигнатур или кодов).
 - [ ] **Шаг 4:** полный прогон в `packages/skill-manager/`: `pytest -q`, `coverage report --fail-under=100`,
   `mypy --strict src/skill_manager` — зелёные; `python -m build` создаёт sdist и wheel; job
-  `skill-manager-isolated` зелёный; в sdist нет файлов вне каталога пакета.
+  `tools/check_isolated.py` → exit 0; в sdist нет файлов вне каталога пакета.
 - [ ] **Шаг 5:** тег `skill-manager-v0.1.0` (I7), публикация в PyPI из `packages/skill-manager/`
   (имя свободно на 2026-11-29: `https://pypi.org/pypi/skill-manager/json` → 404);
   коммит `release(skill-manager): 0.1.0`.
@@ -1235,7 +1237,6 @@ CLI: `skill-manager <cmd> --vault PATH …`, вывод — JSON
 
 **Файлы:**
 - Modify: `pyproject.toml` — `dependencies += ["skill-manager>=0.1,<0.2"]` (по имени, I5).
-- Modify: `.github/workflows/tests.yml` — шаг Install: `python -m pip install -e packages/skill-manager -e ".[dev]"`.
 - Modify: `AGENTS.md` — рецепт venv: `pip install -e packages/skill-manager -e '.[dev]'`.
 - Modify: `src/todoc/application/skills.py` — use-cases Задачи 3 делегируют пакету; удалить `NAME_RE`, `NAME_MAX`, `DESC_MAX`, `_diag`, `_count_dir`, тело `scan_skills`; оставить `scan_skills`/`validate_skills`/`effective_name` как тонкие обёртки (их импортируют `cli.py` и тесты).
 - Create: `tests/unit/test_skills_adapter.py`
@@ -1490,7 +1491,7 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
   в `description` есть условие применения («Use when» / «Используй, когда»), длина `description`
   80–1024, тело ≤ 500 строк, есть хотя бы один пример; коды `skills.lint_*`, только warning.
 - Совместимость с agnix: `validate --format json` использует те же поля, что и вывод agnix,
-  чтобы CI мог сливать отчёты (сверить по документации agnix при детализации).
+  чтобы внешние инструменты пользователей могли сливать отчёты (сверить по документации agnix при детализации).
 
 **Критерии приёмки:**
 - [ ] Без настроенных сканеров `install` ведёт себя как в 0.1.0 (никаких внешних процессов).
@@ -1501,7 +1502,7 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 
 - Задачи 0–13 отмечены; каждый шаг закоммичен вместе с кодом. Фаза D (Задачи 14–19)
   в Definition of Done релиза 0.1.0 не входит.
-- Выделяемость (§4.5): job `skill-manager-isolated` зелёный; `test_boundary.py` зелёный;
+- Выделяемость (§4.5): `tools/check_isolated.py` → exit 0; `test_boundary.py` зелёный;
   todoc зависит от пакета по имени; рецепт выделения в §4.5 актуален.
 - todoc: полный pytest — 0 failed; покрытие 100 % branch; `validate --root demo --all` = 0;
   `tools/linkcheck.py` = 0 broken; `tools/render_cli_reference.py --check` = 0;
@@ -1533,7 +1534,7 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 | Задача 0 меняет поведение до эталонов (Н×С) | изменение только смысла `--depth`; ключи JSON добавляются, существующие не меняются; старые тесты глубины проходят без правок; эталоны снимаются после Задачи 0 | исполнитель |
 | Локальные правки скила затираются при обновлении (С×В) | lock-файл и трёхстороннее сравнение (Задача 8); конфликт останавливает apply | skill-manager |
 | Разрастание охвата до «менеджера конфигурации агентов» (В×С) | фаза D вне 0.1.0, задачи по очереди; отличие от rulesync/ruler — фильтр по роли в CLI, lock и версии, данные evals, связка с session-mining; второстепенные цели можно отдавать через экспорт, а не свой генератор | архитектор |
-| Пакет срастается с todoc внутри монорепозитория, выделение становится дорогим (С×В) | инварианты I1–I9 (§4.5); `test_boundary.py`; job `skill-manager-isolated` копирует каталог пакета наружу и гоняет гейты без todoc; todoc зависит по имени, а не по пути | архитектор |
+| Пакет срастается с todoc внутри монорепозитория, выделение становится дорогим (С×В) | инварианты I1–I9 (§4.5); `test_boundary.py`; `tools/check_isolated.py` копирует каталог пакета наружу и гоняет гейты без todoc; todoc зависит по имени, а не по пути | архитектор |
 | Сканер todoc (до Задачи 12) или пакет видит варианты и служебные файлы в `<vault>/.skill-manager/` (Н×С) | сканер пакета жёстко исключает `.skill-manager/` (I9, тест Задачи 5); варианты появляются только в фазе D, когда todoc уже сканирует через пакет; ignore todoc по умолчанию не расширяется (решение 3) | skill-manager |
 | Строгие проверки меняют вывод `validate` todoc (Н×С) | строгие коды только при `strict=True`; адаптер todoc вызывает пакет с `strict=False`; паритет Задачи 13 | исполнитель |
 | Форматы харнесов меняются (В×С) | цель = отдельный модуль `targets/<name>.py` с тестами на образцах файлов; генерация только через preview/apply | skill-manager |
@@ -1635,6 +1636,10 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 | 5 | Дубль данных в ответе `skills tree` | Убрать, но отдельным решением после Задачи 1 | §2: остаётся вне этого плана с явной отсылкой |
 | 6 | Порядок фазы D | 14 → 15 → 17 → 18 → 16 (+19 последней); сначала Claude Code и OpenCode/Kilo | Вступление фазы D |
 
+Дополнение (2026-11-30, после ревизии 4): по решению пользователя CI в
+репозитории нет и не будет — `.github/workflows/tests.yml` удалён, проверка
+выделяемости вместо job CI — локальный `tools/check_isolated.py` пакета.
+
 Примечание к решению 3: в ревизии 3 рекомендация была «да»; принято «нет»,
 потому что служебный каталог — забота пакета (I9), а правило в ignore
 todoc не защитило бы автономный режим.
@@ -1646,7 +1651,7 @@ todoc не защитило бы автономный режим.
 | 1 | Проверка спецификации у skills-ref и `claude plugin validate` шире нашей | Задача 5: `strict=True`, коды `skills.long_compatibility`, `bad_metadata`, `bad_allowed_tools`, `long_body`, `missing_reference` | да |
 | 2 | `skills check` у vercel — сухой прогон обновления | Задача 8: `check_updates`; Задача 11: команда `check` | да |
 | 3 | Блок скилов в AGENTS.md (OpenSkills, SkillPort); evals Vercel: индекс в AGENTS.md 100 % против 53–79 % у скилов | Задача 10: `fmt="agents-md"`, `splice_block` | да |
-| 4 | SARIF для CI (Cisco, eval-harness) | Задача 11: `validate --format sarif` | да |
+| 4 | SARIF для внешних систем проверки (Cisco, eval-harness) | Задача 11: `validate --format sarif` | да |
 | 5 | Четыре состояния видимости (`skillOverrides`) и их аналоги в OpenCode и Codex | Задача 14: `visibility` в профиле и проекция в цели | нет (фаза D) |
 | 6 | Наборы срабатывания и `skill-used` / `not-skill-used` (promptfoo) | Задача 18: `triggers.json`, экспорт `promptfoo` | нет |
 | 7 | Сканеры безопасности — сигнал, а не ворота | Задача 19: адаптер внешних сканеров, `LockEntry.scans` | нет |
@@ -1661,8 +1666,8 @@ todoc не защитило бы автономный режим.
 **Переоценка после ревизии 4.**
 1. Монорепозиторий упрощает фазы B–C: не нужен отдельный репозиторий до
    релиза, эталоны и пакет меняются в одном PR; цена — дисциплина границ,
-   которую держат автоматические проверки (I2–I4, I6, I8) и job `isolated`.
-2. Объём: Задача 4 — S → M (граница и второй workflow); Задача 5 — M (строгие
+   которую держат автоматические проверки (I2–I4, I6, I8) и `tools/check_isolated.py`.
+2. Объём: Задача 4 — S → M (граница и проверка выделяемости); Задача 5 — M (строгие
    проверки и многострочный парсер добавляют тесты, но не меняют
    архитектуру); Задачи 8, 10 и 11 — без изменения размера; Задача 19 — M.
 3. Критический путь прежний: 0 → 1 → 3 → 4–9, 11 → 12 → 13 → 14 → 15.
