@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:02-cli-architecture",
+  "entity_type": "document",
+  "title": "Состояние: архитектура CLI, слои и модули",
+  "source_path": "state/02-cli-architecture.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/02-cli-architecture.md",
+  "lines": 86,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": []
+}

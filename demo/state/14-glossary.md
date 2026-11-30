@@ -15,7 +15,7 @@ tags: [state, as-is, глоссарий, состояние]
 
 | Термин | Определение | Где смотреть |
 |---|---|---|
-| **DATA_ROOT** | Корень переносимой папки данных: ordinary files + `.todoc/`. Индекс и кэш пересобираются из файлов. История хранится отдельно | [02](02-architecture.md) |
+| **DATA_ROOT** | Корень переносимой папки данных: ordinary files + `.todoc/`. Индекс и кэш пересобираются из файлов. История хранится отдельно | [02](02-cli-architecture.md) |
 | **Skill** | Каталог навыка: `SKILL.md` + `references/` + `assets/`. Может храниться в vault датасета | [SKILL.md](../skill/SKILL.md) |
 | **`dataset_id`** | Идентификатор датасета из `dataset.json`; генерируется при `init` | [04](04-config-and-types.md) |
 | **`dir_type`** | Тип папки; присваивается правилами или зарезервированным именем | [04](04-config-and-types.md) |
@@ -44,7 +44,7 @@ tags: [state, as-is, глоссарий, состояние]
 | **QuerySpec** | Декларативный запрос: `{entity_type, filters, limit}` | [08](08-records-and-relations.md) |
 | **Бюджет** | Предел символов Unicode для полезного текстового содержимого | [07](07-search-and-read.md) |
 | **`relevance_method`** | Метод ранжирования текстового поиска | [07](07-search-and-read.md) |
-| **Hard-excludes** | `.todoc`, `.git`, `__pycache__`, `node_modules`, `.obsidian`, `.venv`, `venv`, `tmp_kb_skills_audit` | [02](02-architecture.md) |
+| **Hard-excludes** | `.todoc`, `.git`, `__pycache__`, `node_modules`, `.obsidian`, `.venv`, `venv`, `tmp_kb_skills_audit` | [02](02-cli-architecture.md) |
 | **Containment** | Проверка области файловой операции относительно DATA_ROOT или явно выбранной внешней цели | [11](11-known-issues.md) |
 | **AFTER-план** | Пост-MVP план направления: `*.after.md` | [AFTER-планы](../plan/after/mcp-adapter.after.md) |
 | **Курсор** | Позиция страницы, привязанная к запросу и снимку источников | [07](07-search-and-read.md) |
