@@ -785,6 +785,11 @@ Options:
                                   coordinates and lines are preserved.  [x>=1]
   --fields TEXT
   --exclude-fields TEXT
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -823,6 +828,11 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

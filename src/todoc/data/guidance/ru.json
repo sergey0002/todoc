@@ -770,5 +770,6 @@
     "hint": "Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview.",
     "skills": [],
     "docs": ["doc:state-skills-vault"]
-  }
+  },
+  "project.out_of_scope": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение)."
 }

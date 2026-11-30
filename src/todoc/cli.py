@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import difflib
 import functools
 import json
@@ -73,7 +74,7 @@ from todoc.application.action_log import (
 from todoc.application.state import get_var, load_state, set_var, unset_var
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
-from todoc.application.project_scope import (EffectiveScope, group_by_project, project_of, project_rank,
+from todoc.application.project_scope import (PROJECTS_DIR, EffectiveScope, group_by_project, project_of, project_rank,
                                              resolve_scope, scope_allows, scope_meta)
 from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
                                           QUEUE_EXTRA_FIELDS, QUEUE_FIELDS, STEP_EXTRA_FIELDS as QUEUE_STEP_EXTRA_FIELDS,
@@ -249,6 +250,47 @@ def _scope_meta(scope: EffectiveScope) -> dict[str, Any]:
 def _scope_selection(scope: EffectiveScope) -> list[Any]:
     """Cursor slice of the scope: a cursor of one window is never accepted by another."""
     return ["scope", scope.focus_project, list(scope.active_projects), scope.all_projects]
+
+
+def _scoped_within(ctx: DatasetContext, scope: EffectiveScope, within_paths: tuple[str, ...], *,
+                   existing_only: bool = False) -> tuple[str, ...]:
+    """``--within`` in a ``projects`` dataset (plan multi-project §4.1 I).
+
+    ``projects/<slug>/…`` must name an active project (``project.out_of_scope``);
+    a value without the ``projects/`` prefix expands to ``projects/<p>/<value>``
+    for every active project. ``existing_only`` keeps only expansions that are
+    folders; when none is, ``usage.path_not_found`` names the original value.
+    A flat dataset gets its paths back unchanged.
+    """
+    if scope.layout != "projects":
+        return within_paths
+    out: list[str] = []
+    for within in within_paths:
+        slug = project_of(within)
+        if within in ("", ".", PROJECTS_DIR):
+            out.append(within)
+        elif slug is not None:
+            if not scope_allows(scope, slug):
+                raise AccessError(f"Project {slug!r} is outside the active scope "
+                                  f"(todoc project add {slug}).", "project.out_of_scope")
+            out.append(within)
+        else:
+            expanded = [f"{PROJECTS_DIR}/{active}/{within}" for active in scope.active_projects]
+            if existing_only:
+                expanded = [path for path in expanded if (ctx.root / path).is_dir()]
+                if not expanded:
+                    raise TodocError(f"Path not found in active projects: {within}", EXIT_USAGE,
+                                     "usage.path_not_found")
+            out.extend(expanded)
+    return tuple(dict.fromkeys(out))
+
+
+def _closed_project_hint(roots: tuple[str, ...], slug: str | None) -> list[dict[str, Any]]:
+    """``next_actions`` when an empty scoped answer has matches in a closed project."""
+    if slug is None:
+        return []
+    return [{"argv": _root_argv(roots) + ["project", "add", slug],
+             "purpose": f"Совпадения есть в закрытом проекте {slug}: подключить его (превью)"}]
 
 
 def _record_schema(ctx: "DatasetContext", entity_type: str) -> dict[str, Any] | None:
@@ -1939,6 +1981,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
         meta["scope"].update(_scope_meta(project_scope))
         if project_scope.layout != "projects":
             fields = tuple(field for field in fields if field != "project")
+        scoped_paths = _scoped_within(ctx, project_scope, within_paths)
+        if scoped_paths != within_paths:
+            meta["scope"]["within_resolved"] = list(scoped_paths)
+            within_paths = scoped_paths
         payload = ctx.read_index(sections=("folders",))
         folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
         dir_types = parse_pipe_filter(
@@ -1969,7 +2015,9 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             raise TodocError(
                 f"Unknown document statuses: {', '.join(unknown_statuses)}.",
                 EXIT_USAGE, "docs.unknown_status")
-        if failures := document_read_failures(payload, within):
+        failures = (_document_read_failures(payload, within_paths) if "within_resolved" in meta["scope"]
+                    else document_read_failures(payload, within))
+        if failures:
             emit(Envelope.collection(meta, [], diagnostics=failures), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
         declared = _document_filter_fields(ctx, doc_types)
@@ -2094,6 +2142,7 @@ _SEARCH_FIELDS = ("id", "path", "title", "doc_type", "status", "heading_path", "
 
 
 @docs.command("search", cls=AttributeFilterCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -2152,6 +2201,13 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "docs.multiple_roots")
         ctx = DatasetContext(resolved[0])
         meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope_meta}
+        project_scope = _scope(ctx)
+        scoped = project_scope.layout == "projects"
+        meta["scope"].update(_scope_meta(project_scope))
+        scoped_paths = _scoped_within(ctx, project_scope, within_paths, existing_only=True)
+        if scoped_paths != within_paths:
+            meta["scope"]["within_resolved"] = list(scoped_paths)
+            within_paths = scoped_paths
         payload = ctx.read_index(sections=("folders",))
         folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
         dir_types = parse_pipe_filter(
@@ -2187,11 +2243,22 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
         candidates, conditions = select_document_attributes(
             candidates, _document_filter_fields(ctx, doc_types), attributes, filter_file, tag, any_tags, all_tags,
         )
+        closed: list[dict[str, Any]] = []
+        if scoped:
+            # Задача 10: закрытые проекты не попадают в выдачу; их совпадения — только подсказка.
+            closed = [doc for doc in candidates
+                      if project_of(doc["path"]) is not None and not scope_allows(project_scope, project_of(doc["path"]))]
+            candidates = [doc for doc in candidates if scope_allows(project_scope, project_of(doc["path"]))]
+            fields = (*fields, "project")
         metadata = {doc["document_id"]: doc for doc in candidates}
         selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], within_arg,
                      doc_types, dir_types, eff_scope, file_format, tag, any_tags, all_tags, conditions, query]
+        if scoped:
+            selection.append(_scope_selection(project_scope))
+        closed_slug: str | None = None
         if query is None:
-            candidates.sort(key=lambda doc: (doc["path"], doc["document_id"]))
+            candidates.sort(key=lambda doc: (project_rank(project_scope, project_of(doc["path"])) if scoped
+                                             else (0, ""), doc["path"], doc["document_id"]))
             selected, next_cursor = page(candidates, selection, limit, cursor)
             total = len(candidates)
             items = [
@@ -2199,20 +2266,39 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                     {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
                      "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
                      "archived": bool(doc.get("archived", False)),
-                     "status": doc.get("lifecycle_status")},
+                     "status": doc.get("lifecycle_status"), "project": project_of(doc["path"])},
                     fields,
                 )
                 for doc in selected
             ]
+            if not candidates and closed:
+                closed_slug = project_of(min(closed, key=lambda doc: doc["path"])["path"])
         else:
             key = selection_key(selection)
             offset = cursor_offset(cursor, key)
             searchable = [doc for doc in candidates if doc["format"] != "opaque"]
-            hits, total, _ = LexicalRetriever(ctx.root).search(
-                searchable, query, limit=limit, budget=None,
-                offset=offset, verify_sources=True,
-                scope=eff_scope, dir_types=dir_types,
-            )
+            if scoped:
+                # Порядок проектов (фокус → остальные → core) важнее ранга: берём все
+                # совпадения, стабильно сортируем по проекту и только потом режем страницу.
+                every, total, _ = LexicalRetriever(ctx.root).search(
+                    searchable, query, limit=max(len(searchable), 1), budget=None,
+                    offset=0, verify_sources=True, scope=eff_scope, dir_types=dir_types,
+                )
+                every.sort(key=lambda hit: project_rank(project_scope, project_of(hit.path)))
+                hits = [dataclasses.replace(hit, rank=index) for index, hit in
+                        enumerate(every[offset:offset + limit], start=offset + 1)]
+                if not total and closed:
+                    found, _, _ = LexicalRetriever(ctx.root).search(
+                        [doc for doc in closed if doc["format"] != "opaque"], query, limit=1, budget=None,
+                        offset=0, verify_sources=True, scope=eff_scope, dir_types=dir_types,
+                    )
+                    closed_slug = project_of(found[0].path) if found else None
+            else:
+                hits, total, _ = LexicalRetriever(ctx.root).search(
+                    searchable, query, limit=limit, budget=None,
+                    offset=offset, verify_sources=True,
+                    scope=eff_scope, dir_types=dir_types,
+                )
             if cursor is not None and offset >= total:
                 raise TodocError("Cursor is outside this selection.", EXIT_USAGE, "cursor.invalid")
             items = []
@@ -2222,7 +2308,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                     {**hit.to_dict(), "doc_type": doc.get("doc_type"),
                      "dir_type": doc.get("dir_type", "unknown"),
                      "archived": bool(doc.get("archived", False)),
-                     "status": doc.get("lifecycle_status")},
+                     "status": doc.get("lifecycle_status"), "project": project_of(hit.path)},
                     fields,
                 ))
             next_cursor = next_page_cursor(key, offset + len(items), total)
@@ -2244,7 +2330,17 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view for docs search is flat."})
-    response = Envelope.collection(meta, items, diagnostics=diagnostics)
+    groups = None
+    if scoped:
+        totals: dict[str | None, int] = {}
+        if query is None:
+            for doc in candidates:
+                totals[project_of(doc["path"])] = totals.get(project_of(doc["path"]), 0) + 1
+        else:
+            for hit in every:
+                totals[project_of(hit.path)] = totals.get(project_of(hit.path), 0) + 1
+        groups = group_by_project(items, project_scope, totals)
+    response = Envelope.collection(meta, items, diagnostics=diagnostics, groups=groups)
     if items:
         first_id = items[0]["id"]
         if sum(doc["document_id"] == first_id for doc in payload["documents"]) == 1:
@@ -2252,10 +2348,13 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                 {"argv": _root_argv(roots) + ["docs", "read", "--id", first_id, "--output", "json"],
                  "purpose": "Прочитать выбранный документ"}
             ]
+    else:
+        response.next_actions = _closed_project_hint(roots, closed_slug)
     emit(response, output)
 
 
 @docs.command("read", cls=UnifiedCommand)
+@scope_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -2311,10 +2410,17 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
     if len(matches) != 1:
         raise ValidationError(f"Multiple documents share {doc_id!r}.", "docs.ambiguous_id")
     doc = matches[0]
+    project_scope = _scope(ctx)
+    owner = project_of(doc["path"])
+    if project_scope.layout == "projects" and not scope_allows(project_scope, owner):
+        raise AccessError(f"{doc['path']} belongs to project {owner!r} outside the active scope "
+                          f"(todoc project add {owner}).", "project.out_of_scope")
     text = read_verified_text(ctx.root, doc["path"], doc["hash"])
     data: dict[str, Any] = {"dataset_id": ctx.dataset_id, "id": doc_id, "path": doc["path"],
                             "format": doc["format"], "doc_type": doc["doc_type"], "hash": doc["hash"],
                             "resolved_from": resolved_from}
+    if project_scope.layout == "projects":
+        data["project"] = owner
     data.update(project_document(
         doc, text, section=section, anchor=anchor, line_range=line_range,
         pointer=pointer, columns=columns, rows=rows, where=where, budget=budget))
@@ -2328,7 +2434,7 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
         omitted = [name for name in fields if name in ("headings", "tags", "related")]
         fields = tuple(name for name in fields if name not in omitted)
     result = project_fields(data, fields)
-    meta.update(scope={"dataset_id": ctx.dataset_id, "path": doc["path"]})
+    meta.update(scope={"dataset_id": ctx.dataset_id, "path": doc["path"], **_scope_meta(project_scope)})
     if budget is not None:
         meta["budget"] = {"limit": budget, "unit": "unicode_characters",
                           "text_used": len(result.get("text", "")),

@@ -1015,7 +1015,7 @@ git commit -m "feat(cli): scope flags, scope block and grouped results"
 - Consumes: `scope_allows`, `group_by_project`, `project_rank`.
 - Produces: `FIELDS` содержит `project`; `matching_documents(..., scope=None)`; `list_documents(..., scope=None)`; `search_documents(..., scope=None)`; `result.groups`; `project.out_of_scope`; подсказка `todoc project add <slug>`.
 
-- [ ] **Шаг 1: написать падающий тест**
+- [x] **Шаг 1: написать падающий тест**
 
 ```python
 def _doc(root, rel, title, body="retry policy"):
@@ -1063,21 +1063,21 @@ def test_explicit_within_closed_project_is_refused(projects_root):
     assert json.loads(result.output)["diagnostics"][0]["code"] == "project.out_of_scope"
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py -k "groups or hint or out_of_scope" -v`
 Expected: FAIL — `result.groups` отсутствует.
 
-- [ ] **Шаг 3: применить скоуп и группировку**
+- [x] **Шаг 3: применить скоуп и группировку**
 
 В `matching_documents`/`list_documents` добавить `scope` и фильтровать `scope_allows(scope, doc["project"])`. Сортировать кандидатов по `project_rank` до пагинации. В `docs search` после получения хитов сортировать по `(project_rank, -rank, id)`, строить `groups`; `items` остаётся плоским в том же порядке. `--budget` применяется к `items`; `groups` строятся из уже усечённого списка, `meta.truncated` отражает усечение. Для `docs read` — проверка `scope_allows` до чтения (`project.out_of_scope`). Явный `--within`, называющий закрытый проект, — `project.out_of_scope`. При нулевой выдаче искать по документам вне скоупа (тот же лексический поиск, `limit=1`) и добавлять `next_actions` `todoc project add <slug>`.
 
-- [ ] **Шаг 4: убедиться, что тесты проходят**
+- [x] **Шаг 4: убедиться, что тесты проходят**
 
 Run: `env PYTHONPATH=src python3 -m pytest tests/cli/test_cli_project.py tests/cli/test_unified_docs.py tests/cli/test_unified_lists.py -q`
 Expected: PASS.
 
-- [ ] **Шаг 5: коммит**
+- [x] **Шаг 5: коммит**
 
 ```bash
 git add src/todoc/application/documents.py src/todoc/application/search.py src/todoc/cli.py tests/cli/test_cli_project.py
