@@ -627,22 +627,22 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 ### T12. Финальный аудит, гейты и передача
 
-- [ ] Сверить матрицу §1, все контракты §4 и BUG-075–079 с тестами. Исправление текста этих репортов не закрывает runtime-обязательства.
-- [ ] Полный гейт покрытия §6 без исключения новых ветвей; при failure остановиться, исправить, повторить.
-- [ ] Validate/config/links/stale/diff checks §6; сравнить состав старых stale, не ACK ради нуля. Записать фактические команды/результаты в §8.
-- [ ] Нет scratch/build/cache/fixture-secrets в Git, не удалена история. Plan/idea ещё active/planned до явного подтверждения закрытия. Commit/push/merge только по отдельному поручению, на текущей ветке.
+- [x] Сверить матрицу §1, все контракты §4 и BUG-075–079 с тестами. Исправление текста этих репортов не закрывает runtime-обязательства.
+- [x] Полный гейт покрытия §6 без исключения новых ветвей; при failure остановиться, исправить, повторить.
+- [x] Validate/config/links/stale/diff checks §6; сравнить состав старых stale, не ACK ради нуля. Записать фактические команды/результаты в §8.
+- [x] Нет scratch/build/cache/fixture-secrets в Git, не удалена история. Plan/idea ещё active/planned до явного подтверждения закрытия. Commit/push/merge только по отдельному поручению, на текущей ветке.
 
 **Выход:** проверенная реализация и честный отчёт, не одна отметка «готово».
 
 ## 6. Definition of Done
 
-- [ ] Все требования §1 выполнены, T1–T12 имеют evidence; нет откладывания error policy или обходов «на потом».
-- [ ] Bundle fresh/existing/custom-dir работает без перезаписи чужих assets, wheel полон.
-- [ ] Status/actor/time/result/error/attempts/incidents/decisions/late reports и append repeat_of проверены, старые данные не стираются.
-- [ ] Conformance unverified честная; mandatory blocks; task_ref только read-through.
-- [ ] Preview/replay/CAS/fault matrix/shared move regression и generic writes закрыты тестами.
-- [ ] Нет скрытого runner/new journal/external-exactly-once claim; ручное редактирование/sync описано честно.
-- [ ] Полный pytest и TOTAL 100% **строк и ветвей**, zero diagnostics/config issues/broken links, документация и фактические счётчики актуальны.
+- [x] Все требования §1 выполнены, T1–T12 имеют evidence; нет откладывания error policy или обходов «на потом».
+- [x] Bundle fresh/existing/custom-dir работает без перезаписи чужих assets, wheel полон.
+- [x] Status/actor/time/result/error/attempts/incidents/decisions/late reports и append repeat_of проверены, старые данные не стираются.
+- [x] Conformance unverified честная; mandatory blocks; task_ref только read-through.
+- [x] Preview/replay/CAS/fault matrix/shared move regression и generic writes закрыты тестами.
+- [x] Нет скрытого runner/new journal/external-exactly-once claim; ручное редактирование/sync описано честно.
+- [x] Полный pytest и TOTAL 100% **строк и ветвей**, zero diagnostics/config issues/broken links, документация и фактические счётчики актуальны. (check-config: `ok=true`, 21 предупреждение `config.legacy_type_id` старых дефисных типов — мягкое правило плана таксономии `.todocignore`/snake_case, к очереди не относится; см. §8 T12.)
 - [ ] Пользователь отдельно подтвердил terminal statuses; только после этого меняются plan/idea/bug statuses.
 
 Будущие реализационные гейты (на аудите плана не запускались):
@@ -888,3 +888,37 @@ git diff --check
 - T11 гейты: pytest + coverage — 2713 passed, TOTAL 14505 stmts / 5446 branches / 100%;
   `validate --all` 0; linkcheck 1729 / 0 broken; `render_cli_reference --check` и
   `refresh_demo_state --check` — up to date.
+- T12 финальный аудит (2026-11-29, ветка `arena/a2e79220-todoc`, база `3ca3a88`):
+  - Матрица §1: все 12 названных тестов существуют и проходят
+    (`test_builder_has_no_flow_requirement`, `test_attempt_lifecycle_preserves_actor_time_error`,
+    `test_cli_error_routes_to_recovery`, `test_error_falls_back_to_user`,
+    `test_unresolved_branch_is_not_inactive`, `test_retry_does_not_reopen_success`,
+    `test_edit_preserves_attempts_receipts_and_gates`, `test_based_on_never_implies_conformance`,
+    `test_unverified_required_blocks_done`, `test_cancel_never_changes_task`,
+    `test_queue_argv_roundtrip`, `test_queue_lifecycle_new_session`); fault matrix §4.8 — тесты T8
+    в `tests/unit/test_queue_write.py`/`test_source_commit.py`.
+  - Все имена тестов из задач T1–T11 найдены в `tests/`; два объединены параметризацией/общим
+    тестом: `test_partial_bundle_refused` + `test_modified_user_schema_never_overwritten` →
+    `test_modified_or_partial_bundle_refused`; `test_overlay_queue_validation_uses_candidate` +
+    `test_common_validate_matches_queue_validate` → `test_common_validate_matches_queue_validate_and_overlay`.
+  - BUG-075…079: все 22 теста из «Предложений» (с переименованиями из заметок репортов)
+    существуют; прогон тестов матрицы и репортов — 34 passed; `tools/bug_acceptance.py --only
+    BUG-075,…,BUG-079` → `fixed` 5/5. В репорты добавлены заметки с доказательствами, статусы
+    `open` не менялись. Таблица D12 сводного плана обновлена (шаг 2 Задачи 11 не отмечен —
+    условие «после слияния»).
+  - §4.12: bundle `src/todoc/data/queue/` не менялся с `4009017` (T1–T4), `version` 1.0
+    честна (M); все коды `queue.*`, испускаемые в `src/`, включая динамические
+    `queue.binding_{changed,missing,unsupported}` и `queue.reference_{changed,invalid,missing,
+    unsupported}`, имеют подсказки в `data/guidance/ru.json` (L).
+  - Гейты: `coverage run --branch … pytest -q` → 2713 passed; `coverage report -m
+    --fail-under=100` → TOTAL 14505 stmts / 5446 branches / 100%, exit 0. `validate --root demo
+    --all` → ok, 0 диагностик; `check-config` → ok, 21 предупреждение `config.legacy_type_id`
+    (старые дефисные type_id; мягкое правило пришло с `62d586a` из плана таксономии, к очереди не относится; было и на гейтах T9–T11);
+    `docs links --limit 1000` → total 0, complete=true, truncated=false; `linkcheck demo` →
+    1078 / 0 broken; `linkcheck` → 1729 / 0 broken; `stale` → 0 (состав: дрейфы сняты ранее
+    решением пользователя R6 в сводном плане, `c9d4b57`; в коммитах очереди ACK нет);
+    `render_cli_reference --check` ok; `refresh_demo_state --check` 20/20 up to date;
+    `bug_acceptance --gate` ok; `git diff --check` чисто.
+  - Git: в индексе нет `__pycache__`, `.pyc`, `.coverage`, build/dist, scratch и секретов;
+    история не переписывалась. План `active`, идея `planned`, BUG-075…079 `open` — до явного
+    подтверждения пользователя. Слияния в `master` не было (коммиты T5–T12 на ветке).

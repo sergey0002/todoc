@@ -1,6 +1,6 @@
 # 10. Тестирование и приёмка
 
-**Текущее состояние (ветка очередей T1–T11, 2026-11-29):**
+**Текущее состояние (ветка очередей T1–T12, 2026-11-29):**
 **2713 тестов**, покрытие **100 %** строк и ветвей (14505 stmts / 5446 branches),
 `validate --root demo --all` — 0 диагностик, `linkcheck` — 1729 ссылок / 0 broken,
 `render_cli_reference --check` и `refresh_demo_state --check` — ok.
@@ -12,7 +12,7 @@
 Набор включает проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback, безопасного whole-event revert и операционного JSONL-лога `action_log`/`trace`. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert.
 
 
-При интеграции очередей T1–T4 с актуальным master (2026-11-28): **2113 теста**, полный branch coverage **11331 statements / 4348 branches / 100%**. Сохранены .todocignore, state/archive taxonomy, совместимый docs move и операционная трассировка CLI; добавлен регрессионный тест привязки queue installer preview к ignore rules. Тогда очереди ещё не были приняты целиком; T5–T11 (переходы, CLI, скил, сквозные тесты) реализованы позже, финальный аудит — T12.
+При интеграции очередей T1–T4 с актуальным master (2026-11-28): **2113 теста**, полный branch coverage **11331 statements / 4348 branches / 100%**. Сохранены .todocignore, state/archive taxonomy, совместимый docs move и операционная трассировка CLI; добавлен регрессионный тест привязки queue installer preview к ignore rules. Тогда очереди ещё не были приняты целиком; T5–T12 (переходы, CLI, скил, сквозные тесты, финальный аудит) выполнены позже.
 
 ## Проверки перед коммитом
 

@@ -4,7 +4,7 @@ title: "BUG-075: В плане очереди отсутствует полит�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 status: open
 severity: docs
 agent_impact: friction
@@ -59,3 +59,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   `test_used_handler_falls_back_without_losing_error` в T5. Закрытие репорта —
   по таблице D12 [сводного плана](../plan/overview-tags-reanchor.md) (фаза D):
   сейчас 0 из 4 тестов, все в T5/T9. Статус `open`.
+- 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
+  в `master` ещё не слито): runtime-обязательства реализованы в задачах T5, T9; все
+  4 теста из «Предложения» (с переименованиями из заметок выше) существуют и проходят:
+  `tests/unit/test_queue_execution.py::test_cli_error_routes_to_recovery`; `tests/unit/test_queue_execution.py::test_error_falls_back_to_user`; `tests/unit/test_queue_execution.py::test_used_handler_falls_back_without_losing_error`; `tests/cli/test_cli_queues.py::test_invalid_queue_mutation_does_not_route`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_no_available_step_explains_block` (unmatched → `awaiting_user`, отработавший обработчик → новый узел `repeat_of`). Проба `tools/bug_acceptance.py --only BUG-075` → `fixed`
+  (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
+  Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.

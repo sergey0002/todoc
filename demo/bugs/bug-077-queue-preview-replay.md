@@ -4,7 +4,7 @@ title: "BUG-077: Preview и replay очереди имеют противоре�
 doc_type: bug-report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 status: open
 severity: docs
 agent_impact: friction
@@ -52,3 +52,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
 
 - Поиск перед созданием 2026-11-28: `docs search --type bug-report --query очередь` и `--query work_queue`, затем полный CLI inventory 75 существующих репортов. Совпадений по корневой причине и компоненту не найдено.
 - 2026-11-28: найдено при аудите плана, статус open сохранён. Исправление спецификации не является реализацией и не закрывает regression-обязательства.
+- 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
+  в `master` ещё не слито): runtime-обязательства реализованы в задачах T7, T8; все
+  4 теста из «Предложения» существуют и проходят:
+  `tests/unit/test_queue_write.py::test_replay_uses_original_hash`; `tests/unit/test_queue_write.py::test_changed_payload_conflicts_before_replay`; `tests/unit/test_queue_write.py::test_apply_clock_only_allowed_pointers`; `tests/unit/test_queue_write.py::test_history_gc_does_not_repeat_operation`. Сквозная проверка: `tests/integration/test_queue_lifecycle.py::test_queue_index_failure_replay` (тот же argv после отказа индекса → replay). Проба `tools/bug_acceptance.py --only BUG-077` → `fixed`
+  (4/4, pytest exit 0); полный прогон — 2713 passed, покрытие 100% строк и ветвей.
+  Статус `open` сохранён: `fixed` — только после явного подтверждения пользователя.
