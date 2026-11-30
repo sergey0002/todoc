@@ -631,7 +631,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 **Файлы:** `tools/bug_acceptance.py`; `demo/bugs/bug-075…079-*.md` (заметки);
 таблица D12 в этом плане. Код очереди и [план очереди](agent-flow-queue-implementation.md) здесь не меняются.
 
-- [ ] **Шаг 1:** пять проб в `tools/bug_acceptance.py` по образцу `probe_bug_053`:
+- [x] **Шаг 1:** пять проб в `tools/bug_acceptance.py` по образцу `probe_bug_053`:
   список node id из D12; отсутствующий тест (`pytest --collect-only` по node id
   не находит) → `open` с перечнем недостающих; все есть и `pytest -q` exit 0 →
   `fixed`. Проверка: сейчас все пять дают `open`, а в evidence — ровно
@@ -825,6 +825,17 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   B4 отмечены; в [BMAD-плане](bmad-wave-planning-skills.md) §8 записано, что выпущено из
   Задач 2–3 и с каким интерфейсом. Шаг 4 (статус плана `done`) — после подтверждения
   пользователя; фаза D (Задача 11) не начата.
+
+- 2026-11-30 — Задача 11, шаг 1 (фаза D): пять проб BUG-075…079 в
+  `tools/bug_acceptance.py` (`QUEUE_REPORT_TESTS` + `queue_report_probe`): тест ищется
+  по имени функции в `tests/`, найденные запускаются pytest по node id. Отклонение:
+  поиск по имени, а не `pytest --collect-only` — быстрее и не зависит от файла, в
+  который исполнитель очереди положит тест. Сейчас все пять → `open`, недостающие
+  совпадают с «нет»-строками D12: BUG-075 0/4, BUG-076 2/4, BUG-077 0/4, BUG-078 2/5,
+  BUG-079 4/5. Попутно для BUG-080/081 добавлены manual-строки (план skill-manager,
+  Задачи 2–3): без них `bug_acceptance.py --gate` падал на «non-terminal reports without
+  a probe»; теперь `--gate` проходит — `duplicate=1 fixed=45 manual=4 not_applicable=5
+  open=6 unverified=1`. Шаги 2–3 ждут задач T5, T7, T8, T9 плана очереди.
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
