@@ -350,6 +350,12 @@ def test_types_install_preview_apply_and_failure(q, monkeypatch):
 
 
 def test_validate_reports_bindings_and_conformance(q):
+    bindings = dict(based_on=[{'ref': {'kind': 'file', 'path': 'gone.md'}, 'hash': 'sha256:' + '1' * 64}],
+                    conforms_to=[{'ref': {'kind': 'file', 'path': 'gone.md'}, 'hash': 'sha256:' + '2' * 64,
+                                  'mandatory': True}])
+    preview = q.ok('queues', 'create', '--input-file', q.request_file(draft(**bindings), revision=0))
+    found = {d['code']: d.get('reason') for d in preview['data']['result']['diagnostics']}
+    assert found == {'queue.binding_missing': None, 'queue.conformance_unverified': 'reference_missing'}
     q.create(based_on=[{'ref': {'kind': 'file', 'path': 'gone.md'}, 'hash': 'sha256:' + '1' * 64}],
              conforms_to=[{'ref': {'kind': 'file', 'path': 'gone.md'}, 'hash': 'sha256:' + '2' * 64,
                            'mandatory': True}])

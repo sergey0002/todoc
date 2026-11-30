@@ -606,10 +606,10 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** demo/skills/process/queue-builder/SKILL.md, SKILL.md/routing, tests/unit/test_queue_builder_skill.py.
 
-- [ ] Реализовать сценарии §4.9: goal/acceptance, с нуля/по источникам/по flow, error policy, ask user, preview/apply и effect reconciliation.
-- [ ] Не требует flow, не меняет task, не выдумывает checker, для повторной успешной работы append repeat_of. Использует только реально появившиеся T9 команды.
-- [ ] Tests `test_builder_skill_is_discoverable`, `test_builder_has_no_flow_requirement`, `test_builder_uses_only_available_cli`, `test_builder_cannot_remove_required_gate_silently`.
-- [ ] Run `.venv/bin/python -m pytest tests/unit/test_queue_builder_skill.py -q`; CLI skills tree/read без truncated; два ручных сценария на temp dataset с сохранением шагов и ожидаемых результатов.
+- [x] Реализовать сценарии §4.9: goal/acceptance, с нуля/по источникам/по flow, error policy, ask user, preview/apply и effect reconciliation.
+- [x] Не требует flow, не меняет task, не выдумывает checker, для повторной успешной работы append repeat_of. Использует только реально появившиеся T9 команды.
+- [x] Tests `test_builder_skill_is_discoverable`, `test_builder_has_no_flow_requirement`, `test_builder_uses_only_available_cli`, `test_builder_cannot_remove_required_gate_silently`.
+- [x] Run `.venv/bin/python -m pytest tests/unit/test_queue_builder_skill.py -q`; CLI skills tree/read без truncated; два ручных сценария на temp dataset с сохранением шагов и ожидаемых результатов.
 
 **Выход:** собственный discoverable skill, сторонние скилы не править.
 
@@ -817,3 +817,40 @@ git diff --check
   установлен CLI: любое изменение его bytes — новая `version` (§4.12 M).
 - Gates T9: `tests/cli/test_cli_queues.py` — 22 теста (все поименованные в T9);
   полный pytest — 2702 passed, coverage 100%.
+- T10 (2026-11-30): скил `demo/skills/process/queue-builder/SKILL.md` (3.6k символов —
+  `skills read` без truncated при бюджете по умолчанию 4000) + справочник форматов
+  `references/requests.md` (`doc_type: reference`, читается `docs read --budget 8000` без
+  truncated). Находится `skills tree --query queue|очередь`; маршрут из корневого
+  `SKILL.md`. Сценарии §4.9: goal/acceptance, режимы «с нуля / по источникам / по flow»,
+  error policy с default `ask_user`, preview → разрешение → apply, адаптация (`repeat_of`,
+  retry с `effect_resolution`, decide, пауза/отмена с confirmation). Flow не требуется,
+  task не меняются, checker не выдумывается, обязательный гейт молча не снимается.
+  `tests/unit/test_queue_builder_skill.py` — 4 теста T10; argv из скила и справочника
+  разбираются по реальному дереву Click (команды, опции, значения Choice); черновик из
+  справочника проходит `queues create` preview как есть.
+- Найдено ручными сценариями и исправлено: preview `queues create` не показывал
+  привязки — контекст строился только для существующей очереди. Теперь для create
+  `resolve_queue_context` читает кандидата после перехода: diagnostics preview содержат
+  `queue.binding_*`/`queue.conformance_unverified`, readset плана связывает файлы ссылок.
+  Ссылка на скил в `procedure` требует `hash` и внутри `ref` — отражено в справочнике.
+- Ручной сценарий 1 (temp dataset, «с нуля» + policy route): шаги и ожидаемое = фактическое:
+  1) `queues types install` → `already_installed: true`; 2) `types prompt work_queue --kind
+  entity_type --op create` → запрет records create; 3) `queues create` preview → diagnostics
+  `[]`; 4) apply из next_actions → revision 1; 5) `next` → `[build]`; 6–7) start build, failed
+  с CLI-ошибкой `record.schema_invalid` → инцидент `routed`; 8–9) `next` → `[fix-schema]`;
+  10–11) fix-schema done с evidence; 12) `steps decide retry` → build pending; 13–16) build #2
+  и ship done; 17) закрытие агентом → exit 4 `queue.confirmation_required`; 18) закрытие с
+  confirmation человека → `done`, revision 11; 19) `queues validate` → valid; 20) у build 2
+  попытки; 21) history — 11 событий `queue.*`; 22) `validate --all` ok.
+- Ручной сценарий 2 (temp dataset, «по источникам»): 1) `docs search` находит спеку;
+  2) hash из `docs read`/`skills read`; 3) create preview с `based_on`, mandatory
+  `conforms_to`, `procedure` и `task_ref` → `queue.conformance_unverified` (`checker_unavailable`);
+  4) apply; 5–6) migrate failed, `effect_state: unknown`, без policy → `awaiting_user`;
+  7) `next` пуст, `empty_reason: awaiting_user`; 8) decide retry без `effect_resolution` →
+  exit 3 `queue.effect_unknown`; 9) с `effect_resolution` (человек) → pending; 10–13)
+  migrate и review done; 14) `edit add_node repeat_of: review` → новый этап; 15)
+  `required: false` → exit 5 `queue.transition_invalid`; 16) `can_finish: false`, блокеры
+  `conformance_unverified` и `required_incomplete`; 17) правка спеки + sync → `based_on:
+  changed`; 18) отмена с confirmation → `cancelled`; 19) task-файл не изменён; 20) `records
+  edit` → exit 4 `queue.semantic_write_required`; 21) `next` → `terminal`; 22) validate valid
+  с предупреждениями; 23) `validate --all` ok.

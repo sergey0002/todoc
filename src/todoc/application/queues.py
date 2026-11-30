@@ -317,6 +317,10 @@ def plan_queue_operation(ctx: DatasetContext, *, operation: str, queue_id: str |
     if node_id is not None:
         pure['node_id'] = node_id
     transition = transition_queue(value, pure, context=context, now=None)
+    if value is None:
+        # A new queue has no context before the transition; its bindings are read from
+        # the candidate, so create previews report advisory/conformance and bind the readset.
+        context = resolve_queue_context(ctx.root, transition.after, records)
     check = validation_copy(transition.after, transition.slots)
     diagnostics = validate_queue(check, path=path)
     if diagnostics:
