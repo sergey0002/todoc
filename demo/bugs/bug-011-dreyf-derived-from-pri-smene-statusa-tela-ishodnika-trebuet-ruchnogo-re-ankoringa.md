@@ -4,10 +4,10 @@ title: "BUG-011: дрейф derived_from при смене статуса/тел
 doc_type: bug-report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-30
 tags: [bugs, bug-report, derived-from, drift]
 bug_id: BUG-011
-status: open
+status: fixed
 severity: minor
 agent_impact: friction, token_overrun
 tokens_extra_est: 2000
@@ -120,3 +120,5 @@ docs edit → stale 0; без внешних вычислений.
   репорта теперь: смена статуса → подсказка → preview → apply → `stale` 0, без
   внешнего sha256. Проба `tools/bug_acceptance.py --only BUG-011` → `fixed`.
   Статус `fixed` — после подтверждения пользователя.
+- fixed 2026-11-30, commit `0430c56` (PR #115, `master` `9e06425`); закрыт по
+  подтверждению пользователя.
