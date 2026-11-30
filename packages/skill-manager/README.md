@@ -32,13 +32,25 @@ python3 -m venv .venv
 ## Python API
 
 ```python
-from skill_manager import SkillError, SkillInfo, SectionMeta, __version__
+from pathlib import Path
+
+from skill_manager import SkillError, check_duplicates, scan_vault
+
+skills, diagnostics = scan_vault(Path("skills"))            # live walk, sorted
+diagnostics += check_duplicates(skills)                      # skills.duplicate_name
+strict = scan_vault(Path("skills"), strict=True)[1]          # + specification checks
 
 try:
     ...
 except SkillError as exc:
     print(exc.code, exc.kind, exc.exit_code)
 ```
+
+`scan_vault` accepts two ports: `parse_front_matter` (full text of `SKILL.md`
+→ mapping; the default reads multiline YAML, `parse_yaml_lite` keeps flat
+`key: value` semantics) and `ignore` (posix path of `SKILL.md` relative to
+the vault → skip or not). Each diagnostic is a dict with `code`, `severity`,
+`path`, `message`, `location`, `evidence` and `suggested_fixes`.
 
 Exit codes: 0 success, 1 operation, 2 usage, 3 validation, 4 access,
 5 conflict, 6 incomplete.
