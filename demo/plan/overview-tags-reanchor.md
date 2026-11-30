@@ -485,7 +485,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   exit 0 + наличие фаз у всех `after-plan` + `--status-not`; BUG-058 — запуск
   `pytest tests/unit/test_published_examples.py` (как проба BUG-053).
   Обе дают `fixed`.
-- [ ] **Шаг 4:** заметки с доказательствами в BUG-069 и BUG-058; статус `fixed` —
+- [x] **Шаг 4:** заметки с доказательствами в BUG-069 и BUG-058; статус `fixed` —
   только после явного «да» пользователя; `todoc sync`; гейты; коммит
   `docs(agents): executable overview route, --doc-type examples (BUG-058, BUG-069)`;
   PR фазы A.
@@ -749,6 +749,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   BUG-058 — маршрут в `AGENTS.md` + прогон теста примеров. Обе → `fixed`.
   Проба BUG-011 указывает на фазу C этого плана. Шаг 4: заметки в BUG-069 и
   BUG-058 записаны; статусы `fixed` — после подтверждения пользователя.
+
+- 2026-11-30 — по решению пользователя: BUG-069 и BUG-058 закрыты (`fixed`);
+  в `plan/multi-project-workspace.md` добавлено `covers: ["doc:ideas/multi-project-workspace.md"]`
+  — расхождение `planned_without_plan` из замера Задачи 3 устранено. Фаза A закрыта (PR #112).
 
 Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
