@@ -76,6 +76,7 @@ related: ["[[agent-flow-queue]]", "[[agent-flows]]", "[[dev-lifecycle-flow]]", "
 - `config.py:init_dataset` и `_write_type_assets` пишут исходные type assets при init; это **не** готовый транзакционный installer для существующего root. Каталог типов задаётся `dataset.entity_types`, не всегда `.todoc/entity_types`.
 - `application/validator.py:validate_dataset` принимает `overlay`/`deleted`, передаёт parsed_record в `_validate_records`; semantic queue validator вызывать на этом parsed объекте, не перечитывать файл с диска. `service.py:DatasetContext.scan_and_validate` уже проводит overlay/cache flags.
 - `application/write.py:apply_write_plan` сначала пишет source, затем history; при history failure не откатывает файл. Не использовать его как реализацию обещанного queue rollback.
+- *(Снимок до T2; после T2 общий commit — `source_commit.py`, move — совместимый wrapper, history принимает metadata. См. §4.12.)*
 - `application/move.py:commit_files` уже содержит CAS, историю как commit point, rollback и postcommit index failure. Он привязан к MoveFile/MoveFailure/move.*. Вынести общий helper, сохранить совместимый move-wrapper и его fault-injection tests.
 - `application/history.py:record_event` / `_record_event_locked` пока **не принимают metadata**. Event actor сейчас `cli`. Аддитивно добавить metadata; attempt actor хранить отдельно, не переопределять schema старого event.
 - `application/sync.py:sync_files` работает **после внешнего редактирования**. Не может отменить правку редактора или восстановить достоверную последовательность попыток. JSON updated сам сейчас не назначает.
@@ -197,7 +198,7 @@ Incident immutable basis: `incident_id,node_id,attempt_id,error,matched_rule_id|
 }
 ```
 
-Будущий вызов: `todoc queues steps status --root ROOT --queue work_queue:example --id build --set failed --input-file failed.json --preview`; затем тот же payload с `--apply --if-plan-hash HASH`. Коды ошибки в примере — входные наблюдаемые данные, не обещание нового кода самого queue CLI. Литерал attempt_id заменить фактическим id ответа start.
+Будущий вызов: `todoc queues steps status --root ROOT --queue work_queue:example --id build --set failed --input-file failed.json --preview`; затем тот же payload с `--apply --if-hash HASH`. Коды ошибки в примере — входные наблюдаемые данные, не обещание нового кода самого queue CLI. Литерал attempt_id заменить фактическим id ответа start.
 
 Граница: неуспешная **сама мутация queues** (невалидный request, CAS, I/O) не вызывает policy и не пишет failed attempt. Агент отдельно передаёт наблюдавшуюся ошибку исполняемой работы. Postcommit index failure — уже сохранённый переход, сначала replay/rebuild, не повтор внешнего действия.
 
@@ -245,15 +246,15 @@ plan_queue_type_install(ctx) -> QueueInstallPlan
 apply_queue_type_install(ctx, *, if_plan_hash: str) -> dict
 ```
 
-Canonical request: `request_id`, `actor`, `expected_revision` (0 для create), `payload`; step-команды включают node_id/expected_status/attempt_id, где attempt существует. request_id nonempty <=128 printable ASCII, уникален в очереди. Operation/id/path из argv нормализуются внутрь request digest; если также заданы в payload — должны совпасть. Digest не включает transport flags preview/apply/output/root path и if-plan-hash; dataset_id включается. В create payload — draft `{record_id,title,goal,tree,based_on?,conforms_to?,on_error?,path?}`; status/open, revision1, timestamps, attempts/receipts задаёт движок. Остальные payload — поля выбранного перехода, не arbitrary object merge. Не принимать клиентские clocks/attempt ids, кроме expected attempt_id и report.observed_at.
+Canonical request: `request_id`, `actor`, `expected_revision` (0 для create), `payload`; step-команды включают node_id/expected_status/attempt_id, где attempt существует. request_id nonempty <=128 printable ASCII, уникален в очереди. Operation/id/path из argv нормализуются внутрь request digest; если также заданы в payload — должны совпасть. Digest не включает transport flags preview/apply/output/root path и if-hash; dataset_id включается. В create payload — draft `{record_id,title,goal,tree,based_on?,conforms_to?,on_error?,path?}`; status/open, revision1, timestamps, attempts/receipts задаёт движок. Остальные payload — поля выбранного перехода, не arbitrary object merge. Не принимать клиентские clocks/attempt ids, кроме expected attempt_id и report.observed_at.
 
 QueuePlan: version, dataset_id, operation, canonical request/digest, **before bytes hash**, proposed_revision, semantic_after, apply_time_pointers, readset_digest, diagnostics, plan_hash. Хеш — `selection_key` детерминированного сериализуемого набора этих полей без plan_hash. Read-set: полный source/config fingerprint + sorted exact hashes control assets, реально используемых resolver inputs/prompts и max-file config; history snapshot digest только для history-read команды. Прочитанный evidence за пределами scan тоже включён явно. Прямая смена task, evidence, schema, policy или payload после preview требует нового preview. Полный corpus — консервативный вариант; изменение постороннего source тоже инвалидирует план.
 
-Apply не загружает доверенный готовый plan с диска: получает тот же canonical request, заново строит fresh plan и сравнивает if-plan-hash. semantic_after без final receipt; apply-time slots — JSON null строго по перечисленным JSON Pointers: root.updated, root.created при create, started_at новой attempt, finished_at закрываемой attempt, incident.created_at, decision.at, late_report.recorded_at и cancellation finished_at. Только реально назначаемые поля включены, остальные байты/семантика неизменны. Сам symbolic semantic_after с null не передаётся JSON Schema: preview строит отдельную validation-копию, заполняя slots детерминированным моментом не раньше максимального уже сохранённого timestamp. Эта копия не записывается и не входит в hash. Apply проверяет, что clock не идёт назад относительно сохранённых данных (иначе отказ до записи), присваивает один now UTC всем slots, собирает receipt и финальные bytes, повторно валидирует. Preview явно сообщает «время назначается на apply», не обещает hash ещё не существующих итоговых bytes. plan_hash не зависит от часов процесса, идентификаторы детерминированы.
+Apply не загружает доверенный готовый plan с диска: получает тот же canonical request, заново строит fresh plan и сравнивает if-hash. semantic_after без final receipt; apply-time slots — JSON null строго по перечисленным JSON Pointers: root.updated, root.created при create, started_at новой attempt, finished_at закрываемой attempt, incident.created_at, decision.at, late_report.recorded_at и cancellation finished_at. Только реально назначаемые поля включены, остальные байты/семантика неизменны. Сам symbolic semantic_after с null не передаётся JSON Schema: preview строит отдельную validation-копию, заполняя slots детерминированным моментом не раньше максимального уже сохранённого timestamp. Эта копия не записывается и не входит в hash. Apply проверяет, что clock не идёт назад относительно сохранённых данных (иначе отказ до записи), присваивает один now UTC всем slots, собирает receipt и финальные bytes, повторно валидирует. Preview явно сообщает «время назначается на apply», не обещает hash ещё не существующих итоговых bytes. plan_hash не зависит от часов процесса, идентификаторы детерминированы.
 
 Durable receipt: `{request_id,request_digest,plan_hash,revision,change_id,result}`. result — минимальный semantic outcome (queue/node/attempt/incident/status, без гигантского дерева). Не сохранять rev истории или publish outcome до commit; они неизвестны/могут меняться. Receipts не очищаются GC истории и не удаляются молча. Достижение max_file_bytes — явный отказ до записи, без eviction.
 
-**Порядок apply под lock:** безопасно прочитать current queue → receipt lookup **до expected_revision/read-set** → если exact digest и original plan_hash, вернуть stored result `replayed=true`, `original_change_id`, `committed=true` без новых writes/timestamps/events; текущее состояние может быть уже дальше. Hash другого плана или другой payload под тем же request_id — `queue.request_conflict`. Для неизвестного request_id — fresh full plan/CAS/overlay → commit. Apply без if-plan-hash — usage error **также при replay**. Preview для уже записанного request возвращает stored original plan_hash и replay info, не предлагает новую мутацию. Тот же ключ в другой queue допустим. Create на существующий id — только exact replay, иначе conflict.
+**Порядок apply под lock:** безопасно прочитать current queue → receipt lookup **до expected_revision/read-set** → если exact digest и original plan_hash, вернуть stored result `replayed=true`, `original_change_id`, `committed=true` без новых writes/timestamps/events; текущее состояние может быть уже дальше. Hash другого плана или другой payload под тем же request_id — `queue.request_conflict`. Для неизвестного request_id — fresh full plan/CAS/overlay → commit. Apply без if-hash — usage error **также при replay**. Preview для уже записанного request возвращает stored original plan_hash и replay info, не предлагает новую мутацию. Тот же ключ в другой queue допустим. Create на существующий id — только exact replay, иначе conflict.
 
 Replayed ответ не утверждает, что индекс сейчас актуален: `index_published:null`, next_action readonly check/rebuild по диагностике. Потерянный после commit ответ или journal GC не ведут к повторной attempt. This is local idempotency, не exactly-once внешних эффектов. Повреждённый/подделанный пользователем receipt не считается защищённым от владельца файлов; validate обнаруживает структурные несоответствия.
 
@@ -301,7 +302,7 @@ Installer `queues types install`: использовать configured entity_typ
 Все ниже **будущие** команды. Global root/output/no-input наследуются существующим DiscoverableGroup/UnifiedCommand. Не переименовывать остальные команды ради очередей.
 
 ```text
-todoc queues types install [--preview | --apply --if-plan-hash HASH]
+todoc queues types install [--preview | --apply --if-hash HASH]
 todoc queues list [--status S] [--actor ID] [--within PATH] [--fields F] [--limit N] [--cursor C]
 todoc queues read --id Q [--fields F] [--budget N]
 todoc queues status --id Q [--set S --input-file JSON]
@@ -318,7 +319,7 @@ todoc queues history --id Q [--step S] [--limit N] [--cursor C]
 todoc queues validate --id Q
 ```
 
-Для всех mutators — `--preview` default (явный флаг тоже есть), `--apply` и обязательный `--if-plan-hash`. Status без set — read-only; set без input-file — usage error; cancel = status --set cancelled, reason+confirmation в JSON. Edit ops в payload.ops. decide payload: incident_id/decision/reason и поля §4.4. report payload: expected attempt_id/observed_at/result XOR error. JSON-файл перечитывается при каждом вызове, изменение bytes семантического payload меняет digest. Next_actions передают root/IDs/hash/input-file, но поясняют, что apply требует тот же payload; ссылка на файл сама по себе не гарантирует неизменность.
+Для всех mutators — `--preview` default (явный флаг тоже есть), `--apply` и обязательный `--if-hash`. Status без set — read-only; set без input-file — usage error; cancel = status --set cancelled, reason+confirmation в JSON. Edit ops в payload.ops. decide payload: incident_id/decision/reason и поля §4.4. report payload: expected attempt_id/observed_at/result XOR error. JSON-файл перечитывается при каждом вызове, изменение bytes семантического payload меняет digest. Next_actions передают root/IDs/hash/input-file, но поясняют, что apply требует тот же payload; ссылка на файл сама по себе не гарантирует неизменность.
 
 **Read defaults:** queue summary/status/progress/binding diagnostics, без всех attempts и receipts; steps list — id/type/effective_status/activation/actor последней attempt/счётчики. Steps read включает последнюю attempt; `--fields attempts` раскрывает историю выбранного узла с budget/complete/truncated. Ни receipts, ни полный stdout по умолчанию не печатать. JSON/table/markdown имеют один envelope/guidance и одинаковую семантику success/error/partial. Unknown fields/filters — existing usage diagnostics.
 
@@ -358,9 +359,137 @@ Queue-builder skill: выяснить goal/acceptance, выбрать «с ну�
 
 `queue_status` возвращает record_id/revision/status/status_reason, steps с activation/effective_status/ready/blockers/actor/временем/последним результатом и причиной, counts/ready_count/can_finish/finish_blockers. `ready_steps` — только ready rows в порядке tree.nodes. Структурно невалидный snapshot отклоняется, а не приводит к частичному обходу графа. Допустимые ручные snapshot-правки не доказывают историческую подлинность.
 
+### 4.12. Уточнения перед T5–T8 (аудит 2026-11-30)
+
+Сверка §4 с кодом после T4 (`queue_model.py`, `source_commit.py`, `queues.py`, packaged schema,
+`cli.py`, guidance). Это инженерные уточнения в рамках принятого профиля §1: ни одно не меняет
+пользовательских решений (task read-through, unverified conformance, error policy, append
+`repeat_of`). Где §4.1–4.11 и этот раздел расходятся, действует этот раздел.
+
+**A. Порядок задач.** T6 — жёсткий вход T7/T8, не «параллельная» задача: done требует
+доступного evidence (§4.1), read-set включает реально прочитанные resolver inputs (§4.7),
+а без resolver apply не может заполнить `context.references`/`context.tasks`. Порядок
+исполнения: T5 → T6 → T7 → T8. Тесты T5 используют context-fixtures, как и T4.
+
+**B. CAS-флаг.** Единый CLI уже перевёл CAS на `--if-hash`; `--if-plan-hash` — устаревший
+алиас (`cli.py:_cas_precondition`, Stage 16). Очереди используют `--if-hash` с тем же
+алиасом; §4.4/§4.9 исправлены. Внутренние имена параметров (`if_plan_hash`) не важны.
+Формат значения — hex `selection_key` (как у installer и `receipt.plan_hash`).
+
+**C. Чистый API переходов (T5).** Сигнатура §4.7 расширяется:
+
+```python
+transition_queue(value: dict, request: dict, *, context: dict,
+                 now: str | None) -> Transition
+# Transition(after: dict, slots: tuple[str, ...], outcome: dict)
+```
+
+`context` — тот же формат, что у `queue_status` (§4.11): done проверяет evidence/answer,
+resume перепроверяет зависимости. При `now=None` все apply-time поля пишутся как `null`
+и перечисляются в `slots` (JSON Pointers §4.7); при заданном `now` поля заполнены, `slots`
+пуст. `outcome` — минимальный semantic result для receipt. Функция не читает диск, часы
+и не создаёт uuid. Форма payload каждого перехода (JSON Schema) живёт в T5 рядом с
+переходами; T7 добавляет только envelope `request_id/actor/expected_revision/payload`,
+digest и planner.
+
+**D. Производные id (T5).** `attempt_id = "att-" + h(queue_id, node_id, request_id)`,
+`incident_id = "inc-" + h(queue_id, request_id)`, где `h` — первые 16 hex sha256 от
+канонического JSON массива. `change_id = "queue:" + первые 32 hex sha256(dataset_id,
+queue_id, request_id, request_digest)` (T8). Позиция в массиве в id не входит.
+
+**E. Политика (T5).** `policy_hash = sha256` канонического JSON
+`{"node": node.on_error|null, "queue": root.on_error|null}` на момент ошибки.
+`matched_rule_id`: `node:<rule_id>`, `queue:<rule_id>`, `node:default`, `queue:default`,
+`builtin:ask_user` — id правил узла и корня не конфликтуют, а слово `default` не
+перекрывает правило с таким id. Встроенный `ask_user` пишет фиксированный непустой
+`prompt`. Занятый/отработанный target → `selected_action` остаётся выбранным route,
+`status=awaiting_user`, `reason={code:"handler_unavailable",...}` (validator T4 уже
+исключает такой route из занятых targets). Schema не меняется.
+
+**F. Состояния очереди и разрешённые операции (T5).** Дополняет таблицу §4.3:
+
+| Операция | open / in_progress | paused | done | cancelled |
+|---|---|---|---|---|
+| start, resume, waiting/blocked, step done/failed | да | нет — только `report` | нет | нет |
+| step cancelled | да | да | нет | нет |
+| decide route / stop | да | да | нет | нет |
+| decide retry, steps retry | да | нет (§4.3) | нет | нет |
+| report: открытая attempt | — (использовать status) | закрывает по обычным правилам, failed → incident+policy | нет | — |
+| report: attempt с outcome cancelled | append `late_reports` | append `late_reports` | нет | append `late_reports` |
+| edit | да | да | нет | нет |
+| queue resume (`status --set in_progress`) | — | → `in_progress`, если есть attempts, иначе → `open` | нет | нет |
+
+Late report допустим и для attempt, отменённой отменой этапа (validator T4 это уже
+разрешает), не только отменой очереди. `observed_at` не раньше `started_at` attempt.
+
+**G. Retry без incident (T5).** Для cancelled-этапа без incident reason/actor повтора
+хранятся в `receipt.result` и history metadata; `execution` получает `pending` без `reason`.
+Schema не расширяется. Следствие принятого контракта, не дефект: stop по required
+failed-этапу оставляет очередь незакрываемой, пока этап не повторён; остаётся отмена
+очереди с подтверждением.
+
+**H. Формы edit-операций (T5).** Каждая операция — объект с `op`; запрос несёт `reason`.
+
+- `add_node {node}` — без `execution` (движок задаёт `pending`/`[]`) либо с `task_ref`.
+- `edit_pending_node {id, set}` — `set` ⊆ `prompt`, `props.acceptance`,
+  `props.extensions`, `props.required` только `false→true`, `input_refs`, `procedure`,
+  `origin`, `on_error`; узел pending без attempts.
+- `add_edge {edge}`, `remove_edge {id}` — «затронутые» = `edge.to` и все его потомки:
+  ни один не начат и нет прочитанного успешного task_ref. Branch-ребро: источник-question
+  ещё не начат. Ребро от done-источника к новому узлу разрешено.
+- `set_policy {target: "queue"|<node_id>, on_error: policy|null}` — `null` возвращает
+  к следующему уровню, затем `builtin:ask_user`; действует на будущие ошибки.
+- `set_bindings {based_on?, conforms_to?}` — только добавление; дубликат по
+  `reference_key` отклоняется; mandatory не понижается. `procedure`/`origin` узла —
+  через `edit_pending_node`.
+
+**I. Planner (T7).** `request_digest = "sha256:" + sha256` канонического JSON
+(`sort_keys`, компактные разделители, UTF-8) массива `[1, dataset_id, operation,
+queue_id, node_id|null, request_id, actor, expected_revision, payload]`.
+`plan_hash = selection_key([...полей QueuePlan без plan_hash])`. Read-set =
+`source_fingerprint` (включает config и сам файл очереди) + отсортированные hashes
+assets установленного bundle в настроенной папке типов + bytes evidence/inputs вне scan,
+прочитанных resolver. Validation-копия заполняет slots максимальным уже сохранённым
+timestamp (для create — `created` равен этому же значению). Формат времени фиксированной
+ширины `YYYY-MM-DDTHH:MM:SSZ`; сериализация файла очереди —
+`json.dumps(indent=2, ensure_ascii=False) + "\n"`. Поэтому размер итоговых bytes
+известен на preview, и проверка `limits.max_file_bytes` (default 10 MiB) — до записи.
+Это обязательно: scanner помечает файл больше лимита как `unsupported`, и очередь
+исчезла бы из индекса.
+
+**J. Часы (T7/T8).** Apply берёт один `now` (UTC, секунды); `now` меньше максимального
+сохранённого timestamp → `queue.precondition_failed` (exit 5) до записи; равенство
+допустимо (validator сравнивает нестрого).
+
+**K. Apply (T8).** Lock `.todoc/locks/queues.lock` для всех очередей. History kind —
+`queue.<operation>` (`queue.create`, `queue.edit`, `queue.status`, `queue.step.status`,
+`queue.step.retry`, `queue.step.decide`, `queue.step.report`); metadata §4.8, причина
+edit — в `receipt.result`. Отображение `source.*` → `queue.*`: `hash_mismatch` →
+`queue.plan_stale` (5), `target_exists` у create → `queue.request_conflict` (5),
+`write_failed`/`history_failed`/`rollback_failed`/`index_failed` → одноимённые `queue.*`
+(6). Для `queue.index_failed` next_action — `todoc index rebuild --root <R> --apply`
+(тот же путь, что `move.index_failed`).
+
+**L. Коды и guidance.** Новые коды по мере появления получают подсказки в `ru.json`;
+сейчас без подсказок уже испускаемые installer `queue.bundle_conflict`,
+`queue.bundle_path_invalid`, `queue.install_failed`, `queue.index_failed` — добавить в T8,
+не откладывать до `test_guidance_for_every_queue_code` (T9). Ожидаемые новые коды T5–T8:
+`transition_invalid`, `precondition_failed`, `effect_unknown`, `replan_required`,
+`request_conflict`, `plan_stale`, `request_invalid`, `file_too_large`, `not_found`,
+`write_failed`, `history_failed`, `rollback_failed`.
+
+**M. Bundle.** До выхода CLI установки (T9) packaged schema можно менять на месте: ни
+один root её ещё не установил (в демо `work_queue` отсутствует). После T9 любое изменение
+bytes bundle — новая `version` и отдельная миграция, иначе installer честно вернёт
+`queue.bundle_conflict`. Уточнения A–L schema не меняют.
+
+**N. Временная граница.** До T9 generic `records edit/status` и `docs edit` ещё не
+защищены guard'ом §4.10; очереди после T8 существуют только в тестах и не публикуются
+пользователю.
+
 ## 5. Задачи
 
-Порядок зависимостей: T1 → T2 → T3 → T4 → T5; T6 после T4, до T7; T7 → T8 → T9 → T10 → T11 → T12. T5 использует resolver interface §4.6 через fixtures, не собственный filesystem resolver. Для каждой задачи: исходники + tests → целевые проверки → исправления → PASS → evidence в §8. Все новые test names ниже — **планируемые**, не существующие/пройденные сейчас.
+Порядок зависимостей: T1 → T2 → T3 → T4 → T5; T6 после T4, до T7 (жёсткий вход T7/T8, §4.12 A); T7 → T8 → T9 → T10 → T11 → T12. T5 использует resolver interface §4.6 через fixtures, не собственный filesystem resolver. Для каждой задачи: исходники + tests → целевые проверки → исправления → PASS → evidence в §8. Все новые test names ниже — **планируемые**, не существующие/пройденные сейчас.
 
 ### T1. Зафиксировать baseline и трассировку
 
@@ -410,6 +539,8 @@ Queue-builder skill: выяснить goal/acceptance, выбрать «с ну�
 
 ### T5. Переходы, policies, incidents и edits
 
+**Уточнения:** §4.12 C–H, L.
+
 **Файлы:** queue_execution.py, tests/unit/test_queue_execution.py; pure model assertions.
 
 - [ ] Реализовать всю таблицу §4.3 и отказ для остальных пар, инъекцию clock/id derivation; retry pending без новой attempt до start.
@@ -434,6 +565,8 @@ Queue-builder skill: выяснить goal/acceptance, выбрать «с ну�
 
 ### T7. Детерминированный planner, receipts и read-set
 
+**Вход:** T6 (§4.12 A). **Уточнения:** §4.12 B, I, J, L.
+
 **Файлы:** queues.py planner/read functions, tests/unit/test_queue_write.py.
 
 - [ ] Request schemas по операциям, canonical digest/QueuePlan §4.7, разрешённые apply-time JSON Pointers. Нет случайного now/uuid в preview, no write cache/observe.
@@ -445,6 +578,8 @@ Queue-builder skill: выяснить goal/acceptance, выбрать «с ну�
 **Выход:** apply может recompute без доверия к присланному plan, нет противоречия hash/replay.
 
 ### T8. Apply и recovery через shared commit
+
+**Уточнения:** §4.12 D, J, K, L.
 
 **Файлы:** queues.py apply/install integration, source_commit.py mapping; test_queue_write.py/test_source_commit.py.
 
@@ -597,3 +732,20 @@ git diff --check
 - T5–T12 ещё не реализованы. CLI queues по-прежнему отсутствует, готовность feature не объявляется. Commit/push/merge и терминальные статусы не выполнялись. Старые изменения этой ветки сохранены; .venv восстановлена как локальное окружение, не часть Git.
 
 - Data gates T4: validate/check-config без диагностик и issues; docs links unresolved=0, complete=true/truncated=false (949 links). Linkcheck demo: 936/0 broken; repository: 1524/0 broken. CLI reference --check и git diff --check PASS. Состав path/evidence двух baseline stale не изменился; derived_from идеи пересмотрен только после чтения её прогресса, plan fresh.
+
+### Аудит перед T5–T8 (2026-11-30)
+
+- Поручение пользователя: аудит T5, T7, T8 и подготовка к реализации; код не менялся.
+  Ветка `arena/a2e79220-todoc`, `master` `f2a6c39`. Целевые тесты T2–T4
+  (`test_queue_model*`, `test_queue_assets`, `test_source_commit`) — 112 passed.
+- Результат — §4.12 (A–N). Главное: T6 — обязательный вход T7/T8; CAS-флаг очередей —
+  `--if-hash` (устаревший алиас `--if-plan-hash`, §4.4/§4.9 исправлены);
+  `transition_queue` получает `context` и возвращает slots; заданы формулы id,
+  `policy_hash`/`matched_rule_id`, операции в paused/cancelled, формы edit-операций,
+  формат времени и сериализации ради проверки размера на preview, отображение кодов
+  `source.*` → `queue.*`, недостающие подсказки installer.
+- §4.0 помечен как снимок до T2. Новые bug-репорты не заводились: найденные места —
+  уточнения спецификации в рамках открытых BUG-075–077, не дефекты кода.
+- Baseline stale изменился не ради нуля: по отдельному решению пользователя (R6 сводного
+  плана `overview-tags-reanchor.md`) один исторический дрейф перепривязан, второй
+  подтверждён `stale --ack`; `stale` = 0. T12 сравнивает с этим составом.
