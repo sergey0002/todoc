@@ -40,3 +40,7 @@ metadata:
 ## Safe document moves
 
 Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.
+
+## Live work queues
+
+Multi-step work that must survive sessions and failures lives in a `work_queue` (`todoc queues`). To build one with the user, read the `process/queue-builder` skill. To continue: `todoc queues list --root <PATH>` → `todoc queues next --root <PATH> --id <ID>` (an empty answer explains why in `meta.empty_reason`). Every fact is a preview-first transition with a fresh `request_id`; never edit a queue file with generic `records`/`docs edit`, and never close a queue without explicit human confirmation.

@@ -7,12 +7,12 @@
 
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 74 листовые (включая скрытый alias `docs mv`, 31 верхнего уровня, 12 групп) |
+| Команд CLI | 99 листовых (35 команд и групп верхнего уровня, 19 групп; 15 листовых — `todoc queues`) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 2369 |
-| Покрытие | 100% — 12346 инструкций, 4626 ветвей |
+| Тестов | 2713 |
+| Покрытие | 100% — 14505 инструкций, 5446 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/README.md): 483 документов (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/README.md): 496 документов (+ 74 в `.todocignore`), 216 записей, 0 диагностик |
 
 ## Установка
 
@@ -257,7 +257,7 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                2369 тестов: unit, cli, integration (покрытие 100%)
+tests/                2713 тестов: unit, cli, integration (покрытие 100%)
 docs/
 ├── README.md         индекс всей документации
 ├── installation.md   установка, проверка, первый датасет
@@ -296,17 +296,36 @@ demo/                 демо-датасет (DATA_ROOT) — живой при�
 | Гайды для агентов | `docs/guides/cli-for-agents.md`, `docs/guides/mcp-for-agents.md`, `docs/guides/markdown-knowledge-for-agents.md` |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |
 
-## Очереди работ — в реализации
+## Очереди работ (`todoc queues`)
 
-[План](demo/plan/agent-flow-queue-implementation.md): выполнены T1–T4 — общий
-механизм source/history commit с откатом, metadata событий, пакет `work_queue`
-(schema/template/CRUD prompts) и application API безопасной установки. Добавлены
-pure модель, общая валидация и расчёт готовности этапов: DAG/развилки/joins, попытки и incidents, read-through task, честная unverified
-conformance. Новый `init` включает пакет; существующие датасеты автоматически не изменяются.
+Живая очередь `work_queue` — JSON-запись с деревом этапов, всеми попытками
+(кто, когда, статус, результат, ошибка), incidents, решениями человека,
+квитанциями запросов и привязками к методикам. Она нужна, когда многошаговая
+работа должна продолжаться в новой сессии и при сбоях: следующий агент видит,
+что сделано, что сломалось и что готово к старту.
 
-Это **не готовый движок очередей**: переходы исполнения, обработка ошибок,
-resolver привязок, `todoc queues` и скил появятся в следующих задачах T5–T12.
-До их реализации не используйте generic `records` как замену queue-переходам.
+```bash
+todoc --root demo queues types install            # только для существующего датасета; затем --apply --if-hash
+todoc --root demo queues create --input-file draft.json      # preview: diagnostics, plan_hash, next_actions
+todoc --root demo queues next --id work_queue:release        # готовые этапы или объяснение блокировки
+todoc --root demo queues steps status --queue work_queue:release --id build --set done --input-file done.json
+todoc --root demo queues read --id work_queue:release        # прогресс, finish_blockers, привязки
+```
+
+- Все переходы — preview, затем `--apply --if-hash`; запрос несёт
+  `request_id`, `actor` и `expected_revision`, повтор того же запроса — replay.
+- Ошибка этапа идёт по `on_error`: ветка исправления или вопрос человеку
+  (incident `awaiting_user`); повтор — явный, прежние попытки сохраняются.
+  Возврат к успешной работе — новыми этапами `repeat_of`.
+- `based_on` — только источник; обязательная `conforms_to` без проверяющего
+  модуля честно `unverified` и блокирует `done`. `task_ref` читается насквозь.
+- Generic `records`/`docs edit`/`revert` очередь не меняют. CLI ничего не
+  исполняет сам и не обещает exactly-once для внешних эффектов.
+
+Новый `init` ставит пакет типа сам. Как составить очередь с человеком —
+скил [`queue-builder`](demo/skills/process/queue-builder/SKILL.md); контракт
+команд — [`docs/state/03-cli-reference.md`](docs/state/03-cli-reference.md#очереди-работ-todoc-queues),
+план и прогресс — [`demo/plan/agent-flow-queue-implementation.md`](demo/plan/agent-flow-queue-implementation.md).
 
 ## Тесты
 
@@ -328,7 +347,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-Текущий набор — 2369 тестов, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+Текущий набор — 2713 тестов, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
 разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
 

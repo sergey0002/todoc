@@ -617,11 +617,11 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 **Файлы:** tests/integration/test_queue_lifecycle.py; README/SKILL, docs/state/03-cli-reference.md, 08-records-and-relations.md, 09-storage-and-index.md, 10-testing-and-quality.md, 12-agent-operations.md; demo/HOME, agent-contract, generated copies штатными tools.
 
-- [ ] Полный сценарий §1 в новом процессе, без скрытого state; проверка actors/timestamps/revisions/events/receipts и bounded вывода.
-- [ ] Сценарии: policy CLI error→handler→retry; unmatched→ask_user; used handler→новый append; based_on drift; mandatory unverified blocking; task read-through; cancel→late report; postcommit index failure→replay.
-- [ ] Tests `test_queue_lifecycle_new_session`, `test_queue_based_on_not_tied_to_template`, `test_queue_conformance_never_claimed_without_checker`, `test_queue_cancel_preserves_completed_attempts`, `test_queue_no_available_step_explains_block`.
-- [ ] Run `.venv/bin/python -m pytest tests/integration/test_queue_lifecycle.py tests/cli/test_cli_queues.py -q` → PASS. Штатная регенерация CLI reference и `.venv/bin/python tools/render_cli_reference.py --check`; demo-copies через tools/refresh_demo_state.py + sync/read.
-- [ ] Счётчики типов/команд/docs/tests от фактического CLI, не арифметика на старых числах. Не закрывать соседние agent_flow/dev-lifecycle идеи.
+- [x] Полный сценарий §1 в новом процессе, без скрытого state; проверка actors/timestamps/revisions/events/receipts и bounded вывода.
+- [x] Сценарии: policy CLI error→handler→retry; unmatched→ask_user; used handler→новый append; based_on drift; mandatory unverified blocking; task read-through; cancel→late report; postcommit index failure→replay.
+- [x] Tests `test_queue_lifecycle_new_session`, `test_queue_based_on_not_tied_to_template`, `test_queue_conformance_never_claimed_without_checker`, `test_queue_cancel_preserves_completed_attempts`, `test_queue_no_available_step_explains_block`.
+- [x] Run `.venv/bin/python -m pytest tests/integration/test_queue_lifecycle.py tests/cli/test_cli_queues.py -q` → PASS. Штатная регенерация CLI reference и `.venv/bin/python tools/render_cli_reference.py --check`; demo-copies через tools/refresh_demo_state.py + sync/read.
+- [x] Счётчики типов/команд/docs/tests от фактического CLI, не арифметика на старых числах. Не закрывать соседние agent_flow/dev-lifecycle идеи.
 
 **Выход:** команда и её реальные ограничения документированы, examples воспроизводимы.
 
@@ -854,3 +854,37 @@ git diff --check
   changed`; 18) отмена с confirmation → `cancelled`; 19) task-файл не изменён; 20) `records
   edit` → exit 4 `queue.semantic_write_required`; 21) `next` → `terminal`; 22) validate valid
   с предупреждениями; 23) `validate --all` ok.
+- T11 (2026-11-29): `tests/integration/test_queue_lifecycle.py` — 7 тестов: пять из плана
+  (`test_queue_lifecycle_new_session`, `test_queue_based_on_not_tied_to_template`,
+  `test_queue_conformance_never_claimed_without_checker`,
+  `test_queue_cancel_preserves_completed_attempts`, `test_queue_no_available_step_explains_block`)
+  и два дополнительных (`test_queue_task_read_through`, `test_queue_index_failure_replay`).
+  Сквозной сценарий §1 идёт отдельным процессом `python -m todoc` на каждый шаг (тип
+  удалён и поставлен заново через `queues types install`): create без flow → failed от CLI →
+  обработчик → явный retry → новая попытка → done с evidence → question/выбор ветки → append
+  `repeat_of` → подтверждённое закрытие; проверены actors, время, ревизии, события `queue.*`,
+  квитанции и bounded-вывод (`--budget`, `--limit`, `next_cursor`). Покрыты сценарии: policy
+  CLI error→handler→retry, unmatched→`awaiting_user`, отработавший обработчик → новый узел
+  `repeat_of`, дрейф `based_on` (не блокирует, шаг шаблона не импортируется), mandatory
+  unverified блокирует закрытие (`queue.conformance_unverified`), advisory — нет, task
+  read-through, cancel → поздний отчёт без потери завершённых попыток, отказ индекса после
+  commit → тот же argv даёт replay. Найденные расхождения с ожиданием теста (не баги
+  продукта): у очереди с `based_on` поле `bindings` содержит строку `based_on/resolved`;
+  закрытие с обязательной непроверенной conformance отказывает кодом блокера
+  `queue.conformance_unverified`, а не общим `queue.precondition_failed`.
+- T11 документация: `docs/state/03` (раздел «Очереди работ»), `08` (записи с семантическим
+  владельцем), `09` (события очередей в общем журнале, порядок записи, честная граница
+  sync), `10` (счётчики, состав тестов), `12` (рабочий цикл агента), `13` (тип не
+  установлен в демо намеренно), `01`/`README` state; корневой README (раздел и метрики);
+  `demo/HOME.md` (статус плана, 31 скил с `queue-builder`, срез 496 документов / 85
+  баг-репортов); `notes/agent-contract.md` (исключение из прямой правки, порядок работы с
+  очередью); диспетчер `todoc` (пакетный и `.kilo`) — раздел «Live work queues». Копии
+  `demo/state/*` обновлены `tools/refresh_demo_state.py` и `sync --apply`.
+  Счётчики взяты из фактического CLI: 99 листовых команд (registry), 35 команд и групп
+  верхнего уровня, 19 групп; `status`: 496 документов, 216 записей, 74 в ignore; `types list`:
+  27 dir / 32 doc / 25 entity / 18 relation. Исправлено попутно: в state-доках упоминался
+  скрытый alias `docs mv`, которого в дереве Click нет (`docs mv` → ошибка) — упоминания
+  убраны. Соседние идеи agent_flow/dev-lifecycle не закрывались.
+- T11 гейты: pytest + coverage — 2713 passed, TOTAL 14505 stmts / 5446 branches / 100%;
+  `validate --all` 0; linkcheck 1729 / 0 broken; `render_cli_reference --check` и
+  `refresh_demo_state --check` — up to date.

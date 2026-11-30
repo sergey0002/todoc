@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: note
 lang: ru
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [notes, note, контракт, агента]
 ---
 
@@ -104,6 +104,17 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
   Перед использованием аудируй чужой скил (scripts/ — это код; скил
   `coding/review/security-review` — чеклист аудита).
 - **После мьюта/импорта:** `todoc index rebuild --root demo`.
+
+## Очереди работ (`todoc queues`): только семантические переходы
+
+Исключение из правила прямой правки: файл живой очереди (`queues/*.json`, тип `work_queue`) **не правится руками и generic-командами**. `records edit|status|create`, `docs edit`, `fix`, `revert` и `change apply` его отклоняют (`queue.semantic_write_required`, exit 4) и подсказывают команду `queues`. Ручная правка + `sync` технически проходит, но не создаёт попыток и не доказывает подлинность прошлых переходов — используйте её только для явного исправления невалидного снимка по согласию человека.
+
+- **Составление:** скил `skills/process/queue-builder` (`todoc skills read --root demo --path process/queue-builder`). Черновик → `queues create --input-file F` (preview) → разбор `diagnostics` → `--apply --if-hash H` только с согласия человека. Существующий датасет без типа — сначала `queues types install`.
+- **Продолжение в новой сессии:** `queues list` → `queues next --id ID`. Пустой `next` объясняет причину в `meta.empty_reason`; детали — `queues read`, `queues steps read --queue ID --id STEP`.
+- **Каждый факт — переход с новым `request_id`:** `steps status --set in_progress|waiting|blocked|done|failed|cancelled`, `steps retry`, `steps decide` (route|retry|stop), `steps report` (поздний отчёт после паузы/отмены), `edit` (новые этапы, в т.ч. `repeat_of` для возврата к успешной работе). Повтор того же запроса — replay, а не второй переход.
+- **Ошибка этапа:** передавайте `error{source,code,message,effect_state}`; совпавшее правило `on_error` запускает обработчик, иначе incident ждёт решения человека. При `effect_state: unknown` перед повтором нужен `effect_resolution`.
+- **Не делать:** закрывать очередь (`status --set done|cancelled`) без явной фразы человека в `confirmation`; выдавать `based_on` за выполненную `conforms_to`; менять отдельную task из очереди (`task_ref` — только чтение).
+- **Exit 6 `queue.index_failed`:** переход уже записан; выполните `next_action` (`index rebuild --apply`), а не повтор перехода.
 
 ## Баг-репорты: поиск перед записью (анти-дубликат)
 
