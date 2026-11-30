@@ -98,3 +98,13 @@ $ todoc plan --help
 - Причина, по которой `after-plan` без статуса не поймана валидацией: `status` для типа необязателен, `allowed_statuses` не задан — предлагается закрыть вместе с п.1 фикса.
 - 2026-11-30, план: фазы статусов, статусы `after-plan`, `--status-not` и `plan portfolio` —
   задачи 1–3, фаза A [сводного плана](../plan/overview-tags-reanchor.md). Статус `open`.
+- 2026-11-30, фаза A [сводного плана](../plan/overview-tags-reanchor.md) исполнена (задачи 1–3), доказательства:
+  - типы `plan`, `idea`, `after-plan` объявляют `status_phases`; у `after-plan` есть
+    `allowed_statuses`, шесть документов демо — `deferred` по проверке каждого
+    (таблица в §8 плана); `validate --all` = 0;
+  - `docs list --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --origin document`
+    — 26 незакрытых документов за один вызов;
+  - `todoc plan portfolio --root demo` — 52 документа с фазами (`open` 20, `deferred` 6,
+    `done` 25, `dropped` 1, `unknown` 0) и `coverage`; ответ 14 965 байт;
+  - `tools/bug_acceptance.py --only BUG-069` → `fixed`.
+  Статус `open` до подтверждения пользователя.

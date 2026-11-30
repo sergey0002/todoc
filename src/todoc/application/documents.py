@@ -110,6 +110,7 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
                    origin: str | None = None,
                    dir_types: tuple[str, ...] = (),
                    archive_scope: str = "active",
+                   statuses_not: tuple[str, ...] = (),
                    ) -> tuple[list[dict[str, Any]], int, str | None]:
     candidates = matching_documents(
         payload["documents"], within, types, file_format,
@@ -123,11 +124,16 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
     selection = [2, "docs list", payload["dataset_id"], payload["corpus_digest"], within,
                  types, dir_types, archive_scope, tag, any_tags, all_tags, file_format,
                  sorted(set(statuses)), status_missing, conditions, origin]
+    if statuses_not:
+        # Appended only when used: cursors of selections without it stay byte-identical.
+        selection.append(["status_not", sorted(set(statuses_not))])
     items = []
     for doc in candidates:
         tags = doc.get("tags", [])
         status = doc.get("lifecycle_status")
         if (statuses or status_missing) and status not in statuses and not (status_missing and status is None):
+            continue
+        if status is not None and status in statuses_not:
             continue
         items.append({
             "id": doc["document_id"], "path": doc["path"], "title": doc["title"],

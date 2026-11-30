@@ -42,6 +42,8 @@ from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, check_l
                                          normalize_scopes, parse_line_range, project_document,
                                          select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
+from todoc.application.portfolio import (ALL_PHASES, DEFAULT_TYPES as PORTFOLIO_TYPES,
+                                         FIELDS as PORTFOLIO_FIELDS, build_portfolio, coverage_is_empty)
 from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
                                        filter_file_expression, matches_conditions,
                                        matches_dir_types, matches_expression, matches_scope,
@@ -1985,6 +1987,9 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 @click.option("--filter-fields", is_flag=True, help="List declared and observed metadata fields in this scope.")
 @click.option("--status", "statuses", multiple=True)
 @click.option("--status-missing", is_flag=True)
+@click.option("--status-not", "statuses_not", multiple=True,
+              help="Exclude these statuses, separated by |; documents without status stay. "
+                   "Not combinable with --status/--status-missing.")
 @click.option("--origin", type=click.Choice(["document", "record"]),
               help="Authored documents or JSON mirrors under records/.")
 @click.option("--fields", "include")
@@ -2000,7 +2005,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
               tag_all: tuple[str, ...], file_format: str | None,
               attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
               filter_fields: bool, statuses: tuple[str, ...], status_missing: bool,
-              origin: str | None,
+              statuses_not: tuple[str, ...], origin: str | None,
               include: str | None, exclude: str | None, fields_help: bool,
               view: str, limit: int, cursor: str | None) -> None:
     """List current document metadata. Filter with --attr-NAME 'value1|value2'."""
@@ -2024,6 +2029,10 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             fields = tuple(field for field in fields if field != "attributes")
         doc_types = split_values(types)
         statuses = split_values(statuses)
+        statuses_not = split_values(statuses_not)
+        if statuses_not and (statuses or status_missing):
+            raise TodocError("--status-not cannot be combined with --status or --status-missing.",
+                             EXIT_USAGE, "usage.error")
         any_tags = split_values(part.casefold() for part in tag_in)
         all_tags = split_values(part.casefold() for part in tag_all)
         resolved = resolve_roots(_effective_roots(roots))
@@ -2056,7 +2065,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                           for status in (descriptor.get("allowed_statuses") or [])}
         known_statuses.update(doc.get("lifecycle_status") for doc in payload["documents"]
                               if doc.get("lifecycle_status"))
-        unknown_statuses = sorted(set(statuses) - known_statuses)
+        unknown_statuses = sorted((set(statuses) | set(statuses_not)) - known_statuses)
         if unknown_statuses:
             raise TodocError(
                 f"Unknown document statuses: {', '.join(unknown_statuses)}.",
@@ -2081,7 +2090,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
             payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
-            origin=origin, dir_types=dir_types, archive_scope=eff_scope,
+            origin=origin, dir_types=dir_types, archive_scope=eff_scope, statuses_not=statuses_not,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
@@ -4595,6 +4604,62 @@ def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: s
                                   "skipped": result.skipped,
                                   "generation_id": result.generation_id,
                                   "corpus_digest": result.corpus_digest}, output)
+
+
+@plan.command("portfolio", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--doc-type", "types", multiple=True,
+              help="Document types, separated by | (default: plan|idea|after-plan).")
+@click.option("--phase", "phases", multiple=True,
+              help="Keep items in these phases (open|deferred|done|dropped|unknown); coverage is not filtered.")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(1, 1000), default=200, show_default=True)
+@click.option("--cursor")
+def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
+                   phases: tuple[str, ...], include: str | None, exclude: str | None,
+                   limit: int, cursor: str | None) -> None:
+    """Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069)."""
+    meta = _collection_meta("plan portfolio")
+    try:
+        doc_types = split_values(types) or PORTFOLIO_TYPES
+        wanted_phases = split_values(phases)
+        if unknown := sorted(set(wanted_phases) - set(ALL_PHASES)):
+            raise TodocError(f"Unknown phases: {', '.join(unknown)} (allowed: {'|'.join(ALL_PHASES)}).",
+                             EXIT_USAGE, "usage.unknown_value")
+        fields = selected_fields(PORTFOLIO_FIELDS, include, exclude, structural=("id",))
+        if include is None:
+            # Titles double the answer; the default stays one cheap call (≤ 16 KB on the demo).
+            fields = tuple(field for field in fields if field != "title")
+        ctx = _single_context(roots, "plan")
+        meta["scope"] = {"dataset_id": ctx.dataset_id}
+        payload = ctx.read_index()
+        known_types = set(ctx.registry_types.doc_types) | {doc["doc_type"] for doc in payload["documents"]}
+        if unknown := sorted(set(doc_types) - known_types):
+            raise TodocError(f"Unknown document types: {', '.join(unknown)}. See types list.",
+                             EXIT_USAGE, "docs.unknown_type")
+        result = build_portfolio(payload["documents"], ctx.registry_types.doc_types, types=doc_types)
+        items = [item for item in result["items"] if not wanted_phases or item["phase"] in wanted_phases]
+        selection = [1, "plan portfolio", payload["dataset_id"], payload["corpus_digest"],
+                     doc_types, sorted(set(wanted_phases))]
+        rows, next_cursor = page(items, selection, limit, cursor)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(items), returned=len(rows),
+                truncated=next_cursor is not None, next_cursor=next_cursor)
+    envelope = Envelope.result(meta, {
+        "types": result["types"], "counts": result["counts"],
+        "items": [project_fields(item, fields) for item in rows], "coverage": result["coverage"],
+    }, diagnostics=result["warnings"])
+    if not coverage_is_empty(result["coverage"]):
+        envelope.next_actions = [{
+            "argv": ["todoc", "skills", "read", "--root", str(ctx.root), "--path", "process/todoc-transitions"],
+            "purpose": "Сверить статусы планов и идей по скилу переходов",
+        }]
+    emit(envelope, output)
 
 
 def _configure_utf8_stdio() -> None:

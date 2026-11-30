@@ -25,6 +25,8 @@ todoc --root demo docs list --type 'idea|plan|bug-report' --attr-lang ru --field
 todoc --root demo docs list --type idea --status 'captured|planned' --status-missing
 todoc --root demo docs list --type bug-report --status open --origin document
 todoc --root demo docs list --type idea --filter-fields
+todoc --root demo docs list --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --origin document
+todoc --root demo plan portfolio --phase 'open|deferred'
 todoc --root demo docs search --query 'единый cli' --tag-in 'cli|metadata' --limit 5
 todoc --root demo docs read --id doc:home --fields text --budget 500
 todoc --root demo skills --output markdown tree --view flat --fields name,path --limit 10

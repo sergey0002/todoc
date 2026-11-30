@@ -3,6 +3,7 @@ id: doc:after-mcp-adapter
 title: "AFTER: MCP-адаптер"
 doc_type: after-plan
 lang: ru
+status: deferred
 source: docs/plan/mcp-adapter.after.md
 copied: true
 created: 2026-11-26

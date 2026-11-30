@@ -689,12 +689,33 @@ def probe_bug_028(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_058(ctx: Ctx) -> tuple[str, str]:
+    # Маршрут проверяется исполнением: тест извлекает примеры из AGENTS.md, диспетчера
+    # и скилов todoc-backlog / todoc-docs и запускает read-only на копии демо (D11).
     agents = (REPO / "AGENTS.md").read_text(encoding="utf-8")
-    mounted = (REPO / ".kilo" / "skills" / "todoc" / "SKILL.md").is_file()
-    present = "docs list --type" in agents and mounted
-    return (UNVERIFIED if present else OPEN,
-            "route strings present; published examples not executed" if present
-            else "AGENTS.md route or mounted dispatcher missing")
+    routed = "plan portfolio" in agents and "--status-not" in agents
+    proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                           "tests/unit/test_published_examples.py"],
+                          cwd=str(REPO), env=ENV, capture_output=True, text=True)
+    ok = routed and proc.returncode == 0
+    return (FIXED if ok else OPEN,
+            f"overview route in AGENTS.md={routed} published examples exit={proc.returncode}")
+
+
+def probe_bug_069(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "plan", "portfolio", "--fields", "id,doc_type,status,phase", "--limit", "1000")
+    items = (((body or {}).get("data") or {}).get("result") or {}).get("items") or []
+    after = [item for item in items if item.get("doc_type") == "after-plan"]
+    phased = bool(after) and all(item.get("phase") not in (None, "unknown") for item in after)
+    coverage = "coverage" in (((body or {}).get("data") or {}).get("result") or {})
+    code2, body2, _ = call(ctx.live, "docs", "list", "--doc-type", "plan|idea|after-plan",
+                           "--status-not", "done|superseded|rejected", "--fields", "id,status", "--limit", "1000")
+    rows = (((body2 or {}).get("data") or {}).get("result") or {}).get("items") or []
+    negative = code2 == 0 and bool(rows) and all(row.get("status") not in ("done", "superseded", "rejected")
+                                                 for row in rows)
+    ok = code == 0 and phased and coverage and negative
+    return (FIXED if ok else OPEN,
+            f"portfolio exit={code} after-plan phased={phased} ({len(after)}) coverage={coverage} "
+            f"status-not exit={code2} rows={len(rows)}")
 
 
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
@@ -707,7 +728,7 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", manual("blocked by demo/plan/bmad-wave-planning-skills.md")),
+        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", manual("phase C of demo/plan/overview-tags-reanchor.md (stale --anchor/--reanchor)")),
         Probe("BUG-013", "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
         Probe("BUG-014", "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
         Probe("BUG-015", "bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
@@ -758,7 +779,7 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-059", "bugs/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
         Probe("BUG-060", "bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
         Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
-        Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", manual("BMAD portfolio and after-plan status migration pending")),
+        Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
         Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
         Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]

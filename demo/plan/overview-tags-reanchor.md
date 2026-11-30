@@ -376,19 +376,19 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 `status_phase(descriptor: dict, status: str | None) -> str` (вернёт `unknown` для
 `None` и неотображённого статуса) — в `descriptors.py`; потребители — Задачи 3 и 4.
 
-- [ ] **Шаг 1:** падающие тесты: корректное отображение проходит проверку
+- [x] **Шаг 1:** падающие тесты: корректное отображение проходит проверку
   дескриптора; фаза вне `PHASES`, статус вне `allowed_statuses`, ключ без
   `allowed_statuses`, не-объект → `config.invalid_schema`; `status_phase` для
   отображённого, неотображённого и `None`.
-- [ ] **Шаг 2:** реализация: `status_phases` в множестве известных ключей
+- [x] **Шаг 2:** реализация: `status_phases` в множестве известных ключей
   (`descriptors.py:113`), проверка рядом с `allowed_statuses` (`:241`).
-- [ ] **Шаг 3:** `status_phases` в трёх дескрипторах демо по таблице D2;
+- [x] **Шаг 3:** `status_phases` в трёх дескрипторах демо по таблице D2;
   `after-plan` — `allowed_statuses` по D3; шаблон и `prompts/create.md` —
   `status: deferred` и правило выбора. `todoc check-config --root demo` = 0.
-- [ ] **Шаг 4:** миграция шести `after-plan`: по каждому — `docs search` по
+- [x] **Шаг 4:** миграция шести `after-plan`: по каждому — `docs search` по
   предмету и поиск в `src/` и `docs/state/`; статус с доказательством в таблицу §8;
   прямая правка + `todoc sync --root demo <путь>`. `validate --all` = 0.
-- [ ] **Шаг 5:** абзац про `status_phases` в `docs/state/04-config-and-types.md`,
+- [x] **Шаг 5:** абзац про `status_phases` в `docs/state/04-config-and-types.md`,
   `python3 tools/refresh_demo_state.py`; гейты; коммит
   `feat(types): status_phases and after-plan statuses (BUG-069)`.
 
@@ -400,7 +400,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 
 **Интерфейсы:** `list_documents(..., statuses_not: tuple[str, ...] = ())`.
 
-- [ ] **Шаг 1:** падающие тесты по таблице D4 (фикстура: три документа со
+- [x] **Шаг 1:** падающие тесты по таблице D4 (фикстура: три документа со
   статусами `active`, `done` и без статуса):
 
   ```python
@@ -422,10 +422,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
       assert r.exception.code == "docs.unknown_status"
   ```
 
-- [ ] **Шаг 2:** реализация: опция `--status-not` (multiple, `|`), проверка
+- [x] **Шаг 2:** реализация: опция `--status-not` (multiple, `|`), проверка
   конфликта до чтения индекса, общее множество известных статусов, фильтр в
   `list_documents` до среза, `status_not` в ключе курсора.
-- [ ] **Шаг 3:** справка опции и абзац в `docs/state/07-search-and-read.md`;
+- [x] **Шаг 3:** справка опции и абзац в `docs/state/07-search-and-read.md`;
   `render_cli_reference.py` (перегенерировать `docs/state/cli.md`); гейты; коммит
   `feat(docs): docs list --status-not (BUG-069)`.
 
@@ -441,20 +441,20 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 проекция и пагинация — в обработчике). `covers` берётся из front matter
 документа (через `attributes` индекса или разбор, как в `docs list --fields`).
 
-- [ ] **Шаг 1:** падающие юнит-тесты на синтетическом наборе: план A (`active`,
+- [x] **Шаг 1:** падающие юнит-тесты на синтетическом наборе: план A (`active`,
   covers X), план C (`active`, covers X) → `duplicate_assignments`; план B
   (`done`, covers Y; Y `captured`) → `done_plan_open_ideas`; идея Z (`captured`,
   без плана) → `orphan_ideas`; идея W (`planned`, без плана) →
   `planned_without_plan` и `orphan_ideas`; план D covers `doc:ideas/missing.md` →
   `dangling_covers`; `after-plan` `deferred` → фаза `deferred`; статус без
   отображения → `unknown` + предупреждение.
-- [ ] **Шаг 2:** CLI-тест на временном датасете (`init --apply`, копия трёх
+- [x] **Шаг 2:** CLI-тест на временном датасете (`init --apply`, копия трёх
   дескрипторов из `demo/.todoc/doc_types/`, документы из шага 1): точные наборы ID,
   `--phase open` фильтрует `items`, но не `coverage`; `--limit 2` + `--cursor`;
   неизвестный `--doc-type` → `docs.unknown_type`; хеши всех исходников и каталог
   `.todoc/history` после вызова не меняются.
-- [ ] **Шаг 3:** реализация `portfolio.py` и тонкого обработчика; guidance-код.
-- [ ] **Шаг 4:** замер на демо (`--output json | wc -c`, ≤ 16 КБ) и итоговые
+- [x] **Шаг 3:** реализация `portfolio.py` и тонкого обработчика; guidance-код.
+- [x] **Шаг 4:** замер на демо (`--output json | wc -c`, ≤ 16 КБ) и итоговые
   `coverage` — в §8; найденные расхождения статусов не исправлять в этой
   задаче, а перечислить в §8 для решения пользователя. Гейты; коммит
   `feat(plan): plan portfolio — cross-type status overview (BUG-069)`.
@@ -466,7 +466,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 `src/todoc/data/agent-skill/todoc/SKILL.md` + `skills attach --force`;
 создать `tests/unit/test_published_examples.py`; `tools/bug_acceptance.py`.
 
-- [ ] **Шаг 1:** падающий тест по D11: извлечение, подстановка корня, белый
+- [x] **Шаг 1:** падающий тест по D11: извлечение, подстановка корня, белый
   список read-only (`docs list/search/read/tree`, `records list`, `skills tree/read`,
   `types list`, `validate`, `status`, `stale` без `--apply`, `plan portfolio`,
   `tags list`), исполнение через `CliRunner` на копии демо (фикстура уровня
@@ -474,14 +474,14 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   stderr нет `deprecated`; в каждом источнике ≥ 1 исполненный пример; список
   пропущенных — в сообщении теста. Сейчас тест падает на `--type` в `AGENTS.md:197`
   и в `todoc-backlog`.
-- [ ] **Шаг 2:** правка источников: `--type` → `--doc-type`; в шпаргалку
+- [x] **Шаг 2:** правка источников: `--type` → `--doc-type`; в шпаргалку
   `AGENTS.md` и в процедуру `todoc-backlog` — две строки обзора:
   `todoc plan portfolio --root demo` («что из планов и идей открыто, отложено,
   сделано; расхождения покрытия») и
   `todoc docs list --root demo --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status`;
   в `description` скила `todoc-backlog` — слова «plans/ideas overview, portfolio».
   Прямая правка + `todoc sync`. Тест зелёный.
-- [ ] **Шаг 3:** пробы `tools/bug_acceptance.py`: BUG-069 — `plan portfolio`
+- [x] **Шаг 3:** пробы `tools/bug_acceptance.py`: BUG-069 — `plan portfolio`
   exit 0 + наличие фаз у всех `after-plan` + `--status-not`; BUG-058 — запуск
   `pytest tests/unit/test_published_examples.py` (как проба BUG-053).
   Обе дают `fixed`.
@@ -687,16 +687,79 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   очереди иначе, чем в репортах (сноски D12); в матрице приёмки проб этих
   репортов не было.
 
-Таблица миграции `after-plan` (заполняется в Задаче 1, шаг 4):
+- 2026-11-30 — Задача 1 исполнена. `status_phases` и `status_phase()` в
+  `descriptors.py`, тесты `tests/unit/test_status_phases.py` (16). Фазы заданы у
+  `plan`, `idea`, `after-plan` по D2; у `after-plan` — `allowed_statuses` по D3.
+  **Отклонение от D3:** шаблоны типов не несут front matter (`docs new` ставит
+  его сам и не сливает с шаблоном — проверено: front matter шаблона попадает в
+  тело). Поэтому `status: deferred` в шаблон не положить: шаблон получил строку
+  «Статус: `deferred`» в теле, а `prompts/create.md` — команду `docs new
+  --attributes-file` с `{"status": "deferred"}` и правило выбора статуса
+  (проверено на копии демо: статус пишется, чужой — `docs.status_not_allowed`).
+  Попутно в `prompts/create.md` устаревший `--type` заменён на `--doc-type`.
+  Все шесть `after-plan` — `deferred`: следов реализации ядра направления нет.
+  Источники в `docs/plan/*.after.md` без front matter и не размечены — меняются
+  только копии демо.
+
+- 2026-11-30 — Задача 2 исполнена. `docs list --status-not` (повторяемый, `|`),
+  конфликт с `--status`/`--status-missing` проверяется до чтения индекса. Ключ
+  `status_not` добавляется в выборку курсора только когда флаг задан — курсоры
+  прежних выборок не меняются (ограничение 2). Тесты в `tests/cli/test_unified_docs.py`
+  (4). На демо `--doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected'
+  --origin document` даёт 26 документов: 14 идей, 6 `after-plan`, 6 планов.
+
+- 2026-11-30 — Задача 3 исполнена. `src/todoc/application/portfolio.py`
+  (`build_portfolio`, чистая функция), обработчик `plan portfolio` в `cli.py`,
+  подсказка `portfolio.unmapped_status` в `ru.json`. Тесты: `tests/unit/test_portfolio.py` (4),
+  `tests/cli/test_plan_portfolio_cli.py` (9): точные наборы `coverage`, `--phase`
+  не трогает `coverage` и `counts`, листание курсором, исходники и `.todoc/history`
+  после вызова те же.
+  **Уточнения контракта D5:**
+  1. JSON-зеркала `records/documents/*.json` в обзор не входят: они повторяют свой
+     md-исходник и без статуса дали бы 3 лишних `unknown` на демо.
+  2. `title` по умолчанию не выводится, только по `--fields`. С заголовками ответ
+     на демо — 23 905 байт, без них — **14 965 байт** (критерий 1: ≤ 16 КБ).
+  3. `portfolio.unmapped_status` — одно предупреждение на пару «тип, статус» с
+     числом документов и до 5 примеров, а не по предупреждению на документ.
+  4. `coverage` считается по всем авторским документам базы и не зависит от
+     `--doc-type` и `--phase`: иначе `--doc-type idea` объявлял бы сиротой каждую
+     идею, чей план не попал в выборку. «План» — любой документ с `covers`.
+  **Замер на демо:** 52 документа — `open` 20, `deferred` 6, `done` 25, `dropped` 1,
+  `unknown` 0. `coverage`: `orphan_ideas` — 10 открытых идей без плана, 9 `captured` и 1 `planned`
+  (agent-flows, bitemporal-clocks, context-marking-and-session-mining,
+  dev-lifecycle-flow, entity-to-folder, multi-project-workspace,
+  sqlite-storage-drivers, toggleable-rules, typed-tree-projection,
+  unified-related-entities-search); `planned_without_plan` — 1;
+  `done_plan_open_ideas`, `duplicate_assignments`, `dangling_covers` пусты.
+  **Расхождение для решения пользователя (не исправлено):** идея
+  `ideas/multi-project-workspace.md` — `planned`, а её план
+  `plan/multi-project-workspace.md` (`active`) связан с ней только `derived_from`,
+  без `covers`. Исправление — добавить в план `covers: ["doc:ideas/multi-project-workspace.md"]`.
+
+- 2026-11-30 — Задача 4, шаги 1–3 исполнены. `tests/unit/test_published_examples.py`
+  (5 тестов): до правки падал на `--type` в `AGENTS.md` (`docs list`, `records list`).
+  **Уточнения D11:** (1) кроме fenced-блоков извлекается inline-код, начинающийся
+  с формы запуска: в диспетчере и в `todoc-docs` fenced-блоков нет вовсе;
+  (2) пример без `--root` (`todoc validate` в диспетчере) исполняется с `--root`
+  копии — так его запускает агент внутри датасета; (3) `records list --type`
+  тоже устарел — заменён на `--entity-type`. Попутно `--doc-type` — в шпаргалке
+  `todoc-docs/references/query-cheatsheet.md` и подсказках `docs.unknown_type` /
+  `docs.unknown_status`. Пакетный диспетчер не менялся — `skills attach` не нужен.
+  Пробы: BUG-069 — `plan portfolio` + фазы всех `after-plan` + `--status-not`;
+  BUG-058 — маршрут в `AGENTS.md` + прогон теста примеров. Обе → `fixed`.
+  Проба BUG-011 указывает на фазу C этого плана. Шаг 4: заметки в BUG-069 и
+  BUG-058 записаны; статусы `fixed` — после подтверждения пользователя.
+
+Таблица миграции `after-plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
 | Документ | Найденные следы реализации | Статус | Доказательство |
 |---|---|---|---|
-| `plan/after/mcp-adapter.after.md` | | | |
-| `plan/after/memory-llm-wiki.after.md` | | | |
-| `plan/after/plugins-formats-import.after.md` | | | |
-| `plan/after/search-embeddings-vector.after.md` | | | |
-| `plan/after/sync-collab-export.after.md` | | | |
-| `plan/after/web-ui.after.md` | | | |
+| `plan/after/mcp-adapter.after.md` | нет: MCP-сервера, tools и resources в `src/` нет; `domain/models.py` только упоминает будущий адаптер | `deferred` | нет MCP-модуля; gate раздела 2 не пройден |
+| `plan/after/memory-llm-wiki.after.md` | частично смежное: закрытые статусы `plan`/`idea` (`allowed_statuses`), агентский стейт (идея `agent-state`, `done`); профиля памяти, wiki-синтеза, сроков и приоритетов нет | `deferred` | профиль из раздела 1 не начат; scope gate раздела 2 не пройден |
+| `plan/after/plugins-formats-import.after.md` | нет: entry points, YAML/XLSX/PDF-адаптеров, импортёров и watch в `src/` нет | `deferred` | форматы — MD/CSV/JSON; плагинов нет |
+| `plan/after/search-embeddings-vector.after.md` | нет: эмбеддингов, векторного поиска и reranking в `src/` нет | `deferred` | поиск — лексический; benchmark-gate раздела 2 не пройден |
+| `plan/after/sync-collab-export.after.md` | частично: `validate --strict` есть (шаг 2.1 документа), интероп-экспорт DMN/ASL/Rasa — другой план; SARIF, sync, ACL, HTML-экспорта нет | `deferred` | gate шага 1 не пройден; ядро направления не начато |
+| `plan/after/web-ui.after.md` | нет: HTTP-сервера и веб-интерфейса в `src/` нет | `deferred` | входной критерий раздела 2 не подтверждён |
 
 ## Связанные планы
 

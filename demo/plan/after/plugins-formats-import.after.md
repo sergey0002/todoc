@@ -3,6 +3,7 @@ id: doc:after-plugins-formats
 title: "AFTER: плагины форматов и импорт"
 doc_type: after-plan
 lang: ru
+status: deferred
 source: docs/plan/plugins-formats-import.after.md
 copied: true
 created: 2026-11-26

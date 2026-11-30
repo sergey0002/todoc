@@ -90,7 +90,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    быть дешевле прямого доступа — каждый эпизод обратного фиксируй:
 
    ```bash
-   todoc docs new --root demo --type bug-report --title "BUG-NNN: суть" --dir bugs
+   todoc docs new --root demo --doc-type bug-report --title "BUG-NNN: суть" --dir bugs
    todoc types prompt bug-report --op create --root demo   # инструкция по заполнению
    ```
 
@@ -98,7 +98,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    см. «Запуск CLI»; голый `todoc …` в PowerShell не запускается.)
 
    Один документ = один баг, **перед созданием — поиск дубликата**
-   (`docs search --type bug-report` по симптому и компоненту; нашёл — сослайся
+   (`docs search --doc-type bug-report` по симптому и компоненту; нашёл — сослайся
    на `BUG-NNN`, не создавай; канон: `demo/notes/agent-contract.md` → «Баг-репорты»).
    Заполни все секции шаблона: шаги воспроизведения
    с точными командами, ожидание против факта, доказательства — выводы CLI и
@@ -111,7 +111,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    Фильтрация репортов для анализа:
    `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
    (фрикция) и `…/bugs-token-overrun.json` (перерасход токенов);
-   быстрый ранжирующий вариант — `docs search --type bug-report --query "agent_impact friction"`.
+   быстрый ранжирующий вариант — `docs search --doc-type bug-report --query "agent_impact friction"`.
 
 4. **Создание по шаблонам и финализация правок (`todoc sync`).** Новые записи —
    `records create --preview` → `--apply` (create-only: дубль отклоняется), новые
@@ -194,7 +194,13 @@ wsl -d Ubuntu -- bash -lc "printf '[%s]' 'a b' --limit 5 --fields path,title"
 
 ```bash
 # обзор документов типа и статуса — одна команда (вместо N чтений тел)
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs list --root demo --type bug-report --status open --fields id,path,title,status --limit 1000"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs list --root demo --doc-type bug-report --status open --fields id,path,title,status --limit 1000"
+
+# что из планов и идей открыто, отложено, сделано; расхождения покрытия план↔идея
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc plan portfolio --root demo"
+
+# незакрытые планы и идеи списком; документы без статуса входят
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs list --root demo --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --origin document --fields id,doc_type,status"
 
 # найти документы; в ответе поле id — его передавай в docs read
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs search --root demo --query 'лимит' --limit 5"
@@ -205,8 +211,8 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m 
 # карта папок; по умолчанию отдаёт 50 узлов — смотри truncated/next_cursor
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs tree --root demo --max-depth 2 --limit 200"
 
-# записи entity_type (json); здесь --type — entity_type, не doc_type
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc records list --root demo --type task"
+# записи entity_type (json); фильтр — --entity-type, не doc_type
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc records list --root demo --entity-type task"
 
 # все объявленные типы: doc_type / entity_type / dir_type / relation_type
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc types list --root demo"
@@ -237,16 +243,16 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m 
 - `docs tree` усекает вывод (default `--limit 50`), но честно сообщает
   `truncated`/`next_cursor`; сужай `--within` или поднимай `--limit` (≤1000).
 - `records …` работает только с `entity_type`; для документов — `docs …`.
-  `records list --type bug-report` теперь даёт `query.namespace_mismatch`
+  `records list --entity-type bug-report` теперь даёт `query.namespace_mismatch`
   (BUG-020 исправлен), а неизвестное имя — `query.unknown_type`. Для обзора
   документов используй
-  `docs list --type bug-report --status open --fields id,path,title,status`.
+  `docs list --doc-type bug-report --status open --fields id,path,title,status`.
 - `docs search` отдаёт `status` и `doc_type` в проекции (BUG-022/057 исправлены),
-  но `docs search --type <t>` дополнительно считает JSON-зеркала из
+  но `docs search --doc-type <t>` дополнительно считает JSON-зеркала из
   `records/documents/`, поэтому `total` больше числа md-файлов. Для обзора
-  бери `docs list --type <t> --status <s> --origin document`; отсутствие
+  бери `docs list --doc-type <t> --status <s> --origin document`; отсутствие
   статуса проверяй через `--status-missing` (это и есть зеркала без fm `status`).
-- Неизвестные `--type`/`--status` в `docs list` теперь дают диагностику
+- Неизвестные `--doc-type`/`--status` в `docs list` теперь дают диагностику
   `docs.unknown_type`/`docs.unknown_status` с guidance (BUG-055 закрыт для list);
   `docs search` по-прежнему отвечает пустым результатом — сверяй имя типа с
   `todoc types list --root demo`.

@@ -48,6 +48,7 @@
 | RFC 6901 / 6902 | JSON Pointer / JSON Patch |
 | P0/P1/P2 | приоритеты дефектов: критичный / важный / незначительный |
 | `allowed_statuses` | закрытый набор статусов doc_type; у записей — enum схемы |
+| `status_phases` | отображение статусов doc_type на общие фазы `open`/`deferred`/`done`/`dropped`; неотображённый статус — `unknown` |
 | derived-артефакт | сгенерированный файл с fm `derived_from` на источник (flow render --write, interop export) |
 | re-anchor | перепривязка якоря `derived_from` на новый хеш исходника (BUG-011) |
 | friction | класс влияния бага на агента: повторные вызовы/обходные пути (`agent_impact`) |

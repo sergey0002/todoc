@@ -9,5 +9,19 @@
   "required_sections": [
     "## 1. Что это и зачем",
     "## 2. Почему НЕ сейчас"
-  ]
+  ],
+  "allowed_statuses": [
+    "deferred",
+    "active",
+    "in_progress",
+    "done",
+    "superseded"
+  ],
+  "status_phases": {
+    "deferred": "deferred",
+    "active": "open",
+    "in_progress": "open",
+    "done": "done",
+    "superseded": "dropped"
+  }
 }

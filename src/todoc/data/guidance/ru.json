@@ -13,7 +13,7 @@
   },
   "docs.multiple_roots": "Укажите один --root для обзора документов.",
   "docs.unknown_type": {
-    "hint": "Сверьте --type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --type <тип> --filter-fields.",
+    "hint": "Сверьте --doc-type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --doc-type <тип> --filter-fields.",
     "skills": [
       "docs/todoc-docs"
     ],
@@ -22,7 +22,7 @@
     ]
   },
   "docs.unknown_status": {
-    "hint": "Сверьте --status с наблюдаемыми статусами: docs list --type <тип> --fields status. Для документов без статуса используйте --status-missing.",
+    "hint": "Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing.",
     "skills": [
       "docs/todoc-docs"
     ],
@@ -600,5 +600,14 @@
   "queue.required_incomplete": "Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди.",
   "queue.attempt_open": "Зафиксируйте исход открытой попытки перед закрытием очереди. Не теряйте работающего внешнего исполнителя при паузе или отмене.",
   "queue.incident_unresolved": "Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап.",
-  "queue.conformance_unverified": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие."
+  "queue.conformance_unverified": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие.",
+  "portfolio.unmapped_status": {
+    "hint": "Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано».",
+    "skills": [
+      "process/todoc-transitions"
+    ],
+    "docs": [
+      "doc:state-config-types"
+    ]
+  }
 }

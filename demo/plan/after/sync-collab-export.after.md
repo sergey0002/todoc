@@ -3,6 +3,7 @@ id: doc:after-sync-collab
 title: "AFTER: синхронизация, совместная работа, экспорт"
 doc_type: after-plan
 lang: ru
+status: deferred
 source: docs/plan/sync-collab-export.after.md
 copied: true
 created: 2026-11-26

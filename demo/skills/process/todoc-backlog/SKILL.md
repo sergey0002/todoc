@@ -7,7 +7,7 @@ created: 2026-11-28
 updated: 2026-11-29
 tags: [skill, agent-skill, backlog, reports]
 name: todoc-backlog
-description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans. Builds the list in one docs list call with --status/--fields, separates md documents from records/documents JSON mirrors, and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter."
+description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio. Builds the list in one docs list call with --status/--fields, separates md documents from records/documents JSON mirrors, and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter."
 ---
 
 # Скил: обзор бэклога репортов и идей
@@ -24,20 +24,32 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 1. Один обзор метаданных, без чтения тел:
 
    ```bash
-   todoc docs list --root demo --type bug-report --status open \
+   todoc docs list --root demo --doc-type bug-report --status open \
      --fields id,path,title,status --limit 1000
    ```
 
-   Для нескольких типов: `--type 'bug-report|idea'`; для нескольких статусов:
+   Для нескольких типов: `--doc-type 'bug-report|idea'`; для нескольких статусов:
    `--status 'open|triaged|in_progress'`; по типу папки: `--dir-type 'plan|state'`.
    По умолчанию активен `--scope active` (объекты в папках `archive` исключены);
    для просмотра отработанных артефактов передай `--scope archive` или `--scope all`.
    Проверь `data.meta.complete`, `truncated`, `next_cursor` и дочитай страницы, если нужно.
+
+   Обзор планов и идей («что не реализовано») — одна команда вместо перебора типов:
+
+   ```bash
+   todoc plan portfolio --root demo
+   todoc docs list --root demo --doc-type 'plan|idea|after-plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status
+   ```
+
+   `plan portfolio` даёт сравнимую фазу (`open|deferred|done|dropped|unknown`) для
+   типов с разными статусами и раздел `coverage`: идеи без плана, `planned` без
+   открытого плана, двойные назначения, битые `covers`. Расхождения не исправляй
+   сам — переходы делает `todoc-transitions`.
 2. Разделяй источники. `docs list` без `--origin` включает JSON-зеркала
    `records/documents/`: `--origin document` оставляет только md,
    `--status-missing` возвращает ровно зеркала. В ответе подписывай, что считал.
 3. Неизвестный статус/тип не считай пустым ответом: сверь имя с
-   `todoc types list --root demo` и `docs list --type <t> --filter-fields`.
+   `todoc types list --root demo` и `docs list --doc-type <t> --filter-fields`.
 4. Сгруппируй результат по `severity`/`agent_impact`, если пользователь просит
    приоритет: `--attr-severity major`, `--attr-agent_impact friction`.
 5. Тела читай только для отобранных пунктов: `docs read --id … --section
@@ -47,7 +59,7 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 
 ## Pitfalls
 
-- `records list --type bug-report` даёт `query.namespace_mismatch`
+- `records list --entity-type bug-report` даёт `query.namespace_mismatch`
   (BUG-020 исправлен), а не пустой `ok`: для документов используй `docs list`.
 - `docs search` отдаёт `status`/`doc_type`, но для обзора по статусу используй
   `docs list` (пагинация и `--origin`).
