@@ -9,6 +9,19 @@ from skill_manager.errors import EXIT_CODES, Kind, SkillError
 from skill_manager.frontmatter import parse_front_matter, parse_yaml_lite
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, SectionMeta, SkillInfo
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
+from skill_manager.sections import load_section_meta
+from skill_manager.tree import (
+    filter_skills,
+    fold_sections,
+    match_skills,
+    render_tree_text,
+    router,
+    section_dicts,
+    section_sort_key,
+    skills_fold,
+    vault_counts,
+    within_depth,
+)
 
 __version__ = "0.1.0.dev0"
 
@@ -24,10 +37,21 @@ __all__ = [
     "SectionMeta",
     "SkillError",
     "SkillInfo",
-    "__version__",
     "check_duplicates",
     "effective_name",
+    "filter_skills",
+    "fold_sections",
+    "load_section_meta",
+    "match_skills",
     "parse_front_matter",
     "parse_yaml_lite",
+    "render_tree_text",
+    "router",
     "scan_vault",
+    "section_dicts",
+    "section_sort_key",
+    "skills_fold",
+    "vault_counts",
+    "within_depth",
+    "__version__",
 ]
