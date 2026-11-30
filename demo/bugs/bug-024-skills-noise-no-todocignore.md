@@ -108,3 +108,8 @@ $ rg -n "def tree" src/todoc
 BUG-003 (счётчики демо расходятся с фактом), BUG-017 (дерево усечено).
 
 - 2026-11-28: `fixed` (по явному подтверждению пользователя) — реализовано по плану [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md) (Задачи 1–4, коммиты `b1259a0`..`e6014e4`): каскадный `IgnoreMatcher` на `pathspec>=1.0`, `todoc ignore check`, защита записи `write.path_ignored`, `warning` `markdown.link.target_ignored`, добавлены `demo/.todocignore` и `demo/skills/process/superpowers/.todocignore` (`74` вспомогательных файла скилов исключены из индекса, `documents: 471`, `diagnostic_count: 0`).
+
+- 2026-11-30, повторная приёмка: исправление держится — unknown-документов в
+  `skills/` 0. Проба давала `open` из-за `changes/pilot-profil-dokumentirovaniya-softa/change.json`
+  (unknown и до исправления, к шуму скилов не относится); проба сужена до
+  `--within skills`.

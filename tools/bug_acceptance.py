@@ -28,6 +28,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -216,11 +217,14 @@ def probe_bug_021(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_024(ctx: Ctx) -> tuple[str, str]:
+    # Предмет репорта — шум скилов в индексе; unknown вне skills/ (например,
+    # changes/*/change.json) к нему не относится.
     code, body, _ = call(ctx.live, "docs", "list", "--type", "unknown",
-                         "--origin", "document", "--limit", "1000")
+                         "--origin", "document", "--within", "skills", "--limit", "1000")
     total = meta(body).get("total")
     ok = code == 0 and total == 0
-    return (FIXED if ok else OPEN, f"docs list --type unknown --origin document exit={code} total={total}")
+    return (FIXED if ok else OPEN,
+            f"docs list --type unknown --origin document --within skills exit={code} total={total}")
 
 
 def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
@@ -237,7 +241,9 @@ def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
 def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
     idea = (REPO / "demo" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
     release = (REPO / "demo" / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
-    forward = "../notes/unified-cli-release.md" in idea and "отложена" in idea
+    # Отсрочка снимается реализацией: идея в статусе done больше не «отложена».
+    realized = re.search(r"^status:\s*done\s*$", idea, re.M) is not None
+    forward = "../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
     backward = "../ideas/action-logging.md" in release
     return (FIXED if forward and backward else OPEN,
             f"idea->release={forward} release->idea={backward}")
@@ -662,10 +668,16 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_023(ctx: Ctx) -> tuple[str, str]:
-    exists = (REPO / "tools" / "todoc-wsl.sh").is_file()
-    return (UNVERIFIED if exists else OPEN,
-            "tools/todoc-wsl.sh present; argv contract not executed" if exists
-            else "no harness entrypoint")
+    launchers = all((REPO / "tools" / name).is_file() for name in ("todoc", "todoc.ps1", "bootstrap.sh"))
+    bootstrap = (REPO / "tools" / "bootstrap.sh").read_text(encoding="utf-8") if launchers else ""
+    installs = re.search(r"pip\s+install", bootstrap) is not None and "-m venv" in bootstrap
+    if not launchers:
+        return OPEN, "no harness entrypoint"
+    # Критерий репорта: в чистом клоне после tools/bootstrap.sh работает
+    # `todoc --version`; лаунчер, который только выбирает интерпретатор, его не выполняет.
+    return (UNVERIFIED if installs else OPEN,
+            "launchers present; bootstrap installs deps, clean clone not executed" if installs
+            else "launchers present; bootstrap does not install deps (clean clone fails)")
 
 
 def probe_bug_028(ctx: Ctx) -> tuple[str, str]:
