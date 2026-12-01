@@ -36,6 +36,7 @@ from skill_manager.paths import within
 from skill_manager.place import suggest_sections
 from skill_manager.project import apply_project, plan_project
 from skill_manager.read import DEFAULT_BUDGET, read_skill, resolve_skill
+from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, scan_roles
 from skill_manager.scan import check_duplicates, scan_vault
 from skill_manager.sections import load_section_meta
 from skill_manager.targets import target_names
@@ -57,7 +58,8 @@ COMMANDS: dict[str, str] = {
     "install": "Import skills into the vault (preview first).",
     "check": "Dry-run an update of installed skills against the lock file.",
     "attach": "Install a dispatcher skill into a platform skills directory.",
-    "project": "Mount vault skills into harnesses by the profile (preview first).",
+    "project": "Mount vault skills and role agents into harnesses by the profile (preview first).",
+    "role": "List roles and show what a role may use.",
     "place": "Suggest sections for a new skill.",
     "index": "Render a derived table of contents of the vault.",
     "validate": "Validate the vault against the Agent Skills specification.",
@@ -104,6 +106,21 @@ def _load(vault: Path) -> tuple[list[SkillInfo], list[Diagnostic], dict[str, Sec
     return skills, [*diags, *check_duplicates(skills)], load_section_meta(vault)
 
 
+def _role(vault: Path, name: str | None) -> Role | None:
+    if name is None:
+        return None
+    roles, diags = scan_roles(vault)
+    return find_role(roles, diags, name)
+
+
+def _for_role(skills: list[SkillInfo], role: Role | None) -> list[SkillInfo]:
+    return skills if role is None else filter_for_role(skills, role)
+
+
+def _role_option(func: Any) -> Any:
+    return click.option("--role", "role_name", default=None, help="Only skills this role may use.")(func)
+
+
 def _cas(if_hash: str | None, plan_hash: str) -> None:
     if if_hash is not None and if_hash != plan_hash:
         raise SkillError("The plan changed since preview; review it again.", "write.hash_mismatch", "conflict")
@@ -121,8 +138,11 @@ def _skill_row(skill: SkillInfo) -> dict[str, Any]:
 @click.option("--all", "show_all", is_flag=True, help="Include muted skills.")
 @click.option("--max-depth", type=click.IntRange(min=1), default=6, show_default=True)
 @click.option("--text", is_flag=True, help="Print the ASCII tree instead of JSON.")
-def tree(vault: Path, within: str, query: str | None, show_all: bool, max_depth: int, text: bool) -> None:
+@_role_option
+def tree(vault: Path, within: str, query: str | None, show_all: bool, max_depth: int, text: bool,
+         role_name: str | None) -> None:
     skills, diags, sections = _load(vault)
+    skills = _for_role(skills, _role(vault, role_name))
     shown = filter_skills(skills, within=within, max_depth=max_depth, show_all=show_all, query=query,
                           sections=sections)
     folds = fold_sections(match_skills(skills, within=within, show_all=show_all, query=query, sections=sections),
@@ -142,8 +162,10 @@ def tree(vault: Path, within: str, query: str | None, show_all: bool, max_depth:
 @_vault_option
 @click.option("--parent", default=".", show_default=True)
 @click.option("--all", "show_all", is_flag=True, help="Include muted skills.")
-def router_command(vault: Path, parent: str, show_all: bool) -> None:
+@_role_option
+def router_command(vault: Path, parent: str, show_all: bool, role_name: str | None) -> None:
     skills, diags, sections = _load(vault)
+    skills = _for_role(skills, _role(vault, role_name))
     _done("router", router(skills, sections, parent, show_all=show_all), diags)
 
 
@@ -152,9 +174,13 @@ def router_command(vault: Path, parent: str, show_all: bool) -> None:
 @click.option("--path", "scope", required=True, help="Skill folder (or its SKILL.md) relative to the vault.")
 @click.option("--line-range", default=None, help="N, N-M or N-.")
 @click.option("--budget", type=click.IntRange(min=1), default=DEFAULT_BUDGET, show_default=True)
-def read(vault: Path, scope: str, line_range: str | None, budget: int) -> None:
+@_role_option
+def read(vault: Path, scope: str, line_range: str | None, budget: int, role_name: str | None) -> None:
+    role = _role(vault, role_name)
     skills, diags = scan_vault(vault)
     skill = resolve_skill(skills, diags, scope)
+    if role is not None:
+        ensure_allowed(role, skill)
     content = read_skill(vault, skill, line_range=line_range, budget=budget)
     _done("read", {"path": skill.path, "skill_md": skill.skill_md, "name": content.name,
                    "description": content.description, "muted": skill.muted, "content": content.content,
@@ -237,11 +263,42 @@ def project(vault: Path, project_root: Path, targets: tuple[str, ...], apply_: b
         apply_project(plan)
     _done("project", {
         "targets": [{"target": t.target, "dir": t.dir, "config_path": t.config_path, "mounts": t.mounts,
+                     "agents": t.agents,
                      "ops": [asdict(op) for op in t.ops], "skipped": t.skipped,
                      "config": None if t.config is None else asdict(t.config), "budget": t.budget}
                     for t in plan.targets],
         "lock_changed": plan.lock_changed, "empty": plan.empty, "plan_hash": plan.plan_hash, "applied": apply_,
     }, plan.diagnostics)
+
+
+@main.group(cls=_Group, help=COMMANDS["role"])
+def role() -> None:
+    """Roles of the vault: ``roles/<name>/ROLE.md``."""
+
+
+def _role_row(item: Role, skills: list[SkillInfo]) -> dict[str, Any]:
+    return {"name": item.name, "description": item.description, "mode": item.mode, "path": item.role_md,
+            "skills": len(filter_for_role(skills, item))}
+
+
+@role.command("list", help="List the roles of the vault.")
+@_vault_option
+def role_list(vault: Path) -> None:
+    roles, diags = scan_roles(vault)
+    skills, _ = scan_vault(vault)
+    _done("role list", [_role_row(item, skills) for item in roles], diags)
+
+
+@role.command("show", help="Show one role with the skills it may use.")
+@_vault_option
+@click.option("--name", required=True)
+def role_show(vault: Path, name: str) -> None:
+    item = _role(vault, name)
+    assert item is not None
+    skills, _ = scan_vault(vault)
+    _done("role show", {**_role_row(item, skills), "model": item.model, "allow": item.skills, "deny": item.deny,
+                        "rules": item.rules, "tools": item.tools, "targets": item.targets, "body": item.body,
+                        "allowed": [s.path for s in filter_for_role(skills, item)]})
 
 
 @main.command(help=COMMANDS["place"])

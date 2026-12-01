@@ -45,8 +45,9 @@ from skill_manager.lock import lock_path, read_mounts, write_mounts
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, SkillInfo
 from skill_manager.paths import within
 from skill_manager.profile import Mode, Profile, Visibility, load_profile
+from skill_manager.roles import Role, filter_for_role, scan_roles
 from skill_manager.scan import scan_vault
-from skill_manager.targets import Projection, Target, get_target
+from skill_manager.targets import AgentSpec, Projection, Target, get_target
 
 Op = Literal["add", "modify", "delete"]
 #: top-level folders of a skill that never reach a harness
@@ -64,6 +65,8 @@ class MountOp:
     dir: str
     expected_hash: str | None
     content_hash: str | None
+    #: ``skill`` (a mount file) or ``role`` (an agent file); ``skill`` then holds the role name
+    kind: str = "skill"
 
 
 @dataclass(frozen=True)
@@ -84,6 +87,8 @@ class TargetPlan:
     skipped: list[dict[str, str]]
     config: ConfigChange | None
     budget: dict[str, Any]
+    #: role name → agent file (project-relative) of every role generated for this target
+    agents: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -206,6 +211,9 @@ def _mount_lock(raw: Any, where: str) -> dict[str, Any]:
         if not isinstance(entry, dict) or entry.get("mode") not in ("copy", "shim") \
                 or not isinstance(entry.get("files"), dict):
             raise bad(f"skill {name!r}")
+    if not isinstance(raw.get("agents_dir", ""), str) or not isinstance(raw.get("roles", {}), dict) \
+            or not all(isinstance(e, dict) and isinstance(e.get("files"), dict) for e in raw.get("roles", {}).values()):
+        raise bad("roles")
     config = raw.get("config")
     if config is not None and (not isinstance(config, dict) or not isinstance(config.get("path"), str)
                                or not isinstance(config.get("values"), dict)):
@@ -214,8 +222,9 @@ def _mount_lock(raw: Any, where: str) -> dict[str, Any]:
 
 
 def _three_way(skill: str, dest_rel: str, base: Mapping[str, str], local: Mapping[str, str],
-               wanted: Mapping[str, str], ops: list[MountOp], skipped: list[dict[str, str]]) -> dict[str, str]:
-    """File operations of one mounted skill; returns its new lock base."""
+               wanted: Mapping[str, str], ops: list[MountOp], skipped: list[dict[str, str]],
+               kind: str = "skill") -> dict[str, str]:
+    """File operations of one mounted skill (or one agent file); returns its new lock base."""
     new_base: dict[str, str] = {}
     for rel in sorted(set(base) | set(local) | set(wanted)):
         b, here, want = base.get(rel), local.get(rel), wanted.get(rel)
@@ -227,11 +236,11 @@ def _three_way(skill: str, dest_rel: str, base: Mapping[str, str], local: Mappin
             continue  # a file the user added next to the mount: not ours
         elif here == b:
             ops.append(MountOp("delete" if want is None else "add" if here is None else "modify", path, skill,
-                               dest_rel, here, want))
+                               dest_rel, here, want, kind))
             if want is not None:
                 new_base[rel] = want
         else:
-            skipped.append({"skill": skill, "path": path, "reason": "local_edit"})
+            skipped.append({kind: skill, "path": path, "reason": "local_edit"})
             if b is not None:
                 new_base[rel] = b
     return new_base
@@ -243,6 +252,7 @@ class _Ctx:
     root: Path
     profile: Profile
     skills: dict[str, list[SkillInfo]]
+    roles: list[Role]
     vault_display: str
     diags: list[Diagnostic]
     contents: dict[str, bytes]
@@ -384,13 +394,77 @@ def _plan_target(ctx: _Ctx, target: Target, previous: Mapping[str, Any]
     prev_config = previous.get("config") or {}
     owned = prev_config.get("values", {}) if prev_config.get("path", config_rel) == config_rel else {}
     change, new_owned = _config(ctx, target, config_rel, configs, owned, skipped)
+    agents_dir, roles = _plan_roles(ctx, target, settings.agents_dir, set(mounted), previous, ops, skipped)
     lock: dict[str, Any] = {"dir": dir_rel, "skills": mounted}
     if new_owned:
         lock["config"] = {"path": config_rel, "values": new_owned}
+    if roles:
+        lock["agents_dir"], lock["roles"] = agents_dir, roles
     plan = TargetPlan(target=target.name, dir=dir_rel, config_path=config_rel,
                       mounts={name: entry["mode"] for name, entry in mounted.items()}, ops=ops, skipped=skipped,
-                      config=change, budget=_budget(ctx, target, settings.context_tokens, listed))
-    return plan, lock if mounted or new_owned else None
+                      config=change, budget=_budget(ctx, target, settings.context_tokens, listed),
+                      agents={name: f"{agents_dir}/{name}.md" for name in roles})
+    return plan, lock if mounted or new_owned or roles else None
+
+
+def _hint(ctx: _Ctx, role: Role) -> str:
+    vault = shlex.quote(ctx.vault_display)
+    tree = ctx.profile.tree_command.replace("{vault}", vault).replace("{role}", role.name)
+    read = ctx.profile.role_read_command.replace("{vault}", vault).replace("{role}", role.name)
+    return (f"Skills of this role live in the skill vault. List them with `{tree}` and read one with\n"
+            f"`{read}`. Skills outside this role are refused.")
+
+
+def _agent(ctx: _Ctx, target: Target, role: Role, mounted: set[str]) -> str:
+    allowed = sorted({skill.name for skill in filter_for_role(
+        [s for found in ctx.skills.values() for s in found if not s.muted], role)})
+    native = [name for name in allowed if name in mounted]
+    preload = native if target.preload_max and len(native) <= target.preload_max else []
+    seen = preload if target.preload_max else native
+    hint = _hint(ctx, role) if set(allowed) - set(seen) else ""
+    if hint and ctx.profile.dispatcher and ctx.profile.dispatcher not in allowed:
+        allowed = sorted([*allowed, ctx.profile.dispatcher])
+    if role.tools is not None and not target.passes_tools:
+        ctx.diags.append(_warn("roles.tools_not_projected", role.role_md,
+                               f"{target.name} agent files do not take tools; set permissions there by hand."))
+    return target.render_agent(AgentSpec(role=role, preload=preload, allowed=allowed, hint=hint))
+
+
+def _plan_roles(ctx: _Ctx, target: Target, agents_setting: str | None, mounted: set[str],
+                previous: Mapping[str, Any], ops: list[MountOp], skipped: list[dict[str, str]]
+                ) -> tuple[str, dict[str, dict[str, Any]]]:
+    """Agent files of the roles meant for this target; returns the agents folder and the roles lock."""
+    agents_dir = (agents_setting or target.agents_dir).strip("/")
+    prev_dir = previous.get("agents_dir", agents_dir)
+    prev_roles: Mapping[str, Any] = previous.get("roles", {})
+    generated: dict[str, dict[str, Any]] = {}
+    _inside(ctx.root, agents_dir)
+    for role in ctx.roles:
+        if role.targets is not None and target.name not in role.targets:
+            continue
+        file = f"{role.name}.md"
+        content = _agent(ctx, target, role, mounted).encode("utf-8")
+        wanted = {file: _sha(content)}
+        path = _inside(ctx.root, f"{agents_dir}/{file}")
+        local = {file: file_hash(path)} if path.is_file() else {}
+        entry = prev_roles.get(role.name) if prev_dir == agents_dir else None
+        if entry is None and local and local != wanted:
+            skipped.append({"role": role.name, "path": f"{agents_dir}/{file}", "reason": "unmanaged"})
+            ctx.diags.append(_warn("skills.mount_unmanaged", f"{agents_dir}/{file}",
+                                   f"{agents_dir}/{file} was not written by skill-manager; it is left alone."))
+            continue
+        before = len(ops)
+        generated[role.name] = {"files": _three_way(role.name, agents_dir, entry["files"] if entry else {},
+                                                    local, wanted, ops, skipped, "role")}
+        if len(ops) > before:
+            ctx.contents[ops[-1].path] = content
+    for name, entry in sorted(prev_roles.items()):
+        if prev_dir == agents_dir and name in generated:
+            continue
+        local = {rel: file_hash(path) for rel in entry["files"]
+                 if (path := _inside(ctx.root, f"{prev_dir}/{rel}")).is_file()}
+        _three_way(name, prev_dir, entry["files"], local, {}, ops, skipped, "role")
+    return agents_dir, generated
 
 
 def plan_project(vault_root: Path, project_root: Path, targets: Sequence[str], *, profile: Profile | None = None,
@@ -403,11 +477,13 @@ def plan_project(vault_root: Path, project_root: Path, targets: Sequence[str], *
         raise SkillError("Choose at least one --target.", "usage.error", "usage")
     profile = profile if profile is not None else load_profile(vault)
     found, _diags = scan_vault(vault, parse_front_matter=parse_front_matter, ignore=ignore)
+    roles, role_diags = scan_roles(vault, parse_front_matter=parse_front_matter)
     by_name: dict[str, list[SkillInfo]] = {}
     for skill in found:
         by_name.setdefault(skill.name, []).append(skill)
-    ctx = _Ctx(vault=vault, root=root, profile=profile, skills=by_name,
-               vault_display=_rel(vault, root) if within(root, vault) else vault.as_posix(), diags=[], contents={})
+    ctx = _Ctx(vault=vault, root=root, profile=profile, skills=by_name, roles=roles,
+               vault_display=_rel(vault, root) if within(root, vault) else vault.as_posix(), diags=list(role_diags),
+               contents={})
     before = read_mounts(vault)
     after = dict(before)
     plans: list[TargetPlan] = []
@@ -464,7 +540,7 @@ def apply_project(plan: ProjectPlan) -> None:
                     atomic_write(path, plan.contents[op.path], exclusive=op.expected_hash is None)
                 except FileExistsError as exc:
                     raise _changed(op.path) from exc
-        for mount in sorted({op.dir for op in target.ops if op.op == "delete"}):
+        for mount in sorted({op.dir for op in target.ops if op.op == "delete" and op.kind == "skill"}):
             _prune_dirs(_inside(root, mount))
         if target.config is not None:
             atomic_write(_inside(root, target.config.path), plan.contents[target.config.path])

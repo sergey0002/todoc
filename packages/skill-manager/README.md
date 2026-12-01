@@ -42,9 +42,9 @@ environment `SKILL_MANAGER_VAULT`).
 
 | Command | What it does |
 |---|---|
-| `tree [--within S] [--query Q] [--all] [--max-depth N] [--text]` | Slice of the vault; deeper sections fold with a cascading count. |
-| `router [--parent S] [--all]` | Direct children of a section: sections first, then skills (descriptions only). |
-| `read --path P [--line-range N-M] [--budget N]` | Hash-checked body of one skill, cut by lines and characters. |
+| `tree [--within S] [--query Q] [--all] [--max-depth N] [--text] [--role R]` | Slice of the vault; deeper sections fold with a cascading count. |
+| `router [--parent S] [--all] [--role R]` | Direct children of a section: sections first, then skills (descriptions only). |
+| `read --path P [--line-range N-M] [--budget N] [--role R]` | Hash-checked body of one skill, cut by lines and characters; a skill outside the role is `roles.skill_not_allowed` (exit 4). |
 | `install --src DIR --into S [--skill N] [--adopt] [--update] [--prune] [--force-conflicts]` | Import skills; never overwrites; records `.skill-manager/lock.json`. |
 | `check [--skill N]` | Read-only update status of every installed skill. |
 | `attach --package DIR --to DIR --name N [--set KEY=VALUE] [--force]` | Install a dispatcher skill into `.claude/skills`, `.agents/skills`, ... |
@@ -52,6 +52,7 @@ environment `SKILL_MANAGER_VAULT`).
 | `index [--format markdown\|agents-md] [--write FILE] [--command C]` | Derived table of contents or an AGENTS.md block. |
 | `validate [--index FILE] [--strict] [--format json\|sarif]` | Scanner findings, duplicates, a stale index; SARIF 2.1.0 on request. |
 | `project --target claude\|opencode\|kilo [--target ...] [--project-root DIR]` | Mount skills into harnesses by `.skill-manager/profile.json`; see below. |
+| `role list`, `role show --name R` | Roles of the vault and the skills each may use. |
 
 Writing commands (`install`, `attach`, `project`, `index --write`) show a plan with a
 `plan_hash`; add `--apply --if-hash <plan_hash>` to write exactly what was
@@ -111,6 +112,56 @@ characters per description). Warnings: `skills.budget_exceeded`,
 `skills.mount_unmanaged`. The vault and the project usually share one
 repository; a lock records one project root per target.
 
+## Roles
+
+A role is `<vault>/roles/<name>/ROLE.md`: front matter plus the role prompt
+as the body. The link goes from the role to its skills, as in every harness;
+`SKILL.md` may only hint at roles in `metadata.roles`.
+
+```markdown
+---
+name: reviewer
+description: Reviews changes for correctness, security and regressions.
+mode: subagent              # primary | subagent
+model: sonnet               # passed to the harness as is
+skills: ["coding/review/*"] # allow masks over vault paths or skill names; absent = all
+deny: ["coding/review/adr"] # deny wins
+tools: [Read, Grep, Glob]   # passed to the harness as is (not to OpenCode V2)
+targets: [claude, opencode] # default: every target of the run
+---
+Review the current changes. List findings by severity with file and line.
+```
+
+`tree --role`, `router --role` and `read --role` filter for the dispatcher (a
+soft filter). The harness enforces access through the agent files `project`
+writes next to the mounts:
+
+| Target | Agent file | Skills of the role |
+|---|---|---|
+| Claude Code | `.claude/agents/<name>.md` | `skills:` preloads mounted role skills when there are at most 8; otherwise the body points to `tree --role` / `read --role` |
+| OpenCode | `.opencode/agents/<name>.md` | `permissions:` — `skill * deny`, then `allow` for each role skill |
+| Kilo | `.kilo/agent/<name>.md` | `permission.skill` — `"*": deny`, then `allow` for each role skill |
+
+When some role skills stay behind the dispatcher, the agent body tells the
+agent how to reach them (`tree_command`, `role_read_command` in the
+profile), and the dispatcher skill named by `dispatcher` is allowed too.
+Agent files are tracked in the lock like mounts: a hand edit is kept
+(`local_edit`), a foreign file is left alone (`unmanaged`), a removed role
+loses its file. `validate` reports broken roles (`roles.*` errors) and masks
+that match nothing or unknown targets (warnings).
+
+A starter set to copy and adapt (prompts are yours; the package ships none):
+
+| Role | Mode | Typical `skills` |
+|---|---|---|
+| orchestrator | primary | routing and planning skills, the dispatcher |
+| planner | subagent | `process/*plan*`, brainstorming |
+| coder | subagent | `coding/*` without review |
+| debugger | subagent | systematic debugging, test-driven development |
+| reviewer | subagent | `coding/review/*` |
+| kb-curator | subagent | knowledge-base skills (`kb/*`) |
+| session-analyst | subagent | session mining and diagnostics skills |
+
 ## Python API
 
 ```python
@@ -165,6 +216,10 @@ plan_project(vault_root, project_root, targets, *, profile=None, parse_front_mat
 apply_project(plan) -> None
 get_target(name) -> Target;  target_names() -> tuple[str, ...]
 read_mounts(vault_root) -> dict;  write_mounts(vault_root, mounts) -> None
+scan_roles(vault_root, *, parse_front_matter=None) -> tuple[list[Role], list[Diagnostic]]
+find_role(roles, diagnostics, name) -> Role;  role_allows(role, skill) -> bool
+filter_for_role(skills, role) -> list[SkillInfo];  ensure_allowed(role, skill) -> None
+role_checks(roles, skills, known_targets) -> list[Diagnostic]
 ```
 
 `scan_vault` accepts two ports: `parse_front_matter` (full text of `SKILL.md`

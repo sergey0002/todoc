@@ -65,6 +65,7 @@ todoc --root demo skills tree --vault skill --limit 1000
 | `index` (оглавление и блок AGENTS.md) | Оглавление хранилища в todoc — живой `skills tree`; производные файлы пишутся только по явному решению. |
 | `validate --strict`, SARIF | `validate --all` todoc проверяет хранилище стандартными правилами сканера; строгие проверки и SARIF доступны через `skill-manager validate`. |
 | `project` и профиль `.skill-manager/profile.json` (монтирование `copy`/`shim`/`dispatch` в Claude Code, OpenCode, Kilo; видимость `on`/`name-only`/`user-only`/`off`; отчёт о бюджете листинга) | Фаза D плана: пишет нативные файлы харнесов вне датасета; запускается как `skill-manager project --vault demo/skills --target claude`. Обёртка `shim` по умолчанию зовёт `skill-manager read`; для todoc в профиле задаётся `read_command`. |
+| Роли `roles/<name>/ROLE.md`, `role list\|show`, `tree\|router\|read --role`, файлы агентов (`.claude/agents`, `.opencode/agents`, `.kilo/agent`) | Фаза D плана: роли и их проекция — механика скилов; todoc получит `--role` через адаптер, когда понадобится в контракте агента. |
 
 Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
 `tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо
