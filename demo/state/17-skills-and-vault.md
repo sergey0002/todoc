@@ -67,6 +67,7 @@ todoc --root demo skills tree --vault skill --limit 1000
 | `project` и профиль `.skill-manager/profile.json` (монтирование `copy`/`shim`/`dispatch` в Claude Code, OpenCode, Kilo; видимость `on`/`name-only`/`user-only`/`off`; отчёт о бюджете листинга) | Фаза D плана: пишет нативные файлы харнесов вне датасета; запускается как `skill-manager project --vault demo/skills --target claude`. Обёртка `shim` по умолчанию зовёт `skill-manager read`; для todoc в профиле задаётся `read_command`. |
 | Роли `roles/<name>/ROLE.md`, `role list\|show`, `tree\|router\|read --role`, файлы агентов (`.claude/agents`, `.opencode/agents`, `.kilo/agent`) | Фаза D плана: роли и их проекция — механика скилов; todoc получит `--role` через адаптер, когда понадобится в контракте агента. |
 | `enable\|disable`, `profile`, варианты `variant add\|list\|activate`, `metadata.version` и `source.rev` в `check` | Фаза D плана: состояние хранится в `.skill-manager/profile.json` хранилища; в todoc скил выключают мьютом `!` или `disabled_harness` проекта, а профиль пакета todoc пока не читает. |
+| `eval show\|export\|import`, проверка `evals/evals.json` и `evals/triggers.json` (`skills.evals_*`) | Фаза D плана: todoc не вызывает `validate_vault` пакета, поэтому `todoc validate` эти наборы не проверяет; файлы `evals/` переносятся `install` вместе со скилом. |
 
 Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
 `tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо

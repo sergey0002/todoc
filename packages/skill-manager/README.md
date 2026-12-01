@@ -56,6 +56,7 @@ environment `SKILL_MANAGER_VAULT`).
 | `enable\|disable skill\|rule\|role NAME [--role R] [--target T]` | Switch an item in the profile; skill files stay untouched. |
 | `variant add --skill X --label L [--from DIR]`, `variant list`, `variant activate X@L` | Alternative folders of a skill; `project` mounts the active one. |
 | `profile` | Effective state: disabled items (mutes as `source: mute`) and active variants. |
+| `eval show --skill X`, `eval export --skill X --format agentskills\|skillgrade\|promptfoo [--variants main,b] --out DIR`, `eval import --skill X --report PATH [--variant L]` | Evaluation sets: check, export to an external runner, import its report with a recommendation. |
 
 Writing commands (`install`, `attach`, `project`, `index --write`) show a plan with a
 `plan_hash`; add `--apply --if-hash <plan_hash>` to write exactly what was
@@ -188,6 +189,46 @@ X@L` records the label in the profile (`X@main` returns to the vault folder),
 and `project` mounts the active folder — a `shim` points `read` at the
 variant path, which `read --path` accepts.
 
+## Evaluations
+
+skill-manager keeps and checks test sets; external runners execute them.
+Files of a skill (in the lock, never mounted into harnesses):
+
+- `evals/evals.json` — quality tests in the Agent Skills / skill-creator
+  format: `skill_name` (the skill name), `evals[]` with integer `id`,
+  `prompt`, `expected_output`, optional `files` (inside the skill folder) and
+  `expectations` (skill-creator) or `assertions` (agentskills.io).
+- `evals/triggers.json` — trigger phrases: `should`, `should_not` and
+  `near_miss` (`{"query", "skill"}` — a phrase that belongs to a neighbouring
+  skill); the skill-creator list `[{"query", "should_trigger"}]` is accepted
+  too.
+
+`validate` reports broken sets with the file and the field
+(`location.field`, e.g. `evals[1].prompt`): `skills.evals_invalid`,
+`skills.evals_duplicate`, `skills.evals_file_missing`,
+`skills.evals_skill_name`; an unknown neighbour is the warning
+`skills.evals_neighbour`.
+
+`eval export` (preview first) writes a runner workspace with every variant
+(`main` is the vault folder):
+
+| Format | Workspace |
+|---|---|
+| `agentskills` | `variants/<label>/<skill>/`, `evals/` and `evals/eval_queries.json` for skill-creator / agentskills.io scripts. |
+| `skillgrade` | `variants/<label>/eval.yaml` (one task per test, `llm_rubric` grader); trigger phrases only as `eval_queries.json` (`skills.evals_format_gap`). |
+| `promptfoo` | `promptfooconfig.yaml` with one `anthropic:claude-agent-sdk` provider per variant (`working_dir: ./variants/<label>`) and one test per trigger phrase: `skill-used` for `should`, `not-skill-used` for `should_not` and `near_miss`; quality tests get `skill-used` plus `llm-rubric`. |
+
+`eval import` reads a skill-creator `benchmark.json`
+(`run_summary.with_skill.pass_rate.mean`, the `without_skill` baseline gives
+`delta`), a promptfoo results file (pass rate per provider label
+`<skill>@<label>`) or skillgrade reports (mean `pass_rate`), stores the
+record in `.skill-manager/evals/<skill>/<date>-<format>-<hash>.json` on
+`--apply` and recommends by the profile thresholds `"evals": {"keep": 0.7,
+"rework": 0.5}`: `keep`, `rework` or `remove` per variant, and
+`variant activate X@L` when the best variant is not the active one. Nothing
+is activated automatically. Trigger tests make sense for `copy` and `shim`
+mounts: a skill served through a dispatcher looks to runners like a CLI call.
+
 ## Python API
 
 ```python
@@ -250,6 +291,9 @@ plan_profile_change(vault_root, mutate) -> ProfileChange;  apply_profile_change(
 list_variants(vault_root) -> dict[str, list[str]];  variant_info(vault_root, skill, label) -> SkillInfo
 plan_variant_add(vault_root, skill, label, source=None) -> VariantPlan;  apply_variant_add(plan) -> None
 git_rev(path) -> str | None
+load_evals(vault_root, skill, known_skills=()) -> tuple[EvalSet, list[Diagnostic]]
+plan_export(vault_root, skill, fmt=, out=, labels=("main",)) -> ExportPlan;  apply_export(plan) -> None
+plan_import(vault_root, skill_name, report, profile=, variant=None) -> ImportPlan;  apply_import(plan) -> None
 ```
 
 `scan_vault` accepts two ports: `parse_front_matter` (full text of `SKILL.md`

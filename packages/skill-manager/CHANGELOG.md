@@ -8,6 +8,14 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- Evaluations (phase D): `evals/evals.json` (skill-creator `expectations`
+  or agentskills `assertions`) and `evals/triggers.json` checks in
+  `validate` with the field in `location.field` (`skills.evals_*`);
+  `eval show`, `eval export --format agentskills|skillgrade|promptfoo`
+  (promptfoo: one test per trigger phrase with `skill-used` /
+  `not-skill-used`), `eval import` of skill-creator `benchmark.json`,
+  promptfoo results and skillgrade reports into `.skill-manager/evals/` with
+  a threshold recommendation (profile `evals.keep` / `evals.rework`).
 - State, versions and variants (phase D): `enable|disable skill|rule|role`
   with `--role` / `--target` scopes in the profile list `disabled` (skill
   files untouched; `tree`, `router` and `project` honour it; mutes show as
