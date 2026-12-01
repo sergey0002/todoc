@@ -3326,6 +3326,7 @@ Options:
   --output [json|table|markdown]  [default: json]
   --no-input
   --all
+  --lint                          Add skill quality warnings (skills.lint_*) of the skills vaults.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.

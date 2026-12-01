@@ -3,9 +3,9 @@ id: doc:ideas/unified-tags-and-tag-graph.md
 title: "Идея: сквозная система тегов (todoc tags, граф связей по тегам, двухшаговая разметка и фильтр --tag-in во всех выборках)"
 doc_type: idea
 lang: ru
-status: planned
+status: done
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [ideas, idea, tags, graph, search, navigation, cli, теги]
 related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[folder-config]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[теги-документов-как-aliases-поиска--tags-upd
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/unified-tags-and-tag-graph.md`
-- Статус: `planned` (каталог и запись тегов — фаза B [сводного плана](../plan/overview-tags-reanchor.md))
+- Статус: `done` (каталог и запись тегов реализованы в фазе B [сводного плана](../plan/overview-tags-reanchor.md), 2026-12-01)
 
 ## Суть
 

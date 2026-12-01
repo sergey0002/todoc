@@ -17,6 +17,9 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   `validate --lint` adds `skills.lint_when`, `skills.lint_description_short`,
   `skills.lint_body_long` and `skills.lint_no_example` warnings;
   `validate --format agnix` prints the agnix JSON report shape.
+- A skill path may omit the `!` mute mark on any segment, not only the
+  first: `read --path coding/legacy` and `enable skill coding/legacy` find
+  `coding/!legacy`; an exact path still wins.
 - Rules (phase D): `rules/<name>/RULE.md` with `activation`
   (`always|globs|description|manual`), `globs`, `roles`, `priority`;
   `rule list [--role R]` (the `always` rules plus the rules of the role) and

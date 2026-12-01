@@ -48,8 +48,15 @@ def parse_line_range(line_range: str) -> tuple[int, int]:
     return start, end
 
 
+def _unmuted(path: str) -> str:
+    return "/".join(part.lstrip("!") for part in path.split("/"))
+
+
 def resolve_skill(skills: Sequence[SkillInfo], findings: Sequence[Diagnostic], scope: str) -> SkillInfo:
     """Skill at ``scope`` (vault-relative; a trailing ``SKILL.md`` and the mute mark are optional).
+
+    The mute mark may sit on any segment: ``coding/legacy`` finds ``coding/!legacy`` and
+    ``!coding/legacy``; an exact path wins over a muted one.
 
     A scanner finding for that ``SKILL.md`` turns into its own code (incomplete);
     otherwise a missing skill is ``skills.not_found``.
@@ -58,7 +65,9 @@ def resolve_skill(skills: Sequence[SkillInfo], findings: Sequence[Diagnostic], s
     if wanted.name == "SKILL.md":
         wanted = wanted.parent
     path = wanted.as_posix()
-    skill = next((item for item in skills if item.path in (path, f"!{path}")), None)
+    bare = _unmuted(path)
+    skill = next((item for item in skills if item.path == path), None) or next(
+        (item for item in skills if _unmuted(item.path) == bare), None)
     if skill is not None:
         return skill
     issue = next((item for item in findings

@@ -97,7 +97,7 @@ from todoc.application.temporal import InvalidInstant, timeline as build_timelin
 from todoc.domain.models import WritePlan
 from todoc.application.validator import (_basename_index, is_skill_source, _check_meta_fields, _doc_types_of,
                                          _entity_types_of, _load_schemas, _wikilink_candidates,
-                                         stable_id, validate_tag_list)
+                                         skills_lint_diagnostics, stable_id, validate_tag_list)
 from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
                                     TagTarget, plan_tag_write, plan_tags, resolve_tag_target, tag_catalog)
 from todoc.application.sync import sync_files
@@ -615,13 +615,17 @@ def scan(roots: tuple[str, ...], output: str, no_input: bool) -> None:
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--all", "all_", is_flag=True)
-def validate(roots: tuple[str, ...], output: str, no_input: bool, all_: bool) -> None:
+@click.option("--lint", is_flag=True, help="Add skill quality warnings (skills.lint_*) of the skills vaults.")
+def validate(roots: tuple[str, ...], output: str, no_input: bool, all_: bool, lint: bool) -> None:
     """Detailed file/rule/location report."""
     reports = []
     collected: list[dict[str, Any]] = []
     has_error = False
     for ctx in _contexts(roots):
         _f, documents, _r, _rel, diagnostics = _scan_sources(ctx)
+        if lint:
+            diagnostics = [*diagnostics, *skills_lint_diagnostics(ctx.dataset_id, ctx.root,
+                                                                  ignore_matcher=ctx.ignore_matcher)]
         errors = [d for d in diagnostics if d.get("severity") == "error"]
         if errors:
             has_error = True
