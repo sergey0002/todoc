@@ -1515,9 +1515,36 @@ AGENTS.md между маркерами `<!-- skill-manager:rules -->`.
 - Варианты: `<vault>/.skill-manager/variants/<skill>@<label>/` — вне скана vault;
   `variant add|list|activate`; `project` монтирует активный вариант.
 
+**Детализация (ревизия 5, 2026-12-01).**
+- `profile.py` — `Disabled(kind, name, role, target)`, `Profile.disabled`,
+  `Profile.variants`, `Profile.is_disabled(kind, name, *, role, target)`
+  (запись без `role`/`target` действует везде, с ними — только там);
+  `plan_profile_change(vault, mutate) -> ProfileChange` и
+  `apply_profile_change(change)` — preview/apply с CAS, неизвестные ключи
+  сохраняются.
+- `variants.py` — `.skill-manager/variants/<skill>@<label>/` (вне скана),
+  `list_variants`, `variant_info`, `resolve_variant_path` (для `read`),
+  `plan_variant_add`/`apply_variant_add`; метка `main` — папка vault;
+  коды `skills.variant_label`, `skills.variant_not_found`.
+- `install.py` — `git_rev(path)` читает коммит из `.git` (HEAD, loose ref,
+  `packed-refs`, `gitdir:` worktree) без процесса git → `source.rev` в lock;
+  `check` отдаёт `version` (`metadata.version`) и `rev`.
+- `project.py` — выключенный скил не монтируется и не попадает в агентов
+  ролей (с учётом `--role`/`--target`), выключенная роль не получает агента,
+  активный вариант монтируется вместо папки vault.
+- `cli.py` — `enable|disable skill|rule|role NAME [--role] [--target]`,
+  `profile`, `variant add|list|activate`; `tree`/`router` скрывают выключенное
+  (`--all` показывает); `enable` заглушённого скила → `skills.muted`.
+
+- [x] **Шаг 1:** профиль — разбор, области действия, preview/apply/CAS.
+- [x] **Шаг 2:** `git_rev` и `version`/`rev` в `check`.
+- [x] **Шаг 3:** варианты — API, CLI, проекция активного варианта.
+- [x] **Шаг 4:** CLI, README («State, versions and variants»), CHANGELOG,
+  тесты приёмки в `tests/test_state.py`.
+
 **Критерии приёмки:**
-- [ ] `disable skill X` не меняет ни одного файла скила и не ломает `install --update`.
-- [ ] `variant activate X@b` → `project` монтирует вариант `b`; `variant activate X@main` возвращает исходный.
+- [x] `disable skill X` не меняет ни одного файла скила и не ломает `install --update`.
+- [x] `variant activate X@b` → `project` монтирует вариант `b`; `variant activate X@main` возвращает исходный.
 
 ### Задача 18: слой оценки (evals) без собственного раннера
 
@@ -2077,6 +2104,25 @@ OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 
   предупреждение `roles.tools_not_projected`.
 - `rules` роли читаются и хранятся, проекция — в Задаче 16.
 - В todoc `--role` не выставлен (строка в таблице `docs/state/17`).
+
+#### Задача 17 — включение/выключение, версии и варианты (2026-12-01)
+
+Сделано: `enable|disable` с областями `--role`/`--target`, `profile`,
+версии (`metadata.version`, `source.rev`) в `check`, варианты и их
+монтирование. Пакет: 147 тестов, покрытие 100 %, `mypy --strict`, изоляция.
+Приёмка (`tests/test_state.py`): после `disable skill review` байты папки
+скила и lock не изменились, `install --update` из источника даёт `modify`
+без конфликтов; `variant activate review@b` → `project` монтирует тело
+варианта (copy) и путь варианта в `shim`, `review@main` возвращает исходное.
+
+Отклонения:
+- `disable rule` пишет запись в профиль, но правил ещё нет: учёт — в
+  Задаче 16.
+- `read` выключенного скила не запрещён: профиль фильтрует `tree`/`router`
+  и проекцию, как сказано в плане; прямое чтение по пути остаётся.
+- `source.rev` записывается только для источника внутри git-checkout;
+  `install` из архива или папки без `.git` пишет lock без `rev`.
+- Профиль пакета todoc не читает (строка в таблице `docs/state/17`).
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
