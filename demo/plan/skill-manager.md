@@ -1175,15 +1175,15 @@ def splice_block(text: str, block: str) -> str   # заменяет содерж
 Vercel: индекс в AGENTS.md (100 %) обошёл скилы, которые агент должен
 вызвать сам (53–79 %).
 
-- [ ] **Шаг 1:** падающие тесты: скил `git-rebase` с описанием «rebase в git» при разделе
+- [x] **Шаг 1:** падающие тесты: скил `git-rebase` с описанием «rebase в git» при разделе
   `coding/git` (alias `git`) → первый кандидат `coding/git`, `ambiguous is False`; два раздела с
   одинаковым счётом → `ambiguous is True`; повтор имени → `duplicate_of` заполнен;
   `render_index` идемпотентен (два вызова на одной ФС дают равные строки) и включает новый
   скил после его добавления; `splice_block` дважды подряд даёт тот же текст, а текст вне
   маркеров не меняется.
-- [ ] **Шаг 2:** `pytest tests/test_place_index.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(place,index): deterministic placement and derived index`.
+- [x] **Шаг 2:** `pytest tests/test_place_index.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(place,index): deterministic placement and derived index`.
 
 ### Задача 11: standalone CLI, `validate`, релиз 0.1.0
 
@@ -1815,6 +1815,34 @@ todoc, раздел, одиночный скил, весь `demo`), пять ф�
   корень уже учтён через подстановку в `source_hash`; хост добавит свои поля.
 - **Коммит** `feat(skill-manager): dispatcher package installer`: область
   `(skill-manager)` по I7 вместо `(attach)`.
+
+**Задача 10 — выполнена (2026-12-01).** В пакете появились `place.py`
+(`Placement`, `PlacementResult`, `suggest_sections`, `tokens`) и `index.py`
+(`render_index`, `splice_block`, константы `DERIVED`, `BEGIN`, `END`,
+`LIST_LIMIT = 30`). Шаг 2 — `ImportError`. Шаг 4: пакет — 97 passed, покрытие
+100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0. Прогон на
+`demo/skills`: оглавление — 59 строк, блок AGENTS.md — три раздела верхнего
+уровня без перечня скилов (их 31 > 30), повтор имени `package-install` →
+`duplicate_of: coding/env/package-install`.
+Отклонения:
+- **Кандидаты `suggest_sections`** — разделы с `.config.json` плюс любой
+  раздел, где уже лежит скил (у раздела без метаданных считаются только
+  соседи). Каждый токен считается один раз на поле; токен и в `aliases`, и в
+  `tags` идёт как `alias:`. Улики упорядочены: alias/tag, title, description,
+  sibling, внутри — по алфавиту.
+- **`duplicate_of`** заполнен → `candidates == []` и `ambiguous is True`
+  (буквально по правилу «кандидатов нет»).
+- **`render_index`:** корневые скилы идут сразу под `# Skills`; раздел без
+  `title` — заголовок `## <path>`; мьютнутые скилы (только при `show_all`)
+  помечены ` [muted]`. Новый параметр `command` (по умолчанию `skill-manager`)
+  задаёт префикс подсказок `tree --within` / `read` в блоке AGENTS.md — todoc
+  передаст `todoc skills`. Строка раздела в блоке:
+  `` - `<path>/` — <title>: <description> (N skills) ``.
+- **`splice_block`:** блок без маркеров, только один маркер или `end` раньше
+  `begin` → `skills.index_markers` (validation, новый код). Пустой текст →
+  ровно блок; при дописывании блок отделяется пустой строкой.
+- **Коммит** `feat(skill-manager): deterministic placement and derived index`:
+  область `(skill-manager)` по I7 вместо `(place,index)`.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
