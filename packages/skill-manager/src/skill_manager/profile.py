@@ -13,6 +13,8 @@ Format (every key optional)::
      "role_read_command": "skill-manager read --vault {vault} --role {role} --path <path>",
      "rule_read_command": "skill-manager rule read --vault {vault} --name {name}",
      "evals": {"keep": 0.7, "rework": 0.5},
+     "scanners": [{"name": "cisco", "cmd": ["skill-scanner", "scan", "{path}", "--format", "sarif"],
+                   "timeout": 300}],
      "dispatcher": "<name of the dispatcher skill installed by attach>",
      "visibility": {"<skill name>": "on" | "name-only" | "user-only" | "off"},
      "disabled": [{"kind": "skill" | "rule" | "role", "name": "...", "role": "<only for this role>",
@@ -46,6 +48,7 @@ from skill_manager.errors import SkillError
 from skill_manager.fsio import atomic_write
 from skill_manager.hashing import canonical_hash, file_hash
 from skill_manager.scan import SERVICE_DIR
+from skill_manager.scanners import Scanner, parse_scanners
 
 PROFILE_NAME = "profile.json"
 SCHEMA_VERSION = 1
@@ -102,6 +105,8 @@ class Profile:
     #: eval score thresholds: >= keep — keep, >= rework — rework, below — remove (a recommendation only)
     eval_keep: float = 0.7
     eval_rework: float = 0.5
+    #: external security scanners run by ``install`` and ``check`` (none by default: no external process)
+    scanners: tuple[Scanner, ...] = ()
 
     def is_disabled(self, kind: Kind, name: str, *, role: str | None = None, target: str | None = None) -> bool:
         """An entry applies when it is not narrowed or narrowed to exactly this role / target."""
@@ -198,7 +203,7 @@ def parse_profile(data: Any) -> Profile:
     if not isinstance(targets, dict):
         raise ValueError("targets must be an object")
     keep, rework = _thresholds(data.get("evals"))
-    return Profile(eval_keep=keep, eval_rework=rework,
+    return Profile(eval_keep=keep, eval_rework=rework, scanners=parse_scanners(data.get("scanners")),
                    read_command=_text(data, "read_command", "") or DEFAULT_READ_COMMAND,
                    tree_command=_text(data, "tree_command", "") or DEFAULT_TREE_COMMAND,
                    role_read_command=_text(data, "role_read_command", "") or DEFAULT_ROLE_READ_COMMAND,

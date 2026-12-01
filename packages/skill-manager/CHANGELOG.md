@@ -8,6 +8,15 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- Scanners and lint (phase D): external SARIF scanners from the profile
+  (`scanners: [{name, cmd, timeout}]`, `{path}` / `{output}` placeholders)
+  run in `install` and `check` only when configured; the preview shows
+  `findings` and `scans`, `LockEntry.scans` keeps the summaries,
+  `install --apply --fail-on LEVEL` refuses with `skills.scan_blocked`
+  (exit 5), a broken scanner is the warning `skills.scan_failed`.
+  `validate --lint` adds `skills.lint_when`, `skills.lint_description_short`,
+  `skills.lint_body_long` and `skills.lint_no_example` warnings;
+  `validate --format agnix` prints the agnix JSON report shape.
 - Rules (phase D): `rules/<name>/RULE.md` with `activation`
   (`always|globs|description|manual`), `globs`, `roles`, `priority`;
   `rule list [--role R]` (the `always` rules plus the rules of the role) and

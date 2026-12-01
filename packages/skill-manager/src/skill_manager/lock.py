@@ -38,6 +38,8 @@ class LockEntry:
     path: str
     source: dict[str, str]
     files: dict[str, str]
+    #: scanner summaries of the recorded files (``scanner``, ``version``, ``verdict``, ``max_severity``, ``findings``)
+    scans: tuple[dict[str, Any], ...] = ()
 
 
 def lock_path(vault_root: Path) -> Path:
@@ -71,7 +73,11 @@ def read_lock(vault_root: Path) -> dict[str, LockEntry]:
         try:
             if not isinstance(raw, dict):
                 raise ValueError("entry is not an object")
-            entries[key] = LockEntry(path=key, source=_strings(raw.get("source")), files=_strings(raw.get("files")))
+            scans = raw.get("scans", [])
+            if not isinstance(scans, list) or not all(isinstance(scan, dict) for scan in scans):
+                raise ValueError("scans must be a list of objects")
+            entries[key] = LockEntry(path=key, source=_strings(raw.get("source")), files=_strings(raw.get("files")),
+                                     scans=tuple(scans))
         except ValueError as exc:
             raise _invalid(path, f"entry {key!r}: {exc}") from exc
     return entries
@@ -101,7 +107,8 @@ def _write_raw(vault_root: Path, data: Mapping[str, Any]) -> None:
 def write_lock(vault_root: Path, entries: Mapping[str, LockEntry]) -> None:
     """Write the skills section atomically with sorted keys (a stable, reviewable diff); mounts are kept."""
     data = _raw(vault_root)
-    data["skills"] = {key: {"source": entry.source, "files": entry.files} for key, entry in entries.items()}
+    data["skills"] = {key: {"source": entry.source, "files": entry.files,
+                            **({"scans": list(entry.scans)} if entry.scans else {})} for key, entry in entries.items()}
     _write_raw(vault_root, data)
 
 

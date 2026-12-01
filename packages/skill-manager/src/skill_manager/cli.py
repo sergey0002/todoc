@@ -18,7 +18,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict
+from collections.abc import Mapping
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
@@ -27,21 +28,23 @@ import click
 from skill_manager import __version__
 from skill_manager.attach import apply_attach, plan_attach
 from skill_manager.errors import SkillError
+from skill_manager.evals import FORMATS, apply_export, apply_import, load_evals, plan_export, plan_import
 from skill_manager.fsio import atomic_write
 from skill_manager.hashing import canonical_hash
 from skill_manager.index import render_index, splice_block
 from skill_manager.install import apply_install, check_updates, plan_install
+from skill_manager.lock import read_lock
 from skill_manager.model import Diagnostic, SectionMeta, SkillInfo
 from skill_manager.paths import within
 from skill_manager.place import suggest_sections
-from skill_manager.evals import FORMATS, apply_export, apply_import, load_evals, plan_export, plan_import
 from skill_manager.profile import KINDS, Profile, ProfileChange, apply_profile_change, load_profile, \
     plan_profile_change
 from skill_manager.project import apply_project, plan_project
-from skill_manager.rules import Rule, find_rule, rules_for_role, scan_rules
 from skill_manager.read import DEFAULT_BUDGET, read_skill, resolve_skill
 from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, scan_roles
+from skill_manager.rules import Rule, find_rule, rules_for_role, scan_rules
 from skill_manager.scan import check_duplicates, scan_vault
+from skill_manager.scanners import SEVERITIES, ScanResult, blocking, findings_rows, run_scanners
 from skill_manager.sections import load_section_meta
 from skill_manager.targets import target_names
 from skill_manager.tree import (
@@ -53,7 +56,7 @@ from skill_manager.tree import (
     section_dicts,
     vault_counts,
 )
-from skill_manager.validate import has_errors, to_sarif, validate_vault
+from skill_manager.validate import has_errors, to_agnix, to_sarif, validate_vault
 from skill_manager.variants import MAIN, apply_variant_add, check_label, list_variants, plan_variant_add, \
     resolve_variant_path, variant_rel
 
@@ -220,28 +223,61 @@ def read(vault: Path, scope: str, line_range: str | None, budget: int, role_name
 @click.option("--update", is_flag=True, help="Patch installed skills (three-way, local edits kept).")
 @click.option("--prune", is_flag=True, help="With --update: delete files removed upstream.")
 @click.option("--force-conflicts", is_flag=True, help="Apply the rest and leave conflicting files untouched.")
+@click.option("--fail-on", type=click.Choice(SEVERITIES), default=None,
+              help="With --apply: refuse when a configured scanner reports a finding at or above this severity.")
 @_apply_options
 def install(vault: Path, src: Path, section: str, skill: str | None, adopt: bool, update: bool, prune: bool,
-            force_conflicts: bool, apply_: bool, if_hash: str | None) -> None:
+            force_conflicts: bool, fail_on: str | None, apply_: bool, if_hash: str | None) -> None:
     vault = vault.resolve()
     section_root = vault / section
     if not within(vault, section_root):
         raise SkillError(f"Section is outside the vault: {section}", "access.outside_data_root", "access")
     plan = plan_install(src, section_root, vault_root=vault, skill=skill, adopt=adopt, update=update, prune=prune)
     _cas(if_hash, plan.plan_hash)
+    scanners = load_profile(vault).scanners
+    scans = run_scanners(scanners, {rel: plan.scan_dirs[rel] for rel in plan.lock_entries}) if scanners else {}
+    blocked = blocking(scans, fail_on) if fail_on else []
+    if apply_ and blocked:
+        raise SkillError(f"Scanners found {len(blocked)} finding(s) at or above {fail_on}; nothing was installed.",
+                         "skills.scan_blocked", "conflict")
+    scan_diags = _scan_diags(scans)
+    plan = replace(plan, scans={rel: [r.summary() for r in found] for rel, found in scans.items()})
     diags = apply_install(plan, force_conflicts=force_conflicts) if apply_ else []
+    extra = {"findings": findings_rows(scans), "scans": plan.scans} if scanners else {}
+    if fail_on:
+        extra["blocked"] = blocked
     _done("install", {"imported": plan.imported, "adopted": plan.adopted, "skipped": plan.skipped,
                       "manifest": plan.manifest,
                       "updates": {name: [asdict(op) for op in ops] for name, ops in plan.updates.items()},
-                      "conflicts": plan.conflicts, "plan_hash": plan.plan_hash, "applied": apply_}, diags)
+                      "conflicts": plan.conflicts, "plan_hash": plan.plan_hash, "applied": apply_, **extra},
+          [*scan_diags, *diags])
+
+
+def _scan_diags(scans: Mapping[str, list[ScanResult]]) -> list[Diagnostic]:
+    return [{"code": "skills.scan_failed", "severity": "warning", "path": rel,
+             "message": f"Scanner {r.scanner!r} failed: {r.error}", "location": {}, "evidence": "",
+             "suggested_fixes": []} for rel, found in scans.items() for r in found if r.verdict == "failed"]
 
 
 @main.command(help=COMMANDS["check"])
 @_vault_option
 @click.option("--skill", default=None, help="Only this skill.")
 def check(vault: Path, skill: str | None) -> None:
-    rows = check_updates(vault.resolve())
-    _done("check", [r for r in rows if skill is None or r["skill"] == skill])
+    vault = vault.resolve()
+    rows = [r for r in check_updates(vault) if skill is None or r["skill"] == skill]
+    scanners = load_profile(vault).scanners
+    diags: list[Diagnostic] = []
+    if scanners:  # scan the incoming source of every skill with an update
+        lock = read_lock(vault)
+        sources = {r["path"]: lock[r["path"]].source for r in rows if r["status"] == "update_available"}
+        folders = {rel: Path(src.get("uri", "")) / src.get("subpath", ".") for rel, src in sources.items()}
+        scans = run_scanners(scanners, folders)
+        diags = _scan_diags(scans)
+        for row in rows:
+            found = scans.get(row["path"], [])
+            row["scans"] = [r.summary() for r in found]
+            row["findings"] = findings_rows({row["path"]: found})
+    _done("check", rows, diags)
 
 
 def _substitutions(pairs: tuple[str, ...]) -> dict[str, str]:
@@ -621,15 +657,22 @@ def index(vault: Path, fmt: str, target: Path | None, show_all: bool, hint: str,
 @click.option("--index", "index_file", type=click.Path(dir_okay=False, path_type=Path), default=None,
               help="Derived index to compare with the vault.")
 @click.option("--strict", is_flag=True, help="Add specification checks beyond the host scanner.")
-@click.option("--format", "fmt", type=click.Choice(["json", "sarif"]), default="json", show_default=True)
+@click.option("--lint", is_flag=True, help="Add deterministic quality warnings (skills.lint_*).")
+@click.option("--format", "fmt", type=click.Choice(["json", "sarif", "agnix"]), default="json", show_default=True,
+              help="json: the skill-manager envelope; agnix: the agnix JSON report shape.")
 @click.option("--command", "hint", default="skill-manager", show_default=True,
               help="CLI prefix expected in the AGENTS.md block hints.")
 @click.pass_context
-def validate(ctx: click.Context, vault: Path, index_file: Path | None, strict: bool, fmt: str, hint: str) -> None:
-    diags = validate_vault(vault, index_file=index_file, strict=strict, command=hint)
+def validate(ctx: click.Context, vault: Path, index_file: Path | None, strict: bool, lint: bool, fmt: str,
+             hint: str) -> None:
+    diags = validate_vault(vault, index_file=index_file, strict=strict, command=hint, lint=lint)
     failed = has_errors(diags)
     if fmt == "sarif":
         _emit(to_sarif(diags, version=__version__, base_uri=vault.resolve().as_uri() + "/"))
+    elif fmt == "agnix":
+        skills, _ = scan_vault(vault)
+        checked = len(skills) + len(scan_roles(vault)[0]) + len(scan_rules(vault)[0])
+        _emit(to_agnix(diags, version=__version__, files_checked=checked))
     else:
         errors = sum(1 for d in diags if d.get("severity") == "error")
         _done("validate", {"errors": errors, "warnings": len(diags) - errors}, diags, ok=not failed)

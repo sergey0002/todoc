@@ -1659,9 +1659,38 @@ of Bits, июнь 2026), поэтому их вердикт — сигнал в 
 - Совместимость с agnix: `validate --format json` использует те же поля, что и вывод agnix,
   чтобы внешние инструменты пользователей могли сливать отчёты (сверить по документации agnix при детализации).
 
+**Детализация (ревизия 5, 2026-12-01).** Форматы сверены по источникам:
+README и `sarif_reporter.py` Cisco `skill-scanner` (SARIF 2.1.0,
+`properties.severity` CRITICAL…SAFE, `level` error/warning/note) и
+`crates/agnix-cli/src/json.rs` agnix (`{version, files_checked,
+diagnostics[{level, rule, file, line, column, message, suggestion?,
+category?, applies_to_tool?}], summary{errors, warnings, info}}`).
+- `scanners.py` — `Scanner(name, cmd, timeout=300)`, `Finding`,
+  `ScanResult(verdict clean|findings|failed)`; `parse_scanners` (профиль),
+  `parse_sarif` (уровень из `properties.severity`, затем
+  `security-severity`, затем `level`; путь файла — относительно папки скила),
+  `run_scanner` (подстановки `{path}` и `{output}`, тайм-аут, ошибка запуска
+  или не-SARIF → `failed`), `run_scanners`, `findings_rows`, `blocking`.
+- `profile.py` — `Profile.scanners`; `lock.py` — `LockEntry.scans`
+  (пишется, только если не пуст); `install.py` — `InstallPlan.scan_dirs`
+  (папка-источник каждого скила плана) и `scans`.
+- `cli.py` — `install` сканирует папки плана, если сканеры настроены, и
+  кладёт `findings`/`scans` в preview; `--fail-on LEVEL` с `--apply` → exit 5
+  `skills.scan_blocked`; сбой сканера — предупреждение `skills.scan_failed`.
+  `check` сканирует источник скилов с `update_available`.
+- `lint.py` — `lint_skills`: `skills.lint_when`,
+  `skills.lint_description_short` (< 80 символов), `skills.lint_body_long`
+  (> 500 строк), `skills.lint_no_example`; `validate --lint`.
+- `validate.py` — `to_agnix`; `validate --format agnix`.
+
+- [x] **Шаг 1:** сканеры в профиле, разбор SARIF, запуск с тайм-аутом.
+- [x] **Шаг 2:** `install`/`check` со сканерами, `--fail-on`, `LockEntry.scans`.
+- [x] **Шаг 3:** `validate --lint` и `--format agnix`.
+- [x] **Шаг 4:** README, CHANGELOG, тесты приёмки в `tests/test_scanners.py`.
+
 **Критерии приёмки:**
-- [ ] Без настроенных сканеров `install` ведёт себя как в 0.1.0 (никаких внешних процессов).
-- [ ] С фиктивным сканером, который возвращает SARIF с одним `error`, preview показывает finding,
+- [x] Без настроенных сканеров `install` ведёт себя как в 0.1.0 (никаких внешних процессов).
+- [x] С фиктивным сканером, который возвращает SARIF с одним `error`, preview показывает finding,
   `apply --fail-on high` → exit 5, без флага — установка проходит и lock содержит `scans`.
 
 ## 6. Definition of Done
@@ -2240,6 +2269,31 @@ OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 
 - Правило проекта из `rules` роли попадает в агента, только если само не
   грузится (`description`/`manual`); `always`/`globs` уже есть у всех.
 - `disable rule` теперь требует существующего правила (`rules.not_found`).
+
+#### Задача 19 — внешние сканеры и линт качества (2026-12-01)
+
+Сделано: сканеры из профиля (`scanners`) запускаются в `install` и `check`
+только если настроены, их SARIF превращается в `findings` плана, сводка —
+в `LockEntry.scans`; `install --apply --fail-on LEVEL` отказывает с exit 5.
+`validate --lint` даёт четыре предупреждения `skills.lint_*`,
+`validate --format agnix` — отчёт в форме JSON agnix. Пакет: 224 теста,
+покрытие 100 %, `mypy --strict`, изоляция. Приёмка
+(`tests/test_scanners.py`): без сканеров `install` не запускает ни одного
+процесса и не меняет конверт; фиктивный сканер с одним `error` → finding в
+preview, `--apply --fail-on high` → exit 5 `skills.scan_blocked`, без флага
+установка проходит и lock содержит `scans`.
+
+Отклонения:
+- `validate --format json` остался конвертом skill-manager: менять его
+  нельзя без поломки todoc и скриптов. Форма agnix вынесена в отдельный
+  `--format agnix`.
+- agnix не вызывается: линт — свои детерминированные проверки «по мотивам»;
+  кто хочет agnix целиком, подключает его как сканер или сливает отчёты.
+- Верхняя граница `description` (1024) не дублируется в линте — это уже
+  ошибка сканера vault.
+- Сбой сканера (нет программы, тайм-аут, не-SARIF) не блокирует установку
+  даже с `--fail-on`: это предупреждение `skills.scan_failed` и вердикт
+  `failed` в lock.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 

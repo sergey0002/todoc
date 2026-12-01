@@ -8,6 +8,7 @@ from typing import Any
 
 from skill_manager.evals import check_evals
 from skill_manager.index import BEGIN, END, render_index
+from skill_manager.lint import lint_skills
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate
 from skill_manager.roles import role_checks, scan_roles
 from skill_manager.rules import rule_checks, scan_rules
@@ -39,7 +40,7 @@ def check_index(index_file: Path, expected_markdown: str, expected_block: str, c
 
 def validate_vault(vault_root: Path, *, index_file: Path | None = None,
                    parse_front_matter: FrontMatterParser | None = None, ignore: IgnorePredicate | None = None,
-                   strict: bool = False, command: str = "skill-manager") -> list[Diagnostic]:
+                   strict: bool = False, command: str = "skill-manager", lint: bool = False) -> list[Diagnostic]:
     """``scan_vault`` + ``check_duplicates`` + roles; a given ``index_file`` must equal ``render_index``.
 
     ``command`` is the CLI prefix used in AGENTS.md hints and suggested fixes.
@@ -50,12 +51,29 @@ def validate_vault(vault_root: Path, *, index_file: Path | None = None,
     roles, role_diags = scan_roles(vault_root, parse_front_matter=parse_front_matter)
     rules, rule_diags = scan_rules(vault_root, parse_front_matter=parse_front_matter)
     diags = [*diags, *check_duplicates(skills), *role_diags, *role_checks(roles, skills, target_names()),
-             *check_evals(vault_root, skills), *rule_diags, *rule_checks(rules, roles)]
+             *check_evals(vault_root, skills), *rule_diags, *rule_checks(rules, roles),
+             *(lint_skills(vault_root, skills) if lint else [])]
     if index_file is not None:
         sections = load_section_meta(vault_root)
         diags += check_index(index_file, render_index(skills, sections),
                              render_index(skills, sections, fmt="agents-md", command=command), command)
     return diags
+
+
+def to_agnix(diagnostics: Sequence[Diagnostic], *, version: str, files_checked: int) -> dict[str, Any]:
+    """The JSON shape of ``agnix --format json``, so reports of both tools can be merged."""
+    rows = []
+    for diag in diagnostics:
+        level = diag.get("severity") if diag.get("severity") in ("error", "warning") else "info"
+        location = diag.get("location") or {}
+        fixes = diag.get("suggested_fixes") or []
+        rows.append({"level": level, "rule": diag["code"], "file": diag["path"],
+                     "line": int(location.get("line") or 1), "column": 1, "message": diag["message"],
+                     **({"suggestion": fixes[0]} if fixes else {}), "category": str(diag["code"]).split(".")[0],
+                     "applies_to_tool": "skill-manager"})
+    summary = {level: sum(1 for row in rows if row["level"] == level) for level in ("error", "warning", "info")}
+    return {"version": version, "files_checked": files_checked, "diagnostics": rows,
+            "summary": {"errors": summary["error"], "warnings": summary["warning"], "info": summary["info"]}}
 
 
 def has_errors(diagnostics: Sequence[Diagnostic]) -> bool:

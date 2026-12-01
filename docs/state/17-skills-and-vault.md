@@ -56,6 +56,7 @@ todoc --root demo skills tree --vault skill --limit 1000
 | `enable\|disable`, `profile`, варианты `variant add\|list\|activate`, `metadata.version` и `source.rev` в `check` | Фаза D плана: состояние хранится в `.skill-manager/profile.json` хранилища; в todoc скил выключают мьютом `!` или `disabled_harness` проекта, а профиль пакета todoc пока не читает. |
 | Правила `rules/<name>/RULE.md`, `rule list\|read`, проекция правил в `project` (`.claude/rules/`, блок `AGENTS.md`, раздел «Rules» агентов) | Фаза D плана (решение 4): todoc читает правила через адаптер, когда понадобится; своего типа `doc_type: rules` не вводит (идея `ideas/toggleable-rules` переформулирована). |
 | `eval show\|export\|import`, проверка `evals/evals.json` и `evals/triggers.json` (`skills.evals_*`) | Фаза D плана: todoc не вызывает `validate_vault` пакета, поэтому `todoc validate` эти наборы не проверяет; файлы `evals/` переносятся `install` вместе со скилом. |
+| Внешние сканеры из профиля (`scanners`, SARIF) в `install`/`check`, `install --fail-on`, `LockEntry.scans`; `validate --lint` (`skills.lint_*`) и `--format agnix` | Фаза D плана: только в CLI пакета. `todoc skills install` вызывает `plan_install`/`apply_install` без сканеров, `todoc validate` линт не запускает. |
 
 Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
 `tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо

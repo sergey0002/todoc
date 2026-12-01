@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import shutil
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -68,6 +68,10 @@ class InstallPlan:
     update_dirs: dict[str, tuple[Path, Path]] = field(default_factory=dict)
     #: lock entries to record on apply (imported, adopted and updated skills)
     lock_entries: dict[str, LockEntry] = field(default_factory=dict)
+    #: lock key → folder whose files the entry records (the source; the vault folder for --adopt)
+    scan_dirs: dict[str, Path] = field(default_factory=dict)
+    #: lock key → scanner summaries to record on apply (attached by the caller after ``run_scanners``)
+    scans: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
 
 def _rel(path: Path, base: Path) -> str:
@@ -189,6 +193,7 @@ def plan_install(src: Path, section_root: Path, *, vault_root: Path | None = Non
     conflicts: dict[str, list[str]] = {}
     update_dirs: dict[str, tuple[Path, Path]] = {}
     entries: dict[str, LockEntry] = {}
+    scan_dirs: dict[str, Path] = {}
     for folder in folders:
         name = effective_name(folder.name)
         if adopt:
@@ -202,6 +207,7 @@ def plan_install(src: Path, section_root: Path, *, vault_root: Path | None = Non
             adopted.append(name)
             entries[_rel(dest, vault)] = LockEntry(_rel(dest, vault), _source_entry(src, folder),
                                                    _target_hashes(dest))
+            scan_dirs[_rel(dest, vault)] = dest
             continue
         dest = section_root / folder.name
         if dest.is_symlink() or not within(section_root, dest):
@@ -225,6 +231,7 @@ def plan_install(src: Path, section_root: Path, *, vault_root: Path | None = Non
             if ops or clashes or new_base != entry.files:
                 update_dirs[name] = (folder, dest)
                 entries[rel] = LockEntry(rel, _source_entry(src, folder), new_base)
+                scan_dirs[rel] = folder
             continue
         hashes = {path: file_hash(source) for path, source in _source_files(folder).items()}
         files = [{"path": path, "hash": digest, "mode": (folder / path).stat().st_mode}
@@ -233,6 +240,7 @@ def plan_install(src: Path, section_root: Path, *, vault_root: Path | None = Non
         manifest.append({"path": rel, "files": files})
         imported.append({"name": name, "path": rel})
         entries[rel] = LockEntry(rel, _source_entry(src, folder), hashes)
+        scan_dirs[rel] = folder
     if skipped and not imported and not update:
         raise SkillError(f"Все цели существуют ({', '.join(s['name'] for s in skipped)}); "
                          f"перезапись запрещена (no-overwrite).", "skills.path_exists", "conflict")
@@ -240,7 +248,7 @@ def plan_install(src: Path, section_root: Path, *, vault_root: Path | None = Non
                                 {name: [vars(op) for op in ops] for name, ops in updates.items()}, conflicts])
     return InstallPlan(src=src, section_root=section_root, vault_root=vault, imported=imported, adopted=adopted,
                        skipped=skipped, targets=targets, manifest=manifest, updates=updates, conflicts=conflicts,
-                       plan_hash=plan_hash, update_dirs=update_dirs, lock_entries=entries)
+                       plan_hash=plan_hash, update_dirs=update_dirs, lock_entries=entries, scan_dirs=scan_dirs)
 
 
 def _current_hash(path: Path) -> str | None:
@@ -285,7 +293,9 @@ def apply_install(plan: InstallPlan, *, force_conflicts: bool = False, record_lo
             else:
                 atomic_write(dest / op.path, (folder / op.path).read_bytes())
     if record_lock and plan.lock_entries:
-        write_lock(plan.vault_root, {**read_lock(plan.vault_root), **plan.lock_entries})
+        recorded = {rel: replace(entry, scans=tuple(plan.scans[rel])) if rel in plan.scans else entry
+                    for rel, entry in plan.lock_entries.items()}
+        write_lock(plan.vault_root, {**read_lock(plan.vault_root), **recorded})
     return _installed_findings(plan, parse_front_matter=parse_front_matter, ignore=ignore)
 
 

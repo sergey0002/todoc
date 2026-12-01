@@ -45,12 +45,12 @@ environment `SKILL_MANAGER_VAULT`).
 | `tree [--within S] [--query Q] [--all] [--max-depth N] [--text] [--role R]` | Slice of the vault; deeper sections fold with a cascading count. |
 | `router [--parent S] [--all] [--role R]` | Direct children of a section: sections first, then skills (descriptions only). |
 | `read --path P [--line-range N-M] [--budget N] [--role R]` | Hash-checked body of one skill, cut by lines and characters; a skill outside the role is `roles.skill_not_allowed` (exit 4). |
-| `install --src DIR --into S [--skill N] [--adopt] [--update] [--prune] [--force-conflicts]` | Import skills; never overwrites; records `.skill-manager/lock.json`. |
-| `check [--skill N]` | Read-only update status of every installed skill with `metadata.version` and the source `rev`. |
+| `install --src DIR --into S [--skill N] [--adopt] [--update] [--prune] [--force-conflicts] [--fail-on LEVEL]` | Import skills; never overwrites; records `.skill-manager/lock.json`; runs configured scanners. |
+| `check [--skill N]` | Read-only update status of every installed skill with `metadata.version` and the source `rev`; scans incoming updates. |
 | `attach --package DIR --to DIR --name N [--set KEY=VALUE] [--force]` | Install a dispatcher skill into `.claude/skills`, `.agents/skills`, ... |
 | `place --name N [--description D]` | Section candidates for a new skill; ties are `ambiguous`. |
 | `index [--format markdown\|agents-md] [--write FILE] [--command C]` | Derived table of contents or an AGENTS.md block. |
-| `validate [--index FILE] [--strict] [--format json\|sarif]` | Scanner findings, duplicates, a stale index; SARIF 2.1.0 on request. |
+| `validate [--index FILE] [--strict] [--lint] [--format json\|sarif\|agnix]` | Scanner findings, duplicates, a stale index; quality lint; SARIF 2.1.0 or the agnix report shape on request. |
 | `project --target claude\|opencode\|kilo [--target ...] [--project-root DIR]` | Mount skills into harnesses by `.skill-manager/profile.json`; see below. |
 | `role list`, `role show --name R` | Roles of the vault and the skills each may use. |
 | `enable\|disable skill\|rule\|role NAME [--role R] [--target T]` | Switch an item in the profile; skill files stay untouched. |
@@ -258,6 +258,48 @@ record in `.skill-manager/evals/<skill>/<date>-<format>-<hash>.json` on
 is activated automatically. Trigger tests make sense for `copy` and `shim`
 mounts: a skill served through a dispatcher looks to runners like a CLI call.
 
+## Scanners and lint
+
+skill-manager has no security scanner of its own and calls no LLM. External
+scanners that print SARIF 2.1.0 (for example Cisco `skill-scanner`) are
+listed in the profile and run **only when configured** — without the list
+`install` and `check` start no process:
+
+```json
+{"scanners": [{"name": "cisco", "timeout": 300,
+               "cmd": ["skill-scanner", "scan", "{path}", "--format", "sarif"]}]}
+```
+
+`{path}` is the skill folder to scan; `{output}` is a temporary file for
+scanners that write the report instead of printing it. `install` scans the
+source folder of every skill in the plan and adds `findings` (scanner,
+version, severity, rule, file relative to the skill, message) and `scans`
+(per-skill summary: `verdict` `clean|findings|failed`, `max_severity`,
+count) to the preview. Severity comes from `properties.severity`, then
+`properties.security-severity` (CVSS score), then the SARIF `level`
+(`error` → high, `warning` → medium, `note` → low); the scale is
+`info < low < medium < high < critical`.
+
+A finding is a signal, not a gate: `--apply` installs and records the
+summaries in `LockEntry.scans`. `--fail-on LEVEL` with `--apply` refuses
+when any finding reaches `LEVEL` (`skills.scan_blocked`, exit 5, nothing
+written). A scanner that cannot start, times out or prints no SARIF is the
+warning `skills.scan_failed` and the verdict `failed`; it never blocks.
+`check` scans the incoming source of every skill with `update_available`.
+
+`validate --lint` adds deterministic quality warnings (never errors):
+`skills.lint_when` (the description does not say when to use the skill —
+«Use when …» / «Используй, когда …»), `skills.lint_description_short`
+(under 80 characters), `skills.lint_body_long` (over 500 lines) and
+`skills.lint_no_example` (no «Example» heading and no code block). Muted
+skills are skipped.
+
+`validate --format agnix` prints the same diagnostics in the JSON report
+shape of [agnix](https://github.com/agent-sh/agnix) (`version`,
+`files_checked`, `diagnostics[{level, rule, file, line, column, message,
+suggestion, category, applies_to_tool}]`, `summary`), so the two reports can
+be merged; `--format json` keeps the skill-manager envelope.
+
 ## Python API
 
 ```python
@@ -305,7 +347,9 @@ suggest_sections(name, description, sections, skills) -> PlacementResult
 render_index(skills, sections, *, show_all=False, fmt="markdown", command="skill-manager") -> str
 splice_block(text, block) -> str
 validate_vault(vault_root, *, index_file=None, parse_front_matter=None, ignore=None, strict=False,
-               command="skill-manager") -> list[Diagnostic]
+               command="skill-manager", lint=False) -> list[Diagnostic]
+to_agnix(diagnostics, *, version, files_checked) -> dict;  lint_skills(vault_root, skills) -> list[Diagnostic]
+parse_sarif(data, scanner, folder) -> ScanResult;  run_scanners(scanners, folders) -> dict[str, list[ScanResult]]
 load_profile(vault_root) -> Profile;  parse_profile(data) -> Profile
 plan_project(vault_root, project_root, targets, *, profile=None, parse_front_matter=None,
              ignore=None) -> ProjectPlan
