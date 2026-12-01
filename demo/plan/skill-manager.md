@@ -1124,12 +1124,12 @@ def apply_attach(plan: AttachPlan, *, force: bool = False) -> None
 превращается в `attach.exists`. Пакет **не** копирует скилы vault в платформу:
 attach ставит только тот пакет, который передал потребитель (для todoc — диспетчер).
 
-- [ ] **Шаг 1:** падающие тесты: `{ROOT}` заменён только в `SKILL.md`; повтор без `force` →
+- [x] **Шаг 1:** падающие тесты: `{ROOT}` заменён только в `SKILL.md`; повтор без `force` →
   `attach.exists`; `force` + изменённый файл цели между plan и apply → `write.hash_mismatch`;
   preview не создаёт `dest`.
-- [ ] **Шаг 2:** `pytest tests/test_attach.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(attach): dispatcher package installer`.
+- [x] **Шаг 2:** `pytest tests/test_attach.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(attach): dispatcher package installer`.
 
 ### Задача 10: `place` и `index` — детерминированные кандидаты раздела и derived-оглавление
 
@@ -1175,15 +1175,15 @@ def splice_block(text: str, block: str) -> str   # заменяет содерж
 Vercel: индекс в AGENTS.md (100 %) обошёл скилы, которые агент должен
 вызвать сам (53–79 %).
 
-- [ ] **Шаг 1:** падающие тесты: скил `git-rebase` с описанием «rebase в git» при разделе
+- [x] **Шаг 1:** падающие тесты: скил `git-rebase` с описанием «rebase в git» при разделе
   `coding/git` (alias `git`) → первый кандидат `coding/git`, `ambiguous is False`; два раздела с
   одинаковым счётом → `ambiguous is True`; повтор имени → `duplicate_of` заполнен;
   `render_index` идемпотентен (два вызова на одной ФС дают равные строки) и включает новый
   скил после его добавления; `splice_block` дважды подряд даёт тот же текст, а текст вне
   маркеров не меняется.
-- [ ] **Шаг 2:** `pytest tests/test_place_index.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(place,index): deterministic placement and derived index`.
+- [x] **Шаг 2:** `pytest tests/test_place_index.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(place,index): deterministic placement and derived index`.
 
 ### Задача 11: standalone CLI, `validate`, релиз 0.1.0
 
@@ -1216,15 +1216,15 @@ CLI: `skill-manager <cmd> --vault PATH …`, вывод — JSON
 Записывающие команды без `--apply` только показывают план; `--if-hash` ≠ `plan_hash` → exit 5
 `write.hash_mismatch`.
 
-- [ ] **Шаг 1:** падающий e2e-тест через `CliRunner`: `install` (preview → apply с `--if-hash`) →
+- [x] **Шаг 1:** падающий e2e-тест через `CliRunner`: `install` (preview → apply с `--if-hash`) →
   `tree` содержит новый скил → `router --parent process` отдаёт его описание → `read` отдаёт
   тело → `index --write INDEX.md --apply` → `validate --index INDEX.md` → `ok: true`,
   exit 0; затем правка описания скила → `validate --index` → `skills.index_stale`, exit 3.
-- [ ] **Шаг 2:** `pytest tests/test_cli.py -q` → заглушки бросают `usage.not_implemented`.
-- [ ] **Шаг 3:** реализовать команды и `validate_vault`; README: установка, API (подписи из
+- [x] **Шаг 2:** `pytest tests/test_cli.py -q` → заглушки бросают `usage.not_implemented`.
+- [x] **Шаг 3:** реализовать команды и `validate_vault`; README: установка, API (подписи из
   Задач 4–10), политика разделения (§12.3 идеи), semver-политика (minor — новые функции,
   major — смена сигнатур или кодов).
-- [ ] **Шаг 4:** полный прогон в `packages/skill-manager/`: `pytest -q`, `coverage report --fail-under=100`,
+- [x] **Шаг 4:** полный прогон в `packages/skill-manager/`: `pytest -q`, `coverage report --fail-under=100`,
   `mypy --strict src/skill_manager` — зелёные; `python -m build` создаёт sdist и wheel; job
   `tools/check_isolated.py` → exit 0; в sdist нет файлов вне каталога пакета.
 - [ ] **Шаг 5:** тег `skill-manager-v0.1.0` (I7), публикация в PyPI из `packages/skill-manager/`
@@ -1791,6 +1791,92 @@ todoc, раздел, одиночный скил, весь `demo`), пять ф�
   `lock.json`.
 - **Тесты lock** лежат в `tests/test_install_edges.py` вместе с краевыми
   случаями install, отдельного `tests/test_lock.py` нет.
+
+**Задача 9 — выполнена (2026-12-01).** В пакете появился `attach.py`
+(`AttachPlan`, `plan_attach`, `apply_attach`). Шаг 2 — `ImportError`. Шаг 4:
+пакет — 88 passed, покрытие 100 % branch, `mypy --strict` — Success,
+`check_isolated.py` — exit 0. Ручная сверка с `plan_attach`/`apply_attach` todoc
+на встроенном диспетчере (`{ROOT}` → DATA_ROOT, два корня, включая путь с
+пробелом; без `force`, с `force` на пустом и на изменённом каталоге) дала 0
+расхождений в 6 комбинациях. Сравнивались `dest`, `files`, `manifest` и байты
+установленного дерева, а для повторной установки без `force` — код и текст
+`attach.exists`.
+Отклонения:
+- **Чтение `SKILL.md`:** текст декодируется как UTF-8 и переводы строк
+  нормализуются в LF — так же, как `read_text()` в todoc. Не-UTF-8 `SKILL.md` →
+  `file.unreadable` (incomplete), а не необработанное исключение.
+- **Проверки, которых нет в todoc:** нет `SKILL.md` в пакете →
+  `skills.not_found`; `name` не одним сегментом пути (`""`, `.`, `..`, со
+  слешем) → `access.outside_data_root`; symlink внутри пакета →
+  `access.outside_data_root` (todoc следует за ним); каталог `dest`, появившийся
+  между plan и apply без `force`, → `attach.exists` (в todoc — необработанный
+  `FileExistsError`).
+- **`plan_hash`** — `canonical_hash([str(dest), manifest])` без DATA_ROOT:
+  корень уже учтён через подстановку в `source_hash`; хост добавит свои поля.
+- **Коммит** `feat(skill-manager): dispatcher package installer`: область
+  `(skill-manager)` по I7 вместо `(attach)`.
+
+**Задача 10 — выполнена (2026-12-01).** В пакете появились `place.py`
+(`Placement`, `PlacementResult`, `suggest_sections`, `tokens`) и `index.py`
+(`render_index`, `splice_block`, константы `DERIVED`, `BEGIN`, `END`,
+`LIST_LIMIT = 30`). Шаг 2 — `ImportError`. Шаг 4: пакет — 97 passed, покрытие
+100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0. Прогон на
+`demo/skills`: оглавление — 59 строк, блок AGENTS.md — три раздела верхнего
+уровня без перечня скилов (их 31 > 30), повтор имени `package-install` →
+`duplicate_of: coding/env/package-install`.
+Отклонения:
+- **Кандидаты `suggest_sections`** — разделы с `.config.json` плюс любой
+  раздел, где уже лежит скил (у раздела без метаданных считаются только
+  соседи). Каждый токен считается один раз на поле; токен и в `aliases`, и в
+  `tags` идёт как `alias:`. Улики упорядочены: alias/tag, title, description,
+  sibling, внутри — по алфавиту.
+- **`duplicate_of`** заполнен → `candidates == []` и `ambiguous is True`
+  (буквально по правилу «кандидатов нет»).
+- **`render_index`:** корневые скилы идут сразу под `# Skills`; раздел без
+  `title` — заголовок `## <path>`; мьютнутые скилы (только при `show_all`)
+  помечены ` [muted]`. Новый параметр `command` (по умолчанию `skill-manager`)
+  задаёт префикс подсказок `tree --within` / `read` в блоке AGENTS.md — todoc
+  передаст `todoc skills`. Строка раздела в блоке:
+  `` - `<path>/` — <title>: <description> (N skills) ``.
+- **`splice_block`:** блок без маркеров, только один маркер или `end` раньше
+  `begin` → `skills.index_markers` (validation, новый код). Пустой текст →
+  ровно блок; при дописывании блок отделяется пустой строкой.
+- **Коммит** `feat(skill-manager): deterministic placement and derived index`:
+  область `(skill-manager)` по I7 вместо `(place,index)`.
+
+**Задача 11 — шаги 1–4 выполнены (2026-12-01), шаг 5 ждёт решения
+пользователя.** В пакете появился `validate.py` (`validate_vault`, `check_index`,
+`has_errors`, `to_sarif`), заглушки `cli.py` заменены девятью командами, README
+переписан (установка, команды, подписи API, граница по §12.3 идеи, политика
+semver). Шаг 2 — заглушки отвечают `usage.not_implemented`. Шаг 4: пакет —
+94 passed, покрытие 100 % branch, `mypy --strict` — Success, `python -m build`
+собирает sdist и wheel, в sdist только файлы пакета, `check_isolated.py` —
+exit 0; wheel в чистом venv: `tree` и `validate` на `demo/skills` — `ok: true`,
+0 диагностик. **Шаг 5 не сделан:** тег `skill-manager-v0.1.0` и публикация в
+PyPI необратимы и требуют учётных данных PyPI — это решение пользователя;
+версия остаётся `0.1.0.dev0`.
+Отклонения:
+- **Ошибка в конверте:** `{"ok": false, "command", "error": {"code", "message",
+  "kind"}, "diagnostics": []}` на stdout вместо строки `code: message` в stderr.
+  `tree --text` печатает текстовое дерево без конверта, `validate --format sarif` —
+  чистый SARIF.
+- **Общие опции:** `--vault` по умолчанию `.`, переменная `SKILL_MANAGER_VAULT`;
+  `attach` работает без vault. `--set KEY=VALUE` без `=` → `usage.error` (2).
+  `install --into` вне vault → `access.outside_data_root` (4).
+- **`index`:** без `--write` отдаёт текст; `--apply`/`--if-hash` без `--write` →
+  `usage.error`. `plan_hash` = `canonical_hash([путь, хеш до, хеш после])`; файл
+  без изменений не переписывается (`changed: false`). Новые опции `--all` и
+  `--command` (префикс подсказок блока AGENTS.md); у `validate` тоже есть
+  `--command`, им же формируется `suggested_fixes`.
+- **`validate_vault`** получил параметр `command`. Файл индекса с маркерами
+  AGENTS.md сравнивается по блоку, иначе целиком; отсутствующий или нечитаемый
+  файл → `skills.index_stale`. Результат `validate` — `{"errors", "warnings"}`.
+- **SARIF:** правило на код, `level` — `error`/`warning`/`note`, пути
+  относительно базы `VAULT` (`originalUriBaseIds`, file URI vault).
+- **Коммит** `feat(skill-manager): standalone CLI, validate_vault and SARIF export`
+  вместо коммита релиза — релизный коммит относится к шагу 5.
+- **Тесты из sdist** без `tests/fixtures/` (golden-файлы не входят в sdist);
+  полный прогон тестов — из репозитория.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
