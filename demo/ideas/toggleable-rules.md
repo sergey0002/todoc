@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-01
 tags: [ideas, idea, rules, harness, skills, flows, cli, правила]
 related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]", "[[sqlite-storage-drivers]]", "[[entity-catalog]]"]
 ---
@@ -16,6 +16,34 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/toggleable-rules.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
+
+## Переформулировка (решение 4 плана skill-manager, 2026-12-01)
+
+Владелец правил сменился: по решению 4 плана
+[skill-manager](../plan/skill-manager.md) формат правил, их включение и
+выключение и проекция в харнесы — в пакете skill-manager, а todoc своего
+типа `doc_type: rules` не вводит и читает правила через адаптер
+`application/skills.py`, как скилы. Из исходной формулировки ниже это
+меняет три пункта:
+
+1. **Формат.** Вместо `doc_type: rules` во front matter документа — папка
+   хранилища скилов `rules/<name>/RULE.md`: `name`, `description`,
+   `activation` (`always | globs | description | manual`), `globs`, `roles`,
+   `priority` (`must | should`); тело — текст правила (Задача 16 плана).
+2. **Выключение.** Вместо поля `enabled: false` в самом файле — запись в
+   профиле хранилища: `skill-manager disable rule NAME [--role R]
+   [--target T]` (Задача 17). Файл правила при этом не меняется, поэтому
+   обновление из источника не даёт конфликта.
+3. **Доставка агенту.** Вместо выборки `todoc rules list` правила
+   проецируются в нативные механизмы харнесов: `.claude/rules/<name>.md` с
+   `paths` для масок, блок между маркерами в `AGENTS.md` для OpenCode и Kilo,
+   раздел «Rules» в файлах агентов ролей; `rule list --role R` даёт правила
+   роли (Задача 16).
+
+Остаётся за todoc и в этой идее: единый контракт скрытия выключенного
+(`--include-disabled`, `--disabled-only`) для собственных выборок todoc —
+флоу и записей — и чтение правил хранилища через адаптер, когда понадобится
+агенту todoc. Исходная формулировка ниже сохранена как история решения.
 
 ## Суть
 
