@@ -1081,7 +1081,7 @@ conflict). `adopt` создаёт запись lock по текущему сос
 Хеш дерева папки (как `skillFolderHash` у vercel) не нужен: lock хранит
 пофайловые хеши — это строго больше информации.
 
-- [ ] **Шаг 1:** падающие тесты: preview не меняет ФС (снимок `sorted(rglob("*"))` до/после
+- [x] **Шаг 1:** падающие тесты: preview не меняет ФС (снимок `sorted(rglob("*"))` до/после
   равен); apply копирует 2 скила и не переносит `hooks/`; повтор → `SkillError.code == "skills.path_exists"`;
   apply пишет `.skill-manager/lock.json` с хешами обоих скилов;
   `update=True` после правки `beta/SKILL.md` в источнике → одна операция `modify`, `apply` меняет
@@ -1091,9 +1091,9 @@ conflict). `adopt` создаёт запись lock по текущему сос
   цели между plan и apply → `write.hash_mismatch`; symlink в источнике → `access.outside_data_root`;
   `check_updates`: после правки источника — `update_available`, после локальной правки — `local_edit`,
   удалённый источник — `source_missing`, снимок ФС до и после равен.
-- [ ] **Шаг 2:** `pytest tests/test_install.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(skill-manager): preview/apply import, lock file, three-way update, check`.
+- [x] **Шаг 2:** `pytest tests/test_install.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(skill-manager): preview/apply import, lock file, three-way update, check`.
 
 ### Задача 9: `attach` — установка пакета-диспетчера в каталог скилов платформы
 
@@ -1757,6 +1757,40 @@ exit 0. Ручная сверка паритета на `demo/skills` (32), `dem
   пользователя: это смена поведения `todoc skills read`.
 - **Коммит** `feat(skill-manager): verified bounded skill read`: область
   `(skill-manager)` по I7 вместо `(read)`.
+
+**Задача 8 — выполнена (2026-12-01).** В пакете появились `lock.py`
+(`LockEntry`, `read_lock`, `write_lock`, файл `<vault>/.skill-manager/lock.json`
+с `schema_version: 1`) и `install.py` (`FileOp`, `InstallPlan`, `plan_install`,
+`apply_install`, `check_updates`). Шаг 2 — `ImportError`. Шаг 4: пакет — 82 passed,
+покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0.
+Ручная сверка с `plan_import` todoc (режим без `update`) дала 0 расхождений в 60
+комбинациях: шесть источников (`demo/skills`, `demo/skill`, встроенный скил
+todoc, раздел, одиночный скил, весь `demo`), пять фильтров `skill`, с `adopt` и
+без. Сравнивались `imported`, `skipped`, `adopted`, `targets`, `manifest` (с
+хешами и `mode`), а у ошибок — `code` и `message`.
+Отклонения:
+- **Пути относительно vault.** Добавлен обязательный для хоста параметр
+  `vault_root` (по умолчанию `section_root`), и все пути отчёта — `imported[].path`
+  (в спецификации — `folder`; имя ключа взято из todoc), `skipped[].path`, `manifest[].path`,
+  ключи lock — относительны vault. todoc отдаёт `path` от DATA_ROOT, а в
+  `skipped` — абсолютный путь; адаптер Задачи 13 добавляет свой префикс.
+  `plan_hash` не включает `dataset_id`/`vault`/`section` — их добавит хост.
+- **`InstallPlan`** дополнительно несёт `vault_root`, `update_dirs` (имя →
+  папки источника и цели) и `lock_entries` (записи lock, которые запишет apply).
+  `source.subpath` — папка относительно `src` (`.` для одиночного скила).
+- **`apply_install`** принимает `force_conflicts` (конфликтные файлы не
+  трогаются, остальное пишется), `record_lock=False` (lock хранит хост) и порты
+  `parse_front_matter` / `ignore` для сканера. Перед записью проверяются и хеш
+  цели (`expected_hash`), и хеш источника (`source_hash`) — `write.hash_mismatch`.
+- **Сходящиеся файлы** (`local == upstream`, в том числе одинаковое удаление)
+  без операций обновляют базу lock: повторный план — `updates == {}`.
+- **`check_updates`:** `files` — файлы с ожидающими операциями и лишние файлы
+  (`extra_file`) для `update_available`, правки для `local_edit`, конфликтные
+  файлы для `conflict`.
+- **Новый код ошибки** `skills.lock_invalid` (validation) — битый или чужой
+  `lock.json`.
+- **Тесты lock** лежат в `tests/test_install_edges.py` вместе с краевыми
+  случаями install, отдельного `tests/test_lock.py` нет.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
