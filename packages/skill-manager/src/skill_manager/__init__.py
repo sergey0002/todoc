@@ -10,9 +10,11 @@ from skill_manager.errors import EXIT_CODES, Kind, SkillError
 from skill_manager.frontmatter import parse_front_matter, parse_yaml_lite
 from skill_manager.fsio import atomic_write, read_verified
 from skill_manager.hashing import canonical_hash, file_hash
+from skill_manager.index import render_index, splice_block
 from skill_manager.install import FileOp, InstallPlan, apply_install, check_updates, plan_install
 from skill_manager.lock import LockEntry, read_lock, write_lock
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, SectionMeta, SkillInfo
+from skill_manager.place import Placement, PlacementResult, suggest_sections
 from skill_manager.read import DEFAULT_BUDGET, SkillContent, parse_line_range, read_skill, resolve_skill
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
 from skill_manager.sections import load_section_meta
@@ -45,6 +47,8 @@ __all__ = [
     "InstallPlan",
     "Kind",
     "LockEntry",
+    "Placement",
+    "PlacementResult",
     "SectionMeta",
     "SkillContent",
     "SkillError",
@@ -69,6 +73,7 @@ __all__ = [
     "read_lock",
     "read_skill",
     "read_verified",
+    "render_index",
     "render_tree_text",
     "resolve_skill",
     "router",
@@ -76,6 +81,8 @@ __all__ = [
     "section_dicts",
     "section_sort_key",
     "skills_fold",
+    "splice_block",
+    "suggest_sections",
     "vault_counts",
     "within_depth",
     "write_lock",

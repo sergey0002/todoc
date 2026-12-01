@@ -49,6 +49,14 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   substitutions (such as `{ROOT}`) to `SKILL.md` files only, refuse symlinks,
   never overwrite without `force` (`attach.exists`) and re-check every target
   hash on apply (`write.hash_mismatch`) — compatible with `todoc skills attach`.
+- Placement: `suggest_sections` ranks sections for a new skill by token
+  overlap with aliases and tags, title, description and sibling skill names,
+  reports ties as `ambiguous` and an existing name as `duplicate_of`; it never
+  picks a section on its own.
+- Derived index: `render_index` renders a Markdown table of contents or an
+  AGENTS.md block (top-level sections, `tree` / `read` hints, skills listed
+  only up to 30); `splice_block` replaces the marked block or appends it
+  (`skills.index_markers` for broken markers).
 - Standalone CLI `skill-manager` with stub commands `tree`, `router`, `read`,
   `install`, `check`, `attach`, `place`, `index`, `validate`.
 - Local gates and `tools/check_isolated.py`, which installs a copy of the
