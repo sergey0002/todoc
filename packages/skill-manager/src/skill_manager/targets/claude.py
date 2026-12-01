@@ -1,5 +1,8 @@
 """Claude Code: ``.claude/skills/<name>/`` and ``skillOverrides`` in ``.claude/settings.json``.
 
+Rules go to ``.claude/rules/<name>.md``; a ``globs`` rule gets ``paths:`` (a
+YAML list of globs) and loads only when Claude works with a matching file.
+
 ``skillOverrides`` states: ``off`` hides a skill from the model and from the
 ``/`` menu, ``user-invocable-only`` hides it from the model only,
 ``name-only`` lists the name without the description. Overrides do not apply
@@ -12,6 +15,7 @@ from __future__ import annotations
 from typing import Any
 
 from skill_manager.profile import Visibility
+from skill_manager.rules import Rule, rule_section
 from skill_manager.targets import AgentSpec, Projection, Target, agent_body, yaml_value
 
 ENTRY_MAX = 1536
@@ -62,7 +66,14 @@ def render_agent(spec: AgentSpec) -> str:
     return "\n".join([*lines, "---", ""]) + "\n" + agent_body(spec)
 
 
+def render_rule(rule: Rule) -> str:
+    """``.claude/rules/<name>.md``: ``paths`` for masks, then the rule text."""
+    head = ["---", "paths:", *(f"  - {yaml_value(mask)}" for mask in rule.globs), "---", ""] \
+        if rule.activation == "globs" else []
+    return "\n".join(head) + rule_section(rule, level=1, scoped=False) + "\n"
+
+
 TARGET = Target(name="claude", default_dir=".claude/skills", default_config=".claude/settings.json",
                 entry_max=ENTRY_MAX, project=project, read_section=read_section, write_section=write_section,
                 budget=budget, listing=listing, agents_dir=".claude/agents", render_agent=render_agent,
-                preload_max=PRELOAD_MAX)
+                preload_max=PRELOAD_MAX, rules_dir=".claude/rules", render_rule=render_rule)

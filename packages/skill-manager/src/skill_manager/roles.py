@@ -13,7 +13,7 @@ Front matter::
     model: sonnet             # passed to the target as is
     skills: ["coding/review/*"]
     deny: ["coding/review/adr"]
-    rules: [style]            # rule names (rules come in a later version)
+    rules: [style]            # rule names (:mod:`skill_manager.rules`)
     tools: [Read, Grep]       # passed to the target as is
     targets: [claude, kilo]   # default: every target ``project`` runs for
 

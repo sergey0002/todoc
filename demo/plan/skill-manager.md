@@ -1500,8 +1500,39 @@ false`; новый формат правил — список `permissions`) и 
 `paths`; Cursor — `.cursor/rules/*.mdc`; OpenCode/Kilo/Codex — раздел
 AGENTS.md между маркерами `<!-- skill-manager:rules -->`.
 
+**Детализация (ревизия 5, 2026-12-01).** Предусловие выполнено: идея
+[toggleable-rules](../ideas/toggleable-rules.md) переформулирована под
+решение 4. Форматы сверены: Claude Code читает `.claude/rules/*.md`, `paths:`
+во front matter принимает YAML-список масок (CHANGELOG); OpenCode грузит
+`AGENTS.md` и `instructions`, масок для правил у него нет (`rules.mdx`,
+`instructions.mdx`); Kilo — форк OpenCode.
+- `rules.py` — `Rule(name, rule_md, description, activation, globs, roles,
+  priority, body)`, `scan_rules`, `find_rule`, `rule_checks` (предупреждения
+  `rules.unknown_role`, `roles.unknown_rule`), `belongs_to`,
+  `rules_for_role(rules, role, conditional=False)`, `agent_rules`,
+  `render_rules` (правила `always`/`globs` целиком, `description`/`manual` —
+  каталогом с командой чтения), `splice_rules`/`block_body` для блока между
+  `<!-- skill-manager:rules -->` и `<!-- /skill-manager:rules -->`.
+- `targets` — `Target.rules_dir` / `render_rule` (Claude: `.claude/rules`,
+  `paths:` для масок) и `rules_file` (`AGENTS.md`); `AgentSpec.rules` —
+  раздел «Rules» в теле агента.
+- `project.py` — `_plan_rules`: файлы правил и `_catalog.md` по трём хэшам
+  (общий помощник `_plan_files` с агентами ролей) или блок `AGENTS.md` (хэш
+  блока в lock `rules_block`, правка руками сохраняется —
+  `rules.block_edited`, разные блоки двух целей одного запуска —
+  `rules.shared_block`); правила ролей — в агентах.
+- `profile.py` — `rule_read_command`; `cli.py` — `rule list [--role R]
+  [--conditional] [--all]`, `rule read --name N`, `rules` в выводе
+  `project`; `disable rule` требует существующего правила.
+
+- [x] **Шаг 1:** формат правил и проверки в `validate`.
+- [x] **Шаг 2:** `rule list --role R` и `rule read`.
+- [x] **Шаг 3:** проекция в Claude Code, OpenCode и Kilo, правила ролей в агентах.
+- [x] **Шаг 4:** README («Rules»), CHANGELOG, тесты приёмки в
+  `tests/test_rules.py`.
+
 **Критерии приёмки:**
-- [ ] `rule list --role R` = правила `always` плюс правила роли; правило с `globs` проецируется
+- [x] `rule list --role R` = правила `always` плюс правила роли; правило с `globs` проецируется
   только в цели, которые поддерживают маски, а в остальные — с пометкой области.
 
 ### Задача 17: включение/выключение, версии и варианты
@@ -2136,7 +2167,7 @@ OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 
   плану идёт после Claude Code и OpenCode/Kilo.
 - OpenCode V2 не принимает `tools` в агенте: ключ не пишется,
   предупреждение `roles.tools_not_projected`.
-- `rules` роли читаются и хранятся, проекция — в Задаче 16.
+- `rules` роли читаются и хранятся, проекция — в Задаче 16 (сделана).
 - В todoc `--role` не выставлен (строка в таблице `docs/state/17`).
 
 #### Задача 17 — включение/выключение, версии и варианты (2026-12-01)
@@ -2183,6 +2214,32 @@ OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 
 - Импорт складывает каждый отчёт в отдельный файл (имя включает хэш), чтобы
   отчёты одного дня не перезаписывали друг друга.
 - `todoc validate` наборы не проверяет (строка в таблице `docs/state/17`).
+
+#### Задача 16 — правила с активацией и проекцией (2026-12-01)
+
+Сделано: идея `toggleable-rules` переформулирована под решение 4; формат
+`rules/<name>/RULE.md`, `rule list|read`, проекция правил в Claude Code
+(`.claude/rules/`), OpenCode и Kilo (блок `AGENTS.md`) и в агентов ролей.
+Пакет: 204 теста, покрытие 100 %, `mypy --strict`, изоляция. Приёмка
+(`tests/test_rules.py`): `rule list --role reviewer` = `review-checklist`
+(правило роли), `security` (из `rules` роли) и `style` (`always`), у
+`writer` — только `style`; правило `py-tests` с `globs` в Claude Code
+получает `paths:` без пометки, а в `AGENTS.md` — «Applies to files matching
+`tests/**/*.py`».
+
+Отклонения:
+- Cursor (`.cursor/rules/*.mdc`) не сделан: такой цели в пакете нет, фаза D
+  ограничена Claude Code, OpenCode и Kilo. Codex читает тот же `AGENTS.md`,
+  но цели `codex` тоже нет.
+- Правила `description` и `manual` не грузятся сами: они перечислены
+  каталогом (`_catalog.md` или блок `AGENTS.md`) с командой чтения, потому
+  что нативной активации по описанию нет ни у одной из трёх целей.
+- В OpenCode и Kilo правила идут в блок `AGENTS.md`, а не в `instructions`
+  конфига: это единственное общее место для обеих целей, и оно не требует
+  слияния списков в JSONC.
+- Правило проекта из `rules` роли попадает в агента, только если само не
+  грузится (`description`/`manual`); `always`/`globs` уже есть у всех.
+- `disable rule` теперь требует существующего правила (`rules.not_found`).
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 

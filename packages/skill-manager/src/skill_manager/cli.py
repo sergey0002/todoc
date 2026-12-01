@@ -38,6 +38,7 @@ from skill_manager.evals import FORMATS, apply_export, apply_import, load_evals,
 from skill_manager.profile import KINDS, Profile, ProfileChange, apply_profile_change, load_profile, \
     plan_profile_change
 from skill_manager.project import apply_project, plan_project
+from skill_manager.rules import Rule, find_rule, rules_for_role, scan_rules
 from skill_manager.read import DEFAULT_BUDGET, read_skill, resolve_skill
 from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, scan_roles
 from skill_manager.scan import check_duplicates, scan_vault
@@ -65,6 +66,7 @@ COMMANDS: dict[str, str] = {
     "attach": "Install a dispatcher skill into a platform skills directory.",
     "project": "Mount vault skills and role agents into harnesses by the profile (preview first).",
     "role": "List roles and show what a role may use.",
+    "rule": "List rules (by role) and read one.",
     "enable": "Enable a skill, rule or role in the profile (preview first).",
     "disable": "Disable a skill, rule or role in the profile without touching its files (preview first).",
     "variant": "Add, list and activate skill variants.",
@@ -286,6 +288,7 @@ def project(vault: Path, project_root: Path, targets: tuple[str, ...], apply_: b
     _done("project", {
         "targets": [{"target": t.target, "dir": t.dir, "config_path": t.config_path, "mounts": t.mounts,
                      "agents": t.agents,
+                     "rules": t.rules,
                      "ops": [asdict(op) for op in t.ops], "skipped": t.skipped,
                      "config": None if t.config is None else asdict(t.config), "budget": t.budget}
                     for t in plan.targets],
@@ -319,9 +322,46 @@ def role_show(vault: Path, name: str) -> None:
     item = _role(vault, name)
     assert item is not None
     skills, _ = scan_vault(vault)
-    _done("role show", {**_role_row(item, skills, load_profile(vault)), "model": item.model, "allow": item.skills, "deny": item.deny,
-                        "rules": item.rules, "tools": item.tools, "targets": item.targets, "body": item.body,
+    _done("role show", {**_role_row(item, skills, load_profile(vault)), "model": item.model, "allow": item.skills,
+                        "deny": item.deny, "rules": item.rules, "tools": item.tools, "targets": item.targets,
+                        "body": item.body,
                         "allowed": [s.path for s in filter_for_role(skills, item)]})
+
+
+@main.group(cls=_Group, help=COMMANDS["rule"])
+def rule() -> None:
+    """Rules of the vault: ``rules/<name>/RULE.md``."""
+
+
+def _rule_row(item: Rule, profile: Profile, role_name: str | None) -> dict[str, Any]:
+    return {"name": item.name, "description": item.description, "activation": item.activation,
+            "globs": list(item.globs), "roles": None if item.roles is None else list(item.roles),
+            "priority": item.priority, "path": item.rule_md,
+            "disabled": profile.is_disabled("rule", item.name, role=role_name)}
+
+
+@rule.command("list", help="Rules of the vault; --role R: the always rules of the project plus the rules of R.")
+@_vault_option
+@click.option("--role", "role_name", default=None, help="Rules this role always gets.")
+@click.option("--conditional", is_flag=True, help="With --role: also the project rules loaded by globs or on request.")
+@click.option("--all", "show_all", is_flag=True, help="Also the rules the profile disables.")
+def rule_list(vault: Path, role_name: str | None, conditional: bool, show_all: bool) -> None:
+    rules, diags = scan_rules(vault)
+    role = _role(vault, role_name)
+    if role is not None:
+        rules = rules_for_role(rules, role, conditional=conditional)
+    profile = load_profile(vault)
+    rows = [_rule_row(item, profile, role_name) for item in rules]
+    _done("rule list", [row for row in rows if show_all or not row["disabled"]], diags)
+
+
+@rule.command("read", help="Read one rule: its fields and text.")
+@_vault_option
+@click.option("--name", required=True)
+def rule_read(vault: Path, name: str) -> None:
+    rules, diags = scan_rules(vault)
+    item = find_rule(rules, diags, name)
+    _done("rule read", {**_rule_row(item, load_profile(vault), None), "content": item.body})
 
 
 def _change(command: str, change: ProfileChange, apply_: bool, if_hash: str | None, result: dict[str, Any]) -> None:
@@ -348,6 +388,9 @@ def _toggle(command: str, vault: Path, kind: str, name: str, role_name: str | No
     elif kind == "role":
         roles, diags = scan_roles(vault)
         find_role(roles, diags, name)
+    else:
+        rules, rule_diags = scan_rules(vault)
+        find_rule(rules, rule_diags, name)
 
     def mutate(data: dict[str, Any]) -> None:
         entries = [e for e in data.get("disabled", []) if e != entry]

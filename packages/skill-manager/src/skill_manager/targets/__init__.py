@@ -24,6 +24,7 @@ import json
 from skill_manager.errors import SkillError
 from skill_manager.profile import Visibility
 from skill_manager.roles import Role
+from skill_manager.rules import Rule
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,8 @@ class AgentSpec:
     allowed: list[str]
     #: how to reach role skills that the harness does not see natively; ``""`` when not needed
     hint: str
+    #: rules section of the role (Markdown); ``""`` when the role has no rules of its own
+    rules: str = ""
 
 
 def yaml_value(value: Any) -> str:
@@ -56,6 +59,8 @@ def agent_body(spec: AgentSpec) -> str:
     parts = [body] if body else []
     if spec.hint:
         parts.append(spec.hint)
+    if spec.rules:
+        parts.append(spec.rules)
     return "\n\n".join(parts) + "\n"
 
 
@@ -80,6 +85,12 @@ class Target:
     passes_tools: bool = True
     #: how many preloaded skills an agent file may list before the dispatcher takes over
     preload_max: int = 0
+    #: folder of native rule files (one file per rule, masks supported); ``None``: rules go to ``rules_file``
+    rules_dir: str | None = None
+    #: file whose marker block carries the project rules when there is no ``rules_dir``
+    rules_file: str = "AGENTS.md"
+    #: one native rule file (``rules_dir`` targets)
+    render_rule: Callable[[Rule], str] | None = None
 
 
 def _registry() -> dict[str, Target]:

@@ -157,7 +157,11 @@ def test_toggle_cli_scopes_and_errors(tmp_path):
     role = vault / "roles/rev"
     role.mkdir(parents=True)
     (role / "ROLE.md").write_text("---\nname: rev\ndescription: Reviews.\n---\nGo.\n", encoding="utf-8")
+    (vault / "rules/style").mkdir(parents=True)
+    (vault / "rules/style/RULE.md").write_text("---\nname: style\ndescription: Style.\n---\nBe neat.\n",
+                                               encoding="utf-8")
     v = ("--vault", str(vault))
+    assert run("disable", "rule", "ghost", *v, code=1)["error"]["code"] == "rules.not_found"
     run("disable", "skill", "coding/review", *v, "--role", "rev", "--target", "kilo", "--apply")
     assert load_profile(vault).disabled == (Disabled("skill", "review", role="rev", target="kilo"),)
     assert len(run("tree", *v)["result"]["skills"]) == 1

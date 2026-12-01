@@ -8,6 +8,14 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- Rules (phase D): `rules/<name>/RULE.md` with `activation`
+  (`always|globs|description|manual`), `globs`, `roles`, `priority`;
+  `rule list [--role R]` (the `always` rules plus the rules of the role) and
+  `rule read`; `project` writes `.claude/rules/<name>.md` (`paths:` for
+  masks, `_catalog.md` for rules on request), the `AGENTS.md` marker block
+  for OpenCode and Kilo (scope note instead of masks) and a «Rules» section
+  in role agent files; `validate` checks rules (`rules.*`); `disable rule`
+  needs an existing rule.
 - Evaluations (phase D): `evals/evals.json` (skill-creator `expectations`
   or agentskills `assertions`) and `evals/triggers.json` checks in
   `validate` with the field in `location.field` (`skills.evals_*`);

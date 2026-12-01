@@ -11,6 +11,8 @@ Format (every key optional)::
      "read_command": "skill-manager read --vault {vault} --path {path}",
      "tree_command": "skill-manager tree --vault {vault} --role {role}",
      "role_read_command": "skill-manager read --vault {vault} --role {role} --path <path>",
+     "rule_read_command": "skill-manager rule read --vault {vault} --name {name}",
+     "evals": {"keep": 0.7, "rework": 0.5},
      "dispatcher": "<name of the dispatcher skill installed by attach>",
      "visibility": {"<skill name>": "on" | "name-only" | "user-only" | "off"},
      "disabled": [{"kind": "skill" | "rule" | "role", "name": "...", "role": "<only for this role>",
@@ -50,6 +52,7 @@ SCHEMA_VERSION = 1
 DEFAULT_READ_COMMAND = "skill-manager read --vault {vault} --path {path}"
 DEFAULT_TREE_COMMAND = "skill-manager tree --vault {vault} --role {role}"
 DEFAULT_ROLE_READ_COMMAND = "skill-manager read --vault {vault} --role {role} --path <path>"
+DEFAULT_RULE_READ_COMMAND = "skill-manager rule read --vault {vault} --name {name}"
 DEFAULT_CONTEXT_TOKENS = 200_000
 
 Mode = Literal["copy", "shim", "dispatch"]
@@ -89,6 +92,7 @@ class Profile:
     read_command: str = DEFAULT_READ_COMMAND
     tree_command: str = DEFAULT_TREE_COMMAND
     role_read_command: str = DEFAULT_ROLE_READ_COMMAND
+    rule_read_command: str = DEFAULT_RULE_READ_COMMAND
     #: dispatcher skill every role agent may load (it serves the role's dispatch skills)
     dispatcher: str | None = None
     visibility: dict[str, Visibility] = field(default_factory=dict)
@@ -194,9 +198,11 @@ def parse_profile(data: Any) -> Profile:
     if not isinstance(targets, dict):
         raise ValueError("targets must be an object")
     keep, rework = _thresholds(data.get("evals"))
-    return Profile(eval_keep=keep, eval_rework=rework, read_command=_text(data, "read_command", "") or DEFAULT_READ_COMMAND,
+    return Profile(eval_keep=keep, eval_rework=rework,
+                   read_command=_text(data, "read_command", "") or DEFAULT_READ_COMMAND,
                    tree_command=_text(data, "tree_command", "") or DEFAULT_TREE_COMMAND,
                    role_read_command=_text(data, "role_read_command", "") or DEFAULT_ROLE_READ_COMMAND,
+                   rule_read_command=_text(data, "rule_read_command", "") or DEFAULT_RULE_READ_COMMAND,
                    dispatcher=_text(data, "dispatcher", ""),
                    visibility=cast(dict[str, Visibility], _choices(data.get("visibility"), VISIBILITIES,
                                                                    "visibility")),
