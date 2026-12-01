@@ -26,6 +26,7 @@ from skill_manager.fsio import atomic_write, read_verified
 from skill_manager.hashing import canonical_hash, file_hash
 from skill_manager.index import render_index, splice_block
 from skill_manager.install import FileOp, InstallPlan, apply_install, check_updates, git_rev, plan_install
+from skill_manager.lint import lint_skills
 from skill_manager.lock import LockEntry, read_lock, read_mounts, write_lock, write_mounts
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, SectionMeta, SkillInfo
 from skill_manager.place import Placement, PlacementResult, suggest_sections
@@ -44,6 +45,7 @@ from skill_manager.read import DEFAULT_BUDGET, SkillContent, parse_line_range, r
 from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, role_allows, role_checks, scan_roles
 from skill_manager.rules import Rule, find_rule, rule_checks, rules_for_role, scan_rules
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
+from skill_manager.scanners import SEVERITIES, Finding, ScanResult, Scanner, parse_sarif, run_scanners
 from skill_manager.sections import load_section_meta
 from skill_manager.tree import (
     filter_skills,
@@ -58,7 +60,7 @@ from skill_manager.tree import (
     within_depth,
 )
 from skill_manager.targets import AgentSpec, Target, get_target, target_names
-from skill_manager.validate import to_sarif, validate_vault
+from skill_manager.validate import to_agnix, to_sarif, validate_vault
 from skill_manager.variants import VariantPlan, apply_variant_add, list_variants, plan_variant_add, variant_info
 
 __version__ = "0.1.0.dev0"
@@ -69,6 +71,7 @@ __all__ = [
     "EXIT_CODES",
     "NAME_MAX",
     "NAME_RE",
+    "SEVERITIES",
     "AgentSpec",
     "AttachPlan",
     "Diagnostic",
@@ -76,6 +79,7 @@ __all__ = [
     "EvalCase",
     "EvalSet",
     "ExportPlan",
+    "Finding",
     "FileOp",
     "FrontMatterParser",
     "IgnorePredicate",
@@ -91,6 +95,8 @@ __all__ = [
     "ProjectPlan",
     "Role",
     "Rule",
+    "ScanResult",
+    "Scanner",
     "SectionMeta",
     "SkillContent",
     "SkillError",
@@ -122,6 +128,7 @@ __all__ = [
     "fold_sections",
     "get_target",
     "git_rev",
+    "lint_skills",
     "list_variants",
     "load_evals",
     "load_profile",
@@ -130,6 +137,7 @@ __all__ = [
     "parse_front_matter",
     "parse_line_range",
     "parse_profile",
+    "parse_sarif",
     "parse_yaml_lite",
     "plan_attach",
     "plan_export",
@@ -151,6 +159,7 @@ __all__ = [
     "router",
     "rule_checks",
     "rules_for_role",
+    "run_scanners",
     "scan_roles",
     "scan_rules",
     "scan_vault",
@@ -160,6 +169,7 @@ __all__ = [
     "splice_block",
     "suggest_sections",
     "target_names",
+    "to_agnix",
     "to_sarif",
     "validate_vault",
     "variant_info",
