@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-01
 id: doc:state-skills-vault
 title: "Состояние: скилы — vault и жизненный цикл"
 doc_type: state_doc
@@ -36,5 +36,38 @@ todoc --root demo skills tree --vault skill --limit 1000
 ```
 
 `--vault` принимает ровно один путь внутри DATA_ROOT; `all` не является специальным значением. Legacy `skill/` содержит предупреждения `skills.bad_name`/`skills.empty_description` и сохраняется как историческая копия — новые скилы кладутся в `skills/`. Поле `vault` в ответе различает источники при совпадающих путях.
+
+## Реализация
+
+Механика скилов живёт в отделяемом пакете `skill-manager`
+(`packages/skill-manager/`, README там же; версия
+`0.1.0.dev0`, свой CLI `skill-manager`, без зависимости от todoc). todoc
+зависит от него по имени (`skill-manager>=0.1.0.dev0,<0.2` в `pyproject.toml`);
+до публикации в PyPI пакет ставится из клона, а `tools/todoc` добавляет
+`packages/skill-manager/src` в `PYTHONPATH` сам.
+
+`src/todoc/application/skills.py` — адаптер, единственный модуль todoc,
+который импортирует пакет (тест `tests/unit/test_skills_adapter.py`). Пакет
+выполняет сканирование и проверки стандарта, срез и каскад дерева, текстовое
+дерево, проверенное чтение, установку диспетчера и импорт. Адаптер добавляет
+то, что принадлежит todoc: слои проектов (`projects/<slug>/harness/skills`,
+затенение, `disabled_harness`), `.todocignore` и `.config.json` разделов, пути
+от DATA_ROOT, формулы `plan_hash`, форму диагностик с `dataset_id`/`id` и
+перевод ошибок пакета в ошибки todoc с тем же кодом и классом выхода
+(`to_todoc_error`). Front matter читает парсер todoc.
+
+Возможности пакета, которых нет в CLI todoc:
+
+| Возможность пакета | Почему не выставлена в todoc |
+|---|---|
+| lock-файл `.skill-manager/lock.json`, `install --update` (трёхстороннее обновление), `check` | Импорт todoc пишет только копию: служебная папка пакета не появляется в датасете, а обновление установленных скилов — отдельное решение (фаза D плана). |
+| `place` (кандидаты раздела для нового скила) | Размещение в todoc делает агент по `skills tree`; команда добавится вместе с ролями и наборами (фаза D). |
+| `index` (оглавление и блок AGENTS.md) | Оглавление хранилища в todoc — живой `skills tree`; производные файлы пишутся только по явному решению. |
+| `validate --strict`, SARIF | `validate --all` todoc проверяет хранилище стандартными правилами сканера; строгие проверки и SARIF доступны через `skill-manager validate`. |
+
+Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
+`tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо
+(`skills` — 32 скила, 3 раздела, 1 мьют; `skill` — 6) и `validate --all`
+до и после перехода совпали байт в байт.
 
 Полные опции · [Контракт агента](../notes/agent-contract.md)

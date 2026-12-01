@@ -8,7 +8,7 @@
 | Что | Значение |
 |---|---|
 | Python | **3.11 или новее** (`requires-python = ">=3.11"` в [`pyproject.toml`](../pyproject.toml)) |
-| Зависимости | `click>=8.1`, `jsonschema>=4.18`, `markdown-it-py>=3.0` — ставятся автоматически |
+| Зависимости | `click>=8.1`, `jsonschema>=4.18`, `markdown-it-py>=3.0`, `pathspec>=1.0` — ставятся автоматически; `skill-manager` — пакет механики скилов из [`packages/skill-manager/`](../packages/skill-manager/README.md), до публикации в PyPI ставится из клона (см. ниже) |
 | ОС | Любая с POSIX-семантикой файлов; проверка выполнения — Linux |
 | Сборка | `setuptools>=68` (подтягивается самим pip) |
 
@@ -32,19 +32,24 @@ cd todoc
 
 ### Вариант 1. Editable — для разработки
 
-Изменения в `src/` начинают действовать сразу, без переустановки:
+Изменения в `src/` начинают действовать сразу, без переустановки. Пакет
+`skill-manager` ещё не опубликован в PyPI, поэтому ставится из клона в той же
+команде:
 
 ```bash
-pip install -e .
+pip install -e packages/skill-manager -e .
 ```
 
 ### Вариант 2. Обычная установка
 
-Пакет копируется в `site-packages`:
+Пакет копируется в `site-packages` (вместе с `skill-manager` из клона):
 
 ```bash
-pip install .
+pip install ./packages/skill-manager .
 ```
+
+После публикации `skill-manager` в PyPI достаточно `pip install .`, а для
+офлайн-установки — `pip download skill-manager==0.1.*` заранее.
 
 Проверено: после установки модуль лежит в
 `<venv>/lib/python3.11/site-packages/todoc/__init__.py`.
@@ -54,7 +59,7 @@ pip install .
 Добавляет `pytest>=8.0` и `coverage>=7.4`:
 
 ```bash
-pip install -e ".[dev]"
+pip install -e packages/skill-manager -e ".[dev]"
 ```
 
 ### В изолированном окружении
@@ -64,7 +69,7 @@ pip install -e ".[dev]"
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e packages/skill-manager -e ".[dev]"
 ```
 
 ## Проверка установки
@@ -86,11 +91,12 @@ python3 -m todoc --version
 
 ## Запуск без установки
 
-Пакет не обязан быть установленным: достаточно добавить `src/` в `PYTHONPATH`.
+Пакет не обязан быть установленным: достаточно добавить в `PYTHONPATH` каталоги
+`src/` и `packages/skill-manager/src/` (так делает и `tools/todoc`).
 
 ```bash
-PYTHONPATH=src python3 -m todoc --version
-PYTHONPATH=src python3 -m pytest tests
+PYTHONPATH=src:packages/skill-manager/src python3 -m todoc --version
+PYTHONPATH=src:packages/skill-manager/src python3 -m pytest tests
 ```
 
 Второй вариант проверяет, что окружение пригодно для работы: ожидаемый результат —
@@ -148,8 +154,8 @@ todoc --root ./a --root ./b check         # 3. несколько датасет
 ## Обновление и удаление
 
 ```bash
-git pull && pip install -e .              # обновление editable-установки
-pip uninstall todoc                       # удаление
+git pull && pip install -e packages/skill-manager -e .   # обновление editable-установки
+pip uninstall todoc skill-manager                        # удаление
 ```
 
 После `pip uninstall` консольный скрипт `todoc` исчезает из `bin/`. Данные в DATA_ROOT
@@ -162,7 +168,9 @@ pip uninstall todoc                       # удаление
 | `todoc: command not found` | Скрипт установлен в `bin/` того окружения, которое не активно. Активируйте venv или запустите `python3 -m todoc`. |
 | `usage.missing_root` (exit 2) | Не задан ни `--root`, ни `TODOC_ROOT`. |
 | `config.missing_dataset` | В каталоге нет `.todoc/dataset.json` — выполните `todoc init --root PATH`. |
-| `ModuleNotFoundError: todoc` при запуске тестов | Пакет не установлен; запустите с `PYTHONPATH=src`. |
+| `ModuleNotFoundError: todoc` при запуске тестов | Пакет не установлен; запустите с `PYTHONPATH=src:packages/skill-manager/src`. |
+| `ModuleNotFoundError: skill_manager` | Не установлен пакет механики скилов: `pip install -e packages/skill-manager` или добавьте `packages/skill-manager/src` в `PYTHONPATH`. |
+| `No matching distribution found for skill-manager` | pip ищет `skill-manager` в PyPI, где его ещё нет: ставьте вместе с ним `./packages/skill-manager` (см. «Установка из исходников»). |
 | Установка падает на сборке | Нужен `setuptools>=68`; обновите pip: `pip install -U pip setuptools`. |
 
 ## Проверка после установки

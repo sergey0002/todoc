@@ -41,7 +41,7 @@ skill-manager, фаза C): todoc зависит от него по имени, 
 обёртка `wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && …"` выше.
 
 Дальше в документе запись `todoc <аргументы>` означает именно этот запуск
-(`env PYTHONPATH=src python3 -m todoc <аргументы>`); из харнесса — та же
+(`env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc <аргументы>`); из харнесса — та же
 команда в обёртке `wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && …"`.
 
 **`.venv` для гейта покрытия (проверено 2026-11-28).** В Ubuntu нет пакета
@@ -61,8 +61,8 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && .venv/bin/python -m coverage -
 **Гейты (из WSL)** — тот же префикс, без установки пакета:
 
 ```bash
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m pytest tests/cli/test_unified_e2e.py"
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc validate --root demo --all"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m pytest tests/cli/test_unified_e2e.py"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc validate --root demo --all"
 ```
 
 Python 3.11+. Запуск из Windows-Python тоже возможен
@@ -142,7 +142,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q`
    и `.venv/bin/python -m coverage report -m --fail-under=100`.
    Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей). Обычный
-   `env PYTHONPATH=src python3 -m pytest` остаётся быстрым прогоном без покрытия.
+   `env PYTHONPATH=src:packages/skill-manager/src python3 -m pytest` остаётся быстрым прогоном без покрытия.
 
 7. **Прогрессивная опора и самодокументация ошибок для моделей (`P15`).**
    На старте флоу модель получает общий компактный скил без лишних рамок;
@@ -184,7 +184,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 не работает. Все команды ниже даны в полном виде: внешние кавычки — двойные,
 значения с пробелами — в одинарных (такая форма работает и в PowerShell, и в
 POSIX-шелле). Внутри WSL-шелла обёртку `wsl -d Ubuntu -- bash -lc "…"`
-отбрасывай и оставляй `env PYTHONPATH=src python3 -m todoc …` после
+отбрасывай и оставляй `env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc …` после
 `cd ~/projects/todoc`. Если в аргументе есть `$`, внешние двойные кавычки
 PowerShell его подставят — экранируй обратным апострофом.
 
@@ -200,47 +200,47 @@ wsl -d Ubuntu -- bash -lc "printf '[%s]' 'a b' --limit 5 --fields path,title"
 
 ```bash
 # обзор документов типа и статуса — одна команда (вместо N чтений тел)
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs list --root demo --doc-type bug_report --status open --fields id,path,title,status --limit 1000"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --doc-type bug_report --status open --fields id,path,title,status --limit 1000"
 
 # что из планов и идей открыто, отложено, сделано; расхождения покрытия план↔идея
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc plan portfolio --root demo"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc plan portfolio --root demo"
 
 # незакрытые планы и идеи списком; документы без статуса входят
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs list --root demo --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document --fields id,doc_type,status"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document --fields id,doc_type,status"
 
 # найти документы; в ответе поле id — его передавай в docs read
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs search --root demo --query 'лимит' --limit 5"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs search --root demo --query 'лимит' --limit 5"
 
 # прочитать секцию: --section — точный текст заголовка без '#'
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs read --root demo --id 'doc:bug-001-fm-doc-type-unknown' --section 'Сводка'"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs read --root demo --id 'doc:bug-001-fm-doc-type-unknown' --section 'Сводка'"
 
 # карта папок; по умолчанию отдаёт 50 узлов — смотри truncated/next_cursor
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc docs tree --root demo --max-depth 2 --limit 200"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs tree --root demo --max-depth 2 --limit 200"
 
 # какие теги есть: каталог со счётчиками документов, записей, папок (перед tags set — не плоди синонимы)
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc tags list --root demo --match sec"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc tags list --root demo --match sec"
 
 # поставить тег: без --apply — preview с expected_hash, затем --apply --if-hash <hash>
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc tags set --root demo --id 'doc:<путь>' --tags 'a|b' --mode add"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc tags set --root demo --id 'doc:<путь>' --tags 'a|b' --mode add"
 
 # записи entity_type (json); фильтр — --entity-type, не doc_type
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc records list --root demo --entity-type task"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc records list --root demo --entity-type task"
 
 # все объявленные типы: doc_type / entity_type / dir_type / relation_type
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc types list --root demo"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types list --root demo"
 
 # стартовый промпт типа — инструкция, как заполнять запись/документ
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc types prompt bug_report --op create --root demo"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types prompt bug_report --op create --root demo"
 
 # финализация прямой правки файла: updated, история, индекс, валидация
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc sync --root demo demo/bugs/bug-023-cli-not-reachable-from-harness.md"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --root demo demo/bugs/bug-023-cli-not-reachable-from-harness.md"
 
 # гейт данных: 0 диагностик
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc validate --root demo --all"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc validate --root demo --all"
 
 # операционный лог вызовов вне DATA_ROOT (дефолт notice; TODOC_SESSION_ID для корреляции сессии)
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc trace stats --root demo"
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc trace tail --root demo --level warning --limit 20"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc trace stats --root demo"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc trace tail --root demo --level warning --limit 20"
 ```
 
 Подводные камни (проверено на этом чекауте):
