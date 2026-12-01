@@ -1,0 +1,73 @@
+"""Vault validation: scanner findings, duplicate names, a stale derived index; SARIF export."""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from skill_manager.index import BEGIN, END, render_index
+from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate
+from skill_manager.scan import check_duplicates, scan_vault
+from skill_manager.sections import load_section_meta
+
+SARIF_SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
+INFORMATION_URI = "https://agentskills.io"
+_LEVELS = {"error": "error", "warning": "warning"}
+
+
+def _stale(index_file: Path, why: str, command: str) -> Diagnostic:
+    return {"code": "skills.index_stale", "severity": "error", "path": str(index_file),
+            "message": f"Derived skill index is stale: {why}.", "location": {}, "evidence": "",
+            "suggested_fixes": [f"{command} index --write {index_file} --apply"]}
+
+
+def check_index(index_file: Path, expected_markdown: str, expected_block: str, command: str) -> list[Diagnostic]:
+    """A file with the AGENTS.md markers is compared by its block, any other file as a whole."""
+    try:
+        text = index_file.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return [_stale(index_file, "the file is missing or unreadable", command)]
+    if BEGIN in text and END in text:
+        block = text[text.index(BEGIN):text.index(END) + len(END)] + "\n"
+        return [] if block == expected_block else [_stale(index_file, "the marked block differs", command)]
+    return [] if text == expected_markdown else [_stale(index_file, "the file differs", command)]
+
+
+def validate_vault(vault_root: Path, *, index_file: Path | None = None,
+                   parse_front_matter: FrontMatterParser | None = None, ignore: IgnorePredicate | None = None,
+                   strict: bool = False, command: str = "skill-manager") -> list[Diagnostic]:
+    """``scan_vault`` + ``check_duplicates``; a given ``index_file`` must equal ``render_index``.
+
+    ``command`` is the CLI prefix used in AGENTS.md hints and suggested fixes.
+    """
+    skills, diags = scan_vault(vault_root, parse_front_matter=parse_front_matter, ignore=ignore, strict=strict)
+    diags = [*diags, *check_duplicates(skills)]
+    if index_file is not None:
+        sections = load_section_meta(vault_root)
+        diags += check_index(index_file, render_index(skills, sections),
+                             render_index(skills, sections, fmt="agents-md", command=command), command)
+    return diags
+
+
+def has_errors(diagnostics: Sequence[Diagnostic]) -> bool:
+    return any(d.get("severity") == "error" for d in diagnostics)
+
+
+def to_sarif(diagnostics: Sequence[Diagnostic], *, version: str, base_uri: str) -> dict[str, Any]:
+    """SARIF 2.1.0: one rule per diagnostic code, locations relative to the ``VAULT`` base."""
+    rules = sorted({str(d["code"]) for d in diagnostics})
+    results: list[dict[str, Any]] = []
+    for d in diagnostics:
+        location: dict[str, Any] = {"artifactLocation": {"uri": str(d["path"]), "uriBaseId": "VAULT"}}
+        line = (d.get("location") or {}).get("line")
+        if line:
+            location["region"] = {"startLine": line}
+        results.append({"ruleId": d["code"], "ruleIndex": rules.index(str(d["code"])),
+                        "level": _LEVELS.get(str(d.get("severity")), "note"),
+                        "message": {"text": d["message"]}, "locations": [{"physicalLocation": location}]})
+    driver = {"name": "skill-manager", "version": version, "informationUri": INFORMATION_URI,
+              "rules": [{"id": rule, "shortDescription": {"text": rule}} for rule in rules]}
+    return {"$schema": SARIF_SCHEMA, "version": "2.1.0",
+            "runs": [{"tool": {"driver": driver}, "originalUriBaseIds": {"VAULT": {"uri": base_uri}},
+                      "results": results}]}

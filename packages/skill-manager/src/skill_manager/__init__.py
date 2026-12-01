@@ -30,6 +30,7 @@ from skill_manager.tree import (
     vault_counts,
     within_depth,
 )
+from skill_manager.validate import to_sarif, validate_vault
 
 __version__ = "0.1.0.dev0"
 
@@ -83,6 +84,8 @@ __all__ = [
     "skills_fold",
     "splice_block",
     "suggest_sections",
+    "to_sarif",
+    "validate_vault",
     "vault_counts",
     "within_depth",
     "write_lock",

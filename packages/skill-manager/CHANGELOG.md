@@ -57,7 +57,13 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   AGENTS.md block (top-level sections, `tree` / `read` hints, skills listed
   only up to 30); `splice_block` replaces the marked block or appends it
   (`skills.index_markers` for broken markers).
-- Standalone CLI `skill-manager` with stub commands `tree`, `router`, `read`,
-  `install`, `check`, `attach`, `place`, `index`, `validate`.
+- `validate_vault`: scanner findings, duplicate names and a stale derived
+  index (`skills.index_stale`; a file with the AGENTS.md markers is compared by
+  its block); `to_sarif` exports diagnostics as SARIF 2.1.0.
+- Standalone CLI `skill-manager` with commands `tree`, `router`, `read`,
+  `install`, `check`, `attach`, `place`, `index` and `validate`: one JSON
+  document per call (`ok`, `command`, `result`, `diagnostics` or `error`),
+  exit codes by error kind, preview first with `--apply --if-hash` for writes,
+  `validate --format sarif`.
 - Local gates and `tools/check_isolated.py`, which installs a copy of the
   package into a fresh virtual environment outside the repository.
