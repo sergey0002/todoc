@@ -7,7 +7,12 @@ metadata in through the ports declared in :mod:`skill_manager.model`.
 
 from skill_manager.errors import EXIT_CODES, Kind, SkillError
 from skill_manager.frontmatter import parse_front_matter, parse_yaml_lite
+from skill_manager.fsio import atomic_write, read_verified
+from skill_manager.hashing import canonical_hash, file_hash
+from skill_manager.install import FileOp, InstallPlan, apply_install, check_updates, plan_install
+from skill_manager.lock import LockEntry, read_lock, write_lock
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, SectionMeta, SkillInfo
+from skill_manager.read import DEFAULT_BUDGET, SkillContent, parse_line_range, read_skill, resolve_skill
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
 from skill_manager.sections import load_section_meta
 from skill_manager.tree import (
@@ -26,26 +31,42 @@ from skill_manager.tree import (
 __version__ = "0.1.0.dev0"
 
 __all__ = [
+    "DEFAULT_BUDGET",
     "DESC_MAX",
     "EXIT_CODES",
     "NAME_MAX",
     "NAME_RE",
     "Diagnostic",
+    "FileOp",
     "FrontMatterParser",
     "IgnorePredicate",
+    "InstallPlan",
     "Kind",
+    "LockEntry",
     "SectionMeta",
+    "SkillContent",
     "SkillError",
     "SkillInfo",
+    "apply_install",
+    "atomic_write",
+    "canonical_hash",
     "check_duplicates",
+    "check_updates",
     "effective_name",
+    "file_hash",
     "filter_skills",
     "fold_sections",
     "load_section_meta",
     "match_skills",
     "parse_front_matter",
+    "parse_line_range",
     "parse_yaml_lite",
+    "plan_install",
+    "read_lock",
+    "read_skill",
+    "read_verified",
     "render_tree_text",
+    "resolve_skill",
     "router",
     "scan_vault",
     "section_dicts",
@@ -53,5 +74,6 @@ __all__ = [
     "skills_fold",
     "vault_counts",
     "within_depth",
+    "write_lock",
     "__version__",
 ]

@@ -26,6 +26,24 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   `router` (direct children of a node, descriptions only) and
   `render_tree_text`, which matches the host text tree byte for byte.
 - `load_section_meta`: lenient reader of section `.config.json` files.
+- Verified bounded read: `resolve_skill` (scanner findings become the error,
+  `skills.not_found` otherwise), `read_skill` (hash first, bytes must still
+  match, `name`/`description` must not drift → `read.changed`; line range
+  `N`/`N-M`/`N-`, character budget, `truncated`), `parse_line_range`.
+- `file_hash`, `canonical_hash` (the host plan-hash formula), `read_verified`
+  (LF-normalized text) and `atomic_write` (optionally exclusive).
+- Install with preview: `plan_install` / `apply_install` copy only folders
+  with `SKILL.md`, never overwrite (`skills.path_exists`), refuse symlinks and
+  special files, adopt skills already in the vault (`adopt=True`) and report
+  findings of the installed skills only — compatible with the host
+  `skills import`; all reported paths are relative to the vault.
+- Lock file `<vault>/.skill-manager/lock.json` (`LockEntry`, `read_lock`,
+  `write_lock`, `skills.lock_invalid`) with the source and per-file hashes.
+- Three-way update (`update=True`, `prune=True`): local edits are kept,
+  upstream changes are applied file by file, conflicts stop the apply
+  (`skills.update_conflict`), every write re-checks the planned hash
+  (`write.hash_mismatch`). `check_updates` reports `update_available`,
+  `local_edit`, `conflict`, `up_to_date` or `source_missing` per lock entry.
 - Standalone CLI `skill-manager` with stub commands `tree`, `router`, `read`,
   `install`, `check`, `attach`, `place`, `index`, `validate`.
 - Local gates and `tools/check_isolated.py`, which installs a copy of the

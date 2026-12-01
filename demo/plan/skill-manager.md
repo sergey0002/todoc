@@ -6,7 +6,7 @@ lang: ru
 status: active
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-01
 related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[folder-config]]", "[[agent-flow-queue]]", "[[multi-project-workspace]]", "[[bug-080-skills-error-codes-missing-guidance]]", "[[bug-081-skills-handlers-not-extracted-from-cli]]", "[[bug-082-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
 ---
 
@@ -1001,13 +1001,13 @@ def read_skill(vault_root: Path, skill: SkillInfo, *, line_range: tuple[int, int
 `SkillError(…, "usage.invalid_line_range", "validation")`; затем срез `[:budget]`;
 `truncated = len(content) < source_len`.
 
-- [ ] **Шаг 1:** падающие тесты: бюджет 20 → `truncated is True`, `len(content) == 20`;
+- [x] **Шаг 1:** падающие тесты: бюджет 20 → `truncated is True`, `len(content) == 20`;
   `line_range=(1, 3)` → 3 строки; изменение файла между `file_hash` и чтением (monkeypatch
   `fsio.read_verified`) → `SkillError.code == "read.changed"`; мьютнутый скил находится по пути без `!`;
   `canonical_hash([1, "a"]) == hashlib.sha256(json.dumps([1, "a"], sort_keys=True).encode()).hexdigest()`.
-- [ ] **Шаг 2:** `pytest tests/test_read.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(read): verified bounded skill read`.
+- [x] **Шаг 2:** `pytest tests/test_read.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(read): verified bounded skill read`.
 
 ### Задача 8: `install` — импорт скилов: preview/apply, no-overwrite, adopt, lock, update
 
@@ -1081,7 +1081,7 @@ conflict). `adopt` создаёт запись lock по текущему сос
 Хеш дерева папки (как `skillFolderHash` у vercel) не нужен: lock хранит
 пофайловые хеши — это строго больше информации.
 
-- [ ] **Шаг 1:** падающие тесты: preview не меняет ФС (снимок `sorted(rglob("*"))` до/после
+- [x] **Шаг 1:** падающие тесты: preview не меняет ФС (снимок `sorted(rglob("*"))` до/после
   равен); apply копирует 2 скила и не переносит `hooks/`; повтор → `SkillError.code == "skills.path_exists"`;
   apply пишет `.skill-manager/lock.json` с хешами обоих скилов;
   `update=True` после правки `beta/SKILL.md` в источнике → одна операция `modify`, `apply` меняет
@@ -1091,9 +1091,9 @@ conflict). `adopt` создаёт запись lock по текущему сос
   цели между plan и apply → `write.hash_mismatch`; symlink в источнике → `access.outside_data_root`;
   `check_updates`: после правки источника — `update_available`, после локальной правки — `local_edit`,
   удалённый источник — `source_missing`, снимок ФС до и после равен.
-- [ ] **Шаг 2:** `pytest tests/test_install.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(skill-manager): preview/apply import, lock file, three-way update, check`.
+- [x] **Шаг 2:** `pytest tests/test_install.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(skill-manager): preview/apply import, lock file, three-way update, check`.
 
 ### Задача 9: `attach` — установка пакета-диспетчера в каталог скилов платформы
 
@@ -1733,6 +1733,64 @@ exit 0. Ручная сверка паритета на `demo/skills` (32), `dem
   `tree_table` (`--within coding`) это не касается.
 - **Коммит** `feat(skill-manager): tree, router and text tree with parity to todoc`:
   область `(skill-manager)` по правилу I7 вместо `(tree)` из шага 4.
+
+**Задача 7 — выполнена (2026-12-01).** В пакете появились `hashing.py`
+(`file_hash`, `canonical_hash`), `fsio.py` (`read_verified`, `atomic_write`) и
+`read.py` (`SkillContent`, `resolve_skill`, `read_skill`, `parse_line_range`,
+`DEFAULT_BUDGET = 4000`). Шаг 2 — `ImportError`. Шаг 4: пакет — 61 passed, покрытие
+100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0. Ручная
+сверка с `read_skill` todoc на `demo/skills` дала 0 расхождений в 1608
+комбинациях. Это 32 скила по двум формам пути (с `!` и без, с `/SKILL.md`) плюс
+несуществующие пути, восемь `line_range` (включая ошибочные) и три бюджета.
+Сравнивались путь, метаданные, `content`, `hash`, `truncated`, `source_len`, а у
+ошибок — `code`, `message` и код выхода.
+Отклонения:
+- **`line_range`** принимает и кортеж `(start, end)`, и строку `N`/`N-M`/`N-`.
+  Строка разбирается через `parse_line_range` с текстами ошибок todoc, поэтому
+  адаптер Задачи 12 передаёт опцию как есть, а сообщения не меняются.
+- **Тест шага 1 «мьютнутый скил по пути без `!`»** проверяет скил верхнего
+  уровня (`!legacy` по `legacy`). Находка: todoc (и пакет ради паритета) пробует
+  `!` только перед всем путём. Поэтому `coding/!legacy` по `coding/legacy` не
+  находится (`skills.not_found`), хотя дерево показывает этот скил с путём без
+  `!`-сегмента в ключе сортировки. Поведение закреплено тестом
+  `test_nested_mute_mark_needs_the_exact_path`. Исправлять ли его — решение
+  пользователя: это смена поведения `todoc skills read`.
+- **Коммит** `feat(skill-manager): verified bounded skill read`: область
+  `(skill-manager)` по I7 вместо `(read)`.
+
+**Задача 8 — выполнена (2026-12-01).** В пакете появились `lock.py`
+(`LockEntry`, `read_lock`, `write_lock`, файл `<vault>/.skill-manager/lock.json`
+с `schema_version: 1`) и `install.py` (`FileOp`, `InstallPlan`, `plan_install`,
+`apply_install`, `check_updates`). Шаг 2 — `ImportError`. Шаг 4: пакет — 82 passed,
+покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0.
+Ручная сверка с `plan_import` todoc (режим без `update`) дала 0 расхождений в 60
+комбинациях: шесть источников (`demo/skills`, `demo/skill`, встроенный скил
+todoc, раздел, одиночный скил, весь `demo`), пять фильтров `skill`, с `adopt` и
+без. Сравнивались `imported`, `skipped`, `adopted`, `targets`, `manifest` (с
+хешами и `mode`), а у ошибок — `code` и `message`.
+Отклонения:
+- **Пути относительно vault.** Добавлен обязательный для хоста параметр
+  `vault_root` (по умолчанию `section_root`), и все пути отчёта — `imported[].path`
+  (в спецификации — `folder`; имя ключа взято из todoc), `skipped[].path`, `manifest[].path`,
+  ключи lock — относительны vault. todoc отдаёт `path` от DATA_ROOT, а в
+  `skipped` — абсолютный путь; адаптер Задачи 13 добавляет свой префикс.
+  `plan_hash` не включает `dataset_id`/`vault`/`section` — их добавит хост.
+- **`InstallPlan`** дополнительно несёт `vault_root`, `update_dirs` (имя →
+  папки источника и цели) и `lock_entries` (записи lock, которые запишет apply).
+  `source.subpath` — папка относительно `src` (`.` для одиночного скила).
+- **`apply_install`** принимает `force_conflicts` (конфликтные файлы не
+  трогаются, остальное пишется), `record_lock=False` (lock хранит хост) и порты
+  `parse_front_matter` / `ignore` для сканера. Перед записью проверяются и хеш
+  цели (`expected_hash`), и хеш источника (`source_hash`) — `write.hash_mismatch`.
+- **Сходящиеся файлы** (`local == upstream`, в том числе одинаковое удаление)
+  без операций обновляют базу lock: повторный план — `updates == {}`.
+- **`check_updates`:** `files` — файлы с ожидающими операциями и лишние файлы
+  (`extra_file`) для `update_available`, правки для `local_edit`, конфликтные
+  файлы для `conflict`.
+- **Новый код ошибки** `skills.lock_invalid` (validation) — битый или чужой
+  `lock.json`.
+- **Тесты lock** лежат в `tests/test_install_edges.py` вместе с краевыми
+  случаями install, отдельного `tests/test_lock.py` нет.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
