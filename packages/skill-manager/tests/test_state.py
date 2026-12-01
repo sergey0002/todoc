@@ -176,6 +176,8 @@ def test_toggle_cli_scopes_and_errors(tmp_path):
     assert {"kind": "skill", "name": "old", "source": "mute"} in shown["disabled"]
     assert {"kind": "rule", "name": "style", "source": "profile"} in shown["disabled"]
     assert run("enable", "skill", "old", *v, code=5)["error"]["code"] == "skills.muted"
+    assert run("enable", "skill", "coding/old", *v, code=5)["error"]["code"] == "skills.muted"
+    assert run("read", *v, "--path", "coding/old/SKILL.md")["result"]["muted"] is True
     assert run("disable", "skill", "old", *v)["result"]["changed"] is True
     assert run("disable", "skill", "ghost", *v, code=1)["error"]["code"] == "skills.not_found"
     assert run("disable", "role", "ghost", *v, code=1)["error"]["code"] == "roles.not_found"

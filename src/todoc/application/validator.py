@@ -823,12 +823,16 @@ def _folder_configs_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: 
     return out
 
 
-def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None) -> list[Diagnostic]:
+def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None,
+                        lint: bool = False) -> list[Diagnostic]:
     """Merge skills-vault diagnostics into a dataset validate run.
 
-    The vault is ``<root>/skills``; an absent vault contributes nothing. The
-    scanner returns vault-relative dict diagnostics — here they become house
-    Diagnostic objects with dataset binding and root-relative paths.
+    The vault is ``<root>/skills`` (plus every project vault); an absent vault
+    contributes nothing. The package checks (``validate_vault``: scanner,
+    duplicates, roles, rules, evaluation sets) return vault-relative dict
+    diagnostics — here they become house Diagnostic objects with dataset binding
+    and root-relative paths. ``lint`` returns only the quality warnings
+    ``skills.lint_*`` (``todoc validate --lint``).
     """
     from todoc.application.project_scope import dataset_layout, list_projects
     from todoc.application.skills import project_vault, vault_diagnostics
@@ -840,9 +844,10 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
         # same skill name in two projects is a layer, not a conflict.
         projects = list_projects(root)
         vaults += [project_vault(slug) for slug in projects]
-        found += _unknown_harness_ids(root, projects, ignore_matcher)
+        if not lint:
+            found += _unknown_harness_ids(root, projects, ignore_matcher)
     for vault in vaults:
-        found += vault_diagnostics(root, vault, ignore_matcher=ignore_matcher)
+        found += vault_diagnostics(root, vault, ignore_matcher=ignore_matcher, lint=lint)
     out: list[Diagnostic] = []
     for d in found:
         path = d["path"]
@@ -857,6 +862,11 @@ def _skills_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = No
                 for fix in d["suggested_fixes"]),
         ))
     return out
+
+
+def skills_lint_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: Any = None) -> list[dict[str, Any]]:
+    """Quality warnings ``skills.lint_*`` of every skills vault, as diagnostic dicts (``validate --lint``)."""
+    return [d.to_dict() for d in _skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher, lint=True)]
 
 
 def _unknown_harness_ids(root: Path, projects: tuple[str, ...], ignore_matcher: Any) -> list[dict[str, Any]]:

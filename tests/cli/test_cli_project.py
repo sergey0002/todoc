@@ -722,6 +722,7 @@ def test_disabled_harness_hides_skill(projects_root):
 def test_skills_read_resolves_cascade(projects_root):
     _skill(projects_root, "projects/core/harness/skills", "deploy")
     _skill(projects_root, "projects/core/harness/skills", "!muted")
+    _skill(projects_root, "projects/core/harness/skills/ops", "!old")
     _skill(projects_root, "projects/billing/harness/skills", "deploy")
     _skill(projects_root, "projects/crm/harness/skills", "crm-only")
     _json(_run(projects_root, "project", "use", "billing", "--apply"))
@@ -731,6 +732,8 @@ def test_skills_read_resolves_cascade(projects_root):
     out = _json(_run(projects_root, "skills", "read", "--path", "projects/core/harness/skills/deploy/SKILL.md"))
     assert out["result"]["path"] == "projects/core/harness/skills/deploy/SKILL.md"
     assert _json(_run(projects_root, "skills", "read", "--path", "muted"))["result"]["muted"] is True
+    nested = _json(_run(projects_root, "skills", "read", "--path", "ops/old"))["result"]  # «!» на вложенной папке
+    assert nested["muted"] is True and nested["path"] == "projects/core/harness/skills/ops/!old/SKILL.md"
     assert _error(_run(projects_root, "skills", "read", "--path", "crm-only")) == "skills.not_found"
     assert _error(_run(projects_root, "skills", "read", "--path",
                        "projects/crm/harness/skills/crm-only")) == "project.out_of_scope"

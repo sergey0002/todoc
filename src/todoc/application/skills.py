@@ -23,8 +23,9 @@ from typing import Any, Callable
 from skill_manager import AttachPlan as PackageAttachPlan
 from skill_manager import SectionMeta, SkillError, SkillInfo
 from skill_manager import apply_attach as package_apply_attach
-from skill_manager import apply_install, check_duplicates, effective_name, match_skills, plan_install, \
-    render_tree_text, resolve_skill, scan_vault, section_sort_key, skills_fold, vault_counts, within_depth
+from skill_manager import apply_install, check_duplicates, effective_name, lint_skills, match_skills, plan_install, \
+    render_tree_text, resolve_skill, scan_vault, section_sort_key, skills_fold, validate_vault, vault_counts, \
+    within_depth
 from skill_manager import plan_attach as package_plan_attach
 from skill_manager import read_skill as package_read_skill
 
@@ -290,7 +291,7 @@ def find_layered_skill(ctx: Any, scope: Any, path: str) -> SkillLayer | None:
     layers, _diags = scan_skill_layers(ctx.root, scope, ignore_matcher=ctx.ignore_matcher)
     for layer in layers:
         inner = layer.skill.path[len(layer.vault) + 1:]
-        if wanted in (layer.skill.path, inner, inner.lstrip("!")):
+        if wanted in (layer.skill.path, inner, "/".join(part.lstrip("!") for part in inner.split("/"))):
             return layer
     return None
 
@@ -386,14 +387,20 @@ def apply_import(plan: ImportPlan) -> list[dict[str, Any]]:
 
 
 def vault_diagnostics(root: Path, vault_rel: str = "skills", *,
-                      ignore_matcher: Any = None) -> list[dict[str, Any]]:
-    """Находки сканера и стандарта для vault ``<root>/<vault_rel>``; пути от DATA_ROOT.
+                      ignore_matcher: Any = None, lint: bool = False) -> list[dict[str, Any]]:
+    """Проверки пакета (``validate_vault``) для vault ``<root>/<vault_rel>``; пути от DATA_ROOT.
 
-    Отсутствующий vault — ноль диагностик.
+    Сканер и стандарт, дубликаты имён, роли, правила, наборы оценок; с ``lint`` —
+    только предупреждения качества ``skills.lint_*``. Отсутствующий vault — ноль
+    диагностик.
     """
     vault = root / vault_rel
     if not vault.is_dir():
         return []
-    skills, diags = scan_skills(vault, ignore_matcher=ignore_matcher, vault_rel=vault_rel)
-    diags.extend(validate_skills(vault, skills))
-    return [{**d, "path": f"{vault_rel}/{d['path']}"} for d in diags]
+    port = _ignore_port(vault, ignore_matcher, vault_rel)
+    if lint:
+        skills, _ = scan_vault(vault, parse_front_matter=_front_matter, ignore=port)
+        diags = lint_skills(vault, skills)
+    else:
+        diags = validate_vault(vault, parse_front_matter=_front_matter, ignore=port)
+    return [{**_house(d), "path": f"{vault_rel}/{d['path']}"} for d in diags]

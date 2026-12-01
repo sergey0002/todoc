@@ -205,7 +205,9 @@ disabled skills (`--all` shows them; `--role R` also applies entries for R);
 `project` does not mount a disabled skill, leaves it out of role agents and
 generates no agent for a disabled role; a disabled rule leaves `rule list` and the projection. The `!` mute stays the folder-level
 switch: `profile` lists muted skills as disabled with `source: mute`, and
-`enable` refuses them (`skills.muted`) — rename the folder instead.
+`enable` refuses them (`skills.muted`) — rename the folder instead. A path
+may omit the mark on any segment: `coding/legacy` finds `coding/!legacy`
+(an exact path wins).
 
 Versions: `metadata.version` of a skill (a string, by the Agent Skills
 specification) and the commit of the source checkout, which `install` records

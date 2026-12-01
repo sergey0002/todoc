@@ -62,12 +62,17 @@ def test_muted_skill_found_by_path_without_mark(tmp_path):
     assert read_skill(tmp_path, skill).name == "legacy"
 
 
-def test_nested_mute_mark_needs_the_exact_path(tmp_path):
-    """Host parity: the optional ``!`` is tried only before the whole scope, not before inner segments."""
+def test_nested_mute_mark_is_optional_on_every_segment(tmp_path):
+    """``coding/legacy`` finds ``coding/!legacy`` and ``!old/one``; an exact path wins over a muted one."""
     _skill(tmp_path, "coding/!legacy", "legacy")
+    _skill(tmp_path, "!old/one", "one")
     assert _resolve(tmp_path, "coding/!legacy/SKILL.md").path == "coding/!legacy"
+    assert _resolve(tmp_path, "coding/legacy").path == "coding/!legacy"
+    assert _resolve(tmp_path, "old/one/SKILL.md").path == "!old/one"
+    _skill(tmp_path, "coding/legacy", "legacy")
+    assert _resolve(tmp_path, "coding/legacy").path == "coding/legacy"
     with pytest.raises(SkillError) as err:
-        _resolve(tmp_path, "coding/legacy")
+        _resolve(tmp_path, "coding/ghost")
     assert err.value.code == "skills.not_found" and err.value.exit_code == 1
 
 
