@@ -160,14 +160,15 @@ def test_check_updates_up_to_date_and_overrides(tmp_path):
     _skill(src, "a", "a")
     vault = tmp_path / "vault"
     apply_install(plan_install(src, vault))
-    assert check_updates(vault) == [{"skill": "a", "path": "a", "status": "up_to_date", "files": []}]
+    assert check_updates(vault) == [{"skill": "a", "path": "a", "version": None, "rev": None, "status": "up_to_date",
+                                     "files": []}]
     copy = tmp_path / "copy"
     _skill(copy, "a", "a", "changed")
     assert check_updates(vault, {"a": copy})[0]["status"] == "update_available"
     (src / "a" / "extra.md").write_text("x\n", encoding="utf-8")
     apply_install(plan_install(src, vault, update=True))
     (src / "a" / "extra.md").unlink()
-    assert check_updates(vault)[0] == {"skill": "a", "path": "a", "status": "update_available",
+    assert check_updates(vault)[0] == {"skill": "a", "path": "a", "version": None, "rev": None, "status": "update_available",
                                        "files": ["extra.md"]}
     import shutil
     shutil.rmtree(vault / "a")

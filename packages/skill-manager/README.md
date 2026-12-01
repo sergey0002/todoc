@@ -46,13 +46,16 @@ environment `SKILL_MANAGER_VAULT`).
 | `router [--parent S] [--all] [--role R]` | Direct children of a section: sections first, then skills (descriptions only). |
 | `read --path P [--line-range N-M] [--budget N] [--role R]` | Hash-checked body of one skill, cut by lines and characters; a skill outside the role is `roles.skill_not_allowed` (exit 4). |
 | `install --src DIR --into S [--skill N] [--adopt] [--update] [--prune] [--force-conflicts]` | Import skills; never overwrites; records `.skill-manager/lock.json`. |
-| `check [--skill N]` | Read-only update status of every installed skill. |
+| `check [--skill N]` | Read-only update status of every installed skill with `metadata.version` and the source `rev`. |
 | `attach --package DIR --to DIR --name N [--set KEY=VALUE] [--force]` | Install a dispatcher skill into `.claude/skills`, `.agents/skills`, ... |
 | `place --name N [--description D]` | Section candidates for a new skill; ties are `ambiguous`. |
 | `index [--format markdown\|agents-md] [--write FILE] [--command C]` | Derived table of contents or an AGENTS.md block. |
 | `validate [--index FILE] [--strict] [--format json\|sarif]` | Scanner findings, duplicates, a stale index; SARIF 2.1.0 on request. |
 | `project --target claude\|opencode\|kilo [--target ...] [--project-root DIR]` | Mount skills into harnesses by `.skill-manager/profile.json`; see below. |
 | `role list`, `role show --name R` | Roles of the vault and the skills each may use. |
+| `enable\|disable skill\|rule\|role NAME [--role R] [--target T]` | Switch an item in the profile; skill files stay untouched. |
+| `variant add --skill X --label L [--from DIR]`, `variant list`, `variant activate X@L` | Alternative folders of a skill; `project` mounts the active one. |
+| `profile` | Effective state: disabled items (mutes as `source: mute`) and active variants. |
 
 Writing commands (`install`, `attach`, `project`, `index --write`) show a plan with a
 `plan_hash`; add `--apply --if-hash <plan_hash>` to write exactly what was
@@ -162,6 +165,29 @@ A starter set to copy and adapt (prompts are yours; the package ships none):
 | kb-curator | subagent | knowledge-base skills (`kb/*`) |
 | session-analyst | subagent | session mining and diagnostics skills |
 
+## State, versions and variants
+
+State is kept apart from content. `disable` and `enable` edit the profile
+list `disabled` (`{"kind", "name", "role"?, "target"?}`): a plain entry hides
+the item everywhere, `--role` / `--target` narrow it. `tree` and `router` skip
+disabled skills (`--all` shows them; `--role R` also applies entries for R);
+`project` does not mount a disabled skill, leaves it out of role agents and
+generates no agent for a disabled role. The `!` mute stays the folder-level
+switch: `profile` lists muted skills as disabled with `source: mute`, and
+`enable` refuses them (`skills.muted`) — rename the folder instead. Rule
+entries are stored for rules (a later version).
+
+Versions: `metadata.version` of a skill (a string, by the Agent Skills
+specification) and the commit of the source checkout, which `install` records
+as `source.rev` in the lock (read from `.git`, no `git` process). `check`
+reports both.
+
+Variants live in `<vault>/.skill-manager/variants/<skill>@<label>/`, outside
+the scan: `variant add` copies the skill (or `--from DIR`), `variant activate
+X@L` records the label in the profile (`X@main` returns to the vault folder),
+and `project` mounts the active folder — a `shim` points `read` at the
+variant path, which `read --path` accepts.
+
 ## Python API
 
 ```python
@@ -220,6 +246,10 @@ scan_roles(vault_root, *, parse_front_matter=None) -> tuple[list[Role], list[Dia
 find_role(roles, diagnostics, name) -> Role;  role_allows(role, skill) -> bool
 filter_for_role(skills, role) -> list[SkillInfo];  ensure_allowed(role, skill) -> None
 role_checks(roles, skills, known_targets) -> list[Diagnostic]
+plan_profile_change(vault_root, mutate) -> ProfileChange;  apply_profile_change(change) -> None
+list_variants(vault_root) -> dict[str, list[str]];  variant_info(vault_root, skill, label) -> SkillInfo
+plan_variant_add(vault_root, skill, label, source=None) -> VariantPlan;  apply_variant_add(plan) -> None
+git_rev(path) -> str | None
 ```
 
 `scan_vault` accepts two ports: `parse_front_matter` (full text of `SKILL.md`

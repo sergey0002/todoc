@@ -192,7 +192,7 @@ def test_cli_role_filters(tmp_path):
     v = ("--vault", str(vault))
     listed = _run("role", "list", *v)
     assert listed["result"] == [{"name": "reviewer", "description": "Reviews changes.", "mode": "subagent",
-                                 "path": "roles/reviewer/ROLE.md", "skills": 2}]
+                                 "path": "roles/reviewer/ROLE.md", "skills": 2, "disabled": False}]
     shown = _run("role", "show", *v, "--name", "reviewer")["result"]
     assert shown["allowed"] == ["coding/review/code-review", "coding/review/security-review"]
     assert shown["allow"] == ["coding/review/*"] and shown["deny"] == ["adr"] and shown["body"] == "Do the role."

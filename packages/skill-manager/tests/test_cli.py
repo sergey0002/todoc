@@ -106,7 +106,8 @@ def test_install_rejects_section_outside_vault_and_check_filters(tmp_path):
     run("install", "--vault", str(vault), "--src", str(src), "--into", "ext", "--apply")
     (src / "alpha" / "SKILL.md").write_text("---\nname: alpha\ndescription: A2.\n---\n", encoding="utf-8")
     rows = run("check", "--vault", str(vault), "--skill", "alpha")["result"]
-    assert rows == [{"skill": "alpha", "path": "ext/alpha", "status": "update_available", "files": ["SKILL.md"]}]
+    assert rows == [{"skill": "alpha", "path": "ext/alpha", "version": None, "rev": None, "status": "update_available",
+                     "files": ["SKILL.md"]}]
     assert len(run("check", "--vault", str(vault))["result"]) == 2
     update = run("install", "--vault", str(vault), "--src", str(src), "--into", "ext", "--update")
     assert update["result"]["updates"]["alpha"][0]["op"] == "modify"

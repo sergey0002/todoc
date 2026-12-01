@@ -48,6 +48,7 @@ from skill_manager.profile import Mode, Profile, Visibility, load_profile
 from skill_manager.roles import Role, filter_for_role, scan_roles
 from skill_manager.scan import scan_vault
 from skill_manager.targets import AgentSpec, Projection, Target, get_target
+from skill_manager.variants import MAIN, variant_info
 
 Op = Literal["add", "modify", "delete"]
 #: top-level folders of a skill that never reach a harness
@@ -253,13 +254,15 @@ class _Ctx:
     profile: Profile
     skills: dict[str, list[SkillInfo]]
     roles: list[Role]
+    parse_front_matter: FrontMatterParser | None
     vault_display: str
     diags: list[Diagnostic]
     contents: dict[str, bytes]
 
 
 def _wanted(ctx: _Ctx, target: Target, name: str, mode: Mode, command: str
-            ) -> tuple[dict[str, bytes], Visibility] | None:
+            ) -> tuple[dict[str, bytes], Visibility, str] | None:
+    """Files, effective visibility and listed description of one mount; ``None`` when it is not mounted."""
     found = ctx.skills.get(name, [])
     where = f"{target.name}:{name}"
     if len(found) != 1:
@@ -270,6 +273,11 @@ def _wanted(ctx: _Ctx, target: Target, name: str, mode: Mode, command: str
     if skill.muted:
         ctx.diags.append(_warn("skills.mount_muted", skill.skill_md, f"Skill {name!r} is muted; it is not mounted."))
         return None
+    if ctx.profile.is_disabled("skill", name, target=target.name):
+        return None
+    label = ctx.profile.variants.get(name)
+    if label is not None and label != MAIN:
+        skill = variant_info(ctx.vault, skill, label, parse_front_matter=ctx.parse_front_matter)
     state = ctx.profile.visibility_of(name)
     projection: Projection = target.project(state)
     if not projection.supported:
@@ -278,7 +286,7 @@ def _wanted(ctx: _Ctx, target: Target, name: str, mode: Mode, command: str
         state = "on"
     files = _copy_files(ctx.vault, skill, projection.front_matter, ctx.diags) if mode == "copy" \
         else _shim(skill, projection.front_matter, command, ctx.vault_display)
-    return files, state
+    return files, state, skill.description
 
 
 def _config(ctx: _Ctx, target: Target, path: str, wanted: Mapping[str, str], owned: Mapping[str, str],
@@ -323,11 +331,11 @@ def _config(ctx: _Ctx, target: Target, path: str, wanted: Mapping[str, str], own
     return ConfigChange(path, None if before is None else _sha(before), _sha(content)), new_owned
 
 
-def _budget(ctx: _Ctx, target: Target, tokens: int, listed: Mapping[str, Visibility]) -> dict[str, Any]:
+def _budget(ctx: _Ctx, target: Target, tokens: int, listed: Mapping[str, tuple[Visibility, str]]
+            ) -> dict[str, Any]:
     chars, long = 0, []
-    for name, state in sorted(listed.items()):
+    for name, (state, description) in sorted(listed.items()):
         shown = target.listing(state)
-        description = ctx.skills[name][0].description
         if shown == "full":
             chars += len(name) + len(description)
             if target.entry_max is not None and len(description) > target.entry_max:
@@ -358,13 +366,13 @@ def _plan_target(ctx: _Ctx, target: Target, previous: Mapping[str, Any]
     ops: list[MountOp] = []
     skipped: list[dict[str, str]] = []
     mounted: dict[str, dict[str, Any]] = {}
-    listed: dict[str, Visibility] = {}
+    listed: dict[str, tuple[Visibility, str]] = {}
     configs: dict[str, str] = {}
     for name, mode in sorted(settings.mount.items()):
         rendered = _wanted(ctx, target, name, mode, command) if mode != "dispatch" else None
         if rendered is None:
             continue
-        files, state = rendered
+        files, state, description = rendered
         dest_rel = f"{dir_rel}/{name}"
         dest = _inside(ctx.root, dest_rel)
         wanted = {rel: _sha(data) for rel, data in files.items()}
@@ -382,7 +390,7 @@ def _plan_target(ctx: _Ctx, target: Target, previous: Mapping[str, Any]
             if op.op != "delete":
                 ctx.contents[op.path] = files[op.path[len(dest_rel) + 1:]]
         mounted[name] = {"mode": mode, "files": new_base}
-        listed[name] = state
+        listed[name] = (state, description)
         value = target.project(state).config
         if value is not None:
             configs[name] = value
@@ -417,7 +425,8 @@ def _hint(ctx: _Ctx, role: Role) -> str:
 
 def _agent(ctx: _Ctx, target: Target, role: Role, mounted: set[str]) -> str:
     allowed = sorted({skill.name for skill in filter_for_role(
-        [s for found in ctx.skills.values() for s in found if not s.muted], role)})
+        [s for found in ctx.skills.values() for s in found if not s.muted], role)
+        if not ctx.profile.is_disabled("skill", skill.name, role=role.name, target=target.name)})
     native = [name for name in allowed if name in mounted]
     preload = native if target.preload_max and len(native) <= target.preload_max else []
     seen = preload if target.preload_max else native
@@ -440,7 +449,8 @@ def _plan_roles(ctx: _Ctx, target: Target, agents_setting: str | None, mounted: 
     generated: dict[str, dict[str, Any]] = {}
     _inside(ctx.root, agents_dir)
     for role in ctx.roles:
-        if role.targets is not None and target.name not in role.targets:
+        if role.targets is not None and target.name not in role.targets \
+                or ctx.profile.is_disabled("role", role.name, target=target.name):
             continue
         file = f"{role.name}.md"
         content = _agent(ctx, target, role, mounted).encode("utf-8")
@@ -482,6 +492,7 @@ def plan_project(vault_root: Path, project_root: Path, targets: Sequence[str], *
     for skill in found:
         by_name.setdefault(skill.name, []).append(skill)
     ctx = _Ctx(vault=vault, root=root, profile=profile, skills=by_name, roles=roles,
+               parse_front_matter=parse_front_matter,
                vault_display=_rel(vault, root) if within(root, vault) else vault.as_posix(), diags=list(role_diags),
                contents={})
     before = read_mounts(vault)

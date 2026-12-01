@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from skill_manager.errors import SkillError
+from skill_manager.frontmatter import parse_front_matter as _parse_front_matter
 from skill_manager.fsio import atomic_write
 from skill_manager.hashing import canonical_hash, file_hash
 from skill_manager.lock import LockEntry, read_lock, write_lock
@@ -91,9 +92,41 @@ def _target_hashes(dest: Path) -> dict[str, str]:
     return {_rel(p, dest): file_hash(p) for p in sorted(dest.rglob("*")) if p.is_file() and not p.is_symlink()}
 
 
+def git_rev(path: Path) -> str | None:
+    """Commit of the git checkout that contains ``path``, read from ``.git`` without running git."""
+    for folder in (path, *path.parents):
+        git = folder / ".git"
+        if git.is_file():  # a worktree or submodule: "gitdir: <path>"
+            pointer = git.read_text(encoding="utf-8").strip()
+            git = (folder / pointer.removeprefix("gitdir:").strip()).resolve()
+        if not git.is_dir():
+            continue
+        try:
+            head = (git / "HEAD").read_text(encoding="utf-8").strip()
+            if not head.startswith("ref:"):
+                return head or None
+            ref = head.removeprefix("ref:").strip()
+            loose = git / ref
+            if loose.is_file():
+                return loose.read_text(encoding="utf-8").strip()
+            packed = git / "packed-refs"
+            for line in packed.read_text(encoding="utf-8").splitlines() if packed.is_file() else []:
+                sha, _, name = line.partition(" ")
+                if name == ref:
+                    return sha
+        except (OSError, UnicodeError):
+            return None
+        return None
+    return None
+
+
 def _source_entry(src: Path, folder: Path) -> dict[str, str]:
     subpath = _rel(folder, src) if within(src, folder) else effective_name(folder.name)
-    return {"kind": "local", "uri": str(src), "subpath": subpath}
+    entry = {"kind": "local", "uri": str(src), "subpath": subpath}
+    rev = git_rev(folder)
+    if rev:
+        entry["rev"] = rev
+    return entry
 
 
 def _three_way(name: str, rel: str, base: Mapping[str, str], local: Mapping[str, str],
@@ -289,7 +322,8 @@ def check_updates(vault_root: Path, sources: Mapping[str, Path] | None = None) -
         root = (sources or {}).get(rel) or Path(entry.source.get("uri", ""))
         folder = root / entry.source.get("subpath", ".")
         dest = vault_root / rel
-        row: dict[str, Any] = {"skill": effective_name(dest.name), "path": rel}
+        row: dict[str, Any] = {"skill": effective_name(dest.name), "path": rel, "version": _version(dest),
+                               "rev": entry.source.get("rev")}
         if not (folder / "SKILL.md").is_file() or not dest.is_dir():
             report.append({**row, "status": "source_missing", "files": []})
             continue
@@ -297,6 +331,17 @@ def check_updates(vault_root: Path, sources: Mapping[str, Path] | None = None) -
         status, files = _status(plan, rel)
         report.append({**row, "status": status, "files": files})
     return report
+
+
+def _version(dest: Path) -> str | None:
+    """``metadata.version`` of an installed skill (Agent Skills: a string), if readable."""
+    try:
+        front = _parse_front_matter((dest / "SKILL.md").read_bytes().decode("utf-8"))
+    except (OSError, UnicodeError):
+        return None
+    metadata = front.get("metadata")
+    version = metadata.get("version") if isinstance(metadata, dict) else None
+    return version if isinstance(version, str) else None
 
 
 def _plan_one(folder: Path, dest: Path, vault_root: Path, entry: LockEntry) -> InstallPlan:
