@@ -756,7 +756,7 @@ IgnorePredicate = Callable[[str], bool]
 фикстуры, `test_boundary.py`).
 `AGENTS.md` пакета: локальные гейты пакета, `check_isolated.py`, запрет ссылок наружу (I3), правило префикса коммитов (I7), «CI не добавлять».
 
-- [ ] **Шаг 1:** падающий тест:
+- [x] **Шаг 1:** падающий тест:
 
 ```python
 # tests/test_smoke.py
@@ -798,16 +798,16 @@ def test_package_does_not_reach_outside():
 срабатывании на фикстурах; ослаблять его можно только списком исключений
 в самом тесте с комментарием.
 
-- [ ] **Шаг 2:** `.venv/bin/python -m pytest -q` → `ModuleNotFoundError: skill_manager`.
-- [ ] **Шаг 3:** создать файлы; в `cli.py` — группа `main` с девятью подкомандами-заглушками,
+- [x] **Шаг 2:** `.venv/bin/python -m pytest -q` → `ModuleNotFoundError: skill_manager`.
+- [x] **Шаг 3:** создать файлы; в `cli.py` — группа `main` с девятью подкомандами-заглушками,
   которые бросают `SkillError("not implemented", "usage.not_implemented", "usage")`; реальные тела
   появятся в Задачах 5–11, и каждая задача заменяет свою заглушку.
-- [ ] **Шаг 4:** `.venv/bin/python -m pytest -q` → `4 passed`; `.venv/bin/python -m mypy --strict src/skill_manager` → `Success`.
-- [ ] **Шаг 5:** проверка выделяемости локально: `rm -rf /tmp/sm && cp -r . /tmp/sm && cd /tmp/sm &&
+- [x] **Шаг 4:** `.venv/bin/python -m pytest -q` → `4 passed`; `.venv/bin/python -m mypy --strict src/skill_manager` → `Success`.
+- [x] **Шаг 5:** проверка выделяемости локально: `rm -rf /tmp/sm && cp -r . /tmp/sm && cd /tmp/sm &&
   python3 -m venv .venv && .venv/bin/pip install -q -e '.[dev]' && .venv/bin/python -m pytest -q` → `4 passed`;
   из корня todoc `env PYTHONPATH=src .venv/bin/python -m pytest -q` не собирает тесты пакета
   (число тестов todoc не изменилось).
-- [ ] **Шаг 6:** `.venv/bin/python tools/check_isolated.py` → exit 0; коммит `chore(skill-manager): package skeleton, errors, local gates`.
+- [x] **Шаг 6:** `.venv/bin/python tools/check_isolated.py` → exit 0; коммит `chore(skill-manager): package skeleton, errors, local gates`.
 
 ### Задача 5: `frontmatter`, `scan_vault`, `check_duplicates` — паритет со сканером todoc
 
@@ -858,7 +858,7 @@ def check_duplicates(skills: Sequence[SkillInfo]) -> list[Diagnostic]   # skills
 нет на диске → `skills.missing_reference` (warning). При `strict=False`
 этих кодов нет.
 
-- [ ] **Шаг 1:** падающие тесты — перенос 9 тестов из `test_skills_scan.py` и `test_validator_skills.py`
+- [x] **Шаг 1:** падающие тесты — перенос 9 тестов из `test_skills_scan.py` и `test_validator_skills.py`
   (замены: `scan_skills` → `scan_vault`, `validate_skills(root, s)` → `check_duplicates(s)`), плюс:
 
 ```python
@@ -898,9 +898,9 @@ def test_multiline_only_in_default_parser():
 Перенесённые 9 тестов запускаются с `parse_front_matter=parse_yaml_lite` —
 это и есть паритет с todoc.
 
-- [ ] **Шаг 2:** `.venv/bin/python -m pytest tests/test_scan.py tests/test_frontmatter.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать модули.
-- [ ] **Шаг 4:** `12 passed`; покрытие модулей 100 %; коммит `feat(skill-manager): vault scanner with parity to todoc, strict checks, multiline YAML`.
+- [x] **Шаг 2:** `.venv/bin/python -m pytest tests/test_scan.py tests/test_frontmatter.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать модули.
+- [x] **Шаг 4:** `12 passed`; покрытие модулей 100 %; коммит `feat(skill-manager): vault scanner with parity to todoc, strict checks, multiline YAML`.
 
 ### Задача 6: `tree` и `router` — фильтры, счётчики, дерево, дескрипции детей
 
@@ -943,7 +943,7 @@ def render_tree_text(rows: Sequence[Mapping[str, Any]], counts: Mapping[str, int
 `render_tree_text` — перенос `_skills_tree_text` после Задачи 0 дословно
 (включая свёрнутые узлы `▸`).
 
-- [ ] **Шаг 1:** падающие тесты:
+- [x] **Шаг 1:** падающие тесты:
 
 ```python
 def test_router_returns_children_descriptions_only(vault):
@@ -964,9 +964,9 @@ def test_filter_query_matches_section_alias(vault):
   Плюс `test_render_tree_text_matches_todoc_golden`: вход — `items`/`counts`/`section_meta`
   из `tests/fixtures/golden/tree_table.json` (копия эталона Задачи 1); выход равен
   `body` из эталона, без строк конверта.
-- [ ] **Шаг 2:** `pytest tests/test_tree_router.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(tree): filter, counts, router, text tree`.
+- [x] **Шаг 2:** `pytest tests/test_tree_router.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(tree): filter, counts, router, text tree`.
 
 ### Задача 7: `read` — bounded / progressive disclosure
 
@@ -1634,6 +1634,105 @@ envelope. `_skills_diagnostics` в validator — обёртка над `vault_di
 - В `skills tree` `--within` нормализуется в use-case после
   `resolve_output_within(vault)`, как в исходном коде. Обработчик повторяет
   нормализацию после вызова — только для `meta.scope`.
+
+**Задача 4 — выполнена (2026-11-30).** Каркас `packages/skill-manager/`:
+`pyproject.toml` (src-layout, `click>=8.1`, extra `dev`, скрипт `skill-manager`),
+`errors.py` (`SkillError`, `Kind`, `EXIT_CODES`), `model.py` (`SkillInfo`,
+`SectionMeta`, порты), `py.typed`, `cli.py` (девять заглушек `tree router read
+install check attach place index validate` → `usage.not_implemented`, exit 2),
+`README.md`, `CHANGELOG.md`, `LICENSE`, `AGENTS.md`, `.gitignore`,
+`tools/check_isolated.py`. Шаг 2: 3 failed (`ModuleNotFoundError`), тест границ
+на пустом каталоге прошёл. Гейты пакета: pytest 14 passed, покрытие 100 % branch,
+`mypy --strict` — Success. `check_isolated.py` — exit 0 (копия в `/tmp`, свежий
+venv, 14 passed, `find_spec("todoc") is None`). Негативная проба: файл с
+`from todoc import x` роняет `test_boundary.py`. В todoc по-прежнему собирается
+2789 тестов, linkcheck 0 битых.
+Отклонения:
+- **Число тестов** 14 вместо 4: без `tests/test_cli.py` (заглушки
+  параметризованно и `--version`) покрытие 100 % недостижимо.
+- **Версия** задаётся один раз в `skill_manager.__version__`; `pyproject.toml`
+  читает её через `dynamic = ["version"]`, а не дублирует строку.
+- **Тест границ** получил список исключений `ALLOWED` с одной записью и
+  комментарием: `tools/check_isolated.py`. Это собственный путь пакета, а
+  регулярное выражение `(demo|docs|tools)/` ловило его в `AGENTS.md`.
+- **CLI:** группа `_Group` печатает `SkillError` как `<code>: <message>` в stderr и
+  выходит с кодом его вида. Добавлен `--version`.
+- **Venv:** гейты пакета идут из его собственного `packages/skill-manager/.venv`, а
+  не из venv todoc: там нет mypy, а рецепт venv todoc меняет только Задача 12.
+- **Коммиты:** отметки шагов вынесены в отдельный коммит, а не в коммит шага.
+  Правило I7 не даёт смешивать коммиты пакета с правками todoc.
+- **На будущее (Задачи 6 и 12):** после мульти-проектного плана `skills tree`
+  в todoc собирает несколько слоёв vault (`meta.scope.layers`, `shadowed_by`,
+  `disabled_harness`). Пакет работает с одним `vault_root`. Каскад слоёв
+  остаётся в адаптере todoc: он вызывает `scan_vault` на каждый слой и сам
+  сливает результаты. Эталоны фазы A слоёв не содержат, паритет не нарушается.
+
+**Задача 5 — выполнена (2026-11-30).** В пакете появились `frontmatter.py`
+(`parse_yaml_lite`, `parse_front_matter`, `split_front_matter`, `body_of`,
+`parse_scalar`), `paths.py` (`within`) и `scan.py` (`scan_vault`,
+`check_duplicates`, `effective_name`, `NAME_RE`/`NAME_MAX`/`DESC_MAX`). Всё это
+экспортируется из `skill_manager`. Шаг 2: оба файла тестов падают на импорте.
+Шаг 4: `tests/test_scan.py` и `tests/test_frontmatter.py` — 12 passed. Весь пакет —
+35 passed, покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` —
+exit 0. Ручная сверка паритета на `demo/skills` (32), `demo/skill` (6) и
+пакетном диспетчере (1): `scan_vault(..., parse_front_matter=parse_yaml_lite)`
+и порт с `parse_markdown` todoc дают те же `SkillInfo`, диагностики (без
+`dataset_id`/`id`) и дубликаты, что `scan_skills`/`validate_skills`. Парсер по
+умолчанию верно читает пять `description: >` в `demo/skill`. Строгий режим на
+`demo/skills` даёт два warning `skills.missing_reference`: это пример
+`scripts/tool.sh` в inline-коде `writing-skills`, для warning допустимо.
+Отклонения:
+- **Порт получает полный текст `SKILL.md`** (§4.3, как `parse_markdown` todoc),
+  поэтому оба парсера ищут блок между `---`. Пример в `test_frontmatter.py`
+  обёрнут в `---`: голый блок по контракту порта — текст без front matter.
+- **Тесты:** перенесено 9 тестов. Девятый (`validate_dataset` склеивает vault)
+  в пакете неприменим, поэтому заменён проверкой «нет vault → пусто, пути
+  относительно vault». Фикстуры строятся в `tmp_path`, как в исходных тестах
+  todoc: каталог `tests/fixtures/vault/` не понадобился. Для покрытия добавлены
+  `tests/test_scan_edges.py` (symlink за пределы vault, не-dict от порта, скил в
+  корне vault, вложенный `.skill-manager/`, каждый строгий код) и четыре теста
+  парсеров.
+- **Имена фикстур:** `docs/…`, `tools/…` и `todoc-docs` переименованы в
+  `writing/`, `tracker/`, `allowed/` и `kb-guide`: тест границ (I3) верно
+  принимал их за пути наружу. Регулярное выражение не ослаблялось.
+- **Пустой `metadata:`** (YAML null; плоский YAML-lite видит `""`) строгий режим
+  считает отсутствующим полем. Иначе диспетчер todoc с вложенным `metadata` под
+  `parse_yaml_lite` получал ложный `skills.bad_metadata`.
+- **Тексты строгих кодов** написаны по-русски, как все сообщения сканера.
+
+**Задача 6 — выполнена (2026-11-30).** В пакете появились `sections.py`
+(`load_section_meta`) и `tree.py`: `match_skills`, `filter_skills`, `vault_counts`,
+`skills_fold`, `fold_sections`, `router`, `section_dicts`, `section_sort_key`,
+`within_depth`, `render_tree_text`. Шаг 2 — `ImportError`. Шаг 4: пакет — 43 passed,
+покрытие 100 % branch, `mypy --strict` — Success, `check_isolated.py` — exit 0.
+Эталоны todoc `tree_table` и `tree_sections` скопированы в
+`tests/fixtures/golden/`. Текстовое дерево совпадает с телом `tree_table` побайтно,
+узлы и каскадные счётчики — с деревом `tree_sections`. Ручная сверка с
+`build_skills_tree` на `demo/skills` (32 скила, 3 раздела) дала совпадение строк,
+`folders`, `counts` и текста во всех 200 комбинациях: `within` × `depth` × `query`
+× `--all`.
+Отклонения:
+- **`match_skills`** — срез без глубины, отдельная публичная функция.
+  `filter_skills` — это она же плюс глубина. Без неё `fold_sections` не получить
+  «все совпавшие скилы», а повторять фильтр в адаптере значило бы держать две
+  копии логики.
+- **`fold_sections`**, как `TreeResult.folders` todoc, возвращает предков на всех
+  глубинах, включая сам `within`, а не только «до `max_depth`». Иначе адаптер
+  Задачи 12 не воспроизведёт `folders` и `_annotate_folds`. Граница глубины видна
+  по `collapsed`.
+- **`render_tree_text`** получила keyword-аргументы `cascade` и `collapsed` (как в
+  todoc после Задачи 3) и `root_label="skills"` для автономного vault с другим
+  именем. `section_dicts` переводит `SectionMeta` в словари, которые принимает
+  дерево.
+- **`load_section_meta`** в автономном режиме снисходителен: `aliases` — строка с
+  `|` или список, неверные поля игнорируются, корень vault разделом не считается,
+  dot-каталоги и symlink-папки не обходятся. Валидация `.config.json` остаётся в
+  todoc: адаптер строит `SectionMeta` из `load_folder_configs`.
+- **Фикстура:** раздел `docs` назван `notes` (тест границ I3). При сравнении с
+  `tree_sections` путь `docs` в эталоне заменяется на `notes`; эталона
+  `tree_table` (`--within coding`) это не касается.
+- **Коммит** `feat(skill-manager): tree, router and text tree with parity to todoc`:
+  область `(skill-manager)` по правилу I7 вместо `(tree)` из шага 4.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
