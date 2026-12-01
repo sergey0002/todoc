@@ -8,6 +8,17 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- Projection into harnesses (phase D): `project --target claude|opencode|kilo`
+  mounts skills by `.skill-manager/profile.json` as `copy`, `shim` or
+  `dispatch`, projects four visibility states into `skillOverrides`
+  (Claude Code), `permission.skill` and `disable-model-invocation`
+  (OpenCode, Kilo), reports the listing budget and records written files and
+  owned config entries in the lock section `mounts`. Local edits are kept
+  (`local_edit`), foreign folders are left alone (`unmanaged`). New modules:
+  `profile`, `project`, `jsonc`, `targets/` (one module per harness); new
+  codes `skills.profile_invalid`, `skills.unknown_target` and the warnings
+  listed in the README.
+
 - Package skeleton: `SkillError` with stable codes and exit codes by kind,
   data model `SkillInfo` / `SectionMeta`, ports `FrontMatterParser` and
   `IgnorePredicate`.

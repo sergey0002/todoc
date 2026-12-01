@@ -176,3 +176,26 @@ def test_validate_sarif(tmp_path):
     assert run_["originalUriBaseIds"]["VAULT"]["uri"].startswith("file://")
     report = run("validate", "--vault", str(vault), "--strict", code=3)
     assert report["result"]["warnings"] >= 1 and report["result"]["errors"] >= 2
+
+
+def test_project_preview_apply_and_repeat(tmp_path):
+    root = tmp_path / "proj"
+    vault = root / "skills"
+    _skill(vault, "coding/review", "review", "Review code. Use before merge.")
+    (vault / ".skill-manager").mkdir()
+    (vault / ".skill-manager" / "profile.json").write_text(json.dumps(
+        {"targets": {"claude": {"mount": {"review": "shim"}}, "kilo": {"mount": {"review": "copy"}}}}),
+        encoding="utf-8")
+    args = ("project", "--vault", str(vault), "--project-root", str(root), "--target", "claude", "--target", "kilo")
+    preview = run(*args)
+    result = preview["result"]
+    assert preview["command"] == "project" and result["applied"] is False and result["empty"] is False
+    assert [t["target"] for t in result["targets"]] == ["claude", "kilo"]
+    assert result["targets"][0]["ops"][0]["path"] == ".claude/skills/review/SKILL.md"
+    assert result["targets"][0]["config"] is None and result["lock_changed"] is True
+    assert run(*args, "--apply", "--if-hash", "stale", code=5)["error"]["code"] == "write.hash_mismatch"
+    applied = run(*args, "--apply", "--if-hash", result["plan_hash"])
+    assert applied["result"]["applied"] is True
+    assert (root / ".kilo/skills/review/SKILL.md").is_file()
+    assert run(*args)["result"]["empty"] is True
+    assert CliRunner().invoke(main, ["project", "--vault", str(vault), "--target", "cursor"]).exit_code == 2

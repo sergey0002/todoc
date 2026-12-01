@@ -51,13 +51,65 @@ environment `SKILL_MANAGER_VAULT`).
 | `place --name N [--description D]` | Section candidates for a new skill; ties are `ambiguous`. |
 | `index [--format markdown\|agents-md] [--write FILE] [--command C]` | Derived table of contents or an AGENTS.md block. |
 | `validate [--index FILE] [--strict] [--format json\|sarif]` | Scanner findings, duplicates, a stale index; SARIF 2.1.0 on request. |
+| `project --target claude\|opencode\|kilo [--target ...] [--project-root DIR]` | Mount skills into harnesses by `.skill-manager/profile.json`; see below. |
 
-Writing commands (`install`, `attach`, `index --write`) show a plan with a
+Writing commands (`install`, `attach`, `project`, `index --write`) show a plan with a
 `plan_hash`; add `--apply --if-hash <plan_hash>` to write exactly what was
 reviewed. A different hash stops with `write.hash_mismatch` (exit 5).
 
 Exit codes: 0 success, 1 operation, 2 usage, 3 validation, 4 access,
 5 conflict, 6 incomplete.
+
+## Projection into harnesses
+
+Frequent skills work best through the native mechanism of a harness:
+the harness lists them, re-sends the list after compaction, offers `/name`,
+honours `paths`, `context: fork` and subagent `skills:`. Rare skills stay
+behind the dispatcher and cost nothing in the listing. The choice lives in
+`<vault>/.skill-manager/profile.json`, never in `SKILL.md`, so the lock does
+not see a local edit and updates from the source do not conflict:
+
+```json
+{"schema_version": 1,
+ "read_command": "skill-manager read --vault {vault} --path {path}",
+ "visibility": {"brainstorming": "user-only", "legacy-deploy": "off"},
+ "targets": {"claude": {"mount": {"systematic-debugging": "copy", "brainstorming": "shim"}},
+             "kilo":   {"dir": ".kilo/skills", "mount": {"systematic-debugging": "shim"}}}}
+```
+
+| Mount | What lands in `<dir>/<name>/` |
+|---|---|
+| `copy` | The skill folder without `evals/`. |
+| `shim` | `SKILL.md` with `name`, `description` and a body that tells the agent to run `read_command` (`{vault}`, `{path}`, `{name}` are substituted). |
+| `dispatch` (default) | Nothing; the dispatcher serves the skill. |
+
+| Visibility | Claude Code (`.claude/settings.json`) | OpenCode / Kilo |
+|---|---|---|
+| `on` (default) | — | — |
+| `name-only` | `skillOverrides: name-only` | not expressible: warning, mounted as `on` |
+| `user-only` | `skillOverrides: user-invocable-only` | `disable-model-invocation: true` in the mounted `SKILL.md` |
+| `off` | `skillOverrides: off` | `permission.skill: deny` (`opencode.json`, `.kilo/kilo.jsonc`) |
+
+Default directories: `.claude/skills`, `.opencode/skills`, `.kilo/skills`;
+`targets.<t>.dir` and `targets.<t>.config` override them. Every written file
+and every config entry `project` owns is recorded in the lock section
+`mounts`. A repeated run compares three hashes per file (lock, disk,
+rendered): a file edited by hand is kept and reported as `local_edit`; a
+folder that `project` did not write is `unmanaged` and left alone; a skill
+switched back to `dispatch` is removed together with its config entries.
+Config entries written by the user are never changed. A JSONC config loses
+its comments when rewritten (warning `skills.config_comments`); the newer
+OpenCode rule list `permissions: [...]` is not merged
+(`skills.config_unmergeable`).
+
+The result also reports the listing budget: characters of mounted names and
+descriptions against the harness limit (Claude Code: about 1 % of
+`context_tokens`, default 200 000, at four characters per token, and 1536
+characters per description). Warnings: `skills.budget_exceeded`,
+`skills.description_truncated`, `skills.mount_unknown_skill`,
+`skills.mount_muted`, `skills.visibility_unsupported`,
+`skills.mount_unmanaged`. The vault and the project usually share one
+repository; a lock records one project root per target.
 
 ## Python API
 
@@ -107,6 +159,12 @@ render_index(skills, sections, *, show_all=False, fmt="markdown", command="skill
 splice_block(text, block) -> str
 validate_vault(vault_root, *, index_file=None, parse_front_matter=None, ignore=None, strict=False,
                command="skill-manager") -> list[Diagnostic]
+load_profile(vault_root) -> Profile;  parse_profile(data) -> Profile
+plan_project(vault_root, project_root, targets, *, profile=None, parse_front_matter=None,
+             ignore=None) -> ProjectPlan
+apply_project(plan) -> None
+get_target(name) -> Target;  target_names() -> tuple[str, ...]
+read_mounts(vault_root) -> dict;  write_mounts(vault_root, mounts) -> None
 ```
 
 `scan_vault` accepts two ports: `parse_front_matter` (full text of `SKILL.md`
@@ -120,7 +178,7 @@ the package reports is relative to the vault.
 
 The package owns skill mechanics only: install and import, tree and router
 descriptions, bounded read, attach, placement and duplicate checks, the
-derived index and validation. Knowledge-base work (documents, search, rules,
+derived index, validation and projection into harnesses. Knowledge-base work (documents, search, rules,
 folder types, history) belongs to its host application, and session analysis
 belongs to a separate tool. A host depends on `skill-manager` as a library
 and wraps its commands thinly; the package never imports a host, and its

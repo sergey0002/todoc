@@ -1382,11 +1382,53 @@ def test_error_mapping_keeps_code(kind, exit_code):
   Codex — не больше 2 % окна или 8000 символов).
 - Несколько целей одной командой: `project --target claude --target opencode` (как `-a` у vercel `skills`).
 
+**Детализация (ревизия 5, 2026-12-01).** Форматы сверены с первоисточниками на
+GitHub: CHANGELOG Claude Code (`skillOverrides`: `off` скрывает от модели и из
+`/`, `user-invocable-only` — только от модели, `name-only` сворачивает
+описание; после сжатия список скилов отправляется заново), документация
+OpenCode (`disable-model-invocation: true` = `metadata.opencode/autoinvoke:
+false`; новый формат правил — список `permissions`) и конфиги Kilo
+(`permission` — карта).
+
+Файлы пакета:
+- `profile.py` — `Profile`, `TargetProfile`, `load_profile(vault)`,
+  `parse_profile(data)`; ошибка `skills.profile_invalid` (validation).
+- `jsonc.py` — `loads_jsonc(text) -> (data, had_comments)` для `.kilo/kilo.jsonc`.
+- `targets/__init__.py` — контракт `Target` (каталог и конфиг по умолчанию,
+  `project(visibility) -> Projection`, `read_section`/`write_section`, бюджет,
+  `listing`), `get_target`, `target_names`; `skills.unknown_target` (usage).
+- `targets/claude.py` — `skillOverrides` в `.claude/settings.json`; бюджет
+  `context_tokens × 4 / 100` символов, 1536 на описание.
+- `targets/opencode.py` — цели `opencode` (`opencode.json`) и `kilo`
+  (`.kilo/kilo.jsonc`): `off` → `permission.skill: deny`, `user-only` →
+  `disable-model-invocation: true` в смонтированном SKILL.md, `name-only` —
+  предупреждение; список `permissions: [...]` не сливается.
+- `project.py` — `plan_project(vault, project_root, targets, *, profile=None,
+  parse_front_matter=None, ignore=None) -> ProjectPlan`,
+  `apply_project(plan)`; трёхстороннее сравнение (lock / диск / желаемое),
+  `local_edit`, `unmanaged`, владение записями конфига, отчёт о бюджете.
+- `lock.py` — раздел `mounts` (`read_mounts`/`write_mounts`), `write_lock`
+  его сохраняет.
+- `cli.py` — `project --target … [--project-root] [--apply --if-hash]`.
+
+- [x] **Шаг 1:** профиль и JSONC — тесты на круговой проход, умолчания и
+  каждую ошибку формы (`tests/test_profile_targets.py`).
+- [x] **Шаг 2:** цели на образцах файлов `tests/fixtures/targets/`
+  (`claude-settings.json`, `kilo.jsonc` с комментариями, `opencode-v2.json`).
+- [x] **Шаг 3:** `plan_project`/`apply_project` — copy/shim/dispatch,
+  идемпотентность, `local_edit`, `unmanaged` и принятие идентичной папки,
+  размонтирование, владение конфигом, бюджет, CAS (`tests/test_project.py`,
+  `tests/test_lock_mounts.py`).
+- [x] **Шаг 4:** команда `project` в CLI, README («Projection into harnesses»),
+  CHANGELOG, экспорт в `__init__`; приёмка на копии демо —
+  `tests/integration/test_skill_projection_demo.py` в todoc.
+- [ ] **Шаг 5:** spike на реальном Claude Code (критерий ниже) — вне песочницы.
+
 **Критерии приёмки:**
 - [ ] Spike на реальном Claude Code: обёртка `shim` видна в `/skills`, вызывается
   инструментом `Skill`, после `/compact` тело прикрепляется заново; итог — в разделе 8.
-- [ ] `project --target claude` на `demo` идемпотентен: повторный preview — пустой план.
-- [ ] Ручная правка смонтированной копии → следующий `project` сообщает `local_edit` и не затирает.
+- [x] `project --target claude` на `demo` идемпотентен: повторный preview — пустой план.
+- [x] Ручная правка смонтированной копии → следующий `project` сообщает `local_edit` и не затирает.
 
 ### Задача 15: роли и наборы скилов для ролей
 
@@ -1949,6 +1991,38 @@ broken, `render_cli_reference --check` — exit 0, `bug_acceptance --gate`,
   (`markdown.link.target_missing`).
 - **Счётчик в плане** («31 скил») — число видимых строк; всего в `skills` 32
   скила с одним мьютом.
+
+#### Задача 14 — режимы монтирования и проекция в харнесы (2026-12-01)
+
+Сделано: профиль `.skill-manager/profile.json`, цели `claude`, `opencode`,
+`kilo` (по модулю на харнес в `targets/`), `project` с preview/apply, раздел
+`mounts` в lock, отчёт о бюджете листинга. Пакет: 132 теста, покрытие 100 %,
+`mypy --strict`, проверка изоляции. Приёмка на копии `demo/skills`: первый
+`project --target claude` монтирует 3 скила (copy + 2 shim), мьют
+`legacy-deploy` — предупреждение `skills.mount_muted`; повторный preview пуст;
+ручная правка копии → `local_edit`, файл не затёрт.
+
+Отклонения:
+- **Spike на реальном Claude Code не выполнен** (в песочнице нет Claude Code).
+  Критерий и Шаг 5 открыты. Косвенно: CHANGELOG Claude Code подтверждает, что
+  после сжатия список скилов отправляется заново; видимость `shim` в
+  `/skills` и повторное прикрепление тела после `/compact` проверить вручную:
+  `skill-manager project --vault demo/skills --target claude --apply` в
+  рабочей копии, затем `/skills`, вызов, `/compact`.
+- `user-only` для OpenCode/Kilo — `disable-model-invocation: true` вместо
+  `metadata.opencode/autoinvoke: false` из эскиза: по документации OpenCode
+  эффект тот же, а ключ верхнего уровня не конфликтует с блоком `metadata`
+  скила. Ключ, который скил уже задаёт, не меняется (предупреждение).
+- Новый формат OpenCode `permissions: [...]` не сливается
+  (`skills.config_unmergeable`); поддержан формат `permission.skill` (Kilo и
+  прежний OpenCode).
+- JSONC-конфиг при перезаписи теряет комментарии — предупреждение
+  `skills.config_comments` в плане, решение за пользователем на apply.
+- Ручное удаление смонтированного файла считается `local_edit` (как в
+  `install --update`): чтобы снять монтирование, скил переводят в `dispatch`.
+- Lock хранит один корень проекта на цель (`mounts.<цель>.dir` относительно
+  `--project-root`).
+- В todoc команда не выставлена (строка в таблице `docs/state/17`).
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
