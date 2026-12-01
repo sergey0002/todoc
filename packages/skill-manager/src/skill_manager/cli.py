@@ -34,6 +34,7 @@ from skill_manager.install import apply_install, check_updates, plan_install
 from skill_manager.model import Diagnostic, SectionMeta, SkillInfo
 from skill_manager.paths import within
 from skill_manager.place import suggest_sections
+from skill_manager.evals import FORMATS, apply_export, apply_import, load_evals, plan_export, plan_import
 from skill_manager.profile import KINDS, Profile, ProfileChange, apply_profile_change, load_profile, \
     plan_profile_change
 from skill_manager.project import apply_project, plan_project
@@ -67,6 +68,7 @@ COMMANDS: dict[str, str] = {
     "enable": "Enable a skill, rule or role in the profile (preview first).",
     "disable": "Disable a skill, rule or role in the profile without touching its files (preview first).",
     "variant": "Add, list and activate skill variants.",
+    "eval": "Check, export and import skill evaluations (external runners run them).",
     "profile": "Show the effective profile: disabled items (mutes included) and active variants.",
     "place": "Suggest sections for a new skill.",
     "index": "Render a derived table of contents of the vault.",
@@ -455,6 +457,69 @@ def variant_activate(vault: Path, spec: str, apply_: bool, if_hash: str | None) 
 
     _change("variant activate", plan_profile_change(vault, mutate), apply_, if_hash,
             {"skill": name, "active": label})
+
+
+@main.group("eval", cls=_Group, help=COMMANDS["eval"])
+def eval_group() -> None:
+    """Evaluation sets live in ``<skill>/evals/``; imported reports in ``.skill-manager/evals/<skill>/``."""
+
+
+@eval_group.command("show", help="Test cases and trigger phrases of a skill with their diagnostics.")
+@_vault_option
+@click.option("--skill", "name", required=True)
+def eval_show(vault: Path, name: str) -> None:
+    skills, _ = scan_vault(vault)
+    evals, diags = load_evals(vault, _named_skill(vault, name), known_skills=[s.name for s in skills])
+    _done("eval show", {"skill": evals.skill,
+                        "cases": [{"id": c.id, "prompt": c.prompt, "expectations": len(c.expectations)}
+                                  for c in evals.cases],
+                        "triggers": [{"query": t.query, "kind": t.kind, "skill": t.neighbour}
+                                     for t in evals.triggers]}, diags, ok=not has_errors(diags))
+
+
+@eval_group.command("export", help="Write a runner workspace with the variants and the tests of a skill.")
+@_vault_option
+@click.option("--skill", "name", required=True)
+@click.option("--format", "fmt", type=click.Choice(FORMATS), required=True)
+@click.option("--variants", default=MAIN, show_default=True, help="Comma-separated labels; main is the vault folder.")
+@click.option("--out", type=click.Path(file_okay=False, path_type=Path), required=True,
+              help="New or empty folder for the workspace.")
+@_apply_options
+def eval_export(vault: Path, name: str, fmt: Any, variants: str, out: Path, apply_: bool,
+                if_hash: str | None) -> None:
+    labels = [label.strip() for label in variants.split(",") if label.strip()]
+    for label in labels:
+        if label != MAIN:
+            check_label(label)
+    skills, _ = scan_vault(vault)
+    plan = plan_export(vault, _named_skill(vault, name), fmt=fmt, out=out, labels=labels,
+                       known_skills=[s.name for s in skills])
+    _cas(if_hash, plan.plan_hash)
+    if apply_:
+        apply_export(plan)
+    _done("eval export", {"out": str(out), "format": fmt, "variants": list(plan.labels), "files": plan.manifest,
+                          "plan_hash": plan.plan_hash, "applied": apply_}, list(plan.diagnostics))
+
+
+@eval_group.command("import", help="Read a runner report, store it and recommend what to do with each variant.")
+@_vault_option
+@click.option("--skill", "name", required=True)
+@click.option("--report", type=click.Path(dir_okay=False, path_type=Path), required=True,
+              help="skill-creator benchmark.json, promptfoo results JSON or skillgrade report(s).")
+@click.option("--variant", default=None, help="Label of a single-configuration report (default: the active one).")
+@_apply_options
+def eval_import(vault: Path, name: str, report: Path, variant: str | None, apply_: bool,
+                if_hash: str | None) -> None:
+    _named_skill(vault, name)
+    if variant is not None and variant != MAIN:
+        check_label(variant)
+    plan = plan_import(vault, name, report, profile=load_profile(vault), variant=variant)
+    _cas(if_hash, plan.plan_hash)
+    if apply_:
+        apply_import(plan)
+    _done("eval import", {"path": plan.rel, "format": plan.format, "scores": plan.scores,
+                          "baseline": plan.baseline, "recommendation": plan.recommendation,
+                          "plan_hash": plan.plan_hash, "applied": apply_})
 
 
 @main.command(help=COMMANDS["place"])

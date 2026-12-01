@@ -95,6 +95,9 @@ class Profile:
     targets: dict[str, TargetProfile] = field(default_factory=dict)
     disabled: tuple[Disabled, ...] = ()
     variants: dict[str, str] = field(default_factory=dict)
+    #: eval score thresholds: >= keep — keep, >= rework — rework, below — remove (a recommendation only)
+    eval_keep: float = 0.7
+    eval_rework: float = 0.5
 
     def is_disabled(self, kind: Kind, name: str, *, role: str | None = None, target: str | None = None) -> bool:
         """An entry applies when it is not narrowed or narrowed to exactly this role / target."""
@@ -173,6 +176,16 @@ def _variants(raw: Any) -> dict[str, str]:
     return dict(raw)
 
 
+def _thresholds(raw: Any) -> tuple[float, float]:
+    if raw is None:
+        return 0.7, 0.5
+    keep, rework = (raw.get(key) if isinstance(raw, dict) else None for key in ("keep", "rework"))
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (keep, rework)) \
+            or not 0 <= cast(float, rework) <= cast(float, keep) <= 1:
+        raise ValueError("evals must be {\"keep\": K, \"rework\": R} with 0 <= R <= K <= 1")
+    return float(cast(float, keep)), float(cast(float, rework))
+
+
 def parse_profile(data: Any) -> Profile:
     """Profile from decoded JSON; a malformed one raises ``ValueError`` with the offending key."""
     if not isinstance(data, dict) or data.get("schema_version", SCHEMA_VERSION) != SCHEMA_VERSION:
@@ -180,7 +193,8 @@ def parse_profile(data: Any) -> Profile:
     targets = data.get("targets", {})
     if not isinstance(targets, dict):
         raise ValueError("targets must be an object")
-    return Profile(read_command=_text(data, "read_command", "") or DEFAULT_READ_COMMAND,
+    keep, rework = _thresholds(data.get("evals"))
+    return Profile(eval_keep=keep, eval_rework=rework, read_command=_text(data, "read_command", "") or DEFAULT_READ_COMMAND,
                    tree_command=_text(data, "tree_command", "") or DEFAULT_TREE_COMMAND,
                    role_read_command=_text(data, "role_read_command", "") or DEFAULT_ROLE_READ_COMMAND,
                    dispatcher=_text(data, "dispatcher", ""),

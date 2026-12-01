@@ -1570,10 +1570,44 @@ agent-skills-eval. Собственный раннер агентов не пи�
 - Онлайн-A/B по реальным сессиям — не здесь: нужны метрики session-mining
   (маркеры `#skill-x#`, `#role-x#`).
 
+**Детализация (ревизия 5, 2026-12-01).** Форматы сверены по источникам:
+`references/schemas.md` и `scripts/run_eval.py` skill-creator (`expectations`,
+`run_summary.<конфигурация>.pass_rate.mean`, наборы
+`[{"query", "should_trigger"}]`, порог срабатывания 0,5), страница
+agentskills.io «Evaluating skills» (`assertions` вместо `expectations`),
+`src/assertions/skill.ts` promptfoo (`skill-used` / `not-skill-used`,
+провайдер `anthropic:claude-agent-sdk` с `working_dir`), README skillgrade
+(`eval.yaml`: `skill`, `tasks[].instruction`, `workspace`, грейдер
+`llm_rubric`; отчёт `EvalReport.pass_rate`).
+- `evals.py` — `EvalCase`, `TriggerCase(query, should_trigger, kind,
+  neighbour)`, `EvalSet`; `load_evals(vault, skill, known_skills)` и
+  `check_evals(vault, skills)` → диагностики с `path` файла и
+  `location.field` (`evals[1].prompt`): `skills.evals_invalid`,
+  `skills.evals_duplicate`, `skills.evals_file_missing`,
+  `skills.evals_skill_name`, предупреждение `skills.evals_neighbour`;
+  `validate_vault` их добавляет.
+- `plan_export(vault, skill, fmt, out, labels)` / `apply_export` — рабочая
+  папка `agentskills|skillgrade|promptfoo`; YAML пишет свой эмиттер
+  (`to_yaml`, строки в JSON-кавычках), зависимостей не добавлено.
+- `plan_import(vault, skill, report, profile, variant)` / `apply_import` —
+  формат определяется по содержимому; запись в
+  `.skill-manager/evals/<skill>/<дата>-<формат>-<хэш>.json`;
+  `recommend()` — `keep` / `rework` / `remove` по порогам профиля
+  `evals.keep` / `evals.rework` (0,7 / 0,5) и `variant activate X@L`, если
+  лучший вариант не активен.
+- `cli.py` — группа `eval`: `show`, `export` и `import` (preview, `--apply
+  --if-hash`).
+
+- [x] **Шаг 1:** проверка наборов и интеграция в `validate`.
+- [x] **Шаг 2:** экспорт в три формата; проверка YAML на PyYAML вручную.
+- [x] **Шаг 3:** импорт трёх видов отчётов и рекомендация по порогам.
+- [x] **Шаг 4:** CLI, README («Evaluations»), CHANGELOG, тесты приёмки в
+  `tests/test_evals.py`.
+
 **Критерии приёмки:**
-- [ ] Битый `evals.json` → диагностика с путём и полем; корректный → 0 диагностик.
-- [ ] Экспорт → импорт отчёта skill-creator (`benchmark.json`) → рекомендация по порогу в выводе.
-- [ ] `eval export --format promptfoo` на скиле с `triggers.json` даёт по одному тесту на фразу:
+- [x] Битый `evals.json` → диагностика с путём и полем; корректный → 0 диагностик.
+- [x] Экспорт → импорт отчёта skill-creator (`benchmark.json`) → рекомендация по порогу в выводе.
+- [x] `eval export --format promptfoo` на скиле с `triggers.json` даёт по одному тесту на фразу:
   `skill-used` для `should`, `not-skill-used` для `should_not` и `near_miss`.
 
 ### Задача 19: внешние сканеры безопасности и детерминированный линт качества
@@ -2123,6 +2157,32 @@ OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 
 - `source.rev` записывается только для источника внутри git-checkout;
   `install` из архива или папки без `.git` пишет lock без `rev`.
 - Профиль пакета todoc не читает (строка в таблице `docs/state/17`).
+
+#### Задача 18 — слой оценки (2026-12-01)
+
+Сделано: проверка `evals/evals.json` и `evals/triggers.json` в `validate`,
+`eval show|export|import`, рекомендация по порогам профиля. Пакет: 190
+тестов, покрытие 100 %, `mypy --strict`, изоляция. Приёмка
+(`tests/test_evals.py`): 14 видов битого `evals.json` дают диагностику с
+путём `<skill>/evals/evals.json` и полем в `location.field`, корректные
+наборы дают 0 диагностик; `eval export --format agentskills` →
+`benchmark.json` с `with_skill` 0,85 → `eval import` возвращает `keep`,
+`delta` 0,55 и `variant activate csv@b`; экспорт в promptfoo даёт ровно один
+тест на фразу (`skill-used` для `should`, `not-skill-used` для `should_not`
+и `near_miss`).
+
+Отклонения:
+- `evals.json` принимает и `expectations` (skill-creator), и `assertions`
+  (agentskills.io): у источников разные имена поля.
+- Вместо skilljack-evals и agent-skills-eval поддержаны skill-creator,
+  skillgrade и promptfoo: у них документированы форматы входа и отчёта.
+- В skillgrade нет утверждений о срабатывании, поэтому фразы попадают туда
+  только как `evals/eval_queries.json` (`skills.evals_format_gap`).
+- Провайдеры promptfoo не ограничивают сессию одним скилом (`skills:`):
+  ограничение спрятало бы соседей для `near_miss`.
+- Импорт складывает каждый отчёт в отдельный файл (имя включает хэш), чтобы
+  отчёты одного дня не перезаписывали друг друга.
+- `todoc validate` наборы не проверяет (строка в таблице `docs/state/17`).
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
