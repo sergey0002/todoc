@@ -9,7 +9,12 @@ Format::
     {"schema_version": 1,
      "skills": {"<skill folder relative to the vault>":
                 {"source": {"kind": "local", "uri": "...", "subpath": "..."},
-                 "files": {"<file relative to the skill>": "sha256:..."}}}}
+                 "files": {"<file relative to the skill>": "sha256:..."}}},
+     "mounts": {"<target>": {...}}}
+
+``mounts`` (optional) belongs to :mod:`skill_manager.project`: what was
+projected into each harness, with the hash of every written file. Both
+writers keep the other section untouched.
 """
 
 from __future__ import annotations
@@ -72,9 +77,45 @@ def read_lock(vault_root: Path) -> dict[str, LockEntry]:
     return entries
 
 
-def write_lock(vault_root: Path, entries: Mapping[str, LockEntry]) -> None:
-    """Write the whole lock atomically with sorted keys (a stable, reviewable diff)."""
-    payload = {"schema_version": SCHEMA_VERSION,
-               "skills": {key: {"source": entry.source, "files": entry.files} for key, entry in entries.items()}}
+def _raw(vault_root: Path) -> dict[str, Any]:
+    path = lock_path(vault_root)
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise _invalid(path, "not readable JSON") from exc
+    if not isinstance(data, dict):
+        raise _invalid(path, "expected an object")
+    return data
+
+
+def _write_raw(vault_root: Path, data: Mapping[str, Any]) -> None:
+    payload = {"schema_version": SCHEMA_VERSION, "skills": data.get("skills", {})}
+    if data.get("mounts"):
+        payload["mounts"] = data["mounts"]
     text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     atomic_write(lock_path(vault_root), text.encode("utf-8"))
+
+
+def write_lock(vault_root: Path, entries: Mapping[str, LockEntry]) -> None:
+    """Write the skills section atomically with sorted keys (a stable, reviewable diff); mounts are kept."""
+    data = _raw(vault_root)
+    data["skills"] = {key: {"source": entry.source, "files": entry.files} for key, entry in entries.items()}
+    _write_raw(vault_root, data)
+
+
+def read_mounts(vault_root: Path) -> dict[str, Any]:
+    """The ``mounts`` section (``{}`` when absent); the project module validates its shape."""
+    read_lock(vault_root)  # the whole file must be a valid lock
+    mounts = _raw(vault_root).get("mounts", {})
+    if not isinstance(mounts, dict):
+        raise _invalid(lock_path(vault_root), "mounts is not an object")
+    return mounts
+
+
+def write_mounts(vault_root: Path, mounts: Mapping[str, Any]) -> None:
+    """Replace the ``mounts`` section; the skills section is kept."""
+    data = _raw(vault_root)
+    data["mounts"] = dict(mounts)
+    _write_raw(vault_root, data)

@@ -1,0 +1,10 @@
+{
+  // project config of Kilo
+  "$schema": "https://app.kilo.ai/config.json",
+  "snapshot": false,
+  /* permissions */
+  "permission": {
+    "edit": "ask",
+    "skill": {"*": "allow",},
+  },
+}

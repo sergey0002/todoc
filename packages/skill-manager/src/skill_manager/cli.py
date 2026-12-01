@@ -9,7 +9,7 @@ A failure is ``{"ok": false, "command", "error": {"code", "message", "kind"},
 2 usage, 3 validation, 4 access, 5 conflict, 6 incomplete). ``validate``
 exits with 3 when a diagnostic has severity ``error``.
 
-Writing commands (``install``, ``attach``, ``index --write``) only show a plan
+Writing commands (``install``, ``attach``, ``project``, ``index --write``) only show a plan
 with a ``plan_hash`` unless ``--apply`` is given; ``--if-hash`` that differs
 from the fresh ``plan_hash`` stops the write (``write.hash_mismatch``, 5).
 """
@@ -34,9 +34,11 @@ from skill_manager.install import apply_install, check_updates, plan_install
 from skill_manager.model import Diagnostic, SectionMeta, SkillInfo
 from skill_manager.paths import within
 from skill_manager.place import suggest_sections
+from skill_manager.project import apply_project, plan_project
 from skill_manager.read import DEFAULT_BUDGET, read_skill, resolve_skill
 from skill_manager.scan import check_duplicates, scan_vault
 from skill_manager.sections import load_section_meta
+from skill_manager.targets import target_names
 from skill_manager.tree import (
     filter_skills,
     fold_sections,
@@ -55,6 +57,7 @@ COMMANDS: dict[str, str] = {
     "install": "Import skills into the vault (preview first).",
     "check": "Dry-run an update of installed skills against the lock file.",
     "attach": "Install a dispatcher skill into a platform skills directory.",
+    "project": "Mount vault skills into harnesses by the profile (preview first).",
     "place": "Suggest sections for a new skill.",
     "index": "Render a derived table of contents of the vault.",
     "validate": "Validate the vault against the Agent Skills specification.",
@@ -218,6 +221,27 @@ def attach(package_dir: Path, to_dir: Path, name: str, pairs: tuple[str, ...], f
         apply_attach(plan, force=force)
     _done("attach", {"path": str(plan.dest), "files": len(plan.files), "manifest": plan.manifest,
                      "plan_hash": plan.plan_hash, "applied": apply_})
+
+
+@main.command(help=COMMANDS["project"])
+@_vault_option
+@click.option("--project-root", type=click.Path(file_okay=False, path_type=Path), default=Path("."),
+              show_default=True, help="Folder the target directories and configs are relative to.")
+@click.option("--target", "targets", multiple=True, required=True, type=click.Choice(target_names()),
+              help="Harness to project into (repeatable).")
+@_apply_options
+def project(vault: Path, project_root: Path, targets: tuple[str, ...], apply_: bool, if_hash: str | None) -> None:
+    plan = plan_project(vault, project_root, targets)
+    _cas(if_hash, plan.plan_hash)
+    if apply_:
+        apply_project(plan)
+    _done("project", {
+        "targets": [{"target": t.target, "dir": t.dir, "config_path": t.config_path, "mounts": t.mounts,
+                     "ops": [asdict(op) for op in t.ops], "skipped": t.skipped,
+                     "config": None if t.config is None else asdict(t.config), "budget": t.budget}
+                    for t in plan.targets],
+        "lock_changed": plan.lock_changed, "empty": plan.empty, "plan_hash": plan.plan_hash, "applied": apply_,
+    }, plan.diagnostics)
 
 
 @main.command(help=COMMANDS["place"])
