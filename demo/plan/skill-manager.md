@@ -1216,15 +1216,15 @@ CLI: `skill-manager <cmd> --vault PATH …`, вывод — JSON
 Записывающие команды без `--apply` только показывают план; `--if-hash` ≠ `plan_hash` → exit 5
 `write.hash_mismatch`.
 
-- [ ] **Шаг 1:** падающий e2e-тест через `CliRunner`: `install` (preview → apply с `--if-hash`) →
+- [x] **Шаг 1:** падающий e2e-тест через `CliRunner`: `install` (preview → apply с `--if-hash`) →
   `tree` содержит новый скил → `router --parent process` отдаёт его описание → `read` отдаёт
   тело → `index --write INDEX.md --apply` → `validate --index INDEX.md` → `ok: true`,
   exit 0; затем правка описания скила → `validate --index` → `skills.index_stale`, exit 3.
-- [ ] **Шаг 2:** `pytest tests/test_cli.py -q` → заглушки бросают `usage.not_implemented`.
-- [ ] **Шаг 3:** реализовать команды и `validate_vault`; README: установка, API (подписи из
+- [x] **Шаг 2:** `pytest tests/test_cli.py -q` → заглушки бросают `usage.not_implemented`.
+- [x] **Шаг 3:** реализовать команды и `validate_vault`; README: установка, API (подписи из
   Задач 4–10), политика разделения (§12.3 идеи), semver-политика (minor — новые функции,
   major — смена сигнатур или кодов).
-- [ ] **Шаг 4:** полный прогон в `packages/skill-manager/`: `pytest -q`, `coverage report --fail-under=100`,
+- [x] **Шаг 4:** полный прогон в `packages/skill-manager/`: `pytest -q`, `coverage report --fail-under=100`,
   `mypy --strict src/skill_manager` — зелёные; `python -m build` создаёт sdist и wheel; job
   `tools/check_isolated.py` → exit 0; в sdist нет файлов вне каталога пакета.
 - [ ] **Шаг 5:** тег `skill-manager-v0.1.0` (I7), публикация в PyPI из `packages/skill-manager/`
@@ -1843,6 +1843,40 @@ todoc, раздел, одиночный скил, весь `demo`), пять ф�
   ровно блок; при дописывании блок отделяется пустой строкой.
 - **Коммит** `feat(skill-manager): deterministic placement and derived index`:
   область `(skill-manager)` по I7 вместо `(place,index)`.
+
+**Задача 11 — шаги 1–4 выполнены (2026-12-01), шаг 5 ждёт решения
+пользователя.** В пакете появился `validate.py` (`validate_vault`, `check_index`,
+`has_errors`, `to_sarif`), заглушки `cli.py` заменены девятью командами, README
+переписан (установка, команды, подписи API, граница по §12.3 идеи, политика
+semver). Шаг 2 — заглушки отвечают `usage.not_implemented`. Шаг 4: пакет —
+94 passed, покрытие 100 % branch, `mypy --strict` — Success, `python -m build`
+собирает sdist и wheel, в sdist только файлы пакета, `check_isolated.py` —
+exit 0; wheel в чистом venv: `tree` и `validate` на `demo/skills` — `ok: true`,
+0 диагностик. **Шаг 5 не сделан:** тег `skill-manager-v0.1.0` и публикация в
+PyPI необратимы и требуют учётных данных PyPI — это решение пользователя;
+версия остаётся `0.1.0.dev0`.
+Отклонения:
+- **Ошибка в конверте:** `{"ok": false, "command", "error": {"code", "message",
+  "kind"}, "diagnostics": []}` на stdout вместо строки `code: message` в stderr.
+  `tree --text` печатает текстовое дерево без конверта, `validate --format sarif` —
+  чистый SARIF.
+- **Общие опции:** `--vault` по умолчанию `.`, переменная `SKILL_MANAGER_VAULT`;
+  `attach` работает без vault. `--set KEY=VALUE` без `=` → `usage.error` (2).
+  `install --into` вне vault → `access.outside_data_root` (4).
+- **`index`:** без `--write` отдаёт текст; `--apply`/`--if-hash` без `--write` →
+  `usage.error`. `plan_hash` = `canonical_hash([путь, хеш до, хеш после])`; файл
+  без изменений не переписывается (`changed: false`). Новые опции `--all` и
+  `--command` (префикс подсказок блока AGENTS.md); у `validate` тоже есть
+  `--command`, им же формируется `suggested_fixes`.
+- **`validate_vault`** получил параметр `command`. Файл индекса с маркерами
+  AGENTS.md сравнивается по блоку, иначе целиком; отсутствующий или нечитаемый
+  файл → `skills.index_stale`. Результат `validate` — `{"errors", "warnings"}`.
+- **SARIF:** правило на код, `level` — `error`/`warning`/`note`, пути
+  относительно базы `VAULT` (`originalUriBaseIds`, file URI vault).
+- **Коммит** `feat(skill-manager): standalone CLI, validate_vault and SARIF export`
+  вместо коммита релиза — релизный коммит относится к шагу 5.
+- **Тесты из sdist** без `tests/fixtures/` (golden-файлы не входят в sdist);
+  полный прогон тестов — из репозитория.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
