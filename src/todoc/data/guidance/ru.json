@@ -771,6 +771,16 @@
     "skills": [],
     "docs": ["doc:state-skills-vault"]
   },
+  "skills.lock_invalid": {
+    "hint": "Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt.",
+    "skills": [],
+    "docs": ["doc:state-skills-vault"]
+  },
+  "skills.update_conflict": {
+    "hint": "Файл скила изменён и локально, и в источнике — обновление ничего не записало. Сведите правки вручную, затем повторите preview.",
+    "skills": [],
+    "docs": ["doc:state-skills-vault"]
+  },
   "project.out_of_scope": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение).",
   "project.not_selected": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
   "project.core_readonly": "core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core.",

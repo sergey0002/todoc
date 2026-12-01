@@ -22,7 +22,8 @@ else
   exit 127
 fi
 
-# Ensure the package is importable from src/ (works with or without install).
-export PYTHONPATH="$ROOT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+# Ensure todoc and its skill-manager package are importable from the checkout
+# (works with or without install).
+export PYTHONPATH="$ROOT_DIR/src:$ROOT_DIR/packages/skill-manager/src${PYTHONPATH:+:$PYTHONPATH}"
 
 exec "$PYTHON" -m todoc "$@"
