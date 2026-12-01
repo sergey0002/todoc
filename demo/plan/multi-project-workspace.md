@@ -10,6 +10,9 @@ covers: ["doc:ideas/multi-project-workspace.md"]
 derived_from: ["ideas/multi-project-workspace.md@sha256:f96d3df175b41018eee2c1bf06aefb6a798f5ba8cfb541189eac7edff5a9c10b"]
 created: 2026-11-28
 updated: 2026-11-30
+stale_acknowledged_at: "2026-12-01T18:21:40Z"
+stale_ack_reason: "У идеи сменился только статус на done (закрытие плана); содержание, от которого зависит план, не менялось."
+stale_ack_hashes: ["sha256:20201af537f4165a03b5b9ff7397fff39b997e2afc77a351b19ea4cfa5e309fa"]
 ---
 
 # Мульти-проектное рабочее пространство: projects/*, системный проект core и параллельный скоуп CLI (план реализации) — план реализации
