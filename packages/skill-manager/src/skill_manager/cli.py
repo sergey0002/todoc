@@ -34,6 +34,8 @@ from skill_manager.install import apply_install, check_updates, plan_install
 from skill_manager.model import Diagnostic, SectionMeta, SkillInfo
 from skill_manager.paths import within
 from skill_manager.place import suggest_sections
+from skill_manager.profile import KINDS, Profile, ProfileChange, apply_profile_change, load_profile, \
+    plan_profile_change
 from skill_manager.project import apply_project, plan_project
 from skill_manager.read import DEFAULT_BUDGET, read_skill, resolve_skill
 from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, scan_roles
@@ -50,6 +52,8 @@ from skill_manager.tree import (
     vault_counts,
 )
 from skill_manager.validate import has_errors, to_sarif, validate_vault
+from skill_manager.variants import MAIN, apply_variant_add, check_label, list_variants, plan_variant_add, \
+    resolve_variant_path, variant_rel
 
 COMMANDS: dict[str, str] = {
     "tree": "Show the vault as a tree of sections and skills.",
@@ -60,6 +64,10 @@ COMMANDS: dict[str, str] = {
     "attach": "Install a dispatcher skill into a platform skills directory.",
     "project": "Mount vault skills and role agents into harnesses by the profile (preview first).",
     "role": "List roles and show what a role may use.",
+    "enable": "Enable a skill, rule or role in the profile (preview first).",
+    "disable": "Disable a skill, rule or role in the profile without touching its files (preview first).",
+    "variant": "Add, list and activate skill variants.",
+    "profile": "Show the effective profile: disabled items (mutes included) and active variants.",
     "place": "Suggest sections for a new skill.",
     "index": "Render a derived table of contents of the vault.",
     "validate": "Validate the vault against the Agent Skills specification.",
@@ -117,6 +125,15 @@ def _for_role(skills: list[SkillInfo], role: Role | None) -> list[SkillInfo]:
     return skills if role is None else filter_for_role(skills, role)
 
 
+def _enabled(vault: Path, skills: list[SkillInfo], role: Role | None, show_all: bool) -> list[SkillInfo]:
+    """Skills the profile does not disable (globally or for ``role``); ``--all`` shows every skill."""
+    if show_all:
+        return skills
+    profile = load_profile(vault)
+    name = role.name if role is not None else None
+    return [s for s in skills if not profile.is_disabled("skill", s.name, role=name)]
+
+
 def _role_option(func: Any) -> Any:
     return click.option("--role", "role_name", default=None, help="Only skills this role may use.")(func)
 
@@ -142,7 +159,8 @@ def _skill_row(skill: SkillInfo) -> dict[str, Any]:
 def tree(vault: Path, within: str, query: str | None, show_all: bool, max_depth: int, text: bool,
          role_name: str | None) -> None:
     skills, diags, sections = _load(vault)
-    skills = _for_role(skills, _role(vault, role_name))
+    role = _role(vault, role_name)
+    skills = _enabled(vault, _for_role(skills, role), role, show_all)
     shown = filter_skills(skills, within=within, max_depth=max_depth, show_all=show_all, query=query,
                           sections=sections)
     folds = fold_sections(match_skills(skills, within=within, show_all=show_all, query=query, sections=sections),
@@ -165,7 +183,8 @@ def tree(vault: Path, within: str, query: str | None, show_all: bool, max_depth:
 @_role_option
 def router_command(vault: Path, parent: str, show_all: bool, role_name: str | None) -> None:
     skills, diags, sections = _load(vault)
-    skills = _for_role(skills, _role(vault, role_name))
+    role = _role(vault, role_name)
+    skills = _enabled(vault, _for_role(skills, role), role, show_all)
     _done("router", router(skills, sections, parent, show_all=show_all), diags)
 
 
@@ -178,7 +197,8 @@ def router_command(vault: Path, parent: str, show_all: bool, role_name: str | No
 def read(vault: Path, scope: str, line_range: str | None, budget: int, role_name: str | None) -> None:
     role = _role(vault, role_name)
     skills, diags = scan_vault(vault)
-    skill = resolve_skill(skills, diags, scope)
+    variant = resolve_variant_path(vault, scope)
+    skill = variant or resolve_skill(skills, diags, scope)
     if role is not None:
         ensure_allowed(role, skill)
     content = read_skill(vault, skill, line_range=line_range, budget=budget)
@@ -276,9 +296,9 @@ def role() -> None:
     """Roles of the vault: ``roles/<name>/ROLE.md``."""
 
 
-def _role_row(item: Role, skills: list[SkillInfo]) -> dict[str, Any]:
+def _role_row(item: Role, skills: list[SkillInfo], profile: Profile) -> dict[str, Any]:
     return {"name": item.name, "description": item.description, "mode": item.mode, "path": item.role_md,
-            "skills": len(filter_for_role(skills, item))}
+            "skills": len(filter_for_role(skills, item)), "disabled": profile.is_disabled("role", item.name)}
 
 
 @role.command("list", help="List the roles of the vault.")
@@ -286,7 +306,8 @@ def _role_row(item: Role, skills: list[SkillInfo]) -> dict[str, Any]:
 def role_list(vault: Path) -> None:
     roles, diags = scan_roles(vault)
     skills, _ = scan_vault(vault)
-    _done("role list", [_role_row(item, skills) for item in roles], diags)
+    profile = load_profile(vault)
+    _done("role list", [_role_row(item, skills, profile) for item in roles], diags)
 
 
 @role.command("show", help="Show one role with the skills it may use.")
@@ -296,9 +317,144 @@ def role_show(vault: Path, name: str) -> None:
     item = _role(vault, name)
     assert item is not None
     skills, _ = scan_vault(vault)
-    _done("role show", {**_role_row(item, skills), "model": item.model, "allow": item.skills, "deny": item.deny,
+    _done("role show", {**_role_row(item, skills, load_profile(vault)), "model": item.model, "allow": item.skills, "deny": item.deny,
                         "rules": item.rules, "tools": item.tools, "targets": item.targets, "body": item.body,
                         "allowed": [s.path for s in filter_for_role(skills, item)]})
+
+
+def _change(command: str, change: ProfileChange, apply_: bool, if_hash: str | None, result: dict[str, Any]) -> None:
+    _cas(if_hash, change.plan_hash)
+    if apply_:
+        apply_profile_change(change)
+    _done(command, {**result, "changed": change.changed, "plan_hash": change.plan_hash, "applied": apply_})
+
+
+def _toggle(command: str, vault: Path, kind: str, name: str, role_name: str | None, target: str | None,
+            apply_: bool, if_hash: str | None) -> None:
+    entry = {"kind": kind, "name": name, **({"role": role_name} if role_name else {}),
+             **({"target": target} if target else {})}
+    if kind == "skill":
+        skills, diags = scan_vault(vault)
+        skill = resolve_skill(skills, diags, name) if "/" in name else next(
+            (s for s in skills if s.name == name), None)
+        if skill is None:
+            raise SkillError(f"Скил не найден: {name}", "skills.not_found")
+        entry["name"] = name = skill.name
+        if skill.muted and command == "enable":
+            raise SkillError(f"Скил «{name}» заглушён префиксом «!» в имени папки; это прежний механизм — "
+                             f"переименуй папку {skill.path}.", "skills.muted", "conflict")
+    elif kind == "role":
+        roles, diags = scan_roles(vault)
+        find_role(roles, diags, name)
+
+    def mutate(data: dict[str, Any]) -> None:
+        entries = [e for e in data.get("disabled", []) if e != entry]
+        if command == "disable":
+            entries.append(entry)
+        if entries:
+            data["disabled"] = entries
+        else:
+            data.pop("disabled", None)
+
+    _change(command, plan_profile_change(vault, mutate), apply_, if_hash, {"entry": entry})
+
+
+def _toggle_command(command: str) -> Any:
+    @main.command(command, help=COMMANDS[command])
+    @_vault_option
+    @click.argument("kind", type=click.Choice(KINDS))
+    @click.argument("name")
+    @click.option("--role", "role_name", default=None, help="Only for this role.")
+    @click.option("--target", default=None, type=click.Choice(target_names()), help="Only for this target.")
+    @_apply_options
+    def toggle(vault: Path, kind: str, name: str, role_name: str | None, target: str | None, apply_: bool,
+               if_hash: str | None) -> None:
+        _toggle(command, vault, kind, name, role_name, target, apply_, if_hash)
+
+    return toggle
+
+
+enable = _toggle_command("enable")
+disable = _toggle_command("disable")
+
+
+@main.command("profile", help=COMMANDS["profile"])
+@_vault_option
+def profile_command(vault: Path) -> None:
+    profile = load_profile(vault)
+    skills, _ = scan_vault(vault)
+    disabled = [{**entry.as_dict(), "source": "profile"} for entry in profile.disabled]
+    disabled += [{"kind": "skill", "name": s.name, "source": "mute"} for s in skills if s.muted]
+    _done("profile", {"disabled": disabled, "variants": profile.variants, "available": list_variants(vault)})
+
+
+@main.group(cls=_Group, help=COMMANDS["variant"])
+def variant() -> None:
+    """Variants of skills: ``.skill-manager/variants/<skill>@<label>/``."""
+
+
+def _named_skill(vault: Path, name: str) -> SkillInfo:
+    skills, _ = scan_vault(vault)
+    found = [s for s in skills if s.name == name]
+    if len(found) != 1:
+        raise SkillError(f"Скил не найден: {name}", "skills.not_found")
+    return found[0]
+
+
+@variant.command("add", help="Copy a skill (or --from DIR) as a new variant.")
+@_vault_option
+@click.option("--skill", "name", required=True)
+@click.option("--label", required=True)
+@click.option("--from", "source", type=click.Path(file_okay=False, path_type=Path), default=None,
+              help="Folder of the variant; default: the current vault folder of the skill.")
+@_apply_options
+def variant_add(vault: Path, name: str, label: str, source: Path | None, apply_: bool, if_hash: str | None) -> None:
+    plan = plan_variant_add(vault.resolve(), _named_skill(vault, name), label, source)
+    _cas(if_hash, plan.plan_hash)
+    if apply_:
+        apply_variant_add(plan)
+    _done("variant add", {"path": plan.rel, "manifest": plan.manifest, "plan_hash": plan.plan_hash,
+                          "applied": apply_})
+
+
+@variant.command("list", help="Variants of every skill (or one) with the active label.")
+@_vault_option
+@click.option("--skill", "name", default=None)
+def variant_list(vault: Path, name: str | None) -> None:
+    profile = load_profile(vault)
+    found = list_variants(vault)
+    rows = [{"skill": skill, "labels": [MAIN, *labels], "active": profile.variants.get(skill, MAIN)}
+            for skill, labels in sorted(found.items()) if name is None or skill == name]
+    _done("variant list", rows)
+
+
+@variant.command("activate", help="Make SKILL@LABEL the variant `project` mounts (LABEL main: the vault folder).")
+@_vault_option
+@click.argument("spec")
+@_apply_options
+def variant_activate(vault: Path, spec: str, apply_: bool, if_hash: str | None) -> None:
+    name, sep, label = spec.partition("@")
+    if not sep or not name or not label:
+        raise SkillError(f"Expected SKILL@LABEL, got {spec!r}", "usage.error", "usage")
+    _named_skill(vault, name)
+    if label != MAIN:
+        check_label(label)
+        if label not in list_variants(vault).get(name, []):
+            raise SkillError(f"Variant not found: {variant_rel(name, label)}", "skills.variant_not_found")
+
+    def mutate(data: dict[str, Any]) -> None:
+        variants = dict(data.get("variants", {}))
+        if label == MAIN:
+            variants.pop(name, None)
+        else:
+            variants[name] = label
+        if variants:
+            data["variants"] = variants
+        else:
+            data.pop("variants", None)
+
+    _change("variant activate", plan_profile_change(vault, mutate), apply_, if_hash,
+            {"skill": name, "active": label})
 
 
 @main.command(help=COMMANDS["place"])

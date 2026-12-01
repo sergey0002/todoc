@@ -8,6 +8,14 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- State, versions and variants (phase D): `enable|disable skill|rule|role`
+  with `--role` / `--target` scopes in the profile list `disabled` (skill
+  files untouched; `tree`, `router` and `project` honour it; mutes show as
+  `source: mute`, `skills.muted` on enable), `profile`, `metadata.version` and
+  `source.rev` (commit read from `.git`) in `check`, variants in
+  `.skill-manager/variants/<skill>@<label>/` with `variant add|list|activate`
+  and mounting of the active variant; `read` accepts variant paths. Codes
+  `skills.muted`, `skills.variant_label`, `skills.variant_not_found`.
 - Roles (phase D): `<vault>/roles/<name>/ROLE.md` with allow/deny masks,
   `role list|show`, `tree|router|read --role` (`roles.skill_not_allowed`,
   exit 4), role checks in `validate` (`roles.*`), and agent files from
