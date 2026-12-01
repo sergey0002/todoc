@@ -12,9 +12,11 @@ from __future__ import annotations
 from typing import Any
 
 from skill_manager.profile import Visibility
-from skill_manager.targets import Projection, Target
+from skill_manager.targets import AgentSpec, Projection, Target, agent_body, yaml_value
 
 ENTRY_MAX = 1536
+#: subagent ``skills:`` preloads full skill bodies; larger sets go through the dispatcher
+PRELOAD_MAX = 8
 KEY = "skillOverrides"
 _STATES: dict[str, str] = {"off": "off", "user-only": "user-invocable-only", "name-only": "name-only"}
 
@@ -46,6 +48,21 @@ def budget(context_tokens: int) -> int:
     return context_tokens * 4 // 100
 
 
+def render_agent(spec: AgentSpec) -> str:
+    """``.claude/agents/<name>.md``: name, description, model, tools, preloaded ``skills``."""
+    role = spec.role
+    lines = ["---", f"name: {role.name}", f"description: {yaml_value(role.description)}"]
+    if role.model:
+        lines.append(f"model: {yaml_value(role.model)}")
+    if role.tools is not None:
+        tools = ", ".join(role.tools) if isinstance(role.tools, list) else role.tools
+        lines.append(f"tools: {yaml_value(tools)}")
+    if spec.preload:
+        lines += ["skills:", *(f"  - {name}" for name in spec.preload)]
+    return "\n".join([*lines, "---", ""]) + "\n" + agent_body(spec)
+
+
 TARGET = Target(name="claude", default_dir=".claude/skills", default_config=".claude/settings.json",
                 entry_max=ENTRY_MAX, project=project, read_section=read_section, write_section=write_section,
-                budget=budget, listing=listing)
+                budget=budget, listing=listing, agents_dir=".claude/agents", render_agent=render_agent,
+                preload_max=PRELOAD_MAX)

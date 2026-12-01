@@ -53,3 +53,44 @@ def test_project_claude_on_demo_is_idempotent_and_keeps_local_edits(tmp_path):
                                           "reason": "local_edit"}]
     apply_project(edited)
     assert mounted.read_text(encoding="utf-8").endswith("Local note.\n")
+
+
+def test_reviewer_role_on_demo(tmp_path):
+    """Task 15: the reviewer role sees the 3 skills of coding/review and nothing else."""
+    from fnmatch import fnmatchcase
+
+    from click.testing import CliRunner
+    from skill_manager.cli import main
+
+    root, vault = _project(tmp_path)
+    role = vault / "roles" / "reviewer"
+    role.mkdir(parents=True)
+    (role / "ROLE.md").write_text('---\nname: reviewer\ndescription: Reviews changes.\nskills: ["coding/review/*"]\n'
+                                  "---\nReview the current changes.\n", encoding="utf-8")
+
+    def run(*args: str, code: int = 0) -> dict:
+        result = CliRunner().invoke(main, [*args, "--vault", str(vault)])
+        assert result.exit_code == code, result.output
+        return json.loads(result.stdout)
+
+    tree = run("tree", "--role", "reviewer")["result"]
+    assert [s["path"] for s in tree["skills"]] == ["coding/review/adr", "coding/review/code-review",
+                                                   "coding/review/security-review"]
+    refused = run("read", "--role", "reviewer", "--path", "docs/jira-fetch", code=4)
+    assert refused["error"]["code"] == "roles.skill_not_allowed"
+
+    apply_project(plan_project(vault, root, ["opencode"]))
+    agent = (root / ".opencode/agents/reviewer.md").read_text(encoding="utf-8")
+    rules = []
+    for block in agent.split("  - action: skill\n")[1:]:
+        resource, effect = (line.split(": ", 1)[1] for line in block.splitlines()[:2])
+        rules.append((json.loads(resource), effect))
+    assert rules[0] == ("*", "deny")
+
+    def effect(name: str) -> str:
+        return [e for resource, e in rules if fnmatchcase(name, resource)][-1]  # the last matching rule wins
+
+    names = {s["name"]: s["path"] for s in run("tree", "--all", "--max-depth", "9")["result"]["skills"]}
+    assert len(names) == 32
+    for name, path in names.items():
+        assert effect(name) == ("allow" if path.startswith("coding/review/") else "deny"), name

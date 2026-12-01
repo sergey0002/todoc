@@ -8,6 +8,7 @@ from typing import Any
 
 from skill_manager.index import BEGIN, END, render_index
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate
+from skill_manager.roles import role_checks, scan_roles
 from skill_manager.scan import check_duplicates, scan_vault
 from skill_manager.sections import load_section_meta
 
@@ -37,12 +38,15 @@ def check_index(index_file: Path, expected_markdown: str, expected_block: str, c
 def validate_vault(vault_root: Path, *, index_file: Path | None = None,
                    parse_front_matter: FrontMatterParser | None = None, ignore: IgnorePredicate | None = None,
                    strict: bool = False, command: str = "skill-manager") -> list[Diagnostic]:
-    """``scan_vault`` + ``check_duplicates``; a given ``index_file`` must equal ``render_index``.
+    """``scan_vault`` + ``check_duplicates`` + roles; a given ``index_file`` must equal ``render_index``.
 
     ``command`` is the CLI prefix used in AGENTS.md hints and suggested fixes.
     """
     skills, diags = scan_vault(vault_root, parse_front_matter=parse_front_matter, ignore=ignore, strict=strict)
-    diags = [*diags, *check_duplicates(skills)]
+    from skill_manager.targets import target_names
+
+    roles, role_diags = scan_roles(vault_root, parse_front_matter=parse_front_matter)
+    diags = [*diags, *check_duplicates(skills), *role_diags, *role_checks(roles, skills, target_names())]
     if index_file is not None:
         sections = load_section_meta(vault_root)
         diags += check_index(index_file, render_index(skills, sections),

@@ -8,6 +8,13 @@ All notable changes of `skill-manager` are recorded here. Versions follow
 
 ### Added
 
+- Roles (phase D): `<vault>/roles/<name>/ROLE.md` with allow/deny masks,
+  `role list|show`, `tree|router|read --role` (`roles.skill_not_allowed`,
+  exit 4), role checks in `validate` (`roles.*`), and agent files from
+  `project`: `.claude/agents` (`skills:` preload for small sets),
+  `.opencode/agents` (V2 `permissions`), `.kilo/agent` (`permission.skill`).
+  Profile keys `dispatcher`, `tree_command`, `role_read_command`,
+  `targets.<t>.agents_dir`.
 - Projection into harnesses (phase D): `project --target claude|opencode|kilo`
   mounts skills by `.skill-manager/profile.json` as `copy`, `shim` or
   `dispatch`, projects four visibility states into `skillOverrides`

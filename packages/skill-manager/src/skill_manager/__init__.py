@@ -18,6 +18,7 @@ from skill_manager.place import Placement, PlacementResult, suggest_sections
 from skill_manager.profile import Profile, TargetProfile, load_profile, parse_profile
 from skill_manager.project import MountOp, ProjectPlan, TargetPlan, apply_project, plan_project
 from skill_manager.read import DEFAULT_BUDGET, SkillContent, parse_line_range, read_skill, resolve_skill
+from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, role_allows, role_checks, scan_roles
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
 from skill_manager.sections import load_section_meta
 from skill_manager.tree import (
@@ -32,7 +33,7 @@ from skill_manager.tree import (
     vault_counts,
     within_depth,
 )
-from skill_manager.targets import Target, get_target, target_names
+from skill_manager.targets import AgentSpec, Target, get_target, target_names
 from skill_manager.validate import to_sarif, validate_vault
 
 __version__ = "0.1.0.dev0"
@@ -43,6 +44,7 @@ __all__ = [
     "EXIT_CODES",
     "NAME_MAX",
     "NAME_RE",
+    "AgentSpec",
     "AttachPlan",
     "Diagnostic",
     "FileOp",
@@ -56,6 +58,7 @@ __all__ = [
     "PlacementResult",
     "Profile",
     "ProjectPlan",
+    "Role",
     "SectionMeta",
     "SkillContent",
     "SkillError",
@@ -71,8 +74,11 @@ __all__ = [
     "check_duplicates",
     "check_updates",
     "effective_name",
+    "ensure_allowed",
     "file_hash",
+    "filter_for_role",
     "filter_skills",
+    "find_role",
     "fold_sections",
     "get_target",
     "load_profile",
@@ -92,7 +98,10 @@ __all__ = [
     "render_index",
     "render_tree_text",
     "resolve_skill",
+    "role_allows",
+    "role_checks",
     "router",
+    "scan_roles",
     "scan_vault",
     "section_dicts",
     "section_sort_key",

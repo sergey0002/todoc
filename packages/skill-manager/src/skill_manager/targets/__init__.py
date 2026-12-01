@@ -19,8 +19,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+import json
+
 from skill_manager.errors import SkillError
 from skill_manager.profile import Visibility
+from skill_manager.roles import Role
 
 
 @dataclass(frozen=True)
@@ -28,6 +31,32 @@ class Projection:
     front_matter: dict[str, str] = field(default_factory=dict)
     config: str | None = None
     supported: bool = True
+
+
+@dataclass(frozen=True)
+class AgentSpec:
+    """What an agent file of one role says in one target."""
+
+    role: Role
+    #: skill names the harness preloads into the agent (Claude ``skills:``)
+    preload: list[str]
+    #: skill names the agent may load (the dispatcher included); everything else is denied
+    allowed: list[str]
+    #: how to reach role skills that the harness does not see natively; ``""`` when not needed
+    hint: str
+
+
+def yaml_value(value: Any) -> str:
+    """A scalar, list or map as a YAML flow value (JSON is valid YAML)."""
+    return json.dumps(value, ensure_ascii=False)
+
+
+def agent_body(spec: AgentSpec) -> str:
+    body = spec.role.body.strip("\n")
+    parts = [body] if body else []
+    if spec.hint:
+        parts.append(spec.hint)
+    return "\n\n".join(parts) + "\n"
 
 
 @dataclass(frozen=True)
@@ -40,10 +69,17 @@ class Target:
     project: Callable[[Visibility], Projection]
     read_section: Callable[[dict[str, Any]], dict[str, Any] | None]
     write_section: Callable[[dict[str, Any], dict[str, Any]], dict[str, Any]]
+    #: folder of role agent files relative to the project root
+    agents_dir: str
+    render_agent: Callable[[AgentSpec], str]
     #: listing budget in characters for a context window in tokens (``None``: not documented)
     budget: Callable[[int], int | None] = lambda _tokens: None
     #: what the model listing shows for a state: ``full`` (name and description), ``name`` or ``none``
     listing: Callable[[Visibility], str] = lambda state: "none" if state in ("off", "user-only") else "full"
+    #: whether the role ``tools`` key reaches the agent file
+    passes_tools: bool = True
+    #: how many preloaded skills an agent file may list before the dispatcher takes over
+    preload_max: int = 0
 
 
 def _registry() -> dict[str, Target]:
