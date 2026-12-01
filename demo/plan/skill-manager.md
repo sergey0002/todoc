@@ -1325,14 +1325,14 @@ def test_error_mapping_keeps_code(kind, exit_code):
 - Consumes: результат Задачи 12.
 - Produces: документация, совпадающая с кодом; протокол сверки в разделе 8.
 
-- [ ] **Шаг 1:** снять «до» (на коммите перед Задачей 12) и «после» на демо:
+- [x] **Шаг 1:** снять «до» (на коммите перед Задачей 12) и «после» на демо:
   `for v in skills skill; do env PYTHONPATH=src python3 -m todoc skills tree --root demo --vault $v --limit 1000 --output json; done > /tmp/tree.<до|после>.json`
   и `env PYTHONPATH=src python3 -m todoc validate --root demo --all > /tmp/validate.<до|после>.json`.
-- [ ] **Шаг 2:** `diff /tmp/tree.до.json /tmp/tree.после.json` и тот же diff для validate → пусто
+- [x] **Шаг 2:** `diff /tmp/tree.до.json /tmp/tree.после.json` и тот же diff для validate → пусто
   (ожидаемые счётчики: `skills` — 31 скил, 3 раздела, 1 мьют; `skill` — 6 скилов).
-- [ ] **Шаг 3:** обновить документы, `python3 tools/refresh_demo_state.py`,
+- [x] **Шаг 3:** обновить документы, `python3 tools/refresh_demo_state.py`,
   `todoc sync --root demo demo/state/17-skills-and-vault.md demo/state/02-cli-architecture.md`.
-- [ ] **Шаг 4:** `validate --root demo --all` = 0, `tools/linkcheck.py` = 0 broken; отметить
+- [x] **Шаг 4:** `validate --root demo --all` = 0, `tools/linkcheck.py` = 0 broken; отметить
   итог в разделе 8; коммит `docs(skills): skill-manager architecture and parity report`.
 
 **Фаза D — развитие после 0.1.0 (эскиз; детализируется отдельной ревизией).**
@@ -1921,6 +1921,34 @@ broken, `render_cli_reference --check` — exit 0, `bug_acceptance --gate`,
   `ru.json` добавлены подсказки `skills.lock_invalid` и `skills.update_conflict`.
   Ветку `check_line_start` раньше покрывал только `skills read`, поэтому
   добавлен тест `docs read` с диапазоном за концом файла.
+
+**Задача 13 — выполнена (2026-12-01).** Шаги 1–2: «до» снято на `a68654e`
+(коммит перед Задачей 12), «после» — на адаптере; `skills tree --limit 1000
+--output json` для `--vault skills` и `--vault skill` и `validate --root demo
+--all` совпали байт в байт (diff пуст). Счётчики: `skills` — 32 скила (31
+видимый, 1 мьют), 3 раздела; `skill` — 6 скилов; `validate` — 0 диагностик.
+Шаг 3: `docs/state/17` получил раздел «Реализация» (пакет, адаптер, таблица
+невыставленных возможностей с причинами, итог сверки), `docs/state/02` — строку
+«Скилы | `skills.py` → `skill_manager`», `docs/installation.md` — установку из
+клона (`pip install ./packages/skill-manager .`, editable-вариант, офлайн после
+публикации) и три строки в таблице неполадок; `refresh_demo_state` обновил три
+копии, `sync` — ok. Шаг 4: `validate --all` — 0, linkcheck — 0 broken.
+Отклонения:
+- **Команды запуска без установки** в живых инструкциях (AGENTS.md — 20 мест,
+  README.md — 4 и блок установки, `docs/installation.md`, `docs/state/README.md`)
+  получили `PYTHONPATH=src:packages/skill-manager/src`. Исторические документы
+  (баги, закрытые планы, `.doc/` аудиты) не переписывались: это свидетельства
+  своего времени. Вызовы через `.venv/bin/python` не менялись — в `.venv`
+  пакет установлен.
+- **Проверка установки** в чистом venv: `pip install ./packages/skill-manager .`
+  → `todoc --version` и `skills tree` работают; голый `pip install .` падает с
+  `No matching distribution found for skill-manager` — это записано в таблицу
+  неполадок до публикации пакета.
+- **Ссылка на README пакета** из `docs/state/17` дана путём в обратных
+  кавычках: копия в `demo/state/` не может ссылаться за пределы датасета
+  (`markdown.link.target_missing`).
+- **Счётчик в плане** («31 скил») — число видимых строк; всего в `skills` 32
+  скила с одним мьютом.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 

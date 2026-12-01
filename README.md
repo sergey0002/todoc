@@ -19,13 +19,16 @@
 Нужен Python **3.11+**. Полное руководство — [`docs/installation.md`](docs/installation.md).
 
 ```bash
-pip install -e .          # editable (разработка)
-pip install .             # обычная установка
-pip install -e ".[dev]"   # + pytest и coverage
-todoc --version           # todoc, version 0.1.0
+pip install -e packages/skill-manager -e .          # editable (разработка)
+pip install ./packages/skill-manager .              # обычная установка
+pip install -e packages/skill-manager -e ".[dev]"   # + pytest и coverage
+todoc --version                                     # todoc, version 0.1.0
 ```
 
-Без установки: `PYTHONPATH=src python3 -m todoc --version`.
+Механика скилов — отделяемый пакет [`skill-manager`](packages/skill-manager/README.md);
+до его публикации в PyPI он ставится из клона в той же команде.
+
+Без установки: `PYTHONPATH=src:packages/skill-manager/src python3 -m todoc --version`.
 
 ## Быстрый старт
 
@@ -358,9 +361,9 @@ todoc project migrate-flat --root ./knowledge --into todoc --extract-core --appl
 ## Тесты
 
 ```bash
-PYTHONPATH=src python3 -m pytest tests
-PYTHONPATH=src python3 -m coverage run -m pytest tests
-PYTHONPATH=src python3 -m coverage report -m
+PYTHONPATH=src:packages/skill-manager/src python3 -m pytest tests
+PYTHONPATH=src:packages/skill-manager/src python3 -m coverage run -m pytest tests
+PYTHONPATH=src:packages/skill-manager/src python3 -m coverage report -m
 ```
 
 ## Бенчмарк качества

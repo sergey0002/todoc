@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-11-30
+updated: 2026-12-01
 id: doc:state-architecture
 title: "Состояние: архитектура, слои и модули"
 doc_type: state_doc
@@ -68,7 +68,7 @@ tags: [state, as-is, архитектура, состояние]
 | История | `history.py`, `sync.py`, `changes.py`, `staleness.py`, `temporal.py` | Журнал событий, sync-финализация, дельты и жизненный цикл изменений, стерасть через `derived_from`, би-темпоральные факты. |
 | Хранилище | `registry.py`, `storage.py`, `fingerprint.py` | Portable registry (атомарный снимок индекса + parse-кэш), контракты хранилища,指纹 корпуса независимо от индекса. |
 | Валидация | `validator.py`, `policy.py` | Проверка источников (parse + schema + relations → диагностики); единая политика вложенности путей. |
-| Сканирование | `skills.py` | Сканер skills-vault (Agent Skills: папка с `SKILL.md` = навык). |
+| Скилы | `skills.py` → `skill_manager` | Адаптер над внешним пакетом `skill-manager` (Agent Skills: папка с `SKILL.md` = навык): слои проектов, ignore, пути от DATA_ROOT, plan-hash и ошибки todoc; механика — в пакете. |
 | Перемещение | `move.py`, `move_rewrite.py` | Review-first перемещение документа; pure byte-preserving Markdown transformations. |
 | Queue | `queues.py`, `queue_model.py`, `queue_assets.py` | Orchestration очередей, инварианты work_queue и детерминированная готовность DAG, безопасный bundle. |
 | Состояние | `state.py`, `action_log.py`, `flow_view.py` | Агентский state.json, операционный лог действий, витрина дерева решений флоу. |

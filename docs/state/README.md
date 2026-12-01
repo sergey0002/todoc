@@ -56,6 +56,6 @@
 1. Любой факт (число, код, поведение) добавляется только после проверки командой.
 2. Числа в [10-testing-and-quality.md](10-testing-and-quality.md) обновляются при каждом изменении кода.
 3. Новый дефект попадает в [11-known-issues.md](11-known-issues.md) и в `demo/bugs/` с командой воспроизведения.
-4. Если меняются команды, обновите [cli.md](cli.md) через `PYTHONPATH=src python tools/render_cli_reference.py`.
+4. Если меняются команды, обновите [cli.md](cli.md) через `PYTHONPATH=src:packages/skill-manager/src python tools/render_cli_reference.py`.
    Сверьте смысл контракта с [03-cli-reference.md](03-cli-reference.md).
 5. Новая подсистема получает свой раздел (17–19 — образец) со ссылками на план-источник.
