@@ -1124,12 +1124,12 @@ def apply_attach(plan: AttachPlan, *, force: bool = False) -> None
 превращается в `attach.exists`. Пакет **не** копирует скилы vault в платформу:
 attach ставит только тот пакет, который передал потребитель (для todoc — диспетчер).
 
-- [ ] **Шаг 1:** падающие тесты: `{ROOT}` заменён только в `SKILL.md`; повтор без `force` →
+- [x] **Шаг 1:** падающие тесты: `{ROOT}` заменён только в `SKILL.md`; повтор без `force` →
   `attach.exists`; `force` + изменённый файл цели между plan и apply → `write.hash_mismatch`;
   preview не создаёт `dest`.
-- [ ] **Шаг 2:** `pytest tests/test_attach.py -q` → `ImportError`.
-- [ ] **Шаг 3:** реализовать.
-- [ ] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(attach): dispatcher package installer`.
+- [x] **Шаг 2:** `pytest tests/test_attach.py -q` → `ImportError`.
+- [x] **Шаг 3:** реализовать.
+- [x] **Шаг 4:** тесты проходят, покрытие 100 %; коммит `feat(attach): dispatcher package installer`.
 
 ### Задача 10: `place` и `index` — детерминированные кандидаты раздела и derived-оглавление
 
@@ -1791,6 +1791,30 @@ todoc, раздел, одиночный скил, весь `demo`), пять ф�
   `lock.json`.
 - **Тесты lock** лежат в `tests/test_install_edges.py` вместе с краевыми
   случаями install, отдельного `tests/test_lock.py` нет.
+
+**Задача 9 — выполнена (2026-12-01).** В пакете появился `attach.py`
+(`AttachPlan`, `plan_attach`, `apply_attach`). Шаг 2 — `ImportError`. Шаг 4:
+пакет — 88 passed, покрытие 100 % branch, `mypy --strict` — Success,
+`check_isolated.py` — exit 0. Ручная сверка с `plan_attach`/`apply_attach` todoc
+на встроенном диспетчере (`{ROOT}` → DATA_ROOT, два корня, включая путь с
+пробелом; без `force`, с `force` на пустом и на изменённом каталоге) дала 0
+расхождений в 6 комбинациях. Сравнивались `dest`, `files`, `manifest` и байты
+установленного дерева, а для повторной установки без `force` — код и текст
+`attach.exists`.
+Отклонения:
+- **Чтение `SKILL.md`:** текст декодируется как UTF-8 и переводы строк
+  нормализуются в LF — так же, как `read_text()` в todoc. Не-UTF-8 `SKILL.md` →
+  `file.unreadable` (incomplete), а не необработанное исключение.
+- **Проверки, которых нет в todoc:** нет `SKILL.md` в пакете →
+  `skills.not_found`; `name` не одним сегментом пути (`""`, `.`, `..`, со
+  слешем) → `access.outside_data_root`; symlink внутри пакета →
+  `access.outside_data_root` (todoc следует за ним); каталог `dest`, появившийся
+  между plan и apply без `force`, → `attach.exists` (в todoc — необработанный
+  `FileExistsError`).
+- **`plan_hash`** — `canonical_hash([str(dest), manifest])` без DATA_ROOT:
+  корень уже учтён через подстановку в `source_hash`; хост добавит свои поля.
+- **Коммит** `feat(skill-manager): dispatcher package installer`: область
+  `(skill-manager)` по I7 вместо `(attach)`.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
