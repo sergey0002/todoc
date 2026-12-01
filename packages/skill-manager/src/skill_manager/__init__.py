@@ -42,6 +42,7 @@ from skill_manager.profile import (
 from skill_manager.project import MountOp, ProjectPlan, TargetPlan, apply_project, plan_project
 from skill_manager.read import DEFAULT_BUDGET, SkillContent, parse_line_range, read_skill, resolve_skill
 from skill_manager.roles import Role, ensure_allowed, filter_for_role, find_role, role_allows, role_checks, scan_roles
+from skill_manager.rules import Rule, find_rule, rule_checks, rules_for_role, scan_rules
 from skill_manager.scan import DESC_MAX, NAME_MAX, NAME_RE, check_duplicates, effective_name, scan_vault
 from skill_manager.sections import load_section_meta
 from skill_manager.tree import (
@@ -89,6 +90,7 @@ __all__ = [
     "ProfileChange",
     "ProjectPlan",
     "Role",
+    "Rule",
     "SectionMeta",
     "SkillContent",
     "SkillError",
@@ -116,6 +118,7 @@ __all__ = [
     "filter_for_role",
     "filter_skills",
     "find_role",
+    "find_rule",
     "fold_sections",
     "get_target",
     "git_rev",
@@ -146,7 +149,10 @@ __all__ = [
     "role_allows",
     "role_checks",
     "router",
+    "rule_checks",
+    "rules_for_role",
     "scan_roles",
+    "scan_rules",
     "scan_vault",
     "section_dicts",
     "section_sort_key",

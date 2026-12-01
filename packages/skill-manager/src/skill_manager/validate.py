@@ -10,6 +10,7 @@ from skill_manager.evals import check_evals
 from skill_manager.index import BEGIN, END, render_index
 from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate
 from skill_manager.roles import role_checks, scan_roles
+from skill_manager.rules import rule_checks, scan_rules
 from skill_manager.scan import check_duplicates, scan_vault
 from skill_manager.sections import load_section_meta
 
@@ -47,8 +48,9 @@ def validate_vault(vault_root: Path, *, index_file: Path | None = None,
     from skill_manager.targets import target_names
 
     roles, role_diags = scan_roles(vault_root, parse_front_matter=parse_front_matter)
+    rules, rule_diags = scan_rules(vault_root, parse_front_matter=parse_front_matter)
     diags = [*diags, *check_duplicates(skills), *role_diags, *role_checks(roles, skills, target_names()),
-             *check_evals(vault_root, skills)]
+             *check_evals(vault_root, skills), *rule_diags, *rule_checks(rules, roles)]
     if index_file is not None:
         sections = load_section_meta(vault_root)
         diags += check_index(index_file, render_index(skills, sections),

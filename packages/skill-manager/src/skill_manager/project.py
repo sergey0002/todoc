@@ -20,6 +20,11 @@ section of the target. Every written file is recorded in the lock section
   ``local_edit``. A folder that exists without a lock entry is ``unmanaged``
   and never touched, unless it already has exactly the wanted files.
 
+Rules (:mod:`skill_manager.rules`) follow the same three hashes: Claude Code
+gets one file per rule in ``.claude/rules/``, OpenCode and Kilo share the
+marker block of ``AGENTS.md`` (the block hash sits in the lock), role rules
+go into the agent files.
+
 Config entries are owned the same way: only values the lock says ``project``
 wrote are changed or removed, and a value the user changed is kept.
 
@@ -46,6 +51,7 @@ from skill_manager.model import Diagnostic, FrontMatterParser, IgnorePredicate, 
 from skill_manager.paths import within
 from skill_manager.profile import Mode, Profile, Visibility, load_profile
 from skill_manager.roles import Role, filter_for_role, scan_roles
+from skill_manager.rules import LOADED, Rule, agent_rules, block_body, render_rules, scan_rules, splice_rules
 from skill_manager.scan import scan_vault
 from skill_manager.targets import AgentSpec, Projection, Target, get_target
 from skill_manager.variants import MAIN, variant_info
@@ -90,6 +96,8 @@ class TargetPlan:
     budget: dict[str, Any]
     #: role name → agent file (project-relative) of every role generated for this target
     agents: dict[str, str] = field(default_factory=dict)
+    #: project rule name → file that carries it (a rule file or the rules block file)
+    rules: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -215,6 +223,13 @@ def _mount_lock(raw: Any, where: str) -> dict[str, Any]:
     if not isinstance(raw.get("agents_dir", ""), str) or not isinstance(raw.get("roles", {}), dict) \
             or not all(isinstance(e, dict) and isinstance(e.get("files"), dict) for e in raw.get("roles", {}).values()):
         raise bad("roles")
+    if not isinstance(raw.get("rules_dir", ""), str) or not isinstance(raw.get("rules", {}), dict) \
+            or not all(isinstance(e, dict) and isinstance(e.get("files"), dict) for e in raw.get("rules", {}).values()):
+        raise bad("rules")
+    block = raw.get("rules_block")
+    if block is not None and (not isinstance(block, dict) or not isinstance(block.get("path"), str)
+                              or not isinstance(block.get("hash"), str)):
+        raise bad("rules_block")
     config = raw.get("config")
     if config is not None and (not isinstance(config, dict) or not isinstance(config.get("path"), str)
                                or not isinstance(config.get("values"), dict)):
@@ -254,10 +269,13 @@ class _Ctx:
     profile: Profile
     skills: dict[str, list[SkillInfo]]
     roles: list[Role]
+    rules: list[Rule]
     parse_front_matter: FrontMatterParser | None
     vault_display: str
     diags: list[Diagnostic]
     contents: dict[str, bytes]
+    #: rules block file → wanted block hash, shared by the targets of one run
+    blocks: dict[str, str | None] = field(default_factory=dict)
 
 
 def _wanted(ctx: _Ctx, target: Target, name: str, mode: Mode, command: str
@@ -403,7 +421,8 @@ def _plan_target(ctx: _Ctx, target: Target, previous: Mapping[str, Any]
     owned = prev_config.get("values", {}) if prev_config.get("path", config_rel) == config_rel else {}
     change, new_owned = _config(ctx, target, config_rel, configs, owned, skipped)
     agents_dir, roles = _plan_roles(ctx, target, settings.agents_dir, set(mounted), previous, ops, skipped)
-    lock: dict[str, Any] = {"dir": dir_rel, "skills": mounted}
+    rules_lock, rule_files = _plan_rules(ctx, target, previous, ops, skipped)
+    lock: dict[str, Any] = {"dir": dir_rel, "skills": mounted, **rules_lock}
     if new_owned:
         lock["config"] = {"path": config_rel, "values": new_owned}
     if roles:
@@ -411,8 +430,104 @@ def _plan_target(ctx: _Ctx, target: Target, previous: Mapping[str, Any]
     plan = TargetPlan(target=target.name, dir=dir_rel, config_path=config_rel,
                       mounts={name: entry["mode"] for name, entry in mounted.items()}, ops=ops, skipped=skipped,
                       config=change, budget=_budget(ctx, target, settings.context_tokens, listed),
-                      agents={name: f"{agents_dir}/{name}.md" for name in roles})
-    return plan, lock if mounted or new_owned or roles else None
+                      agents={name: f"{agents_dir}/{name}.md" for name in roles}, rules=rule_files)
+    return plan, lock if mounted or new_owned or roles or rules_lock else None
+
+
+def _rule_command(ctx: _Ctx) -> str:
+    return ctx.profile.rule_read_command.replace("{vault}", shlex.quote(ctx.vault_display))
+
+
+def _project_rules(ctx: _Ctx, target: Target) -> list[Rule]:
+    return [rule for rule in ctx.rules
+            if rule.roles is None and not ctx.profile.is_disabled("rule", rule.name, target=target.name)]
+
+
+def _plan_files(ctx: _Ctx, wanted: Mapping[str, tuple[str, bytes]], folder: str, previous: Mapping[str, Any],
+                prev_folder: str, ops: list[MountOp], skipped: list[dict[str, str]], kind: str
+                ) -> dict[str, dict[str, Any]]:
+    """One generated file per item (agent or rule) in ``folder``; returns the lock entries of the items."""
+    generated: dict[str, dict[str, Any]] = {}
+    for name, (file, content) in sorted(wanted.items()):
+        want = {file: _sha(content)}
+        path = _inside(ctx.root, f"{folder}/{file}")
+        local = {file: file_hash(path)} if path.is_file() else {}
+        entry = previous.get(name) if prev_folder == folder else None
+        if entry is None and local and local != want:
+            skipped.append({kind: name, "path": f"{folder}/{file}", "reason": "unmanaged"})
+            ctx.diags.append(_warn("skills.mount_unmanaged", f"{folder}/{file}",
+                                   f"{folder}/{file} was not written by skill-manager; it is left alone."))
+            continue
+        before = len(ops)
+        generated[name] = {"files": _three_way(name, folder, entry["files"] if entry else {}, local, want, ops,
+                                               skipped, kind)}
+        if len(ops) > before:
+            ctx.contents[ops[-1].path] = content
+    for name, entry in sorted(previous.items()):
+        if prev_folder == folder and name in generated:
+            continue
+        local = {rel: file_hash(path) for rel in entry["files"]
+                 if (path := _inside(ctx.root, f"{prev_folder}/{rel}")).is_file()}
+        _three_way(name, prev_folder, entry["files"], local, {}, ops, skipped, kind)
+    return generated
+
+
+def _plan_rules(ctx: _Ctx, target: Target, previous: Mapping[str, Any], ops: list[MountOp],
+                skipped: list[dict[str, str]]) -> tuple[dict[str, Any], dict[str, str]]:
+    """Project rules of one target: native rule files or the marker block of ``rules_file``."""
+    rules = _project_rules(ctx, target)
+    if target.rules_dir is not None and target.render_rule is not None:
+        folder = target.rules_dir
+        _inside(ctx.root, folder)
+        wanted = {rule.name: (f"{rule.name}.md", target.render_rule(rule).encode("utf-8"))
+                  for rule in rules if rule.activation in LOADED}
+        listed = [rule for rule in rules if rule.activation not in LOADED]
+        if listed:  # rule names never start with "_", so the catalog cannot clash with a rule file
+            wanted["_catalog"] = ("_catalog.md", ("# Rules on request\n\n" + render_rules(listed, _rule_command(ctx))
+                                                  + "\n").encode("utf-8"))
+        generated = _plan_files(ctx, wanted, folder, previous.get("rules", {}),
+                                previous.get("rules_dir", folder), ops, skipped, "rule")
+        files = {rule.name: f"{folder}/{rule.name}.md" if rule.activation in LOADED else f"{folder}/_catalog.md"
+                 for rule in rules if (rule.name if rule.activation in LOADED else "_catalog") in generated}
+        return ({"rules_dir": folder, "rules": generated} if generated else {}), files
+    return _plan_block(ctx, target, rules, previous.get("rules_block"), ops, skipped)
+
+
+def _plan_block(ctx: _Ctx, target: Target, rules: list[Rule], previous: Mapping[str, Any] | None,
+                ops: list[MountOp], skipped: list[dict[str, str]]) -> tuple[dict[str, Any], dict[str, str]]:
+    rel = target.rules_file
+    path = _inside(ctx.root, rel)
+    block = render_rules(rules, _rule_command(ctx))
+    want = _sha(block.encode("utf-8")) if block else None
+    if rel in ctx.blocks:  # another target of this run already planned the same file
+        if ctx.blocks[rel] != want:
+            raise SkillError(f"Targets need different rules in {rel}; scope the rules with --target so that "
+                             f"they agree, or project the targets one by one.", "rules.shared_block", "conflict")
+        return ({"rules_block": {"path": rel, "hash": want}} if want else {}), {r.name: rel for r in rules}
+    ctx.blocks[rel] = want
+    before = path.read_bytes() if path.is_file() else None
+    text = before.decode("utf-8", "surrogateescape") if before is not None else ""
+    inner = block_body(text)
+    here = _sha(inner.encode("utf-8", "surrogateescape")) if inner is not None else None
+    base = previous["hash"] if previous is not None and previous["path"] == rel else None
+    keep = {"rules_block": {"path": rel, "hash": base}} if base else {}
+    if here == want:
+        return ({"rules_block": {"path": rel, "hash": want}} if want else {}), {r.name: rel for r in rules}
+    if base is None and want is None:
+        return {}, {}
+    if here != base:
+        reason = "local_edit" if base is not None else "unmanaged"
+        skipped.append({"rules": target.name, "path": rel, "reason": reason})
+        ctx.diags.append(_warn("skills.mount_unmanaged" if base is None else "rules.block_edited", rel,
+                               f"The rules block in {rel} was changed by hand; it is left alone."))
+        return keep, {}
+    content = splice_rules(text, block).encode("utf-8", "surrogateescape")
+    op: Op = "add" if before is None else "delete" if not content else "modify"
+    ops.append(MountOp(op, rel, "rules", "", None if before is None else _sha(before),
+                       None if op == "delete" else _sha(content), "rules"))
+    if op != "delete":
+        ctx.contents[rel] = content
+    return ({"rules_block": {"path": rel, "hash": want}} if want else {}), {r.name: rel for r in rules}
 
 
 def _hint(ctx: _Ctx, role: Role) -> str:
@@ -436,7 +551,10 @@ def _agent(ctx: _Ctx, target: Target, role: Role, mounted: set[str]) -> str:
     if role.tools is not None and not target.passes_tools:
         ctx.diags.append(_warn("roles.tools_not_projected", role.role_md,
                                f"{target.name} agent files do not take tools; set permissions there by hand."))
-    return target.render_agent(AgentSpec(role=role, preload=preload, allowed=allowed, hint=hint))
+    own = [rule for rule in agent_rules(ctx.rules, role)
+           if not ctx.profile.is_disabled("rule", rule.name, role=role.name, target=target.name)]
+    rules = "## Rules\n\n" + render_rules(own, _rule_command(ctx), level=3) if own else ""
+    return target.render_agent(AgentSpec(role=role, preload=preload, allowed=allowed, hint=hint, rules=rules))
 
 
 def _plan_roles(ctx: _Ctx, target: Target, agents_setting: str | None, mounted: set[str],
@@ -444,36 +562,13 @@ def _plan_roles(ctx: _Ctx, target: Target, agents_setting: str | None, mounted: 
                 ) -> tuple[str, dict[str, dict[str, Any]]]:
     """Agent files of the roles meant for this target; returns the agents folder and the roles lock."""
     agents_dir = (agents_setting or target.agents_dir).strip("/")
-    prev_dir = previous.get("agents_dir", agents_dir)
-    prev_roles: Mapping[str, Any] = previous.get("roles", {})
-    generated: dict[str, dict[str, Any]] = {}
     _inside(ctx.root, agents_dir)
-    for role in ctx.roles:
-        if role.targets is not None and target.name not in role.targets \
-                or ctx.profile.is_disabled("role", role.name, target=target.name):
-            continue
-        file = f"{role.name}.md"
-        content = _agent(ctx, target, role, mounted).encode("utf-8")
-        wanted = {file: _sha(content)}
-        path = _inside(ctx.root, f"{agents_dir}/{file}")
-        local = {file: file_hash(path)} if path.is_file() else {}
-        entry = prev_roles.get(role.name) if prev_dir == agents_dir else None
-        if entry is None and local and local != wanted:
-            skipped.append({"role": role.name, "path": f"{agents_dir}/{file}", "reason": "unmanaged"})
-            ctx.diags.append(_warn("skills.mount_unmanaged", f"{agents_dir}/{file}",
-                                   f"{agents_dir}/{file} was not written by skill-manager; it is left alone."))
-            continue
-        before = len(ops)
-        generated[role.name] = {"files": _three_way(role.name, agents_dir, entry["files"] if entry else {},
-                                                    local, wanted, ops, skipped, "role")}
-        if len(ops) > before:
-            ctx.contents[ops[-1].path] = content
-    for name, entry in sorted(prev_roles.items()):
-        if prev_dir == agents_dir and name in generated:
-            continue
-        local = {rel: file_hash(path) for rel in entry["files"]
-                 if (path := _inside(ctx.root, f"{prev_dir}/{rel}")).is_file()}
-        _three_way(name, prev_dir, entry["files"], local, {}, ops, skipped, "role")
+    wanted = {role.name: (f"{role.name}.md", _agent(ctx, target, role, mounted).encode("utf-8"))
+              for role in ctx.roles
+              if (role.targets is None or target.name in role.targets)
+              and not ctx.profile.is_disabled("role", role.name, target=target.name)}
+    generated = _plan_files(ctx, wanted, agents_dir, previous.get("roles", {}),
+                            previous.get("agents_dir", agents_dir), ops, skipped, "role")
     return agents_dir, generated
 
 
@@ -488,12 +583,14 @@ def plan_project(vault_root: Path, project_root: Path, targets: Sequence[str], *
     profile = profile if profile is not None else load_profile(vault)
     found, _diags = scan_vault(vault, parse_front_matter=parse_front_matter, ignore=ignore)
     roles, role_diags = scan_roles(vault, parse_front_matter=parse_front_matter)
+    rules, rule_diags = scan_rules(vault, parse_front_matter=parse_front_matter)
     by_name: dict[str, list[SkillInfo]] = {}
     for skill in found:
         by_name.setdefault(skill.name, []).append(skill)
-    ctx = _Ctx(vault=vault, root=root, profile=profile, skills=by_name, roles=roles,
+    ctx = _Ctx(vault=vault, root=root, profile=profile, skills=by_name, roles=roles, rules=rules,
                parse_front_matter=parse_front_matter,
-               vault_display=_rel(vault, root) if within(root, vault) else vault.as_posix(), diags=list(role_diags),
+               vault_display=_rel(vault, root) if within(root, vault) else vault.as_posix(),
+               diags=[*role_diags, *rule_diags],
                contents={})
     before = read_mounts(vault)
     after = dict(before)

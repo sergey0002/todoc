@@ -55,6 +55,7 @@ environment `SKILL_MANAGER_VAULT`).
 | `role list`, `role show --name R` | Roles of the vault and the skills each may use. |
 | `enable\|disable skill\|rule\|role NAME [--role R] [--target T]` | Switch an item in the profile; skill files stay untouched. |
 | `variant add --skill X --label L [--from DIR]`, `variant list`, `variant activate X@L` | Alternative folders of a skill; `project` mounts the active one. |
+| `rule list [--role R] [--conditional] [--all]`, `rule read --name N` | Rules of the vault; `--role R` gives the `always` rules of the project plus the rules of R. |
 | `profile` | Effective state: disabled items (mutes as `source: mute`) and active variants. |
 | `eval show --skill X`, `eval export --skill X --format agentskills\|skillgrade\|promptfoo [--variants main,b] --out DIR`, `eval import --skill X --report PATH [--variant L]` | Evaluation sets: check, export to an external runner, import its report with a recommendation. |
 
@@ -166,6 +167,35 @@ A starter set to copy and adapt (prompts are yours; the package ships none):
 | kb-curator | subagent | knowledge-base skills (`kb/*`) |
 | session-analyst | subagent | session mining and diagnostics skills |
 
+## Rules
+
+A rule is `rules/<name>/RULE.md`: `name`, `description`, `activation`
+(`always` — default, `globs`, `description`, `manual`), `globs` (required for
+`globs`), `roles` (a role-only rule) and `priority` (`must` — default, or
+`should`); the body is the rule text. A role may also list rule names in
+`ROLE.md` (`rules: [...]`).
+
+`project` projects them natively:
+
+| | Claude Code | OpenCode, Kilo |
+|---|---|---|
+| `always` | `.claude/rules/<name>.md` | `AGENTS.md` block |
+| `globs` | `.claude/rules/<name>.md` with `paths:` | `AGENTS.md` block with «Applies to files matching …» (no masks there) |
+| `description`, `manual` | listed in `.claude/rules/_catalog.md` | listed in the `AGENTS.md` block |
+| role rules | agent file of the role, section «Rules» | agent file of the role, section «Rules» |
+
+A listed rule says how to read it (`rule_read_command` of the profile,
+default `skill-manager rule read --vault {vault} --name {name}`). The
+`AGENTS.md` block sits between `<!-- skill-manager:rules -->` and
+`<!-- /skill-manager:rules -->`; the rest of the file is never touched, a
+block edited by hand is kept (`rules.block_edited`), and OpenCode and Kilo in
+one run must agree on it (`rules.shared_block`). `disable rule NAME
+[--role R] [--target T]` takes a rule out of `rule list` and of the
+projection. `validate` checks rules: `rules.bad_name`,
+`rules.missing_description`, `rules.bad_activation`, `rules.bad_priority`,
+`rules.bad_list`, `rules.missing_globs`, `rules.missing_front_matter`, and
+the warnings `rules.unknown_role` and `roles.unknown_rule`.
+
 ## State, versions and variants
 
 State is kept apart from content. `disable` and `enable` edit the profile
@@ -173,10 +203,9 @@ list `disabled` (`{"kind", "name", "role"?, "target"?}`): a plain entry hides
 the item everywhere, `--role` / `--target` narrow it. `tree` and `router` skip
 disabled skills (`--all` shows them; `--role R` also applies entries for R);
 `project` does not mount a disabled skill, leaves it out of role agents and
-generates no agent for a disabled role. The `!` mute stays the folder-level
+generates no agent for a disabled role; a disabled rule leaves `rule list` and the projection. The `!` mute stays the folder-level
 switch: `profile` lists muted skills as disabled with `source: mute`, and
-`enable` refuses them (`skills.muted`) — rename the folder instead. Rule
-entries are stored for rules (a later version).
+`enable` refuses them (`skills.muted`) — rename the folder instead.
 
 Versions: `metadata.version` of a skill (a string, by the Agent Skills
 specification) and the commit of the source checkout, which `install` records
@@ -291,6 +320,7 @@ plan_profile_change(vault_root, mutate) -> ProfileChange;  apply_profile_change(
 list_variants(vault_root) -> dict[str, list[str]];  variant_info(vault_root, skill, label) -> SkillInfo
 plan_variant_add(vault_root, skill, label, source=None) -> VariantPlan;  apply_variant_add(plan) -> None
 git_rev(path) -> str | None
+scan_rules(vault_root) -> tuple[list[Rule], list[Diagnostic]];  rules_for_role(rules, role, conditional=False)
 load_evals(vault_root, skill, known_skills=()) -> tuple[EvalSet, list[Diagnostic]]
 plan_export(vault_root, skill, fmt=, out=, labels=("main",)) -> ExportPlan;  apply_export(plan) -> None
 plan_import(vault_root, skill_name, report, profile=, variant=None) -> ImportPlan;  apply_import(plan) -> None
