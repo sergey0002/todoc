@@ -26,6 +26,12 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   `router` (direct children of a node, descriptions only) and
   `render_tree_text`, which matches the host text tree byte for byte.
 - `load_section_meta`: lenient reader of section `.config.json` files.
+- Verified bounded read: `resolve_skill` (scanner findings become the error,
+  `skills.not_found` otherwise), `read_skill` (hash first, bytes must still
+  match, `name`/`description` must not drift → `read.changed`; line range
+  `N`/`N-M`/`N-`, character budget, `truncated`), `parse_line_range`.
+- `file_hash`, `canonical_hash` (the host plan-hash formula), `read_verified`
+  (LF-normalized text) and `atomic_write` (optionally exclusive).
 - Standalone CLI `skill-manager` with stub commands `tree`, `router`, `read`,
   `install`, `check`, `attach`, `place`, `index`, `validate`.
 - Local gates and `tools/check_isolated.py`, which installs a copy of the
