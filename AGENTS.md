@@ -21,17 +21,23 @@
 
 ## Запуск CLI
 
-**Основной маршрут (проверен, работает без установки)** — системный Python в WSL
-с `PYTHONPATH=src`:
+**Основной маршрут (проверен, работает без установки)** — `tools/todoc` (он же
+`tools/bootstrap.sh`): берёт `.venv/bin/python` или системный `python3` и сам
+выставляет `PYTHONPATH` на `src/` и `packages/skill-manager/src/`:
 
 ```bash
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m todoc --version"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && tools/todoc --version"
 # todoc, version 0.1.0
 ```
 
+Механика скилов живёт в отделяемом пакете `packages/skill-manager/` (план
+skill-manager, фаза C): todoc зависит от него по имени, поэтому прямой запуск
+без установки требует обоих путей —
+`env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc …`.
+
 Зависимости (`click`, `jsonschema`, `markdown-it-py`, `pytest`) уже стоят в
-системном Python 3.14 WSL — ставить ничего не нужно. Внутри WSL-шелла это
-просто `PYTHONPATH=src python3 -m todoc …`; из харнесса (PowerShell на Windows) —
+системном Python 3.14 WSL — ставить ничего не нужно (`skill-manager` берётся
+из `packages/skill-manager/src`). Внутри WSL-шелла это просто `tools/todoc …`; из харнесса (PowerShell на Windows) —
 обёртка `wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && …"` выше.
 
 Дальше в документе запись `todoc <аргументы>` означает именно этот запуск
@@ -44,13 +50,13 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src python3 -m 
 системным pip через `--python`:
 
 ```bash
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && python3 -m pip --python .venv/bin/python install -e '.[dev]'"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && python3 -m pip --python .venv/bin/python install -e packages/skill-manager -e '.[dev]'"
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && .venv/bin/python -m coverage --version"
 ```
 
 После этого гейт покрытия идёт через `.venv/bin/python` (см. правило 6).
-Маршрут без установки для обычных вызовов CLI остаётся прежним:
-`env PYTHONPATH=src python3 -m todoc …`.
+Маршрут без установки для обычных вызовов CLI — `tools/todoc …` или
+`env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc …`.
 
 **Гейты (из WSL)** — тот же префикс, без установки пакета:
 

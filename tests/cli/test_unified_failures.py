@@ -278,6 +278,14 @@ def test_skill_truncation_action_preserves_line_range(root):
     assert envelope["next_actions"][0]["argv"][-2:] == ["--line-range", "1-3"]
 
 
+def test_doc_line_range_past_end_is_rejected(root):
+    path = root / "notes/short.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# Short\n\nOne line.\n", encoding="utf-8")
+    result = call(root, "docs", "read", "--id", "doc:notes/short.md", "--line-range", "99-100")
+    assert diagnostic_code(result) == "usage.invalid_line_range"
+
+
 def test_skill_line_range_past_end_is_rejected(root):
     path = root / "skills/example/SKILL.md"
     path.parent.mkdir(parents=True)
@@ -295,8 +303,10 @@ def test_skill_read_refuses_changes_between_discovery_and_source_read(root, tmp_
     target.write_text("---\nname: example\ndescription: Example\n---\nBody\n", encoding="utf-8")
     outside = tmp_path / "other.md"
     outside.write_bytes(target.read_bytes())
+    import skill_manager.read as package_read  # хеш при чтении считает пакет (фаза C skill-manager)
+
     scan = entry.scan_skills
-    file_hash = entry.file_hash
+    file_hash = package_read.file_hash
 
     def after_scan(path):
         result = scan(path)
@@ -316,7 +326,7 @@ def test_skill_read_refuses_changes_between_discovery_and_source_read(root, tmp_
         return file_hash(path)
 
     monkeypatch.setattr(entry, "scan_skills", after_scan)
-    monkeypatch.setattr(entry, "file_hash", hash_path)
+    monkeypatch.setattr(package_read, "file_hash", hash_path)
     error = call(root, "skills", "read", "--path", "example")
     expected = {"redirect": "access.outside_data_root", "unreadable": "file.unreadable",
                 "changed-metadata": "read.changed"}
@@ -343,8 +353,10 @@ def test_skill_attach_never_overwrites_concurrent_destination(root, tmp_path, mo
 
     if fault == "planned-symlink":
         redirect()
+    import skill_manager.attach as package_attach  # запись диспетчера делает пакет (фаза C skill-manager)
+
     original_key = entry.selection_key
-    original_write = entry.atomic_write
+    original_write = package_attach.atomic_write
 
     def manifest_key(selection):
         key = original_key(selection)
@@ -360,7 +372,7 @@ def test_skill_attach_never_overwrites_concurrent_destination(root, tmp_path, mo
         return original_write(path, content, **kwargs)
 
     monkeypatch.setattr(entry, "selection_key", manifest_key)
-    monkeypatch.setattr(entry, "atomic_write", publish)
+    monkeypatch.setattr(package_attach, "atomic_write", publish)
     result = call(root, "skills", "attach", "--to", str(location), "--force", "--apply")
     expected = {"planned-symlink": "access.outside_data_root", "late-symlink": "access.outside_data_root",
                 "late-edit": "write.hash_mismatch", "late-create": "attach.exists"}

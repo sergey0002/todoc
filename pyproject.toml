@@ -17,6 +17,9 @@ dependencies = [
     "jsonschema>=4.18",
     "markdown-it-py>=3.0",
     "pathspec>=1.0",
+    # Skill mechanics live in the separable package packages/skill-manager (plan skill-manager, phase C).
+    # Until its first release it is installed from that folder: pip install -e packages/skill-manager.
+    "skill-manager>=0.1.0.dev0,<0.2",
 ]
 
 [project.optional-dependencies]
