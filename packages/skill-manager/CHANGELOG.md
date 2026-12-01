@@ -44,6 +44,11 @@ All notable changes of `skill-manager` are recorded here. Versions follow
   (`skills.update_conflict`), every write re-checks the planned hash
   (`write.hash_mismatch`). `check_updates` reports `update_available`,
   `local_edit`, `conflict`, `up_to_date` or `source_missing` per lock entry.
+- Dispatcher installer: `plan_attach` / `apply_attach` copy the package a
+  consumer hands over into `<platform skills dir>/<name>`, apply
+  substitutions (such as `{ROOT}`) to `SKILL.md` files only, refuse symlinks,
+  never overwrite without `force` (`attach.exists`) and re-check every target
+  hash on apply (`write.hash_mismatch`) — compatible with `todoc skills attach`.
 - Standalone CLI `skill-manager` with stub commands `tree`, `router`, `read`,
   `install`, `check`, `attach`, `place`, `index`, `validate`.
 - Local gates and `tools/check_isolated.py`, which installs a copy of the

@@ -5,6 +5,7 @@ application plugs its own front matter parser, ignore rules and section
 metadata in through the ports declared in :mod:`skill_manager.model`.
 """
 
+from skill_manager.attach import AttachPlan, apply_attach, plan_attach
 from skill_manager.errors import EXIT_CODES, Kind, SkillError
 from skill_manager.frontmatter import parse_front_matter, parse_yaml_lite
 from skill_manager.fsio import atomic_write, read_verified
@@ -36,6 +37,7 @@ __all__ = [
     "EXIT_CODES",
     "NAME_MAX",
     "NAME_RE",
+    "AttachPlan",
     "Diagnostic",
     "FileOp",
     "FrontMatterParser",
@@ -47,6 +49,7 @@ __all__ = [
     "SkillContent",
     "SkillError",
     "SkillInfo",
+    "apply_attach",
     "apply_install",
     "atomic_write",
     "canonical_hash",
@@ -61,6 +64,7 @@ __all__ = [
     "parse_front_matter",
     "parse_line_range",
     "parse_yaml_lite",
+    "plan_attach",
     "plan_install",
     "read_lock",
     "read_skill",
