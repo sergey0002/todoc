@@ -1447,11 +1447,43 @@ false`; новый формат правил — список `permissions`) и 
   `permission.skill` (allow/deny по маскам; так же для Kilo),
   `.codex/agents/<name>.toml` (`developer_instructions`).
 
+**Детализация (ревизия 5, 2026-12-01).** Форматы агентов сверены с
+документацией OpenCode (`.opencode/agents/<name>.md`, правила V2
+`permissions: [{action, resource, effect}]`, побеждает последнее совпавшее) и
+агентами Kilo (`.kilo/agent/<name>.md`, карта `permission`).
+
+Файлы пакета:
+- `roles.py` — `Role`, `scan_roles(vault, *, parse_front_matter=None)`,
+  `role_allows`, `filter_for_role`, `find_role` (`roles.not_found`),
+  `ensure_allowed` (`roles.skill_not_allowed`, access), `role_checks`
+  (предупреждения `roles.empty_mask`, `roles.unknown_target`); ошибки формы
+  `roles.missing_front_matter`, `roles.bad_name`, `roles.missing_description`,
+  `roles.bad_mode`, `roles.bad_list`. Маска — glob по пути скила от vault
+  (`*` пересекает `/`) или по имени.
+- `targets/` — `AgentSpec`, `render_agent` и `agents_dir` у каждой цели:
+  Claude — `skills:` (предзагрузка, не больше 8 смонтированных скилов роли),
+  OpenCode — `permissions` (без `tools`, предупреждение
+  `roles.tools_not_projected`), Kilo — `permission.skill` и `tools` как есть.
+- `project.py` — файлы агентов в том же трёхстороннем сравнении и в lock
+  (`mounts.<цель>.agents_dir`, `roles`); подсказка диспетчера в теле агента,
+  если часть скилов роли харнес не видит; скил `dispatcher` из профиля
+  разрешается такому агенту.
+- `profile.py` — ключи `dispatcher`, `tree_command`, `role_read_command`,
+  `targets.<t>.agents_dir`; `validate.py` — роли в `validate`; `cli.py` —
+  `role list|show`, `--role` у `tree`/`router`/`read`.
+
+- [x] **Шаг 1:** скан ролей, маски, проверки, поиск (`tests/test_roles.py`).
+- [x] **Шаг 2:** рендер агентов трёх целей на эталонных строках.
+- [x] **Шаг 3:** `project` с ролями — фильтр `targets`, предзагрузка и
+  переход на диспетчер, `local_edit`, `unmanaged`, удаление роли, смена папки.
+- [x] **Шаг 4:** CLI, README (раздел «Roles» со стартовым набором), CHANGELOG;
+  приёмка на копии демо (`tests/integration/test_skill_projection_demo.py`).
+
 **Критерии приёмки:**
-- [ ] Роль `reviewer` с `skills: ["coding/review/*"]`: `tree --role reviewer` показывает только 3 скила
+- [x] Роль `reviewer` с `skills: ["coding/review/*"]`: `tree --role reviewer` показывает только 3 скила
   раздела, `read --role reviewer --path docs/jira-fetch` → `roles.skill_not_allowed`.
-- [ ] Сгенерированный `.opencode/agents/reviewer.md` содержит `deny` для всех скилов вне маски.
-- [ ] README пакета: стартовый набор ролей (orchestrator, planner, coder, debugger, reviewer,
+- [x] Сгенерированный `.opencode/agents/reviewer.md` содержит `deny` для всех скилов вне маски.
+- [x] README пакета: стартовый набор ролей (orchestrator, planner, coder, debugger, reviewer,
   kb-curator, session-analyst) как пример, без встраивания промптов в код.
 
 ### Задача 16: правила (rules) с активацией и проекцией
@@ -2023,6 +2055,28 @@ broken, `render_cli_reference --check` — exit 0, `bug_acceptance --gate`,
 - Lock хранит один корень проекта на цель (`mounts.<цель>.dir` относительно
   `--project-root`).
 - В todoc команда не выставлена (строка в таблице `docs/state/17`).
+
+#### Задача 15 — роли и наборы скилов для ролей (2026-12-01)
+
+Сделано: роли `roles/<name>/ROLE.md`, `role list|show`, `--role` у
+`tree`/`router`/`read`, роли в `validate`, файлы агентов для Claude Code,
+OpenCode и Kilo из `project`. Пакет: 139 тестов, покрытие 100 %,
+`mypy --strict`, изоляция. Приёмка на копии демо: `tree --role reviewer` —
+ровно 3 скила `coding/review`; `read --role reviewer --path docs/jira-fetch`
+→ `roles.skill_not_allowed` (exit 4); по `.opencode/agents/reviewer.md` с
+правилом «побеждает последнее» каждый из 29 остальных скилов демо — `deny`.
+
+Отклонения:
+- `deny` в агенте OpenCode — одно правило `skill * deny` перед `allow` для
+  скилов роли, а не перечисление каждого чужого скила: это родной механизм
+  харнеса, и новый скил в vault закрыт по умолчанию. Тест проверяет итоговое
+  действие для всех 32 скилов демо.
+- Агенты Codex (`.codex/agents/<name>.toml`) не генерируются: цель Codex по
+  плану идёт после Claude Code и OpenCode/Kilo.
+- OpenCode V2 не принимает `tools` в агенте: ключ не пишется,
+  предупреждение `roles.tools_not_projected`.
+- `rules` роли читаются и хранятся, проекция — в Задаче 16.
+- В todoc `--role` не выставлен (строка в таблице `docs/state/17`).
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
