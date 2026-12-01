@@ -1267,7 +1267,7 @@ def to_todoc_error(exc: SkillError) -> TodocError
    расхождении формата пакет не меняется, адаптер пересчитывает путь.
 6. Каждый вызов пакета обёрнут в `try/except SkillError as e: raise to_todoc_error(e) from e`.
 
-- [ ] **Шаг 1:** падающий тест:
+- [x] **Шаг 1:** падающий тест:
 
 ```python
 # tests/unit/test_skills_adapter.py
@@ -1300,15 +1300,15 @@ def test_error_mapping_keeps_code(kind, exit_code):
     assert (err.exit_code, err.code, err.message) == (exit_code, "skills.path_exists", "m")
 ```
 
-- [ ] **Шаг 2:** `env PYTHONPATH=src .venv/bin/python -m pytest tests/unit/test_skills_adapter.py -q` →
+- [x] **Шаг 2:** `env PYTHONPATH=src .venv/bin/python -m pytest tests/unit/test_skills_adapter.py -q` →
   `ModuleNotFoundError: skill_manager` (до установки), после
   `.venv/bin/python -m pip install -e packages/skill-manager` → `test_single_copy_of_skill_logic` падает.
-- [ ] **Шаг 3:** переписать `application/skills.py` по правилам 1–6;
+- [x] **Шаг 3:** переписать `application/skills.py` по правилам 1–6;
   `.venv/bin/python -m pip install -e packages/skill-manager -e '.[dev]'`.
-- [ ] **Шаг 4:** эталоны и паритет:
+- [x] **Шаг 4:** эталоны и паритет:
   `env PYTHONPATH=src .venv/bin/python -m pytest tests/cli/test_skills_characterization.py tests/unit/test_skills_usecases.py tests/unit/test_skills_adapter.py -q`
   → 0 failed, `git status tests/cli/golden` чистый.
-- [ ] **Шаг 5:** полные гейты todoc: pytest, `coverage report --fail-under=100`,
+- [x] **Шаг 5:** полные гейты todoc: pytest, `coverage report --fail-under=100`,
   `env PYTHONPATH=src python3 -m todoc validate --root demo --all` (0 диагностик),
   `python3 tools/linkcheck.py` (0 broken), `python3 tools/render_cli_reference.py --check` (exit 0);
   коммит `refactor(skills): delegate skills mechanics to skill-manager`.
@@ -1877,6 +1877,50 @@ PyPI необратимы и требуют учётных данных PyPI —
   вместо коммита релиза — релизный коммит относится к шагу 5.
 - **Тесты из sdist** без `tests/fixtures/` (golden-файлы не входят в sdist);
   полный прогон тестов — из репозитория.
+
+**Задача 12 — выполнена (2026-12-01).** `application/skills.py` стал
+адаптером над пакетом: сканер, стандартные проверки, срез и каскад дерева,
+текстовое дерево, проверенное чтение, `attach` и `import` выполняет
+`skill-manager`. В todoc остались слои проектов, `.todocignore` и
+`.config.json`, пути от DATA_ROOT, формулы `plan_hash`, форма диагностик и
+`to_todoc_error`. Шаг 2 — `ImportError` (до установки — `ModuleNotFoundError`).
+Шаг 4: эталоны `tests/cli/golden` не изменились, 186 тестов скилов зелёные.
+Шаг 5: todoc — 2797 passed, покрытие 100 %, `validate --all` — 0, linkcheck — 0
+broken, `render_cli_reference --check` — exit 0, `bug_acceptance --gate`,
+`refresh_demo_state --check` и `check-config` чистые. Ручная сверка на живом
+`demo`: 70 вызовов `skills tree` и `skills read` (все 32 скила, с `!` и без,
+диапазоны строк, бюджет, `--query`, `--within`, таблица, несуществующий путь)
+у кода из `master` и у адаптера дали 0 расхождений по коду выхода и stdout.
+Отклонения:
+- **Зависимость** — `skill-manager>=0.1.0.dev0,<0.2`: по PEP 440 `>=0.1` не
+  принимает `0.1.0.dev0`. Пока релиза нет (шаг 5 Задачи 11 ждёт решения), пакет
+  ставится из папки: `pip install -e packages/skill-manager -e '.[dev]'`.
+- **Запуск без установки:** `tools/bootstrap.sh` добавляет в `PYTHONPATH` и
+  `packages/skill-manager/src`; AGENTS.md («Запуск CLI», рецепт venv) называет
+  основным маршрутом `tools/todoc`, прямой — с обоими путями. Остальные
+  документы с `PYTHONPATH=src python3 -m todoc` (31 место) — Задача 13.
+- **Больше API пакета, меньше копий:** кроме перечня из плана, адаптер берёт
+  `match_skills`, `skills_fold`, `within_depth`, `section_sort_key` и
+  `render_tree_text`; хостовые копии трёх последних удалены, `cli.py`
+  импортирует их из `application/skills.py` как раньше (реэкспорт).
+  `SkillInfo` — dataclass пакета (frozen); `effective_name` — из пакета.
+- **Тексты ошибок `read`:** для `skills.not_found` и `file.unreadable` адаптер
+  оставляет путь, который передал пользователь (`Skill not found: skills/x`), —
+  пакет знает только путь внутри vault.
+- **`apply_import`:** диагностики — из `apply_install` пакета (точный фильтр по
+  установленным папкам; todoc фильтровал по префиксу раздела и имени папки и мог
+  захватить одноимённый скил глубже в разделе). Lock-файл не пишется
+  (`record_lock=False`): `.skill-manager/` в датасете todoc не появляется.
+  `ImportPlan` получил поле `install` (план пакета, по нему пишет apply).
+- **Сканер пропускает `.skill-manager/`** — соглашение пакета; в демо таких
+  папок нет.
+- **Тесты:** две подмены в `test_unified_failures.py` перенаправлены на модули
+  пакета (`skill_manager.read.file_hash`, `skill_manager.attach.atomic_write`);
+  `test_guidance_skills_codes.py` собирает коды и из модулей пакета, которые
+  вызывает адаптер, кроме кодов строгого скана (todoc его не запускает); в
+  `ru.json` добавлены подсказки `skills.lock_invalid` и `skills.update_conflict`.
+  Ветку `check_line_start` раньше покрывал только `skills read`, поэтому
+  добавлен тест `docs read` с диапазоном за концом файла.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
