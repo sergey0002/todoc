@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-02
 bug_id: "BUG-085"
-status: "open"
+status: fixed
 severity: "minor"
 agent_impact: ["friction"]
 component: "engine"
@@ -81,3 +81,5 @@ related: ["[[bugs/bug-084-duplicate-front-matter-key-silent]]", "[[plan/bmad-wav
   `create_document_plan`, шаблон `agent_skill` очищен, тесты в
   `tests/cli/test_type_assets_cli.py`, проба BUG-085 в `tools/bug_acceptance.py`.
   Статус остаётся `open` до решения пользователя о закрытии.
+- 2026-12-02, закрытие по решению пользователя («закрой»): статус `fixed`;
+  проба `tools/bug_acceptance.py --only BUG-085` → `fixed`.

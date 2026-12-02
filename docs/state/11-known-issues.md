@@ -94,7 +94,7 @@ todoc --root demo docs list --type bug_report --status 'open|triaged|in_progress
 | [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../../demo/bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
 | [BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов](../../demo/bugs/bug-083-skills-tree-depth-hides-sections.md) | fixed |
 | [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../../demo/bugs/bug-084-duplicate-front-matter-key-silent.md) | fixed |
-| [BUG-085: docs new из шаблона agent_skill даёт второй front matter в теле — name и description скила теряются](../../demo/bugs/bug-085-template-front-matter-duplicated.md) | open |
+| [BUG-085: docs new из шаблона agent_skill даёт второй front matter в теле — name и description скила теряются](../../demo/bugs/bug-085-template-front-matter-duplicated.md) | fixed |
 | [DESIGN-Q01: терминальный статус записи — guard процедурный, движок молчит](../../demo/bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md) | open |
 | [DESIGN-Q02: review-first двойной вызов — стоимость для агента против контроля](../../demo/bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md) | open |
 | [BUG-001: Явный doc_type без fm-правила резолвится в unknown](../../demo/records/documents/bug-001-fm-doc-type-unknown.json) | поле отсутствует |
