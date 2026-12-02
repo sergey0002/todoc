@@ -252,3 +252,273 @@ def test_state_guidance_mode_is_validated(tmp_path, monkeypatch):
     with pytest.raises(ValidationError) as exc:
         set_var("ds-x", "agent.guidance_mode", "verbose")
     assert exc.value.code == "state.invalid_value"
+
+
+# --- plan portfolio: wave keys (задача 3) ----------------------------------------
+
+from todoc.application.portfolio import wave_candidates, wave_cards_failing, wave_report  # noqa: E402
+
+PHASES = {"status_phases": {"active": "open", "done": "done", "superseded": "dropped"}}
+DESCRIPTORS = {"plan": PHASES, "roadmap": PHASES, "idea": {}}
+
+CARD = """- **Суть простыми словами:** делаем понятную вещь.
+- **Зачем делаем сейчас:** снимаем боль.
+- **Что получим на выходе:**
+  - результат один;
+  - результат два.
+- **Чего в этой волне ТОЧНО НЕ делаем:** лишнего.
+"""
+
+
+def _doc(path, doc_type="plan", status="active", fmt="markdown", **attributes):
+    return {"document_id": f"doc:{path}", "path": path, "doc_type": doc_type, "format": fmt,
+            "lifecycle_status": status, "title": path, "attributes": attributes}
+
+
+def test_wave_candidates_filter():
+    docs = [_doc("plan/a.md"), _doc("plan/done.md", status="done"), _doc("ideas/i.md", doc_type="idea"),
+            _doc("records/documents/x.json", fmt="json"), _doc("plan/r.md", doc_type="roadmap"),
+            _doc("plan/t.json", fmt="json")]
+    assert [d["path"] for d in wave_candidates(docs, DESCRIPTORS)] == ["plan/a.md", "plan/r.md"]
+
+
+def test_roadmap_cards_lint():
+    text = ("# R\n\n## 3. Волны\n\n### Волна 1: Понятный результат\n\n" + CARD +
+            "\n**Технический паспорт волны (для агента и CLI):**\n- Затрагиваемые контуры кода: `src/a.py`\n\n"
+            "### Волна 2: Вторая\n\n- **Суть простыми словами:** правим `src/todoc/cli.py` и doc:ideas/x.md\n"
+            "  продолжение sha256:abc\n#### Подраздел\n- **Зачем делаем сейчас:** надо.\n\n"
+            "### Волна без номера\n\n" + CARD + "\n## 4. Отложено\n")
+    docs = [_doc("plan/r.md", doc_type="roadmap")]
+    cards = wave_report(docs, DESCRIPTORS, {"plan/r.md": text})["wave_cards_lint"]
+    assert [(c["wave"], c["title"], c["missing"], c["jargon"]) for c in cards] == [
+        ("Волна 1", "Понятный результат", [], []),
+        ("Волна 2", "Вторая", ["Что получим на выходе", "Чего в этой волне ТОЧНО НЕ делаем"],
+         ["doc:ideas/x.md", "sha256:abc", "src/todoc/cli.py"]),
+        ("Волна без номера", "", ["heading"], []),
+    ]
+    assert wave_cards_failing(cards) and not wave_cards_failing(cards[:1])
+    empty = wave_report(docs, DESCRIPTORS, {"plan/r.md": "# R\n\n## Нет волн\n"})["wave_cards_lint"]
+    assert empty == [{"id": "doc:plan/r.md", "path": "plan/r.md", "wave": None, "title": "",
+                      "missing": ["waves"], "jargon": []}]
+
+
+def test_plan_cards_lint():
+    docs = [_doc("plan/w1.md", wave=1), _doc("plan/w2.md", wave="2"), _doc("plan/w3.md", wave=3),
+            _doc("plan/plain.md")]
+    texts = {
+        "plan/w1.md": "---\nwave: 1\n---\n\n# Волна 1: Итог — план реализации\n\n" + CARD + "\n## Задачи\n",
+        "plan/w2.md": "# План без волны в заголовке\n\n> **Резюме волны для занятого человека:**\n> "
+                      + CARD.replace("\n", "\n> "),
+        "plan/w3.md": "Без заголовка.\n- **Суть простыми словами:** x\n",
+        "plan/plain.md": "# Обычный план\n",
+    }
+    cards = {c["path"]: c for c in wave_report(docs, DESCRIPTORS, texts)["wave_cards_lint"]}
+    assert set(cards) == {"plan/w1.md", "plan/w2.md", "plan/w3.md"}
+    assert cards["plan/w1.md"]["missing"] == [] and cards["plan/w1.md"]["title"] == "Итог — план реализации"
+    assert cards["plan/w2.md"]["missing"] == [] and cards["plan/w2.md"]["wave"] == "Волна 2"
+    assert cards["plan/w3.md"]["missing"][0] == "heading" and cards["plan/w3.md"]["wave"] == "Волна 3"
+
+
+def test_file_collisions():
+    docs = [_doc("plan/a.md", files_touched=["src/x.py", "src/y.py"]), _doc("plan/b.md", files_touched="src/x.py"),
+            _doc("plan/c.md"), _doc("plan/old.md", status="done", files_touched=["src/y.py"]),
+            _doc("plan/d.md", files_touched=[" "])]
+    texts = {"plan/a.md": "", "plan/b.md": "- Modify: `src/z.py` (`ещё`)\n",
+             "plan/c.md": "- **Create:** `src/z.py`\n- Test: `src/x.py`\n- Create: src/no-backticks.py\n",
+             "plan/old.md": "", "plan/d.md": ""}
+    assert wave_report(docs, DESCRIPTORS, texts)["file_collisions"] == [
+        {"file": "src/x.py", "plans": ["doc:plan/a.md", "doc:plan/b.md", "doc:plan/c.md"]},
+        {"file": "src/z.py", "plans": ["doc:plan/b.md", "doc:plan/c.md"]},
+    ]
+
+
+def test_ready_waves_and_dependency_warnings():
+    docs = [
+        _doc("plan/w1.md", status="done", wave=1, roadmap="doc:plan/r.md"),
+        _doc("plan/w2.md", wave=2, roadmap="doc:plan/r.md", depends_on_waves=["Волна 1"]),
+        _doc("plan/w3.md", wave=3, roadmap="doc:plan/r.md", depends_on_waves=[2, "doc:plan/w1.md"]),
+        _doc("plan/w4.md", wave=4, depends_on_waves="plan/w1.md"),
+        _doc("plan/w5.md", wave=5, depends_on_waves=7),
+        _doc("plan/w6.md", wave=6),
+        _doc("plan/nodeps.md", depends_on_waves=None),
+        _doc("plan/other.md", wave=1, roadmap="doc:plan/other-r.md", depends_on_waves=["1"]),
+    ]
+    texts = {d["path"]: "" for d in docs}
+    report = wave_report(docs, DESCRIPTORS, texts)
+    assert report["ready_waves"] == ["doc:plan/w2.md", "doc:plan/w4.md", "doc:plan/w6.md"]
+    assert [(w["path"], w["evidence"]) for w in report["warnings"]] == [("plan/other.md", "1"), ("plan/w5.md", "7")]
+    assert all(w["code"] == "portfolio.unknown_wave_dependency" for w in report["warnings"])
+
+
+def test_wave_report_skips_unread_candidates():
+    assert wave_report([_doc("plan/a.md", wave=1)], DESCRIPTORS, {}) == {
+        "file_collisions": [], "wave_cards_lint": [], "ready_waves": [], "warnings": []}
+
+
+def _plan_dataset(tmp_path: Path) -> Path:
+    from shutil import copytree
+    demo_types = Path(__file__).resolve().parents[2] / "demo" / ".todoc" / "doc_types"
+    root = tmp_path / "ds"
+    assert CliRunner().invoke(cli, ["init", "--apply", "--root", str(root), "--no-input"]).exit_code == 0
+    for name in ("idea", "plan", "roadmap"):
+        copytree(demo_types / name, root / ".todoc" / "doc_types" / name)
+    (root / "ideas").mkdir()
+    for name in ("a", "b"):
+        (root / "ideas" / f"{name}.md").write_text(
+            f'---\nid: doc:ideas/{name}.md\ntitle: "Идея {name}"\ndoc_type: idea\nlang: ru\ncreated: 2020-01-01\n'
+            f'updated: 2020-01-01\nstatus: captured\n---\n\n# Идея {name}\n\n## Предложение\n\nТекст {name}.\n',
+            encoding="utf-8")
+    (root / "plan").mkdir()
+    (root / "plan" / "w1.md").write_text(
+        '---\nid: doc:plan/w1.md\ntitle: "Волна 1: Итог"\ndoc_type: plan\nlang: ru\ncreated: 2020-01-01\n'
+        'updated: 2020-01-01\nstatus: active\nwave: 1\n---\n\n# Волна 1: Итог\n\n- **Суть простыми словами:** '
+        'правим src/x.py\n\n## Задачи\n\nТело.\n', encoding="utf-8")
+    return root
+
+
+def test_plan_portfolio_wave_keys_and_escalation(tmp_path):
+    root = _plan_dataset(tmp_path)
+    code, body, _ = _invoke("plan", "portfolio", "--root", str(root), "--doc-type", "plan|idea")
+    result = body["data"]["result"]
+    assert result["wave_cards_lint"][0]["jargon"] == ["src/x.py"]
+    assert result["ready_waves"] == ["doc:plan/w1.md"] and result["file_collisions"] == []
+    argv = body["next_actions"][0]["argv"]
+    assert argv[-4:] == ["--path", "process/bmad/bmad-wave-plan", "--mode", "guided"]
+
+
+def test_read_texts_skips_unreadable(tmp_path):
+    from todoc.cli import _read_texts
+    (tmp_path / "ok.md").write_text("ok", encoding="utf-8")
+    (tmp_path / "bad.md").write_bytes(b"\xff\xfe")
+    assert _read_texts(tmp_path, [{"path": "ok.md"}, {"path": "bad.md"}, {"path": "gone.md"}]) == {"ok.md": "ok"}
+
+
+# --- plan bind -------------------------------------------------------------------
+
+
+def _bind(root: Path, *args: str):
+    return _invoke("plan", "bind", "--root", str(root), "--plan", "doc:plan/w1.md", *args)
+
+
+def test_plan_bind_preview_apply_and_noop(tmp_path):
+    root = _plan_dataset(tmp_path)
+    before = (root / "plan" / "w1.md").read_text(encoding="utf-8")
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md", "--idea", "doc:ideas/b.md",
+                          "--section", "Предложение", "--set-status", "planned")
+    result = body["data"]["result"]
+    assert code == 0 and result["applied"] is False and (root / "plan" / "w1.md").read_text(encoding="utf-8") == before
+    assert result["covers_added"] == ["doc:ideas/a.md", "doc:ideas/b.md"]
+    assert [a.split("@")[0] for a in result["anchors_added"]] == ["ideas/a.md#section:Предложение",
+                                                                  "ideas/b.md#section:Предложение"]
+    assert result["status_changed"] == ["doc:ideas/a.md", "doc:ideas/b.md"]
+    assert result["files"] == ["plan/w1.md", "ideas/a.md", "ideas/b.md"]
+    argv = body["next_actions"][0]["argv"]
+    assert argv[-2:] == ["--if-hash", result["plan_hash"]] and "--set-status" in argv and "--section" in argv
+    assert _bind(root, "--idea", "doc:ideas/a.md", "--apply")[2] == "usage.error"  # no --if-hash
+    assert _bind(root, "--idea", "doc:ideas/a.md", "--idea", "doc:ideas/b.md", "--section", "Предложение",
+                 "--set-status", "planned", "--if-hash", "stale")[2] == "write.hash_mismatch"
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md", "--idea", "doc:ideas/b.md", "--section", "Предложение",
+                          "--set-status", "planned", "--apply", "--if-hash", result["plan_hash"])
+    assert code == 0 and body["data"]["result"]["applied"] is True
+    assert body["next_actions"][0]["argv"][-3:-1] == ["portfolio", "--root"]
+    text = (root / "plan" / "w1.md").read_text(encoding="utf-8")
+    assert 'covers: ["doc:ideas/a.md", "doc:ideas/b.md"]' in text and "ideas/b.md#section:Предложение@sha256:" in text
+    assert text.endswith("# Волна 1: Итог\n\n- **Суть простыми словами:** правим src/x.py\n\n## Задачи\n\nТело.\n")
+    assert "status: planned" in (root / "ideas" / "a.md").read_text(encoding="utf-8")
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md", "--section", "Предложение", "--set-status", "planned")
+    assert body["data"]["result"]["applied"] is False and "plan_hash" not in body["data"]["result"]
+    assert body["guidance"]["items"][0]["code"] == "plan.bind_nothing"
+    assert _invoke("stale", "--root", str(root))[1]["data"]["result"]["stale"] == 0
+
+
+def test_plan_bind_replaces_drifted_anchor(tmp_path):
+    root = _plan_dataset(tmp_path)
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md")
+    _bind(root, "--idea", "doc:ideas/a.md", "--apply", "--if-hash", body["data"]["result"]["plan_hash"])
+    idea = root / "ideas" / "a.md"
+    idea.write_text(idea.read_text(encoding="utf-8") + "\nДобавка.\n", encoding="utf-8")
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md")
+    result = body["data"]["result"]
+    assert result["covers_added"] == [] and result["anchors_added"] == []
+    assert [pair["new"].split("@")[0] for pair in result["anchors_replaced"]] == ["ideas/a.md"]
+
+
+@pytest.mark.parametrize(("args", "expected"), [
+    (["--idea", "doc:ideas/a.md", "--idea", "doc:ideas/a.md"], "usage.error"),
+    (["--idea", "doc:ideas/a.md", "--preview", "--apply"], "usage.error"),
+    (["--idea", "doc:ideas/missing.md"], "docs.not_found"),
+    (["--idea", "doc:plan/w1.md"], "plan.bind_not_idea"),
+    (["--idea", "doc:ideas/a.md", "--section", "Нет такого"], "staleness.anchor_unresolved"),
+    (["--idea", "doc:ideas/a.md", "--set-status", "nonsense"], "docs.status_not_allowed"),
+])
+def test_plan_bind_errors(tmp_path, args, expected):
+    assert _bind(_plan_dataset(tmp_path), *args)[2] == expected
+
+
+def test_plan_bind_target_must_be_plan(tmp_path):
+    root = _plan_dataset(tmp_path)
+    code, _body, error = _invoke("plan", "bind", "--root", str(root), "--plan", "doc:ideas/b.md",
+                                 "--idea", "doc:ideas/a.md")
+    assert error == "plan.bind_not_plan"
+
+
+def test_plan_binding_string_covers(tmp_path):
+    from todoc.application.plan_bind import plan_binding
+    root = _plan_dataset(tmp_path)
+    plan = root / "plan" / "w1.md"
+    plan.write_text(plan.read_text(encoding="utf-8").replace("wave: 1\n", 'wave: 1\ncovers: doc:ideas/a.md\n'
+                                                             'derived_from: " "\n'), encoding="utf-8")
+    entry = {"document_id": "doc:plan/w1.md", "path": "plan/w1.md", "doc_type": "plan", "format": "markdown"}
+    idea = {"document_id": "doc:ideas/a.md", "path": "ideas/a.md", "doc_type": "idea", "format": "markdown"}
+    result = plan_binding(root, entry, [idea], None)
+    assert result["covers_added"] == [] and len(result["anchors_added"]) == 1
+    assert 'covers: ["doc:ideas/a.md"]' in result["new_text"]
+
+
+# --- docs status: several --id ----------------------------------------------------
+
+
+def test_docs_status_many_ids(tmp_path):
+    root = _plan_dataset(tmp_path)
+    ids = ["--id", "doc:ideas/a.md", "--id", "doc:ideas/b.md"]
+    code, body, _ = _invoke("docs", "status", "--root", str(root), *ids)
+    assert body["data"]["result"] == {"items": [{"id": "doc:ideas/a.md", "status": "captured"},
+                                                {"id": "doc:ideas/b.md", "status": "captured"}]}
+    code, body, _ = _invoke("docs", "status", "--root", str(root), *ids, "--set", "planned")
+    result = body["data"]["result"]
+    assert result["applied"] is False and [row["id"] for row in result["items"]] == ["doc:ideas/a.md", "doc:ideas/b.md"]
+    code, body, _ = _invoke("docs", "status", "--root", str(root), *ids, "--set", "planned",
+                            "--apply", "--if-hash", result["plan_hash"])
+    assert code == 0 and [row["applied"] for row in body["data"]["result"]["items"]] == [True, True]
+    assert all("status: planned" in (root / "ideas" / f"{n}.md").read_text(encoding="utf-8") for n in "ab")
+
+
+def test_docs_status_many_ids_validates_before_writing(tmp_path):
+    root = _plan_dataset(tmp_path)
+    before = (root / "ideas" / "a.md").read_text(encoding="utf-8")
+    code, _body, error = _invoke("docs", "status", "--root", str(root), "--id", "doc:ideas/a.md",
+                                 "--id", "doc:plan/w1.md", "--set", "planned", "--apply")
+    assert error == "docs.status_not_allowed" and (root / "ideas" / "a.md").read_text(encoding="utf-8") == before
+    assert _invoke("docs", "status", "--root", str(root), "--id", "doc:ideas/a.md",
+                   "--id", "doc:ideas/a.md")[2] == "usage.error"
+
+
+def test_docs_status_many_ids_reports_drift(tmp_path):
+    root = _plan_dataset(tmp_path)
+    code, body, _ = _bind(root, "--idea", "doc:ideas/a.md", "--idea", "doc:ideas/b.md")
+    _bind(root, "--idea", "doc:ideas/a.md", "--idea", "doc:ideas/b.md", "--apply",
+          "--if-hash", body["data"]["result"]["plan_hash"])
+    ids = ["--id", "doc:ideas/a.md", "--id", "doc:ideas/b.md"]
+    code, body, _ = _invoke("docs", "status", "--root", str(root), *ids, "--set", "planned")
+    code, body, _ = _invoke("docs", "status", "--root", str(root), *ids, "--set", "planned", "--apply",
+                            "--if-hash", body["data"]["result"]["plan_hash"])
+    assert body["data"]["result"]["dependents_drifted"] == ["plan/w1.md"]
+    assert body["next_actions"][0]["argv"][-1] == "plan/w1.md"
+
+
+def test_docs_status_reads_json_document_as_no_status(tmp_path):
+    root = _plan_dataset(tmp_path)
+    (root / "data.json").write_text('{"status": "x"}\n', encoding="utf-8")
+    code, body, _ = _invoke("docs", "status", "--root", str(root), "--id", "doc:data.json", "--id", "doc:ideas/a.md")
+    assert body["data"]["result"]["items"] == [{"id": "doc:data.json", "status": None},
+                                               {"id": "doc:ideas/a.md", "status": "captured"}]

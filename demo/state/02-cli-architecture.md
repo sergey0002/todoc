@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-01
+updated: 2026-12-02
 id: doc:state-architecture
 title: "Состояние: архитектура, слои и модули"
 doc_type: state_doc
@@ -30,7 +30,7 @@ tags: [state, as-is, архитектура, состояние]
 
 | Файл | Ответственность |
 |---|---|
-| `cli.py` (~5.5k строк) | Дерево Click: 100 leaf-команд, группы, опции, seleекторы и виды вывода. **Только** парсинг argparse/Click и  delegaция в `application/` — без бизнес-логики. |
+| `cli.py` (~5.5k строк) | Дерево Click: 101 leaf-команда, группы, опции, seleекторы и виды вывода. **Только** парсинг argparse/Click и  delegaция в `application/` — без бизнес-логики. |
 | `__main__.py` | Входная точка: `python -m todoc`. |
 | `errors.py` | `TodocError` и типа исключений — единый способ упасть с диагностикой. |
 

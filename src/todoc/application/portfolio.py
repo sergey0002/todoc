@@ -6,14 +6,16 @@ whose status words differ: each type maps its statuses onto shared phases throug
 The coverage section lists disagreements between plans and the ideas they cover;
 it only reports them — status transitions stay with the ``todoc-transitions`` skill.
 
-Pure function: no I/O, no writes. Filtering by phase, projection and paging belong
+Pure functions: no I/O, no writes (wave checks get document texts from the CLI). Filtering by phase, projection and paging belong
 to the CLI handler.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
+from todoc.adapters.formats.markdown import parse_markdown
 from todoc.application.documents import document_origin
 from todoc.typing_system.descriptors import PHASES, UNKNOWN_PHASE, status_phase
 
@@ -133,3 +135,164 @@ def build_portfolio(documents: list[dict[str, Any]], descriptors: dict[str, dict
 
 def coverage_is_empty(coverage: dict[str, list[Any]]) -> bool:
     return not any(coverage.values())
+
+
+# --- волновые ключи (план bmad-wave-planning-skills, задача 3) -----------------
+
+#: The four plain-language theses every wave card carries (plan bmad §4.3).
+WAVE_THESES: tuple[str, ...] = ("Суть простыми словами", "Зачем делаем сейчас", "Что получим на выходе",
+                                "Чего в этой волне ТОЧНО НЕ делаем")
+#: Plan types whose open documents take part in wave checks and file collisions.
+WAVE_TYPES: tuple[str, ...] = ("plan", "roadmap")
+_WAVE_HEADING = re.compile(r"^Волна\s+(\S+?)\s*:\s*(.*)$")
+_PASSPORT = "Технический паспорт"
+_SUMMARY = "Резюме волны"
+#: Raw identifiers a busy reader must not meet in the human layer of a card.
+_JARGON = re.compile(r"[\w./-]+\.py\b|\bdoc:[^\s`)\]]*|sha256:[0-9a-f]*")
+_TOUCH_LINE = re.compile(r"^\s*[-*]\s*(?:\*\*)?(?:Create|Modify|Delete|Test)(?::\*\*|\*\*:|:)\s*`([^`\s]+)`")
+
+
+def wave_candidates(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Authored ``plan`` / ``roadmap`` documents in the ``open`` phase — the texts the CLI must read."""
+    return [doc for doc in sorted(documents, key=lambda doc: doc["path"])
+            if document_origin(doc) == "document" and doc.get("format") == "markdown"
+            and _type_key(doc["doc_type"]) in WAVE_TYPES
+            and status_phase(descriptors.get(doc["doc_type"], {}), doc.get("lifecycle_status")) == "open"]
+
+
+def _theses(lines: list[str]) -> tuple[list[str], list[str]]:
+    """Missing theses and raw identifiers found inside the theses of one card."""
+    found: dict[str, list[str]] = {}
+    current: str | None = None
+    for line in lines:
+        label = next((name for name in WAVE_THESES if name in line), None)
+        if label is not None:
+            current = label
+            found.setdefault(label, []).append(line)
+        elif current is not None and line.strip() and not line.lstrip().startswith("#") and _PASSPORT not in line:
+            found[current].append(line)
+        else:
+            current = None
+    jargon = sorted({match.group(0) for text in found.values() for line in text for match in _JARGON.finditer(line)})
+    return [name for name in WAVE_THESES if name not in found], jargon
+
+
+def _card(doc: dict[str, Any], wave: str | None, title: str, lines: list[str], *,
+          heading_ok: bool) -> dict[str, Any]:
+    missing, jargon = _theses(lines)
+    if not heading_ok:
+        missing.insert(0, "heading")
+    return {"id": doc["document_id"], "path": doc["path"], "wave": wave, "title": title,
+            "missing": missing, "jargon": jargon}
+
+
+def _roadmap_cards(doc: dict[str, Any], text: str) -> list[dict[str, Any]]:
+    parsed = parse_markdown(text)
+    lines = text.splitlines()
+    waves = [(index, heading) for index, heading in enumerate(parsed.headings)
+             if heading.level == 3 and heading.title.startswith("Волна")]
+    if not waves:
+        return [{"id": doc["document_id"], "path": doc["path"], "wave": None, "title": "",
+                 "missing": ["waves"], "jargon": []}]
+    cards = []
+    for index, heading in waves:
+        end = next((later.line - 1 for later in parsed.headings[index + 1:] if later.level <= 3), len(lines))
+        match = _WAVE_HEADING.match(heading.title)
+        title = match.group(2).strip() if match else ""
+        wave = f"Волна {match.group(1)}" if match else heading.title
+        cards.append(_card(doc, wave, title, lines[heading.line:end], heading_ok=bool(title)))
+    return cards
+
+
+def _plan_card(doc: dict[str, Any], text: str) -> dict[str, Any]:
+    parsed = parse_markdown(text)
+    lines = text.splitlines()
+    top = next((heading for heading in parsed.headings if heading.level == 1), None)
+    match = _WAVE_HEADING.match(top.title) if top is not None else None
+    title = match.group(2).strip() if match else ""
+    summary = any(_SUMMARY in line for line in lines)
+    wave = f"Волна {match.group(1)}" if match else f"Волна {doc['attributes']['wave']}"
+    start = top.line if top is not None else 0
+    end = next((heading.line - 1 for heading in parsed.headings if heading.level == 2 and heading.line > start),
+               len(lines))
+    return _card(doc, wave, title, lines[start:end], heading_ok=bool(title) or summary)
+
+
+def _touched(doc: dict[str, Any], text: str) -> list[str]:
+    value = doc.get("attributes", {}).get("files_touched")
+    declared = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+    found = [str(item).strip() for item in declared if str(item).strip()]
+    found += [match.group(1) for line in text.splitlines() if (match := _TOUCH_LINE.match(line))]
+    return list(dict.fromkeys(found))
+
+
+def _depends(doc: dict[str, Any]) -> list[str]:
+    value = doc.get("attributes", {}).get("depends_on_waves")
+    items = [value] if isinstance(value, (str, int)) else value if isinstance(value, list) else []
+    return [str(item).strip() for item in items if str(item).strip()]
+
+
+def _resolve_wave(dep: str, doc: dict[str, Any], plans: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """A dependency is a document id/path, or a wave number within the same roadmap."""
+    for other in plans:
+        if dep in (other["document_id"], other["path"]):
+            return other
+    number = dep.removeprefix("Волна").strip()
+    roadmap = doc.get("attributes", {}).get("roadmap")
+    return next((other for other in plans if other is not doc
+                 and str(other.get("attributes", {}).get("wave", "")).strip() == number
+                 and other.get("attributes", {}).get("roadmap") == roadmap), None)
+
+
+def wave_report(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]],
+                texts: dict[str, str]) -> dict[str, Any]:
+    """``file_collisions``, ``wave_cards_lint``, ``ready_waves`` and dependency warnings.
+
+    ``texts`` maps the paths of :func:`wave_candidates` to their text (read by the CLI,
+    so this stays pure). Cards are checked in open ``roadmap`` documents (every
+    ``### Волна N: …`` section) and open plans with a ``wave`` field (the ``# Волна N: …``
+    title or a ``Резюме волны`` block, plus the theses above the first ``##``). Collisions
+    compare ``files_touched`` and the first path of ``- Create:/Modify:/Delete:/Test:``
+    lines between open plans. A wave plan is ready when every ``depends_on_waves`` entry
+    resolves to a plan in the ``done`` phase.
+    """
+    candidates = [doc for doc in wave_candidates(documents, descriptors) if doc["path"] in texts]
+    owners: dict[str, list[str]] = {}
+    cards: list[dict[str, Any]] = []
+    for doc in candidates:
+        text = texts[doc["path"]]
+        for path in _touched(doc, text):
+            owners.setdefault(path, []).append(doc["document_id"])
+        if _type_key(doc["doc_type"]) == "roadmap":
+            cards += _roadmap_cards(doc, text)
+        elif str(doc.get("attributes", {}).get("wave", "")).strip():
+            cards.append(_plan_card(doc, text))
+    plans = [doc for doc in sorted(documents, key=lambda doc: doc["path"])
+             if document_origin(doc) == "document" and _type_key(doc["doc_type"]) in WAVE_TYPES]
+    ready: list[str] = []
+    warnings: list[dict[str, Any]] = []
+    for doc in candidates:
+        if not str(doc.get("attributes", {}).get("wave", "")).strip() and not _depends(doc):
+            continue
+        closed = True
+        for dep in _depends(doc):
+            target = _resolve_wave(dep, doc, plans)
+            if target is None:
+                warnings.append({"code": "portfolio.unknown_wave_dependency", "severity": "warning",
+                                 "path": doc["path"], "evidence": dep,
+                                 "message": f"depends_on_waves: {dep!r} does not resolve to a plan."})
+                closed = False
+            elif status_phase(descriptors.get(target["doc_type"], {}), target.get("lifecycle_status")) != "done":
+                closed = False
+        if closed:
+            ready.append(doc["document_id"])
+    return {
+        "file_collisions": [{"file": path, "plans": ids} for path, ids in sorted(owners.items()) if len(ids) > 1],
+        "wave_cards_lint": cards,
+        "ready_waves": ready,
+        "warnings": warnings,
+    }
+
+
+def wave_cards_failing(cards: list[dict[str, Any]]) -> bool:
+    return any(card["missing"] or card["jargon"] for card in cards)

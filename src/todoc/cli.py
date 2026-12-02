@@ -48,7 +48,8 @@ from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, folder_
                                          select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
 from todoc.application.portfolio import (ALL_PHASES, DEFAULT_TYPES as PORTFOLIO_TYPES,
-                                         FIELDS as PORTFOLIO_FIELDS, build_portfolio, coverage_is_empty)
+                                         FIELDS as PORTFOLIO_FIELDS, build_portfolio, coverage_is_empty,
+                                         wave_candidates, wave_cards_failing, wave_report)
 from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
                                        filter_file_expression, matches_conditions,
                                        matches_dir_types, matches_expression, matches_scope,
@@ -92,6 +93,7 @@ from todoc.application.queues import (QueueFailure, apply_queue_operation, apply
 from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach, apply_import, build_skills_tree,
                                      find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
                                      render_tree_text, section_sort_key)
+from todoc.application.plan_bind import plan_binding
 from todoc.application.staleness import (anchors_for, check_all, code_drift, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
@@ -3012,39 +3014,90 @@ def docs_flow_walk(roots: tuple[str, ...], output: str, no_input: bool, flow_id:
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--id", "doc_id", required=True)
+@click.option("--id", "doc_ids", required=True, multiple=True,
+              help="Документ; повторяемый — все проверяются до первой записи.")
 @click.option("--set", "set_value", default=None, help="Новое значение статуса (без --set — чтение).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
-def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str,
+def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tuple[str, ...],
                 set_value: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Чтение/смена статуса md-документа: fm `status`, набор — allowed_statuses его doc_type.
 
     План «скилы-взаимодействия» З2: точечная замена строки статуса без перестройки
     документа, `updated:` бампается (единый писатель created/updated), history-ревизия.
     Документ без поля status не получает его молча — set отказ (docs.no_status_field).
+    Несколько `--id` (план bmad, задача 3): validate-all-before-write — все документы и
+    допустимость статуса проверяются до первой записи; ответ получает список `items`.
     """
     del no_input
     _check_action_flags(preview, apply_)
+    if len(set(doc_ids)) != len(doc_ids):
+        raise TodocError("--id повторяется: каждый документ указывается один раз.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "docs")
     payload = ctx.read_index(sections=())
-    doc = next((d for d in payload["documents"] if d["document_id"] == doc_id), None)
-    if doc is None:
-        raise ValidationError(f"Document not found: {doc_id}", "docs.not_found")
-    text = (ctx.root / doc["path"]).read_text(encoding="utf-8")
-    is_md = doc["format"] == "markdown"
+    docs = [_status_document(payload, doc_id) for doc_id in doc_ids]
+    single = len(docs) == 1
     if set_value is None:
         if apply_:
             raise TodocError("--apply requires --set.", EXIT_USAGE, "usage.error")
-        current = parse_markdown(text).front_matter.get("status") if is_md else None
-        _emit_command_result(ctx, {"id": doc_id, "status": current}, output)
+        rows = [{"id": doc["document_id"], "status": _current_status(ctx, doc)} for doc in docs]
+        _emit_command_result(ctx, rows[0] if single else {"items": rows}, output)
         return
     value = set_value.strip()
     if not value or value != set_value or "\n" in set_value:
         raise TodocError("--set ждёт одно значение статуса без обрамляющих пробелов",
                          EXIT_USAGE, "usage.error")
+    plans = [_status_write(ctx, doc, value) for doc in docs]
+    plan_hash = selection_key([ctx.dataset_id, plans[0].to_dict()] if single
+                              else [ctx.dataset_id, [plan.to_dict() for plan in plans]])
+    if_hash = _cas_precondition(if_hash, if_plan_hash)
+    if if_hash is not None and if_hash != plan_hash:
+        raise ConflictError("The status plan is stale.", "write.hash_mismatch")
+    if not apply_:
+        rows = [{"id": doc["document_id"], "status": value, "expected_hash": plan.expected_hash,
+                 "new_hash": plan.new_hash} for doc, plan in zip(docs, plans)]
+        result = ({**rows[0], "plan_hash": plan_hash, "applied": False} if single
+                  else {"items": rows, "status": value, "plan_hash": plan_hash, "applied": False})
+        _emit_command_result(ctx, result, output)
+        return
+    for plan in plans:
+        apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
+    ctx.ensure_index()
+    drift: dict[str, Any] = {}
+    drift_actions: list[dict[str, Any]] = []
+    for doc in docs:
+        extra, actions = _drift_hint(ctx, doc["path"])
+        drift.setdefault("dependents_drifted", []).extend(extra.get("dependents_drifted", []))
+        drift_actions += actions
+    drift = {key: list(dict.fromkeys(owners)) for key, owners in drift.items() if owners}
+    rows = [{"id": doc["document_id"], "status": value, "new_hash": plan.new_hash, "applied": True}
+            for doc, plan in zip(docs, plans)]
+    result = {**rows[0], **drift} if single else {"items": rows, "status": value, "applied": True, **drift}
+    _emit_command_result(ctx, result, output,
+             next_actions=[*drift_actions[:5],
+                           {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
+                            "purpose": "Проверить набор после смены статуса"}])
+
+
+def _status_document(payload: dict[str, Any], doc_id: str) -> dict[str, Any]:
+    doc = next((d for d in payload["documents"] if d["document_id"] == doc_id), None)
+    if doc is None:
+        raise ValidationError(f"Document not found: {doc_id}", "docs.not_found")
+    return doc
+
+
+def _current_status(ctx: DatasetContext, doc: dict[str, Any]) -> Any:
+    if doc["format"] != "markdown":
+        return None
+    return parse_markdown((ctx.root / doc["path"]).read_text(encoding="utf-8")).front_matter.get("status")
+
+
+def _status_write(ctx: DatasetContext, doc: dict[str, Any], value: str) -> WritePlan:
+    """Write plan replacing the ``status:`` line of one markdown document (no write here)."""
+    doc_id = doc["document_id"]
+    text = (ctx.root / doc["path"]).read_text(encoding="utf-8")
     descriptor = ctx.registry_types.doc_types.get(doc["doc_type"]) or {}
     allowed = descriptor.get("allowed_statuses")
     if isinstance(allowed, list) and allowed and value not in allowed:
@@ -3068,26 +3121,9 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str
         new_lines[updated_idx] = f"updated: {utc_date()}"
     content = "\n".join(new_lines) + ("\n" if text.endswith("\n") else "")
     new_hash = "sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest()
-    plan = WritePlan(dataset_id=ctx.dataset_id, target_path=doc["path"], new_content=content,
+    return WritePlan(dataset_id=ctx.dataset_id, target_path=doc["path"], new_content=content,
                      expected_hash=file_hash(ctx.root / doc["path"]), new_hash=new_hash,
                      basis=f"docs status --set {doc_id} -> {value}")
-    plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
-    if_hash = _cas_precondition(if_hash, if_plan_hash)
-    if if_hash is not None and if_hash != plan_hash:
-        raise ConflictError("The status plan is stale.", "write.hash_mismatch")
-    if not apply_:
-        _emit_command_result(ctx, {"id": doc_id, "status": value, "plan_hash": plan_hash,
-                                   "expected_hash": plan.expected_hash, "new_hash": new_hash,
-                                   "applied": False}, output)
-        return
-    apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
-    ctx.ensure_index()
-    drift, drift_actions = _drift_hint(ctx, doc["path"])
-    _emit_command_result(ctx, {"id": doc_id, "status": value, "new_hash": new_hash, "applied": True, **drift},
-             output,
-             next_actions=[*drift_actions,
-                           {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
-                            "purpose": "Проверить набор после смены статуса"}])
 
 
 @docs.command("edit", cls=UnifiedCommand)
@@ -5481,6 +5517,9 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
             raise TodocError(f"Unknown document types: {', '.join(unknown)}. See types list.",
                              EXIT_USAGE, "docs.unknown_type")
         result = build_portfolio(payload["documents"], ctx.registry_types.doc_types, types=doc_types)
+        waves = wave_report(payload["documents"], ctx.registry_types.doc_types,
+                            _read_texts(ctx.root, wave_candidates(payload["documents"],
+                                                                  ctx.registry_types.doc_types)))
         items = [item for item in result["items"] if not wanted_phases or item["phase"] in wanted_phases]
         selection = [1, "plan portfolio", payload["dataset_id"], payload["corpus_digest"],
                      doc_types, sorted(set(wanted_phases))]
@@ -5493,13 +5532,100 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
     envelope = Envelope.result(meta, {
         "types": result["types"], "counts": result["counts"],
         "items": [project_fields(item, fields) for item in rows], "coverage": result["coverage"],
-    }, diagnostics=result["warnings"])
+        "file_collisions": waves["file_collisions"], "wave_cards_lint": waves["wave_cards_lint"],
+        "ready_waves": waves["ready_waves"],
+    }, diagnostics=[*result["warnings"], *waves["warnings"]])
+    if wave_cards_failing(waves["wave_cards_lint"]):
+        # Поведенческая эскалация (план bmad §4.2): карточка волны не прошла — работать по образцу.
+        envelope.next_actions.append({
+            "argv": ["todoc", "skills", "read", "--root", str(ctx.root), "--path", "process/bmad/bmad-wave-plan",
+                     "--mode", "guided"],
+            "purpose": "Карточка волны неполна или с техжаргоном: перечитать скил плана волны с образцом",
+        })
     if not coverage_is_empty(result["coverage"]):
-        envelope.next_actions = [{
+        envelope.next_actions.append({
             "argv": ["todoc", "skills", "read", "--root", str(ctx.root), "--path", "process/todoc-transitions"],
             "purpose": "Сверить статусы планов и идей по скилу переходов",
-        }]
+        })
     emit(envelope, output)
+
+
+@plan.command("bind", cls=UnifiedCommand)
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--plan", "plan_id", required=True, help="Plan or roadmap document id.")
+@click.option("--idea", "idea_ids", required=True, multiple=True, help="Idea document id (repeatable).")
+@click.option("--section", default=None, help="Anchor this idea section instead of the whole file.")
+@click.option("--set-status", "set_status", default=None, help="Also set this status on every idea.")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="plan_hash from the preview (required with --apply).")
+def plan_bind(roots: tuple[str, ...], output: str, no_input: bool, plan_id: str, idea_ids: tuple[str, ...],
+              section: str | None, set_status: str | None, preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Bind ideas to a plan: covers, derived_from anchors and optional idea status (preview by default)."""
+    del no_input
+    _check_action_flags(preview, apply_)
+    if len(set(idea_ids)) != len(idea_ids):
+        raise TodocError("--idea повторяется: каждая идея указывается один раз.", EXIT_USAGE, "usage.error")
+    ctx = _single_context(roots, "plan")
+    payload = ctx.read_index(sections=())
+    plan_doc = _status_document(payload, plan_id)
+    ideas = [_status_document(payload, idea_id) for idea_id in idea_ids]
+    binding = plan_binding(ctx.root, plan_doc, ideas, section)
+    writes: list[WritePlan] = []
+    if binding["new_text"] is not None:
+        writes.append(WritePlan(dataset_id=ctx.dataset_id, target_path=plan_doc["path"],
+                                new_content=binding["new_text"], expected_hash=file_hash(ctx.root / plan_doc["path"]),
+                                new_hash="sha256:" + hashlib.sha256(binding["new_text"].encode("utf-8")).hexdigest(),
+                                basis=f"plan bind {plan_id}"))
+    status_changes = []
+    if set_status is not None:
+        for idea in ideas:
+            if _current_status(ctx, idea) != set_status:
+                writes.append(_status_write(ctx, idea, set_status))
+                status_changes.append(idea["document_id"])
+    result: dict[str, Any] = {"plan": plan_id, "ideas": list(idea_ids), "section": section,
+                              "covers_added": binding["covers_added"], "anchors_added": binding["anchors_added"],
+                              "anchors_replaced": binding["anchors_replaced"], "status": set_status,
+                              "status_changed": status_changes, "files": [w.target_path for w in writes]}
+    if not writes:
+        envelope = Envelope.result({"command": "plan bind", "scope": {"dataset_id": ctx.dataset_id}},
+                                   {**result, "applied": False})
+        envelope.guidance = guidance_for([], codes=("plan.bind_nothing",))
+        emit(envelope, output)
+        return
+    plan_hash = selection_key([ctx.dataset_id, [w.to_dict() for w in writes]])
+    if if_hash is not None and if_hash != plan_hash:
+        raise ConflictError("The bind preview is stale.", "write.hash_mismatch")
+    if not apply_:
+        args = _root_argv(roots) + ["plan", "bind", "--root", str(ctx.root), "--plan", plan_id]
+        for idea_id in idea_ids:
+            args += ["--idea", idea_id]
+        args += [*(["--section", section] if section else []), *(["--set-status", set_status] if set_status else []),
+                 "--apply", "--if-hash", plan_hash]
+        _emit_command_result(ctx, {**result, "plan_hash": plan_hash, "applied": False}, output,
+                             next_actions=[{"argv": args, "purpose": "Применить привязку после проверки preview"}])
+        return
+    if if_hash is None:
+        raise TodocError("Pass the preview plan_hash with --if-hash.", EXIT_USAGE, "usage.error")
+    for write in writes:
+        apply_write_plan(ctx.root, write, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
+    ctx.ensure_index()
+    _emit_command_result(ctx, {**result, "applied": True}, output,
+                         next_actions=[{"argv": _root_argv(roots) + ["plan", "portfolio", "--root", str(ctx.root)],
+                                        "purpose": "Сверить покрытие идей и карточки волн"}])
+
+
+def _read_texts(root: Path, documents: list[dict[str, Any]]) -> dict[str, str]:
+    """Texts of the given documents; an unreadable file is skipped (validate reports it)."""
+    texts: dict[str, str] = {}
+    for doc in documents:
+        try:
+            texts[doc["path"]] = (root / doc["path"]).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+    return texts
 
 
 @cli.group()

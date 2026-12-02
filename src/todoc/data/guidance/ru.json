@@ -602,6 +602,10 @@
   "queue.attempt_open": "Зафиксируйте исход открытой попытки перед закрытием очереди. Не теряйте работающего внешнего исполнителя при паузе или отмене.",
   "queue.incident_unresolved": "Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап.",
   "queue.conformance_unverified": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие.",
+  "portfolio.unknown_wave_dependency": "Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой.",
+  "plan.bind_not_plan": "--plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio.",
+  "plan.bind_not_idea": "--idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea.",
+  "plan.bind_nothing": "Привязывать нечего: план уже содержит эти идеи в covers и актуальные якоря в derived_from, статусы совпадают. Файлы не изменены.",
   "portfolio.unmapped_status": {
     "hint": "Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано».",
     "skills": [
