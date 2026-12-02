@@ -109,17 +109,17 @@ todoc tree --root KB [--within <dir>[|<dir>] | --lineage-for <dir>] \
 
 **Файлы:** `docs/state/03`, `07`, `02` и копии; `demo/skills/docs/todoc-docs/SKILL.md`; `demo/notes/agent-contract.md`.
 
-- [ ] **Шаг 1:** раздел про `todoc tree` в `docs/state/03` и `07`; шаг в `todoc-docs` (когда `todoc tree`, а когда `docs tree`); абзац в контракте агента; `refresh_demo_state.py`; `sync`.
-- [ ] **Шаг 2: полевой прогон на демо** (только чтение): `tree --dir-type 'plan|idea'`, `tree --within skills --dir-type references --keep-empty`, `tree --lineage-for skills/process/bmad/bmad-wave-plan/references`, `tree --entity-type competitor --format json`; результаты — в §8.
-- [ ] **Шаг 3:** полный гейт; PR; отчёт пользователю с предложением закрыть план и идею.
+- [x] **Шаг 1:** раздел про `todoc tree` в `docs/state/03` и `07`; шаг в `todoc-docs` (когда `todoc tree`, а когда `docs tree`); абзац в контракте агента; `refresh_demo_state.py`; `sync`.
+- [x] **Шаг 2: полевой прогон на демо** (только чтение): `tree --dir-type 'plan|idea'`, `tree --within skills --dir-type references --keep-empty`, `tree --lineage-for skills/process/bmad/bmad-wave-plan/references`, `tree --entity-type competitor --format json`; результаты — в §8.
+- [x] **Шаг 3:** полный гейт; PR; отчёт пользователю с предложением закрыть план и идею.
 
 ## 6. Definition of Done
 
-- [ ] `todoc tree` в режимах поддерева и цепочки предков со схлопыванием, `skipped_dirs`, обрезкой пустых веток и `--keep-empty`.
-- [ ] Фильтры `--dir-type`, `--doc-type`, `--entity-type`, `--format`, теги; архив и окно проектов как у других выборок.
-- [ ] Ограниченный ответ (`--limit`, `--max-depth`) с честными признаками обрезки; текстовое дерево в `table|markdown`.
-- [ ] Документация и скил описывают команду; счётчики команд актуальны.
-- [ ] Полный pytest, 100 % веток, `validate --all` 0, `stale` 0, `linkcheck` 0/0, cliref и demo_state актуальны, полевой прогон в §8.
+- [x] `todoc tree` в режимах поддерева и цепочки предков со схлопыванием, `skipped_dirs`, обрезкой пустых веток и `--keep-empty`.
+- [x] Фильтры `--dir-type`, `--doc-type`, `--entity-type`, `--format`, теги; архив и окно проектов как у других выборок.
+- [x] Ограниченный ответ (`--limit`, `--max-depth`) с честными признаками обрезки; текстовое дерево в `table|markdown`.
+- [x] Документация и скил описывают команду; счётчики команд актуальны.
+- [x] Полный pytest, 100 % веток, `validate --all` 0, `stale` 0, `linkcheck` 0/0, cliref и demo_state актуальны, полевой прогон в §8.
 
 ## 7. Риски и митигации
 
@@ -138,6 +138,19 @@ todoc tree --root KB [--within <dir>[|<dir>] | --lineage-for <dir>] \
 - **Отклонение 1:** `--limit` считает строки ответа (папки + элементы), а не только элементы: иначе с `--keep-empty` ответ не ограничен. Добавлены поля `returned_folders` и `items_truncated` (у узла с обрезанными элементами).
 - **Отклонение 2 (попутный баг ядра):** в `folder_config._diag` подсказки по исправлению передавались позиционно и попадали в поле `severity` (список вместо `"error"`) у кодов `folder.config.invalid_json` и `folder.config.unknown_field`. Из-за этого битый `.config.json` не считался ошибкой ни в `validate`, ни в `docs tree`. Исправлено, регрессионный тест в `tests/unit/test_folder_config.py`; на демо `validate --all` по-прежнему 0.
 - **Уточнение семантики:** папка без своего типа получает эффективный тип ближайшего типизированного предка (как во всех фильтрах `--dir-type`), поэтому схлопываются только папки с явно другим типом; без `--dir-type` подходят все папки и дерево равно физическому без пустых веток.
+
+- **Задача 3 (PR #157):** раздел «Дерево по типам» в `docs/state/03`, `todoc tree` в списке выборок с `--scope active` (`docs/state/07`), шаг 9 скила `todoc-docs` и две строки шпаргалки, упоминание в контракте агента.
+- **Полевой прогон на демо (только чтение, 2026-12-02):**
+
+| Сценарий | Итог |
+|---|---|
+| `tree --dir-type 'plan\|idea'` | 3 папки (`ideas`, `plan`, вложенная `plan/after` по эффективному типу), 59 элементов |
+| `tree --within skills --dir-type references` | 8 папок-корней `…/references`, 10 элементов, `skipped_dirs` 2–3 |
+| `tree --lineage-for skills/process/bmad/bmad-wave-plan/references` | 3 узла (`.`, папка скила, `references`), с `--keep-empty` — 6 |
+| `tree --entity-type competitor --format json` | 30 записей `kind: record` в `records/competitors` |
+| `tree --dir-type competitors --doc-type competitor_card` | 1 папка, 30 карточек |
+| `tree --dir-type archive` | пусто: папка `archive` в демо без файлов (видна с `--keep-empty`) |
+| `tree --limit 1000` (весь датасет) | 93 папки, 514 элементов, без обрезки |
 
 ### 8.1. Аудит идеи (2026-12-02)
 

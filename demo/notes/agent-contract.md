@@ -127,7 +127,7 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
   `.config.json` — русский `title`, `aliases` (через `|`), `description`,
   `order`; конфиг — не документ: вне индекса, поиска и счётчиков. Дерево
   малопонятно — прочитай `.config.json` раздела как обычный файл (отдельной
-  команды нет), заголовки уже видны в `todoc skills tree` и `todoc docs tree`;
+  команды нет), заголовки уже видны в `todoc skills tree`, `todoc docs tree` и `todoc tree`;
   «куда положить/где искать» — `todoc docs suggest --query "…"`.
 - **Чужой скил — «просто закинул папку»:** скопируй папку скила в vault →
   одна команда `todoc validate --root demo --all` (live-скан подхватит сразу;
