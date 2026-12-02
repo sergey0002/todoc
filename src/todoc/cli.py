@@ -5436,6 +5436,67 @@ def docs_move(roots, output, no_input, source, doc_id, target, preview, apply_,
         _move_failure(exc, 'docs move', output, roots)
 
 
+@cli.command('folderize', cls=UnifiedCommand)
+@scope_options
+@click.option('--root', 'roots', multiple=True)
+@click.option('--output', type=click.Choice(['json', 'table', 'markdown']), default='json')
+@click.option('--no-input', is_flag=True)
+@click.option('--path', 'source', help='Документ или JSON-запись, путь от DATA_ROOT.')
+@click.option('--id', 'entity_id', help='doc_id документа или record_id записи.')
+@click.option('--title', default=None, help='Заголовок папки (иначе из title/name/H1/имени файла).')
+@click.option('--description', default=None, help='Описание папки (иначе из «Сути» или первого абзаца).')
+@click.option('--aliases', default=None, help='Алиасы папки через «|».')
+@click.option('--order', type=int, default=None, help='Порядок папки среди соседей.')
+@click.option('--keep-id', is_flag=True, help='Сохранить прежний doc_id в front matter (только Markdown).')
+@click.option('--preview', is_flag=True)
+@click.option('--apply', 'apply_', is_flag=True)
+@click.option('--if-hash', 'if_hash', default=None, help='plan_hash из предпросмотра.')
+@click.option('--verbose', is_flag=True, help='Показать unified diff всех файлов.')
+def folderize_cmd(roots, output, no_input, source, entity_id, title, description, aliases, order, keep_id,
+                  preview, apply_, if_hash, verbose):
+    """Превратить документ или запись в одноимённую папку с .config.json (preview → --apply)."""
+    from todoc.application.folderize import apply_folderize, plan_folderize, plan_summary
+    try:
+        _check_action_flags(preview, apply_)
+        if apply_ and not if_hash:
+            raise TodocError('Apply requires --if-hash from preview.', EXIT_USAGE, 'usage.error')
+        ctx = _single_context(roots, 'docs')
+        plan = plan_folderize(ctx, path=source, entity_id=entity_id, title=title, description=description,
+                              aliases=aliases, order=order, keep_id=keep_id)
+        result = {'preview': not apply_, 'applied': False, **plan_summary(plan)}
+        if verbose:
+            import difflib
+            result['diff'] = ''.join(''.join(difflib.unified_diff(
+                (f.before or b'').decode('utf-8').splitlines(keepends=True),
+                (f.after or b'').decode('utf-8').splitlines(keepends=True),
+                fromfile=f.path, tofile=f.path)) for f in plan.move.files)
+        if apply_:
+            applied = apply_folderize(ctx, plan, if_plan_hash=if_hash)
+            applied.pop('index', None)
+            result.update(applied)
+        response = Envelope.result({'command': 'folderize', 'scope': {'dataset_id': ctx.dataset_id}}, result,
+                                   diagnostics=list(plan.move.diagnostics))
+        if apply_:
+            response.next_actions = [
+                {'argv': _root_argv(roots) + ['docs', 'tree', '--within', plan.folder],
+                 'purpose': 'Посмотреть новую папку'},
+                {'argv': _root_argv(roots) + ['docs', 'read', '--id', plan.move.new_id],
+                 'purpose': 'Прочитать перенесённую сущность'},
+                {'argv': _root_argv(roots) + ['revert', '--change', result['change_id']],
+                 'purpose': 'Показать план отката'}]
+        else:
+            args = ['folderize', '--path', plan.move.source]
+            for flag, value in (('--title', title), ('--description', description), ('--aliases', aliases),
+                                ('--order', order)):
+                if value is not None:
+                    args += [flag, str(value)]
+            args += (['--keep-id'] if keep_id else []) + ['--apply', '--if-hash', plan.plan_hash]
+            response.next_actions = [{'argv': _root_argv(roots) + args, 'purpose': 'Применить проверенный folderize'}]
+        emit(response, output)
+    except TodocError as exc:
+        _move_failure(exc, 'folderize', output, roots)
+
+
 def _revert_move(ctx, change, apply_, if_plan_hash, roots, output):
     from todoc.application.history import plan_revert_event, revert_event
     try:

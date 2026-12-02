@@ -26,6 +26,7 @@ from todoc.errors import ConflictError, TodocError, ValidationError
 
 _LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _WIKILINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+_EMPHASIS = re.compile(r"(?<![\w*])\*(?=\S)([^*]+?)(?<=\S)\*(?![\w*])")
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _SKIP_BLOCK = ("#", "- ", "* ", "> ", ">", "|", "```", "~~~", "<!--")
 _SUMMARY_TITLES = ("суть", "summary")
@@ -45,6 +46,7 @@ def _plain(text: str) -> str:
     text = _LINK.sub(lambda m: m.group(1), text)
     text = _WIKILINK.sub(lambda m: m.group(2) or m.group(1), text)
     text = text.replace("**", "").replace("__", "").replace("`", "")
+    text = _EMPHASIS.sub(lambda m: m.group(1), text)
     return " ".join(text.split())
 
 

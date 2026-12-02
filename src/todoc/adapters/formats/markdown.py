@@ -504,9 +504,14 @@ def editable_link_spans(text: str) -> list[LinkEditSpan]:
     for lineno, line in enumerate(text.splitlines(keepends=True), 1):
         if lineno >= start and not _in_regions(lineno, regions):
             code = _inline_code_spans(line)
+            # Angle brackets and backslashes inside code spans are literal text: only
+            # those outside code (autolinks, HTML, escapes) make the line ambiguous.
+            plain = ''.join(ch for i, ch in enumerate(line) if not any(a <= i < b for a, b in code))
+            unsafe = '<' in plain or '\\' in plain
             for pattern, wiki in ((_INLINE_LINK_RE, False), (_WIKILINK_RE, True)):
                 for match in pattern.finditer(line):
-                    if any(a <= match.start() < b for a, b in code) or '<' in line or '\\' in line:
+                    if (any(a <= match.start() < b for a, b in code) or unsafe
+                            or '<' in match.group() or '\\' in match.group()):
                         continue
                     parsed = parse_markdown(match.group()).links
                     if len(parsed) != 1:

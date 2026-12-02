@@ -19,6 +19,11 @@ def test_updated_preserves_bom_crlf_and_final_newline(prefix, nl, end):
     ('<https://example.org>', [None]),
     ('[[old#part|alias]]', ['old']),
     ('[![pic](a.png)](b.md)', [None,'a.png']),
+    # Plan folderize: '<' or '\\' inside inline code is literal and no longer blocks the line.
+    ('[`docs move`](old.md) с `<slug>` и `a\\b`', ['old.md']),
+    ('[a](old.md) <https://example.org>', [None, None]),
+    ('[a](old.md) \\*x*', [None]),
+    ('`[a](old.md) <x>` [b](<old.md>)', [None]),
 ])
 def test_verified_spans(text, targets):
     spans=editable_link_spans(text)

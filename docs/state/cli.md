@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 101.
+Справочник сгенерирован из дерева Click. Листовых команд: 102.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -38,6 +38,7 @@
 - [`doctor`](#doctor)
 - [`explain-path`](#explain-path)
 - [`fix`](#fix)
+- [`folderize`](#folderize)
 - [`history`](#history)
 - [`history adopt`](#history-adopt)
 - [`history export`](#history-export)
@@ -160,6 +161,7 @@ Commands:
   doctor        Report checks and optionally repair the derived index.
   explain-path  Show resolved type/rule for a path — документы И папки (с .config.json-метой...
   fix           Preview/apply a supported fix (review-first).
+  folderize     Превратить документ или запись в одноимённую папку с .config.json (preview →...
   history       Обслуживание истории: сборка мусора, миграция, бэкап.
   ignore        Диагностика каскадных правил .todocignore и системных исключений.
   index         Index status/rebuild (derived, rebuildable).
@@ -1043,6 +1045,41 @@ Options:
   --apply
   --if-hash TEXT                  Canonic CAS precondition hash (plan).
   --if-plan-hash TEXT             Deprecated: use --if-hash. (DEPRECATED)
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### folderize
+
+```text
+Usage: todoc folderize [OPTIONS]
+
+  Превратить документ или запись в одноимённую папку с .config.json (preview → --apply).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]
+  --no-input
+  --path TEXT                     Документ или JSON-запись, путь от DATA_ROOT.
+  --id TEXT                       doc_id документа или record_id записи.
+  --title TEXT                    Заголовок папки (иначе из title/name/H1/имени файла).
+  --description TEXT              Описание папки (иначе из «Сути» или первого абзаца).
+  --aliases TEXT                  Алиасы папки через «|».
+  --order INTEGER                 Порядок папки среди соседей.
+  --keep-id                       Сохранить прежний doc_id в front matter (только Markdown).
+  --preview
+  --apply
+  --if-hash TEXT                  plan_hash из предпросмотра.
+  --verbose                       Показать unified diff всех файлов.
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
