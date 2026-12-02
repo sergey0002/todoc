@@ -16,12 +16,14 @@ from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
 from jsonschema import Draft202012Validator
 
 from todoc.adapters.filesystem.locks import directory_lock
 from todoc.application.fingerprint import source_fingerprint
 from todoc.application.paging import selection_key
+from todoc.application.agent_flows import agent_flow_assets
 from todoc.application.queue_assets import queue_assets
 from todoc.application.queue_bindings import collect_refs, resolve_queue_context
 from todoc.application.queue_execution import fill_slots, latest_timestamp, transition_queue, validation_copy
@@ -40,6 +42,22 @@ class QueueFailure(TodocError):
     def __init__(self, code: str, result: dict, message: str):
         super().__init__(message, 6, code)
         self.result = result
+
+
+@dataclass(frozen=True)
+class TypeBundle:
+    """A packaged entity type installed as one immutable set of files (work_queue, agent_flow)."""
+
+    type_id: str
+    assets: Callable[[], dict[str, bytes]]
+    version: str
+    code: str               # diagnostic prefix: ``queue.bundle_conflict``, ``flows.bundle_conflict``
+    owner: str | None       # semantic owner of the bundle files (owned record types only)
+
+
+QUEUE_BUNDLE = TypeBundle('work_queue', queue_assets, '1.0', 'queue', 'work_queue')
+#: Plan agent-flows §3: agent flows are ordinary records, so the bundle has no semantic owner.
+AGENT_FLOW_BUNDLE = TypeBundle('agent_flow', agent_flow_assets, '1.0', 'flows', None)
 
 
 @dataclass(frozen=True)
@@ -63,48 +81,48 @@ def _digest(data: bytes | None) -> str | None:
     return None if data is None else 'sha256:' + hashlib.sha256(data).hexdigest()
 
 
-def _bundle_base(root: Path, dataset: dict) -> str:
+def _bundle_base(root: Path, dataset: dict, bundle: TypeBundle = QUEUE_BUNDLE) -> str:
     directory = dataset.get('entity_types', 'entity_types')
     # Refuse control storage as type storage, even with an exact path capability.
     if (not isinstance(directory, str) or not directory or ntpath.splitdrive(directory)[0]
             or directory.split('/')[0] in {'history', 'index', 'cache', 'generated', 'locks', 'rules'}):
-        raise AccessError('Unsafe entity type directory.', 'queue.bundle_path_invalid')
-    base = '.todoc/' + directory + '/work_queue'
+        raise AccessError('Unsafe entity type directory.', bundle.code + '.bundle_path_invalid')
+    base = '.todoc/' + directory + '/' + bundle.type_id
     checked_source_path(root, base, control_paths=frozenset([base]))
     return base
 
 
-def _fresh_context(ctx: DatasetContext) -> DatasetContext:
+def _fresh_context(ctx: DatasetContext, bundle: TypeBundle = QUEUE_BUNDLE) -> DatasetContext:
     # Validate the configured path before registry loading can read that path.
-    _bundle_base(ctx.root, load_dataset(ctx.root))
+    _bundle_base(ctx.root, load_dataset(ctx.root), bundle)
     return DatasetContext(ctx.root, index_store=ctx.store, parse_cache=ctx.parse_cache,
                           history_store=ctx.history_store)
 
 
-def plan_queue_type_install(ctx: DatasetContext) -> QueueInstallPlan:
+def plan_queue_type_install(ctx: DatasetContext, bundle: TypeBundle = QUEUE_BUNDLE) -> QueueInstallPlan:
     """Read-only full-bundle preview using a freshly loaded registry."""
-    return _plan_type_install(_fresh_context(ctx))
+    return _plan_type_install(_fresh_context(ctx, bundle), bundle)
 
 
-def _plan_type_install(ctx: DatasetContext) -> QueueInstallPlan:
+def _plan_type_install(ctx: DatasetContext, spec: TypeBundle = QUEUE_BUNDLE) -> QueueInstallPlan:
     """Caller has reloaded config/registry without publishing any derivatives."""
     dataset = load_dataset(ctx.root)
-    base = _bundle_base(ctx.root, dataset)
-    bundle = queue_assets()
+    base = _bundle_base(ctx.root, dataset, spec)
+    bundle = spec.assets()
+    conflict = spec.code + '.bundle_conflict'
     allowed = frozenset(base + '/' + path for path in bundle)
     base_path = ctx.root / base
     existing = set()
     if base_path.exists() and not base_path.is_dir():
-        raise ConflictError('Bundle path is not a directory: ' + base, 'queue.bundle_conflict')
+        raise ConflictError('Bundle path is not a directory: ' + base, conflict)
     if base_path.exists():
         # rglob does not traverse symlink directories. Any symlink, including a
         # dangling extra entry, is still detected and never silently ignored.
         for path in base_path.rglob('*'):
             if path.is_symlink() or path.is_file():
                 existing.add(path.relative_to(ctx.root).as_posix())
-    if not existing and 'work_queue' in ctx.registry_types.entity_types:
-        raise ConflictError('work_queue is already declared outside the canonical bundle path.',
-                            'queue.bundle_conflict')
+    if not existing and spec.type_id in ctx.registry_types.entity_types:
+        raise ConflictError(spec.type_id + ' is already declared outside the canonical bundle path.', conflict)
     changes = []
     different = sorted(existing - allowed)
     for name, after in bundle.items():
@@ -117,43 +135,45 @@ def _plan_type_install(ctx: DatasetContext) -> QueueInstallPlan:
     if existing and existing != allowed:
         different.extend(sorted(allowed - existing))
     if different:
-        raise ConflictError('Partial or modified work_queue bundle: ' + ', '.join(sorted(set(different))),
-                            'queue.bundle_conflict')
+        raise ConflictError(f'Partial or modified {spec.type_id} bundle: ' + ', '.join(sorted(set(different))),
+                            conflict)
     folders, files = ctx.scan()
     return QueueInstallPlan(dataset['dataset_id'], source_fingerprint(
         ctx.root, folders, files, ignore_files=ctx.ignore_matcher.ignore_files), tuple(changes))
 
 
-def apply_queue_type_install(ctx: DatasetContext, *, if_plan_hash: str) -> dict:
+def apply_queue_type_install(ctx: DatasetContext, *, if_plan_hash: str,
+                             bundle: TypeBundle = QUEUE_BUNDLE) -> dict:
     """Install absent bundle, exact-match no-op, never overwrite a user bundle."""
     if not if_plan_hash:
         raise TodocError('Apply requires --if-plan-hash from preview.', 2, 'usage.error')
+    code = bundle.code
     result = {'applied': False, 'committed': False, 'index_published': False}
     try:
-        with directory_lock(ctx.root / '.todoc/locks/queue-types.lock'):
-            live = _fresh_context(ctx)
-            plan = _plan_type_install(live)
+        with directory_lock(ctx.root / f'.todoc/locks/{code}-types.lock'):
+            live = _fresh_context(ctx, bundle)
+            plan = _plan_type_install(live, bundle)
             if plan.plan_hash != if_plan_hash:
-                raise ConflictError('Preview is stale; request a new preview.', 'queue.plan_stale')
+                raise ConflictError('Preview is stale; request a new preview.', code + '.plan_stale')
             if plan.already_installed:
                 return {**result, 'already_installed': True, 'plan_hash': plan.plan_hash}
-            result = commit_sources(live, plan.files, kind='queue.types.install',
-                                    change_id='queue-install:' + uuid.uuid4().hex,
-                                    metadata={'bundle': 'work_queue', 'version': '1.0'},
+            result = commit_sources(live, plan.files, kind=code + '.types.install',
+                                    change_id=f'{code}-install:' + uuid.uuid4().hex,
+                                    metadata={'bundle': bundle.type_id, 'version': bundle.version},
                                     control_paths=frozenset(change.path for change in plan.files),
-                                    semantic_owner='work_queue')
+                                    semantic_owner=bundle.owner)
             # The old registry cannot publish the newly installed control assets.
-            live = _fresh_context(live)
+            live = _fresh_context(live, bundle)
             result = {**result, **publish_sources(live, plan.files), 'already_installed': False,
                       'plan_hash': plan.plan_hash}
         return result
     except SourceCommitFailure as exc:
-        raise QueueFailure(exc.code.replace('source.', 'queue.', 1),
+        raise QueueFailure(exc.code.replace('source.', code + '.', 1),
                            {**result, **exc.result}, str(exc)) from exc
     except (OSError, TodocError) as exc:
         if result['committed'] or isinstance(exc, OSError):
-            code = 'queue.index_failed' if result['committed'] else 'queue.install_failed'
-            raise QueueFailure(code, result, str(exc)) from exc
+            failed = code + ('.index_failed' if result['committed'] else '.install_failed')
+            raise QueueFailure(failed, result, str(exc)) from exc
         raise
 
 

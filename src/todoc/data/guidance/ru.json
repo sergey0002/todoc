@@ -904,5 +904,122 @@
     "docs": [
       "doc:plan/folderize-implementation.md"
     ]
+  },
+  "flows.not_found": {
+    "hint": "Агентный флоу не найден. Список — todoc flows tree (с --include-disabled — и выключенные); id имеет вид agent_flow:<slug>.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.node_not_found": {
+    "hint": "Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.disabled": {
+    "hint": "Флоу выключен (enabled: false). Включите его правкой записи и todoc sync --apply <путь> или выберите другой флоу в todoc flows tree.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.no_cursor": {
+    "hint": "Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.plan_stale": {
+    "hint": "Превью устарело: запросите новое превью и примените с его --if-hash.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.bundle_conflict": {
+    "hint": "Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.node_duplicate": {
+    "hint": "Два узла флоу с одним id. Переименуйте один и поправьте рёбра, которые на него указывают.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.edge_dangling": {
+    "hint": "Ребро указывает на несуществующий узел. Исправьте from/to или добавьте узел.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.dead_end": {
+    "hint": "У не-терминального узла нет выхода. Добавьте ребро или сделайте узел terminal.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.no_terminal": {
+    "hint": "Из стартового узла не достижим ни один terminal. Циклы возврата разрешены, но нужен выход.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.default_branch_invalid": {
+    "hint": "default_branch должен быть целью одного из исходящих рёбер этого узла.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.subflow_target": {
+    "hint": "Узлу subflow нужен props.flow_id — id другой записи agent_flow (не самого флоу).",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "agent_flow.type_flow_unknown": {
+    "hint": "Дескриптор типа предлагает в flows несуществующий агентный флоу. Исправьте id или создайте флоу.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
   }
 }

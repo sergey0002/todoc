@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 104.
+Справочник сгенерирован из дерева Click. Листовых команд: 108.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -38,6 +38,12 @@
 - [`doctor`](#doctor)
 - [`explain-path`](#explain-path)
 - [`fix`](#fix)
+- [`flows`](#flows)
+- [`flows clone`](#flows-clone)
+- [`flows step`](#flows-step)
+- [`flows tree`](#flows-tree)
+- [`flows types`](#flows-types)
+- [`flows types install`](#flows-types-install)
 - [`folderize`](#folderize)
 - [`history`](#history)
 - [`history adopt`](#history-adopt)
@@ -163,6 +169,7 @@ Commands:
   doctor        Report checks and optionally repair the derived index.
   explain-path  Show resolved type/rule for a path — документы И папки (с .config.json-метой...
   fix           Preview/apply a supported fix (review-first).
+  flows         Агентные флоу (agent_flow): оглавление, пошаговый проход с квизом, клон из...
   folderize     Превратить документ или запись в одноимённую папку с .config.json (preview →...
   history       Обслуживание истории: сборка мусора, миграция, бэкап.
   ignore        Диагностика каскадных правил .todocignore и системных исключений.
@@ -1053,6 +1060,164 @@ Options:
                                   focus.
   --all-projects                  Read every project (read-only window).
   --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### flows
+
+```text
+Usage: todoc flows [OPTIONS] [COMMAND] [ARGS]...
+
+  Агентные флоу (agent_flow): оглавление, пошаговый проход с квизом, клон из flow, пакет типа.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  clone  Агентный флоу из бизнес-флоу (или копия агентного): граф, состояния, исходы; превью по...
+  step   Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз на ask-user.
+  tree   Оглавление агентных флоу: что делает каждый и когда применять (по пути).
+  types  Пакет типа agent_flow в датасете.
+```
+
+### flows clone
+
+```text
+Usage: todoc flows clone [OPTIONS]
+
+  Агентный флоу из бизнес-флоу (или копия агентного): граф, состояния, исходы; превью по умолчанию.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --from TEXT                     flow:<slug> or agent_flow:<slug> to copy.  [required]
+  --to TEXT                       New agent_flow:<slug>.  [required]
+  --path TEXT                     Explicit .json path relative to DATA_ROOT (any folder).
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### flows step
+
+```text
+Usage: todoc flows step [OPTIONS]
+
+  Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз на ask-user.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --id TEXT                       agent_flow record id; omitted — resume the saved cursor.
+  --at TEXT                       Node id; default — the start node (or the saved node on resume).
+  --save-cursor                   Save the position to the session state (flow.active).
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### flows tree
+
+```text
+Usage: todoc flows tree [OPTIONS]
+
+  Оглавление агентных флоу: что делает каждый и когда применять (по пути).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --within TEXT                   Folder relative to DATA_ROOT.
+  --query TEXT                    Every word in id, title, description or tags.
+  --for-type TEXT                 Only flows a type offers (descriptor field flows).
+  --include-disabled              Also list flows with enabled: false.
+  --fields TEXT
+  --exclude-fields TEXT
+  --limit INTEGER RANGE           [default: 100; 0<=x<=1000]
+  --cursor TEXT
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### flows types
+
+```text
+Usage: todoc flows types [OPTIONS] [COMMAND] [ARGS]...
+
+  Пакет типа agent_flow в датасете.
+
+Options:
+  --root TEXT                     Dataset root (repeatable).
+  --output [json|table|markdown]
+  --no-input
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+
+Commands:
+  install  Установить пакет типа agent_flow (только отсутствующий; изменённый — конфликт).
+```
+
+### flows types install
+
+```text
+Usage: todoc flows types install [OPTIONS]
+
+  Установить пакет типа agent_flow (только отсутствующий; изменённый — конфликт).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --preview
+  --apply
+  --if-hash TEXT                  Canonical CAS precondition hash.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
