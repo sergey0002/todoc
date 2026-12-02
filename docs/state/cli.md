@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 103.
+Справочник сгенерирован из дерева Click. Листовых команд: 104.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -94,6 +94,7 @@
 - [`records undo-relation`](#records-undo-relation)
 - [`relations`](#relations)
 - [`relations graph`](#relations-graph)
+- [`relations search`](#relations-search)
 - [`relations tree`](#relations-tree)
 - [`revert`](#revert)
 - [`scan`](#scan)
@@ -2508,8 +2509,9 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
-  graph  Browse directed typed relations and source mentions.
-  tree   Return a page of relation traversal with ancestor context.
+  graph   Browse directed typed relations and source mentions.
+  search  Набор документов или записей и всё, что с ними связано (связи, упоминания, related,...
+  tree    Return a page of relation traversal with ancestor context.
 ```
 
 ### relations graph
@@ -2532,6 +2534,47 @@ Options:
   --view TEXT
   --fields TEXT
   --exclude-fields TEXT
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### relations search
+
+```text
+Usage: todoc relations search [OPTIONS]
+
+  Набор документов или записей и всё, что с ними связано (связи, упоминания, related, covers).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --from TEXT                     Набор по doc_id, пути или record_id; несколько через |.
+  --doc-type TEXT                 Набор: тип документа; через |.
+  --entity-type TEXT              Набор: тип записи; вместе с --doc-type — объединение.
+  --status TEXT                   Набор: статус документа или записи; через |.
+  --tag-in TEXT                   Набор: хотя бы один тег; через |.
+  --within TEXT                   Набор: только из этих папок; через |.
+  --query TEXT                    Набор: все слова есть в заголовке, пути или тегах.
+  --relation-type TEXT            Типы связей (mention, related, covers и типы датасета); через |.
+                                  Не указано — все.
+  --related-type TEXT             Тип связанной сущности (тип документа или записи); через |. Не
+                                  указано — все.
+  --detail [minimal|brief|full]   [default: brief]
+  --depth INTEGER RANGE           [default: 1; 0<=x<=100]
+  --view [graph|tree]             [default: graph]
+  --limit INTEGER RANGE           Вершин набора на страницу.  [default: 20; 1<=x<=200]
+  --cursor TEXT
+  --scope [active|archive|all]    Архив: active (по умолчанию), archive, all.
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
