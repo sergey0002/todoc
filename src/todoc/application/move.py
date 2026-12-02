@@ -134,17 +134,36 @@ def plan_move(ctx: DatasetContext, *, source: str | None = None, doc_id: str | N
     doc = resolve_source(payload, source, doc_id)
     if any(d['severity'] == 'error' for d in payload['diagnostics']):
         raise ValidationError('Fix dataset errors before moving.', 'move.baseline_invalid')
+    target = resolve_target(ctx.root, doc['path'], target)
+    return plan_relocation(ctx, payload, doc, target, keep_id=keep_id, pin_type=pin_type)
+
+
+def plan_relocation(ctx: DatasetContext, payload: dict, doc: dict, target: str, *, keep_id: bool,
+                    pin_type: bool, create_dir: str | None = None,
+                    control: tuple[MoveFile, ...] = ()) -> MovePlan:
+    """The shared relocation planner behind ``docs move`` and ``todoc folderize``.
+
+    ``doc`` is a Markdown document or a JSON record file (whose bytes never
+    change). ``create_dir`` names the one missing parent folder of ``target``
+    this plan may create: it joins the virtual scan as a folder. ``control``
+    files (such as a folder's ``.config.json``) belong to ``files`` and to the
+    plan hash, but stay out of the virtual scan: the real scanner skips them.
+    """
     source = doc['path']
-    target = resolve_target(ctx.root, source, target)
+    if create_dir is not None and PurePosixPath(target).parent.as_posix() != create_dir:
+        raise ValidationError('create_dir must be the parent of the target.', 'move.target_dir_missing')
     before = read_bytes(ctx, doc)
-    from todoc.application.move_rewrite import rewrite_identity
-    after, new_id = rewrite_identity(before.decode('utf-8'), doc, target, keep_id, pin_type)
-    after = bump_front_matter_updated(after)[0].encode('utf-8')
-    from todoc.application.move_rewrite import rewrite_corpus, warning
+    from todoc.application.move_rewrite import rewrite_corpus, rewrite_identity, warning
+    if doc['format'] == 'markdown':
+        after, new_id = rewrite_identity(before.decode('utf-8'), doc, target, keep_id, pin_type)
+        after = bump_front_matter_updated(after)[0].encode('utf-8')
+    else:  # a JSON record moves byte for byte; only a path-derived document id follows it
+        after = before
+        new_id = 'doc:' + target if doc['document_id'] == 'doc:' + source else doc['document_id']
     files, counts, findings = rewrite_corpus(ctx, payload, source, target, doc['document_id'], new_id, after)
     if pin_type and doc['doc_type'] == 'unknown':
         findings += (warning('move.pin_type_unavailable', source),)
-    virtual = validate_files(ctx, files)
+    virtual = validate_files(ctx, files, create_dir=create_dir)
     before_stale = stale_findings(ctx, payload, {}, set())
     overlay = {f.path: f.after for f in files if f.after is not None}
     deleted = {f.path for f in files if f.after is None}
@@ -167,13 +186,16 @@ def plan_move(ctx: DatasetContext, *, source: str | None = None, doc_id: str | N
             added.append(diagnostic)
     new_stale = tuple(added)
     return MovePlan(ctx.dataset_id, source, target, doc['document_id'], new_id, payload['corpus_digest'],
-                    today(), {'keep_id': keep_id, 'pin_type': pin_type}, files, counts, findings, new_stale, doc['doc_type'],
+                    today(), {'keep_id': keep_id, 'pin_type': pin_type}, files + control, counts, findings,
+                    new_stale, doc['doc_type'],
                     next(d['doc_type'] for d in virtual['documents'] if d['path'] == target))
 
 
-def virtual_scan(ctx: DatasetContext, files: tuple[MoveFile, ...]):
-    from todoc.adapters.filesystem.scanner import ScannedFile, FORMAT_BY_SUFFIX
+def virtual_scan(ctx: DatasetContext, files: tuple[MoveFile, ...], *, create_dir: str | None = None):
+    from todoc.adapters.filesystem.scanner import ScannedFile, ScannedFolder, FORMAT_BY_SUFFIX
     folders, scanned = ctx.scan(strict=True)
+    if create_dir is not None:
+        folders = sorted([*folders, ScannedFolder(create_dir, ctx.root / create_dir)], key=lambda f: f.rel_path)
     updated = {f.path: f for f in files}
     result = [f for f in scanned if f.rel_path not in updated]
     for f in files:
@@ -183,10 +205,10 @@ def virtual_scan(ctx: DatasetContext, files: tuple[MoveFile, ...]):
     return folders, sorted(result, key=lambda f: f.rel_path)
 
 
-def validate_files(ctx: DatasetContext, files: tuple[MoveFile, ...]) -> dict:
+def validate_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, create_dir: str | None = None) -> dict:
     overlay = {f.path: f.after for f in files if f.after is not None}
     deleted = {f.path for f in files if f.after is None}
-    scanned = virtual_scan(ctx, files)
+    scanned = virtual_scan(ctx, files, create_dir=create_dir)
     folders, docs, records, relations, diags = ctx.scan_and_validate(
         scanned, write_cache=False, verify_sources=True, overlay=overlay, deleted=deleted)
     if any(d['severity'] == 'error' for d in diags):
