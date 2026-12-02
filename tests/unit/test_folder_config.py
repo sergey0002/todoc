@@ -47,6 +47,17 @@ def test_invalid_json_excluded_with_location(tmp_path):
     assert "line" in diags[0]["location"]
 
 
+def test_fix_hints_do_not_replace_severity(tmp_path):
+    """Plan typed-tree §8: hints went positionally into ``severity``, so broken configs were not errors."""
+    _cfg(tmp_path, "a", '{"schema_version": 1, "title": }')
+    _cfg(tmp_path, "b", '{"schema_version": 1, "title": "B", "color": "red"}')
+    (tmp_path / "c").mkdir()
+    (tmp_path / "c" / ".config.json").write_bytes(b"\xff\xfe")
+    _cfgs, diags = load_folder_configs(tmp_path)
+    assert len(diags) == 3
+    assert all(d["severity"] == "error" and d["suggested_fixes"] for d in diags)
+
+
 def test_field_limits_and_types(tmp_path):
     _cfg(tmp_path, "a", '{"schema_version": 1, "title": ""}')                              # пустой title
     _cfg(tmp_path, "b", '{"schema_version": 1, "title": "b", "order": "высокий"}')         # order не int

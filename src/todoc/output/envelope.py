@@ -94,6 +94,9 @@ def render(envelope: Envelope, output: str) -> str:
             details = {name: field for name, field in value.items() if name != "mermaid"}
             fence = chr(96) * 3
             lines.extend((f"{key}: {details}", "", f"{fence}mermaid", diagram, fence))
+        elif key == "result" and isinstance(value, dict) and "tree_outline" in value:
+            lines.extend(("result:", str(value["tree_outline"]), ""))
+            lines.extend(f"{name}: {field}" for name, field in value.items() if name not in ("tree_outline", "nodes"))
         elif key == "result" and isinstance(value, dict) and "tree_text" in value:
             lines.extend(("result:", str(value["tree_text"]), "", *_table(value["skills"])))
             lines.extend(f"{name}: {field}" for name, field in value.items()

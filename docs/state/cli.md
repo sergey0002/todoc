@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 102.
+Справочник сгенерирован из дерева Click. Листовых команд: 103.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -120,6 +120,7 @@
 - [`trace clear`](#trace-clear)
 - [`trace stats`](#trace-stats)
 - [`trace tail`](#trace-tail)
+- [`tree`](#tree)
 - [`types`](#types)
 - [`types create`](#types-create)
 - [`types guide`](#types-guide)
@@ -185,6 +186,7 @@ Commands:
   tags          Tag catalog and tag writes for documents, records and folders (BUG-056).
   timeline      List journal events and fact intervals in chronological order.
   trace         Просмотр, агрегация и очистка операционного журнала вызовов CLI.
+  tree          Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты.
   types         Type catalog.
   validate      Detailed file/rule/location report.
 ```
@@ -3218,6 +3220,44 @@ Options:
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
   --view TEXT                     [default: flat]
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### tree
+
+```text
+Usage: todoc tree [OPTIONS]
+
+  Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты.
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]
+  --no-input
+  --within TEXT                   Поддерево (папки через |); по умолчанию весь DATA_ROOT.
+  --lineage-for TEXT              Цепочка подходящих предков папки от корня до неё (вместо
+                                  --within).
+  --dir-type TEXT                 Эффективный тип папки-узла; остальные папки схлопываются
+                                  (skipped_dirs). Через |.
+  --doc-type TEXT                 Тип документа; через |.
+  --entity-type TEXT              Тип JSON-записи; вместе с --doc-type — объединение. Через |.
+  --format TEXT                   Формат файла: markdown|json|csv.
+  --tag-in TEXT                   Хотя бы один тег из списка через |.
+  --tag-all TEXT                  Все теги из списка через |.
+  --keep-empty                    Показывать подходящие папки без элементов.
+  --max-depth INTEGER RANGE       Глубина по сжатому дереву (корень — 0).  [x>=0]
+  --limit INTEGER RANGE           Максимум строк: папки + элементы.  [1<=x<=1000]
+  --scope [active|archive|all]    Архив: active (по умолчанию), archive, all.
+  --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
+  --projects TEXT                 Active projects separated by |; the first non-core one is the
+                                  focus.
+  --all-projects                  Read every project (read-only window).
+  --no-core                       Do not join the core project implicitly.
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
