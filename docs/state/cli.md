@@ -2298,6 +2298,7 @@ Options:
   --since TEXT
   --until TEXT
   --relation TEXT
+  --within TEXT                   Only records under these folders, separated by |.
   --limit INTEGER RANGE           [1<=x<=1000]
   --attribute <TEXT TEXT>...
   --filter-file FILE
@@ -2335,6 +2336,7 @@ Options:
   --scope [active|archive|all]    Archive visibility scope (overrides QuerySpec scope; default:
                                   active).
   --as-of TEXT                    Только записи, бывшие правдой на этот момент.
+  --within TEXT                   Only records under these folders, separated by |.
   --attribute <TEXT TEXT>...
   --filter-file FILE
   --tag-in TEXT                   Match at least one tag, separated by |.

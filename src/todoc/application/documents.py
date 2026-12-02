@@ -52,7 +52,7 @@ def normalize_scopes(within: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(normalize_scope(part) for part in parse_pipe_filter([within])))
 
 
-def _within_any(path: str, within: str | tuple[str, ...]) -> bool:
+def within_any(path: str, within: str | tuple[str, ...]) -> bool:
     scopes = (within,) if isinstance(within, str) else within
     return any(w == "." or path == w or path.startswith(w + "/") for w in scopes)
 
@@ -68,7 +68,7 @@ def matching_documents(
 ) -> list[dict[str, Any]]:
     return [
         doc for doc in documents
-        if _within_any(doc["path"], within)
+        if within_any(doc["path"], within)
         and (not types or doc["doc_type"] in types)
         and matches_dir_types(str(doc.get("dir_type", "unknown")), bool(doc.get("archived", False)), dir_types)
         and matches_scope(bool(doc.get("archived", False)), archive_scope)
