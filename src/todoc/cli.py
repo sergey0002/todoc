@@ -3950,6 +3950,23 @@ def relations(ctx: click.Context) -> None:
     """Typed relations."""
 
 
+def _mention_anchor(payload: dict[str, Any], from_id: str) -> tuple[str, list[dict[str, Any]]]:
+    """``--from doc:<id>`` of a plain document → its path (plan related-search, task 3).
+
+    Mentions are stored by file path, typed relations by id; without this a
+    document asked by its id showed no mentions. Relations naming that id are
+    moved to the same path, so nothing is lost. Record ids stay as they are.
+    """
+    records = {record["record_id"] for record in payload.get("records") or []}
+    path = next((doc["path"] for doc in payload["documents"] if doc["document_id"] == from_id), None)
+    if path is None or path == from_id or from_id in records:
+        return from_id, payload["relations"]
+    relations = [{**relation, "source_id": path if relation["source_id"] == from_id else relation["source_id"],
+                  "target_id": path if relation["target_id"] == from_id else relation["target_id"]}
+                 for relation in payload["relations"]]
+    return path, relations
+
+
 @relations.command("graph", cls=UnifiedCommand)
 @scope_options
 @click.option("--root", "roots", multiple=True)
@@ -3990,8 +4007,12 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
         def closed(node: str) -> bool:
             return scoped and node in node_paths and not _in_scope(project_scope, node_paths[node])
 
+        anchor, relations_rows = _mention_anchor(payload, from_id)
+        if anchor != from_id:
+            meta["scope"]["from_resolved"] = anchor
+            from_id = anchor
         # Задача 11: узел закрытого проекта — граница, его подграф не раскрывается.
-        edges = graph_neighbors(payload["relations"], from_id, type_id, depth, None,
+        edges = graph_neighbors(relations_rows, from_id, type_id, depth, None,
                                 mentions=payload.get("mentions"), stop=closed)
         selection = [2, "relations graph", ctx.dataset_id, payload["corpus_digest"], from_id, type_id, depth]
         if scoped:
@@ -4185,11 +4206,15 @@ def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id:
         if len(resolved) != 1:
             raise TodocError("Choose exactly one DATA_ROOT.", EXIT_USAGE, "relations.multiple_roots")
         ctx = DatasetContext(resolved[0])
-        payload = ctx.read_index(sections=("relations", "mentions"))
+        payload = ctx.read_index(sections=("relations", "mentions", "records"))
         meta["scope"] = {"dataset_id": ctx.dataset_id, "from": from_id, "depth": depth}
+        anchor, relations_rows = _mention_anchor(payload, from_id)
+        if anchor != from_id:
+            meta["scope"]["from_resolved"] = anchor
+            from_id = anchor
         key = selection_key([2, "relations tree", ctx.dataset_id, payload["corpus_digest"], from_id, type_id, depth])
         start = cursor_offset(cursor, key)
-        full = build_tree(payload["relations"], from_id, type_id, depth, None,
+        full = build_tree(relations_rows, from_id, type_id, depth, None,
                           mentions=payload.get("mentions"))
         tree, total = slice_relation_tree(full, start, start + limit)
         if cursor is not None and start >= total:

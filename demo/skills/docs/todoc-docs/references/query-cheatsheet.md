@@ -25,6 +25,7 @@ tags: [skill, reference, шпаргалка, чтение, обзор, стат�
 | Дерево по тегу | `todoc docs tree --root demo --tag-in security --max-depth 2` |
 | Дерево по типам | `todoc tree --root demo --within skills --dir-type references --output markdown` (схлопывание, `skipped_dirs`) |
 | Цепочка предков | `todoc tree --root demo --lineage-for <папка> --keep-empty` |
+| Всё связанное с набором | `todoc relations search --root demo --doc-type plan --status active --related-type idea --detail brief` |
 | Список записей | `todoc records list --root demo --entity-type task --limit 20` (только `entity_type`, не `doc_type`) |
 | Фильтр багов | `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json` |
 | Чтение записи | `todoc records read --root demo --id <record_id>` |

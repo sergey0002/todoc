@@ -170,6 +170,11 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - **Корреляция сессии и вывод:** задайте `export TODOC_SESSION_ID=<id>` (или `--session-id <id>`), чтобы связать серию вызовов агента. В `stdout` логгер не пишет никогда; `--log-stderr` (или `TODOC_LOG_STDERR=1`) дублирует JSONL-строку в `stderr`. Передача `--log-file` внутри `DATA_ROOT` запрещена (`trace.log_inside_data_root`).
 - **Анализ и очистка:** `todoc trace tail --root demo [--level warning] [--session ID] [--since D] [--until D]`, `todoc trace stats --root demo [--session ID]` и review-first очистка `todoc trace clear --root demo --preview` → `--apply --if-plan-hash <hash>`.
 
+## Поиск связанных документов (`relations search`)
+
+- «Что связано с этими документами» — один вызов `todoc relations search` (набор по `--from` или фильтрам), а не `docs list` плюс `relations graph` на каждый документ. Учитываются связи записей, упоминания, `related` и `covers`.
+- Неразрешённые ссылки `related`/`covers` приходят в `unresolved` с кандидатами — это повод поправить ссылку, а не ошибка команды.
+
 ## Связи
 
 - [Гайд: CLI для агентов](../guides/cli-for-agents.md).

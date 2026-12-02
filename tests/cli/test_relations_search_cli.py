@@ -184,3 +184,21 @@ def test_closed_projects_are_a_boundary(projects_root):
     assert seeds == ["doc:projects/billing/a.md"]
     assert code(run(projects_root, "relations", "search", "--from", "projects/crm/c.md", "--project", "billing",
                     "--no-core")) == "project.out_of_scope"
+
+
+def test_relations_graph_and_tree_accept_a_document_id(root):
+    write(root, "records/product/y.json", record("product:y", "product", "Ссылается на документ",
+                                                 [{"type_id": "supports", "target": {"kind": "document",
+                                                                                     "id": "doc:work/p.md"}}]))
+    by_id = body(run(root, "relations", "graph", "--from", "doc:work/p.md"))
+    by_path = body(run(root, "relations", "graph", "--from", "work/p.md"))
+    assert by_id["meta"]["scope"]["from_resolved"] == "work/p.md"
+    pairs = {(edge["type_id"], edge["from"], edge["to"]) for edge in by_id["result"]["edges"]}
+    assert ("mention", "work/i.md", "work/p.md") in pairs
+    assert ("supports", "product:y", "work/p.md") in pairs  # a relation naming the id follows the path
+    assert {edge["type_id"] for edge in by_path["result"]["edges"]} == {"mention"}
+    tree = body(run(root, "relations", "tree", "--from", "doc:work/p.md"))
+    assert tree["meta"]["scope"]["from_resolved"] == "work/p.md"
+    assert {group["type_id"] for group in tree["result"]["tree"]["groups"]} == {"mention", "supports"}
+    record_tree = body(run(root, "relations", "tree", "--from", "plan:r"))
+    assert "from_resolved" not in record_tree["meta"]["scope"]

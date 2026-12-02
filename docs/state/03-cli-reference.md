@@ -122,3 +122,7 @@ v1: один Markdown в существующую папку, без case-only r
 - Ответ: `data.result.{mode, filters, nodes, total_folders, total_items, returned_folders, returned_items}`; узел `{path, dir_type, title, description, skipped_dirs, items, children}`. `--output table|markdown` печатает текстовое дерево (`tree_outline`) вместо узлов.
 - Отказы: `usage.error` (`--within` вместе с `--lineage-for`, `--max-depth` с `--lineage-for`, несколько папок в `--lineage-for`), `usage.path_not_found`, `usage.unknown_value`, `usage.empty_filter`, `usage.scope_conflict` (папка архива без `--scope`), `project.out_of_scope`.
 - Отличие от `docs tree`: тот печатает физическое дерево с курсорной пагинацией, `--fields` и `--match`; `todoc tree` — проекция по типам со схлопыванием, записями и цепочкой предков.
+
+## Поиск связанных (`todoc relations search`)
+
+`relations search [--from 'id|путь' | --doc-type … --entity-type … --status … --tag-in … --within … --query …] [--relation-type 'mention|related|covers|…'] [--related-type 'idea|task'] [--detail minimal|brief|full] [--depth N] [--view graph|tree] [--limit N] [--cursor C] [--scope …]` — только чтение: набор документов или записей и всё, что с ними связано, за один вызов. Рёбра: связи записей, упоминания, `related`, `covers`. Отказы: `usage.error` (`--from` вместе с фильтрами набора), `relations.unknown_node`, `usage.unknown_value`, `usage.empty_filter`, `usage.path_not_found`, `usage.scope_conflict`, `project.out_of_scope`. Подробности — в [08. Записи и связи](08-records-and-relations.md).
