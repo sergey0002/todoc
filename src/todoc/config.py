@@ -286,6 +286,12 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
         path = todoc_dir / "entity_types" / "work_queue" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
+    # Plan agent-flows §3: the agent_flow bundle follows the same rule as work_queue.
+    from todoc.application.agent_flows import agent_flow_assets
+    for name, content in agent_flow_assets().items():
+        path = todoc_dir / "entity_types" / "agent_flow" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
     for type_id in ("performed_by", "derived_from", "supports", "contradicts", "blocked_by"):
         d = todoc_dir / "relation_types" / type_id
         d.mkdir(parents=True, exist_ok=True)

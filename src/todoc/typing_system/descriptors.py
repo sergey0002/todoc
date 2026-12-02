@@ -107,15 +107,18 @@ class TypeRegistry:
 #: ``check-config`` instead of being silently ignored: a configuration that
 #: quietly accepts a rule it never enforces is worse than one that refuses it.
 KIND_FIELDS: dict[str, set[str]] = {
-    "dir_type": {"schema_version", "type_id", "version", "kind", "description"},
+    "dir_type": {"schema_version", "type_id", "version", "kind", "description", "flows"},
     "doc_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                  "template", "prompts", "required_sections", "section_rules",
-                 "any_of_sections", "schema", "allowed_statuses", "status_phases", "generated"},
+                 "any_of_sections", "schema", "allowed_statuses", "status_phases", "generated", "flows"},
     "entity_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                     "required_fields", "path_template", "views", "metric_fields",
-                    "template", "prompts", "schema"},
+                    "template", "prompts", "schema", "flows"},
     "relation_type": {"schema_version", "type_id", "version", "kind", "description", "endpoints"},
 }
+
+#: An entry of a descriptor's ``flows``: the agent flows offered for this type (plan agent-flows §4.4).
+FLOW_REF_RE = re.compile(r"agent_flow:[a-z0-9][a-z0-9-]*")
 
 #: Keys each ``metric_fields.<field>`` entry accepts.
 #:
@@ -259,6 +262,11 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
                 if operation in PROMPT_OPERATIONS and (not isinstance(value, str) or not value):
                     out.append({"code": "config.invalid_schema", "path": rel_config,
                                 "message": f"prompts.{operation} must be a non-empty relative file name."})
+    flows = descriptor.get("flows")
+    if flows is not None and (not isinstance(flows, list) or not all(
+            isinstance(item, str) and FLOW_REF_RE.fullmatch(item) for item in flows)):
+        out.append({"code": "config.invalid_schema", "path": rel_config,
+                    "message": "flows must be a list of agent_flow record ids (agent_flow:<slug>)."})
     allowed_statuses = descriptor.get("allowed_statuses")
     if allowed_statuses is not None:
         if (not isinstance(allowed_statuses, list) or not allowed_statuses
