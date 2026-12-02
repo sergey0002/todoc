@@ -141,108 +141,124 @@ def load_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = No
                                "конфиг не читается как UTF-8.", 1,
                                ["Пересохраните файл в UTF-8 без BOM."]))
             continue
-        value, errors = parse_json(text)
-        if errors:
-            first = errors[0]
-            diags.append(_diag(rel_cfg, "folder.config.invalid_json", str(first),
-                               getattr(first, "line", None),
-                               ["Исправьте JSON: файл должен быть объектом с schema_version=1."]))
-            continue
-        if not isinstance(value, dict):
-            diags.append(_diag(rel_cfg, "folder.config.invalid_json",
-                               "конфиг должен быть JSON-объектом.", 1))
-            continue
-        unknown = sorted(set(value) - _KNOWN_FIELDS)
-        if unknown:
-            diags.append(_diag(rel_cfg, "folder.config.unknown_field",
-                               f"неизвестные поля: {', '.join(unknown)}.", _key_line(text, unknown[0]),
-                               ["Удалите поле или обновите todoc."]))
-        broken = False
-
-        def _bad(key: str, msg: str) -> None:
-            nonlocal broken
-            broken = True
-            diags.append(_diag(rel_cfg, "folder.config.bad_type" if key != "order" else "folder.config.bad_order",
-                               msg, _key_line(text, key)))
-
-        schema_version = value.get("schema_version")
-        if not isinstance(schema_version, int) or isinstance(schema_version, bool) or schema_version != 1:
-            _bad("schema_version", "schema_version должен быть 1 (int).")
-        title = value.get("title")
-        if not isinstance(title, str) or not 1 <= len(title) <= _TITLE_MAX:
-            _bad("title", f"title: непустая строка ≤{_TITLE_MAX} симв.")
-        aliases_raw = value.get("aliases")
-        aliases: list[str] = []
-        if aliases_raw is not None:
-            if not isinstance(aliases_raw, str) or len(aliases_raw) > _ALIASES_MAX:
-                _bad("aliases", f"aliases: строка ≤{_ALIASES_MAX} симв., разделитель «|».")
-            else:
-                seen: set[str] = set()
-                for element in aliases_raw.split("|"):
-                    element = element.strip()
-                    if not element:
-                        continue  # пустые элементы отбрасываются молча — видно глазом в файле
-                    if len(element) > _ALIAS_ELEMENT_MAX:
-                        diags.append(_diag(rel_cfg, "folder.config.bad_alias",
-                                           f"alias «{element[:24]}…» > {_ALIAS_ELEMENT_MAX} симв.",
-                                           _key_line(text, "aliases")))
-                        broken = True
-                        continue
-                    if element in seen:
-                        diags.append(_diag(rel_cfg, "folder.config.duplicate_alias",
-                                           f"alias «{element}» повторяется в этой папке.",
-                                           _key_line(text, "aliases"), severity="warning"))
-                        continue
-                    seen.add(element)
-                    aliases.append(element)
-        description = value.get("description")
-        if description is not None and (not isinstance(description, str) or len(description) > _DESCRIPTION_MAX):
-            _bad("description", f"description: строка ≤{_DESCRIPTION_MAX} симв.")
-        order = value.get("order")
-        if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
-            diags.append(_diag(rel_cfg, "folder.config.bad_order", "order должен быть int.",
-                               _key_line(text, "order")))
-            broken = True
-        icon = value.get("icon")
-        if icon is not None and (not isinstance(icon, str) or len(icon) > _ICON_MAX):
-            _bad("icon", f"icon: строка ≤{_ICON_MAX} симв.")
-        lang = value.get("lang")
-        if lang is not None and (not isinstance(lang, str) or len(lang) > _LANG_MAX):
-            _bad("lang", f"lang: строка ≤{_LANG_MAX} симв.")
-        tags_raw = value.get("tags")
-        tags: list[str] = []
-        if tags_raw is not None:
-            if not isinstance(tags_raw, list) or any(
-                    not isinstance(t, str) or not 1 <= len(t) <= _TAG_MAX for t in tags_raw):
-                _bad("tags", f"tags: список строк по 1–{_TAG_MAX} симв.")
-            else:
-                tags = list(tags_raw)
-        related_raw = value.get("related_projects")
-        related: list[str] = []
-        if related_raw is not None:
-            if not isinstance(related_raw, list) or any(
-                    not isinstance(slug, str) or not is_valid_slug(slug) for slug in related_raw):
-                _bad("related_projects", "related_projects: список slug проектов ([a-z0-9] через «-»).")
-            else:
-                related = list(dict.fromkeys(related_raw))
-        disabled_raw = value.get("disabled_harness")
-        disabled: list[str] = []
-        if disabled_raw is not None:
-            if not isinstance(disabled_raw, list) or any(
-                    not isinstance(item, str) or not item.startswith("doc:") or len(item) <= 4
-                    for item in disabled_raw):
-                _bad("disabled_harness", "disabled_harness: список id вида doc:<путь>.")
-            else:
-                disabled = list(dict.fromkeys(disabled_raw))
-        if broken:
-            continue  # fail-open: конфиг с error-диагностикой не участвует в выводе/скоринге
-        configs[folder.relative_to(root).as_posix()] = FolderConfig(
-            path=folder.relative_to(root).as_posix(),
-            title=str(title), aliases=aliases, description=str(description or ""),
-            order=order, icon=icon if isinstance(icon, str) else None,
-            lang=lang if isinstance(lang, str) else None, tags=tags,
-            related_projects=related, disabled_harness=disabled)
+        config, found = check_config_text(rel_cfg, text)
+        diags.extend(found)
+        if config is not None:
+            configs[config.path] = config
     return configs, diags
+
+
+def check_config_text(rel_cfg: str, text: str) -> tuple[FolderConfig | None, list[dict[str, Any]]]:
+    """Проверить текст одного ``.config.json`` (тот же код, что у ``validate``).
+
+    ``rel_cfg`` — rel-путь файла конфига от DATA_ROOT; возвращает
+    ``(FolderConfig | None, diagnostics)``: ``None`` при error-диагностике
+    (fail-open на вывод). Нужен и для конфига, которого ещё нет на диске
+    (``todoc folderize`` проверяет будущий файл до записи).
+    """
+    folder = rel_cfg.rpartition("/")[0] or "."
+    diags: list[dict[str, Any]] = []
+    value, errors = parse_json(text)
+    if errors:
+        first = errors[0]
+        diags.append(_diag(rel_cfg, "folder.config.invalid_json", str(first),
+                           getattr(first, "line", None),
+                           ["Исправьте JSON: файл должен быть объектом с schema_version=1."]))
+        return None, diags
+    if not isinstance(value, dict):
+        diags.append(_diag(rel_cfg, "folder.config.invalid_json",
+                           "конфиг должен быть JSON-объектом.", 1))
+        return None, diags
+    unknown = sorted(set(value) - _KNOWN_FIELDS)
+    if unknown:
+        diags.append(_diag(rel_cfg, "folder.config.unknown_field",
+                           f"неизвестные поля: {', '.join(unknown)}.", _key_line(text, unknown[0]),
+                           ["Удалите поле или обновите todoc."]))
+    broken = False
+
+    def _bad(key: str, msg: str) -> None:
+        nonlocal broken
+        broken = True
+        diags.append(_diag(rel_cfg, "folder.config.bad_type" if key != "order" else "folder.config.bad_order",
+                           msg, _key_line(text, key)))
+
+    schema_version = value.get("schema_version")
+    if not isinstance(schema_version, int) or isinstance(schema_version, bool) or schema_version != 1:
+        _bad("schema_version", "schema_version должен быть 1 (int).")
+    title = value.get("title")
+    if not isinstance(title, str) or not 1 <= len(title) <= _TITLE_MAX:
+        _bad("title", f"title: непустая строка ≤{_TITLE_MAX} симв.")
+    aliases_raw = value.get("aliases")
+    aliases: list[str] = []
+    if aliases_raw is not None:
+        if not isinstance(aliases_raw, str) or len(aliases_raw) > _ALIASES_MAX:
+            _bad("aliases", f"aliases: строка ≤{_ALIASES_MAX} симв., разделитель «|».")
+        else:
+            seen: set[str] = set()
+            for element in aliases_raw.split("|"):
+                element = element.strip()
+                if not element:
+                    continue  # пустые элементы отбрасываются молча — видно глазом в файле
+                if len(element) > _ALIAS_ELEMENT_MAX:
+                    diags.append(_diag(rel_cfg, "folder.config.bad_alias",
+                                       f"alias «{element[:24]}…» > {_ALIAS_ELEMENT_MAX} симв.",
+                                       _key_line(text, "aliases")))
+                    broken = True
+                    continue  # следующий alias
+                if element in seen:
+                    diags.append(_diag(rel_cfg, "folder.config.duplicate_alias",
+                                       f"alias «{element}» повторяется в этой папке.",
+                                       _key_line(text, "aliases"), severity="warning"))
+                    continue
+                seen.add(element)
+                aliases.append(element)
+    description = value.get("description")
+    if description is not None and (not isinstance(description, str) or len(description) > _DESCRIPTION_MAX):
+        _bad("description", f"description: строка ≤{_DESCRIPTION_MAX} симв.")
+    order = value.get("order")
+    if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
+        diags.append(_diag(rel_cfg, "folder.config.bad_order", "order должен быть int.",
+                           _key_line(text, "order")))
+        broken = True
+    icon = value.get("icon")
+    if icon is not None and (not isinstance(icon, str) or len(icon) > _ICON_MAX):
+        _bad("icon", f"icon: строка ≤{_ICON_MAX} симв.")
+    lang = value.get("lang")
+    if lang is not None and (not isinstance(lang, str) or len(lang) > _LANG_MAX):
+        _bad("lang", f"lang: строка ≤{_LANG_MAX} симв.")
+    tags_raw = value.get("tags")
+    tags: list[str] = []
+    if tags_raw is not None:
+        if not isinstance(tags_raw, list) or any(
+                not isinstance(t, str) or not 1 <= len(t) <= _TAG_MAX for t in tags_raw):
+            _bad("tags", f"tags: список строк по 1–{_TAG_MAX} симв.")
+        else:
+            tags = list(tags_raw)
+    related_raw = value.get("related_projects")
+    related: list[str] = []
+    if related_raw is not None:
+        if not isinstance(related_raw, list) or any(
+                not isinstance(slug, str) or not is_valid_slug(slug) for slug in related_raw):
+            _bad("related_projects", "related_projects: список slug проектов ([a-z0-9] через «-»).")
+        else:
+            related = list(dict.fromkeys(related_raw))
+    disabled_raw = value.get("disabled_harness")
+    disabled: list[str] = []
+    if disabled_raw is not None:
+        if not isinstance(disabled_raw, list) or any(
+                not isinstance(item, str) or not item.startswith("doc:") or len(item) <= 4
+                for item in disabled_raw):
+            _bad("disabled_harness", "disabled_harness: список id вида doc:<путь>.")
+        else:
+            disabled = list(dict.fromkeys(disabled_raw))
+    if broken:
+        return None, diags  # fail-open: конфиг с error-диагностикой не участвует в выводе/скоринге
+    return FolderConfig(
+        path=folder,
+        title=str(title), aliases=aliases, description=str(description or ""),
+        order=order, icon=icon if isinstance(icon, str) else None,
+        lang=lang if isinstance(lang, str) else None, tags=tags,
+        related_projects=related, disabled_harness=disabled), diags
 
 
 def validate_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = None) -> list[dict[str, Any]]:
