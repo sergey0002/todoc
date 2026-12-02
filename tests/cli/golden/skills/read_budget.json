@@ -12,7 +12,9 @@
       "result": {
         "content": "---\nname: commit-mes",
         "description": "Пишет commit message.",
+        "guided_example_included": false,
         "hash": "<V>",
+        "mode": "auto",
         "muted": false,
         "name": "commit-message",
         "path": "coding/git/commit-message/SKILL.md",
@@ -38,7 +40,9 @@
           "--path",
           "coding/git/commit-message",
           "--budget",
-          "82"
+          "82",
+          "--mode",
+          "auto"
         ],
         "purpose": "Дочитать содержимое с увеличенным лимитом"
       }

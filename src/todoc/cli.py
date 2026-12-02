@@ -25,6 +25,7 @@ from todoc.application.read import (LexicalRetriever, document_read_failures,
                                    fit_search_items, relations_tree_text)
 from todoc.adapters.formats.jsonfmt import parse_json
 from todoc.adapters.formats.markdown import parse_markdown, resolve_link_target
+from todoc.composition import open_git
 from todoc.application.history import (add_tag, blame as history_blame, diff_texts,
                                        history_unavailable_error,
                                        gc as history_gc_run,
@@ -88,10 +89,10 @@ from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELD
 from todoc.application.write_guard import guard_text_write, refuse_owned_record
 from todoc.application.queues import (QueueFailure, apply_queue_operation, apply_queue_type_install,
                                       plan_queue_operation, plan_queue_type_install)
-from todoc.application.skills import (TreeRequest, apply_attach, apply_import, build_skills_tree,
+from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach, apply_import, build_skills_tree,
                                      find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
                                      render_tree_text, section_sort_key)
-from todoc.application.staleness import (anchors_for, check_all, collect_owners, current_hashes,
+from todoc.application.staleness import (anchors_for, check_all, code_drift, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
 from todoc.domain.models import WritePlan
@@ -808,10 +809,13 @@ def _annotate_folds(node: dict[str, Any], cascade: dict[str, int], collapsed: se
 @click.option("--line-range", help="Inclusive line range A-B.")
 @click.option("--budget", type=click.IntRange(min=1), default=4000,
               help="Maximum Unicode characters of skill content.", show_default=True)
+@click.option("--mode", type=click.Choice(GUIDANCE_MODES), default=None,
+              help="guided appends references/worked-example.md; auto|compact read SKILL.md only "
+                   "(default: state agent.guidance_mode, else auto).")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
 def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: str | None,
-                budget: int, output: str, no_input: bool) -> None:
+                budget: int, mode: str | None, output: str, no_input: bool) -> None:
     """Read one bounded skill source and its metadata."""
     meta = {"command": "skills read", "scope": None}
     if p is None:
@@ -830,18 +834,20 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
             raise TodocError(f"Skill not found in active projects: {p}", EXIT_OPERATION, "skills.not_found")
         vault, p = layer.vault, layer.skill.path[len(layer.vault) + 1:]
         extra = {"project": layer.project}
-    skill = read_skill(ctx, vault=vault, path=p, line_range=line_range, budget=budget)
+    mode = mode or get_var(ctx.dataset_id, "agent.guidance_mode") or "auto"
+    skill = read_skill(ctx, vault=vault, path=p, line_range=line_range, budget=budget, guided=mode == "guided")
     shown_path = f"{vault}/{skill.skill_md}" if layered is not None else skill.skill_md
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": shown_path,
                      **(_scope_meta(layered) if layered is not None else {})}
     response = Envelope.result(meta, {
         "path": shown_path, "name": skill.name, "description": skill.description,
         "muted": skill.muted, "content": skill.content, "hash": skill.hash, "truncated": skill.truncated,
+        "mode": mode, "guided_example_included": skill.guided_example_included,
         **extra,
     })
     if skill.truncated:
         args = _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", skill.skill_path,
-                                    "--budget", str(skill.source_len)]
+                                    "--budget", str(skill.source_len), "--mode", mode]
         if line_range:
             args += ["--line-range", line_range]
         response.next_actions = [{"argv": args, "purpose": "Дочитать содержимое с увеличенным лимитом"}]
@@ -973,7 +979,7 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--path", default=None, help="Only this owner document/record.")
+@click.option("--path", default=None, help="Only this owner document/record (with --git-range: or folder).")
 @click.option("--severity", default=None, help="Filter diagnostics by severity.")
 @click.option("--ack", "ack_path", default=None, help="Acknowledge staleness of this owner.")
 @click.option("--reason", default=None, help="Why the drift is not relevant (required with --ack).")
@@ -987,15 +993,20 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
 @click.option("--reanchor", "reanchor_path", default=None,
               help="Rewrite drifted anchors of this markdown owner to current hashes (preview by default).")
 @click.option("--only", "only_dep", default=None, help="With --reanchor: only dependencies on this path.")
+@click.option("--git-range", "git_range", default=None,
+              help="BASE..HEAD: markdown documents that mention files changed in the range but were not "
+                   "changed themselves (read-only).")
 @scope_options
 def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None, severity: str | None,
           ack_path: str | None, reason: str | None, preview: bool, apply_ack: bool,
           if_hash: str | None, expected_hash: str | None, anchor_targets: tuple[str, ...],
-          section: str | None, reanchor_path: str | None, only_dep: str | None) -> None:
+          section: str | None, reanchor_path: str | None, only_dep: str | None,
+          git_range: str | None) -> None:
     """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011)."""
     _check_action_flags(preview, apply_ack)
-    if sum(map(bool, (ack_path, anchor_targets, reanchor_path))) > 1:
-        raise TodocError("--ack, --anchor and --reanchor are mutually exclusive.", EXIT_USAGE, "usage.error")
+    if sum(map(bool, (ack_path, anchor_targets, reanchor_path, git_range))) > 1:
+        raise TodocError("--ack, --anchor, --reanchor and --git-range are mutually exclusive.",
+                         EXIT_USAGE, "usage.error")
     if apply_ack and not (ack_path or reanchor_path):
         raise TodocError("--apply requires --ack or --reanchor.", EXIT_USAGE, "usage.error")
     if section is not None and len(anchor_targets) != 1:
@@ -1017,13 +1028,38 @@ def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None,
         _stale_reanchor(ctx, reanchor_path, only_dep, apply_ack, expected_hash, output, payload)
         return
     project_scope = _scope(ctx)
-    # Задача 11–12 плана multi-project: отчёт — только по владельцам в активных проектах.
-    diagnostics = [d for d in check_all(ctx.dataset_id, ctx.root, payload, only_path=path)
-                   if _in_scope(project_scope, d.path)]
+    result: dict[str, Any] = {"path": path}
+    if git_range:
+        changed = _git_range_changes(ctx, git_range)
+        folder = (path or "").rstrip("/") + "/"
+        documents = [doc["path"] for doc in payload["documents"] if doc.get("format") == "markdown"
+                     and (path is None or doc["path"] == path or doc["path"].startswith(folder))]
+        diagnostics = [d for d in code_drift(ctx.dataset_id, ctx.root, documents, changed[0], changed[1])
+                       if _in_scope(project_scope, d.path)]
+        result.update(git_range=git_range, changed=len(changed[1]))
+    else:
+        # Задача 11–12 плана multi-project: отчёт — только по владельцам в активных проектах.
+        diagnostics = [d for d in check_all(ctx.dataset_id, ctx.root, payload, only_path=path)
+                       if _in_scope(project_scope, d.path)]
     if severity:
         diagnostics = [d for d in diagnostics if d.severity == severity]
-    _emit_command_result(ctx, {"path": path, "stale": len(diagnostics)}, output,
+    result["stale"] = len(diagnostics)
+    _emit_command_result(ctx, result, output,
                          [d.to_dict() for d in diagnostics], scope_extra=_scope_meta(project_scope))
+
+
+def _git_range_changes(ctx: DatasetContext, git_range: str) -> tuple[Path, list[str]]:
+    """Repository root and ``git diff --name-only`` paths of ``git_range`` (read-only)."""
+    if git_range.startswith("-"):
+        raise TodocError("--git-range takes a revision range such as BASE..HEAD.", EXIT_USAGE, "usage.error")
+    backend = open_git(ctx.root)
+    toplevel = backend.toplevel()
+    if toplevel is None:
+        raise TodocError(f"Not inside a git work tree: {ctx.root}", EXIT_OPERATION, "staleness.git_unavailable")
+    names = backend.diff_names(git_range)
+    if names is None:
+        raise TodocError(f"git cannot resolve the range: {git_range}", EXIT_USAGE, "staleness.git_range_invalid")
+    return toplevel, names
 
 
 def _stale_ack(ctx: DatasetContext, ack_path: str, reason: str | None, apply_ack: bool,

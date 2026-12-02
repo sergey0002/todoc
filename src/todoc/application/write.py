@@ -402,7 +402,15 @@ def plan_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected
       отсутствие поля ``op`` = replace);
     - ``{"op": "insert_after", "line": N, "text": str | [str, ...]}`` — вставка
       после строки N (N=0 — в начало файла, N=len(lines) — в конец);
-    - ``{"op": "delete", "line": N[, "to": M]}`` — удаление строки N или диапазона N–M.
+    - ``{"op": "delete", "line": N[, "to": M]}`` — удаление строки N или диапазона N–M;
+    - ``{"op": "replace_section", "heading": "## Заголовок", "text": str | [str, ...]}`` —
+      замена тела раздела (заголовок остаётся, подразделы входят в тело);
+    - ``{"op": "append_section", "heading": "## Заголовок", "text": str | [str, ...]}`` —
+      дописывание в конец раздела, перед хвостом пустых строк.
+
+    Раздел ищется как в ``docs read --section`` (``section_bounds``): уровень + текст или
+    только текст заголовка; конец — перед следующим заголовком того же или более
+    высокого уровня.
     """
     target = root / rel_path
     if not within_root(root, target):
@@ -426,6 +434,9 @@ def plan_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected
             f"the current text has {len(lines)} lines")
     for op in ops:
         kind = op.get("op", "replace")
+        if kind in ("replace_section", "append_section"):
+            lines = _section_op(lines, kind, op)
+            continue
         try:
             line_no = int(op.get("line", 0))
             end = int(op.get("to", line_no)) if kind == "delete" else line_no
@@ -461,6 +472,43 @@ def plan_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected
     plan = WritePlan(dataset_id=dataset_id, target_path=rel_path, new_content=new_text, basis=basis,
                      expected_hash=current_hash, new_hash=_sha(new_text))
     return plan, original, updated_bumped
+
+
+def _op_lines(op: dict[str, Any], kind: str) -> list[str]:
+    texts = op.get("text", "")
+    if isinstance(texts, str):
+        texts = texts.splitlines() or [""]
+    if not isinstance(texts, list):
+        raise ValidationError(f"{kind} requires text or a list of lines.", "edit.invalid_patch")
+    return [str(x) for x in texts]
+
+
+def _section_op(lines: list[str], kind: str, op: dict[str, Any]) -> list[str]:
+    """``replace_section`` / ``append_section`` on the current lines (see ``plan_edit_ops``)."""
+    from todoc.adapters.formats.markdown import section_bounds
+
+    heading = op.get("heading")
+    if not isinstance(heading, str) or not heading.strip():
+        raise ValidationError(f"{kind} requires a heading.", "edit.invalid_patch")
+    texts = _op_lines(op, kind)
+    bounds = section_bounds("\n".join(lines) + "\n", heading)
+    if bounds is None:
+        raise ValidationError(f"Section not found: {heading}", "edit.section_not_found")
+    start, end = bounds  # 1-based, inclusive; ``start`` is the heading line
+    if kind == "replace_section":
+        while texts and not texts[0].strip():
+            texts.pop(0)
+        while texts and not texts[-1].strip():
+            texts.pop()
+        body = ["", *texts] if texts else []
+        if end < len(lines):
+            body.append("")
+        return [*lines[:start], *body, *lines[end:]]
+    last = end
+    while last > start and not lines[last - 1].strip():
+        last -= 1
+    insert = ["", *texts] if last == start else texts
+    return [*lines[:last], *insert, *lines[last:]]
 
 
 def apply_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected_hash: str | None = None,

@@ -21,8 +21,11 @@ from typing import Any
 from todoc.adapters.filesystem.scanner import atomic_write
 from todoc.errors import ValidationError
 
-ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects")
+ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects",
+                                    "agent.guidance_mode")
 _ALLOWED_LOG_LEVELS: tuple[str, ...] = ("off", "error", "warning", "notice", "all")
+#: ``skills read`` default mode (plan bmad-wave-planning-skills §4.2); ``--mode`` overrides it.
+_ALLOWED_GUIDANCE_MODES: tuple[str, ...] = ("auto", "compact", "guided")
 _MAX_VALUE = 256
 _MAX_KEYS = 200
 _MAX_BYTES = 64 * 1024
@@ -98,6 +101,10 @@ def _check_value(key: str, value: str) -> None:
     if key == "log.level" and value not in _ALLOWED_LOG_LEVELS:
         raise ValidationError(
             f"log.level должен быть одним из: {', '.join(_ALLOWED_LOG_LEVELS)}",
+            "state.invalid_value")
+    if key == "agent.guidance_mode" and value not in _ALLOWED_GUIDANCE_MODES:
+        raise ValidationError(
+            f"agent.guidance_mode должен быть одним из: {', '.join(_ALLOWED_GUIDANCE_MODES)}",
             "state.invalid_value")
 
 

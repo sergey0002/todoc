@@ -15,6 +15,7 @@ keeps a standard-valid ``name`` inside.
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field, replace
 from importlib import resources
 from pathlib import Path, PurePosixPath
@@ -30,6 +31,7 @@ from skill_manager import plan_attach as package_plan_attach
 from skill_manager import read_skill as package_read_skill
 
 from todoc.adapters.filesystem.ignore import IgnoreMatcher, load_ignore_matcher
+from todoc.adapters.filesystem.scanner import is_within_root
 from todoc.adapters.formats.markdown import parse_markdown
 from todoc.application.documents import normalize_scope
 from todoc.application.folder_config import load_folder_configs
@@ -198,6 +200,12 @@ class SkillRead:
     hash: str
     truncated: bool
     source_len: int
+    guided_example_included: bool = False
+
+
+#: Optional worked example of a skill, appended by ``skills read --mode guided`` (plan bmad §4.2).
+WORKED_EXAMPLE = "references/worked-example.md"
+GUIDANCE_MODES: tuple[str, ...] = ("auto", "compact", "guided")
 
 
 @dataclass
@@ -296,8 +304,14 @@ def find_layered_skill(ctx: Any, scope: Any, path: str) -> SkillLayer | None:
     return None
 
 
-def read_skill(ctx: Any, *, vault: str, path: str, line_range: str | None, budget: int) -> SkillRead:
-    """Один SKILL.md с проверкой: путь в vault, хеш при чтении, метаданные не сдвинулись."""
+def read_skill(ctx: Any, *, vault: str, path: str, line_range: str | None, budget: int,
+               guided: bool = False) -> SkillRead:
+    """Один SKILL.md с проверкой: путь в vault, хеш при чтении, метаданные не сдвинулись.
+
+    ``guided``: если рядом со SKILL.md есть ``references/worked-example.md`` (внутри vault),
+    он доклеивается через ``\\n\\n---\\n\\n`` до применения ``budget``. С ``line_range``
+    пример не доклеивается: явный диапазон строк — точечное чтение SKILL.md.
+    """
     vault = normalize_scope(vault)
     vault_root = resolve_output_within(ctx.root, vault)
     scope = normalize_scope(path)
@@ -308,7 +322,9 @@ def read_skill(ctx: Any, *, vault: str, path: str, line_range: str | None, budge
     skills_list, findings = scan_skills(vault_root)
     try:
         skill = resolve_skill(skills_list, findings, scope)
-        read = package_read_skill(vault_root, skill, line_range=line_range, budget=budget,
+        example = _worked_example(vault_root, skill.skill_md) if guided and line_range is None else None
+        read = package_read_skill(vault_root, skill, line_range=line_range,
+                                  budget=budget if example is None else sys.maxsize,
                                   parse_front_matter=_front_matter)
     except SkillError as exc:
         # the user-given path stays in the message, as todoc always reported it
@@ -317,9 +333,26 @@ def read_skill(ctx: Any, *, vault: str, path: str, line_range: str | None, budge
         if exc.code == "file.unreadable":
             raise IncompleteError(f"Could not read skill file: {path}", exc.code) from exc
         raise to_todoc_error(exc) from exc
+    if example is not None:
+        combined = f"{read.content}\n\n---\n\n{example}"
+        return SkillRead(skill_path=skill.path, skill_md=skill.skill_md, name=read.name,
+                         description=read.description, muted=skill.muted, content=combined[:budget],
+                         hash=read.hash, truncated=len(combined) > budget, source_len=len(combined),
+                         guided_example_included=True)
     return SkillRead(skill_path=skill.path, skill_md=skill.skill_md, name=read.name, description=read.description,
                      muted=skill.muted, content=read.content, hash=read.hash, truncated=read.truncated,
                      source_len=read.source_len)
+
+
+def _worked_example(vault_root: Path, skill_md: str) -> str | None:
+    """Text of the skill's worked example, or None when there is none (old skills stay valid)."""
+    target = (vault_root / skill_md).parent / WORKED_EXAMPLE
+    if not target.is_file() or not is_within_root(vault_root, target):
+        return None
+    try:
+        return target.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise IncompleteError(f"Could not read worked example: {WORKED_EXAMPLE}", "file.unreadable") from exc
 
 
 def plan_attach(root: Path, to_dir: str, *, force: bool) -> AttachPlan:

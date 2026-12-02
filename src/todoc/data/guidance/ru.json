@@ -43,6 +43,7 @@
   "usage.path_not_found": "Путь относителен DATA_ROOT и должен указывать на существующую папку датасета; проверьте путь через docs tree.",
   "explain.path_not_found": "Путь относителен DATA_ROOT: уберите префикс с именем корня и сверьтесь с docs tree; next_actions содержит исправленный argv.",
   "edit.expect_mismatch": "Строка не совпала с `expect`: перечитайте актуальный текст (docs read) и повторите патч; файл не изменён.",
+  "edit.section_not_found": "Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён.",
   "edit.line_out_of_range": "Номера строк относятся к состоянию после предыдущих операций; сверьтесь с `numbered` из preview и длиной файла.",
   "usage.missing_root": "Передайте --root с путём к датасету.",
   "query.namespace_mismatch": {
@@ -682,6 +683,9 @@
       "doc:state-storage"
     ]
   },
+  "staleness.code_changed": "Документ называет файлы, изменённые в диапазоне коммитов, а сам не менялся: сверьте описание с кодом и обновите документ (или убедитесь, что он по-прежнему верен).",
+  "staleness.git_range_invalid": "git не разрешил диапазон: передайте `БАЗА..HEAD` с существующей базой (ветка, тег или хэш коммита).",
+  "staleness.git_unavailable": "`stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`.",
   "staleness.anchor_unresolved": {
     "hint": "Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью).",
     "skills": [

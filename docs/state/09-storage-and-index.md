@@ -182,7 +182,24 @@ todoc stale --reanchor <владелец.md> [--only <путь зависимо�
 `staleness.reanchor_ambiguous`); тело и окончания строк сохраняются, `updated` бампается,
 history — с основанием `stale --reanchor`; поля `stale_ack_*` не меняются. JSON-владелец —
 `staleness.reanchor_unsupported`; нечего переписывать — `changes: []` с подсказкой
-`staleness.nothing_to_reanchor`. `--ack`, `--anchor`, `--reanchor` взаимоисключающие.
+`staleness.nothing_to_reanchor`. `--ack`, `--anchor`, `--reanchor`, `--git-range` взаимоисключающие.
+
+Дрейф описания относительно кода по диапазону коммитов (план bmad-wave-planning-skills, задача 2):
+
+```
+todoc stale --git-range <база>..HEAD [--path <документ или папка>] [--severity warning]
+```
+
+Только чтение. Берёт `git diff --name-only <диапазон>` из репозитория, в котором лежит
+DATA_ROOT. Изменённый путь, который является markdown-документом датасета, считается
+обновлённым документом; остальные пути с папкой (`src/pkg/mod.py`) — кодом. Документ, который
+упоминает путь кода дословно (`src/pkg/mod.py` или `../src/pkg/mod.py`, от корня репозитория),
+но сам в диапазоне не менялся, получает предупреждение `staleness.code_changed` (в `evidence`
+— упомянутые файлы, в `location.line` — первая строка упоминания). Голые имена в корне
+(`README.md`, `SKILL.md`) не учитываются: они совпадают со слишком многими файлами. `--path`
+сужает проверку до документа или папки (`--path state`). Результат: `git_range`, `changed`
+(число изменённых путей), `stale`. Вне рабочего дерева git — `staleness.git_unavailable`,
+неразрешимый диапазон — `staleness.git_range_invalid`.
 
 После `docs status --set --apply` и `docs edit --apply` (строки и метаданные) результат
 получает `dependents_drifted` — владельцев, чьи якоря на изменённый файл теперь дрейфуют

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from todoc.adapters.history.backends import EmbeddedBackend, resolve_backend
+from todoc.adapters.history.backends import EmbeddedBackend, GitBackend, resolve_backend
 from todoc.adapters.history.store import FileHistoryStore
 
 if TYPE_CHECKING:
@@ -37,6 +37,11 @@ def open_history_backend(root: Path, configured: str | None) -> tuple[HistoryBac
 
 def default_history_backend(root: Path) -> HistoryBackend:
     return EmbeddedBackend(root)
+
+
+def open_git(root: Path) -> GitBackend:
+    """Read-only git access for ``stale --git-range`` regardless of the configured history backend."""
+    return GitBackend(root)
 
 
 @dataclass(frozen=True)
