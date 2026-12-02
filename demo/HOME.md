@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [moc, содержимого, датасета]
 ---
 
@@ -29,7 +29,7 @@ tags: [moc, содержимого, датасета]
 [план мульти-проектного пространства](plan/multi-project-workspace.md).
 
 Счётчики `demo/` (`todoc types list`, `docs list`, `records list`): 496 документов, 216 записей;
-типы — 27 `dir_type`, 32 `doc_type`, 25 `entity_type`, 18 `relation_type`.
+типы — 27 `dir_type`, 33 `doc_type`, 25 `entity_type`, 18 `relation_type`.
 
 ## Нормативный слой
 

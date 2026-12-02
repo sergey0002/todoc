@@ -3,10 +3,10 @@ id: doc:plan/skill-manager.md
 title: "План: скил-менеджер (общий модуль управления скилами)"
 doc_type: plan
 lang: ru
-status: active
+status: done
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
-updated: 2026-12-01
+updated: 2026-12-02
 related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[folder-config]]", "[[agent-flow-queue]]", "[[multi-project-workspace]]", "[[bug-080-skills-error-codes-missing-guidance]]", "[[bug-081-skills-handlers-not-extracted-from-cli]]", "[[bug-082-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
 ---
 
@@ -1706,7 +1706,8 @@ category?, applies_to_tool?}], summary{errors, warnings, info}}`).
   `tools/linkcheck.py` = 0 broken; `tools/render_cli_reference.py --check` = 0;
   эталоны `tests/cli/golden/skills/` не менялись после Задачи 1.
 - skill-manager (`packages/skill-manager/`): pytest — 0 failed на 3.11 и 3.12; покрытие 100 % branch;
-  `mypy --strict` — 0 ошибок; тег `skill-manager-v0.1.0`, 0.1.0 опубликован; README содержит API,
+  `mypy --strict` — 0 ошибок; тег `skill-manager-v0.1.0`, 0.1.0 опубликован (отложено владельцем
+  2026-12-01, см. §8); README содержит API,
   политику разделения, semver и строгие проверки (`--strict`).
 - Одна копия механики: тест `test_single_copy_of_skill_logic` зелёный.
 - BUG-080, BUG-081 и BUG-083 — `status: fixed` с датой и коммитом.
@@ -2316,6 +2317,9 @@ preview, `--apply --fail-on high` → exit 5 `skills.scan_blocked`, без фл�
   `--lint` — 23 предупреждения (19 без примера, 3 без «когда применять», 1
   короткое описание).
 - Цели Cursor и Codex по-прежнему не делаются.
+- План переведён в `done` по решению владельца (2026-12-01): всё, кроме
+  релиза, выполнено; релиз 0.1.0 (тег и PyPI) не входит в закрытие и
+  делается отдельно, когда владелец решит публиковать.
 
 ### Ревизия 2 — аудит против CLI-архитектуры (2026-11-29)
 
