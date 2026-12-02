@@ -730,7 +730,7 @@
   "queue.path_invalid": "Путь файла очереди небезопасен (вне DATA_ROOT, служебный компонент или symlink). Укажите относительный POSIX-путь внутри корня, например queues/<id>.json.",
   "queue.binding_missing": "Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit.",
   "queue.binding_changed": "Содержимое привязанного источника изменилось относительно закреплённого hash. Это предупреждение; перепроверьте источник и при необходимости обновите pin через edit.",
-  "queue.binding_unsupported": "Тип привязки не поддерживается текущей версией (например agent_flow без адаптера). Привязка сохраняется как advisory и ничего не проверяет.",
+  "queue.binding_unsupported": "Тип привязки не поддерживается текущей версией (например ссылка на скил вне SKILL.md или небезопасный путь). Привязка сохраняется как advisory и ничего не проверяет.",
   "project.invalid_slug": "Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list.",
   "project.not_found": "Такого проекта нет в projects/. Посмотрите todoc project list или создайте его: todoc project init <slug>.",
   "project.exists": "Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug.",
@@ -952,6 +952,15 @@
   },
   "flows.bundle_conflict": {
     "hint": "Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
+  "flows.available": {
+    "hint": "У типа этого объекта есть агентные флоу (поле flows дескриптора). Предложите пользователю пройти подходящий: todoc flows step --id <flow> --save-cursor.",
     "skills": [
       "process/flow-runner"
     ],

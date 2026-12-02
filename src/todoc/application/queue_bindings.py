@@ -73,11 +73,10 @@ class _Resolver:
             return {'status': 'changed', 'expected': pinned, 'actual': expected, 'reason': 'pin_mismatch'}
         expected = pinned or expected
         kind = ref['kind']
-        if kind == 'agent_flow':
-            return {'status': 'unsupported', 'reason': 'capability_absent'}
-        if kind == 'record':
+        if kind in ('record', 'agent_flow'):
+            # Plan agent-flows §4.4: an agent_flow ref is a record of that type, pinned by hash.
             record = self.records.get(ref['record_id'])
-            if record is None:
+            if record is None or (kind == 'agent_flow' and record.get('entity_type') != 'agent_flow'):
                 return {'status': 'missing'}
             actual = self._read(record['path'])
             rel = record['path']
