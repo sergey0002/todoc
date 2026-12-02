@@ -35,7 +35,7 @@ FORMATS_ALL = ("json", "table", "markdown")
 _WRITE_COMMANDS = frozenset({
     "change apply", "change archive", "change open", "change revert",
     "docs edit", "docs flow render", "docs move", "docs mv", "docs new",
-    "fix", "history adopt", "history gc", "index rebuild", "interop export",
+    "fix", "history adopt", "history gc", "index rebuild", "interop export", "plan bind",
     "project add", "project focus", "project init", "project migrate-flat", "project remove", "project use",
     "queues create", "queues edit", "queues steps decide", "queues steps report", "queues steps retry",
     "queues types install",

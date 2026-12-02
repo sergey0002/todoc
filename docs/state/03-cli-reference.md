@@ -27,6 +27,8 @@ todoc --root demo docs list --type bug_report --status open --origin document
 todoc --root demo docs list --type idea --filter-fields
 todoc --root demo docs list --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document
 todoc --root demo plan portfolio --phase 'open|deferred'
+todoc --root demo plan bind --plan doc:plan/wave-01.md --idea doc:ideas/a.md --section Предложение --set-status planned
+todoc --root demo docs status --id doc:ideas/a.md --id doc:ideas/b.md --set planned
 todoc --root demo docs search --query 'единый cli' --tag-in 'cli|metadata' --limit 5
 todoc --root demo docs read --id doc:home --fields text --budget 500
 todoc --root demo skills --output markdown tree --view flat --fields name,path --limit 10

@@ -1,6 +1,6 @@
 # Полный справочник CLI
 
-Справочник сгенерирован из дерева Click. Листовых команд: 100.
+Справочник сгенерирован из дерева Click. Листовых команд: 101.
 
 Порядок опций, форматы ответа и примеры описаны в [контракте CLI](03-cli-reference.md).
 
@@ -53,6 +53,7 @@
 - [`log`](#log)
 - [`plan`](#plan)
 - [`plan apply`](#plan-apply)
+- [`plan bind`](#plan-bind)
 - [`plan portfolio`](#plan-portfolio)
 - [`project`](#project)
 - [`project add`](#project-add)
@@ -886,13 +887,16 @@ Usage: todoc docs status [OPTIONS]
 
   План «скилы-взаимодействия» З2: точечная замена строки статуса без перестройки документа,
   `updated:` бампается (единый писатель created/updated), history-ревизия. Документ без поля status
-  не получает его молча — set отказ (docs.no_status_field).
+  не получает его молча — set отказ (docs.no_status_field). Несколько `--id` (план bmad, задача 3):
+  validate-all-before-write — все документы и допустимость статуса проверяются до первой записи;
+  ответ получает список `items`.
 
 Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --id TEXT                       [required]
+  --id TEXT                       Документ; повторяемый — все проверяются до первой записи.
+                                  [required]
   --set TEXT                      Новое значение статуса (без --set — чтение).
   --preview
   --apply
@@ -1382,6 +1386,7 @@ Options:
 
 Commands:
   apply      Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+  bind       Bind ideas to a plan: covers, derived_from anchors and optional idea status...
   portfolio  Read-only overview of plans and ideas: comparable phases and plan/idea coverage...
 ```
 
@@ -1405,6 +1410,32 @@ Options:
                                   focus.
   --all-projects                  Read every project (read-only window).
   --no-core                       Do not join the core project implicitly.
+  --log-level off|error|warning|notice|all
+                                  Operational log level.
+  --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
+  --log-stderr                    Mirror operational JSONL log line to stderr.
+  --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --help                          Show this message and exit.
+```
+
+### plan bind
+
+```text
+Usage: todoc plan bind [OPTIONS]
+
+  Bind ideas to a plan: covers, derived_from anchors and optional idea status (preview by default).
+
+Options:
+  --root TEXT
+  --output [json|table|markdown]  [default: json]
+  --no-input
+  --plan TEXT                     Plan or roadmap document id.  [required]
+  --idea TEXT                     Idea document id (repeatable).  [required]
+  --section TEXT                  Anchor this idea section instead of the whole file.
+  --set-status TEXT               Also set this status on every idea.
+  --preview
+  --apply
+  --if-hash TEXT                  plan_hash from the preview (required with --apply).
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
