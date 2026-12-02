@@ -3,9 +3,9 @@ id: doc:ideas/typed-tree-projection.md
 title: "Идея: todoc tree — типизированная проекция дерева в CLI со схлопыванием промежуточных папок"
 doc_type: idea
 lang: ru
-status: captured
+status: planned
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-02
 tags: [ideas, idea, tree, hierarchy, cli, skills, navigation, иерархия]
 related: ["[[folder-config]]", "[[skills-engine]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]"]
 ---
