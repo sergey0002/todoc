@@ -155,9 +155,9 @@ todoc docs flow render|walk --id agent_flow:X   # существующие ко�
 
 **Файлы:** `cli.py` (`docs read`, `records read`, `types prompt`, `flows tree --for-type`), `queue_bindings.py`, `ru.json`; тесты в `tests/cli/test_flows_cli.py`, `tests/unit/test_queue_bindings.py`.
 
-- [ ] **Шаг 1: падающие тесты**: подсказка `flows.available` и `next_actions` у трёх команд чтения; выключенный флоу не предлагается; ссылки очереди `agent_flow` — `resolved | missing | changed`.
-- [ ] **Шаг 2: реализация** по §4.4.
-- [ ] **Шаг 3:** полный гейт; PR.
+- [x] **Шаг 1: падающие тесты**: подсказка `flows.available` и `next_actions` у трёх команд чтения; выключенный флоу не предлагается; ссылки очереди `agent_flow` — `resolved | missing | changed`.
+- [x] **Шаг 2: реализация** по §4.4.
+- [x] **Шаг 3:** полный гейт; PR.
 
 ### Задача 4: скил `flow-runner`, пилоты, документация, полевой прогон
 
@@ -189,6 +189,7 @@ todoc docs flow render|walk --id agent_flow:X   # существующие ко�
 - **Задача 1 (PR #162):** пакет `src/todoc/data/agent_flow/` (тип, схема, образец, 4 препромпта) ставится при `init` рядом с `work_queue`; `application/agent_flows.py` — проверка графа (коды §4.2) и перекрёстные проверки (`subflow`, скилы шагов в `skills/` и слоях проектов, поле `flows` дескрипторов) в `validate`; поле `flows` в `KIND_FIELDS` трёх видов типов с проверкой формы в `check-config`; витрина рисует `subflow` формой `[[…]]`. 10 юнит-тестов; полный прогон 3007 тестов, 100 % веток.
 - **Задача 2 (PR #163):** группа `todoc flows` — `types install` (общий установщик пакета с `work_queue`: `TypeBundle`, коды `flows.*`), `tree`, `step` (квиз, `subflow`, стек курсора `flow.active`, `return_to`, продолжение без `--id`), `clone` (`--path` в любую папку, в проектах — внутри фокус-проекта); `docs flow render|walk` принимают `agent_flow`; ключ стейта `flow.active`; подсказки 13 новых кодов в `guidance/ru.json`. В демо пакет поставлен `flows types install --apply`. Счётчики: 108 листовых, 38 верхнего уровня, 21 группа.
 - **Уточнение:** отказы `flows step` и `flows clone` — обычные коды (`flows.not_found`, `flows.disabled`, `flows.node_not_found`, `flows.no_cursor`); при шаге без `--save-cursor` стек считается от сохранённого, но не пишется.
+- **Задача 3 (PR #164):** `docs read` (по `doc_type` и `dir_type`), `records read` (по `entity_type`) и `types prompt --op read` добавляют элемент `guidance` `flows.available` со списком включённых флоу типа и `next_actions` `flows step --id …`; выключенные и несуществующие флоу не предлагаются, повторы схлопываются. Ссылки очередей `kind: agent_flow` разрешаются как записи `agent_flow` (`resolved | changed | missing`; запись другого типа — `missing`); подсказка `queue.binding_unsupported` больше не упоминает `agent_flow`.
 
 ### 8.1. Аудит идеи (2026-12-02)
 

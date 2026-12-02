@@ -211,3 +211,32 @@ def test_projects_window(projects_root):
     preview = body(run(projects_root, "flows", "clone", "--from", "agent_flow:billing-a", "--to", "agent_flow:c",
                        "--path", "flows/c.json", *scope))["data"]["result"]
     assert preview["plan"]["target_path"] == "projects/billing/flows/c.json"
+
+
+def offered(envelope):
+    items = [item for item in (envelope.get("guidance") or {}).get("items", []) if item["code"] == "flows.available"]
+    return [row["id"] for row in items[0]["flows"]] if items else []
+
+
+def test_reads_offer_the_type_flows(root):
+    type_json = root / ".todoc/doc_types/note/type.json"
+    descriptor = json.loads(type_json.read_text(encoding="utf-8"))
+    descriptor["flows"] = ["agent_flow:parent", "agent_flow:off", "agent_flow:parent"]
+    type_json.write_text(json.dumps(descriptor), encoding="utf-8")
+    entity_json = root / ".todoc/entity_types/agent_flow/type.json"
+    entity = json.loads(entity_json.read_text(encoding="utf-8"))
+    entity_json.write_text(json.dumps({**entity, "flows": ["agent_flow:child"]}), encoding="utf-8")
+    write(root, "notes/n.md", "---\ntitle: Заметка\ndoc_type: note\n---\n\n# Заметка\n")
+    read = body(run(root, "docs", "read", "--id", "doc:notes/n.md"))
+    assert offered(read) == ["agent_flow:parent"]
+    assert read["next_actions"][-1]["argv"][-3:] == ["step", "--id", "agent_flow:parent"]
+    budget = body(run(root, "docs", "read", "--id", "doc:notes/n.md", "--budget", "5"))
+    assert [item["code"] for item in budget["guidance"]["items"]] == ["docs.read.metadata_budget", "flows.available"]
+    assert offered(body(run(root, "records", "read", "--id", "agent_flow:parent"))) == ["agent_flow:child"]
+    assert offered(body(run(root, "records", "read", "--id", "flow:biz"))) == []
+    assert offered(body(run(root, "types", "prompt", "note", "--op", "read"))) == ["agent_flow:parent"]
+    assert offered(body(run(root, "types", "prompt", "note", "--op", "create"))) == []
+    assert offered(body(run(root, "types", "prompt", "adr", "--op", "read"))) == []
+    descriptor["flows"] = ["agent_flow:off"]
+    type_json.write_text(json.dumps(descriptor), encoding="utf-8")
+    assert offered(body(run(root, "types", "prompt", "note", "--op", "read"))) == []

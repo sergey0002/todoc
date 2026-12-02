@@ -2596,6 +2596,8 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
                      "--budget", str(budget), "--fields", ",".join(omitted)],
             "purpose": "docs.read.metadata_budget",
         }]
+    _attach_offered_flows(response, *_offered_flows(ctx, payload, [("doc_type", doc["doc_type"]),
+                                                                   ("dir_type", doc.get("dir_type"))]))
     emit(response, output)
 
 
@@ -3817,7 +3819,9 @@ def records_read(roots: tuple[str, ...], output: str, no_input: bool, record_id:
     result = {"record_id": record_id, "path": record["path"], "data": data, "mentioned_in": mentioned_in}
     if project_scope.layout == "projects":
         result["project"] = project_of(record["path"])
-    emit(Envelope.result(meta, result, diagnostics=diagnostics), output)
+    envelope = Envelope.result(meta, result, diagnostics=diagnostics)
+    _attach_offered_flows(envelope, *_offered_flows(ctx, payload, [("entity_type", record["entity_type"])]))
+    emit(envelope, output)
 
 
 # --- план «Интероп-экспорты» З2: записи → внешние форматы (derived-артефакты) --
@@ -4427,9 +4431,15 @@ def types_prompt(type_id: str, operation: str, roots: tuple[str, ...], output: s
                     f"(expected {path.name if path is not None else 'prompts/'}",
                     "types.prompt_missing")
             text = path.read_text(encoding="utf-8")
-            _emit_command_result(ctx, {"type_id": type_id, "kind": kind, "operation": operation,
+            result = {"type_id": type_id, "kind": kind, "operation": operation,
                       "path": f".todoc/{type_kind_dir(ctx.dataset, kind)}/{type_id}/prompts/{operation}.md",
-                      "prompt": text, "chars": len(text)}, output)
+                      "prompt": text, "chars": len(text)}
+            envelope = Envelope.result({"command": "types prompt",
+                                        "scope": {"dataset_id": ctx.dataset_id, "root": str(ctx.root)}}, result)
+            if operation == "read" and store[type_id].get("flows"):
+                _attach_offered_flows(envelope, *_offered_flows(ctx, ctx.read_index(sections=("records",)),
+                                                                [(kind, type_id)]))
+            emit(envelope, output)
             return
     raise ValidationError(f"Unknown type: {type_id}", "types.unknown")
 
@@ -5448,6 +5458,39 @@ def _flows_by_type(ctx: DatasetContext) -> dict[str, list[str]]:
     for _kind, type_id, _path, flow_id in declared_flows(rows):
         offered.setdefault(flow_id, []).append(type_id)
     return {flow_id: list(dict.fromkeys(type_ids)) for flow_id, type_ids in offered.items()}
+
+
+def _offered_flows(ctx: DatasetContext, payload: dict[str, Any],
+                   types: list[tuple[str, str | None]]) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    """Plan agent-flows §4.4: enabled flows a read object's types offer — a guidance item and step actions.
+
+    ``types`` are ``(kind, type_id)`` pairs (a document passes its doc_type and
+    dir_type). Nothing is returned when no type declares ``flows``.
+    """
+    registry = ctx.registry_types
+    stores = {"dir_type": registry.dir_types, "doc_type": registry.doc_types, "entity_type": registry.entity_types}
+    wanted = [flow for kind, type_id in types if type_id
+              for flow in (stores[kind].get(type_id) or {}).get("flows") or []]
+    records = _flow_records(payload) if wanted else {}
+    flows_ = []
+    for flow_id in dict.fromkeys(wanted):
+        data = (records.get(flow_id) or {}).get("data")
+        if data is not None and data.get("enabled", True) is not False:
+            flows_.append({"id": flow_id, "title": data.get("title"), "description": data.get("description")})
+    if not flows_:
+        return None, []
+    item = {**guidance_for([], codes=("flows.available",))["items"][0], "flows": flows_}
+    actions = [{"argv": ["todoc", "--root", str(ctx.root), "flows", "step", "--id", row["id"]],
+                "purpose": f"Агентный флоу: {row['title']}"} for row in flows_]
+    return item, actions
+
+
+def _attach_offered_flows(envelope: Envelope, item: dict[str, Any] | None, actions: list[dict[str, Any]]) -> None:
+    """``Envelope.result`` always carries a guidance block; the offer joins its items."""
+    if item is None:
+        return
+    envelope.guidance["items"].append(item)
+    envelope.next_actions = list(envelope.next_actions or []) + actions
 
 
 @flows_types.command("install", cls=UnifiedCommand)

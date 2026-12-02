@@ -116,12 +116,12 @@ def test_binding_missing_changed_unsupported(root):
             {'kind': 'file', 'path': 'absent.txt'}, {'kind': 'file', 'path': 'tasks'},
             {'kind': 'agent_flow', 'record_id': 'agent_flow:x', 'hash': 'sha256:' + '2' * 64},
             {'kind': 'record', 'record_id': 'flow:f'}, {'kind': 'record', 'record_id': 'flow:none'}]
-    q['tree']['nodes'][0]['input_refs'] = refs
+    not_a_skill = {'kind': 'skill', 'vault': 'skills', 'path': 'ops/deploy/README.md', 'hash': 'sha256:' + '5' * 64}
+    q['tree']['nodes'][0]['input_refs'] = refs + [not_a_skill]
     unsafe = {'kind': 'file', 'path': '../escape.txt'}
     ctx = resolve_queue_context(root, q, RECORDS, extra_refs=[unsafe, refs[0]])
     statuses = [ctx['references'][reference_key(ref)]['status'] for ref in refs + [unsafe]]
-    assert statuses == ['resolved', 'changed', 'missing', 'missing', 'unsupported', 'resolved', 'missing', 'unsupported']
-    assert ctx['references'][reference_key(refs[4])]['reason'] == 'capability_absent'
+    assert statuses == ['resolved', 'changed', 'missing', 'missing', 'missing', 'resolved', 'missing', 'unsupported']
     blockers = {b['code'] for b in queue_status(q, ctx)['steps'][0]['blockers']}
     assert {'queue.reference_changed', 'queue.reference_missing', 'queue.reference_unsupported'} <= blockers
     pinned = queue(based_on=[{'ref': refs[1], 'hash': 'sha256:' + '3' * 64}])
@@ -179,3 +179,21 @@ def test_collect_refs_skips_opaque_parts():
     value = {'tree': {'nodes': [{'props': {'extensions': {'x': ref}}, 'input_refs': [ref]}]},
              'receipts': [{'result': ref}], 'actor': {'kind': 'agent', 'id': 'a'}}
     assert collect_refs(value) == [ref]
+
+
+def test_agent_flow_refs_resolve_as_records(root):
+    """Plan agent-flows §4.4: kind agent_flow is a record of that type, pinned by hash."""
+    path = root / 'harness/a.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('{"record_id": "agent_flow:a"}\n', encoding='utf-8')
+    digest = 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest()
+    records = RECORDS + [{'record_id': 'agent_flow:a', 'entity_type': 'agent_flow', 'path': 'harness/a.json',
+                          'data': {}}]
+    refs = [{'kind': 'agent_flow', 'record_id': 'agent_flow:a', 'hash': digest},
+            {'kind': 'agent_flow', 'record_id': 'agent_flow:a', 'hash': 'sha256:' + '4' * 64},
+            {'kind': 'agent_flow', 'record_id': 'flow:f', 'hash': digest}]
+    q = queue()
+    q['tree']['nodes'][0]['input_refs'] = refs
+    ctx = resolve_queue_context(root, q, records)
+    assert [ctx['references'][reference_key(ref)]['status'] for ref in refs] == ['resolved', 'changed', 'missing']
+    assert ctx['readset']['harness/a.json'] == digest
