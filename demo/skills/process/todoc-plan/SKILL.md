@@ -4,10 +4,10 @@ title: "Скил: идея → план → задачи"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-02
 tags: [skill, agent-skill, plan, tasks]
 name: todoc-plan
-description: "Use when the user approves an idea for implementation («make a plan», «let's do it») or asks to break an approved plan into tasks. Checks the idea readiness (open questions), creates a plan doc of type plan with spec link and derived_from edge, sets idea status planned, creates task records with implements edges and subtask_of for children."
+description: "Use when the user approves an idea for implementation («make a plan», «let's do it») or asks to break an approved plan into tasks. Checks the idea readiness (open questions), creates a plan doc of type plan with spec link and derived_from edge, sets idea status planned, creates task records with implements edges and subtask_of for children. Two or more related ideas route to the process/bmad skills (Standard: bmad-wave-plan; Full Portfolio: bmad-architecture-spine, bmad-slice-roadmap, bmad-wave-plan)."
 ---
 # Скил: идея → план → задачи
 
@@ -16,8 +16,17 @@ description: "Use when the user approves an idea for implementation («make a pl
 - Пользователь одобрил идею к реализации («делаем план», «берём в работу») — создание плана.
 - Просит разбить одобренный план на задачи — task-записи с рёбрами.
 - Не использовать для: захвата новой идеи (`todoc-capture`) и исполнения существующего плана (`todoc-execute`).
+- Две и больше связанных идеи или сквозные развилки — выбрать маршрут `Standard` / `Full Portfolio` (ниже) и перейти в скилы `process/bmad`.
 
 ## Procedure
+
+**Маршрут (выбрать до шага 0, по числу идей и развилкам):**
+
+- `Quick` — одна идея: остаться в этом скиле, шаги 0–5 ниже.
+- `Standard` — две–четыре понятные связанные идеи без архитектурных развилок: сразу один план волны по `bmad-wave-plan` (`todoc skills read --root KB --path process/bmad/bmad-wave-plan`), без отдельных хребта и дорожной карты.
+- `Full Portfolio` — пять и больше идей или сквозные развилки (формат индекса и хранилища, поля front matter, имена типов, флаги CLI, правила): `bmad-architecture-spine` → `bmad-slice-roadmap` → `bmad-wave-plan` для ближайшей волны.
+- Сырая идея с дырами («кто страдает и как поймём, что стало лучше» не отвечено) — до любого маршрута `bmad-forge-idea`.
+- Не загонять простую задачу в полный цикл: маршрут выбирается по фактам (`todoc plan portfolio --root KB --phase open`), а при сомнении между двумя — более лёгкий.
 
 0. Перед новым планом найти существующие по компоненту и симптому через `docs search --type plan --query ...`; читать нужные разделы. Сопоставить требования с задачами. Если они покрыты — дополнить критерии приёмки и дать ссылку, не создавать параллельный backlog. Пробелы включить в задачи владельца; новый план нужен для самостоятельного результата или явно выбранной отдельной поставки.
    Пример: BUG‑022 закрыт в [выпуске единого CLI](../../../notes/unified-cli-release.md). Исследование metadata-overview имеет статус superseded.
