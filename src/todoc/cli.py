@@ -41,7 +41,7 @@ from todoc.application.flow_view import build_flow_view
 from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl,
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
-from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, folder_tree,
+from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, within_any, folder_tree,
                                          folders_with_documents, list_documents, matching_documents,
                                          normalize_scope, tag_filter_terms,
                                          normalize_scopes, project_document,
@@ -310,6 +310,22 @@ def _scoped_within(ctx: DatasetContext, scope: EffectiveScope, within_paths: tup
                                      "usage.path_not_found")
             out.extend(expanded)
     return tuple(dict.fromkeys(out))
+
+
+def _records_within(ctx: DatasetContext, scope: EffectiveScope, within: str | None, archive_scope: str | None,
+                    explicit: bool) -> tuple[tuple[str, ...] | None, str | None]:
+    """``records list|query --within``: subtree paths and the archive scope they allow (plan folderize, task 1).
+
+    Like ``docs search``: a folder inside an archive needs an explicit ``--scope``;
+    in a ``projects`` dataset the path is project-relative (``_scoped_within``).
+    """
+    if within is None:
+        return None, archive_scope
+    paths = _scoped_within(ctx, scope, normalize_scopes(within))
+    folders = ctx.read_index(sections=("folders",))["folders"]
+    effective = resolve_archive_scope(archive_scope if explicit else None, explicit_scope=explicit,
+                                      within_paths=paths, folder_types={f["path"]: f["dir_type"] for f in folders})
+    return paths, effective
 
 
 def _in_scope(scope: EffectiveScope, rel_path: str) -> bool:
@@ -3331,6 +3347,7 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--since", default=None)
 @click.option("--until", default=None)
 @click.option("--relation", default=None)
+@click.option("--within", default=None, help="Only records under these folders, separated by |.")
 @click.option("--limit", type=click.IntRange(1, 1000), default=200)
 @click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
@@ -3342,7 +3359,7 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 @click.option("--cursor")
 def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None,
                  entity_type_deprecated: str | None, archive_scope: str, since: str | None,
-                 until: str | None, relation: str | None, limit: int,
+                 until: str | None, relation: str | None, within: str | None, limit: int,
                  attributes: tuple[tuple[str, str], ...], filter_file: Path | None,
                  tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
                  include: str | None, exclude: str | None, cursor: str | None) -> None:
@@ -3357,8 +3374,11 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
     if until:
         filters.setdefault("date", {})["$lte"] = until
     project_scope = _scope(ctx)
+    explicit = click.get_current_context().get_parameter_source("archive_scope") != click.core.ParameterSource.DEFAULT
+    within_paths, archive_scope = _records_within(ctx, project_scope, within, archive_scope, explicit)
     scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), archive_scope)
-                      and _in_scope(project_scope, r["path"])]
+                      and _in_scope(project_scope, r["path"])
+                      and (within_paths is None or within_any(r["path"], within_paths))]
     candidates, predicate = _select_records(ctx, scoped_records, entity_type,
                                              attributes, filter_file, tag_in, tag_all)
     if relation:
@@ -3373,8 +3393,8 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
     except TypeError as exc:
         raise ValidationError(f"Cannot compare record dates: {exc}", "filter.invalid") from exc
     _emit_records_page(ctx, payload, items, "records list", output, limit, cursor, view,
-                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate],
-                       project_scope=project_scope)
+                       include, exclude, [entity_type, archive_scope, since, until, relation, predicate, within_paths],
+                       project_scope=project_scope, within=within_paths)
 
 
 @records.command("status", cls=UnifiedCommand)
@@ -3458,6 +3478,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
               help="Archive visibility scope (overrides QuerySpec scope; default: active).")
 @click.option("--as-of", "as_of", default=None, help="Только записи, бывшие правдой на этот момент.")
+@click.option("--within", default=None, help="Only records under these folders, separated by |.")
 @click.option("--attribute", "attributes", type=(str, str), multiple=True)
 @click.option("--filter-file", type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--tag-in", multiple=True, help="Match at least one tag, separated by |.")
@@ -3467,11 +3488,12 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 @click.option("--exclude-fields", "exclude")
 @click.option("--cursor")
 def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_file: str | None,
-                  archive_scope: str | None, as_of: str | None, attributes: tuple[tuple[str, str], ...],
+                  archive_scope: str | None, as_of: str | None, within: str | None,
+                  attributes: tuple[tuple[str, str], ...],
                   filter_file: Path | None, tag_in: tuple[str, ...], tag_all: tuple[str, ...], view: str,
                   include: str | None, exclude: str | None, cursor: str | None) -> None:
     """Run a saved QuerySpec and optional metadata conditions."""
-    if query_file is None and not any((attributes, filter_file, tag_in, tag_all, archive_scope)):
+    if query_file is None and not any((attributes, filter_file, tag_in, tag_all, archive_scope, within)):
         raise TodocError("Pass --query-file or a metadata filter.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
     spec = _query_spec(query_file) if query_file is not None else {}
@@ -3479,8 +3501,11 @@ def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_fil
     _require_record_type(ctx, spec.get("entity_type"))
     payload = ctx.read_index(sections=("records",))
     project_scope = _scope(ctx)
+    within_paths, eff_scope = _records_within(ctx, project_scope, within, eff_scope,
+                                              archive_scope is not None or "scope" in spec)
     scoped_records = [r for r in payload["records"] if matches_scope(bool(r.get("archived", False)), eff_scope)
-                      and _in_scope(project_scope, r["path"])]
+                      and _in_scope(project_scope, r["path"])
+                      and (within_paths is None or within_any(r["path"], within_paths))]
     candidates, predicate = _select_records(ctx, scoped_records, spec.get("entity_type"),
                                              attributes, filter_file, tag_in, tag_all)
     try:
@@ -3491,8 +3516,9 @@ def records_query(roots: tuple[str, ...], output: str, no_input: bool, query_fil
     except TypeError as exc:
         raise ValidationError(f"Cannot compare QuerySpec operands: {exc}", "query.invalid_file") from exc
     _emit_records_page(ctx, payload, items, "records query", output, spec.get("limit", 200), cursor, view,
-                       include, exclude, [spec.get("entity_type"), spec.get("filters"), eff_scope, as_of, predicate],
-                       as_of=as_of, project_scope=project_scope)
+                       include, exclude, [spec.get("entity_type"), spec.get("filters"), eff_scope, as_of, predicate,
+                                          within_paths],
+                       as_of=as_of, project_scope=project_scope, within=within_paths)
 
 
 def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
@@ -3505,10 +3531,13 @@ def _single_context(roots: tuple[str, ...], namespace: str) -> DatasetContext:
 def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list[dict[str, Any]],
                        command: str, output: str, limit: int, cursor: str | None, view: str,
                        include: str | None, exclude: str | None, selection: list[Any], *,
-                       as_of: str | None = None, project_scope: EffectiveScope | None = None) -> None:
+                       as_of: str | None = None, project_scope: EffectiveScope | None = None,
+                       within: tuple[str, ...] | None = None) -> None:
     meta = _collection_meta(command, view)
     meta["actual_view"] = "flat"
     meta["scope"] = {"dataset_id": ctx.dataset_id}
+    if within is not None:
+        meta["scope"]["within"] = within[0] if len(within) == 1 else list(within)
     scoped = project_scope is not None and project_scope.layout == "projects"
     if scoped:
         meta["scope"].update(_scope_meta(project_scope))
