@@ -704,6 +704,13 @@ def create_document_plan(dataset: dict[str, Any], doc_types: dict[str, Any], doc
     if existing_paths is not None and target_path in existing_paths:
         raise ConflictError(f"Target already exists: {target_path}", "docs.target_exists")
     content = render_template(template_text, values or {}) if template_text else f"# {title}\n\n"
+    if content.lstrip("\ufeff").split("\n", 1)[0].rstrip("\r") == "---":
+        # BUG-085: движок пишет front matter сам; блок из шаблона оказался бы вторым,
+        # в теле документа, а его ключи (name/description скила) — потеряны для индекса.
+        raise ValidationError(
+            f"The template of {doc_type_id!r} starts with its own front matter; the engine writes "
+            "front matter itself — remove the block from the template and pass custom fields "
+            "with --attributes-file.", "types.template_invalid")
     if not content.endswith("\n"):
         content += "\n"
     # План doc-tags З3: движок — единственный писатель created/updated; docs new

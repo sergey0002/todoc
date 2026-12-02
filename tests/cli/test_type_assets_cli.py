@@ -452,3 +452,21 @@ def test_doc_type_schema_and_status_apply_to_creates_and_metadata_edits(root, tm
     result = _run(CliRunner(), ["--root", str(root), "docs", "edit", "--id", "doc:spec.md",
                                 "--patch-file", str(patch)])
     assert result.exit_code == 0, result.exception
+
+
+def test_docs_new_refuses_a_template_with_its_own_front_matter(root):
+    # BUG-085: шаблон с блоком --- давал второй front matter в теле документа.
+    _add_doc_type(root, "spec", {"schema_version": 1, "type_id": "spec", "version": "0.1", "kind": "doc_type",
+                                 "description": "spec", "format": "markdown", "template": "template.md"},
+                  "---\nname: {title}\n---\n\n# {title}\n")
+    result = _run(CliRunner(), ["--root", str(root), "docs", "new", "--apply", "--title", "T",
+                                "--type", "spec", "--dir", "specs", "--output", "json"])
+    assert result.exception.code == "types.template_invalid"
+    assert "front matter" in result.exception.message and not (root / "specs").exists()
+
+
+def test_demo_templates_carry_no_front_matter():
+    demo = Path(__file__).resolve().parents[2] / "demo" / ".todoc" / "doc_types"
+    starts = {path.parent.name for path in demo.glob("*/template.*")
+              if path.read_text(encoding="utf-8").lstrip("\ufeff").startswith("---")}
+    assert starts == set()
