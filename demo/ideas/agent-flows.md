@@ -3,9 +3,9 @@ id: doc:ideas/agent-flows.md
 title: "Идея: агентные флоу (agent_flow) — исполняемые деревья решений для агента поверх flow, квиз из рёбер и скил flow-runner"
 doc_type: idea
 lang: ru
-status: captured
+status: planned
 created: 2026-11-27
-updated: 2026-11-30
+updated: 2026-12-02
 tags: [ideas, idea, agent-flow, flow, quiz, harness, skills, cli]
 related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[multi-project-workspace]]", "[[cli-model-guidance-and-hint-catalog]]", "[[decision-tree-formats]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
