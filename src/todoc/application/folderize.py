@@ -308,3 +308,47 @@ def plan_summary(plan: FolderizePlan, *, limit: int = 20) -> dict[str, Any]:
             "files": [{"path": f.path, "before_hash": digest(f.before), "after_hash": digest(f.after)}
                       for f in move.files[:limit]],
             "new_stale": list(move.new_stale)}
+
+
+def remove_empty_folder(root, folder: str | None) -> bool:
+    """Remove ``folder`` if it is a real directory with nothing left in it."""
+    if not folder:
+        return False
+    path = root / folder
+    try:
+        if path.is_symlink() or not path.is_dir() or any(path.iterdir()):
+            return False
+        path.rmdir()
+    except OSError:
+        return False
+    return True
+
+
+def apply_folderize(ctx, plan: FolderizePlan, *, if_plan_hash: str) -> dict[str, Any]:
+    """Recompute on the live corpus under ``move.lock`` and commit one ``doc.folderize`` event."""
+    from uuid import uuid4
+    from todoc.adapters.filesystem.locks import directory_lock
+    from todoc.application.move import commit_files, today
+    if not if_plan_hash:
+        raise TodocError("Apply requires --if-hash from preview.", 2, "usage.error")
+    with directory_lock(ctx.root / ".todoc/locks/move.lock"):
+        live = fresh_context(ctx)
+        payload = live.read_index()
+        if (plan.move.dataset_id != live.dataset_id or plan.move.corpus_digest != payload["corpus_digest"]
+                or plan.move.planned_on != today() or plan.plan_hash != if_plan_hash):
+            raise ConflictError("Preview is stale; request a new preview.", "folderize.plan_stale")
+        candidate = plan_folderize(live, path=plan.move.source, **plan.options)
+        if candidate.plan_hash != if_plan_hash:
+            raise ConflictError("Plan differs from live computation.", "folderize.plan_stale")
+        try:
+            result = commit_files(live, candidate.move.files, kind="doc.folderize",
+                                  change_id="folderize:" + uuid4().hex)
+        except TodocError as exc:
+            if not getattr(exc, "result", {}).get("committed"):
+                remove_empty_folder(live.root, candidate.folder)   # rollback leaves the new folder empty
+            raise
+    move = candidate.move
+    return {**result, "plan_hash": if_plan_hash, "kind": candidate.kind, "source": move.source,
+            "target": move.target, "folder": candidate.folder, "config_path": candidate.config_path,
+            "old_id": move.old_id, "new_id": move.new_id, "record_id": candidate.record_id,
+            "rewrites": move.rewrites, "new_stale": list(move.new_stale)}
