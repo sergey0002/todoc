@@ -1,20 +1,28 @@
 """``todoc folderize``: a document or record becomes a same-named folder (plan folderize-implementation).
 
-Task 2: the folder self-description. ``build_folder_config`` derives ``.config.json``
+The folder self-description: ``build_folder_config`` derives ``.config.json``
 deterministically from the entity's own metadata (front matter or record fields)
 and ``render_folder_config`` checks the future file with the very function
 ``validate`` uses (``check_config_text``), before anything is written.
+
+The plan: ``plan_folderize`` is ``docs move`` to ``<parent>/<stem>/<stem>.<ext>``
+through the shared relocation planner, allowed to create exactly that folder
+and to add its ``.config.json`` as a control file of the same change set.
 """
 from __future__ import annotations
 
 import json
 import re
+from dataclasses import dataclass
+from pathlib import PurePosixPath
 from typing import Any
 
 from todoc.application.folder_config import (
     _DESCRIPTION_MAX, _LANG_MAX, _TAG_MAX, _TITLE_MAX, check_config_text,
 )
-from todoc.errors import ValidationError
+from todoc.application.move import MoveFile, MovePlan, checked_path, digest, fresh_context, plan_relocation
+from todoc.application.paging import selection_key
+from todoc.errors import ConflictError, TodocError, ValidationError
 
 _LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
 _WIKILINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
@@ -162,3 +170,141 @@ def render_folder_config(rel_cfg: str, config: dict[str, Any]) -> bytes:
     if errors:
         raise _invalid("; ".join(f"{d['code']}: {d['message']}" for d in errors))
     return text.encode("utf-8")
+
+
+CONFIG_NAME = ".config.json"
+
+
+@dataclass(frozen=True)
+class FolderizePlan:
+    move: MovePlan
+    kind: str
+    folder: str
+    config_path: str
+    config: dict[str, Any]
+    type_pinned: bool
+    record_id: str | None
+    options: dict[str, Any]
+
+    @property
+    def plan_hash(self) -> str:
+        return selection_key([1, "folderize", self.move.plan_hash, self.kind, self.config_path])
+
+
+def _unsupported(message: str) -> ValidationError:
+    return ValidationError(message, "folderize.source_unsupported")
+
+
+def _resolve(payload: dict, root, path: str | None, entity_id: str | None) -> tuple[dict, dict | None]:
+    if (path is None) == (entity_id is None):
+        raise TodocError("Choose exactly one of --id and --path.", 2, "usage.error")
+    if path is not None:
+        checked_path(root, path)
+        docs = [d for d in payload["documents"] if d["path"] == path]
+    else:
+        owner = next((r["path"] for r in payload["records"] if r["record_id"] == entity_id), None)
+        docs = [d for d in payload["documents"] if d["document_id"] == entity_id or d["path"] == owner]
+    if len(docs) != 1:
+        raise ValidationError("Nothing to folderize at this path or id.", "folderize.source_not_found")
+    doc = docs[0]
+    name = PurePosixPath(doc["path"]).name
+    if name == "SKILL.md":
+        raise _unsupported("A skill folder is already its own unit; SKILL.md cannot be folderized.")
+    if doc["format"] not in ("markdown", "json"):
+        raise _unsupported("Only Markdown documents and single-record JSON files can be folderized.")
+    if doc["status"] != "ok":
+        raise ValidationError("Source is not readable.", "move.source_unreadable")
+    record = None
+    if doc["format"] == "json":
+        owned = [r for r in payload["records"] if r["path"] == doc["path"]]
+        if len(owned) != 1:
+            raise _unsupported("A JSON file is folderized only when it holds exactly one record.")
+        record = owned[0]
+    return doc, record
+
+
+def plan_folderize(ctx, *, path: str | None = None, entity_id: str | None = None, title: str | None = None,
+                   description: str | None = None, aliases: str | None = None, order: int | None = None,
+                   keep_id: bool = False) -> FolderizePlan:
+    """Plan turning one document or record into a same-named folder (read-only)."""
+    from todoc.adapters.filesystem.ignore import load_ignore_matcher
+    from todoc.adapters.formats.markdown import parse_markdown
+    from todoc.application.folder_config import load_folder_configs
+    from todoc.application.write_guard import guard_source_changes
+    ctx = fresh_context(ctx)
+    payload = ctx.read_index()
+    doc, record = _resolve(payload, ctx.root, path, entity_id)
+    record_id = record["record_id"] if record is not None else None
+    if any(d["severity"] == "error" for d in payload["diagnostics"]):
+        raise ValidationError("Fix dataset errors before folderizing.", "move.baseline_invalid")
+    if record_id is not None and keep_id:
+        raise TodocError("--keep-id applies to Markdown documents only: a record keeps its record_id anyway.",
+                         2, "usage.error")
+    source = PurePosixPath(doc["path"])
+    parent = source.parent.as_posix()
+    folder = source.stem if parent == "." else f"{parent}/{source.stem}"
+    if source.parent.name == source.stem:
+        raise ConflictError(f"{source} already lives in its own folder.", "folderize.already_folderized")
+    target = f"{folder}/{source.name}"
+    config_path = f"{folder}/{CONFIG_NAME}"
+    checked_path(ctx.root, target, portable=True)
+    if (ctx.root / folder).exists() or (ctx.root / folder).is_symlink():
+        raise ConflictError(f"{folder} already exists.", "folderize.target_exists")
+    matcher = load_ignore_matcher(ctx.root)[0]
+    if (matcher.is_ignored(folder, is_dir=True) or matcher.is_ignored(target)
+            or matcher.is_ignored(config_path)):
+        raise ValidationError(f"{folder} is excluded by .todocignore: the entity would leave the index.",
+                              "folderize.target_ignored")
+    if record is None:
+        text = (ctx.root / doc["path"]).read_bytes().decode("utf-8")
+        meta, body = parse_markdown(text).front_matter, text
+    else:
+        meta, body = record.get("data") or {}, None
+    config = build_folder_config(meta, body, source.stem, title=title, description=description,
+                                 aliases=aliases, order=order)
+    data = render_folder_config(config_path, config)
+    wanted = {alias.casefold() for alias in (aliases or "").split("|") if alias}
+    if wanted:
+        configs = load_folder_configs(ctx.root, ignore_matcher=matcher)[0]
+        for other in sorted(configs):
+            clash = sorted(a for a in configs[other].aliases if a.casefold() in wanted)
+            if clash:
+                raise ValidationError(f"alias «{clash[0]}» already names folder {other}.", "folderize.alias_collision")
+    control = (MoveFile(config_path, None, data),)
+    pinnable = doc["format"] == "markdown" and doc["doc_type"] != "unknown" and "doc_type" not in meta
+
+    def relocation(pin: bool) -> MovePlan:
+        return plan_relocation(ctx, payload, doc, target, keep_id=keep_id, pin_type=pin,
+                               create_dir=folder, control=control)
+    try:
+        move = relocation(False)
+        pin = move.new_type != move.old_type
+    except ValidationError as exc:
+        if exc.code != "move.validation_failed" or not pinnable:
+            raise
+        pin = True  # the unpinned type change itself broke validation
+    if pin and pinnable:
+        move = relocation(True)
+    if move.new_type != move.old_type:
+        raise ValidationError(f"{source}: type {move.old_type} would become {move.new_type} in the folder.",
+                              "folderize.type_changed")
+    primary = tuple(f.path for f in move.files if f.before is None or f.after is None)
+    guard_source_changes(((f.path, f.before, f.after) for f in move.files), route="move", primary=primary)
+    return FolderizePlan(move, "record" if record_id else "document", folder, config_path, config,
+                         pin and pinnable, record_id,
+                         {"title": title, "description": description, "aliases": aliases, "order": order,
+                          "keep_id": keep_id})
+
+
+def plan_summary(plan: FolderizePlan, *, limit: int = 20) -> dict[str, Any]:
+    """The ``data.result`` fields of a folderize preview (§4.1 of the plan)."""
+    move = plan.move
+    return {"plan_hash": plan.plan_hash, "kind": plan.kind, "source": move.source, "target": move.target,
+            "folder": plan.folder, "config_path": plan.config_path, "config": plan.config,
+            "old_id": move.old_id, "new_id": move.new_id, "record_id": plan.record_id,
+            "old_type": move.old_type, "new_type": move.new_type, "type_pinned": plan.type_pinned,
+            "rewrites": move.rewrites, "files_total": len(move.files),
+            "files_returned": min(limit, len(move.files)), "files_truncated": len(move.files) > limit,
+            "files": [{"path": f.path, "before_hash": digest(f.before), "after_hash": digest(f.after)}
+                      for f in move.files[:limit]],
+            "new_stale": list(move.new_stale)}

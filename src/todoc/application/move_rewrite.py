@@ -185,6 +185,9 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
             data = json.loads(raw)
             attributes = get_attributes('json', data)[0]
             attrs[path] = attributes
+            if path == source:  # a relocated record keeps its bytes (paths inside are DATA_ROOT-relative)
+                json_values[path] = data
+                continue
             new = rewrite_attributes(attributes, source=source, target=target, old_id=old_id,
                                      new_id=new_id, paths=paths, record_ids=record_ids)
             if isinstance(data, dict):
@@ -194,7 +197,7 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
     for path, text in texts.items():
         if path == source or text.encode('utf-8') != originals[path]:
             texts[path] = bump_front_matter_updated(text)[0]
-    moved_text = texts[source]
+    moved_text = texts[source] if source in texts else initial.decode('utf-8')
     # Cycles involving the moved source cannot be re-anchored to a fixed point.
     graph = {p: [d['path'] for d in dependencies_of(a)] for p, a in attrs.items()}
     def reaches(node, seen):
@@ -206,6 +209,8 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
     if any(reaches(n, set()) for n in graph.get(source, [])):
         raise ValidationError('Cyclic dependency includes source.', 'move.dependency_cycle')
     for path, old in attrs.items():
+        if path == source and path not in texts:
+            continue
         if path in texts:
             current = parse_markdown(texts[path]).front_matter
         else:
@@ -223,7 +228,8 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
                 json_values[path]['meta'] = new
             else:
                 json_values[path] = new
-    files = [MoveFile(target, None, texts[source].encode('utf-8')), MoveFile(source, originals[source], None)]
+    moved = texts[source].encode('utf-8') if source in texts else initial
+    files = [MoveFile(target, None, moved), MoveFile(source, originals[source], None)]
     for path in sorted(originals.keys() - {source}):
         if path in texts:
             after = texts[path].encode('utf-8')
