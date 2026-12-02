@@ -4,8 +4,8 @@ title: "Идея: CLI-команды волнового планирования
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
-status: planned
+updated: 2026-12-02
+status: done
 tags: [idea, cli, planning, roadmap, staleness, skills, планирование]
 related: ["[[skills-engine]]", "[[plan-lifecycle-skills]]", "[[trace-traversal]]", "[[entity-to-folder]]", "[[multi-project-workspace]]", "[[bmad-v6-wave-planning-skills]]", "[[bmad-wave-planning-skills]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[skills-engine]]", "[[plan-lifecycle-skills]]", "[[trace-traversal]]
 - Тип: `idea`
 - Создан: 2026-11-27
 - Идентификатор: `doc:ideas/wave-planning-cli-helpers.md`
-- Статус: `captured` (идея, не перешла в план)
+- Статус: `done` (реализована планом [волнового планирования](../plan/bmad-wave-planning-skills.md), закрыта 2026-12-02)
 
 ## Суть
 

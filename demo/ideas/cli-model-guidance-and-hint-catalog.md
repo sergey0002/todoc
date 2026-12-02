@@ -4,8 +4,8 @@ title: "Идея: самодокументируемое поле guidance дл�
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-11-28
-status: planned
+updated: 2026-12-02
+status: done
 tags: [idea, cli, guidance, self-documenting, skills, i18n, подсказки]
 related: ["[[constitution]]", "[[note-agent-contract]]", "[[unified-cli-output]]", "[[wave-planning-cli-helpers]]", "[[skills-engine]]", "[[bmad-wave-planning-skills]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[constitution]]", "[[note-agent-contract]]", "[[unified-cli-output]]
 - Тип: `idea`
 - Создан: 2026-11-27
 - Идентификатор: `doc:ideas/cli-model-guidance-and-hint-catalog.md`
-- Статус: `planned` (базовое ядро включено в `doc:plan/bmad-wave-planning-skills.md`)
+- Статус: `done` (русская часть; английский профиль и переключение профилей вынесены в отдельную идею)
 
 ## Суть
 
@@ -88,5 +88,5 @@ related: ["[[constitution]]", "[[note-agent-contract]]", "[[unified-cli-output]]
 
 ## Связь с выпущенным CLI
 
-Конверт v2 и русский каталог выпущены. Переключение профилей и другие языки остаются открытыми.
+Конверт v2 и русский каталог выпущены. Идея закрыта на русской части по решению владельца 2026-12-02; английский профиль, `agent.guidance_profile`, локальный `.todoc/guidance.json` и конвертер `CSV ↔ JSON` вынесены в идею [английского профиля подсказок](cli-guidance-profiles-en.md).
 [Результаты выпуска](../notes/unified-cli-release.md).
