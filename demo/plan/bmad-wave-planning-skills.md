@@ -4,7 +4,7 @@ title: "Пакет скилов волнового планирования ид
 doc_type: plan
 lang: ru
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-02
 status: active
 wave: 0
 covers: ["doc:ideas/wave-planning-cli-helpers.md", "doc:ideas/cli-model-guidance-and-hint-catalog.md"]
@@ -194,11 +194,11 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
   5. `## 5. Прогресс волн`;
   6. `## 6. Связанные документы`.
 
-- [ ] **Шаг 1: написать падающий тест `tests/unit/test_roadmap_doc_type.py` на регистрацию `roadmap`, `todoc docs new --type roadmap` и наличие в созданном файле каноничной карточки волны с 4 пунктами человеческого резюме**
-- [ ] **Шаг 2: убедиться, что тест падает (`.venv/bin/pytest tests/unit/test_roadmap_doc_type.py -v`)**
-- [ ] **Шаг 3: создать `demo/.todoc/doc_types/roadmap/*` (включая подробные `prompts/create.md` и `prompts/edit.md`, запрещающие техжаргон в верхних 4 пунктах волны) и правило `fm-roadmap` (`priority: 200`) в `demo/.todoc/rules/document-rules.json`**
-- [ ] **Шаг 4: убедиться, что тест и `todoc validate --root demo --all` проходят с `0` диагностик**
-- [ ] **Шаг 5: коммит (`feat(types): добавлен doc_type roadmap с двухслойным шаблоном карточки волны`)**
+- [x] **Шаг 1: написать падающий тест `tests/unit/test_roadmap_doc_type.py` на регистрацию `roadmap`, `todoc docs new --type roadmap` и наличие в созданном файле каноничной карточки волны с 4 пунктами человеческого резюме**
+- [x] **Шаг 2: убедиться, что тест падает (`.venv/bin/pytest tests/unit/test_roadmap_doc_type.py -v`)**
+- [x] **Шаг 3: создать `demo/.todoc/doc_types/roadmap/*` (включая подробные `prompts/create.md` и `prompts/edit.md`, запрещающие техжаргон в верхних 4 пунктах волны) и правило `fm-roadmap` (`priority: 200`) в `demo/.todoc/rules/document-rules.json`**
+- [x] **Шаг 4: убедиться, что тест и `todoc validate --root demo --all` проходят с `0` диагностик**
+- [x] **Шаг 5: коммит (`feat(types): добавлен doc_type roadmap с двухслойным шаблоном карточки волны`)**
 
 ### Задача 2: Стандартное поле `guidance` + `i18n`-каталог подсказок (`P15`), CLI-якоря `stale` и секционный `docs edit`
 
@@ -353,7 +353,7 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 
 ## 6. Definition of Done
 
-- [ ] Дескриптор `doc_type: roadmap` + шаблон с двухслойной карточкой волны + 4 CRUD-промпта + правило `fm-roadmap` созданы и покрыты автотестами.
+- [x] Дескриптор `doc_type: roadmap` + шаблон с двухслойной карточкой волны + 4 CRUD-промпта + правило `fm-roadmap` созданы и покрыты автотестами.
 - [ ] Реализованы стандартное поле `guidance` во всех выводах CLI + переключаемый `i18n`-каталог подсказок (`P15`), CLI-команды якорей `stale`, `--git-range`, `todoc plan portfolio` (включая `wave_cards_lint`), `todoc plan bind`, мульти-`--id` в `docs status` и `replace_section`/`append_section` в `docs edit` со **`100%` branch coverage** и контрактными тестами самодокументации ошибок CLI.
 - [ ] Все **6 скилов** в `demo/skills/process/bmad/<skill-name>/SKILL.md` разделяют зоны `High / Medium / Low Freedom`, содержат одноуровневые `references/worked-example.md` для слабых моделей и требуют говорящего заголовка + 4 тезисов для занятого человека у каждой волны.
 - [ ] `demo/skills/process/todoc-plan/SKILL.md` поддерживает адаптивную маршрутизацию `Quick / Standard / Full Portfolio` без лишней бюрократии на малых задачах.
@@ -376,3 +376,4 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 - `2026-11-27` — выполнен финальный предреализационный аудит на актуальном `origin/master` (`3a5753d`): зафиксированы детерминированное переключение `agent.guidance_mode` (`auto/compact/guided` + поведенческая авто-эскалация через `next_actions`), инвариант `No-Write on Read/Preview`, правило `validate-all-before-write` для пакетного `docs status` и шов совместимости с `todoc-master-refactoring-plan.md` и `unified-cli-output`. План полностью готов к реализации с Задачи 1.
 - `2026-11-30` — по просьбе пользователя свести BUG-056/058/069/011 в один план: `stale --anchor/--reanchor` (из Задачи 2) и ядро `plan portfolio` (из Задачи 3) переданы в [сводный план обзора, тегов и перепривязки](overview-tags-reanchor.md). Интерфейс перепривязки выбран там — флаги команды `stale` (детальная сигнатура Задачи 2), подкоманды §4.4 отклонены: `stale` — команда, а не группа. Волновые ключи portfolio, `plan bind`, мульти-`--id`, `--git-range` и секционный `docs edit` остаются здесь.
 - `2026-11-30` — выпущено в [сводном плане](overview-tags-reanchor.md): из Задачи 2 — `todoc stale --anchor <путь[#/pointer|#section:H]> [--section H]` (только чтение) и `todoc stale --reanchor <владелец.md> [--only <путь>] [--apply --if-hash <expected_hash>]` (D9; preview отдаёт `changes`, `unresolved`, `expected_hash`), плюс подсказки `dependents_drifted` после `docs status`/`docs edit --apply` (D10); из Задачи 3 — ядро `todoc plan portfolio` (D5: фазы `status_phases`, `counts.by_phase`, `coverage` по полю `covers`, `--phase`, `--doc-type`, `--fields`, `--limit`/`--cursor`). Волновые ключи portfolio (`wave_cards_lint` и др.), `plan bind`, мульти-`--id`, `--git-range` и секционный `docs edit` по-прежнему за этим планом; расширять ответ portfolio — новыми ключами, не меняя существующих.
+- `2026-12-02` — **Задача 1 выполнена** (решение владельца «продолжай» после закрытия плана `skill-manager`): `demo/.todoc/doc_types/roadmap/` — `type.json` (6 обязательных разделов, статусы `active | in_progress | done | superseded`, фазы как у `plan`), `template.md` с дословной карточкой волны из §4.3 (4 пункта для человека + технический паспорт), промпты `read/create/edit/delete` (запрет имён `.py`, `doc:`, `sha256:` и кодов багов в верхнем слое карточки); правило `fm-roadmap` (`priority: 200`). Тест `tests/unit/test_roadmap_doc_type.py`: дескриптор и правило, промпты, `docs new --doc-type roadmap` на копии `.todoc` демо даёт каноническую карточку и `validate` = 0. Счётчик типов документов демо: 32 → 33 (HOME, `demo/README.md`, `docs/state/13`). Отклонения: команда создания — `docs new --doc-type roadmap` (флаг `--type` из шага 1 в CLI называется `--doc-type`); `docs new` не ставит `status` — его задаёт автор через `docs status`.

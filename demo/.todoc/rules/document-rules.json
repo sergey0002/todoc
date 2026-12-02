@@ -287,6 +287,19 @@
       "priority": 200
     },
     {
+      "id": "fm-roadmap",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "roadmap"
+        }
+      },
+      "assign": {
+        "doc_type": "roadmap"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-research-report",
       "match": {
         "kind": "file",

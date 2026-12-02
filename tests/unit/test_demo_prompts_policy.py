@@ -10,7 +10,7 @@ def test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file() -> No
         (REPO_ROOT / "demo" / ".todoc" / "entity_types").iterdir()
     )
     type_dirs = [d for d in type_dirs if d.is_dir()]
-    assert len(type_dirs) == 57
+    assert len(type_dirs) == 58
 
     offenders: list[str] = []
     for tdir in type_dirs:
