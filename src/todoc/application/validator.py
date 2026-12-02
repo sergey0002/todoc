@@ -763,6 +763,7 @@ def validate_dataset(
     diags.extend(_check_link_targets(dataset_id, scanned_files, parsed_docs, records[1], all_paths, overlay))
     diags.extend(_check_source_anchors(dataset_id, root, records[1], parsed_docs, all_paths, overlay))
     diags.extend(records[0])
+    diags.extend(_agent_flow_diagnostics(dataset_id, root, dataset, registry, records[1]))
     diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_layout_diagnostics(dataset_id, root, dataset, ignore_matcher=ignore_matcher))
@@ -820,6 +821,47 @@ def _folder_configs_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: 
                              autofixable=False, requires_review=True)
                 for fix in d["suggested_fixes"]),
         ))
+    return out
+
+
+def _agent_flow_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any], registry: Any,
+                            records: list[dict[str, Any]]) -> list[Diagnostic]:
+    """Cross-record checks of agent flows (plan agent-flows §4.2).
+
+    Subflow targets and step skills of every ``agent_flow`` record, and the
+    ``flows`` lists of type descriptors: a declared flow must be a record.
+    Skills are looked up in ``skills/`` and, in a projects dataset, in every
+    project vault.
+    """
+    from todoc.application.agent_flows import AGENT_FLOW_TYPE, declared_flows, reference_findings
+    from todoc.application.project_scope import dataset_layout, list_projects
+    from todoc.application.skills import project_vault
+    from todoc.typing_system.descriptors import type_kind_dir
+
+    vaults = ["skills"]
+    if dataset_layout(root, dataset) == "projects":
+        vaults += [project_vault(slug) for slug in list_projects(root)]
+
+    def skill_exists(ref: str) -> bool:
+        rel = ref.strip("/")
+        if ".." in rel.split("/"):
+            return False
+        rel = rel if rel.endswith("SKILL.md") else rel + "/SKILL.md"
+        return any((root / vault / rel).is_file() for vault in vaults)
+
+    out = [_diag(dataset_id, path, finding["code"], finding["message"], severity=finding["severity"],
+                 location={**finding["location"], "entity_type": AGENT_FLOW_TYPE})
+           for path, finding in reference_findings(records, skill_exists)]
+    flows = {r["record_id"] for r in records if r.get("entity_type") == AGENT_FLOW_TYPE}
+    descriptors = []
+    for kind, attr in (("dir_type", "dir_types"), ("doc_type", "doc_types"), ("entity_type", "entity_types")):
+        for type_id, descriptor in sorted((getattr(registry, attr, None) or {}).items()):
+            descriptors.append((kind, f".todoc/{type_kind_dir(dataset, kind)}/{type_id}/type.json", descriptor))
+    for kind, type_id, path, flow in declared_flows(descriptors):
+        if flow not in flows:
+            out.append(_diag(dataset_id, path, "agent_flow.type_flow_unknown",
+                             f"{kind} {type_id!r} offers an unknown agent flow: {flow}",
+                             location={"pointer": "/flows", "kind": kind}))
     return out
 
 
@@ -987,6 +1029,13 @@ def _validate_records(
                     dataset_id, scanned.rel_path, "record.schema_violation", rest or message,
                     location=location, evidence=evidence,
                 ))
+        if entity_type == "agent_flow":
+            from todoc.application.agent_flows import graph_findings
+            for finding in graph_findings(value):
+                location = {**finding["location"], "entity_type": entity_type}
+                location.update(_key_location(text, _pointer_key(location["pointer"])))
+                diags.append(_diag(dataset_id, scanned.rel_path, finding["code"], finding["message"],
+                                   severity=finding["severity"], location=location))
         if entity_type == "work_queue":
             from todoc.application.queue_model import validate_queue
             for finding in validate_queue(value, path=scanned.rel_path):

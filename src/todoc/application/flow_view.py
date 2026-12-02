@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 MODES = {"auto", "ask-user"}
-NODE_TYPES = {"question", "action", "terminal"}
+NODE_TYPES = {"question", "action", "terminal", "subflow"}
 
 _TABLE_HEADER = [
     "| # | Условие (when) | Действие / исход | Правило | Режим |",
@@ -102,7 +102,9 @@ def _mermaid_section(record: dict[str, Any]) -> str:
     lines = ["## Диаграмма исходов", "", "```mermaid", "flowchart TD"]
     for node in tree["nodes"]:
         label = str(node.get("prompt") or node["id"]).replace('"', "'").strip()
-        shape = "{{" + label + "}}" if node.get("type") == "question" else "[" + label + "]"
+        kind = node.get("type")
+        shape = ("{{" + label + "}}" if kind == "question" else
+                 "[[" + label + "]]" if kind == "subflow" else "[" + label + "]")
         lines.append(f'    {node["id"]}{shape}')
     for edge in sorted(tree.get("edges", []), key=lambda e: (e.get("from", ""), e.get("priority") or 0)):
         label = str(edge.get("when") or "").replace('"', "'").strip()

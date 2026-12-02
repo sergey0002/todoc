@@ -1,0 +1,171 @@
+"""Agent flows: packaged type and graph checks (plan agent-flows, task 1)."""
+import json
+from copy import deepcopy
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+from todoc.application.agent_flows import (
+    AGENT_FLOW_ASSET_PATHS, agent_flow_assets, declared_flows, graph_findings, reference_findings,
+)
+from todoc.application.flow_view import build_flow_view
+from todoc.service import DatasetContext
+from todoc.typing_system.descriptors import descriptor_diagnostics
+
+
+def flow(nodes, edges, record_id="agent_flow:x"):
+    return {"schema_version": 1, "record_id": record_id, "entity_type": "agent_flow", "title": "Флоу",
+            "description": "Тестовый агентный флоу.", "tree": {"nodes": nodes, "edges": edges}}
+
+
+def node(node_id, kind="action", **props):
+    return {"id": node_id, "type": kind, "prompt": node_id, **({"props": props} if props else {})}
+
+
+def codes(value):
+    return sorted(f["code"] for f in graph_findings(value))
+
+
+def write_flow(root: Path, rel: str, value: dict) -> None:
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def diagnostics(root: Path, prefix: str = "agent_flow.") -> list[dict]:
+    ctx = DatasetContext(root)
+    *_rest, diags = ctx.scan_and_validate()
+    return [d for d in diags if d["code"].startswith(prefix)]
+
+
+def test_fresh_init_installs_the_bundle(root):
+    bundle = agent_flow_assets()
+    assert set(bundle) == set(AGENT_FLOW_ASSET_PATHS)
+    for path, expected in bundle.items():
+        assert (root / ".todoc/entity_types/agent_flow" / path).read_bytes() == expected
+    ctx = DatasetContext(root)
+    assert not descriptor_diagnostics(root, ctx.dataset, "entity_type", ctx.registry_types.entity_types["agent_flow"],
+                                      ".todoc/entity_types/agent_flow/type.json")
+    for path in AGENT_FLOW_ASSET_PATHS:
+        if path.startswith("prompts/"):
+            assert "todoc" in bundle[path].decode()
+
+
+def test_template_is_a_clean_flow_and_schema_rejects_bad_shapes():
+    bundle = agent_flow_assets()
+    schema = json.loads(bundle["schema.json"])
+    jsonschema.Draft202012Validator.check_schema(schema)
+    template = json.loads(bundle["template.json"])
+    jsonschema.validate(template, schema)
+    assert graph_findings(template) == []
+    for mutate in (lambda v: v["tree"]["nodes"][0].update(type="loop"),
+                   lambda v: v["tree"]["nodes"][1]["props"].update(mode="maybe"),
+                   lambda v: v.pop("description"),
+                   lambda v: v.update(record_id="flow:x")):
+        bad = deepcopy(template)
+        mutate(bad)
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate(bad, schema)
+
+
+def test_clean_graph_with_a_return_loop_and_subflow():
+    value = flow([node("start"), node("q", "question", mode="auto"), node("retry"),
+                  node("sub", "subflow", flow_id="agent_flow:y"), node("end", "terminal")],
+                 [{"from": "start", "to": "q"}, {"from": "q", "when": "нет", "to": "retry", "priority": 1},
+                  {"from": "retry", "to": "q"}, {"from": "q", "when": "да", "to": "sub", "priority": 2},
+                  {"from": "sub", "to": "end"}])
+    assert graph_findings(value) == []
+
+
+def test_every_structural_code():
+    assert codes(flow([node("a"), node("a", "terminal")], [{"from": "a", "to": "a"}])) == [
+        "agent_flow.no_terminal", "agent_flow.node_duplicate"]
+    assert codes(flow([node("a"), node("b", "terminal")], [{"from": "a", "to": "zz"}, {"from": "a", "to": "b"}])) == [
+        "agent_flow.edge_dangling"]
+    assert codes(flow([node("a"), node("b"), node("c", "terminal")], [{"from": "a", "to": "b"}])) == [
+        "agent_flow.dead_end", "agent_flow.no_terminal"]
+    assert codes(flow([node("a", default_branch="c"), node("b", "terminal"), node("c", "terminal")],
+                      [{"from": "a", "to": "b"}])) == ["agent_flow.default_branch_invalid"]
+    assert codes(flow([node("a", "subflow"), node("b", "terminal")], [{"from": "a", "to": "b"}])) == [
+        "agent_flow.subflow_target"]
+    assert codes(flow([node("a", "subflow", flow_id="agent_flow:x"), node("b", "terminal")],
+                      [{"from": "a", "to": "b"}])) == ["agent_flow.subflow_target"]
+    quiz = flow([node("q", "question", mode="ask-user"), node("b", "terminal")], [{"from": "q", "to": "b"}])
+    finding, = graph_findings(quiz)
+    assert finding["code"] == "agent_flow.quiz_options" and finding["severity"] == "warning"
+    assert graph_findings({"tree": None}) == [] and graph_findings({"tree": {"nodes": ["x"]}}) == []
+
+
+def test_reference_findings_and_declared_flows():
+    caller = flow([node("a", "subflow", flow_id="agent_flow:missing"), node("s", skill="process/x"),
+                   node("own", "subflow", flow_id="agent_flow:x"), node("b", "terminal")], [])
+    records = [{"record_id": "agent_flow:x", "entity_type": "agent_flow", "path": "f.json", "data": caller},
+               {"record_id": "task:1", "entity_type": "task", "path": "t.json", "data": {}}]
+    found = reference_findings(records, lambda ref: False)
+    assert [(path, f["code"], f["severity"]) for path, f in found] == [
+        ("f.json", "agent_flow.subflow_target", "error"), ("f.json", "agent_flow.skill_missing", "warning")]
+    assert reference_findings(records, lambda ref: True)[1:] == []
+    rows = declared_flows([("doc_type", "p", {"type_id": "idea", "flows": ["agent_flow:a", 3]}),
+                           ("dir_type", "q", {"type_id": "d"})])
+    assert rows == [("doc_type", "idea", "p", "agent_flow:a")]
+
+
+def test_validate_reports_flow_codes_with_pointers(root):
+    write_flow(root, "flows/broken.json", flow([node("a"), node("b", "terminal")], [{"from": "a", "to": "zz"}],
+                                               record_id="agent_flow:broken"))
+    found = diagnostics(root)
+    assert {d["code"] for d in found} == {"agent_flow.edge_dangling", "agent_flow.dead_end",
+                                         "agent_flow.no_terminal"}
+    dangling = next(d for d in found if d["code"] == "agent_flow.edge_dangling")
+    assert dangling["path"] == "flows/broken.json" and dangling["location"]["pointer"] == "/tree/edges/0"
+
+
+def test_validate_cross_checks_skills_subflows_and_type_flows(root):
+    skill = root / "skills/process/known/SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("---\nname: known\ndescription: Known skill for tests.\n---\n\n# Known\n", encoding="utf-8")
+    write_flow(root, "flows/a.json", flow(
+        [node("s", skill="process/known"), node("t", skill="process/known/SKILL.md"), node("u", skill="../x"),
+         node("v", skill="process/absent"), node("sub", "subflow", flow_id="agent_flow:b"), node("end", "terminal")],
+        [{"from": "s", "to": "t"}, {"from": "t", "to": "u"}, {"from": "u", "to": "v"}, {"from": "v", "to": "sub"},
+         {"from": "sub", "to": "end"}], record_id="agent_flow:a"))
+    write_flow(root, "flows/b.json", flow([node("end", "terminal")], [], record_id="agent_flow:b"))
+    type_json = root / ".todoc/doc_types/note/type.json"
+    descriptor = json.loads(type_json.read_text(encoding="utf-8"))
+    type_json.write_text(json.dumps({**descriptor, "flows": ["agent_flow:a", "agent_flow:gone"]}), encoding="utf-8")
+    found = diagnostics(root)
+    assert sorted((d["code"], d["location"].get("pointer")) for d in found) == [
+        ("agent_flow.skill_missing", "/tree/nodes/2/props/skill"),
+        ("agent_flow.skill_missing", "/tree/nodes/3/props/skill"),
+        ("agent_flow.type_flow_unknown", "/flows")]
+    unknown = next(d for d in found if d["code"] == "agent_flow.type_flow_unknown")
+    assert unknown["path"] == ".todoc/doc_types/note/type.json" and "agent_flow:gone" in unknown["message"]
+
+
+def test_project_vault_skills_resolve(tmp_path):
+    from todoc.config import init_dataset
+
+    init_dataset(tmp_path, dataset_id="ds")
+    vault = tmp_path / "projects/app/harness/skills/ops/run/SKILL.md"
+    vault.parent.mkdir(parents=True)
+    vault.write_text("---\nname: run\ndescription: Run things for tests.\n---\n\n# Run\n", encoding="utf-8")
+    write_flow(tmp_path, "projects/app/flows/a.json",
+               flow([node("s", skill="ops/run"), node("end", "terminal")], [{"from": "s", "to": "end"}],
+                    record_id="agent_flow:app-a"))
+    assert diagnostics(tmp_path) == []
+
+
+def test_descriptor_flows_field_shape(root):
+    ctx = DatasetContext(root)
+    descriptor = dict(ctx.registry_types.doc_types["note"])
+    ok = descriptor_diagnostics(root, ctx.dataset, "doc_type", {**descriptor, "flows": ["agent_flow:a"]}, "p")
+    assert ok == []
+    for bad in ("agent_flow:a", ["flow:a"], [1]):
+        found = descriptor_diagnostics(root, ctx.dataset, "doc_type", {**descriptor, "flows": bad}, "p")
+        assert [d["code"] for d in found] == ["config.invalid_schema"]
+
+
+def test_flow_view_draws_subflow():
+    value = flow([node("a", "subflow", flow_id="agent_flow:y"), node("b", "terminal")], [{"from": "a", "to": "b"}])
+    assert "a[[a]]" in build_flow_view(value)["sections"]["mermaid"]
