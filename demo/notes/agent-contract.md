@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: note
 lang: ru
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-02
 tags: [notes, note, контракт, агента]
 ---
 
@@ -178,3 +178,5 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 ## Перенос документов
 
 Перенос/переименование Markdown выполняй через `todoc docs move --root demo --from old.md --to notes/new.md`: preview → `--apply --if-plan-hash H`. Ручной rename + sync не переписывает связи. Сам move финализирует свои файлы; дополнительный sync не нужен. Обратный ход: `todoc revert --root demo --change move:ID`, затем `--apply --if-plan-hash H` из этого preview. Последующие чужие правки не затираются. Exit 6 требует прочитать `committed`/`recovery_required`: committed=true означает сохранённые данные и необходимость восстановления индекса, а не разрешение повторить перенос. Скоуп v1 и отказ на недоказуемых span — в справке CLI.
+
+Развернуть документ или запись в одноимённую папку (чтобы класть рядом план, исследования, задачи) — `todoc folderize --root demo --path ideas/x.md`: preview → `--apply --if-hash H`. Команда сама пишет `ideas/x/.config.json` с заголовком и описанием и пересчитывает ссылки; руками папку не создавать и файл не переносить. Обратный ход — `todoc revert --root demo --change folderize:ID` (папка удаляется, только если пуста). `new_stale` в preview — планы, чьи опоры изменятся от правки ссылок: их re-anchor/ack решает человек.

@@ -833,6 +833,15 @@
       "doc:plan/folderize-implementation.md"
     ]
   },
+  "folderize.source_ambiguous": {
+    "hint": "--id совпал с несколькими файлами: документ объявляет в front matter тот же id, что и запись (record_id). Укажите нужный файл через --path (путь от DATA_ROOT).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
   "folderize.source_not_found": {
     "hint": "По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите.",
     "skills": [

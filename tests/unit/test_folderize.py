@@ -148,6 +148,8 @@ def test_record_with_meta_envelope(fz: Path) -> None:
      {"path": "notes/two.json"}, "folderize.source_unsupported"),
     (lambda r: None, {"path": "ideas/missing.md"}, "folderize.source_not_found"),
     (lambda r: None, {"entity_id": "doc:nope"}, "folderize.source_not_found"),
+    (lambda r: (r / "notes/t.md").write_text("---\nid: task:t\n---\n# T\n"), {"entity_id": "task:t"},
+     "folderize.source_ambiguous"),
     (lambda r: None, {}, "usage.error"),
     (lambda r: None, {"path": "ideas/x.md", "entity_id": "doc:ideas/x.md"}, "usage.error"),
     (lambda r: (r / "notes/bad.md").write_text("[broken](missing.md)\n"), {"path": "ideas/x.md"},

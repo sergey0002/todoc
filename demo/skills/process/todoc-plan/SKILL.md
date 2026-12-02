@@ -33,6 +33,7 @@ description: "Use when the user approves an idea for implementation («make a pl
 1. Проверка готовности: статус идеи `captured` (`todoc docs status --root KB --id doc:<idea>`) и открытые вопросы закрыты; иначе — стоп и вопрос пользователю «делаем как есть?».
 2. Создание плана: `todoc docs new --apply --root KB --type plan --title "<Название>" --path plan/<slug>.md` → напрямую заполнить 8 секций шаблона; в шапке `Спека:` = id идеи; в fm плана — `status: active` и `derived_from` на файл идеи (якорь `путь@sha256`), затем выполнить `todoc sync --apply --root KB plan/<slug>.md`.
 3. Статус идеи: `todoc docs status --root KB --id doc:<idea> --set planned`.
+   Крупная идея, у которой будут свои план, исследования и задачи, — по согласию пользователя сначала разверни её в папку: `todoc folderize --root KB --id doc:ideas/<slug>.md` → проверить `target`, `config`, `new_stale` → `--apply --if-hash <plan_hash>`; тогда план создаётся внутри домена: `docs new --path ideas/<slug>/plan/<plan-slug>.md` (папку `plan/` команда создаст сама), а `derived_from` плана указывает на `ideas/<slug>/<slug>.md`. Маленькую идею не разворачивай: план остаётся в `plan/`.
 4. Задачи (по запросу пользователя): одна `records create --type task` на задачу раздела 5 плана; в relations — ребро `implements` на document-запись плана (records/documents/<plan-slug>.json); крупные задачи → родитель + дети с рёбрами `subtask_of`; каждая задача — review-first: --preview → --apply.
 5. `todoc validate --root KB --all` — 0 диагностик после каждого шага.
 
@@ -40,6 +41,7 @@ description: "Use when the user approves an idea for implementation («make a pl
 
 - Без явного подтверждения пользователя не переходить идею в `planned`.
 - Терминальные статусы (`done`) — только после явной фразы пользователя.
+- `folderize` правит входящие ссылки в других документах: если в preview есть `new_stale`, решение о re-anchor/ack зависимых планов — за пользователем.
 - Ребро `implements` целятся в record_id document-записи плана (машино-рёбра — между record_id), не в путь файла.
 
 ## Verification
