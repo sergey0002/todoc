@@ -93,17 +93,17 @@ todoc tree --root KB [--within <dir>[|<dir>] | --lineage-for <dir>] \
 
 **Файлы:** Create `src/todoc/application/tree_projection.py`; Test `tests/unit/test_tree_projection.py`.
 
-- [ ] **Шаг 1: падающие тесты**: цепочка `project → notes → notes → research → project` (§1.1) с `skipped_dirs: 3`; документ в промежуточной папке отброшен; пустая папка скрыта и видна с `keep_empty`; без `dir_types` — все папки подходят, пустые скрыты; несколько корней, когда `W` не подходит; `max_depth` по сжатой глубине и `children_truncated`; `limit` и честные счётчики; цепочка предков с пропусками; порядок по `order`; текстовое дерево.
-- [ ] **Шаг 2: реализация** по §4.2 (чистые функции, без чтения файлов).
-- [ ] **Шаг 3:** гейт модуля (100 % веток); PR вместе с задачей 2.
+- [x] **Шаг 1: падающие тесты**: цепочка `project → notes → notes → research → project` (§1.1) с `skipped_dirs: 3`; документ в промежуточной папке отброшен; пустая папка скрыта и видна с `keep_empty`; без `dir_types` — все папки подходят, пустые скрыты; несколько корней, когда `W` не подходит; `max_depth` по сжатой глубине и `children_truncated`; `limit` и честные счётчики; цепочка предков с пропусками; порядок по `order`; текстовое дерево.
+- [x] **Шаг 2: реализация** по §4.2 (чистые функции, без чтения файлов).
+- [x] **Шаг 3:** гейт модуля (100 % веток); PR вместе с задачей 2.
 
 ### Задача 2: команда `todoc tree`
 
 **Файлы:** Modify `src/todoc/cli.py`, `src/todoc/output/envelope.py`; Test `tests/cli/test_tree_cli.py`, `tests/unit/test_capability_registry.py`.
 
-- [ ] **Шаг 1: падающие тесты** CLI: поля §4.1; `--doc-type`+`--entity-type` — объединение, JSON-запись один раз как `record`; `--format`; теги; неизвестный тип — `usage.unknown_value`; `--within` вместе с `--lineage-for` и `--max-depth` с `--lineage-for` — `usage.error`; нет папки — `usage.path_not_found`; архив скрыт и виден по `--scope all`, папка архива без `--scope` — `usage.scope_conflict`; датасет с проектами: закрытый проект не виден, `--within plan` раскрывается по проектам; `table|markdown` печатают `tree_outline`.
-- [ ] **Шаг 2: реализация**: чтение индекса и окна проектов как в `_tree_items`, элементы из `documents` и `records` (файл с записью — `record`), заголовки папок из `load_folder_configs`.
-- [ ] **Шаг 3:** `render_cli_reference.py`; счётчики (листовых 102 → 103, верхнего уровня 36 → 37); полный гейт; PR.
+- [x] **Шаг 1: падающие тесты** CLI: поля §4.1; `--doc-type`+`--entity-type` — объединение, JSON-запись один раз как `record`; `--format`; теги; неизвестный тип — `usage.unknown_value`; `--within` вместе с `--lineage-for` и `--max-depth` с `--lineage-for` — `usage.error`; нет папки — `usage.path_not_found`; архив скрыт и виден по `--scope all`, папка архива без `--scope` — `usage.scope_conflict`; датасет с проектами: закрытый проект не виден, `--within plan` раскрывается по проектам; `table|markdown` печатают `tree_outline`.
+- [x] **Шаг 2: реализация**: чтение индекса и окна проектов как в `_tree_items`, элементы из `documents` и `records` (файл с записью — `record`), заголовки папок из `load_folder_configs`.
+- [x] **Шаг 3:** `render_cli_reference.py`; счётчики (листовых 102 → 103, верхнего уровня 36 → 37); полный гейт; PR.
 
 ### Задача 3: документация, скилы, полевой прогон
 
@@ -131,6 +131,13 @@ todoc tree --root KB [--within <dir>[|<dir>] | --lineage-for <dir>] \
 | Расхождение с архивом и проектами | Н × В | Те же функции, что у `docs tree` (`resolve_archive_scope`, `_scoped_within`, `_in_scope`) | Задача 2 |
 
 ## 8. Прогресс и отклонения
+
+### 8.0. Ход работ
+
+- **Задачи 1–2 (PR #156):** ядро `application/tree_projection.py` (14 юнит-тестов) и команда `todoc tree` (20 CLI-тестов); полный прогон 2967 тестов, 100 % веток.
+- **Отклонение 1:** `--limit` считает строки ответа (папки + элементы), а не только элементы: иначе с `--keep-empty` ответ не ограничен. Добавлены поля `returned_folders` и `items_truncated` (у узла с обрезанными элементами).
+- **Отклонение 2 (попутный баг ядра):** в `folder_config._diag` подсказки по исправлению передавались позиционно и попадали в поле `severity` (список вместо `"error"`) у кодов `folder.config.invalid_json` и `folder.config.unknown_field`. Из-за этого битый `.config.json` не считался ошибкой ни в `validate`, ни в `docs tree`. Исправлено, регрессионный тест в `tests/unit/test_folder_config.py`; на демо `validate --all` по-прежнему 0.
+- **Уточнение семантики:** папка без своего типа получает эффективный тип ближайшего типизированного предка (как во всех фильтрах `--dir-type`), поэтому схлопываются только папки с явно другим типом; без `--dir-type` подходят все папки и дерево равно физическому без пустых веток.
 
 ### 8.1. Аудит идеи (2026-12-02)
 

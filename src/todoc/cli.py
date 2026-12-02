@@ -5497,6 +5497,139 @@ def folderize_cmd(roots, output, no_input, source, entity_id, title, description
         _move_failure(exc, 'folderize', output, roots)
 
 
+@cli.command('tree', cls=UnifiedCommand)
+@scope_options
+@click.option('--root', 'roots', multiple=True)
+@click.option('--output', type=click.Choice(['json', 'table', 'markdown']), default='json')
+@click.option('--no-input', is_flag=True)
+@click.option('--within', default=None, help='Поддерево (папки через |); по умолчанию весь DATA_ROOT.')
+@click.option('--lineage-for', 'lineage_for', default=None,
+              help='Цепочка подходящих предков папки от корня до неё (вместо --within).')
+@click.option('--dir-type', 'dir_types_opt', multiple=True,
+              help='Эффективный тип папки-узла; остальные папки схлопываются (skipped_dirs). Через |.')
+@click.option('--doc-type', 'doc_types_opt', multiple=True, help='Тип документа; через |.')
+@click.option('--entity-type', 'entity_types_opt', multiple=True,
+              help='Тип JSON-записи; вместе с --doc-type — объединение. Через |.')
+@click.option('--format', 'formats_opt', multiple=True, help='Формат файла: markdown|json|csv.')
+@click.option('--tag-in', multiple=True, help='Хотя бы один тег из списка через |.')
+@click.option('--tag-all', multiple=True, help='Все теги из списка через |.')
+@click.option('--keep-empty', is_flag=True, help='Показывать подходящие папки без элементов.')
+@click.option('--max-depth', type=click.IntRange(min=0), default=None,
+              help='Глубина по сжатому дереву (корень — 0).')
+@click.option('--limit', type=click.IntRange(1, 1000), default=200, help='Максимум строк: папки + элементы.')
+@click.option('--scope', 'archive_scope', type=click.Choice(list(SCOPES)), default=None,
+              help='Архив: active (по умолчанию), archive, all.')
+def tree_cmd(roots, output, no_input, within, lineage_for, dir_types_opt, doc_types_opt, entity_types_opt,
+             formats_opt, tag_in, tag_all, keep_empty, max_depth, limit, archive_scope):
+    """Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты."""
+    from todoc.application.tree_projection import (apply_limit, count, cut_depth, lineage_paths,
+                                                   project_lineage, project_subtree, render_outline)
+    meta: dict[str, Any] = {'command': 'tree', 'scope': None, 'complete': False, 'truncated': False}
+    try:
+        if within is not None and lineage_for is not None:
+            raise TodocError('Use either --within or --lineage-for.', EXIT_USAGE, 'usage.error')
+        if lineage_for is not None and max_depth is not None:
+            raise TodocError('--max-depth applies to --within trees, not to --lineage-for.', EXIT_USAGE,
+                             'usage.error')
+        mode = 'subtree' if lineage_for is None else 'lineage'
+        requested = normalize_scopes(lineage_for or within or '.')
+        if mode == 'lineage' and len(requested) != 1:
+            raise TodocError('--lineage-for takes exactly one folder.', EXIT_USAGE, 'usage.error')
+        ctx = _single_context(roots, 'docs')
+        project_scope = _scope(ctx)
+        key = 'within' if mode == 'subtree' else 'lineage_for'
+        meta['scope'] = {'dataset_id': ctx.dataset_id, key: requested[0] if len(requested) == 1 else list(requested),
+                         **_scope_meta(project_scope)}
+        paths = _scoped_within(ctx, project_scope, requested, existing_only=True)
+        if paths != requested:
+            meta['scope']['within_resolved'] = list(paths)
+        if mode == 'lineage' and len(paths) != 1:
+            raise TodocError('--lineage-for needs one folder: pass projects/<slug>/<path>.', EXIT_USAGE,
+                             'usage.error')
+        payload = ctx.read_index(sections=('folders', 'documents', 'records'))
+        all_folders = [f for f in payload['folders']
+                       if f['path'] in ('.', PROJECTS_DIR) or _in_scope(project_scope, f['path'])]
+        folder_types = {f['path']: f['dir_type'] for f in all_folders}
+        missing = [path for path in paths if path not in folder_types]
+        if missing:
+            raise TodocError(f"Folder not found: {', '.join(missing)}", EXIT_USAGE, 'usage.path_not_found')
+        dir_types = parse_pipe_filter(dir_types_opt, allowed=_known_dir_types(ctx, payload),
+                                      unknown_code='usage.unknown_value')
+        doc_types = parse_pipe_filter(
+            doc_types_opt, allowed=set(ctx.registry_types.doc_types) | {d['doc_type'] for d in payload['documents']},
+            unknown_code='usage.unknown_value')
+        entity_types = parse_pipe_filter(
+            entity_types_opt,
+            allowed=set(ctx.registry_types.entity_types) | {r['entity_type'] for r in payload['records']},
+            unknown_code='usage.unknown_value')
+        formats = parse_pipe_filter(formats_opt, allowed={'markdown', 'json', 'csv'},
+                                    unknown_code='usage.unknown_value')
+        tag_any = split_values(part.casefold() for part in tag_in)
+        tag_every = split_values(part.casefold() for part in tag_all)
+        eff_scope = resolve_archive_scope(archive_scope, explicit_scope=archive_scope is not None,
+                                          dir_types=dir_types, within_paths=paths, folder_types=folder_types)
+        configs, cfg_diags = load_folder_configs(ctx.root)
+        chain = set(lineage_paths(paths[0])) if mode == 'lineage' else set()
+        folders = []
+        for raw in all_folders:
+            path = raw['path']
+            if not (path in chain if mode == 'lineage' else within_any(path, paths)):
+                continue
+            archived = is_archived_path(path, folder_types)
+            if not matches_scope(archived, eff_scope):
+                continue
+            dtype = raw['dir_type'] if raw['dir_type'] != 'unknown' else effective_dir_type(path, folder_types)
+            config = configs.get(path)
+            folders.append({'path': path, 'dir_type': dtype, 'matches': matches_dir_types(dtype, archived, dir_types),
+                            'title': config.title if config else None,
+                            'description': config.description if config else None,
+                            'order': config.order if config else None})
+        records = {r['path']: r for r in payload['records']}
+        items = []
+        for doc in payload['documents']:
+            record = records.get(doc['path'])
+            entity_type = record['entity_type'] if record else None
+            if not (_in_scope(project_scope, doc['path'])
+                    and matches_scope(bool(doc.get('archived', False)), eff_scope)
+                    and (not (doc_types or entity_types) or doc['doc_type'] in doc_types or entity_type in entity_types)
+                    and (not formats or doc['format'] in formats)
+                    and tag_matches(doc.get('tags') or [], tag_any, tag_every)):
+                continue
+            item = {'kind': 'record' if record else 'document',
+                    'id': record['record_id'] if record else doc['document_id'], 'document_id': doc['document_id'],
+                    'path': doc['path'], 'doc_type': doc['doc_type'], 'format': doc['format'], 'title': doc.get('title')}
+            if record:
+                item['entity_type'] = entity_type
+            items.append(item)
+        nodes = (project_subtree(folders, items, paths, keep_empty=keep_empty) if mode == 'subtree'
+                 else project_lineage(folders, items, paths[0], keep_empty=keep_empty))
+        total_folders, total_items = count(nodes)
+        if max_depth is not None:
+            cut_depth(nodes, max_depth)
+        truncated = apply_limit(nodes, limit)
+        returned_folders, returned_items = count(nodes)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    result: dict[str, Any] = {
+        'mode': mode,
+        'filters': {'dir_type': list(dir_types), 'doc_type': list(doc_types), 'entity_type': list(entity_types),
+                    'format': list(formats), 'tag_in': list(tag_any), 'tag_all': list(tag_every)},
+        'nodes': nodes, 'total_folders': total_folders, 'total_items': total_items,
+        'returned_folders': returned_folders, 'returned_items': returned_items,
+    }
+    if output != 'json':
+        result['tree_outline'] = render_outline(nodes, mode=mode)
+    meta.update(complete=True, truncated=truncated, max_depth=max_depth, limit=limit)
+    response = Envelope.result(meta, result, diagnostics=cfg_diags)
+    if truncated:
+        response.next_actions = [{'argv': _root_argv(roots) + ['tree', '--help'],
+                                  'purpose': 'Ответ обрезан --limit: сузьте --within, фильтры или --max-depth'}]
+    emit(response, output)
+    if not response.ok:
+        raise click.exceptions.Exit(EXIT_INCOMPLETE)
+
+
 def _revert_move(ctx, change, apply_, if_plan_hash, roots, output):
     from todoc.application.history import plan_revert_event, revert_event
     try:

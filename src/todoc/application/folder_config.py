@@ -139,7 +139,7 @@ def load_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = No
         except (OSError, UnicodeDecodeError):
             diags.append(_diag(rel_cfg, "folder.config.invalid_json",
                                "конфиг не читается как UTF-8.", 1,
-                               ["Пересохраните файл в UTF-8 без BOM."]))
+                               suggested_fixes=["Пересохраните файл в UTF-8 без BOM."]))
             continue
         config, found = check_config_text(rel_cfg, text)
         diags.extend(found)
@@ -163,7 +163,7 @@ def check_config_text(rel_cfg: str, text: str) -> tuple[FolderConfig | None, lis
         first = errors[0]
         diags.append(_diag(rel_cfg, "folder.config.invalid_json", str(first),
                            getattr(first, "line", None),
-                           ["Исправьте JSON: файл должен быть объектом с schema_version=1."]))
+                           suggested_fixes=["Исправьте JSON: файл должен быть объектом с schema_version=1."]))
         return None, diags
     if not isinstance(value, dict):
         diags.append(_diag(rel_cfg, "folder.config.invalid_json",
@@ -173,7 +173,7 @@ def check_config_text(rel_cfg: str, text: str) -> tuple[FolderConfig | None, lis
     if unknown:
         diags.append(_diag(rel_cfg, "folder.config.unknown_field",
                            f"неизвестные поля: {', '.join(unknown)}.", _key_line(text, unknown[0]),
-                           ["Удалите поле или обновите todoc."]))
+                           suggested_fixes=["Удалите поле или обновите todoc."]))
     broken = False
 
     def _bad(key: str, msg: str) -> None:
