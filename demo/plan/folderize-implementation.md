@@ -5,7 +5,7 @@ doc_type: plan
 lang: ru
 created: 2026-12-02
 updated: 2026-12-02
-status: active
+status: done
 covers: ["doc:ideas/entity-to-folder.md"]
 tags: ["plan", "folderize", "folder", "config", "move", "records", "within", "cli"]
 related: ["[[entity-to-folder]]", "[[docs-move-implementation]]", "[[folder-config]]", "[[agent-contract]]", "[[constitution.md]]"]

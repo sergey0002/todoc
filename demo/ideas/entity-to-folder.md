@@ -3,7 +3,7 @@ id: doc:ideas/entity-to-folder.md
 title: "Идея: todoc folderize — преобразование любой сущности в папку-домен с .config.json, сохранением связей и поиском внутри раздела"
 doc_type: idea
 lang: ru
-status: planned
+status: done
 created: 2026-11-26
 updated: 2026-12-02
 tags: [ideas, idea, folderize, folder, config, move, domain, иерархия]
