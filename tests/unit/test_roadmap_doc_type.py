@@ -8,6 +8,7 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
+from todoc.application.portfolio import _plan_card
 from todoc.cli import cli
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -106,12 +107,10 @@ def test_bmad_references_are_one_level_deep():
                 assert target.count("/") == 1, (name, target)
 
 
-def test_bmad_plan_wave_card_is_clean(monkeypatch, tmp_path):
-    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
-    result = CliRunner().invoke(cli, ["plan", "portfolio", "--root", str(DEMO), "--doc-type",
-                                      "plan|idea|after_plan|roadmap"])
-    assert result.exit_code == 0, result.output
-    data = json.loads(result.output)["data"]["result"]
-    card = next(card for card in data["wave_cards_lint"] if card["id"] == PLAN_ID)
-    assert card["missing"] == [] and card["jargon"] == []
-    assert data["file_collisions"] == []
+def test_bmad_plan_wave_card_is_clean():
+    """The plan's own card passes ``wave_cards_lint`` rules even after the plan is closed."""
+    path = DEMO / "plan" / "bmad-wave-planning-skills.md"
+    text = path.read_text(encoding="utf-8")
+    doc = {"document_id": PLAN_ID, "path": "plan/bmad-wave-planning-skills.md", "attributes": {"wave": 0}}
+    card = _plan_card(doc, text)
+    assert card["missing"] == [] and card["jargon"] == [], card
