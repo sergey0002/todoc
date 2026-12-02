@@ -50,7 +50,7 @@ def test_registry_matches_click_tree() -> None:
     click_leaves = {" ".join(path) for path in _leaves()}
     registry_leaves = {" ".join(entry.path) for entry in leaves}
     assert click_leaves == registry_leaves
-    assert len(leaves) == 101
+    assert len(leaves) == 102
 
 
 def test_every_command_has_valid_metadata() -> None:
@@ -84,7 +84,7 @@ def test_registry_vs_cli_reference_document() -> None:
     headings = set(re.findall(r"^### (.+)$", REFERENCE.read_text(encoding="utf-8"), re.M))
     # The reference documents the root plus every leaf/group command.
     assert registry_leaves.issubset(headings)
-    assert len(registry_leaves) == 101
+    assert len(registry_leaves) == 102
 
 
 def test_canonical_launch_keys_exist() -> None:

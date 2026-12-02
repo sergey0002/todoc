@@ -805,4 +805,86 @@
   "migration.ignore_rules_kept": "Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/.",
   "migration.ignore_changed": "После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply.",
   "folder.config.unknown_harness_id": "disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение."
+,
+  "folderize.already_folderized": {
+    "hint": "Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.target_exists": {
+    "hint": "Рядом уже есть папка или файл с именем сущности без расширения. Разберитесь, что это (docs tree --within <путь>), и при необходимости перенесите документ туда вручную через docs move.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.source_unsupported": {
+    "hint": "Folderize работает с Markdown-документом и JSON-файлом с одной записью. SKILL.md уже сам по себе папка, CSV и прочие форматы, а также JSON без записи не разворачиваются.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.source_not_found": {
+    "hint": "По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.config_invalid": {
+    "hint": "Описание папки не проходит схему .config.json: явный --title ≤ 80 симв., --description ≤ 500, алиасы через «|» не длиннее 80. Сократите значение — явные значения не обрезаются.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.alias_collision": {
+    "hint": "Такой алиас уже называет другую папку (без учёта регистра). Выберите другой --aliases или уберите алиас у той папки.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.type_changed": {
+    "hint": "В новой папке тип сущности стал бы другим даже после закрепления doc_type (для JSON-записи закрепить тип нельзя). Проверьте правило типа (todoc explain-path <путь>) или оставьте сущность на месте.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.target_ignored": {
+    "hint": "Будущая папка, файл или её .config.json попадают под .todocignore — сущность выпала бы из индекса. Проверьте правило (todoc ignore check <путь>) до folderize.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  },
+  "folderize.plan_stale": {
+    "hint": "Корпус изменился после предпросмотра (или сменилась дата). Запросите новый предпросмотр todoc folderize и примените его свежий plan_hash.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ]
+  }
 }

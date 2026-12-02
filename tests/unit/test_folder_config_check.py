@@ -97,8 +97,9 @@ def test_build_folder_config_from_record_and_long_description() -> None:
     assert config["title"] == "Задача выгрузки"
     assert len(config["description"]) <= 500 and config["description"].endswith("…")
     assert "lang" not in config
-    titled = build_folder_config({"title": "T", "description": "Описание [с ссылкой](x.md)"}, None, "t")
-    assert titled["description"] == "Описание с ссылкой"
+    titled = build_folder_config({"title": "T", "description": "Описание [с ссылкой](x.md) *курсив* 2 * 3"},
+                                 None, "t")
+    assert titled["description"] == "Описание с ссылкой курсив 2 * 3"
     word = build_folder_config({"title": "a" * 120}, None, "t")["title"]
     assert word == "a" * 79 + "…"
 
