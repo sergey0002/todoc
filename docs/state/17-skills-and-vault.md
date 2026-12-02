@@ -5,7 +5,7 @@
 | Команда | Контракт |
 |---|---|
 | `skills tree` | Живой обход без индекса. `--query`, `--within`, `--depth`, `--limit`, `--cursor` и проекции. Доступны `tree` и `flat`, неизвестный вид даёт fallback к дереву |
-| `skills read --path P` | Проверенное содержимое `data.result.content`. Поддерживает `--line-range` и Unicode-бюджет |
+| `skills read --path P` | Проверенное содержимое `data.result.content`. Поддерживает `--line-range`, Unicode-бюджет и `--mode auto\|compact\|guided`: `guided` доклеивает `references/worked-example.md` скила через `\n\n---\n\n` до применения бюджета (`guided_example_included: true`); у скила без образца, с `--line-range` и в `auto`/`compact` отдаётся только `SKILL.md`. Без `--mode` берётся ключ стейта `agent.guidance_mode`, иначе `auto` |
 | `skills attach --to DIR` | Предпросмотр установки диспетчера во внешнюю цель. `--apply` выполняет план, `--force` разрешает обновить существующую цель |
 | `skills import --src PATH --into SECTION` | Предпросмотр импорта. `--apply` копирует выбранный скил, `--adopt` управляет принятием существующего назначения согласно справке |
 

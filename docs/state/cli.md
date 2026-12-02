@@ -2666,6 +2666,8 @@ Options:
   --line-range TEXT               Inclusive line range A-B.
   --budget INTEGER RANGE          Maximum Unicode characters of skill content.  [default: 4000;
                                   x>=1]
+  --mode [auto|compact|guided]    guided appends references/worked-example.md; auto|compact read
+                                  SKILL.md only (default: state agent.guidance_mode, else auto).
   --output [json|table|markdown]
   --no-input
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
@@ -2727,7 +2729,7 @@ Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --path TEXT                     Only this owner document/record.
+  --path TEXT                     Only this owner document/record (with --git-range: or folder).
   --severity TEXT                 Filter diagnostics by severity.
   --ack TEXT                      Acknowledge staleness of this owner.
   --reason TEXT                   Why the drift is not relevant (required with --ack).
@@ -2741,6 +2743,8 @@ Options:
   --reanchor TEXT                 Rewrite drifted anchors of this markdown owner to current hashes
                                   (preview by default).
   --only TEXT                     With --reanchor: only dependencies on this path.
+  --git-range TEXT                BASE..HEAD: markdown documents that mention files changed in the
+                                  range but were not changed themselves (read-only).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.

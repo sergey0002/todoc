@@ -71,6 +71,16 @@ class GitBackend:  # implements HistoryBackend
         out = self._git("rev-parse", "HEAD")
         return out.strip() if out else None
 
+    def toplevel(self) -> Path | None:
+        """Корень рабочего дерева git, в котором лежит ``root`` (None — вне репозитория)."""
+        out = self._git("rev-parse", "--show-toplevel")
+        return Path(out.strip()) if out and out.strip() else None
+
+    def diff_names(self, rev_range: str) -> list[str] | None:
+        """``git diff --name-only <range>``: пути от корня репозитория; None — диапазон не разрешился."""
+        out = self._git("diff", "--name-only", rev_range, "--")
+        return None if out is None else [line for line in out.splitlines() if line]
+
     def read_at(self, revision: str | None, rel_path: str) -> bytes | None:
         if not revision:
             return None

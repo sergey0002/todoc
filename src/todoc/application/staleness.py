@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,7 @@ from todoc.errors import ValidationError
 DEPENDENCY_MISSING = "staleness.dependency_missing"
 DEPENDENCY_CHANGED = "staleness.dependency_changed"
 DEPENDENCY_OUTSIDE = "staleness.dependency_outside_root"
+CODE_CHANGED = "staleness.code_changed"
 
 #: Front matter keys that carry an acknowledgement. Flat on purpose: the markdown
 #: front matter layer is YAML-lite (``key: value`` plus inline ``[a, b]`` lists), so a
@@ -387,3 +389,57 @@ def drifted_dependents(root: Path, payload: dict[str, Any], changed_path: str) -
                         for diag in check_owner("", owner["path"], {**owner["source"], "derived_from": deps}, root)):
             drifted.append(owner["path"])
     return sorted(drifted)
+
+
+def _mention_pattern(paths: list[str]) -> re.Pattern[str]:
+    """One regex for all changed paths: a path must stand alone (``../`` prefixes allowed)."""
+    alternation = "|".join(re.escape(p) for p in sorted(paths, key=len, reverse=True))
+    return re.compile(rf"(?:(?<=\.\./)|(?<![\w./-]))({alternation})(?![\w/-])")
+
+
+def code_drift(dataset_id: str, root: Path, documents: list[str], repo_root: Path,
+               changed: list[str]) -> list[Diagnostic]:
+    """``stale --git-range``: documents that name files changed in the range but were not touched.
+
+    ``changed`` are paths from ``git diff --name-only`` (relative to ``repo_root``). A changed
+    path that is one of ``documents`` counts as an updated document; every other changed path
+    is code. A document that mentions a code path verbatim (``src/pkg/mod.py`` or
+    ``../src/pkg/mod.py``, relative to the repository root) and is not itself in the range is
+    reported. Only paths with a folder count: a bare ``README.md`` or ``SKILL.md`` names too
+    many files to be evidence.
+    """
+    try:
+        prefix = root.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return []
+    prefix = "" if prefix == "." else prefix + "/"
+    known = set(documents)
+    updated = {p[len(prefix):] for p in changed if p.startswith(prefix) and p[len(prefix):] in known}
+    code = [p for p in changed if "/" in p and not (p.startswith(prefix) and p[len(prefix):] in known)]
+    if not code:
+        return []
+    pattern = _mention_pattern(code)
+    diagnostics: list[Diagnostic] = []
+    for rel in sorted(documents):
+        if rel in updated:
+            continue
+        try:
+            text = (root / rel).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        hits: dict[str, int] = {}
+        for match in pattern.finditer(text):
+            hits.setdefault(match.group(1), text.count("\n", 0, match.start()) + 1)
+        if not hits:
+            continue
+        names = sorted(hits)
+        diagnostics.append(Diagnostic(
+            dataset_id=dataset_id,
+            id=_diag_id(rel, CODE_CHANGED, "|".join(names)),
+            code=CODE_CHANGED, severity="warning", path=rel,
+            location={"line": min(hits.values())},
+            evidence=", ".join(names),
+            message=f"Код изменился, документ — нет: {', '.join(names)}. "
+                    f"Сверьте описание с новой версией или подтвердите актуальность.",
+        ))
+    return diagnostics

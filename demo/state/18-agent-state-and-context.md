@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-02
 id: doc:state-agent-state
 title: "Состояние: агентский стейт и контекст"
 doc_type: state_doc
@@ -13,7 +13,7 @@ tags: [state, as-is, agent-state, context]
 
 # 18. Агентский стейт и контекст
 
-Состояние датасета лежит в `$XDG_STATE_HOME/todoc/state-<dataset_id>.json`. Если переменная окружения отсутствует, используется `~/.local/state`. Хранятся `schema_version`, `vars` и время обновления. Разрешённые ключи версии 1 — `context.current_project` и `log.level` (`off|error|warning|notice|all`). Отсутствующий файл читается как пустое состояние.
+Состояние датасета лежит в `$XDG_STATE_HOME/todoc/state-<dataset_id>.json`. Если переменная окружения отсутствует, используется `~/.local/state`. Хранятся `schema_version`, `vars` и время обновления. Разрешённые ключи версии 1 — `context.current_project`, `context.projects`, `log.level` (`off|error|warning|notice|all`) и `agent.guidance_mode` (`auto|compact|guided`, режим `skills read` по умолчанию). Отсутствующий файл читается как пустое состояние.
 
 - `state get KEY` читает значение.
 - `state list` возвращает строки с ключом и значением. Доступны проекции, предел и курсор.

@@ -12,7 +12,9 @@
       "result": {
         "content": "---\nname: commit-message\ndescription: Пишет commit message.\n",
         "description": "Пишет commit message.",
+        "guided_example_included": false,
         "hash": "<V>",
+        "mode": "auto",
         "muted": false,
         "name": "commit-message",
         "path": "coding/git/commit-message/SKILL.md",
