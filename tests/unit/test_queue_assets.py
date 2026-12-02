@@ -184,10 +184,10 @@ def test_install_failure_state(root, monkeypatch, phase):
         monkeypatch.setattr(ctx.parse_cache, 'invalidate', fail)
     else:
         real = queues._fresh_context
-        def reload(ctx):
+        def reload(ctx, bundle=queues.QUEUE_BUNDLE):
             if (ctx.root / '.todoc/entity_types/work_queue/type.json').exists():
                 raise OSError('reload after commit')
-            return real(ctx)
+            return real(ctx, bundle)
         monkeypatch.setattr(queues, '_fresh_context', reload)
     with pytest.raises(QueueFailure) as exc:
         apply_queue_type_install(ctx, if_plan_hash=plan.plan_hash)

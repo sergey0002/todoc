@@ -38,7 +38,7 @@ _WRITE_COMMANDS = frozenset({
     "fix", "folderize", "history adopt", "history gc", "index rebuild", "interop export", "plan bind",
     "project add", "project focus", "project init", "project migrate-flat", "project remove", "project use",
     "queues create", "queues edit", "queues steps decide", "queues steps report", "queues steps retry",
-    "queues types install",
+    "queues types install", "flows types install", "flows clone",
     "records create", "records edit", "records undo-relation", "revert",
     "skills attach", "skills import", "state set", "state unset", "sync", "tag",
 })

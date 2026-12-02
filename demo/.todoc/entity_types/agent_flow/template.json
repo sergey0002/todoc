@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:example",
+  "entity_type": "agent_flow",
+  "title": "Пример агентного флоу",
+  "description": "Короткий пример: собрать контекст, спросить человека на развилке, записать итог. Когда: образец для нового флоу.",
+  "actor": "agent",
+  "enabled": true,
+  "states": ["начало", "готово"],
+  "outcomes": ["записано", "отложено"],
+  "tags": [],
+  "tree": {
+    "nodes": [
+      {"id": "start", "type": "action", "prompt": "Собери контекст задачи", "props": {"mode": "auto"}},
+      {"id": "q-next", "type": "question", "prompt": "Что делаем дальше?", "props": {"mode": "ask-user", "default_branch": "done"}},
+      {"id": "done", "type": "terminal", "prompt": "Итог записан"},
+      {"id": "later", "type": "terminal", "prompt": "Отложено"}
+    ],
+    "edges": [
+      {"from": "start", "to": "q-next", "priority": 1},
+      {"from": "q-next", "when": "записать", "to": "done", "priority": 1, "hint": "итог готов"},
+      {"from": "q-next", "when": "отложить", "to": "later", "priority": 2, "hint": "не хватает данных"}
+    ]
+  }
+}

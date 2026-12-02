@@ -169,3 +169,19 @@ def test_descriptor_flows_field_shape(root):
 def test_flow_view_draws_subflow():
     value = flow([node("a", "subflow", flow_id="agent_flow:y"), node("b", "terminal")], [{"from": "a", "to": "b"}])
     assert "a[[a]]" in build_flow_view(value)["sections"]["mermaid"]
+
+
+def test_cursor_stack_rules():
+    from todoc.application.agent_flows import format_cursor, next_stack, parse_cursor
+
+    assert parse_cursor(None) == [] and parse_cursor("agent_flow:a") == [] and parse_cursor("@x") == []
+    frames = parse_cursor("agent_flow:a@sub > agent_flow:b@q")
+    assert frames == [("agent_flow:a", "sub"), ("agent_flow:b", "q")]
+    assert format_cursor(frames) == "agent_flow:a@sub > agent_flow:b@q"
+    flows = {"agent_flow:a": flow([node("sub", "subflow", flow_id="agent_flow:b")], []),
+             "agent_flow:b": flow([node("q")], [])}
+    assert next_stack(frames, "agent_flow:b", "r", flows) == [("agent_flow:a", "sub"), ("agent_flow:b", "r")]
+    assert next_stack(frames, "agent_flow:a", "next", flows) == [("agent_flow:a", "next")]
+    assert next_stack(frames[:1], "agent_flow:b", "q", flows) == frames
+    assert next_stack(frames, "agent_flow:c", "s", flows) == [("agent_flow:c", "s")]
+    assert next_stack([], "agent_flow:c", "s", flows) == [("agent_flow:c", "s")]

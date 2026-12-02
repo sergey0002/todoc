@@ -21,8 +21,9 @@ from typing import Any
 from todoc.adapters.filesystem.scanner import atomic_write
 from todoc.errors import ValidationError
 
+#: ``flow.active`` — the agent flow cursor stack of ``flows step --save-cursor`` (plan agent-flows §4.3).
 ALLOWED_KEYS_V1: tuple[str, ...] = ("context.current_project", "log.level", "context.projects",
-                                    "agent.guidance_mode")
+                                    "agent.guidance_mode", "flow.active")
 _ALLOWED_LOG_LEVELS: tuple[str, ...] = ("off", "error", "warning", "notice", "all")
 #: ``skills read`` default mode (plan bmad-wave-planning-skills §4.2); ``--mode`` overrides it.
 _ALLOWED_GUIDANCE_MODES: tuple[str, ...] = ("auto", "compact", "guided")

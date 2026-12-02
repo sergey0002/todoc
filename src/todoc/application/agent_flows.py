@@ -9,6 +9,7 @@ the cursor stack, the table of contents and a clone.
 from __future__ import annotations
 
 from collections import deque
+from copy import deepcopy
 from importlib.resources import files
 from typing import Any, Callable, Iterable
 
@@ -169,3 +170,128 @@ def declared_flows(descriptors: Iterable[tuple[str, str, dict[str, Any]]]) -> li
             type_id = str(descriptor.get("type_id", ""))
             out.extend((kind, type_id, path, flow) for flow in flows if isinstance(flow, str))
     return out
+
+
+# --- step navigator (§4.3) ----------------------------------------------------
+
+CURSOR_SEPARATOR = " > "
+
+
+def start_node(value: dict[str, Any]) -> str | None:
+    """The first node of ``tree.nodes`` is the start, as in ``flow``."""
+    nodes = _nodes(value)
+    return str(nodes[0].get("id")) if nodes else None
+
+
+def find_node(value: dict[str, Any], node_id: str) -> dict[str, Any] | None:
+    return next((node for node in _nodes(value) if node.get("id") == node_id), None)
+
+
+def parse_cursor(text: str | None) -> list[tuple[str, str]]:
+    """``"agent_flow:a@sub > agent_flow:b@q"`` → frames; a malformed value is an empty stack."""
+    frames = []
+    for part in (text or "").split(CURSOR_SEPARATOR.strip()):
+        flow_id, sep, node_id = part.strip().rpartition("@")
+        if not sep or not flow_id or not node_id:
+            return []
+        frames.append((flow_id, node_id))
+    return frames
+
+
+def format_cursor(frames: list[tuple[str, str]]) -> str:
+    return CURSOR_SEPARATOR.join(f"{flow_id}@{node_id}" for flow_id, node_id in frames)
+
+
+def next_stack(stack: list[tuple[str, str]], flow_id: str, node_id: str,
+               flows: dict[str, dict[str, Any]]) -> list[tuple[str, str]]:
+    """Cursor stack after stepping to ``flow_id@node_id``.
+
+    The top frame's flow moves to the node; the flow a top ``subflow`` node calls
+    pushes a frame; a flow lower in the stack pops back to it; any other flow
+    starts a new stack. ``flows`` maps record ids to record data.
+    """
+    if stack and stack[-1][0] == flow_id:
+        return stack[:-1] + [(flow_id, node_id)]
+    if stack:
+        parent = find_node(flows.get(stack[-1][0]) or {}, stack[-1][1]) or {}
+        if parent.get("type") == "subflow" and _props(parent).get("flow_id") == flow_id:
+            return stack + [(flow_id, node_id)]
+    for depth in range(len(stack) - 2, -1, -1):
+        if stack[depth][0] == flow_id:
+            return stack[:depth] + [(flow_id, node_id)]
+    return [(flow_id, node_id)]
+
+
+def step_options(value: dict[str, Any], node: dict[str, Any]) -> list[dict[str, Any]]:
+    """Outgoing choices of a node; the recommended one is ``default_branch`` or the first by priority."""
+    leaving = outgoing(_edges(value), str(node.get("id")))
+    branch = _props(node).get("default_branch")
+    recommended = branch if branch in {edge.get("to") for edge in leaving} else (
+        leaving[0].get("to") if leaving else None)
+    rows = []
+    for edge in leaving:
+        target = find_node(value, str(edge.get("to"))) or {}
+        rows.append({"to": edge.get("to"), "when": edge.get("when"), "hint": edge.get("hint"),
+                     "priority": edge.get("priority"), "recommended": edge.get("to") == recommended,
+                     "terminal": target.get("type") == "terminal"})
+    return rows
+
+
+def build_step(record: dict[str, Any], node: dict[str, Any], flows: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """One step: the node, its options and, for an ``ask-user`` question, a ready quiz."""
+    value = record.get("data") or {}
+    props = _props(node)
+    options = step_options(value, node)
+    kind = node.get("type")
+    quiz = None
+    if kind == "question" and node_mode(node) == "ask-user":
+        ordered = sorted(options, key=lambda row: not row["recommended"])
+        quiz = {"question": node.get("prompt"), "allow_custom": True,
+                "options": [{"label": row["when"] or str((find_node(value, str(row["to"])) or {}).get("prompt")
+                                                         or row["to"]),
+                             "to": row["to"], "recommended": row["recommended"], "hint": row["hint"]}
+                            for row in ordered]}
+    subflow = None
+    if kind == "subflow" and props.get("flow_id"):
+        target = flows.get(str(props["flow_id"]))
+        subflow = {"id": props["flow_id"], "start": start_node(target) if target is not None else None}
+    return {
+        "flow": {"id": record["record_id"], "title": value.get("title"), "path": record["path"]},
+        "node": {"id": node.get("id"), "type": kind, "prompt": node.get("prompt"), "mode": node_mode(node),
+                 "skill": props.get("skill"), "check": props.get("check"), "flow_id": props.get("flow_id")},
+        "options": options, "quiz": quiz, "terminal": kind == "terminal", "subflow": subflow,
+    }
+
+
+# --- table of contents and clone ----------------------------------------------
+
+
+def toc_row(record: dict[str, Any], for_types: list[str]) -> dict[str, Any]:
+    value = record.get("data") or {}
+    return {"id": record["record_id"], "title": value.get("title"), "description": value.get("description"),
+            "path": record["path"], "enabled": value.get("enabled", True) is not False,
+            "nodes": len(_nodes(value)), "tags": list(value.get("tags") or []), "for_types": for_types}
+
+
+def matches_query(row: dict[str, Any], query: str | None) -> bool:
+    """Every word of ``query`` occurs in the id, title, description or tags (case-insensitive)."""
+    if not query:
+        return True
+    haystack = " ".join([str(row["id"]), str(row["title"] or ""), str(row["description"] or ""),
+                         *map(str, row["tags"])]).lower()
+    return all(word in haystack for word in query.lower().split())
+
+
+def clone_record(source: dict[str, Any], to_id: str) -> dict[str, Any]:
+    """An ``agent_flow`` copy of a ``flow`` or ``agent_flow``: graph, states and outcomes, new identity."""
+    title = str(source.get("title") or source.get("record_id"))
+    clone: dict[str, Any] = {
+        "schema_version": 1, "record_id": to_id, "entity_type": AGENT_FLOW_TYPE, "title": title,
+        "description": str(source.get("description") or f"Клон {source.get('record_id')}: {title}"),
+        "actor": "agent", "enabled": True,
+    }
+    for key in ("states", "outcomes", "tags", "tree"):
+        if key in source:
+            clone[key] = deepcopy(source[key])
+    clone.setdefault("tree", {"nodes": [], "edges": []})
+    return clone

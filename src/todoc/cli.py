@@ -38,6 +38,9 @@ from todoc.application.changes import (apply_change, archive_change, change_id_f
                                        open_change, record_path, require_change_id, revert_change,
                                        validate_change, verify_change)
 from todoc.application.flow_view import build_flow_view
+from todoc.application.agent_flows import (AGENT_FLOW_TYPE, build_step, clone_record, declared_flows, find_node,
+                                           format_cursor, matches_query, next_stack, parse_cursor, start_node,
+                                           step_options, toc_row)
 from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl,
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
@@ -88,8 +91,8 @@ from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELD
                                           explain_next, list_queues, load_view as load_queue_view, queue_history,
                                           queue_read, step_read, step_rows, validate_one)
 from todoc.application.write_guard import guard_text_write, refuse_owned_record
-from todoc.application.queues import (QueueFailure, apply_queue_operation, apply_queue_type_install,
-                                      plan_queue_operation, plan_queue_type_install)
+from todoc.application.queues import (AGENT_FLOW_BUNDLE, QueueFailure, apply_queue_operation,
+                                      apply_queue_type_install, plan_queue_operation, plan_queue_type_install)
 from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach, apply_import, build_skills_tree,
                                      find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
                                      render_tree_text, section_sort_key)
@@ -122,7 +125,7 @@ from todoc.output.views import mermaid_graph, project_fields, selected_fields
 from todoc.service import DatasetContext, effective_dir_type, is_archived_path, resolve_roots, todoc_root_is_used
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, default_metadata_schema, load_metadata_schema,
                                                  metadata_errors)
-from todoc.typing_system.descriptors import (PROMPT_OPERATIONS, descriptor_diagnostics,
+from todoc.typing_system.descriptors import (FLOW_REF_RE, PROMPT_OPERATIONS, descriptor_diagnostics,
                                              load_json_file, prompt_files, schema_file,
                                              template_file, type_kind_dir, validate_type_id_for_create)
 
@@ -2901,7 +2904,7 @@ _FLOW_ANCHOR_POINTERS = ("/states", "/outcomes", "/tree", "/relations")
 
 def _flow_record(payload: dict[str, Any], ctx: DatasetContext, flow_id: str) -> dict[str, Any]:
     rec = next((r for r in payload["records"]
-                if r.get("record_id") == flow_id and r.get("entity_type") == "flow"), None)
+                if r.get("record_id") == flow_id and r.get("entity_type") in ("flow", AGENT_FLOW_TYPE)), None)
     if rec is None:
         raise ValidationError(f"Flow not found: {flow_id}", "docs.flow_not_found")
     del ctx
@@ -5411,6 +5414,236 @@ def _resolve_trace_target(
         active_roots=[ds_ctx.root],
     )
     return ds_ctx, {"dataset_id": ds_ctx.dataset_id, "root": str(ds_ctx.root)}, log_file_for(ds_ctx.dataset_id, cfg.log_file)
+
+
+# --- план agent-flows: агентные флоу (agent_flow) — оглавление, шаг, клон, пакет типа ---
+
+
+@cli.group()
+def flows() -> None:
+    """Агентные флоу (agent_flow): оглавление, пошаговый проход с квизом, клон из flow, пакет типа."""
+
+
+@flows.group("types")
+def flows_types() -> None:
+    """Пакет типа agent_flow в датасете."""
+
+
+#: Row fields of ``flows tree`` (plan agent-flows §4.3).
+FLOW_TOC_FIELDS = ("id", "title", "description", "path", "enabled", "nodes", "tags", "for_types")
+
+
+def _flow_records(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {r["record_id"]: r for r in payload["records"] if r.get("entity_type") == AGENT_FLOW_TYPE}
+
+
+def _flows_by_type(ctx: DatasetContext) -> dict[str, list[str]]:
+    """``agent_flow`` id → type ids whose descriptors offer it (field ``flows``)."""
+    registry = ctx.registry_types
+    rows = [(kind, "", descriptor) for kind, store in (("dir_type", registry.dir_types),
+                                                       ("doc_type", registry.doc_types),
+                                                       ("entity_type", registry.entity_types))
+            for descriptor in store.values()]
+    offered: dict[str, list[str]] = {}
+    for _kind, type_id, _path, flow_id in declared_flows(rows):
+        offered.setdefault(flow_id, []).append(type_id)
+    return {flow_id: list(dict.fromkeys(type_ids)) for flow_id, type_ids in offered.items()}
+
+
+@flows_types.command("install", cls=UnifiedCommand)
+@_queue_options
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def flows_types_install(roots: tuple[str, ...], output: str, no_input: bool, preview: bool, apply_: bool,
+                        if_hash: str | None) -> None:
+    """Установить пакет типа agent_flow (только отсутствующий; изменённый — конфликт)."""
+    _check_action_flags(preview, apply_)
+    if apply_ and not if_hash:
+        raise TodocError("Apply requires --if-hash from preview.", EXIT_USAGE, "usage.error")
+    ctx = _single_context(roots, "flows")
+    if apply_:
+        try:
+            result = apply_queue_type_install(ctx, if_plan_hash=if_hash, bundle=AGENT_FLOW_BUNDLE)
+        except QueueFailure as exc:
+            _queue_failure(exc, output, roots)
+        result.pop("index", None)
+        _emit_command_result(ctx, result, output, next_actions=[
+            {"argv": _root_argv(roots) + ["types", "show", AGENT_FLOW_TYPE], "purpose": "Прочитать тип и его подсказки"}])
+        return
+    plan = plan_queue_type_install(ctx, AGENT_FLOW_BUNDLE)
+    if if_hash is not None and if_hash != plan.plan_hash:
+        raise ConflictError("Preview is stale; request a new preview.", "flows.plan_stale")
+    result = {"preview": True, "applied": False, "plan_hash": plan.plan_hash,
+              "already_installed": plan.already_installed,
+              "files": [change.path for change in plan.files if change.before != change.after]}
+    _emit_command_result(ctx, result, output, next_actions=None if plan.already_installed else [
+        {"argv": _root_argv(roots) + ["flows", "types", "install", "--apply", "--if-hash", plan.plan_hash],
+         "purpose": "Установить пакет"}])
+
+
+@flows.command("tree", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--within", default=None, help="Folder relative to DATA_ROOT.")
+@click.option("--query", default=None, help="Every word in id, title, description or tags.")
+@click.option("--for-type", "for_type", default=None, help="Only flows a type offers (descriptor field flows).")
+@click.option("--include-disabled", is_flag=True, help="Also list flows with enabled: false.")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+@click.option("--limit", type=click.IntRange(0, 1000), default=100, show_default=True)
+@click.option("--cursor")
+def flows_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None, query: str | None,
+               for_type: str | None, include_disabled: bool, include: str | None, exclude: str | None,
+               limit: int, cursor: str | None) -> None:
+    """Оглавление агентных флоу: что делает каждый и когда применять (по пути)."""
+    ctx = _single_context(roots, "flows")
+    project_scope = _scope(ctx)
+    payload = ctx.read_index(sections=("records",))
+    within_paths = _scoped_within(ctx, project_scope, normalize_scopes(within)) if within else None
+    offered = _flows_by_type(ctx)
+    rows = []
+    for record in sorted(_flow_records(payload).values(), key=lambda r: r["path"]):
+        row = toc_row(record, offered.get(record["record_id"], []))
+        if not _in_scope(project_scope, record["path"]) or (not row["enabled"] and not include_disabled):
+            continue
+        if within_paths is not None and not within_any(record["path"], within_paths):
+            continue
+        if (for_type is not None and for_type not in row["for_types"]) or not matches_query(row, query):
+            continue
+        rows.append(row)
+    fields = selected_fields(FLOW_TOC_FIELDS, include, exclude, structural=("id", "path"))
+    meta = _collection_meta("flows tree")
+    meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within, "query": query, "for_type": for_type,
+                     "include_disabled": include_disabled, **_scope_meta(project_scope)}
+    selection = [1, "flows tree", ctx.dataset_id, payload["corpus_digest"], within, query, for_type,
+                 include_disabled, _scope_selection(project_scope)]
+    _emit_flat_page(meta, rows, selection, fields, limit, cursor, output)
+
+
+@flows.command("step", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--id", "flow_id", default=None, help="agent_flow record id; omitted — resume the saved cursor.")
+@click.option("--at", default=None, help="Node id; default — the start node (or the saved node on resume).")
+@click.option("--save-cursor", is_flag=True, help="Save the position to the session state (flow.active).")
+def flows_step(roots: tuple[str, ...], output: str, no_input: bool, flow_id: str | None, at: str | None,
+               save_cursor: bool) -> None:
+    """Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз на ask-user."""
+    ctx = _single_context(roots, "flows")
+    payload = ctx.read_index(sections=("records",))
+    flows_map = _flow_records(payload)
+    stack = parse_cursor(load_state(ctx.dataset_id)["vars"].get("flow.active"))
+    if flow_id is None:
+        if not stack:
+            raise ValidationError("No saved flow cursor: pass --id agent_flow:<slug>.", "flows.no_cursor")
+        flow_id, saved_at = stack[-1]
+        at = at or saved_at
+    record = flows_map.get(flow_id)
+    if record is None:
+        raise ValidationError(f"Agent flow not found: {flow_id}", "flows.not_found")
+    _ensure_in_scope(_scope(ctx), record["path"])
+    data = record.get("data") or {}
+    if data.get("enabled", True) is False:
+        raise ValidationError(f"Agent flow is disabled: {flow_id}", "flows.disabled")
+    node_id = at or start_node(data)
+    node = find_node(data, str(node_id))
+    if node is None:
+        raise ValidationError(f"Node not found in {flow_id}: {node_id}", "flows.node_not_found")
+    datas = {key: value.get("data") or {} for key, value in flows_map.items()}
+    frames = next_stack(stack, flow_id, str(node_id), datas)
+    step = build_step(record, node, datas)
+    step["return_to"] = None
+    saved = frames
+    if step["terminal"] and len(frames) > 1:
+        parent_id, parent_at = frames[-2]
+        parent_node = find_node(datas.get(parent_id) or {}, parent_at) or {}
+        step["return_to"] = {"id": parent_id, "at": parent_at,
+                             "options": step_options(datas.get(parent_id) or {}, parent_node)}
+        saved = frames[:-1]
+    step["stack"] = [format_cursor([frame]) for frame in frames]
+    step["cursor"] = None
+    if save_cursor:
+        step["cursor"] = format_cursor(saved)
+        set_var(ctx.dataset_id, "flow.active", step["cursor"])
+    base = _root_argv(roots) + ["flows", "step"]
+    keep = ["--save-cursor"] if save_cursor else []
+    actions: list[dict[str, Any]] = []
+    if step["subflow"] and step["subflow"]["start"]:
+        actions.append({"argv": base + ["--id", step["subflow"]["id"], "--at", step["subflow"]["start"]] + keep,
+                        "purpose": "Войти во вложенный флоу"})
+    for row in (step["return_to"] or {}).get("options", []) if step["return_to"] else step["options"]:
+        target_flow = step["return_to"]["id"] if step["return_to"] else flow_id
+        if row["recommended"]:
+            actions.append({"argv": base + ["--id", target_flow, "--at", str(row["to"])] + keep,
+                            "purpose": "Рекомендуемый следующий шаг"})
+    if step["node"]["skill"]:
+        actions.append({"argv": _root_argv(roots) + ["skills", "read", "--path", step["node"]["skill"]],
+                        "purpose": "Скил этого шага"})
+    _emit_command_result(ctx, step, output, next_actions=actions)
+
+
+@flows.command("clone", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--from", "source_id", required=True, help="flow:<slug> or agent_flow:<slug> to copy.")
+@click.option("--to", "target_id", required=True, help="New agent_flow:<slug>.")
+@click.option("--path", "target_path", default=None, help="Explicit .json path relative to DATA_ROOT (any folder).")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def flows_clone(roots: tuple[str, ...], output: str, no_input: bool, source_id: str, target_id: str,
+                target_path: str | None, preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Агентный флоу из бизнес-флоу (или копия агентного): граф, состояния, исходы; превью по умолчанию."""
+    _check_action_flags(preview, apply_)
+    if apply_ and not if_hash:
+        raise TodocError("Apply requires --if-hash from preview.", EXIT_USAGE, "usage.error")
+    if not FLOW_REF_RE.fullmatch(target_id):
+        raise TodocError(f"--to must be agent_flow:<slug>: {target_id}", EXIT_USAGE, "usage.error")
+    if target_path is not None and not target_path.endswith(".json"):
+        raise TodocError(f"--path must name a .json file: {target_path}", EXIT_USAGE, "usage.error")
+    ctx = _single_context(roots, "flows")
+    payload = ctx.read_index(sections=("records",))
+    source = next((r for r in payload["records"] if r["record_id"] == source_id
+                   and r.get("entity_type") in ("flow", AGENT_FLOW_TYPE)), None)
+    if source is None:
+        raise ValidationError(f"Flow not found: {source_id}", "flows.not_found")
+    project_scope = _scope(ctx)
+    _ensure_in_scope(project_scope, source["path"])
+    project = new_record_project(project_scope)
+    target = None
+    if target_path is not None:
+        target = place_in_project(normalize_scope(target_path), project)
+        resolve_output_within(ctx.root, target)
+    plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types,
+                              clone_record(source.get("data") or {}, target_id),
+                              {r["record_id"] for r in payload["records"]}, {d["path"] for d in payload["documents"]},
+                              _record_schema(ctx, AGENT_FLOW_TYPE), project=project, target_path=target)
+    check_write_paths([plan.target_path])
+    _ensure_not_ignored(ctx, plan.target_path)
+    plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], plan.to_dict()])
+    if if_hash is not None and if_hash != plan_hash:
+        raise ConflictError("The clone plan is stale.", "write.hash_mismatch")
+    if not apply_:
+        _emit_command_result(ctx, {"preview": True, "plan": plan.preview_dict(), "plan_hash": plan_hash}, output,
+                             next_actions=[{"argv": _root_argv(roots) + [
+                                 "flows", "clone", "--from", source_id, "--to", target_id,
+                                 *(["--path", target_path] if target_path else []), "--apply", "--if-hash", plan_hash],
+                                 "purpose": "Создать флоу"}])
+        return
+    new_hash = apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
+    ctx.ensure_index()
+    record_id = json.loads(plan.new_content)["record_id"]
+    _emit_command_result(ctx, {"created": plan.target_path, "record_id": record_id, "new_hash": new_hash,
+                               "plan_hash": plan_hash}, output,
+                         next_actions=[{"argv": _root_argv(roots) + ["flows", "step", "--id", record_id],
+                                        "purpose": "Пройти первый шаг"}])
 
 
 @cli.group("trace", cls=DiscoverableGroup)

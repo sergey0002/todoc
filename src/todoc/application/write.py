@@ -246,7 +246,8 @@ def _fill_path_template(template: str, record_id: str, slug: str) -> str:
 
 def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], record: dict[str, Any],
                        existing_ids: set[str], existing_paths: set[str],
-                       schema: dict[str, Any] | None = None, project: str | None = None) -> WritePlan:
+                       schema: dict[str, Any] | None = None, project: str | None = None,
+                       target_path: str | None = None) -> WritePlan:
     """Build a WritePlan for a new JSON record (create-only, no-overwrite).
 
     ``schema`` is the entity type's JSON Schema, when the dataset has one: it is
@@ -255,6 +256,8 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
 
     ``project`` (multi-project §4.1 J) namespaces the id (``task:billing-0001``)
     and places the ``path_template`` result under ``projects/<project>/``.
+    ``target_path`` (``flows clone --path``) replaces the template result as is:
+    the caller has already checked it against the dataset and the project window.
     """
     dataset_id = dataset["dataset_id"]
     entity_type = str(record.get("entity_type", ""))
@@ -282,7 +285,7 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     # "type:local-part" — split on the first colon only, so an id whose local
     # part itself contains one (``note:2026:11:25``) keeps all of it.
     slug = record_id.split(":", 1)[-1]
-    target = place_in_project(_fill_path_template(path_template, record_id, slug), project)
+    target = target_path or place_in_project(_fill_path_template(path_template, record_id, slug), project)
     if target in existing_paths:
         raise ConflictError(f"Target already exists: {target}", "record.target_exists")
     if target.startswith("../") or "/../" in target or target.startswith("/"):
