@@ -810,6 +810,22 @@ def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"validate exit={code} duplicate_key hits={len(hits)}")
 
 
+def probe_bug_085(ctx: Ctx) -> tuple[str, str]:
+    root = ctx.fresh("template-front-matter")
+    base = root / ".todoc" / "doc_types" / "fm_probe"
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "type.json").write_text(json.dumps({
+        "schema_version": 1, "type_id": "fm_probe", "version": "0.1", "kind": "doc_type",
+        "description": "probe", "format": "markdown", "template": "template.md"}), encoding="utf-8")
+    (base / "template.md").write_text("---\nname: x\n---\n\n# {title}\n", encoding="utf-8")
+    code, body, _ = call(root, "docs", "new", "--apply", "--title", "T", "--type", "fm_probe", "--dir", "notes")
+    refused = code != 0 and codes(body) == ["types.template_invalid"] and not (root / "notes").exists()
+    starts = sorted(path.parent.name for path in (ctx.live / ".todoc" / "doc_types").glob("*/template.*")
+                    if path.read_text(encoding="utf-8").lstrip("\ufeff").startswith("---"))
+    ok = refused and not starts
+    return (FIXED if ok else OPEN, f"docs new exit={code} codes={codes(body)}; live templates with front matter={starts}")
+
+
 def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
     from todoc.output.guidance import _catalog
 
@@ -910,6 +926,7 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
         Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
         Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
+        Probe("BUG-085", "bugs/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
         Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),

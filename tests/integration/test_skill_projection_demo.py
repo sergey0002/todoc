@@ -91,6 +91,6 @@ def test_reviewer_role_on_demo(tmp_path):
         return [e for resource, e in rules if fnmatchcase(name, resource)][-1]  # the last matching rule wins
 
     names = {s["name"]: s["path"] for s in run("tree", "--all", "--max-depth", "9")["result"]["skills"]}
-    assert len(names) == 32
+    assert len(names) == len(list(DEMO_SKILLS.rglob("SKILL.md"))) >= 32  # grows with the BMAD skills
     for name, path in names.items():
         assert effect(name) == ("allow" if path.startswith("coding/review/") else "deny"), name
