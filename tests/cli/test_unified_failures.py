@@ -779,7 +779,9 @@ def test_relations_tree_refuses_matching_cursor_beyond_selection(root, sample_md
     dataset = DatasetContext(root)
     payload = dataset.read_index()
     start = "doc:notes/design.md"
-    key = selection_key([2, "relations tree", dataset.dataset_id, payload["corpus_digest"], start, None, 1])
+    # The cursor key uses the resolved path (plan related-search, task 3: --from doc:<id> → path).
+    key = selection_key([2, "relations tree", dataset.dataset_id, payload["corpus_digest"], "notes/design.md",
+                         None, 1])
     response = call(root, "relations", "tree", "--from", start, "--cursor", f"{key}:99")
     assert diagnostic_code(response) == "cursor.invalid"
 
