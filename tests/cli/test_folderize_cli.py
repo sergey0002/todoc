@@ -100,7 +100,7 @@ def test_every_folderize_code_has_guidance():
     for py in SRC.rglob("*.py"):
         codes |= set(re.findall(r"""["'](folderize\.[a-z_]+)["']""", py.read_text(encoding="utf-8")))
     assert {"folderize.already_folderized", "folderize.target_exists", "folderize.source_unsupported",
-            "folderize.source_not_found", "folderize.config_invalid", "folderize.alias_collision",
+            "folderize.source_not_found", "folderize.source_ambiguous", "folderize.config_invalid", "folderize.alias_collision",
             "folderize.type_changed", "folderize.target_ignored", "folderize.plan_stale"} <= codes
     fallback = _catalog()["usage.error"]
     for code in sorted(codes):

@@ -3,9 +3,9 @@ id: doc:skill-todoc-docs
 title: "Скил: поиск и чтение KB датасета через CLI"
 doc_type: agent_skill
 lang: ru
-updated: 2026-11-30
+updated: 2026-12-02
 name: todoc-docs
-description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB or listing documents by type/status."
+description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB, listing documents by type/status, or turning a growing document into its own folder (todoc folderize)."
 created: 2026-11-26
 tags: [skill, agent-skill, датасета, чтение, обзор, статус]
 ---
@@ -35,6 +35,7 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 5. Существующие файлы (`md`/`json`/`csv`) правь напрямую штатным редактором, затем сразу `todoc sync --apply --root demo <path>` (обновит `updated`, историю, индекс, валидацию). `docs edit`/`records edit` — для внешних скриптов, агенту не навязываются.
 6. Шпаргалка команд: references/query-cheatsheet.md рядом с этим SKILL.md.
 7. Бэклог репортов и идей (триаж, счёт открытых, что чинить следующим) — скил `process/todoc-backlog`.
+8. Документ разросся и у него появляются дочерние артефакты (план, исследования, задачи) — разверни его в папку: `todoc folderize --root demo --path ideas/x.md` (или `--id`; для записи — `record_id`). Проверь в preview `target`, `config` (заголовок и описание папки), `type_pinned` и `new_stale`, затем `--apply --if-hash <plan_hash>`. Внутри домена ищи с `--within ideas/x` (`docs search|list|tree`, `records list|query`). Откат — `todoc revert --root demo --change folderize:ID` из `next_actions`.
 
 ## Pitfalls
 
@@ -47,6 +48,7 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 - `docs list` без `--origin` смешивает md-документы и JSON-зеркала `records/documents/`:
   `--origin document` оставляет md, `--status-missing` показывает вторые; в ответе
   всегда указывай, что считал.
+- Не создавай папку и не переноси файл руками ради «домена»: ссылки и связи не пересчитаются. `folderize` отказывает, если файл уже в одноимённой папке (`folderize.already_folderized`), папка уже есть (`folderize.target_exists`) или цель под `.todocignore` (`folderize.target_ignored`); SKILL.md и CSV не разворачиваются.
 - Неизвестные `--doc-type`/`--status` в `docs list` дают `docs.unknown_type`/`docs.unknown_status`
   с guidance; сверяй имя с `todoc types list --root demo`.
 

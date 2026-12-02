@@ -206,8 +206,12 @@ def _resolve(payload: dict, root, path: str | None, entity_id: str | None) -> tu
     else:
         owner = next((r["path"] for r in payload["records"] if r["record_id"] == entity_id), None)
         docs = [d for d in payload["documents"] if d["document_id"] == entity_id or d["path"] == owner]
-    if len(docs) != 1:
+    if not docs:
         raise ValidationError("Nothing to folderize at this path or id.", "folderize.source_not_found")
+    if len(docs) > 1:   # a document may declare an id equal to some record_id
+        raise ValidationError(f"--id {entity_id} names several files: "
+                              + ", ".join(sorted(d["path"] for d in docs)) + "; choose one with --path.",
+                              "folderize.source_ambiguous")
     doc = docs[0]
     name = PurePosixPath(doc["path"]).name
     if name == "SKILL.md":
