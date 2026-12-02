@@ -4024,6 +4024,147 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
     emit(response, output)
 
 
+@relations.command("search", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--from", "from_ids", default=None, help="Набор по doc_id, пути или record_id; несколько через |.")
+@click.option("--doc-type", "doc_types_opt", multiple=True, help="Набор: тип документа; через |.")
+@click.option("--entity-type", "entity_types_opt", multiple=True, help="Набор: тип записи; вместе с --doc-type — объединение.")
+@click.option("--status", "statuses_opt", multiple=True, help="Набор: статус документа или записи; через |.")
+@click.option("--tag-in", multiple=True, help="Набор: хотя бы один тег; через |.")
+@click.option("--within", default=None, help="Набор: только из этих папок; через |.")
+@click.option("--query", default=None, help="Набор: все слова есть в заголовке, пути или тегах.")
+@click.option("--relation-type", "relation_types_opt", multiple=True,
+              help="Типы связей (mention, related, covers и типы датасета); через |. Не указано — все.")
+@click.option("--related-type", "related_types_opt", multiple=True,
+              help="Тип связанной сущности (тип документа или записи); через |. Не указано — все.")
+@click.option("--detail", type=click.Choice(["minimal", "brief", "full"]), default="brief", show_default=True)
+@click.option("--depth", type=click.IntRange(0, 100), default=1, show_default=True)
+@click.option("--view", type=click.Choice(["graph", "tree"]), default="graph", show_default=True)
+@click.option("--limit", type=click.IntRange(1, 200), default=20, show_default=True, help="Вершин набора на страницу.")
+@click.option("--cursor")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default=None,
+              help="Архив: active (по умолчанию), archive, all.")
+def relations_search(roots, output, no_input, from_ids, doc_types_opt, entity_types_opt, statuses_opt, tag_in,
+                     within, query, relation_types_opt, related_types_opt, detail, depth, view, limit, cursor,
+                     archive_scope):
+    """Набор документов или записей и всё, что с ними связано (связи, упоминания, related, covers)."""
+    from todoc.application.related_search import (DERIVED_TYPES, build_graph, build_tree, project_node, traverse,
+                                                  tree_outline)
+    meta = _collection_meta("relations search", view)
+    try:
+        if from_ids is not None and any((doc_types_opt, entity_types_opt, statuses_opt, tag_in, within, query)):
+            raise TodocError("Use either --from or collection filters (--doc-type, --status, …).", EXIT_USAGE,
+                             "usage.error")
+        ctx = _single_context(roots, "relations")
+        project_scope = _scope(ctx)
+        scoped = project_scope.layout == "projects"
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "depth": depth, "detail": detail, **_scope_meta(project_scope)}
+        payload = ctx.read_index(sections=("folders", "relations", "mentions", "records"))
+        graph = build_graph(payload["documents"], payload["records"], payload["relations"],
+                            payload.get("mentions") or [])
+        types = ctx.registry_types
+        relation_types = parse_pipe_filter(
+            relation_types_opt, allowed=set(types.relation_types) | set(DERIVED_TYPES)
+            | {edge["type_id"] for edge in graph.edges}, unknown_code="usage.unknown_value")
+        node_types = {node["type"] for node in graph.nodes.values() if node["type"]}
+        related_types = parse_pipe_filter(related_types_opt, allowed=set(types.doc_types) | set(types.entity_types)
+                                          | node_types, unknown_code="usage.unknown_value")
+        doc_types = parse_pipe_filter(doc_types_opt, allowed=set(types.doc_types)
+                                      | {doc["doc_type"] for doc in payload["documents"]},
+                                      unknown_code="usage.unknown_value")
+        entity_types = parse_pipe_filter(entity_types_opt, allowed=set(types.entity_types)
+                                         | {record["entity_type"] for record in payload["records"]},
+                                         unknown_code="usage.unknown_value")
+        statuses = split_values(statuses_opt)
+        tag_any = split_values(part.casefold() for part in tag_in)
+        folder_types = {folder["path"]: folder["dir_type"] for folder in payload["folders"]}
+        within_paths: tuple[str, ...] = ()
+        if within is not None:
+            within_paths = _scoped_within(ctx, project_scope, normalize_scopes(within), existing_only=True)
+            meta["scope"]["within"] = list(within_paths)
+            missing = [path for path in within_paths if path not in folder_types]
+            if missing:
+                raise TodocError(f"Folder not found: {', '.join(missing)}", EXIT_USAGE, "usage.path_not_found")
+        eff_scope = resolve_archive_scope(archive_scope, explicit_scope=archive_scope is not None,
+                                          within_paths=within_paths, folder_types=folder_types)
+
+        def visible(node_id: str) -> bool:
+            node = graph.nodes[node_id]
+            return node["path"] is None or matches_scope(node["archived"], eff_scope)
+
+        def closed(node_id: str) -> bool:
+            path = graph.nodes[node_id]["path"]
+            return scoped and path is not None and not _in_scope(project_scope, path)
+
+        if from_ids is not None:
+            seeds = []
+            for value in split_values([from_ids]):
+                node_id = graph.canonical(value)
+                if graph.nodes.get(node_id, {}).get("kind", "missing") == "missing":
+                    raise TodocError(f"Unknown node: {value}", EXIT_USAGE, "relations.unknown_node")
+                _ensure_in_scope(project_scope, graph.nodes[node_id]["path"])
+                seeds.append(node_id)
+            meta["scope"]["from"] = seeds
+            seeds = sorted(dict.fromkeys(seeds), key=lambda node_id: graph.nodes[node_id]["path"])
+        else:
+            words = (query or "").casefold().split()
+
+            def chosen(node: dict[str, Any]) -> bool:
+                text = " ".join([node["title"] or "", node["path"], *node["tags"]]).casefold()
+                return ((not (doc_types or entity_types) or node["doc_type"] in doc_types
+                         or (node["kind"] == "record" and node["type"] in entity_types))
+                        and (not statuses or node["status"] in statuses)
+                        and tag_matches(node["tags"], tag_any, ())
+                        and (not within_paths or within_any(node["path"], within_paths))
+                        and all(word in text for word in words))
+
+            seeds = [node["id"] for node in sorted(graph.nodes.values(), key=lambda node: node["path"] or "")
+                     if node["kind"] != "missing" and visible(node["id"]) and not closed(node["id"]) and chosen(node)]
+        selection = [2, "relations search", ctx.dataset_id, payload["corpus_digest"], seeds, list(relation_types),
+                     list(related_types), detail, depth, view, eff_scope]
+        if scoped:
+            selection.append(_scope_selection(project_scope))
+        selected, next_cursor = page(seeds, selection, limit, cursor)
+        options = {"depth": depth, "relation_types": relation_types, "related_types": related_types,
+                   "visible": visible, "boundary": closed}
+        if view == "graph":
+            walk = traverse(graph, selected, **options)
+            reached, nodes_truncated = walk.reached, walk.nodes_truncated
+            result: dict[str, Any] = {"seeds": selected, "nodes": [], "edges": walk.edges}
+            if output == "markdown":
+                result["mermaid"] = mermaid_graph(reached, walk.edges)
+        else:
+            trees, reached_set, nodes_truncated = [], {}, False
+            for seed in selected:
+                walk = traverse(graph, [seed], **options)
+                trees.append(build_tree(seed, walk.discovery))
+                reached_set.update(dict.fromkeys(walk.reached))
+                nodes_truncated = nodes_truncated or walk.nodes_truncated
+            reached = list(reached_set)
+            result = {"trees": trees, "nodes": []}
+            if output != "json":
+                result["tree_outline"] = tree_outline(trees, graph.nodes)
+        result["nodes"] = [project_node(graph.nodes[node_id], detail) for node_id in reached]
+        in_answer = set(reached)
+        result["unresolved"] = [item for item in graph.unresolved if item["source"] in in_answer]
+        boundary = [{"id": node_id, "project": project_of(graph.nodes[node_id]["path"]), "in_active_scope": False}
+                    for node_id in reached if closed(node_id)]
+        if boundary:
+            result["boundary"] = boundary
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(seeds), returned=len(selected), truncated=next_cursor is not None,
+                next_cursor=next_cursor, nodes_truncated=nodes_truncated)
+    response = Envelope.result(meta, result)
+    if boundary:
+        response.next_actions = _closed_project_hint(roots, boundary[0]["project"])
+    emit(response, output)
+
+
 @relations.command("tree", cls=UnifiedCommand)
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
