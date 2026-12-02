@@ -36,6 +36,7 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 6. Шпаргалка команд: references/query-cheatsheet.md рядом с этим SKILL.md.
 7. Бэклог репортов и идей (триаж, счёт открытых, что чинить следующим) — скил `process/todoc-backlog`.
 8. Документ разросся и у него появляются дочерние артефакты (план, исследования, задачи) — разверни его в папку: `todoc folderize --root demo --path ideas/x.md` (или `--id`; для записи — `record_id`). Проверь в preview `target`, `config` (заголовок и описание папки), `type_pinned` и `new_stale`, затем `--apply --if-hash <plan_hash>`. Внутри домена ищи с `--within ideas/x` (`docs search|list|tree`, `records list|query`). Откат — `todoc revert --root demo --change folderize:ID` из `next_actions`.
+9. Нужна структура только из папок определённых типов (например, где лежат все планы или справочники внутри скилов) — `todoc tree --root demo --dir-type 'plan|idea'` или `--within skills --dir-type references`: промежуточные папки других типов схлопнуты (`skipped_dirs`), видны и документы, и JSON-записи. Цепочка предков папки — `todoc tree --lineage-for <папка>`. Физическое дерево с курсором — по-прежнему `docs tree`.
 
 ## Pitfalls
 
