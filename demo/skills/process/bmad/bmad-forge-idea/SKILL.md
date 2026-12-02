@@ -16,6 +16,11 @@ tags: ["skill", "agent-skill", "bmad", "ideas", "forge"]
 сменить курс почти бесплатно. Итог сессии живёт в самом документе идеи
 (`ideas/<slug>.md`), отдельных файлов-протоколов нет.
 
+Источник: `bmad-forge-idea` из [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (MIT), уровни
+Discovery — `gsd-planner.md` из [get-shit-done](https://github.com/gsd-build/get-shit-done) (MIT),
+чек-лист неясностей — `clarify.md` из [spec-kit](https://github.com/github/spec-kit) (MIT);
+адаптировано к todoc.
+
 ## When to Use
 
 - Использовать для: «прожарь идею», «атакуй / защищай», «проверь, не бред ли»;
