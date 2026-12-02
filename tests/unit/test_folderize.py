@@ -230,3 +230,160 @@ def test_unreadable_source_is_refused(fz: Path) -> None:
     with pytest.raises(TodocError) as caught:
         _resolve({"documents": [doc], "records": []}, fz, "ideas/x.md", None)
     assert caught.value.code == "move.source_unreadable"
+
+
+# --- Task 4: apply, history and revert -------------------------------------------------------------
+
+def _source_tree(root: Path) -> dict[str, bytes]:
+    return {k: v for k, v in _tree(root).items() if not k.startswith(".todoc/")}
+
+
+def _apply(root: Path, **kwargs):
+    from todoc.application.folderize import apply_folderize
+    ctx = DatasetContext(root)
+    plan = plan_folderize(ctx, **kwargs)
+    return ctx, plan, apply_folderize(ctx, plan, if_plan_hash=plan.plan_hash)
+
+
+def test_apply_writes_one_event_and_validates(fz: Path) -> None:
+    from todoc.application.folder_config import load_folder_configs
+    ctx, plan, out = _apply(fz, path="ideas/x.md", aliases="икс")
+    assert out["applied"] and out["committed"] and out["index_published"]
+    assert out["change_id"].startswith("folderize:") and out["folder"] == "ideas/x"
+    assert not (fz / "ideas/x.md").exists() and (fz / "ideas/x/x.md").is_file()
+    assert json.loads((fz / "ideas/x/.config.json").read_text(encoding="utf-8"))["aliases"] == "икс"
+    events = ctx.history_store.read_events(strict=True)
+    assert [e["kind"] for e in events] == ["doc.folderize"] and len(events[0]["paths"]) == 5
+    configs = load_folder_configs(fz)[0]
+    assert configs["ideas/x"].title == "Идея X" and configs["ideas/x"].aliases == ["икс"]
+    index = DatasetContext(fz).read_index()
+    assert "ideas/x/x.md" in {d["path"] for d in index["documents"]}
+    assert not [d for d in index["diagnostics"] if d["severity"] == "error"]
+    from click.testing import CliRunner
+    from todoc.cli import cli
+    checked = CliRunner().invoke(cli, ["--root", str(fz), "validate", "--all"])
+    assert checked.exit_code == 0 and json.loads(checked.output)["diagnostics"] == []
+
+
+def test_stale_preview_is_refused(fz: Path) -> None:
+    from todoc.application.folderize import apply_folderize
+    from dataclasses import replace
+    ctx = DatasetContext(fz)
+    plan = plan_folderize(ctx, path="ideas/x.md")
+    with pytest.raises(TodocError) as caught:
+        apply_folderize(ctx, plan, if_plan_hash="")
+    assert caught.value.code == "usage.error"
+    with pytest.raises(TodocError) as caught:
+        apply_folderize(ctx, plan, if_plan_hash="sha256:other")
+    assert caught.value.code == "folderize.plan_stale"
+    before = _source_tree(fz)
+    (fz / "notes/new.md").write_text("# New\n", encoding="utf-8")
+    with pytest.raises(TodocError) as caught:
+        apply_folderize(ctx, plan, if_plan_hash=plan.plan_hash)
+    assert caught.value.code == "folderize.plan_stale"
+    assert _source_tree(fz) == {**before, "notes/new.md": b"# New\n"}
+    fresh = plan_folderize(DatasetContext(fz), path="ideas/x.md")
+    drifted = replace(fresh, options={**fresh.options, "title": "Другой"})   # same hash, different live plan
+    with pytest.raises(TodocError) as caught:
+        apply_folderize(DatasetContext(fz), drifted, if_plan_hash=fresh.plan_hash)
+    assert caught.value.code == "folderize.plan_stale"
+
+
+def test_write_failure_rolls_back_and_leaves_no_folder(fz: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import todoc.adapters.filesystem.scanner as scanner
+    from todoc.application.folderize import apply_folderize
+    from todoc.application.move import MoveFailure
+    before = _source_tree(fz)
+    ctx = DatasetContext(fz)
+    plan = plan_folderize(ctx, path="ideas/x.md")
+    real = scanner.atomic_write
+
+    def write(path, *args, **kwargs):
+        if path.name == "HOME.md":
+            raise OSError("write failed")
+        return real(path, *args, **kwargs)
+    monkeypatch.setattr(scanner, "atomic_write", write)
+    with pytest.raises(MoveFailure) as caught:
+        apply_folderize(ctx, plan, if_plan_hash=plan.plan_hash)
+    assert caught.value.code == "move.write_failed" and not caught.value.result["committed"]
+    assert _source_tree(fz) == before and not (fz / "ideas/x").exists()
+
+
+def test_index_failure_after_commit_keeps_the_folder(fz: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from todoc.application.folderize import apply_folderize
+    from todoc.application.move import MoveFailure
+    ctx = DatasetContext(fz)
+    plan = plan_folderize(ctx, path="ideas/x.md")
+
+    def fail(*args, **kwargs):
+        raise OSError("index down")
+    monkeypatch.setattr(DatasetContext, "rebuild_index", fail)
+    with pytest.raises(MoveFailure) as caught:
+        apply_folderize(ctx, plan, if_plan_hash=plan.plan_hash)
+    assert caught.value.result["committed"] and (fz / "ideas/x/x.md").is_file()
+
+
+def test_revert_restores_the_tree_and_removes_the_folder(fz: Path) -> None:
+    from todoc.application.history import plan_revert_event, revert_event
+    before = _source_tree(fz)
+    ctx, _plan, out = _apply(fz, path="ideas/x.md")
+    preview = plan_revert_event(ctx, out["change_id"])
+    assert preview["kind"] == "doc.folderize" and preview["folder"] == "ideas/x"
+    done = revert_event(ctx, out["change_id"], if_plan_hash=preview["plan_hash"])
+    assert done["folder_removed"] is True and done["folder"] == "ideas/x"
+    assert _source_tree(fz) == before
+    assert not (fz / "ideas/x").exists()
+    kinds = [e["kind"] for e in DatasetContext(fz).history_store.read_events(strict=True)]
+    assert kinds == ["doc.folderize", "doc.folderize.revert"]
+    folders = DatasetContext(fz).read_index().get("folders", [])
+    assert "ideas/x" not in {f.get("path") for f in folders} and "ideas" in {f.get("path") for f in folders}
+    with pytest.raises(TodocError) as caught:
+        plan_revert_event(DatasetContext(fz), out["change_id"])
+    assert caught.value.code == "move.revert_conflict"
+
+
+def test_revert_keeps_a_folder_with_foreign_files(fz: Path) -> None:
+    from todoc.application.history import plan_revert_event, revert_event
+    ctx, _plan, out = _apply(fz, path="ideas/x.md")
+    (fz / "ideas/x/extra.txt").write_text("чужое", encoding="utf-8")
+    preview = plan_revert_event(DatasetContext(fz), out["change_id"])
+    done = revert_event(DatasetContext(fz), out["change_id"], if_plan_hash=preview["plan_hash"])
+    assert done["folder_removed"] is False and (fz / "ideas/x/extra.txt").is_file()
+    assert (fz / "ideas/x.md").is_file()
+
+
+def test_revert_after_an_edit_conflicts(fz: Path) -> None:
+    from todoc.application.history import plan_revert_event
+    ctx, _plan, out = _apply(fz, path="ideas/x.md")
+    path = fz / "ideas/x/x.md"
+    path.write_text(path.read_text(encoding="utf-8") + "\nправка\n", encoding="utf-8")
+    with pytest.raises(TodocError) as caught:
+        plan_revert_event(DatasetContext(fz), out["change_id"])
+    assert caught.value.code == "move.revert_conflict"
+
+
+def test_record_folderize_round_trip(fz: Path) -> None:
+    from todoc.application.history import plan_revert_event, revert_event
+    record = (fz / "tasks/t.json").read_bytes()
+    ctx, _plan, out = _apply(fz, entity_id="task:t")
+    assert (fz / "tasks/t/t.json").read_bytes() == record and out["record_id"] == "task:t"
+    preview = plan_revert_event(DatasetContext(fz), out["change_id"])
+    revert_event(DatasetContext(fz), out["change_id"], if_plan_hash=preview["plan_hash"])
+    assert (fz / "tasks/t.json").read_bytes() == record and not (fz / "tasks/t").exists()
+
+
+def test_remove_empty_folder_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from todoc.application.folderize import remove_empty_folder
+    assert remove_empty_folder(tmp_path, None) is False
+    assert remove_empty_folder(tmp_path, "missing") is False
+    (tmp_path / "real").mkdir()
+    (tmp_path / "link").symlink_to(tmp_path / "real")
+    assert remove_empty_folder(tmp_path, "link") is False
+    (tmp_path / "full").mkdir()
+    (tmp_path / "full/f").write_text("x")
+    assert remove_empty_folder(tmp_path, "full") is False
+
+    def denied(self):
+        raise OSError("busy")
+    monkeypatch.setattr(Path, "rmdir", denied)
+    assert remove_empty_folder(tmp_path, "real") is False

@@ -7,7 +7,7 @@ import ntpath
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Callable
 
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
 from todoc.application.paging import selection_key
@@ -247,8 +247,14 @@ def _current(path: Path) -> bytes | None:
 
 
 def commit_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, kind: str,
-                 change_id: str, reverts_rev: str | None = None) -> dict:
-    """Compatible move facade; caller owns move-lock, shared helper owns history."""
+                 change_id: str, reverts_rev: str | None = None,
+                 before_publish: Callable[[], dict] | None = None) -> dict:
+    """Compatible move facade; caller owns move-lock, shared helper owns history.
+
+    ``before_publish`` runs after the commit point and before the index is
+    rebuilt (``folderize`` revert removes its emptied folder there); its
+    result joins the response.
+    """
     from todoc.application.source_commit import (
         SourceChange, SourceCommitFailure, commit_sources, publish_sources,
     )
@@ -260,6 +266,8 @@ def commit_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, kind: str,
         primary = tuple(f.path for f in files if f.before is None or f.after is None)
         result = commit_sources(ctx, changes, kind=kind, change_id=change_id,
                                 reverts_rev=reverts_rev, primary=primary)
+        if before_publish is not None:
+            result.update(before_publish())
         published = publish_sources(ctx, changes)
     except SourceCommitFailure as exc:
         raise MoveFailure(exc.code.replace('source.', 'move.', 1),

@@ -735,13 +735,14 @@ def _record_event_locked(root: Path, entries: list[dict[str, Any]], *, kind: str
 
 
 def plan_revert_event(ctx: Any, change_id: str) -> dict[str, Any]:
-    """Build a read-only, whole-corpus-bound inverse of one exact move event."""
+    """Build a read-only, whole-corpus-bound inverse of one exact move or folderize event."""
     from todoc.application.move import MoveFile, checked_path, _current, digest, fresh_context, validate_files
     from todoc.application.paging import selection_key
     ctx = fresh_context(ctx)
     payload = ctx.read_index()
     events = ctx.history_store.read_events(strict=True)
-    matches = [e for e in events if e.get('change_id') == change_id and e.get('kind') == 'doc.move']
+    matches = [e for e in events if e.get('change_id') == change_id
+               and e.get('kind') in ('doc.move', 'doc.folderize')]
     if not matches:
         raise IncompleteError('Move event not found.', 'move.revert_not_found')
     if len(matches) != 1:
@@ -768,8 +769,15 @@ def plan_revert_event(ctx: Any, change_id: str) -> dict[str, Any]:
     validate_files(ctx, tuple(files))
     plan_hash = selection_key([1, ctx.dataset_id, payload['corpus_digest'], event,
                                [(f.path, digest(f.before), digest(f.after)) for f in files]])
-    return {'preview': True, 'applied': False, 'plan_hash': plan_hash, 'rev': event['rev'],
-            'change_id': change_id, '_files': tuple(files),
+    result = {'preview': True, 'applied': False, 'plan_hash': plan_hash, 'rev': event['rev'],
+              'change_id': change_id, 'kind': event['kind'], '_files': tuple(files)}
+    if event['kind'] == 'doc.folderize':
+        # The folder the event created: the parent of the .config.json it added
+        # (no extra event fields). It is removed only if nothing else is left in it.
+        created = [item['path'] for item in event['paths']
+                   if item['path'].endswith('/.config.json') and not item['before_exists']]
+        result['folder'] = created[0].rpartition('/')[0] if created else None
+    return {**result,
             'actions': [{'path': f.path, 'action': 'delete' if f.after is None else 'restore',
                          'current_hash': digest(f.before), 'target_hash': digest(f.after)} for f in files]}
 
@@ -785,6 +793,13 @@ def revert_event(ctx: Any, change_id: str, *, if_plan_hash: str) -> dict[str, An
         plan = plan_revert_event(ctx, change_id)
         if plan['plan_hash'] != if_plan_hash:
             raise ConflictError('Revert preview is stale.', 'move.plan_stale')
-        result = commit_files(ctx, plan['_files'], kind='doc.move.revert',
-                              change_id='move-revert:' + uuid4().hex, reverts_rev=plan['rev'])
+        folder = plan.get('folder')
+        prefix = 'folderize-revert:' if plan['kind'] == 'doc.folderize' else 'move-revert:'
+
+        def remove_folder() -> dict[str, Any]:
+            from todoc.application.folderize import remove_empty_folder
+            return {'folder': folder, 'folder_removed': remove_empty_folder(ctx.root, folder)}
+        result = commit_files(ctx, plan['_files'], kind=plan['kind'] + '.revert',
+                              change_id=prefix + uuid4().hex, reverts_rev=plan['rev'],
+                              before_publish=remove_folder if folder else None)
     return {**result, 'preview': False, 'plan_hash': if_plan_hash, 'reverts_rev': plan['rev']}
