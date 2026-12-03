@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:deep-research",
+  "entity_type": "agent_flow",
+  "title": "Глубокое исследование",
+  "description": "Уточнить рамки вопроса с пользователем, собрать источники из базы и внешние, свести их в матрицу сравнения, проверить ссылки и выпустить исследовательский отчёт. Когда: «исследуй», «сравни варианты», «что есть на рынке», решение требует фактов, а не мнения.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "рамки",
+    "источники",
+    "матрица",
+    "проверка",
+    "отчёт"
+  ],
+  "outcomes": [
+    "отчёт выпущен",
+    "остановлено"
+  ],
+  "tags": [
+    "research"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "scope",
+        "type": "question",
+        "prompt": "Какие рамки у исследования: вопрос, критерии сравнения, глубина?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "known"
+        }
+      },
+      {
+        "id": "known",
+        "type": "action",
+        "prompt": "Найди, что уже есть в базе: todoc docs search --root KB --query \"<тема>\" и todoc relations search --root KB --query \"<тема>\" --detail brief; выпиши готовые выводы и пробелы.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/todoc-docs"
+        }
+      },
+      {
+        "id": "collect",
+        "type": "action",
+        "prompt": "Собери внешние источники по пробелам: для каждого — ссылка, дата, кто автор, ключевой тезис. Не меньше двух независимых источников на каждый критерий.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "matrix",
+        "type": "action",
+        "prompt": "Сведи источники в матрицу «вариант × критерий»; в каждой ячейке — факт и ссылка, мнения помечай отдельно.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-verify",
+        "type": "question",
+        "prompt": "Все ссылки открываются, а факты матрицы подтверждены источником?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-gaps",
+        "type": "question",
+        "prompt": "Часть фактов не подтверждается. Как поступим?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "collect"
+        }
+      },
+      {
+        "id": "report",
+        "type": "action",
+        "prompt": "Выпусти отчёт: todoc docs new --root KB --doc-type research_report (preview, затем apply с разрешения) — вопрос, рамки, матрица, выводы, ограничения, источники.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-capture"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Отчёт выпущен и связан с вопросом.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "stopped",
+        "type": "terminal",
+        "prompt": "Исследование остановлено: записано, что выяснено и чего не хватило."
+      }
+    ],
+    "edges": [
+      {
+        "from": "scope",
+        "when": "рамки понятны — начинать",
+        "to": "known",
+        "priority": 1,
+        "hint": "вопрос и критерии согласованы"
+      },
+      {
+        "from": "scope",
+        "when": "отложить",
+        "to": "stopped",
+        "priority": 2,
+        "hint": "вопрос ещё не созрел"
+      },
+      {
+        "from": "known",
+        "to": "collect",
+        "priority": 1
+      },
+      {
+        "from": "collect",
+        "to": "matrix",
+        "priority": 1
+      },
+      {
+        "from": "matrix",
+        "to": "q-verify",
+        "priority": 1
+      },
+      {
+        "from": "q-verify",
+        "when": "да",
+        "to": "report",
+        "priority": 1
+      },
+      {
+        "from": "q-verify",
+        "when": "нет",
+        "to": "q-gaps",
+        "priority": 2
+      },
+      {
+        "from": "q-gaps",
+        "when": "добрать источники",
+        "to": "collect",
+        "priority": 1,
+        "hint": "ещё один круг поиска"
+      },
+      {
+        "from": "q-gaps",
+        "when": "выпустить с пометкой ограничений",
+        "to": "report",
+        "priority": 2,
+        "hint": "неподтверждённое — в «Ограничения»"
+      },
+      {
+        "from": "q-gaps",
+        "when": "остановиться",
+        "to": "stopped",
+        "priority": 3
+      },
+      {
+        "from": "report",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

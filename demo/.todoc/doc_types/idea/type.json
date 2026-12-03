@@ -7,7 +7,8 @@
   "format": "markdown",
   "template": "template.md",
   "flows": [
-    "agent_flow:idea-prep"
+    "agent_flow:idea-prep",
+    "agent_flow:brainstorm"
   ],
   "required_sections": [
     "Суть",

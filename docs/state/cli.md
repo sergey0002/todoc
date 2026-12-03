@@ -617,7 +617,7 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
-  render  Витрина флоу из записи: state machine, таблица решений (Режим), mermaid, lineage,...
+  render  Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений, mermaid,...
   walk    Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до терминалов.
 ```
 
@@ -626,14 +626,15 @@ Commands:
 ```text
 Usage: todoc docs flow render [OPTIONS]
 
-  Витрина флоу из записи: state machine, таблица решений (Режим), mermaid, lineage, термины.
+  Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений, mermaid, lineage,
+  термины.
 
 Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
   --id TEXT                       [required]
-  --section [state|table|mermaid|lineage|terms]
+  --section [state|steps|table|mermaid|lineage|terms]
                                   Одна секция витрины вместо полного markdown.
   --write TEXT                    Материализовать витрину в файл (fm derived_from).
   --preview

@@ -47,9 +47,11 @@ def test_docs_new_creates_canonical_wave_card(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     root = tmp_path / "kb"
     shutil.copytree(DEMO / ".todoc", root / ".todoc", ignore=shutil.ignore_patterns("cache", "history"))
-    # The demo `idea` type offers agent flows; validate needs them and the skill of their steps.
-    shutil.copytree(DEMO / "records" / "agent_flows", root / "records" / "agent_flows")
-    shutil.copytree(DEMO / "skills" / "process" / "todoc-capture", root / "skills" / "process" / "todoc-capture")
+    # Only the config is copied: drop the demo types' agent-flow bindings, whose flows live in the data.
+    for type_json in (root / ".todoc").glob("*_types/*/type.json"):
+        descriptor = json.loads(type_json.read_text(encoding="utf-8"))
+        if descriptor.pop("flows", None) is not None:
+            type_json.write_text(json.dumps(descriptor, ensure_ascii=False, indent=2), encoding="utf-8")
     (root / "plan").mkdir()
     result = CliRunner().invoke(cli, ["docs", "new", "--root", str(root), "--doc-type", "roadmap",
                                       "--title", "Волны поиска", "--dir", "plan", "--apply"])

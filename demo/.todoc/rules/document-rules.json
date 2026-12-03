@@ -287,6 +287,19 @@
       "priority": 200
     },
     {
+      "id": "fm-agentflow-doc",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "agentflow_doc"
+        }
+      },
+      "assign": {
+        "doc_type": "agentflow_doc"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-roadmap",
       "match": {
         "kind": "file",

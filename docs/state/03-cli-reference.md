@@ -96,7 +96,10 @@ todoc --root demo flows step --id agent_flow:idea-prep --save-cursor
 todoc --root demo flows step --id agent_flow:idea-prep --at q-shape --save-cursor
 todoc --root demo flows step --save-cursor                     # продолжить с сохранённого места
 todoc --root demo docs flow render --id agent_flow:triz        # витрина с Mermaid
+todoc --root demo docs flow render --id agent_flow:triz --write flows/agent/triz.md   # preview, затем --apply --if-hash
 ```
+
+- **Витрина.** `docs flow render` для агентного флоу добавляет раздел «Шаги» (тип, режим, скил, проверка, вложенный флоу) и таблицу всех развилок с пометкой «[Рекомендуется]»; `--section steps` отдаёт только шаги. `--write` пишет полную шапку (`id`, `title`, `lang`, `created` — сохраняется при пересборке, `updated`, `derived_from`), а витрине агентного флоу — ещё `doc_type: agentflow_doc`, если такой тип есть в датасете; бизнес-витрины остаются `flow_doc`. Подписи Mermaid экранируются, узел `end` переименовывается в `end_`.
 
 - **Привязка к типам.** Поле `flows` в `type.json` (`doc_type`, `entity_type`, `dir_type`) перечисляет флоу типа. `docs read`, `records read` и `types prompt <тип> --op read` добавляют в `guidance` элемент `flows.available` со списком включённых флоу (`id`, `title`, `description`) и `next_actions` `flows step --id …`; несуществующий флоу в поле — ошибка `agent_flow.type_flow_unknown` в `validate`.
 - **Проверка графа** в `validate`: ошибки `agent_flow.node_duplicate`, `edge_dangling`, `dead_end`, `no_terminal`, `default_branch_invalid`, `subflow_target`; предупреждения `agent_flow.quiz_options`, `skill_missing`.

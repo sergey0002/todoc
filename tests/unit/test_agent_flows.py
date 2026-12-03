@@ -168,7 +168,30 @@ def test_descriptor_flows_field_shape(root):
 
 def test_flow_view_draws_subflow():
     value = flow([node("a", "subflow", flow_id="agent_flow:y"), node("b", "terminal")], [{"from": "a", "to": "b"}])
-    assert "a[[a]]" in build_flow_view(value)["sections"]["mermaid"]
+    view = build_flow_view(value)
+    assert 'a[["a"]]' in view["sections"]["mermaid"] and 'b(["b"])' in view["sections"]["mermaid"]
+    assert "Вложенные флоу:\n- `agent_flow:y`" in view["sections"]["lineage"]
+    assert view["sections"]["state"] == "" and "| `a` | subflow | auto |" in view["sections"]["steps"]
+
+
+def test_agent_flow_view_table_marks_the_recommended_option():
+    value = flow([node("q", "question", mode="ask-user", default_branch="no"), node("yes", "terminal"),
+                  node("no", "terminal"), node("end", "terminal")],
+                 [{"from": "q", "to": "yes", "when": "да", "priority": 1, "hint": "a | b"},
+                  {"from": "q", "to": "no", "when": "нет", "priority": 2},
+                  {"from": "q", "to": "end", "when": 'и "<всё>" #1', "priority": 3}])
+    value["states"] = ["s"]
+    view = build_flow_view(value)
+    table = view["sections"]["table"]
+    assert "| 1 | q | да | `yes` | ask-user | a \\| b |" in table
+    assert "нет [Рекомендуется]" in table and "Правило" not in table
+    mermaid = view["sections"]["mermaid"]
+    assert 'q -->|"и #quot;#lt;всё#gt;#quot; #35;1"| end_' in mermaid and "end_([" in mermaid
+    assert view["sections"]["state"].startswith("## Жизненный цикл")
+    auto = flow([node("q", "question"), node("x", "terminal")], [{"from": "q", "to": "x", "when": "x"}])
+    assert "[Рекомендуется]" not in build_flow_view(auto)["sections"]["table"]
+    lone = flow([node("a", "action"), node("b", "terminal")], [{"from": "a", "to": "b"}])
+    assert build_flow_view(lone)["sections"]["table"] == ""
 
 
 def test_cursor_stack_rules():

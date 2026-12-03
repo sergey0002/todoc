@@ -76,9 +76,15 @@ def test_demo_pilots_are_wired() -> None:
         for node in record['tree']['nodes']:
             skill = (node.get('props') or {}).get('skill')
             assert skill is None or (DEMO / 'skills' / skill / 'SKILL.md').is_file(), skill
-    assert set(flows) == {'agent_flow:idea-prep', 'agent_flow:triz'}
+    assert set(flows) == {'agent_flow:idea-prep', 'agent_flow:triz', 'agent_flow:brainstorm',
+                          'agent_flow:deep-research', 'agent_flow:karpathy-wiki'}
     subflows = [node['props']['flow_id'] for node in flows['agent_flow:idea-prep']['tree']['nodes']
                 if node['type'] == 'subflow']
     assert subflows == ['agent_flow:triz']
     idea = json.loads((DEMO / '.todoc' / 'doc_types' / 'idea' / 'type.json').read_text(encoding='utf-8'))
-    assert idea['flows'] == ['agent_flow:idea-prep']
+    assert idea['flows'] == ['agent_flow:idea-prep', 'agent_flow:brainstorm']
+    report = json.loads((DEMO / '.todoc' / 'doc_types' / 'research_report' / 'type.json').read_text(encoding='utf-8'))
+    assert report['flows'] == ['agent_flow:deep-research', 'agent_flow:karpathy-wiki']
+    for flow_id in flows:
+        view = (DEMO / 'flows' / 'agent' / (flow_id.split(':')[1] + '.md')).read_text(encoding='utf-8')
+        assert 'doc_type: agentflow_doc' in view and 'derived_from:' in view

@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-03
 id: doc:state-skills-vault
 title: "Состояние: скилы — vault и жизненный цикл"
 doc_type: state_doc
@@ -39,7 +39,7 @@ todoc --root demo skills tree --vault skill --limit 1000
 
 ## Агентные флоу
 
-Скил описывает один приём, а длинный ветвистый процесс (ТРИЗ, подготовка идеи, ресёрч) хранится записью `agent_flow` и проходится по одному шагу: `todoc flows step` отдаёт текущий узел и имя скила этого шага (`props.skill`), так что в контексте одновременно один скил. Единый протокол прохождения — скил `process/flow-runner`; корневые `SKILL.md` (диспетчер) содержат раздел «Agent Flows routing». Предупреждение `agent_flow.skill_missing` в `validate` значит, что скил шага не найден ни в `skills/`, ни в слоях проектов. В демо — пилоты `agent_flow:idea-prep` (с вложенным `agent_flow:triz`) и `agent_flow:triz`; тип `idea` предлагает `idea-prep` при чтении. Контракт команд — [03. CLI](03-cli-reference.md#агентные-флоу-todoc-flows).
+Скил описывает один приём, а длинный ветвистый процесс (ТРИЗ, подготовка идеи, ресёрч) хранится записью `agent_flow` и проходится по одному шагу: `todoc flows step` отдаёт текущий узел и имя скила этого шага (`props.skill`), так что в контексте одновременно один скил. Единый протокол прохождения — скил `process/flow-runner`; корневые `SKILL.md` (диспетчер) содержат раздел «Agent Flows routing». Предупреждение `agent_flow.skill_missing` в `validate` значит, что скил шага не найден ни в `skills/`, ни в слоях проектов. В демо пять флоу: `agent_flow:idea-prep` (с вложенным `agent_flow:triz`), `triz`, `brainstorm` (с вложенной подготовкой идеи), `deep-research` и `karpathy-wiki`; витрины — `flows/agent/*.md` (`doc_type: agentflow_doc`). Тип `idea` предлагает подготовку идеи и штурм, `research_report` — исследование и сборку вики. Контракт команд — [03. CLI](03-cli-reference.md#агентные-флоу-todoc-flows).
 
 ## Реализация
 
