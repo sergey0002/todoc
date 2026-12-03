@@ -12,6 +12,7 @@ from todoc.adapters.formats.markdown import Heading, heading_path_for, parse_mar
 from todoc.application.filters import matches_dir_types, matches_scope
 from todoc.application.folder_config import load_folder_configs
 from todoc.application.ranker import DEFAULT_RANKER_REGISTRY, RankingContext
+from todoc.application.visibility import disabled_reason_for_path
 from todoc.domain.models import SearchHit
 
 _TOKEN_RE = re.compile(r"[a-zA-Z0-9_\u0400-\u04ff]+")
@@ -140,6 +141,7 @@ def search_documents(
     projection_cache: dict[tuple[str, str], tuple[str, str, dict[str, Any], list[Heading]]] | None = None,
     scope: str = "active",
     dir_types: tuple[str, ...] = (),
+    disabled_mode: str = "hide",
 ) -> tuple[list[SearchHit], int, bool]:
     """Return (hits, total, truncated). Deterministic rank, tie-break by id.
 
@@ -151,6 +153,9 @@ def search_documents(
     ``(rel_path, content_hash)`` holding the parsed projection
     ``(match_text, source_text, front_matter, headings)``; SDK sessions use it so
     repeated search within one session skips re-parsing.
+
+    ``disabled_mode`` ``hide`` (default) leaves out muted (``!``) documents; the CLI
+    filters by every disabled mark itself and passes ``include``/``only``.
     """
     terms = _terms(query)
     if not terms:
@@ -178,9 +183,8 @@ def search_documents(
             path = str(doc.get("path", ""))
             if path != within and not path.startswith(within.rstrip("/") + "/"):
                 continue
-        # Мьют скилов (план skills-vault §4): !-сегмент пути исключает документ
-        # из дефолтной выдачи; мьют — свойство хранилища, не параметр запроса.
-        if any(part.startswith("!") for part in Path(str(doc.get("path", ""))).parts):
+        # Мьют скилов (план skills-vault §4) — режим hide правила видимости (toggleable-rules).
+        if disabled_mode == "hide" and disabled_reason_for_path(str(doc.get("path", ""))) is not None:
             continue
         rel_path = str(doc.get("path", ""))
         doc_hash = str(doc.get("hash", ""))

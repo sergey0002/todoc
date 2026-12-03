@@ -106,17 +106,17 @@ derived_from: ["ideas/toggleable-rules.md#section:Переформулировк
 
 **Интерфейсы:** Produces функции §4.2 и декоратор `disabled_options`.
 
-- [ ] **Шаг 1: падающие тесты:** причины `mute` (сегмент `!` на любой глубине), `folder` (папка и подпапки, соседняя папка с тем же префиксом не задета), `profile`, `field` (`toggle_field` есть/нет у типа, значение `false`/`true`/отсутствует); `select` во всех трёх режимах с подсчётом скрытых и пометками; взаимоисключение флагов.
-- [ ] **Шаг 2:** реализация §4.2.
-- [ ] **Шаг 3:** гейт модуля (100 % веток); PR вместе с задачей 2.
+- [x] **Шаг 1: падающие тесты:** причины `mute` (сегмент `!` на любой глубине), `folder` (папка и подпапки, соседняя папка с тем же префиксом не задета), `profile`, `field` (`toggle_field` есть/нет у типа, значение `false`/`true`/отсутствует); `select` во всех трёх режимах с подсчётом скрытых и пометками; взаимоисключение флагов.
+- [x] **Шаг 2:** реализация §4.2.
+- [x] **Шаг 3:** гейт модуля (100 % веток); PR вместе с задачей 2.
 
 ### Задача 2: документы — `docs search|list|tree`, `tree`, `docs read`
 
 **Файлы:** Modify `src/todoc/application/search.py`, `src/todoc/application/tree_projection.py`, `src/todoc/cli.py`; Test `tests/cli/test_disabled_selection.py`.
 
-- [ ] **Шаг 1: падающие тесты** на копии демо: три режима для каждой команды на `skills/coding/git/!legacy-deploy`; `meta.disabled_mode` и `hidden_disabled`; `table`/`markdown` с `[disabled]`; `docs read` выключенного отдаёт `disabled: true`; `--disabled-only` вместе с `--within` и `--doc-type`.
-- [ ] **Шаг 2:** реализация; прежнее жёсткое скрытие в `search.py` становится режимом `hide`.
-- [ ] **Шаг 3:** эталоны: прогон, разбор разницы, перегенерация только ожидаемых; полный гейт; PR.
+- [x] **Шаг 1: падающие тесты** на копии демо: три режима для каждой команды на `skills/coding/git/!legacy-deploy`; `meta.disabled_mode` и `hidden_disabled`; `table`/`markdown` с `[disabled]`; `docs read` выключенного отдаёт `disabled: true`; `--disabled-only` вместе с `--within` и `--doc-type`.
+- [x] **Шаг 2:** реализация; прежнее жёсткое скрытие в `search.py` становится режимом `hide`.
+- [x] **Шаг 3:** эталоны: прогон, разбор разницы, перегенерация только ожидаемых; полный гейт; PR.
 
 ### Задача 3: записи и флоу — `toggle_field`, `records list|query|read`, `flows tree|step`
 
@@ -169,7 +169,9 @@ derived_from: ["ideas/toggleable-rules.md#section:Переформулировк
 
 ### 8.0. Ход работ
 
-План создан 2026-12-03 по просьбе пользователя «далее … Отключаемые правила (`toggleable-rules`) создай планы подготовь их аудит подготовь их к реализации». Задачи не начаты.
+План создан 2026-12-03 по просьбе пользователя «далее … Отключаемые правила (`toggleable-rules`) создай планы подготовь их аудит подготовь их к реализации».
+
+- 2026-12-03 — задачи 1–2 одним PR. `application/visibility.py` (функции §4.2 и `disabled_mode`), декоратор `disabled_options` и помощник `_disabled_reason` в `cli.py`; `docs search|list|tree`, `tree` получили три режима, `meta.disabled_mode` и `hidden_disabled`; `docs read` помечает выключенное; `table`/`markdown` печатают `[disabled]`; режим входит в курсор (`["disabled", mode]` добавляется только вне `hide`, курсоры `hide` не меняются). Тесты: `tests/unit/test_visibility.py` (23), `tests/cli/test_disabled_selection.py` (18). Отклонения: (1) тесты задачи 2 идут на маленьком наборе с `skills/coding/git/!legacy-deploy`, а не на копии демо — копия демо долго индексируется, а признак тот же; (2) жёсткое скрытие в `search.py` стало параметром `disabled_mode` у `search_documents` (по умолчанию `hide`, SDK не меняется); (3) в `FolderConfig` добавлено поле `enabled` (по умолчанию `true`), чтение из `.config.json` — в задаче 4; (4) `hidden_disabled` в `docs tree` и `tree` считает и папки, и файлы; (5) эталоны `skills tree` не затронуты — команда меняется в задаче 4.
 
 ### 8.1. Аудит идеи против кода (2026-12-03)
 

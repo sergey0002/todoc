@@ -70,15 +70,17 @@ def _table(items: list[dict[str, Any]]) -> list[str]:
     if not fields:
         return ["items: []"]
 
-    def cell(value: Any) -> str:
+    def cell(value: Any, name: str = "") -> str:
+        if name == "disabled" and value is True:
+            return "[disabled]"
         text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
         return text.replace("|", "\\|").replace("\r", "\\r").replace("\n", "\\n")
 
-    def row(values) -> str:
-        return "| " + " | ".join(cell(value) for value in values) + " |"
+    def row(values, names=fields) -> str:
+        return "| " + " | ".join(cell(value, name) for value, name in zip(values, names)) + " |"
 
-    return [row(fields), row(["---"] * len(fields)),
-            *(row(item.get(field, "") for field in fields) for item in items)]
+    return [row(fields, ("",) * len(fields)), row(["---"] * len(fields), ("",) * len(fields)),
+            *(row([item.get(field, "") for field in fields]) for item in items)]
 
 
 def render(envelope: Envelope, output: str) -> str:

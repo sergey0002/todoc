@@ -42,7 +42,7 @@ def _within_anchor(path: str, within: Sequence[str]) -> str:
 
 
 def _node(folder: dict[str, Any], anchor: str) -> Node:
-    return {
+    node: Node = {
         "path": folder["path"],
         "dir_type": folder["dir_type"],
         "title": folder.get("title"),
@@ -51,6 +51,9 @@ def _node(folder: dict[str, Any], anchor: str) -> Node:
         "items": [],
         "children": [],
     }
+    if folder.get("disabled"):  # plan toggleable-rules: the mark rides along, enabled folders are unchanged
+        node.update(disabled=True, disabled_by=folder["disabled_by"])
+    return node
 
 
 def _sort_key(node: Node, order: dict[str, int | None]) -> tuple[bool, int, str]:
@@ -174,7 +177,8 @@ def _item_line(item: dict[str, Any]) -> str:
     name = PurePosixPath(item["path"]).name
     kind = f"record: {item.get('entity_type')}" if item.get("kind") == "record" else item.get("doc_type")
     title = item.get("title")
-    return f"- {name} [{kind}]" + (f" — {title}" if title and title != name else "")
+    line = f"- {name} [{kind}]" + (f" — {title}" if title and title != name else "")
+    return line + (" [disabled]" if item.get("disabled") else "")
 
 
 def _folder_line(node: Node, label: str) -> str:
@@ -183,7 +187,7 @@ def _folder_line(node: Node, label: str) -> str:
         line += f" — {node['title']}"
     if node["skipped_dirs"]:
         line += f" (skipped dirs: {node['skipped_dirs']})"
-    return line
+    return line + (" [disabled]" if node.get("disabled") else "")
 
 
 def render_outline(nodes: list[Node], *, mode: str = "subtree") -> str:
