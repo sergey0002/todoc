@@ -27,7 +27,7 @@
       {
         "id": "start",
         "type": "action",
-        "prompt": "Собери факты о свежести плана: база — последний коммит, менявший план (git log -1 --format=%H -- <путь плана>); якоря — todoc stale --root KB --path <план>; изменённые файлы — todoc stale --root KB --path <папка плана> --git-range <база>..HEAD; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan.",
+        "prompt": "Собери факты о свежести плана: база — коммит создания плана или последней выполненной задачи (не последний коммит плана: план правится вместе с каждой задачей); якоря — todoc stale --root KB --path <план>; изменённые документы — todoc stale --root KB --path <папка плана> --git-range <база>..HEAD; код вне датасета stale не видит — git diff --stat <база>..HEAD -- <файлы из карты плана>; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan --phase open.",
         "props": {
           "mode": "auto"
         }

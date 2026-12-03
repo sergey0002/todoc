@@ -26,7 +26,7 @@
       {
         "id": "entry-audit",
         "type": "action",
-        "prompt": "Прочитай задачу и её раздел плана (todoc records read --root KB --id <задача>, todoc docs read --root KB --id <план> --section <задача>). Проверь, не изменились ли целевые файлы и контракты: todoc stale --root KB --path <папка плана> --git-range <база задачи>..HEAD, где база — коммит предыдущей задачи или плана.",
+        "prompt": "Прочитай задачу и её раздел плана (todoc records read --root KB --id <задача>, todoc docs read --root KB --id <план> --section <задача>). Проверь, не изменились ли целевые файлы и контракты с базы — коммита предыдущей задачи или плана: документы — todoc stale --root KB --path <папка плана> --git-range <база>..HEAD, код — git diff --stat <база>..HEAD -- <файлы задачи>.",
         "props": {
           "mode": "auto"
         }
@@ -95,7 +95,7 @@
       {
         "id": "report",
         "type": "action",
-        "prompt": "Обнови затронутую документацию, отметь шаги задачи в плане и допиши строку хода работ в «8. Прогресс и отклонения»; todoc sync --root KB --apply <пути>. Задаче поставь stage: verified через todoc records edit (предпросмотр, затем --apply --if-hash); статус done не ставь.",
+        "prompt": "Обнови затронутую документацию, отметь шаги задачи в плане и допиши строку хода работ в «8. Прогресс и отклонения»; todoc sync --root KB --apply <пути>. Задаче поставь stage: verified: todoc records edit --root KB --id <задача> --patch-file <файл> с {\"metadata\": [{\"op\": \"set\", \"field\": \"stage\", \"value\": \"verified\"}]} (--preview, затем --apply --if-hash <expected_hash>); статус done не ставь.",
         "props": {
           "mode": "auto",
           "skill": "process/todoc-execute"

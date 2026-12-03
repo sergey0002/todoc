@@ -5,7 +5,7 @@ doc_type: agentflow_doc
 lang: ru
 created: 2026-12-03
 updated: 2026-12-03
-derived_from: ["records/agent_flows/plan-audit.json#/states@sha256:c6abd72589640973cd8eccef302693c1ad5e6a188dc6665c0062d8777c573c7a", "records/agent_flows/plan-audit.json#/outcomes@sha256:b706cee20a1befd429357120bdb66375bb7c098a0a7a0b071865474b3a92ce2b", "records/agent_flows/plan-audit.json#/tree@sha256:b4c344763dc37d2ea71749617387f1e3710b1ab3cb2e2e5363e1d93a7214a5b4"]
+derived_from: ["records/agent_flows/plan-audit.json#/states@sha256:c6abd72589640973cd8eccef302693c1ad5e6a188dc6665c0062d8777c573c7a", "records/agent_flows/plan-audit.json#/outcomes@sha256:b706cee20a1befd429357120bdb66375bb7c098a0a7a0b071865474b3a92ce2b", "records/agent_flows/plan-audit.json#/tree@sha256:bc668862f40271c44834aa0b36dcfb9f37b156eb7b988db35063a1deaf2ddecd"]
 ---
 
 <!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id agent_flow:plan-audit --write flows/agent/plan-audit.md`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; дрейф после правки записи ловит `todoc stale`. -->
@@ -31,7 +31,7 @@ stateDiagram-v2
 
 | Шаг | Тип | Режим | Что делать | Скил | Проверка / вложенный флоу |
 |-----|-----|-------|------------|------|---------------------------|
-| `start` | action | auto | Собери факты о свежести плана: база — последний коммит, менявший план (git log -1 --format=%H -- <путь плана>); якоря — todoc stale --root KB --path <план>; изменённые файлы — todoc stale --root KB --path <папка плана> --git-range <база>..HEAD; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan. | — | — |
+| `start` | action | auto | Собери факты о свежести плана: база — коммит создания плана или последней выполненной задачи (не последний коммит плана: план правится вместе с каждой задачей); якоря — todoc stale --root KB --path <план>; изменённые документы — todoc stale --root KB --path <папка плана> --git-range <база>..HEAD; код вне датасета stale не видит — git diff --stat <база>..HEAD -- <файлы из карты плана>; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan --phase open. | — | — |
 | `q-drift` | question | auto | Есть дрейф: устаревшие якоря, изменённые файлы из карты плана или пересечение с соседним планом? | — | — |
 | `q-fix` | question | ask-user | План разошёлся с кодом или соседними планами. Как обновляем? | — | — |
 | `patch` | action | auto | Точечно поправь затронутые разделы плана (задачи, файловую карту, риски), запиши отклонение в «8. Прогресс и отклонения», затем todoc sync --root KB --apply <план> и todoc stale --root KB --reanchor <план> (предпросмотр, затем --apply --if-hash). | `process/todoc-plan` | — |
@@ -53,7 +53,7 @@ stateDiagram-v2
 
 ```mermaid
 flowchart TD
-    start["Собери факты о свежести плана: база — последний коммит, менявший план (git log -1 --format=%H -- #lt;путь плана#gt;); якоря — todoc stale --root KB --path #lt;план#gt;; изменённые файлы — todoc stale --root KB --path #lt;папка плана#gt; --git-range #lt;база#gt;..HEAD; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan."]
+    start["Собери факты о свежести плана: база — коммит создания плана или последней выполненной задачи (не последний коммит плана: план правится вместе с каждой задачей); якоря — todoc stale --root KB --path #lt;план#gt;; изменённые документы — todoc stale --root KB --path #lt;папка плана#gt; --git-range #lt;база#gt;..HEAD; код вне датасета stale не видит — git diff --stat #lt;база#gt;..HEAD -- #lt;файлы из карты плана#gt;; соседние активные планы с той же файловой картой — todoc plan portfolio --root KB --doc-type plan --phase open."]
     q-drift{{"Есть дрейф: устаревшие якоря, изменённые файлы из карты плана или пересечение с соседним планом?"}}
     q-fix{{"План разошёлся с кодом или соседними планами. Как обновляем?"}}
     patch["Точечно поправь затронутые разделы плана (задачи, файловую карту, риски), запиши отклонение в «8. Прогресс и отклонения», затем todoc sync --root KB --apply #lt;план#gt; и todoc stale --root KB --reanchor #lt;план#gt; (предпросмотр, затем --apply --if-hash)."]

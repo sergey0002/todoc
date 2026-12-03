@@ -149,3 +149,74 @@ def test_disabled_mode_is_part_of_the_cursor(root):
     assert paths(again["data"]["result"]["items"]) == [(LIVE, None)]
     result, _ = run(root, "docs", "list", "--within", "skills", "--limit", "1", "--cursor", cursor)
     assert result.exit_code == 2
+
+
+# Task 3: records and flows — toggle_field, records list|query|read, flows tree|step.
+
+def flow(slug, **extra):
+    return {"schema_version": 1, "record_id": f"agent_flow:{slug}", "entity_type": "agent_flow",
+            "title": f"Флоу {slug}", "description": f"Описание {slug}.",
+            "tree": {"nodes": [{"id": "s", "type": "action", "prompt": "Шаг"},
+                               {"id": "e", "type": "terminal", "prompt": "Конец"}],
+                     "edges": [{"from": "s", "to": "e"}]}, **extra}
+
+
+@pytest.fixture
+def flows_root(root):
+    for rel, value in (("records/agent_flows/on.json", flow("on")),
+                       ("records/agent_flows/off.json", flow("off", enabled=False)),
+                       ("records/!old/muted.json", flow("muted"))):
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    (root / "query.json").write_text(json.dumps({"entity_type": "agent_flow"}), encoding="utf-8")
+    return root
+
+
+def ids(items):
+    return sorted((item.get("record_id") or item["id"], item.get("disabled_by")) for item in items)
+
+
+FLOW_MODES = [
+    ([], "hide", [("agent_flow:on", None)], 2),
+    (["--include-disabled"], "include",
+     [("agent_flow:muted", "mute"), ("agent_flow:off", "field"), ("agent_flow:on", None)], 0),
+    (["--disabled-only"], "only", [("agent_flow:muted", "mute"), ("agent_flow:off", "field")], 0),
+]
+
+
+@pytest.mark.parametrize(("flags", "mode", "expected", "hidden"), FLOW_MODES)
+def test_records_list_query_and_flows_tree_modes(flows_root, flags, mode, expected, hidden):
+    for args in (("records", "list", "--entity-type", "agent_flow"),
+                 ("records", "query", "--query-file", str(flows_root / "query.json")),
+                 ("flows", "tree")):
+        result, out = run(flows_root, *args, *flags)
+        assert result.exit_code == 0, (args, result.output)
+        meta = out["data"]["meta"]
+        assert (meta["disabled_mode"], meta["hidden_disabled"]) == (mode, hidden), args
+        assert ids(out["data"]["result"]["items"]) == expected, args
+
+
+def test_records_read_marks_and_flows_step_refuses(flows_root):
+    _, out = run(flows_root, "records", "read", "--id", "agent_flow:off")
+    assert (out["data"]["result"]["disabled"], out["data"]["result"]["disabled_by"]) == (True, "field")
+    _, out = run(flows_root, "records", "read", "--id", "agent_flow:on")
+    assert "disabled" not in out["data"]["result"]
+    for slug, reason in (("off", "field"), ("muted", "mute")):
+        result, _ = run(flows_root, "flows", "step", "--id", f"agent_flow:{slug}")
+        assert result.exit_code != 0
+        assert result.exception.code == "flows.disabled" and reason in result.exception.message
+    result, out = run(flows_root, "flows", "step", "--id", "agent_flow:on")
+    assert out["data"]["result"]["node"]["id"] == "s"
+
+
+def test_offered_flows_skip_muted_flows(flows_root):
+    idea = flows_root / ".todoc/doc_types/note/type.json"
+    descriptor = json.loads(idea.read_text(encoding="utf-8"))
+    descriptor["flows"] = ["agent_flow:on", "agent_flow:off", "agent_flow:muted"]
+    idea.write_text(json.dumps(descriptor), encoding="utf-8")
+    (flows_root / "notes/n.md").write_text("---\nid: doc:n\ntitle: N\ndoc_type: note\nlang: ru\ncreated: 2026-12-03\n"
+                                           "updated: 2026-12-03\n---\n\n# N\n", encoding="utf-8")
+    _, out = run(flows_root, "docs", "read", "--id", "doc:n")
+    offered = [item for item in out["guidance"]["items"] if item.get("code") == "flows.available"]
+    assert [flow["id"] for flow in offered[0]["flows"]] == ["agent_flow:on"]

@@ -114,7 +114,7 @@ KIND_FIELDS: dict[str, set[str]] = {
                  "generated", "flows"},
     "entity_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                     "required_fields", "path_template", "views", "metric_fields",
-                    "template", "prompts", "schema", "flows", "status_basis"},
+                    "template", "prompts", "schema", "flows", "status_basis", "toggle_field"},
     "relation_type": {"schema_version", "type_id", "version", "kind", "description", "endpoints"},
 }
 
@@ -379,7 +379,29 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
         if operation in (prompts if isinstance(prompts, dict) else {}) and not path.is_file():
             out.append({"code": "config.prompt_missing", "path": rel_config,
                         "message": f"Declared prompt for {operation!r} not found: {path.name}."})
+    if kind == "entity_type" and "toggle_field" in descriptor:
+        out.extend(_toggle_field_diagnostics(descriptor, schema, rel_config))
     return out
+
+
+def _toggle_field_diagnostics(descriptor: dict[str, Any], schema: Path | None,
+                              rel_config: str) -> list[dict[str, Any]]:
+    """``toggle_field`` (plan toggleable-rules §4.1) names a boolean property of the type's schema."""
+    name = descriptor["toggle_field"]
+    if not isinstance(name, str) or not name:
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": "toggle_field must be the name of a boolean record field."}]
+    properties: Any = None
+    if schema is not None and schema.is_file():
+        try:
+            properties = json.loads(schema.read_text(encoding="utf-8")).get("properties")
+        except (OSError, UnicodeError, ValueError, AttributeError):
+            properties = None
+    spec = properties.get(name) if isinstance(properties, dict) else None
+    if not isinstance(spec, dict) or spec.get("type") != "boolean":
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": f"toggle_field {name!r} must be a boolean property of the type schema."}]
+    return []
 
 
 def _status_phases_diagnostics(descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:

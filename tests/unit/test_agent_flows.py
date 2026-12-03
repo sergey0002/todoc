@@ -208,3 +208,33 @@ def test_cursor_stack_rules():
     assert next_stack(frames[:1], "agent_flow:b", "q", flows) == frames
     assert next_stack(frames, "agent_flow:c", "s", flows) == [("agent_flow:c", "s")]
     assert next_stack([], "agent_flow:c", "s", flows) == [("agent_flow:c", "s")]
+
+
+def test_descriptor_toggle_field(root):
+    """Plan toggleable-rules, task 3: ``toggle_field`` is an entity_type key naming a boolean schema field."""
+    ctx = DatasetContext(root)
+    flow = dict(ctx.registry_types.entity_types["agent_flow"])
+    assert flow["toggle_field"] == "enabled"
+    rel = ".todoc/entity_types/agent_flow/type.json"
+    assert descriptor_diagnostics(root, ctx.dataset, "entity_type", flow, rel) == []
+    for bad in ("title", "absent", "", 7):
+        found = descriptor_diagnostics(root, ctx.dataset, "entity_type", {**flow, "toggle_field": bad}, rel)
+        assert [d["code"] for d in found] == ["config.invalid_schema"], bad
+    note = dict(ctx.registry_types.doc_types["note"])
+    found = descriptor_diagnostics(root, ctx.dataset, "doc_type", {**note, "toggle_field": "enabled"}, "p")
+    assert [d["code"] for d in found] == ["config.unknown_field"]
+
+
+def test_toggle_field_without_a_readable_schema(root):
+    ctx = DatasetContext(root)
+    flow = {key: value for key, value in ctx.registry_types.entity_types["agent_flow"].items() if key != "schema"}
+    schema = root / ".todoc/entity_types/agent_flow/schema.json"
+    schema.write_text("{broken", encoding="utf-8")
+    found = descriptor_diagnostics(root, ctx.dataset, "entity_type", flow, "p")
+    assert [d["code"] for d in found] == ["config.invalid_schema"]
+    schema.write_text("[]", encoding="utf-8")
+    found = descriptor_diagnostics(root, ctx.dataset, "entity_type", flow, "p")
+    assert [d["code"] for d in found] == ["config.invalid_schema"]
+    schema.unlink()
+    found = descriptor_diagnostics(root, ctx.dataset, "entity_type", flow, "p")
+    assert [d["code"] for d in found] == ["config.invalid_schema"]

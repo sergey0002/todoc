@@ -21,7 +21,8 @@ from todoc import __version__
 from todoc.adapters.filesystem.ignore import SYSTEM_CONTROL_FILES, SYSTEM_RESERVED_DIRS
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root, read_verified_text
 from todoc.application.policy import resolve_output_within
-from todoc.application.visibility import disabled_folders, disabled_mode, disabled_reason_for_path, select
+from todoc.application.visibility import (disabled_folders, disabled_mode, disabled_reason_for_path,
+                                          disabled_reason_for_record, select)
 from todoc.application.read import (LexicalRetriever, document_read_failures,
                                    fit_search_items, relations_tree_text)
 from todoc.adapters.formats.jsonfmt import parse_json
@@ -287,6 +288,14 @@ def _disabled_reason(ctx: DatasetContext) -> Callable[[str], str | None]:
     """Path → why it is disabled: ``!``-mute or a folder passport with ``enabled: false``."""
     folders = disabled_folders(load_folder_configs(ctx.root)[0])
     return lambda path: disabled_reason_for_path(path, disabled_folders=folders)
+
+
+def _record_disabled_reason(ctx: DatasetContext) -> Callable[[dict[str, Any]], str | None]:
+    """Index record → why it is disabled: path marks, then the type's ``toggle_field``."""
+    folders = disabled_folders(load_folder_configs(ctx.root)[0])
+    types = ctx.registry_types.entity_types
+    return lambda record: disabled_reason_for_record(record, types.get(str(record.get("entity_type"))),
+                                                     disabled_folders=folders)
 
 
 def _write_window(roots: tuple[str, ...], flags: dict[str, Any]) -> Any:
@@ -3483,6 +3492,7 @@ def records_undo_relation(roots: tuple[str, ...], output: str, no_input: bool, r
 
 @records.command("list", cls=AttributeFilterCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3637,6 +3647,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 
 @records.command("query", cls=AttributeFilterCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -3725,17 +3736,22 @@ def _emit_records_page(ctx: DatasetContext, payload: dict[str, Any], items: list
         selection = [*selection, _scope_selection(project_scope)]
     else:
         fields = tuple(f for f in fields if f != "project")
+    disabled = _disabled_mode()
+    items, hidden = select(items, disabled, _record_disabled_reason(ctx))
+    if disabled != "hide":
+        selection = [*selection, ["disabled", disabled]]
     identities = [(item["path"], item["record_id"]) for item in items]
     rows, next_cursor = page(
         items, [2, command, ctx.dataset_id, payload["corpus_digest"], selection, identities], limit, cursor,
     )
     meta.update(complete=True, total=len(items), returned=len(rows),
-                truncated=next_cursor is not None, next_cursor=next_cursor)
+                truncated=next_cursor is not None, next_cursor=next_cursor,
+                disabled_mode=disabled, hidden_disabled=hidden)
     diagnostics = []
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view is flat."})
-    projected = [project_fields(row, fields) for row in rows]
+    projected = [project_fields(row, fields + _MARK_FIELDS) for row in rows]
     if scoped:
         totals: dict[str | None, int] = {}
         for item in items:
@@ -3980,6 +3996,8 @@ def records_read(roots: tuple[str, ...], output: str, no_input: bool, record_id:
     result = {"record_id": record_id, "path": record["path"], "data": data, "mentioned_in": mentioned_in}
     if project_scope.layout == "projects":
         result["project"] = project_of(record["path"])
+    if (reason := _record_disabled_reason(ctx)(record)) is not None:  # direct reads are not filtered, only marked
+        result.update(disabled=True, disabled_by=reason)
     envelope = Envelope.result(meta, result, diagnostics=diagnostics)
     _attach_offered_flows(envelope, *_offered_flows(ctx, payload, [("entity_type", record["entity_type"])]))
     emit(envelope, output)
@@ -5633,10 +5651,11 @@ def _offered_flows(ctx: DatasetContext, payload: dict[str, Any],
     wanted = [flow for kind, type_id in types if type_id
               for flow in (stores[kind].get(type_id) or {}).get("flows") or []]
     records = _flow_records(payload) if wanted else {}
+    reason_of = _record_disabled_reason(ctx) if records else None
     flows_ = []
     for flow_id in dict.fromkeys(wanted):
         data = (records.get(flow_id) or {}).get("data")
-        if data is not None and data.get("enabled", True) is not False:
+        if data is not None and reason_of is not None and reason_of(records[flow_id]) is None:
             flows_.append({"id": flow_id, "title": data.get("title"), "description": data.get("description")})
     if not flows_:
         return None, []
@@ -5688,19 +5707,19 @@ def flows_types_install(roots: tuple[str, ...], output: str, no_input: bool, pre
 
 @flows.command("tree", cls=UnifiedCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
 @click.option("--within", default=None, help="Folder relative to DATA_ROOT.")
 @click.option("--query", default=None, help="Every word in id, title, description or tags.")
 @click.option("--for-type", "for_type", default=None, help="Only flows a type offers (descriptor field flows).")
-@click.option("--include-disabled", is_flag=True, help="Also list flows with enabled: false.")
 @click.option("--fields", "include")
 @click.option("--exclude-fields", "exclude")
 @click.option("--limit", type=click.IntRange(0, 1000), default=100, show_default=True)
 @click.option("--cursor")
 def flows_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str | None, query: str | None,
-               for_type: str | None, include_disabled: bool, include: str | None, exclude: str | None,
+               for_type: str | None, include: str | None, exclude: str | None,
                limit: int, cursor: str | None) -> None:
     """Оглавление агентных флоу: что делает каждый и когда применять (по пути)."""
     ctx = _single_context(roots, "flows")
@@ -5708,22 +5727,28 @@ def flows_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str 
     payload = ctx.read_index(sections=("records",))
     within_paths = _scoped_within(ctx, project_scope, normalize_scopes(within)) if within else None
     offered = _flows_by_type(ctx)
+    disabled = _disabled_mode()
+    record_reason = _record_disabled_reason(ctx)
+    reasons: dict[str, str | None] = {}
     rows = []
     for record in sorted(_flow_records(payload).values(), key=lambda r: r["path"]):
         row = toc_row(record, offered.get(record["record_id"], []))
-        if not _in_scope(project_scope, record["path"]) or (not row["enabled"] and not include_disabled):
+        reasons[row["path"]] = record_reason(record)
+        if not _in_scope(project_scope, record["path"]):
             continue
         if within_paths is not None and not within_any(record["path"], within_paths):
             continue
         if (for_type is not None and for_type not in row["for_types"]) or not matches_query(row, query):
             continue
         rows.append(row)
-    fields = selected_fields(FLOW_TOC_FIELDS, include, exclude, structural=("id", "path"))
+    rows, hidden = select(rows, disabled, lambda row: reasons[row["path"]])
+    fields = selected_fields(FLOW_TOC_FIELDS, include, exclude, structural=("id", "path")) + _MARK_FIELDS
     meta = _collection_meta("flows tree")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "within": within, "query": query, "for_type": for_type,
-                     "include_disabled": include_disabled, **_scope_meta(project_scope)}
+                     "include_disabled": disabled != "hide", **_scope_meta(project_scope)}
+    meta.update(disabled_mode=disabled, hidden_disabled=hidden)
     selection = [1, "flows tree", ctx.dataset_id, payload["corpus_digest"], within, query, for_type,
-                 include_disabled, _scope_selection(project_scope)]
+                 {"hide": False, "include": True}.get(disabled, disabled), _scope_selection(project_scope)]
     _emit_flat_page(meta, rows, selection, fields, limit, cursor, output)
 
 
@@ -5752,8 +5777,8 @@ def flows_step(roots: tuple[str, ...], output: str, no_input: bool, flow_id: str
         raise ValidationError(f"Agent flow not found: {flow_id}", "flows.not_found")
     _ensure_in_scope(_scope(ctx), record["path"])
     data = record.get("data") or {}
-    if data.get("enabled", True) is False:
-        raise ValidationError(f"Agent flow is disabled: {flow_id}", "flows.disabled")
+    if (reason := _record_disabled_reason(ctx)(record)) is not None:
+        raise ValidationError(f"Agent flow is disabled ({reason}): {flow_id}", "flows.disabled")
     node_id = at or start_node(data)
     node = find_node(data, str(node_id))
     if node is None:
