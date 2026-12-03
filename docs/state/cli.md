@@ -902,7 +902,9 @@ Usage: todoc docs status [OPTIONS]
   `updated:` бампается (единый писатель created/updated), history-ревизия. Документ без поля status
   не получает его молча — set отказ (docs.no_status_field). Несколько `--id` (план bmad, задача 3):
   validate-all-before-write — все документы и допустимость статуса проверяются до первой записи;
-  ответ получает список `items`.
+  ответ получает список `items`. `--basis` (DESIGN-Q01) пишет основание в `status_basis`; смена
+  статуса без него убирает прежнее основание. Терминальный статус без основания у типа со
+  `status_basis` проходит, но с предупреждением `status.basis_missing`.
 
 Options:
   --root TEXT
@@ -911,6 +913,8 @@ Options:
   --id TEXT                       Документ; повторяемый — все проверяются до первой записи.
                                   [required]
   --set TEXT                      Новое значение статуса (без --set — чтение).
+  --basis TEXT                    Основание смены статуса: фраза пользователя или ссылка на решение
+                                  (поле status_basis).
   --preview
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.
@@ -2600,7 +2604,9 @@ Usage: todoc records status [OPTIONS]
 
   План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса из схемы
   entity_type (до записи — records.status_not_allowed, файл не трогается); атомарная запись поверх
-  CAS-хэша, history-ревизия.
+  CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет `status_basis`; смена статуса без него
+  убирает прежнее основание; терминальный статус без основания — предупреждение
+  `status.basis_missing`, не отказ.
 
 Options:
   --root TEXT
@@ -2608,6 +2614,8 @@ Options:
   --no-input
   --id TEXT                       [required]
   --set TEXT                      Новое значение статуса (без --set — чтение).
+  --basis TEXT                    Основание смены статуса: фраза пользователя или ссылка на решение
+                                  (поле status_basis).
   --preview
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.

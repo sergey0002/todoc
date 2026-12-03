@@ -110,10 +110,11 @@ KIND_FIELDS: dict[str, set[str]] = {
     "dir_type": {"schema_version", "type_id", "version", "kind", "description", "flows"},
     "doc_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                  "template", "prompts", "required_sections", "section_rules",
-                 "any_of_sections", "schema", "allowed_statuses", "status_phases", "generated", "flows"},
+                 "any_of_sections", "schema", "allowed_statuses", "status_phases", "status_basis",
+                 "generated", "flows"},
     "entity_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                     "required_fields", "path_template", "views", "metric_fields",
-                    "template", "prompts", "schema", "flows"},
+                    "template", "prompts", "schema", "flows", "status_basis"},
     "relation_type": {"schema_version", "type_id", "version", "kind", "description", "endpoints"},
 }
 
@@ -148,6 +149,31 @@ def status_phase(descriptor: dict[str, Any], status: str | None) -> str:
         return UNKNOWN_PHASE
     phase = mapping.get(status.strip())
     return phase if phase in PHASES else UNKNOWN_PHASE
+
+
+#: Front-matter / record field holding the basis of the last status change (DESIGN-Q01).
+STATUS_BASIS_FIELD = "status_basis"
+
+#: Phases whose statuses are terminal for ``status_basis: true``.
+TERMINAL_PHASES: tuple[str, ...] = ("done", "dropped")
+
+
+def terminal_statuses(descriptor: dict[str, Any]) -> frozenset[str]:
+    """Statuses that need a recorded basis under the type's ``status_basis`` (DESIGN-Q01).
+
+    ``true`` takes the statuses whose ``status_phases`` phase is done or dropped; a list
+    names them explicitly (entity types have no phases). Anything else switches it off:
+    the engine only warns, the decision itself stays with the skills (constitution G1).
+    """
+    value = descriptor.get("status_basis")
+    if value is True:
+        mapping = descriptor.get("status_phases")
+        if not isinstance(mapping, dict):
+            return frozenset()
+        return frozenset(status for status, phase in mapping.items() if phase in TERMINAL_PHASES)
+    if isinstance(value, list):
+        return frozenset(item for item in value if isinstance(item, str))
+    return frozenset()
 
 
 #: The four starter prompts every type may ship, one per CRUD operation.
@@ -275,6 +301,8 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
                         "message": "allowed_statuses must be a non-empty list of non-empty strings."})
     if "status_phases" in descriptor:
         out.extend(_status_phases_diagnostics(descriptor, rel_config))
+    if "status_basis" in descriptor:
+        out.extend(_status_basis_diagnostics(descriptor, rel_config))
     metric_fields = descriptor.get("metric_fields")
     if metric_fields is not None:
         if not isinstance(metric_fields, dict):
@@ -375,6 +403,26 @@ def _status_phases_diagnostics(descriptor: dict[str, Any], rel_config: str) -> l
                         "message": f"status_phases.{status}: unknown phase {phase!r} "
                                    f"(allowed: {', '.join(PHASES)})."})
     return out
+
+
+def _status_basis_diagnostics(descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:
+    """Shape of ``status_basis``: a bool, or a non-empty list of the type's statuses."""
+    value = descriptor["status_basis"]
+    if isinstance(value, bool):
+        if value and not isinstance(descriptor.get("status_phases"), dict):
+            return [{"code": "config.invalid_schema", "path": rel_config,
+                     "message": "status_basis: true requires status_phases (terminal = done/dropped phases); "
+                                "otherwise list the terminal statuses."}]
+        return []
+    if not isinstance(value, list) or not value or not all(isinstance(s, str) and s.strip() for s in value):
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": "status_basis must be true/false or a non-empty list of terminal statuses."}]
+    allowed = descriptor.get("allowed_statuses")
+    if isinstance(allowed, list):
+        return [{"code": "config.invalid_schema", "path": rel_config,
+                 "message": f"status_basis: {status!r} is not in allowed_statuses."}
+                for status in value if status not in allowed]
+    return []
 
 
 def render_template(text: str, values: dict[str, str]) -> str:

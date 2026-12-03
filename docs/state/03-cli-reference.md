@@ -29,6 +29,7 @@ todoc --root demo docs list --doc-type 'plan|idea|after_plan' --status-not 'done
 todoc --root demo plan portfolio --phase 'open|deferred'
 todoc --root demo plan bind --plan doc:plan/wave-01.md --idea doc:ideas/a.md --section Предложение --set-status planned
 todoc --root demo docs status --id doc:ideas/a.md --id doc:ideas/b.md --set planned
+todoc --root demo docs status --id doc:plan/wave-01.md --set done --basis "да, закрывай"   # основание в status_basis
 todoc --root demo docs search --query 'единый cli' --tag-in 'cli|metadata' --limit 5
 todoc --root demo docs read --id doc:home --fields text --budget 500
 todoc --root demo skills --output markdown tree --view flat --fields name,path --limit 10

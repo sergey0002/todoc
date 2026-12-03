@@ -4,8 +4,9 @@ title: "Идея: todoc tree — типизированная проекция �
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [ideas, idea, tree, hierarchy, cli, skills, navigation, иерархия]
 related: ["[[folder-config]]", "[[skills-engine]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]"]
 ---

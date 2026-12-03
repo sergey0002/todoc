@@ -4,10 +4,11 @@ title: "Справочник сущностей: term-записи, u-graph сс
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [plan, entity-catalog, термины, u-graph, mentions, undo]
 related: ["[[entity-catalog]]", "[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Справочник сущностей: term-записи, u-graph, undo рёбер, витрины — план реализации

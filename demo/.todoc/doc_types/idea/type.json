@@ -29,6 +29,7 @@
     "rejected",
     "superseded"
   ],
+  "status_basis": true,
   "status_phases": {
     "captured": "open",
     "planned": "open",

@@ -20,6 +20,7 @@
     "done",
     "superseded"
   ],
+  "status_basis": true,
   "status_phases": {
     "active": "open",
     "in_progress": "open",

@@ -4,8 +4,9 @@ title: "Идея: мульти-проектное рабочее простра�
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [ideas, idea, projects, workspace, harness, state, cli, микросервисы]
 related: ["[[agent-state]]", "[[folder-config]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[typed-tree-projection]]", "[[sqlite-storage-drivers]]", "[[unified-tags-and-tag-graph]]", "[[docs-move]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]"]
 ---

@@ -4,8 +4,9 @@ title: "Идея: стандарт именования типов (1–2 сло
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-03
 tags: [ideas, idea, types, naming, snake-case, dir-type, state, таксономия]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[constitution.md]]", "[[documentation-system]]", "[[agent-state]]", "[[entity-to-folder]]", "[[docs-move]]"]
 ---

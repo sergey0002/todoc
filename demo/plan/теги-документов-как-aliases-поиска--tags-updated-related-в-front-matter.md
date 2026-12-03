@@ -4,8 +4,9 @@ title: "Теги документов как aliases поиска (tags/updated/
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [tags, front-matter, search, metadata, obsidian]
-updated: 2026-11-28
+updated: 2026-12-03
 related: ["[[folder-config]]", "[[agent-state]]"]
 created: 2026-11-26
 ---

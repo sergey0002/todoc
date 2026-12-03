@@ -26,5 +26,6 @@
         "id": "task:interop-formats-revision"
       }
     }
-  ]
+  ],
+  "status_basis": "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 }

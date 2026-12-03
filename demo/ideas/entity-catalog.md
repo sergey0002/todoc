@@ -4,8 +4,9 @@ title: "Идея: справочник сущностей системы — т�
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [ideas, idea, справочник, сущностей, глоссарий, термины]
 related: ["[[documentation-system]]", "[[folder-config]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[entity-catalog-implementation]]"]
 ---

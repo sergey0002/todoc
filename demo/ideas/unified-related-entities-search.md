@@ -4,6 +4,7 @@ title: "Идея: унифицированная команда поиска с�
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [ideas, cli, поиск, связи, relations, граф, collection, подробность]
 related: ["[[doc:ideas/context-marking-and-session-mining.md]]", "[[plan-skill-manager]]"]
 created: 2026-11-29

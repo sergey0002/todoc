@@ -4,6 +4,7 @@ title: "Идея: агентные флоу (agent_flow) — исполняем�
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-27
 updated: 2026-12-03
 tags: [ideas, idea, agent-flow, flow, quiz, harness, skills, cli]

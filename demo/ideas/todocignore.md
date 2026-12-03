@@ -4,8 +4,9 @@ title: "Идея: .todocignore — исключение посторонних �
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-03
 tags: [ideas, idea, todocignore, gitignore, pathspec, scanner, индексация]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[folder-config]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
 ---

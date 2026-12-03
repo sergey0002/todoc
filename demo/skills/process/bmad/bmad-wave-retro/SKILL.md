@@ -4,7 +4,7 @@ title: "Скил: приёмка и ретро волны (BMAD wave retro)"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 name: "bmad-wave-retro"
 description: "Use when every task of a wave plan is ticked and the wave must be accepted and closed («прими волну», «закрой волну», «ретро волны»). Collects objective evidence (pytest with coverage, validate --all, stale, linkcheck, stale --git-range for living docs), checks the coverage audit against code and tests rather than checkboxes, appends a Convergence section with new tasks for any gap without rewriting closed ones, writes a 3–4 sentence plain-language report, and moves the plan, ideas and roadmap wave to done in one batch only after explicit user confirmation. Not for reviewing a plan before execution (bmad-adversarial-review)."
 tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
@@ -86,7 +86,7 @@ tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
     (её зависимости закрыты?).
 12. Закрытие — **только после явной фразы пользователя** («закрывай», «да»):
     одним вызовом перевести план и его идеи
-    `todoc docs status --root KB --id doc:plan/wave-NN-<slug>.md --id <идея> [--id <идея> ...] --set done --preview`,
+    `todoc docs status --root KB --id doc:plan/wave-NN-<slug>.md --id <идея> [--id <идея> ...] --set done --basis "<фраза пользователя>" --preview`,
     затем `--apply --if-hash <plan_hash>` (все документы проверяются до первой
     записи). У идей и плана разные наборы статусов — если какой-то документ
     не принимает `done`, вызов откажет целиком; тогда разделить вызовы по
