@@ -4,7 +4,7 @@ title: "Скил: стресс-ревью плана в четыре линзы 
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 name: "bmad-adversarial-review"
 description: "Use when the user asks to review or stress-test a wave plan, a roadmap or an architecture spine before execution («сделай ревью плана», «проверь план на прочность»). Runs four lenses separately — Adversarial, Edge-Case Hunter, Verification-Gap, Cross-Wave Wiring & Future-Rework — plus a mandatory 20-second readability check of every wave title and four-thesis summary for a busy person, then triages findings into BLOCKER / WARNING / NOTE with location, problem, fix and consequence. Never invoke uninvited, and not for reviewing code diffs of a finished wave (bmad-wave-retro) or acting on earlier review feedback."
 tags: ["skill", "agent-skill", "bmad", "review", "waves"]
@@ -97,6 +97,10 @@ tags: ["skill", "agent-skill", "bmad", "review", "waves"]
 |---|---|---|---|---|---|---|
 | 1 | BLOCKER | Читаемость | Резюме, «Суть простыми словами» | в тезисе имя модуля `staleness_age.py` | заменить на «расчёт давности документа» | руководитель не поймёт волну без кода; `wave_cards_lint` даёт `jargon` |
 | 2 | WARNING | Cross-Wave | 4, швы | расчёт давности принимает только документы, а волне 2 нужны задачи | принимать дату и порог, а не документ | волна 2 перепишет функцию и её тесты |
+
+Заполненный образец стресс-ревью для сверки формата:
+`todoc docs read --root KB --id doc:skills/process/bmad/bmad-adversarial-review/references/worked-example.md --budget 8000`
+(или `todoc skills read --root KB --path process/bmad/bmad-adversarial-review --mode guided`).
 
 ## Pitfalls
 

@@ -4,7 +4,7 @@ title: "Скил: архитектурный хребет (BMAD architecture spi
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 name: "bmad-architecture-spine"
 description: "Use when five or more open ideas, or cross-cutting forks (index or storage layout, front matter fields, type names, CLI flags and envelope keys, rules), must be planned together before slicing waves. Starts from todoc plan portfolio, hunts points where two waves built independently would decide incompatibly, and writes architecture/architecture-spine.md: a plain-language summary, AD-n decisions (Binds / Prevents / Rule), the authority order (rules > AD-n > roadmap > plan) and a Forward Seams table. Not for one to four clear ideas (todoc-plan, bmad-wave-plan) or a single trade-off (adr)."
 tags: ["skill", "agent-skill", "bmad", "architecture", "spine"]
@@ -142,6 +142,10 @@ tags: ["skill", "agent-skill", "bmad", "architecture", "spine"]
 - **Rule:** поле объявлено в `type.json` типа; `todoc validate --root KB --all` = 0
 - **Why:** имена типов и полей в todoc — snake_case [ADOPTED]
 ```
+
+Заполненный образец хребта для сверки формата:
+`todoc docs read --root KB --id doc:skills/process/bmad/bmad-architecture-spine/references/worked-example.md --budget 8000`
+(или `todoc skills read --root KB --path process/bmad/bmad-architecture-spine --mode guided`).
 
 ## Pitfalls
 
