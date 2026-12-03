@@ -6,7 +6,7 @@ lang: ru
 source: docs/plan/constitution.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [plan, constitution, конституция, нормативная]
 ---
 
@@ -769,6 +769,7 @@ todoc-web/                           # отдельный пакет/репоз�
 | Q11 | Поиск и представления? | Встроенный deterministic lexical/metadata или thin integration с QMD/другим движком? Какие bounded views нужны помимо исходного Markdown/JSON? Рекомендация — benchmark + retrieval/ranking/rerank ports; external vector/graph/reranker по умолчанию не реализовывать |
 | Q12 | Go/no-go? | Какую частоту и выгоду считать достаточными? Предложенные пороги пилота есть в §12, согласовать после baseline |
 | Q13 | Главная цель? | Source QA/search, typed records/aggregate или agent memory? Выбрать один проверяемый vertical slice. Если нужны задачи/планы/тренировки/персональные сущности/межсессионное состояние — какие schemas, units/metrics, связи, статусы/переходы, capture и запросы обязательны? Утвердить как отдельный профиль до реализации |
+| Q14 | Терминальный статус без фразы пользователя (DESIGN-Q01)? | **Решено 2026-12-04 (вариант «б»), допуск к G1:** тип может объявить `status_basis` (`true` — статусы фаз `done`/`dropped`, или явный список). Движок не блокирует смену статуса: `docs status`/`records status --basis "<фраза>"` пишут поле `status_basis`, без основания терминальный статус проходит с предупреждением `status.basis_missing` в ответе и в `validate`. Решение о закрытии остаётся за скилами и пользователем |
 
 Полноценную реализацию CLI начинать только после отдельного решения пользователя.
 

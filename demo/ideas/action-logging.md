@@ -4,8 +4,9 @@ title: "Идея: настраиваемое логирование всех д�
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-03
 tags: [ideas, idea, logging, trace, debug, cli, observability, отладка]
 related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[action-logging-implementation]]"]
 ---

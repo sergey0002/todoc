@@ -6,6 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-03
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: ["plan", "agent-flow", "flow", "quiz", "harness", "skills", "cli"]
 related: ["[[agent-flows]]", "[[agent-flow-queue]]", "[[decision-tree-formats]]", "[[agent-contract]]"]
 covers: ["doc:ideas/agent-flows.md"]

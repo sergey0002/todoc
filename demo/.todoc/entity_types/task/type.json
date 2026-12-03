@@ -16,5 +16,6 @@
     "full": null
   },
   "template": "template.json",
-  "schema": "schema.json"
+  "schema": "schema.json",
+  "status_basis": ["done", "cancelled"]
 }

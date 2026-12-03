@@ -4,8 +4,9 @@ title: "Пакет скилов волнового планирования ид
 doc_type: plan
 lang: ru
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-03
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 wave: 0
 covers: ["doc:ideas/wave-planning-cli-helpers.md", "doc:ideas/cli-model-guidance-and-hint-catalog.md"]
 derived_from: [".research/bmad-v6-wave-planning-skills.md#section:4. Итоговая архитектура адаптации под todoc и анализ сущностей@sha256:e0b942f44e04559ef6751bf1a1a453e9eb9e6def5ba3c8bcac9a644cf4bbad09", ".research/bmad-v6-wave-planning-skills.md#section:5. Калибровка под сильные и слабые модели и стандарт читаемости волны для занятого человека@sha256:0b675f34e2b62ad483abb3a15dade2ace0b0852dfad5cd4957ffbb09efd504cc", "ideas/skills-engine.md#section:Предложение@sha256:5694513806f4564879573af4d2c05fba7164d079331e425110f546197df13ec5", "ideas/wave-planning-cli-helpers.md#section:Предложение@sha256:ad7dd083f7b0d1494bba62527c5d756633b49cb6e4df512754bd78a502a7824a", "ideas/cli-model-guidance-and-hint-catalog.md#section:Предложение@sha256:144a217da54e33ba356493d29189b53e707e3d170322047ce15b9260ee88cbe4"]

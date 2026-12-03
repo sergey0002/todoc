@@ -125,9 +125,10 @@ from todoc.output.views import mermaid_graph, project_fields, selected_fields
 from todoc.service import DatasetContext, effective_dir_type, is_archived_path, resolve_roots, todoc_root_is_used
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, default_metadata_schema, load_metadata_schema,
                                                  metadata_errors)
-from todoc.typing_system.descriptors import (FLOW_REF_RE, PROMPT_OPERATIONS, descriptor_diagnostics,
+from todoc.typing_system.descriptors import (FLOW_REF_RE, PROMPT_OPERATIONS, STATUS_BASIS_FIELD, descriptor_diagnostics,
                                              load_json_file, prompt_files, schema_file,
-                                             template_file, type_kind_dir, validate_type_id_for_create)
+                                             template_file, terminal_statuses, type_kind_dir,
+                                             validate_type_id_for_create)
 
 
 def _cas_precondition(canonical: str | None, deprecated: str | None) -> str | None:
@@ -3047,12 +3048,15 @@ def docs_flow_walk(roots: tuple[str, ...], output: str, no_input: bool, flow_id:
 @click.option("--id", "doc_ids", required=True, multiple=True,
               help="Документ; повторяемый — все проверяются до первой записи.")
 @click.option("--set", "set_value", default=None, help="Новое значение статуса (без --set — чтение).")
+@click.option("--basis", default=None,
+              help="Основание смены статуса: фраза пользователя или ссылка на решение (поле status_basis).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tuple[str, ...],
-                set_value: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+                set_value: str | None, basis: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                if_plan_hash: str | None) -> None:
     """Чтение/смена статуса md-документа: fm `status`, набор — allowed_statuses его doc_type.
 
     План «скилы-взаимодействия» З2: точечная замена строки статуса без перестройки
@@ -3060,6 +3064,9 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     Документ без поля status не получает его молча — set отказ (docs.no_status_field).
     Несколько `--id` (план bmad, задача 3): validate-all-before-write — все документы и
     допустимость статуса проверяются до первой записи; ответ получает список `items`.
+    `--basis` (DESIGN-Q01) пишет основание в `status_basis`; смена статуса без него убирает
+    прежнее основание. Терминальный статус без основания у типа со `status_basis` проходит,
+    но с предупреждением `status.basis_missing`.
     """
     del no_input
     _check_action_flags(preview, apply_)
@@ -3070,8 +3077,8 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     docs = [_status_document(payload, doc_id) for doc_id in doc_ids]
     single = len(docs) == 1
     if set_value is None:
-        if apply_:
-            raise TodocError("--apply requires --set.", EXIT_USAGE, "usage.error")
+        if apply_ or basis is not None:
+            raise TodocError("--apply and --basis require --set.", EXIT_USAGE, "usage.error")
         rows = [{"id": doc["document_id"], "status": _current_status(ctx, doc)} for doc in docs]
         _emit_command_result(ctx, rows[0] if single else {"items": rows}, output)
         return
@@ -3079,7 +3086,11 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     if not value or value != set_value or "\n" in set_value:
         raise TodocError("--set ждёт одно значение статуса без обрамляющих пробелов",
                          EXIT_USAGE, "usage.error")
-    plans = [_status_write(ctx, doc, value) for doc in docs]
+    basis = _status_basis_value(basis)
+    plans = [_status_write(ctx, doc, value, basis) for doc in docs]
+    warnings = [_basis_missing(ctx, doc["path"], value, ctx.registry_types.doc_types.get(doc["doc_type"]) or {})
+                for doc in docs] if basis is None else []
+    warnings = [item for item in warnings if item]
     plan_hash = selection_key([ctx.dataset_id, plans[0].to_dict()] if single
                               else [ctx.dataset_id, [plan.to_dict() for plan in plans]])
     if_hash = _cas_precondition(if_hash, if_plan_hash)
@@ -3090,7 +3101,7 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
                  "new_hash": plan.new_hash} for doc, plan in zip(docs, plans)]
         result = ({**rows[0], "plan_hash": plan_hash, "applied": False} if single
                   else {"items": rows, "status": value, "plan_hash": plan_hash, "applied": False})
-        _emit_command_result(ctx, result, output)
+        _emit_command_result(ctx, {**result, **_basis_field(basis)}, output, warnings or None)
         return
     for plan in plans:
         apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
@@ -3105,7 +3116,7 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     rows = [{"id": doc["document_id"], "status": value, "new_hash": plan.new_hash, "applied": True}
             for doc, plan in zip(docs, plans)]
     result = {**rows[0], **drift} if single else {"items": rows, "status": value, "applied": True, **drift}
-    _emit_command_result(ctx, result, output,
+    _emit_command_result(ctx, {**result, **_basis_field(basis)}, output, warnings or None,
              next_actions=[*drift_actions[:5],
                            {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
                             "purpose": "Проверить набор после смены статуса"}])
@@ -3124,8 +3135,37 @@ def _current_status(ctx: DatasetContext, doc: dict[str, Any]) -> Any:
     return parse_markdown((ctx.root / doc["path"]).read_text(encoding="utf-8")).front_matter.get("status")
 
 
-def _status_write(ctx: DatasetContext, doc: dict[str, Any], value: str) -> WritePlan:
-    """Write plan replacing the ``status:`` line of one markdown document (no write here)."""
+def _status_basis_value(basis: str | None) -> str | None:
+    """Normalized ``--basis``: one non-empty line (DESIGN-Q01)."""
+    if basis is None:
+        return None
+    value = basis.strip()
+    if not value or "\n" in value or len(value) > 500:
+        raise TodocError("--basis ждёт одну непустую строку до 500 символов.", EXIT_USAGE, "usage.error")
+    return value
+
+
+def _basis_field(basis: str | None) -> dict[str, str]:
+    return {STATUS_BASIS_FIELD: basis} if basis is not None else {}
+
+
+def _basis_missing(ctx: DatasetContext, path: str, value: str,
+                   descriptor: dict[str, Any]) -> dict[str, Any] | None:
+    """Warning for a terminal status set without ``--basis`` (DESIGN-Q01: warn, never block)."""
+    if value not in terminal_statuses(descriptor):
+        return None
+    return {"dataset_id": ctx.dataset_id, "id": stable_id(path, "status.basis_missing", value),
+            "code": "status.basis_missing", "severity": "warning", "path": path,
+            "message": f"Терминальный статус {value!r} ставится без основания: передайте --basis "
+                       "с фразой пользователя или ссылкой на решение."}
+
+
+def _status_write(ctx: DatasetContext, doc: dict[str, Any], value: str, basis: str | None = None) -> WritePlan:
+    """Write plan replacing the ``status:`` line of one markdown document (no write here).
+
+    ``basis`` replaces or inserts ``status_basis:`` after the status line; without it a
+    real status change drops the previous basis (it argued for another status).
+    """
     doc_id = doc["document_id"]
     text = (ctx.root / doc["path"]).read_text(encoding="utf-8")
     descriptor = ctx.registry_types.doc_types.get(doc["doc_type"]) or {}
@@ -3145,7 +3185,20 @@ def _status_write(ctx: DatasetContext, doc: dict[str, Any], value: str) -> Write
         raise TodocError(f"В front matter нет поля status — set не добавляет его молча: {doc_id}",
                          EXIT_OPERATION, "docs.no_status_field")
     new_lines = list(lines)
+    old_status = new_lines[status_idx].partition(":")[2].strip().strip("'\"")
     new_lines[status_idx] = f"status: {value}"
+    basis_idx = next((i for i in range(1, end) if lines[i].startswith(STATUS_BASIS_FIELD + ":")), None)
+    if basis_idx is not None and (basis is not None or old_status != value):
+        stop = basis_idx + 1
+        while stop < end and lines[stop][:1] in (" ", "\t"):
+            stop += 1
+        del new_lines[basis_idx:stop]
+        end -= stop - basis_idx
+        if basis_idx < status_idx:
+            status_idx -= stop - basis_idx
+    if basis is not None:
+        new_lines.insert(status_idx + 1, f"{STATUS_BASIS_FIELD}: {json.dumps(basis, ensure_ascii=False)}")
+        end += 1
     updated_idx = next((i for i in range(1, end) if new_lines[i].startswith("updated:")), None)
     if updated_idx is not None:
         new_lines[updated_idx] = f"updated: {utc_date()}"
@@ -3418,17 +3471,22 @@ def records_list(roots: tuple[str, ...], output: str, no_input: bool, entity_typ
 @click.option("--no-input", is_flag=True)
 @click.option("--id", "record_id", required=True)
 @click.option("--set", "set_value", default=None, help="Новое значение статуса (без --set — чтение).")
+@click.option("--basis", default=None,
+              help="Основание смены статуса: фраза пользователя или ссылка на решение (поле status_basis).")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_id: str,
-                   set_value: str | None, preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+                   set_value: str | None, basis: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                   if_plan_hash: str | None) -> None:
     """Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.
 
     План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса
     из схемы entity_type (до записи — records.status_not_allowed, файл не трогается);
-    атомарная запись поверх CAS-хэша, history-ревизия.
+    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет
+    `status_basis`; смена статуса без него убирает прежнее основание; терминальный статус
+    без основания — предупреждение `status.basis_missing`, не отказ.
     """
     del no_input
     _check_action_flags(preview, apply_)
@@ -3439,8 +3497,8 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
         raise ValidationError(f"Record not found: {record_id}", "records.not_found")
     data = rec.get("data") or {}
     if set_value is None:
-        if apply_:
-            raise TodocError("--apply requires --set.", EXIT_USAGE, "usage.error")
+        if apply_ or basis is not None:
+            raise TodocError("--apply and --basis require --set.", EXIT_USAGE, "usage.error")
         _emit_command_result(ctx, {"id": record_id, "status": data.get("status")},
                  output)
         return
@@ -3449,18 +3507,32 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
     if not value or value != set_value or "\n" in set_value:
         raise TodocError("--set ждёт одно значение статуса без обрамляющих пробелов",
                          EXIT_USAGE, "usage.error")
+    basis = _status_basis_value(basis)
     schemas = _load_schemas(ctx.root, ctx.registry_types, ctx.dataset, "entity_type", _entity_types_of)
     loaded = schemas.get(rec["entity_type"])
     if loaded:
-        prop = (loaded[0].get("properties") or {}).get("status") or {}
-        enum = prop.get("enum")
+        properties = loaded[0].get("properties") or {}
+        enum = (properties.get("status") or {}).get("enum")
         if isinstance(enum, list) and enum and value not in enum:
             raise ValidationError(
                 f"Статус {value!r} не входит в enum статуса типа {rec['entity_type']!r}",
                 "records.status_not_allowed")
+        if basis is not None and loaded[0].get("additionalProperties") is False \
+                and STATUS_BASIS_FIELD not in properties:
+            raise ValidationError(
+                f"Схема типа {rec['entity_type']!r} не допускает поле {STATUS_BASIS_FIELD}: добавьте его в схему.",
+                "records.status_basis_unsupported")
     target = ctx.root / rec["path"]
     current = json.loads(target.read_text(encoding="utf-8"))
+    old_status = current.get("status")
     current["status"] = value
+    if basis is not None:
+        current[STATUS_BASIS_FIELD] = basis
+    elif old_status != value:
+        current.pop(STATUS_BASIS_FIELD, None)
+    warning = None if basis is not None else _basis_missing(
+        ctx, rec["path"], value, ctx.registry_types.entity_types.get(rec["entity_type"]) or {})
+    warnings = [warning] if warning else None
     content = json.dumps(current, indent=2, ensure_ascii=False) + "\n"
     new_hash = "sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest()
     plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rec["path"], new_content=content,
@@ -3473,12 +3545,13 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
     if not apply_:
         _emit_command_result(ctx, {"id": record_id, "status": value, "plan_hash": plan_hash,
                                    "expected_hash": plan.expected_hash, "new_hash": new_hash,
-                                   "applied": False}, output)
+                                   "applied": False, **_basis_field(basis)}, output, warnings)
         return
     apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
     ctx.ensure_index()
-    _emit_command_result(ctx, {"id": record_id, "status": value, "new_hash": new_hash, "applied": True},
-             output,
+    _emit_command_result(ctx, {"id": record_id, "status": value, "new_hash": new_hash, "applied": True,
+                               **_basis_field(basis)},
+             output, warnings,
              next_actions=[{"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
                             "purpose": "Проверить набор после смены статуса"}])
 

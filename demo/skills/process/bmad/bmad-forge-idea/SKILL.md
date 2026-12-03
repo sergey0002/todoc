@@ -4,7 +4,7 @@ title: "Скил: прожарка идеи (BMAD forge-idea)"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 name: "bmad-forge-idea"
 description: "Use when a half-formed idea needs pressure-testing before planning: the user says «прожарь идею / атакуй / защищай / проверь идею» or an idea doc is still captured and vague. Asks one sharp counter-question per turn (attack/defend/switch roles), checks facts in the KB and src/ itself, assigns Discovery Level 0-3, and rewrites the idea doc in plain language. Not for writing plans (todoc-plan) or for capturing a brand-new idea (todoc-capture)."
 tags: ["skill", "agent-skill", "bmad", "ideas", "forge"]
@@ -73,7 +73,7 @@ Discovery — `gsd-planner.md` из [get-shit-done](https://github.com/gsd-build
 10. Итог сессии — один из трёх, назвать его пользователю:
     - **Окрепла** — статус остаётся `captured`, идея готова к планированию;
     - **Прояснилась** — статус не меняется, открытые вопросы названы;
-    - **Убита** — `todoc docs status --root KB --id doc:ideas/<slug>.md --set rejected --preview`,
+    - **Убита** — `todoc docs status --root KB --id doc:ideas/<slug>.md --set rejected --basis "<фраза пользователя>" --preview`,
       затем `--apply --if-hash <hash>` — **только после явной фразы
       пользователя** («да, отклоняем»); причину оставить в `Открытые вопросы`.
 11. Маршрут дальше: Level 0–1 → `todoc-plan`; Level 2–3 → сначала

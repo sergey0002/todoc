@@ -4,9 +4,10 @@ title: "Самодокументируемый CLI: единые виды выв
 doc_type: idea
 lang: ru
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-03
 tags: [ideas, idea, cli, output]
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 ---
 
 # Самодокументируемый CLI: единые виды вывода и фильтры

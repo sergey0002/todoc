@@ -4,7 +4,7 @@ title: "DESIGN-Q01: терминальный статус записи — guard
 doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [bugs, bug-report, design-question, lifecycle]
 bug_id: DESIGN-Q01
 status: open
@@ -68,6 +68,22 @@ $ sed -n '23,28p' demo/skills/process/todoc-execute/SKILL.md   # guard здес�
 1. Решение на уровне конституции (допуск/запрет движковой проверки) — ADR.
 2. Минимум без нарушения G1: warning-диагностика validate для терминальных
    статусов задач без `origin.ack`-поля.
+
+## Решение
+
+2026-12-04 пользователь выбрал вариант (b) — мягкое предупреждение
+(«Мягкое предупреждение»). Реализация:
+
+- ключ типа `status_basis` (`true` — статусы фаз `done`/`dropped`, или явный
+  список статусов); в демо — `plan`, `idea`, `after_plan`, `roadmap` и `task`;
+- `docs status` и `records status` принимают `--basis "<фраза>"` и пишут поле
+  `status_basis`; смена статуса без `--basis` убирает прежнее основание;
+- терминальный статус без основания проходит, но ответ команды и `validate`
+  дают предупреждение `status.basis_missing`; движок ничего не блокирует;
+- допуск к G1 записан в конституции (§14, Q14); скилы `todoc-execute`,
+  `todoc-transitions`, `bmad-wave-retro` и `bmad-forge-idea` передают фразу в
+  `--basis`;
+- 45 документов и 12 задач, закрытых раньше, получили служебное основание.
 
 ## Заметки
 

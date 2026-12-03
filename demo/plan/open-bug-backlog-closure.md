@@ -4,6 +4,7 @@ title: "Закрытие открытого бэклога багов: волн�
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 wave: 0
 covers: ["doc:state-known-issues"]
 spec: "demo/bugs/, demo/references/state/11-known-issues.md, .doc/cli_audit_plan.md, docs/plan/todoc-master-refactoring-plan.md"
@@ -11,7 +12,7 @@ stack: "Python 3.11+, Click, pytest, todoc CLI (WSL), Markdown/JSON/CSV без �
 tags: [plan, bugs, backlog, cli, security, docs, skills]
 related: ["[[bmad-wave-planning-skills]]", "[[metadata-overview-and-harness-efficiency]]", "[[direct-edit-and-sync]]"]
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Закрытие открытого бэклога багов: волны 0–4

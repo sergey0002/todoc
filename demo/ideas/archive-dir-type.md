@@ -4,8 +4,9 @@ title: "Идея: тип папки archive и семантика поиска �
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [ideas, idea, archive, dir-type, search, cli, lifecycle]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-move]]", "[[todocignore]]", "[[constitution.md]]", "[[agent-contract]]"]
 ---

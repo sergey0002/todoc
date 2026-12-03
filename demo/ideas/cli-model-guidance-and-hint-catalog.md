@@ -4,8 +4,9 @@ title: "Идея: самодокументируемое поле guidance дл�
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-12-02
+updated: 2026-12-03
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [idea, cli, guidance, self-documenting, skills, i18n, подсказки]
 related: ["[[constitution]]", "[[note-agent-contract]]", "[[unified-cli-output]]", "[[wave-planning-cli-helpers]]", "[[skills-engine]]", "[[bmad-wave-planning-skills]]"]
 ---

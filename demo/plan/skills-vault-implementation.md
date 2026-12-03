@@ -4,8 +4,9 @@ title: "Хранилище-движок скилов: skills tree, валида�
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [skills, agent-skills, cli, validation, import, routing, dispatcher]
-updated: 2026-11-30
+updated: 2026-12-03
 related: ["[[skills-engine]]", "[[documentation-system]]", "[[constitution]]", "[[plan-skill-manager]]", "[[context-marking-and-session-mining]]"]
 created: 2026-11-26
 ---

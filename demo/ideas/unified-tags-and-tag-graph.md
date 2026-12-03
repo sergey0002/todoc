@@ -4,8 +4,9 @@ title: "Идея: сквозная система тегов (todoc tags, гра
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [ideas, idea, tags, graph, search, navigation, cli, теги]
 related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[folder-config]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---

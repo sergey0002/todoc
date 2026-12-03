@@ -4,8 +4,9 @@ title: "Границы индексации .todocignore, таксономия s
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-03
 covers: ["doc:ideas/todocignore.md", "doc:ideas/type-naming-and-state-dir.md", "doc:ideas/archive-dir-type.md"]
 derived_from: ["ideas/todocignore.md#section:Предложение@sha256:b095399652c4336233a87c103160b88ea9cd65aa23262af648bd6642ea970565", "ideas/type-naming-and-state-dir.md#section:Предложение@sha256:ba3957e03a31e218cf84bc6a30757c8e2ccf2f42252983ab2342d5bd7777ab26", "ideas/archive-dir-type.md#section:Предложение@sha256:ab80fe9fc50a3778bb41c8b06b91592934d76fa8f7a8b2aeaf1ae0111e4c8a37"]
 tags: [plan, todocignore, state, archive, snake-case, search, scanner, cli]

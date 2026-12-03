@@ -4,8 +4,9 @@ title: "Идея: агентский стейт — state.json в движке (
 doc_type: idea
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-03
 tags: [ideas, idea, агентский, состояния]
 related: ["[[агентский-стейт--state-json-в-движке--v1---текущий-проект.md]]"]
 ---

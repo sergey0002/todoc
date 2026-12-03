@@ -22,7 +22,8 @@ from todoc.application import temporal
 from todoc.composition import default_parse_cache
 from todoc.domain.models import Diagnostic, SuggestedFix
 from todoc.errors import IncompleteError, ValidationError
-from todoc.typing_system.descriptors import load_json_file, parse_heading_selector, schema_file
+from todoc.typing_system.descriptors import (STATUS_BASIS_FIELD, load_json_file, parse_heading_selector, schema_file,
+                                             terminal_statuses)
 from todoc.typing_system.resolver import resolve_type
 from todoc.typing_system.document_metadata import (SCHEMA_PATH, load_metadata_schema, metadata_errors,
                                                  normalize_markdown_attributes)
@@ -529,6 +530,26 @@ def _check_status_set(dataset_id: str, rel_path: str, front_matter: dict[str, An
     return []
 
 
+def _check_status_basis(dataset_id: str, rel_path: str, values: dict[str, Any],
+                        descriptor: dict[str, Any], location: dict[str, Any] | None = None) -> list[Diagnostic]:
+    """Terminal status without a recorded basis → warning (DESIGN-Q01, option b).
+
+    The engine does not block the change (constitution G1: the decision belongs to the
+    skills and the user); it only makes a closure without the user's phrase visible.
+    """
+    status = values.get("status")
+    if not isinstance(status, str) or status not in terminal_statuses(descriptor):
+        return []
+    basis = values.get(STATUS_BASIS_FIELD)
+    if isinstance(basis, str) and basis.strip():
+        return []
+    return [_diag(dataset_id, rel_path, "status.basis_missing",
+                  f"Терминальный статус {status!r} без основания: нет поля {STATUS_BASIS_FIELD} "
+                  "(фраза пользователя или ссылка на решение).",
+                  severity="warning", location=location,
+                  evidence=f"status: {status!r}; terminal: {', '.join(sorted(terminal_statuses(descriptor)))}")]
+
+
 def _check_structure(dataset_id: str, rel_path: str, headings: list[Any],
                      descriptor: dict[str, Any]) -> list[Diagnostic]:
     """Enforce the structure a doc_type declares (required sections, section rules).
@@ -731,6 +752,7 @@ def validate_dataset(
         # Typed JSON records keep the status enum from their entity schema.
         if descriptor and document_profile:
             diags.extend(_check_status_set(dataset_id, scanned.rel_path, front_matter, descriptor))
+            diags.extend(_check_status_basis(dataset_id, scanned.rel_path, front_matter, descriptor))
         schemas = []
         managed_metadata = document_profile and (doc_type != "unknown" or bool(metadata_pointer))
         if fmt == "markdown" and (metadata_schema is None or not managed_metadata):
@@ -1029,6 +1051,9 @@ def _validate_records(
                     dataset_id, scanned.rel_path, "record.schema_violation", rest or message,
                     location=location, evidence=evidence,
                 ))
+        if (entity_descriptor := _entity_types_of(registry).get(entity_type)):
+            location = {"pointer": "/status", "entity_type": entity_type, **_key_location(text, "status")}
+            diags.extend(_check_status_basis(dataset_id, scanned.rel_path, value, entity_descriptor, location))
         if entity_type == "agent_flow":
             from todoc.application.agent_flows import graph_findings
             for finding in graph_findings(value):

@@ -4,7 +4,8 @@ title: "Идея: .config.json — самоописание папок (заго
 doc_type: idea
 lang: ru
 status: done
-updated: 2026-11-28
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+updated: 2026-12-03
 related: ["[[folder-config-implementation]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 created: 2026-11-26
 tags: [ideas, idea, самоописание, заголовок]

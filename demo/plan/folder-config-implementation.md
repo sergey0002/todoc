@@ -4,8 +4,9 @@ title: "Конфиг папок: .config.json — самоописание, де
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [folder-config, cli, tree, suggest, scoring, search]
-updated: 2026-11-26
+updated: 2026-12-03
 related: ["[[folder-config]]", "[[skills-engine]]", "[[plan-skills-vault]]"]
 created: 2026-11-26
 ---

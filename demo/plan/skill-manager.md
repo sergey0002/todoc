@@ -4,9 +4,10 @@ title: "План: скил-менеджер (общий модуль управ�
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-03
 related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[folder-config]]", "[[agent-flow-queue]]", "[[multi-project-workspace]]", "[[bug-080-skills-error-codes-missing-guidance]]", "[[bug-081-skills-handlers-not-extracted-from-cli]]", "[[bug-082-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
 ---
 

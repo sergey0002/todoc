@@ -17,6 +17,7 @@
     "done",
     "superseded"
   ],
+  "status_basis": true,
   "status_phases": {
     "deferred": "deferred",
     "active": "open",

@@ -4,8 +4,9 @@ title: "Транзакционный перенос документов todoc d
 doc_type: plan
 lang: ru
 status: done
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-03
 covers: ["doc:ideas/docs-move.md"]
 tags: [plan, move, rename, links, wikilinks, history, revert, cli]
 related: ["[[docs-move]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[todocignore]]", "[[agent-contract]]", "[[constitution.md]]"]
