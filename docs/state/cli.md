@@ -278,6 +278,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -307,6 +309,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -363,6 +367,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -595,6 +601,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -646,6 +654,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -773,6 +783,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -808,6 +820,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -929,6 +943,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1022,6 +1038,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1070,6 +1088,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1125,6 +1145,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1228,6 +1250,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1263,6 +1287,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1310,6 +1336,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1334,6 +1362,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1359,6 +1389,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1489,6 +1521,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1542,6 +1576,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1595,7 +1631,7 @@ Options:
   --help                          Show this message and exit.
 
 Commands:
-  apply      Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+  apply      Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
   bind       Bind ideas to a plan: covers, derived_from anchors and optional idea status...
   portfolio  Read-only overview of plans and ideas: comparable phases and plan/idea coverage...
 ```
@@ -1605,14 +1641,18 @@ Commands:
 ```text
 Usage: todoc plan apply [OPTIONS]
 
-  Apply a saved batch plan atomically (preview-then-apply is the SDK contract).
+  Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
+
+  A saved preview (DESIGN-Q02, option b) replays its command line with ``--apply --if-hash <hash>``:
+  exactly the previewed change, or ``write.hash_mismatch`` (exit 5) when the data changed since the
+  preview.
 
 Options:
   --root TEXT
   --output [json|table|markdown]  [default: json]
   --no-input
-  --plan-file TEXT                JSON batch plan saved from todoc.sdk (BatchPlan.to_dict()).
-                                  [required]
+  --plan-file TEXT                Saved preview of a write command (--save-plan) or a todoc.sdk
+                                  BatchPlan (BatchPlan.to_dict()).  [required]
   --expected-digest TEXT          CAS digest the plan must match.
   --idempotency-key TEXT          Replay guard: same key re-applies idempotently.
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
@@ -1651,6 +1691,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1728,6 +1770,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1750,6 +1794,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1774,6 +1820,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1822,6 +1870,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1844,6 +1894,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1886,6 +1938,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1946,6 +2000,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -1976,6 +2032,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2103,6 +2161,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2161,6 +2221,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2242,6 +2304,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2273,6 +2337,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2306,6 +2372,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2351,6 +2419,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2460,6 +2530,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2488,6 +2560,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2630,6 +2704,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2661,6 +2737,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2910,6 +2988,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -2938,6 +3018,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3136,6 +3218,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3159,6 +3243,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3209,6 +3295,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3234,6 +3322,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3312,6 +3402,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 
@@ -3558,6 +3650,8 @@ Options:
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
   --log-stderr                    Mirror operational JSONL log line to stderr.
   --session-id TEXT               Session correlation ID (or TODOC_SESSION_ID).
+  --save-plan FILE                Save this preview to FILE (outside the dataset); apply it later
+                                  with `todoc plan apply --plan-file FILE`.
   --help                          Show this message and exit.
 ```
 

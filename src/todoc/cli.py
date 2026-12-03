@@ -113,7 +113,7 @@ from todoc.application.write import (apply_undo_relation, apply_write_plan,
                                      plan_edit_ops, plan_undo_relation, rel_todoc,
                                      resolve_document_template, slugify, utc_date)
 from todoc.config import build_type_scaffold, init_dataset
-from todoc.errors import (EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
+from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
 from todoc.output.envelope import Envelope, emit
 from todoc.output.guidance import guidance_for
@@ -6194,20 +6194,33 @@ def plan(ctx: click.Context) -> None:
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
-@click.option("--plan-file", required=True, help="JSON batch plan saved from todoc.sdk (BatchPlan.to_dict()).")
+@click.option("--plan-file", required=True,
+              help="Saved preview of a write command (--save-plan) or a todoc.sdk BatchPlan (BatchPlan.to_dict()).")
 @click.option("--expected-digest", default=None, help="CAS digest the plan must match.")
 @click.option("--idempotency-key", default=None, help="Replay guard: same key re-applies idempotently.")
 def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: str,
                expected_digest: str | None, idempotency_key: str | None) -> None:
-    """Apply a saved batch plan atomically (preview-then-apply is the SDK contract)."""
+    """Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
+
+    A saved preview (DESIGN-Q02, option b) replays its command line with
+    ``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``
+    (exit 5) when the data changed since the preview.
+    """
     import json
 
+    from todoc.output.saved_plan import SAVED_PLAN_KIND
     from todoc.sdk import BatchPlan, PlanOperation, TodocSDKError, open_session
     try:
         raw = Path(plan_file).read_text(encoding="utf-8")
         data = json.loads(raw)
     except (OSError, ValueError) as exc:
         raise ValidationError(f"Cannot read plan file {plan_file}: {exc}", "plan.unreadable") from exc
+    if isinstance(data, dict) and data.get("kind") == SAVED_PLAN_KIND:
+        if expected_digest is not None or idempotency_key is not None:
+            raise TodocError("--expected-digest/--idempotency-key belong to SDK batch plans; a saved preview "
+                             "carries its own hash.", EXIT_USAGE, "usage.error")
+        _replay_saved_plan(roots, data)
+        return
     if not isinstance(data, dict) or not isinstance(data.get("operations"), list):
         raise ValidationError("Plan file must be a BatchPlan dict with an 'operations' list.",
                               "plan.invalid_shape")
@@ -6227,6 +6240,36 @@ def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: s
                                   "skipped": result.skipped,
                                   "generation_id": result.generation_id,
                                   "corpus_digest": result.corpus_digest}, output)
+
+
+def _replay_saved_plan(roots: tuple[str, ...], data: dict[str, Any]) -> None:
+    """Run the saved command line with ``--apply --if-hash``; its own answer is the output."""
+    from todoc.output.saved_plan import replay_argv
+    try:
+        argv, cwd = replay_argv(data)
+    except ValueError as exc:
+        raise ValidationError(str(exc), "plan.invalid_shape") from exc
+    if roots:
+        ctx = _single_context(roots, "plan")
+        if ctx.dataset_id != data.get("dataset_id"):
+            raise ValidationError(f"The saved plan belongs to dataset {data.get('dataset_id')!r}, "
+                                  f"not {ctx.dataset_id!r}.", "plan.dataset_mismatch")
+    if not Path(cwd).is_dir():
+        raise ValidationError(f"Working directory of the saved plan is gone: {cwd}", "plan.invalid_shape")
+    previous = os.getcwd()
+    os.chdir(cwd)
+    try:
+        # The replayed command arms its own project write window; plan apply's must not leak in.
+        with armed_write_scope(lambda: None):
+            cli.main(args=argv, prog_name="todoc", standalone_mode=False)
+    except TodocError as exc:
+        if exc.exit_code != EXIT_CONFLICT:
+            raise
+        raise TodocError(f"The saved preview is stale ({exc.message}): the data changed after it. "
+                         "Preview again with --save-plan, then apply the new file.",
+                         EXIT_CONFLICT, exc.code) from exc
+    finally:
+        os.chdir(previous)
 
 
 @plan.command("portfolio", cls=UnifiedCommand)

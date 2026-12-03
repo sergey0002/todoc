@@ -16,7 +16,7 @@ from typing import Iterator
 import click
 
 from todoc.application.action_log import resolve_logging_config, update_call_options
-from todoc.errors import TodocError
+from todoc.errors import EXIT_USAGE, TodocError
 from todoc.output.envelope import Envelope, emit
 
 # --- Capability metadata vocabulary -------------------------------------------
@@ -274,6 +274,12 @@ class UnifiedCommand(click.Command):
         self.params = list(self.params)
         if not any(param.name == "log_level" for param in self.params):
             self.params.extend(global_log_options())
+        names = {param.name for param in self.params}
+        if {"apply_", "if_hash"} <= names and "save_plan" not in names:
+            self.params.append(click.Option(
+                ["--save-plan"], default=None, metavar="FILE",
+                help="Save this preview to FILE (outside the dataset); apply it later with "
+                     "`todoc plan apply --plan-file FILE`."))
 
     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
         try:
@@ -307,7 +313,17 @@ class UnifiedCommand(click.Command):
                 ctx.params["output"] = preference
         if "no_input" in ctx.params and preferences.get("no_input"):
             ctx.params["no_input"] = True
+        save_plan = ctx.params.pop("save_plan", None)
+        save_token = None
         try:
+            if save_plan is not None:
+                if any(ctx.params.get(name) for name in ("apply_", "if_hash", "if_plan_hash", "expected_hash")):
+                    raise TodocError("--save-plan saves a preview: drop --apply/--if-hash, then run "
+                                     "`todoc plan apply --plan-file FILE`.", EXIT_USAGE, "usage.error")
+                from todoc.application.action_log import current_call
+                from todoc.output.saved_plan import request_save
+                raw_argv = list(getattr(current_call(), "raw_argv", None) or [])
+                save_token = request_save(save_plan, raw_argv, command_name(ctx))
             update_call_options(
                 cli_level=eff_level,
                 cli_file=eff_file,
@@ -326,6 +342,10 @@ class UnifiedCommand(click.Command):
         except TodocError as exc:
             exc.cli_context = ctx
             raise
+        finally:
+            if save_token is not None:
+                from todoc.output.saved_plan import reset
+                reset(save_token)
 
 
 def command_name(ctx: click.Context) -> str:
