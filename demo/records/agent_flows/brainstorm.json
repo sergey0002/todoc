@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:brainstorm",
+  "entity_type": "agent_flow",
+  "title": "Мозговой штурм",
+  "description": "Разобрать сырую тему вопросами по одному за ход, набросать варианты без критики, сгруппировать, выбрать с пользователем лучшие и прожарить их. Когда: «давай накидаем идей», «как ещё можно», тема есть, а решения нет.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "цель",
+    "варианты",
+    "отбор",
+    "итог"
+  ],
+  "outcomes": [
+    "выбранные варианты записаны",
+    "передано в подготовку идеи",
+    "отложено"
+  ],
+  "tags": [
+    "idea",
+    "brainstorm"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "goal",
+        "type": "question",
+        "prompt": "Что хотим получить от штурма?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "diverge"
+        }
+      },
+      {
+        "id": "diverge",
+        "type": "action",
+        "prompt": "Набросай 8–12 разных вариантов без оценки: очевидные, противоположные, «а если бы ресурсов не было», чужие решения из соседних областей. Каждый — одна строка.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/superpowers/brainstorming"
+        }
+      },
+      {
+        "id": "cluster",
+        "type": "action",
+        "prompt": "Сгруппируй варианты по сути, убери повторы, у каждой группы — одна фраза «в чём идея».",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-pick",
+        "type": "question",
+        "prompt": "Какие варианты берём дальше?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "stress"
+        }
+      },
+      {
+        "id": "stress",
+        "type": "action",
+        "prompt": "Прожарь выбранное: что должно быть правдой, главный риск, самый дешёвый способ проверить.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/bmad/bmad-forge-idea"
+        }
+      },
+      {
+        "id": "q-next",
+        "type": "question",
+        "prompt": "Что делаем с результатом?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "note"
+        }
+      },
+      {
+        "id": "to-idea",
+        "type": "subflow",
+        "prompt": "Оформить лучший вариант в идею",
+        "props": {
+          "flow_id": "agent_flow:idea-prep"
+        }
+      },
+      {
+        "id": "note",
+        "type": "terminal",
+        "prompt": "Варианты и выбор записаны в заметку.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "handed",
+        "type": "terminal",
+        "prompt": "Лучший вариант оформлен в идею."
+      },
+      {
+        "id": "later",
+        "type": "terminal",
+        "prompt": "Штурм отложен: тема и черновые варианты записаны."
+      }
+    ],
+    "edges": [
+      {
+        "from": "goal",
+        "when": "цель понятна — накидываем",
+        "to": "diverge",
+        "priority": 1,
+        "hint": "одна фраза цели"
+      },
+      {
+        "from": "goal",
+        "when": "отложить",
+        "to": "later",
+        "priority": 2
+      },
+      {
+        "from": "diverge",
+        "to": "cluster",
+        "priority": 1
+      },
+      {
+        "from": "cluster",
+        "to": "q-pick",
+        "priority": 1
+      },
+      {
+        "from": "q-pick",
+        "when": "взять 1–3 лучших",
+        "to": "stress",
+        "priority": 1,
+        "hint": "по выбору пользователя"
+      },
+      {
+        "from": "q-pick",
+        "when": "накидать ещё",
+        "to": "diverge",
+        "priority": 2,
+        "hint": "ничего не зацепило"
+      },
+      {
+        "from": "q-pick",
+        "when": "отложить",
+        "to": "later",
+        "priority": 3
+      },
+      {
+        "from": "stress",
+        "to": "q-next",
+        "priority": 1
+      },
+      {
+        "from": "q-next",
+        "when": "записать в заметку",
+        "to": "note",
+        "priority": 1,
+        "hint": "решение пока не нужно"
+      },
+      {
+        "from": "q-next",
+        "when": "оформить в идею",
+        "to": "to-idea",
+        "priority": 2,
+        "hint": "через флоу подготовки идеи"
+      },
+      {
+        "from": "to-idea",
+        "to": "handed",
+        "priority": 1
+      }
+    ]
+  }
+}

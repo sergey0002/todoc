@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "type_id": "agentflow_doc",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Витрина агентного флоу: шаги со скилами и проверками, таблица развилок с рекомендуемым вариантом, диаграмма. Собирается командой todoc docs flow render --id agent_flow:<slug> --write; истина — запись agent_flow из derived_from. Витрины бизнес-флоу — отдельный тип flow_doc.",
+  "format": "markdown",
+  "generated": true,
+  "required_sections": [
+    "## Шаги",
+    "## Диаграмма исходов"
+  ]
+}

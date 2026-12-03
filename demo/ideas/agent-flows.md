@@ -134,6 +134,12 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 - **Хранение нескольких параллельных курсоров флоу в `state.json`:** если агент внутри родительского `agent_flow:dev-lifecycle` провалился в `subflow` (`agent_flow:task-exec`), хранить в `state.json` маленький стек активных узлов (`"agent_flow:dev-lifecycle@implement > agent_flow:task-exec@tests"`) для автоматического возврата при завершении `subflow`? Да — плоская строка со стеком через `>` укладывается в формат строковых значений `state.json` без усложнения схемы!
 - **Витрина `agent_flow`:** переиспользовать для Markdown-витрин агентных флоу существующий `doc_type: flow_doc` (с пометкой типа источника) или завести отдельный `doc_type: agent_flow_doc`, чтобы `docs search --type flow_doc` возвращал строго витрины бизнес-документации? Второй вариант чище продолжает разделение `flow` vs `agent_flow`.
 
+**Решения (2026-12-02/03, план [agent-flows-implementation](../plan/agent-flows-implementation.md)):**
+
+- Стек курсоров — да: `flow.active` хранит плоскую строку `agent_flow:a@sub > agent_flow:b@q1`, возврат из вложенного флоу — по `return_to` ответа `flows step`.
+- Витрина — отдельный тип. Имя `agent_flow_doc` нарушает правило «тип — 1–2 слова», поэтому тип называется `agentflow_doc`; `docs flow render --write` проставляет его витрине агентного флоу, и `docs search --doc-type flow_doc` по-прежнему возвращает только бизнес-флоу.
+
+
 ## Связанные документы
 
 - [Идея: сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize`](dev-lifecycle-flow.md)
@@ -147,5 +153,5 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 
 ## Связь с выпущенным CLI
 
-Доступны витрины и обход записей flow. Тип agent_flow и запуск агентных флоу остаются открытыми.
+Доступны витрины и обход записей flow. С 2026-12-02 реализованы тип `agent_flow`, команды `todoc flows tree|step|clone|types install`, подсказки `flows.available` при чтении и скил `flow-runner` ([план](../plan/agent-flows-implementation.md)).
 [Результаты выпуска](../notes/unified-cli-release.md).

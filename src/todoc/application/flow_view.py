@@ -1,7 +1,10 @@
 """flow_view: витрина и навигатор дерева решений флоу (план entity-catalog З8, T1/T2).
 
 Чистая сборка markdown из записи flow: state machine, таблица решений с колонкой
-«Режим», mermaid, lineage, термины по ``uses_term``. Никакого I/O — детерминизм
+«Режим», mermaid, lineage, термины по ``uses_term``. Для ``agent_flow`` (план
+agent-flows) — ещё раздел «Шаги» (тип, режим, скил, проверка, вложенный флоу) и
+таблица всех развилок-вопросов с рекомендуемым вариантом; витрина такого флоу —
+``doc_type: agentflow_doc``. Никакого I/O — детерминизм
 проверяется тестом на равенство двух сборок. ``--write`` материализует витрину
 с fm ``derived_from`` (дрейф ловит существующий ``todoc stale``).
 """
@@ -11,6 +14,18 @@ from typing import Any
 
 MODES = {"auto", "ask-user"}
 NODE_TYPES = {"question", "action", "terminal", "subflow"}
+
+AGENT_FLOW = "agent_flow"
+RECOMMENDED = "[Рекомендуется]"
+
+_AGENT_TABLE_HEADER = [
+    "| # | Развилка | Вариант (when) | Переход | Режим | Подсказка |",
+    "|---|----------|----------------|---------|-------|-----------|",
+]
+_STEPS_HEADER = [
+    "| Шаг | Тип | Режим | Что делать | Скил | Проверка / вложенный флоу |",
+    "|-----|-----|-------|------------|------|---------------------------|",
+]
 
 _TABLE_HEADER = [
     "| # | Условие (when) | Действие / исход | Правило | Режим |",
@@ -22,6 +37,76 @@ def _mode(props: dict[str, Any] | None) -> str:
     props = props or {}
     mode = props.get("mode")
     return mode if mode in MODES else "auto"
+
+
+def _cell(value: Any) -> str:
+    """Значение для ячейки markdown-таблицы: без переводов строк и вертикальных черт."""
+    return " ".join(str(value).split()).replace("|", "\\|") if value not in (None, "") else "—"
+
+
+def _label(value: Any) -> str:
+    """Подпись mermaid в кавычках: скобки и знаки внутри не ломают разбор."""
+    text = " ".join(str(value).split())
+    for char, code in (("#", "#35;"), ('"', "#quot;"), ("<", "#lt;"), (">", "#gt;")):
+        text = text.replace(char, code)
+    return '"' + text + '"'
+
+
+def _mid(node_id: Any) -> str:
+    """Id узла mermaid: зарезервированное ``end`` ломает разбор flowchart."""
+    text = str(node_id)
+    return text + "_" if text.lower() == "end" else text
+
+
+def _is_agent(record: dict[str, Any]) -> bool:
+    return record.get("entity_type") == AGENT_FLOW or str(record.get("record_id", "")).startswith(AGENT_FLOW + ":")
+
+
+def _recommended(node: dict[str, Any], leaving: list[dict[str, Any]]) -> str | None:
+    branch = (node.get("props") or {}).get("default_branch")
+    targets = [edge.get("to") for edge in leaving]
+    return branch if branch in targets else (targets[0] if targets else None)
+
+
+def _sorted_edges(edges: list[dict[str, Any]], node_id: str) -> list[dict[str, Any]]:
+    return sorted((e for e in edges if e.get("from") == node_id),
+                  key=lambda e: (e.get("priority") or 0, e.get("to", "")))
+
+
+def _steps_section(record: dict[str, Any]) -> str:
+    nodes = (record.get("tree") or {}).get("nodes") or []
+    if not _is_agent(record) or not nodes:
+        return ""
+    rows = []
+    for node in nodes:
+        props = node.get("props") or {}
+        tail = props.get("flow_id") if node.get("type") == "subflow" else props.get("check")
+        rows.append("| " + " | ".join([f"`{node['id']}`", _cell(node.get("type")), _mode(props),
+                                        _cell(node.get("prompt")), _cell(props.get("skill") and f"`{props['skill']}`"),
+                                        _cell(tail and f"`{tail}`")]) + " |")
+    return "\n".join(["## Шаги", "", *_STEPS_HEADER, *rows])
+
+
+def _agent_table_section(record: dict[str, Any]) -> str:
+    tree = record.get("tree") or {}
+    edges = tree.get("edges") or []
+    rows = []
+    for node in tree.get("nodes") or []:
+        if node.get("type") != "question":
+            continue
+        leaving = _sorted_edges(edges, node["id"])
+        recommended = _recommended(node, leaving)
+        for edge in leaving:
+            when = _cell(edge.get("when"))
+            if edge.get("to") == recommended and _mode(node.get("props")) == "ask-user":
+                when = f"{when} {RECOMMENDED}"
+            rows.append([_cell(node.get("prompt")), when, f"`{edge.get('to')}`",
+                         _mode(node.get("props")), _cell(edge.get("hint"))])
+    if not rows:
+        return ""
+    lines = ["## Таблица решений", ""] + _AGENT_TABLE_HEADER
+    lines += ["| " + " | ".join([str(index), *row]) + " |" for index, row in enumerate(rows, 1)]
+    return "\n".join(lines)
 
 
 def _flow_rules(record: dict[str, Any], rules: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -52,6 +137,8 @@ def _rule_then(rule: dict[str, Any]) -> str:
 def _state_section(record: dict[str, Any]) -> str:
     states = record.get("states") or []
     outcomes = record.get("outcomes") or []
+    if not states and _is_agent(record):
+        return ""
     lines = ["## Жизненный цикл", "", "```mermaid", "stateDiagram-v2", "[*] --> " + _sid(states[0] if states else "start")]
     for state in states:
         nxt = states[states.index(state) + 1 : 2 + states.index(state)]
@@ -101,15 +188,16 @@ def _mermaid_section(record: dict[str, Any]) -> str:
         return ""
     lines = ["## Диаграмма исходов", "", "```mermaid", "flowchart TD"]
     for node in tree["nodes"]:
-        label = str(node.get("prompt") or node["id"]).replace('"', "'").strip()
+        label = _label(node.get("prompt") or node["id"])
         kind = node.get("type")
         shape = ("{{" + label + "}}" if kind == "question" else
-                 "[[" + label + "]]" if kind == "subflow" else "[" + label + "]")
-        lines.append(f'    {node["id"]}{shape}')
+                 "[[" + label + "]]" if kind == "subflow" else
+                 "([" + label + "])" if kind == "terminal" and _is_agent(record) else "[" + label + "]")
+        lines.append(f'    {_mid(node["id"])}{shape}')
     for edge in sorted(tree.get("edges", []), key=lambda e: (e.get("from", ""), e.get("priority") or 0)):
-        label = str(edge.get("when") or "").replace('"', "'").strip()
-        lines.append(f'    {edge["from"]} -->|"{label}"| {edge["to"]}' if label else
-                     f'    {edge["from"]} --> {edge["to"]}')
+        label = str(edge.get("when") or "").strip()
+        lines.append(f'    {_mid(edge["from"])} -->|{_label(label)}| {_mid(edge["to"])}' if label else
+                     f'    {_mid(edge["from"])} --> {_mid(edge["to"])}')
     lines.append("```")
     return "\n".join(lines)
 
@@ -118,9 +206,14 @@ def _lineage_section(record: dict[str, Any], rules: list[dict[str, Any]]) -> str
     deps = [r["target"]["id"] for r in record.get("relations") or []
             if r.get("type_id") == "depends_on" and (r.get("target") or {}).get("id")]
     flow_rules = _flow_rules(record, rules)
-    if not deps and not flow_rules:
+    subflows = list(dict.fromkeys(
+        str((node.get("props") or {}).get("flow_id")) for node in (record.get("tree") or {}).get("nodes") or []
+        if node.get("type") == "subflow" and (node.get("props") or {}).get("flow_id")))
+    if not deps and not flow_rules and not subflows:
         return ""
     lines = ["## Lineage"]
+    if subflows:
+        lines += ["", "Вложенные флоу:", *[f"- `{s}`" for s in subflows]]
     if deps:
         lines += ["", "Зависимости:", *[f"- `{d}`" for d in deps]]
     if flow_rules:
@@ -190,7 +283,7 @@ def build_flow_view(record: dict[str, Any], rules: list[dict[str, Any]] | None =
                     at: str | None = None) -> dict[str, Any]:
     """Собрать витрину флоу. ``at`` — старт обхода с узла (walk --at).
 
-    Возвращает {id, title, actor, sections{state,table,mermaid,lineage,terms},
+    Возвращает {id, title, actor, sections{state,steps,table,mermaid,lineage,terms},
     markdown, walk, walk_all}. Каждый ключ sections — markdown-текст секции
     (пустая строка, если данных нет).
     """
@@ -201,12 +294,13 @@ def build_flow_view(record: dict[str, Any], rules: list[dict[str, Any]] | None =
     actor = str(record.get("actor", ""))
     sections = {
         "state": _state_section(record),
-        "table": _table_section(record, rules),
+        "steps": _steps_section(record),
+        "table": _agent_table_section(record) if _is_agent(record) else _table_section(record, rules),
         "mermaid": _mermaid_section(record),
         "lineage": _lineage_section(record, rules),
         "terms": _terms_section(record, terms),
     }
-    present = [k for k in ("state", "table", "mermaid", "lineage", "terms") if sections[k]]
+    present = [k for k in ("state", "steps", "table", "mermaid", "lineage", "terms") if sections[k]]
     body = "\n\n".join(sections[k] for k in present)
     markdown = f"# {title}\n\n**Запись:** `{record_id}`" + (f" · **Актор:** {actor}" if actor else "") + "\n\n" + body
     tree = record.get("tree") or {}

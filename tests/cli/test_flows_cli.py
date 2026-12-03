@@ -182,7 +182,7 @@ def test_clone_preview_apply_and_refusals(root):
 
 def test_docs_flow_render_and_walk_accept_agent_flows(root):
     view = body(run(root, "docs", "flow", "render", "--id", "agent_flow:parent"))["data"]["result"]
-    assert "sub[[Шаг sub]]" in view["markdown"]
+    assert 'sub[["Шаг sub"]]' in view["markdown"] and "## Шаги" in view["markdown"]
     walk = body(run(root, "docs", "flow", "walk", "--id", "agent_flow:child"))["data"]["result"]
     assert [step["node_id"] for step in walk["steps"]] == ["c1", "done"]
 
@@ -240,3 +240,33 @@ def test_reads_offer_the_type_flows(root):
     descriptor["flows"] = ["agent_flow:off"]
     type_json.write_text(json.dumps(descriptor), encoding="utf-8")
     assert offered(body(run(root, "types", "prompt", "note", "--op", "read"))) == []
+
+
+def _render_write(root, flow_id, rel):
+    preview = body(run(root, "docs", "flow", "render", "--id", flow_id, "--write", rel))["data"]["result"]
+    body(run(root, "docs", "flow", "render", "--id", flow_id, "--write", rel, "--apply", "--if-hash",
+             preview["plan_hash"]))
+    return (root / rel).read_text(encoding="utf-8")
+
+
+def test_render_write_gives_agent_views_their_own_type(root):
+    untyped = _render_write(root, "agent_flow:child", "views/child.md")
+    assert "id: doc:views/child.md\n" in untyped and 'title: "Флоу agent_flow:child"' in untyped
+    assert "doc_type:" not in untyped and "lang: ru" in untyped
+    write(root, ".todoc/doc_types/agentflow_doc/type.json",
+          {"schema_version": 1, "type_id": "agentflow_doc", "version": "0.1", "kind": "doc_type",
+           "description": "Витрина агентного флоу.", "format": "markdown", "generated": True})
+    typed = _render_write(root, "agent_flow:parent", "views/parent.md")
+    assert "doc_type: agentflow_doc\n" in typed and "## Шаги" in typed
+    business = _render_write(root, "flow:biz", "views/biz.md")
+    assert "doc_type:" not in business
+    path = root / "views/parent.md"
+    created = typed.split("created: ")[1][:10]
+    path.write_text(typed.replace(f"created: {created}", "created: 2020-01-02", 1), encoding="utf-8")
+    write(root, "harness/parent.json", {**PARENT, "title": "Флоу-родитель"})
+    body(run(root, "index", "rebuild", "--apply"))
+    again = _render_write(root, "agent_flow:parent", "views/parent.md")
+    assert "created: 2020-01-02\n" in again and 'title: "Флоу-родитель"' in again
+    path.write_text(again + "\nручная правка\n", encoding="utf-8")
+    refused = run(root, "sync", "--apply", "views/parent.md")
+    assert "docs.derived_edited_directly" in (refused.stdout or str(refused.exception))

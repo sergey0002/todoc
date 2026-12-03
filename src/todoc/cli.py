@@ -2898,7 +2898,7 @@ def _tree_items(
     return items, cfg_diags + _document_read_failures(payload, within_paths), payload["corpus_digest"], eff_scope, dir_types
 
 
-_FLOW_SECTIONS = ("state", "table", "mermaid", "lineage", "terms")
+_FLOW_SECTIONS = ("state", "steps", "table", "mermaid", "lineage", "terms")
 # План entity-catalog З8: фрагменты записи flow, по которым --write ставит якоря
 # derived_from (дрейф ловит `todoc stale`); отсутствующие в записи пропускаются.
 _FLOW_ANCHOR_POINTERS = ("/states", "/outcomes", "/tree", "/relations")
@@ -2938,7 +2938,7 @@ def docs_flow() -> None:
 def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_id: str,
                      section: str | None, write_path: str | None, preview: bool, apply_: bool,
                      if_hash: str | None, if_plan_hash: str | None) -> None:
-    """Витрина флоу из записи: state machine, таблица решений (Режим), mermaid, lineage, термины."""
+    """Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений, mermaid, lineage, термины."""
     del no_input
     _check_action_flags(preview, apply_)
     if apply_ and not write_path:
@@ -2961,6 +2961,8 @@ def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_i
         resolve_output_within(ctx.root, rel)  # --write не выходит за DATA_ROOT
         target = ctx.root / rel
         expected_hash: str | None = None
+        today = utc_date()
+        created = today
         if target.is_file():
             existing_fm = parse_markdown(target.read_text(encoding="utf-8")).front_matter
             if not isinstance(existing_fm, dict) or "derived_from" not in existing_fm:
@@ -2969,13 +2971,20 @@ def docs_flow_render(roots: tuple[str, ...], output: str, no_input: bool, flow_i
                     "Ручной файл не перезаписывается.",
                     "docs.flow_render_not_derived")
             expected_hash = file_hash(target)
+            created = str(existing_fm.get("created") or today)  # пересборка не сдвигает дату создания
         # Якоря — текущие хэши фрагментов записи: дрейф после правки видит stale.
         anchors = []
         for pointer in _FLOW_ANCHOR_POINTERS:
             value, status = fragment_hash(ctx.root, {"path": rec["path"], "pointer": pointer})
             if status == "ok" and value:
                 anchors.append(f'"{rec["path"]}#{pointer}@{value}"')
-        fm = "---\nderived_from: [" + ", ".join(anchors) + "]\n---\n\n"
+        # Витрина агентного флоу — свой тип (agentflow_doc), если он есть в датасете:
+        # поиск по flow_doc остаётся строго про бизнес-флоу.
+        typed = ("doc_type: agentflow_doc\n"
+                 if flow_id.startswith("agent_flow:") and "agentflow_doc" in ctx.registry_types.doc_types else "")
+        # Полная шапка, как у interop export: витрина проходит схему метаданных датасета.
+        fm = (f"---\nid: doc:{rel}\ntitle: {json.dumps(view['title'], ensure_ascii=False)}\n{typed}lang: ru\n"
+              f"created: {created}\nupdated: {today}\nderived_from: [" + ", ".join(anchors) + "]\n---\n\n")
         disclaimer = (f"<!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id {flow_id} "
                       f"--write {rel}`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; "
                       "дрейф после правки записи ловит `todoc stale`. -->\n\n")

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:karpathy-wiki",
+  "entity_type": "agent_flow",
+  "title": "Сборка знаний в вики по Карпаты",
+  "description": "Принять сырой источник из входящих, выделить тезисы, молча сверить их с базой и спросить пользователя только при противоречии, затем обновить синтез-страницы, связи и проверить целостность вики. Когда: «разбери источник в базу», «обнови вики по этой статье», пополнение базы знаний из сырых материалов.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "приём",
+    "тезисы",
+    "сверка",
+    "синтез",
+    "проверка"
+  ],
+  "outcomes": [
+    "вики обновлена",
+    "источник отложен"
+  ],
+  "tags": [
+    "wiki",
+    "knowledge"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "ingest",
+        "type": "action",
+        "prompt": "Возьми сырой источник (по умолчанию из inbox/): прочитай целиком, запиши, откуда он и от какой даты.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/todoc-docs"
+        }
+      },
+      {
+        "id": "claims",
+        "type": "action",
+        "prompt": "Выдели 3–10 проверяемых тезисов источника: каждый — одна фраза и место в источнике.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "compare",
+        "type": "action",
+        "prompt": "Сверь тезисы с базой: todoc docs search --root KB --query \"<тезис>\" и todoc relations search --root KB --from \"<найденная страница>\" --detail brief; отметь для каждого «новое», «подтверждает» или «противоречит».",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/todoc-docs"
+        }
+      },
+      {
+        "id": "q-conflict",
+        "type": "question",
+        "prompt": "Есть тезисы, противоречащие базе?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-resolve",
+        "type": "question",
+        "prompt": "Источник противоречит базе. Как поступим?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "synthesize"
+        }
+      },
+      {
+        "id": "synthesize",
+        "type": "action",
+        "prompt": "Обнови синтез-страницы: новое — в подходящую страницу или новую через todoc docs new, подтверждения — ссылкой на источник, принятые противоречия — с пометкой, что изменилось. Правь файлы напрямую и финализируй todoc sync --apply --root KB <пути>.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/todoc-docs"
+        }
+      },
+      {
+        "id": "lint",
+        "type": "action",
+        "prompt": "Проверь вики: битые ссылки, страницы-сироты без входящих связей, устаревшие витрины (todoc stale --root KB).",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Вики обновлена, источник помечен как разобранный.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "parked",
+        "type": "terminal",
+        "prompt": "Источник отложен: причина записана рядом с ним."
+      }
+    ],
+    "edges": [
+      {
+        "from": "ingest",
+        "to": "claims",
+        "priority": 1
+      },
+      {
+        "from": "claims",
+        "to": "compare",
+        "priority": 1
+      },
+      {
+        "from": "compare",
+        "to": "q-conflict",
+        "priority": 1
+      },
+      {
+        "from": "q-conflict",
+        "when": "нет",
+        "to": "synthesize",
+        "priority": 1
+      },
+      {
+        "from": "q-conflict",
+        "when": "есть",
+        "to": "q-resolve",
+        "priority": 2
+      },
+      {
+        "from": "q-resolve",
+        "when": "принять источник, обновить базу",
+        "to": "synthesize",
+        "priority": 1,
+        "hint": "источник свежее или надёжнее"
+      },
+      {
+        "from": "q-resolve",
+        "when": "оставить базу, записать расхождение",
+        "to": "synthesize",
+        "priority": 2,
+        "hint": "противоречие — отдельной пометкой"
+      },
+      {
+        "from": "q-resolve",
+        "when": "отложить источник",
+        "to": "parked",
+        "priority": 3,
+        "hint": "нужна проверка третьим источником"
+      },
+      {
+        "from": "synthesize",
+        "to": "lint",
+        "priority": 1
+      },
+      {
+        "from": "lint",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

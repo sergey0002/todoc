@@ -5,5 +5,9 @@
   "kind": "doc_type",
   "description": "Исследовательский отчёт/срез.",
   "format": "markdown",
+  "flows": [
+    "agent_flow:deep-research",
+    "agent_flow:karpathy-wiki"
+  ],
   "template": "template.md"
 }

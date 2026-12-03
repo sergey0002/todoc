@@ -4,7 +4,7 @@ title: "Скил: прохождение агентного флоу"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 name: "flow-runner"
 description: "Use when the user asks to walk a process step by step («проведи по флоу», «пройди ТРИЗ», «agent_flow:...», «подготовь идею»), when todoc read guidance offers flows.available, or when state flow.active holds an unfinished cursor: walks any agent_flow with todoc flows step, runs auto steps silently, turns ask-user forks into a 2–4 option quiz marked [Рекомендуется], enters subflows and returns, never skips terminal checks. Not for authoring business flow records or work queues."
 tags: ["skill", "agent-skill", "agent-flow", "flows"]
@@ -36,7 +36,7 @@ tags: ["skill", "agent-skill", "agent-flow", "flows"]
 
 - Не срезать углы: не перепрыгивать узлы и не пропускать `check` терминала, даже если «и так ясно».
 - Не спрашивать на `auto` и не решать молча на `ask-user`; не добавлять в квиз варианты, которых нет в рёбрах (кроме свободного ответа).
-- Не грузить все скилы и весь граф: на шаге нужен один узел и один скил. Граф целиком — только по просьбе: `todoc docs flow render --root KB --id <flow>`.
+- Не грузить все скилы и весь граф: на шаге нужен один узел и один скил. Граф целиком — только по просьбе: `todoc docs flow render --root KB --id <flow>` или готовая витрина (`docs list --root KB --doc-type agentflow_doc`).
 - Отказы: `flows.disabled` — флоу выключен, предложи другой; `flows.node_not_found` — проверь `--at`; `flows.no_cursor` — начни с `--id`. Не правь запись флоу ради прохождения.
 - Свой флоу на основе готового: `todoc flows clone --root KB --from <flow|agent_flow> --to agent_flow:<slug>` (preview → `--apply --if-hash`).
 
