@@ -3,11 +3,11 @@ id: doc:ideas/unified-related-entities-search.md
 title: "Идея: унифицированная команда поиска связанных сущностей (коллекция + подробность + глубина)"
 doc_type: idea
 lang: ru
-status: planned
+status: done
 tags: [ideas, cli, поиск, связи, relations, граф, collection, подробность]
 related: ["[[doc:ideas/context-marking-and-session-mining.md]]", "[[plan-skill-manager]]"]
 created: 2026-11-29
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Идея: унифицированная команда поиска связанных сущностей (коллекция + подробность + глубина)

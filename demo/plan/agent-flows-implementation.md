@@ -5,7 +5,7 @@ doc_type: plan
 lang: ru
 created: 2026-12-02
 updated: 2026-12-03
-status: active
+status: done
 tags: ["plan", "agent-flow", "flow", "quiz", "harness", "skills", "cli"]
 related: ["[[agent-flows]]", "[[agent-flow-queue]]", "[[decision-tree-formats]]", "[[agent-contract]]"]
 covers: ["doc:ideas/agent-flows.md"]
