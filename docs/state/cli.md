@@ -2516,6 +2516,8 @@ Options:
   --entity-type TEXT              Entity type of the new record.
   --type TEXT                     Deprecated: use --entity-type. (DEPRECATED)
   --input-file TEXT               [required]
+  --path TEXT                     Explicit .json path relative to DATA_ROOT (e.g. a plan folder);
+                                  default — the type's path_template.
   --preview
   --apply
   --if-hash TEXT                  Canonical CAS precondition hash.

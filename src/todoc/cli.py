@@ -3318,12 +3318,14 @@ def records_edit(roots: tuple[str, ...], output: str, record_id: str, patch_file
 @click.option("--entity-type", "entity_type", default=None, help="Entity type of the new record.")
 @click.option("--type", "entity_type_deprecated", default=None, deprecated=True, help="Deprecated: use --entity-type.")
 @click.option("--input-file", required=True)
+@click.option("--path", "target_path", default=None,
+              help="Explicit .json path relative to DATA_ROOT (e.g. a plan folder); default — the type's path_template.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_type: str | None,
-                   entity_type_deprecated: str | None, input_file: str,
+                   entity_type_deprecated: str | None, input_file: str, target_path: str | None,
                    preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Create-only new JSON record (preview default)."""
     entity_type = _type_precondition(entity_type, entity_type_deprecated)
@@ -3331,6 +3333,8 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
         raise TodocError("--entity-type is required.", EXIT_USAGE, "usage.error")
     if preview and apply_:
         raise TodocError("--apply cannot be combined with --preview.", EXIT_USAGE, "usage.error")
+    if target_path is not None and not target_path.endswith(".json"):
+        raise TodocError(f"--path must name a .json file: {target_path}", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "records")
     payload = ctx.read_index(sections=("records",))
     record = load_input_record(Path(input_file))
@@ -3341,9 +3345,13 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     existing_paths = {d["path"] for d in payload["documents"]}
     schema = _record_schema(ctx, entity_type)
     project = new_record_project(_scope(ctx))  # задача 14: id и путь — в фокус-проекте
+    target = None
+    if target_path is not None:  # план dev-lifecycle-flow, задача 1: запись в папку-домен
+        target = place_in_project(normalize_scope(target_path), project)
+        resolve_output_within(ctx.root, target)
     plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types, record, existing_ids, existing_paths,
-                              schema, project=project)
-    if project is not None:
+                              schema, project=project, target_path=target)
+    if project is not None or target is not None:
         check_write_paths([plan.target_path])
     _ensure_not_ignored(ctx, plan.target_path)
     plan_hash = selection_key([ctx.dataset_id, payload["corpus_digest"], plan.to_dict()])
