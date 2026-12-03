@@ -5,7 +5,8 @@ doc_type: plan
 lang: ru
 created: 2026-12-03
 updated: 2026-12-03
-status: "active"
+status: done
+status_basis: "да закрывай"
 tags: ["plan", "agent-flow", "folderize", "lifecycle", "audit", "tasks"]
 related: ["[[dev-lifecycle-flow]]", "[[agent-flows-implementation]]", "[[folderize-implementation]]", "[[agent-contract]]"]
 covers: ["doc:ideas/dev-lifecycle-flow.md"]
@@ -166,10 +167,10 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 
 ## 6. Definition of Done
 
-- [ ] Критерии §1.1–1.4 подтверждены командами, вывод — в §8.
-- [ ] Полный гейт: pytest, 100 % веток, `check-config`, `validate --all` = 0, `linkcheck` (демо и репозиторий) = 0, `stale` = 0, `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, `git diff --check`.
-- [ ] Счётчики README и `docs/state/02` не меняются (новых команд нет — только опция).
-- [ ] Ни одна задача, план или идея не переведены в `done` без фразы пользователя.
+- [x] Критерии §1.1–1.4 подтверждены командами, вывод — в §8.
+- [x] Полный гейт: pytest, 100 % веток, `check-config`, `validate --all` = 0, `linkcheck` (демо и репозиторий) = 0, `stale` = 0, `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, `git diff --check`.
+- [x] Счётчики README и `docs/state/02` не меняются (новых команд нет — только опция).
+- [x] Ни одна задача, план или идея не переведены в `done` без фразы пользователя.
 
 ## 7. Риски и митигации
 
@@ -190,6 +191,7 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 - 2026-12-03 — реализация начата по фразе пользователя «да». Задача 1: `records create --path` (8 тестов в `tests/cli/test_records_create_path.py`: размещение во вложенной папке, `records list --within`, отказы `usage.error`, `docs.invalid_scope`, `record.target_exists`, `write.path_ignored`, фокус-проект). Отклонение: в `docs/state/03` раздела про `records create` нет — контракт описан только в `docs/state/08`.
 - 2026-12-03 — задачи 2–3 и шаг 1 задачи 4 одним PR. Записи `agent_flow:plan-audit` (7 узлов), `agent_flow:task-exec` (11 узлов), `agent_flow:dev-lifecycle` (18 узлов) созданы через `records create`, витрины — `docs flow render --write`; привязки: `idea` → `dev-lifecycle`, `plan` → `plan-audit`, `task-exec`, `task` → `task-exec`. Тесты: `test_demo_pilots_are_wired` (8 флоу, привязки, `default_branch` у каждого квиза, цели подфлоу) и `test_dev_lifecycle_walks_through_subflows_and_returns` (сквозной проход с возвратом из `plan-audit` и `task-exec`). Отклонения: в тесте 8 флоу, а не 7 (§5 задачи 2 считал до `dev-lifecycle`); узел `report` в `task-exec` использует скил `process/todoc-execute`; в `make-tasks` и `add-tasks` — скил `process/todoc-backlog`. Шаг 2 задачи 4 (полевой прогон) ждёт выбора мини-фичи пользователем.
 - 2026-12-03 — задача 4, шаг 2: полевой прогон на задаче 3 плана `toggleable-rules` (выбор пользователя «Следующая задача выключаемых правил»). Маршрут с курсором `flow.active`: `dev-lifecycle@audit` → `plan-audit` (`start` → `q-drift: нет` → `fresh`, возврат) → `make-tasks` (зеркало `document:plan-toggleable-rules`, запись `task:toggleable-rules-t3-records-flows`, план `in_progress`) → `exec` → `task-exec` (`entry-audit` → `q-entry: нет` → `implement` → `verify` → `q-green: да` → `report`, `stage: verified` → `verified`, возврат) → `q-open`; цикл продолжится задачами 4–6 того плана, закрытие — одной фразой на `q-close`. Шероховатости и что исправлено в записях флоу: (1) база `plan-audit` «последний коммит плана» всегда равна HEAD, потому что план правится вместе с каждой задачей, — база теперь «создание плана или последняя задача»; (2) `stale` не видит код вне датасета — в `start` и `entry-audit` добавлен `git diff --stat <база>..HEAD -- <файлы из карты>`; (3) у `make-tasks` и `add-tasks` был скил обзора бэклога `process/todoc-backlog` — заменён на `process/todoc-plan`; (4) у новых планов нет зеркала в `records/documents/` — `make-tasks` велит создать его; (5) план одной идеи, созданный до флоу в `plan/`, не переносится (`folderize` сменил бы id) — задачи такого плана идут в `tasks/`; (6) `docs status --set` без `--apply` — предпросмотр, в подсказку добавлен `--apply`; (7) формат патча `records edit` для `stage: verified` неочевиден — добавлен в `report`; (8) `q-open` смотрел только записи задач и при нарезке задач по одной уводил к сверке полноты — теперь смотрит и неотмеченные задачи раздела 5. Без правки флоу: вход в подфлоу требует явного `--id <подфлоу> --at <старт>` (его даёт `next_actions`); порядок «сначала тест» на шаге `implement` флоу не проверяет — в этом прогоне код задачи 3 написан до тестов, тесты добавлены следом.
+- 2026-12-03 — проверка DoD перед закрытием. §1.1: `flows tree --for-type idea` → `brainstorm`, `dev-lifecycle`, `idea-prep`; `plan` → `plan-audit`, `task-exec`; `task` → `task-exec`. §1.2: сквозной проход с возвратом из подфлоу — тест `test_dev_lifecycle_walks_through_subflows_and_returns`; `validate --all` 0, `stale` 0. §1.3: тесты `tests/cli/test_records_create_path.py` (PR #172). §1.4 выполнен частично: полевой прогон прошёл `audit` → `plan-audit` → `make-tasks` → `exec` → `task-exec` → `q-open`; участки `q-scale` → `draft-plan` (план уже был) и `completeness` → `q-close` → `implemented` в поле не пройдены — граф покрыт тестом, а в поле их пройдёт завершение цикла плана `toggleable-rules` (курсор `flow.active` = `agent_flow:dev-lifecycle@q-open`). Гейт PR #175: 3106 passed, 100 % веток, `check-config` 0, `validate --all` 0, `linkcheck` 0/0, `stale` 0, `render_cli_reference`/`refresh_demo_state`/`bug_acceptance` — ок, `git diff --check` чисто. Счётчики команд не менялись (108/38/21). План и идея закрыты фразой пользователя «да закрывай».
 
 ### 8.1. Аудит идеи против кода (2026-12-03)
 
