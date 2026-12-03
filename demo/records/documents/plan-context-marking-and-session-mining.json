@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "document:plan-context-marking-and-session-mining",
+  "entity_type": "document",
+  "title": "План: модуль session-mining — разметка и разбор сессий агентов",
+  "source_path": "ideas/context-marking-and-session-mining/plan/context-marking-and-session-mining-implementation.md",
+  "doc_type": "plan",
+  "lang": "ru",
+  "tags": [
+    "plan",
+    "sessions",
+    "session-mining"
+  ],
+  "relations": []
+}

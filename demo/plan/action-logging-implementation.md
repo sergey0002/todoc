@@ -43,7 +43,7 @@ related: ["[[action-logging]]", "[[agent-state]]", "[[constitution.md]]", "[[age
 ## 2. Вне скоупа
 
 - **Запись операционных логов внутрь `<DATA_ROOT>/.todoc/`** — запрещена архитектурно (`P1`, `BUG-012`); внутри датасета живёт только контентная история мутаций `.todoc/history/`.
-- **Парсинг транскриптов IDE/харнесов и текстовые маркеры `#session-…#` / `#skill-…#` в ответах модели** — предмет отдельной идеи [`context-marking-and-session-mining.md`](../ideas/context-marking-and-session-mining.md).
+- **Парсинг транскриптов IDE/харнесов и текстовые маркеры `#session-…#` / `#skill-…#` в ответах модели** — предмет отдельной идеи [`context-marking-and-session-mining.md`](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md).
 - **Хранение операционного лога в SQLite (`trace.sqlite`)** — не входит в этот план; ротируемый JSONL достаточен при потолке `4 × 10 МБ` на датасет (возможный SQLite-драйвер относится к идее [`sqlite-storage-drivers.md`](../ideas/sqlite-storage-drivers.md)).
 - **Сетевая отправка логов / OpenTelemetry / фоновые демоны-коллекторы** — запрещено границей проекта (локальный детерминированный CLI без скрытой сети и фоновых процессов).
 - **Изменение схемы `history/journal.jsonl` или команды верхнего уровня `todoc log`** — `todoc log` остаётся командой контентной истории файлов, операционный лог изолирован в группе `todoc trace`.

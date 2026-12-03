@@ -52,7 +52,7 @@ bounded-чтение, установку диспетчера, импорт ск
 версионированный пакет `skill-manager` и перевести на него команды
 `todoc skills …` без изменения CLI-контракта.
 
-**Спека:** [идея §11.7–11.9, §12](../ideas/context-marking-and-session-mining.md)
+**Спека:** [идея §11.7–11.9, §12](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md)
 (дерево + роутер, установка скила, вынос модуля, семья из трёх репозиториев).
 Источник логики — `src/todoc/application/skills.py` и `src/todoc/cli.py:529–935`
 (`skills tree/read/attach/import`), план
@@ -2469,4 +2469,4 @@ todoc не защитило бы автономный режим.
 - [.research/skill-management-validation-testing-landscape.md](../.research/skill-management-validation-testing-landscape.md) —
   ресёрч конкурентов: что взять и что улучшить (основание ревизии 4).
 
-**Идея-спека:** [ideas/context-marking-and-session-mining.md](../ideas/context-marking-and-session-mining.md) §11.7–11.9, §12.
+**Идея-спека:** [ideas/context-marking-and-session-mining.md](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) §11.7–11.9, §12.

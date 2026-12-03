@@ -4,7 +4,7 @@ title: "Ресёрч: механизмы самоулучшения агенто
 doc_type: research_report
 lang: ru
 created: 2026-11-29
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [research, self-improvement, hermes, voyager, zep, trace2skill, session-mining, success-miner]
 related: ["[[doc:ideas/context-marking-and-session-mining.md]]"]
 ---
@@ -915,6 +915,6 @@ evidence, вредные скилы), но требует строгого сд�
 
 ## Связанные документы
 
-- [Идея: независимая маркировка контекста и майнинг сессий (session-mining)](../ideas/context-marking-and-session-mining.md) — источник постановки; этот ресёрч развивает её до конструктивного контура success-miner и ретроспективы строгистной флоу.
+- [Идея: независимая маркировка контекста и майнинг сессий (session-mining)](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — источник постановки; этот ресёрч развивает её до конструктивного контура success-miner и ретроспективы строгистной флоу.
 - [Контракт агента](../notes/agent-contract.md) — правила сессии; `bug_report` с `agent_impact` как приёмник findings (из Идеи §9).
 - [Скилы: хранилище-движок](../ideas/skills-engine.md) — формат скила и место `skills/analysis/` (куда ляжет success-miner скил).
