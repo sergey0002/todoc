@@ -123,7 +123,7 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 ```
 
 - **Мьют:** папка `!имя` исключена из дефолтного дерева и из `docs search`, `docs list`,
-  `docs tree`, `tree`; `--include-disabled` показывает её с `"disabled": true`, `--disabled-only` —
+  `docs tree`, `tree`, `records list|query`, `flows tree` (там же скрыт флоу с `enabled: false`); `--include-disabled` показывает её с `"disabled": true`, `--disabled-only` —
   только выключенное (`data.meta.hidden_disabled` — сколько скрыто); `docs read` не фильтрует, а
   помечает. `todoc skills tree --all` показывает с пометкой `[!]`. Содержимое не меняется.
 - **Два хранилища:** `skills/` — основное, `skill/` — legacy. Единого обзора нет:

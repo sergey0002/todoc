@@ -24,5 +24,6 @@
     "full": null
   },
   "template": "template.json",
-  "schema": "schema.json"
+  "schema": "schema.json",
+  "toggle_field": "enabled"
 }

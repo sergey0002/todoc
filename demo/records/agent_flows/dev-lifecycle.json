@@ -106,10 +106,10 @@
       {
         "id": "make-tasks",
         "type": "action",
-        "prompt": "План нескольких идей разверни в папку: todoc folderize --root KB --id <план>. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file <файл> --path <папка плана>/tasks/<задача>.json, ребро implements на зеркало плана. Плану поставь in_progress.",
+        "prompt": "Задачам нужно зеркало плана в records/documents/: если его нет, создай (todoc records create --root KB --entity-type document --input-file <файл> --path records/documents/<slug>.json, source_path — путь плана). План нескольких идей разверни в папку: todoc folderize --root KB --id <план>. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file <файл> --path <папка плана>/tasks/<задача>.json, ребро implements на зеркало плана; у плана вне папки (создан до флоу, folderize сменил бы его id) задачи — в tasks/. Плану поставь in_progress: todoc docs status --root KB --id <план> --set in_progress --apply.",
         "props": {
           "mode": "auto",
-          "skill": "process/todoc-backlog"
+          "skill": "process/todoc-plan"
         }
       },
       {
@@ -123,7 +123,7 @@
       {
         "id": "q-open",
         "type": "question",
-        "prompt": "В папке плана остались задачи без stage: verified (todoc records list --root KB --within <папка плана>/tasks --entity-type task)?",
+        "prompt": "Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within <папка задач> --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет?",
         "props": {
           "mode": "auto"
         }
@@ -150,7 +150,7 @@
         "prompt": "Создай задачи на каждый пропуск в той же папке плана (todoc records create … --path <папка плана>/tasks/<задача>.json) и запиши их в план.",
         "props": {
           "mode": "auto",
-          "skill": "process/todoc-backlog"
+          "skill": "process/todoc-plan"
         }
       },
       {

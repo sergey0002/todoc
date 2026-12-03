@@ -5,7 +5,7 @@ doc_type: plan
 lang: ru
 created: 2026-12-03
 updated: 2026-12-03
-status: "active"
+status: in_progress
 tags: ["plan", "rules", "harness", "skills", "flows", "cli", "disabled"]
 related: ["[[toggleable-rules]]", "[[skill-manager]]", "[[agent-flows-implementation]]", "[[agent-contract]]"]
 covers: ["doc:ideas/toggleable-rules.md"]
@@ -44,7 +44,7 @@ derived_from: ["ideas/toggleable-rules.md#section:Переформулировк
 - Чтение правил хранилища (`RULE.md`) в todoc: агенту сейчас хватает `skill-manager rule list --role R`; адаптер — отдельной задачей, когда появится потребитель в todoc.
 - Выключение с сужением по роли или цели (`--role`, `--target` в профиле skill-manager): у todoc нет роли запроса, такие записи не учитываются.
 - `context`, `docs links`, `validate`, `stale`: работают по всему датасету как раньше.
-- Скрытие вершин в `relations graph|tree|search`: по решению пользователя граф выключенное не прячет, а только помечает (задача 6).
+- Скрытие вершин в `relations graph|tree|search`: по решению пользователя граф выключенное не прячет, а только помечает (задача 5).
 
 ## 3. Глобальные ограничения
 
@@ -122,9 +122,9 @@ derived_from: ["ideas/toggleable-rules.md#section:Переформулировк
 
 **Файлы:** Modify `src/todoc/typing_system/descriptors.py`, `agent_flow/type.json` (пакет и демо), `src/todoc/cli.py`; Test `tests/cli/test_disabled_selection.py`, `tests/unit/test_agent_flows.py`.
 
-- [ ] **Шаг 1: падающие тесты:** `toggle_field` принимается у `entity_type`, отвергается у `doc_type`; поле не из схемы или не булево — диагностика `check-config`; выключенный флоу скрыт в `records list --entity-type agent_flow` и `records query`, виден с флагом; `flows tree --disabled-only`; `records read` отдаёт `disabled_by: field`; флоу в выключенной папке — `flows.disabled` в `flows step`.
-- [ ] **Шаг 2:** реализация.
-- [ ] **Шаг 3:** полный гейт; PR.
+- [x] **Шаг 1: падающие тесты:** `toggle_field` принимается у `entity_type`, отвергается у `doc_type`; поле не из схемы или не булево — диагностика `check-config`; выключенный флоу скрыт в `records list --entity-type agent_flow` и `records query`, виден с флагом; `flows tree --disabled-only`; `records read` отдаёт `disabled_by: field`; флоу в выключенной папке — `flows.disabled` в `flows step`.
+- [x] **Шаг 2:** реализация.
+- [x] **Шаг 3:** полный гейт; PR.
 
 ### Задача 4: скилы и папки — профиль skill-manager и `.config.json`
 
@@ -172,6 +172,7 @@ derived_from: ["ideas/toggleable-rules.md#section:Переформулировк
 План создан 2026-12-03 по просьбе пользователя «далее … Отключаемые правила (`toggleable-rules`) создай планы подготовь их аудит подготовь их к реализации».
 
 - 2026-12-03 — задачи 1–2 одним PR. `application/visibility.py` (функции §4.2 и `disabled_mode`), декоратор `disabled_options` и помощник `_disabled_reason` в `cli.py`; `docs search|list|tree`, `tree` получили три режима, `meta.disabled_mode` и `hidden_disabled`; `docs read` помечает выключенное; `table`/`markdown` печатают `[disabled]`; режим входит в курсор (`["disabled", mode]` добавляется только вне `hide`, курсоры `hide` не меняются). Тесты: `tests/unit/test_visibility.py` (23), `tests/cli/test_disabled_selection.py` (18). Отклонения: (1) тесты задачи 2 идут на маленьком наборе с `skills/coding/git/!legacy-deploy`, а не на копии демо — копия демо долго индексируется, а признак тот же; (2) жёсткое скрытие в `search.py` стало параметром `disabled_mode` у `search_documents` (по умолчанию `hide`, SDK не меняется); (3) в `FolderConfig` добавлено поле `enabled` (по умолчанию `true`), чтение из `.config.json` — в задаче 4; (4) `hidden_disabled` в `docs tree` и `tree` считает и папки, и файлы; (5) эталоны `skills tree` не затронуты — команда меняется в задаче 4.
+- 2026-12-03 — задача 3 (полевой прогон флоу `agent_flow:dev-lifecycle`, выбор пользователя «Следующая задача выключаемых правил»; запись `task:toggleable-rules-t3-records-flows`, `stage: verified`). `toggle_field` у `entity_type` (проверка `check-config`: булево поле схемы, иначе `config.invalid_schema`; у `doc_type` — `config.unknown_field`), `"toggle_field": "enabled"` у `agent_flow` в пакете и демо; `records list|query` и `flows tree` получили три режима (`flows tree` — общий декоратор вместо своего `--include-disabled`, `meta.scope.include_disabled` сохранён); `records read` помечает; `flows step` отказывает и по `!`-пути; подсказка `flows.available` пропускает выключенные по любому признаку. Тесты: `tests/unit/test_agent_flows.py` (+2), `tests/cli/test_disabled_selection.py` (+5). Отклонения: (1) «флоу в выключенной папке» проверен на `!`-папке — чтение `enabled` из `.config.json` в задаче 4; (2) исправлена описка §2: пометка в графе — задача 5, не 6; (3) плану поставлен статус `in_progress` (шаг `make-tasks` флоу).
 
 ### 8.1. Аудит идеи против кода (2026-12-03)
 

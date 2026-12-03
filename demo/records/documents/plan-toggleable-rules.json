@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "document:plan-toggleable-rules",
+  "entity_type": "document",
+  "title": "План: единое скрытие выключенного в выборках todoc",
+  "source_path": "plan/toggleable-rules-implementation.md",
+  "doc_type": "plan",
+  "lang": "ru",
+  "tags": [
+    "plan",
+    "rules",
+    "disabled"
+  ],
+  "relations": []
+}

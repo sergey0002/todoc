@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:toggleable-rules-t3-records-flows",
+  "entity_type": "task",
+  "title": "Задача 3: выключенные записи и флоу — toggle_field, records list|query|read, flows tree|step",
+  "source": "user",
+  "status": "open",
+  "created": "2026-12-03",
+  "description": "План plan/toggleable-rules-implementation.md, раздел 5, Задача 3. Полевой прогон флоу agent_flow:dev-lifecycle (выбор пользователя «Следующая задача выключаемых правил»).",
+  "origin": {
+    "project": "toggleable-rules-implementation"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-toggleable-rules"
+      }
+    }
+  ],
+  "stage": "verified"
+}

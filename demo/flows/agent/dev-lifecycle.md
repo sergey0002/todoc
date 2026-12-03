@@ -5,7 +5,7 @@ doc_type: agentflow_doc
 lang: ru
 created: 2026-12-03
 updated: 2026-12-03
-derived_from: ["records/agent_flows/dev-lifecycle.json#/states@sha256:0689aa1fa9d9de767d5eeee5e2ea45e8dd95ba0b0d16912b618c062c3e8331c0", "records/agent_flows/dev-lifecycle.json#/outcomes@sha256:2967bcc2374b45ae3518527b3e52f2a9d58691ff9a2b7d5e80d68830ac752c79", "records/agent_flows/dev-lifecycle.json#/tree@sha256:f5c2c571187ee2f5e39f710b8eb945130c1f160266ba9ec0d6881eeabf626e79"]
+derived_from: ["records/agent_flows/dev-lifecycle.json#/states@sha256:0689aa1fa9d9de767d5eeee5e2ea45e8dd95ba0b0d16912b618c062c3e8331c0", "records/agent_flows/dev-lifecycle.json#/outcomes@sha256:2967bcc2374b45ae3518527b3e52f2a9d58691ff9a2b7d5e80d68830ac752c79", "records/agent_flows/dev-lifecycle.json#/tree@sha256:ce673774cc86817e64c664275839fcf4b99c0b72ba09ab3324cd9ad181900bbb"]
 ---
 
 <!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id agent_flow:dev-lifecycle --write flows/agent/dev-lifecycle.md`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; дрейф после правки записи ловит `todoc stale`. -->
@@ -42,12 +42,12 @@ stateDiagram-v2
 | `q-approve` | question | ask-user | План готов. Утверждаем? | — | — |
 | `mark-planned` | action | auto | Переведи идею в planned: todoc docs status --root KB --id <идея> --set planned --basis "<фраза пользователя>" (предпросмотр, затем --apply --if-hash). | `process/todoc-transitions` | — |
 | `audit` | subflow | auto | Проверить свежесть плана | — | `agent_flow:plan-audit` |
-| `make-tasks` | action | auto | План нескольких идей разверни в папку: todoc folderize --root KB --id <план>. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file <файл> --path <папка плана>/tasks/<задача>.json, ребро implements на зеркало плана. Плану поставь in_progress. | `process/todoc-backlog` | — |
+| `make-tasks` | action | auto | Задачам нужно зеркало плана в records/documents/: если его нет, создай (todoc records create --root KB --entity-type document --input-file <файл> --path records/documents/<slug>.json, source_path — путь плана). План нескольких идей разверни в папку: todoc folderize --root KB --id <план>. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file <файл> --path <папка плана>/tasks/<задача>.json, ребро implements на зеркало плана; у плана вне папки (создан до флоу, folderize сменил бы его id) задачи — в tasks/. Плану поставь in_progress: todoc docs status --root KB --id <план> --set in_progress --apply. | `process/todoc-plan` | — |
 | `exec` | subflow | auto | Выполнить следующую задачу | — | `agent_flow:task-exec` |
-| `q-open` | question | auto | В папке плана остались задачи без stage: verified (todoc records list --root KB --within <папка плана>/tasks --entity-type task)? | — | — |
+| `q-open` | question | auto | Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within <папка задач> --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет? | — | — |
 | `completeness` | action | auto | Сверь построчно «Суть» и «Предложение» идеи, «1. Критерии успеха» и «6. Definition of Done» плана с кодом, тестами и документацией; найди TODO/TBD и забытые счётчики; todoc stale --root KB --path <папка плана>. | — | — |
 | `q-gaps` | question | auto | Сверка нашла пропуски или расхождения с идеей? | — | — |
-| `add-tasks` | action | auto | Создай задачи на каждый пропуск в той же папке плана (todoc records create … --path <папка плана>/tasks/<задача>.json) и запиши их в план. | `process/todoc-backlog` | — |
+| `add-tasks` | action | auto | Создай задачи на каждый пропуск в той же папке плана (todoc records create … --path <папка плана>/tasks/<задача>.json) и запиши их в план. | `process/todoc-plan` | — |
 | `q-close` | question | ask-user | Сводка готовности в 4 пунктах: что сделано, проверки, отклонения, что осталось вне скоупа. Закрываем? | — | — |
 | `close` | action | auto | С фразой пользователя: каждой задаче todoc records status --root KB --id <задача> --set done --basis "<фраза>"; плану и идее todoc docs status --root KB --id <план> --id <идея> --set done --basis "<фраза>"; обнови state/, HOME.md и счётчики; todoc sync --root KB --apply <пути>. | `process/todoc-transitions` | — |
 | `implemented` | terminal | auto | Фича реализована, план и идея закрыты. | — | `todoc validate --root KB --all` |
@@ -60,8 +60,8 @@ stateDiagram-v2
 | 2 | Какой масштаб работы? | микро-правка в 1–2 файла | `micro` | ask-user | без плана и папок |
 | 3 | План готов. Утверждаем? | утвердить [Рекомендуется] | `mark-planned` | ask-user | — |
 | 4 | План готов. Утверждаем? | нужны правки | `draft-plan` | ask-user | — |
-| 5 | В папке плана остались задачи без stage: verified (todoc records list --root KB --within <папка плана>/tasks --entity-type task)? | да | `exec` | auto | — |
-| 6 | В папке плана остались задачи без stage: verified (todoc records list --root KB --within <папка плана>/tasks --entity-type task)? | нет | `completeness` | auto | — |
+| 5 | Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within <папка задач> --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет? | да | `exec` | auto | — |
+| 6 | Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within <папка задач> --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет? | нет | `completeness` | auto | — |
 | 7 | Сверка нашла пропуски или расхождения с идеей? | да | `add-tasks` | auto | — |
 | 8 | Сверка нашла пропуски или расхождения с идеей? | нет | `q-close` | auto | — |
 | 9 | Сводка готовности в 4 пунктах: что сделано, проверки, отклонения, что осталось вне скоупа. Закрываем? | закрыть план, идею и задачи [Рекомендуется] | `close` | ask-user | — |
@@ -80,9 +80,9 @@ flowchart TD
     q-approve{{"План готов. Утверждаем?"}}
     mark-planned["Переведи идею в planned: todoc docs status --root KB --id #lt;идея#gt; --set planned --basis #quot;#lt;фраза пользователя#gt;#quot; (предпросмотр, затем --apply --if-hash)."]
     audit[["Проверить свежесть плана"]]
-    make-tasks["План нескольких идей разверни в папку: todoc folderize --root KB --id #lt;план#gt;. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file #lt;файл#gt; --path #lt;папка плана#gt;/tasks/#lt;задача#gt;.json, ребро implements на зеркало плана. Плану поставь in_progress."]
+    make-tasks["Задачам нужно зеркало плана в records/documents/: если его нет, создай (todoc records create --root KB --entity-type document --input-file #lt;файл#gt; --path records/documents/#lt;slug#gt;.json, source_path — путь плана). План нескольких идей разверни в папку: todoc folderize --root KB --id #lt;план#gt;. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file #lt;файл#gt; --path #lt;папка плана#gt;/tasks/#lt;задача#gt;.json, ребро implements на зеркало плана; у плана вне папки (создан до флоу, folderize сменил бы его id) задачи — в tasks/. Плану поставь in_progress: todoc docs status --root KB --id #lt;план#gt; --set in_progress --apply."]
     exec[["Выполнить следующую задачу"]]
-    q-open{{"В папке плана остались задачи без stage: verified (todoc records list --root KB --within #lt;папка плана#gt;/tasks --entity-type task)?"}}
+    q-open{{"Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within #lt;папка задач#gt; --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет?"}}
     completeness["Сверь построчно «Суть» и «Предложение» идеи, «1. Критерии успеха» и «6. Definition of Done» плана с кодом, тестами и документацией; найди TODO/TBD и забытые счётчики; todoc stale --root KB --path #lt;папка плана#gt;."]
     q-gaps{{"Сверка нашла пропуски или расхождения с идеей?"}}
     add-tasks["Создай задачи на каждый пропуск в той же папке плана (todoc records create … --path #lt;папка плана#gt;/tasks/#lt;задача#gt;.json) и запиши их в план."]

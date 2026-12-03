@@ -1200,11 +1200,13 @@ Options:
   --within TEXT                   Folder relative to DATA_ROOT.
   --query TEXT                    Every word in id, title, description or tags.
   --for-type TEXT                 Only flows a type offers (descriptor field flows).
-  --include-disabled              Also list flows with enabled: false.
   --fields TEXT
   --exclude-fields TEXT
   --limit INTEGER RANGE           [default: 100; 0<=x<=1000]
   --cursor TEXT
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
@@ -2603,6 +2605,9 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
@@ -2640,6 +2645,9 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --cursor TEXT
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
