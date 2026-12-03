@@ -59,6 +59,7 @@ class FolderConfig:
     tags: list[str] = field(default_factory=list)
     related_projects: list[str] = field(default_factory=list)
     disabled_harness: list[str] = field(default_factory=list)
+    enabled: bool = True
 
 
 def _diag(path: str, code: str, message: str, line: int | None = None,

@@ -739,6 +739,9 @@ Options:
   --view TEXT
   --limit INTEGER RANGE           [default: 50; 1<=x<=1000]
   --cursor TEXT
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
@@ -892,6 +895,9 @@ Options:
   --fields TEXT
   --exclude-fields TEXT
   --view TEXT
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.
@@ -1007,6 +1013,9 @@ Options:
                                   focus.
   --all-projects                  Read every project (read-only window).
   --no-core                       Do not join the core project implicitly.
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --log-level off|error|warning|notice|all
                                   Operational log level.
   --log-file TEXT                 Explicit JSONL path outside DATA_ROOT.
@@ -3564,6 +3573,9 @@ Options:
   --max-depth INTEGER RANGE       Глубина по сжатому дереву (корень — 0).  [x>=0]
   --limit INTEGER RANGE           Максимум строк: папки + элементы.  [1<=x<=1000]
   --scope [active|archive|all]    Архив: active (по умолчанию), archive, all.
+  --include-disabled              Also show disabled items, marked disabled: true with disabled_by.
+  --disabled-only                 Only disabled items (mute !, folder enabled: false, skill-manager
+                                  profile, toggle field).
   --project TEXT                  Focus project for this call (overrides TODOC_PROJECT and state).
   --projects TEXT                 Active projects separated by |; the first non-core one is the
                                   focus.

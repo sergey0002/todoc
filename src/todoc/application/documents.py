@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Callable
 
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
@@ -12,6 +12,7 @@ from todoc.adapters.formats.markdown import heading_path_for, parse_markdown
 from todoc.errors import TodocError, EXIT_USAGE, ValidationError
 from todoc.domain.projects import project_of
 from todoc.application.paging import page
+from todoc.application.visibility import select
 from todoc.application.filters import (
     compile_conditions,
     compile_expression,
@@ -132,6 +133,9 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
                    statuses_not: tuple[str, ...] = (),
                    scope: Any = None,
                    project_totals: dict[str | None, int] | None = None,
+                   disabled_mode: str = "hide",
+                   reason_of: Callable[[str], str | None] | None = None,
+                   disabled_counts: dict[str, int] | None = None,
                    ) -> tuple[list[dict[str, Any]], int, str | None]:
     """One page of document metadata.
 
@@ -140,6 +144,10 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
     ``core`` before paging; ``project_totals`` receives each project's size in
     the whole filtered selection (for ``result.groups``). A flat dataset passes
     no scope and gets the old output byte for byte.
+
+    ``reason_of`` (path → why disabled, plan toggleable-rules) applies
+    ``disabled_mode`` before paging; ``disabled_counts["hidden"]`` receives how
+    many matching documents ``hide`` left out.
     """
     from todoc.application.project_scope import project_rank, scope_allows
 
@@ -163,6 +171,8 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
         selection.append(["status_not", sorted(set(statuses_not))])
     if scoped:
         selection.append(["scope", scope.focus_project, list(scope.active_projects), scope.all_projects])
+    if disabled_mode != "hide":
+        selection.append(["disabled", disabled_mode])
     items = []
     for doc in candidates:
         tags = doc.get("tags", [])
@@ -181,6 +191,9 @@ def list_documents(payload: dict[str, Any], *, types: tuple[str, ...], within: s
         })
         if scoped:
             items[-1]["project"] = project_of(doc["path"])
+    reasons = reason_of or (lambda _path: None)
+    items, hidden = select(items, disabled_mode, lambda item: reasons(item["path"]))
+    (disabled_counts if disabled_counts is not None else {})["hidden"] = hidden
     if scoped:
         items.sort(key=lambda item: (project_rank(scope, item["project"]), item["path"], item["id"]))
         totals = project_totals if project_totals is not None else {}

@@ -13,7 +13,7 @@ import sys
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Callable
 
 import click
 
@@ -21,6 +21,7 @@ from todoc import __version__
 from todoc.adapters.filesystem.ignore import SYSTEM_CONTROL_FILES, SYSTEM_RESERVED_DIRS
 from todoc.adapters.filesystem.scanner import atomic_write, file_hash, is_within_root, read_verified_text
 from todoc.application.policy import resolve_output_within
+from todoc.application.visibility import disabled_folders, disabled_mode, disabled_reason_for_path, select
 from todoc.application.read import (LexicalRetriever, document_read_failures,
                                    fit_search_items, relations_tree_text)
 from todoc.adapters.formats.jsonfmt import parse_json
@@ -245,6 +246,47 @@ def scope_options(fn):
         *getattr(fn, "__click_params__", []),
     ]
     return wrapper
+
+
+_DISABLED_MODE_KEY = "todoc.disabled_mode"
+
+
+def disabled_options(fn):
+    """Флаги показа выключенного (план toggleable-rules, §4.1–4.2).
+
+    ``--include-disabled`` показывает выключенное с пометкой, ``--disabled-only`` —
+    только его; вместе — ``usage.error``. Режим (``hide``/``include``/``only``)
+    кладётся в ``click.Context.meta`` и читается :func:`_disabled_mode`.
+    """
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        include, only = kwargs.pop("include_disabled"), kwargs.pop("disabled_only")
+        if include and only:
+            raise click.UsageError("--include-disabled and --disabled-only are mutually exclusive.")
+        click.get_current_context().meta[_DISABLED_MODE_KEY] = disabled_mode(include, only)
+        return fn(*args, **kwargs)
+
+    wrapper.__click_params__ = [  # type: ignore[attr-defined]
+        click.Option(["--disabled-only", "disabled_only"], is_flag=True,
+                     help="Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field)."),
+        click.Option(["--include-disabled", "include_disabled"], is_flag=True,
+                     help="Also show disabled items, marked disabled: true with disabled_by."),
+        *getattr(fn, "__click_params__", []),
+    ]
+    return wrapper
+
+
+def _disabled_mode() -> str:
+    return str(click.get_current_context().meta.get(_DISABLED_MODE_KEY, "hide"))
+
+
+_MARK_FIELDS = ("disabled", "disabled_by")
+
+
+def _disabled_reason(ctx: DatasetContext) -> Callable[[str], str | None]:
+    """Path → why it is disabled: ``!``-mute or a folder passport with ``enabled: false``."""
+    folders = disabled_folders(load_folder_configs(ctx.root)[0])
+    return lambda path: disabled_reason_for_path(path, disabled_folders=folders)
 
 
 def _write_window(roots: tuple[str, ...], flags: dict[str, Any]) -> Any:
@@ -2059,6 +2101,7 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 
 @docs.command("list", cls=AttributeFilterCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
@@ -2100,6 +2143,7 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
               view: str, limit: int, cursor: str | None) -> None:
     """List current document metadata. Filter with --attr-NAME 'value1|value2'."""
     types = _type_precondition(types, types_deprecated)
+    disabled = _disabled_mode()
     meta = _collection_meta()
     if fields_help:
         emit(Envelope(
@@ -2187,23 +2231,26 @@ def docs_list(roots: tuple[str, ...], output: str, no_input: bool,
                           schema_version=2, guidance=guidance_for([])), output)
             return
         project_totals: dict[str | None, int] = {}
+        disabled_counts: dict[str, int] = {}
         items, total, next_cursor = list_documents(
             payload, types=doc_types, within=within_arg, tag=tag, any_tags=any_tags, all_tags=all_tags,
             file_format=file_format, statuses=statuses, status_missing=status_missing,
             attributes=attributes, filter_file=filter_file, declared=declared, limit=limit, cursor=cursor,
             origin=origin, dir_types=dir_types, archive_scope=eff_scope, statuses_not=statuses_not,
             scope=project_scope, project_totals=project_totals,
+            disabled_mode=disabled, reason_of=_disabled_reason(ctx), disabled_counts=disabled_counts,
         )
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
         raise click.exceptions.Exit(exc.exit_code) from exc
     meta.update(complete=True, total=total, returned=len(items),
-                truncated=next_cursor is not None, next_cursor=next_cursor)
+                truncated=next_cursor is not None, next_cursor=next_cursor,
+                disabled_mode=disabled, hidden_disabled=disabled_counts.get("hidden", 0))
     diagnostics = []
     if view != "flat":
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
                             "message": "The available view for docs list is flat."})
-    rows = [project_fields(item, fields) for item in items]
+    rows = [project_fields(item, fields + _MARK_FIELDS) for item in items]
     groups = None
     if project_scope.layout == "projects":
         groups = group_by_project([{**row, "project": item["project"]} for row, item in zip(rows, items)],
@@ -2296,6 +2343,7 @@ _SEARCH_FIELDS = ("id", "path", "title", "doc_type", "status", "heading_path", "
 
 @docs.command("search", cls=AttributeFilterCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
 @click.option("--no-input", is_flag=True)
@@ -2328,6 +2376,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                 include: str | None, exclude: str | None, view: str) -> None:
     """Search document text or apply metadata filters with --attr-NAME 'value1|value2'."""
     types = _type_precondition(types, types_deprecated)
+    disabled = _disabled_mode()
     meta = _collection_meta("docs search", view)
     meta["actual_view"] = "flat"
     budget_meta: dict[str, Any] | None = None
@@ -2403,11 +2452,24 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                       if project_of(doc["path"]) is not None and not scope_allows(project_scope, project_of(doc["path"]))]
             candidates = [doc for doc in candidates if scope_allows(project_scope, project_of(doc["path"]))]
             fields = (*fields, "project")
+        reason_of = _disabled_reason(ctx)
+        hidden_docs = [doc for doc in candidates if reason_of(doc["path"])] if disabled == "hide" else []
+        candidates, _ = select(candidates, disabled, lambda doc: reason_of(doc["path"]))
+        hidden = len(hidden_docs)
+        if query is not None and hidden_docs:
+            _, hidden, _ = LexicalRetriever(ctx.root).search(
+                [doc for doc in hidden_docs if doc["format"] != "opaque"], query, limit=1, budget=None,
+                offset=0, verify_sources=True, scope=eff_scope, dir_types=dir_types, disabled_mode="include",
+            )
+        meta.update(disabled_mode=disabled, hidden_disabled=hidden)
+        fields = (*fields, *_MARK_FIELDS)
         metadata = {doc["document_id"]: doc for doc in candidates}
         selection = [2, "docs search", ctx.dataset_id, payload["corpus_digest"], within_arg,
                      doc_types, dir_types, eff_scope, file_format, tag, any_tags, all_tags, conditions, query]
         if scoped:
             selection.append(_scope_selection(project_scope))
+        if disabled != "hide":
+            selection.append(["disabled", disabled])
         closed_slug: str | None = None
         if query is None:
             candidates.sort(key=lambda doc: (project_rank(project_scope, project_of(doc["path"])) if scoped
@@ -2419,7 +2481,8 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                     {"id": doc["document_id"], "path": doc["path"], "title": doc["title"],
                      "doc_type": doc["doc_type"], "dir_type": doc.get("dir_type", "unknown"),
                      "archived": bool(doc.get("archived", False)),
-                     "status": doc.get("lifecycle_status"), "project": project_of(doc["path"])},
+                     "status": doc.get("lifecycle_status"), "project": project_of(doc["path"]),
+                     **{key: doc[key] for key in _MARK_FIELDS if key in doc}},
                     fields,
                 )
                 for doc in selected
@@ -2435,7 +2498,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                 # совпадения, стабильно сортируем по проекту и только потом режем страницу.
                 every, total, _ = LexicalRetriever(ctx.root).search(
                     searchable, query, limit=max(len(searchable), 1), budget=None,
-                    offset=0, verify_sources=True, scope=eff_scope, dir_types=dir_types,
+                    offset=0, verify_sources=True, scope=eff_scope, dir_types=dir_types, disabled_mode=disabled,
                 )
                 every.sort(key=lambda hit: project_rank(project_scope, project_of(hit.path)))
                 hits = [dataclasses.replace(hit, rank=index) for index, hit in
@@ -2450,7 +2513,7 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                 hits, total, _ = LexicalRetriever(ctx.root).search(
                     searchable, query, limit=limit, budget=None,
                     offset=offset, verify_sources=True,
-                    scope=eff_scope, dir_types=dir_types,
+                    scope=eff_scope, dir_types=dir_types, disabled_mode=disabled,
                 )
             if cursor is not None and offset >= total:
                 raise TodocError("Cursor is outside this selection.", EXIT_USAGE, "cursor.invalid")
@@ -2461,7 +2524,8 @@ def docs_search(roots: tuple[str, ...], output: str, no_input: bool, types: tupl
                     {**hit.to_dict(), "doc_type": doc.get("doc_type"),
                      "dir_type": doc.get("dir_type", "unknown"),
                      "archived": bool(doc.get("archived", False)),
-                     "status": doc.get("lifecycle_status"), "project": project_of(hit.path)},
+                     "status": doc.get("lifecycle_status"), "project": project_of(hit.path),
+                     **{key: doc[key] for key in _MARK_FIELDS if key in doc}},
                     fields,
                 ))
             next_cursor = next_page_cursor(key, offset + len(items), total)
@@ -2584,6 +2648,8 @@ def docs_read(roots: tuple[str, ...], output: str, no_input: bool, doc_id: str |
         omitted = [name for name in fields if name in ("headings", "tags", "related")]
         fields = tuple(name for name in fields if name not in omitted)
     result = project_fields(data, fields)
+    if (reason := _disabled_reason(ctx)(doc["path"])) is not None:  # direct reads are not filtered, only marked
+        result.update(disabled=True, disabled_by=reason)
     meta.update(scope={"dataset_id": ctx.dataset_id, "path": doc["path"], **_scope_meta(project_scope)})
     if budget is not None:
         meta["budget"] = {"limit": budget, "unit": "unicode_characters",
@@ -2746,6 +2812,7 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
 
 
 @docs.command("tree", cls=UnifiedCommand)
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
 @click.option("--no-input", is_flag=True)
@@ -2771,6 +2838,7 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
               view: str, include: str | None, exclude: str | None, tag: str | None,
               tag_in: tuple[str, ...], tag_all: tuple[str, ...]) -> None:
     """Compact derived outline (folders + documents)."""
+    disabled = _disabled_mode()
     meta = _collection_meta("docs tree", view)
     actual_view = view if view in ("tree", "flat") else "tree"
     meta["actual_view"] = actual_view
@@ -2804,6 +2872,9 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
         if any(diagnostic["severity"] == "error" for diagnostic in cfg_diags):
             emit(Envelope.collection(meta, [], diagnostics=cfg_diags), output)
             raise click.exceptions.Exit(EXIT_INCOMPLETE)
+        reason_of = _disabled_reason(ctx)
+        items, hidden = select(items, disabled, lambda item: reason_of(item["path"]))
+        meta.update(disabled_mode=disabled, hidden_disabled=hidden)
         rows, next_cursor = page(
             items, [2, "docs tree", ctx.dataset_id, digest, within_paths, dir_types, eff_scope, max_depth, match_q,
                     *([list(tag_terms)] if any(tag_terms) else []), items, cfg_diags,
@@ -2818,7 +2889,7 @@ def docs_tree(roots: tuple[str, ...], output: str, no_input: bool, within: str |
     if actual_view != view:
         cfg_diags.append({"code": "view.fallback", "severity": "info", "path": "",
                           "message": "The available views for docs tree are tree and flat."})
-    projected = [project_fields(row, fields) for row in rows]
+    projected = [project_fields(row, fields + _MARK_FIELDS) for row in rows]
     result = {"items": projected} if actual_view == "flat" else {"root": folder_tree(tree_root, projected)}
     emit(Envelope.result(meta, result, diagnostics=cfg_diags), output)
 
@@ -6031,6 +6102,7 @@ def folderize_cmd(roots, output, no_input, source, entity_id, title, description
 
 @cli.command('tree', cls=UnifiedCommand)
 @scope_options
+@disabled_options
 @click.option('--root', 'roots', multiple=True)
 @click.option('--output', type=click.Choice(['json', 'table', 'markdown']), default='json')
 @click.option('--no-input', is_flag=True)
@@ -6056,6 +6128,7 @@ def tree_cmd(roots, output, no_input, within, lineage_for, dir_types_opt, doc_ty
     """Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты."""
     from todoc.application.tree_projection import (apply_limit, count, cut_depth, lineage_paths,
                                                    project_lineage, project_subtree, render_outline)
+    disabled = _disabled_mode()
     meta: dict[str, Any] = {'command': 'tree', 'scope': None, 'complete': False, 'truncated': False}
     try:
         if within is not None and lineage_for is not None:
@@ -6133,6 +6206,13 @@ def tree_cmd(roots, output, no_input, within, lineage_for, dir_types_opt, doc_ty
             if record:
                 item['entity_type'] = entity_type
             items.append(item)
+        reason_of = _disabled_reason(ctx)
+        items, hidden = select(items, disabled, lambda item: reason_of(item['path']))
+        if disabled == 'hide':
+            hidden += sum(1 for folder in folders if reason_of(folder['path']))
+            folders = [folder for folder in folders if not reason_of(folder['path'])]
+        else:
+            folders, _ = select(folders, 'include', lambda folder: reason_of(folder['path']))
         nodes = (project_subtree(folders, items, paths, keep_empty=keep_empty) if mode == 'subtree'
                  else project_lineage(folders, items, paths[0], keep_empty=keep_empty))
         total_folders, total_items = count(nodes)
@@ -6152,7 +6232,8 @@ def tree_cmd(roots, output, no_input, within, lineage_for, dir_types_opt, doc_ty
     }
     if output != 'json':
         result['tree_outline'] = render_outline(nodes, mode=mode)
-    meta.update(complete=True, truncated=truncated, max_depth=max_depth, limit=limit)
+    meta.update(complete=True, truncated=truncated, max_depth=max_depth, limit=limit,
+                disabled_mode=disabled, hidden_disabled=hidden)
     response = Envelope.result(meta, result, diagnostics=cfg_diags)
     if truncated:
         response.next_actions = [{'argv': _root_argv(roots) + ['tree', '--help'],
