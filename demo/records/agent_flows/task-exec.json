@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:task-exec",
+  "entity_type": "agent_flow",
+  "title": "Выполнение одной задачи",
+  "description": "Одна задача плана или хотфикс: проверить, не устарела ли задача, написать падающий тест и код, прогнать гейты, обновить документацию и пометить задачу проверенной. Когда: есть задача к исполнению; done ставит только пользователь в конце.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "входная проверка",
+    "реализация",
+    "проверка",
+    "отчёт"
+  ],
+  "outcomes": [
+    "задача проверена",
+    "нужен аудит плана"
+  ],
+  "tags": [
+    "task",
+    "tdd",
+    "lifecycle"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "entry-audit",
+        "type": "action",
+        "prompt": "Прочитай задачу и её раздел плана (todoc records read --root KB --id <задача>, todoc docs read --root KB --id <план> --section <задача>). Проверь, не изменились ли целевые файлы и контракты: todoc stale --root KB --path <папка плана> --git-range <база задачи>..HEAD, где база — коммит предыдущей задачи или плана.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-entry",
+        "type": "question",
+        "prompt": "Целевые файлы или контракты задачи изменились после плана или предыдущей задачи?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-adjust",
+        "type": "question",
+        "prompt": "Задача устарела: то, на что она опиралась, уже другое. Что делаем?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "adjust"
+        }
+      },
+      {
+        "id": "adjust",
+        "type": "action",
+        "prompt": "Поправь задачу и её раздел плана под текущий код, запиши отклонение в «8. Прогресс и отклонения», todoc sync --root KB --apply <план>.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-plan"
+        }
+      },
+      {
+        "id": "implement",
+        "type": "action",
+        "prompt": "Сначала падающий тест, потом минимальный код строго в границах задачи.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/superpowers/test-driven-development"
+        }
+      },
+      {
+        "id": "verify",
+        "type": "action",
+        "prompt": "Прогони гейты проекта из AGENTS.md: тесты с покрытием, todoc validate --root KB --all, проверку ссылок, todoc stale --root KB.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/superpowers/verification-before-completion"
+        }
+      },
+      {
+        "id": "q-green",
+        "type": "question",
+        "prompt": "Все гейты зелёные?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "fix",
+        "type": "action",
+        "prompt": "Найди причину падения по диагностике и guidance ошибки и почини; не ослабляй проверки.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/superpowers/systematic-debugging"
+        }
+      },
+      {
+        "id": "report",
+        "type": "action",
+        "prompt": "Обнови затронутую документацию, отметь шаги задачи в плане и допиши строку хода работ в «8. Прогресс и отклонения»; todoc sync --root KB --apply <пути>. Задаче поставь stage: verified через todoc records edit (предпросмотр, затем --apply --if-hash); статус done не ставь.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-execute"
+        }
+      },
+      {
+        "id": "verified",
+        "type": "terminal",
+        "prompt": "Задача проверена и ждёт общего закрытия.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "back-to-plan",
+        "type": "terminal",
+        "prompt": "Задача упирается в устаревший план: нужен аудит плана."
+      }
+    ],
+    "edges": [
+      {
+        "from": "entry-audit",
+        "to": "q-entry",
+        "priority": 1
+      },
+      {
+        "from": "q-entry",
+        "to": "implement",
+        "priority": 1,
+        "when": "нет"
+      },
+      {
+        "from": "q-entry",
+        "to": "q-adjust",
+        "priority": 2,
+        "when": "да"
+      },
+      {
+        "from": "q-adjust",
+        "to": "adjust",
+        "priority": 1,
+        "when": "поправить задачу",
+        "hint": "изменения локальные"
+      },
+      {
+        "from": "q-adjust",
+        "to": "back-to-plan",
+        "priority": 2,
+        "when": "вернуться к аудиту плана",
+        "hint": "задело несколько задач"
+      },
+      {
+        "from": "adjust",
+        "to": "implement",
+        "priority": 1
+      },
+      {
+        "from": "implement",
+        "to": "verify",
+        "priority": 1
+      },
+      {
+        "from": "verify",
+        "to": "q-green",
+        "priority": 1
+      },
+      {
+        "from": "q-green",
+        "to": "report",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-green",
+        "to": "fix",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "fix",
+        "to": "verify",
+        "priority": 1
+      },
+      {
+        "from": "report",
+        "to": "verified",
+        "priority": 1
+      }
+    ]
+  }
+}

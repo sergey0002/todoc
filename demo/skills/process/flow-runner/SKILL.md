@@ -38,6 +38,7 @@ tags: ["skill", "agent-skill", "agent-flow", "flows"]
 - Не спрашивать на `auto` и не решать молча на `ask-user`; не добавлять в квиз варианты, которых нет в рёбрах (кроме свободного ответа).
 - Не грузить все скилы и весь граф: на шаге нужен один узел и один скил. Граф целиком — только по просьбе: `todoc docs flow render --root KB --id <flow>` или готовая витрина (`docs list --root KB --doc-type agentflow_doc`).
 - Отказы: `flows.disabled` — флоу выключен, предложи другой; `flows.node_not_found` — проверь `--at`; `flows.no_cursor` — начни с `--id`. Не правь запись флоу ради прохождения.
+- Сквозной флоу разработки `agent_flow:dev-lifecycle` (идея → план → проверка свежести → задачи → выполнение → сверка полноты) внутри цикла ставит задачам только `stage: verified`; `done` задачам, плану и идее — один раз на узле `close`, после фразы пользователя на `q-close`, с `--basis "<фраза>"`. Отдельно доступны `agent_flow:plan-audit` (свежесть плана) и `agent_flow:task-exec` (одна задача или хотфикс).
 - Свой флоу на основе готового: `todoc flows clone --root KB --from <flow|agent_flow> --to agent_flow:<slug>` (preview → `--apply --if-hash`).
 
 ## Verification

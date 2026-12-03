@@ -184,6 +184,7 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - Многошаговый процесс самого агента (ТРИЗ, подготовка идеи, ресёрч) — запись `agent_flow`; проходите его по одному шагу, не загружая граф и все скилы разом. Протокол — скил `skills/process/flow-runner` (`todoc skills read --root demo --path process/flow-runner/SKILL.md`).
 - Выбор: `todoc flows tree --root demo [--for-type <тип>]`; при чтении документа или записи `guidance` с кодом `flows.available` называет флоу его типа — предложите пользователю, но не запускайте без его согласия.
 - Шаг: `todoc flows step --root demo --id agent_flow:<slug> --save-cursor`, дальше `--at <вариант>`; без `--id` — продолжение с сохранённого курсора `flow.active`. На `auto` решайте сами, на `ask-user` задавайте квиз из `quiz.options` с пометкой «[Рекомендуется]»; `check` терминала не пропускается.
+- Сквозной флоу разработки `agent_flow:dev-lifecycle` (у типа `idea`) ведёт фичу от идеи до закрытия через подфлоу `agent_flow:plan-audit` и `agent_flow:task-exec` (у типов `plan` и `task`). Задачи плана живут в папке плана (`todoc records create … --path <папка плана>/tasks/<задача>.json`); внутри цикла задача получает только `stage: verified`, а `done` задачам, плану и идее ставится один раз после фразы пользователя.
 - Бизнес-процесс внешней системы остаётся записью `flow`; свой агентный флоу на его основе — `todoc flows clone` (preview → `--apply --if-hash`).
 
 ## Связи

@@ -270,3 +270,45 @@ def test_render_write_gives_agent_views_their_own_type(root):
     path.write_text(again + "\nручная правка\n", encoding="utf-8")
     refused = run(root, "sync", "--apply", "views/parent.md")
     assert "docs.derived_edited_directly" in (refused.stdout or str(refused.exception))
+
+
+DEMO = __import__("pathlib").Path(__file__).resolve().parents[2] / "demo"
+
+
+@pytest.fixture
+def lifecycle_root(tmp_path, monkeypatch):
+    """The demo agent flows on a fresh dataset (plan dev-lifecycle-flow, task 3)."""
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    root = tmp_path / "kb"
+    root.mkdir()
+    init_dataset(root, dataset_id="dataset-lifecycle")
+    shutil.copytree(DEMO / "records" / "agent_flows", root / "records" / "agent_flows")
+    return root
+
+
+def _at(root, flow_id, node_id):
+    return body(run(root, "flows", "step", "--id", flow_id, "--at", node_id, "--save-cursor"))["data"]["result"]
+
+
+def test_dev_lifecycle_walks_through_subflows_and_returns(lifecycle_root):
+    root, dev = lifecycle_root, "agent_flow:dev-lifecycle"
+    first = body(run(root, "flows", "step", "--id", dev, "--save-cursor"))["data"]["result"]
+    assert first["node"]["id"] == "q-scale" and first["quiz"]["options"][0]["recommended"]
+    assert [o["to"] for o in first["quiz"]["options"]] == ["idea", "micro"]
+    audit = _at(root, dev, "audit")
+    assert audit["subflow"] == {"id": "agent_flow:plan-audit", "start": "start"}
+    _at(root, "agent_flow:plan-audit", "start")
+    fresh = _at(root, "agent_flow:plan-audit", "fresh")
+    assert fresh["terminal"] and fresh["return_to"]["id"] == dev
+    assert [o["to"] for o in fresh["return_to"]["options"]] == ["make-tasks", "draft-plan"]
+    assert fresh["cursor"] == f"{dev}@audit"
+    exec_ = _at(root, dev, "exec")
+    assert exec_["subflow"] == {"id": "agent_flow:task-exec", "start": "entry-audit"}
+    _at(root, "agent_flow:task-exec", "entry-audit")
+    verified = _at(root, "agent_flow:task-exec", "verified")
+    assert verified["node"]["check"] == "todoc validate --root KB --all"
+    assert [o["to"] for o in verified["return_to"]["options"]] == ["q-open", "audit"]
+    close = body(run(root, "flows", "step", "--id", dev, "--at", "q-close"))["data"]["result"]
+    assert [o["to"] for o in close["quiz"]["options"]] == ["close", "add-tasks"]
+    end = body(run(root, "flows", "step", "--id", dev, "--at", "implemented"))["data"]["result"]
+    assert end["terminal"] and end["return_to"] is None

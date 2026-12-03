@@ -8,7 +8,8 @@
   "template": "template.md",
   "flows": [
     "agent_flow:idea-prep",
-    "agent_flow:brainstorm"
+    "agent_flow:brainstorm",
+    "agent_flow:dev-lifecycle"
   ],
   "required_sections": [
     "Суть",

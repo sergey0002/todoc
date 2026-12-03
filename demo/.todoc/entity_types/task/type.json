@@ -16,6 +16,9 @@
     "full": null
   },
   "template": "template.json",
+  "flows": [
+    "agent_flow:task-exec"
+  ],
   "schema": "schema.json",
   "status_basis": ["done", "cancelled"]
 }
