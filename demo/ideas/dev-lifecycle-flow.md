@@ -3,9 +3,10 @@ id: doc:ideas/dev-lifecycle-flow.md
 title: "Идея: сквозной флоу разработки на базе agent_flow и папок-доменов folderize (от идеи до петли аудита полноты)"
 doc_type: idea
 lang: ru
-status: captured
+status: planned
+status_basis: "создай планы подготовь их аудит подготовь их к реализации"
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-03
 tags: [ideas, idea, agent-flow, folderize, lifecycle, plan, audit, tasks]
 related: ["[[agent-flows]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[type-naming-and-state-dir]]", "[[wave-planning-cli-helpers]]", "[[cli-model-guidance-and-hint-catalog]]", "[[constitution.md]]"]
 ---
@@ -15,7 +16,7 @@ related: ["[[agent-flows]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync
 - Тип: `idea`
 - Создан: 2026-11-27
 - Идентификатор: `doc:ideas/dev-lifecycle-flow.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `planned` — план реализации: [dev-lifecycle-flow-implementation.md](../plan/dev-lifecycle-flow-implementation.md)
 
 ## Суть
 

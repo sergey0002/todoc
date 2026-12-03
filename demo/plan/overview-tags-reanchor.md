@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-30
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, tags, status, overview, staleness, cli, backlog]
 covers: ["doc:ideas/unified-tags-and-tag-graph.md"]
 derived_from: ["ideas/unified-tags-and-tag-graph.md#section:Предложение@sha256:e41b22d714c9d288568b390a068dfab78627e7805ccb099421a0166c3c2812b9"]

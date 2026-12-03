@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: ["plan", "relations", "search", "graph", "related", "covers", "cli"]
 related: ["[[unified-related-entities-search]]", "[[entity-catalog-implementation]]", "[[agent-contract]]"]
 covers: ["doc:ideas/unified-related-entities-search.md"]

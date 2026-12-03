@@ -3,9 +3,10 @@ id: doc:ideas/toggleable-rules.md
 title: "Идея: отключаемые правила харнеса (doc_type rules, переключатель enable/disable и скрытие отключённых в выборках без --include-disabled)"
 doc_type: idea
 lang: ru
-status: captured
+status: planned
+status_basis: "создай планы подготовь их аудит подготовь их к реализации"
 created: 2026-11-26
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [ideas, idea, rules, harness, skills, flows, cli, правила]
 related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]", "[[sqlite-storage-drivers]]", "[[entity-catalog]]"]
 ---
@@ -15,7 +16,7 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
 - Тип: `idea`
 - Создан: 2026-11-26
 - Идентификатор: `doc:ideas/toggleable-rules.md`
-- Статус: `captured` (идея зафиксирована, не перешла в план)
+- Статус: `planned` — план реализации: [toggleable-rules-implementation.md](../plan/toggleable-rules-implementation.md)
 
 ## Переформулировка (решение 4 плана skill-manager, 2026-12-01)
 

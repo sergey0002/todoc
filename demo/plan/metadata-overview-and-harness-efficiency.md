@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-27
 updated: 2026-12-03
 status: superseded
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 derived_from: ["bugs/bug-022-no-type-overview-query.md@sha256:40ca8450638d4e8cd05e7ea71fd5a48a979cdb0c9ee75eaa3c9ba099c1b1dccd"]
 tags: [plan, cli, metadata, status, harness, performance]
 related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]

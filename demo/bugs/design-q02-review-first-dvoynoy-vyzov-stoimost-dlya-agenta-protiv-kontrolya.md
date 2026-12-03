@@ -7,7 +7,8 @@ created: 2026-11-26
 updated: 2026-12-03
 tags: [bugs, bug-report, design-question, review-first]
 bug_id: DESIGN-Q02
-status: open
+status: fixed
+status_basis: "да закрывай (2026-12-03)"
 severity: docs
 agent_impact: none
 component: cli
@@ -69,7 +70,7 @@ $ todoc records create --type document --input-file /tmp/r.json --apply
 
 ## Решение
 
-2026-12-04 пользователь выбрал вариант (b) — сохранять предпросмотр в файл
+2026-12-03 пользователь выбрал вариант (b) — сохранять предпросмотр в файл
 («Сохранять показ в файл»). Реализация:
 
 - у каждой пишущей команды с `--apply` и `--if-hash` появился `--save-plan FILE`:

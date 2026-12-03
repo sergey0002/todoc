@@ -4,11 +4,11 @@ title: "Мульти-проектное рабочее пространство:
 doc_type: plan
 lang: ru
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, projects, workspace, scope, cli, state, harness, migration]
 related: ["[[multi-project-workspace]]", "[[agent-state]]", "[[folder-config]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
 covers: ["doc:ideas/multi-project-workspace.md"]
-derived_from: ["ideas/multi-project-workspace.md@sha256:b336b89d48b12e47bda6982548b805e26c916425e29637b4623a3ddf4886b015"]
+derived_from: ["ideas/multi-project-workspace.md@sha256:069f15cf30803c5fdedb6ff6f3908d30f559564b2e6a1a3adf5c1fa0ae9fd3dd"]
 created: 2026-11-28
 updated: 2026-12-03
 stale_acknowledged_at: "2026-12-01T18:21:40Z"

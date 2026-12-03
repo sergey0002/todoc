@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: ["plan", "tree", "hierarchy", "dir-type", "cli", "navigation", "records"]
 related: ["[[typed-tree-projection]]", "[[folder-config]]", "[[todocignore-state-and-archive-taxonomy]]", "[[agent-contract]]"]
 covers: ["doc:ideas/typed-tree-projection.md"]

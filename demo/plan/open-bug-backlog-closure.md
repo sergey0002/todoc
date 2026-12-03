@@ -4,7 +4,7 @@ title: "Закрытие открытого бэклога багов: волн�
 doc_type: plan
 lang: ru
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 wave: 0
 covers: ["doc:state-known-issues"]
 spec: "demo/bugs/, demo/references/state/11-known-issues.md, .doc/cli_audit_plan.md, docs/plan/todoc-master-refactoring-plan.md"
