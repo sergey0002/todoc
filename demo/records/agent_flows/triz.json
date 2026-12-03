@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:triz",
+  "entity_type": "agent_flow",
+  "title": "ТРИЗ: разрешение противоречия",
+  "description": "Найти противоречие, сформулировать идеальный конечный результат, собрать ресурсы и выбрать с пользователем одно из трёх сильных решений. Когда: задача упирается в «улучшаем одно — ухудшается другое».",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "противоречие",
+    "ИКР",
+    "решения",
+    "готово"
+  ],
+  "outcomes": [
+    "решение зафиксировано",
+    "остановлено"
+  ],
+  "tags": [
+    "triz",
+    "idea"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "contradiction",
+        "type": "action",
+        "prompt": "Сформулируй противоречие: что улучшаем и что при этом ухудшается (техническое), какое свойство должно одновременно быть и не быть (физическое).",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-clear",
+        "type": "question",
+        "prompt": "Противоречие сформулировано однозначно?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-clarify",
+        "type": "question",
+        "prompt": "Не хватает данных, чтобы сформулировать противоречие. Как поступим?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "contradiction"
+        }
+      },
+      {
+        "id": "ikr",
+        "type": "action",
+        "prompt": "Сформулируй идеальный конечный результат: система сама выполняет нужную функцию без затрат и вреда.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "resources",
+        "type": "action",
+        "prompt": "Выпиши ресурсы: вещества, поля, время, пространство, информацию и всё, что уже есть рядом с системой.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "solutions",
+        "type": "action",
+        "prompt": "Подбери приёмы разрешения (разделение во времени или в пространстве, посредник, «наоборот», дробление, заранее подложенная подушка) и собери три сильных решения с плюсами и рисками.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-pick",
+        "type": "question",
+        "prompt": "Какое решение берём?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "record"
+        }
+      },
+      {
+        "id": "record",
+        "type": "terminal",
+        "prompt": "Выбранное решение и противоречие записаны в заметку или идею.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "stopped",
+        "type": "terminal",
+        "prompt": "ТРИЗ остановлен, причина записана."
+      }
+    ],
+    "edges": [
+      {
+        "from": "contradiction",
+        "to": "q-clear",
+        "priority": 1
+      },
+      {
+        "from": "q-clear",
+        "when": "да",
+        "to": "ikr",
+        "priority": 1
+      },
+      {
+        "from": "q-clear",
+        "when": "нет",
+        "to": "q-clarify",
+        "priority": 2
+      },
+      {
+        "from": "q-clarify",
+        "when": "уточнить у пользователя",
+        "to": "contradiction",
+        "priority": 1,
+        "hint": "задать 1–2 вопроса и сформулировать заново"
+      },
+      {
+        "from": "q-clarify",
+        "when": "остановиться",
+        "to": "stopped",
+        "priority": 2,
+        "hint": "вернуться позже"
+      },
+      {
+        "from": "ikr",
+        "to": "resources",
+        "priority": 1
+      },
+      {
+        "from": "resources",
+        "to": "solutions",
+        "priority": 1
+      },
+      {
+        "from": "solutions",
+        "to": "q-pick",
+        "priority": 1
+      },
+      {
+        "from": "q-pick",
+        "when": "взять лучшее решение",
+        "to": "record",
+        "priority": 1,
+        "hint": "записать решение и его риски"
+      },
+      {
+        "from": "q-pick",
+        "when": "поискать ещё решения",
+        "to": "solutions",
+        "priority": 2,
+        "hint": "другие приёмы"
+      },
+      {
+        "from": "q-pick",
+        "when": "ни одно не подходит",
+        "to": "stopped",
+        "priority": 3,
+        "hint": "записать, чего не хватило"
+      }
+    ]
+  }
+}

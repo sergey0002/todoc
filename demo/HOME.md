@@ -51,7 +51,7 @@ tags: [moc, содержимого, датасета]
 - [Превращение документа или записи в папку-домен `todoc folderize`](plan/folderize-implementation.md) — **исполнен и закрыт** (`status: done`, 6/6 задач, PR #149–#154; явное подтверждение пользователя 2026-12-02; аудит 2026-12-02: 1 BLOCKER и 6 WARNING исправлены в плане): одна команда разворачивает идею, план или задачу в одноимённую папку с `.config.json`, сохраняя ссылки и тип, с предпросмотром и откатом; плюс `records list/query --within`. Покрывает идею [folderize](ideas/entity-to-folder.md).
 - [Дерево по типам `todoc tree`: схлопывание промежуточных папок и цепочка предков](plan/typed-tree-implementation.md) — **исполнен и закрыт** (`status: done`, 3/3 задач, PR #155–#157; явное подтверждение пользователя 2026-12-02; аудит идеи 2026-12-02: описание проблемы частично устарело, `docs tree` уже умеет `--within`/`--dir-type`/теги): типизированная проекция дерева с `skipped_dirs`, записями, `--lineage-for` и текстовым деревом.
 - [Поиск связанных документов одной командой `todoc relations search`](plan/related-search-implementation.md) — **реализован, ждёт подтверждения закрытия** (`status: active`, 3/3 задач, PR #158–#160; аудит идеи 2026-12-02: связь «идея ↔ план» идёт в основном через `covers`, упоминания хранятся по путям, `relations graph --from doc:<id>` даёт пусто): набор документов или записей и все связанные сущности за один вызов, с подробностью и глубиной.
-- [Агентные флоу `agent_flow`: тип, пошаговый раннер `todoc flows` и скил `flow-runner`](plan/agent-flows-implementation.md) — **в работе** (`status: active`, 3/4 задач, PR #161–#164; аудит идеи 2026-12-02: `flow` — тип только демо без проверки графа, очереди знают ссылку `agent_flow`, но всегда отвечают «не поддерживается», витрину уже рисует `docs flow render`): тип в пакете движка, проверка графа, `flows tree|step|clone`, квиз из рёбер, курсор в стейте, привязка к типам, скил `flow-runner` и два пилота.
+- [Агентные флоу `agent_flow`: тип, пошаговый раннер `todoc flows` и скил `flow-runner`](plan/agent-flows-implementation.md) — **реализован, ждёт подтверждения закрытия** (`status: active`, 4/4 задач, PR #161–#165; аудит идеи 2026-12-02: `flow` — тип только демо без проверки графа, очереди знают ссылку `agent_flow`, но всегда отвечают «не поддерживается», витрину уже рисует `docs flow render`): тип в пакете движка, проверка графа, `flows tree|step|clone`, квиз из рёбер, курсор в стейте, привязка к типам, скил `flow-runner` и два пилота.
 - [Пакет скилов волнового планирования без переделок (`BMAD v6/v7` + `GSD` + `Spec Kit` + `OpenSpec`) и CLI-механика волн](plan/bmad-wave-planning-skills.md) — **исполнен и закрыт** (`status: done`, 9/9 задач; явное подтверждение пользователя 2026-12-02): `doc_type: roadmap`, CLI-команды `todoc stale anchor/reanchor`, `todoc plan portfolio/bind`, секционный `docs edit` и 6 скилов `process/bmad/*` (идея → каркас → дорожная карта → план волны → ревью → приёмка) со связкой из `todoc-plan`. Известный остаток: профиль `en` каталога подсказок и отдельные `worked-example.md` у `bmad-architecture-spine` и `bmad-adversarial-review`.
 - [Закрытие открытого бэклога багов: волны 0–4](plan/open-bug-backlog-closure.md) — **выполнен** (`status: done`, закрыт сверкой 2026-12-01): 75 репортов `fixed`, 1 `duplicate`; открытыми вне плана остаются Windows-блок BUG-023/028/030–034 и решения DESIGN-Q01/Q02.
 - [Транзакционный перенос документов `todoc docs move`](plan/docs-move-implementation.md) — **исполнен и закрыт** (`status: done`, 10/10 задач; явное подтверждение пользователя 2026-11-28). Безопасные edit-spans, полный read-set, overlay, история удаления, CAS-revert; границы v1 и матрица всех 25 идей/14 планов — внутри. BUG-070–074 исправлены, проверены и закрыты (`fixed`). Пакетная миграция проектов требует отдельного gate.
@@ -64,11 +64,14 @@ tags: [moc, содержимого, датасета]
 
 ### Хранилище скилов (`skills/`)
 
-38 скилов / 3 раздела (coding, docs, process) / 1 мьют (`!legacy-deploy`) —
-открытый стандарт Agent Skills: 17 каноничных демо-скилов (в т.ч. жизненный цикл
+39 скилов / 3 раздела (coding, docs, process) / 1 мьют (`!legacy-deploy`) —
+открытый стандарт Agent Skills: 18 каноничных демо-скилов (в т.ч. жизненный цикл
 `todoc-capture` / `todoc-plan` / `todoc-execute` / `todoc-transitions` / `todoc-backlog` и
 [`queue-builder`](skills/process/queue-builder/SKILL.md) — составление живой очереди
-работ с человеком через `todoc queues`) + 6 скилов волнового планирования в
+работ с человеком через `todoc queues`, и [`flow-runner`](skills/process/flow-runner/SKILL.md) —
+пошаговое прохождение агентного флоу через `todoc flows step`; пилоты
+`agent_flow:idea-prep` и `agent_flow:triz` в `records/agent_flows/`, тип `idea` предлагает
+`idea-prep` при чтении) + 6 скилов волнового планирования в
 `process/bmad/` (адаптация [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), MIT:
 `bmad-forge-idea`, `bmad-architecture-spine`, `bmad-slice-roadmap`, `bmad-wave-plan`,
 `bmad-adversarial-review`, `bmad-wave-retro`) + 15 из пакета
