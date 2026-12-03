@@ -135,9 +135,9 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 
 **Интерфейсы:** Produces `todoc records create … --path <rel>.json`; без `--path` — как сейчас (`path_template` типа).
 
-- [ ] **Шаг 1: падающие тесты:** запись ложится по `--path` (вложенная папка `plan/x/tasks/a.json`); `records list --within plan/x/tasks` её видит; путь вне DATA_ROOT, в `.todoc/`, игнорируемый, занятый, без `.json` — отказ с кодом как у `flows clone --path`; в проекте путь размещается в `projects/<slug>/`; предпросмотр показывает целевой путь, `--if-hash` ловит дрейф.
-- [ ] **Шаг 2:** реализация: передать `target_path` в `create_record_plan` (параметр уже есть, `src/todoc/application/write.py:288`).
-- [ ] **Шаг 3:** `render_cli_reference.py`; строка в `docs/state/03` и `08`; `refresh_demo_state.py`; полный гейт; PR.
+- [x] **Шаг 1: падающие тесты:** запись ложится по `--path` (вложенная папка `plan/x/tasks/a.json`); `records list --within plan/x/tasks` её видит; путь вне DATA_ROOT, в `.todoc/`, игнорируемый, занятый, без `.json` — отказ с кодом как у `flows clone --path`; в проекте путь размещается в `projects/<slug>/`; предпросмотр показывает целевой путь, `--if-hash` ловит дрейф.
+- [x] **Шаг 2:** реализация: передать `target_path` в `create_record_plan` (параметр уже есть, `src/todoc/application/write.py:288`).
+- [x] **Шаг 3:** `render_cli_reference.py`; строка в `docs/state/03` и `08`; `refresh_demo_state.py`; полный гейт; PR.
 
 ### Задача 2: флоу `plan-audit` и `task-exec`
 
@@ -185,7 +185,9 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 
 ### 8.0. Ход работ
 
-План создан 2026-12-03 по просьбе пользователя «далее Сквозной флоу разработки … создай планы подготовь их аудит подготовь их к реализации». Задачи не начаты.
+План создан 2026-12-03 по просьбе пользователя «далее Сквозной флоу разработки … создай планы подготовь их аудит подготовь их к реализации».
+
+- 2026-12-03 — реализация начата по фразе пользователя «да». Задача 1: `records create --path` (8 тестов в `tests/cli/test_records_create_path.py`: размещение во вложенной папке, `records list --within`, отказы `usage.error`, `docs.invalid_scope`, `record.target_exists`, `write.path_ignored`, фокус-проект). Отклонение: в `docs/state/03` раздела про `records create` нет — контракт описан только в `docs/state/08`.
 
 ### 8.1. Аудит идеи против кода (2026-12-03)
 
