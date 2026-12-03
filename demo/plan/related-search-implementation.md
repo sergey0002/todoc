@@ -4,8 +4,8 @@ title: "Поиск связанных документов одной коман
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
-status: active
+updated: 2026-12-03
+status: done
 tags: ["plan", "relations", "search", "graph", "related", "covers", "cli"]
 related: ["[[unified-related-entities-search]]", "[[entity-catalog-implementation]]", "[[agent-contract]]"]
 covers: ["doc:ideas/unified-related-entities-search.md"]
