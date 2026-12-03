@@ -4,7 +4,7 @@ title: "Агентные флоу agent_flow: тип, пошаговый ран�
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 status: active
 tags: ["plan", "agent-flow", "flow", "quiz", "harness", "skills", "cli"]
 related: ["[[agent-flows]]", "[[agent-flow-queue]]", "[[decision-tree-formats]]", "[[agent-contract]]"]
@@ -161,17 +161,17 @@ todoc docs flow render|walk --id agent_flow:X   # существующие ко�
 
 ### Задача 4: скил `flow-runner`, пилоты, документация, полевой прогон
 
-- [ ] **Шаг 1:** скил `demo/skills/process/flow-runner/SKILL.md` (протокол прохождения, квиз, `subflow`, финальные гейты); секция «Agent flows routing» в корневых `SKILL.md`; пилоты `agent_flow:idea-prep` и `agent_flow:triz` в демо; поле `flows` у типа `idea` в демо.
-- [ ] **Шаг 2:** раздел в `docs/state/17`, `03`, контракт агента, шпаргалка, `HOME`; `refresh_demo_state.py`; `sync`; полевой прогон на демо (чтение; клон — на копии) — в §8.
-- [ ] **Шаг 3:** полный гейт; PR; отчёт пользователю с предложением закрыть план и идею.
+- [x] **Шаг 1:** скил `demo/skills/process/flow-runner/SKILL.md` (протокол прохождения, квиз, `subflow`, финальные гейты); секция «Agent flows routing» в корневых `SKILL.md`; пилоты `agent_flow:idea-prep` и `agent_flow:triz` в демо; поле `flows` у типа `idea` в демо.
+- [x] **Шаг 2:** раздел в `docs/state/17`, `03`, контракт агента, шпаргалка, `HOME`; `refresh_demo_state.py`; `sync`; полевой прогон на демо (чтение; клон — на копии) — в §8.
+- [x] **Шаг 3:** полный гейт; PR; отчёт пользователю с предложением закрыть план и идею.
 
 ## 6. Definition of Done
 
-- [ ] Тип `agent_flow` в пакете движка: `init` и `flows types install`; проверка графа в `validate` по §4.2.
-- [ ] `flows tree|step|clone`, квиз из рёбер, стек курсора в сессионном стейте; `docs flow render|walk` принимают `agent_flow`.
-- [ ] Поле `flows` у типов и подсказки при чтении; ссылки `agent_flow` в очередях разрешаются.
-- [ ] Скил `flow-runner`, маршрутизация в корневых `SKILL.md`, два пилота в демо; документация и счётчики актуальны.
-- [ ] Полный pytest, 100 % веток, `validate --all` 0, `stale` 0, `linkcheck` 0/0, cliref и demo_state актуальны, полевой прогон в §8.
+- [x] Тип `agent_flow` в пакете движка: `init` и `flows types install`; проверка графа в `validate` по §4.2.
+- [x] `flows tree|step|clone`, квиз из рёбер, стек курсора в сессионном стейте; `docs flow render|walk` принимают `agent_flow`.
+- [x] Поле `flows` у типов и подсказки при чтении; ссылки `agent_flow` в очередях разрешаются.
+- [x] Скил `flow-runner`, маршрутизация в корневых `SKILL.md`, два пилота в демо; документация и счётчики актуальны.
+- [x] Полный pytest, 100 % веток, `validate --all` 0, `stale` 0, `linkcheck` 0/0, cliref и demo_state актуальны, полевой прогон в §8.
 
 ## 7. Риски и митигации
 
@@ -190,6 +190,22 @@ todoc docs flow render|walk --id agent_flow:X   # существующие ко�
 - **Задача 2 (PR #163):** группа `todoc flows` — `types install` (общий установщик пакета с `work_queue`: `TypeBundle`, коды `flows.*`), `tree`, `step` (квиз, `subflow`, стек курсора `flow.active`, `return_to`, продолжение без `--id`), `clone` (`--path` в любую папку, в проектах — внутри фокус-проекта); `docs flow render|walk` принимают `agent_flow`; ключ стейта `flow.active`; подсказки 13 новых кодов в `guidance/ru.json`. В демо пакет поставлен `flows types install --apply`. Счётчики: 108 листовых, 38 верхнего уровня, 21 группа.
 - **Уточнение:** отказы `flows step` и `flows clone` — обычные коды (`flows.not_found`, `flows.disabled`, `flows.node_not_found`, `flows.no_cursor`); при шаге без `--save-cursor` стек считается от сохранённого, но не пишется.
 - **Задача 3 (PR #164):** `docs read` (по `doc_type` и `dir_type`), `records read` (по `entity_type`) и `types prompt --op read` добавляют элемент `guidance` `flows.available` со списком включённых флоу типа и `next_actions` `flows step --id …`; выключенные и несуществующие флоу не предлагаются, повторы схлопываются. Ссылки очередей `kind: agent_flow` разрешаются как записи `agent_flow` (`resolved | changed | missing`; запись другого типа — `missing`); подсказка `queue.binding_unsupported` больше не упоминает `agent_flow`.
+- **Задача 4 (PR #165):** скил `skills/process/flow-runner/SKILL.md`; раздел «Agent Flows routing» в корневом `SKILL.md`, `demo/skill/SKILL.md` и диспетчере пакета; пилоты `agent_flow:triz` и `agent_flow:idea-prep` в `records/agent_flows/` (созданы `records create` с preview → apply); поле `flows: ["agent_flow:idea-prep"]` у демо-типа `idea`; разделы в `docs/state/03`, `08`, `17` (копии обновлены), контракт агента, шпаргалка, `todoc-docs`, `HOME` (39 скилов). Тест `test_roadmap_doc_type`, копирующий только `.todoc` демо, теперь копирует и пилотные флоу со скилом шага: тип `idea` ссылается на `agent_flow:idea-prep`, и без него `validate` справедливо отвечает `agent_flow.type_flow_unknown`. Новый тест `tests/unit/test_flow_runner_skill.py` проверяет argv скила, разделы маршрутизации и связность пилотов.
+- **Полевой прогон (демо; запись — на копии):**
+
+  | Проверка | Результат |
+  |---|---|
+  | `flows tree` | 2 флоу; у `idea-prep` `for_types: [idea]` |
+  | `docs read --id doc:ideas/agent-flows.md` | `guidance` `flows.available` → `agent_flow:idea-prep`, последний `next_actions` — `flows step --id agent_flow:idea-prep` |
+  | `types prompt idea --op read` | `flows.available` есть |
+  | `flows step --id agent_flow:idea-prep --at q-shape` | квиз из 3 вариантов, первый «понятна — записать» рекомендован |
+  | шаг в `triz` → `agent_flow:triz@contradiction` | стек `agent_flow:idea-prep@triz > agent_flow:triz@contradiction` |
+  | терминал `triz@record` | `return_to` → `idea-prep@triz`, вариант `draft`; курсор в стейте вернулся к родителю |
+  | `flows step --save-cursor` без `--id` | продолжение с `idea-prep@draft` |
+  | `flows clone --from agent_flow:triz --to agent_flow:triz-lite --path harness/flows/triz-lite.json` | preview в произвольную папку, `next_actions` с `--apply --if-hash` |
+  | `flows clone --from flow:order-placement --to agent_flow:order` | preview без диагностик, путь `records/agent_flows/order.json` |
+  | `docs flow render --id agent_flow:idea-prep` | витрина с диаграммой жизненного цикла |
+  | `validate --all` | 0 диагностик |
 
 ### 8.1. Аудит идеи (2026-12-02)
 

@@ -34,6 +34,10 @@ Before any non-trivial task run `todoc skills tree --root <PATH>`; pick a skill 
 
 Work queues (`work_queue` records) change only through `todoc queues` (generic `records`/`docs edit` routes answer `queue.semantic_write_required`). To build or adapt a queue, read the vault skill `process/queue-builder` (`todoc skills read --root <PATH> --path process/queue-builder/SKILL.md`).
 
+## Agent Flows routing
+
+Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_flow` records and are walked one step at a time, not loaded whole. List enabled flows with `todoc flows tree --root <PATH> [--for-type <type>] [--query "..."]`; a read whose `guidance` has `flows.available` names flows bound to that type. Walk with `todoc flows step --root <PATH> --id agent_flow:<slug> --save-cursor`, then `--at <option.to>`; `todoc flows step --root <PATH> --save-cursor` without `--id` resumes the saved cursor (`flow.active`). Follow the vault skill `process/flow-runner` (`todoc skills read --root <PATH> --path process/flow-runner/SKILL.md`): `auto` steps silently, `ask-user` forks as a quiz from `quiz.options`, subflows return via `return_to`, terminal `check` never skipped.
+
 ## Records: query and aggregate
 
 1. List/query: `todoc --root <PATH> records list --type <entity_type> --output json`.

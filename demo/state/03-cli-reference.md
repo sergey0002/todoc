@@ -92,6 +92,30 @@ todoc --root demo queues history --id work_queue:release --limit 20
 
 Очередь — данные, а не исполнитель: CLI не запускает этапы и обработчики сам, не обещает exactly-once для внешних эффектов. Порядок работы агента — скил `skills/process/queue-builder`.
 
+## Агентные флоу (`todoc flows`)
+
+Агентный флоу (`agent_flow`, JSON по умолчанию в `records/agent_flows/<slug>.json`, но может лежать в любой папке) — граф шагов работы самого агента: узлы `action | question | subflow | terminal`, у узла `props.mode` (`auto | ask-user`), `default_branch`, `skill`, `check`, `flow_id`; у ребра — `when`, `priority`, `hint`. Бизнес-процессы внешних систем остаются в записях `flow`. Движок выдаёт шаг, но не исполняет его; порядок работы агента — скил `skills/process/flow-runner`.
+
+| Команда | Что делает |
+|---|---|
+| `flows types install` | Ставит пакет типа в существующий датасет (preview, затем `--apply --if-hash`); новый `init` ставит его сам. Изменённый локальный пакет — `flows.bundle_conflict` |
+| `flows tree [--within P] [--query Q] [--for-type T] [--include-disabled]` | Оглавление флоу: `id`, `title`, `description`, `path`, `nodes`, `for_types` (типы, у которых флоу в поле `flows`). Выключенные (`enabled: false`) скрыты по умолчанию |
+| `flows step [--id F] [--at N] [--save-cursor]` | Один шаг: `node` (с `skill` и `check`), `options` из рёбер, `quiz` для `ask-user` (2–4 варианта, рекомендованный первым), `subflow` (`id`, `start`), `return_to` на терминале вложенного флоу, `stack` и `cursor`. Без `--id` продолжает сохранённый курсор; `--save-cursor` пишет `flow.active` в стейт сессии (`agent_flow:a@sub > agent_flow:b@q1`) |
+| `flows clone --from flow:X\|agent_flow:X --to agent_flow:Y [--path P]` | Копия записи как нового `agent_flow` (`actor: agent`, `enabled: true`, без `relations` и `origin`); preview, затем `--apply --if-hash` |
+
+```bash
+todoc --root demo flows tree --for-type idea
+todoc --root demo flows step --id agent_flow:idea-prep --save-cursor
+todoc --root demo flows step --id agent_flow:idea-prep --at q-shape --save-cursor
+todoc --root demo flows step --save-cursor                     # продолжить с сохранённого места
+todoc --root demo docs flow render --id agent_flow:triz        # витрина с Mermaid
+```
+
+- **Привязка к типам.** Поле `flows` в `type.json` (`doc_type`, `entity_type`, `dir_type`) перечисляет флоу типа. `docs read`, `records read` и `types prompt <тип> --op read` добавляют в `guidance` элемент `flows.available` со списком включённых флоу (`id`, `title`, `description`) и `next_actions` `flows step --id …`; несуществующий флоу в поле — ошибка `agent_flow.type_flow_unknown` в `validate`.
+- **Проверка графа** в `validate`: ошибки `agent_flow.node_duplicate`, `edge_dangling`, `dead_end`, `no_terminal`, `default_branch_invalid`, `subflow_target`; предупреждения `agent_flow.quiz_options`, `skill_missing`.
+- **Очереди.** Ссылка `kind: agent_flow` в очереди (`procedure`, `based_on`, `conforms_to`, `origin`) разрешается как запись `agent_flow` с проверкой хеша (`resolved | changed | missing`).
+- **Отказы:** `flows.not_found`, `flows.node_not_found`, `flows.disabled`, `flows.no_cursor`, `flows.plan_stale` (exit 5), `flows.bundle_conflict`, `project.out_of_scope`.
+
 ## Операционный лог вызовов (`todoc trace`)
 
 При запуске через точку входа CLI вызовы с уровнем не ниже `notice` (ошибки, предупреждения, урезанная выдача `truncated`, предпросмотры и мутации) автоматически записываются по одной строке JSONL в `$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl` (или `global.jsonl` до открытия датасета) с авторотацией и режимом `fail-open` на read-only файловых системах. В `stdout` логгер никогда не пишет; `--log-stderr` дублирует JSONL-строку в `stderr`. Приоритет настройки уровня (`off|error|warning|notice|all`): `--log-level` → `TODOC_LOG_LEVEL` → `state.json:log.level` → `.todoc/dataset.json:logging` → `notice`. Сквозной идентификатор сессии передаётся через `--session-id` или `TODOC_SESSION_ID`. Путь `--log-file` внутри `DATA_ROOT` отклоняется с кодом `trace.log_inside_data_root`.

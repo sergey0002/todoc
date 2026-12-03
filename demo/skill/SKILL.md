@@ -6,7 +6,7 @@ lang: en
 source: SKILL.md
 copied: true
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-02
 tags: [skill, agent, todoc]
 ---
 
@@ -42,6 +42,10 @@ Pick the Python Agent API (`open_session()`) for: cross-resolver lookups (`ds.re
 ## Skills routing
 
 Before any non-trivial task run `todoc skills tree --root <PATH>`; pick a skill by its description (section = domain), read its body with `todoc skills read --root <PATH> --path <path from the tree>`, and follow that SKILL.md (references/ and scripts/ as needed). If nothing matches, work without a skill; never modify third-party skills. The skills vault itself is never mounted into platform skill directories — only the `todoc` dispatcher skill is (`todoc skills attach --to <platform skills dir> --root <PATH>`).
+
+## Agent Flows routing
+
+Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_flow` records and are walked one step at a time, not loaded whole. List enabled flows with `todoc flows tree --root <PATH> [--for-type <type>] [--query "..."]`; a read whose `guidance` has `flows.available` names flows bound to that type. Walk with `todoc flows step --root <PATH> --id agent_flow:<slug> --save-cursor`, then `--at <option.to>`; `todoc flows step --root <PATH> --save-cursor` without `--id` resumes the saved cursor (`flow.active`). Follow the vault skill `process/flow-runner` (`todoc skills read --root <PATH> --path process/flow-runner/SKILL.md`): `auto` steps silently, `ask-user` forks as a quiz from `quiz.options`, subflows return via `return_to`, terminal `check` never skipped.
 
 ## Records: query and aggregate
 

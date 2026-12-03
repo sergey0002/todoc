@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:idea-prep",
+  "entity_type": "agent_flow",
+  "title": "Подготовка идеи",
+  "description": "Распаковать сырую мысль до документа-идеи: проверить дубли, при противоречии пройти ТРИЗ, заполнить Суть, Проблему и Предложение. Когда: пользователь принёс сырую мысль или просит «запиши идею».",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "контекст",
+    "форма",
+    "черновик",
+    "готово"
+  ],
+  "outcomes": [
+    "идея записана",
+    "существующая идея дополнена",
+    "отложено"
+  ],
+  "tags": [
+    "idea"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "start",
+        "type": "action",
+        "prompt": "Собери контекст: суть мысли, откуда она, и найди похожие идеи (todoc docs search --root KB --doc-type idea --query \"<тема>\").",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-capture"
+        }
+      },
+      {
+        "id": "q-duplicate",
+        "type": "question",
+        "prompt": "Нашлась похожая идея?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-merge",
+        "type": "question",
+        "prompt": "Похожая идея уже есть. Что делаем?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "extend"
+        }
+      },
+      {
+        "id": "q-shape",
+        "type": "question",
+        "prompt": "Насколько проработана мысль?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "draft"
+        }
+      },
+      {
+        "id": "triz",
+        "type": "subflow",
+        "prompt": "Разрешить противоречие по ТРИЗ",
+        "props": {
+          "flow_id": "agent_flow:triz"
+        }
+      },
+      {
+        "id": "draft",
+        "type": "action",
+        "prompt": "Заполни Суть, Проблему, Принципы и Предложение; создай документ todoc docs new --root KB --doc-type idea (preview, затем apply с разрешения).",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-capture"
+        }
+      },
+      {
+        "id": "written",
+        "type": "terminal",
+        "prompt": "Идея записана.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "extend",
+        "type": "terminal",
+        "prompt": "Существующая идея дополнена.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "later",
+        "type": "terminal",
+        "prompt": "Мысль отложена: коротко записана в заметку."
+      }
+    ],
+    "edges": [
+      {
+        "from": "start",
+        "to": "q-duplicate",
+        "priority": 1
+      },
+      {
+        "from": "q-duplicate",
+        "when": "нет",
+        "to": "q-shape",
+        "priority": 1
+      },
+      {
+        "from": "q-duplicate",
+        "when": "есть",
+        "to": "q-merge",
+        "priority": 2
+      },
+      {
+        "from": "q-merge",
+        "when": "дополнить существующую",
+        "to": "extend",
+        "priority": 1,
+        "hint": "без дубля"
+      },
+      {
+        "from": "q-merge",
+        "when": "завести новую",
+        "to": "q-shape",
+        "priority": 2,
+        "hint": "мысль заметно отличается"
+      },
+      {
+        "from": "q-shape",
+        "when": "понятна — записать",
+        "to": "draft",
+        "priority": 1,
+        "hint": "сразу в идею"
+      },
+      {
+        "from": "q-shape",
+        "when": "есть противоречие — пройти ТРИЗ",
+        "to": "triz",
+        "priority": 2,
+        "hint": "«улучшаем одно — ухудшается другое»"
+      },
+      {
+        "from": "q-shape",
+        "when": "сырая — отложить",
+        "to": "later",
+        "priority": 3,
+        "hint": "не хватает данных"
+      },
+      {
+        "from": "triz",
+        "to": "draft",
+        "priority": 1
+      },
+      {
+        "from": "draft",
+        "to": "written",
+        "priority": 1
+      }
+    ]
+  }
+}

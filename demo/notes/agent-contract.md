@@ -175,6 +175,13 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - «Что связано с этими документами» — один вызов `todoc relations search` (набор по `--from` или фильтрам), а не `docs list` плюс `relations graph` на каждый документ. Учитываются связи записей, упоминания, `related` и `covers`.
 - Неразрешённые ссылки `related`/`covers` приходят в `unresolved` с кандидатами — это повод поправить ссылку, а не ошибка команды.
 
+## Агентные флоу (`todoc flows`)
+
+- Многошаговый процесс самого агента (ТРИЗ, подготовка идеи, ресёрч) — запись `agent_flow`; проходите его по одному шагу, не загружая граф и все скилы разом. Протокол — скил `skills/process/flow-runner` (`todoc skills read --root demo --path process/flow-runner/SKILL.md`).
+- Выбор: `todoc flows tree --root demo [--for-type <тип>]`; при чтении документа или записи `guidance` с кодом `flows.available` называет флоу его типа — предложите пользователю, но не запускайте без его согласия.
+- Шаг: `todoc flows step --root demo --id agent_flow:<slug> --save-cursor`, дальше `--at <вариант>`; без `--id` — продолжение с сохранённого курсора `flow.active`. На `auto` решайте сами, на `ask-user` задавайте квиз из `quiz.options` с пометкой «[Рекомендуется]»; `check` терминала не пропускается.
+- Бизнес-процесс внешней системы остаётся записью `flow`; свой агентный флоу на его основе — `todoc flows clone` (preview → `--apply --if-hash`).
+
 ## Связи
 
 - [Гайд: CLI для агентов](../guides/cli-for-agents.md).

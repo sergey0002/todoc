@@ -1,0 +1,84 @@
+"""Flow-runner skill and demo pilots: real argv only, routing present, pilots wired (agent-flows plan T4)."""
+from __future__ import annotations
+
+import json
+import re
+import shlex
+from pathlib import Path
+
+import click
+
+from todoc.application import agent_flows
+from todoc.cli import cli
+
+REPO = Path(__file__).resolve().parents[2]
+DEMO = REPO / 'demo'
+SKILL = DEMO / 'skills' / 'process' / 'flow-runner' / 'SKILL.md'
+_SPAN = re.compile(r'`([^`\n]+)`')
+_PLACEHOLDER = re.compile(r'<[^>]*>|\[[^\]]*\]')
+
+
+def _front_matter(text: str) -> dict[str, str]:
+    block = text.split('---\n')[1]
+    return {key.strip(): value.strip().strip('"') for key, _, value in
+            (line.partition(':') for line in block.splitlines()) if key}
+
+
+def _commands(text: str) -> list[list[str]]:
+    return [shlex.split(_PLACEHOLDER.sub('X', span))[1:] for span in _SPAN.findall(text)
+            if span.startswith('todoc ') and len(span.split()) > 2]
+
+
+def _check(tokens: list[str]) -> None:
+    command: click.Command = cli
+    rest = list(tokens)
+    while isinstance(command, click.Group) and rest and not rest[0].startswith('-'):
+        assert rest[0] in command.commands, f'unknown command {rest[0]!r} in {tokens}'
+        command = command.commands[rest.pop(0)]
+    assert not isinstance(command, click.Group), f'group, not a command: {tokens}'
+    options = {name for param in command.params if isinstance(param, click.Option) for name in param.opts}
+    options |= {name for param in cli.params for name in getattr(param, 'opts', [])}
+    for token in rest:
+        assert not token.startswith('--') or token in options, f'unknown option {token} in {tokens}'
+
+
+def test_skill_front_matter_and_argv() -> None:
+    text = SKILL.read_text(encoding='utf-8')
+    meta = _front_matter(text)
+    assert meta['name'] == 'flow-runner' and meta['doc_type'] == 'agent_skill'
+    assert len(meta['description']) <= 1024
+    commands = _commands(text)
+    assert {tuple(tokens[:2]) for tokens in commands} >= {('flows', 'tree'), ('flows', 'step'), ('flows', 'clone'),
+                                                          ('skills', 'read'), ('state', 'get'), ('state', 'unset')}
+    for tokens in commands:
+        _check(tokens)
+    for needle in ('[Рекомендуется]', 'return_to', 'subflow', 'check', 'ask-user', 'auto'):
+        assert needle in text, needle
+
+
+def test_routing_sections_name_the_runner() -> None:
+    for path in (REPO / 'SKILL.md', DEMO / 'skill' / 'SKILL.md',
+                 REPO / 'src' / 'todoc' / 'data' / 'agent-skill' / 'todoc' / 'SKILL.md'):
+        text = path.read_text(encoding='utf-8')
+        start = text.index('## Agent Flows routing')
+        section = text[start:]
+        assert 'process/flow-runner' in section and 'flows.available' in section, path
+        for tokens in _commands(section.split('\n## ')[0]):
+            _check(tokens)
+
+
+def test_demo_pilots_are_wired() -> None:
+    flows = {}
+    for path in sorted((DEMO / 'records' / 'agent_flows').glob('*.json')):
+        record = json.loads(path.read_text(encoding='utf-8'))
+        flows[record['record_id']] = record
+        assert agent_flows.graph_findings(record) == [], path
+        for node in record['tree']['nodes']:
+            skill = (node.get('props') or {}).get('skill')
+            assert skill is None or (DEMO / 'skills' / skill / 'SKILL.md').is_file(), skill
+    assert set(flows) == {'agent_flow:idea-prep', 'agent_flow:triz'}
+    subflows = [node['props']['flow_id'] for node in flows['agent_flow:idea-prep']['tree']['nodes']
+                if node['type'] == 'subflow']
+    assert subflows == ['agent_flow:triz']
+    idea = json.loads((DEMO / '.todoc' / 'doc_types' / 'idea' / 'type.json').read_text(encoding='utf-8'))
+    assert idea['flows'] == ['agent_flow:idea-prep']

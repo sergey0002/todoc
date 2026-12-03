@@ -6,6 +6,9 @@
   "description": "Документ-идея: предложение, ещё не ставшее планом. Фиксирует суть, проблему, принципы, предложение и план внедрения.",
   "format": "markdown",
   "template": "template.md",
+  "flows": [
+    "agent_flow:idea-prep"
+  ],
   "required_sections": [
     "Суть",
     "Проблема",
