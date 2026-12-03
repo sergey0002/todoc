@@ -374,7 +374,7 @@ todoc revert --change ID [--preview|--apply] [--if-plan-hash H]
 | [unified-tags-and-tag-graph](../ideas/unified-tags-and-tag-graph.md) — captured | не менять tags при смене папки; виртуальные tag-edges пересобираемы |
 | [bitemporal-clocks](../ideas/bitemporal-clocks.md) — captured | valid/known/observed/superseded не переписывать; историю старых фактов не «освежать» |
 | [action-logging](../ideas/action-logging.md) — captured | операционные логи вне данных; не заменяют journal/CAS и не реализуются здесь |
-| [context-marking-and-session-mining](../ideas/context-marking-and-session-mining.md) — captured | процессный скил, не runtime-предпосылка move; внешний контекст не переименовываем |
+| [context-marking-and-session-mining](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — captured | процессный скил, не runtime-предпосылка move; внешний контекст не переименовываем |
 | [agent-flows](../ideas/agent-flows.md) — captured | будущий пользователь команды, не новый исполняемый слой в этом плане |
 | [dev-lifecycle-flow](../ideas/dev-lifecycle-flow.md) — captured | нуждается в folderize/move; аудит→исполнение остаются разными фазами |
 | [wave-planning-cli-helpers](../ideas/wave-planning-cli-helpers.md) — planned | covers и derived_from должны пережить path-ID change; общий bind/reanchor/portfolio не входит в v1 |

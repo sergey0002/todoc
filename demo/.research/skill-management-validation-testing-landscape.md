@@ -4,7 +4,7 @@ title: "Ресёрч: системы управления, валидации и
 doc_type: research_report
 lang: ru
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [research, skills, skill-manager, validation, evals, security, harness]
 related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[
 - Срез: 2026-11-29 … 2026-11-30 (веб-поиск, документация, README репозиториев)
 - Идентификатор: `doc:.research/skill-management-validation-testing-landscape.md`
 - Потребитель: [план skill-manager](../plan/skill-manager.md) (ревизия 3), идея
-  [context-marking-and-session-mining](../ideas/context-marking-and-session-mining.md) §11.7–§12
+  [context-marking-and-session-mining](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) §11.7–§12
 
 ## Суть
 
@@ -341,6 +341,6 @@ Claude Code с `description: >`), каскад сломан (BUG-083), пров�
 
 - [План skill-manager](../plan/skill-manager.md) — ревизия 3, фазы A–D.
 - [BUG-083](../bugs/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
-- [Идея session-mining](../ideas/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
+- [Идея session-mining](../ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
 - [Идея toggleable-rules](../ideas/toggleable-rules.md) — отключаемые правила харнеса.
 - [Ресёрч: самоулучшение агентов](self-improving-agents-and-session-mining.md) — метрики использования скилов.
