@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-27
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [idea, cli, planning, roadmap, staleness, skills, планирование]
 related: ["[[skills-engine]]", "[[plan-lifecycle-skills]]", "[[trace-traversal]]", "[[entity-to-folder]]", "[[multi-project-workspace]]", "[[bmad-v6-wave-planning-skills]]", "[[bmad-wave-planning-skills]]"]
 ---

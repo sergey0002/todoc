@@ -6,8 +6,8 @@ lang: ru
 created: 2026-11-28
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
-derived_from: ["ideas/agent-flow-queue.md@sha256:39e61fffe3b6658f888485600079da6e4b1829cbfbeb0beb54893868450a2112"]
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
+derived_from: ["ideas/agent-flow-queue.md@sha256:120e684717e3b27a8ab6385889e25774e5b7ecf8e8576385575c90647eb1d400"]
 covers: ["doc:ideas/agent-flow-queue.md"]
 tags: [plan, queue, workflow, tasks, agent-flow, cli]
 related: ["[[agent-flow-queue]]", "[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-contract]]"]

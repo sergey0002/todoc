@@ -4,7 +4,7 @@ title: "План: скил-менеджер (общий модуль управ�
 doc_type: plan
 lang: ru
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
 updated: 2026-12-03

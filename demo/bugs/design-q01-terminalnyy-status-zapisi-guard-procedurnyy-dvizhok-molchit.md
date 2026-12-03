@@ -7,7 +7,8 @@ created: 2026-11-26
 updated: 2026-12-03
 tags: [bugs, bug-report, design-question, lifecycle]
 bug_id: DESIGN-Q01
-status: open
+status: fixed
+status_basis: "да закрывай (2026-12-03)"
 severity: docs
 agent_impact: none
 component: constitution
@@ -71,7 +72,7 @@ $ sed -n '23,28p' demo/skills/process/todoc-execute/SKILL.md   # guard здес�
 
 ## Решение
 
-2026-12-04 пользователь выбрал вариант (b) — мягкое предупреждение
+2026-12-03 пользователь выбрал вариант (b) — мягкое предупреждение
 («Мягкое предупреждение»). Реализация:
 
 - ключ типа `status_basis` (`true` — статусы фаз `done`/`dropped`, или явный

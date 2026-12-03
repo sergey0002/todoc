@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 covers: ["doc:ideas/entity-to-folder.md"]
 tags: ["plan", "folderize", "folder", "config", "move", "records", "within", "cli"]
 related: ["[[entity-to-folder]]", "[[docs-move-implementation]]", "[[folder-config]]", "[[agent-contract]]", "[[constitution.md]]"]

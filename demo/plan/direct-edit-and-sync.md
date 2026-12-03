@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-27
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 covers: ["doc:ideas/direct-edit-and-git-sync.md"]
 derived_from: ["ideas/direct-edit-and-git-sync.md#section:Суть@sha256:1505299b674277e48f5ea8a2592df3c3d93618ecc032f4c69bf42d11ab9df0c5", "ideas/direct-edit-and-git-sync.md#section:Предложение@sha256:885618969a8d226b352d3e58468f182fbf6d711a560f10d3839c956328f7909f", "ideas/direct-edit-and-git-sync.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:bef7a0348ea4ca8dd14e10235e206a82b8e16c0b563ff0d8a13d499d77618052"]
 tags: [plan, direct-edit, sync, cli, prompts, rules, history, guidance]

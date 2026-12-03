@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-28
 updated: 2026-12-03
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [ideas, agent-flow, queue, workflow, tasks, execution]
 related: ["[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-state]]", "[[wave-planning-cli-helpers]]"]
 ---

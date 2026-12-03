@@ -4,7 +4,7 @@ title: "Агентский стейт: state.json в движке (v1 — тек
 doc_type: plan
 lang: ru
 status: done
-status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-04); основание — в истории PR и сессий"
+status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
 updated: 2026-12-03
 tags: [plan, агентский, текущий]
