@@ -19,6 +19,7 @@ description: "Use when starting a work session on a plan or task («continue», 
 ## Procedure
 
 1. Старт: план → `todoc docs read --root KB --id doc:<plan> --section "8. Прогресс и отклонения"` и первый неотмеченный `[ ]` в задачах; задачи → `todoc records list --root KB --type task` со статусами open/in_progress.
+   Пошаговый маршрут одной задачи (входная проверка свежести → тест и код → гейты → документация) — флоу `agent_flow:task-exec`: `todoc flows step --root KB --id agent_flow:task-exec --save-cursor` (скил `process/flow-runner`).
 2. Исполнение шага задачи: тест → код → тест → коммит; чекбокс шага тикается в том же коммите; имена/сигнатуры — только из плана, не импровизировать.
 3. Отклонение → добавить строку `YYYY-MM-DD — задача N, шаг M: что не так → что выбрано вместо и почему` напрямую в раздел 8 плана и запустить `todoc sync --apply --root KB <путь-к-плану>`; история не переписывается, шаги задним числом не тикаются.
 4. Закрытие задачи: `todoc records status --root KB --id task:<slug> --set done --basis "<фраза пользователя>"` — ТОЛЬКО после явного подтверждения пользователя; фраза дословно уходит в `status_basis`. Предупреждение `status.basis_missing` в ответе или в `validate` значит «закрыто без основания» — спросить пользователя, а не выдумывать фразу.

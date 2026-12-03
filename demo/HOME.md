@@ -69,10 +69,12 @@ tags: [moc, содержимого, датасета]
 `todoc-capture` / `todoc-plan` / `todoc-execute` / `todoc-transitions` / `todoc-backlog` и
 [`queue-builder`](skills/process/queue-builder/SKILL.md) — составление живой очереди
 работ с человеком через `todoc queues`, и [`flow-runner`](skills/process/flow-runner/SKILL.md) —
-пошаговое прохождение агентного флоу через `todoc flows step`; пять флоу
-(`idea-prep`, `triz`, `brainstorm`, `deep-research`, `karpathy-wiki`) в `records/agent_flows/`,
-витрины — в `flows/agent/` (`doc_type: agentflow_doc`); тип `idea` предлагает подготовку идеи
-и штурм, `research_report` — исследование и сборку вики) + 6 скилов волнового планирования в
+пошаговое прохождение агентного флоу через `todoc flows step`; восемь флоу
+(`idea-prep`, `triz`, `brainstorm`, `deep-research`, `karpathy-wiki`, сквозной флоу разработки
+`dev-lifecycle` с подфлоу `plan-audit` и `task-exec`) в `records/agent_flows/`,
+витрины — в `flows/agent/` (`doc_type: agentflow_doc`); тип `idea` предлагает подготовку идеи,
+штурм и сквозной флоу, `plan` — проверку свежести и выполнение задачи, `task` — выполнение задачи,
+`research_report` — исследование и сборку вики) + 6 скилов волнового планирования в
 `process/bmad/` (адаптация [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), MIT:
 `bmad-forge-idea`, `bmad-architecture-spine`, `bmad-slice-roadmap`, `bmad-wave-plan`,
 `bmad-adversarial-review`, `bmad-wave-retro`) + 15 из пакета

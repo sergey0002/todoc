@@ -143,24 +143,24 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 
 **Файлы:** Create `demo/records/agent_flows/plan-audit.json`, `task-exec.json`, витрины; Modify `plan/type.json`, `task/type.json`; Test `tests/unit/test_flow_runner_skill.py`.
 
-- [ ] **Шаг 1: падающий тест:** `test_demo_pilots_are_wired` ждёт 7 флоу; у `plan` — `plan-audit`, `task-exec`; у `task` — `task-exec`; все скилы узлов существуют в `demo/skills`; у каждого `ask-user` — 2–4 исходящих ребра и `default_branch`.
-- [ ] **Шаг 2:** записи по таблицам §4.2 через `records create --entity-type agent_flow --input-file …` (предпросмотр → apply); привязка в `type.json`.
-- [ ] **Шаг 3:** витрины `todoc docs flow render --root demo --id agent_flow:<slug> --write flows/agent/<slug>.md` (предпросмотр → apply); проход `flows step` до каждого терминала на демо (только чтение, без `--save-cursor`).
-- [ ] **Шаг 4:** `validate --all` 0, `stale` 0, тесты; PR.
+- [x] **Шаг 1: падающий тест:** `test_demo_pilots_are_wired` ждёт 7 флоу; у `plan` — `plan-audit`, `task-exec`; у `task` — `task-exec`; все скилы узлов существуют в `demo/skills`; у каждого `ask-user` — 2–4 исходящих ребра и `default_branch`.
+- [x] **Шаг 2:** записи по таблицам §4.2 через `records create --entity-type agent_flow --input-file …` (предпросмотр → apply); привязка в `type.json`.
+- [x] **Шаг 3:** витрины `todoc docs flow render --root demo --id agent_flow:<slug> --write flows/agent/<slug>.md` (предпросмотр → apply); проход `flows step` до каждого терминала на демо (только чтение, без `--save-cursor`).
+- [x] **Шаг 4:** `validate --all` 0, `stale` 0, тесты; PR.
 
 ### Задача 3: флоу `dev-lifecycle` и привязка к идее
 
 **Файлы:** Create `demo/records/agent_flows/dev-lifecycle.json`, витрина; Modify `idea/type.json`; Test `tests/unit/test_flow_runner_skill.py`, `tests/cli/test_flows_cli.py`.
 
-- [ ] **Шаг 1: падающие тесты:** у `idea` — `idea-prep`, `brainstorm`, `dev-lifecycle`; на копии демо `flows step --save-cursor` проходит `q-scale → idea (subflow) → … → exec (subflow) → q-open`, а `return_to` из подфлоу предлагает рёбра родителя (`audit`: «план свежий / дрейф принят» и «пересобрать»; `exec`: «задача проверена» и «нужен аудит плана»).
-- [ ] **Шаг 2:** запись по §4.2, витрина, привязка.
-- [ ] **Шаг 3:** полный гейт; PR.
+- [x] **Шаг 1: падающие тесты:** у `idea` — `idea-prep`, `brainstorm`, `dev-lifecycle`; на копии демо `flows step --save-cursor` проходит `q-scale → idea (subflow) → … → exec (subflow) → q-open`, а `return_to` из подфлоу предлагает рёбра родителя (`audit`: «план свежий / дрейф принят» и «пересобрать»; `exec`: «задача проверена» и «нужен аудит плана»).
+- [x] **Шаг 2:** запись по §4.2, витрина, привязка.
+- [x] **Шаг 3:** полный гейт; PR.
 
 ### Задача 4: скилы, контракт агента и полевой прогон
 
 **Файлы:** Modify скилы и документы из §4.3.
 
-- [ ] **Шаг 1:** `flow-runner` — пример сквозного маршрута и правило «`done` только на `close` с фразой пользователя»; `todoc-plan` — шаг «план одной идеи кладётся в её папку»; `todoc-execute` — ссылка на `task-exec`; абзац в контракте агента; `sync --apply`.
+- [x] **Шаг 1:** `flow-runner` — пример сквозного маршрута и правило «`done` только на `close` с фразой пользователя»; `todoc-plan` — шаг «план одной идеи кладётся в её папку»; `todoc-execute` — ссылка на `task-exec`; абзац в контракте агента; `sync --apply`.
 - [ ] **Шаг 2:** полевой прогон на реальной мини-фиче (выбрать с пользователем; кандидат — мелкая правка из открытых багов): весь маршрут, курсор `flow.active`, итог и шероховатости — в §8.
 - [ ] **Шаг 3:** полный гейт; PR; отчёт пользователю с предложением закрыть план и идею.
 
@@ -188,6 +188,7 @@ derived_from: ["ideas/dev-lifecycle-flow.md#section:Предложение@sha25
 План создан 2026-12-03 по просьбе пользователя «далее Сквозной флоу разработки … создай планы подготовь их аудит подготовь их к реализации».
 
 - 2026-12-03 — реализация начата по фразе пользователя «да». Задача 1: `records create --path` (8 тестов в `tests/cli/test_records_create_path.py`: размещение во вложенной папке, `records list --within`, отказы `usage.error`, `docs.invalid_scope`, `record.target_exists`, `write.path_ignored`, фокус-проект). Отклонение: в `docs/state/03` раздела про `records create` нет — контракт описан только в `docs/state/08`.
+- 2026-12-03 — задачи 2–3 и шаг 1 задачи 4 одним PR. Записи `agent_flow:plan-audit` (7 узлов), `agent_flow:task-exec` (11 узлов), `agent_flow:dev-lifecycle` (18 узлов) созданы через `records create`, витрины — `docs flow render --write`; привязки: `idea` → `dev-lifecycle`, `plan` → `plan-audit`, `task-exec`, `task` → `task-exec`. Тесты: `test_demo_pilots_are_wired` (8 флоу, привязки, `default_branch` у каждого квиза, цели подфлоу) и `test_dev_lifecycle_walks_through_subflows_and_returns` (сквозной проход с возвратом из `plan-audit` и `task-exec`). Отклонения: в тесте 8 флоу, а не 7 (§5 задачи 2 считал до `dev-lifecycle`); узел `report` в `task-exec` использует скил `process/todoc-execute`; в `make-tasks` и `add-tasks` — скил `process/todoc-backlog`. Шаг 2 задачи 4 (полевой прогон) ждёт выбора мини-фичи пользователем.
 
 ### 8.1. Аудит идеи против кода (2026-12-03)
 

@@ -6,6 +6,10 @@
   "description": "План изменений кода, исполняемый агентом без контекста: задачи-кусочки по 2–5 минут с точными файлами и сигнатурами, проверка каждого шага, DoD, риски и resume-безопасный прогресс. Формат собран из лучших практик агентного планирования (superpowers/writing-plans, Spec Kit tasks, Anthropic plan-mode, инженерные шаблоны DoD/рисков).",
   "format": "markdown",
   "template": "template.md",
+  "flows": [
+    "agent_flow:plan-audit",
+    "agent_flow:task-exec"
+  ],
   "required_sections": [
     "## 1. Критерии успеха",
     "## 2. Вне скоупа",

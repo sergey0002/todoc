@@ -4,7 +4,7 @@ title: "Скил: идея → план → задачи"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [skill, agent-skill, plan, tasks]
 name: todoc-plan
 description: "Use when the user approves an idea for implementation («make a plan», «let's do it») or asks to break an approved plan into tasks. Checks the idea readiness (open questions), creates a plan doc of type plan with spec link and derived_from edge, sets idea status planned, creates task records with implements edges and subtask_of for children. Two or more related ideas route to the process/bmad skills (Standard: bmad-wave-plan; Full Portfolio: bmad-architecture-spine, bmad-slice-roadmap, bmad-wave-plan)."
@@ -34,7 +34,9 @@ description: "Use when the user approves an idea for implementation («make a pl
 2. Создание плана: `todoc docs new --apply --root KB --type plan --title "<Название>" --path plan/<slug>.md` → напрямую заполнить 8 секций шаблона; в шапке `Спека:` = id идеи; в fm плана — `status: active` и `derived_from` на файл идеи (якорь `путь@sha256`), затем выполнить `todoc sync --apply --root KB plan/<slug>.md`.
 3. Статус идеи: `todoc docs status --root KB --id doc:<idea> --set planned`.
    Крупная идея, у которой будут свои план, исследования и задачи, — по согласию пользователя сначала разверни её в папку: `todoc folderize --root KB --id doc:ideas/<slug>.md` → проверить `target`, `config`, `new_stale` → `--apply --if-hash <plan_hash>`; тогда план создаётся внутри домена: `docs new --path ideas/<slug>/plan/<plan-slug>.md` (папку `plan/` команда создаст сама), а `derived_from` плана указывает на `ideas/<slug>/<slug>.md`. Маленькую идею не разворачивай: план остаётся в `plan/`.
-4. Задачи (по запросу пользователя): одна `records create --type task` на задачу раздела 5 плана; в relations — ребро `implements` на document-запись плана (records/documents/<plan-slug>.json); крупные задачи → родитель + дети с рёбрами `subtask_of`; каждая задача — review-first: --preview → --apply.
+   Если план делается для одной идеи в рамках сквозного флоу (`agent_flow:dev-lifecycle`), идея сначала разворачивается в папку (`todoc folderize --root KB --id doc:ideas/<slug>.md`), а план кладётся внутрь: `--path ideas/<slug>/plan/<slug>-implementation.md`.
+
+4. Задачи (по запросу пользователя): одна `records create --type task` на задачу раздела 5 плана (в папку плана — `--path <папка плана>/tasks/<задача>.json`); в relations — ребро `implements` на document-запись плана (records/documents/<plan-slug>.json); крупные задачи → родитель + дети с рёбрами `subtask_of`; каждая задача — review-first: --preview → --apply.
 5. `todoc validate --root KB --all` — 0 диагностик после каждого шага.
 
 ## Pitfalls
