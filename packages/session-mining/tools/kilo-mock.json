@@ -1,0 +1,1 @@
+{"$schema":"https://app.kilo.ai/config.json","provider":{"mock":{"npm":"@ai-sdk/openai-compatible","name":"Mock","options":{"baseURL":"http://127.0.0.1:8765/v1","apiKey":"x"},"models":{"m1":{"name":"m1","tool_call":true}}}},"model":"mock/m1","permission":{"bash":"allow","edit":"allow"},"autoupdate":false,"share":"disabled"}

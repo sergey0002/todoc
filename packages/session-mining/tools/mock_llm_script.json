@@ -1,0 +1,7 @@
+[
+ {"text":"#session-0123456789abcdef0123456789abcdef#\n#skill-todoc#\nСмотрю справку.","tools":[{"name":"bash","args":{"command":"ls --badflag","description":"list"}}]},
+ {"text":"Повторяю.","tools":[{"name":"bash","args":{"command":"ls --badflag","description":"list again"}}]},
+ {"text":"Исправляю.","tools":[{"name":"bash","args":{"command":"echo hello > note.txt","description":"write"}}]},
+ {"text":"Проверяю.","tools":[{"name":"bash","args":{"command":"cat note.txt","description":"verify"}}]},
+ {"text":"Готово.\n#/skill-todoc#"}
+]

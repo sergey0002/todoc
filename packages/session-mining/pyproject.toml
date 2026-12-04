@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "session-mining"
+dynamic = ["version"]
+description = "Agent session mining: harness drivers, normalized events, dead-end detectors, compact feed and skill drafts from successful segments."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["click>=8.1", "skill-manager>=0.1.0.dev0,<0.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "coverage>=7.4", "mypy>=1.10"]
+
+[project.scripts]
+session-mining = "session_mining.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "session_mining.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+session_mining = ["py.typed", "data/**/*", "data/**/.gitignore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["session_mining"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+strict = true

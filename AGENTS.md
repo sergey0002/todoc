@@ -178,6 +178,8 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 в `.kilo/skills/todoc/SKILL.md`; после `git pull` его нужно обновлять той же
 командой с `--apply`.
 
+Разметка сессий: прочитай и выполняй [протокол разметки](session-mining/skills/_system/context-mining/references/marking-protocol.md); разбор сессий и дочерние скилы — [session-mining/CONTRACT.md](session-mining/CONTRACT.md).
+
 ## Быстрая шпаргалка
 
 **Правило запуска.** Из харнесса (PowerShell на Windows) голая строка `todoc …`

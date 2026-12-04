@@ -1,0 +1,22 @@
+{
+  "findings": [
+    {
+      "evidence": "`$ ls --badflag` failed and was repeated unchanged",
+      "finding_id": "blind_retry-5",
+      "severity": "medium",
+      "step_refs": [
+        5,
+        7
+      ],
+      "suggestion_hint": "Read the error before repeating the call; fix the input or the environment first.",
+      "type": "blind_retry",
+      "wasted_steps": [
+        7
+      ],
+      "wasted_tokens": 1373
+    }
+  ],
+  "schema": "session-mining/findings@1",
+  "session": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+  "wasted_tokens": 1373
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session-mining/feed@1",
+  "title": "feed.json — compact, redacted feed for an analysing model",
+  "type": "object",
+  "required": ["schema", "session", "budget_tokens", "used_tokens", "items", "omitted", "findings", "metrics"],
+  "properties": {
+    "schema": {"const": "session-mining/feed@1"},
+    "items": {
+      "type": "array",
+      "items": {"type": "object", "required": ["step_ref", "kind", "outcome", "summary", "why_included", "tokens"]}
+    },
+    "omitted": {"type": "object", "required": ["count", "tokens"]}
+  }
+}

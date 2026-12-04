@@ -1,0 +1,660 @@
+{
+  "info": {
+    "id": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+    "slug": "gentle-harbor",
+    "projectID": "global",
+    "directory": "/tmp/kproj",
+    "path": "",
+    "title": "Тестовая сессия разбора",
+    "agent": "code",
+    "model": {
+      "id": "m1",
+      "providerID": "mock",
+      "variant": "default"
+    },
+    "version": "7.8.40",
+    "summary": {
+      "additions": 1,
+      "deletions": 0,
+      "files": 1
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 7000,
+      "output": 200,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "suggest",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1796359514583,
+      "updated": 1796359520798
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1796359519232
+        },
+        "agent": "code",
+        "model": {
+          "providerID": "mock",
+          "modelID": "m1"
+        },
+        "summary": {
+          "diffs": [
+            {
+              "file": "note.txt",
+              "patch": "diff --git a/note.txt b/note.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/note.txt\n@@ -0,0 +1 @@\n+hello\n",
+              "additions": 1,
+              "deletions": 0,
+              "status": "added"
+            }
+          ]
+        },
+        "id": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "\"Создай файл note.txt и проверь его\"",
+          "id": "prt_23f5efc21001YrTULQHBIHiFi9",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5efc00001yhjrfvd4u1fKei"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "role": "assistant",
+        "mode": "code",
+        "agent": "code",
+        "path": {
+          "cwd": "/tmp/kproj",
+          "root": "/tmp/kproj"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 1240,
+          "input": 1200,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "m1",
+        "providerID": "mock",
+        "time": {
+          "created": 1796359519902,
+          "completed": 1796359520270
+        },
+        "finish": "tool-calls",
+        "id": "msg_23f5efe9d001WKrzO444kk3se9",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "snapshot": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "type": "step-start",
+          "time": {
+            "start": 1796359520071
+          },
+          "id": "prt_23f5eff47001CmQtrPSFN51y4L",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5efe9d001WKrzO444kk3se9"
+        },
+        {
+          "type": "text",
+          "text": "#session-0123456789abcdef0123456789abcdef#\n#skill-todoc#\nСмотрю справку.",
+          "time": {
+            "start": 1796359520075,
+            "end": 1796359520094
+          },
+          "id": "prt_23f5eff4b001UcE4Qi0iBeW73g",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5efe9d001WKrzO444kk3se9"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_0_0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls --badflag",
+              "description": "list"
+            },
+            "output": "ls: unrecognized option '--badflag'\nTry 'ls --help' for more information.\n",
+            "metadata": {
+              "output": "ls: unrecognized option '--badflag'\nTry 'ls --help' for more information.\n",
+              "exit": 2,
+              "description": "list",
+              "truncated": false,
+              "approval": {
+                "source": "project",
+                "rule": {
+                  "permission": "bash",
+                  "pattern": "*",
+                  "action": "allow"
+                }
+              }
+            },
+            "title": "list",
+            "time": {
+              "start": 1796359520089,
+              "end": 1796359520157
+            }
+          },
+          "id": "prt_23f5eff4e0014WTyHZyS2m3kIa",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5efe9d001WKrzO444kk3se9"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "type": "step-finish",
+          "time": {
+            "start": 1796359520071,
+            "end": 1796359520244,
+            "elapsed": 173
+          },
+          "metrics": {
+            "generation": 231.21387283236993,
+            "source": "computed"
+          },
+          "tokens": {
+            "total": 1240,
+            "input": 1200,
+            "output": 40,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_23f5efff60012mcl7yD96eUHqP",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5efe9d001WKrzO444kk3se9"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "role": "assistant",
+        "mode": "code",
+        "agent": "code",
+        "path": {
+          "cwd": "/tmp/kproj",
+          "root": "/tmp/kproj"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 1340,
+          "input": 1300,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "m1",
+        "providerID": "mock",
+        "time": {
+          "created": 1796359520278,
+          "completed": 1796359520415
+        },
+        "finish": "tool-calls",
+        "id": "msg_23f5f0016001bcNvG0qaHxF4SK",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "snapshot": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "type": "step-start",
+          "time": {
+            "start": 1796359520340
+          },
+          "id": "prt_23f5f0054001Nr1M51VZfgmmUW",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0016001bcNvG0qaHxF4SK"
+        },
+        {
+          "type": "text",
+          "text": "Повторяю.",
+          "time": {
+            "start": 1796359520342,
+            "end": 1796359520352
+          },
+          "id": "prt_23f5f0056001vHzmOgh9Au43ye",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0016001bcNvG0qaHxF4SK"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_1_0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "ls --badflag",
+              "description": "list again"
+            },
+            "output": "ls: unrecognized option '--badflag'\nTry 'ls --help' for more information.\n",
+            "metadata": {
+              "output": "ls: unrecognized option '--badflag'\nTry 'ls --help' for more information.\n",
+              "exit": 2,
+              "description": "list again",
+              "truncated": false,
+              "approval": {
+                "source": "project",
+                "rule": {
+                  "permission": "bash",
+                  "pattern": "*",
+                  "action": "allow"
+                }
+              }
+            },
+            "title": "list again",
+            "time": {
+              "start": 1796359520350,
+              "end": 1796359520377
+            }
+          },
+          "id": "prt_23f5f0059001LXv5HrR9ir7L1m",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0016001bcNvG0qaHxF4SK"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "type": "step-finish",
+          "time": {
+            "start": 1796359520340,
+            "end": 1796359520397,
+            "elapsed": 57
+          },
+          "metrics": {
+            "generation": 701.7543859649123,
+            "source": "computed"
+          },
+          "tokens": {
+            "total": 1340,
+            "input": 1300,
+            "output": 40,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_23f5f008d001fJFsf4bRmAaha4",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0016001bcNvG0qaHxF4SK"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "role": "assistant",
+        "mode": "code",
+        "agent": "code",
+        "path": {
+          "cwd": "/tmp/kproj",
+          "root": "/tmp/kproj"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 1440,
+          "input": 1400,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "m1",
+        "providerID": "mock",
+        "time": {
+          "created": 1796359520422,
+          "completed": 1796359520542
+        },
+        "finish": "tool-calls",
+        "id": "msg_23f5f00a6001r1gCsfxwYGq13X",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "snapshot": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "type": "step-start",
+          "time": {
+            "start": 1796359520467
+          },
+          "id": "prt_23f5f00d30016wDumnJU1WeMTG",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f00a6001r1gCsfxwYGq13X"
+        },
+        {
+          "type": "text",
+          "text": "Исправляю.",
+          "time": {
+            "start": 1796359520469,
+            "end": 1796359520479
+          },
+          "id": "prt_23f5f00d50017NRIwtu8WA1P4Q",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f00a6001r1gCsfxwYGq13X"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_2_0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "echo hello > note.txt",
+              "description": "write"
+            },
+            "output": "(no output)",
+            "metadata": {
+              "output": "(no output)",
+              "exit": 0,
+              "description": "write",
+              "truncated": false,
+              "approval": {
+                "source": "project",
+                "rule": {
+                  "permission": "bash",
+                  "pattern": "*",
+                  "action": "allow"
+                }
+              }
+            },
+            "title": "write",
+            "time": {
+              "start": 1796359520476,
+              "end": 1796359520494
+            }
+          },
+          "id": "prt_23f5f00d7001Cx1zsbHRfBzzEW",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f00a6001r1gCsfxwYGq13X"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "597cb97e76826a2f5112b023c4fdbcc25a5a39ac",
+          "type": "step-finish",
+          "time": {
+            "start": 1796359520467,
+            "end": 1796359520521,
+            "elapsed": 54
+          },
+          "metrics": {
+            "generation": 740.7407407407408,
+            "source": "computed"
+          },
+          "tokens": {
+            "total": 1440,
+            "input": 1400,
+            "output": 40,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_23f5f0109001qR550XZM0ZtN8c",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f00a6001r1gCsfxwYGq13X"
+        },
+        {
+          "type": "patch",
+          "hash": "2d5651da2ad7ad29718d337553e623e7550901b5",
+          "files": [
+            "/tmp/kproj/note.txt"
+          ],
+          "id": "prt_23f5f011b0011OrB6EHzB3pAQB",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f00a6001r1gCsfxwYGq13X"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "role": "assistant",
+        "mode": "code",
+        "agent": "code",
+        "path": {
+          "cwd": "/tmp/kproj",
+          "root": "/tmp/kproj"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 1540,
+          "input": 1500,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "m1",
+        "providerID": "mock",
+        "time": {
+          "created": 1796359520547,
+          "completed": 1796359520665
+        },
+        "finish": "tool-calls",
+        "id": "msg_23f5f0123001yW5kwZEjpjlrHF",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "snapshot": "597cb97e76826a2f5112b023c4fdbcc25a5a39ac",
+          "type": "step-start",
+          "time": {
+            "start": 1796359520590
+          },
+          "id": "prt_23f5f014e001anNn7Dg35KYysw",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0123001yW5kwZEjpjlrHF"
+        },
+        {
+          "type": "text",
+          "text": "Проверяю.",
+          "time": {
+            "start": 1796359520592,
+            "end": 1796359520601
+          },
+          "id": "prt_23f5f0150001LHUo4a4NWYnuUg",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0123001yW5kwZEjpjlrHF"
+        },
+        {
+          "type": "tool",
+          "tool": "bash",
+          "callID": "call_3_0",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "cat note.txt",
+              "description": "verify"
+            },
+            "output": "hello\n",
+            "metadata": {
+              "output": "hello\n",
+              "exit": 0,
+              "description": "verify",
+              "truncated": false,
+              "approval": {
+                "source": "project",
+                "rule": {
+                  "permission": "bash",
+                  "pattern": "*",
+                  "action": "allow"
+                }
+              }
+            },
+            "title": "verify",
+            "time": {
+              "start": 1796359520599,
+              "end": 1796359520620
+            }
+          },
+          "id": "prt_23f5f0152001jprhfFrqTJUaWN",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0123001yW5kwZEjpjlrHF"
+        },
+        {
+          "reason": "tool-calls",
+          "snapshot": "597cb97e76826a2f5112b023c4fdbcc25a5a39ac",
+          "type": "step-finish",
+          "time": {
+            "start": 1796359520590,
+            "end": 1796359520650,
+            "elapsed": 60
+          },
+          "metrics": {
+            "generation": 666.6666666666666,
+            "source": "computed"
+          },
+          "tokens": {
+            "total": 1540,
+            "input": 1500,
+            "output": 40,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_23f5f018b0016LJpRkKhhY74R9",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f0123001yW5kwZEjpjlrHF"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_23f5efc00001yhjrfvd4u1fKei",
+        "role": "assistant",
+        "mode": "code",
+        "agent": "code",
+        "path": {
+          "cwd": "/tmp/kproj",
+          "root": "/tmp/kproj"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 1640,
+          "input": 1600,
+          "output": 40,
+          "reasoning": 0,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "m1",
+        "providerID": "mock",
+        "time": {
+          "created": 1796359520671,
+          "completed": 1796359520749
+        },
+        "finish": "stop",
+        "id": "msg_23f5f019f001oPqnNzz3732qJ6",
+        "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+      },
+      "parts": [
+        {
+          "snapshot": "597cb97e76826a2f5112b023c4fdbcc25a5a39ac",
+          "type": "step-start",
+          "time": {
+            "start": 1796359520714
+          },
+          "id": "prt_23f5f01ca001DTYLL2fWYr4xls",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f019f001oPqnNzz3732qJ6"
+        },
+        {
+          "type": "text",
+          "text": "Готово.\n#/skill-todoc#",
+          "time": {
+            "start": 1796359520716,
+            "end": 1796359520717
+          },
+          "id": "prt_23f5f01cc001RbdqpQOG7z8lox",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f019f001oPqnNzz3732qJ6"
+        },
+        {
+          "reason": "stop",
+          "snapshot": "597cb97e76826a2f5112b023c4fdbcc25a5a39ac",
+          "type": "step-finish",
+          "time": {
+            "start": 1796359520714,
+            "end": 1796359520733,
+            "elapsed": 20
+          },
+          "metrics": {
+            "generation": 2000,
+            "source": "computed"
+          },
+          "tokens": {
+            "total": 1640,
+            "input": 1600,
+            "output": 40,
+            "reasoning": 0,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_23f5f01de001Pg0jIljOkHyBcj",
+          "sessionID": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+          "messageID": "msg_23f5f019f001oPqnNzz3732qJ6"
+        }
+      ]
+    }
+  ]
+}

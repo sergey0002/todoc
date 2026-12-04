@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session-mining/findings@1",
+  "title": "findings.json — dead-end findings of one session",
+  "type": "object",
+  "required": ["schema", "session", "wasted_tokens", "findings"],
+  "properties": {
+    "schema": {"const": "session-mining/findings@1"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "type", "severity", "step_refs", "wasted_steps", "wasted_tokens", "evidence", "suggestion_hint"],
+        "properties": {
+          "type": {"enum": ["blind_retry", "flailing", "orientation_loop", "context_thrash", "abandoned_skill", "token_overrun", "dead_end"]},
+          "severity": {"enum": ["low", "medium", "high"]}
+        }
+      }
+    }
+  }
+}
