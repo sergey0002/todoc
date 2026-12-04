@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "drivers": {
+    "kilo": {
+      "db": ""
+    }
+  },
+  "detectors": {
+    "blind_retry": {"window": 2},
+    "flailing": {"min_variants": 3, "jaccard": 0.6},
+    "orientation_loop": {"max_calls": 2},
+    "context_thrash": {"min_reads": 4},
+    "token_overrun": {"percentile": 95, "min_tokens": 2000},
+    "dead_end": {"min_steps": 8}
+  },
+  "feed": {"budget_tokens": 8000, "summary_chars": 200},
+  "redact": {"patterns": []}
+}

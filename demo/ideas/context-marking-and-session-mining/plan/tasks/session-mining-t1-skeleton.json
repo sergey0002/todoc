@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "task:session-mining-t1-skeleton",
+  "entity_type": "task",
+  "title": "Задача 1: каркас пакета session-mining и рабочая папка (init, index, check)",
+  "source": "user",
+  "status": "open",
+  "created": "2026-12-03",
+  "description": "План ideas/context-marking-and-session-mining/plan/context-marking-and-session-mining-implementation.md, раздел 5, Задача 1. Запуск — фраза пользователя «приступай к реализации по итогу протестируй».",
+  "origin": {
+    "project": "context-marking-and-session-mining-implementation"
+  },
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-context-marking-and-session-mining"
+      }
+    }
+  ],
+  "stage": "verified"
+}

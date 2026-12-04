@@ -1,0 +1,31 @@
+---
+name: create-and-verify-file
+description: "Creates a text file and verifies it. Use when a task asks to write a file."
+metadata:
+  source_session: "ses_dc0a11628ffePOpx4ZxmT7KdEL"
+  segment: "1"
+  mode: "recommend"
+  trust: "provisional"
+  generated_by: "session-mining 0.1.0.dev0"
+---
+# Create and verify file
+
+## When to Use
+
+- Creates a text file and verifies it. Use when a task asks to write a file.
+- Source task: «"Создай файл note.txt и проверь его"»
+
+## Procedure
+
+1. Run `echo hello > note.txt`
+
+## Verification
+
+- `cat note.txt`
+
+## Pitfalls
+
+- `ls --badflag` failed (exit 2) → no direct fix in the session.
+- blind_retry: Read the error before repeating the call; fix the input or the environment first. (steps 5, 7)
+
+Evidence: [references/evidence.md](references/evidence.md) (draft: `mode: recommend`, `trust: provisional`).

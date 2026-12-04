@@ -1,0 +1,155 @@
+{
+  "budget_tokens": 8000,
+  "findings": [
+    {
+      "severity": "medium",
+      "step_refs": [
+        5,
+        7
+      ],
+      "type": "blind_retry",
+      "wasted_tokens": 1373
+    }
+  ],
+  "items": [
+    {
+      "kind": "message.user",
+      "outcome": "ok",
+      "step_ref": 1,
+      "summary": "\"Создай файл note.txt и проверь его\"",
+      "tokens": 9,
+      "why_included": "user"
+    },
+    {
+      "kind": "message.assistant",
+      "outcome": "ok",
+      "step_ref": 2,
+      "summary": "#session-0123456789abcdef0123456789abcdef# #skill-todoc# Смотрю справку.",
+      "tokens": 1240,
+      "why_included": "rest"
+    },
+    {
+      "kind": "marker.session",
+      "outcome": "unknown",
+      "step_ref": 3,
+      "summary": "#session-0123456789abcdef0123456789abcdef#",
+      "tokens": 0,
+      "why_included": "marker"
+    },
+    {
+      "kind": "marker.skill.open",
+      "outcome": "unknown",
+      "step_ref": 4,
+      "summary": "#skill-todoc#",
+      "tokens": 0,
+      "why_included": "marker"
+    },
+    {
+      "kind": "tool.shell",
+      "outcome": "error",
+      "step_ref": 5,
+      "summary": "$ ls --badflag",
+      "tokens": 32,
+      "why_included": "error"
+    },
+    {
+      "kind": "message.assistant",
+      "outcome": "ok",
+      "step_ref": 6,
+      "summary": "Повторяю.",
+      "tokens": 1340,
+      "why_included": "rest"
+    },
+    {
+      "kind": "tool.shell",
+      "outcome": "error",
+      "step_ref": 7,
+      "summary": "$ ls --badflag",
+      "tokens": 33,
+      "why_included": "error"
+    },
+    {
+      "kind": "message.assistant",
+      "outcome": "ok",
+      "step_ref": 8,
+      "summary": "Исправляю.",
+      "tokens": 1440,
+      "why_included": "rest"
+    },
+    {
+      "kind": "tool.shell",
+      "outcome": "ok",
+      "step_ref": 9,
+      "summary": "$ echo hello > note.txt",
+      "tokens": 18,
+      "why_included": "rest"
+    },
+    {
+      "kind": "patch",
+      "outcome": "ok",
+      "step_ref": 10,
+      "summary": "patch: note.txt",
+      "tokens": 0,
+      "why_included": "rest"
+    },
+    {
+      "kind": "message.assistant",
+      "outcome": "ok",
+      "step_ref": 11,
+      "summary": "Проверяю.",
+      "tokens": 1540,
+      "why_included": "rest"
+    },
+    {
+      "kind": "tool.shell",
+      "outcome": "ok",
+      "step_ref": 12,
+      "summary": "$ cat note.txt",
+      "tokens": 15,
+      "why_included": "skill-boundary"
+    },
+    {
+      "kind": "message.assistant",
+      "outcome": "ok",
+      "step_ref": 13,
+      "summary": "Готово. #/skill-todoc#",
+      "tokens": 1640,
+      "why_included": "rest"
+    },
+    {
+      "kind": "marker.skill.close",
+      "outcome": "unknown",
+      "step_ref": 14,
+      "summary": "#/skill-todoc#",
+      "tokens": 0,
+      "why_included": "marker"
+    }
+  ],
+  "metrics": {
+    "abandoned_skills": 0,
+    "failed_steps": 2,
+    "marker_compliance": 1.0,
+    "orientation_calls": 0,
+    "repeat_reads": 0,
+    "retry_rate": 0.25,
+    "steps": 12,
+    "steps_to_first_success": 3,
+    "tokens_estimate": false,
+    "tokens_in": 7052,
+    "tokens_out": 255,
+    "tool_calls": 4,
+    "tool_tokens": 98,
+    "wasted_tokens": 1373
+  },
+  "omitted": {
+    "count": 0,
+    "tokens": 0
+  },
+  "schema": "session-mining/feed@1",
+  "session": {
+    "driver": "kilo",
+    "id": "ses_dc0a11628ffePOpx4ZxmT7KdEL",
+    "title": "Тестовая сессия разбора"
+  },
+  "used_tokens": 398
+}

@@ -1,0 +1,5 @@
+{"role": "user", "content": "Count lines in data.csv with token sk-abcdefghijklmnopqrstuvwxyz0123", "ts": 1000}
+{"role": "assistant", "content": "Counting.", "ts": 1100, "tokens": {"in": 900, "out": 30}}
+{"role": "tool", "tool": "bash", "input": "wc -l data.csv", "output": "wc: data.csv: No such file", "status": "error", "exit_code": 1}
+{"role": "tool", "tool": "bash", "input": {"command": "wc -l data.csv"}, "output": "wc: data.csv: No such file", "status": "error", "exit_code": 1}
+{"role": "assistant", "content": "The file does not exist.", "ts": 1300, "tokens": {"in": 1000, "out": 20}}

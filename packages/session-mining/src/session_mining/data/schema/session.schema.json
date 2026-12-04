@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session-mining/session@1",
+  "title": "session.json — normalized session tree",
+  "type": "object",
+  "required": ["schema", "session", "tree"],
+  "properties": {
+    "schema": {"const": "session-mining/session@1"},
+    "session": {
+      "type": "object",
+      "required": ["id", "key", "driver", "title", "cwd", "parent_id", "store_version", "started_at", "updated_at", "turns", "children"]
+    },
+    "tree": {"type": "object", "required": ["id", "title", "turns", "children"]}
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": ["seq", "ts", "kind", "level", "session_id", "parent_session", "turn", "skill_stack", "rules_ctx", "tool", "argv", "command", "cwd", "exit_code", "duration_ms", "tokens", "bytes", "stdout_digest", "files", "outcome", "retry_of", "script_of", "marker", "text", "text_digest", "summary", "state_change", "verify"]
+    }
+  }
+}

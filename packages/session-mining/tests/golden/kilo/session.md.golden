@@ -1,0 +1,22 @@
+# Session Тестовая сессия разбора
+
+- driver: kilo · id: ses_dc0a11628ffePOpx4ZxmT7KdEL · store: 7.8.40
+- cwd: /tmp/kproj · turns: 1
+
+## Turn 1
+
+> "Создай файл note.txt и проверь его"
+
+- [2] message.assistant: #session-0123456789abcdef0123456789abcdef# #skill-todoc# Смотрю справку.
+- [3] marker.session: #session-0123456789abcdef0123456789abcdef#
+  - [4] marker.skill.open: #skill-todoc#
+  - [5] tool.shell `$ ls --badflag` → error
+  - [6] message.assistant: Повторяю.
+  - [7] tool.shell `$ ls --badflag` → error (retry)
+  - [8] message.assistant: Исправляю.
+  - [9] tool.shell `$ echo hello > note.txt` → ok
+  - [10] patch: patch: note.txt
+  - [11] message.assistant: Проверяю.
+  - [12] tool.shell `$ cat note.txt` → ok
+  - [13] message.assistant: Готово. #/skill-todoc#
+  - [14] marker.skill.close: #/skill-todoc#

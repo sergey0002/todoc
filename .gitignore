@@ -29,3 +29,6 @@ htmlcov/
 tmp_kb_skills_audit/
 tmp_check_filters.py
 tmp_pytest*.log
+
+# session-mining workspace: raw session analysis artefacts stay local
+session-mining/out/

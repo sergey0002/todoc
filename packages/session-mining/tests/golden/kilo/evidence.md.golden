@@ -1,0 +1,13 @@
+# Evidence
+
+Source: kilo session `ses_dc0a11628ffePOpx4ZxmT7KdEL`, segment 1 (steps 4–14), verdict `success`.
+
+| step | kind | summary | outcome |
+|---|---|---|---|
+| 4 | marker.skill.open | #skill-todoc# | unknown |
+| 5 | tool.shell | $ ls --badflag | error |
+| 7 | tool.shell | $ ls --badflag | error |
+| 9 | tool.shell | $ echo hello > note.txt | ok |
+| 10 | patch | patch: note.txt | ok |
+| 12 | tool.shell | $ cat note.txt | ok |
+| 14 | marker.skill.close | #/skill-todoc# | unknown |

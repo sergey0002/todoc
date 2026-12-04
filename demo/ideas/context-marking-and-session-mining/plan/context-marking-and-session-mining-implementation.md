@@ -4,8 +4,9 @@ title: "Разметка и разбор сессий агентов: модул
 doc_type: plan
 lang: ru
 created: 2026-12-03
-updated: 2026-12-03
-status: active
+updated: 2026-12-04
+status: in_progress
+status_basis: "приступай к реализации по итогу протестируй"
 tags: ["plan", "sessions", "session-mining", "markers", "skills", "kilo", "tokens"]
 related: ["[[context-marking-and-session-mining]]", "[[skill-manager]]", "[[action-logging]]", "[[agent-contract]]"]
 covers: ["doc:ideas/context-marking-and-session-mining/context-marking-and-session-mining.md"]
@@ -239,46 +240,46 @@ derived_from: ["ideas/context-marking-and-session-mining/context-marking-and-ses
 
 **Файлы:** Create пакет (`pyproject.toml`, `AGENTS.md`, `README.md`, `CHANGELOG.md`, `cli.py`, `errors.py`, `config.py`, `workspace.py`, `data/workspace/`, `tools/check_isolated.py`); Test `test_boundary.py`, `test_workspace.py`, `test_cli.py`.
 
-- [ ] **Шаг 1: падающие тесты:**
+- [x] **Шаг 1: падающие тесты:**
   - граница пакета: нет `import todoc`, нет путей вне пакета;
   - `init` во временной папке: предпросмотр с `plan_hash`, `--apply --if-hash`, повторный `init` → отказ `workspace.exists`, неверный хеш → код 5;
   - `index` / `index --check` на пустом и непустом хранилище;
   - `check`: 0 диагностик на свежей папке, `index.stale` после ручной правки.
-- [ ] **Шаг 2:** реализация: JSON-конверт и коды выхода как у skill-manager (`usage` 2, `validation` 3, `access` 4, `conflict` 5); в `data/workspace/` — `CONTRACT.md` (заготовка), `config.json` со значениями по умолчанию, `.gitignore` с `out/`.
-- [ ] **Шаг 3:** гейт пакета — `pytest`, coverage 100 %, `mypy --strict`, `check_isolated.py` (ставит skill-manager из пути, переданного аргументом). Плюс гейт todoc: linkcheck репозитория и `git diff --check`. PR.
+- [x] **Шаг 2:** реализация: JSON-конверт и коды выхода как у skill-manager (`usage` 2, `validation` 3, `access` 4, `conflict` 5); в `data/workspace/` — `CONTRACT.md` (заготовка), `config.json` со значениями по умолчанию, `.gitignore` с `out/`.
+- [x] **Шаг 3:** гейт пакета — `pytest`, coverage 100 %, `mypy --strict`, `check_isolated.py` (ставит skill-manager из пути, переданного аргументом). Плюс гейт todoc: linkcheck репозитория и `git diff --check`. PR.
 
 ### Задача 2: модель событий, драйверы `file` и `stdin`, `parse`
 
 **Файлы:** Create `model.py`, `drivers/{base,file,stdin}.py`, `parse.py`, `render.py`, `data/schema/session.schema.json`; Test `test_parse_file.py`, эталоны.
 
-- [ ] **Шаг 1: падающие тесты:**
+- [x] **Шаг 1: падающие тесты:**
   - три формата (`kilo-export`, `jsonl`, `md`) дают одинаковое дерево на одной синтетической ленте;
   - классификация `tool.cli` / `tool.shell` / `tool.script.temp` со связкой `script_of`;
   - `outcome` по статусу и коду выхода, `unknown` без признака;
   - `retry_of`, `compaction`, `subtask`;
   - побайтовая стабильность `session.json`, `steps.jsonl`, `session.md` (эталоны);
   - `parse.format_unknown`.
-- [ ] **Шаг 2:** реализация §4.2 (`file`, `stdin`) и §4.3.
-- [ ] **Шаг 3:** гейт пакета; PR.
+- [x] **Шаг 2:** реализация §4.2 (`file`, `stdin`) и §4.3.
+- [x] **Шаг 3:** гейт пакета; PR.
 
 ### Задача 3: сессия → дочерний скил (`segments`, `skill draft`)
 
 **Файлы:** Create `segments.py`, `draft.py`, `redact.py` (базовый набор шаблонов); Test `test_segments_draft.py`.
 
-- [ ] **Шаг 1: падающие тесты:**
+- [x] **Шаг 1: падающие тесты:**
   - отрезки по меткам скилов и по вопросам-ответам при отсутствии меток;
   - вердикт `success` / `failure` / `unknown` по `verify_patterns`;
   - черновик: front matter только `name`, `description`, `metadata`, тело из четырёх разделов, `references/evidence.md` без секретов;
   - отказы: `--section auto` при неоднозначности → `skill.section_ambiguous` с кандидатами; занятое имя → `skill.exists`;
   - после `--apply` `skill-manager validate --strict --index` — 0 ошибок.
-- [ ] **Шаг 2:** реализация §4.7 (черновик) поверх `suggest_sections` и `render_index`.
-- [ ] **Шаг 3:** гейт пакета; PR. Приёмка фазы 0.1 идеи — на файловом транскрипте, без todoc.
+- [x] **Шаг 2:** реализация §4.7 (черновик) поверх `suggest_sections` и `render_index`.
+- [x] **Шаг 3:** гейт пакета; PR. Приёмка фазы 0.1 идеи — на файловом транскрипте, без todoc.
 
 ### Задача 4: драйвер Kilo, `drivers`, `find`
 
 **Файлы:** Create `drivers/kilo.py`, `tests/fixtures/kilo-schema.sql`; Test `test_kilo_driver.py`.
 
-- [ ] **Шаг 1: падающие тесты** на базе, собранной в тесте из `kilo-schema.sql` (схема по исходникам Kilo):
+- [x] **Шаг 1: падающие тесты** на базе, собранной в тесте из `kilo-schema.sql` (схема по исходникам Kilo):
   - путь из конфига, из `KILO_DB` и по умолчанию;
   - чтение из копии: хеш оригинала не меняется, `-wal` копируется;
   - `find` по заголовку, тексту и выводу инструмента, фильтр `--cwd`;
@@ -286,62 +287,62 @@ derived_from: ["ideas/context-marking-and-session-mining/context-marking-and-ses
   - токены `counter: harness`;
   - нет таблицы `part` → `driver.store_unknown`;
   - база не найдена → `available: false` в `drivers`, `driver.unavailable` в `parse`.
-- [ ] **Шаг 2:** реализация §4.2 (`kilo`).
-- [ ] **Шаг 3: сверка на реальной базе.** Выполняется там, где установлен Kilo (машина пользователя). Шаги:
+- [x] **Шаг 2:** реализация §4.2 (`kilo`).
+- [x] **Шаг 3: сверка на реальной базе.** Выполняется там, где установлен Kilo (машина пользователя). Шаги:
   1. `drivers`, затем `find <id бага>`, затем `parse` одной сессии.
   2. Расхождения со схемой — правка драйвера и синтетической фикстуры.
   3. В §8 записываются версия Kilo и найденные отличия, без содержимого сессий.
 
   В песочнице без Kilo шаг помечается «ждёт образец», и пользователя просят о выгрузке `kilo export <id>`.
-- [ ] **Шаг 4:** гейт пакета; PR.
+- [x] **Шаг 4:** гейт пакета; PR.
 
 ### Задача 5: протокол разметки, `marker`, учёт меток в разборе
 
 **Файлы:** Create `markers.py`, `data/workspace/skills/_system/context-mining/` (`SKILL.md`, `references/marking-protocol.md`); Modify `parse.py`, `segments.py`; Test `test_markers.py`.
 
-- [ ] **Шаг 1: падающие тесты:**
+- [x] **Шаг 1: падающие тесты:**
   - `marker new-session` выдаёт метку допустимого формата;
   - `marker validate`: правильная лента, непарная и неверно вложенная метка, метка в блоке кода и в цитате (не считается), экранированная метка;
   - стек скилов в событиях;
   - `rules_ctx`;
   - восстановление границ без меток (чтение `SKILL.md`) и `marker_compliance`.
-- [ ] **Шаг 2:** реализация §4.4; протокол не длиннее 40 строк.
-- [ ] **Шаг 3:** гейт пакета; PR. Указатель в `AGENTS.md` пока не добавляется (решение пользователя — задача 8).
+- [x] **Шаг 2:** реализация §4.4; протокол не длиннее 40 строк.
+- [x] **Шаг 3:** гейт пакета; PR. Указатель в `AGENTS.md` пока не добавляется (решение пользователя — задача 8).
 
 ### Задача 6: токены, метрики, детекторы, находки и фид
 
 **Файлы:** Create `tokens.py`, `metrics.py`, `detectors.py`, `feed.py`, `data/schema/{feed,findings}.schema.json`, `references/event-model.md`, `references/dead-end-heuristics.md`; Modify `redact.py`, `draft.py` (раздел «Pitfalls» из находок); Test `test_metrics_detectors.py`, `test_feed_redact.py`.
 
-- [ ] **Шаг 1: падающие тесты:**
+- [x] **Шаг 1: падающие тесты:**
   - для каждого из семи детекторов — синтетическая лента «есть сигнал» и «почти сигнал» (не срабатывает);
   - пороги из `config.json`;
   - метрики §4.5 по трём уровням;
   - `wasted_tokens` без двойного счёта пересекающихся находок;
   - фид не больше бюджета, порядок отбора, `omitted`;
   - вырезание каждого вида секрета и пользовательского шаблона.
-- [ ] **Шаг 2:** реализация §4.5–§4.7.
-- [ ] **Шаг 3:** гейт пакета; PR.
+- [x] **Шаг 2:** реализация §4.5–§4.7.
+- [x] **Шаг 3:** гейт пакета; PR.
 
 ### Задача 7: системные скилы и контракт рабочей папки
 
 **Файлы:** Create `data/workspace/skills/_system/{analyze-session,flow-collector}/SKILL.md`, `data/workspace/CONTRACT.md` (полный текст); Modify `README.md` пакета; Test `test_workspace.py` (системные скилы проходят `validate --strict`, `init` их кладёт, оглавление их показывает).
 
-- [ ] **Шаг 1:** `CONTRACT.md`:
+- [x] **Шаг 1:** `CONTRACT.md`:
   - что такое рабочая папка;
   - команды §4.1;
   - режимы запуска: ручной из оболочки и в сессии через скил;
   - правило «суждение — в субагенте»;
   - как подключать дочерние скилы;
   - что даёт и чего не даёт режим без todoc (таблица идеи §10.2).
-- [ ] **Шаг 2:** скилы `analyze-session` и `flow-collector` по §4.8. Каждый не длиннее 120 строк тела, ссылки только внутри папки.
-- [ ] **Шаг 3:** гейт пакета; PR.
+- [x] **Шаг 2:** скилы `analyze-session` и `flow-collector` по §4.8. Каждый не длиннее 120 строк тела, ссылки только внутри папки.
+- [x] **Шаг 3:** гейт пакета; PR.
 
 ### Задача 8: включение в репозитории и полевой прогон
 
 **Файлы:** Create `session-mining/` (через `init`); Modify `AGENTS.md` (одна строка), `.gitignore`, §8 плана.
 
-- [ ] **Шаг 1:** установить пакет в окружение разработки (`pip install -e packages/session-mining`). `session-mining init session-mining` (предпросмотр → `--apply --if-hash`); `.gitignore` — `session-mining/out/`; `check` — 0.
-- [ ] **Шаг 2:** строка-указатель в `AGENTS.md`: «Разметка сессий: прочитай и выполняй `session-mining/skills/_system/context-mining/references/marking-protocol.md`; разбор сессий и дочерние скилы — `session-mining/CONTRACT.md`». Гейт todoc (linkcheck репозитория).
+- [x] **Шаг 1:** установить пакет в окружение разработки (`pip install -e packages/session-mining`). `session-mining init session-mining` (предпросмотр → `--apply --if-hash`); `.gitignore` — `session-mining/out/`; `check` — 0.
+- [x] **Шаг 2:** строка-указатель в `AGENTS.md`: «Разметка сессий: прочитай и выполняй `session-mining/skills/_system/context-mining/references/marking-protocol.md`; разбор сессий и дочерние скилы — `session-mining/CONTRACT.md`». Гейт todoc (linkcheck репозитория).
 - [ ] **Шаг 3: полевой прогон на реальных сессиях Kilo** (машина пользователя):
   1. Новая сессия в репозитории проверяется на `#session-…#` и парные метки, `marker_compliance` записывается.
   2. `find` находит сессию по id закрытого бага.
@@ -385,6 +386,36 @@ derived_from: ["ideas/context-marking-and-session-mining/context-marking-and-ses
 | С какой программой делаем разбор первой | Kilo Code |
 | Когда включать правило разметки в этом репозитории | Когда протокол будет готов и проверен (задача 8) |
 | Где живёт система | Отдельный модуль в этом репозитории (`packages/session-mining`), не импортирует todoc, выносится без правок кода |
+
+**Реализация (2026-12-04, основание — «приступай к реализации по итогу протестируй»):** идея → `planned`, план → `in_progress`, восемь записей задач `task:session-mining-*` созданы (`implements` → план).
+
+| Задача | Итог |
+|---|---|
+| 1. Каркас, `init`/`index`/`check` | `packages/session-mining/` (21 модуль, `click` + `skill-manager`), шаблон рабочей папки в `session_mining/data/workspace/`, JSON-конверт, предпросмотр → `--apply --if-hash` |
+| 2. Модель, `file`/`stdin`, `parse` | 29 полей события, форматы `kilo-export`/`jsonl`/`md`; эталоны в `tests/golden/kilo/`; повторный `parse` даёт те же байты (тест) |
+| 3. `segments`, `skill draft` | вердикты `success/failure/unknown`; черновик с Procedure/Verification/Pitfalls и `references/evidence.md`, раздел — через `suggest_sections`; `skill-manager validate --strict` и `check` — 0 |
+| 4. Драйвер Kilo | Реальный Kilo CLI 7.8.40 в песочнице + сценарная модель (`tools/mock_llm.py`): DDL и строки базы сохранены в фикстуры; база читается из копии, хеш до и после совпадает (тест); `kilo export` и база дают одинаковые события (тест) |
+| 5. Разметка | `marker new-session\|validate`, стек скилов по меткам и по загрузкам скилов без меток, `marker_compliance`; протокол — 27 строк |
+| 6. Метрики, детекторы, фид | 7 детекторов, `wasted_tokens` без двойного счёта, фид ≤ бюджета, вырезание секретов (7 встроенных правил + свои) |
+| 7. Системные скилы, `CONTRACT.md` | `context-mining` (+ `references/` протокол, модель события, эвристики), `analyze-session`, `flow-collector` |
+| 8. Включение | `session-mining/` в корне (`check` — 0), строка-указатель в `AGENTS.md`, `session-mining/out/` в `.gitignore` |
+
+**Гейт пакета:** 50 тестов, 100 % веток (1462 оператора, 454 ветви), `mypy --strict` — 0, `tools/check_isolated.py` — пройдено (копии пакета и skill-manager в чистом окружении, todoc не импортируется).
+
+**Полевой прогон в песочнице (реальный Kilo 7.8.40, сценарная модель):** `drivers` — kilo 7.8.40, 2 сессии; `find FIELD-RUN-2` находит новую сессию; `parse --with-children` — 13 событий; `stats` — 4 вызова, 2 упавших, `retry_rate` 0,25, токены харнеса 7057/255, `marker_compliance` 1,0; `findings` — `blind_retry` (шаги 5→7, 1373 токена, medium) и больше ничего; `feed` — 387 из 8000 токенов; `segments` — отрезок `todoc` с вердиктом `success`; `skill draft --section auto` в пустой папке честно отвечает `skill.section_ambiguous`, с `--section files` — предпросмотр двух файлов.
+
+**Отклонения от плана:**
+
+| Было в плане | Стало | Почему |
+|---|---|---|
+| Код `index.stale` | `skills.index_stale` (`index --check`) | Единый префикс с кодами skill-manager в `check` |
+| `dead_end`: ≥ 8 шагов без успешного изменения | ≥ 8 шагов без изменения, которые заканчивают сессию или требуют нового сообщения пользователя | Иначе разведка перед удачной правкой считалась тупиком (ложные находки на фикстуре) |
+| Цена потерянного шага — его токены | Его токены плюс доля шага модели, который его вызвал (`step_tokens`, только по счётчикам харнеса) | Вывод инструмента мал, основная цена — контекст, отправленный ради вызова |
+| Вырезание секретов в фиде и `session.md` | Во всех файлах `out/`, включая `steps.jsonl` и `session.json` | Субагент читает отдельные шаги из `steps.jsonl` |
+| `verify_patterns` — подстроки | Целые слова argv; вызовы справки (`--help`, `tree`) проверкой не считаются | `check` совпадал с `checkout` |
+| База Kilo открывается `mode=ro` | Открывается копия базы с `-wal`/`-shm`, оригинал не открывается вовсе | Надёжнее; хеш оригинала проверяется тестом |
+
+**Осталось (машина пользователя):** §1.4 — новая сессия Kilo в этом репозитории с метками после указателя; §1.5 — точность и полнота на трёх реальных сессиях, размеченных вручную; дочерний скил из реального успешного отрезка с согласия пользователя (шаг 3 задачи 8).
 
 ### 8.1. Аудит идеи против кода и внешних фактов (2026-12-03)
 
