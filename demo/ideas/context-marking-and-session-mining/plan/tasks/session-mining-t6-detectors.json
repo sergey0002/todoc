@@ -4,7 +4,7 @@
   "entity_type": "task",
   "title": "Задача 6: токены, метрики, детекторы, находки и фид",
   "source": "user",
-  "status": "open",
+  "status": "done",
   "created": "2026-12-03",
   "description": "План ideas/context-marking-and-session-mining/plan/context-marking-and-session-mining-implementation.md, раздел 5, Задача 6. Запуск — фраза пользователя «приступай к реализации по итогу протестируй».",
   "origin": {
@@ -19,5 +19,6 @@
       }
     }
   ],
-  "stage": "verified"
+  "stage": "verified",
+  "status_basis": "закрывай"
 }
