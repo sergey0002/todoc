@@ -66,7 +66,7 @@ body {
   grid-template:
     "top top top top" auto
     "left center center right" 1fr
-    "bottom bottom bottom bottom" auto
+    ". bottom ." auto
     / minmax(200px, 24%) 1fr minmax(220px, 22%) auto;
   gap: var(--sp-2);
   height: 100vh;
@@ -537,3 +537,41 @@ body {
 }
 .next-action:hover { border-style: solid; }
 .next-action--active { border-color: var(--accent); border-style: solid; color: var(--accent); }
+
+/* ── W8: нижние табы — Вывод / Диагностики / Терминал ── */
+
+.output-view__bar, .diagnostics-view__head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.output-view__filter { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 13px; cursor: pointer; }
+
+.output-view__row { margin-bottom: 2px; }
+.output-view__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-1);
+}
+.output-view__head:hover { background: var(--surface-2, rgba(127, 127, 127, 0.08)); }
+.output-view__head--error .output-view__meta { color: var(--danger, #b3261e); font-weight: 600; }
+.output-view__at { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--text-dim); flex: none; }
+.output-view__cmd { flex: 1; font-family: var(--font-mono, monospace); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.output-view__meta { font-size: 11px; color: var(--text-dim); flex: none; }
+
+.diagnostics-view__row { display: flex; align-items: baseline; gap: var(--sp-2); padding: 2px 0; font-size: 12px; }
+.diagnostics-view__msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diagnostics-view__path { font-family: var(--font-mono, monospace); font-size: 11px; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.terminal-view { display: flex; flex-direction: column; gap: var(--sp-2); height: 100%; min-height: 120px; }
+.terminal-view__log { flex: 1; overflow: auto; font-family: var(--font-mono, monospace); font-size: 12px; background: var(--surface-2, rgba(127, 127, 127, 0.04)); border-radius: var(--radius-2); padding: var(--sp-2); max-height: 16vh; }
+.terminal-view__input input { width: 100%; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--border); border-radius: var(--radius-1); background: transparent; color: inherit; font-family: var(--font-mono, monospace); font-size: 12px; box-sizing: border-box; }
+.terminal-line { padding: 1px 0; white-space: pre-wrap; word-break: break-word; }
+.terminal-cmd { color: var(--accent); }
+.terminal-suggested { color: var(--accent); }
+.terminal-note { color: var(--text-dim); font-size: 11px; }

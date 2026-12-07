@@ -66,6 +66,29 @@ if ($mode === 'wrongcmd') {
     ]);
     exit(0);
 }
+if ($mode === 'diag') {
+    if ($commandName === 'validate --all') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'validate --all'], 'result' => []],
+            'diagnostics' => [
+                ['code' => 'markdown.link.target_missing', 'severity' => 'error', 'message' => 'цель не найдена', 'path' => 'projects/todoc/HOME.md'],
+            ],
+        ]);
+        exit(0);
+    }
+    if ($commandName === 'stale') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'stale'], 'result' => ['items' => [
+                ['owner' => 'projects/todoc/HOME.md', 'severity' => 'warning', 'reason' => 'дрейф зависимости'],
+            ]]],
+        ]);
+        exit(0);
+    }
+    echo json_encode(['ok' => true, 'data' => ['meta' => ['command' => $commandName], 'result' => []]]);
+    exit(0);
+}
 if ($mode === 'inspector') {
     if ($commandName === 'docs read') {
         echo json_encode([
