@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: docs"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 12. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc docs edit`
+
+**Назначение:** Внести точечную правку в документ из скрипта по схеме предпросмотр → `--apply` с CAS.
 
 Review-first patch edit (preview default, --apply to write).
 
@@ -35,6 +37,8 @@ Review-first patch edit (preview default, --apply to write).
 Запись: `cli_command:todoc-docs-edit`.
 
 ## `todoc docs flow render`
+
+**Назначение:** Собрать витрину флоу (state machine, шаги, таблица решений, Mermaid) из записи `flow`/`agent_flow`.
 
 Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений, mermaid, lineage, термины.
 
@@ -55,6 +59,8 @@ Review-first patch edit (preview default, --apply to write).
 
 ## `todoc docs flow walk`
 
+**Назначение:** Пройти дерево решений флоу: ветви по приоритету и пути до терминалов — без записи.
+
 Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до терминалов.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -68,6 +74,8 @@ Review-first patch edit (preview default, --apply to write).
 Запись: `cli_command:todoc-docs-flow-walk`.
 
 ## `todoc docs links`
+
+**Назначение:** Найти битые локальные ссылки Markdown с координатами источника.
 
 Audit broken local Markdown links with source coordinates.
 
@@ -84,6 +92,8 @@ Audit broken local Markdown links with source coordinates.
 Запись: `cli_command:todoc-docs-links`.
 
 ## `todoc docs list`
+
+**Назначение:** Перечислить документы по типу, статусу, тегам и атрибутам — обзор «что есть и в каком состоянии».
 
 List current document metadata. Filter with --attr-NAME 'value1|value2'.
 
@@ -120,6 +130,8 @@ List current document metadata. Filter with --attr-NAME 'value1|value2'.
 
 ## `todoc docs move`
 
+**Назначение:** Перенести или переименовать документ с автоматической правкой входящих ссылок.
+
 Preview or apply a single Markdown move with automatic link rewrites.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -141,6 +153,8 @@ Preview or apply a single Markdown move with automatic link rewrites.
 Запись: `cli_command:todoc-docs-move`.
 
 ## `todoc docs new`
+
+**Назначение:** Создать документ из стартового шаблона его типа без риска перезаписи.
 
 Create a document from its type's starter template (create-only, no-overwrite).
 
@@ -165,6 +179,8 @@ Create a document from its type's starter template (create-only, no-overwrite).
 
 ## `todoc docs read`
 
+**Назначение:** Прочитать фрагмент документа (раздел, указатель, строки, колонки) в пределах бюджета.
+
 Bounded projection read (section/pointer/columns).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -186,6 +202,8 @@ Bounded projection read (section/pointer/columns).
 Запись: `cli_command:todoc-docs-read`.
 
 ## `todoc docs search`
+
+**Назначение:** Найти документы по тексту и метаданным с детерминированным ранжированием.
 
 Search document text or apply metadata filters with --attr-NAME 'value1|value2'.
 
@@ -218,6 +236,8 @@ Search document text or apply metadata filters with --attr-NAME 'value1|value2'.
 
 ## `todoc docs status`
 
+**Назначение:** Прочитать или сменить статус документа в пределах статусов его типа.
+
 Чтение/смена статуса md-документа: fm `status`, набор — allowed_statuses его doc_type.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -237,6 +257,8 @@ Search document text or apply metadata filters with --attr-NAME 'value1|value2'.
 
 ## `todoc docs suggest`
 
+**Назначение:** Подобрать папку для нового документа по заголовкам, тегам и псевдонимам папок.
+
 Rank folders using their declared titles, tags and aliases.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -255,6 +277,8 @@ Rank folders using their declared titles, tags and aliases.
 Запись: `cli_command:todoc-docs-suggest`.
 
 ## `todoc docs tree`
+
+**Назначение:** Получить компактное дерево папок и документов с курсором.
 
 Compact derived outline (folders + documents).
 

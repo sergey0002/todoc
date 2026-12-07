@@ -144,7 +144,7 @@
     "deprecated": false,
     "sha256": "sha256:c34cf477950f2eb0145df33bd6a0fbe038494fd3f2b8f8deff9f7806d2303937"
   },
-  "purpose": null,
+  "purpose": "Создать новую типизированную JSON-запись без риска перезаписи.",
   "examples": [],
   "relations": []
 }

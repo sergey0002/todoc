@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:2a557a9abe750d4e59594942fd1386895bebedf28dc154a5cbd7787d765c92a4"
   },
-  "purpose": null,
+  "purpose": "Проверить одну очередь: структура, инварианты, привязки.",
   "examples": [],
   "relations": []
 }

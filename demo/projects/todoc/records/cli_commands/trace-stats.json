@@ -116,7 +116,7 @@
     "deprecated": false,
     "sha256": "sha256:d476e34b8d8ea8ca9807b5b018d8603c2e321c7f05d8ea1cc08952e8450e4415"
   },
-  "purpose": null,
+  "purpose": "Посчитать статистику вызовов CLI: ошибки, обрезки, длительность, сессии.",
   "examples": [],
   "relations": []
 }

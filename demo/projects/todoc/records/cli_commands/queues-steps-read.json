@@ -93,7 +93,7 @@
     "deprecated": false,
     "sha256": "sha256:ba048299364d00eb2f2749dd3d3fdd41b11e26a444c08dc194b6bf3f54be3c04"
   },
-  "purpose": null,
+  "purpose": "Прочитать этап: определение, вычисленный статус, блокеры, попытки, инциденты.",
   "examples": [],
   "relations": []
 }

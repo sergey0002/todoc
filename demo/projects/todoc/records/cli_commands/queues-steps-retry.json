@@ -133,7 +133,7 @@
     "deprecated": false,
     "sha256": "sha256:54284f18b768f7ea676b8e52c6a0436f50ddb272a2efed2ae3d088b399bb03ac"
   },
-  "purpose": null,
+  "purpose": "Повторить упавший или отменённый этап.",
   "examples": [],
   "relations": []
 }

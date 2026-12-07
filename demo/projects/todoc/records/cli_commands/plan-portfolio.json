@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:aad8617293f81a09ca31122b3f256f54ab5eefd3dadf5ef205ab5dd4f458528d"
   },
-  "purpose": null,
+  "purpose": "Увидеть сквозной статус планов и идей через общие фазы и расхождения покрытия.",
   "examples": [],
   "relations": []
 }

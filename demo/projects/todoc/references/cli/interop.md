@@ -19,6 +19,8 @@ tags: [reference, generated]
 
 ## `todoc interop export`
 
+**Назначение:** Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.
+
 Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`

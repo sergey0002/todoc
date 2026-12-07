@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:de858b212b7e58f4ba0804132ba11fb4ac32905337a6e7902c29da5c7f5a61c1"
   },
-  "purpose": null,
+  "purpose": "Прочитать запись изменения вместе с его дельтами.",
   "examples": [],
   "relations": []
 }

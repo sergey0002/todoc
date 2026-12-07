@@ -108,7 +108,7 @@
     "deprecated": false,
     "sha256": "sha256:7fe39cf5a72068be477cd3f49b975299edf167861caf5b83c2bec04832e397fb"
   },
-  "purpose": null,
+  "purpose": "Создать очередь работ из черновика.",
   "examples": [],
   "relations": []
 }

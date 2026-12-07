@@ -96,7 +96,7 @@
     "deprecated": false,
     "sha256": "sha256:3036451c085e048bd66de65ba8dbfc92da28271adfc4f40987a4aff15f19858e"
   },
-  "purpose": null,
+  "purpose": "Прочитать исходник скила с метаданными в пределах бюджета.",
   "examples": [],
   "relations": []
 }

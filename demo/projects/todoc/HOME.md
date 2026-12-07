@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1535 | 1080 |
+| проект `todoc` | 1538 | 1081 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1877** | **1319** |
+| **весь `demo/`** (`todoc status`) | **1880** | **1320** |
 
 | Показатель | Значение |
 |---|---|
@@ -140,9 +140,11 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 `todoc-capture` / `todoc-plan` / `todoc-execute` / `todoc-transitions` / `todoc-backlog` и
 [`queue-builder`](../core/harness/skills/process/queue-builder/SKILL.md) — составление живой очереди
 работ с человеком через `todoc queues`, и [`flow-runner`](../core/harness/skills/process/flow-runner/SKILL.md) —
-пошаговое прохождение агентного флоу через `todoc flows step`; восемь флоу
+пошаговое прохождение агентного флоу через `todoc flows step`; девять флоу
 (`idea-prep`, `triz`, `brainstorm`, `deep-research`, `karpathy-wiki`, сквозной флоу разработки
-`dev-lifecycle` с подфлоу `plan-audit` и `task-exec`) в `records/agent_flows/`,
+`dev-lifecycle` с подфлоу `plan-audit`, `task-exec` и
+[`todoc-doc-sync`](flows/agent/doc-sync.md) — синхронизация документации кода по скилу проекта
+[`docs/code-docs-maintainer`](harness/skills/docs/code-docs-maintainer/SKILL.md)) в `records/agent_flows/`,
 витрины — в `flows/agent/` (`doc_type: agentflow_doc`); тип `idea` предлагает подготовку идеи,
 штурм и сквозной флоу, `plan` — проверку свежести и выполнение задачи, `task` — выполнение задачи,
 `research_report` — исследование и сборку вики) + 6 скилов волнового планирования в

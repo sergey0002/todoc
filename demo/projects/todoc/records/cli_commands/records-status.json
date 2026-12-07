@@ -132,7 +132,7 @@
     "deprecated": false,
     "sha256": "sha256:b6d63718387a344f2ecf32530155af13cf552c19a4526fd6fa0f61449863ddf7"
   },
-  "purpose": null,
+  "purpose": "Прочитать или сменить поле `status` записи.",
   "examples": [],
   "relations": []
 }

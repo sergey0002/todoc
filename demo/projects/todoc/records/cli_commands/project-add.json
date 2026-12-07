@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:103a335527f009feedded1b7d3b548aaf526bb27434ee880879b495178de426f"
   },
-  "purpose": null,
+  "purpose": "Добавить проекты в окно чтения, не меняя фокус.",
   "examples": [],
   "relations": []
 }

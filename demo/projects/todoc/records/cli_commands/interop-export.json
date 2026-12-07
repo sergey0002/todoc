@@ -128,7 +128,7 @@
     "deprecated": false,
     "sha256": "sha256:9dd1c3a34987fde7a1dd9a3e3fb99a71dc6896cc2aa82af7b169580ed9ee7f33"
   },
-  "purpose": null,
+  "purpose": "Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.",
   "examples": [],
   "relations": []
 }

@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: trace"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 3. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc trace clear`
+
+**Назначение:** Удалить операционный журнал вызовов и его ротации по схеме предпросмотр → применение.
 
 Review-first removal of operational log and rotated backups.
 
@@ -33,6 +35,8 @@ Review-first removal of operational log and rotated backups.
 Запись: `cli_command:todoc-trace-clear`.
 
 ## `todoc trace stats`
+
+**Назначение:** Посчитать статистику вызовов CLI: ошибки, обрезки, длительность, сессии.
 
 Aggregate operational trace statistics (errors, truncation, duration, sessions).
 
@@ -51,6 +55,8 @@ Aggregate operational trace statistics (errors, truncation, duration, sessions).
 Запись: `cli_command:todoc-trace-stats`.
 
 ## `todoc trace tail`
+
+**Назначение:** Посмотреть последние записи операционного журнала вызовов CLI.
 
 Bounded newest-first tail of operational CLI trace entries.
 

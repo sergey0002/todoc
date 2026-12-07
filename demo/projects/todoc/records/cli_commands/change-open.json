@@ -132,7 +132,7 @@
     "deprecated": false,
     "sha256": "sha256:356d70c1c41a44105de3615777fdb4c1a1c27b6efa772bb44fafb8201d0c13f4"
   },
-  "purpose": null,
+  "purpose": "Начать изменение: завести запись `change` и снять базовую линию затрагиваемых файлов.",
   "examples": [],
   "relations": []
 }

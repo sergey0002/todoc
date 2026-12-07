@@ -132,7 +132,7 @@
     "deprecated": false,
     "sha256": "sha256:f5b8071cbaae29aa6a5c821923dc30eeaf65645e097e78c85c5551e4bfaa85c9"
   },
-  "purpose": null,
+  "purpose": "Точечно откатить одно ребро связи по ревизиям журнала.",
   "examples": [],
   "relations": []
 }

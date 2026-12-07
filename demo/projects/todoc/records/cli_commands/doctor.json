@@ -127,7 +127,7 @@
     "deprecated": false,
     "sha256": "sha256:d41eec9d08862f501d7adbea327bba452c242b7f50510d041241da70f5b23e08"
   },
-  "purpose": null,
+  "purpose": "Проверить производный индекс и при необходимости починить его.",
   "examples": [],
   "relations": []
 }

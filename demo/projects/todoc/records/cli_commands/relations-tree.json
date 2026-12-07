@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:8fd01be82e32b27c4264be09005981df840f9cf2b64576d5c9886128e1723b8f"
   },
-  "purpose": null,
+  "purpose": "Обойти связи страницами с контекстом предков.",
   "examples": [],
   "relations": []
 }

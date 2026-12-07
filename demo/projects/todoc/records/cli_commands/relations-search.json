@@ -216,7 +216,7 @@
     "deprecated": false,
     "sha256": "sha256:e044b09cc6ab68e1617b4d9be597f201575d41bbc3d44ce86ba352912ebe36fa"
   },
-  "purpose": null,
+  "purpose": "Найти всё, что связано с набором документов или записей: связи, упоминания, `related`, `covers`.",
   "examples": [],
   "relations": []
 }

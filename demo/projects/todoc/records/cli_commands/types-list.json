@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:6ddbc327f9d0db7110c2807eba870d99e21d3affbf61804f472b9421c9bae289"
   },
-  "purpose": null,
+  "purpose": "Перечислить зарегистрированные типы с видом и описанием.",
   "examples": [],
   "relations": []
 }

@@ -19,6 +19,8 @@ tags: [reference, generated]
 
 ## `todoc skills attach`
 
+**Назначение:** Подключить диспетчер-скил todoc к платформе агента одной точкой входа.
+
 Диспетчер-скил todoc → одна точка входа для любого агента.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -36,6 +38,8 @@ tags: [reference, generated]
 Запись: `cli_command:todoc-skills-attach`.
 
 ## `todoc skills import`
+
+**Назначение:** Импортировать чужие скилы офлайн из папок со SKILL.md.
 
 Офлайн-импорт чужих скилов: папки со SKILL.md, обвязка пакетов не переносится.
 
@@ -58,6 +62,8 @@ tags: [reference, generated]
 
 ## `todoc skills read`
 
+**Назначение:** Прочитать исходник скила с метаданными в пределах бюджета.
+
 Read one bounded skill source and its metadata.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -73,6 +79,8 @@ Read one bounded skill source and its metadata.
 Запись: `cli_command:todoc-skills-read`.
 
 ## `todoc skills tree`
+
+**Назначение:** Выбрать скил по оглавлению хранилища, собранному на лету.
 
 Оглавление хранилища скилов на лету (live-scan, без индекса — P1).
 

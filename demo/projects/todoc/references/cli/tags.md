@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: tags"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 2. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc tags list`
+
+**Назначение:** Увидеть каталог тегов с числом документов, записей, папок и зеркал.
 
 Tag catalog: each tag with counts of documents, records, folders and JSON mirrors (read-only).
 
@@ -35,6 +37,8 @@ Tag catalog: each tag with counts of documents, records, folders and JSON mirror
 Запись: `cli_command:todoc-tags-list`.
 
 ## `todoc tags set`
+
+**Назначение:** Задать, добавить или убрать теги документа, записи или папки.
 
 Set, add or remove tags of a document, record or folder (preview by default).
 

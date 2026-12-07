@@ -107,7 +107,7 @@
     "deprecated": false,
     "sha256": "sha256:36c13957ed7b4262b3992fe1f4ee7db842e905267d45cc024832f352992ae2a6"
   },
-  "purpose": null,
+  "purpose": "Применить поддерживаемое исправление диагностики по схеме предпросмотр → `--apply`.",
   "examples": [],
   "relations": []
 }

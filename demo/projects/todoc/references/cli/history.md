@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: history"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 3. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc history adopt`
+
+**Назначение:** Взять текущее состояние файлов базовой линией журнала истории (миграция старого датасета).
 
 Миграция: снимок текущего состояния как базовая линия журнала.
 
@@ -35,6 +37,8 @@ tags: [reference, generated]
 
 ## `todoc history export`
 
+**Назначение:** Выгрузить резервную копию журнала и снимков истории в новую папку.
+
 Preview a backup manifest and export it into a new directory.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -51,6 +55,8 @@ Preview a backup manifest and export it into a new directory.
 Запись: `cli_command:todoc-history-export`.
 
 ## `todoc history gc`
+
+**Назначение:** Уплотнить историю: удалить события и снимки по плану очистки.
 
 Удаляет события и снимки согласно плану очистки.
 

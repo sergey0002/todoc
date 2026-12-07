@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:3c7b5ef91b5d1ae4ca45ce70b1141ef41aa584c24c0d044b3a171d5d15cd11e3"
   },
-  "purpose": null,
+  "purpose": "Найти битые локальные ссылки Markdown с координатами источника.",
   "examples": [],
   "relations": []
 }

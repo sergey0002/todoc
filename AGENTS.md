@@ -159,8 +159,13 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    и фактический вывод команд, не числа в README. Обнаружил расхождение —
    обнови документ и/или заведи баг-репорт (см. BUG-003 как пример).
 
-6. **Гейты перед коммитом.** Изменения данных: `validate --root demo --project todoc --all`
-   = 0 диагностик + `tools/linkcheck.py` (0 битых). Изменения кода `src/`:
+6. **Гейты перед коммитом.** Изменения данных: `validate --root demo --all`
+   = 0 диагностик (флага `--project` у `validate` нет — проверяется весь датасет)
+   + `tools/linkcheck.py` (0 битых). Документация кода — после любого изменения `src/`
+   и перед коммитом: `tools/gen_code_docs.py all --check` и `counters --check` (exit 0),
+   `todoc stale --root demo --project todoc` = 0; при расхождении — скил
+   `docs/code-docs-maintainer` и флоу `agent_flow:todoc-doc-sync` (канон —
+   `demo/projects/todoc/notes/agent-contract.md` → «Документация кода»). Изменения кода `src/`:
    полный `pytest` и гейт покрытия 100% (`coverage run --branch …`,
    `coverage report --fail-under=100`) — это проектное правило, падение
    останавливает коммит. Гейты запускаются локально: CI (GitHub Actions,

@@ -91,7 +91,7 @@
     "deprecated": false,
     "sha256": "sha256:18e85b62e95b28a2b077649a9cb9c29c3ce86ddc5423c73574df06e4a2dacd43"
   },
-  "purpose": null,
+  "purpose": "Сравнить две ревизии файла или ревизию с текущим состоянием.",
   "examples": [],
   "relations": []
 }

@@ -144,7 +144,7 @@
     "deprecated": false,
     "sha256": "sha256:81f3817c1d42c0f023b4ab09ab1ae5955774ab8c3e96c361dc52506072ae10d5"
   },
-  "purpose": null,
+  "purpose": "Просмотреть типизированные связи и упоминания вокруг сущности.",
   "examples": [],
   "relations": []
 }

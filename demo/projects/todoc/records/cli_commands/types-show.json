@@ -56,7 +56,7 @@
     "deprecated": false,
     "sha256": "sha256:bb6cef5bf55574fd55ca7c58ee20c132460a1fc104ce45ee0723a6ae79328e41"
   },
-  "purpose": null,
+  "purpose": "Прочитать дескриптор одного типа.",
   "examples": [],
   "relations": []
 }

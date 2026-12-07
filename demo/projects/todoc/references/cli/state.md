@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: state"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -19,6 +19,8 @@ tags: [reference, generated]
 
 ## `todoc state get`
 
+**Назначение:** Прочитать переменную агентского стейта сессии.
+
 Прочитать переменную стейта (value: null — не установлена).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -30,6 +32,8 @@ tags: [reference, generated]
 Запись: `cli_command:todoc-state-get`.
 
 ## `todoc state list`
+
+**Назначение:** Перечислить переменные агентского стейта датасета.
 
 List dataset-scoped session variables.
 
@@ -48,6 +52,8 @@ List dataset-scoped session variables.
 
 ## `todoc state set`
 
+**Назначение:** Установить переменную агентского стейта (предпросмотр или запись).
+
 Показать или применить изменение переменной стейта.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -65,6 +71,8 @@ List dataset-scoped session variables.
 Запись: `cli_command:todoc-state-set`.
 
 ## `todoc state unset`
+
+**Назначение:** Удалить переменную агентского стейта (предпросмотр или запись).
 
 Показать или применить удаление переменной стейта.
 

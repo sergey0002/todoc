@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:5e4e1e65e6387f2fe572ca9529df9f0b8ea232b64d5f341c726d8c86f543a196"
   },
-  "purpose": null,
+  "purpose": "Детерминированно сверить изменение на полноту, корректность и согласованность перед закрытием.",
   "examples": [],
   "relations": []
 }

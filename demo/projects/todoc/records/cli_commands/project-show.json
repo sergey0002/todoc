@@ -31,7 +31,7 @@
     "deprecated": false,
     "sha256": "sha256:7aedbee6e015f703d7beb3451eaa3d05371851b440b0c351b2dde367239f2cf5"
   },
-  "purpose": null,
+  "purpose": "Узнать текущее окно чтения: раскладку, фокус, активные проекты и источник настройки.",
   "examples": [],
   "relations": []
 }

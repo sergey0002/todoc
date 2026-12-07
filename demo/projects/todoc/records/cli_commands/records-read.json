@@ -72,7 +72,7 @@
     "deprecated": false,
     "sha256": "sha256:aae2072a4ffeb465723e1878ce01b23bc17217665e708bc50f7a502e2053fb00"
   },
-  "purpose": null,
+  "purpose": "Прочитать одну запись и ссылки на её источники.",
   "examples": [],
   "relations": []
 }

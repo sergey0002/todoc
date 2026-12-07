@@ -116,7 +116,7 @@
     "deprecated": false,
     "sha256": "sha256:e45c55edf3bc67bb5ea219f6348dfd3ea10c7dc358bb6c0ccffdba54c1967754"
   },
-  "purpose": null,
+  "purpose": "Сгенерировать справочник по типам датасета.",
   "examples": [],
   "relations": []
 }

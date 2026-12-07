@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:0b3cec45f73a53a07b5e7e1260b3f8c6ed8ca0e853b401b90cb52f41c7b5662e"
   },
-  "purpose": null,
+  "purpose": "Перенести плоский датасет в раскладку `projects/` одной транзакцией.",
   "examples": [],
   "relations": []
 }

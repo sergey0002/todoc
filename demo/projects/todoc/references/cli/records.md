@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: records"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 8. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc records aggregate`
+
+**Назначение:** Посчитать сумму числового поля записей по группам с единицами и источниками.
 
 Sum a numeric field with units and source records for each group.
 
@@ -40,6 +42,8 @@ Sum a numeric field with units and source records for each group.
 
 ## `todoc records create`
 
+**Назначение:** Создать новую типизированную JSON-запись без риска перезаписи.
+
 Create-only new JSON record (preview default).
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -60,6 +64,8 @@ Create-only new JSON record (preview default).
 
 ## `todoc records edit`
 
+**Назначение:** Внести структурированную правку в запись по схеме предпросмотр → `--apply`.
+
 Preview or apply a structured patch to a typed record.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -76,6 +82,8 @@ Preview or apply a structured patch to a typed record.
 Запись: `cli_command:todoc-records-edit`.
 
 ## `todoc records list`
+
+**Назначение:** Перечислить записи по типу и фильтрам.
 
 List records with optional filters.
 
@@ -106,6 +114,8 @@ List records with optional filters.
 
 ## `todoc records query`
 
+**Назначение:** Выполнить сохранённый запрос по записям с дополнительными условиями.
+
 Run a saved QuerySpec and optional metadata conditions.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -131,6 +141,8 @@ Run a saved QuerySpec and optional metadata conditions.
 
 ## `todoc records read`
 
+**Назначение:** Прочитать одну запись и ссылки на её источники.
+
 Read one record and its source references.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -144,6 +156,8 @@ Read one record and its source references.
 Запись: `cli_command:todoc-records-read`.
 
 ## `todoc records status`
+
+**Назначение:** Прочитать или сменить поле `status` записи.
 
 Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.
 
@@ -163,6 +177,8 @@ Read one record and its source references.
 Запись: `cli_command:todoc-records-status`.
 
 ## `todoc records undo-relation`
+
+**Назначение:** Точечно откатить одно ребро связи по ревизиям журнала.
 
 Точечный откат ребра из ревизий журнала (preview по умолчанию).
 

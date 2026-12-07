@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:da1e7971be99e889e46ebb821ae45fe798246b7bfe2de67f846f995ae14a87a4"
   },
-  "purpose": null,
+  "purpose": "Получить короткую сводку здоровья датасета и общие диагностики.",
   "examples": [],
   "relations": []
 }

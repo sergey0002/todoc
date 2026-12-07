@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:todoc-doc-sync",
+  "entity_type": "agent_flow",
+  "title": "Синхронизация документации кода",
+  "description": "После изменения кода todoc вернуть документацию кода в согласие с кодом: факты генератора, пробелы покрытия, устаревшая проза (обновить или подтвердить дрейф), счётчики и гейты. Когда: задача или PR меняет src/todoc или packages/*/src, либо упали gen_code_docs.py --check или todoc stale.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "изменения",
+    "факты",
+    "проза",
+    "гейты",
+    "готово"
+  ],
+  "outcomes": [
+    "документация кода актуальна"
+  ],
+  "tags": [
+    "docs",
+    "code-docs",
+    "staleness",
+    "lifecycle"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "changes",
+        "type": "action",
+        "prompt": "Собери изменения кода: база — коммит начала задачи; git diff --stat <база>..HEAD -- src packages; документы, упоминающие изменённые файлы, — todoc stale --root KB --project todoc --git-range <база>..HEAD --path projects/todoc.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "regen",
+        "type": "action",
+        "prompt": "Перегенерируй факты: tools/gen_code_docs.py all --check (exit 1 — расхождение), затем tools/gen_code_docs.py all. Генератор пишет только facts записей и витрины references/ и сам вызывает todoc sync --apply.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "gaps",
+        "type": "action",
+        "prompt": "Закрой пробелы: tools/gen_code_docs.py coverage --project todoc --details. Новый код — cause/fix в записи и подсказка в data/guidance/ru.json; новый модуль — responsibility в записи и module_doc в code/<слой>/ с derived_from на #/facts; новая команда — упоминание в рецепте или учебнике.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "q-stale",
+        "type": "question",
+        "prompt": "todoc stale --root KB --project todoc показывает устаревшие документы (staleness.dependency_changed)?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-prose",
+        "type": "question",
+        "prompt": "Документ зависит от изменившихся фактов. Обновить прозу или подтвердить, что изменение её не касается?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "update"
+        }
+      },
+      {
+        "id": "update",
+        "type": "action",
+        "prompt": "Поправь текст документа по диффу кода, затем todoc sync --root KB --apply <путь> и todoc stale --root KB --reanchor <путь> (предпросмотр, затем --apply --if-hash <plan_hash>).",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "ack",
+        "type": "action",
+        "prompt": "Подтверди дрейф: todoc stale --root KB --ack <путь> --reason \"<почему изменение не влияет на текст>\" (предпросмотр, затем --apply --if-hash <хэш из предпросмотра>).",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "gates",
+        "type": "action",
+        "prompt": "Счётчики и гейты: tools/gen_code_docs.py counters; todoc validate --root KB --all; tools/linkcheck.py; tools/gen_code_docs.py all --check и counters --check; git diff --check.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/code-docs-maintainer"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Документация кода согласована с кодом: факты свежие, устаревшей прозы нет, гейты зелёные.",
+        "props": {
+          "check": "todoc stale --root KB --project todoc"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "changes",
+        "to": "regen",
+        "priority": 1
+      },
+      {
+        "from": "regen",
+        "to": "gaps",
+        "priority": 1
+      },
+      {
+        "from": "gaps",
+        "to": "q-stale",
+        "priority": 1
+      },
+      {
+        "from": "q-stale",
+        "to": "q-prose",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-stale",
+        "to": "gates",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "q-prose",
+        "to": "update",
+        "priority": 1,
+        "when": "обновить прозу",
+        "hint": "смысл кода изменился"
+      },
+      {
+        "from": "q-prose",
+        "to": "ack",
+        "priority": 2,
+        "when": "подтвердить дрейф",
+        "hint": "косметика: переименование, строки"
+      },
+      {
+        "from": "update",
+        "to": "q-stale",
+        "priority": 1
+      },
+      {
+        "from": "ack",
+        "to": "q-stale",
+        "priority": 1
+      },
+      {
+        "from": "gates",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

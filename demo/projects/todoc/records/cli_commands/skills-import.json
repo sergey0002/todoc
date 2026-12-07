@@ -153,7 +153,7 @@
     "deprecated": false,
     "sha256": "sha256:e4b9dc56db62f1d91a14f79f47ccdc9d34698e2a31962226c83f793078bd3c6b"
   },
-  "purpose": null,
+  "purpose": "Импортировать чужие скилы офлайн из папок со SKILL.md.",
   "examples": [],
   "relations": []
 }

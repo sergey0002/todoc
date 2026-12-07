@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:5d3b5daa7e65984caf6a2e00fa9735f99c802654f0cc4d8cda1b6fc97673f45d"
   },
-  "purpose": null,
+  "purpose": "Заменить окно чтения целиком: фокус и активные проекты.",
   "examples": [],
   "relations": []
 }

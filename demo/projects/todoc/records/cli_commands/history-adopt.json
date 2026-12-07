@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:21e3574dd6b9c3c6de3bc105abe3df6b4e61d68d7bf72115e40385c251621d40"
   },
-  "purpose": null,
+  "purpose": "Взять текущее состояние файлов базовой линией журнала истории (миграция старого датасета).",
   "examples": [],
   "relations": []
 }

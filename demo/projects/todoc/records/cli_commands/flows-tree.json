@@ -144,7 +144,7 @@
     "deprecated": false,
     "sha256": "sha256:9bf5b839d553ea2b1e0effba559f2893e2be246cb3aa9f43f97fb1399d8c4d05"
   },
-  "purpose": null,
+  "purpose": "Выбрать агентный флоу: что делает каждый и когда его применять.",
   "examples": [],
   "relations": []
 }

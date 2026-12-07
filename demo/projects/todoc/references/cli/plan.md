@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: plan"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -19,6 +19,8 @@ tags: [reference, generated]
 
 ## `todoc plan apply`
 
+**Назначение:** Применить сохранённый предпросмотр (`--save-plan`) или пакетный план SDK позже, с проверкой CAS.
+
 Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -32,6 +34,8 @@ Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
 Запись: `cli_command:todoc-plan-apply`.
 
 ## `todoc plan bind`
+
+**Назначение:** Привязать идеи к плану волны: `covers`, якоря `derived_from` и статус идей одним вызовом.
 
 Bind ideas to a plan: covers, derived_from anchors and optional idea status (preview by default).
 
@@ -51,6 +55,8 @@ Bind ideas to a plan: covers, derived_from anchors and optional idea status (pre
 Запись: `cli_command:todoc-plan-bind`.
 
 ## `todoc plan portfolio`
+
+**Назначение:** Увидеть сквозной статус планов и идей через общие фазы и расхождения покрытия.
 
 Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).
 

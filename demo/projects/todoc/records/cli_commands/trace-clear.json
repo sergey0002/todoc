@@ -80,7 +80,7 @@
     "deprecated": false,
     "sha256": "sha256:7380e7aec9d33047d0dacd475b5ca1db729fe24cf3fdd52c28c5935cc0e09369"
   },
-  "purpose": null,
+  "purpose": "Удалить операционный журнал вызовов и его ротации по схеме предпросмотр → применение.",
   "examples": [],
   "relations": []
 }

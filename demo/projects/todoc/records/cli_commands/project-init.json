@@ -128,7 +128,7 @@
     "deprecated": false,
     "sha256": "sha256:8776c6fc6254e87de2eca4a6bf49988d52b56f37453ccf3e8389f987846d057d"
   },
-  "purpose": null,
+  "purpose": "Создать каркас нового проекта `projects/<slug>/`.",
   "examples": [],
   "relations": []
 }

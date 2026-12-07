@@ -157,7 +157,7 @@
     "deprecated": false,
     "sha256": "sha256:073cd390448196a81cb69152261a34634edeb9f6d550a44851fc646d5276da80"
   },
-  "purpose": null,
+  "purpose": "Выбрать скил по оглавлению хранилища, собранному на лету.",
   "examples": [],
   "relations": []
 }

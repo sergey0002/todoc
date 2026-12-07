@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:64ff2a1e1b3bd4c99dac1a4e28852a3d0ef828b7be2951361688acceee83bc4f"
   },
-  "purpose": null,
+  "purpose": "Прочитать переменную агентского стейта сессии.",
   "examples": [],
   "relations": []
 }

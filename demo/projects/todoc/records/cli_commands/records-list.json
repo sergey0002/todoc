@@ -252,7 +252,7 @@
     "deprecated": false,
     "sha256": "sha256:1867616f6e380d9d18faa15ef860f154b1b14b3ecf54a42401b927a93f39e488"
   },
-  "purpose": null,
+  "purpose": "Перечислить записи по типу и фильтрам.",
   "examples": [],
   "relations": []
 }

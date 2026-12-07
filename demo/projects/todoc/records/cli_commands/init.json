@@ -126,7 +126,7 @@
     "deprecated": false,
     "sha256": "sha256:a4988d3b0a4841a489330699d776b346368aa6c918a94a2bd5b2a8cc3e3aa618"
   },
-  "purpose": null,
+  "purpose": "Создать управляющую папку `.todoc/` в новом датасете, не трогая данные.",
   "examples": [],
   "relations": []
 }

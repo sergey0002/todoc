@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: flows"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 4. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc flows clone`
+
+**Назначение:** Сделать агентный флоу из бизнес-флоу или копию существующего агентного флоу.
 
 Агентный флоу из бизнес-флоу (или копия агентного): граф, состояния, исходы; превью по умолчанию.
 
@@ -37,6 +39,8 @@ tags: [reference, generated]
 
 ## `todoc flows step`
 
+**Назначение:** Пройти агентный флоу по одному шагу: узел, скил, проверка, варианты и квиз для пользователя.
+
 Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз на ask-user.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -50,6 +54,8 @@ tags: [reference, generated]
 Запись: `cli_command:todoc-flows-step`.
 
 ## `todoc flows tree`
+
+**Назначение:** Выбрать агентный флоу: что делает каждый и когда его применять.
 
 Оглавление агентных флоу: что делает каждый и когда применять (по пути).
 
@@ -70,6 +76,8 @@ tags: [reference, generated]
 Запись: `cli_command:todoc-flows-tree`.
 
 ## `todoc flows types install`
+
+**Назначение:** Установить пакет типа `agent_flow` в существующий датасет.
 
 Установить пакет типа agent_flow (только отсутствующий; изменённый — конфликт).
 

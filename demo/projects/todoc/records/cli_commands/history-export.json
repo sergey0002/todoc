@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:a1bea655aef7d530ec1cc6bd2c461a00a712075e0983b689dd63b5312eb56d82"
   },
-  "purpose": null,
+  "purpose": "Выгрузить резервную копию журнала и снимков истории в новую папку.",
   "examples": [],
   "relations": []
 }

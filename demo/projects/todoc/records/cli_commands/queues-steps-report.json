@@ -133,7 +133,7 @@
     "deprecated": false,
     "sha256": "sha256:cab1ad4558da4e380112af1420614f0f47458f221a820d97d87b5888d36a9874"
   },
-  "purpose": null,
+  "purpose": "Сообщить фактический результат попытки, начатой до паузы или отмены.",
   "examples": [],
   "relations": []
 }

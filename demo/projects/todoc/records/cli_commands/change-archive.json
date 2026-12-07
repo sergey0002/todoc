@@ -120,7 +120,7 @@
     "deprecated": false,
     "sha256": "sha256:27fa6a8190cf3deea874040fbcd291e3f13b67562eae18547c2dc31f5479dcc7"
   },
-  "purpose": null,
+  "purpose": "Убрать завершённое изменение в архив `changes/archive/`, сохранив его записи и дельты.",
   "examples": [],
   "relations": []
 }

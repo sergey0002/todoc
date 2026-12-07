@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:dca78a3e84af9120152305555c49caac620384b1e6ba669a9108aefe103cd36e"
   },
-  "purpose": null,
+  "purpose": "Найти активные и архивные изменения по статусу и другим фильтрам.",
   "examples": [],
   "relations": []
 }

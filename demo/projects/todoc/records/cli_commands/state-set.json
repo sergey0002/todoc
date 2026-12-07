@@ -116,7 +116,7 @@
     "deprecated": false,
     "sha256": "sha256:3aa55306573d86dd350cac7c865bd58537d284cbdb654a998cad9fba3197cdb2"
   },
-  "purpose": null,
+  "purpose": "Установить переменную агентского стейта (предпросмотр или запись).",
   "examples": [],
   "relations": []
 }

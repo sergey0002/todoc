@@ -176,7 +176,7 @@
     "deprecated": false,
     "sha256": "sha256:07b7fad1d064117d60bccb37409972217b49be984545bbbc5b76216e5627196d"
   },
-  "purpose": null,
+  "purpose": "Просмотреть события истории записи по файлу, изменению или тегу, от новых к старым.",
   "examples": [],
   "relations": []
 }

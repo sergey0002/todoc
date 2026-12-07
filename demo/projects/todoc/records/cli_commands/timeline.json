@@ -115,7 +115,7 @@
     "deprecated": false,
     "sha256": "sha256:df247f3f7bb958f7e63b7d53dc630e46cfd09921c84af1fb8808ea7800891342"
   },
-  "purpose": null,
+  "purpose": "Просмотреть события журнала и интервалы фактов в хронологическом порядке.",
   "examples": [],
   "relations": []
 }

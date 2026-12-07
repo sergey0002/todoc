@@ -72,7 +72,7 @@
     "deprecated": false,
     "sha256": "sha256:56895b0c83ff263c96db5e0a581222fecadd8e60a9380cb1a8fcf764c2849e3c"
   },
-  "purpose": null,
+  "purpose": "Вернуть цели изменения к его базовой линии, если применение оказалось ошибкой.",
   "examples": [],
   "relations": []
 }

@@ -143,7 +143,7 @@
     "deprecated": false,
     "sha256": "sha256:f4a2b6efa20663ad79457a30cdd4fad363b978021e6c7d79ef7298dffd576fab"
   },
-  "purpose": null,
+  "purpose": "Финализировать прямую правку файлов: `updated`, история, индекс, проверка.",
   "examples": [],
   "relations": []
 }

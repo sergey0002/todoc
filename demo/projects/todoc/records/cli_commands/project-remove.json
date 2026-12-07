@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:98c367e71af670f466b38fca72071d8d2d77e0f3f8a4e91e16eb0bd4e357d825"
   },
-  "purpose": null,
+  "purpose": "Убрать проекты из окна чтения.",
   "examples": [],
   "relations": []
 }

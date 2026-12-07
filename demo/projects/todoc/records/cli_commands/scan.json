@@ -30,7 +30,7 @@
     "deprecated": false,
     "sha256": "sha256:99b1baf86d7733bf3fb2e60bc0aa9c3943c826f8b4b79f1bdbd9068e7e5ce0c1"
   },
-  "purpose": null,
+  "purpose": "Обойти датасет детерминированно без записи индекса — проверить, что увидит todoc.",
   "examples": [],
   "relations": []
 }

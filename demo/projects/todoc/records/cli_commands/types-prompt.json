@@ -68,7 +68,7 @@
     "deprecated": false,
     "sha256": "sha256:0e018d2258353357ee7efed5ac55bc38ea71bbf841008e5cdf80c3dbcdbb465b"
   },
-  "purpose": null,
+  "purpose": "Получить стартовую инструкцию типа для операции чтения, создания, правки или удаления.",
   "examples": [],
   "relations": []
 }

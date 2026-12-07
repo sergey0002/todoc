@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: relations"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 3. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc relations graph`
+
+**Назначение:** Просмотреть типизированные связи и упоминания вокруг сущности.
 
 Browse directed typed relations and source mentions.
 
@@ -38,6 +40,8 @@ Browse directed typed relations and source mentions.
 Запись: `cli_command:todoc-relations-graph`.
 
 ## `todoc relations search`
+
+**Назначение:** Найти всё, что связано с набором документов или записей: связи, упоминания, `related`, `covers`.
 
 Набор документов или записей и всё, что с ними связано (связи, упоминания, related, covers).
 
@@ -64,6 +68,8 @@ Browse directed typed relations and source mentions.
 Запись: `cli_command:todoc-relations-search`.
 
 ## `todoc relations tree`
+
+**Назначение:** Обойти связи страницами с контекстом предков.
 
 Return a page of relation traversal with ancestor context.
 

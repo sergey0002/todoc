@@ -133,7 +133,7 @@
     "deprecated": false,
     "sha256": "sha256:43ddd83228960fc0505a17a46ea6960b432cc495e6f47ca76e734e783529faf3"
   },
-  "purpose": null,
+  "purpose": "Принять решение по инциденту этапа: перенаправить, повторить или остановить.",
   "examples": [],
   "relations": []
 }

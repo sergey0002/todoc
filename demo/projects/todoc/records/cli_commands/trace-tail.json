@@ -176,7 +176,7 @@
     "deprecated": false,
     "sha256": "sha256:7cec6c2b2bca9d9f7f03f4c79fb909f4c3199e37923bbb7849732d3aad8a5d14"
   },
-  "purpose": null,
+  "purpose": "Посмотреть последние записи операционного журнала вызовов CLI.",
   "examples": [],
   "relations": []
 }

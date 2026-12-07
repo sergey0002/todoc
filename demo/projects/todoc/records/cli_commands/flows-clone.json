@@ -120,7 +120,7 @@
     "deprecated": false,
     "sha256": "sha256:c849489131e0007616a63116ce5f8c8374335befee4dbb193db9089a20f07da7"
   },
-  "purpose": null,
+  "purpose": "Сделать агентный флоу из бизнес-флоу или копию существующего агентного флоу.",
   "examples": [],
   "relations": []
 }

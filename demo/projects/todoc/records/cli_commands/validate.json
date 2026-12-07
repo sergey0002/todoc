@@ -55,7 +55,7 @@
     "deprecated": false,
     "sha256": "sha256:bdd565070670a8b1a08d1bab656f108557effad43c8cef4592a011598d5b898f"
   },
-  "purpose": null,
+  "purpose": "Получить подробный отчёт о нарушениях: файл, правило, место.",
   "examples": [],
   "relations": []
 }

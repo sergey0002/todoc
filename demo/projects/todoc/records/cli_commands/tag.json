@@ -127,7 +127,7 @@
     "deprecated": false,
     "sha256": "sha256:b3dbf9a9ba489257cb4167ffef6523be73289564861183b4604c310572e9e2e0"
   },
-  "purpose": null,
+  "purpose": "Поставить метку релиза на ревизию истории.",
   "examples": [],
   "relations": []
 }

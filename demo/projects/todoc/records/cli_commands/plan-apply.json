@@ -72,7 +72,7 @@
     "deprecated": false,
     "sha256": "sha256:39843e321f320331f6a193c5d47c6a634939b5558f05c101949ac9f4ce967b5b"
   },
-  "purpose": null,
+  "purpose": "Применить сохранённый предпросмотр (`--save-plan`) или пакетный план SDK позже, с проверкой CAS.",
   "examples": [],
   "relations": []
 }

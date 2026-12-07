@@ -132,7 +132,7 @@
     "deprecated": false,
     "sha256": "sha256:06b781af8eb2e636d45f4466175a5a823bb6e79bdd68bc4b85608335d7d3524d"
   },
-  "purpose": null,
+  "purpose": "Прочитать или сменить статус документа в пределах статусов его типа.",
   "examples": [],
   "relations": []
 }

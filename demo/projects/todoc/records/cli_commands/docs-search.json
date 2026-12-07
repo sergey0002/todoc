@@ -276,7 +276,7 @@
     "deprecated": false,
     "sha256": "sha256:daf64c823c9cee4885f428854cf55e45aa5f0b4e401b2984c99b3bb48779ff14"
   },
-  "purpose": null,
+  "purpose": "Найти документы по тексту и метаданным с детерминированным ранжированием.",
   "examples": [],
   "relations": []
 }

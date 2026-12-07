@@ -129,7 +129,7 @@
     "deprecated": false,
     "sha256": "sha256:dc09f0f806735cc1a2e5a1c4d2641437fd459aadcc709c3c00d0e0c30b2efab4"
   },
-  "purpose": null,
+  "purpose": "Собрать витрину флоу (state machine, шаги, таблица решений, Mermaid) из записи `flow`/`agent_flow`.",
   "examples": [],
   "relations": []
 }

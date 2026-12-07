@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:f7efa356ec26874096acb6065e9e80f537de4ca0c8120ef3a7293104e89d4315"
   },
-  "purpose": null,
+  "purpose": "Создать дескриптор нового типа документа, записи, папки или связи.",
   "examples": [],
   "relations": []
 }

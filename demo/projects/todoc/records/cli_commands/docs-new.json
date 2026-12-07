@@ -180,7 +180,7 @@
     "deprecated": false,
     "sha256": "sha256:3857d0ca7ea1efd08b1da6b8791599930f2be9279344d395187e8ffe4dc5e042"
   },
-  "purpose": null,
+  "purpose": "Создать документ из стартового шаблона его типа без риска перезаписи.",
   "examples": [],
   "relations": []
 }

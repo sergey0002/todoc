@@ -152,7 +152,7 @@
     "deprecated": false,
     "sha256": "sha256:a5d9ed310845d980989b9efb026f9084e0a90ed7e1053742cb0ee89217b499f8"
   },
-  "purpose": null,
+  "purpose": "Посчитать сумму числового поля записей по группам с единицами и источниками.",
   "examples": [],
   "relations": []
 }

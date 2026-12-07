@@ -68,7 +68,7 @@
     "deprecated": false,
     "sha256": "sha256:e9bb5aa6022c4f48c8b72485477e999e5cbba3a98e3b3a1a0df1cc663abd3281"
   },
-  "purpose": null,
+  "purpose": "Узнать, какие этапы очереди готовы к старту, или почему готовых нет.",
   "examples": [],
   "relations": []
 }

@@ -80,7 +80,7 @@
     "deprecated": false,
     "sha256": "sha256:a118e0dc496aa7935283567dcf451bbf4a217ed738654e8858e10f609f5d63be"
   },
-  "purpose": null,
+  "purpose": "Прочитать сводку очереди: статус, прогресс, условия завершения.",
   "examples": [],
   "relations": []
 }

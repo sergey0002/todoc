@@ -154,6 +154,14 @@
         }
       },
       {
+        "id": "doc-sync",
+        "type": "subflow",
+        "prompt": "Синхронизировать документацию кода, если задачи меняли src/ (факты, устаревшая проза, гейты); без изменений кода шаг проходится сразу.",
+        "props": {
+          "flow_id": "agent_flow:todoc-doc-sync"
+        }
+      },
+      {
         "id": "q-close",
         "type": "question",
         "prompt": "Сводка готовности в 4 пунктах: что сделано, проверки, отклонения, что осталось вне скоупа. Закрываем?",
@@ -286,9 +294,14 @@
       },
       {
         "from": "q-gaps",
-        "to": "q-close",
+        "to": "doc-sync",
         "priority": 2,
         "when": "нет"
+      },
+      {
+        "from": "doc-sync",
+        "to": "q-close",
+        "priority": 1
       },
       {
         "from": "add-tasks",

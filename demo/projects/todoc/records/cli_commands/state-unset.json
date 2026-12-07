@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:950276185fdc786b22addd65cfe8dede0b2fa5fccd0df686fd89d5b329ff8ab2"
   },
-  "purpose": null,
+  "purpose": "Удалить переменную агентского стейта (предпросмотр или запись).",
   "examples": [],
   "relations": []
 }

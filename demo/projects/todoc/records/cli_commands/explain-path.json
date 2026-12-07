@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:ada841971ee4f63af01e29bd79786d565629421c98bac121585908a34918ac50"
   },
-  "purpose": null,
+  "purpose": "Узнать, какой тип и каким правилом назначен пути — файлу или папке.",
   "examples": [],
   "relations": []
 }

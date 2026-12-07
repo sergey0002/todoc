@@ -30,7 +30,7 @@
     "deprecated": false,
     "sha256": "sha256:ae7f21025c03bfd9bdb9053227e3d2bf3ec0b6d564ec89653a84fc3f3d766b8c"
   },
-  "purpose": null,
+  "purpose": "Получить быстрый снимок состояния датасета: счётчики и индекс.",
   "examples": [],
   "relations": []
 }

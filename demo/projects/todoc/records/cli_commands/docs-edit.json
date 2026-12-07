@@ -108,7 +108,7 @@
     "deprecated": false,
     "sha256": "sha256:957ea8e28db439bc4eed33b68451cd213117eb28fded97178125b213081c3fa6"
   },
-  "purpose": null,
+  "purpose": "Внести точечную правку в документ из скрипта по схеме предпросмотр → `--apply` с CAS.",
   "examples": [],
   "relations": []
 }

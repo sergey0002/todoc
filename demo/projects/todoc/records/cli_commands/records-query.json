@@ -204,7 +204,7 @@
     "deprecated": false,
     "sha256": "sha256:f12d1af29828e753a2d35f2512c3d18c4aa611523bb06c21c5a0ebfee1cdec90"
   },
-  "purpose": null,
+  "purpose": "Выполнить сохранённый запрос по записям с дополнительными условиями.",
   "examples": [],
   "relations": []
 }

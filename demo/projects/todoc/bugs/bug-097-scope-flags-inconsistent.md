@@ -19,7 +19,7 @@ tags: ["bugs", "bug-report", "projects", "scope", "cli"]
 | Поле | Значение |
 |---|---|
 | Bug ID | BUG-097 |
-| Компонент | engine: CLI (`tags list`, `plan portfolio`, `skills attach`) |
+| Компонент | engine: CLI (`tags list`, `plan portfolio`, `skills attach`, `status`, `docs flow render/walk`, `docs links/suggest`) |
 | Обнаружено | 2026-12-06 — правка примеров AGENTS.md под раскладку projects |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux; демо в раскладке projects (5 проектов, ~560 документов); ветка `arena/cb2cea85-todoc` |
 
@@ -63,3 +63,10 @@ tags: ["bugs", "bug-report", "projects", "scope", "cli"]
 
 - 2026-12-06 — найден; в AGENTS.md флаг у этих команд убран.
 - 2026-12-06 — то же у `status`: `status --root demo --all-projects` → `usage.error` (`No such option`); счётчики `status` всегда по всему датасету.
+- 2026-12-07 — обратный вариант того же разрыва у `docs flow render`/`docs flow walk`: флагов окна нет,
+  а окно по умолчанию (`core`) применяется — запись проекта не видна. Шаги:
+  `todoc docs flow render --root demo --id agent_flow:todoc-doc-sync` → `docs.flow_not_found`;
+  с `--project todoc` → `usage.error` (`No such option '--project'`); работает только
+  `TODOC_PROJECT=todoc todoc docs flow render …`. Так же без флагов окна `docs links` и
+  `docs suggest` (сужение — только `--within`). Список команд для теста по дереву Click из
+  «Предложения» дополняется этими четырьмя.

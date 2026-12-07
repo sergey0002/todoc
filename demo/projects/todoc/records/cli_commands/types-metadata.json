@@ -55,7 +55,7 @@
     "deprecated": false,
     "sha256": "sha256:13527a0c1b0c165a3745b84b50325b0e5675e34b06ee38e66ec6897f7301d8dd"
   },
-  "purpose": null,
+  "purpose": "Предпросмотреть подключение общей схемы метаданных документов.",
   "examples": [],
   "relations": []
 }

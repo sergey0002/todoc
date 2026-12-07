@@ -179,7 +179,7 @@
     "deprecated": false,
     "sha256": "sha256:8b2a0b1abc526dc5a7e0885d9901e97284d27769e21df91c624dfb1fefd4ef5a"
   },
-  "purpose": null,
+  "purpose": "Превратить разросшийся документ или запись в одноимённую папку-домен с `.config.json`.",
   "examples": [],
   "relations": []
 }

@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: note
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [notes, note, контракт, агента]
 ---
 
@@ -188,6 +188,29 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - Шаг: `todoc flows step --root demo --id agent_flow:<slug> --save-cursor`, дальше `--at <вариант>`; без `--id` — продолжение с сохранённого курсора `flow.active`. На `auto` решайте сами, на `ask-user` задавайте квиз из `quiz.options` с пометкой «[Рекомендуется]»; `check` терминала не пропускается.
 - Сквозной флоу разработки `agent_flow:dev-lifecycle` (у типа `idea`) ведёт фичу от идеи до закрытия через подфлоу `agent_flow:plan-audit` и `agent_flow:task-exec` (у типов `plan` и `task`). Задачи плана живут в папке плана (`todoc records create … --path <папка плана>/tasks/<задача>.json`); внутри цикла задача получает только `stage: verified`, а `done` задачам, плану и идее ставится один раз после фразы пользователя.
 - Бизнес-процесс внешней системы остаётся записью `flow`; свой агентный флоу на его основе — `todoc flows clone` (preview → `--apply --if-hash`).
+
+## Документация кода
+
+Документация кода todoc живёт в проекте `todoc` и делится на факты и прозу:
+
+- **Факты** пишет только генератор `tools/gen_code_docs.py`: объект `facts` записей
+  `cli_command`, `diagnostic_code`, `code_module`, `config_option`, `test_suite` и витрины
+  `references/cli/*.md`, `references/diagnostics.md` (`generated: true`). Руками их не правят.
+- **Проза** — человеческие поля записей (`purpose`, `cause`/`fix`, `responsibility`,
+  `invariants`, `gotchas`) и документы: `module_doc` в `code/<слой>/<модуль>.md`, `spec_doc`,
+  `architecture/arc42.md`, ADR в `adr/`, рецепты и учебники в `user/`. Документ зависит от
+  фактов через `derived_from` с якорем на фрагмент (`…/code_modules/<slug>.json#/facts@sha256:…`).
+- **После любого изменения `src/`** — скил `docs/code-docs-maintainer`
+  (`todoc skills read --root demo --project todoc --path docs/code-docs-maintainer/SKILL.md`)
+  или пошагово флоу `agent_flow:todoc-doc-sync` (подфлоу `dev-lifecycle` перед закрытием):
+  `gen_code_docs.py all` → `coverage --project todoc` → `todoc stale --project todoc` → правка
+  прозы и `stale --reanchor` либо `stale --ack --reason` → `counters` → гейты.
+- **Гейт перед коммитом:** `gen_code_docs.py all --check` и `counters --check` — exit 0;
+  `todoc stale --root demo --project todoc` = 0; `validate --root demo --all` = 0; linkcheck 0.
+- Новый код ошибки сразу получает `cause`/`fix` в записи и подсказку в
+  `src/todoc/data/guidance/ru.json`; новый модуль — `responsibility` и `module_doc`.
+- Витрины флоу (`docs flow render`) видят только окно проектов; флагов окна у команды нет
+  (BUG-097) — запускайте её с `TODOC_PROJECT=todoc`.
 
 ## Связи
 

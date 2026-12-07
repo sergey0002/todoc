@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: change"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 8. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc change apply`
+
+**Назначение:** Применить дельты изменения ко всем целям одной транзакцией «всё или ничего» после проверки плана.
 
 Bundle-транзакция: без --apply показывает план, с --apply пишет всё или ничего.
 
@@ -34,6 +36,8 @@ Bundle-транзакция: без --apply показывает план, с --
 Запись: `cli_command:todoc-change-apply`.
 
 ## `todoc change archive`
+
+**Назначение:** Убрать завершённое изменение в архив `changes/archive/`, сохранив его записи и дельты.
 
 Показывает план архивации и применяет его по --apply.
 
@@ -53,6 +57,8 @@ Bundle-транзакция: без --apply показывает план, с --
 
 ## `todoc change list`
 
+**Назначение:** Найти активные и архивные изменения по статусу и другим фильтрам.
+
 List active and archived changes, with filters applied before pagination.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -69,6 +75,8 @@ List active and archived changes, with filters applied before pagination.
 Запись: `cli_command:todoc-change-list`.
 
 ## `todoc change open`
+
+**Назначение:** Начать изменение: завести запись `change` и снять базовую линию затрагиваемых файлов.
 
 Открывает изменение и снимает базовую линию.
 
@@ -89,6 +97,8 @@ List active and archived changes, with filters applied before pagination.
 
 ## `todoc change revert`
 
+**Назначение:** Вернуть цели изменения к его базовой линии, если применение оказалось ошибкой.
+
 Откат применения к базовой линии изменения. Без --apply — только план.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -103,6 +113,8 @@ List active and archived changes, with filters applied before pagination.
 
 ## `todoc change show`
 
+**Назначение:** Прочитать запись изменения вместе с его дельтами.
+
 Запись изменения и её дельты.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -115,6 +127,8 @@ List active and archived changes, with filters applied before pagination.
 
 ## `todoc change validate`
 
+**Назначение:** Проверить до применения, что дельты ложатся на живое состояние: цель, якорь, базовый хэш, структура результата.
+
 Применимость дельт к живому состоянию: цель, якорь, base_hash, структура после.
 
 - эффект `preview`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -126,6 +140,8 @@ List active and archived changes, with filters applied before pagination.
 Запись: `cli_command:todoc-change-validate`.
 
 ## `todoc change verify`
+
+**Назначение:** Детерминированно сверить изменение на полноту, корректность и согласованность перед закрытием.
 
 Completeness / correctness / coherence — детерминированно, без модели.
 

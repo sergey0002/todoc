@@ -107,7 +107,7 @@
     "deprecated": false,
     "sha256": "sha256:4afc3ce6df78a2f2ddf58af7a52cd06c4f5b60dc48d1e249678b141ade4c0ad6"
   },
-  "purpose": null,
+  "purpose": "Внести структурированную правку в запись по схеме предпросмотр → `--apply`.",
   "examples": [],
   "relations": []
 }

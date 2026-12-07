@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:298dabe182755b6ab051142d111d0bbb646fc4047dc7e140c60beac85a17fdb0"
   },
-  "purpose": null,
+  "purpose": "Сменить проект записи по умолчанию (фокус).",
   "examples": [],
   "relations": []
 }

@@ -80,7 +80,7 @@
     "deprecated": false,
     "sha256": "sha256:53842d0e6b9ccb0d6df30db1a41760c6cea6107e84e346752603ff1194ce9865"
   },
-  "purpose": null,
+  "purpose": "Перечислить проекты датасета с паспортом и маркерами окна.",
   "examples": [],
   "relations": []
 }

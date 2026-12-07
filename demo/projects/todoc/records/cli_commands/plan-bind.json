@@ -128,7 +128,7 @@
     "deprecated": false,
     "sha256": "sha256:6a2f953ad7bdd191ba1e38957d3978e6b436c98f39b34d01b29fbe278e3e6e51"
   },
-  "purpose": null,
+  "purpose": "Привязать идеи к плану волны: `covers`, якоря `derived_from` и статус идей одним вызовом.",
   "examples": [],
   "relations": []
 }

@@ -56,7 +56,7 @@
     "deprecated": false,
     "sha256": "sha256:d16ab5667499bfaa8181f304d147b6bd071e7caab539b419c27d2772b059c4b8"
   },
-  "purpose": null,
+  "purpose": "Проверить, исключён ли путь каскадом `.todocignore` или системными правилами, и каким правилом.",
   "examples": [],
   "relations": []
 }

@@ -68,7 +68,7 @@
     "deprecated": false,
     "sha256": "sha256:8f65e4642631a7e552934cbdf5a2d34dd70498d2deeeacc1b7b625ecef1e9717"
   },
-  "purpose": null,
+  "purpose": "Пересобрать производный индекс из файлов (предпросмотр или публикация).",
   "examples": [],
   "relations": []
 }

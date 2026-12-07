@@ -67,7 +67,7 @@
     "deprecated": false,
     "sha256": "sha256:4a3b77fb40e66cbcba5e6678310c3413fc405325265d7306a12f2d1305d57e87"
   },
-  "purpose": null,
+  "purpose": "Прочитать содержимое файла на ревизии истории.",
   "examples": [],
   "relations": []
 }

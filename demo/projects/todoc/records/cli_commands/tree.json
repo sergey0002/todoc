@@ -203,7 +203,7 @@
     "deprecated": false,
     "sha256": "sha256:e9957b574a1d0b798ccf0810c4f38e2e266d77efc0148282ba62d826a46264ac"
   },
-  "purpose": null,
+  "purpose": "Получить дерево только из папок и файлов нужных типов со схлопнутыми промежуточными папками.",
   "examples": [],
   "relations": []
 }

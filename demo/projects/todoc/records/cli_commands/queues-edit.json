@@ -120,7 +120,7 @@
     "deprecated": false,
     "sha256": "sha256:fd552f4fbe303a1bf1019765fbf8ecbe88424819511412f458ad2d148902a3be"
   },
-  "purpose": null,
+  "purpose": "Изменить структуру очереди работ операциями в одной ревизии.",
   "examples": [],
   "relations": []
 }

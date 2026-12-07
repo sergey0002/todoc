@@ -79,7 +79,7 @@
     "deprecated": false,
     "sha256": "sha256:b180ac7b2000223709a7fbcb6fd813d6413afb5e6be59e1fc24444763c8d7a1d"
   },
-  "purpose": null,
+  "purpose": "Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета.",
   "examples": [],
   "relations": []
 }

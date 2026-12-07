@@ -616,12 +616,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ### Задача 24: скил и флоу сопровождения документации
 
-- [ ] Скил `docs/code-docs-maintainer` (`agent_skill`): после изменения кода —
+- [x] Скил `docs/code-docs-maintainer` (`agent_skill`): после изменения кода —
   `stale --git-range <base>..HEAD --path projects/todoc` → `gen_code_docs.py all` →
   `--check` → правка прозы по `stale` → `stale --reanchor` → `validate`/`linkcheck`.
-- [ ] `agent_flow:doc-sync` (узлы шагов скила, развилка ask-user «обновить прозу / подтвердить
+- [x] `agent_flow:doc-sync` (узлы шагов скила, развилка ask-user «обновить прозу / подтвердить
   `stale --ack`»), витрина `flows/agent/doc-sync.md`; подключить к `dev-lifecycle` как подфлоу.
-- [ ] Обновить `notes/agent-contract.md` (раздел «Документация кода») и `AGENTS.md` (гейт `--check`).
+- [x] Обновить `notes/agent-contract.md` (раздел «Документация кода») и `AGENTS.md` (гейт `--check`).
 
 ## 6. Definition of Done
 
@@ -773,3 +773,22 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   ссылками на все 93 документа. Остаётся пробел `commands_without_purpose` = 108 — поле `purpose`
   записей `cli_command` планом не назначено ни одной задаче; пользовательский текст на каждую
   команду уже есть (`commands_without_user_doc` = 0).
+- `2026-12-07` — **задача 24 исполнена.** Скил `docs/code-docs-maintainer` положен в слой
+  проекта `projects/todoc/harness/skills/` (а не в `core`: он завязан на `tools/gen_code_docs.py`
+  этого репозитория); `skills tree --project todoc` его видит. Флоу создан через
+  `records create` и получил id `agent_flow:todoc-doc-sync` — в раскладке `projects` движок
+  добавляет к id новой записи префикс проекта (`namespace_record_id`), старые флоу созданы до
+  миграции и префикса не имеют. Флоу: изменения → факты → пробелы → развилка `stale` →
+  ask-user «обновить прозу / подтвердить дрейф» → гейты; подключён к `dev-lifecycle` подфлоу
+  между `q-gaps` («нет») и `q-close`; витрины `flows/agent/doc-sync.md` и `dev-lifecycle.md`
+  перерендерены. `docs flow render` не видит записи проекта без `TODOC_PROJECT=todoc` и не
+  принимает `--project` — дописано в BUG-097 вместе с `docs links`/`docs suggest` (этим
+  закрыт вопрос о ссылках на BUG-097 в трёх пользовательских документах). `AGENTS.md` §6:
+  гейт `validate` исправлен (`--project` у него нет), добавлены `gen_code_docs.py all --check`,
+  `counters --check` и `stale`; `notes/agent-contract.md` — раздел «Документация кода».
+  Проба DoD на рабочей копии (без PR): в `src/todoc/domain/projects.py` добавлена публичная
+  функция → `gen_code_docs.py all --check` назвал `records/code_modules/domain-projects.json`
+  → после `all` команда `stale --project todoc` дала `stale: 1`,
+  `staleness.dependency_changed` на `code/domain/projects.md`; правка откачена.
+  Заодно заполнены `purpose` у 108 записей `cli_command` — `coverage --project todoc` теперь
+  без пробелов.

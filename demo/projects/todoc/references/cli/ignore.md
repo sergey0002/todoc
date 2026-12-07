@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: ignore"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 1. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc ignore check`
+
+**Назначение:** Проверить, исключён ли путь каскадом `.todocignore` или системными правилами, и каким правилом.
 
 Проверить, какие пути исключены каскадом .todocignore или системными правилами.
 

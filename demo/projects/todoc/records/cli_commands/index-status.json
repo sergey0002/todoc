@@ -31,7 +31,7 @@
     "deprecated": false,
     "sha256": "sha256:4a726b23bdd9e07016fec84b326449ddbfe24b71a58356a599f06f7ad2e4151d"
   },
-  "purpose": null,
+  "purpose": "Узнать состояние производного индекса: свежий, устаревший, повреждённый.",
   "examples": [],
   "relations": []
 }

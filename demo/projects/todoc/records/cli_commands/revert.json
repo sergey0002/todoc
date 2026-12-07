@@ -131,7 +131,7 @@
     "deprecated": false,
     "sha256": "sha256:e153121c495135f1dd15c122f0c4e5a479825f14cf47950d5fa70a677ba3590f"
   },
-  "purpose": null,
+  "purpose": "Откатить файл или операцию к ревизии новым событием истории.",
   "examples": [],
   "relations": []
 }

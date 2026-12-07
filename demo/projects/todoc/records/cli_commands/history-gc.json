@@ -117,7 +117,7 @@
     "deprecated": false,
     "sha256": "sha256:8231f7e2d60801825faab6b5c846ccd590acf6d408c0e3afb4bee159d032538d"
   },
-  "purpose": null,
+  "purpose": "Уплотнить историю: удалить события и снимки по плану очистки.",
   "examples": [],
   "relations": []
 }

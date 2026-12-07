@@ -81,7 +81,7 @@
     "deprecated": false,
     "sha256": "sha256:123224f06c36781ff24dff623472074c9a8a17a8cfcab37dd77f3a9acea9535d"
   },
-  "purpose": null,
+  "purpose": "Установить пакет типа `agent_flow` в существующий датасет.",
   "examples": [],
   "relations": []
 }

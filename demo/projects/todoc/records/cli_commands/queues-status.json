@@ -132,7 +132,7 @@
     "deprecated": false,
     "sha256": "sha256:8eb8bb45cd3c2e2bf27a30072c6487f4c5c0e46cd222888d3e1fc52c75438ef6"
   },
-  "purpose": null,
+  "purpose": "Прочитать или сменить статус очереди работ.",
   "examples": [],
   "relations": []
 }

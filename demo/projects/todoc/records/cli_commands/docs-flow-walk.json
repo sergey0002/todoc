@@ -69,7 +69,7 @@
     "deprecated": false,
     "sha256": "sha256:167a89e39589c49327ac1563b065f2c9c44447767cc745a6cf559f8920a17dd7"
   },
-  "purpose": null,
+  "purpose": "Пройти дерево решений флоу: ветви по приоритету и пути до терминалов — без записи.",
   "examples": [],
   "relations": []
 }

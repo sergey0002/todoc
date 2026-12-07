@@ -116,7 +116,7 @@
     "deprecated": false,
     "sha256": "sha256:f621a0649fac79a9abae6fd163fbaf632895e511cc16bb6a0d2627c79acc7eeb"
   },
-  "purpose": null,
+  "purpose": "Перечислить очереди работ со статусом, ревизией и прогрессом.",
   "examples": [],
   "relations": []
 }

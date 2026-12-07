@@ -93,7 +93,7 @@
     "deprecated": false,
     "sha256": "sha256:9872974dcfdd0a7c0741b87be552bc8ef511356700f937bac2c04af46cba0de5"
   },
-  "purpose": null,
+  "purpose": "Установить пакет типа `work_queue` в существующий датасет.",
   "examples": [],
   "relations": []
 }

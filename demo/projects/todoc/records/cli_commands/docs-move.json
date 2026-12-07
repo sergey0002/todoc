@@ -168,7 +168,7 @@
     "deprecated": false,
     "sha256": "sha256:4e252c19fa426712c68cbb6f5bcda5aaef26e65ebde2a99feae7fbf05b663cfa"
   },
-  "purpose": null,
+  "purpose": "Перенести или переименовать документ с автоматической правкой входящих ссылок.",
   "examples": [],
   "relations": []
 }

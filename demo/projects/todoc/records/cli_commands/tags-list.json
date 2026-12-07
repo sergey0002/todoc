@@ -104,7 +104,7 @@
     "deprecated": false,
     "sha256": "sha256:d58c9e607884acc748c5db47c4c5e8044da2d9324c84ba6b967f77b1fcb5a901"
   },
-  "purpose": null,
+  "purpose": "Увидеть каталог тегов с числом документов, записей, папок и зеркал.",
   "examples": [],
   "relations": []
 }

@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: команды верхнего уров
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 21. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc blame`
+
+**Назначение:** Узнать, какие события истории меняли файл или его раздел и когда — перед правкой чужого текста или при разборе регрессии.
 
 List changes to a file or one of its sections.
 
@@ -37,6 +39,8 @@ List changes to a file or one of its sections.
 
 ## `todoc check`
 
+**Назначение:** Получить короткую сводку здоровья датасета и общие диагностики.
+
 Short health summary + general diagnostics (multi-root isolated).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -49,6 +53,8 @@ Short health summary + general diagnostics (multi-root isolated).
 
 ## `todoc check-config`
 
+**Назначение:** Проверить конфигурацию датасета (дескрипторы типов, правила) до работы с данными.
+
 Validate dataset configs before use.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -56,6 +62,8 @@ Validate dataset configs before use.
 Запись: `cli_command:todoc-check-config`.
 
 ## `todoc context`
+
+**Назначение:** Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета.
 
 Весь контекст задачи одним вызовом, в пределах бюджета в символах.
 
@@ -72,6 +80,8 @@ Validate dataset configs before use.
 
 ## `todoc diff`
 
+**Назначение:** Сравнить две ревизии файла или ревизию с текущим состоянием.
+
 Разница между двумя ревизиями файла; без rev_b — против текущего состояния.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -87,6 +97,8 @@ Validate dataset configs before use.
 Запись: `cli_command:todoc-diff`.
 
 ## `todoc doctor`
+
+**Назначение:** Проверить производный индекс и при необходимости починить его.
 
 Report checks and optionally repair the derived index.
 
@@ -107,6 +119,8 @@ Report checks and optionally repair the derived index.
 
 ## `todoc explain-path`
 
+**Назначение:** Узнать, какой тип и каким правилом назначен пути — файлу или папке.
+
 Show resolved type/rule for a path — документы И папки (с .config.json-метой предка).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -118,6 +132,8 @@ Show resolved type/rule for a path — документы И папки (с .con
 Запись: `cli_command:todoc-explain-path`.
 
 ## `todoc fix`
+
+**Назначение:** Применить поддерживаемое исправление диагностики по схеме предпросмотр → `--apply`.
 
 Preview/apply a supported fix (review-first).
 
@@ -135,6 +151,8 @@ Preview/apply a supported fix (review-first).
 Запись: `cli_command:todoc-fix`.
 
 ## `todoc folderize`
+
+**Назначение:** Превратить разросшийся документ или запись в одноимённую папку-домен с `.config.json`.
 
 Превратить документ или запись в одноимённую папку с .config.json (preview → --apply).
 
@@ -159,6 +177,8 @@ Preview/apply a supported fix (review-first).
 
 ## `todoc init`
 
+**Назначение:** Создать управляющую папку `.todoc/` в новом датасете, не трогая данные.
+
 Create portable .todoc/ control files (never scans/moves user data).
 
 - эффект `read`; область `no-root`; форматы `json`, `table`, `markdown`
@@ -177,6 +197,8 @@ Create portable .todoc/ control files (never scans/moves user data).
 Запись: `cli_command:todoc-init`.
 
 ## `todoc log`
+
+**Назначение:** Просмотреть события истории записи по файлу, изменению или тегу, от новых к старым.
 
 List matching history events in reverse journal order.
 
@@ -201,6 +223,8 @@ List matching history events in reverse journal order.
 
 ## `todoc revert`
 
+**Назначение:** Откатить файл или операцию к ревизии новым событием истории.
+
 Откат файла к ревизии. Без --apply — только план (review-first).
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -220,6 +244,8 @@ List matching history events in reverse journal order.
 
 ## `todoc scan`
 
+**Назначение:** Обойти датасет детерминированно без записи индекса — проверить, что увидит todoc.
+
 Deterministic traversal without writing indexes.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -227,6 +253,8 @@ Deterministic traversal without writing indexes.
 Запись: `cli_command:todoc-scan`.
 
 ## `todoc show`
+
+**Назначение:** Прочитать содержимое файла на ревизии истории.
 
 Содержимое файла на ревизии (или текущее, если rev не задан).
 
@@ -241,6 +269,8 @@ Deterministic traversal without writing indexes.
 Запись: `cli_command:todoc-show`.
 
 ## `todoc stale`
+
+**Назначение:** Найти прозу, устаревшую из-за изменившихся источников, подтвердить дрейф или переякорить.
 
 Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011).
 
@@ -266,6 +296,8 @@ Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (
 
 ## `todoc status`
 
+**Назначение:** Получить быстрый снимок состояния датасета: счётчики и индекс.
+
 Quick state snapshot (distinct from doctor).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -273,6 +305,8 @@ Quick state snapshot (distinct from doctor).
 Запись: `cli_command:todoc-status`.
 
 ## `todoc sync`
+
+**Назначение:** Финализировать прямую правку файлов: `updated`, история, индекс, проверка.
 
 Finalize direct file edits: bump updated, record history, refresh index, and validate.
 
@@ -294,6 +328,8 @@ Finalize direct file edits: bump updated, record history, refresh index, and val
 
 ## `todoc tag`
 
+**Назначение:** Поставить метку релиза на ревизию истории.
+
 Метка на ревизии: привязка истории к релизу.
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -313,6 +349,8 @@ Finalize direct file edits: bump updated, record history, refresh index, and val
 
 ## `todoc timeline`
 
+**Назначение:** Просмотреть события журнала и интервалы фактов в хронологическом порядке.
+
 List journal events and fact intervals in chronological order.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
@@ -330,6 +368,8 @@ List journal events and fact intervals in chronological order.
 Запись: `cli_command:todoc-timeline`.
 
 ## `todoc tree`
+
+**Назначение:** Получить дерево только из папок и файлов нужных типов со схлопнутыми промежуточными папками.
 
 Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты.
 
@@ -355,6 +395,8 @@ List journal events and fact intervals in chronological order.
 Запись: `cli_command:todoc-tree`.
 
 ## `todoc validate`
+
+**Назначение:** Получить подробный отчёт о нарушениях: файл, правило, место.
 
 Detailed file/rule/location report.
 
