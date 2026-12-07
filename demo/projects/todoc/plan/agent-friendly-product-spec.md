@@ -6,16 +6,17 @@ lang: ru
 created: 2026-12-07
 updated: 2026-12-07
 status: "active"
-status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Редакция 4 — «в заметки неподтверждённые переходят, notes — это новый тип папки и файла»; план приведён к скилу todoc-plan (идея, derived_from, covers). Удаление exports/ решено владельцем («Удалить файлы и тип»)"
+status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Редакция 4 — «в заметки неподтверждённые переходят, notes — это новый тип папки и файла»; план приведён к скилу todoc-plan (идея, derived_from, covers). Удаление exports/ решено владельцем («Удалить файлы и тип»). Редакция 5 — тип note и «1 да используй план как идею». Утверждён владельцем 2026-12-07: «да да» (маршрут Full Portfolio, хребет architecture-spine)"
 tags: ["plan", "sdd", "spec", "code-map", "state", "notes", "traceability", "agent-docs"]
 derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Предложение@sha256:747587ce9e694cbed57f7eeee9e8032ba7c6184018e57a13eaada6aeb9928385"]
 covers: ["doc:projects/todoc/ideas/agent-code-orientation.md"]
 related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
-# Система ориентации агента в коде и продукте — план (редакция 4)
+# Система ориентации агента в коде и продукте — план (редакция 5, утверждён)
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
+**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-11) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
 **Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
 14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
 только по фразе владельца (скил `todoc-transitions`).
@@ -801,3 +802,10 @@ relations:
     `change_proposal` / `change_tasks` (движок `changes.py` + `config.py`, демо, тест; BUG-113),
     `inbox/triage-queue.md` — `guide`, прежние `notes/*` перенесены (§4.3.1).
   - Заведён BUG-127: `docs move` и одноимённая запись `records/documents/<stem>.json`.
+- `2026-12-07` — **утверждён**: владелец — «да да» (план утверждён, идея `agent-code-orientation` →
+  `planned`; ветку — в master).
+  - Хребет `bmad-architecture-spine` создан: [architecture-spine](../architecture/architecture-spine.md),
+    AD-1…AD-11, 6 швов. Отклонения от плана, которые правятся при нарезке волн: рёбра хранятся у
+    источника (`implements`, `verifies`), имена `implemented_by`/`verified_by` — только обратные
+    (AD-3); концы ребра — прежний ключ `endpoints` (AD-4).
+  - Следующий шаг — `bmad-slice-roadmap` по задачам 0–11.

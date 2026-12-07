@@ -5,7 +5,8 @@ doc_type: idea
 lang: ru
 created: 2026-12-07
 updated: 2026-12-07
-status: "captured"
+status: planned
+status_basis: "Владелец 2026-12-07: «да да» — план agent-friendly-product-spec утверждён, маршрут Full Portfolio"
 tags: ["idea", "code-map", "state", "notes", "audit", "agent-docs"]
 related: ["[[agent-friendly-product-spec]]", "[[agent-friendly-product-spec-formats]]", "[[documentation-system]]", "[[code-documentation-sdd]]"]
 ---
