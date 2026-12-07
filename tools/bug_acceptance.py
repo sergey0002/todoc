@@ -18,9 +18,17 @@ Statuses: ``fixed`` / ``open`` / ``stale`` / ``duplicate`` / ``manual`` /
 only saw a proxy signal (a file exists, a string is present); it must never be
 promoted to ``fixed`` without the report's own scenario.
 
-This is a planning aid, not a product: it is not imported by ``todoc`` and it
-does not change any dataset. Keep it in sync with ``demo/bugs/`` when a probe
-stops matching the report.
+Auto-close (harness rule, user decision 2026-12-07): ``--close-fixed`` lists the
+reports whose probe is ``fixed`` but whose status is not terminal, plus every
+terminal report still outside ``bugs/archive/``; ``--close-fixed --apply`` sets
+``status: fixed`` with a dated note, moves the reports into ``bugs/archive/``
+(``dir_type: archive`` — hidden from default selections, ``--scope all`` shows
+them), rewrites links/ids/registry paths and runs ``todoc sync --apply``.
+Closed reports keep their probes as regression checks.
+
+Apart from ``--close-fixed --apply`` it is a planning aid, not a product: it is
+not imported by ``todoc`` and does not change any dataset. Keep it in sync with
+``demo/projects/*/bugs/`` when a probe stops matching the report.
 """
 from __future__ import annotations
 
@@ -1356,7 +1364,7 @@ def select_probes(probes: list[Probe], only: str) -> list[Probe]:
 def inventory(live: Path) -> dict[str, str]:
     code, body, err = call(live, "docs", "list", "--type", "bug_report", "--origin", "document",
                            "--file-format", "markdown", "--fields", "path,status",
-                           "--limit", "1000")
+                           "--scope", "all", "--limit", "1000")
     if code != 0 or body is None:
         raise SystemExit(f"inventory failed: exit={code} stderr={err[:200]}")
     if meta(body).get("truncated"):
@@ -1386,16 +1394,151 @@ def run_gate(live: Path, probes: list[Probe], rows: list[dict]) -> list[str]:
     return problems
 
 
+# --- auto-close: fixed probe -> status fixed -> bugs/archive/ ---------------
+
+ARCHIVE_DIR = "archive"
+_MD_LINK = re.compile(r"(\]\()([^)\s]+)(\))")
+_STATUS_LINE = re.compile(r'^status:\s*"?([A-Za-z_]+)"?\s*$', re.M)
+
+
+def _archived(rel_path: str) -> bool:
+    return ARCHIVE_DIR in Path(rel_path).parts[:-1]
+
+
+def _archive_target(rel_path: str) -> str:
+    path = Path(rel_path)
+    return (path.parent / ARCHIVE_DIR / path.name).as_posix()
+
+
+def close_plan(report: dict[str, str], rows: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """What ``--close-fixed`` would do: reports to close and files to move.
+
+    * close: the probe says ``fixed`` (with evidence) and the report status is not terminal;
+    * move: every terminal report (``fixed`` / ``wontfix`` / ``duplicate``, including the ones
+      closed now) that is not yet inside a ``bugs/archive/`` folder (``dir_type: archive``);
+      a terminal report whose probe says ``open``/``stale`` again is a recurrence and stays put.
+    """
+    close = [row for row in rows if row["status"] == FIXED and row["evidence"].strip()
+             and row["doc_id"] in report and report[row["doc_id"]] not in TERMINAL_REPORT_STATUSES]
+    closing = {row["doc_id"] for row in close}
+    recurring = {row["doc_id"] for row in rows if row["status"] in {OPEN, STALE}}
+    moves = sorted((path, _archive_target(path)) for path, status in report.items()
+                   if (status in TERMINAL_REPORT_STATUSES or path in closing)
+                   and not _archived(path) and path not in recurring)
+    return close, moves
+
+
+def _text_files(repo: Path, live: Path) -> list[Path]:
+    """Files that may reference a report: the dataset (minus ``.todoc/`` service data), tools, tests, repo docs."""
+    skip = {".git", ".venv", "node_modules", "__pycache__", ".todoc"}
+    found: set[Path] = set()
+    for base in (live, repo / "tools", repo / "tests", repo / ".kilo"):
+        for path in base.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".json", ".csv", ".py", ".yaml", ".yml"} \
+                    and not skip.intersection(path.relative_to(repo).parts):
+                found.add(path)
+    found.update(p for p in repo.glob("*.md") if p.is_file())
+    return sorted(found)
+
+
+def _rewrite_links(text: str, file_old: Path, file_new: Path, moved: dict[Path, Path]) -> str:
+    """Re-point relative Markdown links after a batch move.
+
+    A file that moved (``file_old != file_new``) gets every relative link recomputed from its
+    new directory; a file that stayed only changes links whose target moved.
+    """
+    relocated = file_old != file_new
+
+    def repl(match: re.Match) -> str:
+        target = match.group(2)
+        if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("#", "/")):
+            return match.group(0)
+        raw, sep, anchor = target.partition("#")
+        if not raw:
+            return match.group(0)
+        resolved = Path(os.path.normpath(file_old.parent / raw))
+        if resolved not in moved and not relocated:
+            return match.group(0)
+        new = Path(os.path.relpath(moved.get(resolved, resolved), file_new.parent)).as_posix()
+        return f"{match.group(1)}{new}{sep}{anchor}{match.group(3)}"
+    return _MD_LINK.sub(repl, text)
+
+
+def apply_close(live: Path, close: list[dict], moves: list[tuple[str, str]], today: str) -> list[str]:
+    """Edit statuses, move reports into ``bugs/archive/`` and rewrite every reference.
+
+    ``docs move`` is the single-file review-first path; it takes ~35 s per report and has no
+    batch mode (BUG-096), so the batch is done here with the same rules: relative links are
+    recomputed from each file's own directory, path-based ids/strings are rewritten, and
+    ``todoc sync --apply`` re-indexes the dataset afterwards (``validate`` + linkcheck gate).
+    """
+    changed: list[str] = []
+    for row in close:
+        path = live / row["doc_id"]
+        text = path.read_text(encoding="utf-8")
+        text, count = _STATUS_LINE.subn("status: fixed", text, count=1)
+        if count != 1:
+            raise SystemExit(f"{row['doc_id']}: no status line in front matter")
+        note = (f"- {today} — закрыт автоматически: проба `tools/bug_acceptance.py` ({row['key']}) → "
+                f"`fixed` ({row['evidence']}); перенесён в `bugs/{ARCHIVE_DIR}/` (`--close-fixed --apply`).")
+        text = text.rstrip("\n") + ("\n\n" if "\n## Заметки" not in text else "\n") + note + "\n"
+        if "\n## Заметки" not in text:
+            text = text.replace(note, "## Заметки\n\n" + note)
+        path.write_text(text, encoding="utf-8")
+        changed.append(row["doc_id"])
+
+    moved = {Path(os.path.normpath(live / old)): Path(os.path.normpath(live / new)) for old, new in moves}
+    closed_abs = {Path(os.path.normpath(live / row["doc_id"])) for row in close}
+    for old_abs, new_abs in moved.items():
+        new_abs.parent.mkdir(parents=True, exist_ok=True)
+        text = old_abs.read_text(encoding="utf-8")
+        new_abs.write_text(_rewrite_links(text, old_abs, new_abs, moved), encoding="utf-8")
+        old_abs.unlink()
+
+    repo = REPO.resolve()
+    prefix = live.relative_to(repo).as_posix()
+    string_map = {f"{prefix}/{old}": f"{prefix}/{new}" for old, new in moves}
+    string_map.update({old: new for old, new in moves})
+    pattern = re.compile("|".join(re.escape(key) for key in sorted(string_map, key=len, reverse=True))) \
+        if string_map else None
+    closed_new = {moved.get(path, path) for path in closed_abs}
+    for path in _text_files(repo, live):
+        text = path.read_text(encoding="utf-8")
+        new_text = text
+        if path.suffix == ".md":
+            new_text = _rewrite_links(new_text, path, path, moved)
+            lines = []
+            for line in new_text.split("\n"):  # lists such as HOME: "[BUG-NNN: …](bugs/…) — `major`, open."
+                targets = {Path(os.path.normpath(path.parent / m.group(2).partition("#")[0]))
+                           for m in _MD_LINK.finditer(line) if m.group(2).partition("#")[0]}
+                if targets & closed_new:
+                    line = re.sub(r"(— `[a-z]+`, )open\b", r"\1fixed", line)
+                lines.append(line)
+            new_text = "\n".join(lines)
+        if pattern is not None:
+            new_text = pattern.sub(lambda m: string_map[m.group(0)], new_text)
+        if new_text != text:
+            path.write_text(new_text, encoding="utf-8")
+            changed.append(path.relative_to(repo).as_posix())
+    return changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Acceptance matrix for demo/bugs.")
     parser.add_argument("--root", default="demo", help="live dataset root (read-only)")
     parser.add_argument("--only", default="", help="comma-separated keys, e.g. BUG-020 or BUG-034-change")
     parser.add_argument("--gate", action="store_true", help="fail on inventory gaps and unconfirmed fixed rows")
     parser.add_argument("--json", action="store_true", help="emit the matrix as JSON")
+    parser.add_argument("--close-fixed", action="store_true",
+                        help="close reports whose probe is fixed and move terminal reports to bugs/archive/ "
+                             "(preview; add --apply to write)")
+    parser.add_argument("--apply", action="store_true", help="with --close-fixed: write the changes")
     args = parser.parse_args()
 
     if args.gate and args.only.strip():
         parser.error("--gate requires a full run; drop --only")
+    if args.apply and not args.close_fixed:
+        parser.error("--apply is only meaningful with --close-fixed")
 
     live = (REPO / args.root).resolve()
     probes = select_probes(probe_registry(), args.only)
@@ -1432,6 +1575,27 @@ def main() -> int:
             print("\nGATE FAILED:")
             for problem in problems:
                 print(f"- {problem}")
+    if args.close_fixed:
+        report = inventory(live)
+        close, moves = close_plan(report, rows)
+        print(f"# close-fixed: close={len(close)} move_to_archive={len(moves)} apply={args.apply}")
+        for row in close:
+            print(f"close  {row['key']:<12} {row['doc_id']}  ({row['evidence']})")
+        for old, new in moves:
+            print(f"move   {old} -> {new}")
+        for row in rows:  # a closed report whose probe fails again is a recurrence, not an archive item
+            if report.get(row["doc_id"]) in TERMINAL_REPORT_STATUSES and row["status"] in {OPEN, STALE}:
+                print(f"WARNING recurrence? {row['key']} report={report[row['doc_id']]} probe={row['status']}: "
+                      f"{row['evidence']}")
+        if args.apply and problems:
+            print("# refusing --apply: the gate failed")
+            return 1
+        if args.apply and (close or moves):
+            changed = apply_close(live, close, moves, today)
+            synced = call(live, "sync", "--apply")
+            print(f"# changed files: {len(changed)}; sync exit={synced[0]}")
+            if synced[0] != 0:
+                return 1
     return 1 if problems else 0
 
 

@@ -23,11 +23,13 @@ description: "Use when any entity changes state — idea realized without a plan
 3. Замена версии: новый документ + ребро `supersedes` на старого → старому `--set superseded`.
 4. Кристаллизация в `state/` (`idea → plan → state`): перед переводом плана в `done` убедиться, что фактическое поведение `AS-IS` отражено в `state/<slug>.md` (`doc_type: state_doc`) и синхронизировано через `todoc sync --apply`.
 5. Терминальные статусы (`done`/`rejected`/`superseded`) и перенос отработанных планов/задач в `archive/` (`dir_type: archive`, скрыт из дефолтного `--scope active`) — только после явной фразы пользователя; фразу передать в `--basis "<фраза>"` (поле `status_basis`; при прямой правке front matter — строка `status_basis:` рядом со `status:`). Без основания `validate` предупреждает `status.basis_missing`. Справочники без статуса не трогать; сомнение → спросить пользователя.
+6. **Исключение — баг-репорты (`bug_report`).** Исправленный репорт закрывается автоматически, без фразы пользователя: проба в `tools/bug_acceptance.py` дала `fixed` → `tools/bug_acceptance.py --root KB --close-fixed` (предпросмотр) → `--close-fixed --apply` (статус `fixed`, строка-основание с доказательством пробы, перенос в `bugs/archive/`, переписывание ссылок, `sync`). Любой закрытый репорт (`fixed | wontfix | duplicate`) живёт в `bugs/archive/`; рецидив — вернуть в `bugs/` со `status: open`.
 
 ## Pitfalls
 
 - Статус и ребро меняются одним коммитом — расхождение «статус новый, связь старая» недопустимо.
 - Не ставить `done`/`rejected`/`superseded` без явной фразы пользователя и не сочинять `--basis`: основание — дословная фраза или ссылка на решение.
+- Баг-репорт с пробой `fixed`, оставленный в `open`, — ошибка процесса: закрыть через `--close-fixed --apply`, не ждать подтверждения.
 
 ## Verification
 
