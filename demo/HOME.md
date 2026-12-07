@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [moc, содержимого, датасета]
 ---
 
@@ -28,8 +28,9 @@ tags: [moc, содержимого, датасета]
 Правила для агента — в [контракте CLI](notes/agent-contract.md), реализация —
 [план мульти-проектного пространства](plan/multi-project-workspace.md).
 
-Счётчики `demo/` (`todoc types list`, `docs list`, `records list`): 513 документов, 216 записей;
-типы — 27 `dir_type`, 33 `doc_type`, 25 `entity_type`, 18 `relation_type`.
+Счётчики `demo/` (`todoc types list`, `docs list`, `records list`): 566 документов, 235 записей;
+типы — 27 `dir_type`, 34 `doc_type`, 26 `entity_type`, 18 `relation_type`
+(сверка от 2026-12-07 после аудита CLI, включая BUG-086…BUG-102; прецедент дрейфа — BUG-003).
 
 ## Нормативный слой
 
@@ -90,7 +91,7 @@ import`, оставлен на постоянку). Разделы описан�
 ### Баг-репорты (`bugs/`, doc_type `bug_report`)
 
 Срез после очередей T1–T11 (2026-11-29): **496 индексируемых документов, 216 записей** (ещё 74 файла исключены `.todocignore`)
-(`todoc status --root demo`); **85 Markdown-баг-репортов**
+(`todoc status --root demo`); на 2026-12-07 — **566 документов, 235 записей, 101 Markdown-баг-репорт**
 (`docs list --type bug_report --origin document --limit 1000`, полный результат).
 Аудит плана очередей: [BUG-075–079](plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — обязательства реализации исполнены: пробы `bug_acceptance.py` дают `fixed` для всех пяти на `master`, репорты закрыты как `fixed` по подтверждению пользователя (2026-11-29).
 
