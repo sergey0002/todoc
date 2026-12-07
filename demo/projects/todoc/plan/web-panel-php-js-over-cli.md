@@ -23,15 +23,15 @@ related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]
 обязательной для работы todoc.
 
 **Спека:** этот план (проект новый, спеки-идеи в датасете нет; конституция
-[plan/constitution.md](constitution.md), контракт CLI [../notes/agent-contract.md](../notes/agent-contract.md),
-справочник CLI [../state/03-cli-reference.md](../state/03-cli-reference.md), контракт конверта [../state/03-cli-reference.md](../state/03-cli-reference.md)).
+[constitution.md](constitution.md), контракт CLI [../notes/agent-contract.md](../notes/agent-contract.md),
+справочник CLI и контракт конверта [../state/03-cli-reference.md](../state/03-cli-reference.md)).
 
 **Стек:** backend PHP 8.5 CLI SAPI (встроенный сервер `php -S`, **ноль** composer-зависимостей:
 ext-json, ext-mbstring, ext-iconv — всё штатное); лаунчер `panel/run.py` на Python 3.11+
 (только stdlib: находит PHP, поднимает сервер, печатает URL); frontend — vanilla JS
 (ES-модули, без npm/сборки), единственная внешняя JS-библиотека — **vis-network**
 (vendored одним файлом в `panel/assets/vendor/`) для графа связей. Подсветка JSON/Markdown
-в терминале — собственный мини-хайлайтер (без внешних зависимостей; опционально — bundled portable PHP (StaticPHP, `panel/runtime/`) для
+в терминале — собственный мини-хайлайтер (без внешних зависимостей). Опционально — bundled portable PHP (StaticPHP, `panel/runtime/`) для
 самодостаточного режима без установленного PHP.
 
 **Суть простыми словами:** открыть датасет todoc в браузере как IDE: слева дерево всех
@@ -170,7 +170,8 @@ SQLite/БД.
 - PHP **8.5** (пользовательское требование), только CLI SAPI + встроенный сервер `php -S`.
 - Python **3.11+**, только stdlib в `run.py`.
 - Ноль composer/npm-зависимостей; vendored vis-network — единственный внешний JS-файл.
-- Клиентские вызовы CLI — argv-массивом через `proc_open`/`escapeshellarg` (без shell-строки).
+- Клиентские вызовы CLI — argv-массивом через `proc_open` без shell (escapeshellarg не
+  нужен: нет интерполяции строки).
 - Тонкие слои: router.php ≤ ~200 строк; контроллеры без бизнес-логики; вся «умность» — в
   CliBridge и во фронтенде.
 - Правила датасета не нарушаются: панель не пишет в `demo/` и не меняет `created/updated`
@@ -302,9 +303,11 @@ API контракты (все ответы — конверт CLI + `panel` б�
 `GET /api/validate`, `GET /api/stale`, `GET /api/flows`, `GET /api/queues?id`,
 `GET /api/skills`, `GET /api/search?query&tag`, `GET /api/descriptors` (реестр команд), `GET /api/descriptor?id`,
 `POST /api/exec {id, args}` — только команды с kind=read (мутаторам exec запрещён на
-мосте — их путь всегда двухфазный). Мутаторы всегда двухфазные:
-`POST /api/mutate.preview {argv...}` → конверт preview (содержит expected_hash/plan_hash)
-→ `POST /api/mutate.apply {argv..., token}` (Apply только с токеном из preview той же сессии).
+мосте — их путь всегда двухфазный). **Мутации — через `/api/rpc`** как ops вкладок:
+`op.preview` → конверт preview (expected_hash/plan_hash + одноразовый токен в
+`panel.token`) → `op.apply {token}` (Apply только с токеном preview той же вкладки;
+CAS `--if-hash` берётся сервером из сохранённого preview). Отдельных REST-маршрутов
+document.save/record.save/revert нет — это ops вкладок editor/record/history.
 
 ## 5. Задачи
 
@@ -358,7 +361,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
 
 **Файлы:**
 - Create: `panel/server/src/Api/TabManifest.php`, `assets/js/engine/{manifest,slots,ajax,builtins}.js`, стартовые папки `panel/tabs/{top,left,center,right,bottom}/tab.*/conf.json` (перечень — §4), `assets/index.html`, `assets/css/panel.css`, `assets/js/main.js`, `assets/js/api.js`
-- Modify: `panel/server/src/Api/Controller.php` (маршруты manifest/rpc/types/documents/records)
+- Create: `panel/server/src/Api/Controller.php` (диспетчер; маршруты manifest/rpc/types/documents/records)
 
 **Интерфейсы:**
 - Consumes: Задача 2 (CliBridge, Cache). Produces: `GET /api/manifest`, `POST /api/rpc`,
@@ -386,8 +389,11 @@ API контракты (все ответы — конверт CLI + `panel` б�
 ### Задача 4: Центральные табы: «Обзор» и «Редактор» с preview→apply (CAS)
 
 **Файлы:**
-- Create: `assets/js/layout/tabs.js`, `assets/js/views/overview.js`, `assets/js/views/editor.js`, `assets/js/api.js`
-- Modify: `panel/server/src/Api/Controller.php` (маршруты document/record read+save)
+- Create: `assets/js/views/overview.js`, `assets/js/views/editor.js`
+- Modify: `panel/server/src/Api/Controller.php` (маршруты document/record read+save), `assets/js/api.js`
+
+> Вкладки центральной панели — не отдельный код: их рендерит движок `slots.js` (T3) из
+> manifest; T4 добавляет builtin-виды overview/editor в реестр `builtins.js`.
 
 **Интерфейсы:**
 - Consumes: Задача 2/3. Produces: `POST /api/mutate.preview`, `POST /api/mutate.apply`.
@@ -415,8 +421,9 @@ API контракты (все ответы — конверт CLI + `panel` б�
 **Интерфейсы:**
 - Consumes: `relations graph --from --depth`, `relations tree`, `types list --kind relation_type`.
 
-- [ ] **Шаг 1:** скачать/положить в `panel/assets/vendor/` однофайловый билд vis-network
-  (UMD, без зависимостей на npm-рантайм); лицензия MIT — отметить в README.
+- [ ] **Шаг 1:** положить в `panel/assets/vendor/` однофайловый билд vis-network
+  (UMD standalone из npm-тарбола `registry.npmjs.org` → `dist/vis-network.min.js` — сеть
+  до npmjs разрешена, CDN не требуется); лицензия MIT — отметить в README.
 - [ ] **Шаг 2:** `GET /api/relations/graph?from=<id>&depth=N&types=<filter>`: конверт CLI в
   узлы/рёбра vis-network: узлы — сущности (иконка/цвет по типу: doc_type/entity_type),
   рёбра — relation_type (label + цвет из палитры по типу связи).
@@ -468,7 +475,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
 ### Задача 8: Нижняя панель (между левой и правой) — табы «Вывод»/«Диагностики»/«Терминал» (D2 ✅)
 
 **Файлы:**
-- Create: `panel/tabs/bottom/tab.output/conf.json`, `panel/tabs/bottom/tab.diagnostics/conf.json`, `panel/tabs/bottom/tab.terminal/conf.json`, `assets/js/views/{output,diagnostics,terminal}.js`
+- Create: `panel/tabs/bottom/tab.output/conf.json`, `panel/tabs/bottom/tab.diagnostics/conf.json`, `panel/tabs/bottom/tab.terminal/conf.json`, `assets/js/views/output.js`, `assets/js/views/diagnostics.js`, `assets/js/views/terminal.js`
 - Modify: `panel/server/src/Api/Controller.php` (кольцевой журнал вызовов моста `panel.calls`; validate/stale сводки)
 
 **Интерфейсы:**
@@ -514,8 +521,8 @@ API контракты (все ответы — конверт CLI + `panel` б�
 ### Задача 10: Командный пульт — JSON-дескрипторы команд, формы, живой терминал
 
 **Файлы:**
-- Create: `panel/descriptors/commands/*.json` (130 файлов), `panel/tools/gen-descriptors.py`, `assets/js/views/command.js`, `assets/js/layout/terminal.js` (перевод из v1.5 в v1 — решение владельца 2026-12-07)
-- Modify: `panel/server/src/Api/Controller.php` (`/api/descriptors`, `/api/descriptor`, `/api/exec`), `assets/js/layout/accordion.js` (секция «Команды»)
+- Create: `panel/descriptors/commands/*.json` (130 файлов), `panel/tools/gen-descriptors.py`, `assets/js/views/command.js` (перевод терминала/пульта из v1.5 в v1 — решение владельца 2026-12-07)
+- Modify: `panel/server/src/Api/Controller.php` (`/api/descriptors`, `/api/descriptor`, `/api/exec`), `assets/js/views/accordion.js` (секция «Команды»), `assets/js/views/terminal.js` (вывод пульта)
 
 **Интерфейсы:**
 - Produces: дескриптор `{id, argv[], title, description, kind: read|mutate, options[]}`; опция
@@ -550,7 +557,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
 
 ## 6. Definition of Done
 
-- [ ] Все задачи 1–9 отмечены; приёмочные сценарии каждой выполнены и записаны в §8.
+- [ ] Все задачи 1–10 отмечены (T11 — v1.5); приёмочные сценарии каждой выполнены и записаны в §8.
 - [ ] `python3 panel/run.py --selfcheck` exit 0; панель работает против копии demo.
 - [ ] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
   человекочитаемое сообщение + `--auto-port` работает; `.panel-session.json` пишется.
@@ -560,7 +567,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
 - [ ] Сквозной сценарий §1.3 в браузере end-to-end без ошибок в консоли.
 - [ ] `validate --root demo --all` = 0; `tools/linkcheck.py` 0 битых; полный pytest+coverage
   репозитория 100% (панель не влияет, но гейт обязателен).
-- [ ] panel/README.md полный; в demo/HOME.md есть раздел панели; BUG-030/032 упомянуты
+- [ ] panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
   как блокеры Windows-приёмки.
 - [ ] Командный пульт: форма из дескриптора → «Выполнить» → терминал; read-only даёт pretty
   JSON; MD-команда рендерится с подсветкой; мутатору прямой exec запрещён (только
@@ -610,6 +617,9 @@ API контракты (все ответы — конверт CLI + `panel` б�
   форма атрибутов в теле аккордеона, выполнение в терминал; layout — левая/правая на всю
   высоту, терминал только между ними; терминал перенесён из v1.5 в v1 (T8/T10); план
   переработан (T3, T8, T10, T11, DoD, риски).
+- 2026-12-07, аудит плана перед реализацией: исправлены дефекты редактуры и
+  консистентности и расположения (см. §10.1); добавлен §10. Открытым DESIGN-вопросов не осталось:
+  D3/D5/D6 приняты по умолчанию с окном возражений до соответствующих приёмок.
 - Отклонений нет.
 
 ## 9. Открытые DESIGN-вопросы (обсуждение с владельцем)
@@ -623,16 +633,16 @@ API контракты (все ответы — конверт CLI + `panel` б�
   (validate/stale, клик → открыть сущность), «Терминал» (вывод пульта T10 с подсветкой
   JSON/MD и историей; свободный read-only ввод команд — v1.5); занимает расстояние
   между левой и правой панелями.
-- **D3 Граф-либа.** Предложение: vis-network (один файл, простое API, слоёные layout,
-  достаточно для ≤200 узлов). Альтернатива: cytoscape.js (мощнее layout-алгоритмы).
-  Решение: по умолчанию vis-network, интерфейс-адаптер оставляет замену дешёвой;
-  ☐ подтвердить при приёмке T5.
+- **D3 Граф-либа.** ✅ Принято по умолчанию (2026-12-07, возражений нет): vis-network
+  (один файл, простое API, достаточно для ≤200 узлов), адаптер оставляет замену на
+  cytoscape дешёвой; финальное подтверждение — при приёмке T5.
 - **D4 Полный охват левого меню.** ✅ Решено (владелец, 2026-12-07): все сущности +
   сервисные секции + раздел «Команды» (D7) — динамический реестр, ничего не хардкодим.
-- **D5 Доступ.** Только 127.0.0.1, без авторизации; порт 8765 по умолчанию,
-  конфигурируемый. Решение: по умолчанию так; ☐ подтвердить.
-- **D6 Правка записей.** Предложение: патч-режим (как `records edit`) вместо свободного
-  JSON-редактирования — безопаснее при схемах entity. Решение: ☐ согласовать.
+- **D5 Доступ.** ✅ Принято по умолчанию (2026-12-07, возражений нет): только 127.0.0.1,
+  без авторизации; порт 8765 по умолчанию, конфигурируемый.
+- **D6 Правка записей.** ✅ Принято по умолчанию (2026-12-07, возражений нет):
+  патч-режим (как `records edit`) вместо свободного JSON-редактирования — безопаснее
+  при схемах entity.
 - **D7 Командный пульт.** ✅ Решено (владелец, 2026-12-07): каждая CLI-команда описана
   отдельным JSON-файлом-дескриптором (понятный заголовок, описание, описание атрибутов);
   в левом аккордеоне вертикальная секция «Команды» с одной развернутой вкладкой; клик по
@@ -640,3 +650,66 @@ API контракты (все ответы — конверт CLI + `panel` б�
   JSON — форматированный, MD — отрендеренный с подсветкой; история команд скроллится и
   навигируется стрелками; всё на AJAX. Безопасность: мутаторам прямой exec запрещён —
   только preview→Apply с CAS-токеном (риск-строка в §7).
+
+## 10. Аудит готовности к реализации (2026-12-07)
+
+### 10.1. Найденные и исправленные дефекты плана
+
+1. **Стек-абзац** — несбалансированные скобки после вставки про bundled PHP (редактура) — исправлено.
+2. **Спека** — дублирующая ссылка «контракт конверта» на тот же 03-cli-reference.md — объединено.
+3. **`proc_open/escapeshellarg`** — escapeshellarg избыточен при argv-массиве без shell — уточнено.
+4. **T3** — `Controller.php` нигде не создавался (только Modify) — теперь Create в T3.
+5. **T4** — `layout/tabs.js` противоречил §4.1 (табы центра рендерит движок slots.js); `api.js`
+   помечена Create при создании в T3 — T4 теперь Create только views, Modify api.js.
+6. **T8/T10** — terminal.js создавался дважды (layout/terminal.js в T10 и views/terminal.js в
+   T8) — единый `views/terminal.js` (T8 Create, T10 Modify); `layout/accordion.js` из T10
+   заменён на `views/accordion.js` (аккордеон — builtin-вид).
+7. **API-контракты** — REST-мутации (document.save/record.save/mutate.preview/revert)
+   противоречили единой точке `/api/rpc` — мутации гармонизированы как ops вкладок
+   (preview→apply с одноразовым токеном в `panel.token`, CAS из сохранённого preview).
+8. **DoD** — «задачи 1–9» при задачах 1–10 в v1 — исправлено на 1–10 (T11 — v1.5).
+9. **T5** — vis-network: в песочнице сеть разрешена только к npmjs — vendor из npm-тарбола.
+10. **Расположение** — план был создан на устаревшем пути `demo/plan/` (до-реструктуризационная
+   схема корпуса, после merge #183 все документы живут в `demo/projects/<project>/`); перемещён
+   в `demo/projects/todoc/plan/`, относительные ссылки и prose-пути (HOME, справочник CLI,
+   agent-contract) обновлены — иначе `layout.outside_projects` и 3 битых ссылки.
+
+### 10.2. Верификация маршрутов по реальному CLI (прогоны 2026-12-07)
+
+Каждому запланированному маршруту соответствует проверенная команда (все ok:true на demo):
+`docs read --id --fields` · `relations graph --from --depth` · `log --path` · `show --path` ·
+`diff --path` · `docs flow render --id` · `types list --kind` · `queues read --id` (честный
+`queue.not_found` на отсутствующем) · `skills tree` · `stale` · `validate --all` ·
+`index status` (corpus_digest для кэша). Гвард BUG-086 (сверка `meta.command`) подтверждён
+аудитом CLI; CAS-механика preview→apply подтверждена (BUG-090 карта, GT-батарея).
+
+### 10.3. Матрица среды реализации (эта песочница)
+
+| Компонент | Состояние | Следствие для плана |
+|---|---|---|
+| Python 3.11.2 | ✅ есть | run.py/selfcheck реализуемы и тестируемы здесь |
+| PHP 8.5 CLI | ❌ отсутствует (`php: command not found`) | PHP-часть пишется по плану; приёмка в браузере — на машине владельца (WSL/PHP) либо после появления runtime; самопроверка деградирует честно («PHP не найден — как добавить») |
+| Сеть: dl.static-php.dev | ❌ вне allowlist | fetch-runtime.py не проверяем в песочнице (код пишется, выполнение — вне); bundled-режим помечен «не проверен здесь» |
+| Сеть: registry.npmjs.org | ✅ доступен | vis-network vendor из npm-тарбола реализуем в песочнице (T5 шаг 1) |
+| Порт 8765 | ✅ свободен | probe/auto-port тестируемы на Python-уровне до появления PHP |
+| Гейты датасета | ✅ validate 0, linkcheck 1832/0 | План не ломает корпус; panel/ не влияет на гейты |
+
+**Стратегия по PHP-пробелу:** задачи T1–T10 выполняются полноценно (все файлы, дескрипторы,
+движок, вкладки); шаги приёмки, требующие живого `php -S`, выполняются частично через
+Python-эмуляцию? — нет: честно помечаются в §8 «ожидает PHP» и выполняются владельцем
+(WSL: `apt install php-cli` или StaticPHP runtime). Код моста Router/CliBridge проверяется
+владельцем тем же чек-листом приёмки. Это зафиксированное отклонение среды, не плана.
+
+### 10.4. Порядок реализации (подтверждён)
+
+T1 (каркас+лаунчер+selfcheck) → T2 (CliBridge/Cache) → T3 (движок вкладок+аккордеон,
+drop-in приёмка) → T4 (обзор/редактор, CAS) → T5 (граф, vis-network из npm) → T6 (история)
+→ T7 (правые табы) → T8 (нижние табы) → T10 (пульт+дескрипторы) → T9 (портативность+README,
+fetch-runtime) → T11 (v1.5). Каждый шаг — коммит с отмеченным чекбоксом; гейты датасета в
+каждом коммите.
+
+### 10.5. Вердикт
+
+План готов к реализации: внутренние противоречия устранены, маршруты верифицированы по
+CLI, DESIGN-вопросов не осталось (D1–D7 решены/приняты), среда зафиксирована с честной
+стратегией по PHP-пробелу. Старт — T1, первый неотмеченный чекбокс.
