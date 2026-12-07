@@ -55,8 +55,8 @@ related: ["[[documentation-system]]", "[[документирование-соф
 [профиль документирования софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
 [мульти-проектное пространство](multi-project-workspace.md),
 [конституция](constitution.md), [контракт агента](../notes/agent-contract.md);
-баги-блокеры [BUG-086](../bugs/bug-086-migrate-flat-term-schema-glossary-path.md) и
-[BUG-087](../bugs/bug-087-project-init-flat-layout-hides-corpus.md).
+баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
+[BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.
 Покрытие — 100 % веток `src/todoc`.
 
@@ -626,7 +626,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 ## 6. Definition of Done
 
 - [x] Р1–Р6 решены владельцем, решения записаны в §8.
-- [ ] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py`.
+- [x] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py` (закрыты автоматически 2026-12-07, `bugs/archive/`).
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
@@ -810,3 +810,10 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   без `responsibility`) и `session-mining` (13/13/32/21): по критерию успеха 2 скоуп — todoc,
   документирование пакетов — отдельная работа; (3) проба скила и флоу выполнена на рабочей
   копии, а не на реальном PR.
+- `2026-12-07` — **автозакрытие баг-репортов** (решение владельца: «такие репорты закрывай и в
+  харнесе поправь, что их нужно автоматом закрывать и класть в архив»). `tools/bug_acceptance.py
+  --close-fixed --apply` закрыл 16 репортов с пробой `fixed` (BUG-086–092, 098–106) и перенёс 95
+  терминальных репортов в `bugs/archive/` (`dir_type: archive`); пункт DoD (1) закрыт. Правило
+  записано в AGENTS.md (правило 3), промпты `bug_report` (create/edit/read, шаблон), скилы
+  `todoc-transitions` и `todoc-backlog`, контракт CLI («Баг-репорты: автозакрытие и архив»).
+  Счётчик баг-репортов разделён на активные / архив.

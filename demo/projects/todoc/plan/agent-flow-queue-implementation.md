@@ -685,11 +685,11 @@ git diff --check
 
 Открытые репорты, созданные при аудите (дефекты **предыдущего плана**, не заявления о runtime-баге ещё не реализованной очереди):
 
-- [BUG-075](../bugs/bug-075-queue-error-policy.md): error policy и error branch/ask-user — §4.4, T5/T9.
-- [BUG-076](../bugs/bug-076-queue-state-and-branches.md): state machine/joins/typed decision evidence — §4.1–4.3, T4/T5.
-- [BUG-077](../bugs/bug-077-queue-preview-replay.md): preview slots/original hash/replay — §4.7, T7/T8.
-- [BUG-078](../bugs/bug-078-queue-install-and-generic-bypass.md): ordering install/shared commit/configured dir/generic bypass — §4.8/4.10, T2/T3/T9.
-- [BUG-079](../bugs/bug-079-queue-history-and-commit-contract.md): metadata exact writer/shared commit/move compatibility — §4.8, T2/T8.
+- [BUG-075](../bugs/archive/bug-075-queue-error-policy.md): error policy и error branch/ask-user — §4.4, T5/T9.
+- [BUG-076](../bugs/archive/bug-076-queue-state-and-branches.md): state machine/joins/typed decision evidence — §4.1–4.3, T4/T5.
+- [BUG-077](../bugs/archive/bug-077-queue-preview-replay.md): preview slots/original hash/replay — §4.7, T7/T8.
+- [BUG-078](../bugs/archive/bug-078-queue-install-and-generic-bypass.md): ordering install/shared commit/configured dir/generic bypass — §4.8/4.10, T2/T3/T9.
+- [BUG-079](../bugs/archive/bug-079-queue-history-and-commit-contract.md): metadata exact writer/shared commit/move compatibility — §4.8, T2/T8.
 
 Предлагаемые семейства diagnostics: queue.schema_invalid, graph_cycle/graph_dangling/graph_component_invalid, transition_invalid, precondition_failed, evidence_missing, effect_unknown, reference_missing/reference_changed/reference_unsupported, conformance_unverified, request_conflict, plan_stale, semantic_write_required, task_readonly, replan_required, handler_unavailable, write_failed/history_failed/rollback_failed/index_failed. Общие usage/access/cursor/size codes переиспользовать; не создавать дубликат с новым именем ради префикса. Для реально испускаемых кодов — i18n/guidance/exit/CLI regression.
 

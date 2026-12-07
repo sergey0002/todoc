@@ -4,10 +4,10 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 status: superseded
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-derived_from: ["projects/todoc/bugs/bug-022-no-type-overview-query.md@sha256:2ec38db4fbed8af8e8bd0dd61b5abd4a7a011c83024968c4f5a905eab2033fdd"]
+derived_from: ["projects/todoc/bugs/archive/bug-022-no-type-overview-query.md@sha256:9e9b865fa9ecd46f43f1c3c8c4e4c0bd7ca7bb3b9c40a9120a0d358c58ec4c5a"]
 tags: [plan, cli, metadata, status, harness, performance]
 related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]
 stale_acknowledged_at: "2026-11-30T12:58:19Z"
@@ -29,7 +29,7 @@ stale_ack_hashes: ["sha256:f48cca98dac03086714e5251391f8536a4ca34b9577d1177524ae
 > На момент исследования команды docs list не было. Текущий выпуск содержит обзор.
 
 **Цель:** устранить N отдельных чтений документов для обзора типа и доказать стоимость сценария на воспроизводимой проверке CLI и маршрута агента.
-**Спека:** [BUG-022](../bugs/bug-022-no-type-overview-query.md), особенно «Повторный эпизод 2026-11-28».
+**Спека:** [BUG-022](../bugs/archive/bug-022-no-type-overview-query.md), особенно «Повторный эпизод 2026-11-28».
 **Стек:** Python 3.11+, Click, существующий парсер Markdown, pytest/coverage; без новых runtime-зависимостей.
 **Статус:** active означает готовность плана к последующему исполнению, а не начало реализации.
 
@@ -91,8 +91,8 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 
 | Источник | Вывод | Применение |
 |---|---|---|
-| [BUG-022](../bugs/bug-022-no-type-overview-query.md), разделы «Воздействие», «Повторный эпизод» | 54 запуска, 20 неверных + 20 отдельных корректных read | З1 baseline, З3 список, З6 маршрут |
-| [BUG-021](../bugs/bug-021-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
+| [BUG-022](../bugs/archive/bug-022-no-type-overview-query.md), разделы «Воздействие», «Повторный эпизод» | 54 запуска, 20 неверных + 20 отдельных корректных read | З1 baseline, З3 список, З6 маршрут |
+| [BUG-021](../bugs/archive/bug-021-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
 | [BUG-028](../bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
 | [Идея единого CLI](../ideas/unified-cli-output.md), «Принципы», «Поля, ограничения и фильтры» | Все поля по умолчанию; явная проекция; отбор до лимита | Не скрывать поля ради метрики; --fields и общий pipeline |
 | [План единого CLI](../notes/unified-cli-release.md), §4, З0-S, З2–З5, З9 | Уже владеет общей архитектурой views/capabilities/read-only/миграции | Этот план — ограниченный инкремент З3/З5/З9, а не второй универсальный CLI |

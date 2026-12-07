@@ -25,7 +25,7 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-m
 ## Проблема
 
 1. **Слепая зона при отладке агентских сессий.** Сейчас `history/journal.jsonl` фиксирует только успешные записи файлов на диск. Когда агент в сессии делает 30 вызовов `docs search` / `docs read`, натыкается на `usage.error` или `docs.not_found`, теряет контекст на `truncated: true`, гоняет холостую пересборку индекса или делает `--preview` без `--apply` — следов этих вызовов нигде не остаётся. Разобрать постфактум «что именно вызывал агент, с какими флагами, сколько мс и байт ушло и на чём он споткнулся» невозможно.
-2. **Нельзя писать операционные логи внутрь `DATA_ROOT`.** Любая попытка логировать вызовы чтения внутрь `<DATA_ROOT>/.todoc/` приведёт к постоянному загрязнению `git status` (см. [BUG-012](../bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)) и лишним срабатываниям обходчиков.
+2. **Нельзя писать операционные логи внутрь `DATA_ROOT`.** Любая попытка логировать вызовы чтения внутрь `<DATA_ROOT>/.todoc/` приведёт к постоянному загрязнению `git status` (см. [BUG-012](../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)) и лишним срабатываниям обходчиков.
 3. **Нельзя смешивать отладочный лог со стандартным выводом `stdout`.** Контракт CLI `todoc` требует, чтобы в `stdout` всегда шёл чистый машиночитаемый JSON-конверт (`schema_version: 1`). Произвольные текстовые `print`/лог-строки в `stdout` сломают парсинг у агентов.
 
 ## Принципы
@@ -121,7 +121,7 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-history-revizii-m
 
 - [План реализации: настраиваемое логирование действий и вызовов CLI вне данных (`action_log` и `todoc trace`)](../plan/action-logging-implementation.md)
 - [Идея: агентский стейт — `state.json` вне данных (`~/.local/state/todoc/`)](agent-state.md)
-- [BUG-012: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
+- [BUG-012: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
 - [Конституция `todoc` (§8: тонкий CLI, детерминированный конверт ответа и коды выхода)](../plan/constitution.md)
 
 ## Связь с выпуском единого CLI

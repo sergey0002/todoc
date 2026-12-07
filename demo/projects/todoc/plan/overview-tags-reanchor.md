@@ -22,10 +22,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 > **Сводный план (2026-11-30).** Собран по просьбе пользователя «свести в один
 > план» четыре открытых репорта одного класса — агенту дорого ответить на вопрос
 > «что есть / что не сделано / что изменилось»:
-> [BUG-069](../bugs/bug-069-no-plans-ideas-implementation-overview.md) (обзор планов и идей),
-> [BUG-058](../bugs/bug-058-routing-docs-gap.md) (маршрут к обзору в инструкциях),
-> [BUG-056](../bugs/bug-056-no-tag-listing-or-record-filter.md) (каталог тегов),
-> [BUG-011](../bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) (перепривязка `derived_from`).
+> [BUG-069](../bugs/archive/bug-069-no-plans-ideas-implementation-overview.md) (обзор планов и идей),
+> [BUG-058](../bugs/archive/bug-058-routing-docs-gap.md) (маршрут к обзору в инструкциях),
+> [BUG-056](../bugs/archive/bug-056-no-tag-listing-or-record-filter.md) (каталог тегов),
+> [BUG-011](../bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) (перепривязка `derived_from`).
 > До этого плана владельцы были разнесены: [план закрытия бэклога](open-bug-backlog-closure.md)
 > (блоки B1, B3, B4) принимал работу, а реализацию `plan portfolio` и `stale reanchor`
 > отдавал [BMAD-плану](bmad-wave-planning-skills.md) (Задачи 2 и 3), где они не начаты.
@@ -779,7 +779,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   front matter молча перекрывается (last wins), `validate` молчит; в демо три
   файла — BUG-068 и BUG-069 (`tags`), `plan/interop-exports-dmn-asl-rasa.md`
   (`derived_from`). Дублей репорта не нашлось — заведён
-  [BUG-084](../bugs/bug-084-duplicate-front-matter-key-silent.md) (open);
+  [BUG-084](../bugs/archive/bug-084-duplicate-front-matter-key-silent.md) (open);
   перекрытые первые строки удалены, итоговые значения не изменились.
 
 - 2026-11-30 — Задача 7: `--tag`/`--tag-in`/`--tag-all` в `docs tree`

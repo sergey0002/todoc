@@ -110,7 +110,7 @@ DESIGN-Q02 (review-first стоимость).
 - 2026-12-07 — при слиянии ветки `arena/cb2cea85-todoc` в `master` репорт перенумерован
   BUG-090 → BUG-112 (номера 086–107 к этому времени заняла параллельная ветка, см.
   [BUG-125](bug-125-parallel-branches-collide-bug-numbers.md)).
-- 2026-12-07 — **склеен с дубликатом [BUG-107](bug-107-if-hash-token-differs-per-command.md)**
+- 2026-12-07 — **склеен с дубликатом [BUG-107](archive/bug-107-if-hash-token-differs-per-command.md)**
   (тот же разнобой, найден независимо). Из BUG-107 перенесена полная карта полей превью для
   `--if-hash`:
 

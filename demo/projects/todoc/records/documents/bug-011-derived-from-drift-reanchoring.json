@@ -3,7 +3,7 @@
   "record_id": "document:bug-011-derived-from-drift-reanchoring",
   "entity_type": "document",
   "title": "BUG-011: дрейф derived_from при смене статуса/тела исходника требует ручного ре-анкоринга",
-  "source_path": "projects/todoc/bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md",
+  "source_path": "projects/todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md",
   "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-bug-acceptance-close",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_bug_acceptance_close.py",
+  "facts": {
+    "path": "tests/unit/test_bug_acceptance_close.py",
+    "test_count": 3,
+    "imports_internal": [],
+    "sha256": "sha256:a715d3c14ce2b0de8620ffef3e46ef44c61a825727070e70fce7801c2dbb5a72"
+  },
+  "relations": []
+}

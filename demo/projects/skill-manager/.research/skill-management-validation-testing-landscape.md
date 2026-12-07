@@ -340,7 +340,7 @@ Claude Code с `description: >`), каскад сломан (BUG-083), пров�
 ## Связанные документы
 
 - [План skill-manager](../../skill-manager/plan/skill-manager.md) — ревизия 3, фазы A–D.
-- [BUG-083](../../todoc/bugs/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
+- [BUG-083](../../todoc/bugs/archive/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
 - [Идея session-mining](../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
 - [Идея toggleable-rules](../../todoc/ideas/toggleable-rules.md) — отключаемые правила харнеса.
 - [Ресёрч: самоулучшение агентов](../../session-mining/.research/self-improving-agents-and-session-mining.md) — метрики использования скилов.

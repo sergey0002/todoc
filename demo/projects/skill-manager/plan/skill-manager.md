@@ -2464,7 +2464,7 @@ todoc не защитило бы автономный режим.
   `skills attach/import` в списке write-команд.
 - [ideas/toggleable-rules.md](../../todoc/ideas/toggleable-rules.md) (captured) — отключаемые правила
   харнеса; переформулировать под решение 4 ревизии 4 (формат — в skill-manager) до Задачи 16.
-- [bugs/bug-083-skills-tree-depth-hides-sections.md](../../todoc/bugs/bug-083-skills-tree-depth-hides-sections.md) —
+- [bugs/bug-083-skills-tree-depth-hides-sections.md](../../todoc/bugs/archive/bug-083-skills-tree-depth-hides-sections.md) —
   каскад `skills tree`, исправляется Задачей 0.
 - [.research/skill-management-validation-testing-landscape.md](../.research/skill-management-validation-testing-landscape.md) —
   ресёрч конкурентов: что взять и что улучшить (основание ревизии 4).

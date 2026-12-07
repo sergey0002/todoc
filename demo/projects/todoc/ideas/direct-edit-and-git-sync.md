@@ -27,7 +27,7 @@ related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]",
 ## Проблема
 
 1. **Редактирование через CLI (`docs edit --patch-file`) критически дорого по токенам и выводам.**
-   - Чтобы поправить план, идею, отчёт или JSON-запись через `todoc docs edit`, агенту приходится сначала вычитывать физические номера строк, затем генерировать отдельный JSON-файл патча `{"ops": [{"op": "replace|insert_after|delete", "line": N, ...}]}`, прогонять `--preview` (который печатает назад весь массив `ops` — [`BUG-014`](../bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)) и отдельно вызывать `--apply` ([`BUG-004`](../bugs/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)).
+   - Чтобы поправить план, идею, отчёт или JSON-запись через `todoc docs edit`, агенту приходится сначала вычитывать физические номера строк, затем генерировать отдельный JSON-файл патча `{"ops": [{"op": "replace|insert_after|delete", "line": N, ...}]}`, прогонять `--preview` (который печатает назад весь массив `ops` — [`BUG-014`](../bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)) и отдельно вызывать `--apply` ([`BUG-004`](../bugs/archive/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)).
    - На больших документах это сжигает в `5–10` раз больше входных и выходных токенов и провоцирует промахи по номерам строк, тогда как нативный `Edit` агента делает ту же правку за один шаг.
    - При этом сейчас требование использовать `docs edit --patch-file` размножено во всех `32` промптах `.todoc/doc_types/*/prompts/edit.md`, `25` промптах `.todoc/entity_types/*/prompts/edit.md`, в `AGENTS.md`, `SKILL.md` и скилах `todoc-capture` / `todoc-plan` / `todoc-execute`.
 2. **Но если просто править файлы напрямую без завершающего вызова CLI, выпадают 4 системных механизма `todoc`:**
@@ -135,9 +135,9 @@ todoc sync --root KB <path> --if-hash sha256:...
 - [Идея: переключаемые драйверы хранения кэша поиска и истории (`index.sqlite` и `history.sqlite`)](sqlite-storage-drivers.md)
 - [Идея: `todoc docs move` — транзакционный перенос документа с автоправкой ссылок](docs-move.md)
 - [Идея: настраиваемое логирование действий и вызовов CLI вне данных](action-logging.md)
-- [`BUG-004`: `docs edit` не умеет вставку и удаление строк](../bugs/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)
-- [`BUG-012`: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
-- [`BUG-014`: `docs edit --preview` не показывает нумерацию результата](../bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)
+- [`BUG-004`: `docs edit` не умеет вставку и удаление строк](../bugs/archive/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)
+- [`BUG-012`: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
+- [`BUG-014`: `docs edit --preview` не показывает нумерацию результата](../bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)
 
 ## Статус
 

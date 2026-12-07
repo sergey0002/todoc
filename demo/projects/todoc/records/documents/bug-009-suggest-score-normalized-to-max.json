@@ -3,7 +3,7 @@
   "record_id": "document:bug-009-suggest-score-normalized-to-max",
   "entity_type": "document",
   "title": "BUG-009: docs suggest нормирует score к максимуму — единственный кандидат всегда 1.0:friction:300",
-  "source_path": "projects/todoc/bugs/bug-009--suggest-score-normalized-to-max.md",
+  "source_path": "projects/todoc/bugs/archive/bug-009--suggest-score-normalized-to-max.md",
   "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",

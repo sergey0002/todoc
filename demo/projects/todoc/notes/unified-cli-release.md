@@ -33,7 +33,7 @@ tags: [notes, note, cli, release]
 `o200k_base`. Путь PowerShell → WSL проверен.
 
 - [Исходная идея](../ideas/unified-cli-output.md)
-- [BUG‑022 и доказательства](../bugs/bug-022-no-type-overview-query.md)
+- [BUG‑022 и доказательства](../bugs/archive/bug-022-no-type-overview-query.md)
 - [Справочник CLI](../state/03-cli-reference.md)
 - [Закрытый план в истории Git](https://github.com/sergey0002/todoc/blob/2c0085a0440f06148e9edc574e274c686e5b0259/demo/plan/unified-cli-output-implementation.md)
 

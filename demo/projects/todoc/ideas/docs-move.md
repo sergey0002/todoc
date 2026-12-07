@@ -223,9 +223,9 @@ todoc docs move --root KB --from inbox/draft.md --to notes/caching-strategy.md \
 - [Идея: `.todocignore` — исключение посторонних файлов и папок из индексации](todocignore.md)
 - [Идея: `todoc folderize` — преобразование сущности в папку-домен](entity-to-folder.md)
 - [Идея: прямая правка и финализация `todoc sync`](direct-edit-and-git-sync.md)
-- [BUG-006: `docs new` создаёт кириллические имена файлов](../bugs/bug-006--docs-new-создаёт-кириллические-имена-файлов-из-кириллического-заголовка.md) — `fixed`
-- [BUG-007: `docs links` — инвентаризация локальных ссылок](../bugs/bug-007--linkcheck-command-missing.md) — `fixed`
-- [BUG-011: дрейф `derived_from` требует ручного ре-анкоринга](../bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) — `open`
+- [BUG-006: `docs new` создаёт кириллические имена файлов](../bugs/archive/bug-006--docs-new-создаёт-кириллические-имена-файлов-из-кириллического-заголовка.md) — `fixed`
+- [BUG-007: `docs links` — инвентаризация локальных ссылок](../bugs/archive/bug-007--linkcheck-command-missing.md) — `fixed`
+- [BUG-011: дрейф `derived_from` требует ручного ре-анкоринга](../bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) — `open`
 
 ## Связь с выпуском единого CLI
 
