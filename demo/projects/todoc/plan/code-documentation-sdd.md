@@ -596,9 +596,9 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ### Задача 21: arc42 + C4
 
-- [ ] `projects/todoc/architecture/arc42.md` (`architecture_doc` v2), разделы 1–12; Mermaid C4
+- [x] `projects/todoc/architecture/arc42.md` (`architecture_doc` v2), разделы 1–12; Mermaid C4
   (контекст, контейнеры, компоненты по слоям); ссылки на `module_doc`, ADR, спеки, `state/`.
-- [ ] Сверка с архитектурным тестом слоёв (запреты импортов из `tests/`).
+- [x] Сверка с архитектурным тестом слоёв (запреты импортов из `tests/`).
 
 ### Задача 22: `module_doc` на 93 модуля
 
@@ -608,9 +608,9 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ### Задача 23: ADR и contributing
 
-- [ ] ADR (MADR) по 10 записям `decision` + ключевые принципы конституции (≥6: файлы —
+- [x] ADR (MADR) по 10 записям `decision` + ключевые принципы конституции (≥6: файлы —
   истина, офлайн-ядро, без CI, review-first/CAS, append-only история, guidance P15).
-- [ ] `projects/todoc/user/howto/contributing.md` — гейты, покрытие, golden, баги, именование.
+- [x] `projects/todoc/user/howto/contributing.md` — гейты, покрытие, golden, баги, именование.
 
 ### Волна 7 — сопровождение
 
@@ -741,3 +741,21 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `coverage --only` у генератора нет — проверка по ключу `codes_without_cause_fix` полного
   отчёта. Попутно: в how-to «Сбой этапа» время `observed_at` было зашито константой и после
   смены дня стало раньше начала попытки — помощник `req.py` подставляет `@NOW`.
+- `2026-12-07` — **задачи 21 и 23 исполнены.** `architecture/arc42.md` — разделы arc42 §1–12 (без
+  номеров в заголовках: тип требует точных «Контекст и границы» и «Связи», соответствие — таблицей
+  в начале), диаграммы Mermaid C4Context/C4Container/C4Component и две sequence-диаграммы
+  (чтение, review-first запись); таблица слоёв — из фактов генератора (93 модуля, 28 263 строки),
+  ссылки на записи `code_module`, спеки, ADR и `state/`. Сверка с архитектурным тестом: в
+  `tests/` один тест слоёв — `test_application_use_cases_import_only_storage_ports_and_composition`,
+  он закрепляет только границу хранилища; разбор импортов показал, что 30 из 49 модулей
+  `application/` напрямую импортируют адаптеры форматов и файловой системы, `write.py` —
+  `output.envelope`, а `output/` — `application.action_log`. Расхождение со схемой слоёв в
+  `state/02` записано в «Риски и технический долг» arc42, баг не заводился (схема в `state/02`
+  описана как целевая). Ссылки на `module_doc` добавит задача 22. Задача 23 — 14 ADR
+  `adr/0001…0014` (MADR v0.2, `status: accepted`): 10 по записям `decision` и 4 по принципам
+  конституции (офлайн-ядро, без CI, append-only история, guidance P15); «файлы — истина» и
+  «review-first/CAS» объединены с записями `source-native` и `review-first-writes`.
+  `user/howto/contributing.md` — гейты, покрытие, golden, документация кода, баги, именование.
+  Найдено: гейт в `AGENTS.md` (`validate --root demo --project todoc --all`) падает
+  `usage.error` — у `validate` нет `--project`; исправляется в задаче 24 вместе с правкой
+  `AGENTS.md`.

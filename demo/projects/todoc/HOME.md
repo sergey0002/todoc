@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1426 | 1080 |
+| проект `todoc` | 1442 | 1080 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1768** | **1319** |
+| **весь `demo/`** (`todoc status`) | **1784** | **1319** |
 
 | Показатель | Значение |
 |---|---|
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 | Баг-репорты `projects/*/bugs/bug-*.md` | 106 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3190 |
+| Тесты (`pytest --collect-only`) | 3191 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -278,6 +278,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Сбой этапа, пауза и правка очереди](user/howto/queue-incidents.md)
 - [Найти и прочитать раздел](user/howto/read-section.md)
 - [Устаревание: найти, подтвердить, переякорить](user/howto/stale-and-reanchor.md)
+- [Внести изменение в todoc: гейты, тесты, баги, именование](user/howto/contributing.md)
 - [Теги: каталог и правка](user/howto/tags.md)
 - [Журнал вызовов: trace](user/howto/trace-journal.md)
 - [Пройти флоу](user/howto/walk-flow.md)
@@ -346,8 +347,27 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Архитектура
 
+- [Архитектура todoc (arc42 + C4)](architecture/arc42.md) — сводный обзор: контекст,
+  контейнеры, компоненты, runtime, сценарии качества, риски
 - [Слои и адаптеры](architecture/system-architecture.md)
 - [Модель данных](architecture/data-model.md)
+
+### Архитектурные решения (`adr/`, MADR)
+
+- [ADR-0001: Файлы — истина, индекс производный](adr/0001-files-are-truth.md)
+- [ADR-0002: CLI-first контракт без демона](adr/0002-cli-first.md)
+- [ADR-0003: Review-first запись с CAS](adr/0003-review-first-cas.md)
+- [ADR-0004: Append-only журнал истории со снимками «до»](adr/0004-append-only-history.md)
+- [ADR-0005: Офлайн и детерминированное ядро](adr/0005-offline-deterministic-core.md)
+- [ADR-0006: Гейты локально, без CI](adr/0006-no-ci.md)
+- [ADR-0007: Самодокументируемые ошибки: guidance по стабильным кодам](adr/0007-guidance-p15.md)
+- [ADR-0008: Не подключать LSP-сервер](adr/0008-no-lsp.md)
+- [ADR-0009: Валидация записей по JSON Schema 2020-12](adr/0009-record-schemas.md)
+- [ADR-0010: Строгий JSON](adr/0010-strict-json.md)
+- [ADR-0011: Ссылки и заголовки — из токенов парсера](adr/0011-token-links.md)
+- [ADR-0012: Узкий MVP: валидатор, записи, ограниченный поиск](adr/0012-mvp-scope.md)
+- [ADR-0013: Демо-датасет в репозитории как живой пример](adr/0013-demo-dataset.md)
+- [ADR-0014: Портабельность — отдельный критерий оценки](adr/0014-portability.md)
 
 ## Карточки конкурентов
 
