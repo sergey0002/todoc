@@ -544,7 +544,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `cli_command` к `req:`/`capability:`; `emits` от модулей к `diag:` (по `facts.emitted_in`
   — генератор предлагает, человек подтверждает).
 - [x] `relations graph --id capability:search-read` показывает спеку → требования → тесты → модули.
-- [ ] `coverage` без `--allow verifies` = 0.
+- [x] `coverage` без `--allow verifies` = 0 (`requirements_without_verifies` = 0, сверено 2026-12-07).
 
 ### Волна 4 — импорт `docs/`
 
