@@ -544,14 +544,14 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 **Интерфейсы:**
 - Consumes: `relations graph --from --depth`, `relations tree`, `types list --kind relation_type`.
 
-- [ ] **Шаг 1:** положить в `packages/panel/assets/vendor/` однофайловый билд vis-network
+- [x] **Шаг 1:** положить в `packages/panel/assets/vendor/` однофайловый билд vis-network
   (UMD standalone из npm-тарбола `registry.npmjs.org` → `dist/vis-network.min.js` — сеть
   до npmjs разрешена, CDN не требуется); лицензия MIT — отметить в README.
-- [ ] **Шаг 2:** `GET /api/relations/graph?from=<id>&depth=N&types=<filter>`: конверт CLI в
+- [x] **Шаг 2:** `GET /api/relations/graph?from=<id>&depth=N&types=<filter>`: конверт CLI в
   узлы/рёбра vis-network: узлы — сущности (иконка/цвет по типу: сначала `ui`-метаданные
   дескриптора типа, если заданы — FR-3.6/D15, иначе встроенная палитра по id типа),
   рёбра — relation_type (label + цвет из палитры по типу связи).
-- [ ] **Шаг 3:** таб «Граф»: панель фильтров сверху (чекбоксы relation_type, глубина 1–3,
+- [x] **Шаг 3:** таб «Граф»: панель фильтров сверху (чекбоксы relation_type, глубина 1–3,
   «входящие/исходящие/оба»), клик по узлу — выбрать сущность (selection.changed,
   D8), hover —
   подсказка (title/path), зум/перетаскивание штатные.
@@ -794,6 +794,26 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W5 (задача 5, шаги 1–3): вендор vis-network 9.1.9
+  (npm-тарбол registry.npmjs.org, UMD standalone dist/vis-network.min.js 476 КБ,
+  dual-лицензия Apache-2.0/MIT — vis-network.LICENSE + README); CLI-факты:
+  relations graph → {nodes: строки-id, edges: {type_id, from, to, via,
+  provenance}}; doc:home depth 2 = 456 узлов / 1000 рёбер (лимит по умолчанию).
+  GET /api/relations/graph?from&depth (clamp 1–3): строки-узлы → vis-узлы
+  (label ≤34, kind по префиксу id doc:/rec:/term:/folder:/.md, корень dot с
+  рамкой), рёбра → vis-рёбра (label=type_id, цвет); D15: ui.color/ui.icon
+  дескриптора relation_type перекрывают палитру (types list с кэшем моста),
+  иначе стабильная 10-цветная палитра sha1(seed); лимит 300 узлов — обрезка,
+  фильтр рёбер по оставшимся узлам, честное предупреждение «сузьте фильтр или
+  уменьшите глубину» (шаг 4 T5); мусорные рёбра без to отбрасываются; relación
+  types собираются для фильтра UI. Вид graph.js: контролы (глубина select 1–3,
+  направление оба/исходящие/входящие — client-side по от/к from), чекбоксы
+  relation_type со свотчами цвета, клик по узлу/ребру → selection.changed (D8),
+  зум/драг штатные; canvas недоступен (jsdom/старый браузер) → честный
+  fallback-список связей с теми же фильтрами. Тесты: graph_cases (конверт,
+  kind/palette, ui-override, clamp, 300-лимит) — статический гейт 63/0;
+  jsdom-smoke W5-сценарий зелёный. Отмечены шаги 1–3 задачи 5 (приёмка шага 4 —
+  машина владельца).
 - 2026-12-07, реализация W4 (задача 4, шаги 1–4): выбор сущности — модуль
   selection.js (клиентский хук selection.changed, D8); выбор открывает «Обзор» в
   центре, повторный выбор — обновление контента; после apply редактор перечитывает
