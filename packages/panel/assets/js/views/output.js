@@ -10,7 +10,7 @@ export default async function outputView(host) {
   host.append(box);
   const { envelope, diagnostics } = await get('calls');
   if (diagnostics.length > 0) {
-    renderDiagnostics(box, diagnostics);
+    renderDiagnostics(box, diagnostics, envelope);
     return;
   }
   const items = envelope?.data?.result?.items ?? [];

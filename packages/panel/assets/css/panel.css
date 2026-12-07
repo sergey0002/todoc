@@ -601,3 +601,88 @@ body {
   font-size: 12px;
 }
 .command-view__output { max-height: 40vh; }
+
+/* --- T3.4: прогресс-бар очереди API в topbar (производное от per-item) --- */
+.topbar__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 150px;
+  cursor: pointer;
+}
+.topbar__progress--hidden { display: none; }
+.topbar__progress-track {
+  flex: 0 0 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.topbar__progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.15s ease;
+}
+.topbar__progress-fill--active { background: var(--accent); }
+.topbar__progress-label { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.topbar__progress-cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  border-radius: var(--radius-1);
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+.topbar__progress-cancel--hidden { display: none; }
+.topbar__progress-cancel:hover { border-color: var(--err); color: var(--err); }
+.topbar__queue { max-height: 40vh; overflow: auto; min-width: 320px; }
+.topbar__queue-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 12px;
+  padding: 2px 0;
+}
+.topbar__queue-row--cancelled .topbar__queue-label { text-decoration: line-through; }
+.topbar__queue-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); }
+.topbar__queue-row--running .topbar__queue-dot { background: var(--accent); animation: queue-pulse 1s ease infinite alternate; }
+.topbar__queue-row--done .topbar__queue-dot { background: var(--ok); }
+.topbar__queue-row--failed .topbar__queue-dot { background: var(--err); }
+.topbar__queue-row--cancelled .topbar__queue-dot { background: var(--text-dim); }
+.topbar__queue-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes queue-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* --- T3.4: guidance (P15, ADR-0007) + next_actions (D16) --- */
+.guidance { margin-top: var(--sp-2); display: grid; gap: var(--sp-2); }
+.guidance__hint { font-size: 12px; color: var(--text-dim); }
+.guidance__links { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.guidance__link {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.guidance__link:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.guidance__link:disabled { opacity: 0.6; cursor: wait; }
+.guidance__skill-body {
+  margin: 0;
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: var(--surface-2);
+  font-size: 11px;
+  max-height: 30vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.guidance__next-label { font-size: 11px; color: var(--text-dim); }
+.guidance__next { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.guidance__next-item code { font-size: 11px; }

@@ -14,7 +14,7 @@ export default async function commandView(host) {
   host.append(box);
   const { envelope, diagnostics } = await get('descriptors');
   if (diagnostics.length > 0) {
-    renderDiagnostics(box, diagnostics);
+    renderDiagnostics(box, diagnostics, envelope);
     return;
   }
   const result = envelope?.data?.result ?? {};
@@ -99,7 +99,7 @@ async function renderCommandBody(bodyEl, id) {
   bodyEl.replaceChildren(status);
   const { envelope, diagnostics } = await get('descriptor', { id });
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     return;
   }
   const descriptor = envelope?.data?.result ?? {};
@@ -129,7 +129,7 @@ async function renderCommandBody(bodyEl, id) {
     emit('terminal.append', { text: `$ ${id}`, className: 'terminal-cmd' });
     const { envelope: resultEnvelope, diagnostics: resultDiag } = await execCommand(id, args);
     if (resultDiag.length > 0) {
-      renderDiagnostics(output, resultDiag);
+      renderDiagnostics(output, resultDiag, resultEnvelope);
       emit('terminal.append', { text: `ошибка: ${resultDiag[0]?.code ?? ''}`, className: 'terminal-note' });
       return;
     }

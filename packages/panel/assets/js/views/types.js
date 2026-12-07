@@ -14,7 +14,7 @@ export default async function typesView(host, tab) {
   if (diagnostics.length > 0) {
     const status = document.createElement('div');
     box.append(status);
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     host.append(box);
     return;
   }

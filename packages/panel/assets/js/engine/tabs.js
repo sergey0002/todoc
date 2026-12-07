@@ -1,6 +1,7 @@
 /** Реестр вкладок: manifest → карточки-объекты, выбор, активные ops. */
 
 import { emit, on } from '../bus.js';
+import { configureTabs } from './ajax.js';
 
 export class TabRegistry {
   constructor() {
@@ -26,6 +27,7 @@ export class TabRegistry {
       }
     }
     this.tabs.clear();
+    configureTabs(flat); // flags.allow_parallel → диспетчер (T3.4)
     this.order = flat.map((node) => {
       this.tabs.set(node.id, node);
       return node.id;
