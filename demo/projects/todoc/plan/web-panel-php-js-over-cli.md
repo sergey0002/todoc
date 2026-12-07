@@ -416,18 +416,18 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - Produces: `python3 packages/panel/run.py --root R [--port P] [--no-browser]` — печатает
   `PANEL_URL=http://127.0.0.1:P`; `--selfcheck` — отчёт окружения (exit 0/1).
 
-- [ ] **Шаг 1:** `run.py --selfcheck` печатает: версию Python; PHP по цепочке `PANEL_PHP`
+- [x] **Шаг 1:** `run.py --selfcheck` печатает: версию Python; PHP по цепочке `PANEL_PHP`
   → системный ≥ 8.5 → bundled `packages/panel/runtime/<os>-<arch>/php*` (StaticPHP; отчёт «не
   найден — как добавить»), доступность CLI todoc (`tools/todoc --version`), валидность
   `--root` (через `todoc status --root R`), свободный порт и кодовую страницу консоли
   (Windows: предупреждение при не-UTF-8). Ошибки — понятным текстом, exit 1.
-- [ ] **Шаг 2:** лаунчер поднимает `php -S host:port packages/panel/server/router.php` (argv-массив,
+- [x] **Шаг 2:** лаунчер поднимает `php -S host:port packages/panel/server/router.php` (argv-массив,
   без shell; env `PHP_CLI_SERVER_WORKERS`, `PYTHONIOENCODING=utf-8`), ждёт готовности
   (TCP probe **до** spawn: занято → человекочитаемое сообщение + подсказки `--port`/
   `--auto-port`), печатает PANEL_URL, пишет `.panel-session.json` {pid,port,url,root},
   корректно завершается по Ctrl+C (SIGTERM потомку). Конфиг: CLI-флаг > env > config.json
   > дефолт; `--auto-port` идёт вверх до свободного.
-- [ ] **Шаг 3:** router.php отдаёт `GET /api/meta` → конверт с `{php, todoc_version, root,
+- [x] **Шаг 3:** router.php отдаёт `GET /api/meta` → конверт с `{php, todoc_version, root,
   corpus_digest, readonly}`; `GET /` → заглушка index.html.
 - [ ] **Шаг 4:** приёмка: `--selfcheck` exit 0 на этой машине; панель открывается в браузере;
   Ctrl+C гасит сервер (не оставляет осиротевший процесс).
@@ -785,6 +785,16 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   честный `queue.not_found`); уточнён реестр флагов окна (per-route: `relations graph`
   имеет `--project`, `relations tree` — нет; `queues read` — да, `queues list` — нет);
   порт 8765 свободен; листовых команд 108. Отклонений нет.
+- 2026-12-07, реализация W1 (задача 1): проект `packages/panel/` создан — `run.py`
+  (selfcheck, probe/auto-port, spawn `php -S`, PANEL_URL/PANEL_PID, `.panel-session.json`,
+  SIGTERM/Ctrl+C, UTF-8 end-to-end), `config.json` (+`project`, D13), PHP-скелет
+  (`router.php` с `/api/meta` и статикой, Autoload, Http\Request/Response), каркас
+  `index.html` + дизайн-токены §4.4 в `panel.css`, `tests/run.sh`. Отмечены шаги 1–3
+  задачи 1; python-гейт D11: 85 тестов, 100% строк и веток run.py (стабы php/CLI,
+  интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
+  деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
+  `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- Отклонений нет.
 
 ## 9. Открытые DESIGN-вопросы (обсуждение с владельцем)
 

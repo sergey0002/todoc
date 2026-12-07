@@ -1,0 +1,4 @@
+# Bundled portable PHP (скачивается fetch-runtime.py, в git не хранится)
+runtime/
+# Активная сессия панели (pid, порт, url) — runtime-артефакт
+.panel-session.json
