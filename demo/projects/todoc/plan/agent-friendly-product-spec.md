@@ -16,7 +16,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 # Система ориентации агента в коде и продукте — план (редакция 5, утверждён)
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
-**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-14) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
+**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-15) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
 **Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
 14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
 только по фразе владельца (скил `todoc-transitions`).
@@ -76,6 +76,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | П9 | Правила полноты M1–M17 действуют только в проекте **с заведённой картой кода** (признак — файл `state/architecture/layers.json`); правило одно для всех, пакеты попадут под него, когда заведут карту | владелец 2026-12-07: «правила работают только там, где карта заведена» |
 | П11 | Процессы кода описываются **отдельным типом записи `system_process`** (не расширением бизнес-флоу `flow`) — §4.13 | владелец 2026-12-07: «сделать отдельный тип «процесс системы»» |
 | П12 | **Все процессы — без исключения**: каждая точка входа, каждая достижимая публичная функция, каждый исход, каждое побочное действие и каждый жизненный цикл; полноту проверяют правила M13–M17 по графу вызовов из фактов | владелец 2026-12-07: «все процессы должны быть задокументированы без исключения» |
+| П13 | Скилы документирования кода — **общие для любого проекта с кодом** (живут в `core`, проект — параметр, без зашитых путей todoc): два новых — `code-docs-describe` (описать и сверить код) и `code-docs-processes` (описать процессы); `code-docs-maintainer` и `doc-spec-write` переделываются под новый формат; все обкатываются на todoc — §4.14 | владелец 2026-12-07: «добавить два новых скила и сделать все общими для любого проекта» |
 | П10 | Проверка на живой правке (сквозной путь §4.9) — в конце плана, на ближайшей реальной задаче todoc, когда все правила включены | владелец 2026-12-07: «в конце плана, на ближайшей реальной задаче» |
 
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
@@ -639,6 +640,25 @@ relations:
 механизм), ~10 механизмов, 11 жизненных циклов, ~5 скриптов, сценарии SDK — порядка 130–150
 записей. Пишутся руками по коду (П2), по одной capability за коммит, через `work_queue`.
 
+### 4.14. Скилы документирования кода (П13)
+
+Скил — пошаговая инструкция агента; по ней любой агент в любой сессии описывает код одинаково и
+не теряет шагов. Все четыре — в `projects/core/harness/skills/docs/`, тип `agent_skill`, разделы
+When to Use / Procedure / Pitfalls / Verification, пишутся по скилу `superpowers/writing-skills`.
+Проект — параметр (`--project <P>`, пути `projects/<P>/…`), без зашитых путей и имён todoc; в проекте
+без карты кода (AD-12) скил начинает с заведения `state/architecture/layers.json`.
+
+| Скил | Когда | Что делает | Чем проверяется | Задача |
+|---|---|---|---|---|
+| `code-docs-describe` (новый) | описать код с нуля или сверить описание с кодом | владение (`targets`, `entry_points`), ручные поля модулей, команд, кодов, настроек, требования с `rev`: прочитать код → найти тест → проба CLI → строка аудита → `verified`; недоказанное — заметка `note` | M1–M12 = 0 по области, `stale` = 0, строка аудита на каждую запись | 5 (пишется), 6, 8 (обкатка) |
+| `code-docs-processes` (новый) | описать процессы или дополнить после правки кода | от точки входа: механизмы → жизненные циклы → сценарии команд; шаги с функциями, `writes`, `outcomes`, `uses_process`; разбор пропусков M13–M17 и `map.function_unreachable` | M13–M17 = 0 по области | 12 (пишется и обкатывается) |
+| `code-docs-maintainer` (переделка, перенос из `todoc` в `core`) | после правки кода | факты v2 и граф вызовов → устаревшее → ручные поля, шаги процессов, `rev`, маркеры, `layers.json` (§4.8) → гейты | гейт §4.8 | 10 |
+| `doc-spec-write` (переделка) | новое или изменённое требование | спека v3 в `state/<cap>/spec.md` или дельта `change`; `rev`, `verified`, сценарии WHEN/THEN | `requirement.*` = 0 | 10 |
+
+Скилы планирования (`todoc-plan`, `todoc-transitions`, `todoc-capture`) и памятка навигации
+`todoc-navigate` — в задаче 10. Флоу `doc-sync` ссылается на `code-docs-maintainer` и
+`code-docs-processes`.
+
 ### 4.12. Файловая карта
 
 | Файл | Изменение | Задача |
@@ -655,7 +675,9 @@ relations:
 | `projects/todoc/audits/state-verification-2026-12.md` | аудит сверки | 6 |
 | `projects/todoc/records/**` (ручные поля) | `targets`, `entry_points`, `effect`, `verified`, `rev` | 5–8 |
 | `pyproject.toml`, `tests/conftest.py`, `tests/**` | маркер `req` | 7 |
-| флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, `code-docs-maintainer`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
+| `projects/core/harness/skills/docs/{code-docs-describe,code-docs-processes}/SKILL.md` | новые общие скилы (§4.14) | 5, 12 |
+| `projects/todoc/harness/skills/docs/code-docs-maintainer/` → `projects/core/harness/skills/docs/code-docs-maintainer/`; `projects/core/harness/skill/doc-spec-write/` | перенос в `core`, общие для любого проекта (§4.14) | 10 |
+| флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
 | `entity_types/system_process/` (`type.json`, `schema.json`, `template.json`, промпты), `relation_types/{triggers,performs,uses_process,can_emit}/`, `projects/todoc/records/processes/**` | тип процесса и записи процессов (§4.13) | 4, 12 |
 | `bench/` или `tests/docs/` — бенчмарк ориентации | 18 вопросов с эталонами | 11 |
 
@@ -749,6 +771,8 @@ relations:
 
 ### Задача 5. Владение кодом todoc (M1, M2)
 
+- [ ] Первым шагом — общий скил `code-docs-describe` (§4.14); дальше задачи 5, 6, 8 идут строго по нему, а
+      найденные шероховатости правят скил в том же коммите.
 - [ ] `targets` и `entry_points` у 14 capability и новой `todoc-platform` (`errors`, `service`,
       `composition`, `output`, `config`, `sdk` — по сверке). Каждый из 93 модулей и каждая из 108
       команд — ровно у одного владельца.
@@ -816,12 +840,13 @@ relations:
   - шаги `change-open` и `state-apply`;
   - проверка `plan.state_not_updated` в `close`;
   - запись `agent_flow`, `flows check`, `docs flow render`.
-- [ ] `doc-sync`: шаги §4.8 (ручные поля, `rev`, маркеры, `layers.json`).
+- [ ] `doc-sync`: шаги §4.8 (ручные поля, шаги процессов, `rev`, маркеры, `layers.json`); ссылки на `code-docs-maintainer` и `code-docs-processes` в `core`.
 - [ ] Скилы:
   - `todoc-plan` — дельты требований;
   - `todoc-transitions` — закрытие только после `state-apply`;
-  - `code-docs-maintainer` — факты v2 и смысловой слой;
-  - новый `todoc-navigate` — рецепты Q1–Q16 с пояснениями: зачем вопрос, команда, как читать ответ, что делать при промахе (В4);
+  - `code-docs-maintainer` — перенос в `core`, проект — параметр; факты v2, граф вызовов, смысловой слой и шаги процессов (§4.14);
+  - `doc-spec-write` — спека v3 в `state/<cap>/spec.md`, `rev`, `verified`, дельты `change` (§4.14);
+  - новый `todoc-navigate` — рецепты Q1–Q18 с пояснениями: зачем вопрос, команда, как читать ответ, что делать при промахе (В4);
   - `todoc-capture` — маршрут «заметка» ведёт в `notes/` с `claim`/`source`/`verify_by`;
   - `todoc-transitions` — переходы заметки (§4.3.1).
 - [ ] `references/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
@@ -829,6 +854,7 @@ relations:
 
 ### Задача 12. Процессы todoc без исключений (П11, П12, M13–M17)
 
+- [ ] Первым шагом — общий скил `code-docs-processes` (§4.14); дальше записи — строго по нему.
 - [ ] Сначала механизмы (`kind: mechanism`): чтение, запись review-first, `sync`, индекс, история и
       откат, перенос со ссылками, блокировки — на них ссылаются остальные.
 - [ ] Жизненные циклы 11 типов (`kind: lifecycle`).
@@ -927,3 +953,6 @@ relations:
 - `2026-12-07` — процессы: отдельный тип `system_process` (П11), все процессы без исключения (П12) —
   §4.13, правила M13–M17, факты графа вызовов (задача 2), тип (задача 4), новая задача 12, Q17/Q18;
   хребет — AD-13, AD-14.
+- `2026-12-07` — скилы документирования кода (П13, §4.14): новые `code-docs-describe` (задача 5) и
+  `code-docs-processes` (задача 12), перенос `code-docs-maintainer` и переделка `doc-spec-write` (задача 10);
+  все общие для любого проекта с кодом, обкатка на todoc; хребет — AD-15.
