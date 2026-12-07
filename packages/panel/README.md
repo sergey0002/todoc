@@ -74,7 +74,12 @@ python3 packages/panel/run.py --selfcheck
       `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, BUG-100
       range_conflict — крупное предупреждение + danger-подтверждение);
       стаб php-тестов получил режим echo (meta.argv) — починен латентный баг.
-- [ ] Дальше — по плану §11: W7 инспектор → W8 нижние табы → W9 пульт → …
+- [x] **W7** — инспектор: правый слот — таб-контейнер движка; `/api/inspector`
+      (агрегат 3 вызовов: docs read без text → мета/теги, relations graph
+      depth 1 → упоминания/соседи, stale --path → дрейф; next_actions со всех
+      конвертов); `views/inspector.js` (клики → selection D8; next_actions —
+      подсветка + action.suggested, без auto-execution D16).
+- [ ] Дальше — по плану §11: W8 нижние табы → W9 пульт + дескрипторы → …
 
 ## Тесты
 
