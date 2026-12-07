@@ -12,7 +12,7 @@
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
 | Тестов | 3192 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1880 (+ 74 в `.todocignore`), записей — 1320; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1898 (+ 74 в `.todocignore`), записей — 1320; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -243,7 +243,7 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 ## Демо-датасет
 
 [`demo/`](demo/projects/todoc/README.md) — готовый DATA_ROOT со всей документацией проекта, разложенной по типам
-папок и документов: 26 `dir_types`, 32 `doc_types`, 25 `entity_types`, 18 `relation_types`,
+папок и документов: 30 `dir_types`, 39 `doc_types`, 33 `entity_types`, 21 `relation_types`,
 записи, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
 
 ```bash

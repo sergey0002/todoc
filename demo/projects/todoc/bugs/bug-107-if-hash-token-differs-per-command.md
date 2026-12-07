@@ -1,20 +1,20 @@
 ---
 id: doc:projects/todoc/bugs/bug-107-if-hash-token-differs-per-command.md
-title: "BUG-107: токен --if-hash называется по-разному в разных командах"
+title: "BUG-107: DUPLICATE of BUG-112: токен --if-hash называется по-разному в разных командах"
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
 updated: 2026-12-07
 bug_id: "BUG-107"
-status: "open"
+status: "duplicate"
 severity: "minor"
 agent_impact: ["friction"]
 component: "cli"
 found: "2026-12-07"
-tags: ["bugs", "bug-report", "cas", "if-hash", "review-first", "contract"]
+tags: ["bugs", "bug-report", "cas", "if-hash", "review-first", "contract", "duplicate"]
 ---
 
-# BUG-107: токен --if-hash называется по-разному в разных командах
+# BUG-107: DUPLICATE of BUG-112: токен --if-hash называется по-разному в разных командах
 
 | Поле | Значение |
 |---|---|
@@ -75,3 +75,8 @@ hash»). Прежние поля можно оставить для совмес
 ## Заметки
 
 - 2026-12-07: не исправлено; how-to документируют текущие поля.
+- 2026-12-07 — **дубликат [BUG-112](bug-112-cas-token-differs-docs-status-tags-set.md)** (тот же
+  разнобой CAS-токена; BUG-112 заведён раньше — 2026-12-06 — в параллельной ветке аудита CLI и
+  пришёл в `master` под номером BUG-090, при слиянии перенумерован). Таблица соответствий
+  команд и полей из этого репорта перенесена в «Заметки» BUG-112; проба
+  `tools/bug_acceptance.py` переведена на BUG-112. Номер BUG-107 не переиспользуется.

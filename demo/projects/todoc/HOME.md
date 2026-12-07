@@ -40,17 +40,17 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1538 | 1081 |
+| проект `todoc` | 1556 | 1081 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1880** | **1320** |
+| **весь `demo/`** (`todoc status`) | **1898** | **1320** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
-| Баг-репорты `projects/*/bugs/bug-*.md` | 106 |
+| Баг-репорты `projects/*/bugs/bug-*.md` | 124 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
 | Тесты (`pytest --collect-only`) | 3192 |
 <!-- counters:end -->
@@ -377,6 +377,37 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 [Basic Memory](competitors/basic-memory.md), [OKF](competitors/okf.md),
 [OpenKB](competitors/openkb.md), [mdkb](competitors/mdkb.md).
 
+## Аудит CLI — 2026-12-06/07
+
+Полный аудит справочника CLI (130 команд и атрибуты, прогоны + сверка с кодом).
+Все 17 новых отчётов открыты (статус — в front matter каждого):
+
+> Аудит шёл в параллельной ветке и пришёл в `master` под номерами BUG-086…102, уже занятыми
+> репортами ветки SDD-плана. При слиянии 2026-12-07 отчёты аудита перенумерованы в
+> BUG-108…124 (таблица соответствий и предложение, как исключить такие столкновения, —
+> [BUG-125](bugs/bug-125-parallel-branches-collide-bug-numbers.md)); BUG-107 склеен с
+> BUG-112 как дубликат.
+
+- [BUG-108: неполный вызов команды отдаёт дескриптор с ok:true/exit 0 (capabilities.py:281-294)](bugs/bug-108-incomplete-command-call-returns-descriptor.md) — `major`, open.
+- [BUG-109: blame молча пуст для несуществующего пути/секции](bugs/bug-109-blame-silent-empty-for-missing-path.md) — `minor`, open.
+- [BUG-110: превью change open возвращает не резолвящийся change_id](bugs/bug-110-change-open-preview-id-unresolvable.md) — `minor`, open.
+- [BUG-111: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-111-docs-read-section-inline-code-headings.md) — `minor`, open.
+- [BUG-112: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-112-cas-token-differs-docs-status-tags-set.md) — `minor`, open.
+- [BUG-113: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/bug-113-change-open-archive-schema-violating-files.md) — `major`, open.
+- [BUG-114: change revert пустого изменения → history.revision_unknown](bugs/bug-114-change-revert-empty-change-revision-unknown.md) — `minor`, open.
+- [BUG-115: sync вне git-бэкенда пишет событие с пустым before — revert невозможен](bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md) — `major`, open.
+- [BUG-116: plan apply сохранённого превью применяет сразу, флага --apply нет](bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md) — `minor`, open.
+- [BUG-117: сохранённый план прибит к root из argv — --root молча игнорируется](bugs/bug-117-saved-plan-pinned-to-argv-root.md) — `minor`, open.
+- [BUG-118: validate: диагностики в конверте, result — только сводка](bugs/bug-118-validate-diagnostics-in-envelope-only.md) — `minor`, open.
+- [BUG-119: records query --as-of — фильтр времени правды, не прошлое содержимое](bugs/bug-119-records-query-as-of-truth-time-only.md) — `docs`, open.
+- [BUG-120: SDK idempotency-replay: prior-итог с null generation_id/corpus_digest](bugs/bug-120-sdk-idempotent-replay-missing-generation-id.md) — `docs`, open.
+- [BUG-121: docs tree --view fallback: сигнал только info-диагностикой](bugs/bug-121-docs-tree-view-fallback-info-only.md) — `docs`, open.
+- [BUG-122: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-122-revert-range-conflict-reports-applied.md) — `minor`, open.
+- [BUG-123: types list без --limit усекает до 100](bugs/bug-123-types-list-default-limit-truncates.md) — `docs`, open.
+- [BUG-124: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-124-stale-result-summary-only.md) — `docs`, open.
+
+Открыты также Windows/harness-репорты ранних аудитов: BUG-023, BUG-028, BUG-030–034 (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
+
 ## Глоссарий
 
 [DATA_ROOT](../core/glossary/data-root.md) · [doc_type](../core/glossary/doc-type.md) · [dir_type](../core/glossary/dir-type.md) ·
@@ -402,17 +433,17 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 ## Аудит Codex — 2026-11-28
 
 Новые отчёты комплексного аудита; статус каждого — в его front matter.
-- [BUG-047: Неверная форма target отношения обрушает валидацию](bugs/bug-047-malformed-relation-target.md) — `major`, open.
-- [BUG-048: Поиск падает на файле с невалидным UTF-8](bugs/bug-048-invalid-utf8-search-crash.md) — `major`, open.
-- [BUG-049: Preview правки одобряет неисполнимый патч](bugs/bug-049-edit-preview-invalid-ops.md) — `major`, open.
-- [BUG-050: Нулевой limit зацикливает курсор поиска](bugs/bug-050-zero-limit-search-cursor.md) — `minor`, open.
-- [BUG-051: Конкурентное создание нарушает гарантию create-only](bugs/bug-051-create-only-concurrent-overwrite.md) — `critical`, open.
-- [BUG-052: Сбой rename при публикации уничтожает предыдущий снимок индекса](bugs/bug-052-index-publish-loses-snapshot.md) — `major`, open.
-- [BUG-053: Контрактные тесты пропускают вложенные команды flow](bugs/bug-053-contract-tests-missing-nested-leaves.md) — `minor`, open.
-- [BUG-054: Актуальная справка описывает отменённое поведение поиска и CSV](bugs/bug-054-current-docs-search-csv-drift.md) — `docs`, open.
-- [BUG-055: Неизвестный --type/--within в docs search даёт тихий пустой результат](bugs/bug-055-unknown-search-filter-silent-empty.md) — `major`, open, friction.
-- [BUG-056: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)](bugs/bug-056-no-tag-listing-or-record-filter.md) — `major`, open, friction.
-- [BUG-057: Обзор открытых баг-репортов не получается одной командой](bugs/bug-057-open-bugs-list-not-discoverable.md) — `minor`, open, friction + token_overrun.
-- [BUG-058: Инструкции и маршрутизация скилов не выводят на обзор статусов](bugs/bug-058-routing-docs-gap.md) — `minor`, open, friction + token_overrun.
+- [BUG-047: Неверная форма target отношения обрушает валидацию](bugs/bug-047-malformed-relation-target.md) — `major`, fixed.
+- [BUG-048: Поиск падает на файле с невалидным UTF-8](bugs/bug-048-invalid-utf8-search-crash.md) — `major`, fixed.
+- [BUG-049: Preview правки одобряет неисполнимый патч](bugs/bug-049-edit-preview-invalid-ops.md) — `major`, fixed.
+- [BUG-050: Нулевой limit зацикливает курсор поиска](bugs/bug-050-zero-limit-search-cursor.md) — `minor`, fixed.
+- [BUG-051: Конкурентное создание нарушает гарантию create-only](bugs/bug-051-create-only-concurrent-overwrite.md) — `critical`, fixed.
+- [BUG-052: Сбой rename при публикации уничтожает предыдущий снимок индекса](bugs/bug-052-index-publish-loses-snapshot.md) — `major`, fixed.
+- [BUG-053: Контрактные тесты пропускают вложенные команды flow](bugs/bug-053-contract-tests-missing-nested-leaves.md) — `minor`, fixed.
+- [BUG-054: Актуальная справка описывает отменённое поведение поиска и CSV](bugs/bug-054-current-docs-search-csv-drift.md) — `docs`, fixed.
+- [BUG-055: Неизвестный --type/--within в docs search даёт тихий пустой результат](bugs/bug-055-unknown-search-filter-silent-empty.md) — `major`, fixed, friction.
+- [BUG-056: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)](bugs/bug-056-no-tag-listing-or-record-filter.md) — `major`, fixed, friction.
+- [BUG-057: Обзор открытых баг-репортов не получается одной командой](bugs/bug-057-open-bugs-list-not-discoverable.md) — `minor`, fixed, friction + token_overrun.
+- [BUG-058: Инструкции и маршрутизация скилов не выводят на обзор статусов](bugs/bug-058-routing-docs-gap.md) — `minor`, fixed, friction + token_overrun.
 - [BUG-059: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](bugs/bug-059-refresh-demo-state-broken.md) — `minor`, fixed, friction + token_overrun.
-- [BUG-060: docs list --status не принимает альтернативы через pipe](bugs/bug-060-status-filter-pipe-rejected.md) — `minor`, open, friction + token_overrun.
+- [BUG-060: docs list --status не принимает альтернативы через pipe](bugs/bug-060-status-filter-pipe-rejected.md) — `minor`, fixed, friction + token_overrun.

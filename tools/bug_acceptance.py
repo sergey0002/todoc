@@ -1032,8 +1032,11 @@ def probe_bug_106(ctx: Ctx) -> tuple[str, str]:
             f"skills import preview exit={code} path={path!r}")
 
 
-def probe_bug_107(ctx: Ctx) -> tuple[str, str]:
-    """Every review-first preview should name its --if-hash token the same way (plan_hash)."""
+def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
+    """Every review-first preview should name its --if-hash token the same way (plan_hash).
+
+    Absorbed the probe of BUG-107 (duplicate of BUG-112, glued on the 2026-12-07 merge).
+    """
     previews = {
         "tags set": ["tags", "set", "--id", "doc:projects/todoc/HOME.md", "--tags", "probe-107", "--mode", "add"],
         "stale --reanchor": ["stale", "--reanchor", "projects/todoc/plan/toggleable-rules-implementation.md"],
@@ -1045,6 +1048,20 @@ def probe_bug_107(ctx: Ctx) -> tuple[str, str]:
         if code == 0 and "plan_hash" not in result:
             missing.append(name)
     return (OPEN if missing else FIXED, f"previews without plan_hash: {missing}")
+
+
+def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
+    """``validate`` must flag two bug reports that claim the same ``bug_id``."""
+    root = ctx.fresh("bug125")
+    fm = ('---\nid: doc:bugs/{name}\ntitle: "BUG-001: {title}"\ndoc_type: bug_report\nbug_id: BUG-001\n'
+          'status: open\nseverity: minor\n---\n\n# BUG-001: {title}\n')
+    _md(root / "bugs" / "bug-001-a.md", fm.format(name="bug-001-a.md", title="A"))
+    _md(root / "bugs" / "bug-001-b.md", fm.format(name="bug-001-b.md", title="B"))
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "validate", "--all")
+    hits = [d for d in (body or {}).get("diagnostics", [])
+            if "bug_id" in str(d.get("code", "")) or "BUG-001" in str(d.get("message", ""))]
+    return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
 
 
 def _md(path: Path, text: str) -> None:
@@ -1247,7 +1264,43 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-106", "projects/todoc/bugs/bug-106-skills-import-default-vault-ignores-projects.md", "any",
               probe_bug_106),
         Probe("BUG-107", "projects/todoc/bugs/bug-107-if-hash-token-differs-per-command.md", "any",
-              probe_bug_107),
+              lambda ctx: (DUPLICATE, "duplicate of bugs/bug-112-cas-token-differs-docs-status-tags-set.md")),
+        Probe("BUG-112", "projects/todoc/bugs/bug-112-cas-token-differs-docs-status-tags-set.md", "any",
+              probe_bug_112),
+        Probe("BUG-108", "projects/todoc/bugs/bug-108-incomplete-command-call-returns-descriptor.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-086); no automated probe yet")),
+        Probe("BUG-109", "projects/todoc/bugs/bug-109-blame-silent-empty-for-missing-path.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-087); no automated probe yet")),
+        Probe("BUG-110", "projects/todoc/bugs/bug-110-change-open-preview-id-unresolvable.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
+        Probe("BUG-111", "projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
+        Probe("BUG-113", "projects/todoc/bugs/bug-113-change-open-archive-schema-violating-files.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-091); no automated probe yet")),
+        Probe("BUG-114", "projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-092); no automated probe yet")),
+        Probe("BUG-115", "projects/todoc/bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-093); no automated probe yet")),
+        Probe("BUG-116", "projects/todoc/bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-094); no automated probe yet")),
+        Probe("BUG-117", "projects/todoc/bugs/bug-117-saved-plan-pinned-to-argv-root.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-095); no automated probe yet")),
+        Probe("BUG-118", "projects/todoc/bugs/bug-118-validate-diagnostics-in-envelope-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-096); no automated probe yet")),
+        Probe("BUG-119", "projects/todoc/bugs/bug-119-records-query-as-of-truth-time-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-097); no automated probe yet")),
+        Probe("BUG-120", "projects/todoc/bugs/bug-120-sdk-idempotent-replay-missing-generation-id.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-098); no automated probe yet")),
+        Probe("BUG-121", "projects/todoc/bugs/bug-121-docs-tree-view-fallback-info-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-099); no automated probe yet")),
+        Probe("BUG-122", "projects/todoc/bugs/bug-122-revert-range-conflict-reports-applied.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-100); no automated probe yet")),
+        Probe("BUG-123", "projects/todoc/bugs/bug-123-types-list-default-limit-truncates.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-101); no automated probe yet")),
+        Probe("BUG-124", "projects/todoc/bugs/bug-124-stale-result-summary-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
+        Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
+              probe_bug_125),
         Probe("BUG-080", "projects/todoc/bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
