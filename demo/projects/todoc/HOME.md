@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1560 | 1083 |
+| проект `todoc` | 1562 | 1083 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1902** | **1322** |
+| **весь `demo/`** (`todoc status`) | **1904** | **1322** |
 
 | Показатель | Значение |
 |---|---|
@@ -113,6 +113,7 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 
 Исполненные (`done`) и вытесненные (`superseded`) планы с 2026-12-07 лежат в `archive/plan/`, исполненные идеи — в `archive/ideas/`, закрытые задачи — в `archive/tasks/` (перенос по фразе владельца «ДА»; `--scope archive|all` показывает их в выборках). Ссылки ниже ведут туда.
 
+- [Агентно-дружественная спецификация продукта](plan/agent-friendly-product-spec.md) — **на согласовании** (2026-12-07): слои знаний «один факт — один дом», формат спеки v3 (OpenSpec + id + ревизия), реестр связей v2 с обратными рёбрами, профиль покрытия, `INDEX.md` для агентов; удаление `exports/` решено владельцем. Основание — [ресёрч форматов](.research/agent-friendly-product-spec-formats.md).
 - [Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI](plan/web-panel-php-js-over-cli.md) — **в работе** (`status: in_progress`, 2026-12-07; влит из master, перенесён из плоского `demo/plan/` в проект `todoc`).
 - [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [BUG-086](bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md), [BUG-087](bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md) — исправлены.
 - [Документирование софта: типовой профиль](archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md) — **исполнена волна 1** (задачи 1–7: dir_types flows/reports/specs/changes, entity flow/rule/incident/release/task-snapshot/change, doc_types flow-doc/spec-doc/task-report/release-note + промпты, relation belongs_to/affects/fixes/blocked_by, пилот «оформление заказа», 5 скилов документирования) **и волна 2** (задачи 8–10: api-endpoint/domain-event/bounded-context/slo/dependency + depends_on, api-contract/runbook/postmortem + contracts/ops, событийный срез пилота). Он же gate задач 6/8 [entity-catalog](archive/plan/entity-catalog-implementation.md) — gate закрыт (З6/З8 исполнены). fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
@@ -225,6 +226,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 ## Исследования и срезы (`.research/`)
 
 - [Инженерный набросок](.research/engineering-plan.md)
+- [Форматы спецификаций и связей для агентно-дружественной документации](.research/agent-friendly-product-spec-formats.md) — OpenSpec, Spec Kit, Kiro/EARS, Tessl, BMAD, OpenFastTrace, sphinx-needs, StrictDoc, Backstage, Diátaxis, AGENTS.md/llms.txt; срез todoc (2026-12-07)
 - [Исследование MCP и CLI](.research/mcp-cli-agents-research.md)
 - [Сравнительный аудит Agent Skills](.research/comparative-audit.md)
 - [Лучшие паки скилов и скриптов для мозговых штурмов и ресёрча](.research/agent-brainstorming-and-research-packs.md)
