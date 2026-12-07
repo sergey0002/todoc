@@ -16,7 +16,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 # Система ориентации агента в коде и продукте — план (редакция 5, утверждён)
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
-**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-11) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
+**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-14) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
 **Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
 14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
 только по фразе владельца (скил `todoc-transitions`).
@@ -73,7 +73,9 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | В3 | **Не подтверждённое кодом переходит в заметки** `notes/` (новый тип папки `notes` и тип файла `note`, §4.3.1). Нужное продукту, но ещё не реализованное становится идеей | владелец: «в заметки неподтверждённые переходят, notes — новый тип папки и файла» |
 | В4 | Скил `todoc-navigate` — рецепты CLI из §4.2 **с пояснениями**: зачем вопрос, какая команда, как читать ответ, что делать при промахе | владелец 2026-12-07: «да, но с пояснениями» |
 | П8 | `skill-manager` и `session-mining` — **отдельные проекты**: их карта кода — после todoc, своими планами; в этот план не входят. Генератор фактов, как и сейчас, обновляет их записи сам — ручной работы в пакетах нет | владелец 2026-12-07: «после тудок, это отдельные проекты, не включай в тудок» |
-| П9 | Правила полноты M1–M12 действуют только в проекте **с заведённой картой кода** (признак — файл `state/architecture/layers.json`); правило одно для всех, пакеты попадут под него, когда заведут карту | владелец 2026-12-07: «правила работают только там, где карта заведена» |
+| П9 | Правила полноты M1–M17 действуют только в проекте **с заведённой картой кода** (признак — файл `state/architecture/layers.json`); правило одно для всех, пакеты попадут под него, когда заведут карту | владелец 2026-12-07: «правила работают только там, где карта заведена» |
+| П11 | Процессы кода описываются **отдельным типом записи `system_process`** (не расширением бизнес-флоу `flow`) — §4.13 | владелец 2026-12-07: «сделать отдельный тип «процесс системы»» |
+| П12 | **Все процессы — без исключения**: каждая точка входа, каждая достижимая публичная функция, каждый исход, каждое побочное действие и каждый жизненный цикл; полноту проверяют правила M13–M17 по графу вызовов из фактов | владелец 2026-12-07: «все процессы должны быть задокументированы без исключения» |
 | П10 | Проверка на живой правке (сквозной путь §4.9) — в конце плана, на ближайшей реальной задаче todoc, когда все правила включены | владелец 2026-12-07: «в конце плана, на ближайшей реальной задаче» |
 
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
@@ -90,9 +92,9 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 ## 1. Критерии успеха
 
-1. **16 вопросов (§4.2) — 16/16** в бенчмарке ориентации (задача 11): только вызовы CLI, ≤3
+1. **18 вопросов (§4.2, §4.13) — 18/18** в бенчмарке ориентации (задача 11): только вызовы CLI, ≤3
    вызова и ≤6K токенов на вопрос, ответ совпадает с эталоном, сверенным по коду.
-2. **Карта кода полная** (§4.7, правила M1–M12). `validate --all` даёт 0 нарушений в каждом
+2. **Карта кода полная** (§4.7, правила M1–M17). `validate --all` даёт 0 нарушений в каждом
    проекте с картой кода (П9) — в этом плане это todoc; правила включены как `error` и одинаковы везде.
 3. **Факты свежие.** `gen_code_docs.py all --check` чисто; факты v2 (§4.4) есть у всех записей,
    которые пишет генератор (у пакетов — тем же генератором, без ручной работы, П8).
@@ -103,8 +105,9 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
    `architecture.layer_violation` = 0.
 7. **Изменения через `change`** (§4.9) описаны во флоу и скилах. Закрыть план без обновления
    `state` нельзя: `plan.state_not_updated`.
-8. **Экспорты удалены:** ни одного `exports/`, нет типа `export`, `interop export` пишет в stdout.
-9. **Гейт зелёный:**
+8. **Процессы описаны без исключений** (§4.13): M13–M17 = 0 в todoc; у каждой команды есть ответ на Q17 и Q18.
+9. **Экспорты удалены:** ни одного `exports/`, нет типа `export`, `interop export` пишет в stdout.
+10. **Гейт зелёный:**
    - `validate` 0, linkcheck 0, `stale` 0 ×5;
    - `gen … --check` чисто;
    - pytest зелёный;
@@ -114,8 +117,10 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 - Генерация требований, спек или смысловых полей (П2). spec-as-source.
 - Номера строк в фактах: агент получает строку через `rg` по квалифицированному имени (§4.1, п. 3).
-- Граф вызовов на уровне каждой функции (полный call graph) и типовой анализ. Фиксируются только
-  импорты, обработчики команд, вызовы из обработчиков и места выдачи кодов.
+- Типовой анализ и динамический граф вызовов (трассировка исполнения). Статический граф вызовов
+  функций — в скоупе как факты генератора (П12, §4.13); вызовы, которых AST не видит, объявляются в
+  `layers.json` → `dynamic_calls`.
+- Описание каждой приватной функции отдельным шагом: она покрыта публичной функцией-владельцем (§4.13).
 - Эмбеддинги и семантический поиск по коду (`plan/after/search-embeddings-vector.after.md`).
 - `INDEX.md`, llms.txt-карты, перекройка AGENTS.md/HOME (П6).
 - Веб-панель (отдельный план `web-panel-php-js-over-cli.md`).
@@ -127,7 +132,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
   только агент или человек. Генератор не трогает ручные поля и наоборот.
 - Запись — review-first (предпросмотр → `--apply --if-hash`) или прямая правка + `sync`.
 - **Гейт всегда зелёный, без временных профилей.** Каждая проверка входит одним коммитом с
-  контентом, уже приведённым к ней. Правила полноты M1–M12 включаются по одному, когда нарушений
+  контентом, уже приведённым к ней. Правила полноты M1–M17 включаются по одному, когда нарушений
   0 во всех проектах с картой кода (П9).
 - Новых зависимостей нет (AST — стандартный `ast`); офлайн и детерминизм (ADR-0005).
 - Архивация и терминальные статусы — только по фразе владельца.
@@ -303,6 +308,7 @@ ADR остаются в `adr/`: решения — история с `supersedes
 |---|---|---|
 | `code_module` | `symbols[]`: `{name, qualname, kind: class\|function\|const, public, signature, doc}`; `imported_by[]`; `imports_external[]`; `defines_commands[]` | верхнеуровневые `def`/`class`/присваивания, `public` по `__all__` или отсутствию `_`; сигнатура — `ast.unparse` аргументов и аннотации результата; `doc` — первая строка докстроки; `imported_by` — обратный индекс `imports_internal`; `imports_external` — корни внешних импортов (`click`, `pathspec` …) |
 | `cli_command` | `handler: {module, function}`; `calls[]`: квалифицированные имена функций приложения; `emits[]`: коды в теле обработчика | декорированная функция `@<group>.command(...)`; импорты внутри тела обработчика (`from todoc.application.move import plan_move`) и использованные имена; строковые литералы, совпавшие с каталогом кодов |
+| `code_module` (граф вызовов, П12) | `symbols[].calls[]` — квалифицированные имена внутренних функций, которые вызывает функция; `symbols[].emits[]` — коды в теле; `symbols[].effects[]` — вызванные примитивы-действия из `layers.json` → `effects`; `entry_points[]` модуля (SDK, `todoc.testing`, `__main__`) | разрешение имён по импортам модуля и `self.`-методам класса; вызовы из `layers.json` → `dynamic_calls` добавляются как есть; повтор — побайтно тот же результат |
 | `diagnostic_code` | `emitted_by[]`: `module.function` (вместо одних файлов) | литерал кода внутри тела функции |
 | `config_option` | `read_by[]`: `module.function` | литерал имени внутри тела функции |
 | `test_suite` | `tests[]`: `{name, reqs: [{id, rev}], commands: [["docs","move"], …]}` | функции `test_*`; маркеры `req` у функции и `pytestmark`; последовательности строковых литералов в вызовах, совпавшие с путями команд из записей `cli_command` |
@@ -487,7 +493,12 @@ relations:
 | M9 | Каждый модуль реализует хотя бы одно требование (прямо или через команду, которая его вызывает) | `map.module_unspecified` |
 | M10 | Всё под `state` проверено (§4.3); неподтверждённое лежит в `notes/` (§4.3.1) | `state.unverified_status`, `state.unverified`, `document.schema_violation` (схема `note`), `status.basis_missing` |
 | M11 | Импорты соблюдают `layers.json` | `architecture.layer_violation` |
-| M12 | Ссылки на код в ручных полях существуют: `term.code_names`, имена в `extension`, `targets` | `map.code_name_missing` |
+| M12 | Ссылки на код в ручных полях существуют: `term.code_names`, имена в `extension`, `targets`, `steps[].code` процессов | `map.code_name_missing` |
+| M13 | Каждая точка входа (команда, функция SDK и `todoc.testing`, `python -m todoc`, скрипт `tools/*`) запускает хотя бы один процесс (§4.13) | `process.entry_point_uncovered` |
+| M14 | Каждая публичная функция, достижимая из точки входа, — в шаге процесса; недостижимых публичных функций нет | `process.function_uncovered`, `map.function_unreachable` |
+| M15 | Каждый код, который может выдать шаг, — в его `outcomes` или в `results` процесса | `process.outcome_undocumented` |
+| M16 | Каждое побочное действие шага (`layers.json` → `effects`) — в его `writes` | `process.effect_undocumented` |
+| M17 | У каждого типа со статусами есть процесс `lifecycle`, у каждого разрешённого перехода — шаг | `process.lifecycle_missing`, `process.transition_missing` |
 
 Правила зашиты в валидатор и одинаковы для всех проектов. В проектах без кода (core, shop-demo) они
 выполняются тривиально. Отчёт `gen_code_docs.py coverage` показывает ту же матрицу для работы, но
@@ -499,11 +510,11 @@ relations:
 2. `gen_code_docs.py all` обновляет факты. Изменились символы, импорты, коды или тесты.
 3. `stale` помечает всё с якорями `derived_from` на изменившиеся факты: `module_doc`, документы
    `state`, требования.
-4. `validate` показывает новые нарушения M1–M12. Примеры: новый код без `cause`/`fix`, новый
-   модуль без владельца, импорт против `layers.json`.
+4. `validate` показывает новые нарушения M1–M17. Примеры: новый код без `cause`/`fix`, новый
+   модуль без владельца, импорт против `layers.json`, новая функция или исход без шага процесса.
 5. Агент по флоу [doc-sync](../flows/agent/doc-sync.md):
    - сверяет смысл с диффом;
-   - правит ручные поля;
+   - правит ручные поля и шаги затронутых процессов (§4.13);
    - если поменялось поведение требования — `rev+1` и маркеры тестов;
    - выполняет `stale --reanchor`.
 
@@ -513,7 +524,7 @@ relations:
 
 | Ситуация | Путь | Что попадает в `state` |
 |---|---|---|
-| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M12) → закрытие по фразе → `change archive` | только применённая после кода дельта |
+| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M17) → закрытие по фразе → `change archive` | только применённая после кода дельта |
 | Баг: код разошёлся со `state` | баг-репорт (`affects` → модуль) → фикс кода и теста → авто-закрытие репорта | ничего: `state` уже прав |
 | Утверждение не подтверждено кодом | заметка `note` (`open`) в `notes/` с `claim`, `source`, `verify_by` → проверка → `verified` (в `state` через аудит) / `refuted` / `promoted` (в идею) | ничего до подтверждения |
 | Аудит: `state` разошёлся с кодом | находка в `audit_report` → прямая правка `state` + `sync`; `verified.audit` указывает на аудит; смысл поменялся → `rev+1` | исправленный факт |
@@ -549,6 +560,85 @@ relations:
 `--if-plan-hash` помечен `deprecated`. Ещё пример: заголовок `state/03-cli-reference` говорит
 «27 команд», а листовых команд 108. Эти расхождения — довод за ручную сверку (П2).
 
+### 4.13. Процессы системы (П11, П12)
+
+**Процесс** — что происходит в коде от входа до результата: шаги, решения, записи, исходы. Формат —
+новый тип записи `system_process` (П11). Он отделён от бизнес-флоу `flow` (актор и состояния
+продукта) и от маршрута агента `agent_flow` (шаги работы агента). Истина — JSON-запись
+`records/processes/<slug>.json`, id `process:<проект>-<slug>`. Отдельного Markdown-двойника нет;
+диаграмму последовательности печатает опция существующей команды чтения (новых команд нет, §4.10).
+
+**Полнота — без исключений (П12).** «Все процессы» проверяется машиной, а не на глаз:
+
+| Что должно быть описано | Как проверяется | Код |
+|---|---|---|
+| Каждая точка входа: 108 команд CLI, публичные функции SDK `todoc.sdk` и `todoc.testing`, `python -m todoc`, скрипты `tools/*` | точка входа есть в `trigger` хотя бы одного процесса | `process.entry_point_uncovered` (M13) |
+| Каждая публичная функция кода, достижимая из точки входа | названа в `steps[].code` хотя бы одного процесса; приватные (`_…`) покрываются публичной функцией-владельцем | `process.function_uncovered` (M14) |
+| Публичная функция, недостижимая ни из одной точки входа | мёртвый код или пропущенная точка входа — баг-репорт и удаление либо новая точка входа | `map.function_unreachable` (M14) |
+| Каждый код диагностики, который может выдать шаг (сам или через вызываемые функции) | есть в `steps[].outcomes` этого шага или в `results` процесса | `process.outcome_undocumented` (M15) |
+| Каждое побочное действие шага: запись файла, событие истории, публикация индекса, блокировка, запись стейта, вывод в stdout | есть в `steps[].writes`; список примитивов-действий — ключ `effects` в `state/architecture/layers.json` | `process.effect_undocumented` (M16) |
+| Каждый жизненный цикл: 11 типов со статусами (`idea`, `plan`, `note`, `state_doc`, `roadmap`, `after_plan`, `change`, `task`, `requirement`, `decision`, `rule`) | процесс `kind: lifecycle` на тип; каждый разрешённый переход — шаг с командой, которая его делает | `process.lifecycle_missing`, `process.transition_missing` (M17) |
+| Ссылки на код в шагах | имя существует (как M12) | `map.code_name_missing` |
+
+Достижимость и действия считает генератор фактов по статическому графу вызовов (§4.4, новые
+`symbols[].calls`, `symbols[].emits`, `symbols[].effects`). Вызов через реестр или обратный вызов,
+который AST не видит, объявляется явно в `layers.json` → `dynamic_calls` (вызывающий → вызываемый) —
+это тоже проверяемые данные, а не исключение.
+
+**Виды процессов** (`kind`): `command` — сценарий одной или нескольких команд; `mechanism` —
+общий механизм, на который ссылаются другие процессы (`uses_process`): чтение со снимком индекса,
+запись review-first с CAS, `sync` ручной правки, публикация индекса, журнал истории и откат,
+перенос с переписыванием ссылок, блокировки; `lifecycle` — статусы типа; `tool` — скрипт `tools/*`;
+`library` — сценарии SDK и `todoc.testing`.
+
+Формат записи (сокращено):
+
+```json
+{
+  "record_id": "process:todoc-docs-move",
+  "entity_type": "system_process",
+  "title": "Перенос документа с переписыванием ссылок",
+  "kind": "command",
+  "trigger": {"commands": ["cli_command:todoc-docs-move"], "sdk": [], "tools": [], "lifecycle": null},
+  "actor": "agent",
+  "preconditions": ["документ существует", "целевая папка существует"],
+  "steps": [
+    {"id": "s1", "title": "Построить план переноса", "code": ["todoc.application.move.plan_move"],
+     "reads": ["files", "index"], "writes": [], "outcomes": ["move.target_exists", "move.target_dir_missing"]},
+    {"id": "s2", "title": "Режим: без --apply — показать план и выйти", "decision": {"if": "нет --apply", "then": "end:preview", "else": "s3"}},
+    {"id": "s3", "title": "Применить через запись review-first", "code": ["todoc.application.move.apply_move"],
+     "uses_process": "process:todoc-write-review-first", "writes": ["files", "history", "index"],
+     "outcomes": ["move.plan_stale", "move.wikilink_ambiguous"]}
+  ],
+  "results": [
+    {"id": "preview", "exit_code": 0}, {"id": "applied", "exit_code": 0},
+    {"id": "conflict", "exit_code": 5, "codes": ["move.plan_stale"]}
+  ],
+  "invariants": ["без --apply файлы не меняются"],
+  "verified": {"commit": "…", "date": "…", "by": "agent", "audit": "doc:projects/todoc/audits/…"},
+  "relations": [{"type_id": "belongs_to", "target": {"kind": "record", "id": "capability:todoc-move-folderize"}}]
+}
+```
+
+Коды и имена в примере показывают формат; точные значения агент берёт из кода при сверке.
+
+**Связи процесса** — выводятся индексом из полей записи (как `fact_source`, AD-5):
+`triggers`/`triggered_by` (команда, функция SDK, скрипт → процесс, из `trigger`), `performs`/
+`performed_in` (процесс → `code_module` и функция, из `steps[].code`), `uses_process`/`used_by`
+(процесс → процесс), `can_emit`/`emitted_in` (процесс → `diagnostic_code`, из `outcomes`), вручную —
+`belongs_to` (процесс → capability) и `verifies` (test_suite → процесс).
+
+**Вопросы агента** (дополняют §4.2):
+
+| # | Вопрос | Где ответ | Вызов CLI |
+|---|---|---|---|
+| Q17 | Что происходит, когда вызывают команду X, по шагам? | `system_process` с `trigger` = X, его `steps` и `uses_process` | `relations tree --from cli_command:P-X --edge-type triggers --depth 2` † → `records read --id process:…` |
+| Q18 | Где процесс может упасть и что он успевает записать? | `steps[].outcomes`, `steps[].writes`, `results` | `records read --id process:… --fields steps.outcomes,steps.writes,results` † |
+
+**Объём.** Оценка до сверки: ~108 сценариев команд (многие — один-два шага плюс ссылка на
+механизм), ~10 механизмов, 11 жизненных циклов, ~5 скриптов, сценарии SDK — порядка 130–150
+записей. Пишутся руками по коду (П2), по одной capability за коммит, через `work_queue`.
+
 ### 4.12. Файловая карта
 
 | Файл | Изменение | Задача |
@@ -560,13 +650,14 @@ relations:
 | `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
 | `src/todoc/cli.py` (`relations tree/graph`, `records read`, `status`) | `--edge-type`, `--direction`, `--from-path`, `--project`, вложенные `--fields` | 3 |
 | `entity_types/{capability,requirement,term}/schema.json`, `doc_types/{spec_doc,state_doc,audit_report}/` | v2/v3, `verified` | 4 |
-| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M12, контракт `state`, `requirement.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11 |
+| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M17, контракт `state`, `requirement.*`, `process.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11, 12 |
 | `projects/todoc/state/**`, `projects/todoc/specs/**` → `state/<cap>/spec.md`, `architecture/` → `state/architecture/` | перенос и сверка | 6 |
 | `projects/todoc/audits/state-verification-2026-12.md` | аудит сверки | 6 |
 | `projects/todoc/records/**` (ручные поля) | `targets`, `entry_points`, `effect`, `verified`, `rev` | 5–8 |
 | `pyproject.toml`, `tests/conftest.py`, `tests/**` | маркер `req` | 7 |
 | флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, `code-docs-maintainer`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
-| `bench/` или `tests/docs/` — бенчмарк ориентации | 16 вопросов с эталонами | 11 |
+| `entity_types/system_process/` (`type.json`, `schema.json`, `template.json`, промпты), `relation_types/{triggers,performs,uses_process,can_emit}/`, `projects/todoc/records/processes/**` | тип процесса и записи процессов (§4.13) | 4, 12 |
+| `bench/` или `tests/docs/` — бенчмарк ориентации | 18 вопросов с эталонами | 11 |
 
 ## 5. Задачи
 
@@ -618,6 +709,7 @@ relations:
   - `imported_by`, `imports_external`;
   - `handler`, `calls`, `emits` у команды;
   - `emitted_by` и `read_by` на уровне функции;
+  - граф вызовов `symbols[].calls`, `emits`, `effects`, `entry_points`; `dynamic_calls` из `layers.json` (§4.13);
   - `tests[].reqs` и `tests[].commands`;
   - повторный прогон без изменений — побайтно тот же результат.
 - [ ] Схемы записей фактов. Генератор не трогает ручные поля (тест).
@@ -643,7 +735,10 @@ relations:
   - `state.unverified_status`, `state.unverified`;
   - `requirement.statement_drift`, `requirement.revision_mismatch`, `requirement.state_mismatch`;
   - `architecture.layer_violation`;
-  - `map.code_name_missing`.
+  - `map.code_name_missing`;
+  - `process.*` и `map.function_unreachable` на фикстуре (§4.13).
+- [ ] Тип `system_process` по `user/howto/create-type.md`: `types create` → схема → шаблон →
+      `check-config` → промпты → проба `records create` с отказом без `trigger`/`steps`.
 - [ ] Схемы и промпты:
   - `capability` v2, `requirement` v2, `spec_doc` v3, `state_doc`, `term.code_names`;
   - формат `layers.json`.
@@ -732,12 +827,22 @@ relations:
 - [ ] `references/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
 - [ ] Пилот: одна реальная фича todoc по новому пути. Гейт, коммит.
 
+### Задача 12. Процессы todoc без исключений (П11, П12, M13–M17)
+
+- [ ] Сначала механизмы (`kind: mechanism`): чтение, запись review-first, `sync`, индекс, история и
+      откат, перенос со ссылками, блокировки — на них ссылаются остальные.
+- [ ] Жизненные циклы 11 типов (`kind: lifecycle`).
+- [ ] Сценарии команд — по одной capability за коммит; скрипты `tools/*`; сценарии SDK и `todoc.testing`.
+- [ ] Каждая запись — по коду и пробе CLI, строка аудита, `verified`; недоказанное — в заметку `note`.
+- [ ] Недостижимые публичные функции: баг-репорт и удаление мёртвого кода или новая точка входа.
+- [ ] M13–M17 = 0 в todoc; Q17/Q18 добавлены в скил `todoc-navigate`. Гейт, коммит по capability.
+
 ### Задача 11. Включение полноты и бенчмарк ориентации
 
-- [ ] Все M1–M12 — `error` во всех проектах с картой кода (П9). Проверка: нарушений 0 в todoc, в проектах без
+- [ ] Все M1–M17 — `error` во всех проектах с картой кода (П9). Проверка: нарушений 0 в todoc, в проектах без
       `state/architecture/layers.json` правила молчат (тест), гейт зелёный.
-- [ ] Бенчмарк: 16 вопросов (§4.2) с эталонными ответами, сверенными по коду. Метрики — вызовы,
-      токены, правильность. Результат — в `audits/benchmark.md`. Цель — 16/16 за ≤3 вызова и ≤6K
+- [ ] Бенчмарк: 18 вопросов (§4.2, §4.13) с эталонными ответами, сверенными по коду. Метрики — вызовы,
+      токены, правильность. Результат — в `audits/benchmark.md`. Цель — 18/18 за ≤3 вызова и ≤6K
       токенов.
 - [ ] Промахи — баг-репорты CLI или правка рецептов. Повторный прогон. Гейт, коммит.
 - [ ] Проверка на живой правке (П10): ближайшая реальная задача todoc проходит весь путь §4.9 — идея →
@@ -746,7 +851,7 @@ relations:
 
 ## 6. Definition of Done
 
-- Критерии успеха 1–9 выполнены и подтверждены выводом гейта в разделе 8.
+- Критерии успеха 1–10 выполнены и подтверждены выводом гейта в разделе 8.
 - Аудит сверки todoc закрыт (`done`) по фразе владельца; проверка на живой правке (П10) пройдена.
 - Флоу, скилы и `references/agent-contract.md` описывают §4.2, §4.8 и §4.9.
 - Ресёрч и план связаны рёбрами (`derived_from` / `covers`).
@@ -764,6 +869,9 @@ relations:
 | `state` снова дрейфует | якоря на факты + `stale` и M10 в гейте; правка `state` — только из аудита или `change` |
 | `layers.json` вскрывает много нарушений | исключения с ADR; ужесточение — отдельными планами |
 | Многословие спек | одно поведение на требование, ≤500 символов; истории — в планах |
+| 130–150 записей процессов руками | механизмы сначала, сценарии команд ссылаются на них (`uses_process`) и остаются короткими; одна capability за коммит; `work_queue` |
+| Статический граф вызовов не видит реестры и обратные вызовы | такие вызовы объявляются в `layers.json` → `dynamic_calls`; пропуск всплывает как `map.function_unreachable` у функции, которая на деле вызывается |
+| Процесс устаревает после правки кода | имя функции в шаге проверяет M12; новый код или исход без шага ловят M14–M16 в той же правке |
 | Конфликт с веб-панелью | панель читает CLI JSON; новые поля аддитивны |
 
 ## 8. Прогресс и отклонения
@@ -816,3 +924,6 @@ relations:
 - `2026-12-07` — ответы владельца: пакеты — отдельные проекты, после todoc (П8, задача 9 вынесена);
   правила полноты — только где заведена карта кода (П9, хребет AD-12); проверка на живой правке — в
   конце, на реальной задаче (П10, задача 11); В1, В2 подтверждены, В4 — «с пояснениями».
+- `2026-12-07` — процессы: отдельный тип `system_process` (П11), все процессы без исключения (П12) —
+  §4.13, правила M13–M17, факты графа вызовов (задача 2), тип (задача 4), новая задача 12, Q17/Q18;
+  хребет — AD-13, AD-14.
