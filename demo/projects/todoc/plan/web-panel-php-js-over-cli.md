@@ -205,7 +205,7 @@ panel/
   descriptors/
     commands/*.json           # CLI-команды как плагины-дескрипторы: argv, title, description, kind(read|mutate), options[]
   tabs/                       # ПЛАГИННЫЕ ВКЛАДКИ: папка tab.<имя>/ на слот; положил — появилось, удалил — исчезло
-    top/tab.search/conf.json
+    top/tab.header/conf.json         # D10: kind=header — статический заголовок; слот top — резерв
     left/tab.entities/conf.json       # kind=accordion, данные /api/types (полный охват сущностей)
     left/tab.commands/conf.json       # kind=command-form, данные /api/descriptors (пульт, T10)
     center/tab.overview/conf.json
@@ -219,6 +219,13 @@ panel/
     */tab.*/view.js                   # опционально: кастомный вид таба (ES-модуль mount/unmount)
   tools/
     gen-descriptors.py        # сид-генератор дескрипторов из `--help` + 03-cli-reference (кураторство вручную)
+    fetch-runtime.py          # опц. скачачик bundled StaticPHP (T9; runtime/ вне git)
+    smoke.sh                  # смоук критичных маршрутов после обновления todoc (T9)
+  tests/                      # D11: 100% покрытия кода панели (§4.3)
+    run.sh                    # единый прогон: python-тесты + php-раннер + selfcheck
+    python/                   # unittest+coverage.py: run.py, fetch-runtime.py, gen-descriptors.py (моки PHP/CLI)
+    php/                      # мини-раннер без composer: Request/Response/Controller/TabManifest/CliBridge/Cache
+    fixtures/                 # стаб-CLI (php-скрипт как todoc_cli), фикстурные конверты
   server/
     router.php                # front controller: маршруты /api/*, отдача статики assets/
     src/
@@ -238,8 +245,9 @@ panel/
     js/engine/manifest.js     # загрузка /api/manifest, реестр вкладок, refresh
     js/engine/slots.js        # рендер слотов/табов, вложенные табы и аккордеоны из children
     js/engine/ajax.js         # единый диспетчер AJAX: очередь, параллель, прогресс-бар, история
-    js/engine/builtins.js     # реестр builtin-видов: accordion|command-form|graph|terminal|inspector|output|diagnostics|list|custom
+    js/engine/builtins.js     # реестр builtin-видов: accordion|command-form|graph|terminal|inspector|output|diagnostics|list|header|custom
     js/layout/topbar.js       # root-селектор, digest-индикатор, validate-бейдж, общий прогресс-бар AJAX, readonly
+    js/views/accordion.js     # D9: ЕДИНЫЙ аккордеон (секции = children-вкладки)
     js/views/…                # реализации builtin-видов (обзор/редактор/граф/история/…)
     vendor/vis-network.min.js # vendored, единственная внешняя либа
   README.md                   # запуск, требования, скриншоты, конфиг, безопасность, HOWTO: добавить вкладку
@@ -255,16 +263,26 @@ panel/
   работает. Удалил папку — вкладка исчезла. Код движка при этом не меняется никогда.
 - **conf.json:** `{id, slot, title, description, icon, order, kind, view?, ops?, flags?, params?, children?}`.
   `kind` — имя builtin-вида (`accordion`, `command-form`, `graph`, `terminal`, `inspector`,
-  `output`, `diagnostics`, `list`, `custom`); для `custom` поле `view` — путь к ES-модулю,
+  `output`, `diagnostics`, `list`, `header`, `custom`); для `custom` поле `view` — путь к
+  ES-модулю,
   экспортирующему `{mount(el, ctx), unmount()}`, `ctx = {api, state, history, params}`.
   `ops` — декларации операций для `/api/rpc` (argv строится на сервере — клиент не
   собирает CLI-команды). `flags`: `{allow_parallel, history, readonly_only}`.
   `children` — вложенные табы (рекурсивно: вкладка-контейнер рисует детей своими
-  табами/аккордеоном; вложенные папки `tab.*` тоже подхватываются).
+  табами/аккордеоном; вложенные папки `tab.*` тоже подхватываются). **Аккордеон
+  (D9)** — его частный случай: секции аккордеона = children-вкладки; один общий
+  компонент `views/accordion.js` для всех контейнеров.
 - **Единый AJAX-эндпоинт:** `POST /api/rpc {tab, op, params}`. Диспетчер `js/engine/ajax.js`
   ведёт общую очередь: общий прогресс-бар в topbar (pending/total, отмена), флаг
   `allow_parallel=false` сериализует операции вкладки, каждая вкладка и слот хранят
   свою историю вызовов (кольцевой буфер, доступна виду через `ctx.history`).
+- **Хуки (EventBus, D8):** движок публикует события, вкладки подписываются через
+  `ctx.hooks.on(evt, cb)` (плюс `off`/`emit`; синхронная диспетчеризация, без DOM-связей).
+  Фиксированный набор: `selection.changed {slot, id, entity_type}` — выбор элемента в
+  левом или правом слоте; `entity.opened {id, type}`; `digest.changed`; `tabs.changed`;
+  `cli.call.finished {tab, op, ok, ms}`; `readonly.changed`. Вкладка центра реагирует на
+  выбор в левой/правой панели, ничего не зная о панели-источнике: обзор/редактор/история/
+  граф перерисовываются по `selection.changed`; кастомные `view.js` подписываются тем же API.
 - **CLI-команды как плагины:** `panel/descriptors/commands/*.json` — тот же принцип:
   положил JSON → команда появилась в аккордеоне «Команды» (форма из options),
   удалил → исчезла. `/api/exec` пульта выполняет только kind=read; мутаторам прямой
@@ -293,6 +311,26 @@ panel/
   трогаем (файлы датасета как есть). Тест-профиль: `PYTHONUTF8=0` + cp1252-локаль
   в selfcheck --strict (Windows-фаза после BUG-030/032).
 
+
+### 4.3. Тестирование (D11: 100% покрытия кода панели)
+
+- **Python-часть** (`run.py`, `fetch-runtime.py`, `gen-descriptors.py`): unittest +
+  `coverage.py`; гейт — 100% строк **и веток**. PHP и CLI мокаются стаб-скриптами —
+  тесты исполняются в песочнице (Python есть, PHP не требуется).
+- **PHP-часть** (`server/src/**`): собственный мини-раннер `tests/php/run.php` без
+  composer; CliBridge тестируется настоящим `proc_open` со стаб-CLI
+  (`tests/fixtures/stub-cli.php` как `todoc_cli`) и фикстурными конвертами. Гейты:
+  (а) **Reflection-гейт** — каждый класс и каждый метод покрыт ≥ 1 тестом (100%
+  деклараций, обязателен всегда); (б) line-coverage 100% через `phpdbg -qrr` +
+  vendored php-code-coverage либо pcov/xdebug при наличии в runtime; если недоступно —
+  (а) остаётся обязательным, (б) помечается «ожидает runtime» (как §10.3).
+- **Интеграция:** `tests/run.sh` — selfcheck + smoke.sh + прогон маршрутов на копии demo.
+- **Ограничение песочницы (проверено 2026-12-07):** сборка php-src здесь нереальна —
+  gcc/make есть, но autoconf/bison/re2c/pkg-config отсутствуют, релизные ассеты GitHub и
+  apt-репозитории вне allowlist; PHP-тесты и line-coverage исполняются на машине
+  владельца (WSL: `apt install php-cli phpdbg` или StaticPHP). Дополнительно в раннер
+  встроен статический гейт на Python (список классов/методов из src vs списки в тестах) —
+  он выполняется в песочнице.
 
 API контракты (все ответы — конверт CLI + `panel` блок). Движковые: `GET /api/manifest` (дерево вкладок), `POST /api/rpc {tab, op, params}` (единая точка операций вкладок). Данные: `GET /api/meta`,
 `GET /api/types`, `GET /api/tree`, `GET /api/documents?doc_type&query&limit&cursor`,
@@ -360,7 +398,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 ### Задача 3: Плагинный движок (manifest/slots/ajax/прогресс) + левый аккордеон
 
 **Файлы:**
-- Create: `panel/server/src/Api/TabManifest.php`, `assets/js/engine/{manifest,slots,ajax,builtins}.js`, стартовые папки `panel/tabs/{top,left,center,right,bottom}/tab.*/conf.json` (перечень — §4), `assets/index.html`, `assets/css/panel.css`, `assets/js/main.js`, `assets/js/api.js`
+- Create: `panel/server/src/Api/TabManifest.php`, `assets/js/engine/{manifest,slots,ajax,builtins}.js`, стартовые папки `panel/tabs/{top,left,center,right,bottom}/tab.*/conf.json` (перечень — §4), `assets/index.html`, `assets/css/panel.css`, `assets/js/main.js`, `assets/js/api.js`, `assets/js/layout/topbar.js`, `assets/js/views/accordion.js`
 - Create: `panel/server/src/Api/Controller.php` (диспетчер; маршруты manifest/rpc/types/documents/records)
 
 **Интерфейсы:**
@@ -373,7 +411,8 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   сортировка по order → `manifest.errors` для сбойных (изоляция); `GET /api/manifest`.
 - [ ] **Шаг 3:** движок фронтенда: `slots.js` рендерит слоты из manifest (вкл. children —
   вложенные табы/аккордеоны), `builtins.js` — реестр видов; layout: левая/правая панели
-  на всю высоту, нижняя — между ними; всё через ES-модули.
+  на всю высоту, нижняя — между ними; таб `top/tab.header` (kind=header) —
+  статический заголовок (D10); всё через ES-модули.
 - [ ] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
   (pending/total, отмена), `allow_parallel` из flags вкладки, per-tab/per-slot история
   (кольцевой буфер 200).
@@ -396,10 +435,12 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 > manifest; T4 добавляет builtin-виды overview/editor в реестр `builtins.js`.
 
 **Интерфейсы:**
-- Consumes: Задача 2/3. Produces: `POST /api/mutate.preview`, `POST /api/mutate.apply`.
+- Consumes: Задача 2/3. Produces: ops вкладок editor/record через `/api/rpc`
+  (op.preview → `panel.token` → op.apply).
 
-- [ ] **Шаг 1:** выбор сущности из аккордеона открывает вкладку (id-ключ вкладки, переиспользуется
-  при повторном выборе; закрытие крестиком; активная вкладка — underline).
+- [ ] **Шаг 1:** выбор сущности в левой панели → хук `selection.changed` (D8): вкладки
+  Обзор/Редактор/История переключаются на выбранную сущность; активная вкладка —
+  underline; повторный выбор той же сущности — обновление контента.
 - [ ] **Шаг 2:** «Обзор»: конверт `docs read --id` (title/status/tags/headings/related/mentions,
   контент с подсветкой markdown-разметки простым рендером, ссылки-соседи кликабельны).
 - [ ] **Шаг 3:** «Редактор»: textarea с полным текстом файла (`show --path`/контент из read);
@@ -439,7 +480,8 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 **Файлы:**
 - Create: `assets/js/views/history.js`
-- Modify: `panel/server/src/Api/Controller.php` (`/api/log`, `/api/show`, `POST /api/revert`)
+- Modify: `panel/server/src/Api/Controller.php` (`GET /api/log`, `GET /api/show`;
+  revert — op вкладки history через `/api/rpc`)
 
 **Интерфейсы:**
 - Consumes: `log --path`, `show --path <rev>`, `diff`, `revert --path <REV> --apply --if-hash`.
@@ -567,6 +609,11 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [ ] Сквозной сценарий §1.3 в браузере end-to-end без ошибок в консоли.
 - [ ] `validate --root demo --all` = 0; `tools/linkcheck.py` 0 битых; полный pytest+coverage
   репозитория 100% (панель не влияет, но гейт обязателен).
+- [ ] Тесты панели (D11): Python — 100% строк/веток (coverage.py); PHP-раннер зелёный с
+  Reflection-гейтом 100% классов/методов; line-100% PHP — при доступном phpdbg/pcov
+  (иначе «ожидает runtime»); `panel/tests/run.sh` зелёный.
+- [ ] Хуки (D8): выбор в левой панели переключает Обзор/Редактор/Историю/Граф без
+  перезагрузки; тестовая drop-in вкладка подписывается на `selection.changed` тем же API.
 - [ ] panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
   как блокеры Windows-приёмки.
 - [ ] Командный пульт: форма из дескриптора → «Выполнить» → терминал; read-only даёт pretty
@@ -620,6 +667,11 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - 2026-12-07, аудит плана перед реализацией: исправлены дефекты редактуры и
   консистентности и расположения (см. §10.1); добавлен §10. Открытым DESIGN-вопросов не осталось:
   D3/D5/D6 приняты по умолчанию с окном возражений до соответствующих приёмок.
+- 2026-12-07, решения владельца по структуре (обсуждение дерева файлов): D8 хуки
+  (EventBus, `selection.changed`), D9 единый аккордеон (секции = children), D10 top —
+  резерв со статическим заголовком (kind=header), D11 тесты панели со 100% покрытием
+  кода (§4.3), D12 — все ~130 дескрипторов коммитятся. Нарезка на коммиты — при разборе
+  на задачи.
 - Отклонений нет.
 
 ## 9. Открытые DESIGN-вопросы (обсуждение с владельцем)
@@ -650,6 +702,23 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   JSON — форматированный, MD — отрендеренный с подсветкой; история команд скроллится и
   навигируется стрелками; всё на AJAX. Безопасность: мутаторам прямой exec запрещён —
   только preview→Apply с CAS-токеном (риск-строка в §7).
+
+- **D8 Хуки выбора.** ✅ Решено (владелец, 2026-12-07): система хуков (EventBus) —
+  движок передаёт вкладкам `ctx.hooks`; выбор элемента в левой/правой панели публикует
+  `selection.changed`, вкладка реагирует, не зная о панели-источнике; набор событий и
+  контракт — §4.1.
+- **D9 Аккордеон.** ✅ Решено (владелец, 2026-12-07): аккордеон — единый общий
+  builtin-компонент (`views/accordion.js`); секции — children-вкладки контейнера
+  (декларативно); один код для левой панели, секции «Команды» (T10) и любых drop-in
+  аккордеонов.
+- **D10 Слот top.** ✅ Решено (владелец, 2026-12-07): пока резерв — та же плагинная
+  логика (папка `tab.*` → manifest); один таб `top/tab.header` (kind=header) —
+  статический заголовок панели.
+- **D11 Тесты панели.** ✅ Решено (владелец, 2026-12-07): полное покрытие — **100% кода
+  панели**: Python (unittest + coverage.py, 100% строк/веток) и PHP (мини-раннер без
+  composer, Reflection-гейт 100% деклараций, line-100% при доступном phpdbg/pcov) — §4.3.
+- **D12 Дескрипторы в git.** ✅ Решено (владелец, 2026-12-07): все ~130 JSON-дескрипторов
+  коммитятся (генератор — сид, описания кураторством вручную).
 
 ## 10. Аудит готовности к реализации (2026-12-07)
 
