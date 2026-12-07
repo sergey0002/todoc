@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.tags",
+  "slot": "left",
+  "title": "Теги",
+  "kind": "placeholder",
+  "order": 120,
+  "description": "Подключается в W4+"
+}

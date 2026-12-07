@@ -1,0 +1,13 @@
+{
+  "id": "left.entities.entityTypes",
+  "slot": "left",
+  "title": "Типы записей",
+  "kind": "types",
+  "order": 50,
+  "params": [
+    {
+      "name": "kind",
+      "default": "entity_type"
+    }
+  ]
+}

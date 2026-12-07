@@ -1,0 +1,8 @@
+{
+  "id": "left.entities",
+  "slot": "left",
+  "title": "Сущности",
+  "kind": "accordion",
+  "order": 10,
+  "description": "Полный охват сущностей датасета (D4/D9): секции = children"
+}

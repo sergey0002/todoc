@@ -1,0 +1,13 @@
+{
+  "id": "left.entities.docTypes",
+  "slot": "left",
+  "title": "Типы документов",
+  "kind": "types",
+  "order": 40,
+  "params": [
+    {
+      "name": "kind",
+      "default": "doc_type"
+    }
+  ]
+}

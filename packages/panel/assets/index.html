@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>todoc panel</title>
+  <link rel="stylesheet" href="/assets/css/panel.css">
+</head>
+<body>
+  <main class="ide">
+    <header data-slot="top" aria-label="Верхний слот"></header>
+    <nav data-slot="left" aria-label="Левый слот"></nav>
+    <section data-slot="center" aria-label="Центральный слот"></section>
+    <aside data-slot="right" aria-label="Правый слот"></aside>
+    <footer data-slot="bottom" aria-label="Нижний слот"></footer>
+  </main>
+  <script type="module" src="/assets/js/layout/boot.js"></script>
+</body>
+</html>

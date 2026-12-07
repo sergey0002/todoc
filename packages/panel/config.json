@@ -1,0 +1,13 @@
+{
+  "todoc_cli": "../../tools/todoc",
+  "root": null,
+  "project": null,
+  "host": "127.0.0.1",
+  "port": 8765,
+  "port_mode": "fixed",
+  "readonly": false,
+  "cli_timeout_s": 60,
+  "workers": 4,
+  "open_browser": true,
+  "locale": "ru"
+}

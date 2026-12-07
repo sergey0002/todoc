@@ -1,0 +1,8 @@
+{
+  "id": "bottom.diagnostics",
+  "slot": "bottom",
+  "title": "Диагностики",
+  "kind": "diagnostics",
+  "order": 20,
+  "description": "validate/stale + manifest.errors (W8)"
+}

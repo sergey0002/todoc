@@ -1,0 +1,8 @@
+{
+  "id": "top.header",
+  "slot": "top",
+  "title": "todoc panel",
+  "kind": "header",
+  "order": 10,
+  "description": "Статический заголовок панели (D10)"
+}

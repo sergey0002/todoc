@@ -1,0 +1,19 @@
+{
+  "id": "center.overview",
+  "slot": "center",
+  "title": "Обзор",
+  "kind": "overview",
+  "order": 10,
+  "description": "Конверт docs read/records read выбранной сущности, --budget 2000 по умолчанию (D16, W4)",
+  "ops": [
+    {
+      "op": "read",
+      "argv": [
+        "docs",
+        "read"
+      ],
+      "kind": "read",
+      "window": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.skills",
+  "slot": "left",
+  "title": "Скилы",
+  "kind": "placeholder",
+  "order": 90,
+  "description": "Подключается в W4+"
+}

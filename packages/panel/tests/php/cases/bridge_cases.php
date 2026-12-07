@@ -1,0 +1,185 @@
+<?php
+/** Тесты CliBridge (W2): argv, guard, readonly, timeout, кэш, preview→apply. */
+
+declare(strict_types=1);
+
+use Panel\Api\Cache;
+use Panel\Api\CliBridge;
+use Panel\Api\PanelException;
+
+function stubCli(): array
+{
+    return [PHP_BINARY, dirname(__DIR__) . '/fixtures/stub-cli.php'];
+}
+
+function tmpDir(string $prefix): string
+{
+    $dir = sys_get_temp_dir() . '/' . $prefix . '-' . bin2hex(random_bytes(4));
+    mkdir($dir, 0777, true);
+    return $dir;
+}
+
+function counterRead(string $file): int
+{
+    $raw = @file_get_contents($file);
+    return $raw === false ? 0 : (int) $raw;
+}
+
+test('CliBridge::run строит argv: root/output в конец, project только с окном', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge', 'Panel\Api\CliBridge::__construct', 'Panel\Api\CliBridge::run',
+        'Panel\Api\CliBridge::buildArgv', 'Panel\Api\CliBridge::exec', 'Panel\Api\CliBridge::expectedCommand',
+        'Panel\Api\CliBridge::childEnv', 'Panel\Api\CliBridge::cwd', 'Panel\Api\CliBridge::root',
+        'Panel\Api\CliBridge::project', 'Panel\Api\CliBridge::readonly');
+    $bridge = new CliBridge(stubCli(), '/data/root', 'todoc', false, 20);
+    $t->ok($bridge->root() === '/data/root', 'акцессор root()');
+    $t->ok($bridge->project() === 'todoc', 'акцессор project()');
+    $t->ok($bridge->readonly() === false, 'акцессор readonly()');
+    putenv('STUB_MODE=echo');
+    $withWindow = $bridge->run(['docs', 'read'], ['window' => true]);
+    $t->ok(($withWindow['ok'] ?? null) === true, 'окно: конверт ok');
+    $t->ok(($withWindow['data']['meta']['command'] ?? '') === 'docs read', 'окно: meta.command');
+    $t->ok(($withWindow['data']['meta']['argv'] ?? []) === [
+        ...stubCli(), 'docs', 'read', '--root', '/data/root', '--output', 'json', '--project', 'todoc',
+    ], 'окно: argv с --project в конце');
+    $t->ok(($withWindow['panel']['window'] ?? null) === true, 'panel.window=true');
+
+    $noWindow = $bridge->run(['docs', 'read'], ['window' => false]);
+    $argv = $noWindow['data']['meta']['argv'] ?? [];
+    $t->ok(!in_array('--project', $argv, true), 'без окна: --project отсутствует');
+    $t->ok(($noWindow['panel']['window'] ?? null) === false, 'panel.window=false');
+
+    $nested = $bridge->run(['docs', 'flow', 'render', '--id', 'agent_flow:x'], ['window' => true]);
+    $t->ok(($nested['data']['meta']['command'] ?? '') === 'docs flow render', 'вложенная команда в meta.command');
+    $empty = $bridge->run([], ['window' => false]);
+    $t->ok(($empty['data']['meta']['command'] ?? '') === 'todoc', 'пустой argv → todoc');
+});
+
+test('CliBridge: python -m маршрут — cwd/PYTHONPATH ветки исполняются', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::cwd', 'Panel\Api\CliBridge::childEnv');
+    $bridge = new CliBridge([PHP_BINARY, '-m', 'definitely_not_a_module_xyz'], '/data/root');
+    putenv('STUB_MODE=ok');
+    $t->throws(
+        fn () => $bridge->run(['x']),
+        'cli.unparseable',
+        'python -m с несуществующим модулем → cli.unparseable',
+    );
+});
+
+test('CliBridge: guard meta.command (анти-BUG-086) на ok:true', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::expectedCommand');
+    $bridge = new CliBridge(stubCli(), '/data/root');
+    putenv('STUB_MODE=wrongcmd');
+    $t->throws(fn () => $bridge->run(['docs', 'read']), 'cli.unparseable', 'чужой meta.command');
+});
+
+test('CliBridge: не-JSON ответ → cli.unparseable с фрагментом', function (T $t): void {
+    $bridge = new CliBridge(stubCli(), '/data/root');
+    putenv('STUB_MODE=nonjson');
+    $t->throws(fn () => $bridge->run(['docs', 'read']), 'cli.unparseable', 'не JSON');
+});
+
+test('CliBridge: ok:false проходит сквозь с panel.exit_code', function (T $t): void {
+    $bridge = new CliBridge(stubCli(), '/data/root');
+    putenv('STUB_MODE=fail');
+    $envelope = $bridge->run(['validate'], ['window' => false]);
+    $t->ok(($envelope['ok'] ?? null) === false, 'ok=false без исключения');
+    $t->ok(($envelope['panel']['exit_code'] ?? null) === 5, 'panel.exit_code=5');
+    $t->ok(($envelope['diagnostics'][0]['code'] ?? '') === 'stub.no', 'диагностика сохранена');
+});
+
+test('CliBridge: readonly блокирует мутацию до exec', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::isMutationArgv');
+    $counterFile = tmpDir('panel-counter') . '/counter';
+    putenv('STUB_MODE=counter');
+    putenv('STUB_COUNTER=' . $counterFile);
+    $bridge = new CliBridge(stubCli(), '/data/root', '', true, 20);
+    $t->throws(fn () => $bridge->run(['docs', 'edit', '--apply']), 'panel.readonly', 'run --apply в readonly');
+    $t->throws(fn () => $bridge->run(['docs', 'edit', '--preview']), 'panel.readonly', 'run --preview в readonly');
+    $t->throws(fn () => $bridge->mutatePreview(['docs', 'edit']), 'panel.readonly', 'mutatePreview в readonly');
+    $t->throws(fn () => $bridge->mutateApply('mut-1-x'), 'panel.readonly', 'mutateApply в readonly');
+    $t->ok(counterRead($counterFile) === 0, 'CLI не выполнялся (счётчик стаба пуст)');
+});
+
+test('CliBridge: таймаут → cli.timeout', function (T $t): void {
+    $bridge = new CliBridge(stubCli(), '/data/root', '', false, 1);
+    putenv('STUB_MODE=slow');
+    $started = microtime(true);
+    $t->throws(fn () => $bridge->run(['docs', 'read']), 'cli.timeout', 'медленный CLI');
+    $elapsed = microtime(true) - $started;
+    $t->ok($elapsed < 5, 'таймаут сработал раньше sleep(10) стаба');
+});
+
+test('CliBridge+Cache: повторное чтение из кэша, digest по mtime', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::cacheKey');
+    $tmpRoot = tmpDir('panel-root');
+    $cacheDir = tmpDir('panel-cache');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    $current = $tmpRoot . '/.todoc/index/CURRENT.json';
+    file_put_contents($current, '{"generation":1}');
+    $counterFile = tmpDir('panel-counter2') . '/counter';
+    putenv('STUB_MODE=counter');
+    putenv('STUB_COUNTER=' . $counterFile);
+    putenv('STUB_DIGEST=d1');
+    $bridge = new CliBridge(stubCli(), $tmpRoot, '', false, 20, new Cache($tmpRoot, $cacheDir));
+    $first = $bridge->run(['docs', 'read']);
+    $second = $bridge->run(['docs', 'read']);
+    $t->ok(($first['data']['result']['n'] ?? 0) === 2, 'первый вызов: index status + docs read');
+    $t->ok(($second['data']['result']['n'] ?? 0) === 2, 'второй вызов — из кэша (счётчик не растёт)');
+    $t->ok(is_file($cacheDir . '/digest.json'), 'digest-маркер записан');
+
+    touch($current, time() + 10);
+    putenv('STUB_DIGEST=d2');
+    $third = $bridge->run(['docs', 'read']);
+    $t->ok(($third['data']['result']['n'] ?? 0) === 4, 'смена digest → пересборка (index status + docs read)');
+});
+
+test('CliBridge: мутация минует кэш и сбрасывает его', function (T $t): void {
+    $tmpRoot = tmpDir('panel-root2');
+    $cacheDir = tmpDir('panel-cache2');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    file_put_contents($tmpRoot . '/.todoc/index/CURRENT.json', '{}');
+    $counterFile = tmpDir('panel-counter3') . '/counter';
+    putenv('STUB_MODE=counter');
+    putenv('STUB_COUNTER=' . $counterFile);
+    putenv('STUB_DIGEST=d1');
+    $bridge = new CliBridge(stubCli(), $tmpRoot, '', false, 20, new Cache($tmpRoot, $cacheDir));
+    $bridge->run(['docs', 'read']);
+    $cachedCount = counterRead($counterFile);
+    $bridge->run(['docs', 'edit', '--apply', '--patch-file', 'x']);
+    $t->ok(counterRead($counterFile) === $cachedCount + 1, 'мутация выполнилась мимо кэша');
+    $bridge->run(['docs', 'read']);
+    $t->ok(counterRead($counterFile) === $cachedCount + 2, 'кэш сброшен — чтение перезапущено');
+});
+
+test('CliBridge: mutatePreview→mutateApply — одноразовый токен и файл плана', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::mutatePreview', 'Panel\Api\CliBridge::mutateApply');
+    $tmpRoot = tmpDir('panel-root3');
+    $cacheDir = tmpDir('panel-cache3');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    file_put_contents($tmpRoot . '/.todoc/index/CURRENT.json', '{}');
+    file_put_contents($tmpRoot . '/x.patch.json', '{"ops":[]}');
+    putenv('STUB_MODE=plan');
+    putenv('STUB_DIGEST=d1');
+    $bridge = new CliBridge(stubCli(), $tmpRoot, 'todoc', false, 20, new Cache($tmpRoot, $cacheDir));
+    $bridge->run(['docs', 'read']); // прогреть кэш, чтобы проверить сброс после apply
+
+    $preview = $bridge->mutatePreview(['docs', 'edit', '--patch-file', $tmpRoot . '/x.patch.json']);
+    $t->ok(($preview['ok'] ?? null) === true, 'preview ok');
+    $token = $preview['panel']['token'] ?? '';
+    $t->ok($token !== '', 'panel.token выдан');
+    $t->ok(($preview['data']['result']['plan_hash'] ?? '') === 'abc123', 'plan_hash в preview');
+    $savedPlan = $preview['data']['result']['saved_plan'] ?? '';
+    $t->ok($savedPlan !== '' && is_file($savedPlan), 'план сохранён вне датасета');
+    $t->ok(str_starts_with($savedPlan, sys_get_temp_dir()), 'план во временном каталоге');
+
+    $t->throws(fn () => $bridge->mutateApply('mut-nope'), 'panel.token_unknown', 'неизвестный токен');
+
+    putenv('STUB_MODE=planapply');
+    $applied = $bridge->mutateApply($token);
+    $t->ok(($applied['ok'] ?? null) === true, 'apply ok (план существовал)');
+    $t->ok(($applied['data']['meta']['command'] ?? '') === 'plan apply', 'apply идёт через plan apply');
+    $t->ok(!is_file($savedPlan), 'файл плана удалён после apply');
+    $t->throws(fn () => $bridge->mutateApply($token), 'panel.token_unknown', 'токен одноразовый');
+    $leftovers = glob($cacheDir . '/*.json') ?: [];
+    $t->ok($leftovers === [], 'кэш сброшен после успешного apply');
+});

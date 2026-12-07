@@ -1,0 +1,8 @@
+{
+  "id": "center.history",
+  "slot": "center",
+  "title": "История",
+  "kind": "history",
+  "order": 40,
+  "description": "log/show/diff/revert (W6)"
+}
