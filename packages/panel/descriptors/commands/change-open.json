@@ -1,0 +1,85 @@
+{
+  "id": "change open",
+  "argv": [
+    "change",
+    "open"
+  ],
+  "title": "change open",
+  "description": "Открывает изменение и снимает базовую линию.",
+  "kind": "mutate",
+  "window": true,
+  "options": [
+    {
+      "name": "--title",
+      "label": "title",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--blocked-by",
+      "label": "blocked-by",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--artifact",
+      "label": "artifact",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

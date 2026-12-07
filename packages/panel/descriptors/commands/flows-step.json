@@ -1,0 +1,40 @@
+{
+  "id": "flows step",
+  "argv": [
+    "flows",
+    "step"
+  ],
+  "title": "flows step",
+  "description": "Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз",
+  "kind": "read",
+  "window": true,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--at",
+      "label": "at",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-cursor",
+      "label": "save-cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

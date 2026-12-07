@@ -140,6 +140,72 @@ final class CliBridge
         return $this->readonly;
     }
 
+    /**
+     * Запись вызова в кольцевой журнал: JSONL, при превышении 250 строк файл
+     * ужимается до последних 200 (честное «кольцо» на файлах).
+     *
+     * @param list<string> $full
+     */
+    private function recordCall(array $full, bool $ok, float $durationMs, ?PanelException $exception, ?array $envelope = null): void
+    {
+        $dir = $this->cache?->dir();
+        if ($dir === null) {
+            return;
+        }
+        $entry = [
+            'at' => gmdate('Y-m-d\TH:i:s\Z'),
+            'argv' => $full,
+            'ok' => $ok,
+            'duration_ms' => (int) round($durationMs),
+        ];
+        if ($exception !== null) {
+            $entry['error'] = [
+                'code' => $exception->errorCode,
+                'message' => $exception->getMessage(),
+                'status' => $exception->status,
+            ];
+        }
+        $diagnostics = $envelope['diagnostics'] ?? [];
+        if (is_array($diagnostics) && $diagnostics !== []) {
+            $entry['diagnostic_codes'] = array_values(array_filter(
+                array_map(static fn ($d) => is_array($d) ? (string) ($d['code'] ?? '') : '', $diagnostics),
+                static fn (string $code): bool => $code !== '',
+            ));
+        }
+        if ($envelope !== null) {
+            $encoded = json_encode($envelope, JSON_UNESCAPED_UNICODE);
+            $entry['envelope'] = is_string($encoded) && strlen($encoded) <= 6000 ? $envelope : null;
+        }
+        $file = $dir . '/calls.jsonl';
+        @file_put_contents($file, json_encode($entry, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+        $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($lines) && count($lines) > 250) {
+            @file_put_contents($file, implode("\n", array_slice($lines, -200)) . "\n", LOCK_EX);
+        }
+    }
+
+    /** Последние вызовы моста, новые сверху (для «Вывода», T8). */
+    public function callJournal(int $limit = 200): array
+    {
+        $dir = $this->cache?->dir();
+        if ($dir === null) {
+            return [];
+        }
+        $lines = @file($dir . '/calls.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!is_array($lines)) {
+            return [];
+        }
+        /** @var list<array<string, mixed>> $items */
+        $items = [];
+        foreach (array_slice(array_reverse($lines), 0, $limit) as $line) {
+            $entry = json_decode($line, true);
+            if (is_array($entry)) {
+                $items[] = $entry;
+            }
+        }
+        return $items;
+    }
+
     /** @param list<string> $argv */
     private function isMutationArgv(array $argv): bool
     {
@@ -164,9 +230,22 @@ final class CliBridge
         if ($this->cache === null) {
             return null;
         }
-        $digest = $this->cache->digest(
-            fn (): array => $this->exec($this->buildArgv(['index', 'status'], false)),
-        );
+        $digest = $this->cache->digest(function (): ?string {
+            $status = $this->exec($this->buildArgv(['index', 'status'], false));
+            // Настоящий CLI: corpus_digest в result.datasets[*] (current:true).
+            $datasets = $status['data']['result']['datasets'] ?? null;
+            if (!is_array($datasets)) {
+                return null;
+            }
+            foreach ($datasets as $dataset) {
+                if (is_array($dataset) && ($dataset['current'] ?? false) === true
+                    && is_string($dataset['corpus_digest'] ?? null)) {
+                    return $dataset['corpus_digest'];
+                }
+            }
+            return is_array($datasets[0] ?? null) && is_string($datasets[0]['corpus_digest'] ?? null)
+                ? $datasets[0]['corpus_digest'] : null;
+        });
         if (!is_string($digest) || $digest === '') {
             return null;
         }
@@ -180,7 +259,25 @@ final class CliBridge
      * @param list<string> $full
      * @return array<string, mixed>
      */
+    /**
+     * exec с кольцевым журналом вызовов (T8, 200 записей): каждая попытка
+     * exec (успех и PanelException) попадает в .cache/panel/calls.jsonl
+     * (только если есть Cache — честная деградация без журнала).
+     */
     private function exec(array $full): array
+    {
+        $startedAt = hrtime(true);
+        try {
+            $envelope = $this->doExec($full);
+        } catch (PanelException $exception) {
+            $this->recordCall($full, false, (hrtime(true) - $startedAt) / 1e6, $exception);
+            throw $exception;
+        }
+        $this->recordCall($full, (bool) ($envelope['ok'] ?? false), (hrtime(true) - $startedAt) / 1e6, null, $envelope);
+        return $envelope;
+    }
+
+    private function doExec(array $full): array
     {
         $process = proc_open(
             $full,

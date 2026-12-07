@@ -1,0 +1,30 @@
+{
+  "id": "validate",
+  "argv": [
+    "validate"
+  ],
+  "title": "validate",
+  "description": "Detailed file/rule/location report.",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--all",
+      "label": "all",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--lint",
+      "label": "lint",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

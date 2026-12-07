@@ -74,7 +74,82 @@ python3 packages/panel/run.py --selfcheck
       `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, BUG-100
       range_conflict — крупное предупреждение + danger-подтверждение);
       стаб php-тестов получил режим echo (meta.argv) — починен латентный баг.
-- [ ] Дальше — по плану §11: W7 инспектор → W8 нижние табы → W9 пульт → …
+- [x] **W7** — инспектор: правый слот — таб-контейнер движка; `/api/inspector`
+      (агрегат 3 вызовов: docs read без text → мета/теги, relations graph
+      depth 1 → упоминания/соседи, stale --path → дрейф; next_actions со всех
+      конвертов); `views/inspector.js` (клики → selection D8; next_actions —
+      подсветка + action.suggested, без auto-execution D16).
+- [x] **W8** — нижние табы: **router.php подключён к Controller** (пробел
+      интеграции W2–W7 починен: config.json+env → CliBridge/TabManifest);
+      кольцевой журнал вызовов моста (200, JSONL в .cache, exec-точка) →
+      `/api/calls`; `/api/diagnostics` (validate --all + stale +
+      manifest.errors); нижний слот — таб-контейнер (грид: между сайдбарами);
+      `views/output.js` (таблица/фильтр ошибок/раскрытие конверта),
+      `views/diagnostics.js` (кликабельные пути), `views/terminal.js`
+      (история ↑/↓, action.suggested без исполнения — v1.5).
+- [x] **W9** — командный пульт: `tools/gen-descriptors.py` → 108 сид-JSON
+      (`descriptors/commands/`, D12; seed-описания — docstring, кураторство
+      по-русски вручную); `/api/descriptors|descriptor|exec` (exec только
+      read, мутаторы → `panel.mutator_forbidden`, D14); `views/command.js`
+      (вертикальный аккордеон D9, ленивые формы, группы+поиск); терминал
+      подсвечивает JSON; гейт `descriptor_gate.py` в run.sh.
+- [x] **W10** — портативность: run.py соответствует шагу 1 (pathlib, UTF-8
+      везде, reconfigure, PYTHONIOENCODING, CLI-поиск с fallback
+      `python -m todoc`); `tools/fetch-runtime.py` — опциональный скачачик
+      portable PHP (static-php-cli / pmmp, в git не хранится, офлайн-путь и
+      лицензии в README); README: требования/конфиг/**безопасность**
+      (localhost-only, без авторизации)/Windows (BUG-030/032); датасет:
+      секция «Веб-панель» в HOME + абзац в references/agent-contract.md;
+      selfcheck на Linux: cli/port/UTF-8 OK, отсутствие PHP честно отмечается
+      (exit 1 в песочнице без PHP; зелёный при установленном PHP — машина
+      владельца, T9 шаг 4).
+- [ ] Дальше — приёмки на машине владельца (§9 чеклист: сценарий §1.3 в
+      браузере, Windows, полный pytest гейт).
+
+## Preview-сервер без PHP (dev)
+
+```bash
+PANEL_ROOT=/path/to/dataset PANEL_PROJECT=todoc PANEL_READONLY=1 \
+  node packages/panel/tools/preview-server.mjs
+```
+
+Точное повторение API-контракта `router.php` + `Api\Controller` на Node без
+зависимостей — для окружений без PHP (CI, песочницы). Фронтенд и CLI здесь
+настоящие; продакшн-рантайм панели — PHP. Использует те же env `PANEL_*`;
+`PANEL_READONLY=1` recommended для любого публичного доступа.
+
+## Портативный PHP (bundled runtime, опционально)
+
+```bash
+python3 packages/panel/tools/fetch-runtime.py
+```
+
+Кладёт статический CLI-бинарник PHP (≈3–9 МБ) в
+`packages/panel/runtime/<os>-<arch>/php` — лаунчер найдёт его автоматически
+после системного `php`. В git не хранится. Офлайн-путь: скачайте prebuilt
+вручную (см. сообщения инструмента) и положите бинарник по напечатанному пути.
+
+Лицензии: PHP — PHP License v3.01 (php.net/license); сборки static-php-cli
+и pmmp/PHP-Binaries распространяются на условиях PHP License; vendored
+vis-network — Apache-2.0/MIT (`assets/vendor/vis-network.LICENSE`).
+
+## Безопасность
+
+Панель слушает **localhost** (по умолчанию 127.0.0.1:8765), авторизации нет
+(локальный инструмент, CLI-мутации идут через preview→Apply). **Не выставляйте
+панель наружу** (не меняйте `PANEL_HOST` на 0.0.0.0 в недоверенной сети): любой
+с localhost может выполнять read-команды датасета и мутации через двухфазный
+конверт. Кэш и журнал вызовов лежат в `packages/panel/.cache/` (вне датасета,
+вне git).
+
+## Windows
+
+Полноценная приёмка Windows — после BUG-030/032 (UTF-8 консоли и stdout
+потомков; блокеры зафиксированы в плане §0). Лаунчер уже: пути через
+`pathlib` без POSIX-предположений, `encoding="utf-8"` на всех I/O и
+subprocess, `reconfigure` stdout/stderr, `PYTHONIOENCODING=utf-8` потомку,
+CLI-поиск `tools/todoc` либо `python -m todoc`; selfcheck предупреждает о
+не-UTF-8 консоли. Portable PHP для Windows кладётся fetch-runtime.py.
 
 ## Тесты
 

@@ -1,0 +1,67 @@
+{
+  "id": "relations tree",
+  "argv": [
+    "relations",
+    "tree"
+  ],
+  "title": "relations tree",
+  "description": "Return a page of relation traversal with ancestor context.",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--from",
+      "label": "from",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--entity-type",
+      "label": "entity-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.entity_type"
+    },
+    {
+      "name": "--entity-type.",
+      "label": "entity-type.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--depth",
+      "label": "depth",
+      "type": "text",
+      "required": false,
+      "default": "1; 0<=x<=100",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": "100; 1<=x<=1000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

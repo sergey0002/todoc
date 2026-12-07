@@ -28,7 +28,7 @@ async function renderEditor(box, selection) {
   const { envelope, diagnostics } = await rpc('center.editor', 'load', { '--id': selection.id });
   const status = document.createElement('div');
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     box.replaceChildren(status);
     return;
   }
@@ -212,7 +212,7 @@ async function renderDocEditor(box, selection, entity) {
       const { envelope: tagsEnvelope, diagnostics: tagsDiag } = await rpc('center.editor', 'tags', {
         '--id': selection.id, '--tags': tagsInput.value.trim(), '--mode': 'replace',
       });
-      if (tagsDiag.length > 0) renderDiagnostics(status, tagsDiag);
+      if (tagsDiag.length > 0) renderDiagnostics(status, tagsDiag, tagsEnvelope);
       if (tagsEnvelope?.panel?.token) token = tagsEnvelope.panel.token;
     }
     token = mutationResult(box, status, save, applyBtn, previewEnvelope, previewDiag, token);
@@ -229,7 +229,7 @@ async function renderDocEditor(box, selection, entity) {
 /** Рендер preview-конверта: diff + plan_hash + подсказка; возвращает token или null. */
 function mutationResult(box, status, saveBtn, applyBtn, envelope, diagnostics, existingToken = null) {
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     return existingToken;
   }
   saveBtn.disabled = true;
@@ -273,7 +273,7 @@ function mutationResult(box, status, saveBtn, applyBtn, envelope, diagnostics, e
 
 function applyResult(box, status, envelope, diagnostics, selection) {
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     return;
   }
   const result = envelope?.data?.result ?? {};

@@ -66,7 +66,7 @@ body {
   grid-template:
     "top top top top" auto
     "left center center right" 1fr
-    "bottom bottom bottom bottom" auto
+    ". bottom ." auto
     / minmax(200px, 24%) 1fr minmax(220px, 22%) auto;
   gap: var(--sp-2);
   height: 100vh;
@@ -495,3 +495,194 @@ body {
   font-weight: 600;
 }
 .btn--danger { border-color: var(--danger, #b3261e); color: var(--danger, #b3261e); font-weight: 600; }
+
+/* ── W7: правый слот-табконтейнер + инспектор ── */
+
+.slot-tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-bottom: 1px solid var(--border); }
+.slot-tabs__tab {
+  flex: 1;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.slot-tabs__tab--active { border-bottom-color: var(--accent); font-weight: 600; }
+.slot-tabs__body { padding: var(--sp-2); }
+
+.inspector-view__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
+.inspector-view__section { margin-bottom: var(--sp-3); }
+.inspector-view__section h4 { margin: 0 0 var(--sp-1); color: var(--text-dim); font-size: 12px; text-transform: uppercase; }
+.inspector-view__row { display: flex; align-items: center; gap: var(--sp-2); padding: 2px 0; font-size: 12px; }
+.inspector-link { font-size: 12px; word-break: break-all; text-align: left; }
+.inspector-view__drift { display: flex; align-items: center; gap: var(--sp-2); font-size: 12px; padding: 2px 0; }
+
+.next-action {
+  display: block;
+  width: 100%;
+  margin-bottom: 2px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  text-align: left;
+  cursor: pointer;
+}
+.next-action:hover { border-style: solid; }
+.next-action--active { border-color: var(--accent); border-style: solid; color: var(--accent); }
+
+/* ── W8: нижние табы — Вывод / Диагностики / Терминал ── */
+
+.output-view__bar, .diagnostics-view__head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.output-view__filter { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: 13px; cursor: pointer; }
+
+.output-view__row { margin-bottom: 2px; }
+.output-view__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-1);
+}
+.output-view__head:hover { background: var(--surface-2, rgba(127, 127, 127, 0.08)); }
+.output-view__head--error .output-view__meta { color: var(--danger, #b3261e); font-weight: 600; }
+.output-view__at { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--text-dim); flex: none; }
+.output-view__cmd { flex: 1; font-family: var(--font-mono, monospace); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.output-view__meta { font-size: 11px; color: var(--text-dim); flex: none; }
+
+.diagnostics-view__row { display: flex; align-items: baseline; gap: var(--sp-2); padding: 2px 0; font-size: 12px; }
+.diagnostics-view__msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diagnostics-view__path { font-family: var(--font-mono, monospace); font-size: 11px; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.terminal-view { display: flex; flex-direction: column; gap: var(--sp-2); height: 100%; min-height: 120px; }
+.terminal-view__log { flex: 1; overflow: auto; font-family: var(--font-mono, monospace); font-size: 12px; background: var(--surface-2, rgba(127, 127, 127, 0.04)); border-radius: var(--radius-2); padding: var(--sp-2); max-height: 16vh; }
+.terminal-view__input input { width: 100%; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--border); border-radius: var(--radius-1); background: transparent; color: inherit; font-family: var(--font-mono, monospace); font-size: 12px; box-sizing: border-box; }
+.terminal-line { padding: 1px 0; white-space: pre-wrap; word-break: break-word; }
+.terminal-cmd { color: var(--accent); }
+.terminal-suggested { color: var(--accent); }
+.terminal-note { color: var(--text-dim); font-size: 11px; }
+
+/* ── W9: командный пульт ── */
+
+.command-view__select, .command-view select {
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.command-view__desc { font-size: 12px; margin: var(--sp-2) 0; }
+.command-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.command-form__field { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--text-dim); }
+.command-form__field input, .command-form__field select {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+.command-view__output { max-height: 40vh; }
+
+/* --- T3.4: прогресс-бар очереди API в topbar (производное от per-item) --- */
+.topbar__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 150px;
+  cursor: pointer;
+}
+.topbar__progress--hidden { display: none; }
+.topbar__progress-track {
+  flex: 0 0 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.topbar__progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.15s ease;
+}
+.topbar__progress-fill--active { background: var(--accent); }
+.topbar__progress-label { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.topbar__progress-cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  border-radius: var(--radius-1);
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+.topbar__progress-cancel--hidden { display: none; }
+.topbar__progress-cancel:hover { border-color: var(--err); color: var(--err); }
+.topbar__queue { max-height: 40vh; overflow: auto; min-width: 320px; }
+.topbar__queue-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 12px;
+  padding: 2px 0;
+}
+.topbar__queue-row--cancelled .topbar__queue-label { text-decoration: line-through; }
+.topbar__queue-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); }
+.topbar__queue-row--running .topbar__queue-dot { background: var(--accent); animation: queue-pulse 1s ease infinite alternate; }
+.topbar__queue-row--done .topbar__queue-dot { background: var(--ok); }
+.topbar__queue-row--failed .topbar__queue-dot { background: var(--err); }
+.topbar__queue-row--cancelled .topbar__queue-dot { background: var(--text-dim); }
+.topbar__queue-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes queue-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* --- T3.4: guidance (P15, ADR-0007) + next_actions (D16) --- */
+.guidance { margin-top: var(--sp-2); display: grid; gap: var(--sp-2); }
+.guidance__hint { font-size: 12px; color: var(--text-dim); }
+.guidance__links { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.guidance__link {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.guidance__link:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.guidance__link:disabled { opacity: 0.6; cursor: wait; }
+.guidance__skill-body {
+  margin: 0;
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: var(--surface-2);
+  font-size: 11px;
+  max-height: 30vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.guidance__next-label { font-size: 11px; color: var(--text-dim); }
+.guidance__next { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.guidance__next-item code { font-size: 11px; }

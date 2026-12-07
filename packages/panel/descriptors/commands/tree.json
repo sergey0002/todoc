@@ -1,0 +1,142 @@
+{
+  "id": "tree",
+  "argv": [
+    "tree"
+  ],
+  "title": "tree",
+  "description": "Дерево по типам: только папки и файлы нужных типов, промежуточные папки",
+  "kind": "read",
+  "window": true,
+  "options": [
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--lineage-for",
+      "label": "lineage-for",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--dir-type",
+      "label": "dir-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--format",
+      "label": "format",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag-in",
+      "label": "tag-in",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag-all",
+      "label": "tag-all",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--keep-empty",
+      "label": "keep-empty",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--max-depth",
+      "label": "max-depth",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--scope",
+      "label": "scope",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "active",
+        "archive",
+        "all"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--include-disabled",
+      "label": "include-disabled",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--disabled-only",
+      "label": "disabled-only",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

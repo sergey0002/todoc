@@ -1,0 +1,49 @@
+{
+  "id": "trace clear",
+  "argv": [
+    "trace",
+    "clear"
+  ],
+  "title": "trace clear",
+  "description": "Review-first removal of operational log and rotated backups.",
+  "kind": "mutate",
+  "window": false,
+  "options": [
+    {
+      "name": "--global",
+      "label": "global",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

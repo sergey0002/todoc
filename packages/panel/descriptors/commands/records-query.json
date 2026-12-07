@@ -1,0 +1,143 @@
+{
+  "id": "records query",
+  "argv": [
+    "records",
+    "query"
+  ],
+  "title": "records query",
+  "description": "Run a saved QuerySpec and optional metadata conditions.",
+  "kind": "read",
+  "window": true,
+  "options": [
+    {
+      "name": "--query-file",
+      "label": "query-file",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--scope",
+      "label": "scope",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "active",
+        "archive",
+        "all"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--as-of",
+      "label": "as-of",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--attribute",
+      "label": "attribute",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--filter-file",
+      "label": "filter-file",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag-in",
+      "label": "tag-in",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag-all",
+      "label": "tag-all",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--view",
+      "label": "view",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--include-disabled",
+      "label": "include-disabled",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--disabled-only",
+      "label": "disabled-only",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

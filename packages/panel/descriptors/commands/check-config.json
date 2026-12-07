@@ -1,0 +1,11 @@
+{
+  "id": "check-config",
+  "argv": [
+    "check-config"
+  ],
+  "title": "check-config",
+  "description": "Validate dataset configs before use.",
+  "kind": "read",
+  "window": false,
+  "options": []
+}

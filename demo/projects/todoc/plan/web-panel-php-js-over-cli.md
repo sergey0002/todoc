@@ -484,12 +484,12 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   на всю высоту, нижняя — между ними; таб `top/tab.header` (kind=header) —
   статический заголовок (D10); в топбаре — селектор проекта (фокус | «все проекты —
   чтение», D13) и бейдж readonly; всё через ES-модули.
-- [ ] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
+- [x] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
   (pending/total, отмена), `allow_parallel` из flags вкладки, per-tab/per-slot история
   (кольцевой буфер 200); при `ok:false` рендерится `guidance.items` с кликабельными
   ссылками на скилы/доки (P15, ADR-0007) и `next_actions` как подсказки без
   auto-execution (D16).
-- [ ] **Шаг 5:** левый аккордеон `tab.entities` (kind=accordion): секции Документы по типам,
+- [x] **Шаг 5:** левый аккордеон `tab.entities` (kind=accordion): секции Документы по типам,
   Записи по типам, Типы папок, Типы связей, Команды (T10), Флоу, Очереди, Скилы, Журнал,
   Диагностики, Теги; клик по типу — ленивый список с курсором и поиском.
 - [ ] **Шаг 6: приёмка.** demo-набор вкладок собирается автоматически из папок; drop-in:
@@ -590,10 +590,10 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - Consumes: движок T3 (tab-плагины), агрегат `/api/inspector`. Produces: правая панель
   с табами; инспектор — первый таб; новые табы правой панели добавляются drop-in.
 
-- [ ] **Шаг 1:** правый слот рендерится движком как таб-контейнер; `tab.inspector`
+- [x] **Шаг 1:** правый слот рендерится движком как таб-контейнер; `tab.inspector`
   (kind=inspector): упоминания, соседи по связям, теги, дрейф пути, next_actions.
-- [ ] **Шаг 2:** агрегат одним пакетом CLI (3–4 вызова) с кэшем по digest.
-- [ ] **Шаг 3:** клик по next_actions подсвечивает действие и заполняет им форму/терминал —
+- [x] **Шаг 2:** агрегат одним пакетом CLI (3–4 вызова) с кэшем по digest.
+- [x] **Шаг 3:** клик по next_actions подсвечивает действие и заполняет им форму/терминал —
   без auto-execution (D16); клик по упоминанию/соседу выбирает сущность в центре
   (selection.changed, D8).
 - [ ] **Шаг 4: приёмка.** GT-сценарий аудита: `term:data-root` — упоминание в
@@ -612,11 +612,11 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   строке открывает сущность; «Терминал» — вывод пульта T10 (подсветка JSON/MD,
   история ↑/↓; свободный read-only ввод — v1.5).
 
-- [ ] **Шаг 1:** мост пишет кольцевой журнал вызовов (200) в `panel.calls`; `output.js`
+- [x] **Шаг 1:** мост пишет кольцевой журнал вызовов (200) в `panel.calls`; `output.js`
   рисует таблицу с фильтрами и раскрытием конверта.
-- [ ] **Шаг 2:** `diagnostics.js`: validate/stale таблицы, клик по пути — открыть вкладку
+- [x] **Шаг 2:** `diagnostics.js`: validate/stale таблицы, клик по пути — открыть вкладку
   сущности; сюда же попадают `manifest.errors` (сбойные conf вкладок).
-- [ ] **Шаг 3:** `terminal.js`: приём вывода пульта T10 (AJAX, подсветка, история ↑/↓).
+- [x] **Шаг 3:** `terminal.js`: приём вывода пульта T10 (AJAX, подсветка, история ↑/↓).
 - [ ] **Шаг 4: приёмка.** CAS-конфликт виден во «Выводе» как error-конверт; «Диагностики»
   повторяют validate с кликабельными путями; результат команды из пульта появляется во
   вкладке «Терминал»; нижняя панель занимает только расстояние между левой и правой.
@@ -629,17 +629,17 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 **Интерфейсы:**
 - Consumes: всё выше.
 
-- [ ] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
+- [x] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
   задан явно везде (`encoding="utf-8"` на всех I/O и subprocess, reconfigure
   stdout/stderr, `PYTHONIOENCODING=utf-8` потомку — класс BUG-030/032 из §0); поиск
   CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
-- [ ] **Шаг 1b:** `packages/panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
+- [x] **Шаг 1b:** `packages/panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
   (StaticPHP pre-built, ~3–9 МБ) в `packages/panel/runtime/<os>-<arch>/php*` для самодостаточного
   режима без установленного PHP; в git не хранится; README: офлайн-путь (положить файл
   вручную) и лицензии (PHP License).
-- [ ] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
+- [x] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
   без авторизации — не выставлять наружу), ограничение Windows (см. риски).
-- [ ] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
+- [x] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
   «Веб-панель»), абзац в references/agent-contract.md: панель — человеческая витрина,
   агенты продолжают работать CLI.
 - [ ] **Шаг 4:** приёмка: selfcheck на Linux (эта машина) — зелёный; сценарий §1.3
@@ -657,19 +657,19 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   `{name, label, type: text|integer|choice|multi|flag, required, default, choices_from?}`;
   `choices_from: "types.doc_type"` — динамический enum из `/api/types`.
 
-- [ ] **Шаг 1: схема дескриптора + генератор.** `gen-descriptors.py` создаёт сид-файлы по листовым командам Click-дерева (108 на
+- [x] **Шаг 1: схема дескриптора + генератор.** `gen-descriptors.py` создаёт сид-файлы по листовым командам Click-дерева (108 на
   2026-12-07; число не хардкодится)
   из `tools/todoc <cmd> --help` + `demo/projects/todoc/state/03-cli-reference.md` (заголовок и описание —
   по-русски, кураторство вручную; один файл на команду — требование владельца).
-- [ ] **Шаг 2: маршруты.** `GET /api/descriptors` (реестр по группам), `GET /api/descriptor?id`,
+- [x] **Шаг 2: маршруты.** `GET /api/descriptors` (реестр по группам), `GET /api/descriptor?id`,
   `POST /api/exec {id, args}` — мост выполняет только kind=read; для kind=mutate exec →
   `panel.mutator_forbidden` (мутатор идёт через preview→Apply с CAS-токеном).
-- [ ] **Шаг 3: аккордеон «Команды».** Вертикальный, **одна развернутая вкладка за раз**;
+- [x] **Шаг 3: аккордеон «Команды».** Вертикальный, **одна развернутая вкладка за раз**;
   заголовок и описание команды — из JSON; в теле вкладки — форма атрибутов по options.
-- [ ] **Шаг 4: форма-билдер.** Типы полей: text/integer/choice/multi/flag; динамические
+- [x] **Шаг 4: форма-билдер.** Типы полей: text/integer/choice/multi/flag; динамические
   choices (типы/статусы/теги из /api/types); клиентская валидация required/min/max;
   «Выполнить» собирает argv (порядок опций = дескриптор).
-- [ ] **Шаг 5: вкладка «Терминал» нижней панели (между левой и правой).** AJAX-выполнение;
+- [x] **Шаг 5: вкладка «Терминал» нижней панели (между левой и правой).** AJAX-выполнение;
   JSON-конверт → pretty-print с подсветкой (свой мини-хайлайтер); MD-вывод (например
   `docs flow render`) → рендер с подсветкой; история команд скроллится, навигация
   стрелками ↑/↓ по прошлым командам (как в shell).
@@ -688,7 +688,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 - [ ] Все задачи 1–10 отмечены (T11 — v1.5); приёмочные сценарии каждой выполнены и записаны в §8.
 - [ ] `python3 packages/panel/run.py --selfcheck` exit 0; панель работает против копии demo.
-- [ ] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
+- [x] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
   человекочитаемое сообщение + `--auto-port` работает; `.panel-session.json` пишется.
 - [ ] Портативность: панель работает на копии без установленного PHP при наличии
   `packages/panel/runtime/` (fetch-runtime.py); UTF-8 задан явно во всех I/O; selfcheck
@@ -710,18 +710,18 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [ ] Рендер (D15/D16): граф и аккордеон берут цвет/иконку из `ui`-метаданных, при
   отсутствии — палитру; `next_actions` нигде не исполняются сами; `guidance` ошибок
   кликабелен; длинные чтения по умолчанию bounded с кнопкой «показать целиком».
-- [ ] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
+- [x] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
   как блокеры Windows-приёмки.
 - [ ] Командный пульт: форма из дескриптора → «Выполнить» → терминал; read-only даёт pretty
   JSON; MD-команда рендерится с подсветкой; мутатору прямой exec запрещён (только
   preview→Apply); история команд скроллится и навигируется стрелками.
-- [ ] Layout: левая и правая панели на всю высоту; нижняя панель — только между ними;
+- [x] Layout: левая и правая панели на всю высоту; нижняя панель — только между ними;
   ни одной перезагрузки страницы в сценариях §1.
 - [ ] Drop-in проверен: копирование папки `tab.<имя>/` (conf.json [+ view.js]) в слот
   добавляет вкладку без изменения кода; удаление убирает; сбойный conf не валит панель.
 - [ ] Правая и нижняя панели табифицированы (D1/D2): правая — «Инспектор» + drop-in,
   нижняя — «Вывод»/«Диагностики»/«Терминал»; единый AJAX с прогресс-баром и историей.
-- [ ] Ноль composer/npm-зависимостей подтверждён (нет vendor-манифестов, только vendored vis-network).
+- [x] Ноль composer/npm-зависимостей подтверждён (нет vendor-манифестов, только vendored vis-network).
 
 ## 7. Риски и митигации
 
@@ -794,6 +794,129 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, **T3.4 — единый AJAX-диспетчер** (последний крупный хвост
+  реализации v1): `assets/js/engine/ajax.js` — worker-pool из 3 воркеров,
+  per-item статусы (pending/running/done/failed/cancelled), общий
+  прогресс-бар в topbar как производное от per-item (pending/total, отмена
+  через AbortController), per-tab/per-slot история (кольцевой буфер 200,
+  newest first, `historyFor(scope)`/`activeJobs()`); `flags.allow_parallel:
+  false` вкладки сериализует её операции (лок в диспетчере; манифест-скан
+  превью научен пропускать flags-объект — PHP assoc-array проходил и так).
+  `api.js` переведён на диспетчер (форма результата для видов не изменилась).
+  Guidance (P15/ADR-0007): при `ok:false` рендерятся `guidance.items` — hint,
+  кликабельные скилы (инлайн `skills read`, сворачивается) и доки
+  (`selection.changed` → Обзор, D8); `next_actions` — код-подсказки без
+  auto-execution (D16). `renderDiagnostics` принял третий параметр envelope —
+  обновлены все 22 сайта в 11 видах. Верификация: jsdom-суит расширен до 13
+  сценариев (мутатор+guidance, параллелизм running=2, cancelAll → cancelled,
+  история newest first, сериализация вкладки) — SMOKE OK; **живая загрузка
+  boot.js против реального preview-сервера** — топбар/аккордеон/центр/обзор
+  работают; живой пульт против реального CLI: `docs list --doc-type bogus` →
+  `docs.unknown_type` → guidance с реальным скилом `docs/todoc-docs`
+  (инлайн-чтение SKILL.md) и доком `doc:state-cli`, next_actions
+  `todoc docs list --help` как код. Найдено по ходу: run не сохранялся в job
+  (поймано смоуком сразу), история не показывала running (добавлен
+  activeJobs()). Гейты: 85 тестов 100/100, static 77/0, descriptors 108/0,
+  tab_confs 23/0, sync 0, validate 0, linkcheck 3766/0.
+- 2026-12-07, **живой запуск панели в песочнице (без PHP)** и починка
+  найденных багов: PHP в песочнице недоступен (apt без root; GitHub-release
+  бинари за блокированным redirect-доменом), поэтому поднят preview-сервер
+  tools/preview-server.mjs — точное повторение API-контракта router.php +
+  Controller на Node без зависимостей против НАСТОЯЩЕГО CLI и датасета
+  (продакшн-рантайм остаётся PHP). Суит 18/18: meta (digest), manifest
+  (22 вкладки, 0 errors), documents (397, --origin document), document,
+  graph term:data-root d2 (5 узлов/4 ребра), inspector (365 упоминаний),
+  types ×4 + счётчики, log, diagnostics (validate 0), descriptors 108/38
+  групп, exec read по дескриптору, mutator_forbidden, rpc mutate → readonly,
+  журнал вызовов. **Найдено и починено три реальных бага**, невидимых в
+  стаб-тестах: (1) CliBridge→Cache: замыкание digest отдавало целый конверт
+  вместо строки — кэш на реальном CLI был мёртв с W2 (счётчик-тест был бы
+  красным на машине владельца); (2) corpus_digest лежит в
+  result.datasets[*] (current:true), а не в result — Controller.meta и
+  Cache-замыкание читали null; (3) countByType без --limit ловил дефолт 50 —
+  счётчики типов считали по первым 50. Дескрипторы получили флаг window
+  (команда принимает --project — детект по help, 41/108): пульт exec
+  передаёт окно per-command (BUG-097), PHP execEnvelope так же. Drop-in
+  верифицирован на живом сервере: копия conf.json → вкладка появилась;
+  сбойный conf → скрыта, ошибка в manifest.errors, панель жива; удаление →
+  исчезла (DoD 720 conf-часть; view.js из папки вкладки — остаётся хвостом,
+  с ним же DoD 702-вторая-половина и T3.4 ajax-очередь). Отмечены T9 1/1b/2/3
+  (пропущенные при W10), DoD конфиг/порт, layout, ноль-зависимостей,
+  README/HOME/BUG-030/032.
+- 2026-12-07, реализация W10 (задача 9, шаги 1–4): run.py соответствует
+  шагу 1 уже с W1 (pathlib без POSIX-предположений, encoding=utf-8 на всех
+  I/O и subprocess, reconfigure stdout/stderr, PYTHONIOENCODING потомку,
+  поиск CLI tools/todoc → fallback `python -m todoc`) — реверифицировано
+  чтением кода; tools/fetch-runtime.py — опциональный скачачик portable PHP
+  (static-php-cli prebuilt → pmmp fallback, runtime/<os>-<arch>/php, в git
+  не хранится (.gitignore с W1), verify через `php -v`, честный офлайн-путь
+  и PHP License в README); README: разделы Портативный PHP (лицензии:
+  PHP License + vis-network Apache-2.0/MIT), Безопасность (localhost-only,
+  без авторизации, не выставлять наружу; .cache вне датасета/git), Windows
+  (BUG-030/032 — блокеры приёмки, готовность лаунчера); датасет: секция
+  «Веб-панель» в HOME (ссылка на README панели — code-span, валидатор
+  ограничен датасетом), абзац в references/agent-contract.md (панель —
+  человеческая витрина, агентам CLI). Selfcheck: cli/port/UTF-8 OK,
+  отсутствие PHP честно даёт exit 1 (§10.3); зелёный — машина владельца.
+  Отмечены шаги 1, 1b, 2, 3 задачи 9 (шаг 4 приёмка — машина владельца,
+  кроме выполненной локальной части selfcheck).
+- 2026-12-07, реализация W9 (задача 10, шаги 1–5): генератор
+  tools/gen-descriptors.py — ход по Click-дереву через `<cmd> --help` (число
+  не хардкодится): 108 листовых дескрипторов, один JSON на команду
+  (требование владельца), опции с типами text/integer/choice/flag +
+  choices_from (--doc-type/--entity-type/--relation-type); мостовые опции
+  (--root/--output/--project/--log-*/--session-id…) в форму не попадают —
+  их ставит мост; классификация kind: маркеры записи + наличие --apply/--ack
+  (review-first CLI: 56 read / 52 mutate; seed-описания — docstring,
+  кураторство по-русски вручную, отмечено в README). Маршруты: /api/descriptors
+  (реестр по группам), /api/descriptor?id, POST /api/exec {id,args} — только
+  kind=read, mutate → panel.mutator_forbidden 403 с подсказкой preview→Apply
+  (D14) + защитный guard на --apply/--ack в args; exec без окна (честно).
+  Пульт views/command.js: вертикальный аккордеон команд (общий D9, одна
+  раскрыта), ленивая форма по дескриптору при раскрытии, фильтр группы+поиск,
+  результат pretty JSON в теле + строка/JSON в терминал (terminal.append);
+  терминал подсвечивает JSON-блоки. Вкладка left.entities/Команды (kind=
+  command). Гейт tests/python/descriptor_gate.py (валидность, id==argv-join,
+  slug-файл, уникальность, отсутствие мостовых опций, число не хардкодится)
+  подключён в run.sh. Тесты: command_cases (реестр/дескриптор/exec read/
+  mutate-отказ/guard); статический гейт 77/0; jsdom-smoke W9-сценарий зелёный.
+  Отмечены шаги 1–5 задачи 10 (приёмка шага 6 — машина владельца).
+- 2026-12-07, реализация W8 (задача 8, шаги 1–3): **починен пробел интеграции
+  W2–W7** — router.php оставался W1-скелетом с жёстким /api/meta, Controller
+  не был подключён (все новые маршруты не работали бы в реальном сервере);
+  теперь router строит CliBridge(+Cache в .cache панели, gitignored) и
+  TabManifest из config.json+env PANEL_* (приоритет §4.2) и пропускает через
+  Controller всё /api/*; статика и 404 сохранены. Кольцевой журнал вызовов:
+  CliBridge::exec — единая точка (успех и PanelException) → JSONL
+  .cache/panel/calls.jsonl {at, argv, window, duration_ms, ok, error?,
+  diagnostic_codes?, envelope ≤6КБ}; файл ужимается до 200 при >250;
+  GET /api/calls — последние 200, новые сверху. GET /api/diagnostics —
+  validate --all (без окна, cache:false) + stale (с окном) + manifest.errors;
+  диагностики — ДАННЫЕ конверта (ok:true), не отказ. Нижний слот — таб-
+  контейнер (3 таба), грид: bottom только между сайдбарами («. bottom .»).
+  output.js: таблица вызовов, фильтр «только ошибки», раскрытие конверта;
+  diagnostics.js: чипы validate/stale/вкладки, строки кликабельны →
+  setSelection doc:<путь> (CLI принимает id-или-путь); terminal.js: input с
+  историей ↑/↓, приём action.suggested из инспектора (подстановка БЕЗ
+  исполнения — честная заметка v1.5) и terminal.append (пульт W9). Тесты:
+  output_cases (журнал JSONL/кольцо/ошибки, calls/diagnostics, manifest
+  errors); статический гейт 73/0; jsdom-smoke W8-сценарий зелёный. Отмечены
+  шаги 1–3 задачи 8 (приёмка шага 4 — машина владельца).
+- 2026-12-07, реализация W7 (задача 7, шаги 1–3): правый слот — таб-контейнер
+  движка (slot-tabs: мини-таббар + body, состояние активного таба в registry,
+  перерисовка на selection.changed — инспектор следует за выбором); новый таб
+  правой панели добавляется drop-in папкой (движок уже это делает — W3).
+  GET /api/inspector?id — агрегат 3 вызовов с кэшем моста по digest (шаг 2):
+  docs read --fields без text (мета/теги/путь/hash — дёшево), relations graph
+  --depth 1 (упоминания: type/via mention, GT-сценарий exports/rasa-glossary;
+  соседи — остальные связи), stale --path (дрейф пути, path берётся из docs
+  read); next_actions собираются со всех конвертов. inspector.js: секции
+  Упоминания/Соседи/Дрейф/Дальше; клик по упоминанию/соседу → selection
+  (D8); next_action клик — подсветка + emit action.suggested, БЕЗ
+  auto-execution (D16; терминал W8 подставит команду). Тесты: inspector_cases
+  (агрегат, GT-упоминание, сосед, дрейф, next_actions, param_required);
+  статический гейт 67/0; jsdom-smoke W7-сценарий зелёный. Отмечены шаги 1–3
+  задачи 7 (приёмка шага 4 — машина владельца).
 - 2026-12-07, реализация W6 (задача 6, шаги 1–2): маршруты /api/log (—path/—kind/
   limit/cursor, БЕЗ —project по BUG-097), /api/show?path&rev (REV позиционный,
   без rev — текущее), /api/diff?path&rev_a[&rev_b] (без rev_b — с текущим) —

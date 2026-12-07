@@ -29,6 +29,11 @@ final class Controller
         '/api/records' => ['method' => 'GET', 'window' => true],
         '/api/record' => ['method' => 'GET', 'window' => true],
         '/api/relations/graph' => ['method' => 'GET', 'window' => true],
+        '/api/calls' => ['method' => 'GET', 'window' => false],
+        '/api/descriptors' => ['method' => 'GET', 'window' => false],
+        '/api/descriptor' => ['method' => 'GET', 'window' => false],
+        '/api/diagnostics' => ['method' => 'GET', 'window' => false],
+        '/api/inspector' => ['method' => 'GET', 'window' => true],
         '/api/log' => ['method' => 'GET', 'window' => false],
         '/api/show' => ['method' => 'GET', 'window' => false],
         '/api/diff' => ['method' => 'GET', 'window' => false],
@@ -37,6 +42,7 @@ final class Controller
     public function __construct(
         private readonly CliBridge $bridge,
         private readonly TabManifest $manifest,
+        private readonly string $descriptorsDir = '',
     ) {
     }
 
@@ -45,6 +51,10 @@ final class Controller
         try {
             if ($request->path === '/api/rpc' && $request->method === 'POST') {
                 $this->rpcEnvelope($request);
+                return;
+            }
+            if ($request->path === '/api/exec' && $request->method === 'POST') {
+                $this->execEnvelope($request);
                 return;
             }
             $route = self::ROUTES[$request->path] ?? null;
@@ -77,6 +87,11 @@ final class Controller
             '/api/records' => $this->recordsEnvelope($request, $window),
             '/api/record' => $this->recordEnvelope($request, $window),
             '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
+            '/api/calls' => $this->callsEnvelope(),
+            '/api/descriptors' => $this->descriptorsEnvelope(),
+            '/api/descriptor' => $this->descriptorEnvelope($request),
+            '/api/diagnostics' => $this->diagnosticsEnvelope($window),
+            '/api/inspector' => $this->inspectorEnvelope($request, $window),
             '/api/log' => $this->logEnvelope($request, $window),
             '/api/show' => $this->showEnvelope($request, $window),
             '/api/diff' => $this->diffEnvelope($request, $window),
@@ -88,7 +103,21 @@ final class Controller
     private function metaEnvelope(): array
     {
         $status = $this->bridge->run(['index', 'status'], ['window' => false]);
-        $digest = $status['data']['result']['corpus_digest'] ?? null;
+        $datasets = $status['data']['result']['datasets'] ?? null;
+        $digest = null;
+        if (is_array($datasets)) {
+            foreach ($datasets as $dataset) {
+                if (is_array($dataset) && ($dataset['current'] ?? false) === true
+                    && is_string($dataset['corpus_digest'] ?? null)) {
+                    $digest = $dataset['corpus_digest'];
+                    break;
+                }
+            }
+            if ($digest === null && is_array($datasets[0] ?? null)
+                && is_string($datasets[0]['corpus_digest'] ?? null)) {
+                $digest = $datasets[0]['corpus_digest'];
+            }
+        }
         return $this->wrap([
             'command' => 'panel.meta',
             'php' => PHP_VERSION,
@@ -142,6 +171,218 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /**
+     * Реестр дескрипторов по группам (первый токен argv) — T10 шаг 2.
+     *
+     * @return array<string, mixed>
+     */
+    private function descriptorsEnvelope(): array
+    {
+        $descriptors = $this->loadDescriptors();
+        ksort($descriptors);
+        /** @var array<string, list<array<string, mixed>>> $groups */
+        $groups = [];
+        foreach ($descriptors as $descriptor) {
+            $group = (string) ($descriptor['argv'][0] ?? 'прочее');
+            $groups[$group][] = [
+                'id' => $descriptor['id'],
+                'title' => $descriptor['title'],
+                'kind' => $descriptor['kind'],
+            ];
+        }
+        return $this->wrap([
+            'command' => 'panel.descriptors',
+            'total' => count($descriptors),
+            'groups' => $groups,
+        ]);
+    }
+
+    /** GET /api/descriptor?id — полный дескриптор команды (форма пульта). */
+    private function descriptorEnvelope(Request $request): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $descriptor = $this->loadDescriptors()[$id] ?? null;
+        if ($descriptor === null) {
+            throw new PanelException('panel.descriptor_unknown', 'Дескриптор не найден: ' . $id, 404);
+        }
+        return $this->wrap(['command' => 'panel.descriptor'] + $descriptor);
+    }
+
+    /**
+     * POST /api/exec {id, args} — пульт (T10): мост выполняет только kind=read;
+     * kind=mutate → panel.mutator_forbidden (мутатор идёт через preview→Apply с
+     * CAS-токеном, D14); защитный guard: args с --apply/--ack тоже отказ.
+     * Опции моста (--root/--output/--project…) дескриптору не передаются.
+     */
+    private function execEnvelope(Request $request): void
+    {
+        $body = $request->body ?? [];
+        $id = is_string($body['id'] ?? null) ? $body['id'] : '';
+        if ($id === '') {
+            Response::error('panel.rpc_invalid', 'Ожидается поле id', 400);
+            return;
+        }
+        $descriptor = $this->loadDescriptors()[$id] ?? null;
+        if ($descriptor === null) {
+            Response::error('panel.descriptor_unknown', 'Дескриптор не найден: ' . $id, 404);
+            return;
+        }
+        $args = is_array($body['args'] ?? null) ? $body['args'] : [];
+        foreach ($args as $name => $value) {
+            if (in_array((string) $name, ['--apply', '--ack'], true) && $value !== null && $value !== false) {
+                Response::error(
+                    'panel.mutator_forbidden',
+                    sprintf('%s — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)', $id),
+                    403,
+                    'Формы мутаторов — в редакторе/истории; пульт исполняет только чтения.',
+                );
+                return;
+            }
+        }
+        if (($descriptor['kind'] ?? 'read') !== 'read') {
+            Response::error(
+                'panel.mutator_forbidden',
+                sprintf('%s — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)', $id),
+                403,
+                'Формы мутаторов — в редакторе/истории; пульт исполняет только чтения.',
+            );
+            return;
+        }
+        /** @var array<string, mixed> $args */
+        // Окно per-command (BUG-097): дескриптор несёт window=true, если команда
+        // принимает --project (генератор парсит help); иначе окно не передаётся.
+        $window = ($descriptor['window'] ?? false) === true && $this->bridge->project() !== '';
+        $argv = $this->buildOpArgv(['argv' => $descriptor['argv']], $args);
+        $result = $this->bridge->run($argv, ['window' => $window]);
+        Response::json($result);
+    }
+
+    /**
+     * Дескрипторы из descriptors/commands/*.json (D12: файлы коммитятся, число
+     * не хардкодится); без каталога — честно пусто.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function loadDescriptors(): array
+    {
+        if ($this->descriptorsDir === '' || !is_dir($this->descriptorsDir)) {
+            return [];
+        }
+        /** @var list<string>|false $files */
+        $files = glob($this->descriptorsDir . '/*.json') ?: [];
+        sort($files);
+        /** @var array<string, array<string, mixed>> $descriptors */
+        $descriptors = [];
+        foreach ($files as $file) {
+            $raw = @file_get_contents($file);
+            $descriptor = is_string($raw) ? json_decode($raw, true) : null;
+            if (is_array($descriptor) && isset($descriptor['id'], $descriptor['argv'], $descriptor['kind'])) {
+                $descriptors[(string) $descriptor['id']] = $descriptor;
+            }
+        }
+        return $descriptors;
+    }
+
+    /** GET /api/calls — кольцевой журнал вызовов моста (T8, последние 200, новые сверху). */
+    private function callsEnvelope(): array
+    {
+        return $this->wrap([
+            'command' => 'panel.calls',
+            'items' => $this->bridge->callJournal(200),
+        ]);
+    }
+
+    /**
+     * GET /api/diagnostics — сводка нижней вкладки «Диагностики» (T8): validate --all
+     * (без окна), stale (с окном), manifest.errors сбойных вкладок. Диагностики здесь
+     * — ДАННЫЕ (ok:true, списки внутри), не отказ RPC.
+     *
+     * @return array<string, mixed>
+     */
+    private function diagnosticsEnvelope(bool $window): array
+    {
+        $validate = $this->bridge->run(['validate', '--all'], ['window' => false, 'cache' => false]);
+        $stale = $this->bridge->run(['stale', '--limit', '500'], ['window' => $window]);
+        $manifest = $this->manifest->build();
+        return $this->wrap([
+            'command' => 'panel.diagnostics',
+            'validate' => [
+                'ok' => (bool) ($validate['ok'] ?? false),
+                'diagnostics' => is_array($validate['diagnostics'] ?? null) ? $validate['diagnostics'] : [],
+            ],
+            'stale' => is_array($stale['data']['result']['items'] ?? null) ? $stale['data']['result']['items'] : [],
+            'manifest_errors' => $manifest['errors'],
+        ]);
+    }
+
+    /**
+     * GET /api/inspector?id=<id> — агрегат правой панели (T7): одним пакетом
+     * 3 вызова CLI с кэшем по digest (шаг 2): docs read (--fields без text —
+     * дёшево) → meta/теги/путь, relations graph --depth 1 → упоминания и
+     * соседи, stale --path → дрейф пути. next_actions собираются со всех
+     * конвертов (D16: только подсказки, без auto-execution).
+     *
+     * @return array<string, mixed>
+     */
+    private function inspectorEnvelope(Request $request, bool $window): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $meta = $this->bridge->run(
+            ['docs', 'read', '--id', $id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'],
+            ['window' => $window],
+        );
+        $metaResult = $meta['data']['result'] ?? [];
+        $path = is_string($metaResult['path'] ?? null) ? $metaResult['path'] : '';
+        $graph = $this->bridge->run(
+            ['relations', 'graph', '--from', $id, '--depth', '1', '--limit', '1000'],
+            ['window' => $window],
+        );
+        $graphResult = $graph['data']['result'] ?? [];
+        /** @var list<array<string, mixed>> $mentions */
+        $mentions = [];
+        /** @var list<array<string, mixed>> $neighbors */
+        $neighbors = [];
+        foreach (is_array($graphResult['edges'] ?? null) ? $graphResult['edges'] : [] as $edge) {
+            if (!is_array($edge) || !isset($edge['from'], $edge['to'], $edge['type_id'])) {
+                continue;
+            }
+            $typeId = (string) $edge['type_id'];
+            $peer = (string) $edge['to'] === $id ? (string) $edge['from'] : (string) $edge['to'];
+            $entry = ['peer' => $peer, 'type' => $typeId, 'via' => (string) ($edge['via'] ?? '')];
+            if ($typeId === 'mention' || (string) ($edge['via'] ?? '') === 'mention') {
+                $mentions[] = $entry;
+            } else {
+                $neighbors[] = $entry;
+            }
+        }
+        $drifts = [];
+        if ($path !== '') {
+            $stale = $this->bridge->run(['stale', '--path', $path, '--limit', '100'], ['window' => $window]);
+            $items = $stale['data']['result']['items'] ?? [];
+            if (is_array($items)) {
+                $drifts = array_values(array_filter($items, static fn ($item): bool => is_array($item)));
+            }
+        }
+        /** @var list<array<string, mixed>> $nextActions */
+        $nextActions = [];
+        foreach ([$meta, $graph] as $envelope) {
+            foreach ($envelope['next_actions'] ?? [] as $action) {
+                if (is_array($action)) {
+                    $nextActions[] = $action;
+                }
+            }
+        }
+        return $this->wrap([
+            'command' => 'panel.inspector',
+            'id' => $id,
+            'meta' => is_array($metaResult) ? $metaResult : [],
+            'mentions' => $mentions,
+            'neighbors' => $neighbors,
+            'drifts' => $drifts,
+            'next_actions' => $nextActions,
+        ]);
     }
 
     /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (BUG-097). */
@@ -371,7 +612,7 @@ final class Controller
      */
     private function countByType(array $argv, string $field): array
     {
-        $envelope = $this->bridge->run($argv, ['window' => true]);
+        $envelope = $this->bridge->run([...$argv, '--limit', '1000'], ['window' => true]);
         $items = $envelope['data']['result']['items'] ?? [];
         if (!is_array($items)) {
             return [];

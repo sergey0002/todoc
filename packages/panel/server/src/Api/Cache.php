@@ -16,6 +16,12 @@ final class Cache
         }
     }
 
+    /** Каталог кэша (для журнала вызовов моста — .cache панели, вне датасета). */
+    public function dir(): string
+    {
+        return $this->dir;
+    }
+
     /**
      * corpus_digest через $fetchStatus() (CLI `index status`); сам вызов кэшируется
      * по mtime `CURRENT.json` — пока файл не менялся, CLI не вызывается повторно.

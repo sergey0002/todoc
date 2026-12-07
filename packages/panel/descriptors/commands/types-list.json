@@ -1,0 +1,72 @@
+{
+  "id": "types list",
+  "argv": [
+    "types",
+    "list"
+  ],
+  "title": "types list",
+  "description": "List registered types with their kind and descriptor summary.",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "dir_type",
+        "doc_type",
+        "entity_type",
+        "relation_type"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--view",
+      "label": "view",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

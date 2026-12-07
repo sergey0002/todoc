@@ -477,6 +477,13 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - Заметки (`notes/`, тип `note` — одно непроверенное утверждение, исход verified / refuted / promoted):
   [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open.
 
+## Веб-панель
+
+Локальная веб-панель поверх CLI: `python3 packages/panel/run.py --root demo`
+(см. `packages/panel/README.md` в репозитории). localhost-only,
+без авторизации; мутации — preview→Apply (CAS); агентам работать CLI, панель —
+человеческая витрина.
+
 ## Аудит Codex — 2026-11-28
 
 Новые отчёты комплексного аудита; статус каждого — в его front matter.

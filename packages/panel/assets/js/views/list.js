@@ -39,7 +39,7 @@ export default async function listView(host, tab) {
     if (search.value.trim() !== '') callParams['--query'] = search.value.trim();
     const { envelope, diagnostics } = await rpc(tab.id, firstOpName(tab), callParams);
     if (diagnostics.length > 0) {
-      renderDiagnostics(status, diagnostics);
+      renderDiagnostics(status, diagnostics, envelope);
       return;
     }
     const result = resultOf(envelope);

@@ -35,7 +35,7 @@ async function boot() {
     console.warn('[boot] manifest.errors', errors);
   }
 
-  const tabsBySlot = renderSidebars(registry, slots, tabs, errors);
+  const tabsBySlot = renderSlots(registry, slots, tabs, errors);
   const centerHost = slots.get('center');
   const centerTabs = (tabsBySlot.center ?? []).filter((tab) => !tab.parentId);
   // Активный view: центральная вкладка или список, выбранный в левом/правом слоте.
@@ -80,8 +80,9 @@ async function boot() {
   // D8: выбор сущности — центральные вкладки Обзор/Редактор следуют за выбором;
   // повторный выбор той же сущности — обновление контента (renderCenter заново).
   on('selection.changed', (event) => {
-    // Выбор сущности открывает «Обзор» в центре (D8: обзор/редактор следуют за выбором).
+    // Выбор сущности открывает «Обзор» в центре и обновляет инспектор (D8).
     if (event?.selection && centerTabs.length > 0) activeViewId = centerTabs[0].id;
+    registry.slotRenderers?.right?.();
     renderCenter();
   });
   // Клик по вкладке слота (ребёнок-список) открывает её view в центре.
@@ -93,22 +94,81 @@ async function boot() {
   });
   on('project.changed', async () => {
     const { tabs: freshTabs, errors: freshErrors } = await registry.load();
-    renderSidebars(registry, slots, freshTabs, freshErrors);
+    renderSlots(registry, slots, freshTabs, freshErrors);
     await renderCenter();
   });
   await renderCenter();
 }
 
-/** Левый/правый/нижний слоты — аккордеоны секций; возвращает плоский список вкладок. */
-function renderSidebars(registry, slots, tabs, errors = []) {
-  for (const slot of ['left', 'right', 'bottom']) {
-    const host = slots.get(slot);
-    if (!host) continue;
-    const inSlot = tabs.filter((tab) => tab.slot === slot && !tab.parentId);
-    if (inSlot.length === 0) {
-      host.replaceChildren(errors.length > 0 ? errorBox(errors) : document.createTextNode(''));
-      continue;
+/** Слоты: left/bottom — аккордеоны, right — таб-контейнер (T7); плоский список. */
+function renderSlots(registry, slots, tabs, errors = []) {
+  renderAccordionSlot(registry, slots, 'left', tabs, errors);
+  renderTabSlot(registry, slots, 'right', tabs, errors);
+  renderTabSlot(registry, slots, 'bottom', tabs, errors);
+  return Object.fromEntries(['left', 'right', 'bottom', 'center', 'top'].map((slot) => [slot,
+    tabs.filter((tab) => tab.slot === slot)]));
+}
+
+/** Правый слот — таб-контейнер: мини-таббар сверху + body активного таба (T7). */
+function renderTabSlot(registry, slots, slot, tabs, errors = []) {
+  const host = slots.get(slot);
+  if (!host) return;
+  const inSlot = tabs.filter((tab) => tab.slot === slot && !tab.parentId);
+  host.replaceChildren();
+  if (inSlot.length === 0) {
+    if (errors.length > 0) host.append(errorBox(errors));
+    return;
+  }
+  const bar = document.createElement('div');
+  bar.className = 'slot-tabs';
+  bar.setAttribute('role', 'tablist');
+  let activeId = registry.activeSlotTabs?.[slot] ?? inSlot[0].id;
+  if (!inSlot.some((tab) => tab.id === activeId)) activeId = inSlot[0].id;
+  registry.activeSlotTabs = { ...(registry.activeSlotTabs ?? {}), [slot]: activeId };
+  const body = document.createElement('div');
+  body.className = 'slot-tabs__body';
+  registry.slotRenderers = { ...(registry.slotRenderers ?? {}), [slot]: () => renderBody() };
+  const renderBody = async () => {
+    body.replaceChildren();
+    const tab = registry.get(activeId);
+    if (!tab) return;
+    try {
+      await renderView(body, tab, registry);
+    } catch (cause) {
+      const error = document.createElement('div');
+      error.className = 'view-error';
+      error.textContent = `Вкладка ${tab.id}: ${cause?.message ?? cause}`;
+      body.append(error);
     }
+  };
+  for (const tab of inSlot) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'slot-tabs__tab';
+    button.setAttribute('role', 'tab');
+    button.textContent = tab.title ?? tab.id;
+    button.classList.toggle('slot-tabs__tab--active', tab.id === activeId);
+    button.addEventListener('click', () => {
+      if (registry.activeSlotTabs?.[slot] === tab.id) return;
+      registry.activeSlotTabs = { ...(registry.activeSlotTabs ?? {}), [slot]: tab.id };
+      host.replaceChildren();
+      renderTabSlot(registry, slots, slot, tabs, errors);
+    });
+    bar.append(button);
+  }
+  host.append(bar, body);
+  renderBody();
+}
+
+/** Левый/нижний слот — аккордеон секций (как в W3). */
+function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
+  const host = slots.get(slot);
+  if (!host) return;
+  const inSlot = tabs.filter((tab) => tab.slot === slot && !tab.parentId);
+  if (inSlot.length === 0) {
+    host.replaceChildren(errors.length > 0 ? errorBox(errors) : document.createTextNode(''));
+    return;
+  }
     const sections = inSlot.map((tab) => ({
       id: tab.id,
       title: tab.title,
@@ -143,13 +203,9 @@ function renderSidebars(registry, slots, tabs, errors = []) {
       }
       childHost.append(list);
     }
-  }
-  return Object.fromEntries(['left', 'right', 'bottom', 'center', 'top'].map((slot) => [slot,
-    tabs.filter((tab) => tab.slot === slot)]));
 }
 
 function errorBox(errors) {
-  const box = document.createElement('div');
   box.className = 'manifest-errors';
   for (const error of errors) {
     const item = document.createElement('div');

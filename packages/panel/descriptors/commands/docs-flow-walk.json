@@ -1,0 +1,41 @@
+{
+  "id": "docs flow walk",
+  "argv": [
+    "docs",
+    "flow",
+    "walk"
+  ],
+  "title": "docs flow walk",
+  "description": "Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--at",
+      "label": "at",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--all-paths",
+      "label": "all-paths",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

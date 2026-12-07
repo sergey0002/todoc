@@ -33,7 +33,7 @@ async function loadFeed(box, state) {
   const status = document.createElement('div');
   box.append(status);
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     return;
   }
   const items = envelope?.data?.result?.items ?? [];
@@ -68,7 +68,7 @@ async function loadFeed(box, state) {
     const { envelope: diffEnvelope, diagnostics: diffDiag } = await get('diff', params);
     diffOut.replaceChildren();
     if (diffDiag.length > 0) {
-      renderDiagnostics(diffOut, diffDiag);
+      renderDiagnostics(diffOut, diffDiag, diffEnvelope);
       return;
     }
     diffOut.append(diffRender(String(diffEnvelope?.data?.result?.diff ?? '')));
@@ -138,7 +138,7 @@ async function renderDetail(detail, item, path) {
   const rev = String(item?.rev ?? '');
   const { envelope, diagnostics } = await get('show', { path, rev });
   if (diagnostics.length > 0) {
-    renderDiagnostics(detail, diagnostics);
+    renderDiagnostics(detail, diagnostics, envelope);
     return;
   }
   const result = envelope?.data?.result ?? {};
@@ -156,7 +156,7 @@ async function renderDetail(detail, item, path) {
     const { envelope: diffEnvelope, diagnostics: diffDiag } = await get('diff', { path, rev_a: rev });
     diffOut.replaceChildren();
     if (diffDiag.length > 0) {
-      renderDiagnostics(diffOut, diffDiag);
+      renderDiagnostics(diffOut, diffDiag, diffEnvelope);
       return;
     }
     diffOut.append(diffRender(String(diffEnvelope?.data?.result?.diff ?? '')));
@@ -178,7 +178,7 @@ async function renderDetail(detail, item, path) {
     const { envelope: previewEnvelope, diagnostics: previewDiag } = await rpc('center.history', 'revert', params);
     revertOut.replaceChildren();
     if (previewDiag.length > 0) {
-      renderDiagnostics(revertOut, previewDiag);
+      renderDiagnostics(revertOut, previewDiag, previewEnvelope);
       return;
     }
     token = previewEnvelope?.panel?.token ?? null;
@@ -200,7 +200,7 @@ async function renderDetail(detail, item, path) {
     applyBtn.addEventListener('click', async () => {
       const { envelope: appliedEnvelope, diagnostics: appliedDiag } = await rpc('center.history', 'revert', {}, token);
       if (appliedDiag.length > 0) {
-        renderDiagnostics(revertOut, appliedDiag);
+        renderDiagnostics(revertOut, appliedDiag, appliedEnvelope);
         return;
       }
       const applied = appliedEnvelope?.data?.result ?? {};
