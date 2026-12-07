@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-relation-types",
+  "entity_type": "config_option",
+  "title": "relation_types (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "relation_types",
+    "read_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/typing_system/descriptors.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-schema-version",
+  "entity_type": "config_option",
+  "title": "schema_version (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "schema_version",
+    "read_in": [
+      "src/todoc/application/action_log.py",
+      "src/todoc/application/agent_flows.py",
+      "src/todoc/application/changes.py",
+      "src/todoc/application/filters.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/metadata_patch.py",
+      "src/todoc/application/migrate.py",
+      "src/todoc/application/project_admin.py",
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/registry.py",
+      "src/todoc/application/state.py",
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/output/envelope.py",
+      "src/todoc/typing_system/descriptors.py",
+      "src/todoc/typing_system/prompts.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

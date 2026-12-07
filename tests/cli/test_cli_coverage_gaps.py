@@ -1,5 +1,5 @@
 # tests/cli/test_cli_coverage_gaps.py — закрытие ветвей, оставшихся из волн
-# entity-catalog/skills-vault (гейт CI — 100% покрытия; см. docs/state/10).
+# entity-catalog/skills-vault (гейт CI — 100% покрытия; см. demo/projects/todoc/state/10-testing-and-quality.md).
 import json
 import pathlib
 import sys

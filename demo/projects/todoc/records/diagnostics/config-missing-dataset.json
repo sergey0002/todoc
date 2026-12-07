@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-missing-dataset",
+  "entity_type": "diagnostic_code",
+  "title": "config.missing_dataset",
+  "program": "todoc",
+  "facts": {
+    "code": "config.missing_dataset",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В корне нет `.todoc/dataset.json` — это не датасет todoc.",
+  "fix": "Проверьте `--root`; новый датасет создаёт `todoc init --root <путь> --apply`.",
+  "relations": []
+}

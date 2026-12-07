@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-file-missing",
+  "entity_type": "diagnostic_code",
+  "title": "fix.file_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.file_missing",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл из диагностики больше не существует.",
+  "fix": "Повторите `validate`; диагностика устарела.",
+  "relations": []
+}

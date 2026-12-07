@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-frontmatter",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_frontmatter.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_frontmatter.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:skill-manager-frontmatter"
+    ],
+    "sha256": "sha256:2f7e93802f0555abc6322cf54014af404feb242e152ca908654f02918ab50502"
+  },
+  "relations": []
+}

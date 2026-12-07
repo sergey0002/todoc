@@ -1,0 +1,25 @@
+# Создание: `diagnostic_code`
+
+Код диагностики или ошибки (envelope diagnostics/error.code): подсказку и места выдачи пишет генератор, причина и исправление — люди.
+
+## Как создавать
+
+1. Взять стартовый шаблон: `.todoc/entity_types/diagnostic_code/template.json`.
+2. Подготовить входной файл и создать запись (create-only):
+   `todoc records create --type diagnostic_code --input-file <file.json> --preview`,
+   затем то же с `--apply`.
+3. Путь файла определит тип: `records/diagnostics/{slug}.json`. Дальнейшие точечные правки созданного
+   JSON-файла можно делать напрямую в файле с последующим `todoc sync --apply --root KB <путь>`.
+
+## Обязательные поля
+
+Обязательные поля: `record_id`, `entity_type`, `title`, `program`, `facts`.
+
+## После создания
+
+- `todoc validate --all` — 0 диагностик.
+- Отношения указывайте существующими `record_id`: иначе будет `relation.dangling_target`.
+
+## Чего не делать
+
+- Не рассчитывать на перезапись при `records create`: существующий `record_id` даёт `record.duplicate_id` и exit 5.

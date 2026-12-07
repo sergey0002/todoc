@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-projects-009",
+  "entity_type": "requirement",
+  "title": "req-009: проектная геометрия в производных представлениях",
+  "capability": "capability:todoc-projects",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/projects/spec.md",
+  "source_anchor": "requirement-req-009-проектная-геометрия-в-производных-представлениях",
+  "statement": "Система SHALL считать глубину `docs tree` целого дерева от папки проекта и относить JSON-файлы `projects/<slug>/records/` к зеркалам записей, а не к авторским документам.",
+  "acceptance": [
+    "`test_docs_tree_depth_counts_from_the_project_folder` (BUG-101), `test_document_origin_sees_record_mirrors_inside_projects` (BUG-099)."
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-lock-mounts",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_lock_mounts.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_lock_mounts.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-lock"
+    ],
+    "sha256": "sha256:b596a5ab5d86f3975991f8d019a19d9cfc02af2a5ced507aac17dfd730f5ebc6"
+  },
+  "relations": []
+}

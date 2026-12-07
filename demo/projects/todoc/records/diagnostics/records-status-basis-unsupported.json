@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-records-status-basis-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "records.status_basis_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "records.status_basis_unsupported",
+    "family": "records",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Схема типа не допускает поле основания статуса.",
+  "fix": "Добавьте поле (`status_basis`) в схему типа или не передавайте `--basis`.",
+  "relations": []
+}

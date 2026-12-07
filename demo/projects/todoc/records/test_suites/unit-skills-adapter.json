@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-skills-adapter",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_skills_adapter.py",
+  "facts": {
+    "path": "tests/unit/test_skills_adapter.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-application-skills",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:35f6504d047c909d630bac381261655f2c9047d28dba9043a55b0fef460640f7"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-skills-003"
+      }
+    }
+  ]
+}

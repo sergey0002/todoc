@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-status",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_status.py",
+  "facts": {
+    "path": "tests/cli/test_cli_status.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:4b3ba5a4755b0fcc1f04a6911f5a19b3bfedfd67d30b7d8c24f20726180ea8d9"
+  },
+  "relations": []
+}

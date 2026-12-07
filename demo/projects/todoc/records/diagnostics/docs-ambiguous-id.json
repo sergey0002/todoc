@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-ambiguous-id",
+  "entity_type": "diagnostic_code",
+  "title": "docs.ambiguous_id",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.ambiguous_id",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Несколько документов объявляют один и тот же `id`.",
+  "fix": "Сделайте `id` уникальными (`todoc validate --all` покажет оба файла) или обращайтесь по пути.",
+  "relations": []
+}

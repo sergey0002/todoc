@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-not-saved",
+  "entity_type": "diagnostic_code",
+  "title": "plan.not_saved",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.not_saved",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/output/saved_plan.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Предпросмотр не сохранил план для применения.",
+  "fix": "Повторите предпросмотр с `--save-plan`/без `--no-save` и примените сохранённый файл.",
+  "relations": []
+}

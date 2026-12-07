@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-marker-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "marker.invalid",
+  "program": "session-mining",
+  "facts": {
+    "code": "marker.invalid",
+    "family": "marker",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/markers.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -796,6 +796,23 @@ def validate_dataset(
 _LAYOUT_ROOT_ENTRIES = frozenset({".todoc", ".todocignore", ".config.json", "projects"})
 
 
+def entries_outside_projects(root: Path, *, ignore_matcher: Any = None) -> list[str]:
+    """Top-level data entries that do not belong to ``projects/`` (sorted by name).
+
+    Shared by ``layout.outside_projects`` and the ``project init`` layout-switch
+    check (BUG-087): dataset control files, hard-excluded and ignored entries are
+    not data.
+    """
+    names: list[str] = []
+    for entry in sorted(root.iterdir(), key=lambda item: item.name):
+        name = entry.name
+        if name in _LAYOUT_ROOT_ENTRIES or name in HARD_EXCLUDE_DIRS or (ignore_matcher is not None
+                                            and ignore_matcher.is_ignored(name, is_dir=entry.is_dir())):
+            continue
+        names.append(name)
+    return names
+
+
 def _layout_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any], *,
                         ignore_matcher: Any = None) -> list[Diagnostic]:
     """``layout.outside_projects`` (warning) for top-level entries of a ``projects`` dataset.
@@ -807,11 +824,7 @@ def _layout_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any], *,
     if dataset_layout(root, dataset) != "projects":
         return []
     out: list[Diagnostic] = []
-    for entry in sorted(root.iterdir(), key=lambda item: item.name):
-        name = entry.name
-        if name in _LAYOUT_ROOT_ENTRIES or name in HARD_EXCLUDE_DIRS or (ignore_matcher is not None
-                                            and ignore_matcher.is_ignored(name, is_dir=entry.is_dir())):
-            continue
+    for name in entries_outside_projects(root, ignore_matcher=ignore_matcher):
         out.append(_diag(
             dataset_id, name, "layout.outside_projects",
             f"{name!r} lies outside projects/: in a projects layout every document belongs to a project.",

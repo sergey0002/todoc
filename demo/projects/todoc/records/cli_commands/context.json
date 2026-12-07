@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-context",
+  "entity_type": "cli_command",
+  "title": "todoc context",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "context"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "change_id",
+        "spellings": [
+          "--change"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "tag",
+        "spellings": [
+          "--tag"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 8000,
+        "help": null
+      },
+      {
+        "name": "with_diff",
+        "spellings": [
+          "--with-diff"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Весь контекст задачи одним вызовом, в пределах бюджета в символах.",
+    "deprecated": false,
+    "sha256": "sha256:b180ac7b2000223709a7fbcb6fd813d6413afb5e6be59e1fc24444763c8d7a1d"
+  },
+  "purpose": "Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета.",
+  "examples": [],
+  "relations": []
+}

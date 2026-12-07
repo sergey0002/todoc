@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-fingerprint",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/fingerprint.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/fingerprint.py",
+    "loc": 61,
+    "sha256": "sha256:76fbe6a17cc043777044a854828997c337db6c4345aecf7ac836f3f236b9f6e4",
+    "public_symbols": [
+      "corpus_digest",
+      "source_fingerprint"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown"
+    ],
+    "test_files": [],
+    "docstring": "Fingerprint the source corpus and its configuration independently of the index."
+  },
+  "responsibility": "Отпечаток корпуса и конфигурации независимо от индекса: по нему проверяется свежесть снимка и курсоров.",
+  "invariants": [
+    "SHA-256 по отсортированным парам `(путь, хэш содержимого)` плюс дайджест конфигурации.",
+    "Изменение любого файла или конфига меняет отпечаток."
+  ],
+  "gotchas": [],
+  "relations": []
+}

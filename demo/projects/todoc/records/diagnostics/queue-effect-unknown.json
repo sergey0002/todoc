@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-effect-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "queue.effect_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.effect_unknown",
+    "family": "queue",
+    "hint": "Внешний эффект прошлой попытки неизвестен или уже применён. Перед повтором передайте effect_resolution: not_applied с evidence или repeat_authorized от человека.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Внешний эффект прошлой попытки неизвестен или уже применён.",
+  "fix": "Внешний эффект прошлой попытки неизвестен или уже применён. Перед повтором передайте effect_resolution: not_applied с evidence или repeat_authorized от человека.",
+  "relations": []
+}

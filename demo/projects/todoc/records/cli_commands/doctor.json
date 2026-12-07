@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-doctor",
+  "entity_type": "cli_command",
+  "title": "todoc doctor",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "doctor"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "check",
+        "spellings": [
+          "--check"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Comma-separated check ids."
+      },
+      {
+        "name": "scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Группа проверок: dataset | environment | all."
+      },
+      {
+        "name": "fix_",
+        "spellings": [
+          "--fix"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Preview rebuilding a missing, stale, or corrupt index."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonical CAS precondition hash."
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --if-hash. (DEPRECATED)"
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Report checks and optionally repair the derived index.",
+    "deprecated": false,
+    "sha256": "sha256:d41eec9d08862f501d7adbea327bba452c242b7f50510d041241da70f5b23e08"
+  },
+  "purpose": "Проверить производный индекс и при необходимости починить его.",
+  "examples": [],
+  "relations": []
+}

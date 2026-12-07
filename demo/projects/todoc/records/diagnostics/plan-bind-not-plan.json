@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-bind-not-plan",
+  "entity_type": "diagnostic_code",
+  "title": "plan.bind_not_plan",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.bind_not_plan",
+    "family": "plan",
+    "hint": "--plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/plan_bind.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`--plan` указывает не на документ типа plan/roadmap.",
+  "fix": "--plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio.",
+  "relations": []
+}

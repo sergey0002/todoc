@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-status-basis-missing",
+  "entity_type": "diagnostic_code",
+  "title": "status.basis_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "status.basis_missing",
+    "family": "status",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Терминальный статус ставится без основания.",
+  "fix": "Передайте `--basis` с фразой пользователя или ссылкой на evidence.",
+  "relations": []
+}

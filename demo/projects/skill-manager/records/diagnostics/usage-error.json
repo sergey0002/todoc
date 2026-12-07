@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-usage-error",
+  "entity_type": "diagnostic_code",
+  "title": "usage.error",
+  "program": "skill-manager",
+  "facts": {
+    "code": "usage.error",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/cli.py",
+      "packages/skill-manager/src/skill_manager/evals.py",
+      "packages/skill-manager/src/skill_manager/project.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-render",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/render.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/render.py",
+    "loc": 96,
+    "sha256": "sha256:6816ee1525b70062e858f060fe302fd9634ba853b93bb642610dfd9d3dd5d7f0",
+    "public_symbols": [
+      "load",
+      "session_md",
+      "tree",
+      "write_outputs"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-errors",
+      "code_module:session-mining-jsonio",
+      "code_module:session-mining-redact"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py"
+    ],
+    "docstring": "Parse artefacts in ``out/<session>/``: ``session.json`` (tree), ``steps.jsonl`` (flat), ``session.md``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

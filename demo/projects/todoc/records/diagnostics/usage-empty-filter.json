@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-empty-filter",
+  "entity_type": "diagnostic_code",
+  "title": "usage.empty_filter",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.empty_filter",
+    "family": "usage",
+    "hint": "В списке альтернатив через | встретился пустой элемент. Укажите непустые значения без ведущих и завершающих |.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/filters.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В списке альтернатив через `|` пустой элемент.",
+  "fix": "В списке альтернатив через | встретился пустой элемент. Укажите непустые значения без ведущих и завершающих |.",
+  "relations": []
+}

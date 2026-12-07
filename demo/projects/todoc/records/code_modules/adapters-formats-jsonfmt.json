@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-formats-jsonfmt",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/formats/jsonfmt.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/formats/jsonfmt.py",
+    "loc": 286,
+    "sha256": "sha256:bfc4bb99f22ac75724aa30aef6d1a384bef563188e30e3328dcbd4e08fa9b36a",
+    "public_symbols": [
+      "DuplicateKeyError",
+      "JsonError",
+      "parse_json",
+      "resolve_pointer",
+      "validate_against_schema"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_csv_json.py",
+      "tests/unit/test_formats_hardened.py"
+    ],
+    "docstring": "JSON adapter: strict parsing, duplicate-key rejection, JSON Pointer, schema check."
+  },
+  "responsibility": "Строгий разбор JSON: отказ от дублей ключей и `NaN`/`Infinity`, итеративный контроль глубины, JSON Pointer и проверка по JSON Schema 2020-12.",
+  "invariants": [
+    "`parse_json` возвращает `(value, errors)`, ошибки — строки `код: сообщение`.",
+    "Глубина считается итеративно, без рекурсии (ADR-0010)."
+  ],
+  "gotchas": [
+    "`resolve_pointer` бросает `KeyError`/`IndexError` на промахе — вызывающий переводит их в `docs.pointer_not_found`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

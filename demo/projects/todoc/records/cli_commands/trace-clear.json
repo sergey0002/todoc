@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-trace-clear",
+  "entity_type": "cli_command",
+  "title": "todoc trace clear",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "trace",
+      "clear"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "global_scope",
+        "spellings": [
+          "--global"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Clear global.jsonl instead of dataset trace."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Review-first removal of operational log and rotated backups.",
+    "deprecated": false,
+    "sha256": "sha256:7380e7aec9d33047d0dacd475b5ca1db729fe24cf3fdd52c28c5935cc0e09369"
+  },
+  "purpose": "Удалить операционный журнал вызовов и его ротации по схеме предпросмотр → применение.",
+  "examples": [],
+  "relations": []
+}

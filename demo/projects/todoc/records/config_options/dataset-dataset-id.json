@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-dataset-id",
+  "entity_type": "config_option",
+  "title": "dataset_id (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "dataset_id",
+    "read_in": [
+      "src/todoc/application/action_log.py",
+      "src/todoc/application/context.py",
+      "src/todoc/application/documents.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/queues.py",
+      "src/todoc/application/registry.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/sync.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/domain/models.py",
+      "src/todoc/output/saved_plan.py",
+      "src/todoc/service.py",
+      "src/todoc/testing/fakes.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

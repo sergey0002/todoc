@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-lint",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/lint.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/lint.py",
+    "loc": 58,
+    "sha256": "sha256:339d90ffc1bc650cbcfb243c086b6629f2ddc4f6614e2d32e08920e459281bf0",
+    "public_symbols": [
+      "lint_skill",
+      "lint_skills"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-scan"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_scanners.py"
+    ],
+    "docstring": "Deterministic quality lint of skills (``validate --lint``): warnings only, no LLM."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-pointer-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.pointer_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.pointer_invalid",
+    "family": "markdown",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Фрагмент ссылки на запись не JSON Pointer (не начинается с `/`).",
+  "fix": "Запишите фрагмент как `#/поле/…`.",
+  "relations": []
+}

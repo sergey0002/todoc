@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-trace-invalid-filter",
+  "entity_type": "diagnostic_code",
+  "title": "trace.invalid_filter",
+  "program": "todoc",
+  "facts": {
+    "code": "trace.invalid_filter",
+    "family": "trace",
+    "hint": "Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/action_log.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Неверные параметры фильтрации трассы.",
+  "fix": "Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно.",
+  "relations": []
+}

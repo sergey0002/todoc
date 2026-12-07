@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-stage16-deprecations",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_stage16_deprecations.py",
+  "facts": {
+    "path": "tests/unit/test_stage16_deprecations.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:b03c56f6959ec7d19ce64e74e4e4dcb1a9b7262635837b8314aa4d3b219e47bb"
+  },
+  "relations": []
+}

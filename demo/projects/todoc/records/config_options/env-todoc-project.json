@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-env-todoc-project",
+  "entity_type": "config_option",
+  "title": "TODOC_PROJECT (env)",
+  "scope": "env",
+  "facts": {
+    "name": "TODOC_PROJECT",
+    "read_in": [
+      "src/todoc/application/project_scope.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

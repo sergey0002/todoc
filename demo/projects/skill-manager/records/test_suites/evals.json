@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-evals",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_evals.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_evals.py",
+    "test_count": 14,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-evals",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-validate",
+      "code_module:skill-manager-variants"
+    ],
+    "sha256": "sha256:755f20d8a9e71b5a39e336f50c13d1bd3745e463edf0272a1b9cec76a327829c"
+  },
+  "relations": []
+}

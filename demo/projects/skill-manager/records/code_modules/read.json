@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-read",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/read.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/read.py",
+    "loc": 109,
+    "sha256": "sha256:6f40162f449257c4853818c2552abf9453ece3328fb19da434ccbced832ecd7a",
+    "public_symbols": [
+      "SkillContent",
+      "parse_line_range",
+      "read_skill",
+      "resolve_skill"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-init",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-paths"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_read.py"
+    ],
+    "docstring": "Bounded, verified read of one skill (progressive disclosure)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

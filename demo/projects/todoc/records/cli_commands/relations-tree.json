@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-relations-tree",
+  "entity_type": "cli_command",
+  "title": "todoc relations tree",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "relations",
+      "tree"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "from_id",
+        "spellings": [
+          "--from"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "type_id",
+        "spellings": [
+          "--entity-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "type_id_deprecated",
+        "spellings": [
+          "--type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --entity-type. (DEPRECATED)"
+      },
+      {
+        "name": "depth",
+        "spellings": [
+          "--depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 1,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 100,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Return a page of relation traversal with ancestor context.",
+    "deprecated": false,
+    "sha256": "sha256:8fd01be82e32b27c4264be09005981df840f9cf2b64576d5c9886128e1723b8f"
+  },
+  "purpose": "Обойти связи страницами с контекстом предков.",
+  "examples": [],
+  "relations": []
+}

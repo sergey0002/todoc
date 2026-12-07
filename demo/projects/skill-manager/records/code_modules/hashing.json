@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-hashing",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/hashing.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/hashing.py",
+    "loc": 22,
+    "sha256": "sha256:07747f12beca21d49d6109587dd6979ab161c27585ef1f1347155926b56034b3",
+    "public_symbols": [
+      "canonical_hash",
+      "file_hash"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_read.py"
+    ],
+    "docstring": "Hashes shared with the host: content hash of a file and canonical hash of a plan."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-ack-invalidated",
+  "entity_type": "diagnostic_code",
+  "title": "move.ack_invalidated",
+  "program": "todoc",
+  "facts": {
+    "code": "move.ack_invalidated",
+    "family": "move",
+    "hint": "Перенесённая опора затрагивает ранее подтверждённый hash. Проверьте зависимость вручную; подтверждение удалено консервативно, не переносите ACK вслепую.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move_rewrite.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Перенос затронул опору с подтверждённым hash; подтверждение снято.",
+  "fix": "Перенесённая опора затрагивает ранее подтверждённый hash. Проверьте зависимость вручную; подтверждение удалено консервативно, не переносите ACK вслепую.",
+  "relations": []
+}

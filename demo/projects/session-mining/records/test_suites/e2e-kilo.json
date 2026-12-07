@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-e2e-kilo",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_e2e_kilo.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_e2e_kilo.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:session-mining-jsonio"
+    ],
+    "sha256": "sha256:69b235a00ce7a3a0b8a2e3b2219e08faee60d728cc0f0eb09283298d675303b8"
+  },
+  "relations": []
+}

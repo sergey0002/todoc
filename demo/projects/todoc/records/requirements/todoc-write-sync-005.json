@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-write-sync-005",
+  "entity_type": "requirement",
+  "title": "req-005: docs new из шаблона типа",
+  "capability": "capability:todoc-write-sync",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/write-sync/spec.md",
+  "source_anchor": "requirement-req-005-docs-new-из-шаблона-типа",
+  "statement": "`docs new` SHALL создавать документ из шаблона типа (create-only), проверять шаблон против обязательных разделов (`types.template_invalid`) и атрибуты из `--attributes-file` против схем (`metadata.invalid_patch` с перечнем полей).",
+  "acceptance": [
+    "test_docs_new_does_not_replace_a_dangling_alias, test_docs_new_checks_attributes_without_common_schema, test_docs_new_invalid_patch_names_the_lost_attribute, test_docs_new_returns_canonical_id"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

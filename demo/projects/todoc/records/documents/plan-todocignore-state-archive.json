@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "document:plan-todocignore-state-archive",
+  "entity_type": "document",
+  "title": "Границы индексации .todocignore, таксономия snake_case с папкой state и семантика архива archive (план реализации)",
+  "source_path": "projects/todoc/plan/todocignore-state-and-archive-taxonomy.md",
+  "doc_type": "plan",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "plan",
+    "todocignore",
+    "state",
+    "archive",
+    "snake-case",
+    "search",
+    "scanner",
+    "cli"
+  ],
+  "relations": [
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "document:constitution"
+      }
+    }
+  ]
+}

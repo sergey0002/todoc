@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-bugfixes-unit",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_bugfixes_unit.py",
+  "facts": {
+    "path": "tests/unit/test_bugfixes_unit.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:db8d0c2e16ad902d510b50a4b01ab393123a1e718e1a86cda639b01848b29aa0"
+  },
+  "relations": []
+}

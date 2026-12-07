@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-targets-opencode",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/targets/opencode.py",
+  "layer": "targets",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/targets/opencode.py",
+    "loc": 93,
+    "sha256": "sha256:0e95f7fd9a278b44d31c6bb4377033eb7aaa60d8319bac55bc7b7c66f7df7a61",
+    "public_symbols": [
+      "project",
+      "read_section",
+      "render_kilo_agent",
+      "render_opencode_agent",
+      "write_section"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-targets-init"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_profile_targets.py"
+    ],
+    "docstring": "OpenCode and Kilo: ``.opencode/skills`` / ``.kilo/skills`` and ``permission.skill`` in the config."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

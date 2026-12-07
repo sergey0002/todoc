@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-ranker",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_ranker.py",
+  "facts": {
+    "path": "tests/unit/test_ranker.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-application-ranker"
+    ],
+    "sha256": "sha256:713095a3e22b840fcf38ecad6fbaabecd5247bc7f780a6122d2568cba19a0a06"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-001"
+      }
+    }
+  ]
+}

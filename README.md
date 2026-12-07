@@ -5,18 +5,19 @@
 
 Файлы — источник истины. Индекс и кэш — производные и пересобираемые.
 
+<!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 108 листовых (38 команд и групп верхнего уровня, 21 группа; 15 листовых — `todoc queues`, 4 — `todoc flows`) |
+| Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 2713 |
-| Покрытие | 100% — 17328 инструкций, 6494 ветвей |
+| Тестов | 3192 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/README.md): 566 документов (+ 74 в `.todocignore`), 235 записей, 39 скилов, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1898 (+ 74 в `.todocignore`), записей — 1320; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+<!-- counters:end -->
 
 ## Установка
 
-Нужен Python **3.11+**. Полное руководство — [`docs/installation.md`](docs/installation.md).
+Нужен Python **3.11+**. Полное руководство — [`demo/projects/todoc/user/tutorials/installation.md`](demo/projects/todoc/user/tutorials/installation.md).
 
 ```bash
 pip install -e packages/skill-manager -e .          # editable (разработка)
@@ -54,29 +55,29 @@ todoc validate --root ./knowledge --all
 ## Работа агентов с системой
 
 Канонические правила — в самой системе и переносятся с датасетом:
-`demo/notes/agent-contract.md` (контракт CLI и конвенции, включая именование),
+`demo/projects/todoc/notes/agent-contract.md` (контракт CLI и конвенции, включая именование),
 стартовые промпты типов (`todoc types prompt <тип> --op create`), карта
-`demo/HOME.md`, скил [SKILL.md](SKILL.md). Сжатая шпаргалка поверх них —
+`demo/projects/todoc/HOME.md`, скил [SKILL.md](SKILL.md). Сжатая шпаргалка поверх них —
 в [AGENTS.md](AGENTS.md) (временный файл на время тестирования). Кратко:
 
 ```bash
 todoc docs search --root demo --query "…" --limit 5          # найти
 todoc docs read --root demo --id doc:… --section "…"          # прочитать (bounded)
 todoc records create --root demo --type … --input-file F --preview  # создать запись (review-first)
-todoc sync --root demo <путь>                                # финализировать прямую правку файла (updated, history, index, validate)
+todoc sync --apply --root demo <путь>                        # финализировать прямую правку файла (updated, history, index, validate)
 todoc types prompt <тип> --op create --root demo              # стартовый промпт типа
 todoc validate --root demo --all                              # 0 диагностик — обязательный гейт
 ```
 
 Дефекты и недочёты, найденные при эксплуатации, фиксируются баг-репортами
-в `demo/bugs/` (один документ = один баг, статус и критичность во front matter,
+в `demo/projects/todoc/bugs/` (один документ = один баг, статус и критичность во front matter,
 репорты не удаляются): `todoc docs new --type bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ### Скилы (открытый стандарт Agent Skills)
 
-Хранилище — `demo/skills/`: папка со SKILL.md = скил (опционально `references/`,
+Хранилище — `demo/projects/core/harness/skills/`: папка со SKILL.md = скил (опционально `references/`,
 `scripts/`); иерархия разделов = дерево решений. Канон правил —
-`demo/notes/agent-contract.md` → «Скилы».
+`demo/projects/todoc/notes/agent-contract.md` → «Скилы».
 
 ```bash
 todoc skills tree --root demo                    # оглавление на лету (live-scan, bounded)
@@ -119,7 +120,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 
 | Команда | Назначение |
 |---|---|
-| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-plan-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
+| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
 | `docs new --title T [--dir D\|--path P] [--type T] [--template T\|FILE]` | создать документ из шаблона типа (create-only) |
 | `docs search --query Q [--type T] [--dir-type D] [--scope active\|archive\|all] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами (по умолчанию `--scope active` скрывает `archive`); слова из конфига папки-предка дают буст +2 |
 | `docs read --id ID[#раздел] [--section S\|--anchor A\|--line-range N-M\|--pointer P\|--columns C --rows R --where K=V]` | чтение с проекцией; fragment в id — синоним `--section` (конфликт — usage.error) |
@@ -241,9 +242,9 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 
 ## Демо-датасет
 
-[`demo/`](demo/README.md) — готовый DATA_ROOT со всей документацией проекта, разложенной по типам
-папок и документов: 27 `dir_types`, 34 `doc_types`, 26 `entity_types`, 18 `relation_types`,
-235 записей, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
+[`demo/`](demo/projects/todoc/README.md) — готовый DATA_ROOT со всей документацией проекта, разложенной по типам
+папок и документов: 30 `dir_types`, 39 `doc_types`, 33 `entity_types`, 21 `relation_types`,
+записи, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
 
 ```bash
 todoc validate --root demo --all                       # 0 диагностик
@@ -260,43 +261,41 @@ SKILL.md              точка входа Agent Skill
 README.md             этот файл
 pyproject.toml        пакет, зависимости, console entry point
 src/todoc/            код: cli, application, domain, ports, adapters, typing_system, output
-tests/                2713 тестов: unit, cli, integration (покрытие 100%)
+tests/                тесты: unit, cli, integration (покрытие 100%; число — в таблице выше)
 docs/
-├── README.md         индекс всей документации
-├── installation.md   установка, проверка, первый датасет
-├── plan/             конституция, план реализации, конкурентный анализ, аудит, AFTER-планы,
-│                     engineering-draft.md — инженерный набросок §1–§18
-├── state/            документация текущего состояния системы (16 разделов)
-├── guides/           гайды для агентов: CLI, MCP, Markdown KB
-└── research/         исследования и аудиты, skills-audit/ — материалы аудита
+├── README.md         карта документации: всё содержимое — в demo/projects/*
+└── research/skills-audit/  снимки сторонних репозиториев (материал аудита скилов)
 references/           справка по подсистемам (входит в Skill)
 assets/               шаблон DATA_ROOT для Skill
 bench/                бенчмарк качества: 30 критериев, скрипт, результаты
-tools/                служебные скрипты репозитория: пересборка demo-копий state, линкчекер
-demo/                 демо-датасет (DATA_ROOT) — живой пример всех возможностей
+tools/                служебные скрипты репозитория: генератор фактов кода, линкчекер, пробы багов
+demo/                 демо-датасет (DATA_ROOT) и источник истины документации:
+                      projects/todoc (state, планы, спеки, факты кода), projects/core (скилы,
+                      гайды), projects/skill-manager, projects/session-mining, projects/shop-demo
 ```
 
-В корне нет отдельных документов: план — в `docs/plan/`, состояние — в `docs/state/`,
-гайды — в `docs/guides/`, исследования — в `docs/research/`.
+В корне нет отдельных документов. Вся документация — в демо-датасете и ведётся самим `todoc`
+(проект `todoc`: состояние — `demo/projects/todoc/state/`, планы — `plan/`, спеки — `specs/`;
+гайды — `demo/projects/core/guides/`); `docs/README.md` — карта ссылок.
 
 ## Документация
 
 | Что читать | Где |
 |---|---|
-| Установка и первый запуск | [`docs/installation.md`](docs/installation.md) |
-| Индекс всей документации | [`docs/README.md`](docs/README.md) |
-| Текущее состояние системы | [`docs/state/README.md`](docs/state/README.md) |
-| Справочник CLI для агента | [`docs/state/03-cli-reference.md`](docs/state/03-cli-reference.md) |
-| Как агенту работать безопасно | [`docs/state/12-agent-operations.md`](docs/state/12-agent-operations.md) |
-| Известные проблемы | [`docs/state/11-known-issues.md`](docs/state/11-known-issues.md) |
-| Бенчмарк качества и сравнение с конкурентами | [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md) |
-| Отчёт по остаткам: что открыто и в каком порядке | [`docs/state/16-leftovers-report.md`](docs/state/16-leftovers-report.md) |
-| Норматив (что строить) | [`docs/plan/constitution.md`](docs/plan/constitution.md) |
-| План реализации (как строить) | [`docs/plan/implementation-plan.md`](docs/plan/implementation-plan.md) |
-| Конкурентный анализ | [`docs/plan/competitive-analysis.md`](docs/plan/competitive-analysis.md) |
-| Аудит реализации (завершённый снимок, в state) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md) |
-| Пост-MVP направления | `docs/plan/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
-| Гайды для агентов | `docs/guides/cli-for-agents.md`, `docs/guides/mcp-for-agents.md`, `docs/guides/markdown-knowledge-for-agents.md` |
+| Установка и первый запуск | [`demo/projects/todoc/user/tutorials/installation.md`](demo/projects/todoc/user/tutorials/installation.md) |
+| Карта всей документации | [`docs/README.md`](docs/README.md) |
+| Текущее состояние системы | [`demo/projects/todoc/state/README.md`](demo/projects/todoc/state/README.md) |
+| Справочник CLI для агента | [`demo/projects/todoc/state/03-cli-reference.md`](demo/projects/todoc/state/03-cli-reference.md) |
+| Как агенту работать безопасно | [`demo/projects/todoc/state/12-agent-operations.md`](demo/projects/todoc/state/12-agent-operations.md) |
+| Известные проблемы | [`demo/projects/todoc/state/11-known-issues.md`](demo/projects/todoc/state/11-known-issues.md) |
+| Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md) |
+| Отчёт по остаткам: что открыто и в каком порядке | [`demo/projects/todoc/state/16-leftovers-report.md`](demo/projects/todoc/state/16-leftovers-report.md) |
+| Норматив (что строить) | [`demo/projects/todoc/plan/constitution.md`](demo/projects/todoc/plan/constitution.md) |
+| План реализации (как строить) | [`demo/projects/todoc/plan/implementation-plan.md`](demo/projects/todoc/plan/implementation-plan.md) |
+| Конкурентный анализ | [`demo/projects/todoc/plan/competitive-analysis.md`](demo/projects/todoc/plan/competitive-analysis.md) |
+| Аудит реализации (завершённый снимок, в state) | [`demo/projects/todoc/state/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/state/audits/audit-implementation-2026-11-24.md) |
+| Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
+| Гайды для агентов | [`cli-for-agents`](demo/projects/core/guides/cli-for-agents.md), [`mcp-for-agents`](demo/projects/core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](demo/projects/core/guides/markdown-knowledge-base.md), [`python-api-for-agents`](demo/projects/core/guides/python-api-for-agents.md) |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |
 
 ## Очереди работ (`todoc queues`)
@@ -326,9 +325,9 @@ todoc --root demo queues read --id work_queue:release        # прогресс,
   исполняет сам и не обещает exactly-once для внешних эффектов.
 
 Новый `init` ставит пакет типа сам. Как составить очередь с человеком —
-скил [`queue-builder`](demo/skills/process/queue-builder/SKILL.md); контракт
-команд — [`docs/state/03-cli-reference.md`](docs/state/03-cli-reference.md#очереди-работ-todoc-queues),
-план и прогресс — [`demo/plan/agent-flow-queue-implementation.md`](demo/plan/agent-flow-queue-implementation.md).
+скил [`queue-builder`](demo/projects/core/harness/skills/process/queue-builder/SKILL.md); контракт
+команд — [`demo/projects/todoc/state/03-cli-reference.md`](demo/projects/todoc/state/03-cli-reference.md#очереди-работ-todoc-queues),
+план и прогресс — [`demo/projects/todoc/plan/agent-flow-queue-implementation.md`](demo/projects/todoc/plan/agent-flow-queue-implementation.md).
 
 ## Проекты: раскладка `projects/<slug>` и скоуп
 
@@ -355,8 +354,8 @@ todoc project migrate-flat --root ./knowledge --into todoc --extract-core --appl
   правила `.todocignore` переписываются за один проход, корпус проверяется
   виртуально до первой записи, конфликт пути → `migration.target_exists`.
 
-Контракт для агента — [`demo/notes/agent-contract.md`](demo/notes/agent-contract.md),
-план и прогресс — [`demo/plan/multi-project-workspace.md`](demo/plan/multi-project-workspace.md).
+Контракт для агента — [`demo/projects/todoc/notes/agent-contract.md`](demo/projects/todoc/notes/agent-contract.md),
+план и прогресс — [`demo/projects/todoc/plan/multi-project-workspace.md`](demo/projects/todoc/plan/multi-project-workspace.md).
 
 ## Тесты
 
@@ -378,11 +377,11 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 ```
 
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
-Текущий набор — 2713 тестов, покрытие строк и ветвей 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
+Число тестов — в таблице показателей вверху; покрытие строк и ветвей — 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
-разбор и план улучшений — [`docs/state/15-benchmark.md`](docs/state/15-benchmark.md).
+разбор и план улучшений — [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md).
 
 ## Ограничения MVP
 
 Нет MCP-сервера, векторного поиска, веб-интерфейса, импорта PDF/DOCX, синхронизации и LSP.
-Всё это описано как отдельные AFTER-планы в [`docs/plan/`](docs/plan).
+Всё это описано как отдельные AFTER-планы в [`demo/projects/todoc/plan/after/`](demo/projects/todoc/HOME.md#пост-mvp-направления-plan-after).

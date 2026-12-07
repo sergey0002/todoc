@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-sync-preview-only",
+  "entity_type": "diagnostic_code",
+  "title": "sync.preview_only",
+  "program": "todoc",
+  "facts": {
+    "code": "sync.preview_only",
+    "family": "sync",
+    "hint": "Это предпросмотр: файлы, история и индекс не изменены. Чтобы финализировать правку (updated, история, индекс, валидация), повторите команду с --apply — она есть в next_actions.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`sync` запущен без `--apply` — это предпросмотр.",
+  "fix": "Это предпросмотр: файлы, история и индекс не изменены. Чтобы финализировать правку (updated, история, индекс, валидация), повторите команду с --apply — она есть в next_actions.",
+  "relations": []
+}

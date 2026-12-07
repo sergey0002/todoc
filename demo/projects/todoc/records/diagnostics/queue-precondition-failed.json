@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-precondition-failed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.precondition_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.precondition_failed",
+    "family": "queue",
+    "hint": "Состояние изменилось или условие не выполнено: expected_status, attempt_id или завершённость обработчика. Перечитайте очередь, обновите payload и запросите новый preview.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/queues.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Не выполнено предусловие: `expected_status`, `attempt_id` или порядок времени.",
+  "fix": "Состояние изменилось или условие не выполнено: expected_status, attempt_id или завершённость обработчика. Перечитайте очередь, обновите payload и запросите новый preview.",
+  "relations": []
+}

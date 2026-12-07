@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-typing-system-descriptors",
+  "entity_type": "code_module",
+  "title": "src/todoc/typing_system/descriptors.py",
+  "layer": "typing_system",
+  "facts": {
+    "path": "src/todoc/typing_system/descriptors.py",
+    "loc": 473,
+    "sha256": "sha256:48786b03cca4de8e9a54696ba25a961b091dae5b33530500d3ec53f63d5a50c8",
+    "public_symbols": [
+      "TypeRegistry",
+      "descriptor_diagnostics",
+      "load_json_file",
+      "parse_heading_selector",
+      "prompt_files",
+      "render_template",
+      "require_schema_version",
+      "schema_file",
+      "status_phase",
+      "template_file",
+      "terminal_statuses",
+      "type_dir",
+      "type_kind_dir",
+      "validate_type_id_for_create"
+    ],
+    "imports_internal": [
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_status_basis.py",
+      "tests/unit/test_agent_flows.py",
+      "tests/unit/test_config_envelope.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_queue_assets.py",
+      "tests/unit/test_status_phases.py",
+      "tests/unit/test_status_validation.py",
+      "tests/unit/test_sync_foundations.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_type_naming.py"
+    ],
+    "docstring": "Type descriptor loading and validation (all JSON, all versioned)."
+  },
+  "responsibility": "Загрузка и проверка дескрипторов типов (dir/doc/entity/relation), реестр типов, фазы статусов.",
+  "invariants": [
+    "Все дескрипторы — версионированный JSON.",
+    "Новые id типов — 1–2 слова в `snake_case`."
+  ],
+  "gotchas": [
+    "Дубль типа — `config.duplicate_type`; старый формат id — `config.legacy_type_id`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

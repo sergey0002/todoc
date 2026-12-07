@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type_id": "design_doc",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Технический дизайн изменения (OpenSpec design.md): контекст, решения, риски, миграция.",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Контекст",
+    "## Цели и не-цели",
+    "## Решения",
+    "## Риски и компромиссы",
+    "## Миграция"
+  ]
+}

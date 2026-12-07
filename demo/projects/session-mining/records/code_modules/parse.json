@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-parse",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/parse.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/parse.py",
+    "loc": 271,
+    "sha256": "sha256:98125037c6b4b948334701be8969417109e7af18a92cf8d0953d8839379264e5",
+    "public_symbols": [
+      "is_mutating",
+      "main_argv",
+      "matches_any",
+      "matches_words",
+      "normalize",
+      "session_key"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-drivers-base",
+      "code_module:session-mining-init",
+      "code_module:session-mining-jsonio",
+      "code_module:session-mining-markers",
+      "code_module:session-mining-tokens"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_parse.py"
+    ],
+    "docstring": "Normalizer: a raw session becomes a flat, ordered list of events (see ``references/event-model.md``)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-time-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.time_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.time_invalid",
+    "family": "queue",
+    "hint": "Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Время UTC нарушает порядок (created ≤ started ≤ finished).",
+  "fix": "Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок.",
+  "relations": []
+}

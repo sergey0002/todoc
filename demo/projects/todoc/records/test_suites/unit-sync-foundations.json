@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-sync-foundations",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_sync_foundations.py",
+  "facts": {
+    "path": "tests/unit/test_sync_foundations.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-adapters-history-backends",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-write",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:c61d6a6a9ee8bb70b7ac18ca4b61a12655a5825968761461644db190c20220a1"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-004"
+      }
+    }
+  ]
+}

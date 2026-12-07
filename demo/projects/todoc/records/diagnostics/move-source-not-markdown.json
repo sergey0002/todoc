@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-source-not-markdown",
+  "entity_type": "diagnostic_code",
+  "title": "move.source_not_markdown",
+  "program": "todoc",
+  "facts": {
+    "code": "move.source_not_markdown",
+    "family": "move",
+    "hint": "v1 переносит только один Markdown, не JSON/CSV, запись или каталог.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник не Markdown-документ (JSON, CSV, запись, папка).",
+  "fix": "v1 переносит только один Markdown, не JSON/CSV, запись или каталог.",
+  "relations": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-docs-suggest",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_docs_suggest.py",
+  "facts": {
+    "path": "tests/cli/test_cli_docs_suggest.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:ce6128474dca4c65113650fbb59f2a045918b9ccd4c5801783b7bde2e651dce6"
+  },
+  "relations": []
+}

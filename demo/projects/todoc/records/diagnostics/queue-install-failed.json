@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-install-failed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.install_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.install_failed",
+    "family": "queue",
+    "hint": "Установка типа work_queue не записана (committed=false). Проверьте права и место на диске, затем запросите новый preview.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Установка типа `work_queue` не записалась.",
+  "fix": "Установка типа work_queue не записана (committed=false). Проверьте права и место на диске, затем запросите новый preview.",
+  "relations": []
+}

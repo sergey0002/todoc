@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-jsonc",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/jsonc.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/jsonc.py",
+    "loc": 53,
+    "sha256": "sha256:5878660b27012705be3c88be23d613238a1a82a737eed1a924062071ffd16950",
+    "public_symbols": [
+      "loads_jsonc",
+      "strip_comments"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_profile_targets.py"
+    ],
+    "docstring": "Lenient reader of JSON with comments (``.jsonc``): harness configs such as ``kilo.jsonc``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

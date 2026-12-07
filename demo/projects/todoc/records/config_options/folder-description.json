@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-description",
+  "entity_type": "config_option",
+  "title": "description (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "description",
+    "read_in": [
+      "src/todoc/application/agent_flows.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/project_admin.py",
+      "src/todoc/application/read.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/tree_projection.py",
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/typing_system/descriptors.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

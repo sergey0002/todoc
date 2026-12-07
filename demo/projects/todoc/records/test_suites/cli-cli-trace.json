@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-trace",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_trace.py",
+  "facts": {
+    "path": "tests/cli/test_cli_trace.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-cli",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:3bcbfd8f3805de08d96d1e372fc53d11b2a9e714e44cb4dee7dd24edf2918373"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-interop-trace-003"
+      }
+    }
+  ]
+}

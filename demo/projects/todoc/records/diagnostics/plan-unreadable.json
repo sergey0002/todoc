@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "plan.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.unreadable",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл плана не читается.",
+  "fix": "Проверьте путь и права к файлу плана.",
+  "relations": []
+}

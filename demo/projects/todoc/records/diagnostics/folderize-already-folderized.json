@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-already-folderized",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.already_folderized",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.already_folderized",
+    "family": "folderize",
+    "hint": "Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Документ уже лежит в одноимённой папке.",
+  "fix": "Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней.",
+  "relations": []
+}

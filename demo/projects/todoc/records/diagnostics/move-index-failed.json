@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-index-failed",
+  "entity_type": "diagnostic_code",
+  "title": "move.index_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "move.index_failed",
+    "family": "move",
+    "hint": "Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Файлы и история записаны, но индекс не обновился.",
+  "fix": "Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions.",
+  "relations": []
+}

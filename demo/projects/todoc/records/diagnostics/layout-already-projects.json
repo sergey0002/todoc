@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-layout-already-projects",
+  "entity_type": "diagnostic_code",
+  "title": "layout.already_projects",
+  "program": "todoc",
+  "facts": {
+    "code": "layout.already_projects",
+    "family": "layout",
+    "hint": "Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Датасет уже в раскладке projects.",
+  "fix": "Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>.",
+  "relations": []
+}

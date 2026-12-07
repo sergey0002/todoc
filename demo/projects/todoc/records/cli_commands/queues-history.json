@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-queues-history",
+  "entity_type": "cli_command",
+  "title": "todoc queues history",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "queues",
+      "history"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "queue_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "step",
+        "spellings": [
+          "--step"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only events of this step (node id)."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 50,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "События очереди: переходы (semantic) и прочие записи её файла (sync, move).",
+    "deprecated": false,
+    "sha256": "sha256:6ec8651d1647ff138f7bd9f2cf6c31aa05556ef457065bf6d61a7e2e4cfa59df"
+  },
+  "purpose": "Просмотреть события очереди: семантические переходы и прочие записи её файла.",
+  "examples": [],
+  "relations": []
+}

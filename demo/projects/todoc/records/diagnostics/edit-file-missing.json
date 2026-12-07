@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-file-missing",
+  "entity_type": "diagnostic_code",
+  "title": "edit.file_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.file_missing",
+    "family": "edit",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл для правки не найден.",
+  "fix": "Проверьте id/путь (`docs list`); новый документ создаёт `docs new`.",
+  "relations": []
+}

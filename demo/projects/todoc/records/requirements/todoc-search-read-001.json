@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-001",
+  "entity_type": "requirement",
+  "title": "req-001: ранжированный лексический поиск",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-001-ранжированный-лексический-поиск",
+  "statement": "`docs search` SHALL ранжировать лексические совпадения с учётом структуры Markdown и тегов и возвращать сниппет с путём и координатами; без запроса при наличии фильтров возвращать отфильтрованную выборку.",
+  "acceptance": [
+    "test_search_finds, test_search_no_match, test_search_empty_query, test_search_type_filter, test_search_within"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

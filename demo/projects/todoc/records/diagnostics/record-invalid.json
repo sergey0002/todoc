@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "record.invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "record.invalid",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Запись — не объект с `record_id`.",
+  "fix": "Передайте JSON-объект записи с `record_id`, `entity_type` и полями схемы типа.",
+  "relations": []
+}

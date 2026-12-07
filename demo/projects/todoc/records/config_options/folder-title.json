@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-title",
+  "entity_type": "config_option",
+  "title": "title (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "title",
+    "read_in": [
+      "src/todoc/adapters/formats/markdown.py",
+      "src/todoc/application/agent_flows.py",
+      "src/todoc/application/changes.py",
+      "src/todoc/application/documents.py",
+      "src/todoc/application/flow_view.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/interop.py",
+      "src/todoc/application/migrate.py",
+      "src/todoc/application/portfolio.py",
+      "src/todoc/application/project_admin.py",
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/queue_reads.py",
+      "src/todoc/application/read.py",
+      "src/todoc/application/related_search.py",
+      "src/todoc/application/search.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/tree_projection.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/domain/models.py",
+      "src/todoc/sdk/session.py",
+      "src/todoc/service.py",
+      "src/todoc/typing_system/descriptors.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

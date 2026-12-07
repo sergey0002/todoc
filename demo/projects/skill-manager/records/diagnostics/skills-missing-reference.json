@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-missing-reference",
+  "entity_type": "diagnostic_code",
+  "title": "skills.missing_reference",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.missing_reference",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/scan.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

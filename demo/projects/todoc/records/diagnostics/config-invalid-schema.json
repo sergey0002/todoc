@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-invalid-schema",
+  "entity_type": "diagnostic_code",
+  "title": "config.invalid_schema",
+  "program": "todoc",
+  "facts": {
+    "code": "config.invalid_schema",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`dataset.json` без обязательных полей (например `dataset_id`) или с неверными типами.",
+  "fix": "Сверьте `dataset.json` с примером из `todoc init` и заполните обязательные поля.",
+  "relations": []
+}

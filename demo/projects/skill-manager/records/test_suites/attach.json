@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-attach",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_attach.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_attach.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:skill-manager-attach",
+      "code_module:skill-manager-errors"
+    ],
+    "sha256": "sha256:26fccc55b234dc787a41c3b596603dcc00f3b37bc6487b27951d19d9e3f10ba4"
+  },
+  "relations": []
+}

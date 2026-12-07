@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-index-stats-failed",
+  "entity_type": "diagnostic_code",
+  "title": "index.stats_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "index.stats_failed",
+    "family": "index",
+    "hint": "Снимок индекса опубликован. Отдельно проверь возможность обновления производной статистики.",
+    "skills": [],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/service.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Индекс опубликован, но производная статистика сканирования не сохранилась.",
+  "fix": "Снимок индекса опубликован. Отдельно проверь возможность обновления производной статистики.",
+  "relations": []
+}

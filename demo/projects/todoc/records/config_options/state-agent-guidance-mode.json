@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-state-agent-guidance-mode",
+  "entity_type": "config_option",
+  "title": "agent.guidance_mode (state)",
+  "scope": "state",
+  "facts": {
+    "name": "agent.guidance_mode",
+    "read_in": [
+      "src/todoc/application/state.py",
+      "src/todoc/cli.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

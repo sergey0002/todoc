@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-source-commit",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/source_commit.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/source_commit.py",
+    "loc": 173,
+    "sha256": "sha256:5895a24d5f8e5d3e91258a36eb703ff81cc0aecb4277aa4c01c2e27e50caacb7",
+    "public_symbols": [
+      "SourceChange",
+      "SourceCommitFailure",
+      "checked_source_path",
+      "commit_sources",
+      "publish_sources"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_queue_write.py",
+      "tests/unit/test_source_commit.py"
+    ],
+    "docstring": "Exact source commits shared by use-cases, independent of their CLI contracts."
+  },
+  "responsibility": "Точный коммит исходников для use-case: публикация байтов и одного события истории с откатом до публикации события.",
+  "invariants": [
+    "Блокировку операции держит вызывающий; модуль берёт только транзакцию истории, один раз.",
+    "Точка коммита — дописывание события истории; публикация кэша и индекса — отдельный шаг, который не откатывает коммит."
+  ],
+  "gotchas": [
+    "Цель-симлинк или зарезервированное имя отклоняется (`source.target_symlink`, `source.target_reserved`)."
+  ],
+  "relations": []
+}

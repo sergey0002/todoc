@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:<project>-<slug>",
+  "entity_type": "cli_command",
+  "title": null,
+  "program": "todoc",
+  "facts": {},
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

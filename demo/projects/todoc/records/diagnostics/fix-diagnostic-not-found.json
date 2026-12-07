@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-diagnostic-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "fix.diagnostic_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.diagnostic_not_found",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Диагностики с таким id нет в текущей валидации.",
+  "fix": "Повторите `todoc validate` и возьмите свежий id диагностики.",
+  "relations": []
+}

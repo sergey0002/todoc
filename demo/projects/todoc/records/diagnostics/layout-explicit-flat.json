@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-layout-explicit-flat",
+  "entity_type": "diagnostic_code",
+  "title": "layout.explicit_flat",
+  "program": "todoc",
+  "facts": {
+    "code": "layout.explicit_flat",
+    "family": "layout",
+    "hint": "В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В `dataset.json` явно указан `layout: legacy_flat`.",
+  "fix": "В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat.",
+  "relations": []
+}

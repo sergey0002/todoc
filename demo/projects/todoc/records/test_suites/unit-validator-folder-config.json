@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-validator-folder-config",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_validator_folder_config.py",
+  "facts": {
+    "path": "tests/unit/test_validator_folder_config.py",
+    "test_count": 1,
+    "imports_internal": [
+      "code_module:todoc-application-validator"
+    ],
+    "sha256": "sha256:ce2559a40cffbed2c5729a79625035dab5c5ac87810e77a3fcbcba3d554f586e"
+  },
+  "relations": []
+}

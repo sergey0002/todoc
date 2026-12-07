@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-source-duplicate-path",
+  "entity_type": "diagnostic_code",
+  "title": "source.duplicate_path",
+  "program": "todoc",
+  "facts": {
+    "code": "source.duplicate_path",
+    "family": "source",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/source_commit.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Один путь дважды в одной транзакции записи.",
+  "fix": "Сообщите об ошибке: это внутренний инвариант; повторите команду.",
+  "relations": []
+}

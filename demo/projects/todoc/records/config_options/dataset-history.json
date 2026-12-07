@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-history",
+  "entity_type": "config_option",
+  "title": "history (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "history",
+    "read_in": [
+      "src/todoc/adapters/history/journal.py",
+      "src/todoc/adapters/history/objects.py",
+      "src/todoc/application/fingerprint.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/queues.py",
+      "src/todoc/application/source_commit.py",
+      "src/todoc/cli.py",
+      "src/todoc/service.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

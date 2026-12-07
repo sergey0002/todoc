@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-queues-005",
+  "entity_type": "requirement",
+  "title": "req-005: подтверждение закрытия",
+  "capability": "capability:todoc-flows-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-queues/spec.md",
+  "source_anchor": "requirement-req-005-подтверждение-закрытия",
+  "statement": "`status --set done|cancelled` SHALL требовать `confirmation{actor,reason}` (`queue.confirmation_required`, exit 4), а `done` — пустых `finish_blockers`.",
+  "acceptance": [
+    "test_action_done_requires_resolved_local_evidence, test_report_closes_open_attempt_while_paused, test_paused_report_done_and_resume_to_open, test_queue_done_requires_confirmation_and_conditions, test_cancel_step_closes_attempt_and_stops_incident"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

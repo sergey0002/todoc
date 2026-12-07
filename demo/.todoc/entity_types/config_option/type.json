@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type_id": "config_option",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Параметр конфигурации: переменная окружения, ключ состояния, ключ dataset.json или .config.json. Имя и места чтения пишет генератор, умолчание и эффект — люди.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "scope",
+    "facts"
+  ],
+  "path_template": "records/config_options/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "scope",
+      "effect"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

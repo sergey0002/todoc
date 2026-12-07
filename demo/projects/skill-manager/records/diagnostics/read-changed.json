@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-read-changed",
+  "entity_type": "diagnostic_code",
+  "title": "read.changed",
+  "program": "skill-manager",
+  "facts": {
+    "code": "read.changed",
+    "family": "read",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/fsio.py",
+      "packages/skill-manager/src/skill_manager/read.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

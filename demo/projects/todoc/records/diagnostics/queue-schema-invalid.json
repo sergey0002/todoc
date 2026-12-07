@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-schema-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.schema_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.schema_invalid",
+    "family": "queue",
+    "hint": "Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Структура очереди нарушает схему.",
+  "fix": "Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions.",
+  "relations": []
+}

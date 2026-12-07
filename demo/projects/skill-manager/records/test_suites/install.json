@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-install",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_install.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_install.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-lock"
+    ],
+    "sha256": "sha256:76ffc1f178604b6a56aad56d578e81e11acaed2276ec72a53cb3567ca3dd5018"
+  },
+  "relations": []
+}

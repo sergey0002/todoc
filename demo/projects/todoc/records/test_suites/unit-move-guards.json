@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-move-guards",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_move_guards.py",
+  "facts": {
+    "path": "tests/unit/test_move_guards.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-move-rewrite",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:053d83e9b64fc4f4132e3b3ea8d5b45a633d905e0ac8b5d5b5ffabfcd7af26b2"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-002"
+      }
+    }
+  ]
+}

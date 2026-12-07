@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-archive-records-and-guidance",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_archive_records_and_guidance.py",
+  "facts": {
+    "path": "tests/cli/test_archive_records_and_guidance.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:3996ab9316ddca3b4e6a46863e976931b6c1575fd52f6215f51d9644315ee0a7"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-002"
+      }
+    }
+  ]
+}

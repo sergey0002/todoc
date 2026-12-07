@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "move.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "move.target_exists",
+    "family": "move",
+    "hint": "Целевой путь уже существует или создан конкурентным писателем. Выберите незанятый путь; overwrite не поддерживается.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Целевой путь уже занят.",
+  "fix": "Целевой путь уже существует или создан конкурентным писателем. Выберите незанятый путь; overwrite не поддерживается.",
+  "relations": []
+}

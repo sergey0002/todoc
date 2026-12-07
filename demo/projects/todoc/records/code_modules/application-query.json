@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-query",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/query.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/query.py",
+    "loc": 276,
+    "sha256": "sha256:7330c5b02b95a76bc410c7cde208a8aa1eefc286d65f84776137c5f02c568108",
+    "public_symbols": [
+      "aggregate_records",
+      "build_tree",
+      "graph_neighbors",
+      "query_records",
+      "slice_relation_tree"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-filters",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-temporal",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_coverage_final.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_query.py",
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "Safe declarative records query/aggregate (E7). No eval/SQL/shell."
+  },
+  "responsibility": "Безопасные декларативные запросы и агрегаты по записям, обход графа связей и дерево связей.",
+  "invariants": [
+    "Без eval, SQL и shell.",
+    "`as_of` отбирает записи по времени правды; агрегат возвращает единицы и происхождение."
+  ],
+  "gotchas": [
+    "Сумма разных единиц — `query.unit_mismatch`; переполнение агрегата — `query.aggregate_overflow`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

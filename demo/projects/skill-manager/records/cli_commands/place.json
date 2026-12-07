@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-place",
+  "entity_type": "cli_command",
+  "title": "skill-manager place",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "place"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--name"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "description",
+        "spellings": [
+          "--description"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "",
+        "help": null
+      }
+    ],
+    "common_options": [],
+    "help": "Suggest sections for a new skill.",
+    "deprecated": false,
+    "sha256": "sha256:b2ec390004ad8531a291889c6a9eed43e66974d47b7050c8ab5ccfd4d19f9c31"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

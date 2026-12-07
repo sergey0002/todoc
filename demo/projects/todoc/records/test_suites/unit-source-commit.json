@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-source-commit",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_source_commit.py",
+  "facts": {
+    "path": "tests/unit/test_source_commit.py",
+    "test_count": 14,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:705a1a670ae11267d4deb49cf8139e91aadaf6bc5d319e531b3ef5d2ee0d8bff"
+  },
+  "relations": []
+}

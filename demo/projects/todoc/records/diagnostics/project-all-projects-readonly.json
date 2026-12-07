@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-all-projects-readonly",
+  "entity_type": "diagnostic_code",
+  "title": "project.all_projects_readonly",
+  "program": "todoc",
+  "facts": {
+    "code": "project.all_projects_readonly",
+    "family": "project",
+    "hint": "--all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Запись запрошена с `--all-projects`, а это окно только для чтения.",
+  "fix": "--all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply.",
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-session-invalid-mode",
+  "entity_type": "diagnostic_code",
+  "title": "session.invalid_mode",
+  "program": "todoc",
+  "facts": {
+    "code": "session.invalid_mode",
+    "family": "session",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Сессия Python API открыта с неизвестным режимом.",
+  "fix": "Используйте `mode='readonly'` или `'readwrite'`.",
+  "relations": []
+}

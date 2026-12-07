@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-interop-trace-002",
+  "entity_type": "requirement",
+  "title": "req-002: запись экспорта только в exports/",
+  "capability": "capability:todoc-interop-trace",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/interop-trace/spec.md",
+  "source_anchor": "requirement-req-002-запись-экспорта-только-в-exports",
+  "statement": "`--write` SHALL писать документ `doc_type: export` только внутри `exports/` (`interop.write_outside_exports`) и перезаписывать только derived-цели (`interop.target_not_derived`).",
+  "acceptance": [
+    "test_build_export_doc_front_matter_and_body, test_asl_export_to_stdout, test_dmn_export_to_stdout, test_rasa_glossary_export_without_id, test_rasa_single_term_export"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-interop-trace"
+      }
+    }
+  ]
+}

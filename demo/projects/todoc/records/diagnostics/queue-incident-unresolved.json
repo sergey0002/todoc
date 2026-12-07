@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-incident-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "queue.incident_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.incident_unresolved",
+    "family": "queue",
+    "hint": "Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Есть неразрешённый инцидент.",
+  "fix": "Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап.",
+  "relations": []
+}

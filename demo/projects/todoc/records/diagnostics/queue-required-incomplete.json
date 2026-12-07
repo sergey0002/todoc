@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-required-incomplete",
+  "entity_type": "diagnostic_code",
+  "title": "queue.required_incomplete",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.required_incomplete",
+    "family": "queue",
+    "hint": "Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Обязательный этап не завершён или его ветвь не выбрана.",
+  "fix": "Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди.",
+  "relations": []
+}

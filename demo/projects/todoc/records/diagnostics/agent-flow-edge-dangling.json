@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-edge-dangling",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.edge_dangling",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.edge_dangling",
+    "family": "agent_flow",
+    "hint": "Ребро указывает на несуществующий узел. Исправьте from/to или добавьте узел.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Ребро флоу ссылается в `from`/`to` на несуществующий узел.",
+  "fix": "Ребро указывает на несуществующий узел. Исправьте from/to или добавьте узел.",
+  "relations": []
+}

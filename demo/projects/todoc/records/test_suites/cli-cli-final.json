@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-final",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_final.py",
+  "facts": {
+    "path": "tests/cli/test_cli_final.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:7db5f11073d42efed7075dbcb775089a56ab98176dde34e9c97f288000a6bf4f"
+  },
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-skill-invalid-description",
+  "entity_type": "diagnostic_code",
+  "title": "skill.invalid_description",
+  "program": "session-mining",
+  "facts": {
+    "code": "skill.invalid_description",
+    "family": "skill",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/draft.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

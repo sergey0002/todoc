@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-interop-trace",
+  "entity_type": "capability",
+  "title": "интероп-экспорты и операционный лог",
+  "spec_path": "projects/todoc/specs/interop-trace/spec.md",
+  "summary": "interop export DMN/ASL/Rasa как derived-артефакт; trace tail/stats/clear по журналу вызовов CLI.",
+  "relations": []
+}

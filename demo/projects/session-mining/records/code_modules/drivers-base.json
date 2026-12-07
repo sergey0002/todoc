@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-drivers-base",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/drivers/base.py",
+  "layer": "drivers",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/drivers/base.py",
+    "loc": 61,
+    "sha256": "sha256:1f276af344d417c9b7ef5f383b989254e8c69a45881925b396b6a986eb75c2e3",
+    "public_symbols": [
+      "SessionDriver",
+      "SessionRef",
+      "raw_session"
+    ],
+    "imports_internal": [],
+    "test_files": [],
+    "docstring": "The driver protocol and the raw session shape shared by all drivers."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-diff",
+  "entity_type": "cli_command",
+  "title": "todoc diff",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "diff"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "rev_a",
+        "spellings": [
+          "rev_a"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "rev_b",
+        "spellings": [
+          "rev_b"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "path",
+        "spellings": [
+          "--path"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "ctx_lines",
+        "spellings": [
+          "--context"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 3,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Разница между двумя ревизиями файла; без rev_b — против текущего состояния.",
+    "deprecated": false,
+    "sha256": "sha256:18e85b62e95b28a2b077649a9cb9c29c3ce86ddc5423c73574df06e4a2dacd43"
+  },
+  "purpose": "Сравнить две ревизии файла или ревизию с текущим состоянием.",
+  "examples": [],
+  "relations": []
+}

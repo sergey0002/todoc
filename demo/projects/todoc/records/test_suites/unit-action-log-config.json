@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-action-log-config",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_action_log_config.py",
+  "facts": {
+    "path": "tests/unit/test_action_log_config.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-application-state",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:70af38c39915780d5e001106b677cbb17e36d20ed36f3b10d5135fbf47645c8c"
+  },
+  "relations": []
+}

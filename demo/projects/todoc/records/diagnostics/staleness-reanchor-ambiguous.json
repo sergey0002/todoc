@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-reanchor-ambiguous",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.reanchor_ambiguous",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.reanchor_ambiguous",
+    "family": "staleness",
+    "hint": "Старый якорь встречается во front matter не ровно один раз — автоматическая замена небезопасна. Оставьте одну строку с якорем или правьте вручную, новый якорь — stale --anchor.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Старый якорь встречается во front matter не ровно один раз.",
+  "fix": "Старый якорь встречается во front matter не ровно один раз — автоматическая замена небезопасна. Оставьте одну строку с якорем или правьте вручную, новый якорь — stale --anchor.",
+  "relations": []
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "type_id": "troubleshooting",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Разбор проблемы: симптом → коды диагностик → причины → решение.",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Симптом",
+    "## Коды диагностик",
+    "## Причины",
+    "## Решение"
+  ]
+}

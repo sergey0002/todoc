@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-index-history-failed",
+  "entity_type": "diagnostic_code",
+  "title": "index.history_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "index.history_failed",
+    "family": "index",
+    "hint": "Снимок индекса опубликован. Проверь состояние журнала перед следующей записью.",
+    "skills": [],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/service.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Снимок индекса опубликован, но событие истории не записалось.",
+  "fix": "Снимок индекса опубликован. Проверь состояние журнала перед следующей записью.",
+  "relations": []
+}

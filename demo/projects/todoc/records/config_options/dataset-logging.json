@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-logging",
+  "entity_type": "config_option",
+  "title": "logging (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "logging",
+    "read_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/service.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

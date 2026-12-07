@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-reference-missing",
+  "entity_type": "diagnostic_code",
+  "title": "queue.reference_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.reference_missing",
+    "family": "queue",
+    "hint": "Проверьте наличие источника ссылки и id этапа. Не заменяйте отсутствующее доказательство фиктивным успешным результатом.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник ссылки или этап не найден.",
+  "fix": "Проверьте наличие источника ссылки и id этапа. Не заменяйте отсутствующее доказательство фиктивным успешным результатом.",
+  "relations": []
+}

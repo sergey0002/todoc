@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-types-config-003",
+  "entity_type": "requirement",
+  "title": "req-003: фазы статусов",
+  "capability": "capability:todoc-types-config",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/types-config/spec.md",
+  "source_anchor": "requirement-req-003-фазы-статусов",
+  "statement": "`status_phases` SHALL отображать статусы типа на фазы `open|deferred|done|dropped`, по которым сравниваются разные типы.",
+  "acceptance": [
+    "test_phases_constant, test_status_phase_lookup"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

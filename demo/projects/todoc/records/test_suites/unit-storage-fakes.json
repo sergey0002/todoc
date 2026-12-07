@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-storage-fakes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_storage_fakes.py",
+  "facts": {
+    "path": "tests/unit/test_storage_fakes.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-adapters-history-store",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-testing-fakes"
+    ],
+    "sha256": "sha256:d991f9002848531e554f15c234699f298d3f51c8de717729831dbb5694959b6d"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-003"
+      }
+    }
+  ]
+}

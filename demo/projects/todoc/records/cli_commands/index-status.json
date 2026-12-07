@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-index-status",
+  "entity_type": "cli_command",
+  "title": "todoc index status",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "index",
+      "status"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": null,
+    "deprecated": false,
+    "sha256": "sha256:4a726b23bdd9e07016fec84b326449ddbfe24b71a58356a599f06f7ad2e4151d"
+  },
+  "purpose": "Узнать состояние производного индекса: свежий, устаревший, повреждённый.",
+  "examples": [],
+  "relations": []
+}

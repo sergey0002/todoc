@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-workspace-out-not-ignored",
+  "entity_type": "diagnostic_code",
+  "title": "workspace.out_not_ignored",
+  "program": "session-mining",
+  "facts": {
+    "code": "workspace.out_not_ignored",
+    "family": "workspace",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/workspace.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

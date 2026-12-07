@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-capability-registry",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_capability_registry.py",
+  "facts": {
+    "path": "tests/unit/test_capability_registry.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-output-capabilities"
+    ],
+    "sha256": "sha256:f4da3b219de39978ee7a63673662352720e93c4dd3339492111fb7436d5ab4e9"
+  },
+  "relations": []
+}

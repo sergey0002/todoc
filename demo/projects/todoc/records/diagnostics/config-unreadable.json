@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "config.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "config.unreadable",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл конфигурации не читается (права, кодировка).",
+  "fix": "Проверьте права и кодировку UTF-8 указанного файла.",
+  "relations": []
+}

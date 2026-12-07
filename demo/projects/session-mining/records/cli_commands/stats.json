@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-stats",
+  "entity_type": "cli_command",
+  "title": "session-mining stats",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "stats"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "session",
+        "spellings": [
+          "session"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Metrics by level: session, turns, skills.",
+    "deprecated": false,
+    "sha256": "sha256:d7a400235fb84a6e04a2fed3a3bd46a0c1cc9619943c866e99ac0ec34e6d2cce"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

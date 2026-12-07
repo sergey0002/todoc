@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-lock-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "skills.lock_invalid",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.lock_invalid",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/lock.py",
+      "packages/skill-manager/src/skill_manager/project.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

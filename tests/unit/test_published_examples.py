@@ -20,13 +20,18 @@ import pytest
 
 from todoc.cli import cli
 
+def _skip_derived(src, names):
+    """Skip only the derived `.todoc/{history,index,cache}`: a data folder may be named `history`."""
+    return {n for n in names if Path(src).name == ".todoc" and n in {"history", "index", "cache"}}
+
+
 REPO = Path(__file__).resolve().parents[2]
 
 SOURCES: dict[str, tuple[Path, str | None]] = {
     "AGENTS.md": (REPO / "AGENTS.md", "## Быстрая шпаргалка"),
     "dispatcher": (REPO / "src" / "todoc" / "data" / "agent-skill" / "todoc" / "SKILL.md", None),
-    "todoc-backlog": (REPO / "demo" / "skills" / "process" / "todoc-backlog" / "SKILL.md", None),
-    "todoc-docs": (REPO / "demo" / "skills" / "docs" / "todoc-docs" / "SKILL.md", None),
+    "todoc-backlog": (REPO / "demo" / "projects" / "core" / "harness" / "skills" / "process" / "todoc-backlog" / "SKILL.md", None),
+    "todoc-docs": (REPO / "demo" / "projects" / "core" / "harness" / "skills" / "docs" / "todoc-docs" / "SKILL.md", None),
 }
 
 #: Read-only command paths the test executes.
@@ -106,7 +111,7 @@ def _with_root(argv: list[str], root: Path) -> list[str]:
 def demo_copy(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("published") / "demo"
     shutil.copytree(REPO / "demo", root,
-                    ignore=shutil.ignore_patterns("history", "index", "cache"))
+                    ignore=_skip_derived)
     return root
 
 

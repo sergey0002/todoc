@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-segment-not-successful",
+  "entity_type": "diagnostic_code",
+  "title": "segment.not_successful",
+  "program": "session-mining",
+  "facts": {
+    "code": "segment.not_successful",
+    "family": "segment",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/draft.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

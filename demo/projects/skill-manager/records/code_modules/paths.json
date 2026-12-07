@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-paths",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/paths.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/paths.py",
+    "loc": 14,
+    "sha256": "sha256:aed00ab3e645c38e578cafb8efed0f7a078a2826c469d3cd3a992822b5e6152b",
+    "public_symbols": [
+      "within"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_scan_edges.py"
+    ],
+    "docstring": "Path boundary helpers."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

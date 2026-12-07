@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-already-initialized",
+  "entity_type": "diagnostic_code",
+  "title": "config.already_initialized",
+  "program": "todoc",
+  "facts": {
+    "code": "config.already_initialized",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В корне уже есть `.todoc/dataset.json`: `init` не перезаписывает датасет.",
+  "fix": "Работайте с существующим датасетом (`todoc status`) или выберите пустой `--root`.",
+  "relations": []
+}

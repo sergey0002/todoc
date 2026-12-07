@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-workspace",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/workspace.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/workspace.py",
+    "loc": 146,
+    "sha256": "sha256:83b6de354aa0903cff3fe109c7e04b3fe77d7d79d1beb95766e3052a3e996702",
+    "public_symbols": [
+      "InitPlan",
+      "apply_init",
+      "check_hash",
+      "check_workspace",
+      "out_dir",
+      "plan_init",
+      "render_workspace_index",
+      "require_workspace",
+      "resolve_workspace",
+      "skills_dir",
+      "write_index"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-config",
+      "code_module:session-mining-errors",
+      "code_module:session-mining-jsonio"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_basics.py"
+    ],
+    "docstring": "The system workspace: a folder with the contract, config, skills and the derived index."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

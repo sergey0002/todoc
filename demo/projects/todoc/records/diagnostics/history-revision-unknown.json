@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-revision-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "history.revision_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "history.revision_unknown",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py",
+      "src/todoc/application/history.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ревизия или метка неизвестна, либо журнал не хранит состояние файла на ней (только образы «до»; прямая правка + `sync`).",
+  "fix": "Возьмите ревизию из `todoc log --path`; правьте через `docs edit`, чтобы история сохраняла содержимое.",
+  "relations": []
+}

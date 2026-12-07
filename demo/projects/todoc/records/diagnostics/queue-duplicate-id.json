@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-duplicate-id",
+  "entity_type": "diagnostic_code",
+  "title": "queue.duplicate_id",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.duplicate_id",
+    "family": "queue",
+    "hint": "Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Повторяется id этапа, ребра, попытки, инцидента или `request_id`.",
+  "fix": "Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки.",
+  "relations": []
+}

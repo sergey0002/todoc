@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-docs-flow-walk",
+  "entity_type": "cli_command",
+  "title": "todoc docs flow walk",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "docs",
+      "flow",
+      "walk"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "flow_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "at",
+        "spellings": [
+          "--at"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Старт обхода с узла дерева (id узла)."
+      },
+      {
+        "name": "all_paths",
+        "spellings": [
+          "--all-paths"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Все ациклические пути до терминалов вместо основного."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до терминалов.",
+    "deprecated": false,
+    "sha256": "sha256:167a89e39589c49327ac1563b065f2c9c44447767cc745a6cf559f8920a17dd7"
+  },
+  "purpose": "Пройти дерево решений флоу: ветви по приоритету и пути до терминалов — без записи.",
+  "examples": [],
+  "relations": []
+}

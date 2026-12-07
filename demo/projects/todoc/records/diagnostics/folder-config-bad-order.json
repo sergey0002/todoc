@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-bad-order",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.bad_order",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.bad_order",
+    "family": "folder",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folder_config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`order` в `.config.json` — не целое число.",
+  "fix": "Укажите `order` целым числом.",
+  "relations": []
+}

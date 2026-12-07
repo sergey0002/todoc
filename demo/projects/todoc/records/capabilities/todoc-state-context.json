@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-state-context",
+  "entity_type": "capability",
+  "title": "агентский стейт и контекст",
+  "spec_path": "projects/todoc/specs/state-context/spec.md",
+  "summary": "state get/list/set/unset вне DATA_ROOT, разрешённые ключи, context --change/--tag с бюджетом.",
+  "relations": []
+}

@@ -46,7 +46,8 @@ todoc = ["data/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+# Без addopts = "-q": вместе с `pytest -q` из AGENTS.md получалось -qq, и pytest прятал
+# итоговую строку «N passed» (BUG-091).
 
 [tool.coverage.run]
 branch = true

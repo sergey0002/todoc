@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-csv-json",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_csv_json.py",
+  "facts": {
+    "path": "tests/unit/test_csv_json.py",
+    "test_count": 29,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-csvfmt",
+      "code_module:todoc-adapters-formats-init",
+      "code_module:todoc-adapters-formats-jsonfmt"
+    ],
+    "sha256": "sha256:33d07dadd2a66bf063fac986702c14bc87ecf94627c332b5dd179f087c0f30c5"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-formats-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-formats-003"
+      }
+    }
+  ]
+}

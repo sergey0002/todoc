@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-file-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "file.unreadable",
+  "program": "skill-manager",
+  "facts": {
+    "code": "file.unreadable",
+    "family": "file",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/attach.py",
+      "packages/skill-manager/src/skill_manager/cli.py",
+      "packages/skill-manager/src/skill_manager/fsio.py",
+      "packages/skill-manager/src/skill_manager/read.py",
+      "packages/skill-manager/src/skill_manager/variants.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

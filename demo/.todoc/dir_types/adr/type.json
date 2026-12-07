@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "type_id": "adr",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Архитектурные решения (ADR, формат MADR): одно решение — один документ."
+}

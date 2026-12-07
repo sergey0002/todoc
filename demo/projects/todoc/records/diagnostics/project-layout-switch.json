@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-layout-switch",
+  "entity_type": "diagnostic_code",
+  "title": "project.layout_switch",
+  "program": "todoc",
+  "facts": {
+    "code": "project.layout_switch",
+    "family": "project",
+    "hint": "Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_admin.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Первый проект в плоском датасете переключит раскладку на projects.",
+  "fix": "Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch.",
+  "relations": []
+}

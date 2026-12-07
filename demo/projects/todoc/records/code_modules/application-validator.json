@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-validator",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/validator.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/validator.py",
+    "loc": 1162,
+    "sha256": "sha256:8e86ca42cd1b746afb05efd7606641fa8e8c8c73e8dcbb97c0d59adfa2f658d4",
+    "public_symbols": [
+      "build_mentions",
+      "entries_outside_projects",
+      "is_skill_source",
+      "skills_lint_diagnostics",
+      "stable_id",
+      "validate_dataset",
+      "validate_relations",
+      "validate_tag_list"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-csvfmt",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-adapters-formats-metadata",
+      "code_module:todoc-application-agent-flows",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-application-skills",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-application-temporal",
+      "code_module:todoc-composition",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-descriptors",
+      "code_module:todoc-typing-system-document-metadata",
+      "code_module:todoc-typing-system-resolver"
+    ],
+    "test_files": [
+      "tests/unit/test_bugfixes_unit.py",
+      "tests/unit/test_cli_helpers.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_coverage_final.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_formats_hardened.py",
+      "tests/unit/test_move_guards.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_status_validation.py",
+      "tests/unit/test_tags_catalog.py",
+      "tests/unit/test_temporal.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_validator.py",
+      "tests/unit/test_validator_folder_config.py",
+      "tests/unit/test_validator_skills.py"
+    ],
+    "docstring": "Dataset validation: parse + schema + relation checks -> diagnostics."
+  },
+  "responsibility": "Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.",
+  "invariants": [
+    "Каждая находка получает детерминированный `stable_id`.",
+    "Проверяются все просканированные файлы; результат — диагностики и сведения о документах."
+  ],
+  "gotchas": [
+    "Неоднозначное правило типа — `config.ambiguous_rule`; статус вне перечня типа — `docs.status_not_allowed`.",
+    "Самый большой модуль application-слоя (≈1160 строк) — правка требует прогона тестов валидатора целиком."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-parse-invalid-line",
+  "entity_type": "diagnostic_code",
+  "title": "parse.invalid_line",
+  "program": "session-mining",
+  "facts": {
+    "code": "parse.invalid_line",
+    "family": "parse",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/drivers/file.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

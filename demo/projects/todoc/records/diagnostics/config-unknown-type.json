@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-unknown-type",
+  "entity_type": "diagnostic_code",
+  "title": "config.unknown_type",
+  "program": "todoc",
+  "facts": {
+    "code": "config.unknown_type",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Правило `rules` ссылается на несуществующий `dir_type`/`doc_type`.",
+  "fix": "Создайте тип (`todoc types create`) или исправьте имя в правиле.",
+  "relations": []
+}

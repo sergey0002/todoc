@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-not-document",
+  "entity_type": "diagnostic_code",
+  "title": "docs.not_document",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.not_document",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ссылка разрешилась не в документ (запись, папка, связь).",
+  "fix": "Передайте `doc:<id>` или путь Markdown-документа; записи читает `records read`.",
+  "relations": []
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-invalid-slug",
+  "entity_type": "diagnostic_code",
+  "title": "project.invalid_slug",
+  "program": "todoc",
+  "facts": {
+    "code": "project.invalid_slug",
+    "family": "project",
+    "hint": "Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py",
+      "src/todoc/application/project_admin.py",
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Slug проекта не в формате `[a-z0-9]` через дефис.",
+  "fix": "Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list.",
+  "relations": []
+}

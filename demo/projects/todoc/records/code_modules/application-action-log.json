@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-action-log",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/action_log.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/action_log.py",
+    "loc": 921,
+    "sha256": "sha256:88a0b361ea36078111e8050a2b5b4c58abcec1f1a70602eeb019db2696e4fcc7",
+    "public_symbols": [
+      "CallTrace",
+      "LoggingConfig",
+      "apply_trace_clear",
+      "begin_call",
+      "classify_event_level",
+      "compact_diagnostics",
+      "current_call",
+      "finalize_call",
+      "log_file_for",
+      "logs_dir",
+      "parse_trace_bound",
+      "plan_trace_clear",
+      "preparse_log_flags",
+      "read_trace_entries",
+      "record_dataset_opened",
+      "record_emitted_envelope",
+      "record_history_event",
+      "record_index_usage",
+      "record_scan_metrics",
+      "resolve_logging_config",
+      "sanitize_argv",
+      "should_emit_log",
+      "summarize_trace",
+      "suppress_current_file_log",
+      "update_call_options",
+      "validate_logging_section",
+      "write_log_entry"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-state",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_action_log_intercept.py",
+      "tests/cli/test_cli_trace.py",
+      "tests/unit/test_action_log_config.py",
+      "tests/unit/test_action_log_metrics.py",
+      "tests/unit/test_action_log_writer.py"
+    ],
+    "docstring": "Operational CLI action and call logging outside DATA_ROOT."
+  },
+  "responsibility": "Операционный журнал вызовов CLI вне DATA_ROOT: конфиг логирования, очистка argv, классификация уровня события, ротация и чтение для `todoc trace`.",
+  "invariants": [
+    "Чистый application-модуль: без `click` и без вывода в stdout.",
+    "Логи лежат в `{XDG_STATE_HOME|~/.local/state}/todoc/logs/<dataset_id>.jsonl` (до выбора датасета — `global.jsonl`), не в данных.",
+    "Ошибка файловой системы при логировании не роняет команду (fail-open).",
+    "Длинные аргументы усекаются, файлы-полезные нагрузки записываются только размером и sha256."
+  ],
+  "gotchas": [
+    "Лог внутри DATA_ROOT запрещён — `trace.log_inside_data_root`.",
+    "Порядок приоритета настроек: CLI → ENV → `state.json` → `dataset.json` → умолчания; неверный блок `logging` — `config.invalid_logging`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-interop-trace"
+      }
+    }
+  ]
+}

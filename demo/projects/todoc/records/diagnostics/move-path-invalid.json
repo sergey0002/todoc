@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-path-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "move.path_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "move.path_invalid",
+    "family": "move",
+    "hint": "Используйте DATA_ROOT-relative POSIX-путь без .., backslash, drive/UNC и пустых сегментов; целевое имя должно быть переносимым между ОС.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Путь не DATA_ROOT-relative POSIX (есть `..`, `\\`, диск или пустые сегменты).",
+  "fix": "Используйте DATA_ROOT-relative POSIX-путь без .., backslash, drive/UNC и пустых сегментов; целевое имя должно быть переносимым между ОС.",
+  "relations": []
+}

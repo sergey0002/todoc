@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-validation-007",
+  "entity_type": "requirement",
+  "title": "req-007: проверки хранилища скилов в validate",
+  "capability": "capability:todoc-validation",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/validation/spec.md",
+  "source_anchor": "requirement-req-007-проверки-хранилища-скилов-в-validate",
+  "statement": "Система SHALL проверять хранилища скилов (`skills/`, `harness/skills` проектов) проверками пакета skill-manager: стандарт `SKILL.md`, дубликаты имён, роли и наборы оценок; `validate --lint` добавляет предупреждения `skills.lint_*`.",
+  "acceptance": [
+    "test_all_skill_codes, test_validate_dataset_merges_skills_vault"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

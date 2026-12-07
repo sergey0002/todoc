@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-interop-export",
+  "entity_type": "cli_command",
+  "title": "todoc interop export",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "interop",
+      "export"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "kind",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "record_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "record_id источника (для rasa можно опустить — весь глоссарий)."
+      },
+      {
+        "name": "write_path",
+        "spellings": [
+          "--write"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Путь экспорта относительно корня (только exports/… или projects/<slug>/exports/…); без него артефакт печатается в stdout."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonical CAS precondition hash."
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --if-hash. (DEPRECATED)"
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).\n\n    Без --write артефакт печатается в stdout; с --write — markdown-документ в\n    exports/ с fm derived_from на записи-источники (дрейф ловит `todoc stale`).\n    Перезапись поверх CAS разрешена только для derived-целей; записи не трогаются.",
+    "deprecated": false,
+    "sha256": "sha256:9dd1c3a34987fde7a1dd9a3e3fb99a71dc6896cc2aa82af7b169580ed9ee7f33"
+  },
+  "purpose": "Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.",
+  "examples": [],
+  "relations": []
+}

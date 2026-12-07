@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-profile-targets",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_profile_targets.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_profile_targets.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-jsonc",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-targets-claude",
+      "code_module:skill-manager-targets-init",
+      "code_module:skill-manager-targets-opencode"
+    ],
+    "sha256": "sha256:5a89d1d0377ee4ec449ac901137f859bb1ecfbdbeeeeba3d32e26f2184f19a5a"
+  },
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-projects-005",
+  "entity_type": "requirement",
+  "title": "req-005: чтение вне окна отклоняется",
+  "capability": "capability:todoc-projects",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/projects/spec.md",
+  "source_anchor": "requirement-req-005-чтение-вне-окна-отклоняется",
+  "statement": "Система SHALL отклонять чтение документа закрытого проекта и явный `--within` в закрытый проект, а относительный `--within` разворачивать в активные проекты.",
+  "acceptance": [
+    "`test_read_out_of_scope_is_refused`, `test_explicit_within_closed_project_is_refused`, `test_relative_within_expands_to_active_projects`."
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

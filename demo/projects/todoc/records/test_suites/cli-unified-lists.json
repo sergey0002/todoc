@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-unified-lists",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_unified_lists.py",
+  "facts": {
+    "path": "tests/cli/test_unified_lists.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:63f94202aed7786cf82c1ca2a20dac3bb1a8da3a2ea0abfec55e45fe82e2b485"
+  },
+  "relations": []
+}

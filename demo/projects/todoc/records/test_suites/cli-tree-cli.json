@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-tree-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_tree_cli.py",
+  "facts": {
+    "path": "tests/cli/test_tree_cli.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:1d5800da7c1d1afffed18251e4565755501795bad5af43947a63d2f48138daee"
+  },
+  "relations": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-skills-import",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_skills_import.py",
+  "facts": {
+    "path": "tests/cli/test_cli_skills_import.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:53b482d947e4db3b4a264555c2606f3e3ecee42fc978b2e24f516d750b437809"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-skills-004"
+      }
+    }
+  ]
+}

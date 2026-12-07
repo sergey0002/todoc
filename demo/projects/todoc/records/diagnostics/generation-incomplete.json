@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-generation-incomplete",
+  "entity_type": "diagnostic_code",
+  "title": "generation.incomplete",
+  "program": "todoc",
+  "facts": {
+    "code": "generation.incomplete",
+    "family": "generation",
+    "hint": "Проверьте доступ к датасету и повторите запрос после завершения текущих правок.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/errors.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Публикация поколения индекса не завершилась (конкурентная запись или ошибка доступа).",
+  "fix": "Проверьте доступ к датасету и повторите запрос после завершения текущих правок.",
+  "relations": []
+}

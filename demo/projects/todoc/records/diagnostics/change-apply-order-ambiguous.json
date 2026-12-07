@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-apply-order-ambiguous",
+  "entity_type": "diagnostic_code",
+  "title": "change.apply_order_ambiguous",
+  "program": "todoc",
+  "facts": {
+    "code": "change.apply_order_ambiguous",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Несколько дельт меняют один файл, но у них нет `order` — порядок применения неоднозначен.",
+  "fix": "Задайте `order:` во front matter каждой дельты на этот файл или объедините дельты.",
+  "relations": []
+}

@@ -5,6 +5,11 @@ from click.testing import CliRunner
 from todoc.cli import cli, main
 from todoc.config import init_dataset
 
+def _skip_derived(src, names):
+    """Skip only the derived `.todoc/{history,index,cache}`: a data folder may be named `history`."""
+    return {n for n in names if Path(src).name == ".todoc" and n in {"history", "index", "cache"}}
+
+
 @pytest.fixture
 def root(tmp_path):
     root=tmp_path/'kb';root.mkdir();init_dataset(root)
@@ -42,20 +47,21 @@ def test_selector_and_action_conflicts(root):
         assert out.exit_code==2 and json.loads(out.stdout)['ok'] is False
 
 
-def test_demo_copy_move_apply_revert(tmp_path):
+def test_demo_copy_move_apply_revert(tmp_path, monkeypatch):
+    monkeypatch.setenv("TODOC_PROJECT", "todoc")  # the demo uses the projects layout
     import shutil
     from todoc.service import DatasetContext
     root=tmp_path/'demo'
     shutil.copytree(Path(__file__).resolve().parents[2]/'demo',root,
-                    ignore=shutil.ignore_patterns('index','cache','history'))
-    body(run(root,'docs','new','--apply','--type','note','--title','Move probe','--path','inbox/move-probe.md'))
-    home=root/'HOME.md';home.write_bytes(home.read_bytes()+b'\n[probe](inbox/move-probe.md)\n')
-    body(run(root,'sync','--apply','HOME.md'))
+                    ignore=_skip_derived)
+    body(run(root,'docs','new','--apply','--type','note','--title','Move probe','--path','projects/todoc/inbox/move-probe.md'))
+    home=root/'projects/todoc/HOME.md';home.write_bytes(home.read_bytes()+b'\n[probe](inbox/move-probe.md)\n')
+    body(run(root,'sync','--apply','projects/todoc/HOME.md'))
     def manifest():return {p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file() and '.todoc' not in p.parts}
     assert body(run(root,'validate','--all'))['diagnostics']==[]
     baseline_stale=body(run(root,'stale'))['diagnostics']
     before=manifest();ctx=DatasetContext(root);event_count=len(ctx.history_store.read_events(strict=True))
-    preview=body(run(root,'docs','move','--from','inbox/move-probe.md','--to','notes/move-probe.md'))
+    preview=body(run(root,'docs','move','--from','projects/todoc/inbox/move-probe.md','--to','projects/todoc/notes/move-probe.md'))
     assert manifest()==before
     moved=body(CliRunner().invoke(cli,preview['next_actions'][0]['argv'][1:]))
     assert moved['data']['result']['applied']
@@ -68,7 +74,7 @@ def test_demo_copy_move_apply_revert(tmp_path):
     reverse=body(run(root,'revert','--change',moved['data']['result']['change_id']))
     body(CliRunner().invoke(cli,reverse['next_actions'][0]['argv'][1:]))
     assert manifest()==before and len(ctx.history_store.read_events(strict=True))==event_count+2
-    assert not (root/'notes/move-probe.md').exists()
+    assert not (root/'projects/todoc/notes/move-probe.md').exists()
     assert body(run(root,'stale'))['diagnostics']==baseline_stale
 
 

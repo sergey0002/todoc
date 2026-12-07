@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-flow-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "docs.flow_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.flow_not_found",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Запись флоу с таким id не найдена.",
+  "fix": "Список флоу — `todoc flows tree` или `records list --entity-type flow`.",
+  "relations": []
+}

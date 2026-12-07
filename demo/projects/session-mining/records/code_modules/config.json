@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-config",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/config.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/config.py",
+    "loc": 60,
+    "sha256": "sha256:5a8c30cb2dc4afa8621087dd06fd105385f9a0ef0362f6f7d51745de8fcce965",
+    "public_symbols": [
+      "load_config"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-errors"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_basics.py",
+      "packages/session-mining/tests/test_draft.py",
+      "packages/session-mining/tests/test_drivers.py",
+      "packages/session-mining/tests/test_parse.py"
+    ],
+    "docstring": "Workspace configuration: defaults merged with ``<workspace>/config.json``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

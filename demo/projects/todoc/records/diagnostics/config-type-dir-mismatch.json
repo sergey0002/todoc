@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-type-dir-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "config.type_dir_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "config.type_dir_mismatch",
+    "family": "config",
+    "hint": "Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Имя папки типа не совпадает с `type_id` в `type.json`.",
+  "fix": "Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json.",
+  "relations": []
+}

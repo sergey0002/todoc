@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-nothing-to-reanchor",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.nothing_to_reanchor",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.nothing_to_reanchor",
+    "family": "staleness",
+    "hint": "Дрейфнувших разрешимых якорей нет: запись не нужна. Неразрешимые (удалённый файл, переименованный заголовок) — в unresolved, правятся вручную.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Нет дрейфнувших разрешимых якорей.",
+  "fix": "Дрейфнувших разрешимых якорей нет: запись не нужна. Неразрешимые (удалённый файл, переименованный заголовок) — в unresolved, правятся вручную.",
+  "relations": []
+}

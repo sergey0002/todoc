@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-filter-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "filter.invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "filter.invalid",
+    "family": "filter",
+    "hint": "Сверь ключ и его тип через docs list --filter-fields. Передавай значения через | одним аргументом; даты задавай календарным YYYY-MM-DD.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/filters.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Фильтр выборки неверен: неизвестный ключ, тип значения или формат (`--relation TYPE=ID`).",
+  "fix": "Сверь ключ и его тип через docs list --filter-fields. Передавай значения через | одним аргументом; даты задавай календарным YYYY-MM-DD.",
+  "relations": []
+}

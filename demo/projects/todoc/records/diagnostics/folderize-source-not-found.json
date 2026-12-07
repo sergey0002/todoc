@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-source-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.source_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.source_not_found",
+    "family": "folderize",
+    "hint": "По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "По `--path`/`--id` ничего не найдено.",
+  "fix": "По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите.",
+  "relations": []
+}

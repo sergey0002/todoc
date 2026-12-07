@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "type_id": "requirement",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Требование capability-спеки как узел графа (SHALL-текст живёт в spec_doc, запись — якорь для трассировки verifies/implements и stale).",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "capability",
+    "kind",
+    "priority",
+    "status",
+    "source_path",
+    "source_anchor",
+    "statement"
+  ],
+  "path_template": "records/requirements/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "capability",
+      "priority",
+      "status"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

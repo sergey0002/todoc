@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-context",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_context.py",
+  "facts": {
+    "path": "tests/unit/test_context.py",
+    "test_count": 16,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-application-changes",
+      "code_module:todoc-application-context",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init"
+    ],
+    "sha256": "sha256:29f06516faacfac43b1fd97d7f86035081330d7b66f53eacc06b53b5cf23e071"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-state-context-002"
+      }
+    }
+  ]
+}

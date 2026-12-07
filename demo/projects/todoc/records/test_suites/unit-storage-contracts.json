@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-storage-contracts",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_storage_contracts.py",
+  "facts": {
+    "path": "tests/unit/test_storage_contracts.py",
+    "test_count": 40,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-objects",
+      "code_module:todoc-adapters-history-store",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-application-sync",
+      "code_module:todoc-application-write",
+      "code_module:todoc-cli",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:9b45e764396ab002dd888f5ddd22ac78a9fe0a7dd3202972c5c28f92ce3f4929"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-storage-index-004"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-move-rewrite",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_move_rewrite.py",
+  "facts": {
+    "path": "tests/unit/test_move_rewrite.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-move-rewrite",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:600c0ce4f57d4728e2b2cf558d585b2f84e05fa748a8dced73a72cab15643db6"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-001"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-context",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/context.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/context.py",
+    "loc": 146,
+    "sha256": "sha256:826c11385c586fdf62910af43b495060a319ac22850290a27a88c5ec5be725a0",
+    "public_symbols": [
+      "build_context"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-changes",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-storage"
+    ],
+    "test_files": [
+      "tests/unit/test_context.py"
+    ],
+    "docstring": "``todoc context``: весь контекст задачи одним вызовом, в пределах бюджета."
+  },
+  "responsibility": "`todoc context`: контекст задачи (изменение, дельты, затронутые файлы, их история) одним вызовом в пределах бюджета.",
+  "invariants": [
+    "Ответ укладывается в бюджет; при обрезке выставлен флаг `truncated`.",
+    "Только чтение."
+  ],
+  "gotchas": [
+    "Неизвестный id изменения — `change.not_found`.",
+    "У команды нет `--path`: контекст строится вокруг изменения, не файла."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-state-context"
+      }
+    }
+  ]
+}

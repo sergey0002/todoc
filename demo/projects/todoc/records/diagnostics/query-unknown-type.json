@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-unknown-type",
+  "entity_type": "diagnostic_code",
+  "title": "query.unknown_type",
+  "program": "todoc",
+  "facts": {
+    "code": "query.unknown_type",
+    "family": "query",
+    "hint": "Сверьте entity_type с объявленными типами через types list и повторите запрос.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`entity_type` не объявлен.",
+  "fix": "Сверьте entity_type с объявленными типами через types list и повторите запрос.",
+  "relations": []
+}

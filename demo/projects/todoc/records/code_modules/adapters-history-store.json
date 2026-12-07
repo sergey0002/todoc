@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-history-store",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/history/store.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/history/store.py",
+    "loc": 202,
+    "sha256": "sha256:c8032659cb2c60c61750dff79cfe43f6185d55ebe573b2540548ccce285bf0e3",
+    "public_symbols": [
+      "FileHistoryStore"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-adapters-history-objects",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_history.py",
+      "tests/unit/test_history_move.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_storage_fakes.py"
+    ],
+    "docstring": "Dataset-scoped JSONL journal and local object-store adapter."
+  },
+  "responsibility": "`FileHistoryStore`: журнал и объекты одного датасета, ссылки `refs.json`, экспорт резервной копии.",
+  "invariants": [
+    "Все пути истории — внутри DATA_ROOT (`access.outside_data_root` иначе).",
+    "Чтение журнала и refs валидирует схему (`history.journal_invalid`, `history.refs_invalid`)."
+  ],
+  "gotchas": [
+    "Резервная копия пишется в новую папку; частичный экспорт — `history.backup_incomplete`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-formats-markdown",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/formats/markdown.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/formats/markdown.py",
+    "loc": 535,
+    "sha256": "sha256:ffdb04159bb4ec5443799911c876726379454bf54e5491f55f06cdc6dddb2b2f",
+    "public_symbols": [
+      "Heading",
+      "Link",
+      "LinkEditSpan",
+      "MarkdownDoc",
+      "build_backlink_index",
+      "doc_from_payload",
+      "doc_to_payload",
+      "editable_link_spans",
+      "heading_path_for",
+      "parse_markdown",
+      "resolve_link_target",
+      "section_bounds"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/cli/test_cli_coverage_gaps.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_formats_hardened.py",
+      "tests/unit/test_markdown.py",
+      "tests/unit/test_metadata_predicates.py",
+      "tests/unit/test_move_guards.py",
+      "tests/unit/test_move_spans.py",
+      "tests/unit/test_staleness.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_write_usecases.py"
+    ],
+    "docstring": "Markdown adapter: headings/links/front matter from tokens, never regex for links."
+  },
+  "responsibility": "Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.",
+  "invariants": [
+    "Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (ADR-0011).",
+    "Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой."
+  ],
+  "gotchas": [
+    "`section_bounds` возвращает 1-based включительные границы — легко ошибиться на единицу при правке строк."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-history-failed",
+  "entity_type": "diagnostic_code",
+  "title": "plan.history_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.history_failed",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Пакетный план применён, но событие истории не записалось.",
+  "fix": "Проверьте `.todoc/history/` (права, место) и `todoc log`; файлы уже изменены.",
+  "relations": []
+}

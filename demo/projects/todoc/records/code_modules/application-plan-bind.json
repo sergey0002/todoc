@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-plan-bind",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/plan_bind.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/plan_bind.py",
+    "loc": 72,
+    "sha256": "sha256:34413e0678d63b44f066573dc94f762a73dfbd4ac1060d4e11055a359835467b",
+    "public_symbols": [
+      "plan_binding"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-metadata-patch",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-write",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_wave_cli_helpers.py"
+    ],
+    "docstring": "``todoc plan bind``: attach ideas to a wave plan (plan bmad-wave-planning-skills, task 3)."
+  },
+  "responsibility": "`todoc plan bind`: привязка идей к плану волны одним вызовом.",
+  "invariants": [
+    "Id идей добавляются в `covers`, текущий якорь фрагмента — в `derived_from` (старый якорь того же фрагмента заменяется).",
+    "Front matter переписывается через общий переписчик атрибутов."
+  ],
+  "gotchas": [
+    "Цель не план или источник не идея — `plan.bind_not_plan` / `plan.bind_not_idea`."
+  ],
+  "relations": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-visibility",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_visibility.py",
+  "facts": {
+    "path": "tests/unit/test_visibility.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-visibility",
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:ebb46f705d12817f67ff0edfe9d82757d5ac1b18715076f9ff058f9bc9409537"
+  },
+  "relations": []
+}

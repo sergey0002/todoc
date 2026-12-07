@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "docs.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.target_exists",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл по целевому пути уже существует.",
+  "fix": "Выберите другой `--path`/`--title` или правьте существующий документ.",
+  "relations": []
+}

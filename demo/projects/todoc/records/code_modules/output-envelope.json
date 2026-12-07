@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-envelope",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/envelope.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/envelope.py",
+    "loc": 141,
+    "sha256": "sha256:92968ce7b29b0feb58d868da0987b304d5a0c2d67a5868a86f7067c437686434",
+    "public_symbols": [
+      "Envelope",
+      "emit",
+      "make_envelope",
+      "render",
+      "write"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-output-guidance",
+      "code_module:todoc-output-saved-plan"
+    ],
+    "test_files": [
+      "tests/cli/test_saved_plan.py",
+      "tests/unit/test_action_log_metrics.py",
+      "tests/unit/test_config_envelope.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_scope_next_actions.py",
+      "tests/unit/test_sync.py"
+    ],
+    "docstring": "JSON envelope {schema_version, ok, data, diagnostics, next_actions}."
+  },
+  "responsibility": "JSON-конверт и рендер в форматах json/table/markdown, запись в stdout или файл.",
+  "invariants": [
+    "Рендер не трогает stdout и файловую систему; транспорт — отдельная функция.",
+    "Форма конверта фиксирована: `schema_version`, `ok`, `data`, `diagnostics`, `next_actions`."
+  ],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-queues-001",
+  "entity_type": "requirement",
+  "title": "req-001: шаг флоу",
+  "capability": "capability:todoc-flows-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-queues/spec.md",
+  "source_anchor": "requirement-req-001-шаг-флоу",
+  "statement": "`flows step` SHALL отдавать текущий узел со скилом и проверкой, варианты из рёбер и `quiz` для узла `ask-user`; `--save-cursor` сохраняет позицию в `flow.active`.",
+  "acceptance": [
+    "test_cursor_stack_rules, test_step_quiz_subflow_stack_and_return, test_step_refusals"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

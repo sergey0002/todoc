@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-multiple-roots",
+  "entity_type": "diagnostic_code",
+  "title": "docs.multiple_roots",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.multiple_roots",
+    "family": "docs",
+    "hint": "Укажите один --root для обзора документов.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Обзор документов получил несколько `--root`.",
+  "fix": "Укажите один --root для обзора документов.",
+  "relations": []
+}

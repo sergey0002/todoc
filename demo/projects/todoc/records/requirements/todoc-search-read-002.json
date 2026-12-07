@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-002",
+  "entity_type": "requirement",
+  "title": "req-002: архив скрыт по умолчанию",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-002-архив-скрыт-по-умолчанию",
+  "statement": "Команды выборки SHALL выполняться со `--scope active` и скрывать всё внутри `dir_type: archive`; `--scope archive|all` открывает архив, `--within` в архиве без `--scope` даёт `usage.scope_conflict`, прямое чтение по id работает всегда.",
+  "acceptance": [
+    "test_archive_hidden_by_default_across_docs_search_list_tree_and_suggest, test_archived_records_excluded_by_default_in_list_query_and_aggregate"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

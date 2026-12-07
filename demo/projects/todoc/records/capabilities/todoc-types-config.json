@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-types-config",
+  "entity_type": "capability",
+  "title": "конфигурация, типы и общая схема метаданных",
+  "spec_path": "projects/todoc/specs/types-config/spec.md",
+  "summary": "dataset.json, четыре вида типов, правила путей, allowed_statuses, status_phases, toggle_field, status_basis, общая схема метаданных.",
+  "relations": []
+}

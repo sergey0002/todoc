@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "change.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "change.unreadable",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Папка `changes/` или запись изменения не читается (симлинк, битый JSON, права).",
+  "fix": "Проверьте `changes/<slug>/change.json` и права; симлинки в `changes/` не поддерживаются.",
+  "relations": []
+}

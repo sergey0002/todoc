@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-004",
+  "entity_type": "requirement",
+  "title": "req-004: чтение фрагмента и текстовый бюджет",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-004-чтение-фрагмента-и-текстовый-бюджет",
+  "statement": "`docs read` SHALL выдавать секцию, якорь или диапазон строк с координатами и хешем; явный `--budget N` ограничивает текст в символах Unicode, опускает объёмные поля и сообщает `data.meta.budget` с подсказкой `docs.read.metadata_budget`.",
+  "acceptance": [
+    "test_document_read_failures_filters_by_code_and_scope, test_trim_first_search_item_too_small_budget, test_fit_search_items_drops_tail_when_budget_exhausted"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

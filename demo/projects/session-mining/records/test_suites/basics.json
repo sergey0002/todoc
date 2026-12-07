@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-basics",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_basics.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_basics.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:session-mining-config",
+      "code_module:session-mining-errors",
+      "code_module:session-mining-jsonio",
+      "code_module:session-mining-redact",
+      "code_module:session-mining-tokens",
+      "code_module:session-mining-workspace"
+    ],
+    "sha256": "sha256:039c4e100013a0625c415a8bc705314fa605690a660f257ee300d420d2b3b04c"
+  },
+  "relations": []
+}

@@ -1,8 +1,15 @@
 {
   "schema_version": 1,
   "type_id": "adr",
-  "version": "0.1",
-  "description": "Document type adr.",
+  "version": "0.2",
+  "description": "Архитектурное решение в формате MADR: контекст и проблема, рассмотренные варианты, решение с обоснованием, последствия.",
   "format": "markdown",
-  "template": "template.md"
+  "template": "template.md",
+  "kind": "doc_type",
+  "required_sections": [
+    "## Контекст и проблема",
+    "## Варианты",
+    "## Решение",
+    "## Последствия"
+  ]
 }

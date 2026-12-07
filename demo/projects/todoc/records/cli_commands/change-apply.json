@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-change-apply",
+  "entity_type": "cli_command",
+  "title": "todoc change apply",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "change",
+      "apply"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "change_id",
+        "spellings": [
+          "change_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "PATH=sha256:… — отказ, если файл ушёл."
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Bundle-транзакция: без --apply показывает план, с --apply пишет всё или ничего.",
+    "deprecated": false,
+    "sha256": "sha256:54b7b44012059c0b81af629184d4517c56566f780c56dc324a13167124360761"
+  },
+  "purpose": "Применить дельты изменения ко всем целям одной транзакцией «всё или ничего» после проверки плана.",
+  "examples": [],
+  "relations": []
+}

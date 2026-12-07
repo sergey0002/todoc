@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-disable",
+  "entity_type": "cli_command",
+  "title": "skill-manager disable",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "disable"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "kind",
+        "spellings": [
+          "kind"
+        ],
+        "kind": "argument",
+        "type": "choice",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "name"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "role_name",
+        "spellings": [
+          "--role"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only for this role."
+      },
+      {
+        "name": "target",
+        "spellings": [
+          "--target"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only for this target."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Disable a skill, rule or role in the profile without touching its files (preview first).",
+    "deprecated": false,
+    "sha256": "sha256:0b3755d5ce9ef72934ca55f19467d4c898a42076b5d741300a3356a0aac0bf02"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

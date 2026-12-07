@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-plan-stale",
+  "entity_type": "diagnostic_code",
+  "title": "move.plan_stale",
+  "program": "todoc",
+  "facts": {
+    "code": "move.plan_stale",
+    "family": "move",
+    "hint": "Корпус, правила, опции, дата или байты плана изменились. Повторите preview и применяйте только новый plan_hash.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/history.py",
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Корпус, правила, опции, дата или байты изменились после предпросмотра.",
+  "fix": "Корпус, правила, опции, дата или байты плана изменились. Повторите preview и применяйте только новый plan_hash.",
+  "relations": []
+}

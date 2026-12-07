@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-state-context-001",
+  "entity_type": "requirement",
+  "title": "req-001: стейт вне DATA_ROOT",
+  "capability": "capability:todoc-state-context",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/state-context/spec.md",
+  "source_anchor": "requirement-req-001-стейт-вне-data-root",
+  "statement": "Стейт SHALL храниться в `$XDG_STATE_HOME/todoc/state-<dataset_id>.json` (по умолчанию `~/.local/state`) и принимать только разрешённые ключи версии 1; `state set|unset` пишут только с `--apply`.",
+  "acceptance": [
+    "test_state_path_under_xdg, test_state_set_get_roundtrip, test_state_get_missing_returns_null, test_state_unknown_key_json_diagnostic, test_state_invalid_value_rejected"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-state-context"
+      }
+    }
+  ]
+}

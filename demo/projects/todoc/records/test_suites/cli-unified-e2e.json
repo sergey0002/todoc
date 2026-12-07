@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-unified-e2e",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_unified_e2e.py",
+  "facts": {
+    "path": "tests/cli/test_unified_e2e.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:abdeebc9fd7e438c7b3b606f01e5c6671190eceae54402b57a70cb8eda0c3726"
+  },
+  "relations": []
+}

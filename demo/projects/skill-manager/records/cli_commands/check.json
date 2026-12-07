@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-check",
+  "entity_type": "cli_command",
+  "title": "skill-manager check",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "check"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "skill",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only this skill."
+      }
+    ],
+    "common_options": [],
+    "help": "Dry-run an update of installed skills against the lock file.",
+    "deprecated": false,
+    "sha256": "sha256:6c4d867effa1cbcda5f95cf276805e0e0ae6a2e932d9df7e246bc0bb2ee239c9"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

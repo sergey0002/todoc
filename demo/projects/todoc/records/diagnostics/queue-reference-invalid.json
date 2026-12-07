@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-reference-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.reference_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.reference_invalid",
+    "family": "queue",
+    "hint": "Используйте безопасный относительный путь без абсолютного диска, обратных слешей, dot-segments и служебных каталогов.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Ссылка — небезопасный путь.",
+  "fix": "Используйте безопасный относительный путь без абсолютного диска, обратных слешей, dot-segments и служебных каталогов.",
+  "relations": []
+}

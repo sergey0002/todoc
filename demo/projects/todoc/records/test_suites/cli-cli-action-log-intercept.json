@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-action-log-intercept",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_action_log_intercept.py",
+  "facts": {
+    "path": "tests/cli/test_cli_action_log_intercept.py",
+    "test_count": 1,
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:67606ed13bc34a1c24a2c1ea2ea85018ec2f85c8adad421ead25297b8d3b0ea5"
+  },
+  "relations": []
+}

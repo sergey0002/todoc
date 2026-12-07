@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-scanners",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_scanners.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_scanners.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-lint",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-scanners",
+      "code_module:skill-manager-validate"
+    ],
+    "sha256": "sha256:5f9897fe90d636d31e812807d2b7e653b0265dcbb75d0165f6035e2332d65cd6"
+  },
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-ignore-rules-kept",
+  "entity_type": "diagnostic_code",
+  "title": "migration.ignore_rules_kept",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.ignore_rules_kept",
+    "family": "migration",
+    "hint": "Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Правила `.todocignore` с маской в первом сегменте не переякорены автоматически.",
+  "fix": "Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/.",
+  "relations": []
+}

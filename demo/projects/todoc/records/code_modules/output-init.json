@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/__init__.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/__init__.py",
+    "loc": 5,
+    "sha256": "sha256:6be85e49c062a5d9cc6bb20b46c02c34fdcc743193e66d48de4fc26330efd857",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-output-envelope"
+    ],
+    "test_files": [
+      "tests/cli/test_saved_plan.py"
+    ],
+    "docstring": "Output serializers: JSON envelope + table/markdown (E10)."
+  },
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики."
+  ],
+  "gotchas": [],
+  "relations": []
+}

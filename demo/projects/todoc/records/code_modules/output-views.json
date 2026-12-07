@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-views",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/views.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/views.py",
+    "loc": 43,
+    "sha256": "sha256:1aca5998474a3580b5bf71f17d5c54d00f0370b355855e4e44f5aedf9a01fbda",
+    "public_symbols": [
+      "mermaid_graph",
+      "project_fields",
+      "selected_fields"
+    ],
+    "imports_internal": [
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_unified_relations.py"
+    ],
+    "docstring": "Shared projection rules for CLI results."
+  },
+  "responsibility": "Общие правила проекции результатов: выбор полей и безопасный Mermaid.",
+  "invariants": [
+    "Метки Mermaid экранируются: ввод не может вставить синтаксис."
+  ],
+  "gotchas": [
+    "`--fields` и `--exclude-fields` вместе — `fields.conflict`; неизвестное поле — `fields.unknown`."
+  ],
+  "relations": []
+}

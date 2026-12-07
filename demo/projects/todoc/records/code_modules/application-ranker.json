@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-ranker",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/ranker.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/ranker.py",
+    "loc": 92,
+    "sha256": "sha256:7ea192a7ee3a0f46e648d3a4c0048b4a87fcd1a10539da90406dbdf98db5d640",
+    "public_symbols": [
+      "FolderConfigBoostRanker",
+      "LexicalRanker",
+      "Ranker",
+      "RankerRegistry",
+      "RankingContext",
+      "TagBoostRanker"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_ranker.py"
+    ],
+    "docstring": "Composable document ranking (stage 13)."
+  },
+  "responsibility": "Компонуемое ранжирование документов: лексическая база и аддитивные бусты тегов и конфигов папок.",
+  "invariants": [
+    "Базовый счёт: попадания в заголовок × 10 + число совпавших терминов.",
+    "Цепочка по умолчанию воспроизводит историческое ранжирование точно."
+  ],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

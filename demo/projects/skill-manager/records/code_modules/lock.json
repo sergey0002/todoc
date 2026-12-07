@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-lock",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/lock.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/lock.py",
+    "loc": 128,
+    "sha256": "sha256:b4ff509ee58fc3bcdd97bba8767776119f52e744d915c32761162580c0f7b236",
+    "public_symbols": [
+      "LockEntry",
+      "lock_path",
+      "read_lock",
+      "read_mounts",
+      "write_lock",
+      "write_mounts"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-scan"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_install.py",
+      "packages/skill-manager/tests/test_install_edges.py",
+      "packages/skill-manager/tests/test_lock_mounts.py",
+      "packages/skill-manager/tests/test_project.py",
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_rules.py",
+      "packages/skill-manager/tests/test_scanners.py",
+      "packages/skill-manager/tests/test_state.py"
+    ],
+    "docstring": "Lock file of installed skills: ``<vault>/.skill-manager/lock.json``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

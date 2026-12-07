@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-not-selected",
+  "entity_type": "diagnostic_code",
+  "title": "project.not_selected",
+  "program": "todoc",
+  "facts": {
+    "code": "project.not_selected",
+    "family": "project",
+    "hint": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Запись в раскладке projects без выбранного проекта-фокуса.",
+  "fix": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
+  "relations": []
+}

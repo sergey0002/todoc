@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-code-changed",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.code_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.code_changed",
+    "family": "staleness",
+    "hint": "Документ называет файлы, изменённые в диапазоне коммитов, а сам не менялся: сверьте описание с кодом и обновите документ (или убедитесь, что он по-прежнему верен).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Документ ссылается на файлы, изменённые в диапазоне коммитов, а сам не менялся.",
+  "fix": "Документ называет файлы, изменённые в диапазоне коммитов, а сам не менялся: сверьте описание с кодом и обновите документ (или убедитесь, что он по-прежнему верен).",
+  "relations": []
+}

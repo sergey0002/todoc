@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-state-unknown-key",
+  "entity_type": "diagnostic_code",
+  "title": "state.unknown_key",
+  "program": "todoc",
+  "facts": {
+    "code": "state.unknown_key",
+    "family": "state",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/state.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ключ вне белого списка стейта.",
+  "fix": "Используйте ключ из списка в сообщении (`context.current_project`, `log.level`, …).",
+  "relations": []
+}

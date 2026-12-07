@@ -10,7 +10,7 @@ from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, resolve_pointer
 from todoc.adapters.formats.markdown import heading_path_for, parse_markdown
 from todoc.errors import TodocError, EXIT_USAGE, ValidationError
-from todoc.domain.projects import project_of
+from todoc.domain.projects import project_of, project_relative
 from todoc.application.paging import page
 from todoc.application.visibility import select
 from todoc.application.filters import (
@@ -34,8 +34,9 @@ SECTION_MAX_LINES = 40
 
 
 def document_origin(doc: dict[str, Any]) -> str:
-    """Distinguish authored documents from JSON mirrors under records/documents."""
-    if doc["format"] == "json" and doc["path"].startswith("records/"):
+    """Distinguish authored documents from JSON mirrors under records/ (also inside a project)."""
+    path = project_relative(doc["path"]) or doc["path"]
+    if doc["format"] == "json" and path.startswith("records/"):
         return "record"
     return "document"
 

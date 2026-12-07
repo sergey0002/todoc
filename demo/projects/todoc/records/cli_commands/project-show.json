@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-project-show",
+  "entity_type": "cli_command",
+  "title": "todoc project show",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "project",
+      "show"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Текущее окно чтения: раскладка, фокус, активные проекты и источник (env, state, default).",
+    "deprecated": false,
+    "sha256": "sha256:7aedbee6e015f703d7beb3451eaa3d05371851b440b0c351b2dde367239f2cf5"
+  },
+  "purpose": "Узнать текущее окно чтения: раскладку, фокус, активные проекты и источник настройки.",
+  "examples": [],
+  "relations": []
+}

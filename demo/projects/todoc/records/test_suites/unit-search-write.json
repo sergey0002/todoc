@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-search-write",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_search_write.py",
+  "facts": {
+    "path": "tests/unit/test_search_write.py",
+    "test_count": 42,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write",
+      "code_module:todoc-config",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:8518352e96140f20335bd44f63f8b9831a9da98db4a5dec2456b266f37e406e0"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-004"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-006"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-006"
+      }
+    }
+  ]
+}

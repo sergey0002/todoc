@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-relations-tree",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_relations_tree.py",
+  "facts": {
+    "path": "tests/unit/test_relations_tree.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:b55f59963248e0d8b6707774f188a72727d5363491a53a367a176212707db256"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-004"
+      }
+    }
+  ]
+}

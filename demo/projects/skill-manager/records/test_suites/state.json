@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-state",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_state.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_state.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-project",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-variants"
+    ],
+    "sha256": "sha256:fa98d4a15916d620f5d727946bc7016c8553b89578bc8358ba898d29ea28abf9"
+  },
+  "relations": []
+}

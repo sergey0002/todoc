@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-project-init-layout-switch",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_project_init_layout_switch.py",
+  "facts": {
+    "path": "tests/cli/test_project_init_layout_switch.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:e008d2b585b52f6a979336c0f9408e7446dc1485bee207b17065e8b10cf02663"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-007"
+      }
+    }
+  ]
+}

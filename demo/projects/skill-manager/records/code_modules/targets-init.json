@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-targets-init",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/targets/__init__.py",
+  "layer": "targets",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/targets/__init__.py",
+    "loc": 112,
+    "sha256": "sha256:f5da1141cce68a6d6eb4fbc29dea04146d4a5b907aa90f2420008e1085f77e7a",
+    "public_symbols": [
+      "AgentSpec",
+      "Projection",
+      "Target",
+      "agent_body",
+      "get_target",
+      "target_names",
+      "yaml_value"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-rules",
+      "code_module:skill-manager-targets-claude",
+      "code_module:skill-manager-targets-opencode"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_profile_targets.py",
+      "packages/skill-manager/tests/test_roles.py"
+    ],
+    "docstring": "Harness targets of ``project``: one module per harness, a shared :class:`Target` contract."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-follow-symlinks",
+  "entity_type": "config_option",
+  "title": "follow_symlinks (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "follow_symlinks",
+    "read_in": [
+      "src/todoc/config.py",
+      "src/todoc/service.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

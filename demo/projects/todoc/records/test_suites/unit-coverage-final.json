@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-coverage-final",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_coverage_final.py",
+  "facts": {
+    "path": "tests/unit/test_coverage_final.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-query",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-config",
+      "code_module:todoc-main"
+    ],
+    "sha256": "sha256:d67e674ef5229a84af00f94713ca4a29752c48bbce1bffe73b789a48d7aac71f"
+  },
+  "relations": []
+}

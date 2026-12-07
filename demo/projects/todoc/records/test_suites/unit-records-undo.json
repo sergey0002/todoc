@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-records-undo",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_records_undo.py",
+  "facts": {
+    "path": "tests/unit/test_records_undo.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:1a3b399b10ddbfe78f78788825d27a278cddc1cdccf75d829a85e1a4dfd8db83"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-006"
+      }
+    }
+  ]
+}

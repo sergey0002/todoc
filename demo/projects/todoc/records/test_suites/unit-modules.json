@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-modules",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_modules.py",
+  "facts": {
+    "path": "tests/unit/test_modules.py",
+    "test_count": 18,
+    "imports_internal": [
+      "code_module:todoc-application-modules",
+      "code_module:todoc-composition",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:4a3c968ef68b1466e6e4c4e19b0c95d34c1d98c121b2d600348f335daea17590"
+  },
+  "relations": []
+}

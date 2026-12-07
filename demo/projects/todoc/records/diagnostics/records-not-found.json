@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-records-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "records.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "records.not_found",
+    "family": "records",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ссылка не нашла ровно одну запись.",
+  "fix": "Проверьте id через `records list`.",
+  "relations": []
+}

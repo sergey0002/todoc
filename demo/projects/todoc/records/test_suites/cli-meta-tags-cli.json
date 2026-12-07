@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-meta-tags-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_meta_tags_cli.py",
+  "facts": {
+    "path": "tests/cli/test_meta_tags_cli.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:03aa010d43bdad980fef8a1e4e112f07c2e531a5a5395d2fcde720cc78e127d8"
+  },
+  "relations": []
+}

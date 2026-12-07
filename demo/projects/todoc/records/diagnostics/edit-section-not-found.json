@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-section-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "edit.section_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.section_not_found",
+    "family": "edit",
+    "hint": "Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Раздел для `replace_section` не найден.",
+  "fix": "Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён.",
+  "relations": []
+}

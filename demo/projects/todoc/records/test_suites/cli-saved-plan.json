@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-saved-plan",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_saved_plan.py",
+  "facts": {
+    "path": "tests/cli/test_saved_plan.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-output-init",
+      "code_module:todoc-output-saved-plan"
+    ],
+    "sha256": "sha256:d75595e558ef5a167b910754314040f815f5a324bc0c5c45b6be1822f6571573"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-003"
+      }
+    }
+  ]
+}

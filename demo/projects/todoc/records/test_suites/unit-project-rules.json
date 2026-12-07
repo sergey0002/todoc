@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-project-rules",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_project_rules.py",
+  "facts": {
+    "path": "tests/unit/test_project_rules.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-config",
+      "code_module:todoc-typing-system-resolver"
+    ],
+    "sha256": "sha256:5978f4235fe8a513a49039ee5ae535b2961d00c1faaee1bd8d6a8c7994efbef0"
+  },
+  "relations": []
+}

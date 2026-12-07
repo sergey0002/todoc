@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-portfolio",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_portfolio.py",
+  "facts": {
+    "path": "tests/unit/test_portfolio.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-application-portfolio"
+    ],
+    "sha256": "sha256:dd794060bfa35dcbe409c83727432c2cfb246e207ab842f0eef9d0f55615b85c"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-006"
+      }
+    }
+  ]
+}

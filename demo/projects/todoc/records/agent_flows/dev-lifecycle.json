@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:dev-lifecycle",
+  "entity_type": "agent_flow",
+  "title": "Сквозной флоу разработки",
+  "description": "Фича от идеи до закрытия: идея, папка-домен и план, проверка свежести плана, задачи в папке плана, выполнение по одной, сверка с идеей и догонка пропусков, закрытие одной фразой пользователя. Когда: пользователь просит сделать фичу или довести идею до кода.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "идея",
+    "план",
+    "задачи",
+    "реализация",
+    "проверка полноты",
+    "закрытие"
+  ],
+  "outcomes": [
+    "фича реализована",
+    "микро-правка сделана"
+  ],
+  "tags": [
+    "idea",
+    "plan",
+    "task",
+    "lifecycle",
+    "folderize"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "q-scale",
+        "type": "question",
+        "prompt": "Какой масштаб работы?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "idea"
+        }
+      },
+      {
+        "id": "micro",
+        "type": "subflow",
+        "prompt": "Микро-правка без плана и папок-доменов",
+        "props": {
+          "flow_id": "agent_flow:task-exec"
+        }
+      },
+      {
+        "id": "micro-done",
+        "type": "terminal",
+        "prompt": "Микро-правка сделана; закрыть её можно по фразе пользователя.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "idea",
+        "type": "subflow",
+        "prompt": "Подготовить или найти идею",
+        "props": {
+          "flow_id": "agent_flow:idea-prep"
+        }
+      },
+      {
+        "id": "folderize-idea",
+        "type": "action",
+        "prompt": "Если план будет для одной идеи — разверни её в папку-домен: todoc folderize --root KB --id doc:ideas/<slug>.md (предпросмотр, затем --apply --if-hash). Для плана нескольких идей ничего не переносится.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "draft-plan",
+        "type": "action",
+        "prompt": "Напиши план: одна идея — todoc docs new --root KB --doc-type plan --path ideas/<slug>/plan/<slug>-implementation.md; несколько — --path plan/<slug>.md. Заполни covers, якорь derived_from (todoc stale --root KB --anchor <идея> --section Предложение) и зеркало плана document:<slug> для рёбер задач.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-plan"
+        }
+      },
+      {
+        "id": "q-approve",
+        "type": "question",
+        "prompt": "План готов. Утверждаем?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "mark-planned"
+        }
+      },
+      {
+        "id": "mark-planned",
+        "type": "action",
+        "prompt": "Переведи идею в planned: todoc docs status --root KB --id <идея> --set planned --basis \"<фраза пользователя>\" (предпросмотр, затем --apply --if-hash).",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-transitions"
+        }
+      },
+      {
+        "id": "audit",
+        "type": "subflow",
+        "prompt": "Проверить свежесть плана",
+        "props": {
+          "flow_id": "agent_flow:plan-audit"
+        }
+      },
+      {
+        "id": "make-tasks",
+        "type": "action",
+        "prompt": "Задачам нужно зеркало плана в records/documents/: если его нет, создай (todoc records create --root KB --entity-type document --input-file <файл> --path records/documents/<slug>.json, source_path — путь плана). План нескольких идей разверни в папку: todoc folderize --root KB --id <план>. Создай задачи в папке плана: todoc records create --root KB --entity-type task --input-file <файл> --path <папка плана>/tasks/<задача>.json, ребро implements на зеркало плана; у плана вне папки (создан до флоу, folderize сменил бы его id) задачи — в tasks/. Плану поставь in_progress: todoc docs status --root KB --id <план> --set in_progress --apply.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-plan"
+        }
+      },
+      {
+        "id": "exec",
+        "type": "subflow",
+        "prompt": "Выполнить следующую задачу",
+        "props": {
+          "flow_id": "agent_flow:task-exec"
+        }
+      },
+      {
+        "id": "q-open",
+        "type": "question",
+        "prompt": "Остались невыполненные задачи: записи без stage: verified (todoc records list --root KB --within <папка задач> --entity-type task) или задачи раздела «5. Задачи» плана с неотмеченными шагами, для которых записи ещё нет?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "completeness",
+        "type": "action",
+        "prompt": "Сверь построчно «Суть» и «Предложение» идеи, «1. Критерии успеха» и «6. Definition of Done» плана с кодом, тестами и документацией; найди TODO/TBD и забытые счётчики; todoc stale --root KB --path <папка плана>.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-gaps",
+        "type": "question",
+        "prompt": "Сверка нашла пропуски или расхождения с идеей?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "add-tasks",
+        "type": "action",
+        "prompt": "Создай задачи на каждый пропуск в той же папке плана (todoc records create … --path <папка плана>/tasks/<задача>.json) и запиши их в план.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-plan"
+        }
+      },
+      {
+        "id": "doc-sync",
+        "type": "subflow",
+        "prompt": "Синхронизировать документацию кода, если задачи меняли src/ (факты, устаревшая проза, гейты); без изменений кода шаг проходится сразу.",
+        "props": {
+          "flow_id": "agent_flow:todoc-doc-sync"
+        }
+      },
+      {
+        "id": "q-close",
+        "type": "question",
+        "prompt": "Сводка готовности в 4 пунктах: что сделано, проверки, отклонения, что осталось вне скоупа. Закрываем?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "close"
+        }
+      },
+      {
+        "id": "close",
+        "type": "action",
+        "prompt": "С фразой пользователя: каждой задаче todoc records status --root KB --id <задача> --set done --basis \"<фраза>\"; плану и идее todoc docs status --root KB --id <план> --id <идея> --set done --basis \"<фраза>\"; обнови state/, HOME.md и счётчики; todoc sync --root KB --apply <пути>.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/todoc-transitions"
+        }
+      },
+      {
+        "id": "implemented",
+        "type": "terminal",
+        "prompt": "Фича реализована, план и идея закрыты.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "q-scale",
+        "to": "idea",
+        "priority": 1,
+        "when": "фича",
+        "hint": "нужны идея, план и задачи"
+      },
+      {
+        "from": "q-scale",
+        "to": "micro",
+        "priority": 2,
+        "when": "микро-правка в 1–2 файла",
+        "hint": "без плана и папок"
+      },
+      {
+        "from": "micro",
+        "to": "micro-done",
+        "priority": 1
+      },
+      {
+        "from": "idea",
+        "to": "folderize-idea",
+        "priority": 1
+      },
+      {
+        "from": "folderize-idea",
+        "to": "draft-plan",
+        "priority": 1
+      },
+      {
+        "from": "draft-plan",
+        "to": "q-approve",
+        "priority": 1
+      },
+      {
+        "from": "q-approve",
+        "to": "mark-planned",
+        "priority": 1,
+        "when": "утвердить"
+      },
+      {
+        "from": "q-approve",
+        "to": "draft-plan",
+        "priority": 2,
+        "when": "нужны правки"
+      },
+      {
+        "from": "mark-planned",
+        "to": "audit",
+        "priority": 1
+      },
+      {
+        "from": "audit",
+        "to": "make-tasks",
+        "priority": 1,
+        "when": "план свежий или дрейф принят"
+      },
+      {
+        "from": "audit",
+        "to": "draft-plan",
+        "priority": 2,
+        "when": "пересобрать план"
+      },
+      {
+        "from": "make-tasks",
+        "to": "exec",
+        "priority": 1
+      },
+      {
+        "from": "exec",
+        "to": "q-open",
+        "priority": 1,
+        "when": "задача проверена"
+      },
+      {
+        "from": "exec",
+        "to": "audit",
+        "priority": 2,
+        "when": "нужен аудит плана"
+      },
+      {
+        "from": "q-open",
+        "to": "exec",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-open",
+        "to": "completeness",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "completeness",
+        "to": "q-gaps",
+        "priority": 1
+      },
+      {
+        "from": "q-gaps",
+        "to": "add-tasks",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-gaps",
+        "to": "doc-sync",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "doc-sync",
+        "to": "q-close",
+        "priority": 1
+      },
+      {
+        "from": "add-tasks",
+        "to": "exec",
+        "priority": 1
+      },
+      {
+        "from": "q-close",
+        "to": "close",
+        "priority": 1,
+        "when": "закрыть план, идею и задачи"
+      },
+      {
+        "from": "q-close",
+        "to": "add-tasks",
+        "priority": 2,
+        "when": "доработать"
+      },
+      {
+        "from": "close",
+        "to": "implemented",
+        "priority": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-refresh-demo-state",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_refresh_demo_state.py",
+  "facts": {
+    "path": "tests/unit/test_refresh_demo_state.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:8f086189ecc03bbffc8dc5465fc35e5c865c857601d832cc7f908a77aa97658b",
+    "removed": true
+  },
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-types-config-002",
+  "entity_type": "requirement",
+  "title": "req-002: закрытый набор статусов",
+  "capability": "capability:todoc-types-config",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/types-config/spec.md",
+  "source_anchor": "requirement-req-002-закрытый-набор-статусов",
+  "statement": "`allowed_statuses` типа SHALL ограничивать статус: `validate` даёт `docs.status_not_allowed`, `docs status --set` и `docs new` отказывают до записи.",
+  "acceptance": [
+    "test_status_outside_set_is_diagnostic, test_status_inside_set_is_clean, test_doc_without_status_is_valid, test_type_without_allowed_statuses_keeps_status_free, test_status_check_is_markdown_only"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

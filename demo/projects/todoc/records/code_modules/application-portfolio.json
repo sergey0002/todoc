@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-portfolio",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/portfolio.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/portfolio.py",
+    "loc": 298,
+    "sha256": "sha256:e88362822ad32af2009869342001748493fc8c8d2012a3deb1fd6151322d3b15",
+    "public_symbols": [
+      "build_portfolio",
+      "coverage_is_empty",
+      "wave_candidates",
+      "wave_cards_failing",
+      "wave_report"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-documents",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "test_files": [
+      "tests/unit/test_portfolio.py",
+      "tests/unit/test_roadmap_doc_type.py",
+      "tests/unit/test_wave_cli_helpers.py"
+    ],
+    "docstring": "Cross-type status overview of plans and ideas (``todoc plan portfolio``, BUG-069)."
+  },
+  "responsibility": "`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн.",
+  "invariants": [
+    "Каждый тип отображает свои статусы на общие фазы через `status_phases`.",
+    "Раздел покрытия только сообщает о расхождениях, статусы не меняет."
+  ],
+  "gotchas": [
+    "Статус без фазы — `portfolio.unmapped_status`; ссылка на неизвестную волну — `portfolio.unknown_wave_dependency`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

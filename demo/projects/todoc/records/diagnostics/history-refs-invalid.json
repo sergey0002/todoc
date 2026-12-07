@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-refs-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "history.refs_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "history.refs_invalid",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл ссылок журнала (`refs.json`, метки) не проходит схему.",
+  "fix": "Восстановите `refs.json` из резервной копии или удалите повреждённую метку.",
+  "relations": []
+}

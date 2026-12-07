@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-search-muted",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_search_muted.py",
+  "facts": {
+    "path": "tests/unit/test_search_muted.py",
+    "test_count": 1,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:a943c9326232e3880fe822a1ea1b0849bcc8de045f5ecbcf3ec7ff02c4554ac8"
+  },
+  "relations": []
+}

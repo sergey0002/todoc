@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-target-missing",
+  "entity_type": "diagnostic_code",
+  "title": "write.target_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "write.target_missing",
+    "family": "write",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Цели правки не существует.",
+  "fix": "Проверьте путь; новый файл создаёт `docs new`/`records create`.",
+  "relations": []
+}

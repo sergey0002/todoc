@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-namespace-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "query.namespace_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "query.namespace_mismatch",
+    "family": "query",
+    "hint": "Для doc_type используйте docs list (обзор по статусам, origin и полям) или docs search. Список объявленных типов даёт types list.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Запросу записей передан тип документа.",
+  "fix": "Для doc_type используйте docs list (обзор по статусам, origin и полям) или docs search. Список объявленных типов даёт types list.",
+  "relations": []
+}

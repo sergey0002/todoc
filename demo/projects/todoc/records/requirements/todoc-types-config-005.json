@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-types-config-005",
+  "entity_type": "requirement",
+  "title": "req-005: ассеты типа",
+  "capability": "capability:todoc-types-config",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/types-config/spec.md",
+  "source_anchor": "requirement-req-005-ассеты-типа",
+  "statement": "Тип SHALL иметь папку с `type.json`, необязательными `schema.json`, шаблоном и `prompts/`; `check-config` сообщает об объявленном, но отсутствующем ассете (`config.template_missing`, `config.schema_missing`, `config.prompt_missing`).",
+  "acceptance": [
+    "test_template_file_undeclared_and_malformed, test_template_file_relative_and_absolute, test_prompt_files_defaults_to_prompts_dir, test_prompt_files_declared_paths, test_render_template_leaves_unknown_placeholders"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

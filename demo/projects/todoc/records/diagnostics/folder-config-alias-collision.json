@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-alias-collision",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.alias_collision",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.alias_collision",
+    "family": "folder",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folder_config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Один алиас объявлен в нескольких папках.",
+  "fix": "Оставьте алиас у одной папки (`.config.json`), другим дайте свои.",
+  "relations": []
+}

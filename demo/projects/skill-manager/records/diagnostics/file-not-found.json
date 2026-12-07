@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-file-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "file.not_found",
+  "program": "skill-manager",
+  "facts": {
+    "code": "file.not_found",
+    "family": "file",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/evals.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

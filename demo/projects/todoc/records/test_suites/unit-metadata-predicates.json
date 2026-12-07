@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-metadata-predicates",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_metadata_predicates.py",
+  "facts": {
+    "path": "tests/unit/test_metadata_predicates.py",
+    "test_count": 18,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-filters",
+      "code_module:todoc-application-metadata-patch",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-document-metadata"
+    ],
+    "sha256": "sha256:52618b22628365298b2eebcce0f9349ebc986992b7af5f8d5fdd3ef5ef59e720"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-006"
+      }
+    }
+  ]
+}

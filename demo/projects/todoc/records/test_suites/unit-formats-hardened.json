@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-formats-hardened",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_formats_hardened.py",
+  "facts": {
+    "path": "tests/unit/test_formats_hardened.py",
+    "test_count": 56,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:f4213e70f160ca6bbee9bdef2294532b06a5b679f1548fe4ba267a859417a7af"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-formats-002"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-range-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "history.range_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "history.range_conflict",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл менялся после откатываемой ревизии — откат сотрёт более поздние правки.",
+  "fix": "Посмотрите `todoc diff`; если откат нужен — подтвердите его, иначе откатите более позднюю ревизию.",
+  "relations": []
+}

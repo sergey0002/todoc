@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-validation-failed",
+  "entity_type": "diagnostic_code",
+  "title": "move.validation_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "move.validation_failed",
+    "family": "move",
+    "hint": "Виртуальное состояние переноса/отката не прошло валидацию. Устраните указанные причины (включая новые входящие ссылки при revert), затем запросите preview.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Состояние после переноса или отката не прошло валидацию.",
+  "fix": "Виртуальное состояние переноса/отката не прошло валидацию. Устраните указанные причины (включая новые входящие ссылки при revert), затем запросите preview.",
+  "relations": []
+}

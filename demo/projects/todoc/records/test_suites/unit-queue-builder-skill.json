@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-queue-builder-skill",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_queue_builder_skill.py",
+  "facts": {
+    "path": "tests/unit/test_queue_builder_skill.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:473b993ca056128aa2bddcc037a01112dbaafb56b4f532dd621af33ab5a55e65"
+  },
+  "relations": []
+}

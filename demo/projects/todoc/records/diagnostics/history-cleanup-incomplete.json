@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-cleanup-incomplete",
+  "entity_type": "diagnostic_code",
+  "title": "history.cleanup_incomplete",
+  "program": "todoc",
+  "facts": {
+    "code": "history.cleanup_incomplete",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`history gc` удалил только часть запланированных снимков.",
+  "fix": "Повторите `history gc` с предпросмотром; проверьте права на `.todoc/history/objects/`.",
+  "relations": []
+}

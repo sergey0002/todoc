@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-evidence-missing",
+  "entity_type": "diagnostic_code",
+  "title": "queue.evidence_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.evidence_missing",
+    "family": "queue",
+    "hint": "Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Нет summary или локального evidence для завершения этапа.",
+  "fix": "Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения.",
+  "relations": []
+}

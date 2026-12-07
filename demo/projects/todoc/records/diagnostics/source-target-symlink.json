@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-source-target-symlink",
+  "entity_type": "diagnostic_code",
+  "title": "source.target_symlink",
+  "program": "todoc",
+  "facts": {
+    "code": "source.target_symlink",
+    "family": "source",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/source_commit.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В пути записи есть симлинк.",
+  "fix": "Пишите по физическому пути внутри DATA_ROOT.",
+  "relations": []
+}

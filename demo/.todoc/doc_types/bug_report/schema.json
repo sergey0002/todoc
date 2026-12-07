@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bug_report metadata",
+  "type": "object",
+  "properties": {
+    "tokens_extra_est": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Оценка лишних токенов агента из-за дефекта."
+    }
+  }
+}

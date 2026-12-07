@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-no-fixes",
+  "entity_type": "diagnostic_code",
+  "title": "fix.no_fixes",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.no_fixes",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "У диагностики нет предложенных исправлений.",
+  "fix": "Исправьте вручную по сообщению диагностики.",
+  "relations": []
+}

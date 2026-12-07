@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-write-failed",
+  "entity_type": "diagnostic_code",
+  "title": "move.write_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "move.write_failed",
+    "family": "move",
+    "hint": "Запись источников не завершилась; обработанный rollback восстановил прежние байты. Проверьте доступ/место и получите новый preview.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Запись файлов переноса не завершилась; откат восстановил байты.",
+  "fix": "Запись источников не завершилась; обработанный rollback восстановил прежние байты. Проверьте доступ/место и получите новый preview.",
+  "relations": []
+}

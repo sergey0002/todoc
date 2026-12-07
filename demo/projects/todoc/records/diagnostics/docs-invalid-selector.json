@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-invalid-selector",
+  "entity_type": "diagnostic_code",
+  "title": "docs.invalid_selector",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.invalid_selector",
+    "family": "docs",
+    "hint": "Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/documents.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Селектор не подходит к формату файла (например `--section` для CSV).",
+  "fix": "Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV.",
+  "relations": []
+}

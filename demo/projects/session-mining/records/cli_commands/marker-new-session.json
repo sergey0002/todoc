@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-marker-new-session",
+  "entity_type": "cli_command",
+  "title": "session-mining marker new-session",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "marker",
+      "new-session"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Print a fresh session marker line.",
+    "deprecated": false,
+    "sha256": "sha256:ccfc94bda9a8eec5550ccba2a568deb0562a64d7fa326a7d94b08118b73b2404"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

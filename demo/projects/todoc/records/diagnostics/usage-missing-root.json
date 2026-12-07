@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-missing-root",
+  "entity_type": "diagnostic_code",
+  "title": "usage.missing_root",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.missing_root",
+    "family": "usage",
+    "hint": "Передайте --root с путём к датасету.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/service.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Нет `--root`, и `TODOC_ROOT` не задан.",
+  "fix": "Передайте --root с путём к датасету.",
+  "relations": []
+}

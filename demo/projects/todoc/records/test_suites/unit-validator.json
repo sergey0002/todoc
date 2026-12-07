@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-validator",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_validator.py",
+  "facts": {
+    "path": "tests/unit/test_validator.py",
+    "test_count": 17,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:4a0a954ccaa5507d31a8e486b02c1dd99336c453d63b1fa3752c1d2e99099e60"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-004"
+      }
+    }
+  ]
+}

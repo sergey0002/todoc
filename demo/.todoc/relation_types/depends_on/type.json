@@ -1,18 +1,20 @@
 {
   "schema_version": 1,
   "type_id": "depends_on",
-  "version": "0.1",
+  "version": "0.2",
   "kind": "relation_type",
-  "description": "X зависит от Y: флоу/эндпоинт/контекст/релиз зависят от внешней зависимости.",
+  "description": "X зависит от Y: флоу/эндпоинт/контекст/релиз зависят от внешней зависимости. Код: code_module → code_module (внутренний импорт).",
   "endpoints": {
     "source": [
       "flow",
       "api_endpoint",
       "bounded_context",
-      "release"
+      "release",
+      "code_module"
     ],
     "target": [
-      "dependency"
+      "dependency",
+      "code_module"
     ]
   }
 }

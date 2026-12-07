@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-coverage-gaps",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_coverage_gaps.py",
+  "facts": {
+    "path": "tests/cli/test_cli_coverage_gaps.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-write",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:9b07bc2fd58e7ba1f4e7451492367bedc1cbaf9900293aa67eeb941d09525dda"
+  },
+  "relations": []
+}

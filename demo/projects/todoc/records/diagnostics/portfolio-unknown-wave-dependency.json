@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-portfolio-unknown-wave-dependency",
+  "entity_type": "diagnostic_code",
+  "title": "portfolio.unknown_wave_dependency",
+  "program": "todoc",
+  "facts": {
+    "code": "portfolio.unknown_wave_dependency",
+    "family": "portfolio",
+    "hint": "Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/portfolio.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`depends_on_waves` не находит план волны.",
+  "fix": "Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой.",
+  "relations": []
+}

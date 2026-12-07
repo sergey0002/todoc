@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-layout-outside-projects",
+  "entity_type": "diagnostic_code",
+  "title": "layout.outside_projects",
+  "program": "todoc",
+  "facts": {
+    "code": "layout.outside_projects",
+    "family": "layout",
+    "hint": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Файл в раскладке projects лежит вне `projects/`.",
+  "fix": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore.",
+  "relations": []
+}

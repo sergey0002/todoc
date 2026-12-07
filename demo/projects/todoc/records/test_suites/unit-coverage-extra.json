@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-coverage-extra",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_coverage_extra.py",
+  "facts": {
+    "path": "tests/unit/test_coverage_extra.py",
+    "test_count": 62,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-csvfmt",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-query",
+      "code_module:todoc-application-read",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write",
+      "code_module:todoc-config",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-service",
+      "code_module:todoc-typing-system-descriptors",
+      "code_module:todoc-typing-system-resolver"
+    ],
+    "sha256": "sha256:c67b38499908183fe070bf1da9082664e5dd0693e01ff701151b51cd97e815bc"
+  },
+  "relations": []
+}

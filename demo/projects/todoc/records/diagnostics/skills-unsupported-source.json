@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-unsupported-source",
+  "entity_type": "diagnostic_code",
+  "title": "skills.unsupported_source",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.unsupported_source",
+    "family": "skills",
+    "hint": "В источнике есть не обычный файл (сокет, устройство). Скопируйте только папку скила с обычными файлами.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "В источнике скила есть не обычные файлы.",
+  "fix": "В источнике есть не обычный файл (сокет, устройство). Скопируйте только папку скила с обычными файлами.",
+  "relations": []
+}

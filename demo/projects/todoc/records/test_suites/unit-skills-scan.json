@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-skills-scan",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_skills_scan.py",
+  "facts": {
+    "path": "tests/unit/test_skills_scan.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-application-skills"
+    ],
+    "sha256": "sha256:4253e0f5ffea78646eb5128c61e852133947aa94d2dda59d9436f16210cf35fa"
+  },
+  "relations": []
+}

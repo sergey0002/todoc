@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-graph-dangling",
+  "entity_type": "diagnostic_code",
+  "title": "queue.graph_dangling",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.graph_dangling",
+    "family": "queue",
+    "hint": "Исправьте from/to ребра: оба этапа должны существовать в tree.nodes.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Ребро ссылается на несуществующий этап.",
+  "fix": "Исправьте from/to ребра: оба этапа должны существовать в tree.nodes.",
+  "relations": []
+}

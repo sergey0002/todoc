@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-order",
+  "entity_type": "config_option",
+  "title": "order (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "order",
+    "read_in": [
+      "src/todoc/application/changes.py",
+      "src/todoc/application/context.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/read.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/tree_projection.py",
+      "src/todoc/cli.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-dependency-incomplete",
+  "entity_type": "diagnostic_code",
+  "title": "queue.dependency_incomplete",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.dependency_incomplete",
+    "family": "queue",
+    "hint": "Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Зависимости (`requires`) этапа не завершены.",
+  "fix": "Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires.",
+  "relations": []
+}

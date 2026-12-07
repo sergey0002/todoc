@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-available",
+  "entity_type": "diagnostic_code",
+  "title": "flows.available",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.available",
+    "family": "flows",
+    "hint": "У типа этого объекта есть агентные флоу (поле flows дескриптора). Предложите пользователю пройти подходящий: todoc flows step --id <flow> --save-cursor.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "У типа объекта есть агентные флоу (поле `flows` дескриптора) — подсказка, не ошибка.",
+  "fix": "У типа этого объекта есть агентные флоу (поле flows дескриптора). Предложите пользователю пройти подходящий: todoc flows step --id <flow> --save-cursor.",
+  "relations": []
+}

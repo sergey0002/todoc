@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:comparative-audit",
+  "entity_type": "document",
+  "title": "Comparative audit: статический аудит Agent Skills",
+  "source_path": "projects/todoc/.research/comparative-audit.md",
+  "doc_type": "research_report",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/research/knowledge-base-comparative-audit.md",
+  "lines": 126,
+  "tags": [
+    "copied",
+    "research-report",
+    "ru"
+  ],
+  "relations": []
+}

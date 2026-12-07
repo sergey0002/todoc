@@ -15,7 +15,7 @@ from todoc.cli import cli
 from todoc.config import init_dataset
 
 REPO = Path(__file__).resolve().parents[2]
-SKILL_DIR = REPO / 'demo' / 'skills' / 'process' / 'queue-builder'
+SKILL_DIR = REPO / 'demo' / 'projects' / 'core' / 'harness' / 'skills' / 'process' / 'queue-builder'
 SKILL = SKILL_DIR / 'SKILL.md'
 REFERENCE = SKILL_DIR / 'references' / 'requests.md'
 _SPAN = re.compile(r'`([^`\n]+)`')
@@ -79,7 +79,7 @@ def vault(tmp_path, monkeypatch):
     root.mkdir()
     init_dataset(root, dataset_id='dataset-builder')
     (root / 'skills' / 'process').mkdir(parents=True)
-    shutil.copy(REPO / 'demo' / 'skills' / 'process' / '.config.json', root / 'skills' / 'process')
+    shutil.copy(REPO / 'demo' / 'projects' / 'core' / 'harness' / 'skills' / 'process' / '.config.json', root / 'skills' / 'process')
     shutil.copytree(SKILL_DIR, root / 'skills' / 'process' / 'queue-builder')
     return root
 
@@ -100,7 +100,7 @@ def test_builder_skill_is_discoverable(vault):
         assert [skill['path'] for skill in tree['skills']] == ['process/queue-builder'] and not tree['truncated']
     body = _ok(vault, 'skills', 'read', '--path', 'process/queue-builder/SKILL.md')
     assert body['truncated'] is False and body['hash'].startswith('sha256:')
-    reference = _ok(vault, 'docs', 'read', '--id', 'doc:skills/process/queue-builder/references/requests.md',
+    reference = _ok(vault, 'docs', 'read', '--id', _front_matter(REFERENCE.read_text(encoding='utf-8'))['id'],
                     '--budget', '8000')
     assert reference['truncated'] is False
     assert 'process/queue-builder' in _text(REPO / 'SKILL.md')               # routing from the root skill

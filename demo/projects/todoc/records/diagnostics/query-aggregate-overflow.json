@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-aggregate-overflow",
+  "entity_type": "diagnostic_code",
+  "title": "query.aggregate_overflow",
+  "program": "todoc",
+  "facts": {
+    "code": "query.aggregate_overflow",
+    "family": "query",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/query.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Агрегат вышел за допустимый числовой диапазон.",
+  "fix": "Сузьте группу или агрегируйте другую метрику.",
+  "relations": []
+}

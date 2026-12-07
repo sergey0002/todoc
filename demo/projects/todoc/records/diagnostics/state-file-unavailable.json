@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-state-file-unavailable",
+  "entity_type": "diagnostic_code",
+  "title": "state.file_unavailable",
+  "program": "todoc",
+  "facts": {
+    "code": "state.file_unavailable",
+    "family": "state",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/state.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл стейта повреждён (нет объекта с `vars`).",
+  "fix": "Восстановите `.todoc/state.json` или удалите его — стейт создастся заново.",
+  "relations": []
+}

@@ -802,6 +802,8 @@
   "project.not_selected": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
   "project.core_readonly": "core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core.",
   "project.all_projects_readonly": "--all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply.",
+  "project.layout_switch": "Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch.",
+  "sync.preview_only": "Это предпросмотр: файлы, история и индекс не изменены. Чтобы финализировать правку (updated, история, индекс, валидация), повторите команду с --apply — она есть в next_actions.",
   "project.outside_projects": "В раскладке projects новые файлы создаются только внутри projects/<slug>/. Укажите путь внутри проекта или перенесите плоский контент: todoc project migrate-flat --into <slug>.",
   "layout.already_projects": "Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>.",
   "layout.explicit_flat": "В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat.",

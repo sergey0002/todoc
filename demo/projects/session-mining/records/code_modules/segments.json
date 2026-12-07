@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-segments",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/segments.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/segments.py",
+    "loc": 67,
+    "sha256": "sha256:dfea9887bc3aa73fe210c14f62fa943b27f99690da2fb514d45340f21bf34db2",
+    "public_symbols": [
+      "find_segments"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-metrics",
+      "code_module:session-mining-tokens"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_draft.py"
+    ],
+    "docstring": "Candidate segments of a session with a verdict ``success | failure | unknown``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-replan-required",
+  "entity_type": "diagnostic_code",
+  "title": "queue.replan_required",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.replan_required",
+    "family": "queue",
+    "hint": "Результатом этапа уже воспользовались последующие шаги или этап начат. Не переписывайте прошлое: добавьте новые этапы с repeat_of через queues edit.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Результатом этапа уже воспользовались или этап начат — менять его нельзя.",
+  "fix": "Результатом этапа уже воспользовались последующие шаги или этап начат. Не переписывайте прошлое: добавьте новые этапы с repeat_of через queues edit.",
+  "relations": []
+}

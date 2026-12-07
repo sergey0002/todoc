@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-jsonio",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/jsonio.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/jsonio.py",
+    "loc": 36,
+    "sha256": "sha256:66a7eca7b5e050d9bc5f73f93597512a99f0e130584194ede1a7b2ac72a88318",
+    "public_symbols": [
+      "digest",
+      "dumps",
+      "dumps_lines",
+      "load_json",
+      "load_lines"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/session-mining/tests/test_basics.py",
+      "packages/session-mining/tests/test_e2e_kilo.py"
+    ],
+    "docstring": "Deterministic JSON and text helpers: same input, same bytes."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

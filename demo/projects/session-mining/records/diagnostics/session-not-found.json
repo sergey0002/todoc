@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-session-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "session.not_found",
+  "program": "session-mining",
+  "facts": {
+    "code": "session.not_found",
+    "family": "session",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/drivers/kilo.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

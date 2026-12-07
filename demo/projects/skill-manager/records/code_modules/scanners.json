@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-scanners",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/scanners.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/scanners.py",
+    "loc": 187,
+    "sha256": "sha256:1d39de164003ed7bc01ed6cbd102fbd294fc192146aa3c257d43934146b5cc4f",
+    "public_symbols": [
+      "Finding",
+      "ScanResult",
+      "Scanner",
+      "at_least",
+      "blocking",
+      "findings_rows",
+      "parse_sarif",
+      "parse_scanners",
+      "run_scanner",
+      "run_scanners"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_scanners.py"
+    ],
+    "docstring": "External security scanners: a signal in the install plan, not a gate of trust."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

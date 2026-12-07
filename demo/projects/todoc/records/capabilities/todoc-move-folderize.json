@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-move-folderize",
+  "entity_type": "capability",
+  "title": "перенос документов и folderize",
+  "spec_path": "projects/todoc/specs/move-folderize/spec.md",
+  "summary": "docs move с пересчётом ссылок и откатом, folderize сущности в папку с .config.json, todoc tree по типам.",
+  "relations": []
+}

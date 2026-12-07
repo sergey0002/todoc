@@ -1,6 +1,6 @@
 # Создание: `spec_doc`
 
-Capability-спека в нотации OpenSpec: SHALL-требования и WHEN/THEN-сценарии; дельта требований — в записи change (requirements_delta).
+Capability-спека (OpenSpec + Spec Kit): пользовательские истории с приоритетом, SHALL-требования с ID req-NNN (каждое — запись requirement), WHEN/THEN-сценарии, критерии успеха; маркер [NEEDS CLARIFICATION: …] запрещён в status: active.
 
 ## Как создавать
 
@@ -13,13 +13,20 @@ Capability-спека в нотации OpenSpec: SHALL-требования и 
    todoc validate --root KB --all   # 0 диагностик
    ```
 
-3. Наполнить тело по шаблону (`.todoc/doc_types/spec-doc/template.md`):
+3. Наполнить тело по шаблону (`.todoc/doc_types/spec_doc/template.md`):
    заменить плейсхолдеры фактами, комментарии-подсказки удалить.
    Правка после создания — прямую правку файла + `todoc sync --apply --root KB <путь>`,
    чтение назад — `docs read --section ...`.
 
 - **Нотация SHALL**: требование формулируется нормативно и проверяемо;
   сценарий — WHEN/THEN с наблюдаемым THEN.
+- **Только факт**: требование описывает текущее поведение (источник — `state/NN`, тест,
+  `--help`), а не желаемое; у каждого `### Requirement: req-NNN — …` — запись
+  `requirement` (`records create --entity-type requirement`) с `source_path`/`source_anchor`
+  на эту секцию и ребро `verifies` от `test_suite`.
+- **Обязательные разделы v0.2**: `## Пользовательские истории` (P1/P2/P3), `## Требования`,
+  `## Сценарии`, `## Критерии успеха`, `## Открытые вопросы`.
+- `[NEEDS CLARIFICATION: …]` допустим только пока `status: draft`.
 
 ## Запрещённые заглушки
 

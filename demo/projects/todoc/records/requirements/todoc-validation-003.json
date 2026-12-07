@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-validation-003",
+  "entity_type": "requirement",
+  "title": "req-003: форма диагностики",
+  "capability": "capability:todoc-validation",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/validation/spec.md",
+  "source_anchor": "requirement-req-003-форма-диагностики",
+  "statement": "Каждая диагностика SHALL содержать `code`, `severity`, `path`, `message`; диагностика валидатора дополнительно — `dataset_id`, стабильный `id`, `location` (строка и колонка или JSON Pointer) и `evidence`.",
+  "acceptance": [
+    "test_pointer_key_takes_last_named_segment, test_validate_relations_reports_lines_when_texts_given, test_validate_relations_without_texts_keeps_pointer_only"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-journal-truncated-line",
+  "entity_type": "diagnostic_code",
+  "title": "history.journal_truncated_line",
+  "program": "todoc",
+  "facts": {
+    "code": "history.journal_truncated_line",
+    "family": "history",
+    "hint": "Последняя строка журнала требует проверки. Сохрани исходный журнал перед восстановлением.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Последняя строка журнала обрезана (прерванная запись).",
+  "fix": "Последняя строка журнала требует проверки. Сохрани исходный журнал перед восстановлением.",
+  "relations": []
+}

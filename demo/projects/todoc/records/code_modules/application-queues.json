@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queues",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queues.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queues.py",
+    "loc": 437,
+    "sha256": "sha256:5bd3514d8c9201bd6e11eba9006351940c723406da616364c1226c188ef630e5",
+    "public_symbols": [
+      "QueueFailure",
+      "QueueInstallPlan",
+      "QueuePlan",
+      "TypeBundle",
+      "apply_queue_operation",
+      "apply_queue_type_install",
+      "plan_queue_operation",
+      "plan_queue_type_install",
+      "queue_change_id",
+      "read_queue",
+      "request_digest",
+      "serialize_queue"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-application-agent-flows",
+      "code_module:todoc-application-fingerprint",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-queue-assets",
+      "code_module:todoc-application-queue-bindings",
+      "code_module:todoc-application-queue-execution",
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_queues.py",
+      "tests/cli/test_flows_cli.py",
+      "tests/unit/test_queue_assets.py",
+      "tests/unit/test_queue_write.py"
+    ],
+    "docstring": "Queue application orchestration: type install, reads, planner and apply."
+  },
+  "responsibility": "Оркестрация очередей: установка типа, чтение, планирование перехода и применение под блокировкой очереди.",
+  "invariants": [
+    "Планирование детерминировано и без побочных эффектов (без блокировок, кэша, индекса, истории).",
+    "Применение пересчитывает план под блокировкой, проставляет одно время UTC и коммитит одно изменение с одним событием истории.",
+    "Идемпотентность — локальная, через квитанции, а не exactly-once внешних эффектов."
+  ],
+  "gotchas": [
+    "Пользовательский бандл типа никогда не перезаписывается; совпадающий — no-op.",
+    "Устаревший план — `queue.plan_stale`; сохранённый файл плана нужно удалять перед новым предпросмотром."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "write.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "write.target_exists",
+    "family": "write",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Цель (или резервная копия) уже существует.",
+  "fix": "Выберите другой путь или удалите старую резервную копию.",
+  "relations": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-validate",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/validate.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/validate.py",
+    "loc": 99,
+    "sha256": "sha256:b21331f0798e2d54a40ecca231e57cf1bc803eb2c7b10b30920addfe9419e4c8",
+    "public_symbols": [
+      "check_index",
+      "has_errors",
+      "to_agnix",
+      "to_sarif",
+      "validate_vault"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-evals",
+      "code_module:skill-manager-index",
+      "code_module:skill-manager-lint",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-rules",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-sections",
+      "code_module:skill-manager-targets-init"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_rules.py",
+      "packages/skill-manager/tests/test_scanners.py"
+    ],
+    "docstring": "Vault validation: scanner findings, duplicate names, a stale derived index; SARIF export."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

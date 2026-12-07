@@ -19,7 +19,7 @@ HUMAN_POINTS = ("**Суть простыми словами:**", "**Зачем �
 SECTIONS = ("## 1. Резюме дорожной карты простыми словами", "## 2. Матрица коллизий и швов прямой совместимости",
             "## 3. Волны реализации", "## 4. Отложено и вне скоупа", "## 5. Прогресс волн",
             "## 6. Связанные документы")
-BMAD_DIR = DEMO / "skills" / "process" / "bmad"
+BMAD_DIR = DEMO / "projects" / "core" / "harness" / "skills" / "process" / "bmad"
 BMAD_SKILLS = ("bmad-forge-idea", "bmad-architecture-spine", "bmad-slice-roadmap", "bmad-wave-plan",
                "bmad-adversarial-review", "bmad-wave-retro")
 PLAN_ID = "doc:plan/bmad-wave-planning-skills.md"
@@ -114,7 +114,7 @@ def test_bmad_references_are_one_level_deep():
 
 def test_bmad_plan_wave_card_is_clean():
     """The plan's own card passes ``wave_cards_lint`` rules even after the plan is closed."""
-    path = DEMO / "plan" / "bmad-wave-planning-skills.md"
+    path = DEMO / "projects" / "todoc" / "plan" / "bmad-wave-planning-skills.md"
     text = path.read_text(encoding="utf-8")
     doc = {"document_id": PLAN_ID, "path": "plan/bmad-wave-planning-skills.md", "attributes": {"wave": 0}}
     card = _plan_card(doc, text)

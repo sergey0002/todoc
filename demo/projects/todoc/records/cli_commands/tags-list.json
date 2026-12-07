@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-tags-list",
+  "entity_type": "cli_command",
+  "title": "todoc tags list",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "tags",
+      "list"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "kinds",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Entity kinds, separated by | (document|record|folder)."
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": ".",
+        "help": "Only entities under this path."
+      },
+      {
+        "name": "match",
+        "spellings": [
+          "--match"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Keep tags containing this substring (case-insensitive)."
+      },
+      {
+        "name": "sort",
+        "spellings": [
+          "--sort"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "count",
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 200,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Tag catalog: each tag with counts of documents, records, folders and JSON mirrors (read-only).",
+    "deprecated": false,
+    "sha256": "sha256:d58c9e607884acc748c5db47c4c5e8044da2d9324c84ba6b967f77b1fcb5a901"
+  },
+  "purpose": "Увидеть каталог тегов с числом документов, записей, папок и зеркал.",
+  "examples": [],
+  "relations": []
+}
