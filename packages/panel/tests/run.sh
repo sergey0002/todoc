@@ -18,6 +18,9 @@ echo "== python: лаунчер (unittest + coverage, гейт 100% строк/�
 echo "== python: статический гейт покрытия PHP-кода (§10.3, исполняется всегда) =="
 "$PY" "$HERE/python/static_php_gate.py"
 
+echo "== python: гейт вкладок-плагинов (W3): tabs/*/tab.*/conf.json существует и валиден =="
+"$PY" "$HERE/python/tab_confs_gate.py"
+
 echo "== php: сервер + Reflection-гейт (пропускается честно, если PHP не установлен) =="
 if command -v php >/dev/null 2>&1; then
   php "$HERE/php/run.php"

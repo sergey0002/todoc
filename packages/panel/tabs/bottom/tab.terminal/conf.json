@@ -1,0 +1,8 @@
+{
+  "id": "bottom.terminal",
+  "slot": "bottom",
+  "title": "Терминал",
+  "kind": "terminal",
+  "order": 30,
+  "description": "Вывод пульта с подсветкой JSON/MD (W9)"
+}

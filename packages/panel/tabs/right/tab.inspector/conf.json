@@ -1,0 +1,8 @@
+{
+  "id": "right.inspector",
+  "slot": "right",
+  "title": "Инспектор",
+  "kind": "inspector",
+  "order": 10,
+  "description": "Упоминания, соседи, теги, дрейф, next_actions (W7)"
+}

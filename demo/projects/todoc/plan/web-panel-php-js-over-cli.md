@@ -475,11 +475,11 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - Consumes: Задача 2 (CliBridge, Cache). Produces: `GET /api/manifest`, `POST /api/rpc`,
   builtin-виды (accordion/list/…), левый аккордеон `tab.entities` из `/api/types`.
 
-- [ ] **Шаг 1:** `GET /api/types` = `types list` ×4 (dir_type/doc_type/entity_type/relation_type,
+- [x] **Шаг 1:** `GET /api/types` = `types list` ×4 (dir_type/doc_type/entity_type/relation_type,
   `--limit 1000` + курсор) + счётчики документов/записей по типам.
-- [ ] **Шаг 2:** `TabManifest.php`: скан `packages/panel/tabs/<слот>/tab.*` → валидация conf.json →
+- [x] **Шаг 2:** `TabManifest.php`: скан `packages/panel/tabs/<слот>/tab.*` → валидация conf.json →
   сортировка по order → `manifest.errors` для сбойных (изоляция); `GET /api/manifest`.
-- [ ] **Шаг 3:** движок фронтенда: `slots.js` рендерит слоты из manifest (вкл. children —
+- [x] **Шаг 3:** движок фронтенда: `slots.js` рендерит слоты из manifest (вкл. children —
   вложенные табы/аккордеоны), `builtins.js` — реестр видов; layout: левая/правая панели
   на всю высоту, нижняя — между ними; таб `top/tab.header` (kind=header) —
   статический заголовок (D10); в топбаре — селектор проекта (фокус | «все проекты —
@@ -794,6 +794,31 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W3 (задача 3, шаги 1–3): `TabManifest` — скан
+  tabs/<слот>/tab.*/conf.json (дети — вложенные папки tab.*, не массив в conf —
+  §4.1 «вкладка = папка»), валидация, сортировка по order, изоляция ошибок
+  (manifest.errors), findNode для rpc; `Controller` — реестр маршрутов с per-route
+  окном (D13): /api/manifest, /api/types (×4 + --cursor + счётчики по типам через
+  группировку docs list --origin document / records list), /api/projects,
+  /api/documents|document|records|record (limit/cursor/--origin document),
+  единый POST /api/rpc {tab,op,params,token} — read-операции по conf вкладки и
+  двухфазные мутации через мост (preview → panel.token → apply). Фронтенд —
+  ES-модули (имена отличаются от плановых slots.js/builtins.js по сути движка:
+  engine/tabs.js — реестр, engine/accordion.js — общий аккордеон D9,
+  layout/topbar.js — заголовок D10 + попап окна проектов D13, layout/boot.js —
+  сборка слотов, views/fallback.js — честная заглушка D15; вид по kind =
+  ленивый import views/<kind>.js). IDE-лейаут 5 слотов в index.html + css.
+  Стартовые вкладки: 22 conf.json (top.header, left.entities + 12 детей
+  Документы/Записи/4×Типы/Флоу/Очереди/Скилы/Журнал/Диагностики/Теги,
+  center: обзор/редактор/граф/история, right.inspector, bottom: вывод/
+  диагностики/терминал). Тесты: manifest_cases + controller_cases (17 тестов);
+  статический гейт 58 деклараций 0 пропусков; новый tab_confs_gate.py —
+  файловая половина контракта вкладок в песочнице; **jsdom-smoke** — реальный
+  boot.js против mock-API из реальных tabs/: поймал и починил 2 бага
+  (BASE в api.js резолвился в /assets/ → /assets/api/* 404 — заменён на
+  абсолютный /api; bottom-слот не рендерился) и доделан fallback
+  (ERR_MODULE_NOT_FOUND в node/jsdom). Тодoc_version в meta остаётся null —
+  план шага 4 W2. Отмечены шаги 1, 2, 3 задачи 3.
 - 2026-12-07, реализация W2 (задача 2): `CliBridge` — proc_open argv-массивом без shell,
   таймаут через stream_set_timeout (cli.timeout), guard `meta.command` только на ok:true
   (анти-BUG-086; usage-ошибки с обобщённым command проходят), не-JSON → cli.unparseable

@@ -1,0 +1,25 @@
+{
+  "id": "left.entities.records",
+  "slot": "left",
+  "title": "Записи",
+  "kind": "list",
+  "order": 20,
+  "ops": [
+    {
+      "op": "list",
+      "argv": [
+        "records",
+        "list"
+      ],
+      "kind": "read",
+      "window": true
+    }
+  ],
+  "params": [
+    {
+      "name": "--entity-type",
+      "type": "choice",
+      "choices_from": "types.entity_type"
+    }
+  ]
+}
