@@ -31,7 +31,8 @@ ext-json, ext-mbstring, ext-iconv — всё штатное); лаунчер `pa
 (только stdlib: находит PHP, поднимает сервер, печатает URL); frontend — vanilla JS
 (ES-модули, без npm/сборки), единственная внешняя JS-библиотека — **vis-network**
 (vendored одним файлом в `panel/assets/vendor/`) для графа связей. Подсветка JSON/Markdown
-в терминале — собственный мини-хайлайтер (без внешних зависимостей).
+в терминале — собственный мини-хайлайтер (без внешних зависимостей; опционально — bundled portable PHP (StaticPHP, `panel/runtime/`) для
+самодостаточного режима без установленного PHP.
 
 **Суть простыми словами:** открыть датасет todoc в браузере как IDE: слева дерево всех
 сущностей по типам, в центре вкладки — обзор, редактор и граф связей выбранной сущности,
@@ -51,6 +52,73 @@ preview→apply с CAS; граф связей с фильтром по типа�
 npm/webpack-сборку; серверные шаблоны и рендеринг HTML на PHP (только JSON API + статика);
 мобильную вёрстку (desktop-first); изменение кода ядра `src/todoc`; замену CLI для агентов;
 SQLite/БД.
+
+## 0. Ресёрч: лучшие практики (2026-12-07)
+
+Выводы применительно к этому плану; источники — внешние ссылки (не являются
+требованиями датасета).
+
+**UI локальных панелей (vanilla, без сборки):**
+- ES-модули нативно + EventBus (pub/sub) для связи модулей без прямых зависимостей;
+  CSS-переменные как design tokens; слои CSS (base→layout→components); debounce 250 мс
+  на поисковые вводы; ARIA-роли/стейты, клавиатурная навигация, хоткей поиска
+  (Ctrl+K), focus trap в модалках — берём в панель (a11y как практика, не религия):
+  [admin-dashboard](https://github.com/DiovannyMartins/admin-dashboard).
+- Прогресс: не «одна полоса на всё», а **per-item статусы** (pending/running/done/failed)
+  + общий бар, **получаемый как производное** от per-item (не два источника правды);
+  ограниченный параллелизм — worker-pool с очередью (3 воркера), а не неограниченный
+  залп запросов: [batch-progress](https://webdevpuneet.com/ui-snippets/batch-operation-progress-panel/).
+  → Наш ajax.js: per-call статусы в истории вызовов + общий бар как сумма.
+- Живые логи/прогресс — **SSE** (EventSource, односторонний поток) вместо WebSocket,
+  где достаточно однонаправленного канала; reconnect автоматический, `Last-Event-ID`
+  для добора пропущенного, keep-alive комментарии; POST — для действий, SSE — для
+  стрима: [SSE-Driven Apps](https://dev.to/appexuk/sse-driven-dynamic-apps-spa-feel-zero-heavy-framework-5b4b),
+  [Streaming UI](https://dev.to/vimaltwit/build-a-streaming-ui-without-overcomplicating-it-1m3f).
+  → В v1 SSE не обязателен: терминал обновляется по завершению AJAX-вызова; SSE-стрим
+  `GET /api/events` (выполнение >2 с, диагностики) — в T11/v1.5. **Нюанс:** встроенный
+  сервер PHP по умолчанию однопоточный — долгоживущий SSE коннект блокирует остальные
+  запросы; лечится env `PHP_CLI_SERVER_WORKERS=4` при запуске (поддерживается с PHP 7.4)
+  — лаунчер ставит его всегда.
+
+**Конфигурация и порты (прецеденты dev-серверов):**
+- Приоритет источника: **CLI-флаг > env (PORT/PANEL_*) > config.json > дефолт**
+  (паттерн `Number(process.env.PORT) || 3000`): [AgentFront dev-server](https://docs.agentfront.dev/frontmcp/v/1.3/deployment/local-dev-server).
+- **Pre-flight TCP probe** до старта: если порт занят — человекочитаемое сообщение и
+  подсказки (`--port N`, `--auto-port`), а не EADDRINUSE стек: там же.
+- `port: 'auto'` — идти вверх до свободного (webpack-dev-server); `strictPort` —
+  выйти с ошибкой вместо тихого сдвига (Vite: дефолт 5173, `--port`, `--strictPort`):
+  [webpack-dev-server](https://deepwiki.com/webpack/webpack-dev-server/4.1-server-options),
+  [Vite](https://localxpose.io/blog/localhost-5173-explained).
+  → Наша схема: дефолт 8765, `port_mode: fixed|auto` + `--auto-port`, probe до spawn,
+  `PANEL_URL` в stdout, порт и URL дублируются в `panel/.panel-session.json` (pid, порт).
+
+**Портативный PHP (в составе панели):**
+- [StaticPHP (static-php-cli)](https://github.com/crazywhalecc/static-php-cli):
+  однофайловые статические бинарники PHP CLI **без зависимостей** для Linux/macOS/Windows,
+  PHP 8.1–8.5; готовые прекомпилированные сборки (spc-min ≈3 МБ, spc-max ≈9 МБ, UPX);
+  build через CI по списку расширений; SAPI cli/micro/fpm/embed.
+- [phpmicro](https://micro.static-php.dev/en/build-micro.html) — `micro:combine` склеивает
+  PHP-интерпретатор и код в один исполняемый файл (на будущее: «панель одним exe»).
+- PHP License/MIT у инструментов сборки; бинарники — PHP License (отметить в README).
+- → **Стратегия «в составе всё нужно»:** `run.py` ищет PHP в порядке: (1) `PANEL_PHP`
+  env, (2) системный `php` ≥ 8.5, (3) **bundled** `panel/runtime/<os>-<arch>/php*`
+  (static-php-cli сборки с mbstring/iconv/json/phar; в git не хранятся —
+  `panel/tools/fetch-runtime.py` скачивает один раз в `runtime/`, README описывает
+  офлайн-путь: положить файл руками). Это делает панель самодостаточной на чистой
+  машине без установки PHP — скачал/скопировал папку panel + запустил.
+
+**Windows/кодировки (класс BUG-030/BUG-032):**
+- Современный PHP на Windows по умолчанию внутренняя кодировка UTF-8 (default_charset
+  65001); для I/O с не-UTF-8 путями задавать ini явно; `sapi_windows_cp_*` для ручного
+  контроля; предпочтительный способ — php.ini: [php.net Windows support](https://www.php.net/manual/en/migration71.windows-support.php).
+- Питоновская сторона (наш `run.py` и мост): **явно** `encoding="utf-8"` в каждом
+  `open/read_text/write_text` и `text=True` subprocess; `sys.stdout.reconfigure
+  (encoding="utf-8", errors="replace")` в точках входа; тест при `PYTHONUTF8=0` и
+  cp1252-локали; иначе — UnicodeEncodeError, mojibake, битые не-ASCII пути
+  [реальный кейс](https://github.com/cobeo2004/sstack/issues/48) — ровно наш BUG-030.
+  → Правило панели: UTF-8 задан явно везде; selfcheck проверяет кодовую страницу
+  консоли и предупреждает; lаунчер передаёт потомку `PYTHONIOENCODING=utf-8` и
+  `PHP_CLI_SERVER_WORKERS`.
 
 ## 1. Критерии успеха
 
@@ -78,6 +146,10 @@ SQLite/БД.
    движок автособирает слоты top/left/center/right/bottom из файловой системы;
    копирование папки добавляет вкладку без изменения кода, удаление — убирает;
    кривой conf.json не валит панель — вкладка скрыта, ошибка видна в «Диагностиках».
+7. Портативность: панель запускается на Linux и Windows/WSL; при отсутствии
+   установленного PHP работает через bundled `panel/runtime/` (fetch-runtime.py);
+   занятый порт обрабатывается человекочитаемо (`--auto-port`); конфиг разрешается
+   по приоритету CLI-флаг > env PANEL_* > config.json > дефолт.
 
 ## 2. Вне скоупа
 
@@ -126,7 +198,9 @@ SQLite/БД.
 ```
 panel/
   run.py                      # лаунчер: selfcheck окружения, поиск php>=8.5, запуск php -S, URL в stdout
-  config.json                 # { "todoc_cli": "../tools/todoc", "root": null, "port": 8765, "readonly": false, "cli_timeout_s": 60 }
+  config.json                 # схема ниже (§4.2); приоритет: CLI-флаг > env PANEL_* > config > дефолт
+  runtime/                    # (опционально, не в git) portable PHP: runtime/<os>-<arch>/php*  (StaticPHP)
+  .panel-session.json         # (runtime-артефакт) {pid, port, url, root} — для повторного запуска/гигиены процессов
   descriptors/
     commands/*.json           # CLI-команды как плагины-дескрипторы: argv, title, description, kind(read|mutate), options[]
   tabs/                       # ПЛАГИННЫЕ ВКЛАДКИ: папка tab.<имя>/ на слот; положил — появилось, удалил — исчезло
@@ -195,6 +269,30 @@ panel/
   удалил → исчезла. `/api/exec` пульта выполняет только kind=read; мутаторам прямой
   exec запрещён — только preview→apply с CAS-токеном.
 
+### 4.2. Конфигурация и порт
+
+- **Приоритет:** CLI-флаг > `PANEL_*` env > `panel/config.json` > дефолт. Финально
+  разрешённая конфигурация видна в `GET /api/meta` и печатается лаунчером.
+- **Схема config.json:** `{"todoc_cli": "../tools/todoc", "root": null, "host":
+  "127.0.0.1", "port": 8765, "port_mode": "fixed", "readonly": false,
+  "cli_timeout_s": 60, "workers": 4, "open_browser": true, "locale": "ru"}`.
+- **Порт:** дефолт 8765; `--port N` / `PANEL_PORT` задают явно; `port_mode: "auto"`
+  (или `--auto-port`) — идти вверх до свободного; `port_mode: "fixed"` (по умолчанию)
+  — поведение «strictPort»: занят → человекочитаемое сообщение + подсказка `--auto-port`.
+- **Pre-flight probe** до spawn: TCP-подключение к host:port; занято → отчёт (кто
+  слушает — по pid-файлу `.panel-session.json`), варианты запуска. Свободен → spawn
+  `php -S host:port router.php` c env `PHP_CLI_SERVER_WORKERS=<workers>`,
+  `PYTHONIOENCODING=utf-8`.
+- **Хост:** только 127.0.0.1 (D5); `0.0.0.0` сознательно не поддерживается конфигом —
+  предупреждение в selfcheck, если кто-то подменил.
+- **Портабельность:** `run.py` без зависимостей кроме Python 3.11+ stdlib; PHP — по
+  цепочке `PANEL_PHP` → системный ≥ 8.5 → `panel/runtime/<os>-<arch>/php*` (StaticPHP,
+  fetch-runtime.py). Пути — `pathlib`/`os.path`, никаких `/`-предположений; все I/O
+  и subprocess — `encoding="utf-8"`; stdout/stderr reconfigure UTF-8; CRLF/LF не
+  трогаем (файлы датасета как есть). Тест-профиль: `PYTHONUTF8=0` + cp1252-локаль
+  в selfcheck --strict (Windows-фаза после BUG-030/032).
+
+
 API контракты (все ответы — конверт CLI + `panel` блок). Движковые: `GET /api/manifest` (дерево вкладок), `POST /api/rpc {tab, op, params}` (единая точка операций вкладок). Данные: `GET /api/meta`,
 `GET /api/types`, `GET /api/tree`, `GET /api/documents?doc_type&query&limit&cursor`,
 `GET /api/document?id`, `POST /api/document.save {id, content, expected_hash}`,
@@ -219,13 +317,17 @@ API контракты (все ответы — конверт CLI + `panel` б�
 - Produces: `python3 panel/run.py --root R [--port P] [--no-browser]` — печатает
   `PANEL_URL=http://127.0.0.1:P`; `--selfcheck` — отчёт окружения (exit 0/1).
 
-- [ ] **Шаг 1:** `run.py --selfcheck` печатает: версию Python, наличие `php` в PATH и его
-  major.minor (требование ≥ 8.5), доступность CLI todoc (`tools/todoc --version`),
-  валидность `--root` (через `todoc status --root R`), свободный порт. Ошибки — понятным
-  текстом, exit 1.
-- [ ] **Шаг 2:** лаунчер поднимает `php -S 127.0.0.1:P panel/server/router.php` (argv-массив,
-  без shell), ждёт готовности (TCP probe), печатает PANEL_URL, корректно завершается по
-  Ctrl+C (SIGTERM потомку).
+- [ ] **Шаг 1:** `run.py --selfcheck` печатает: версию Python; PHP по цепочке `PANEL_PHP`
+  → системный ≥ 8.5 → bundled `panel/runtime/<os>-<arch>/php*` (StaticPHP; отчёт «не
+  найден — как добавить»), доступность CLI todoc (`tools/todoc --version`), валидность
+  `--root` (через `todoc status --root R`), свободный порт и кодовую страницу консоли
+  (Windows: предупреждение при не-UTF-8). Ошибки — понятным текстом, exit 1.
+- [ ] **Шаг 2:** лаунчер поднимает `php -S host:port panel/server/router.php` (argv-массив,
+  без shell; env `PHP_CLI_SERVER_WORKERS`, `PYTHONIOENCODING=utf-8`), ждёт готовности
+  (TCP probe **до** spawn: занято → человекочитаемое сообщение + подсказки `--port`/
+  `--auto-port`), печатает PANEL_URL, пишет `.panel-session.json` {pid,port,url,root},
+  корректно завершается по Ctrl+C (SIGTERM потомку). Конфиг: CLI-флаг > env > config.json
+  > дефолт; `--auto-port` идёт вверх до свободного.
 - [ ] **Шаг 3:** router.php отдаёт `GET /api/meta` → конверт с `{php, todoc_version, root,
   corpus_digest, readonly}`; `GET /` → заглушка index.html.
 - [ ] **Шаг 4:** приёмка: `--selfcheck` exit 0 на этой машине; панель открывается в браузере;
@@ -392,9 +494,14 @@ API контракты (все ответы — конверт CLI + `panel` б�
 **Интерфейсы:**
 - Consumes: всё выше.
 
-- [ ] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; кодировка
-  stdout UTF-8 (учитывая BUG-030: принудительно `PYTHONIOENCODING=utf-8` потомку PHP
-  на Windows); поиск CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
+- [ ] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
+  задан явно везде (`encoding="utf-8"` на всех I/O и subprocess, reconfigure
+  stdout/stderr, `PYTHONIOENCODING=utf-8` потомку — класс BUG-030/032 из §0); поиск
+  CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
+- [ ] **Шаг 1b:** `panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
+  (StaticPHP pre-built, ~3–9 МБ) в `panel/runtime/<os>-<arch>/php*` для самодостаточного
+  режима без установленного PHP; в git не хранится; README: офлайн-путь (положить файл
+  вручную) и лицензии (PHP License).
 - [ ] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
   без авторизации — не выставлять наружу), ограничение Windows (см. риски).
 - [ ] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
@@ -445,6 +552,11 @@ API контракты (все ответы — конверт CLI + `panel` б�
 
 - [ ] Все задачи 1–9 отмечены; приёмочные сценарии каждой выполнены и записаны в §8.
 - [ ] `python3 panel/run.py --selfcheck` exit 0; панель работает против копии demo.
+- [ ] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
+  человекочитаемое сообщение + `--auto-port` работает; `.panel-session.json` пишется.
+- [ ] Портативность: панель работает на копии без установленного PHP при наличии
+  `panel/runtime/` (fetch-runtime.py); UTF-8 задан явно во всех I/O; selfcheck
+  предупреждает о не-UTF-8 консоли.
 - [ ] Сквозной сценарий §1.3 в браузере end-to-end без ошибок в консоли.
 - [ ] `validate --root demo --all` = 0; `tools/linkcheck.py` 0 битых; полный pytest+coverage
   репозитория 100% (панель не влияет, но гейт обязателен).
@@ -474,10 +586,19 @@ API контракты (все ответы — конверт CLI + `panel` б�
 | Осиротевшие php-процессы после падения лаунчера | Н×С | run.py пишет pid-файл, при старте предлагает убить прошлый; selfcheck проверяет занятый порт |
 | Форма-пульт позволяет выполнить произвольную (в т.ч. разрушительную) команду | С×В | `/api/exec` выполняет только kind=read; мутаторам exec запрещён на мосту; путь мутатора — preview→Apply с CAS-токеном; readonly-конфиг блокирует всё |
 | Кривой conf.json вкладки валит сборку панели | С×В | TabManifest изолирует ошибки: сбойный таб скрыт, ошибка в manifest.errors → «Диагностики»; панель продолжает работать |
+| Встроенный `php -S` однопоточен — SSE/долгие запросы блокируют остальные | С×В | Лаунчер всегда ставит `PHP_CLI_SERVER_WORKERS=4`; SSE только в v1.5 и с воркерами; тяжёлое — через AJAX-очередь |
+| На машине нет PHP ≥ 8.5 | С×С | Цепочка PANEL_PHP → системный → bundled StaticPHP runtime (~3–9 МБ, fetch-runtime.py); selfcheck печатает инструкцию |
+| Windows-консоль не UTF-8 (cp1252) → UnicodeEncodeError/кракозябры | В×С | Явный UTF-8 во всех I/O/subprocess; reconfigure stdout; предупреждение selfcheck; Windows-приёмка после BUG-030/032 |
 
 ## 8. Прогресс и отклонения
 
 - План создан 2026-12-07 (аудит CLI завершён, PR #180–182 влиты). Задачи 1–11 не начаты.
+- 2026-12-07, владелец: обогатить план ресёрчем и стратегией портативности/конфига.
+  Добавлен §0 (лучшие практики: ES-модули+EventBus, per-item прогресс с bounded
+  concurrency, SSE-vs-polling и нюанс однопоточности php -S (PHP_CLI_SERVER_WORKERS),
+  прецеденты конфигурации портов), §4.2 (приоритет конфига, схема, probe, auto-port,
+  .panel-session.json), цепочка PHP PANEL_PHP→системный→bundled StaticPHP runtime
+  (fetch-runtime.py, не в git), правила UTF-8 для Windows-фазы, T1/T9/DoD/риски расширены.
 - 2026-12-07, владелец (уточнение архитектуры): правая и нижняя панели — **с табами**
   (D1/D2 закрыты окончательно); введена подсистема drop-in вкладок-плагинов — папка
   `tab.<имя>/` с conf.json (+view.js) на слот, автосборка движком, изоляция ошибок conf,
