@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 | Баг-репорты `projects/*/bugs/bug-*.md` | 106 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3191 |
+| Тесты (`pytest --collect-only`) | 3192 |
 <!-- counters:end -->
 
 ## Документация кода (generated)

@@ -11,7 +11,7 @@
       "code_module:todoc-application-init",
       "code_module:todoc-cli"
     ],
-    "sha256": "sha256:592719a3c9c42b0636b5b4dd7dc404c86a6c2ac4624b8ba2b17c63223a80c1d5"
+    "sha256": "sha256:76928681b2969dbfd0bd272e3ad6e9caf0154061e247c134f42616ce82ed8d8f"
   },
   "relations": []
 }

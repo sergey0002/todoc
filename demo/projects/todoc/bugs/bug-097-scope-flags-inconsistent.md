@@ -4,7 +4,7 @@ title: "BUG-097: флаги окна проектов есть не у всех 
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-097"
 status: "open"
 severity: "minor"
@@ -70,3 +70,4 @@ tags: ["bugs", "bug-report", "projects", "scope", "cli"]
   `TODOC_PROJECT=todoc todoc docs flow render …`. Так же без флагов окна `docs links` и
   `docs suggest` (сужение — только `--within`). Список команд для теста по дереву Click из
   «Предложения» дополняется этими четырьмя.
+- 2026-12-07 — добавлена проба `probe_bug_097` в `tools/bug_acceptance.py` (живой демо-датасет, только чтение): статус `open` — `--project` отклоняют `tags list`, `plan portfolio`, `status`, `docs links`, `docs flow walk`.

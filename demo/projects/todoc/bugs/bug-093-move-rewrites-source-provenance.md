@@ -4,7 +4,7 @@ title: "BUG-093: migrate-flat и docs move переписывают поле sou
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-093"
 status: "open"
 severity: "minor"
@@ -67,3 +67,4 @@ relations); `source`/`copied` исключить. Тест на флэт-дат�
 ## Заметки
 
 - 2026-12-06 — найден при переносе; значения восстановлены вручную, `sync --apply`.
+- 2026-12-07 — добавлена проба `probe_bug_093` в `tools/bug_acceptance.py` (временный датасет): статус `open` — move apply → `source: "b/x.md"`.

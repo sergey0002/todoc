@@ -262,7 +262,7 @@ flowchart LR
 | `plan/constitution.md`, `implementation-plan.md`, `competitive-analysis.md` | 3 | копии с дрейфом (constitution — 152 строки) | `projects/core/constitution/`, `projects/todoc/plan/` | как сейчас | imported после сверки дрейфа |
 | `plan/*.after.md` | 6 | копии | `projects/todoc/plan/after/` | `after_plan` | imported |
 | `plan/engineering-draft.md`, `history-and-changes.md`, `todoc-master-refactoring-plan.md` | 3 | нет | `projects/todoc/archive/plan/` | `research_report` / `plan` (`superseded`) | imported |
-| `refactoring-cli/*` | 19 | нет | `projects/todoc/archive/refactoring-cli/` | `roadmap` (README) + `plan` (`done`) + `audit_report` | imported |
+| `refactoring-cli/*` | 20 | нет | `projects/todoc/archive/refactoring-cli/` | `roadmap` (README) + `plan` (`done`) + `audit_report` | imported |
 | `research/*.md` | 4 | частично в `.research/` под другими именами | `projects/todoc/.research/` | `research_report` | imported/дедуп |
 | `research/skills-audit/**` | 13 | нет | не импортируется (вендорный код третьих лиц) | — | excluded |
 | `guides/*` | 4 | 2 копии | `projects/core/guides/` | `guide` | imported |
@@ -625,13 +625,13 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ## 6. Definition of Done
 
-- [ ] Р1–Р6 решены владельцем, решения записаны в §8.
+- [x] Р1–Р6 решены владельцем, решения записаны в §8.
 - [ ] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py`.
-- [ ] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
+- [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
 - [ ] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
-- [ ] Карта §4.6: 78/78 файлов со статусом.
-- [ ] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
+- [x] Карта §4.6: 78/78 файлов со статусом.
+- [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
 - [ ] Скил и флоу сопровождения проходят на реальном PR (проба: изменить модуль → `stale` ловит прозу).
 
 ## 7. Риски и митигации

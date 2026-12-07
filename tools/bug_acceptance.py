@@ -1047,6 +1047,76 @@ def probe_bug_107(ctx: Ctx) -> tuple[str, str]:
     return (OPEN if missing else FIXED, f"previews without plan_hash: {missing}")
 
 
+def _md(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def probe_bug_093(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` must not rewrite the repository provenance ``source:`` of a copy."""
+    root = ctx.fresh("bug093")
+    _md(root / "a" / "x.md", '---\nid: doc:x\ntitle: "X"\nsource: a/x.md\ncopied: true\n---\n\n# X\n')
+    _md(root / "b" / "y.md", '---\nid: doc:y\ntitle: "Y"\n---\n\n# Y\n')
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md")
+    plan = result(body).get("plan_hash")
+    if code != 0 or not plan:
+        return OPEN, f"move preview exit={code} codes={codes(body)}"
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md", "--apply", "--if-hash", plan)
+    moved = root / "b" / "x.md"
+    line = next((ln for ln in moved.read_text(encoding="utf-8").splitlines() if ln.startswith("source:")), "") \
+        if moved.is_file() else ""
+    ok = code == 0 and line.strip() == "source: a/x.md"
+    return (FIXED if ok else OPEN, f"move apply exit={code}; after move {line!r}")
+
+
+def probe_bug_094(ctx: Ctx) -> tuple[str, str]:
+    """A cross-project move preview must refuse what its apply would refuse (write window)."""
+    root = ctx.fresh("bug094")
+    _md(root / "projects" / "p" / "notes" / "a.md", '---\nid: doc:a\ntitle: "A"\n---\n\n# A\n')
+    _md(root / "projects" / "core" / "notes" / "c.md", '---\nid: doc:c\ntitle: "C"\n---\n\n# C\n')
+    args = ("docs", "move", "--project", "core", "--from", "projects/p/notes/a.md", "--to", "projects/core/notes/a.md")
+    code, body, _ = call(root, *args)
+    plan = result(body).get("plan_hash")
+    if code != 0 or not plan:
+        return FIXED, f"preview exit={code} codes={codes(body)} (refused before apply)"
+    code2, body2, _ = call(root, *args, "--apply", "--if-hash", plan)
+    if code2 == 0:
+        return NOT_APPLICABLE, "apply succeeded: nothing to refuse"
+    return OPEN, f"preview exit=0 plan_hash, apply exit={code2} codes={codes(body2)}"
+
+
+def probe_bug_095(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` must accept indexed dot-directories such as ``.research/``."""
+    root = ctx.fresh("bug095")
+    _md(root / ".research" / "r.md", '---\nid: doc:r\ntitle: "R"\n---\n\n# R\n')
+    (root / ".archive").mkdir()
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", ".research/r.md", "--to", ".archive/r.md")
+    return (OPEN if "move.path_invalid" in codes(body) else FIXED, f"move preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_096(ctx: Ctx) -> tuple[str, str]:
+    """A batch / folder move must exist (one rebuild for many files)."""
+    from todoc import cli as cli_mod
+
+    move = cli_mod.cli.commands["docs"].commands["move"]
+    batch = [p.name for p in move.params if getattr(p, "multiple", False) and p.name in {"from_path", "source", "src"}]
+    batch += [p.name for p in move.params if p.name in {"plan_file", "map_file", "batch", "from_dir", "folder"}]
+    return (FIXED if batch else OPEN, f"docs move batch options={batch}")
+
+
+def probe_bug_097(ctx: Ctx) -> tuple[str, str]:
+    """Every read command over project content should accept the project window flags."""
+    rejected = []
+    for args in (["tags", "list"], ["plan", "portfolio"], ["status"], ["docs", "links"],
+                 ["docs", "flow", "walk", "--id", "agent_flow:dev-lifecycle"]):
+        code, body, _ = call_args([*args, "--root", str(ctx.live), "--project", LIVE_PROJECT])
+        if code == 2 or "usage.error" in codes(body):
+            rejected.append(" ".join(a for a in args if not a.startswith(("--", "agent_flow:"))))
+    return (OPEN if rejected else FIXED, f"--project rejected by: {rejected}")
+
+
 def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
     from todoc.output.guidance import _catalog
 
@@ -1160,6 +1230,11 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-100", "projects/todoc/bugs/bug-100-next-actions-drop-project-scope.md", "any", probe_bug_100),
         Probe("BUG-101", "projects/todoc/bugs/bug-101-docs-tree-depth-counts-from-dataset-root.md", "any",
               probe_bug_101),
+        Probe("BUG-093", "projects/todoc/bugs/bug-093-move-rewrites-source-provenance.md", "any", probe_bug_093),
+        Probe("BUG-094", "projects/todoc/bugs/bug-094-move-preview-ignores-write-scope.md", "any", probe_bug_094),
+        Probe("BUG-095", "projects/todoc/bugs/bug-095-move-rejects-dot-directories.md", "any", probe_bug_095),
+        Probe("BUG-096", "projects/todoc/bugs/bug-096-docs-move-slow-no-batch.md", "any", probe_bug_096),
+        Probe("BUG-097", "projects/todoc/bugs/bug-097-scope-flags-inconsistent.md", "any", probe_bug_097),
         Probe("BUG-098", "projects/todoc/bugs/bug-098-docs-new-integer-attribute-rejected.md", "any", probe_bug_098),
         Probe("BUG-102", "projects/todoc/bugs/bug-102-records-create-skips-relation-targets.md", "any",
               probe_bug_102),

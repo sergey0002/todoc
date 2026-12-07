@@ -144,3 +144,16 @@ def test_import_default_vault_follows_projects_layout(tmp_path):
     assert not (demo / "skills").exists()
     t = _run(runner, ["skills", "tree", "--root", str(demo), "--query", "alpha"])
     assert "projects/core/harness/skills/coding/imported/alpha" in t.output
+
+
+def test_import_explicit_vault_overrides_layout_default(tmp_path):
+    """BUG-106: an explicit --vault wins over the projects-layout default."""
+    runner = CliRunner()
+    demo = _demo(tmp_path / "kb")
+    assert _run(runner, ["project", "init", "core", "--apply", "--root", str(demo)]).exit_code == 0
+    src = _repo_with_wrapper(tmp_path)
+    r = _run(runner, ["skills", "import", "--apply", "--root", str(demo), "--src", str(src),
+                      "--skill", "alpha", "--into", "coding/imported", "--vault", "projects/core/harness/skills"])
+    assert r.exit_code == 0, r.output
+    data = json.loads(r.stdout)["data"]["result"]
+    assert data["imported"][0]["path"] == "projects/core/harness/skills/coding/imported/alpha"

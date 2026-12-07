@@ -4,7 +4,7 @@ title: "BUG-096: docs move идёт ~45 секунд на файл и не ум�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-096"
 status: "open"
 severity: "major"
@@ -62,3 +62,4 @@ tags: ["bugs", "bug-report", "move", "performance"]
 ## Заметки
 
 - 2026-12-06 — найден при волне 0 плана code-documentation-sdd.
+- 2026-12-07 — добавлена проба `probe_bug_096` в `tools/bug_acceptance.py` (интроспекция опций Click): статус `open` — у `docs move` нет пакетных опций.

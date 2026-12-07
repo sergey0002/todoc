@@ -4,7 +4,7 @@ title: "BUG-094: docs move — предпросмотр проходит в лю
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-094"
 status: "open"
 severity: "major"
@@ -67,3 +67,4 @@ guidance `project.core_readonly` предлагает `--project core`, кото
 ## Заметки
 
 - 2026-12-06 — найден; обход: `--projects 'core|todoc'`.
+- 2026-12-07 — добавлена проба `probe_bug_094` в `tools/bug_acceptance.py` (временный датасет): статус `open` — preview `plan_hash`, apply → `project.out_of_scope`.

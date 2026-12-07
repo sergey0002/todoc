@@ -10,7 +10,7 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3191 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3192 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
 | Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1880 (+ 74 в `.todocignore`), записей — 1320; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
@@ -120,7 +120,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 
 | Команда | Назначение |
 |---|---|
-| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-plan-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
+| `docs move (--from PATH\|--id ID) --to TARGET [--apply --if-hash H]` | перенос одного Markdown с автоправкой связей; default preview; `revert --change ID` с отдельным preview/hash |
 | `docs new --title T [--dir D\|--path P] [--type T] [--template T\|FILE]` | создать документ из шаблона типа (create-only) |
 | `docs search --query Q [--type T] [--dir-type D] [--scope active\|archive\|all] [--limit N] [--within P] [--budget B]` | лексический поиск с фрагментами (по умолчанию `--scope active` скрывает `archive`); слова из конфига папки-предка дают буст +2 |
 | `docs read --id ID[#раздел] [--section S\|--anchor A\|--line-range N-M\|--pointer P\|--columns C --rows R --where K=V]` | чтение с проекцией; fragment в id — синоним `--section` (конфликт — usage.error) |

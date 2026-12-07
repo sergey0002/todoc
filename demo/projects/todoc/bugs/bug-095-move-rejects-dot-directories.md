@@ -4,7 +4,7 @@ title: "BUG-095: docs move отказывает в путях с точкой (.
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-095"
 status: "open"
 severity: "minor"
@@ -58,3 +58,4 @@ tags: ["bugs", "bug-report", "move", "paths"]
 ## Заметки
 
 - 2026-12-06 — найден; обход: `mv` + скрипт пересчёта ссылок.
+- 2026-12-07 — добавлена проба `probe_bug_095` в `tools/bug_acceptance.py` (временный датасет): статус `open` — `move.path_invalid` для `.research/` → `.archive/`.
