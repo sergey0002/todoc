@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-pin-type-unavailable",
+  "entity_type": "diagnostic_code",
+  "title": "move.pin_type_unavailable",
+  "program": "todoc",
+  "facts": {
+    "code": "move.pin_type_unavailable",
+    "family": "move",
+    "hint": "Тип источника не определён: --pin-type нечего закреплять. При необходимости задайте поддержанный doc_type явно и выполните sync.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

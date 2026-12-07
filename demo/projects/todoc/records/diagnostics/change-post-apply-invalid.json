@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-post-apply-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "change.post_apply_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "change.post_apply_invalid",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

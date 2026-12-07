@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-source-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "history.source_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "history.source_unreadable",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

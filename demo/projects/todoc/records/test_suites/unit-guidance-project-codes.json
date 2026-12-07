@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-guidance-project-codes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_guidance_project_codes.py",
+  "facts": {
+    "path": "tests/unit/test_guidance_project_codes.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:de6852a17f76e6415616c089dfa1174baa1d8bcb9657eb7d5002c32c47d774ec"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-005"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-target-dir-missing",
+  "entity_type": "diagnostic_code",
+  "title": "move.target_dir_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "move.target_dir_missing",
+    "family": "move",
+    "hint": "Родительская папка цели должна существовать. Создайте её отдельно или выберите существующую; move не создаёт папки.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

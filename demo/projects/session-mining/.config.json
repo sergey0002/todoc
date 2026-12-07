@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "title": "session-mining: разбор сессий агентов",
+  "description": "Пакет packages/session-mining: чтение сессий харнесов, метрики, тупики, компактный фид для анализа, черновики дочерних скилов.",
+  "related_projects": [
+    "skill-manager"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-queues-read",
+  "entity_type": "cli_command",
+  "title": "todoc queues read",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "queues",
+      "read"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "queue_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Extra: tree, on_error, based_on, conforms_to, incidents, receipts, steps."
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Max newest items of incidents/receipts/steps."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток и квитанций).",
+    "deprecated": false,
+    "sha256": "sha256:a118e0dc496aa7935283567dcf451bbf4a217ed738654e8858e10f609f5d63be"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

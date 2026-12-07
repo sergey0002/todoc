@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-delta-anchor-missing",
+  "entity_type": "diagnostic_code",
+  "title": "change.delta_anchor_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "change.delta_anchor_missing",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

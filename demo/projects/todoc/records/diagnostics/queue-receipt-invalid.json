@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-receipt-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.receipt_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.receipt_invalid",
+    "family": "queue",
+    "hint": "Receipts сохраняются без перезаписи: уникальные request_id/change_id и возрастающие revision не выше текущей revision очереди.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

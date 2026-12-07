@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-sdk-session",
+  "entity_type": "code_module",
+  "title": "src/todoc/sdk/session.py",
+  "layer": "sdk",
+  "facts": {
+    "path": "src/todoc/sdk/session.py",
+    "loc": 675,
+    "sha256": "sha256:d3c9a971ec2b4652dd7496188d0bdba02ddc0acc37113068ecfb94d997781ed0",
+    "public_symbols": [
+      "BatchPlanBuilder",
+      "DatasetSession",
+      "open_session"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-query",
+      "code_module:todoc-application-read",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-write",
+      "code_module:todoc-errors",
+      "code_module:todoc-sdk-types",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/unit/test_sdk.py"
+    ],
+    "docstring": "Session object for the public Python Agent API (Stage 17, PTC standard)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

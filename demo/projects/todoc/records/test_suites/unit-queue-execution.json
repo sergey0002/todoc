@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-queue-execution",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_queue_execution.py",
+  "facts": {
+    "path": "tests/unit/test_queue_execution.py",
+    "test_count": 33,
+    "imports_internal": [
+      "code_module:todoc-application-queue-execution",
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:96488814ff315e86a36bb9a8a90a669fc0b2c5a6aa60951856bed4808279f29c"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-004"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-005"
+      }
+    }
+  ]
+}

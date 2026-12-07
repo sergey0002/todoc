@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-config-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "config.invalid",
+  "program": "session-mining",
+  "facts": {
+    "code": "config.invalid",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/config.py",
+      "packages/session-mining/src/session_mining/redact.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

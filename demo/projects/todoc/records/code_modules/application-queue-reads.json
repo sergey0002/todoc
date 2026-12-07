@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queue-reads",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queue_reads.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queue_reads.py",
+    "loc": 260,
+    "sha256": "sha256:4d8b8dec1c74ed3fb2689a5ced699527d93597215ca8ea9a8527171a6977b955",
+    "public_symbols": [
+      "QueueView",
+      "bounded",
+      "explain_next",
+      "list_queues",
+      "load_view",
+      "queue_history",
+      "queue_read",
+      "step_read",
+      "step_rows",
+      "validate_one"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-fingerprint",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-queue-bindings",
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-application-queues",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_queues.py"
+    ],
+    "docstring": "Read side of ``todoc queues`` (queue plan T9 §4.9): bounded, side-effect free."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "skills.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.not_found",
+    "family": "skills",
+    "hint": "Скил или хранилище не найдены. Посмотрите пути через skills tree --vault <vault> и передайте --path относительно vault.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/application/skills.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

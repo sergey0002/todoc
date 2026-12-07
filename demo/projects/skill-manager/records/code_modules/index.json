@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-index",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/index.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/index.py",
+    "loc": 111,
+    "sha256": "sha256:58ca9e8440041ec594faad4cac30d298f925e096dd1e788f586d60dd7debc8e2",
+    "public_symbols": [
+      "render_index",
+      "splice_block"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-tree"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_place_index.py"
+    ],
+    "docstring": "Derived skill index: a Markdown table of contents and an AGENTS.md block."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

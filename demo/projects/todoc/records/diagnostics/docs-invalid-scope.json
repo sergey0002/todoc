@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-invalid-scope",
+  "entity_type": "diagnostic_code",
+  "title": "docs.invalid_scope",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.invalid_scope",
+    "family": "docs",
+    "hint": "Укажите путь относительно DATA_ROOT, например ideas.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/documents.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

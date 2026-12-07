@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-place",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/place.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/place.py",
+    "loc": 79,
+    "sha256": "sha256:fc62368fd945e9173a0f2756ae28910efa6a705de6603a9b02e2b73ba620ad31",
+    "public_symbols": [
+      "Placement",
+      "PlacementResult",
+      "suggest_sections",
+      "tokens"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-model"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_place_index.py"
+    ],
+    "docstring": "Deterministic section candidates for a new skill."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

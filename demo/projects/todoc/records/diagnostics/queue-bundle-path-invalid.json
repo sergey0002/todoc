@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-bundle-path-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.bundle_path_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.bundle_path_invalid",
+    "family": "queue",
+    "hint": "Папка типов в настройках датасета небезопасна для установки work_queue. Исправьте dataset.entity_types на относительный путь внутри .todoc.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

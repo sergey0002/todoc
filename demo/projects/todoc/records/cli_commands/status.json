@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-status",
+  "entity_type": "cli_command",
+  "title": "todoc status",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "status"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Quick state snapshot (distinct from doctor).",
+    "deprecated": false,
+    "sha256": "sha256:ae7f21025c03bfd9bdb9053227e3d2bf3ec0b6d564ec89653a84fc3f3d766b8c"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

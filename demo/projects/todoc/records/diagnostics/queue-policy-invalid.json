@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-policy-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.policy_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.policy_invalid",
+    "family": "queue",
+    "hint": "Route должен ссылаться на существующий корень on_error. Правила политики проверяются последовательно; их id должны быть уникальны.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

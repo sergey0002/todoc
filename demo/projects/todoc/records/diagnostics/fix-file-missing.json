@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-file-missing",
+  "entity_type": "diagnostic_code",
+  "title": "fix.file_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.file_missing",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

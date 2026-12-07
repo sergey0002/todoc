@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-skills-tree",
+  "entity_type": "cli_command",
+  "title": "todoc skills tree",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "skills",
+      "tree"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "skills",
+        "help": "Vault dir relative to DATA_ROOT."
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Срез раздела: префикс пути секции (напр. coding/git)."
+      },
+      {
+        "name": "query",
+        "spellings": [
+          "--query"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Lowercase-подстрока по name+description+пути (кириллица работает)."
+      },
+      {
+        "name": "show_all",
+        "spellings": [
+          "--all"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Показать мьютнутые (!-папки) с пометкой [!]."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 100,
+        "help": "Bounded output (P7)."
+      },
+      {
+        "name": "max_depth",
+        "spellings": [
+          "--depth",
+          "--max-depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 6,
+        "help": "Глубина печатаемого дерева."
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "tree",
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Оглавление хранилища скилов на лету (live-scan, без индекса — P1).",
+    "deprecated": false,
+    "sha256": "sha256:073cd390448196a81cb69152261a34634edeb9f6d550a44851fc646d5276da80"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

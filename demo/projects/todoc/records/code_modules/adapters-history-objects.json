@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-history-objects",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/history/objects.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/history/objects.py",
+    "loc": 79,
+    "sha256": "sha256:acfc418df5b8a376ad58da606a4f2cc9c3ef3d22a788ba367de8ef0884a2b2e4",
+    "public_symbols": [
+      "content_hash",
+      "count_objects",
+      "object_path",
+      "objects_bytes",
+      "objects_dir",
+      "read_snapshot",
+      "remove_object",
+      "write_snapshot"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_history.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_history.py",
+      "tests/unit/test_history_move.py",
+      "tests/unit/test_storage_contracts.py"
+    ],
+    "docstring": "Снимки «до»: ``.todoc/history/objects/<2hex>/<rest>``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

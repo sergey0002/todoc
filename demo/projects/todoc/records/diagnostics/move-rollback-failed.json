@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-rollback-failed",
+  "entity_type": "diagnostic_code",
+  "title": "move.rollback_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "move.rollback_failed",
+    "family": "move",
+    "hint": "Rollback не завершён: recovery_required=true, applied=null. Сохраните журнал и вручную проверьте recovery_paths перед повторными командами.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-queues-steps-report",
+  "entity_type": "cli_command",
+  "title": "todoc queues steps report",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "queues",
+      "steps",
+      "report"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "queue_id",
+        "spellings": [
+          "--queue"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "node_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "input_file",
+        "spellings": [
+          "--input-file"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "JSON request: request_id, actor, expected_revision, payload."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonical CAS precondition hash."
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --if-hash. (DEPRECATED)"
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Отчёт факта по попытке, начатой до паузы/отмены (payload: attempt_id, observed_at, result|error).",
+    "deprecated": false,
+    "sha256": "sha256:cab1ad4558da4e380112af1420614f0f47458f221a820d97d87b5888d36a9874"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

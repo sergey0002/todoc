@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-human-required",
+  "entity_type": "diagnostic_code",
+  "title": "queue.human_required",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.human_required",
+    "family": "queue",
+    "hint": "Это решение принимает человек: ответ на вопрос ask_user, решение по инциденту awaiting_user/stopped или разрешение повтора. Передайте actor.kind=human только с реальным решением человека.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

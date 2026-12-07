@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-path-ignored",
+  "entity_type": "diagnostic_code",
+  "title": "write.path_ignored",
+  "program": "todoc",
+  "facts": {
+    "code": "write.path_ignored",
+    "family": "write",
+    "hint": "Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

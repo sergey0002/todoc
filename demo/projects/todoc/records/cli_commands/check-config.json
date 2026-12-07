@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-check-config",
+  "entity_type": "cli_command",
+  "title": "todoc check-config",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "check-config"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Validate dataset configs before use.\n\n    Reports unknown descriptor fields, malformed structure rules and declared\n    template/prompt files that are missing on disk — a config that silently accepts\n    a rule it never enforces is worse than one that refuses it.",
+    "deprecated": false,
+    "sha256": "sha256:a11836e35a0a7a667818c841d06cb0c438b7a6df2390f96c4188550823aa0837"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

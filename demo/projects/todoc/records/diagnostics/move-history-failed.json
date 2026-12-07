@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-history-failed",
+  "entity_type": "diagnostic_code",
+  "title": "move.history_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "move.history_failed",
+    "family": "move",
+    "hint": "Публикация события истории не состоялась; обработанный rollback восстановил файлы. Проверьте доступ/место для истории и получите новый preview.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

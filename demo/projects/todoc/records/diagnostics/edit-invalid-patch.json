@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-invalid-patch",
+  "entity_type": "diagnostic_code",
+  "title": "edit.invalid_patch",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.invalid_patch",
+    "family": "edit",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

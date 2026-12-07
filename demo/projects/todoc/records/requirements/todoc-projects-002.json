@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-projects-002",
+  "entity_type": "requirement",
+  "title": "req-002: окно по умолчанию — только `core`",
+  "capability": "capability:todoc-projects",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/projects/spec.md",
+  "source_anchor": "requirement-req-002-окно-по-умолчанию-только-core",
+  "statement": "Система SHALL без флагов, переменных и стейта открывать только проект `core`; источник окна выбирается в порядке «флаг CLI → `TODOC_PROJECT(S)` → стейт → умолчание».",
+  "acceptance": [
+    "`test_default_scope_is_core_only`, `test_env_overrides_state_and_cli_overrides_env`."
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-cli",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_cli.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_cli.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-init"
+    ],
+    "sha256": "sha256:92ea3609085687217dd1fbed482788aa7f05ee90a8b29c18474e22c134a56c32"
+  },
+  "relations": []
+}

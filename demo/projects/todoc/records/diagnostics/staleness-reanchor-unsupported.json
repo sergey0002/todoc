@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-reanchor-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.reanchor_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.reanchor_unsupported",
+    "family": "staleness",
+    "hint": "--reanchor пишет только front matter markdown-владельца с закрытым блоком ---. JSON-запись правьте напрямую (records edit), якорь возьмите из stale --anchor.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

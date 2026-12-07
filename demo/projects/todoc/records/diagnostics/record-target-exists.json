@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "record.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "record.target_exists",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

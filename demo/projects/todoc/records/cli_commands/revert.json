@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-revert",
+  "entity_type": "cli_command",
+  "title": "todoc revert",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "revert"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "rev",
+        "spellings": [
+          "rev"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "path",
+        "spellings": [
+          "--path"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "change",
+        "spellings": [
+          "--change"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonic CAS precondition hash."
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --if-hash. (DEPRECATED)"
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_revert",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "expected_hash",
+        "spellings": [
+          "--expected-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --if-hash. (DEPRECATED)"
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Откат файла к ревизии. Без --apply — только план (review-first).",
+    "deprecated": false,
+    "sha256": "sha256:e153121c495135f1dd15c122f0c4e5a479825f14cf47950d5fa70a677ba3590f"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

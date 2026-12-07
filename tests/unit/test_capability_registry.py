@@ -26,7 +26,7 @@ from todoc.output.capabilities import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REFERENCE = REPO_ROOT / "docs" / "state" / "cli.md"
+REFERENCE = REPO_ROOT / "demo" / "projects" / "todoc" / "references" / "cli"  # tools/gen_code_docs.py render
 
 VALID_EFFECTS = {EFFECT_READ, EFFECT_WRITE, EFFECT_PREVIEW}
 VALID_SCOPES = {SCOPE_SINGLE_ROOT, "multi-root", SCOPE_NO_ROOT}
@@ -79,10 +79,10 @@ def test_metadata_classification_is_sensible() -> None:
 
 
 def test_registry_vs_cli_reference_document() -> None:
-    """Every leaf command appears as a section in the generated reference."""
+    """Every leaf command appears as a section of the generated reference ``references/cli/*.md``."""
     registry_leaves = {" ".join(entry.path) for entry in capability_registry(cli) if not entry.group}
-    headings = set(re.findall(r"^### (.+)$", REFERENCE.read_text(encoding="utf-8"), re.M))
-    # The reference documents the root plus every leaf/group command.
+    headings = {heading for page in REFERENCE.glob("*.md")
+                for heading in re.findall(r"^## `todoc (.+)`$", page.read_text(encoding="utf-8"), re.M)}
     assert registry_leaves.issubset(headings)
     assert len(registry_leaves) == 108
 

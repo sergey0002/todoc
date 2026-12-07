@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-change-validate",
+  "entity_type": "cli_command",
+  "title": "todoc change validate",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "change",
+      "validate"
+    ],
+    "effect": "preview",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "change_id",
+        "spellings": [
+          "change_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Применимость дельт к живому состоянию: цель, якорь, base_hash, структура после.",
+    "deprecated": false,
+    "sha256": "sha256:988384ff79e823ee71c9d599cd9cc523d2f09aa703994fea9a3011b9126d66ef"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

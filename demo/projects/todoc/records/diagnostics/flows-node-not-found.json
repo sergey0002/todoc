@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-node-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "flows.node_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.node_not_found",
+    "family": "flows",
+    "hint": "Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

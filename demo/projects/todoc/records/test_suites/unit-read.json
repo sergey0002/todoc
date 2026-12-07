@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-read",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_read.py",
+  "facts": {
+    "path": "tests/unit/test_read.py",
+    "test_count": 24,
+    "imports_internal": [
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-read"
+    ],
+    "sha256": "sha256:cdc3209e150c1d9d75201a22a415e7de644ecc91b1df64653012892b7d5329be"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-004"
+      }
+    }
+  ]
+}

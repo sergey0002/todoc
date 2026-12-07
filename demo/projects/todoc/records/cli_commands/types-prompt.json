@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-types-prompt",
+  "entity_type": "cli_command",
+  "title": "todoc types prompt",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "types",
+      "prompt"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "type_id",
+        "spellings": [
+          "type_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "requested_kind",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "operation",
+        "spellings": [
+          "--op"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "create",
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Starter prompt of a type for one CRUD operation (read/create/edit/delete).",
+    "deprecated": false,
+    "sha256": "sha256:0e018d2258353357ee7efed5ac55bc38ea71bbf841008e5cdf80c3dbcdbb465b"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

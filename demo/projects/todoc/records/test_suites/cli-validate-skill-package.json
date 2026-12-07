@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-validate-skill-package",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_validate_skill_package.py",
+  "facts": {
+    "path": "tests/cli/test_validate_skill_package.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:ccaa03ee19e06bd1ae69619323d1893aba3d0a694d470b7708c74e9976ec10be"
+  },
+  "relations": []
+}

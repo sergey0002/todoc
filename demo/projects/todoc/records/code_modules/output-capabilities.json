@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-capabilities",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/capabilities.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/capabilities.py",
+    "loc": 357,
+    "sha256": "sha256:0305ef7ac6410e2ad0a19067958fc79d2cceaba58f7f1542b3ddb24f5be48458",
+    "public_symbols": [
+      "CommandCapabilities",
+      "CommandMetadata",
+      "LaunchKey",
+      "Parameter",
+      "UnifiedCommand",
+      "candidate_roots_from_ctx",
+      "canonical_key",
+      "capability_registry",
+      "command_inventory",
+      "command_name",
+      "command_preferences",
+      "global_log_options",
+      "group_discovery",
+      "is_deprecated_spelling",
+      "metadata_for",
+      "resolved_output"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-output-saved-plan"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_contract.py",
+      "tests/unit/test_capability_registry.py",
+      "tests/unit/test_release_contracts.py"
+    ],
+    "docstring": "Inventory of the public Click command tree and the capability registry."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

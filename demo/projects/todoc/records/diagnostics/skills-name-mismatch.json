@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-name-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "skills.name_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.name_mismatch",
+    "family": "skills",
+    "hint": "name должен совпадать с именем папки без префикса !. Переименуйте name или папку.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

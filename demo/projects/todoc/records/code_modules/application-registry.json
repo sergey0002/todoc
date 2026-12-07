@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-registry",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/registry.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/registry.py",
+    "loc": 319,
+    "sha256": "sha256:99a2dd0d492a0c195de5a6513aa617024a473db12384d225943e780770a716e7",
+    "public_symbols": [
+      "JsonParseCache",
+      "RegistryStore",
+      "invalidate_parse_cache",
+      "parse_cache_key",
+      "parse_cache_path",
+      "read_parse_cache",
+      "write_parse_cache"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-fingerprint",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_coverage_final.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_scanner_registry.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_storage_fakes.py",
+      "tests/unit/test_sync_foundations.py",
+      "tests/unit/test_validator.py"
+    ],
+    "docstring": "Portable registry: a single atomic index snapshot + per-doc parse cache (E6)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

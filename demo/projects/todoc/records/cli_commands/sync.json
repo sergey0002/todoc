@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-sync",
+  "entity_type": "cli_command",
+  "title": "todoc sync",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "sync"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "out_file",
+        "spellings": [
+          "--out"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write envelope inside DATA_ROOT."
+      },
+      {
+        "name": "dirty",
+        "spellings": [
+          "--dirty"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Synchronize all locally modified/created/deleted data files."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Optimistic precondition hash before direct edit."
+      },
+      {
+        "name": "allow_derived",
+        "spellings": [
+          "--allow-derived"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Allow syncing generated views despite derived_from."
+      },
+      {
+        "name": "no_history",
+        "spellings": [
+          "--no-history"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Skip writing local history snapshot/journal event."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "paths",
+        "spellings": [
+          "paths"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Finalize direct file edits: bump updated, record history, refresh index, and validate.",
+    "deprecated": false,
+    "sha256": "sha256:f4a2b6efa20663ad79457a30cdd4fad363b978021e6c7d79ef7298dffd576fab"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

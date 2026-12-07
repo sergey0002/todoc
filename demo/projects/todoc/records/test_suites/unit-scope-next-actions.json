@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-scope-next-actions",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_scope_next_actions.py",
+  "facts": {
+    "path": "tests/unit/test_scope_next_actions.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-output-envelope"
+    ],
+    "sha256": "sha256:cb1892814802a4a4653d92c031384f902dd2a2cac7c82008fba2bbc375a1e235"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-008"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-009"
+      }
+    }
+  ]
+}

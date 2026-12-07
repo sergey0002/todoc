@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-relation-missing-target",
+  "entity_type": "diagnostic_code",
+  "title": "relation.missing_target",
+  "program": "todoc",
+  "facts": {
+    "code": "relation.missing_target",
+    "family": "relation",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

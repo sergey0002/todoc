@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-active-change-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "migration.active_change_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.active_change_conflict",
+    "family": "migration",
+    "hint": "Открытое изменение (changes/*) целится в файл, байты которого миграция переписывает, и его base_hash устарел бы. Примените или архивируйте изменение, затем повторите превью.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

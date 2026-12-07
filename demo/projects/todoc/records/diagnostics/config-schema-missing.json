@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-schema-missing",
+  "entity_type": "diagnostic_code",
+  "title": "config.schema_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "config.schema_missing",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

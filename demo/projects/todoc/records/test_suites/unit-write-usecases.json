@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-write-usecases",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_write_usecases.py",
+  "facts": {
+    "path": "tests/unit/test_write_usecases.py",
+    "test_count": 35,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-metadata-patch",
+      "code_module:todoc-application-write",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:cfe242a3bc0b77ecb4defd1eab2e7f845e74948901b50099ab3f22a2cd977034"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-002"
+      }
+    }
+  ]
+}

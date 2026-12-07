@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-redact",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/redact.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/redact.py",
+    "loc": 53,
+    "sha256": "sha256:17fbb3a667156a94b955a5fe541b3ceedafb672c06fb32d03d05466c8588291f",
+    "public_symbols": [
+      "Redactor"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-errors"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_basics.py",
+      "packages/session-mining/tests/test_draft.py"
+    ],
+    "docstring": "Secret redaction for everything that may leave ``out/``: feed, session.md, evidence."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

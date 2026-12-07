@@ -297,6 +297,39 @@
         "dir_type": "archive"
       },
       "priority": 100
+    },
+    {
+      "id": "demo-dir-code",
+      "match": {
+        "kind": "directory",
+        "basename": "code"
+      },
+      "assign": {
+        "dir_type": "code"
+      },
+      "priority": 100
+    },
+    {
+      "id": "demo-dir-user",
+      "match": {
+        "kind": "directory",
+        "basename": "user"
+      },
+      "assign": {
+        "dir_type": "user"
+      },
+      "priority": 100
+    },
+    {
+      "id": "demo-dir-adr",
+      "match": {
+        "kind": "directory",
+        "basename": "adr"
+      },
+      "assign": {
+        "dir_type": "adr"
+      },
+      "priority": 100
     }
   ]
 }

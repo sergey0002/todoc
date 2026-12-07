@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-types-create",
+  "entity_type": "cli_command",
+  "title": "todoc types create",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "types",
+      "create"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "kind",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "type_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "1–2 слова в snake_case (<= 40 символов)."
+      },
+      {
+        "name": "description",
+        "spellings": [
+          "--description"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "",
+        "help": "Краткое описание типа."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_plan_hash",
+        "spellings": [
+          "--if-plan-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Создать дескриптор нового типа (строго snake_case, preview по умолчанию).",
+    "deprecated": false,
+    "sha256": "sha256:f7efa356ec26874096acb6065e9e80f537de4ca0c8120ef3a7293104e89d4315"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

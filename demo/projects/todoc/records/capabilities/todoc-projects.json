@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-projects",
+  "entity_type": "capability",
+  "title": "Мульти-проектное пространство (projects)",
+  "spec_path": "projects/todoc/specs/projects/spec.md",
+  "summary": "Проекты в projects/<slug>/, окно проектов (фокус, core, --all-projects), правила записи, перенос плоского датасета.",
+  "relations": []
+}

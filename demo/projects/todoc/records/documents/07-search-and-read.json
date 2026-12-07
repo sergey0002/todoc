@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:07-search-and-read",
+  "entity_type": "document",
+  "title": "Состояние: поиск и чтение",
+  "source_path": "projects/todoc/state/07-search-and-read.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/07-search-and-read.md",
+  "lines": 90,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": []
+}

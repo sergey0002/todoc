@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-owned-record-paths-kept",
+  "entity_type": "diagnostic_code",
+  "title": "migration.owned_record_paths_kept",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.owned_record_paths_kept",
+    "family": "migration",
+    "hint": "Запись с владельцем (work_queue) перенесена без изменения байтов: пути внутри неё обновите её собственными командами (todoc queues ...).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

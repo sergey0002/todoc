@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-write-sync-001",
+  "entity_type": "requirement",
+  "title": "req-001: предпросмотр по умолчанию",
+  "capability": "capability:todoc-write-sync",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/write-sync/spec.md",
+  "source_anchor": "requirement-req-001-предпросмотр-по-умолчанию",
+  "statement": "Пишущие команды SHALL без `--apply` возвращать предпросмотр с `plan_hash` или `expected_hash` и ничего не менять.",
+  "acceptance": [
+    "test_preview_of_a_change_offers_apply, test_preview_without_changes_is_silent, test_execute_metadata_patch_preview"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

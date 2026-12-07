@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-access-outside-data-root",
+  "entity_type": "diagnostic_code",
+  "title": "access.outside_data_root",
+  "program": "skill-manager",
+  "facts": {
+    "code": "access.outside_data_root",
+    "family": "access",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/attach.py",
+      "packages/skill-manager/src/skill_manager/cli.py",
+      "packages/skill-manager/src/skill_manager/install.py",
+      "packages/skill-manager/src/skill_manager/project.py",
+      "packages/skill-manager/src/skill_manager/read.py",
+      "packages/skill-manager/src/skill_manager/scan.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-temporal-invalid-instant",
+  "entity_type": "diagnostic_code",
+  "title": "temporal.invalid_instant",
+  "program": "todoc",
+  "facts": {
+    "code": "temporal.invalid_instant",
+    "family": "temporal",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/temporal.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

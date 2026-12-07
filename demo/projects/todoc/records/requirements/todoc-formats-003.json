@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-formats-003",
+  "entity_type": "requirement",
+  "title": "req-003: CSV",
+  "capability": "capability:todoc-formats",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/formats/spec.md",
+  "source_anchor": "requirement-req-003-csv",
+  "statement": "Адаптер CSV SHALL определять разделитель, диагностировать дубли заголовков и неверную ширину строк и применять `--where` до `--rows`.",
+  "acceptance": [
+    "test_csv_comma, test_csv_semicolon_and_tab, test_csv_bom, test_csv_duplicate_header, test_csv_wrong_width"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

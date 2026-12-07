@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-missing-entity-type",
+  "entity_type": "diagnostic_code",
+  "title": "record.missing_entity_type",
+  "program": "todoc",
+  "facts": {
+    "code": "record.missing_entity_type",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

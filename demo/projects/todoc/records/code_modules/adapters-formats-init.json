@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-formats-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/formats/__init__.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/formats/__init__.py",
+    "loc": 7,
+    "sha256": "sha256:a523a3942753c5b0fd9bf05ba7fd7303246676b004fbb1121a5c60d4319fdfa4",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-csvfmt",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown"
+    ],
+    "test_files": [
+      "tests/unit/test_csv_json.py"
+    ],
+    "docstring": "Format adapters: markdown, csv, json (E1)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

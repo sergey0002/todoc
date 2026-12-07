@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-duplicate-id",
+  "entity_type": "diagnostic_code",
+  "title": "record.duplicate_id",
+  "program": "todoc",
+  "facts": {
+    "code": "record.duplicate_id",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

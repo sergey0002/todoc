@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-write",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/write.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/write.py",
+    "loc": 798,
+    "sha256": "sha256:ecbfb100d2e1f3151a118a458265e0ba86d98f217f36739ee1e3fc8dabc34995",
+    "public_symbols": [
+      "apply_edit_ops",
+      "apply_fix",
+      "apply_undo_relation",
+      "apply_write_plan",
+      "bump_front_matter_updated",
+      "create_document_plan",
+      "create_record_plan",
+      "execute_metadata_patch",
+      "load_input_record",
+      "load_patch_file",
+      "plan_document_creation",
+      "plan_edit_ops",
+      "plan_undo_relation",
+      "portable_name",
+      "rel_todoc",
+      "resolve_document_template",
+      "slugify",
+      "structure_violations",
+      "utc_date"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-changes",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-metadata-patch",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-composition",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-typing-system-descriptors",
+      "code_module:todoc-typing-system-document-metadata"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_coverage_gaps.py",
+      "tests/unit/test_bugfixes_unit.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_meta_tags.py",
+      "tests/unit/test_move_spans.py",
+      "tests/unit/test_policy.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_sync_foundations.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_wave_cli_helpers.py",
+      "tests/unit/test_write_usecases.py"
+    ],
+    "docstring": "Review-first writes: WritePlan, create record, fix, edit (E9)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

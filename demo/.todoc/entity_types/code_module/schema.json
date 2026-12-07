@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "record_id",
+    "entity_type",
+    "title",
+    "layer",
+    "facts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^code_module:[a-z0-9][a-z0-9-]*$"
+    },
+    "entity_type": {
+      "const": "code_module"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "layer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Слой или пакет: cli, application, domain, adapters, … (для пакетов — имя подпакета или root)."
+    },
+    "facts": {
+      "type": "object",
+      "description": "Пишет только генератор tools/gen_code_docs.py; руками не править (перезапишется).",
+      "additionalProperties": true,
+      "required": [
+        "path",
+        "loc",
+        "sha256",
+        "public_symbols",
+        "imports_internal",
+        "test_files"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loc": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "public_symbols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "imports_internal": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "test_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "docstring": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "removed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "responsibility": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Одна-две фразы: за что модуль отвечает и за что — нет."
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "gotchas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "relations": {
+      "type": "array"
+    }
+  }
+}

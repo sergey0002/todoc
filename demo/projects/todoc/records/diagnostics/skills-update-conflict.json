@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-update-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "skills.update_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.update_conflict",
+    "family": "skills",
+    "hint": "Файл скила изменён и локально, и в источнике — обновление ничего не записало. Сведите правки вручную, затем повторите preview.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

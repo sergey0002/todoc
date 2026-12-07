@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-unknown-metric",
+  "entity_type": "diagnostic_code",
+  "title": "query.unknown_metric",
+  "program": "todoc",
+  "facts": {
+    "code": "query.unknown_metric",
+    "family": "query",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/query.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

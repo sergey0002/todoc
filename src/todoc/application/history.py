@@ -174,7 +174,10 @@ def content_at(root: Path, rev: str | None, rel_path: str, backend: Any | None =
     """Содержимое файла на ревизии ``rev``.
 
     Хранится только образ «до», поэтому содержимое на ревизии R — это образ «до» первого
-    изменения после R, либо текущий файл, если изменений после R не было.
+    изменения после R, либо текущий файл, если изменений после R не было. Если R записала
+    хэш ``after``, ответ сверяется с ним (BUG-104): снимок с этим хэшем берётся сразу, а
+    несовпадающая версия даёт ``not_recorded`` — после прямой правки и ``sync`` образа
+    «до» нет, и подставлять соседнюю версию нельзя.
     """
     backend = backend or default_history_backend(root)
     storage = store if store is not None else default_history_store(root)
@@ -183,6 +186,21 @@ def content_at(root: Path, rev: str | None, rel_path: str, backend: Any | None =
         # Неизвестная ревизия не должна молча выглядеть как «текущее содержимое»:
         # иначе опечатка в rev вернёт текущий файл и откат пройдёт незамеченным.
         return None, "revision_unknown"
+    expected = next((item.get("after") for event in events if event.get("rev") == rev
+                     for item in event.get("paths") or []
+                     if isinstance(item, dict) and item.get("path") == rel_path), None)
+
+    def checked(data: bytes) -> tuple[bytes | None, str]:
+        # BUG-104: the content found must be the state the revision recorded; another
+        # version under the asked revision is worse than an honest «not recorded».
+        if expected and _content_hash(data) != expected:
+            return None, "not_recorded"
+        return data, "ok"
+
+    if expected:
+        exact = storage.read_snapshot(expected)
+        if exact is not None:
+            return exact, "ok"
     seen_rev = rev is None
     for event in events:
         if rev is not None and event.get("rev") == rev:
@@ -203,16 +221,22 @@ def content_at(root: Path, rev: str | None, rel_path: str, backend: Any | None =
                 data = storage.read_snapshot(before)
                 if data is None:
                     return None, "object_missing"
-                return data, "ok"
+                return checked(data)
             head = item.get("git_head")
-            if head:
-                data = backend.read_at(head, rel_path)
-                if data is not None:
-                    return data, "ok"
+            data = backend.read_at(head, rel_path) if head else None
+            if data is not None:
+                found = checked(data)
+                if found[0] is not None or not expected:
+                    return found
+            if not expected:
+                # Without the revision's own hash an older «before» image cannot be told
+                # from the state at `rev`: the first later change is the only witness.
+                return None, "not_recorded"
+            # The revision's hash is known: later candidates are verified against it.
     target = root / rel_path
     if target.is_file():
         try:
-            return target.read_bytes(), "ok"
+            return checked(target.read_bytes())
         except OSError:
             return None, "unreadable"
     return None, "missing"
@@ -455,11 +479,14 @@ def revert_plan(root: Path, rev: str | None, rel_path: str, backend: Any | None 
     # Файл менялся после снимаемой ревизии, если его текущее содержимое не совпадает
     # с состоянием на этой ревизии. Откат тогда стирает более поздние правки — это
     # надо сказать вслух, а не решать за пользователя (P6).
-    after, _after_status = content_at(root, rev, rel_path, backend, store=store)
+    after, after_status = content_at(root, rev, rel_path, backend, store=store)
     at_rev = _content_hash(after) if after is not None else ""
+    # not_recorded: the file changed after `rev` by edits the journal could not image
+    # (BUG-104) — later edits exist, so the revert overwrites them.
+    conflict = (bool(at_rev) and current != at_rev) or after_status == "not_recorded"
     return {"path": rel_path, "rev": rev, "status": "ok", "content": text,
             "current_hash": current, "new_hash": _content_hash(text.encode("utf-8")),
-            "range_conflict": bool(at_rev) and current != at_rev}
+            "range_conflict": conflict}
 
 
 def history_unavailable_error(status: str, path: str) -> IncompleteError:
@@ -472,6 +499,9 @@ def history_unavailable_error(status: str, path: str) -> IncompleteError:
                                f"линия — откатывать некуда", "history.revision_unknown")
     if status == "unreadable":
         return IncompleteError(f"Содержимое {path} не читается как текст", "history.journal_unreadable")
+    if status == "not_recorded":
+        return IncompleteError(f"Журнал не хранит содержимое {path} на этой ревизии: файл правили напрямую, "
+                               f"а `sync` сохраняет только образ «до» своих записей", "history.revision_unknown")
     return IncompleteError(f"Содержимое для {path} на этой ревизии недоступно ({status})",
                            "history.revision_unknown")
 

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-markers",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/markers.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/markers.py",
+    "loc": 104,
+    "sha256": "sha256:d25e56799d56b83a5953ec5ba64d583f910677fea7967b002770b16c8fc357fb",
+    "public_symbols": [
+      "Marker",
+      "check_sequence",
+      "new_session_marker",
+      "scan",
+      "validate"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/session-mining/tests/test_markers.py"
+    ],
+    "docstring": "Marking protocol: boundary markers written by the agent as plain lines of its reply."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

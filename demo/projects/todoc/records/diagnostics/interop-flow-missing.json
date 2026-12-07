@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-flow-missing",
+  "entity_type": "diagnostic_code",
+  "title": "interop.flow_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.flow_missing",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/interop.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

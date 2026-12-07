@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-anchor-failed",
+  "entity_type": "diagnostic_code",
+  "title": "interop.anchor_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.anchor_failed",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/interop.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-bind-not-idea",
+  "entity_type": "diagnostic_code",
+  "title": "plan.bind_not_idea",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.bind_not_idea",
+    "family": "plan",
+    "hint": "--idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/plan_bind.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

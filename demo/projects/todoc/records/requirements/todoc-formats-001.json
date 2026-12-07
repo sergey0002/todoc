@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-formats-001",
+  "entity_type": "requirement",
+  "title": "req-001: Markdown",
+  "capability": "capability:todoc-formats",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/formats/spec.md",
+  "source_anchor": "requirement-req-001-markdown",
+  "statement": "Адаптер Markdown SHALL разбирать front matter ограниченного YAML-профиля, заголовки с якорями, ссылки и wikilinks; повтор ключа front matter даёт предупреждение `markdown.front_matter.duplicate_key`.",
+  "acceptance": [
+    "test_headings_and_title, test_heading_path, test_front_matter, test_no_front_matter, test_unclosed_front_matter"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

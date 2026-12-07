@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-unreadable-input",
+  "entity_type": "diagnostic_code",
+  "title": "record.unreadable_input",
+  "program": "todoc",
+  "facts": {
+    "code": "record.unreadable_input",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

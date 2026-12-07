@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-state",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_state.py",
+  "facts": {
+    "path": "tests/cli/test_cli_state.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:b03e2676a034013cab9e1da16a195134a9b44a636385cf476de442306bd9378d"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-state-context-001"
+      }
+    }
+  ]
+}

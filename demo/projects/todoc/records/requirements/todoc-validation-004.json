@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-validation-004",
+  "entity_type": "requirement",
+  "title": "req-004: отношения проверяются по типу и цели",
+  "capability": "capability:todoc-validation",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/validation/spec.md",
+  "source_anchor": "requirement-req-004-отношения-проверяются-по-типу-и-цели",
+  "statement": "Система SHALL сообщать `relation.unknown_type` для незарегистрированного `type_id` и `relation.dangling_target` для цели, которой нет среди `record_id`; `records create` отказывает в таких отношениях до записи (BUG-102).",
+  "acceptance": [
+    "test_validate_relations_dangling, test_validate_relations_ok, test_validate_relations_reports_lines_when_texts_given, test_validate_relations_without_texts_keeps_pointer_only, test_validate_relations_malformed_entries_are_located"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

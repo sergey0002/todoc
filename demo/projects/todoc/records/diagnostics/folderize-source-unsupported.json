@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-source-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.source_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.source_unsupported",
+    "family": "folderize",
+    "hint": "Folderize работает с Markdown-документом и JSON-файлом с одной записью. SKILL.md уже сам по себе папка, CSV и прочие форматы, а также JSON без записи не разворачиваются.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

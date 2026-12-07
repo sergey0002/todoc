@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-formats-metadata",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/formats/metadata.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/formats/metadata.py",
+    "loc": 30,
+    "sha256": "sha256:c9e9679b1e443deada6132f944ba2da9bff03883facb92e50204aed53ad53c0a",
+    "public_symbols": [
+      "get_attributes"
+    ],
+    "imports_internal": [],
+    "test_files": [],
+    "docstring": "Source-format adapters for the common document metadata model."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

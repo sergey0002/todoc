@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-model",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/model.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/model.py",
+    "loc": 48,
+    "sha256": "sha256:7f1f8710f3accf6315608569322093b0795403c8d846e5c1aaaff81f31532618",
+    "public_symbols": [
+      "SectionMeta",
+      "SkillInfo"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_place_index.py",
+      "packages/skill-manager/tests/test_tree_router.py"
+    ],
+    "docstring": "Data model and ports of the package."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

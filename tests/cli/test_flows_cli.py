@@ -282,7 +282,7 @@ def lifecycle_root(tmp_path, monkeypatch):
     root = tmp_path / "kb"
     root.mkdir()
     init_dataset(root, dataset_id="dataset-lifecycle")
-    shutil.copytree(DEMO / "records" / "agent_flows", root / "records" / "agent_flows")
+    shutil.copytree(DEMO / "projects" / "todoc" / "records" / "agent_flows", root / "records" / "agent_flows")
     return root
 
 

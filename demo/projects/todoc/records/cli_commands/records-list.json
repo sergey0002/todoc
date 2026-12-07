@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-records-list",
+  "entity_type": "cli_command",
+  "title": "todoc records list",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "records",
+      "list"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "entity_type",
+        "spellings": [
+          "--entity-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "entity_type_deprecated",
+        "spellings": [
+          "--type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --entity-type. (DEPRECATED)"
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "active",
+        "help": "Archive visibility scope."
+      },
+      {
+        "name": "since",
+        "spellings": [
+          "--since"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "until",
+        "spellings": [
+          "--until"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "relation",
+        "spellings": [
+          "--relation"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only records under these folders, separated by |."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 200,
+        "help": null
+      },
+      {
+        "name": "attributes",
+        "spellings": [
+          "--attribute"
+        ],
+        "kind": "option",
+        "type": "<text text>",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "filter_file",
+        "spellings": [
+          "--filter-file"
+        ],
+        "kind": "option",
+        "type": "file",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "tag_in",
+        "spellings": [
+          "--tag-in"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Match at least one tag, separated by |."
+      },
+      {
+        "name": "tag_all",
+        "spellings": [
+          "--tag-all"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Match every tag, separated by |."
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "flat",
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include_disabled",
+        "spellings": [
+          "--include-disabled"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also show disabled items, marked disabled: true with disabled_by."
+      },
+      {
+        "name": "disabled_only",
+        "spellings": [
+          "--disabled-only"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field)."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "List records with optional filters.",
+    "deprecated": false,
+    "sha256": "sha256:1867616f6e380d9d18faa15ef860f154b1b14b3ecf54a42401b927a93f39e488"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

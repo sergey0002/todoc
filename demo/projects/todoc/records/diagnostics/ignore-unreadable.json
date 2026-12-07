@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-ignore-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "ignore.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "ignore.unreadable",
+    "family": "ignore",
+    "hint": "Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ],
+    "emitted_in": [
+      "src/todoc/adapters/filesystem/ignore.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

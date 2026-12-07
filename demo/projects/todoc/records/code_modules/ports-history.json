@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-ports-history",
+  "entity_type": "code_module",
+  "title": "src/todoc/ports/history.py",
+  "layer": "ports",
+  "facts": {
+    "path": "src/todoc/ports/history.py",
+    "loc": 39,
+    "sha256": "sha256:b6d97f9284f39a9a1298b147725233fa753f39ff7268621b1827208474d43a06",
+    "public_symbols": [
+      "HistoryBackend"
+    ],
+    "imports_internal": [],
+    "test_files": [],
+    "docstring": "Порт бэкенда истории."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

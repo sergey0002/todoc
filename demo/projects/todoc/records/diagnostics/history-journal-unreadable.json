@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-journal-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "history.journal_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "history.journal_unreadable",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

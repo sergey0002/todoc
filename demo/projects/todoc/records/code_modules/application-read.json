@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-read",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/read.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/read.py",
+    "loc": 239,
+    "sha256": "sha256:a8b45ece6f93c63284a23b0aea584ebabff94ad909d6d5d51ad015b62ce3bb18",
+    "public_symbols": [
+      "LexicalRetriever",
+      "Retriever",
+      "ancestor_fields",
+      "audit_links",
+      "build_tree_items",
+      "document_read_failures",
+      "explain_path_info",
+      "fit_search_items",
+      "relations_tree_text",
+      "search_items_bytes",
+      "trim_first_search_item"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-documents",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-domain-models"
+    ],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_operator_tree.py",
+      "tests/unit/test_read.py"
+    ],
+    "docstring": "Read-side use-cases: document tree building and the Retriever port (stage 10)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

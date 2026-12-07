@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-temporal",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_temporal.py",
+  "facts": {
+    "path": "tests/unit/test_temporal.py",
+    "test_count": 30,
+    "imports_internal": [
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-query",
+      "code_module:todoc-application-temporal",
+      "code_module:todoc-application-validator"
+    ],
+    "sha256": "sha256:3cba1f14b30cca63a64933db085010e08947eb8f1439098928d13557c5461100"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-006"
+      }
+    }
+  ]
+}

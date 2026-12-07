@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-not-document",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.not_document",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.not_document",
+    "family": "staleness",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

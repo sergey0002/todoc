@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-read",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_read.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_read.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-init",
+      "code_module:skill-manager-read",
+      "code_module:skill-manager-scan"
+    ],
+    "sha256": "sha256:8bddd7c622b14c88d3b97034d37d74a7b2ab7f78a6f0e3bebdfe96790fdcc5f2"
+  },
+  "relations": []
+}

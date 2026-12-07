@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.unreadable",
+    "family": "markdown",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

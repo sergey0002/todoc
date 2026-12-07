@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-skills",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/skills.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/skills.py",
+    "loc": 451,
+    "sha256": "sha256:4e534b4f7f10530d03c50db2ca34c31105dccadba319b4e5d7f04fc2bb6a13bf",
+    "public_symbols": [
+      "AttachPlan",
+      "ImportPlan",
+      "SkillLayer",
+      "SkillRead",
+      "TreeRequest",
+      "TreeResult",
+      "apply_attach",
+      "apply_import",
+      "build_skills_tree",
+      "disabled_harness",
+      "find_layered_skill",
+      "plan_attach",
+      "plan_import",
+      "project_vault",
+      "read_skill",
+      "scan_skill_layers",
+      "scan_skills",
+      "to_todoc_error",
+      "validate_skills",
+      "vault_diagnostics"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-documents",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_unified_failures.py",
+      "tests/unit/test_ignore_integration.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_skills_adapter.py",
+      "tests/unit/test_skills_scan.py",
+      "tests/unit/test_skills_usecases.py",
+      "tests/unit/test_validator_skills.py"
+    ],
+    "docstring": "Skills vault of todoc: a thin adapter over the ``skill-manager`` package."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-skills"
+      }
+    }
+  ]
+}

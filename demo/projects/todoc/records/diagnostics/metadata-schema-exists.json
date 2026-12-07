@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-metadata-schema-exists",
+  "entity_type": "diagnostic_code",
+  "title": "metadata.schema_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "metadata.schema_exists",
+    "family": "metadata",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

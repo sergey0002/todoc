@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-path-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "usage.path_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.path_not_found",
+    "family": "usage",
+    "hint": "Путь относителен DATA_ROOT и должен указывать на существующую папку датасета; проверьте путь через docs tree.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

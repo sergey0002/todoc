@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-bundle-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "flows.bundle_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.bundle_conflict",
+    "family": "flows",
+    "hint": "Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

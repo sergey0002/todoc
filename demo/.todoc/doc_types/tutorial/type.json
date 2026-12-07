@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "type_id": "tutorial",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Учебник Diátaxis для пользователя: от нуля до результата на демо, шаги исполняемы (```bash doctest).",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Что получится",
+    "## Перед началом",
+    "## Шаги",
+    "## Что дальше"
+  ]
+}

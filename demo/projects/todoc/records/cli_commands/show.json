@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-show",
+  "entity_type": "cli_command",
+  "title": "todoc show",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "show"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "rev",
+        "spellings": [
+          "rev"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "path",
+        "spellings": [
+          "--path"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Содержимое файла на ревизии (или текущее, если rev не задан).",
+    "deprecated": false,
+    "sha256": "sha256:4a3b77fb40e66cbcba5e6678310c3413fc405325265d7306a12f2d1305d57e87"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

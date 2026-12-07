@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-front-matter-duplicate-key",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.front_matter.duplicate_key",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.front_matter.duplicate_key",
+    "family": "markdown",
+    "hint": "Ключ front matter повторяется: индекс берёт последнее значение, первое теряется. Оставьте одну строку (объедините значения), затем sync.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/adapters/formats/markdown.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

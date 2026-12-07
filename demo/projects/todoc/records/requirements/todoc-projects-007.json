@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-projects-007",
+  "entity_type": "requirement",
+  "title": "req-007: перенос плоского датасета одной транзакцией",
+  "capability": "capability:todoc-projects",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/projects/spec.md",
+  "source_anchor": "requirement-req-007-перенос-плоского-датасета-одной-транзакцией",
+  "statement": "Система SHALL выполнять `project migrate-flat --into <slug> [--extract-core]` как предпросмотр с `plan_hash`, а применять только с `--apply --if-hash <plan_hash>`; `project init` в плоском датасете, который сменил бы раскладку, отказывает `project.layout_switch`.",
+  "acceptance": [
+    "`tests/integration/test_demo_migrate_flat.py`, проба BUG-087 в `tools/bug_acceptance.py`."
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

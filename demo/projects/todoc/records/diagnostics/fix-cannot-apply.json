@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-cannot-apply",
+  "entity_type": "diagnostic_code",
+  "title": "fix.cannot_apply",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.cannot_apply",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

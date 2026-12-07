@@ -48,3 +48,7 @@ Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a m
 ## Live work queues
 
 Multi-step work that must survive sessions and failures lives in a `work_queue` (`todoc queues`). To build one with the user, read the `process/queue-builder` skill. To continue: `todoc queues list --root <PATH>` → `todoc queues next --root <PATH> --id <ID>` (an empty answer explains why in `meta.empty_reason`). Every fact is a preview-first transition with a fresh `request_id`; never edit a queue file with generic `records`/`docs edit`, and never close a queue without explicit human confirmation.
+
+## Agent Flows routing
+
+Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_flow` records and are walked one step at a time, not loaded whole. List enabled flows with `todoc flows tree --root <PATH> [--for-type <type>] [--query "..."]`; a read whose `guidance` has `flows.available` names flows bound to that type. Walk with `todoc flows step --root <PATH> --id agent_flow:<slug> --save-cursor`, then `--at <option.to>`; `todoc flows step --root <PATH> --save-cursor` without `--id` resumes the saved cursor (`flow.active`). Follow the vault skill `process/flow-runner` (`todoc skills read --root <PATH> --path process/flow-runner/SKILL.md`): `auto` steps silently, `ask-user` forks as a quiz from `quiz.options`, subflows return via `return_to`, terminal `check` never skipped.

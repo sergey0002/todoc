@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-folderize-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_folderize_cli.py",
+  "facts": {
+    "path": "tests/cli/test_folderize_cli.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:9776b775d4cb52450287859c51ad3ecf4afe543445902aca1f21c83bfd3df9eb"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-004"
+      }
+    }
+  ]
+}

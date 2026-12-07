@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-index-rebuild",
+  "entity_type": "cli_command",
+  "title": "todoc index rebuild",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "index",
+      "rebuild"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "force",
+        "spellings": [
+          "--force"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Recompute even when the corpus digest is unchanged."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Preview or publish a rebuilt index.",
+    "deprecated": false,
+    "sha256": "sha256:8f65e4642631a7e552934cbdf5a2d34dd70498d2deeeacc1b7b625ecef1e9717"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

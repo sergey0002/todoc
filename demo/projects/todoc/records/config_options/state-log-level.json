@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-state-log-level",
+  "entity_type": "config_option",
+  "title": "log.level (state)",
+  "scope": "state",
+  "facts": {
+    "name": "log.level",
+    "read_in": [
+      "src/todoc/application/action_log.py",
+      "src/todoc/application/state.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

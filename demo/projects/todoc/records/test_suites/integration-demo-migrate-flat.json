@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-integration-demo-migrate-flat",
+  "entity_type": "test_suite",
+  "title": "tests/integration/test_demo_migrate_flat.py",
+  "facts": {
+    "path": "tests/integration/test_demo_migrate_flat.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:235de26f362fd8429e018de570de73b3c384a47cbef7e82b99473a1242c37e80"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-007"
+      }
+    }
+  ]
+}

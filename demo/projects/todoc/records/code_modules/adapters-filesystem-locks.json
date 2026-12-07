@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-filesystem-locks",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/filesystem/locks.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/filesystem/locks.py",
+    "loc": 20,
+    "sha256": "sha256:0ef619e8894ec519beefc78229f7f5d01c8556ab55470a40ffa9da04d84abe4f",
+    "public_symbols": [
+      "directory_lock"
+    ],
+    "imports_internal": [
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_storage_contracts.py"
+    ],
+    "docstring": "Exclusive write staging on filesystems that support atomic directory creation."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

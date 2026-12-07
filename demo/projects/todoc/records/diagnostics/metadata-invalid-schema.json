@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-metadata-invalid-schema",
+  "entity_type": "diagnostic_code",
+  "title": "metadata.invalid_schema",
+  "program": "todoc",
+  "facts": {
+    "code": "metadata.invalid_schema",
+    "family": "metadata",
+    "hint": "Проверь JSON Schema датасета через check-config. Допустимые поля перечисляет types show с --kind doc_type.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/typing_system/document_metadata.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

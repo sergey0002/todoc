@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-project-migrate-flat",
+  "entity_type": "cli_command",
+  "title": "todoc project migrate-flat",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "project",
+      "migrate-flat"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "into",
+        "spellings": [
+          "--into"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Slug of the project receiving the flat content."
+      },
+      {
+        "name": "extract_core",
+        "spellings": [
+          "--extract-core"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Move shared harness/guides/glossary/constitution (and skills/, skill/) to projects/core/."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonical CAS precondition hash (required with --apply)."
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Перенести плоский датасет в projects/<into>/ одной транзакцией (preview → --apply --if-hash).",
+    "deprecated": false,
+    "sha256": "sha256:0b3cec45f73a53a07b5e7e1260b3f8c6ed8ca0e853b401b90cb52f41c7b5662e"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

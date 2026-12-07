@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-invalid-type-id",
+  "entity_type": "diagnostic_code",
+  "title": "config.invalid_type_id",
+  "program": "todoc",
+  "facts": {
+    "code": "config.invalid_type_id",
+    "family": "config",
+    "hint": "Имя нового типа должно быть из 1–2 слов в snake_case: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$ (например state_doc, api_endpoint).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config"
+    ],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-code-docs-profile",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_code_docs_profile.py",
+  "facts": {
+    "path": "tests/unit/test_code_docs_profile.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:b61c179ebe517863996974bfbc817621e459c2cf2e6f6409d9b04ac692f0c637"
+  },
+  "relations": []
+}

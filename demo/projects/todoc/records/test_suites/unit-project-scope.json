@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-project-scope",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_project_scope.py",
+  "facts": {
+    "path": "tests/unit/test_project_scope.py",
+    "test_count": 37,
+    "imports_internal": [
+      "code_module:todoc-application-documents",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-state",
+      "code_module:todoc-config",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:403cf2b8be4fbb19f5af4b34f22623324e01c2cf3b5ff52ad559d13774305903"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-004"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-006"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-projects-009"
+      }
+    }
+  ]
+}

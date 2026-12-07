@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-tags-mirror-record",
+  "entity_type": "diagnostic_code",
+  "title": "tags.mirror_record",
+  "program": "todoc",
+  "facts": {
+    "code": "tags.mirror_record",
+    "family": "tags",
+    "hint": "Цель — JSON-зеркало records/documents: теги живут в исходном документе. Повторите tags set с --id исходника из next_actions.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ],
+    "emitted_in": [
+      "src/todoc/application/tags.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

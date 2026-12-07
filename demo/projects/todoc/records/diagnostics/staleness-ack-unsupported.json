@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-ack-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.ack_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.ack_unsupported",
+    "family": "staleness",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

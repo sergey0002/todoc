@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-search",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/search.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/search.py",
+    "loc": 256,
+    "sha256": "sha256:3710ff7c6df2227a8a1cb8cc6d6c3efeee14d011847063a223309e775270fad6",
+    "public_symbols": [
+      "search_documents",
+      "tokenize"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-filters",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-ranker",
+      "code_module:todoc-application-visibility",
+      "code_module:todoc-domain-models"
+    ],
+    "test_files": [
+      "tests/cli/test_archive_and_dir_type_docs.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_meta_tags.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_search_folder_boost.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_visibility.py"
+    ],
+    "docstring": "Deterministic lexical search over registry documents (E4/E5, offline)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

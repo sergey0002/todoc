@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-step-not-pending",
+  "entity_type": "diagnostic_code",
+  "title": "queue.step_not_pending",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.step_not_pending",
+    "family": "queue",
+    "hint": "Этап не ожидает нового старта. Проверьте текущую попытку; повтор неуспешной работы должен сохранять её историю.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

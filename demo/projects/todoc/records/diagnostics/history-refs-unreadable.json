@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-refs-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "history.refs_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "history.refs_unreadable",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

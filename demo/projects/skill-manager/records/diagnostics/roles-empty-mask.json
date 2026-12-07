@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-roles-empty-mask",
+  "entity_type": "diagnostic_code",
+  "title": "roles.empty_mask",
+  "program": "skill-manager",
+  "facts": {
+    "code": "roles.empty_mask",
+    "family": "roles",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/roles.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

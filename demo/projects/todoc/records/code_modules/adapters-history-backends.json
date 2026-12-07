@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-history-backends",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/history/backends.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/history/backends.py",
+    "loc": 121,
+    "sha256": "sha256:a87979e0ccf6aa74eb6ff26018f84cf3ec099e9d8dd677d3db79a4244b32ce94",
+    "public_symbols": [
+      "EmbeddedBackend",
+      "GitBackend",
+      "detect_backend",
+      "resolve_backend"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-objects",
+      "code_module:todoc-ports-history"
+    ],
+    "test_files": [
+      "tests/unit/test_history.py",
+      "tests/unit/test_sync_foundations.py"
+    ],
+    "docstring": "Реализации порта истории: ``embedded`` и ``git``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-core-protected",
+  "entity_type": "diagnostic_code",
+  "title": "project.core_protected",
+  "program": "todoc",
+  "facts": {
+    "code": "project.core_protected",
+    "family": "project",
+    "hint": "core всегда остаётся в окне чтения: убрать его нельзя (в core — разделяемые харнес, гайды и словарь). Уберите прикладные проекты или смените фокус: todoc project focus <slug>.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py",
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

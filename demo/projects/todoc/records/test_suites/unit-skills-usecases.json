@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-skills-usecases",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_skills_usecases.py",
+  "facts": {
+    "path": "tests/unit/test_skills_usecases.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-application-skills",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-init",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:5d31f187c2ad77c4d7f5591506a9f853cc95ac69976048d16b481f7a9ae18615"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-skills-002"
+      }
+    }
+  ]
+}

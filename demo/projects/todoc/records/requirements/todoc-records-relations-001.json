@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-relations-001",
+  "entity_type": "requirement",
+  "title": "req-001: создание записи по схеме",
+  "capability": "capability:todoc-records-relations",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-relations/spec.md",
+  "source_anchor": "requirement-req-001-создание-записи-по-схеме",
+  "statement": "`records create` SHALL проверять схему типа, обязательные поля и отношения до записи, класть файл по `path_template` (или `--path`) и отказывать при повторном `record_id` (`record.duplicate_id`) или занятом пути.",
+  "acceptance": [
+    "test_create_record_plan, test_create_record_plan_rejects_schema_violation, test_create_record_plan_accepts_schema_conformant_record, test_create_record_plan_unknown_type, test_create_record_plan_sanitizes_every_unsafe_char_in_default_template"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-pointer-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "docs.pointer_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.pointer_not_found",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/documents.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

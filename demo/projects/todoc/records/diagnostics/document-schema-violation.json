@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-document-schema-violation",
+  "entity_type": "diagnostic_code",
+  "title": "document.schema_violation",
+  "program": "todoc",
+  "facts": {
+    "code": "document.schema_violation",
+    "family": "document",
+    "hint": "Открой эффективную схему через types show с --kind doc_type. Для существующего датасета types metadata покажет набор нарушений до включения общей схемы.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/metadata_patch.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

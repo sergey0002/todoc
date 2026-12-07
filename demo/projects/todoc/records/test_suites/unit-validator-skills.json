@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-validator-skills",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_validator_skills.py",
+  "facts": {
+    "path": "tests/unit/test_validator_skills.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-application-skills",
+      "code_module:todoc-application-validator"
+    ],
+    "sha256": "sha256:984bf25d4a3551ce2de5b3ea75b00b3ce92156e03409ea80284279a9f8cf8140"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-007"
+      }
+    }
+  ]
+}

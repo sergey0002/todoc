@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-queue-assets",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_queue_assets.py",
+  "facts": {
+    "path": "tests/unit/test_queue_assets.py",
+    "test_count": 14,
+    "imports_internal": [
+      "code_module:todoc-application-queue-assets",
+      "code_module:todoc-application-queues",
+      "code_module:todoc-errors",
+      "code_module:todoc-service",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:5b74cf09147fb1274b7703326184c6077508eb952e6836d56247ca5f80992c54"
+  },
+  "relations": []
+}

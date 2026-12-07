@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-history",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/history.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/history.py",
+    "loc": 835,
+    "sha256": "sha256:e6fb2e8f4c5f8b08c71200eb8124ea066645071dcf935fc8fe729a39fcc304ad",
+    "public_symbols": [
+      "add_tag",
+      "adopt",
+      "before_content",
+      "blame",
+      "changed_ranges",
+      "configured_backend",
+      "content_at",
+      "diff_texts",
+      "export",
+      "first_before",
+      "gc",
+      "history_unavailable_error",
+      "journal_diagnostics",
+      "log",
+      "observe_external_changes",
+      "open_backend",
+      "plan_revert_event",
+      "previous_relation_state",
+      "read_refs",
+      "record_event",
+      "record_write",
+      "refs_path",
+      "relation_identity",
+      "resolve_rev",
+      "revert_event",
+      "revert_plan",
+      "revert_warnings",
+      "set_head",
+      "show",
+      "write_refs"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-application-folderize",
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-composition",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_action_log_metrics.py",
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_history.py",
+      "tests/unit/test_history_move.py",
+      "tests/unit/test_ignore_integration.py",
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_move.py",
+      "tests/unit/test_move_guards.py",
+      "tests/unit/test_queue_write.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_sdk.py",
+      "tests/unit/test_source_commit.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "История: журнал событий записи, снимки «до» и откат."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

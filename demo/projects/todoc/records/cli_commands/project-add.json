@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-project-add",
+  "entity_type": "cli_command",
+  "title": "todoc project add",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "project",
+      "add"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Canonical CAS precondition hash."
+      },
+      {
+        "name": "slugs",
+        "spellings": [
+          "slugs"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": true,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).",
+    "deprecated": false,
+    "sha256": "sha256:103a335527f009feedded1b7d3b548aaf526bb27434ee880879b495178de426f"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

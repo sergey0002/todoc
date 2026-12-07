@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-source-path-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "source.path_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "source.path_invalid",
+    "family": "source",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/source_commit.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

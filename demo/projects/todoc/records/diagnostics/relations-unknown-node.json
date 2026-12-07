@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-relations-unknown-node",
+  "entity_type": "diagnostic_code",
+  "title": "relations.unknown_node",
+  "program": "todoc",
+  "facts": {
+    "code": "relations.unknown_node",
+    "family": "relations",
+    "hint": "Вершина --from не найдена. Передайте doc_id, путь документа от DATA_ROOT или record_id; найти id поможет docs search или docs list.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-records"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

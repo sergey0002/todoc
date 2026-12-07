@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-invalid-shape",
+  "entity_type": "diagnostic_code",
+  "title": "plan.invalid_shape",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.invalid_shape",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

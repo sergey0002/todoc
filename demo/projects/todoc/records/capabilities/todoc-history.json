@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-history",
+  "entity_type": "capability",
+  "title": "история изменений",
+  "spec_path": "projects/todoc/specs/history/spec.md",
+  "summary": "Журнал событий записи, снимки «до», blame/log/show/revert, внешние правки, бэкенды embedded и git, gc и export.",
+  "relations": []
+}

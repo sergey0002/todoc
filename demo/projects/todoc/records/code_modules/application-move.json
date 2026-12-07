@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-move",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/move.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/move.py",
+    "loc": 303,
+    "sha256": "sha256:d499f071127d5e3b513b86fa706b6987edb40075509328d8fea1475d07ba7717",
+    "public_symbols": [
+      "MoveFailure",
+      "MoveFile",
+      "MovePlan",
+      "apply_move",
+      "checked_path",
+      "commit_files",
+      "digest",
+      "fresh_context",
+      "plan_move",
+      "plan_relocation",
+      "read_bytes",
+      "resolve_source",
+      "resolve_target",
+      "stale_findings",
+      "today",
+      "validate_files",
+      "virtual_scan"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-move-rewrite",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-write",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_docs_move.py",
+      "tests/cli/test_cli_interop.py",
+      "tests/cli/test_cli_queues.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_history_move.py",
+      "tests/unit/test_move.py",
+      "tests/unit/test_move_guards.py",
+      "tests/unit/test_move_overlay.py",
+      "tests/unit/test_move_rewrite.py",
+      "tests/unit/test_source_commit.py"
+    ],
+    "docstring": "Review-first single-document moves. Sources, not a published index, are truth."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-move-folderize"
+      }
+    }
+  ]
+}

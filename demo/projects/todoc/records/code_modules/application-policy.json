@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-policy",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/policy.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/policy.py",
+    "loc": 96,
+    "sha256": "sha256:69dd80bfb2b54835db3da58f74842cfe1e29086c128a320f7e685cb0989379b7",
+    "public_symbols": [
+      "assert_within_root",
+      "check_scope",
+      "normalize_within",
+      "relative_within",
+      "resolve_output_within",
+      "within_root"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_cli_helpers.py",
+      "tests/unit/test_policy.py"
+    ],
+    "docstring": "Unified path-containment policy (stage 3)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

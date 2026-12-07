@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-graph-branch-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.graph_branch_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.graph_branch_invalid",
+    "family": "queue",
+    "hint": "Развилка требует question с mode и минимум двумя branch-рёбрами. Метки ветвей — данные, не исполняемые условия.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

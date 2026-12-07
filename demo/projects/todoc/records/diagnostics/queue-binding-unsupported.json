@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-binding-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "queue.binding_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.binding_unsupported",
+    "family": "queue",
+    "hint": "Тип привязки не поддерживается текущей версией (например ссылка на скил вне SKILL.md или небезопасный путь). Привязка сохраняется как advisory и ничего не проверяет.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

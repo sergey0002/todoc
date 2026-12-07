@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-target-not-derived",
+  "entity_type": "diagnostic_code",
+  "title": "interop.target_not_derived",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.target_not_derived",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

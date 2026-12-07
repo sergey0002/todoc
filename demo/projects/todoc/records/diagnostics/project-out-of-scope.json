@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-out-of-scope",
+  "entity_type": "diagnostic_code",
+  "title": "project.out_of_scope",
+  "program": "todoc",
+  "facts": {
+    "code": "project.out_of_scope",
+    "family": "project",
+    "hint": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

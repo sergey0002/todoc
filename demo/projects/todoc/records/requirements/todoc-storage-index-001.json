@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-storage-index-001",
+  "entity_type": "requirement",
+  "title": "req-001: индекс и кэш — производные",
+  "capability": "capability:todoc-storage-index",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/storage-index/spec.md",
+  "source_anchor": "requirement-req-001-индекс-и-кэш-производные",
+  "statement": "Система SHALL держать индекс в `.todoc/index/` и кэш в `.todoc/cache/parse/` как пересобираемые данные; `index rebuild --apply` восстанавливает их из источников.",
+  "acceptance": [
+    "test_index_contract_reads_current_source_without_publishing, test_index_status_distinguishes_corrupt_from_inaccessible, test_history_cleanup_uses_store_and_only_removes_snapshots_after_apply, test_history_rejects_corrupt_snapshot, test_history_refuses_invalid_snapshot_identifier"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

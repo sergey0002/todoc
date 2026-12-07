@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-binding-changed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.binding_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.binding_changed",
+    "family": "queue",
+    "hint": "Содержимое привязанного источника изменилось относительно закреплённого hash. Это предупреждение; перепроверьте источник и при необходимости обновите pin через edit.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

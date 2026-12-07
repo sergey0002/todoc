@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-attach",
+  "entity_type": "cli_command",
+  "title": "skill-manager attach",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "attach"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "package_dir",
+        "spellings": [
+          "--package"
+        ],
+        "kind": "option",
+        "type": "path",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Folder of the dispatcher skill to install."
+      },
+      {
+        "name": "to_dir",
+        "spellings": [
+          "--to"
+        ],
+        "kind": "option",
+        "type": "path",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Platform skills directory (.claude/skills, .agents/skills, ...)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--name"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Folder name of the installed skill."
+      },
+      {
+        "name": "pairs",
+        "spellings": [
+          "--set"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Substitution in SKILL.md files: KEY=VALUE (repeatable)."
+      },
+      {
+        "name": "force",
+        "spellings": [
+          "--force"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Update an existing installation."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Install a dispatcher skill into a platform skills directory.",
+    "deprecated": false,
+    "sha256": "sha256:4855cfe7b848964c76102b96c451051eb379e258bbae80cb55dc5be87f580515"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

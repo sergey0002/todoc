@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-task-status-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "queue.task_status_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.task_status_unknown",
+    "family": "queue",
+    "hint": "Сверьте статус отдельной task с open/in_progress/done/cancelled. Не угадывайте соответствие неизвестного статуса.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

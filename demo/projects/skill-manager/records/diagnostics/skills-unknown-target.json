@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-unknown-target",
+  "entity_type": "diagnostic_code",
+  "title": "skills.unknown_target",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.unknown_target",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/targets/__init__.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

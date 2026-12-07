@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-records-within",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_records_within.py",
+  "facts": {
+    "path": "tests/unit/test_records_within.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:e1155d7409c276f42ab125b17f307ddcccd564f06f825535444ca70617d26834"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-002"
+      }
+    }
+  ]
+}

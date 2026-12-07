@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/__init__.py",
+  "layer": "root",
+  "facts": {
+    "path": "src/todoc/__init__.py",
+    "loc": 8,
+    "sha256": "sha256:db216614a23d025989206f5ce9d530b0eabe7815cde7cd8ec4c67ec6b9984782",
+    "public_symbols": [],
+    "imports_internal": [],
+    "test_files": [
+      "tests/cli/test_cli_queues.py",
+      "tests/unit/test_queue_write.py",
+      "tests/unit/test_skills_usecases.py"
+    ],
+    "docstring": "todoc: portable typed knowledge substrate."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

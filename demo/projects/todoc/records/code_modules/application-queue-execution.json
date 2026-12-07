@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queue-execution",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queue_execution.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queue_execution.py",
+    "loc": 715,
+    "sha256": "sha256:135374057e5ddfe5910e1602ea919f2d2aedd95daf9e0f3ec0f4559e8c8ee258",
+    "public_symbols": [
+      "Transition",
+      "derived_id",
+      "fill_slots",
+      "latest_timestamp",
+      "policy_hash",
+      "select_policy",
+      "transition_queue",
+      "validation_copy"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-queue-assets",
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_queue_execution.py"
+    ],
+    "docstring": "Pure, deterministic work_queue transitions (plan §4.3–4.5, §4.12 C–H)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-reference-changed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.reference_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.reference_changed",
+    "family": "queue",
+    "hint": "Источник изменился относительно закреплённого hash. Проверьте изменения и подготовьте новый preview, не подтверждайте старый автоматически.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

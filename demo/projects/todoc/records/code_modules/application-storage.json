@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-storage",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/storage.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/storage.py",
+    "loc": 74,
+    "sha256": "sha256:d25cb3ac015ddd12d5c614bfa6f9312270b15b26c8c4daf39f4ad3b69c088383",
+    "public_symbols": [
+      "HistoryStore",
+      "IndexRead",
+      "IndexStatus",
+      "IndexStore",
+      "IndexWrite",
+      "ParseCache",
+      "SnapshotQuery"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner"
+    ],
+    "test_files": [
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_storage_fakes.py"
+    ],
+    "docstring": "Storage contracts used by dataset orchestration."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

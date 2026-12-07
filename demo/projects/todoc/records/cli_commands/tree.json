@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-tree",
+  "entity_type": "cli_command",
+  "title": "todoc tree",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "tree"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Поддерево (папки через |); по умолчанию весь DATA_ROOT."
+      },
+      {
+        "name": "lineage_for",
+        "spellings": [
+          "--lineage-for"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Цепочка подходящих предков папки от корня до неё (вместо --within)."
+      },
+      {
+        "name": "dir_types_opt",
+        "spellings": [
+          "--dir-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Эффективный тип папки-узла; остальные папки схлопываются (skipped_dirs). Через |."
+      },
+      {
+        "name": "doc_types_opt",
+        "spellings": [
+          "--doc-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Тип документа; через |."
+      },
+      {
+        "name": "entity_types_opt",
+        "spellings": [
+          "--entity-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Тип JSON-записи; вместе с --doc-type — объединение. Через |."
+      },
+      {
+        "name": "formats_opt",
+        "spellings": [
+          "--format"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Формат файла: markdown|json|csv."
+      },
+      {
+        "name": "tag_in",
+        "spellings": [
+          "--tag-in"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Хотя бы один тег из списка через |."
+      },
+      {
+        "name": "tag_all",
+        "spellings": [
+          "--tag-all"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Все теги из списка через |."
+      },
+      {
+        "name": "keep_empty",
+        "spellings": [
+          "--keep-empty"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Показывать подходящие папки без элементов."
+      },
+      {
+        "name": "max_depth",
+        "spellings": [
+          "--max-depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Глубина по сжатому дереву (корень — 0)."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 200,
+        "help": "Максимум строк: папки + элементы."
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Архив: active (по умолчанию), archive, all."
+      },
+      {
+        "name": "include_disabled",
+        "spellings": [
+          "--include-disabled"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also show disabled items, marked disabled: true with disabled_by."
+      },
+      {
+        "name": "disabled_only",
+        "spellings": [
+          "--disabled-only"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field)."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты.",
+    "deprecated": false,
+    "sha256": "sha256:e9957b574a1d0b798ccf0810c4f38e2e266d77efc0148282ba62d826a46264ac"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

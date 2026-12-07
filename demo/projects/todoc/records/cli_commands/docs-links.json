@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-docs-links",
+  "entity_type": "cli_command",
+  "title": "todoc docs links",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "docs",
+      "links"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 20,
+        "help": null
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": ".",
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Audit broken local Markdown links with source coordinates.",
+    "deprecated": false,
+    "sha256": "sha256:3c7b5ef91b5d1ae4ca45ce70b1141ef41aa584c24c0d044b3a171d5d15cd11e3"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

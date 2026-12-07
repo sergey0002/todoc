@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-adopt-refs-failed",
+  "entity_type": "diagnostic_code",
+  "title": "history.adopt_refs_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "history.adopt_refs_failed",
+    "family": "history",
+    "hint": "Запись базовой линии сохранилась. Проверь её через log и восстанови ссылку head после проверки.",
+    "skills": [],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

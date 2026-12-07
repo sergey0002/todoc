@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:05-formats",
+  "entity_type": "document",
+  "title": "Состояние: адаптеры форматов",
+  "source_path": "projects/todoc/state/05-formats.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/05-formats.md",
+  "lines": 101,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": []
+}

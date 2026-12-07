@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-drivers-stdin",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/drivers/stdin.py",
+  "layer": "drivers",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/drivers/stdin.py",
+    "loc": 32,
+    "sha256": "sha256:d6e9dcd91539e2d673cf60931104b44d92117cb0e678b433798cb044a160a1fa",
+    "public_symbols": [
+      "StdinDriver"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-drivers-base",
+      "code_module:session-mining-drivers-file",
+      "code_module:session-mining-errors"
+    ],
+    "test_files": [],
+    "docstring": "Transcripts pasted on standard input: the formats of :mod:`.file`."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

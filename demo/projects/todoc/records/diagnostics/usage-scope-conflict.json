@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-scope-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "usage.scope_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.scope_conflict",
+    "family": "usage",
+    "hint": "Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search"
+    ],
+    "emitted_in": [
+      "src/todoc/application/filters.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

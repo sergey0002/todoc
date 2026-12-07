@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-tags-new-tag",
+  "entity_type": "diagnostic_code",
+  "title": "tags.new_tag",
+  "program": "todoc",
+  "facts": {
+    "code": "tags.new_tag",
+    "family": "tags",
+    "hint": "В наборе есть теги, которых ещё нет в базе (new_tags). Проверьте tags list --match <часть>: не плодите синонимы существующих тегов.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-search-read"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

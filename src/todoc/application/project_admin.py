@@ -16,11 +16,12 @@ from typing import TYPE_CHECKING, Any
 from todoc.adapters.filesystem.locks import directory_lock
 from todoc.application.folder_config import load_folder_configs
 from todoc.application.paging import selection_key
-from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, list_projects,
-                                             plan_scope_change, project_of, project_rank, resolve_scope,
-                                             scope_meta)
+from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, dataset_layout,
+                                             list_projects, plan_scope_change, project_of, project_rank,
+                                             resolve_scope, scope_meta)
 from todoc.application.source_commit import SourceChange, commit_sources, publish_sources
 from todoc.application.state import load_state, set_vars
+from todoc.application.validator import entries_outside_projects
 from todoc.domain.projects import is_valid_slug
 from todoc.errors import ConflictError, ValidationError
 
@@ -101,6 +102,26 @@ class ProjectInitPlan:
     files: tuple[SourceChange, ...]
     dirs: tuple[str, ...]
     plan_hash: str
+    #: BUG-087: the first project of an undeclared flat dataset switches the layout to
+    #: ``projects`` and hides everything outside ``projects/`` from the default window.
+    layout_switch: dict[str, Any] | None = None
+
+
+def _layout_switch(ctx: DatasetContext) -> dict[str, Any] | None:
+    """What the first ``projects/<slug>/`` would hide (``None`` when nothing changes).
+
+    Only an implicit flat layout switches: an explicit ``dataset.json`` ``layout`` wins
+    over the folder, and a dataset without data outside ``projects/`` loses nothing.
+    """
+    if ctx.dataset.get("layout") is not None or dataset_layout(ctx.root, ctx.dataset) != "legacy_flat":
+        return None
+    entries = entries_outside_projects(ctx.root, ignore_matcher=ctx.ignore_matcher)
+    if not entries:
+        return None
+    documents = sum(1 for doc in ctx.read_index(sections=())["documents"]
+                    if not str(doc.get("path") or "").startswith(f"{PROJECTS_DIR}/"))
+    return {"from": "legacy_flat", "to": PROJECTS_DIR, "entries_outside": entries,
+            "documents_outside": documents}
 
 
 def _home_markdown(title: str, slug: str) -> str:
@@ -128,19 +149,31 @@ def plan_project_init(ctx: DatasetContext, slug: str, title: str | None = None,
         SourceChange(f"{base}/HOME.md", None, _home_markdown(title, slug).encode("utf-8")),
     )
     dirs = tuple(f"{base}/{rel}" for rel in SCAFFOLD_DIRS)
+    switch = _layout_switch(ctx)
     plan_hash = selection_key([ctx.dataset_id, "project init", slug,
                                [[change.path, change.after.decode("utf-8")] for change in files if change.after],
-                               list(dirs)])
-    return ProjectInitPlan(slug, files, dirs, plan_hash)
+                               list(dirs), switch is not None])
+    return ProjectInitPlan(slug, files, dirs, plan_hash, switch)
 
 
-def apply_project_init(ctx: DatasetContext, plan: ProjectInitPlan, *, if_hash: str | None = None) -> dict[str, Any]:
-    """Write the scaffold under the projects lock: one history event, then index publication."""
+def apply_project_init(ctx: DatasetContext, plan: ProjectInitPlan, *, if_hash: str | None = None,
+                       allow_layout_switch: bool = False) -> dict[str, Any]:
+    """Write the scaffold under the projects lock: one history event, then index publication.
+
+    A layout switch (BUG-087) needs explicit consent: without ``allow_layout_switch``
+    nothing is written and ``project.layout_switch`` points to ``migrate-flat``.
+    """
     with directory_lock(ctx.root / ".todoc" / "locks" / "projects.lock"):
         live = plan_project_init(ctx, plan.project, *_plan_identity(plan))
         expected = if_hash if if_hash is not None else plan.plan_hash
         if live.plan_hash != expected:
             raise ConflictError("The project plan is stale: request a new preview.", "write.hash_mismatch")
+        if live.layout_switch is not None and not allow_layout_switch:
+            raise ValidationError(
+                f"The first project switches the flat layout to projects: "
+                f"{live.layout_switch['documents_outside']} document(s) outside projects/ would leave the "
+                f"default window. Move them first (todoc project migrate-flat --into <slug>) or pass "
+                f"--allow-layout-switch.", "project.layout_switch")
         result = commit_sources(ctx, live.files, kind="project.init", change_id=f"project-init:{plan.project}:{uuid.uuid4().hex}",
                                 metadata={"project": plan.project})
         for rel in live.dirs:

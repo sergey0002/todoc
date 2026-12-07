@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-already-applied",
+  "entity_type": "diagnostic_code",
+  "title": "change.already_applied",
+  "program": "todoc",
+  "facts": {
+    "code": "change.already_applied",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

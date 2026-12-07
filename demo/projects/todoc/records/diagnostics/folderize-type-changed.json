@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-type-changed",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.type_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.type_changed",
+    "family": "folderize",
+    "hint": "В новой папке тип сущности стал бы другим даже после закрепления doc_type (для JSON-записи закрепить тип нельзя). Проверьте правило типа (todoc explain-path <путь>) или оставьте сущность на месте.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

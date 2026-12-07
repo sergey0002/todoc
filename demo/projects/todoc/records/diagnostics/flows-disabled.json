@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-disabled",
+  "entity_type": "diagnostic_code",
+  "title": "flows.disabled",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.disabled",
+    "family": "flows",
+    "hint": "Флоу выключен (enabled: false). Включите его правкой записи и todoc sync --apply <путь> или выберите другой флоу в todoc flows tree.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-dependency-outside-root",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.dependency_outside_root",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.dependency_outside_root",
+    "family": "staleness",
+    "hint": "Укажите в derived_from путь относительно DATA_ROOT; зависимости вне датасета не поддерживаются.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

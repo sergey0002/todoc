@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-filesystem-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/filesystem/__init__.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/filesystem/__init__.py",
+    "loc": 10,
+    "sha256": "sha256:cc7457e8a5adb653c605f670d5ea197bf7404c0dc507bb7aabd50590a2851014",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner"
+    ],
+    "test_files": [
+      "tests/unit/test_changes.py"
+    ],
+    "docstring": "Filesystem adapter: scanning, containment, atomic writes."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

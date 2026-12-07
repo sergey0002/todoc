@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-terminal",
+  "entity_type": "diagnostic_code",
+  "title": "queue.terminal",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.terminal",
+    "family": "queue",
+    "hint": "Очередь уже завершена или отменена. Новые попытки не начинаются; для позднего факта отменённой попытки предусмотрен отдельный report.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

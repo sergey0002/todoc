@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-id-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "change.id_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "change.id_invalid",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

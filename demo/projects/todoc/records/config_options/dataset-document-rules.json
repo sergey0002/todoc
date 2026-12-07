@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-document-rules",
+  "entity_type": "config_option",
+  "title": "document_rules (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "document_rules",
+    "read_in": [
+      "src/todoc/config.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

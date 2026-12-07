@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "type_id": "howto",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Рецепт Diátaxis под одну задачу пользователя или агента: команды, проверка, подводные камни.",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Задача",
+    "## Рецепт",
+    "## Проверка",
+    "## Подводные камни"
+  ]
+}

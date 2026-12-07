@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-plan-hash-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "plan.hash_mismatch",
+  "program": "session-mining",
+  "facts": {
+    "code": "plan.hash_mismatch",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/workspace.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

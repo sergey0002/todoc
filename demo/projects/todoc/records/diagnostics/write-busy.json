@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-busy",
+  "entity_type": "diagnostic_code",
+  "title": "write.busy",
+  "program": "todoc",
+  "facts": {
+    "code": "write.busy",
+    "family": "write",
+    "hint": "Дождись завершения команды записи, затем заново получи preview и проверь его хеш.",
+    "skills": [],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/adapters/filesystem/locks.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

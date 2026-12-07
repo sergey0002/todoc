@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-state-context-projects",
+  "entity_type": "config_option",
+  "title": "context.projects (state)",
+  "scope": "state",
+  "facts": {
+    "name": "context.projects",
+    "read_in": [
+      "src/todoc/application/project_scope.py",
+      "src/todoc/application/state.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

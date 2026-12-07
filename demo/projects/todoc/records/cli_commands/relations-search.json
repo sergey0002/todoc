@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-relations-search",
+  "entity_type": "cli_command",
+  "title": "todoc relations search",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "relations",
+      "search"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "from_ids",
+        "spellings": [
+          "--from"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Набор по doc_id, пути или record_id; несколько через |."
+      },
+      {
+        "name": "doc_types_opt",
+        "spellings": [
+          "--doc-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Набор: тип документа; через |."
+      },
+      {
+        "name": "entity_types_opt",
+        "spellings": [
+          "--entity-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Набор: тип записи; вместе с --doc-type — объединение."
+      },
+      {
+        "name": "statuses_opt",
+        "spellings": [
+          "--status"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Набор: статус документа или записи; через |."
+      },
+      {
+        "name": "tag_in",
+        "spellings": [
+          "--tag-in"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Набор: хотя бы один тег; через |."
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Набор: только из этих папок; через |."
+      },
+      {
+        "name": "query",
+        "spellings": [
+          "--query"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Набор: все слова есть в заголовке, пути или тегах."
+      },
+      {
+        "name": "relation_types_opt",
+        "spellings": [
+          "--relation-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Типы связей (mention, related, covers и типы датасета); через |. Не указано — все."
+      },
+      {
+        "name": "related_types_opt",
+        "spellings": [
+          "--related-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Тип связанной сущности (тип документа или записи); через |. Не указано — все."
+      },
+      {
+        "name": "detail",
+        "spellings": [
+          "--detail"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "brief",
+        "help": null
+      },
+      {
+        "name": "depth",
+        "spellings": [
+          "--depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 1,
+        "help": null
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "graph",
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 20,
+        "help": "Вершин набора на страницу."
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Архив: active (по умолчанию), archive, all."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Набор документов или записей и всё, что с ними связано (связи, упоминания, related, covers).",
+    "deprecated": false,
+    "sha256": "sha256:e044b09cc6ab68e1617b4d9be597f201575d41bbc3d44ce86ba352912ebe36fa"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

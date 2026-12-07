@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-invalid-id",
+  "entity_type": "diagnostic_code",
+  "title": "usage.invalid_id",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.invalid_id",
+    "family": "usage",
+    "hint": "Идентификатор изменения имеет вид change:<id>, где <id> — латиница, цифры, точка, дефис или подчёркивание. Пути, `..` и абсолютные пути недопустимы.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-interop",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_interop.py",
+  "facts": {
+    "path": "tests/unit/test_interop.py",
+    "test_count": 31,
+    "imports_internal": [
+      "code_module:todoc-application-interop",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:f5911c69def34daaecce3fde21f2e0358d22ee0e30fdc1585b2fed58df3db2d3"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-interop-trace-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-interop-trace-002"
+      }
+    }
+  ]
+}

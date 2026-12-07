@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-base-hash-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "change.base_hash_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "change.base_hash_mismatch",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

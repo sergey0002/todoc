@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queue-assets",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queue_assets.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queue_assets.py",
+    "loc": 18,
+    "sha256": "sha256:0cc8238784aff4bf5cc721e295db6a7a8606c07d653e4e38325daf2560631ffb",
+    "public_symbols": [
+      "queue_assets"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_queue_assets.py",
+      "tests/unit/test_queue_bindings.py",
+      "tests/unit/test_queue_model.py"
+    ],
+    "docstring": "Single packaged work_queue bundle, safe to import from fresh dataset init."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

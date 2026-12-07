@@ -160,6 +160,12 @@ def plan_document_creation(
     and returns ``(plan, metadata)``. Raises ValidationError/ConflictError on
     refusal — the CLI handler only applies the plan.
     """
+    statuses = registry_types.get(type_id, {}).get("allowed_statuses") or []
+    if statuses and "status" not in extra:
+        # BUG-103: a type with a status set starts its documents in the first allowed
+        # status; without the field `docs status --set` and `plan bind --set-status`
+        # refused the fresh document (`docs.no_status_field`).
+        extra = {**extra, "status": statuses[0]}
     if is_json:
         metadata = {"id": f"doc:{rel}", "title": title, "lang": "ru", "created": today, "updated": today}
         if type_id is not None:
@@ -187,13 +193,16 @@ def plan_document_creation(
         if extra:
             metadata.update(extra)
             content = rewrite_markdown_attributes(plan.new_content, original, metadata)
-            if normalize_markdown_attributes(parse_markdown(content).front_matter, schemas) != metadata:
-                raise ValidationError("Some attributes cannot be represented in Markdown.",
-                                      "metadata.invalid_patch")
+            reread = normalize_markdown_attributes(parse_markdown(content).front_matter, schemas)
+            if reread != metadata:
+                # BUG-098: name the keys that did not survive the round trip, so the
+                # caller knows which value to pass as a string or declare in a schema.
+                lost = sorted(key for key in set(metadata) | set(reread) if reread.get(key) != metadata.get(key))
+                raise ValidationError("Some attributes cannot be represented in Markdown: "
+                                      + ", ".join(lost) + " (declare the type in the doc type schema "
+                                      "or pass the value as a string).", "metadata.invalid_patch")
             plan = replace(plan, new_content=content,
                            new_hash="sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest())
-    descriptor = registry_types.get(type_id, {})
-    statuses = descriptor.get("allowed_statuses") or []
     if "status" in metadata and statuses and metadata["status"] not in statuses:
         raise ValidationError(f"status must be one of {statuses}.", "docs.status_not_allowed")
     findings = [f"{pointer}: {message}" for schema, _ in schemas
@@ -244,10 +253,36 @@ def _fill_path_template(template: str, record_id: str, slug: str) -> str:
     return re.sub(r"\{(record_id|slug)\}", lambda m: values[m.group(1)], template)
 
 
+def _check_new_record_relations(record: dict[str, Any], known_ids: set[str], relation_types: set[str]) -> None:
+    """Refuse a new record whose relations ``validate`` would report (BUG-102).
+
+    Malformed shapes (non-list ``relations``, non-object entries, no ``target.id``)
+    are left to the schema and to ``validate``; this check covers what only the
+    corpus can answer: the relation type and the target record exist.
+    """
+    relations = record.get("relations")
+    if not isinstance(relations, list):
+        return
+    for index, rel in enumerate(relations):
+        if not isinstance(rel, dict):
+            continue
+        type_id = str(rel.get("type_id", ""))
+        if type_id not in relation_types:
+            raise ValidationError(f"/relations/{index}/type_id: unknown relation type_id: {type_id or '<empty>'}",
+                                  "relation.unknown_type")
+        target = rel.get("target")
+        target_id = target.get("id") if isinstance(target, dict) else None
+        if isinstance(target_id, str) and target_id and target_id not in known_ids:
+            raise ValidationError(f"/relations/{index}/target/id: relation target not found: {target_id} "
+                                  "(a target must be an existing record_id; link documents by a path field)",
+                                  "relation.dangling_target")
+
+
 def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], record: dict[str, Any],
                        existing_ids: set[str], existing_paths: set[str],
                        schema: dict[str, Any] | None = None, project: str | None = None,
-                       target_path: str | None = None) -> WritePlan:
+                       target_path: str | None = None,
+                       relation_types: set[str] | None = None) -> WritePlan:
     """Build a WritePlan for a new JSON record (create-only, no-overwrite).
 
     ``schema`` is the entity type's JSON Schema, when the dataset has one: it is
@@ -258,6 +293,9 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     and places the ``path_template`` result under ``projects/<project>/``.
     ``target_path`` (``flows clone --path``) replaces the template result as is:
     the caller has already checked it against the dataset and the project window.
+    ``relation_types`` (BUG-102), when given, makes the declared ``relations``
+    validation real: every ``type_id`` must be a known relation type and every
+    ``target.id`` an existing record id (or the new record itself).
     """
     dataset_id = dataset["dataset_id"]
     entity_type = str(record.get("entity_type", ""))
@@ -281,6 +319,8 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     for field_name in descriptor.get("required_fields") or []:
         if field_name not in record:
             raise ValidationError(f"Missing required field: {field_name}", "record.missing_field")
+    if relation_types is not None:
+        _check_new_record_relations(record, existing_ids | {record_id}, relation_types)
     path_template = str(descriptor.get("path_template") or f"records/{entity_type}/{{record_id}}.json")
     # "type:local-part" — split on the first colon only, so an id whose local
     # part itself contains one (``note:2026:11:25``) keeps all of it.

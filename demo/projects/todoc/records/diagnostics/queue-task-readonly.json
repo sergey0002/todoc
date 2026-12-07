@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-task-readonly",
+  "entity_type": "diagnostic_code",
+  "title": "queue.task_readonly",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.task_readonly",
+    "family": "queue",
+    "hint": "task_ref только читается. Меняйте самостоятельную задачу её штатным интерфейсом, не через статус этапа очереди.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-project-admin",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/project_admin.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/project_admin.py",
+    "loc": 188,
+    "sha256": "sha256:cfd1377599fe938990b116c5d142562b62af068331f4123f3d044a2dd8369858",
+    "public_symbols": [
+      "ProjectInitPlan",
+      "apply_project_init",
+      "plan_project_init",
+      "project_inventory",
+      "run_window_command",
+      "scope_summary"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-application-state",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [],
+    "docstring": "Use-cases of the ``todoc project`` group (plan multi-project-workspace, tasks 7–8)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

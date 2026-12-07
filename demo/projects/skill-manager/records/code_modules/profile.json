@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-profile",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/profile.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/profile.py",
+    "loc": 267,
+    "sha256": "sha256:cc3d0abb96ef9d65db1876738b28b6d3ae93ad79d4c3b69812a692cd775cac27",
+    "public_symbols": [
+      "Disabled",
+      "Profile",
+      "ProfileChange",
+      "TargetProfile",
+      "apply_profile_change",
+      "load_profile",
+      "parse_profile",
+      "plan_profile_change",
+      "profile_path"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-scanners"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_profile_targets.py",
+      "packages/skill-manager/tests/test_project.py",
+      "packages/skill-manager/tests/test_scanners.py",
+      "packages/skill-manager/tests/test_state.py"
+    ],
+    "docstring": "Vault profile: ``<vault>/.skill-manager/profile.json``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

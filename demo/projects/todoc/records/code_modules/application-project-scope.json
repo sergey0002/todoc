@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-project-scope",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/project_scope.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/project_scope.py",
+    "loc": 383,
+    "sha256": "sha256:43f579a7e1d698f5f120de64411e673b9277b32dff0278f6ef4453b7f75c4a43",
+    "public_symbols": [
+      "EffectiveScope",
+      "armed_write_scope",
+      "check_write_paths",
+      "dataset_layout",
+      "ensure_writable",
+      "group_by_project",
+      "list_projects",
+      "namespace_record_id",
+      "new_record_project",
+      "parse_projects",
+      "place_in_project",
+      "plan_scope_change",
+      "project_rank",
+      "resolve_new_path",
+      "resolve_scope",
+      "scope_allows",
+      "scope_meta",
+      "scoped_link_candidates"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-state",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_project_scope.py"
+    ],
+    "docstring": "Multi-project scope: layout detection and the effective project window."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

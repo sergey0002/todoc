@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-op-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "edit.op_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.op_unknown",
+    "family": "edit",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

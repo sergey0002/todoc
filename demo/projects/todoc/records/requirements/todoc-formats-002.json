@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-formats-002",
+  "entity_type": "requirement",
+  "title": "req-002: JSON",
+  "capability": "capability:todoc-formats",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/formats/spec.md",
+  "source_anchor": "requirement-req-002-json",
+  "statement": "Адаптер JSON SHALL выявлять дубликаты ключей, нечисловые константы и превышение глубины, классифицировать объект с `record_id` как запись и выдавать фрагмент по `--pointer` (RFC 6901).",
+  "acceptance": [
+    "test_duplicate_key_is_rejected, test_json_bom_is_stripped, test_depth_limit_is_enforced_iteratively, test_shallow_json_passes, test_pointer_edge_cases"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

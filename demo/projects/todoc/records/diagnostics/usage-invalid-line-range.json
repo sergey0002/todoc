@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-invalid-line-range",
+  "entity_type": "diagnostic_code",
+  "title": "usage.invalid_line_range",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.invalid_line_range",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/documents.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

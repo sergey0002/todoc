@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-usage-if-hash-required",
+  "entity_type": "diagnostic_code",
+  "title": "usage.if_hash_required",
+  "program": "session-mining",
+  "facts": {
+    "code": "usage.if_hash_required",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/workspace.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

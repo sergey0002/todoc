@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-drivers-init",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/drivers/__init__.py",
+  "layer": "drivers",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/drivers/__init__.py",
+    "loc": 27,
+    "sha256": "sha256:b2859d4e6bb16238ba82af525728cfd06e6b14c3d6d6c6b483766c4b5efdaf14",
+    "public_symbols": [
+      "get_driver"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-drivers-base",
+      "code_module:session-mining-drivers-file",
+      "code_module:session-mining-drivers-kilo",
+      "code_module:session-mining-drivers-stdin",
+      "code_module:session-mining-errors"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_drivers.py"
+    ],
+    "docstring": "Session drivers: each reads one harness store into the raw session shape of :mod:`.base`."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

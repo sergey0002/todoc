@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "title": "skill-manager: управление хранилищем Agent Skills",
+  "description": "Пакет packages/skill-manager: скан, валидация, дерево, чтение, установка, attach, проекция скилов на платформы, роли, профили, evals."
+}

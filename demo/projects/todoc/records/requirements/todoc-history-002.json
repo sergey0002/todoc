@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-history-002",
+  "entity_type": "requirement",
+  "title": "req-002: откат ревизии",
+  "capability": "capability:todoc-history",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/history/spec.md",
+  "source_anchor": "requirement-req-002-откат-ревизии",
+  "statement": "`revert` SHALL готовить план отката по ревизии и пути и применять его по хешу; затёртый снимок даёт `history.object_missing`.",
+  "acceptance": [
+    "test_revert_plan_and_byte_exact_restore, test_revert_plan_reports_missing, test_remove_object_missing, test_revert_plan_without_revision, test_content_at_object_missing"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

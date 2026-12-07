@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-records-relations",
+  "entity_type": "capability",
+  "title": "записи, отношения и время",
+  "spec_path": "projects/todoc/specs/records-relations/spec.md",
+  "summary": "records create/read/edit/list/query/aggregate, типизированные рёбра, relations graph/tree/search, --as-of и undo-relation.",
+  "relations": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-roles",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_roles.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_roles.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-project",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-targets-init",
+      "code_module:skill-manager-validate"
+    ],
+    "sha256": "sha256:88fbc496cf3c4414a24373a4ee9adffb7d5b02e2da3b19018f6f2a1584efc5f0"
+  },
+  "relations": []
+}

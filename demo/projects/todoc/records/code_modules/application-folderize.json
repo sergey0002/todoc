@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-folderize",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/folderize.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/folderize.py",
+    "loc": 360,
+    "sha256": "sha256:74ed61d832eb1a2cd537a837b51b771da2d4ccbe5155607420e8281c31aa0b03",
+    "public_symbols": [
+      "FolderizePlan",
+      "apply_folderize",
+      "build_folder_config",
+      "plan_folderize",
+      "plan_summary",
+      "remove_empty_folder",
+      "render_folder_config"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore",
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_folder_config_check.py",
+      "tests/unit/test_folderize.py"
+    ],
+    "docstring": "``todoc folderize``: a document or record becomes a same-named folder (plan folderize-implementation)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-move-folderize"
+      }
+    }
+  ]
+}

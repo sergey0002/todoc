@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-already-initialized",
+  "entity_type": "diagnostic_code",
+  "title": "config.already_initialized",
+  "program": "todoc",
+  "facts": {
+    "code": "config.already_initialized",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

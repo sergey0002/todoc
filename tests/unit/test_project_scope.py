@@ -396,3 +396,14 @@ def test_scoped_link_candidates_prefers_own_project_then_core():
     other = ["projects/auth/guides/setup.md", "projects/crm/guides/setup.md"]
     assert scoped_link_candidates("projects/billing/specs/api.md", other) == other
     assert scoped_link_candidates("notes/c.md", ["notes/a.md", "notes/b.md"]) == ["notes/a.md", "notes/b.md"]
+
+
+def test_document_origin_sees_record_mirrors_inside_projects():
+    """BUG-099: JSON mirrors under projects/<slug>/records/ are records, not authored documents."""
+    from todoc.application.documents import document_origin
+
+    assert document_origin({"format": "json", "path": "records/documents/a.json"}) == "record"
+    assert document_origin({"format": "json", "path": "projects/todoc/records/documents/a.json"}) == "record"
+    assert document_origin({"format": "json", "path": "projects/todoc/plan/a.json"}) == "document"
+    assert document_origin({"format": "markdown", "path": "projects/todoc/records/a.md"}) == "document"
+    assert document_origin({"format": "json", "path": "projects/records/a.json"}) == "document"

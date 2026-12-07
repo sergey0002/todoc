@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-bundle-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "queue.bundle_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.bundle_conflict",
+    "family": "queue",
+    "hint": "Пакет типа work_queue в датасете частичный или изменён. Установщик ничего не перезаписывает: сравните перечисленные файлы с пакетом и решите вручную.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

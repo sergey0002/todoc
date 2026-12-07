@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-core-readonly",
+  "entity_type": "diagnostic_code",
+  "title": "project.core_readonly",
+  "program": "todoc",
+  "facts": {
+    "code": "project.core_readonly",
+    "family": "project",
+    "hint": "core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

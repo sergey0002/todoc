@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-usage-invalid-line-range",
+  "entity_type": "diagnostic_code",
+  "title": "usage.invalid_line_range",
+  "program": "skill-manager",
+  "facts": {
+    "code": "usage.invalid_line_range",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/read.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

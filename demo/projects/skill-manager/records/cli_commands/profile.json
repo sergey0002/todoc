@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-profile",
+  "entity_type": "cli_command",
+  "title": "skill-manager profile",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "profile"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      }
+    ],
+    "common_options": [],
+    "help": "Show the effective profile: disabled items (mutes included) and active variants.",
+    "deprecated": false,
+    "sha256": "sha256:490618635dc4c896e16c4a15f654b6e058bfe94642e6502b69649fef7f71b2db"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

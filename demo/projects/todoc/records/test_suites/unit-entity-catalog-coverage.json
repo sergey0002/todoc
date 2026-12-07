@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-entity-catalog-coverage",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_entity_catalog_coverage.py",
+  "facts": {
+    "path": "tests/unit/test_entity_catalog_coverage.py",
+    "test_count": 30,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-adapters-history-objects",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-query",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:ea191b849e3107b00dc1f0f115936b7b20e7f3ed734ce7a8f11574d3e68f0130"
+  },
+  "relations": []
+}

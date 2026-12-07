@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-write-hash-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "write.hash_mismatch",
+  "program": "skill-manager",
+  "facts": {
+    "code": "write.hash_mismatch",
+    "family": "write",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/attach.py",
+      "packages/skill-manager/src/skill_manager/cli.py",
+      "packages/skill-manager/src/skill_manager/install.py",
+      "packages/skill-manager/src/skill_manager/profile.py",
+      "packages/skill-manager/src/skill_manager/project.py",
+      "packages/skill-manager/src/skill_manager/variants.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-resolve-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "resolve.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "resolve.not_found",
+    "family": "resolve",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

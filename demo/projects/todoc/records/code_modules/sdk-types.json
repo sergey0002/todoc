@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-sdk-types",
+  "entity_type": "code_module",
+  "title": "src/todoc/sdk/types.py",
+  "layer": "sdk",
+  "facts": {
+    "path": "src/todoc/sdk/types.py",
+    "loc": 154,
+    "sha256": "sha256:85190137418523d3257e0accd549c4214862235af592f0e39d4e4665823ea690",
+    "public_symbols": [
+      "ApplyResult",
+      "BatchPlan",
+      "DocDetail",
+      "Page",
+      "PlanOperation",
+      "TodocSDKError",
+      "plan_digest"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_sdk.py"
+    ],
+    "docstring": "Public Python Agent API types for :mod:`todoc.sdk` (Stage 17, PTC standard)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

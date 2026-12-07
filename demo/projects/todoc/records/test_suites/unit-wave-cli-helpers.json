@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-wave-cli-helpers",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_wave_cli_helpers.py",
+  "facts": {
+    "path": "tests/unit/test_wave_cli_helpers.py",
+    "test_count": 34,
+    "imports_internal": [
+      "code_module:todoc-application-plan-bind",
+      "code_module:todoc-application-portfolio",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-state",
+      "code_module:todoc-application-write",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:1bac9d80acfa3bf946f08c668e5ddd64fc109b328e5d5e70462f8534c22a273b"
+  },
+  "relations": []
+}

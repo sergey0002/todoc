@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-records-aggregate",
+  "entity_type": "cli_command",
+  "title": "todoc records aggregate",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "records",
+      "aggregate"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "metric",
+        "spellings": [
+          "--metric"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "group_by",
+        "spellings": [
+          "--group-by"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "entity_type",
+        "spellings": [
+          "--entity-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Entity type to aggregate."
+      },
+      {
+        "name": "entity_type_deprecated",
+        "spellings": [
+          "--type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Deprecated: use --entity-type. (DEPRECATED)"
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "active",
+        "help": "Archive visibility scope."
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "flat",
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 50,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Sum a numeric field with units and source records for each group.",
+    "deprecated": false,
+    "sha256": "sha256:a5d9ed310845d980989b9efb026f9084e0a90ed7e1053742cb0ee89217b499f8"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-disabled-selection",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_disabled_selection.py",
+  "facts": {
+    "path": "tests/cli/test_disabled_selection.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:fef19824ce1d4d05678a9ff90990a93073064ed538e2ce5e63e4fc4f36fa7900"
+  },
+  "relations": []
+}

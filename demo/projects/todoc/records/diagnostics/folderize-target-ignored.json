@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-target-ignored",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.target_ignored",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.target_ignored",
+    "family": "folderize",
+    "hint": "Будущая папка, файл или её .config.json попадают под .todocignore — сущность выпала бы из индекса. Проверьте правило (todoc ignore check <путь>) до folderize.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

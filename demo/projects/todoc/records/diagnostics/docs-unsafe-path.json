@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-unsafe-path",
+  "entity_type": "diagnostic_code",
+  "title": "docs.unsafe_path",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.unsafe_path",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

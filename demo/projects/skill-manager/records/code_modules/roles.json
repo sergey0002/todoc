@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-roles",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/roles.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/roles.py",
+    "loc": 174,
+    "sha256": "sha256:8bb355cba347f6e33f034122d9b9531c2a6d2b0dd860307e88023d782551cad3",
+    "public_symbols": [
+      "Role",
+      "ensure_allowed",
+      "filter_for_role",
+      "find_role",
+      "role_allows",
+      "role_checks",
+      "scan_roles"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-scan"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_rules.py"
+    ],
+    "docstring": "Roles: ``<vault>/roles/<name>/ROLE.md`` — who sees which skills."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

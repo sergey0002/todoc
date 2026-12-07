@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-007",
+  "entity_type": "requirement",
+  "title": "req-007: каталог и правка тегов",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-007-каталог-и-правка-тегов",
+  "statement": "`tags list` SHALL считать теги по сущностям (документ, запись, папка), относя зеркала в `mirrors`; `tags set` SHALL нормализовать набор, проверять его правилом `validate_tag_list` и писать только с `--apply --if-hash`.",
+  "acceptance": [
+    "test_plan_tags_modes, test_validate_tag_list, test_tags_list_catalog, test_tags_list_paging_filters, test_tags_list_empty_dataset"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

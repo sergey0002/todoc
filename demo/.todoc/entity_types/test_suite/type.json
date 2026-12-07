@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "type_id": "test_suite",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Файл тестов: число тестов и импортируемые модули пишет генератор, рёбра verifies к требованиям и командам — люди и агенты.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "facts"
+  ],
+  "path_template": "records/test_suites/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

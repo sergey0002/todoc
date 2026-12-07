@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-binding-missing",
+  "entity_type": "diagnostic_code",
+  "title": "queue.binding_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.binding_missing",
+    "family": "queue",
+    "hint": "Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

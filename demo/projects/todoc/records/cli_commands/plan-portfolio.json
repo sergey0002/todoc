@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-plan-portfolio",
+  "entity_type": "cli_command",
+  "title": "todoc plan portfolio",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "plan",
+      "portfolio"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "types",
+        "spellings": [
+          "--doc-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Document types, separated by | (default: plan|idea|after_plan)."
+      },
+      {
+        "name": "phases",
+        "spellings": [
+          "--phase"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Keep items in these phases (open|deferred|done|dropped|unknown); coverage is not filtered."
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 200,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).",
+    "deprecated": false,
+    "sha256": "sha256:aad8617293f81a09ca31122b3f256f54ab5eefd3dadf5ef205ab5dd4f458528d"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

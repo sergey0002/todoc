@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-aliases",
+  "entity_type": "config_option",
+  "title": "aliases (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "aliases",
+    "read_in": [
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

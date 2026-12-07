@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queue-model",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queue_model.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queue_model.py",
+    "loc": 448,
+    "sha256": "sha256:bdaead2b4d90b632c04a5f9c8bab77ace3afa44e8eb8e2caa75f832b80af2548",
+    "public_symbols": [
+      "queue_status",
+      "ready_steps",
+      "reference_key",
+      "validate_queue"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-queue-assets",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_queue_bindings.py",
+      "tests/unit/test_queue_execution.py",
+      "tests/unit/test_queue_model.py",
+      "tests/unit/test_queue_model_invariants.py"
+    ],
+    "docstring": "Pure work_queue invariants and deterministic DAG readiness."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

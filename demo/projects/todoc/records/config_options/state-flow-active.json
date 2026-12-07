@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-state-flow-active",
+  "entity_type": "config_option",
+  "title": "flow.active (state)",
+  "scope": "state",
+  "facts": {
+    "name": "flow.active",
+    "read_in": [
+      "src/todoc/application/state.py",
+      "src/todoc/cli.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

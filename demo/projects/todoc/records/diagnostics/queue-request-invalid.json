@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-request-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.request_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.request_invalid",
+    "family": "queue",
+    "hint": "Запрос не соответствует схеме операции. Исправьте поле по указанному JSON Pointer и повторите preview.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py",
+      "src/todoc/application/queues.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

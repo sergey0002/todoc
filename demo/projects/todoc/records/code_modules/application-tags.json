@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-tags",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/tags.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/tags.py",
+    "loc": 188,
+    "sha256": "sha256:93464deadd0b43aa012a690aca1f35fc8215394af5d35ee2d94d0c548c281b09",
+    "public_symbols": [
+      "MirrorRecordError",
+      "TagTarget",
+      "mirror_source",
+      "normalize_tag",
+      "normalize_tags",
+      "plan_tag_write",
+      "plan_tags",
+      "resolve_tag_target",
+      "tag_catalog"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-application-metadata-patch",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_tags_catalog.py"
+    ],
+    "docstring": "Tag catalog and tag writes (``todoc tags list`` / ``tags set``, BUG-056)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

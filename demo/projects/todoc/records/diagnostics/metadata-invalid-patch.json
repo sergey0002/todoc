@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-metadata-invalid-patch",
+  "entity_type": "diagnostic_code",
+  "title": "metadata.invalid_patch",
+  "program": "todoc",
+  "facts": {
+    "code": "metadata.invalid_patch",
+    "family": "metadata",
+    "hint": "Передай массив metadata с операциями set, remove, add_item или remove_item. Повтори preview и проверь типы полей.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/metadata_patch.py",
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-metadata-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "history.metadata_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "history.metadata_invalid",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

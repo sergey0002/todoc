@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-trace-stats",
+  "entity_type": "cli_command",
+  "title": "todoc trace stats",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "trace",
+      "stats"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "global_scope",
+        "spellings": [
+          "--global"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Aggregate global.jsonl instead of dataset trace."
+      },
+      {
+        "name": "level",
+        "spellings": [
+          "--level"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Minimum severity filter (error|warning|notice|all)."
+      },
+      {
+        "name": "commands",
+        "spellings": [
+          "--command"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Filter by command name (repeatable or '|')."
+      },
+      {
+        "name": "sessions",
+        "spellings": [
+          "--session"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Filter by session_id (repeatable or '|')."
+      },
+      {
+        "name": "since",
+        "spellings": [
+          "--since"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Lower ISO-8601 date/time bound."
+      },
+      {
+        "name": "until",
+        "spellings": [
+          "--until"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Upper ISO-8601 date/time bound."
+      },
+      {
+        "name": "top_n",
+        "spellings": [
+          "--top"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 10,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Aggregate operational trace statistics (errors, truncation, duration, sessions).",
+    "deprecated": false,
+    "sha256": "sha256:d476e34b8d8ea8ca9807b5b018d8603c2e321c7f05d8ea1cc08952e8450e4415"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

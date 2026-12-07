@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-project",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_project.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_project.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-init",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-project"
+    ],
+    "sha256": "sha256:d8e0c80c364cb3af6d364518abd75898144d8a0d7b0d2b6fc2a97436de22d6a3"
+  },
+  "relations": []
+}

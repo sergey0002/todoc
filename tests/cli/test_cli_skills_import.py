@@ -126,3 +126,21 @@ def test_import_refuses_into_outside_root(tmp_path):
     assert result.exception.code == "docs.invalid_scope"
     assert not (tmp_path / "escaped").exists()
     assert not (demo.parent / "escaped").exists()
+
+
+def test_import_default_vault_follows_projects_layout(tmp_path):
+    """BUG-106: in the projects layout the default vault is projects/core/harness/skills,
+    the one `skills tree` reads; the flat layout keeps `skills/`."""
+    runner = CliRunner()
+    demo = _demo(tmp_path / "kb")
+    assert _run(runner, ["project", "init", "core", "--apply", "--root", str(demo)]).exit_code == 0
+    src = _repo_with_wrapper(tmp_path)
+    r = _run(runner, ["skills", "import", "--apply", "--root", str(demo), "--src", str(src),
+                      "--skill", "alpha", "--into", "coding/imported"])
+    assert r.exit_code == 0, r.output
+    data = json.loads(r.stdout)["data"]["result"]
+    assert data["imported"][0]["path"] == "projects/core/harness/skills/coding/imported/alpha"
+    assert (demo / "projects/core/harness/skills/coding/imported/alpha/SKILL.md").is_file()
+    assert not (demo / "skills").exists()
+    t = _run(runner, ["skills", "tree", "--root", str(demo), "--query", "alpha"])
+    assert "projects/core/harness/skills/coding/imported/alpha" in t.output

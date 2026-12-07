@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-validate",
+  "entity_type": "cli_command",
+  "title": "skill-manager validate",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "validate"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "index_file",
+        "spellings": [
+          "--index"
+        ],
+        "kind": "option",
+        "type": "file",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Derived index to compare with the vault."
+      },
+      {
+        "name": "strict",
+        "spellings": [
+          "--strict"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Add specification checks beyond the host scanner."
+      },
+      {
+        "name": "lint",
+        "spellings": [
+          "--lint"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Add deterministic quality warnings (skills.lint_*)."
+      },
+      {
+        "name": "fmt",
+        "spellings": [
+          "--format"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "json",
+        "help": "json: the skill-manager envelope; agnix: the agnix JSON report shape."
+      },
+      {
+        "name": "hint",
+        "spellings": [
+          "--command"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "skill-manager",
+        "help": "CLI prefix expected in the AGENTS.md block hints."
+      }
+    ],
+    "common_options": [],
+    "help": "Validate the vault against the Agent Skills specification.",
+    "deprecated": false,
+    "sha256": "sha256:c3c79fc79d9136ee413b715727bd24f18bedcbe47de030dba9f8a4bfae7d1bba"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

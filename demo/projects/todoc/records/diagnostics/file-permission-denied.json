@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-file-permission-denied",
+  "entity_type": "diagnostic_code",
+  "title": "file.permission_denied",
+  "program": "todoc",
+  "facts": {
+    "code": "file.permission_denied",
+    "family": "file",
+    "hint": "Проверьте доступ к файлу из диагностики и повторите выборку.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/read.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

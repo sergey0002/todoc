@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-view-fallback",
+  "entity_type": "diagnostic_code",
+  "title": "view.fallback",
+  "program": "todoc",
+  "facts": {
+    "code": "view.fallback",
+    "family": "view",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

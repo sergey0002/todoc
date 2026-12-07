@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-digest-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "plan.digest_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.digest_mismatch",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

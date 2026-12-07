@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-anchor-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.anchor_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.anchor_unresolved",
+    "family": "staleness",
+    "hint": "Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-storage"
+    ],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

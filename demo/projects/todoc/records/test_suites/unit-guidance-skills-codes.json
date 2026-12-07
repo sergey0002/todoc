@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-guidance-skills-codes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_guidance_skills_codes.py",
+  "facts": {
+    "path": "tests/unit/test_guidance_skills_codes.py",
+    "test_count": 1,
+    "imports_internal": [
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:78452a433248c12afc0ee87b1155664a5681a21e1d3aef796322491936ae8db1"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-005"
+      }
+    }
+  ]
+}

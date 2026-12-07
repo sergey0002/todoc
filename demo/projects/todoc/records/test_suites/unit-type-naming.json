@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-type-naming",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_type_naming.py",
+  "facts": {
+    "path": "tests/unit/test_type_naming.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:6dea58ae99743207339a19f997d09f8f8dd66943506877260616133e2ac338dd"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-validation-001"
+      }
+    }
+  ]
+}

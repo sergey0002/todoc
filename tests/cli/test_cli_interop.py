@@ -322,3 +322,16 @@ def test_generated_view_move_preserves_regenerated_payload(tmp_path):
     assert r.exit_code==0,r.output
     assert _json(_run(runner,args))['data']['result']['artifact']==first
     assert first.strip() in (tmp_path/'exports/archive/generated.md').read_text()
+
+
+def test_write_accepts_project_exports_folder(tmp_path):
+    """BUG-105: in the projects layout exports live in projects/<slug>/exports/."""
+    runner = _init_interop(tmp_path)
+    r = _run(runner, ["interop", "export", "--root", str(tmp_path), "--kind", "asl",
+                      "--id", "flow:checkout", "--write", "projects/shop/exports/asl-checkout.md"])
+    assert r.exit_code == 0, r.output
+    assert json.loads(r.output)["data"]["result"]["path"] == "projects/shop/exports/asl-checkout.md"
+    for bad in ("projects/shop/tasks/x.md", "projects/exports/x.md", "exports/", "projects/shop/exports/"):
+        r = _run(runner, ["interop", "export", "--root", str(tmp_path), "--kind", "asl",
+                          "--id", "flow:checkout", "--write", bad])
+        assert getattr(r.exception, "code", "") in ("interop.write_outside_exports", "usage.error"), bad

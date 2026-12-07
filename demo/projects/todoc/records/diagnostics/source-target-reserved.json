@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-source-target-reserved",
+  "entity_type": "diagnostic_code",
+  "title": "source.target_reserved",
+  "program": "todoc",
+  "facts": {
+    "code": "source.target_reserved",
+    "family": "source",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/source_commit.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

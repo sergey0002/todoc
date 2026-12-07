@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-unknown-status",
+  "entity_type": "diagnostic_code",
+  "title": "docs.unknown_status",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.unknown_status",
+    "family": "docs",
+    "hint": "Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

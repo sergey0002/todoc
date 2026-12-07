@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type_id": "cli_command",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Листовая команда CLI (todoc, skill-manager, session-mining): параметры, эффект и формы вывода из дерева команд пишет генератор, назначение и примеры — люди.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "program",
+    "facts"
+  ],
+  "path_template": "records/cli_commands/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "program",
+      "purpose"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

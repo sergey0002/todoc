@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-draft",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/draft.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/draft.py",
+    "loc": 174,
+    "sha256": "sha256:49f84ec445aff08cea0443257e7b69df51e7f0b914115af380d8a7b75312d1b0",
+    "public_symbols": [
+      "DraftPlan",
+      "apply_draft",
+      "plan_draft",
+      "render_skill"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-errors",
+      "code_module:session-mining-init",
+      "code_module:session-mining-jsonio",
+      "code_module:session-mining-metrics",
+      "code_module:session-mining-workspace"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_draft.py"
+    ],
+    "docstring": "Draft child skill from a successful segment (review-first; the agent supplies name, description, section)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

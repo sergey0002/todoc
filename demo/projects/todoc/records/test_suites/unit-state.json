@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-state",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_state.py",
+  "facts": {
+    "path": "tests/unit/test_state.py",
+    "test_count": 17,
+    "imports_internal": [
+      "code_module:todoc-application-state",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:65cf8d79a1973b1956fe475b18bca2584f3b2b1fd4a0747c56ae670e5276b746"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-state-context-001"
+      }
+    }
+  ]
+}

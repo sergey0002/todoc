@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-read-no-write",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_read_no_write.py",
+  "facts": {
+    "path": "tests/unit/test_read_no_write.py",
+    "test_count": 1,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:817d9175a33d83e053f8992e96d18295664c4d545a7c8b5e5054e294565d8d04"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-005"
+      }
+    }
+  ]
+}

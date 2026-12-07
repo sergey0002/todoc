@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-temporal",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/temporal.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/temporal.py",
+    "loc": 244,
+    "sha256": "sha256:49919bbe7ccb49243886ed7d3721aa5c033c30efd0f3432526a9b99240203dc9",
+    "public_symbols": [
+      "InvalidInstant",
+      "interval_defect",
+      "is_superseded",
+      "is_valid_at",
+      "normalize_instant",
+      "records_as_of",
+      "relations_as_of",
+      "temporal_of",
+      "timeline",
+      "visible_at"
+    ],
+    "imports_internal": [
+      "code_module:todoc-composition"
+    ],
+    "test_files": [
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "Би-темпоральные факты: время правды и время знания (план §5.5)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

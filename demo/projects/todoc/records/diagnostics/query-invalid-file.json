@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-invalid-file",
+  "entity_type": "diagnostic_code",
+  "title": "query.invalid_file",
+  "program": "todoc",
+  "facts": {
+    "code": "query.invalid_file",
+    "family": "query",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

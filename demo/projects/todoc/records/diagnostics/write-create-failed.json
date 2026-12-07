@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-create-failed",
+  "entity_type": "diagnostic_code",
+  "title": "write.create_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "write.create_failed",
+    "family": "write",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

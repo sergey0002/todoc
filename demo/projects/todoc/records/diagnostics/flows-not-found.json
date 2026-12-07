@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "flows.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.not_found",
+    "family": "flows",
+    "hint": "Агентный флоу не найден. Список — todoc flows tree (с --include-disabled — и выключенные); id имеет вид agent_flow:<slug>.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

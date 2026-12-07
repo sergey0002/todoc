@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-related-search",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/related_search.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/related_search.py",
+    "loc": 233,
+    "sha256": "sha256:349e02800c979c9356d4e09541e9ab7ad0001e2da4a7e7500ccb050b0aebe1f1",
+    "public_symbols": [
+      "Graph",
+      "Traversal",
+      "build_graph",
+      "build_tree",
+      "project_node",
+      "resolve_wikilink",
+      "traverse",
+      "tree_outline"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-project-scope"
+    ],
+    "test_files": [
+      "tests/unit/test_related_search.py"
+    ],
+    "docstring": "One graph of everything related, for ``todoc relations search`` (plan related-search-implementation)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

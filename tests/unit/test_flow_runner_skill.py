@@ -13,7 +13,7 @@ from todoc.cli import cli
 
 REPO = Path(__file__).resolve().parents[2]
 DEMO = REPO / 'demo'
-SKILL = DEMO / 'skills' / 'process' / 'flow-runner' / 'SKILL.md'
+SKILL = DEMO / 'projects' / 'core' / 'harness' / 'skills' / 'process' / 'flow-runner' / 'SKILL.md'
 _SPAN = re.compile(r'`([^`\n]+)`')
 _PLACEHOLDER = re.compile(r'<[^>]*>|\[[^\]]*\]')
 
@@ -57,7 +57,7 @@ def test_skill_front_matter_and_argv() -> None:
 
 
 def test_routing_sections_name_the_runner() -> None:
-    for path in (REPO / 'SKILL.md', DEMO / 'skill' / 'SKILL.md',
+    for path in (REPO / 'SKILL.md', DEMO / 'projects' / 'core' / 'harness' / 'skill' / 'SKILL.md',
                  REPO / 'src' / 'todoc' / 'data' / 'agent-skill' / 'todoc' / 'SKILL.md'):
         text = path.read_text(encoding='utf-8')
         start = text.index('## Agent Flows routing')
@@ -69,13 +69,13 @@ def test_routing_sections_name_the_runner() -> None:
 
 def test_demo_pilots_are_wired() -> None:
     flows = {}
-    for path in sorted((DEMO / 'records' / 'agent_flows').glob('*.json')):
+    for path in sorted((DEMO / 'projects' / 'todoc' / 'records' / 'agent_flows').glob('*.json')):
         record = json.loads(path.read_text(encoding='utf-8'))
         flows[record['record_id']] = record
         assert agent_flows.graph_findings(record) == [], path
         for node in record['tree']['nodes']:
             skill = (node.get('props') or {}).get('skill')
-            assert skill is None or (DEMO / 'skills' / skill / 'SKILL.md').is_file(), skill
+            assert skill is None or (DEMO / 'projects' / 'core' / 'harness' / 'skills' / skill / 'SKILL.md').is_file(), skill
     assert set(flows) == {'agent_flow:idea-prep', 'agent_flow:triz', 'agent_flow:brainstorm',
                           'agent_flow:deep-research', 'agent_flow:karpathy-wiki',
                           'agent_flow:plan-audit', 'agent_flow:task-exec', 'agent_flow:dev-lifecycle'}
@@ -102,5 +102,5 @@ def test_demo_pilots_are_wired() -> None:
         ['agent_flow:task-exec', 'agent_flow:idea-prep', 'agent_flow:plan-audit', 'agent_flow:task-exec']
     assert '--basis' in lifecycle['close']['prompt'] and lifecycle['q-close']['props']['mode'] == 'ask-user'
     for flow_id in flows:
-        view = (DEMO / 'flows' / 'agent' / (flow_id.split(':')[1] + '.md')).read_text(encoding='utf-8')
+        view = (DEMO / 'projects' / 'todoc' / 'flows' / 'agent' / (flow_id.split(':')[1] + '.md')).read_text(encoding='utf-8')
         assert 'doc_type: agentflow_doc' in view and 'derived_from:' in view

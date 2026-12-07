@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-place-index",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_place_index.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_place_index.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-index",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-place",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-sections"
+    ],
+    "sha256": "sha256:a28ac7b4cd59e1f57e66f28a8bf1c016df86a285159859e6c26d48475a7a7c86"
+  },
+  "relations": []
+}

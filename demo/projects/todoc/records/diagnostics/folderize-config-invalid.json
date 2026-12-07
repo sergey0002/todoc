@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-config-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.config_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.config_invalid",
+    "family": "folderize",
+    "hint": "Описание папки не проходит схему .config.json: явный --title ≤ 80 симв., --description ≤ 500, алиасы через «|» не длиннее 80. Сократите значение — явные значения не обрезаются.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

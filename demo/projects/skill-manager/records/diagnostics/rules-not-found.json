@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-rules-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "rules.not_found",
+  "program": "skill-manager",
+  "facts": {
+    "code": "rules.not_found",
+    "family": "rules",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/rules.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

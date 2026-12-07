@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:<project>-<slug>",
+  "entity_type": "config_option",
+  "title": null,
+  "scope": "env",
+  "facts": {},
+  "default": null,
+  "effect": null,
+  "relations": []
+}

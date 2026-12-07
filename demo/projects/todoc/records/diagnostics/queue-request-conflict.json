@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-request-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "queue.request_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.request_conflict",
+    "family": "queue",
+    "hint": "Этот request_id уже использован с другим payload/планом, либо очередь или целевой файл уже существует. Для повтора отправьте тот же request с исходным plan_hash; для новой операции возьмите новый request_id.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queues.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

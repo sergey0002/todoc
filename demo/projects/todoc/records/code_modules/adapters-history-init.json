@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-history-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/history/__init__.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/history/__init__.py",
+    "loc": 1,
+    "sha256": "sha256:a74ce727a34151b7aac4bafc007d5c625af61e255b37f44603ec9642c5bdf233",
+    "public_symbols": [],
+    "imports_internal": [],
+    "test_files": [
+      "tests/cli/test_cli_history.py",
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_history.py",
+      "tests/unit/test_records_undo.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "Адаптеры истории: журнал событий, снимки «до», бэкенды хранения."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

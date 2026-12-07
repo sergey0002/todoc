@@ -42,6 +42,10 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 ENV = {**os.environ, "PYTHONPATH": str(REPO / "src")}
+LIVE_DEMO = (REPO / "demo").resolve()
+LIVE_PROJECT = "todoc"
+#: Р2=A: the state documentation lives only in the demo project.
+STATE = REPO / "demo" / "projects" / "todoc" / "state"
 
 FIXED = "fixed"
 OPEN = "open"
@@ -55,8 +59,22 @@ ERROR = "error"
 TERMINAL_REPORT_STATUSES = {"fixed", "wontfix", "duplicate"}
 
 
+def accepts_project(args: tuple[str, ...]) -> bool:
+    """True when the Click command addressed by ``args`` has a ``--project`` option."""
+    import click
+    from todoc.cli import cli
+    command: click.Command = cli
+    for token in args:
+        if not isinstance(command, click.Group) or token not in command.commands:
+            break
+        command = command.commands[token]
+    return any("--project" in getattr(param, "opts", ()) for param in command.params)
+
+
 def call(root: Path, *args: str) -> tuple[int, dict | None, str]:
-    return call_args([*args, "--root", str(root)])
+    # The live demo uses the projects layout: its reports live in project `todoc` (+ shared `core`).
+    project = ["--project", LIVE_PROJECT] if root.resolve() == LIVE_DEMO and accepts_project(args) else []
+    return call_args([*args, *project, "--root", str(root)])
 
 
 def call_args(args: list[str]) -> tuple[int, dict | None, str]:
@@ -125,7 +143,7 @@ def probe_bug_015(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_016(ctx: Ctx) -> tuple[str, str]:
-    doc = (REPO / "docs" / "state" / "08-records-and-relations.md").read_text(encoding="utf-8")
+    doc = (STATE / "08-records-and-relations.md").read_text(encoding="utf-8")
     operators = all(token in doc for token in ("$in", "$gte", "$lte", "query.invalid_file"))
     example = '"entity_type"' in doc and '"filters"' in doc and "volume.value" in doc
     tags_note = "целиком" in doc and "--tag-in" in doc
@@ -135,9 +153,9 @@ def probe_bug_016(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_054(ctx: Ctx) -> tuple[str, str]:
-    architecture = (REPO / "docs" / "state" / "02-cli-architecture.md").read_text(encoding="utf-8")
-    formats = (REPO / "docs" / "state" / "05-formats.md").read_text(encoding="utf-8")
-    search = (REPO / "docs" / "state" / "07-search-and-read.md").read_text(encoding="utf-8")
+    architecture = (STATE / "02-cli-architecture.md").read_text(encoding="utf-8")
+    formats = (STATE / "05-formats.md").read_text(encoding="utf-8")
+    search = (STATE / "07-search-and-read.md").read_text(encoding="utf-8")
     read_only = "не публикуют индекс" in architecture
     csv_filter = "перед `--rows`" in formats
     cursor = "next_cursor" in search and "complete" in search
@@ -147,10 +165,13 @@ def probe_bug_054(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_059(ctx: Ctx) -> tuple[str, str]:
-    proc = subprocess.run([sys.executable, str(REPO / "tools" / "refresh_demo_state.py"), "--check"],
-                          cwd=str(REPO), env=ENV, capture_output=True, text=True)
-    ok = proc.returncode == 0 and "up to date" in proc.stdout
-    return (FIXED if ok else OPEN, proc.stdout.strip() or proc.stderr.strip()[:200])
+    # Plan code-documentation-sdd, Р2=A: the demo state is the source of truth, so the
+    # copy step (tools/refresh_demo_state.py) and the drifting second copy in docs/state are gone.
+    tool = (REPO / "tools" / "refresh_demo_state.py").exists()
+    copies = sorted(p.name for p in (REPO / "docs" / "state").glob("*.md")) if (REPO / "docs" / "state").exists() else []
+    own = len(list(STATE.glob("[0-9][0-9]-*.md")))
+    ok = not tool and not copies and own >= 19
+    return (FIXED if ok else OPEN, f"refresh tool={tool} docs/state copies={len(copies)} demo state docs={own}")
 
 
 def probe_bug_017(ctx: Ctx) -> tuple[str, str]:
@@ -170,7 +191,7 @@ def probe_bug_018(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_068(ctx: Ctx) -> tuple[str, str]:
-    doc_id = "doc:plan/bmad-wave-planning-skills.md"
+    doc_id = "doc:projects/todoc/plan/bmad-wave-planning-skills.md"
     code, body, _ = call(ctx.live, "docs", "read", "--id", doc_id, "--budget", "120")
     data = result(body)
     budget = meta(body).get("budget") or {}
@@ -205,11 +226,11 @@ def probe_bug_020(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_021(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "explain-path", "demo/skill/SKILL.md")
+    code, body, _ = call(ctx.live, "explain-path", "demo/projects/core/harness/skill/SKILL.md")
     diag = ((body or {}).get("diagnostics") or [{}])[0]
     actions = (body or {}).get("next_actions") or []
     retry = actions[0]["argv"] if actions else []
-    retry_ok = bool(retry) and retry[-1] == "skill/SKILL.md"
+    retry_ok = bool(retry) and retry[-1] == "projects/core/harness/skill/SKILL.md"
     code2, body2, _ = call_args([*retry[1:]]) if retry_ok else (None, None, "")
     ok = (code == 3 and "DATA_ROOT" in diag.get("message", "") and retry_ok and code2 == 0)
     return (FIXED if ok else OPEN,
@@ -220,7 +241,7 @@ def probe_bug_024(ctx: Ctx) -> tuple[str, str]:
     # Предмет репорта — шум скилов в индексе; unknown вне skills/ (например,
     # changes/*/change.json) к нему не относится.
     code, body, _ = call(ctx.live, "docs", "list", "--type", "unknown",
-                         "--origin", "document", "--within", "skills", "--limit", "1000")
+                         "--origin", "document", "--within", "projects/core/harness/skills", "--limit", "1000")
     total = meta(body).get("total")
     ok = code == 0 and total == 0
     return (FIXED if ok else OPEN,
@@ -239,8 +260,8 @@ def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
-    idea = (REPO / "demo" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
-    release = (REPO / "demo" / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
+    idea = (ctx.live / "projects" / LIVE_PROJECT / "ideas" / "action-logging.md").read_text(encoding="utf-8")
+    release = (ctx.live / "projects" / LIVE_PROJECT / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
     # Отсрочка снимается реализацией: идея в статусе done больше не «отложена».
     realized = re.search(r"^status:\s*done\s*$", idea, re.M) is not None
     forward = "../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
@@ -250,14 +271,14 @@ def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_029(ctx: Ctx) -> tuple[str, str]:
-    doc = (REPO / "docs" / "state" / "17-skills-and-vault.md").read_text(encoding="utf-8")
+    doc = (STATE / "17-skills-and-vault.md").read_text(encoding="utf-8")
     documented = "--vault skills" in doc and "--vault skill" in doc
-    code, body, _ = call(ctx.live, "skills", "tree", "--vault", "skills", "--limit", "1000")
+    code, body, _ = call(ctx.live, "skills", "tree", "--vault", "projects/core/harness/skills", "--limit", "1000")
     main_ok = code == 0 and bool(result(body).get("skills"))
-    code2, body2, _ = call(ctx.live, "skills", "tree", "--vault", "skill", "--limit", "1000")
+    code2, body2, _ = call(ctx.live, "skills", "tree", "--vault", "projects/core/harness/skill", "--limit", "1000")
     legacy_ok = code2 == 0 and bool(result(body2).get("skills"))
     vaults = {meta(body).get("scope", {}).get("vault"), meta(body2).get("scope", {}).get("vault")}
-    ok = documented and main_ok and legacy_ok and vaults == {"skills", "skill"}
+    ok = documented and main_ok and legacy_ok and vaults == {"projects/core/harness/skills", "projects/core/harness/skill"}
     return (FIXED if ok else OPEN,
             f"documented={documented} skills={main_ok} skill={legacy_ok} vaults={sorted(map(str, vaults))}")
 
@@ -354,7 +375,7 @@ def probe_bug_056(ctx: Ctx) -> tuple[str, str]:
     rows = result(body).get("items") or []
     catalog = code == 0 and bool(rows) and all({"count", "mirrors"} <= set(row) for row in rows)
     mirrors = sum(row.get("mirrors", 0) for row in rows)
-    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:bugs/bug-056-no-tag-listing-or-record-filter.md",
+    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:projects/todoc/bugs/bug-056-no-tag-listing-or-record-filter.md",
                            "--tags", "tags", "--mode", "add")
     preview = code2 == 0 and result(body2).get("preview") is True and result(body2).get("applied") is False
     code3, body3, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,path,kind")
@@ -826,6 +847,206 @@ def probe_bug_085(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"docs new exit={code} codes={codes(body)}; live templates with front matter={starts}")
 
 
+def probe_bug_086(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario, after the fact: the live demo was moved by migrate-flat; its glossary terms
+    now point into projects/core/glossary/ and the dataset stays valid."""
+    code, body, _ = call(ctx.live, "validate", "--all")
+    terms = [json.loads(path.read_text(encoding="utf-8")).get("source_path", "")
+             for path in ctx.live.glob("projects/*/records/terms/*.json")]
+    projected = bool(terms) and all(term.startswith("projects/") for term in terms)
+    ok = code == 0 and codes(body) == [] and projected
+    return (FIXED if ok else OPEN, f"validate exit={code} codes={codes(body)[:3]}; terms={len(terms)} projected={projected}")
+
+
+def probe_bug_087(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: first project init in a flat dataset with content."""
+    root = ctx.fresh("layout-switch")
+    (root / "notes").mkdir()
+    (root / "notes" / "a.md").write_text("---\ntitle: A\n---\n\n# A\n", encoding="utf-8")
+    code, body, _ = call(root, "project", "init", "todoc")
+    switch = result(body).get("layout_switch") or {}
+    code2, body2, _ = call(root, "project", "init", "todoc", "--apply", "--if-hash", str(result(body).get("plan_hash")))
+    ok = (code == 0 and switch.get("documents_outside") == 1 and "project.layout_switch" in codes(body)
+          and code2 != 0 and codes(body2) == ["project.layout_switch"] and not (root / "projects").exists())
+    return (FIXED if ok else OPEN, f"preview switch={bool(switch)} codes={codes(body)}; apply exit={code2} {codes(body2)}")
+
+
+def probe_bug_088(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: edit a file, `sync` without --apply must say it wrote nothing and offer --apply."""
+    root = ctx.fresh("sync-preview")
+    call(root, "docs", "new", "--apply", "--type", "note", "--title", "N", "--path", "notes/n.md")
+    note = root / "notes" / "n.md"
+    note.write_text(note.read_text(encoding="utf-8") + "\nabc\n", encoding="utf-8")
+    code, body, _ = call(root, "sync", "notes/n.md")
+    hinted = [item.get("code") for item in ((body or {}).get("guidance") or {}).get("items") or []] == ["sync.preview_only"]
+    offered = any("--apply" in (action.get("argv") or []) for action in (body or {}).get("next_actions") or [])
+    rules = "todoc sync --root" not in (REPO / "AGENTS.md").read_text(encoding="utf-8")
+    ok = code == 0 and hinted and offered and rules
+    return (FIXED if ok else OPEN, f"sync exit={code} guidance={hinted} next_actions --apply={offered} AGENTS.md={rules}")
+
+
+def probe_bug_089(ctx: Ctx) -> tuple[str, str]:
+    template = ctx.live / ".todoc" / "doc_types" / "bug_report" / "template.md"
+    heading = next((line for line in template.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), "")
+    return (FIXED if "{title}" in heading else OPEN, f"bug_report template H1={heading!r}")
+
+
+def probe_bug_090(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: one vault read as a project layer and as a flat vault gives the same slice."""
+    root = ctx.fresh("skills-depth")
+    vault = "projects/core/harness/skills"
+    for rel in ("top", "process/plan", "process/bmad/deep/wave"):
+        folder = root / vault / rel
+        folder.mkdir(parents=True)
+        name = folder.name
+        (folder / "SKILL.md").write_text(f"---\nname: {name}\ndescription: Probe {name}.\n---\n\n# {name}\n",
+                                         encoding="utf-8")
+    (root / "projects" / "core" / ".config.json").write_text('{"schema_version": 1, "title": "Core"}', encoding="utf-8")
+    code, body, _ = call(root, "skills", "tree", "--project", "core", "--view", "flat", "--limit", "100")
+    code2, body2, _ = call(root, "skills", "tree", "--vault", vault, "--view", "flat", "--limit", "100")
+    layered, flat = result(body), result(body2)
+    ok = code == 0 and code2 == 0 and layered.get("counts") == flat.get("counts") \
+        and len(layered.get("items") or []) == len(flat.get("items") or []) == 3
+    return (FIXED if ok else OPEN, f"layer counts={layered.get('counts')} items={len(layered.get('items') or [])}; "
+                                   f"flat counts={flat.get('counts')} items={len(flat.get('items') or [])}")
+
+
+def probe_bug_091(ctx: Ctx) -> tuple[str, str]:
+    import tomllib
+    options = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["pytest"]["ini_options"]
+    addopts = str(options.get("addopts", ""))
+    return (FIXED if "-q" not in addopts.split() else OPEN, f"pyproject addopts={addopts!r}")
+
+
+def probe_bug_092(ctx: Ctx) -> tuple[str, str]:
+    def body(path: Path) -> str:
+        return re.sub(r"^---\n.*?\n---\n", "", path.read_text(encoding="utf-8"), count=1, flags=re.S).lstrip("\n")
+    same = body(ctx.live / "projects" / "core" / "harness" / "skill" / "SKILL.md") == body(REPO / "SKILL.md")
+    return (FIXED if same else OPEN, f"demo/projects/core/harness/skill/SKILL.md body == SKILL.md body: {same}")
+
+
+def probe_bug_099(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "list", "--doc-type", "after_plan", "--origin", "document",
+                         "--fields", "id,path", "--limit", "1000")
+    paths = [item.get("path", "") for item in result(body).get("items") or []]
+    mirrors = [path for path in paths if "/records/" in f"/{path}"]
+    ok = code == 0 and bool(paths) and not mirrors
+    return (FIXED if ok else OPEN, f"after_plan documents={len(paths)} record mirrors counted as documents={len(mirrors)}")
+
+
+def probe_bug_100(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "read", "--id", "doc:projects/todoc/plan/bmad-wave-planning-skills.md",
+                         "--budget", "120")
+    argv = ((body or {}).get("next_actions") or [{}])[0].get("argv") or []
+    carried = "--project" in argv
+    code2, _body2, _ = call_args(argv[1:]) if argv else (None, None, "")
+    ok = code == 0 and carried and code2 == 0
+    return (FIXED if ok else OPEN, f"next_action carries --project={carried} retry_exit={code2}")
+
+
+def probe_bug_101(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,kind")
+    kinds = [item.get("kind") for item in result(body).get("items") or []]
+    ok = code == 0 and kinds.count("document") >= 3
+    return (FIXED if ok else OPEN, f"docs tree --tag-in tags exit={code} documents={kinds.count('document')}")
+
+
+def probe_bug_098(ctx: Ctx) -> tuple[str, str]:
+    """Preview only (no --apply): the integer the bug_report template asks for is accepted."""
+    with tempfile.TemporaryDirectory(prefix="acc-attrs-") as tmp:
+        attrs = Path(tmp) / "attrs.json"
+        attrs.write_text(json.dumps({"tokens_extra_est": 6000}), encoding="utf-8")
+        code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "bug_report", "--title", "probe",
+                             "--path", "bugs/zz-probe-098.md", "--attributes-file", str(attrs))
+    ok = code == 0 and (result(body).get("attributes") or {}).get("tokens_extra_est") == 6000
+    return (FIXED if ok else OPEN, f"docs new preview tokens_extra_est=6000 exit={code} codes={codes(body)}")
+
+
+def probe_bug_102(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: a relation to a document id is refused before the write."""
+    with tempfile.TemporaryDirectory(prefix="acc-rel-") as tmp:
+        draft = Path(tmp) / "cap.json"
+        draft.write_text(json.dumps({
+            "schema_version": 1, "record_id": "capability:probe-102", "entity_type": "capability",
+            "title": "probe", "spec_path": "x.md", "summary": "probe",
+            "relations": [{"type_id": "describes", "target": {"kind": "document", "id": "doc:no-such.md"}}],
+        }), encoding="utf-8")
+        code, body, err = call(ctx.live, "records", "create", "--entity-type", "capability",
+                               "--input-file", str(draft), "--preview")
+    refused = code != 0 and ("relation.dangling_target" in codes(body) or "relation.dangling_target" in err)
+    return (FIXED if refused else OPEN, f"records create --preview dangling target exit={code} refused={refused}")
+
+
+def probe_bug_103(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: a fresh document of a type with allowed_statuses carries its first status."""
+    code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "idea",
+                         "--title", "probe 103", "--path", "projects/todoc/ideas/probe-103.md")
+    attributes = (((body or {}).get("data") or {}).get("result") or {}).get("attributes") or {}
+    status = attributes.get("status")
+    return (FIXED if code == 0 and status == "captured" else OPEN,
+            f"docs new --doc-type idea preview exit={code} status={status!r}")
+
+
+def probe_bug_104(ctx: Ctx) -> tuple[str, str]:
+    """`show REV` after direct edits + sync must not answer with another version."""
+    with tempfile.TemporaryDirectory(prefix="acc-hist-") as tmp:
+        root = Path(tmp) / "kb"
+        call_args(["init", "--root", str(root), "--apply"])
+        call_args(["docs", "new", "--root", str(root), "--doc-type", "note", "--title", "Заметка",
+                   "--dir", "notes", "--apply"])
+        doc = root / "notes" / "zametka.md"
+        revs = []
+        for text in ("Версия 1.", "Версия 2."):
+            body = doc.read_text(encoding="utf-8")
+            doc.write_text(re.sub(r"<!-- ЗАПОЛНИ.*?-->|Версия \d\.", text, body), encoding="utf-8")
+            call_args(["sync", "--root", str(root), "notes/zametka.md", "--apply"])
+            _, log, _ = call_args(["log", "--root", str(root), "--path", "notes/zametka.md", "--limit", "1"])
+            revs.append(log["data"]["result"]["items"][0]["rev"])
+        code, body, _ = call_args(["show", revs[0], "--root", str(root), "--path", "notes/zametka.md"])
+    content = (((body or {}).get("data") or {}).get("result") or {}).get("content") or ""
+    wrong = code == 0 and "Версия 1." not in content
+    honest = code != 0 and "history.revision_unknown" in codes(body)
+    return (FIXED if honest or (code == 0 and not wrong) else OPEN,
+            f"show <first sync rev> exit={code} wrong_version={wrong} codes={codes(body)}")
+
+
+def probe_bug_105(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: in the projects layout `interop export --write` accepts projects/<slug>/exports/."""
+    code, body, _ = call(ctx.live, "interop", "export", "--kind", "asl", "--id", "flow:order-placement",
+                         "--write", "projects/shop-demo/exports/asl-order-placement.md")
+    return (FIXED if code == 0 else OPEN,
+            f"interop export --write projects/shop-demo/exports/… preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_106(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: `skills import` without --vault targets the vault `skills tree` reads."""
+    with tempfile.TemporaryDirectory(prefix="acc-skill-") as tmp:
+        skill = Path(tmp) / "probe-106"
+        skill.mkdir()
+        (skill / "SKILL.md").write_text("---\nname: probe-106\ndescription: Probe.\n---\n\n# probe\n",
+                                        encoding="utf-8")
+        code, body, _ = call(ctx.live, "skills", "import", "--src", str(skill), "--into", "docs/probe")
+    imported = ((((body or {}).get("data") or {}).get("result") or {}).get("imported") or [{}])[0]
+    path = str(imported.get("path", ""))
+    return (FIXED if code == 0 and path.startswith("projects/core/harness/skills/") else OPEN,
+            f"skills import preview exit={code} path={path!r}")
+
+
+def probe_bug_107(ctx: Ctx) -> tuple[str, str]:
+    """Every review-first preview should name its --if-hash token the same way (plan_hash)."""
+    previews = {
+        "tags set": ["tags", "set", "--id", "doc:projects/todoc/HOME.md", "--tags", "probe-107", "--mode", "add"],
+        "stale --reanchor": ["stale", "--reanchor", "projects/todoc/plan/toggleable-rules-implementation.md"],
+    }
+    missing = []
+    for name, args in previews.items():
+        code, body, _ = call(ctx.live, *args)
+        result = (((body or {}).get("data") or {}).get("result") or {})
+        if code == 0 and "plan_hash" not in result:
+            missing.append(name)
+    return (OPEN if missing else FIXED, f"previews without plan_hash: {missing}")
+
+
 def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
     from todoc.output.guidance import _catalog
 
@@ -873,69 +1094,94 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
-        Probe("BUG-013", "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
-        Probe("BUG-014", "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
-        Probe("BUG-015", "bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
-        Probe("BUG-016", "bugs/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md", "any", probe_bug_016),
-        Probe("BUG-017", "bugs/bug-017-docs-tree-silent-truncation.md", "any", probe_bug_017),
-        Probe("BUG-018", "bugs/bug-018-docs-read-full-ignores-budget.md", "any", probe_bug_018),
-        Probe("BUG-019", "bugs/bug-019-docs-search-empty-query.md", "any", probe_bug_019),
-        Probe("BUG-020", "bugs/bug-020-records-list-wrong-namespace.md", "any", probe_bug_020),
-        Probe("BUG-021", "bugs/bug-021-usage-errors-without-guidance.md", "any", probe_bug_021),
-        Probe("BUG-023", "bugs/bug-023-cli-not-reachable-from-harness.md", "any", probe_bug_023),
-        Probe("BUG-024", "bugs/bug-024-skills-noise-no-todocignore.md", "any", probe_bug_024),
-        Probe("BUG-025", "bugs/bug-025-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
-        Probe("BUG-026", "bugs/bug-026-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
-        Probe("BUG-027", "bugs/bug-027-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
-        Probe("BUG-028", "bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
-        Probe("BUG-029", "bugs/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
-        Probe("BUG-030", "bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-031", "bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-032", "bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-033", "bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-034-change", "bugs/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
-        Probe("BUG-034-windows", "bugs/bug-034-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-035-history", "bugs/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
-        Probe("BUG-035-skills", "bugs/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
-        Probe("BUG-036", "bugs/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
-        Probe("BUG-037", "bugs/bug-037-global-output-ignored.md", "any", probe_bug_037),
-        Probe("BUG-038", "bugs/bug-038-records-read-unknown-view.md", "any", probe_bug_038),
-        Probe("BUG-039", "bugs/bug-039-records-aggregate-hidden-default.md", "any", probe_bug_039),
-        Probe("BUG-040", "bugs/bug-040-skills-read-invalid-range.md", "any", probe_bug_040),
-        Probe("BUG-041", "bugs/bug-041-records-list-post-limit-filters.md", "any", probe_bug_041),
-        Probe("BUG-042", "bugs/bug-042-records-query-invalid-spec.md", "any", probe_bug_042),
-        Probe("BUG-043", "bugs/bug-043-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
-        Probe("BUG-044", "bugs/bug-044-status-next-actions-contract.md", "any", probe_bug_044),
-        Probe("BUG-045", "bugs/bug-045-docs-search-budget-not-honest.md", "any", probe_bug_045),
-        Probe("BUG-046", "bugs/bug-046-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
-        Probe("BUG-047", "bugs/bug-047-malformed-relation-target.md", "any", probe_bug_047),
-        Probe("BUG-048", "bugs/bug-048-invalid-utf8-search-crash.md", "any", probe_bug_048),
-        Probe("BUG-049", "bugs/bug-049-edit-preview-invalid-ops.md", "any", probe_bug_049),
-        Probe("BUG-050", "bugs/bug-050-zero-limit-search-cursor.md", "any", probe_bug_050),
-        Probe("BUG-051", "bugs/bug-051-create-only-concurrent-overwrite.md", "any", probe_bug_051),
-        Probe("BUG-052", "bugs/bug-052-index-publish-loses-snapshot.md", "any", probe_bug_052),
-        Probe("BUG-053", "bugs/bug-053-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
-        Probe("BUG-054", "bugs/bug-054-current-docs-search-csv-drift.md", "any", probe_bug_054),
-        Probe("BUG-055", "bugs/bug-055-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
-        Probe("BUG-056", "bugs/bug-056-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
-        Probe("BUG-057", "bugs/bug-057-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
-        Probe("BUG-058", "bugs/bug-058-routing-docs-gap.md", "any", probe_bug_058),
-        Probe("BUG-059", "bugs/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
-        Probe("BUG-060", "bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
-        Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
-        Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
-        Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
-        Probe("BUG-085", "bugs/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
-        Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
-        Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
-        Probe("BUG-075", "bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
-        Probe("BUG-076", "bugs/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
-        Probe("BUG-077", "bugs/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
-        Probe("BUG-078", "bugs/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
-        Probe("BUG-079", "bugs/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
-        Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
-        Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
+        Probe("BUG-011", "projects/todoc/bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
+        Probe("BUG-013", "projects/todoc/bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
+        Probe("BUG-014", "projects/todoc/bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
+        Probe("BUG-015", "projects/todoc/bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
+        Probe("BUG-016", "projects/todoc/bugs/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md", "any", probe_bug_016),
+        Probe("BUG-017", "projects/todoc/bugs/bug-017-docs-tree-silent-truncation.md", "any", probe_bug_017),
+        Probe("BUG-018", "projects/todoc/bugs/bug-018-docs-read-full-ignores-budget.md", "any", probe_bug_018),
+        Probe("BUG-019", "projects/todoc/bugs/bug-019-docs-search-empty-query.md", "any", probe_bug_019),
+        Probe("BUG-020", "projects/todoc/bugs/bug-020-records-list-wrong-namespace.md", "any", probe_bug_020),
+        Probe("BUG-021", "projects/todoc/bugs/bug-021-usage-errors-without-guidance.md", "any", probe_bug_021),
+        Probe("BUG-023", "projects/todoc/bugs/bug-023-cli-not-reachable-from-harness.md", "any", probe_bug_023),
+        Probe("BUG-024", "projects/todoc/bugs/bug-024-skills-noise-no-todocignore.md", "any", probe_bug_024),
+        Probe("BUG-025", "projects/todoc/bugs/bug-025-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
+        Probe("BUG-026", "projects/todoc/bugs/bug-026-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
+        Probe("BUG-027", "projects/todoc/bugs/bug-027-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
+        Probe("BUG-028", "projects/todoc/bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
+        Probe("BUG-029", "projects/todoc/bugs/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
+        Probe("BUG-030", "projects/todoc/bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-031", "projects/todoc/bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-032", "projects/todoc/bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-033", "projects/todoc/bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-034-change", "projects/todoc/bugs/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
+        Probe("BUG-034-windows", "projects/todoc/bugs/bug-034-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-035-history", "projects/todoc/bugs/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
+        Probe("BUG-035-skills", "projects/todoc/bugs/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
+        Probe("BUG-036", "projects/todoc/bugs/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
+        Probe("BUG-037", "projects/todoc/bugs/bug-037-global-output-ignored.md", "any", probe_bug_037),
+        Probe("BUG-038", "projects/todoc/bugs/bug-038-records-read-unknown-view.md", "any", probe_bug_038),
+        Probe("BUG-039", "projects/todoc/bugs/bug-039-records-aggregate-hidden-default.md", "any", probe_bug_039),
+        Probe("BUG-040", "projects/todoc/bugs/bug-040-skills-read-invalid-range.md", "any", probe_bug_040),
+        Probe("BUG-041", "projects/todoc/bugs/bug-041-records-list-post-limit-filters.md", "any", probe_bug_041),
+        Probe("BUG-042", "projects/todoc/bugs/bug-042-records-query-invalid-spec.md", "any", probe_bug_042),
+        Probe("BUG-043", "projects/todoc/bugs/bug-043-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
+        Probe("BUG-044", "projects/todoc/bugs/bug-044-status-next-actions-contract.md", "any", probe_bug_044),
+        Probe("BUG-045", "projects/todoc/bugs/bug-045-docs-search-budget-not-honest.md", "any", probe_bug_045),
+        Probe("BUG-046", "projects/todoc/bugs/bug-046-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
+        Probe("BUG-047", "projects/todoc/bugs/bug-047-malformed-relation-target.md", "any", probe_bug_047),
+        Probe("BUG-048", "projects/todoc/bugs/bug-048-invalid-utf8-search-crash.md", "any", probe_bug_048),
+        Probe("BUG-049", "projects/todoc/bugs/bug-049-edit-preview-invalid-ops.md", "any", probe_bug_049),
+        Probe("BUG-050", "projects/todoc/bugs/bug-050-zero-limit-search-cursor.md", "any", probe_bug_050),
+        Probe("BUG-051", "projects/todoc/bugs/bug-051-create-only-concurrent-overwrite.md", "any", probe_bug_051),
+        Probe("BUG-052", "projects/todoc/bugs/bug-052-index-publish-loses-snapshot.md", "any", probe_bug_052),
+        Probe("BUG-053", "projects/todoc/bugs/bug-053-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
+        Probe("BUG-054", "projects/todoc/bugs/bug-054-current-docs-search-csv-drift.md", "any", probe_bug_054),
+        Probe("BUG-055", "projects/todoc/bugs/bug-055-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
+        Probe("BUG-056", "projects/todoc/bugs/bug-056-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
+        Probe("BUG-057", "projects/todoc/bugs/bug-057-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
+        Probe("BUG-058", "projects/todoc/bugs/bug-058-routing-docs-gap.md", "any", probe_bug_058),
+        Probe("BUG-059", "projects/todoc/bugs/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
+        Probe("BUG-060", "projects/todoc/bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
+        Probe("BUG-068", "projects/todoc/bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
+        Probe("BUG-069", "projects/todoc/bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
+        Probe("BUG-084", "projects/todoc/bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
+        Probe("BUG-085", "projects/todoc/bugs/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
+        Probe("BUG-086", "projects/todoc/bugs/bug-086-migrate-flat-term-schema-glossary-path.md", "any", probe_bug_086),
+        Probe("BUG-087", "projects/todoc/bugs/bug-087-project-init-flat-layout-hides-corpus.md", "any", probe_bug_087),
+        Probe("BUG-088", "projects/todoc/bugs/bug-088-sync-preview-default-agents-md.md", "any", probe_bug_088),
+        Probe("BUG-089", "projects/todoc/bugs/bug-089-bug-report-template-h1-placeholder.md", "any", probe_bug_089),
+        Probe("BUG-090", "projects/todoc/bugs/bug-090-skills-tree-project-layers-depth.md", "any", probe_bug_090),
+        Probe("BUG-091", "projects/todoc/bugs/bug-091-pytest-addopts-q-hides-summary.md", "any", probe_bug_091),
+        Probe("BUG-092", "projects/todoc/bugs/bug-092-demo-skill-copy-drift.md", "any", probe_bug_092),
+        Probe("BUG-099", "projects/todoc/bugs/bug-099-record-mirrors-in-projects-counted-as-documents.md", "any",
+              probe_bug_099),
+        Probe("BUG-100", "projects/todoc/bugs/bug-100-next-actions-drop-project-scope.md", "any", probe_bug_100),
+        Probe("BUG-101", "projects/todoc/bugs/bug-101-docs-tree-depth-counts-from-dataset-root.md", "any",
+              probe_bug_101),
+        Probe("BUG-098", "projects/todoc/bugs/bug-098-docs-new-integer-attribute-rejected.md", "any", probe_bug_098),
+        Probe("BUG-102", "projects/todoc/bugs/bug-102-records-create-skips-relation-targets.md", "any",
+              probe_bug_102),
+        Probe("BUG-103", "projects/todoc/bugs/bug-103-docs-new-omits-initial-status.md", "any",
+              probe_bug_103),
+        Probe("BUG-104", "projects/todoc/bugs/bug-104-show-diff-vozvraschayut-chuzhuyu-versiyu-dlya-reviziy-sync.md", "any",
+              probe_bug_104),
+        Probe("BUG-105", "projects/todoc/bugs/bug-105-interop-export-write-ignores-project-exports.md", "any",
+              probe_bug_105),
+        Probe("BUG-106", "projects/todoc/bugs/bug-106-skills-import-default-vault-ignores-projects.md", "any",
+              probe_bug_106),
+        Probe("BUG-107", "projects/todoc/bugs/bug-107-if-hash-token-differs-per-command.md", "any",
+              probe_bug_107),
+        Probe("BUG-080", "projects/todoc/bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
+        Probe("BUG-081", "projects/todoc/bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
+        Probe("BUG-075", "projects/todoc/bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
+        Probe("BUG-076", "projects/todoc/bugs/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
+        Probe("BUG-077", "projects/todoc/bugs/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
+        Probe("BUG-078", "projects/todoc/bugs/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
+        Probe("BUG-079", "projects/todoc/bugs/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
+        Probe("DESIGN-Q01", "projects/todoc/bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
+        Probe("DESIGN-Q02", "projects/todoc/bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]
 
 

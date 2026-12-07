@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fields-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "fields.conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "fields.conflict",
+    "family": "fields",
+    "hint": "Выберите --fields или --exclude-fields.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/output/views.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

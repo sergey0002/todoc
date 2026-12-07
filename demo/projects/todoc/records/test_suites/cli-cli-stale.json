@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-stale",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_stale.py",
+  "facts": {
+    "path": "tests/cli/test_cli_stale.py",
+    "test_count": 22,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:42d54eb512f03fc30f89ca4b0954d9beabf45fece997a956b8422a02615e8850"
+  },
+  "relations": []
+}

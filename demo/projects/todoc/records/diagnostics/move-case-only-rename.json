@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-case-only-rename",
+  "entity_type": "diagnostic_code",
+  "title": "move.case_only_rename",
+  "program": "todoc",
+  "facts": {
+    "code": "move.case_only_rename",
+    "family": "move",
+    "hint": "Переименование только регистра не поддерживается. Выберите другое имя и заново запросите preview.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

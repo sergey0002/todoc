@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-queue-bindings",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/queue_bindings.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/queue_bindings.py",
+    "loc": 159,
+    "sha256": "sha256:3e5df2bfbc7b9cd2a23340c1b42257bee3bedf88e7a27695a2b6f84177906af3",
+    "public_symbols": [
+      "collect_refs",
+      "resolve_queue_context"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-application-skills",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_queue_bindings.py"
+    ],
+    "docstring": "Read-only resolver for work_queue references and honest bindings (plan §4.6, T6)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

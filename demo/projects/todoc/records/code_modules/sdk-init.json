@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-sdk-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/sdk/__init__.py",
+  "layer": "sdk",
+  "facts": {
+    "path": "src/todoc/sdk/__init__.py",
+    "loc": 36,
+    "sha256": "sha256:efe721887bc59fef21eff3c050ce2081dbbb0d77cc2b8477c46e728cea7f8abe",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-sdk-session",
+      "code_module:todoc-sdk-types"
+    ],
+    "test_files": [
+      "tests/unit/test_sdk.py"
+    ],
+    "docstring": "Public Python Agent API for todoc (Stage 17, PTC standard)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

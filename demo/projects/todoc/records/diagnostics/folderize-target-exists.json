@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.target_exists",
+    "family": "folderize",
+    "hint": "Рядом уже есть папка или файл с именем сущности без расширения. Разберитесь, что это (docs tree --within <путь>), и при необходимости перенесите документ туда вручную через docs move.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

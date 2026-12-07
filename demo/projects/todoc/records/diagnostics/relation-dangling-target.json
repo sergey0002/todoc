@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-relation-dangling-target",
+  "entity_type": "diagnostic_code",
+  "title": "relation.dangling_target",
+  "program": "todoc",
+  "facts": {
+    "code": "relation.dangling_target",
+    "family": "relation",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

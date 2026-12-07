@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-types-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "types.unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "types.unknown",
+    "family": "types",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

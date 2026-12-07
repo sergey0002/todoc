@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type_id": "diagnostic_code",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Код диагностики или ошибки (envelope diagnostics/error.code): подсказку и места выдачи пишет генератор, причина и исправление — люди.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "program",
+    "facts"
+  ],
+  "path_template": "records/diagnostics/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "program",
+      "cause"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-confirmation-required",
+  "entity_type": "diagnostic_code",
+  "title": "queue.confirmation_required",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.confirmation_required",
+    "family": "queue",
+    "hint": "Завершение или отмена очереди требует явного подтверждения человека с причиной. Не подставляйте подтверждение от имени пользователя.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-drivers",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_drivers.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_drivers.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:session-mining-config",
+      "code_module:session-mining-drivers-file",
+      "code_module:session-mining-drivers-init",
+      "code_module:session-mining-drivers-kilo",
+      "code_module:session-mining-errors"
+    ],
+    "sha256": "sha256:dfcd6ea42473cd33ebc3bcafc7649c5e4825be64c7b11b3de2172cc462f5ddb4"
+  },
+  "relations": []
+}

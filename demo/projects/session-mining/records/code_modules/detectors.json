@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-detectors",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/detectors.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/detectors.py",
+    "loc": 184,
+    "sha256": "sha256:231ab3b7628a2bd0ede3d5bf3e598dc5c4851fdff2f59e3eed358b6cfdc3e4fb",
+    "public_symbols": [
+      "detect",
+      "wasted_total"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-metrics",
+      "code_module:session-mining-tokens"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_draft.py"
+    ],
+    "docstring": "Dead-end detectors (deterministic, thresholds in ``config.json`` → ``detectors``)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

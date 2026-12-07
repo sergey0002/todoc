@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-plan-apply",
+  "entity_type": "cli_command",
+  "title": "todoc plan apply",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "plan",
+      "apply"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "plan_file",
+        "spellings": [
+          "--plan-file"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Saved preview of a write command (--save-plan) or a todoc.sdk BatchPlan (BatchPlan.to_dict())."
+      },
+      {
+        "name": "expected_digest",
+        "spellings": [
+          "--expected-digest"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "CAS digest the plan must match."
+      },
+      {
+        "name": "idempotency_key",
+        "spellings": [
+          "--idempotency-key"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Replay guard: same key re-applies idempotently."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.\n\n    A saved preview (DESIGN-Q02, option b) replays its command line with\n    ``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``\n    (exit 5) when the data changed since the preview.",
+    "deprecated": false,
+    "sha256": "sha256:39843e321f320331f6a193c5d47c6a634939b5558f05c101949ac9f4ce967b5b"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-drivers-file",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/drivers/file.py",
+  "layer": "drivers",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/drivers/file.py",
+    "loc": 177,
+    "sha256": "sha256:5b65442225ac3e513620e4e3a326b886407ec84acfa2516d30820c79dcf43786",
+    "public_symbols": [
+      "FileDriver",
+      "detect_format",
+      "parse_text"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-drivers-base",
+      "code_module:session-mining-drivers-kilo",
+      "code_module:session-mining-errors",
+      "code_module:session-mining-jsonio"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_drivers.py"
+    ],
+    "docstring": "File transcripts: ``kilo-export`` (``kilo export <id>``), ``jsonl`` and ``md``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

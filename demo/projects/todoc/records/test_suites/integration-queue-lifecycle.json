@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-integration-queue-lifecycle",
+  "entity_type": "test_suite",
+  "title": "tests/integration/test_queue_lifecycle.py",
+  "facts": {
+    "path": "tests/integration/test_queue_lifecycle.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:c0b1259388df7e39fc3e690cc7cbc6e391dbc0d30dd1a87a4eff5152f6e3e6eb"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-005"
+      }
+    }
+  ]
+}

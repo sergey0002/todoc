@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-paused",
+  "entity_type": "diagnostic_code",
+  "title": "queue.paused",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.paused",
+    "family": "queue",
+    "hint": "Очередь приостановлена. Перед новым стартом нужен явный resume; фактический итог уже начатой работы фиксируется отдельно.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

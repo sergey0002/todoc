@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-scanner-registry",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_scanner_registry.py",
+  "facts": {
+    "path": "tests/unit/test_scanner_registry.py",
+    "test_count": 38,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-registry",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:c3b3f1fd9a1a330d751a711d4fe97436db2416e297e77b7612c4b54f643ef6c7"
+  },
+  "relations": []
+}

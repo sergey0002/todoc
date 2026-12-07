@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-relations-003",
+  "entity_type": "requirement",
+  "title": "req-003: QuerySpec",
+  "capability": "capability:todoc-records-relations",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-relations/spec.md",
+  "source_anchor": "requirement-req-003-queryspec",
+  "statement": "QuerySpec SHALL принимать `schema_version: 1`, `entity_type`, `filters` с операторами `$in`, `$gte`, `$lte` и `limit`; неизвестный оператор или лишний ключ — `query.invalid_file` до чтения индекса.",
+  "acceptance": [
+    "test_query_by_type, test_query_filter, test_query_filter_in, test_query_limit_truncated, test_aggregate_ignores_a_malformed_metric_spec"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

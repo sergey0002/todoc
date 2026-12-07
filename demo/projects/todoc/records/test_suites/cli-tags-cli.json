@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-tags-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_tags_cli.py",
+  "facts": {
+    "path": "tests/cli/test_tags_cli.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:2dc6d78dfd3c127f29d8fb5342979333912abaf99e4b2045359083dc3edeef63"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-007"
+      }
+    }
+  ]
+}

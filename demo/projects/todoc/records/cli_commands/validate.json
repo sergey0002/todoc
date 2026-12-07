@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-validate",
+  "entity_type": "cli_command",
+  "title": "todoc validate",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "validate"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "all_",
+        "spellings": [
+          "--all"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "lint",
+        "spellings": [
+          "--lint"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Add skill quality warnings (skills.lint_*) of the skills vaults."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Detailed file/rule/location report.",
+    "deprecated": false,
+    "sha256": "sha256:bdd565070670a8b1a08d1bab656f108557effad43c8cef4592a011598d5b898f"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

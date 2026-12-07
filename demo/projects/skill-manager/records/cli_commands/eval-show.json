@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-eval-show",
+  "entity_type": "cli_command",
+  "title": "skill-manager eval show",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "eval",
+      "show"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [],
+    "help": "Test cases and trigger phrases of a skill with their diagnostics.",
+    "deprecated": false,
+    "sha256": "sha256:1fb24c3d8203a31c4bde39e72415e168237c23ecc11fb323fcf39cd3b8fe7ac6"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

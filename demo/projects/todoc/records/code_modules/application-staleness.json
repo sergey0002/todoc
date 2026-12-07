@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-staleness",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/staleness.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/staleness.py",
+    "loc": 445,
+    "sha256": "sha256:cb3f43877a8102f699c7de9ad90fafbf43da90d949ba2fbf37dc58371d6aaf98",
+    "public_symbols": [
+      "anchors_for",
+      "check_all",
+      "check_owner",
+      "code_drift",
+      "collect_owners",
+      "current_hashes",
+      "dependencies_of",
+      "drifted_dependents",
+      "format_anchor",
+      "fragment_hash",
+      "fragment_hash_text",
+      "parse_anchor",
+      "plan_ack",
+      "plan_reanchor"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-application-write",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_project.py",
+      "tests/cli/test_cli_stale.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_interop.py",
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_move_rewrite.py",
+      "tests/unit/test_reanchor.py",
+      "tests/unit/test_staleness.py",
+      "tests/unit/test_wave_cli_helpers.py"
+    ],
+    "docstring": "Staleness: fragment-anchored dependencies (``derived_from``) and acknowledgement."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

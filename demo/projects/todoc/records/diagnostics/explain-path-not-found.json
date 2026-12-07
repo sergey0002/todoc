@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-explain-path-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "explain.path_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "explain.path_not_found",
+    "family": "explain",
+    "hint": "Путь относителен DATA_ROOT: уберите префикс с именем корня и сверьтесь с docs tree; next_actions содержит исправленный argv.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

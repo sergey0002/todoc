@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:mcp-cli-agents-research",
+  "entity_type": "document",
+  "title": "Research: MCP и CLI для агентов",
+  "source_path": "projects/todoc/.research/mcp-cli-agents-research.md",
+  "doc_type": "research_report",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/research/mcp-cli-agents.md",
+  "lines": 551,
+  "tags": [
+    "copied",
+    "research-report",
+    "ru"
+  ],
+  "relations": []
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-front-matter-yaml-unsafe",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.front_matter.yaml_unsafe",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.front_matter.yaml_unsafe",
+    "family": "markdown",
+    "hint": "Проверьте front matter файла из диагностики.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/formats/markdown.py",
+      "src/todoc/application/read.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

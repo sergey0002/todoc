@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-write-failed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.write_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.write_failed",
+    "family": "queue",
+    "hint": "Запись файла очереди не удалась; изменения откатаны, событие истории не создано (committed=false). Устраните причину (права, место на диске) и повторите preview/apply.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

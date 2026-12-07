@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-init",
+  "entity_type": "cli_command",
+  "title": "session-mining init",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "init"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "target",
+        "spellings": [
+          "target"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "plan_hash of the preview (required with --apply)."
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Create the workspace (preview first).",
+    "deprecated": false,
+    "sha256": "sha256:2b11e7939309863e7c9c40922fcd29a2c5cf08bcc82475d50ccfcf47afb03ceb"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

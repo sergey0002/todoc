@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-conformance-unverified",
+  "entity_type": "diagnostic_code",
+  "title": "queue.conformance_unverified",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.conformance_unverified",
+    "family": "queue",
+    "hint": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py",
+      "src/todoc/application/queue_reads.py",
+      "src/todoc/application/queues.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-scan",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_scan.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_scan.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-scan"
+    ],
+    "sha256": "sha256:0b4da569d32a4f653129524d69b2906b5c7624a76606c3cc757020f4f605cbcf"
+  },
+  "relations": []
+}

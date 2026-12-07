@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-access-outside-data-root",
+  "entity_type": "diagnostic_code",
+  "title": "access.outside_data_root",
+  "program": "todoc",
+  "facts": {
+    "code": "access.outside_data_root",
+    "family": "access",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/policy.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/sync.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

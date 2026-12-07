@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-docs-suggest",
+  "entity_type": "cli_command",
+  "title": "todoc docs suggest",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "docs",
+      "suggest"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "q",
+        "spellings": [
+          "--query"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Search for a place to file or find documents."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 5,
+        "help": null
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": ".",
+        "help": null
+      },
+      {
+        "name": "dir_types_opt",
+        "spellings": [
+          "--dir-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Effective directory type; separate alternatives by |."
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Archive visibility scope (default: active)."
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Rank folders using their declared titles, tags and aliases.",
+    "deprecated": false,
+    "sha256": "sha256:bc2490758c9e8f7005de479d75e42e128406b05140b993e8e38239f555a47670"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

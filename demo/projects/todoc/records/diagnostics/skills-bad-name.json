@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-bad-name",
+  "entity_type": "diagnostic_code",
+  "title": "skills.bad_name",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.bad_name",
+    "family": "skills",
+    "hint": "name по стандарту Agent Skills: строчная латиница, цифры, дефисы, ≤64 символов, совпадает с папкой.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

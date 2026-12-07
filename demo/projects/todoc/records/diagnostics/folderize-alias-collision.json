@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-alias-collision",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.alias_collision",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.alias_collision",
+    "family": "folderize",
+    "hint": "Такой алиас уже называет другую папку (без учёта регистра). Выберите другой --aliases или уберите алиас у той папки.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

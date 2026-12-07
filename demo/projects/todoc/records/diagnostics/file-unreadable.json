@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-file-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "file.unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "file.unreadable",
+    "family": "file",
+    "hint": "Проверьте читаемость и кодировку файла из диагностики.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/filesystem/scanner.py",
+      "src/todoc/application/read.py",
+      "src/todoc/application/skills.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-entity-types",
+  "entity_type": "config_option",
+  "title": "entity_types (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "entity_types",
+    "read_in": [
+      "src/todoc/application/queues.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py",
+      "src/todoc/config.py",
+      "src/todoc/typing_system/descriptors.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

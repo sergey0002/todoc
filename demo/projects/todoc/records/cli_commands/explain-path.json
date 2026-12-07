@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-explain-path",
+  "entity_type": "cli_command",
+  "title": "todoc explain-path",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "explain-path"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "path",
+        "spellings": [
+          "path"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Show resolved type/rule for a path — документы И папки (с .config.json-метой предка).",
+    "deprecated": false,
+    "sha256": "sha256:ada841971ee4f63af01e29bd79786d565629421c98bac121585908a34918ac50"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

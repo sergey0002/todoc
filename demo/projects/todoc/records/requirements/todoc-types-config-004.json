@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-types-config-004",
+  "entity_type": "requirement",
+  "title": "req-004: основание терминального статуса",
+  "capability": "capability:todoc-types-config",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/types-config/spec.md",
+  "source_anchor": "requirement-req-004-основание-терминального-статуса",
+  "statement": "При `status_basis` смена на терминальный статус SHALL записывать основание `--basis`; смена без него убирает прежнее основание.",
+  "acceptance": [
+    "test_status_basis_descriptor_shape, test_doc_terminal_without_basis_warns_but_applies, test_doc_basis_written_replaced_and_dropped, test_doc_basis_above_status_line_is_replaced, test_status_basis_usage_errors"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

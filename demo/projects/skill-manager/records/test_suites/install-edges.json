@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-install-edges",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_install_edges.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_install_edges.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-lock"
+    ],
+    "sha256": "sha256:47a95a916bf403e199588c6a6bdc1fd7f194e8ba4331d58eebee0589cccdcbf3"
+  },
+  "relations": []
+}

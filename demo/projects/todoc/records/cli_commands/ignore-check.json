@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-ignore-check",
+  "entity_type": "cli_command",
+  "title": "todoc ignore check",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "ignore",
+      "check"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "paths",
+        "spellings": [
+          "paths"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "from_stdin",
+        "spellings": [
+          "--stdin"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Читать пути построчно из stdin."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Проверить, какие пути исключены каскадом .todocignore или системными правилами.",
+    "deprecated": false,
+    "sha256": "sha256:d16ab5667499bfaa8181f304d147b6bd071e7caab539b419c27d2772b059c4b8"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

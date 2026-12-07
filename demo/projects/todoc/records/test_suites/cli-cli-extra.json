@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-extra",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_extra.py",
+  "facts": {
+    "path": "tests/cli/test_cli_extra.py",
+    "test_count": 50,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:1dad99c39e44fa37ed01ed88abd292660105b6ce941fb653fea9de8cb67862e6"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-006"
+      }
+    }
+  ]
+}

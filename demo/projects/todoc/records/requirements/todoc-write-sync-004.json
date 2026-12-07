@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-write-sync-004",
+  "entity_type": "requirement",
+  "title": "req-004: прямая правка и sync",
+  "capability": "capability:todoc-write-sync",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/write-sync/spec.md",
+  "source_anchor": "requirement-req-004-прямая-правка-и-sync",
+  "statement": "`sync --apply PATH…` SHALL регистрировать прямую правку: обновлять `updated`, индекс и историю и проверять валидность; без `--apply` — предпросмотр, а запрет на `created`/`updated` вручную сохраняется.",
+  "acceptance": [
+    "test_normalize_sync_path_accepts_root_relative_cwd_relative_and_guards_bounds, test_sync_files_bumps_updated_records_ranges_and_is_idempotent, test_sync_blocks_generated_views_unless_allow_derived_and_allows_plan_with_derived_from, test_sync_dirty_mode_json_record_validation_error_deleted_file_if_hash_and_no_history, test_sync_on_embedded_backend_with_snapshot_in_journal"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

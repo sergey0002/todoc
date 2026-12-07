@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "project.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "project.not_found",
+    "family": "project",
+    "hint": "Такого проекта нет в projects/. Посмотрите todoc project list или создайте его: todoc project init <slug>.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

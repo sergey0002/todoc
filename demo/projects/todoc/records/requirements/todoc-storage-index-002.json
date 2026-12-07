@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-storage-index-002",
+  "entity_type": "requirement",
+  "title": "req-002: проверка частей снимка",
+  "capability": "capability:todoc-storage-index",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/storage-index/spec.md",
+  "source_anchor": "requirement-req-002-проверка-частей-снимка",
+  "statement": "Чтение SHALL парсить только запрошенные части снимка, проверять их хеши и сверять указатель повторно; устаревший или недоступный снимок допускает сборку проекции в памяти.",
+  "acceptance": [
+    "test_index_contract_reads_current_source_without_publishing, test_history_contract_reads_back_verified_before_image, test_verified_range_source_read_rejects_stale_hash, test_store_rejects_unreadable_journal_and_manifest, test_cli_subprocess_reads_through_injected_drivers"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

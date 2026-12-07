@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-folder-config",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_folder_config.py",
+  "facts": {
+    "path": "tests/unit/test_folder_config.py",
+    "test_count": 18,
+    "imports_internal": [
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-init",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:1c534f7cf6017846a0168e65d711ee6ef717ca69b260398fbe9da241fea94008"
+  },
+  "relations": []
+}

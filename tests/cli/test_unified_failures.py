@@ -815,3 +815,14 @@ def test_attribute_options_respect_valid_names_and_option_delimiter(root, monkey
     assert caught.value.code != 0
     error = json.loads(capsys.readouterr().out)["diagnostics"][0]
     assert error["code"] == "usage.error" and message in error["message"]
+
+
+def test_docs_new_invalid_patch_names_the_lost_attribute(root, tmp_path):
+    """BUG-098: the refusal names the key that did not survive the round trip."""
+    attrs = tmp_path / "attributes.json"
+    attrs.write_text(json.dumps({"priority": 5, "tags": ["useful"]}), encoding="utf-8")
+    preview = call(root, "docs", "new", "--title", "Example", "--path", "example.md",
+                   "--attributes-file", str(attrs))
+    assert diagnostic_code(preview) == "metadata.invalid_patch"
+    message = str(preview.exception)
+    assert "priority" in message and "tags" not in message

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-project",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/project.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/project.py",
+    "loc": 656,
+    "sha256": "sha256:ed437869190bcf9d501300b6633321f275273750457a5b6aec63a2076903ec7b",
+    "public_symbols": [
+      "ConfigChange",
+      "MountOp",
+      "ProjectPlan",
+      "TargetPlan",
+      "apply_project",
+      "plan_project"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-jsonc",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-paths",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-rules",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-targets-init",
+      "code_module:skill-manager-variants"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_project.py",
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_rules.py",
+      "packages/skill-manager/tests/test_state.py"
+    ],
+    "docstring": "Project vault skills into harnesses: preview first, hashes in the lock, local edits kept."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

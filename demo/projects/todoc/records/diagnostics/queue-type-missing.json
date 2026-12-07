@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-type-missing",
+  "entity_type": "diagnostic_code",
+  "title": "queue.type_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.type_missing",
+    "family": "queue",
+    "hint": "Тип work_queue не установлен в этом корне. Выполните preview установки типа очередей, проверьте план и примените его с --if-hash.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queues.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

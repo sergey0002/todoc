@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-file-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "edit.file_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.file_unreadable",
+    "family": "edit",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

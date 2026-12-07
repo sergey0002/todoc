@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-state-limit-exceeded",
+  "entity_type": "diagnostic_code",
+  "title": "state.limit_exceeded",
+  "program": "todoc",
+  "facts": {
+    "code": "state.limit_exceeded",
+    "family": "state",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/state.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

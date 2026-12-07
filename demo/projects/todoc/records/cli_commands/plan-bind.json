@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-plan-bind",
+  "entity_type": "cli_command",
+  "title": "todoc plan bind",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "plan",
+      "bind"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "plan_id",
+        "spellings": [
+          "--plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Plan or roadmap document id."
+      },
+      {
+        "name": "idea_ids",
+        "spellings": [
+          "--idea"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": true,
+        "default": null,
+        "help": "Idea document id (repeatable)."
+      },
+      {
+        "name": "section",
+        "spellings": [
+          "--section"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Anchor this idea section instead of the whole file."
+      },
+      {
+        "name": "set_status",
+        "spellings": [
+          "--set-status"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also set this status on every idea."
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "plan_hash from the preview (required with --apply)."
+      },
+      {
+        "name": "save_plan",
+        "spellings": [
+          "--save-plan"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Bind ideas to a plan: covers, derived_from anchors and optional idea status (preview by default).",
+    "deprecated": false,
+    "sha256": "sha256:6a2f953ad7bdd191ba1e38957d3978e6b436c98f39b34d01b29fbe278e3e6e51"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

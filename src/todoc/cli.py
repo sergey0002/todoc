@@ -83,10 +83,11 @@ from todoc.application.migrate import apply_migration, plan_migration
 from todoc.application.project_admin import (apply_project_init, plan_project_init, project_inventory,
                                              run_window_command, scope_summary)
 from todoc.application.project_scope import (CORE_PROJECT, PROJECTS_DIR, EffectiveScope, armed_write_scope,
-                                             check_write_paths, group_by_project, namespace_record_id,
+                                             check_write_paths, dataset_layout, group_by_project,
+                                             namespace_record_id,
                                              new_record_project, parse_projects, place_in_project, project_of,
-                                             project_rank, resolve_new_path, resolve_scope, scope_allows,
-                                             scope_meta)
+                                             project_rank, project_relative, resolve_new_path, resolve_scope,
+                                             scope_allows, scope_meta)
 from todoc.application.queue_reads import (HISTORY_FIELDS as QUEUE_HISTORY_FIELDS, LIST_FIELDS as QUEUE_LIST_FIELDS,
                                           QUEUE_EXTRA_FIELDS, QUEUE_FIELDS, STEP_EXTRA_FIELDS as QUEUE_STEP_EXTRA_FIELDS,
                                           STEP_FIELDS as QUEUE_STEP_FIELDS, STEP_READ_FIELDS as QUEUE_STEP_READ_FIELDS,
@@ -117,7 +118,7 @@ from todoc.application.write import (apply_undo_relation, apply_write_plan,
 from todoc.config import build_type_scaffold, init_dataset
 from todoc.errors import (EXIT_CONFLICT, EXIT_INCOMPLETE, EXIT_OPERATION, EXIT_USAGE, EXIT_VALIDATION,
                           AccessError, ConflictError, IncompleteError, TodocError, ValidationError)
-from todoc.output.envelope import Envelope, emit
+from todoc.output.envelope import Envelope, emit as _emit_envelope
 from todoc.output.guidance import guidance_for
 from todoc.output.capabilities import (UnifiedCommand, candidate_roots_from_ctx, command_name,
                                        command_preferences, global_log_options, group_discovery,
@@ -217,6 +218,55 @@ def _root_argv(roots: tuple[str, ...]) -> list[str]:
 #: Ключ ``click.Context.meta`` с флагами скоупа проектов текущей команды.
 _SCOPE_FLAGS_KEY = "todoc.scope_flags"
 _SCOPE_FLAG_NAMES = ("scope_project", "scope_projects", "scope_all_projects", "scope_no_core")
+
+
+_SCOPE_ARGV_FLAGS = frozenset({"--project", "--projects", "--all-projects", "--no-core"})
+#: Help argv describe a command and read no data: the window would only be noise there.
+_HELP_ARGV_FLAGS = frozenset({"--help", "--fields-help"})
+
+
+def _scope_argv(flags: dict[str, Any]) -> list[str]:
+    """Scope flags of the current call as argv (BUG-100: next_actions keep the window)."""
+    argv: list[str] = []
+    if flags.get("scope_project"):
+        argv += ["--project", flags["scope_project"]]
+    if flags.get("scope_projects"):
+        argv += ["--projects", flags["scope_projects"]]
+    if flags.get("scope_all_projects"):
+        argv.append("--all-projects")
+    if flags.get("scope_no_core"):
+        argv.append("--no-core")
+    return argv
+
+
+def _accepts_scope(tokens: list[str]) -> bool:
+    """Whether the leaf command named by ``tokens`` (options skipped) takes the scope flags."""
+    command: click.Command = cli
+    for token in tokens:
+        if not isinstance(command, click.Group):
+            break
+        if token in command.commands:
+            command = command.commands[token]
+    return not isinstance(command, click.Group) and any(param.name == "scope_project" for param in command.params)
+
+
+def _carry_scope(envelope: Envelope) -> None:
+    """Append the call's scope flags to every scoped ``todoc …`` next action that has none."""
+    context = click.get_current_context(silent=True)
+    extra = _scope_argv((context.meta.get(_SCOPE_FLAGS_KEY) or {}) if context is not None else {})
+    if not extra:
+        return
+    for action in envelope.next_actions or []:
+        argv = action.get("argv")
+        if (isinstance(argv, list) and argv[:1] == ["todoc"]
+                and not (_SCOPE_ARGV_FLAGS | _HELP_ARGV_FLAGS).intersection(argv) and _accepts_scope(argv[1:])):
+            action["argv"] = [*argv, *extra]
+
+
+def emit(envelope: Envelope, output: str, out_path: str | None = None) -> None:
+    """Emit an envelope; next actions inherit the project window of this call."""
+    _carry_scope(envelope)
+    _emit_envelope(envelope, output, out_path)
 
 
 def scope_options(fn):
@@ -969,7 +1019,8 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
 @click.option("--src", "src_dir", required=True, help="Локальная папка-скил или репо-пакет (**/SKILL.md).")
 @click.option("--skill", "skill_filter", default=None, help="Копировать один скил (по имени папки).")
 @click.option("--into", "section", required=True, help="Раздел vault, куда класть (напр. coding/review).")
-@click.option("--vault", default="skills", show_default=True)
+@click.option("--vault", default=None,
+              help="Vault from DATA_ROOT (default: skills; in the projects layout projects/core/harness/skills).")
 @click.option("--dry-run", "--preview", "dry_run", is_flag=True, help="Показать план без записи.")
 @click.option("--adopt", is_flag=True, help="Источник уже в vault: валидировать и отчитаться без копии.")
 @click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
@@ -978,11 +1029,15 @@ def skills_attach(roots: tuple[str, ...], to_dir: str, force: bool, output: str,
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None, section: str,
-                  vault: str, dry_run: bool, adopt: bool, output: str, no_input: bool,
+                  vault: str | None, dry_run: bool, adopt: bool, output: str, no_input: bool,
                   apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
     """Офлайн-импорт чужих скилов: папки со SKILL.md, обвязка пакетов не переносится."""
     _check_action_flags(dry_run or adopt, apply_)
     ctx = _single_context(roots, "skills")
+    if vault is None:
+        # BUG-106: in the projects layout `skills tree` reads projects/<slug>/harness/skills —
+        # a root `skills/` vault would hide the imported skill.
+        vault = project_vault(CORE_PROJECT) if dataset_layout(ctx.root) == "projects" else "skills"
     plan = plan_import(ctx, src_dir=src_dir, skill_filter=skill_filter, section=section,
                        vault=vault, adopt=adopt)
     if_hash = _cas_precondition(if_hash, if_plan_hash)
@@ -1041,6 +1096,15 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
                                diagnostics=res["diagnostics"])
     if res["guidance"] is not None:
         envelope.guidance["items"].append(res["guidance"])
+    elif not apply_ and any(item["status"] in ("synced", "deleted") for item in res["synced"]):
+        # BUG-088: a preview that would write must say so and offer the --apply command.
+        envelope.guidance = guidance_for(res["diagnostics"], codes=("sync.preview_only",))
+        argv = _root_argv(roots) + ["sync", "--apply"]
+        argv += ["--dirty"] if dirty else []
+        argv += ["--if-hash", if_hash] if if_hash is not None else []
+        argv += ["--allow-derived"] if allow_derived else []
+        argv += ["--no-history"] if no_history else []
+        envelope.next_actions = [{"argv": argv + list(paths), "purpose": "Финализировать правку (запись)"}]
     if apply_ and out_target is not None:
         Path(out_target).parent.mkdir(parents=True, exist_ok=True)
     emit(envelope, output, out_target if apply_ else None)
@@ -2935,9 +2999,16 @@ def _tree_items(
         within_paths=within_paths,
         folder_types=folder_types,
     )
+    projects_layout = project_scope is not None and project_scope.layout == "projects"
+
+    def in_depth(path: str, scope: str) -> bool:
+        # BUG-101: in a projects dataset the depth of the whole tree counts from each project folder.
+        inner = project_relative(path) if projects_layout and scope == "." else None
+        return within_depth(inner, ".", depth) if inner is not None else within_depth(path, scope, depth)
+
     folders = []
     for raw_f in payload["folders"]:
-        if not any(within_depth(raw_f["path"], w, depth) for w in within_paths):
+        if not any(in_depth(raw_f["path"], w) for w in within_paths):
             continue
         f_arch = is_archived_path(raw_f["path"], folder_types)
         f_dtype = raw_f["dir_type"] if raw_f["dir_type"] != "unknown" else effective_dir_type(raw_f["path"], folder_types)
@@ -2950,7 +3021,7 @@ def _tree_items(
         folders.append(f)
     documents = [
         d for d in payload["documents"]
-        if any(within_depth(d["path"], w, depth) for w in within_paths)
+        if any(in_depth(d["path"], w) for w in within_paths)
         and matches_scope(bool(d.get("archived", False)), eff_scope)
         and matches_dir_types(str(d.get("dir_type", "unknown")), bool(d.get("archived", False)), dir_types)
     ]
@@ -3430,7 +3501,8 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
         target = place_in_project(normalize_scope(target_path), project)
         resolve_output_within(ctx.root, target)
     plan = create_record_plan(ctx.dataset, ctx.registry_types.entity_types, record, existing_ids, existing_paths,
-                              schema, project=project, target_path=target)
+                              schema, project=project, target_path=target,
+                              relation_types=set(ctx.registry_types.relation_types))
     if project is not None or target is not None:
         check_write_paths([plan.target_path])
     _ensure_not_ignored(ctx, plan.target_path)
@@ -4019,7 +4091,8 @@ def interop() -> None:
 @click.option("--id", "record_id", default=None,
               help="record_id источника (для rasa можно опустить — весь глоссарий).")
 @click.option("--write", "write_path", default=None, metavar="PATH",
-              help="Путь экспорта относительно корня (только exports/…); без него артефакт печатается в stdout.")
+              help="Путь экспорта относительно корня (только exports/… или projects/<slug>/exports/…); "
+                   "без него артефакт печатается в stdout.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
@@ -4046,8 +4119,8 @@ def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: st
         return
     target = resolve_output_within(ctx.root, write_path)
     rel = target.relative_to(ctx.root).as_posix()
-    if not rel.startswith("exports/") or len(rel) <= len("exports/"):
-        raise TodocError(f"--write принимает путь только внутри exports/: {rel!r}",
+    if not _is_exports_path(rel):
+        raise TodocError(f"--write принимает путь только внутри exports/ или projects/<slug>/exports/: {rel!r}",
                          EXIT_USAGE, "interop.write_outside_exports")
     target = ctx.root / rel
     expected_hash: str | None = None
@@ -4079,6 +4152,14 @@ def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: st
               "written": rel, "hash": new_hash, "plan_hash": plan_hash, "applied": True, "derived_from": len(anchors)}, output,
              next_actions=[{"argv": _root_argv(roots) + ["stale"],
                             "purpose": "Проверить дрейф экспортов"}])
+
+
+def _is_exports_path(rel: str) -> bool:
+    """`exports/<file>` or, in the projects layout, `projects/<slug>/exports/<file>` (BUG-105)."""
+    parts = rel.split("/")
+    if parts[0] == "exports":
+        return len(parts) > 1 and all(parts[1:])
+    return len(parts) > 3 and parts[0] == "projects" and parts[2] == "exports" and all(parts[1:])
 
 
 def _interop_artifact(ctx: DatasetContext, payload: dict[str, Any], kind: str,
@@ -5052,24 +5133,50 @@ def project_show(roots: tuple[str, ...], output: str, no_input: bool) -> None:
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+@click.option("--allow-layout-switch", is_flag=True,
+              help="Allow the first project of a flat dataset to switch the layout to projects (BUG-087).")
 def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str, title: str | None,
-                 description: str | None, preview: bool, apply_: bool, if_hash: str | None) -> None:
+                 description: str | None, preview: bool, apply_: bool, if_hash: str | None,
+                 allow_layout_switch: bool) -> None:
     """Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/, state/, tasks/)."""
     _check_action_flags(preview, apply_)
     ctx = _project_context(roots)
     plan = plan_project_init(ctx, slug, title, description)
     result: dict[str, Any] = {"project": plan.project, "files": [change.path for change in plan.files],
-                              "dirs": list(plan.dirs), "plan_hash": plan.plan_hash, "applied": False}
+                              "dirs": list(plan.dirs), "plan_hash": plan.plan_hash, "applied": False,
+                              "layout_switch": plan.layout_switch}
     if apply_:
-        result.update(apply_project_init(ctx, plan, if_hash=if_hash))
+        result.update(apply_project_init(ctx, plan, if_hash=if_hash, allow_layout_switch=allow_layout_switch))
     elif if_hash is not None and if_hash != plan.plan_hash:
         raise ConflictError("The project plan is stale: request a new preview.", "write.hash_mismatch")
     argv = _root_argv(roots) + ["project"]
-    next_actions = ([{"argv": argv + ["use", plan.project, "--apply"], "purpose": "Сделать проект фокусом"}]
-                    if apply_ else
-                    [{"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash],
-                      "purpose": "Создать проект"}])
-    _emit_command_result(ctx, result, output, next_actions=next_actions)
+    diagnostics: list[dict[str, Any]] = []
+    if apply_:
+        next_actions = [{"argv": argv + ["use", plan.project, "--apply"], "purpose": "Сделать проект фокусом"}]
+    elif plan.layout_switch is not None:
+        switch = plan.layout_switch
+        diagnostics.append({
+            "dataset_id": ctx.dataset_id, "id": stable_id(".", "project.layout_switch", plan.project),
+            "code": "project.layout_switch", "severity": "warning", "path": ".", "location": {},
+            "evidence": ", ".join(switch["entries_outside"]),
+            "message": (f"Первый проект переключит плоскую раскладку на projects: "
+                        f"{switch['documents_outside']} документ(ов) вне projects/ пропадут из окна по умолчанию."),
+            "suggested_fixes": []})
+        next_actions = [
+            {"argv": argv + ["migrate-flat", "--into", plan.project],
+             "purpose": "Перенести плоский контент в проект (рекомендуется)"},
+            {"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash, "--allow-layout-switch"],
+             "purpose": "Создать проект и сменить раскладку осознанно"}]
+    else:
+        next_actions = [{"argv": argv + ["init", plan.project, "--apply", "--if-hash", plan.plan_hash],
+                         "purpose": "Создать проект"}]
+    scope = {"dataset_id": ctx.dataset_id, "root": str(ctx.root)}
+    envelope = Envelope.result({"command": command_name(click.get_current_context()), "scope": scope},
+                               result, diagnostics=diagnostics)
+    envelope.next_actions = next_actions
+    if diagnostics:
+        envelope.guidance = guidance_for(diagnostics, codes=("project.layout_switch",))
+    emit(envelope, output)
 
 
 @project.command("migrate-flat", cls=UnifiedCommand)

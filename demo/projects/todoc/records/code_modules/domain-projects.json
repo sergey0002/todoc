@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-domain-projects",
+  "entity_type": "code_module",
+  "title": "src/todoc/domain/projects.py",
+  "layer": "domain",
+  "facts": {
+    "path": "src/todoc/domain/projects.py",
+    "loc": 35,
+    "sha256": "sha256:37bcf60425a6bcf2bce369333578fd14cdf602ced6e224b6a444a179e3cb3531",
+    "public_symbols": [
+      "is_valid_slug",
+      "project_of",
+      "project_relative"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_project_scope.py"
+    ],
+    "docstring": "Project geometry of a DATA_ROOT: ``projects/<slug>/...`` (pure, no I/O)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

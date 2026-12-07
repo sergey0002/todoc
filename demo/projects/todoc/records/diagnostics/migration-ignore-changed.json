@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-ignore-changed",
+  "entity_type": "diagnostic_code",
+  "title": "migration.ignore_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.ignore_changed",
+    "family": "migration",
+    "hint": "После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

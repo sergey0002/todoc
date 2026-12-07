@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-read-changed",
+  "entity_type": "diagnostic_code",
+  "title": "read.changed",
+  "program": "todoc",
+  "facts": {
+    "code": "read.changed",
+    "family": "read",
+    "hint": "Повтори исходную команду с первой страницы, чтобы использовать актуальный снимок датасета.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/adapters/filesystem/scanner.py",
+      "src/todoc/service.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

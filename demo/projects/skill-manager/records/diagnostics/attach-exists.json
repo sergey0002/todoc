@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-attach-exists",
+  "entity_type": "diagnostic_code",
+  "title": "attach.exists",
+  "program": "skill-manager",
+  "facts": {
+    "code": "attach.exists",
+    "family": "attach",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/attach.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

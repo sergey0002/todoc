@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:session-mining-env-session-mining-home",
+  "entity_type": "config_option",
+  "title": "SESSION_MINING_HOME (env)",
+  "scope": "env",
+  "facts": {
+    "name": "SESSION_MINING_HOME",
+    "read_in": [
+      "packages/session-mining/src/session_mining/workspace.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

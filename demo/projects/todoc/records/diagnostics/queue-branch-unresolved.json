@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-branch-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "queue.branch_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.branch_unresolved",
+    "family": "queue",
+    "hint": "Сначала завершите вопрос и явно выберите ветвь. Неразрешённая ветка не равна невыбранной.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py",
+      "src/todoc/application/queue_reads.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-tree",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/tree.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/tree.py",
+    "loc": 170,
+    "sha256": "sha256:2e92f7cde7f3519f889d7bc5955debd49880c5a5f5c42550646ed9cb776ed96e",
+    "public_symbols": [
+      "filter_skills",
+      "fold_sections",
+      "match_skills",
+      "render_tree_text",
+      "router",
+      "section_dicts",
+      "section_sort_key",
+      "skills_fold",
+      "vault_counts",
+      "within_depth"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-model"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_tree_router.py"
+    ],
+    "docstring": "Slice, cascade and text tree of a vault."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

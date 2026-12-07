@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-path-exists",
+  "entity_type": "diagnostic_code",
+  "title": "skills.path_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.path_exists",
+    "family": "skills",
+    "hint": "Цель импорта уже существует: импорт не перезаписывает. Выберите другой --into или удалите папку вручную после ревью.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

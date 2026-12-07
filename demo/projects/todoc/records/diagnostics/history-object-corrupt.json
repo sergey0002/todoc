@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-object-corrupt",
+  "entity_type": "diagnostic_code",
+  "title": "history.object_corrupt",
+  "program": "todoc",
+  "facts": {
+    "code": "history.object_corrupt",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

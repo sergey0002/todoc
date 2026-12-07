@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-filters",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/filters.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/filters.py",
+    "loc": 473,
+    "sha256": "sha256:d105e83651ade60e4b40cd95ca5803865df571af2416e9551ee2c6e2caba9c10",
+    "public_symbols": [
+      "And",
+      "Condition",
+      "Not",
+      "Or",
+      "compile_conditions",
+      "compile_expression",
+      "field_value",
+      "filter_file_expression",
+      "matches_conditions",
+      "matches_dir_types",
+      "matches_expression",
+      "matches_scope",
+      "parse_pipe_filter",
+      "resolve_archive_scope",
+      "schema_field",
+      "split_values",
+      "tag_matches"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_archive_and_dir_type_docs.py",
+      "tests/unit/test_metadata_predicates.py",
+      "tests/unit/test_operator_tree.py"
+    ],
+    "docstring": "Declarative filters shared by document and record collections."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

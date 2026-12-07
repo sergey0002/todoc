@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-move-folderize-003",
+  "entity_type": "requirement",
+  "title": "req-003: обратный перенос",
+  "capability": "capability:todoc-move-folderize",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/move-folderize/spec.md",
+  "source_anchor": "requirement-req-003-обратный-перенос",
+  "statement": "`revert --change move:ID` SHALL готовить отдельный план и блокироваться, если затронутые файлы менялись после переноса.",
+  "acceptance": [
+    "test_move_revert_exact_bytes_and_no_overwrite, test_revert_event_history_guards, test_revert_requires_hash_and_content_before_creation, test_cli_move_apply_revert_next_actions, test_demo_copy_move_apply_revert"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-move-folderize"
+      }
+    }
+  ]
+}

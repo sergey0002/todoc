@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-query-unit-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "query.unit_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "query.unit_mismatch",
+    "family": "query",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/query.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

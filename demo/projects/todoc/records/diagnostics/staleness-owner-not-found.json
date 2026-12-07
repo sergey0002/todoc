@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-owner-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.owner_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.owner_not_found",
+    "family": "staleness",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-incident-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.incident_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.incident_invalid",
+    "family": "queue",
+    "hint": "Не обходите ожидающее решение по ошибке изменением статуса. Сохраните исходную error/attempt и используйте явное решение incident.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

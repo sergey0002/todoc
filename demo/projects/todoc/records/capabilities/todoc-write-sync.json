@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-write-sync",
+  "entity_type": "capability",
+  "title": "запись по контракту review-first и прямая правка с sync",
+  "spec_path": "projects/todoc/specs/write-sync/spec.md",
+  "summary": "Preview → --apply --if-hash, сохранённый план, docs new/edit/status, прямая правка файла и sync --apply.",
+  "relations": []
+}

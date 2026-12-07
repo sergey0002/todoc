@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-source-ambiguous",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.source_ambiguous",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.source_ambiguous",
+    "family": "folderize",
+    "hint": "--id совпал с несколькими файлами: документ объявляет в front matter тот же id, что и запись (record_id). Укажите нужный файл через --path (путь от DATA_ROOT).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

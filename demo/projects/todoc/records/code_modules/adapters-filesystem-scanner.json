@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-filesystem-scanner",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/filesystem/scanner.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/filesystem/scanner.py",
+    "loc": 197,
+    "sha256": "sha256:176f0ba600268c0182b9767bd9a0560cd892b4caeaafb456c55d9f301da63347",
+    "public_symbols": [
+      "ScannedFile",
+      "ScannedFolder",
+      "atomic_write",
+      "file_hash",
+      "is_within_root",
+      "read_verified_text",
+      "scan_dataset"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_stale.py",
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_coverage_final.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_flow_render.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_formats_hardened.py",
+      "tests/unit/test_ignore_integration.py",
+      "tests/unit/test_metadata_predicates.py",
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_move.py",
+      "tests/unit/test_move_guards.py",
+      "tests/unit/test_records_undo.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_scanner_registry.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_source_commit.py",
+      "tests/unit/test_status_validation.py",
+      "tests/unit/test_storage_contracts.py",
+      "tests/unit/test_sync.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_validator.py"
+    ],
+    "docstring": "Deterministic recursive scanning with containment and hard-excludes."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

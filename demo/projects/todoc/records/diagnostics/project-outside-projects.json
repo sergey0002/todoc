@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-outside-projects",
+  "entity_type": "diagnostic_code",
+  "title": "project.outside_projects",
+  "program": "todoc",
+  "facts": {
+    "code": "project.outside_projects",
+    "family": "project",
+    "hint": "В раскладке projects новые файлы создаются только внутри projects/<slug>/. Укажите путь внутри проекта или перенесите плоский контент: todoc project migrate-flat --into <slug>.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

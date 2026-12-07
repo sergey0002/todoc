@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-revert-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "move.revert_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "move.revert_conflict",
+    "family": "move",
+    "hint": "После операции затронутые файлы изменились или перенос уже отменён. Безопасный revert не затирает последующие правки; согласуйте их вручную.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

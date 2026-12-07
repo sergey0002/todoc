@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-sync-if-hash-multi-target",
+  "entity_type": "diagnostic_code",
+  "title": "sync.if_hash_multi_target",
+  "program": "todoc",
+  "facts": {
+    "code": "sync.if_hash_multi_target",
+    "family": "sync",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/sync.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

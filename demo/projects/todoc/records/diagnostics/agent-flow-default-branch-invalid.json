@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-default-branch-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.default_branch_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.default_branch_invalid",
+    "family": "agent_flow",
+    "hint": "default_branch должен быть целью одного из исходящих рёбер этого узла.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

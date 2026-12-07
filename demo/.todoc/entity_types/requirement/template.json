@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:<project>-<slug>",
+  "entity_type": "requirement",
+  "title": null,
+  "capability": null,
+  "kind": "functional",
+  "priority": "P1",
+  "status": "active",
+  "source_path": null,
+  "source_anchor": null,
+  "statement": null,
+  "acceptance": [],
+  "relations": []
+}

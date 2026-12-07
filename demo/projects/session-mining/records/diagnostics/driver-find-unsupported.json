@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-driver-find-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "driver.find_unsupported",
+  "program": "session-mining",
+  "facts": {
+    "code": "driver.find_unsupported",
+    "family": "driver",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/drivers/file.py",
+      "packages/session-mining/src/session_mining/drivers/stdin.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-records-ambiguous-id",
+  "entity_type": "diagnostic_code",
+  "title": "records.ambiguous_id",
+  "program": "todoc",
+  "facts": {
+    "code": "records.ambiguous_id",
+    "family": "records",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

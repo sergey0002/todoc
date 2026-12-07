@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-bind-nothing",
+  "entity_type": "diagnostic_code",
+  "title": "plan.bind_nothing",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.bind_nothing",
+    "family": "plan",
+    "hint": "Привязывать нечего: план уже содержит эти идеи в covers и актуальные якоря в derived_from, статусы совпадают. Файлы не изменены.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

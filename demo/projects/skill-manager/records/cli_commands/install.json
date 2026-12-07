@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-install",
+  "entity_type": "cli_command",
+  "title": "skill-manager install",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "install"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "src",
+        "spellings": [
+          "--src"
+        ],
+        "kind": "option",
+        "type": "path",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "A skill folder or a repository."
+      },
+      {
+        "name": "section",
+        "spellings": [
+          "--into"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Vault section to install into."
+      },
+      {
+        "name": "skill",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only this skill (folder name without `!`)."
+      },
+      {
+        "name": "adopt",
+        "spellings": [
+          "--adopt"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Record skills already in the vault in the lock file."
+      },
+      {
+        "name": "update",
+        "spellings": [
+          "--update"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Patch installed skills (three-way, local edits kept)."
+      },
+      {
+        "name": "prune",
+        "spellings": [
+          "--prune"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "With --update: delete files removed upstream."
+      },
+      {
+        "name": "force_conflicts",
+        "spellings": [
+          "--force-conflicts"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply the rest and leave conflicting files untouched."
+      },
+      {
+        "name": "fail_on",
+        "spellings": [
+          "--fail-on"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "With --apply: refuse when a configured scanner reports a finding at or above this severity."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Import skills into the vault (preview first).",
+    "deprecated": false,
+    "sha256": "sha256:914cfd0c08fb7508a5dace81f4d279fc680eb435d73c7a16f239df309ad0852f"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

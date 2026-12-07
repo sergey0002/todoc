@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-error",
+  "entity_type": "diagnostic_code",
+  "title": "usage.error",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.error",
+    "family": "usage",
+    "hint": "Проверьте синтаксис в справке команды.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/move.py",
+      "src/todoc/application/queues.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/output/capabilities.py",
+      "src/todoc/output/guidance.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

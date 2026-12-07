@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-formats",
+  "entity_type": "capability",
+  "title": "форматы источников",
+  "spec_path": "projects/todoc/specs/formats/spec.md",
+  "summary": "Markdown (front matter YAML-lite, заголовки, ссылки), JSON (meta/body, записи, Pointer), CSV (колонки, строки, where).",
+  "relations": []
+}

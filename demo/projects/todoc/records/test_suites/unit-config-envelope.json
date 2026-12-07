@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-config-envelope",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_config_envelope.py",
+  "facts": {
+    "path": "tests/unit/test_config_envelope.py",
+    "test_count": 21,
+    "imports_internal": [
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-output-guidance",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:e9bbfe3e746344d2ca3ee4bf3455d6cf57ace4ab756e58b37fe46c29e4c94f21"
+  },
+  "relations": []
+}

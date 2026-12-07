@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-parse",
+  "entity_type": "cli_command",
+  "title": "session-mining parse",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "parse"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "driver_name",
+        "spellings": [
+          "--driver"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Harness driver, with --session."
+      },
+      {
+        "name": "file_path",
+        "spellings": [
+          "--file"
+        ],
+        "kind": "option",
+        "type": "file",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "from_stdin",
+        "spellings": [
+          "--stdin"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "fmt",
+        "spellings": [
+          "--format"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": "auto",
+        "help": null
+      },
+      {
+        "name": "cwd",
+        "spellings": [
+          "--cwd"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Working directory for transcripts that do not store it."
+      },
+      {
+        "name": "with_children",
+        "spellings": [
+          "--with-children"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Nest sub-agent sessions (driver kilo)."
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [
+      "session_id"
+    ],
+    "help": "Normalize one session into out/<session>/: session.json, steps.jsonl, session.md.",
+    "deprecated": false,
+    "sha256": "sha256:3a0f73a3084c182c7a8ddeb44313c7a7da91b0886bf28ca035db509e5e99592c"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-state-invalid-value",
+  "entity_type": "diagnostic_code",
+  "title": "state.invalid_value",
+  "program": "todoc",
+  "facts": {
+    "code": "state.invalid_value",
+    "family": "state",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/state.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

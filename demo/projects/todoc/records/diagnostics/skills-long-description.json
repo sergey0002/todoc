@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-long-description",
+  "entity_type": "diagnostic_code",
+  "title": "skills.long_description",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.long_description",
+    "family": "skills",
+    "hint": "description длиннее 1024 символов: перенесите детали в тело SKILL.md или references/.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

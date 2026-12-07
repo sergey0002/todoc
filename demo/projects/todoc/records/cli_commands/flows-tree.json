@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-flows-tree",
+  "entity_type": "cli_command",
+  "title": "todoc flows tree",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "flows",
+      "tree"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Folder relative to DATA_ROOT."
+      },
+      {
+        "name": "query",
+        "spellings": [
+          "--query"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Every word in id, title, description or tags."
+      },
+      {
+        "name": "for_type",
+        "spellings": [
+          "--for-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only flows a type offers (descriptor field flows)."
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 100,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include_disabled",
+        "spellings": [
+          "--include-disabled"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also show disabled items, marked disabled: true with disabled_by."
+      },
+      {
+        "name": "disabled_only",
+        "spellings": [
+          "--disabled-only"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field)."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Оглавление агентных флоу: что делает каждый и когда применять (по пути).",
+    "deprecated": false,
+    "sha256": "sha256:9bf5b839d553ea2b1e0effba559f2893e2be246cb3aa9f43f97fb1399d8c4d05"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

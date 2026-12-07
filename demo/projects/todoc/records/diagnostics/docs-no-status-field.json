@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-no-status-field",
+  "entity_type": "diagnostic_code",
+  "title": "docs.no_status_field",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.no_status_field",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

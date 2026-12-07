@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-derived-edited-directly",
+  "entity_type": "diagnostic_code",
+  "title": "docs.derived_edited_directly",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.derived_edited_directly",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/sync.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

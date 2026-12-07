@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-reference-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "queue.reference_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.reference_unsupported",
+    "family": "queue",
+    "hint": "Источник или профиль ссылки не поддержан. Не объявляйте отсутствующий resolver или checker реализованным.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-cli-helpers",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_cli_helpers.py",
+  "facts": {
+    "path": "tests/unit/test_cli_helpers.py",
+    "test_count": 16,
+    "imports_internal": [
+      "code_module:todoc-application-documents",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:6b1bd5545287b29e927932866d64396ece80e79a64cf172ba30f5655b0e97d90"
+  },
+  "relations": []
+}

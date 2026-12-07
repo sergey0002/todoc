@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-portfolio-unmapped-status",
+  "entity_type": "diagnostic_code",
+  "title": "portfolio.unmapped_status",
+  "program": "todoc",
+  "facts": {
+    "code": "portfolio.unmapped_status",
+    "family": "portfolio",
+    "hint": "Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано».",
+    "skills": [
+      "process/todoc-transitions"
+    ],
+    "docs": [
+      "doc:state-config-types"
+    ],
+    "emitted_in": [
+      "src/todoc/application/portfolio.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

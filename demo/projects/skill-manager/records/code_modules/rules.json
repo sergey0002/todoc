@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-rules",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/rules.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/rules.py",
+    "loc": 211,
+    "sha256": "sha256:a78c20d3bdd4d48c5853b3c9ba6e1f2517609caffce27e49a8623bdc72e3d55e",
+    "public_symbols": [
+      "Rule",
+      "agent_rules",
+      "belongs_to",
+      "block_body",
+      "catalog_line",
+      "find_block",
+      "find_rule",
+      "render_rules",
+      "rule_checks",
+      "rule_section",
+      "rules_for_role",
+      "scan_rules",
+      "scope_note",
+      "splice_rules"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-scan"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_rules.py"
+    ],
+    "docstring": "Rules: ``<vault>/rules/<name>/RULE.md`` — invariants an agent keeps while it works."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

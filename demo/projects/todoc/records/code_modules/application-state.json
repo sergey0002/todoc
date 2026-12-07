@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-state",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/state.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/state.py",
+    "loc": 162,
+    "sha256": "sha256:bb173c5a06a93e5f1f2a5123c104458d2919e36d8646d2875e5ec32f849c82d3",
+    "public_symbols": [
+      "get_var",
+      "load_state",
+      "set_var",
+      "set_vars",
+      "state_path",
+      "unset_var"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_action_log_config.py",
+      "tests/unit/test_project_scope.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_state.py",
+      "tests/unit/test_wave_cli_helpers.py"
+    ],
+    "docstring": "Агентский стейт сессии (план agent-state, v1): ``state.json`` вне данных."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-state-context"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-sync-empty-path",
+  "entity_type": "diagnostic_code",
+  "title": "sync.empty_path",
+  "program": "todoc",
+  "facts": {
+    "code": "sync.empty_path",
+    "family": "sync",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/sync.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

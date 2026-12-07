@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-saved-plan",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/saved_plan.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/saved_plan.py",
+    "loc": 133,
+    "sha256": "sha256:33dca3991d411590f365673d4c9fb9aeea1abe6fb7edc53c334f5a719f9e6a68",
+    "public_symbols": [
+      "on_emit",
+      "replay_argv",
+      "request_save",
+      "reset",
+      "strip_argv"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/cli/test_saved_plan.py"
+    ],
+    "docstring": "Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (DESIGN-Q02, option b)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

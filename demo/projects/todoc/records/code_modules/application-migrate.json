@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-migrate",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/migrate.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/migrate.py",
+    "loc": 578,
+    "sha256": "sha256:314f8e1d80ff0d2c7bdb6d8aea656c110138e1f7f2f8842838987a68d7d1c21c",
+    "public_symbols": [
+      "MigrationPlan",
+      "apply_migration",
+      "plan_migration",
+      "rewrite_ignore_rules",
+      "target_path"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore",
+      "code_module:todoc-adapters-filesystem-locks",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-changes",
+      "code_module:todoc-application-move-rewrite",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-project-admin",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-write",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/unit/test_migrate.py"
+    ],
+    "docstring": "``todoc project migrate-flat``: one transactional move of a flat dataset into ``projects/``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

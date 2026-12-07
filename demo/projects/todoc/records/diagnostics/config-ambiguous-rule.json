@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-ambiguous-rule",
+  "entity_type": "diagnostic_code",
+  "title": "config.ambiguous_rule",
+  "program": "todoc",
+  "facts": {
+    "code": "config.ambiguous_rule",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py",
+      "src/todoc/service.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

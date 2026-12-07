@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-output-filter-options",
+  "entity_type": "code_module",
+  "title": "src/todoc/output/filter_options.py",
+  "layer": "output",
+  "facts": {
+    "path": "src/todoc/output/filter_options.py",
+    "loc": 40,
+    "sha256": "sha256:82d0ac18cf60d2579f0630f4b2abb3beb41810fee6fa903d51d2e733eb57e337",
+    "public_symbols": [
+      "AttributeFilterCommand"
+    ],
+    "imports_internal": [
+      "code_module:todoc-output-capabilities"
+    ],
+    "test_files": [],
+    "docstring": "Map dynamic source-attribute flags to a declared, repeatable Click option."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

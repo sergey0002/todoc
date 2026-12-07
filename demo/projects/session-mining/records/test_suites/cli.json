@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-cli",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_cli.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_cli.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:session-mining-cli",
+      "code_module:session-mining-init"
+    ],
+    "sha256": "sha256:187f0db8f4d27f290ba48634ccc21c41473d51bcca12323c61df1a2be4c229e6"
+  },
+  "relations": []
+}

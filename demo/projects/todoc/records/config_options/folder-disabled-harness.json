@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-disabled-harness",
+  "entity_type": "config_option",
+  "title": "disabled_harness (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "disabled_harness",
+    "read_in": [
+      "src/todoc/application/folder_config.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}
