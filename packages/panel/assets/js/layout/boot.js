@@ -103,8 +103,8 @@ async function boot() {
 /** Слоты: left/bottom — аккордеоны, right — таб-контейнер (T7); плоский список. */
 function renderSlots(registry, slots, tabs, errors = []) {
   renderAccordionSlot(registry, slots, 'left', tabs, errors);
-  renderAccordionSlot(registry, slots, 'bottom', tabs, errors);
   renderTabSlot(registry, slots, 'right', tabs, errors);
+  renderTabSlot(registry, slots, 'bottom', tabs, errors);
   return Object.fromEntries(['left', 'right', 'bottom', 'center', 'top'].map((slot) => [slot,
     tabs.filter((tab) => tab.slot === slot)]));
 }

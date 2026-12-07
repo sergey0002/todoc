@@ -79,7 +79,15 @@ python3 packages/panel/run.py --selfcheck
       depth 1 → упоминания/соседи, stale --path → дрейф; next_actions со всех
       конвертов); `views/inspector.js` (клики → selection D8; next_actions —
       подсветка + action.suggested, без auto-execution D16).
-- [ ] Дальше — по плану §11: W8 нижние табы → W9 пульт + дескрипторы → …
+- [x] **W8** — нижние табы: **router.php подключён к Controller** (пробел
+      интеграции W2–W7 починен: config.json+env → CliBridge/TabManifest);
+      кольцевой журнал вызовов моста (200, JSONL в .cache, exec-точка) →
+      `/api/calls`; `/api/diagnostics` (validate --all + stale +
+      manifest.errors); нижний слот — таб-контейнер (грид: между сайдбарами);
+      `views/output.js` (таблица/фильтр ошибок/раскрытие конверта),
+      `views/diagnostics.js` (кликабельные пути), `views/terminal.js`
+      (история ↑/↓, action.suggested без исполнения — v1.5).
+- [ ] Дальше — по плану §11: W9 пульт + 108 дескрипторов → W10 портативность → …
 
 ## Тесты
 

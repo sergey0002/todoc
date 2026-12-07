@@ -29,6 +29,8 @@ final class Controller
         '/api/records' => ['method' => 'GET', 'window' => true],
         '/api/record' => ['method' => 'GET', 'window' => true],
         '/api/relations/graph' => ['method' => 'GET', 'window' => true],
+        '/api/calls' => ['method' => 'GET', 'window' => false],
+        '/api/diagnostics' => ['method' => 'GET', 'window' => false],
         '/api/inspector' => ['method' => 'GET', 'window' => true],
         '/api/log' => ['method' => 'GET', 'window' => false],
         '/api/show' => ['method' => 'GET', 'window' => false],
@@ -78,6 +80,8 @@ final class Controller
             '/api/records' => $this->recordsEnvelope($request, $window),
             '/api/record' => $this->recordEnvelope($request, $window),
             '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
+            '/api/calls' => $this->callsEnvelope(),
+            '/api/diagnostics' => $this->diagnosticsEnvelope($window),
             '/api/inspector' => $this->inspectorEnvelope($request, $window),
             '/api/log' => $this->logEnvelope($request, $window),
             '/api/show' => $this->showEnvelope($request, $window),
@@ -144,6 +148,38 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /** GET /api/calls — кольцевой журнал вызовов моста (T8, последние 200, новые сверху). */
+    private function callsEnvelope(): array
+    {
+        return $this->wrap([
+            'command' => 'panel.calls',
+            'items' => $this->bridge->callJournal(200),
+        ]);
+    }
+
+    /**
+     * GET /api/diagnostics — сводка нижней вкладки «Диагностики» (T8): validate --all
+     * (без окна), stale (с окном), manifest.errors сбойных вкладок. Диагностики здесь
+     * — ДАННЫЕ (ok:true, списки внутри), не отказ RPC.
+     *
+     * @return array<string, mixed>
+     */
+    private function diagnosticsEnvelope(bool $window): array
+    {
+        $validate = $this->bridge->run(['validate', '--all'], ['window' => false, 'cache' => false]);
+        $stale = $this->bridge->run(['stale', '--limit', '500'], ['window' => $window]);
+        $manifest = $this->manifest->build();
+        return $this->wrap([
+            'command' => 'panel.diagnostics',
+            'validate' => [
+                'ok' => (bool) ($validate['ok'] ?? false),
+                'diagnostics' => is_array($validate['diagnostics'] ?? null) ? $validate['diagnostics'] : [],
+            ],
+            'stale' => is_array($stale['data']['result']['items'] ?? null) ? $stale['data']['result']['items'] : [],
+            'manifest_errors' => $manifest['errors'],
+        ]);
     }
 
     /**

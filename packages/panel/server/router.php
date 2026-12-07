@@ -1,40 +1,21 @@
 <?php
-/** Front controller панели todoc (скелет W1; маршруты W2+ по плану §5). */
+/**
+ * Front controller панели todoc: статика + все /api/* через Controller (W2+).
+ * Конфигурация — приоритет §4.2: env PANEL_* (от run.py) > config.json.
+ */
 
 declare(strict_types=1);
 
 require __DIR__ . '/src/Autoload.php';
 
+use Panel\Api\Cache;
+use Panel\Api\CliBridge;
+use Panel\Api\Controller;
+use Panel\Api\TabManifest;
 use Panel\Http\Request;
 use Panel\Http\Response;
 
 $request = Request::fromGlobals();
-
-if ($request->path === '/api/meta') {
-    $phpVersion = PHP_VERSION;
-    $root = getenv('PANEL_ROOT') ?: '';
-    Response::json([
-        'schema_version' => 2,
-        'ok' => true,
-        'data' => [
-            'meta' => ['command' => 'panel.meta'],
-            'result' => [
-                'php' => $phpVersion,
-                'root' => $root,
-                'project' => getenv('PANEL_PROJECT') ?: null,
-                'readonly' => getenv('PANEL_READONLY') === '1',
-                'todoc_version' => null,
-                'corpus_digest' => null,
-                'stage' => 'W1-skeleton',
-            ],
-        ],
-        'diagnostics' => [],
-        'next_actions' => [],
-        'guidance' => ['profile' => 'ru', 'mode' => 'compact', 'items' => []],
-        'panel' => ['version' => '0.1.0-w1'],
-    ]);
-    return;
-}
 
 if ($request->path === '/' || $request->path === '/index.html') {
     Response::static(dirname(__DIR__) . '/assets', 'index.html');
@@ -43,6 +24,43 @@ if ($request->path === '/' || $request->path === '/index.html') {
 
 if (str_starts_with($request->path, '/assets/')) {
     Response::static(dirname(__DIR__) . '/assets', substr($request->path, strlen('/assets/')));
+    return;
+}
+
+if (str_starts_with($request->path, '/api/')) {
+    $configFile = dirname(__DIR__) . '/config.json';
+    /** @var array<string, mixed> $config */
+    $config = is_file($configFile) ? (json_decode((string) file_get_contents($configFile), true) ?: []) : [];
+
+    $root = getenv('PANEL_ROOT') ?: (string) ($config['root'] ?? '');
+    $project = getenv('PANEL_PROJECT') ?: (string) ($config['project'] ?? '');
+    $readonly = getenv('PANEL_READONLY') === '1' || (bool) ($config['readonly'] ?? false);
+    $timeoutS = (int) ($config['cli_timeout_s'] ?? 60);
+
+    // todoc_cli — строка или массив токенов; относительный путь — от packages/panel/.
+    $cliRaw = $config['todoc_cli'] ?? 'tools/todoc';
+    if (is_array($cliRaw)) {
+        /** @var list<string> $cliCommand */
+        $cliCommand = array_map('strval', $cliRaw);
+    } else {
+        $cliValue = (string) $cliRaw;
+        $cliCommand = [str_starts_with($cliValue, '/')
+            ? $cliValue
+            : dirname(__DIR__) . '/' . $cliValue];
+    }
+
+    // Журнал вызовов и кэш — в .cache панели (вне датасета, вне git).
+    $cacheDir = dirname(__DIR__) . '/.cache';
+    $bridge = new CliBridge(
+        $cliCommand,
+        $root,
+        $project,
+        $readonly,
+        $timeoutS,
+        new Cache($root, $cacheDir),
+    );
+    $controller = new Controller($bridge, new TabManifest(dirname(__DIR__) . '/tabs'));
+    $controller->dispatch($request);
     return;
 }
 
