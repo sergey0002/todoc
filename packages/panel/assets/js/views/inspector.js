@@ -22,7 +22,7 @@ export default async function inspectorView(host) {
   }
   const { envelope, diagnostics } = await get('inspector', { id: selection.id });
   if (diagnostics.length > 0) {
-    renderDiagnostics(box, diagnostics);
+    renderDiagnostics(box, diagnostics, envelope);
     return;
   }
   const result = envelope?.data?.result ?? {};

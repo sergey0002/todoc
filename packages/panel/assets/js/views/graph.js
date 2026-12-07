@@ -61,7 +61,7 @@ async function loadGraph(box, options) {
     '--from': from, '--depth': String(options.depth),
   });
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     return;
   }
   const result = resultOf(envelope) ?? {};

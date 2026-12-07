@@ -484,12 +484,12 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   на всю высоту, нижняя — между ними; таб `top/tab.header` (kind=header) —
   статический заголовок (D10); в топбаре — селектор проекта (фокус | «все проекты —
   чтение», D13) и бейдж readonly; всё через ES-модули.
-- [ ] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
+- [x] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
   (pending/total, отмена), `allow_parallel` из flags вкладки, per-tab/per-slot история
   (кольцевой буфер 200); при `ok:false` рендерится `guidance.items` с кликабельными
   ссылками на скилы/доки (P15, ADR-0007) и `next_actions` как подсказки без
   auto-execution (D16).
-- [ ] **Шаг 5:** левый аккордеон `tab.entities` (kind=accordion): секции Документы по типам,
+- [x] **Шаг 5:** левый аккордеон `tab.entities` (kind=accordion): секции Документы по типам,
   Записи по типам, Типы папок, Типы связей, Команды (T10), Флоу, Очереди, Скилы, Журнал,
   Диагностики, Теги; клик по типу — ленивый список с курсором и поиском.
 - [ ] **Шаг 6: приёмка.** demo-набор вкладок собирается автоматически из папок; drop-in:
@@ -794,6 +794,30 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, **T3.4 — единый AJAX-диспетчер** (последний крупный хвост
+  реализации v1): `assets/js/engine/ajax.js` — worker-pool из 3 воркеров,
+  per-item статусы (pending/running/done/failed/cancelled), общий
+  прогресс-бар в topbar как производное от per-item (pending/total, отмена
+  через AbortController), per-tab/per-slot история (кольцевой буфер 200,
+  newest first, `historyFor(scope)`/`activeJobs()`); `flags.allow_parallel:
+  false` вкладки сериализует её операции (лок в диспетчере; манифест-скан
+  превью научен пропускать flags-объект — PHP assoc-array проходил и так).
+  `api.js` переведён на диспетчер (форма результата для видов не изменилась).
+  Guidance (P15/ADR-0007): при `ok:false` рендерятся `guidance.items` — hint,
+  кликабельные скилы (инлайн `skills read`, сворачивается) и доки
+  (`selection.changed` → Обзор, D8); `next_actions` — код-подсказки без
+  auto-execution (D16). `renderDiagnostics` принял третий параметр envelope —
+  обновлены все 22 сайта в 11 видах. Верификация: jsdom-суит расширен до 13
+  сценариев (мутатор+guidance, параллелизм running=2, cancelAll → cancelled,
+  история newest first, сериализация вкладки) — SMOKE OK; **живая загрузка
+  boot.js против реального preview-сервера** — топбар/аккордеон/центр/обзор
+  работают; живой пульт против реального CLI: `docs list --doc-type bogus` →
+  `docs.unknown_type` → guidance с реальным скилом `docs/todoc-docs`
+  (инлайн-чтение SKILL.md) и доком `doc:state-cli`, next_actions
+  `todoc docs list --help` как код. Найдено по ходу: run не сохранялся в job
+  (поймано смоуком сразу), история не показывала running (добавлен
+  activeJobs()). Гейты: 85 тестов 100/100, static 77/0, descriptors 108/0,
+  tab_confs 23/0, sync 0, validate 0, linkcheck 3766/0.
 - 2026-12-07, **живой запуск панели в песочнице (без PHP)** и починка
   найденных багов: PHP в песочнице недоступен (apt без root; GitHub-release
   бинари за блокированным redirect-доменом), поэтому поднят preview-сервер

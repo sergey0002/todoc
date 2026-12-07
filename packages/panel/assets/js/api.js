@@ -1,4 +1,8 @@
-/** Клиент API панели: конверт v2, диагностики, ошибки сети. */
+/** Клиент API панели: конверт v2, диагностики, ошибки сети.
+ *  Все вызовы идут через диспетчер engine/ajax.js (worker-pool, прогресс,
+ *  отмена, история); форма результата для видов не изменилась. */
+
+import { submit } from './engine/ajax.js';
 
 /* Роутер W1 монтирует панель в корень хоста: API — /api/*, статика — /assets/*. */
 const API = '/api';
@@ -17,59 +21,76 @@ export function diagnosticsOf(envelope) {
     : [{ code: 'panel.error', severity: 'error', message: envelope.error?.message ?? 'Неизвестная ошибка' }];
 }
 
+async function viaQueue({ label, tab, slot, url, init }) {
+  return submit({
+    label,
+    tab,
+    slot,
+    run: async (signal) => {
+      let response;
+      try {
+        response = await fetch(url, { ...init, signal });
+      } catch (cause) {
+        if (cause?.name === 'AbortError') {
+          return {
+            envelope: null,
+            cancelled: true,
+            diagnostics: [{ code: 'panel.cancelled', severity: 'notice', message: 'Вызов отменён' }],
+          };
+        }
+        return { envelope: null, diagnostics: [{ code: 'panel.network', severity: 'error', message: String(cause) }] };
+      }
+      const envelope = await envelopeFrom(response);
+      return { envelope, diagnostics: diagnosticsOf(envelope) };
+    },
+  });
+}
+
 /** GET /api/<route>?params → {envelope, diagnostics}. Бросает только на сетевой сбой. */
-export async function get(route, params = {}) {
+export function get(route, params = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== '') query.set(key, String(value));
   }
   const qs = query.toString();
-  let response;
-  try {
-    response = await fetch(`${API}/${route}${qs ? `?${qs}` : ''}`, { headers: { Accept: 'application/json' } });
-  } catch (cause) {
-    return { envelope: null, diagnostics: [{ code: 'panel.network', severity: 'error', message: String(cause) }] };
-  }
-  const envelope = await envelopeFrom(response);
-  return { envelope, diagnostics: diagnosticsOf(envelope) };
+  return viaQueue({
+    label: `GET ${route}`,
+    url: `${API}/${route}${qs ? `?${qs}` : ''}`,
+    init: { headers: { Accept: 'application/json' } },
+  });
 }
 
 /**
  * POST /api/rpc {tab, op, params?, token?}.
  * Мутации: первый вызов без token → preview c panel.token; apply — с token.
  */
-export async function rpc(tab, op, params = {}, token = null, patch = null) {
+export function rpc(tab, op, params = {}, token = null, patch = null) {
   const body = { tab, op, params };
   if (token) body.token = token;
   if (patch) body.patch = patch;
-  let response;
-  try {
-    response = await fetch(`${API}/rpc`, {
+  return viaQueue({
+    label: `rpc ${tab}.${op}`,
+    tab,
+    url: `${API}/rpc`,
+    init: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body),
-    });
-  } catch (cause) {
-    return { envelope: null, diagnostics: [{ code: 'panel.network', severity: 'error', message: String(cause) }] };
-  }
-  const envelope = await envelopeFrom(response);
-  return { envelope, diagnostics: diagnosticsOf(envelope) };
+    },
+  });
 }
 
 /** POST /api/exec {id, args} — пульт (только kind=read на сервере). */
-export async function execCommand(id, args = {}) {
-  let response;
-  try {
-    response = await fetch(`${API}/exec`, {
+export function execCommand(id, args = {}) {
+  return viaQueue({
+    label: `exec ${id}`,
+    url: `${API}/exec`,
+    init: {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ id, args }),
-    });
-  } catch (cause) {
-    return { envelope: null, diagnostics: [{ code: 'panel.network', severity: 'error', message: String(cause) }] };
-  }
-  const envelope = await envelopeFrom(response);
-  return { envelope, diagnostics: diagnosticsOf(envelope) };
+    },
+  });
 }
 
 export function resultOf(envelope) {

@@ -206,7 +206,7 @@ function loadConf(slot, dir, errors) {
     kind: conf.kind,
     view: conf.view ?? null,
     ops,
-    flags: Array.isArray(conf.flags) ? conf.flags : [],
+    flags: conf.flags && typeof conf.flags === 'object' ? conf.flags : [],
     params: Array.isArray(conf.params) ? conf.params : [],
     entity: typeof conf.entity === 'string' ? conf.entity : null,
     dir: path.basename(dir),

@@ -30,7 +30,7 @@ async function renderEntity(box, selection, full) {
   const { envelope, diagnostics } = await rpc('center.overview', 'read', params);
   const status = document.createElement('div');
   if (diagnostics.length > 0) {
-    renderDiagnostics(status, diagnostics);
+    renderDiagnostics(status, diagnostics, envelope);
     box.replaceChildren(status);
     return;
   }
