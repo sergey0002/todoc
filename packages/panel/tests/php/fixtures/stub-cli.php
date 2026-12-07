@@ -59,6 +59,38 @@ if ($mode === 'wrongcmd') {
     ]);
     exit(0);
 }
+if ($mode === 'graph') {
+    if ($commandName === 'types list') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'types list'], 'result' => ['items' => [
+                ['type_id' => 'mention', 'kind' => 'relation_type'],
+                ['type_id' => 'depends_on', 'kind' => 'relation_type', 'ui' => ['color' => '#ff5252', 'icon' => '⛓']],
+            ]]],
+        ]);
+        exit(0);
+    }
+    $big = getenv('STUB_GRAPH_BIG') === '1';
+    $nodes = $big
+        ? array_map(static fn (int $i): string => 'doc:big-' . $i, range(1, 350))
+        : ['term:data-root', 'projects/core/glossary/data-root.md', 'doc:home', 'rec:one', 'folder:specs'];
+    $edges = $big
+        ? array_map(static fn (int $i): array => [
+            'type_id' => 'mention', 'from' => 'doc:big-' . $i, 'to' => 'doc:big-' . (($i % 350) + 1),
+            'via' => 'mention',
+        ], range(1, 350))
+        : [
+            ['type_id' => 'mention', 'from' => 'projects/core/glossary/data-root.md', 'to' => 'term:data-root', 'via' => 'mention'],
+            ['type_id' => 'depends_on', 'from' => 'doc:home', 'to' => 'term:data-root', 'via' => 'relation'],
+            ['type_id' => 'depends_on', 'from' => 'rec:one', 'to' => 'folder:specs', 'via' => 'relation'],
+            ['type_id' => 'или-мусор-без-to'],
+        ];
+    echo json_encode([
+        'ok' => true,
+        'data' => ['meta' => ['command' => 'relations graph'], 'result' => ['nodes' => $nodes, 'edges' => $edges]],
+    ]);
+    exit(0);
+}
 if ($mode === 'plan') {
     $idx = array_search('--save-plan', $tokens, true);
     $path = is_int($idx) ? ($tokens[$idx + 1] ?? '') : '';
