@@ -794,6 +794,23 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W10 (задача 9, шаги 1–4): run.py соответствует
+  шагу 1 уже с W1 (pathlib без POSIX-предположений, encoding=utf-8 на всех
+  I/O и subprocess, reconfigure stdout/stderr, PYTHONIOENCODING потомку,
+  поиск CLI tools/todoc → fallback `python -m todoc`) — реверифицировано
+  чтением кода; tools/fetch-runtime.py — опциональный скачачик portable PHP
+  (static-php-cli prebuilt → pmmp fallback, runtime/<os>-<arch>/php, в git
+  не хранится (.gitignore с W1), verify через `php -v`, честный офлайн-путь
+  и PHP License в README); README: разделы Портативный PHP (лицензии:
+  PHP License + vis-network Apache-2.0/MIT), Безопасность (localhost-only,
+  без авторизации, не выставлять наружу; .cache вне датасета/git), Windows
+  (BUG-030/032 — блокеры приёмки, готовность лаунчера); датасет: секция
+  «Веб-панель» в HOME (ссылка на README панели — code-span, валидатор
+  ограничен датасетом), абзац в references/agent-contract.md (панель —
+  человеческая витрина, агентам CLI). Selfcheck: cli/port/UTF-8 OK,
+  отсутствие PHP честно даёт exit 1 (§10.3); зелёный — машина владельца.
+  Отмечены шаги 1, 1b, 2, 3 задачи 9 (шаг 4 приёмка — машина владельца,
+  кроме выполненной локальной части selfcheck).
 - 2026-12-07, реализация W9 (задача 10, шаги 1–5): генератор
   tools/gen-descriptors.py — ход по Click-дереву через `<cmd> --help` (число
   не хардкодится): 108 листовых дескрипторов, один JSON на команду
