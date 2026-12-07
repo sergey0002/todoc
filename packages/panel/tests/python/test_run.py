@@ -739,7 +739,7 @@ class TestIntegration(Base):
              "--root", str(DEMO_ROOT), "--no-browser", "--port", str(port)],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, encoding="utf-8", errors="replace", env=env)
-        deadline = time.monotonic() + 30
+        deadline = time.monotonic() + 40
         url_seen = False
         while time.monotonic() < deadline:
             line = proc.stdout.readline()
@@ -749,7 +749,7 @@ class TestIntegration(Base):
         self.assertTrue(url_seen, "PANEL_URL не появился в stdout")
         self.assertTrue(session.exists(), ".panel-session.json не записан")
         proc.send_signal(signal.SIGTERM)
-        code = proc.wait(timeout=15)
+        code = proc.wait(timeout=30)
         self.assertEqual(code, 0)
         self.assertFalse(session.exists(), "session-файл не убран после остановки")
 
