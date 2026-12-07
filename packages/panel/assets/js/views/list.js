@@ -96,7 +96,7 @@ function rowFor(item, tab) {
     button.append(sub);
   }
   button.addEventListener('click', () => setSelection({
-    kind, id: String(id ?? ''), title: String(title ?? ''), hash: item?.hash,
+    kind, id: String(id ?? ''), title: String(title ?? ''), hash: item?.hash, path: item?.path,
   }));
   return button;
 }

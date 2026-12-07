@@ -62,7 +62,19 @@ python3 packages/panel/run.py --selfcheck
       `views/types.js`, `difftool.js` (LCS → ops CLI, round-trip верифицирован
       реальным CLI); центральные табы с underline; rpc принимает `patch` →
       временный `--patch-file` вне датасета (путь от клиента не trust).
-- [ ] Дальше — по плану §11: W5 граф vis-network → W6 история → W7 инспектор → …
+- [x] **W5** — граф связей: vendored vis-network 9.1.9 (UMD standalone из
+      npm-тарбола, dual Apache-2.0/MIT — `assets/vendor/vis-network.LICENSE`);
+      `/api/relations/graph` (конверт CLI-строк-узлов в vis-узлы/рёбра,
+      clamp глубины 1–3, D15: ui-метаданные relation_type → палитра,
+      лимит 300 узлов с честным предупреждением); `views/graph.js` (фильтры
+      relation_type со свотчами, направление, глубина; клик по узлу →
+      selection.changed; fallback-список без canvas).
+- [x] **W6** — история: `/api/log|show|diff` (без окна — BUG-097; show/diff —
+      позиционные REV), revert через rpc с позиционным `{'_': [rev]}` и CAS
+      `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, BUG-100
+      range_conflict — крупное предупреждение + danger-подтверждение);
+      стаб php-тестов получил режим echo (meta.argv) — починен латентный баг.
+- [ ] Дальше — по плану §11: W7 инспектор → W8 нижние табы → W9 пульт → …
 
 ## Тесты
 

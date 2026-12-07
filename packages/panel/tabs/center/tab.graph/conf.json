@@ -4,5 +4,16 @@
   "title": "Граф связей",
   "kind": "graph",
   "order": 30,
-  "description": "vis-network, фильтр по relation_type (W5)"
+  "description": "vis-network, фильтр по relation_type (W5)",
+  "ops": [
+    {
+      "op": "graph",
+      "argv": [
+        "relations",
+        "graph"
+      ],
+      "kind": "read",
+      "window": true
+    }
+  ]
 }

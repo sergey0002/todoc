@@ -28,6 +28,10 @@ final class Controller
         '/api/document' => ['method' => 'GET', 'window' => true],
         '/api/records' => ['method' => 'GET', 'window' => true],
         '/api/record' => ['method' => 'GET', 'window' => true],
+        '/api/relations/graph' => ['method' => 'GET', 'window' => true],
+        '/api/log' => ['method' => 'GET', 'window' => false],
+        '/api/show' => ['method' => 'GET', 'window' => false],
+        '/api/diff' => ['method' => 'GET', 'window' => false],
     ];
 
     public function __construct(
@@ -72,6 +76,10 @@ final class Controller
             '/api/document' => $this->documentEnvelope($request, $window),
             '/api/records' => $this->recordsEnvelope($request, $window),
             '/api/record' => $this->recordEnvelope($request, $window),
+            '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
+            '/api/log' => $this->logEnvelope($request, $window),
+            '/api/show' => $this->showEnvelope($request, $window),
+            '/api/diff' => $this->diffEnvelope($request, $window),
             default => throw new PanelException('panel.not_found', 'Маршрут не найден', 404),
         };
     }
@@ -134,6 +142,225 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (BUG-097). */
+    private function logEnvelope(Request $request, bool $window): array
+    {
+        $argv = ['log'];
+        $path = $request->queryParam('path');
+        if (is_string($path) && $path !== '') {
+            $argv[] = '--path';
+            $argv[] = $path;
+        }
+        $kind = $request->queryParam('kind');
+        if (is_string($kind) && $kind !== '') {
+            $argv[] = '--kind';
+            $argv[] = $kind;
+        }
+        $envelope = $this->listEnvelope($argv, $request, $window, 'panel.log');
+        return $envelope;
+    }
+
+    /** GET /api/show?path&rev — содержимое файла на ревизии (REV — позиционный). */
+    private function showEnvelope(Request $request, bool $window): array
+    {
+        $path = $this->requireParam($request, 'path');
+        $rev = $request->queryParam('rev');
+        $argv = ['show'];
+        if (is_string($rev) && $rev !== '') {
+            $argv[] = $rev;
+        }
+        $argv[] = '--path';
+        $argv[] = $path;
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        return $this->wrap(['command' => 'panel.show'] + ($envelope['data'] ?? []));
+    }
+
+    /** GET /api/diff?path&rev_a[&rev_b] — разница ревизий; без rev_b — с текущим. */
+    private function diffEnvelope(Request $request, bool $window): array
+    {
+        $path = $this->requireParam($request, 'path');
+        $revA = $request->queryParam('rev_a');
+        $revB = $request->queryParam('rev_b');
+        $argv = ['diff'];
+        if (is_string($revA) && $revA !== '') {
+            $argv[] = $revA;
+            if (is_string($revB) && $revB !== '') {
+                $argv[] = $revB;
+            }
+        }
+        $argv[] = '--path';
+        $argv[] = $path;
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        return $this->wrap(['command' => 'panel.diff'] + ($envelope['data'] ?? []));
+    }
+
+    /** Лимит узлов графа (шаг 4 T5: ≤300, при превышении — предупреждение). */
+    private const GRAPH_NODE_LIMIT = 300;
+
+    /**
+     * GET /api/relations/graph?from=<id>&depth=N: конверт CLI (nodes — строки,
+     * edges — {type_id,from,to,via,...}) в узлы/рёбра vis-network (шаг 2 T5):
+     * цвет узла — по выведенному виду id (D15: палитра по умолчанию, ui-метаданные
+     * дескриптора relation_type перекрывают, если заданы); лимит 300 узлов —
+     * честное предупреждение и подсказка сузить фильтр/глубину (шаг 4 T5).
+     *
+     * @return array<string, mixed>
+     */
+    private function relationsGraphEnvelope(Request $request, bool $window): array
+    {
+        $from = $this->requireParam($request, 'from');
+        $depthRaw = $request->queryParam('depth');
+        $depth = is_numeric($depthRaw) ? max(1, min(3, (int) $depthRaw)) : 2;
+        $argv = ['relations', 'graph', '--from', $from, '--depth', (string) $depth, '--limit', '1000'];
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        $result = $envelope['data']['result'] ?? [];
+        $rawNodes = is_array($result['nodes'] ?? null) ? $result['nodes'] : [];
+        $rawEdges = is_array($result['edges'] ?? null) ? $result['edges'] : [];
+        $relationUi = $this->relationTypeUi();
+        $edgeLimit = self::GRAPH_NODE_LIMIT * 3;
+        /** @var list<array<string, mixed>> $edges */
+        $edges = [];
+        $relationTypes = [];
+        foreach ($rawEdges as $edge) {
+            if (!is_array($edge) || !isset($edge['from'], $edge['to'], $edge['type_id'])) {
+                continue;
+            }
+            if (count($edges) >= $edgeLimit) {
+                break;
+            }
+            $typeId = (string) $edge['type_id'];
+            $relationTypes[$typeId] = true;
+            $color = $relationUi[$typeId]['color'] ?? $this->paletteColor($typeId);
+            $edges[] = [
+                'id' => $typeId . ':' . (string) $edge['from'] . '->' . (string) $edge['to'],
+                'from' => (string) $edge['from'],
+                'to' => (string) $edge['to'],
+                'label' => $typeId,
+                'color' => ['color' => $color],
+                'via' => (string) ($edge['via'] ?? ''),
+            ];
+        }
+        /** @var list<string> $nodeIds */
+        $nodeIds = [];
+        foreach ($rawNodes as $node) {
+            if (is_string($node) && $node !== '') {
+                $nodeIds[] = $node;
+            }
+        }
+        foreach ($edges as $edge) {
+            foreach ([$edge['from'], $edge['to']] as $endpoint) {
+                if (!in_array($endpoint, $nodeIds, true)) {
+                    $nodeIds[] = $endpoint;
+                }
+            }
+        }
+        $truncated = count($nodeIds) > self::GRAPH_NODE_LIMIT;
+        if ($truncated) {
+            $nodeIds = array_slice($nodeIds, 0, self::GRAPH_NODE_LIMIT);
+            $keep = array_fill_keys($nodeIds, true);
+            $edges = array_values(array_filter(
+                $edges,
+                static fn (array $edge): bool => isset($keep[$edge['from']], $keep[$edge['to']]),
+            ));
+        }
+        /** @var list<array<string, mixed>> $nodes */
+        $nodes = [];
+        foreach ($nodeIds as $id) {
+            $kind = $this->nodeKindFromId($id);
+            $isRoot = $id === $from;
+            $nodes[] = [
+                'id' => $id,
+                'label' => mb_strlen($id) > 34 ? mb_substr($id, 0, 32) . '…' : $id,
+                'kind' => $kind,
+                'shape' => $isRoot ? 'dot' : 'ellipse',
+                'color' => ['background' => $this->paletteColor($kind), 'border' => $isRoot ? '#1a1a1a' : 'transparent'],
+                'font' => ['size' => $isRoot ? 16 : 11],
+            ];
+        }
+        $result = [
+            'command' => 'panel.graph',
+            'from' => $from,
+            'depth' => $depth,
+            'nodes' => $nodes,
+            'edges' => $edges,
+            'relation_types' => array_keys($relationTypes),
+            'truncated' => $truncated,
+        ];
+        if ($truncated) {
+            $result['warning'] = sprintf(
+                'Граф обрезан до %d узлов — сузьте фильтр или уменьшите глубину',
+                self::GRAPH_NODE_LIMIT,
+            );
+        }
+        return $this->wrap($result);
+    }
+
+    /**
+     * ui-метаданные relation_type (FR-3.6/D15): {type_id: {color, icon}} — только
+     * если дескриптор задаёт ui; иначе пусто (используется палитра по умолчанию).
+     *
+     * @return array<string, array<string, string>>
+     */
+    private function relationTypeUi(): array
+    {
+        $envelope = $this->bridge->run(['types', 'list', '--kind', 'relation_type', '--limit', '1000'], ['window' => false]);
+        $items = $envelope['data']['result']['items'] ?? [];
+        if (!is_array($items)) {
+            return [];
+        }
+        /** @var array<string, array<string, string>> $ui */
+        $ui = [];
+        foreach ($items as $item) {
+            if (!is_array($item) || !isset($item['type_id']) || !isset($item['ui']) || !is_array($item['ui'])) {
+                continue;
+            }
+            $color = is_string($item['ui']['color'] ?? null) ? $item['ui']['color'] : null;
+            $icon = is_string($item['ui']['icon'] ?? null) ? $item['ui']['icon'] : null;
+            if ($color !== null || $icon !== null) {
+                $ui[(string) $item['type_id']] = array_filter([
+                    'color' => $color ?? '',
+                    'icon' => $icon ?? '',
+                ], static fn (string $value): bool => $value !== '');
+            }
+        }
+        return $ui;
+    }
+
+    /** Вид сущности по id: doc:/rec:/term:/folder:/путь → ключ палитры (D15). */
+    private function nodeKindFromId(string $id): string
+    {
+        if (str_starts_with($id, 'doc:')) {
+            return 'doc';
+        }
+        if (str_starts_with($id, 'rec:')) {
+            return 'record';
+        }
+        if (str_starts_with($id, 'term:')) {
+            return 'term';
+        }
+        if (str_starts_with($id, 'folder:')) {
+            return 'folder';
+        }
+        if (str_ends_with($id, '.md') || str_ends_with($id, '.json')) {
+            return 'doc';
+        }
+        return 'other';
+    }
+
+    /**
+     * Стабильный цвет из палитры по хэшу seed (sha1 → индекс) — палитра D15
+     * по умолчанию, когда ui-метаданные не заданы.
+     */
+    private function paletteColor(string $seed): string
+    {
+        $palette = [
+            '#4e79a7', '#f28e2b', '#59a14f', '#e15759', '#76b7b2',
+            '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac',
+        ];
+        $index = (int) (hexdec(substr(sha1($seed), 0, 6)) % count($palette));
+        return $palette[$index];
     }
 
     /**
@@ -334,6 +561,16 @@ final class Controller
         /** @var list<string> $argv */
         $argv = $op['argv'];
         foreach ($params as $name => $value) {
+            // Позиционные аргументы (например, REV у show/diff/revert): {'_': [..]}.
+            if ($name === '_') {
+                $positionals = is_array($value) ? $value : [$value];
+                foreach ($positionals as $positional) {
+                    if (is_scalar($positional) && (string) $positional !== '') {
+                        $argv[] = (string) $positional;
+                    }
+                }
+                continue;
+            }
             if ($value === null || $value === false || $value === '') {
                 continue;
             }
