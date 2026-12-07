@@ -4,5 +4,15 @@
   "title": "История",
   "kind": "history",
   "order": 40,
-  "description": "log/show/diff/revert (W6)"
+  "description": "log/show/diff/revert (W6)",
+  "ops": [
+    {
+      "op": "revert",
+      "argv": [
+        "revert"
+      ],
+      "kind": "mutate",
+      "window": true
+    }
+  ]
 }

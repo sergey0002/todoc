@@ -69,7 +69,12 @@ python3 packages/panel/run.py --selfcheck
       лимит 300 узлов с честным предупреждением); `views/graph.js` (фильтры
       relation_type со свотчами, направление, глубина; клик по узлу →
       selection.changed; fallback-список без canvas).
-- [ ] Дальше — по плану §11: W6 история → W7 инспектор → W8 нижние табы → …
+- [x] **W6** — история: `/api/log|show|diff` (без окна — BUG-097; show/diff —
+      позиционные REV), revert через rpc с позиционным `{'_': [rev]}` и CAS
+      `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, BUG-100
+      range_conflict — крупное предупреждение + danger-подтверждение);
+      стаб php-тестов получил режим echo (meta.argv) — починен латентный баг.
+- [ ] Дальше — по плану §11: W7 инспектор → W8 нижние табы → W9 пульт → …
 
 ## Тесты
 

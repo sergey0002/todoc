@@ -29,6 +29,9 @@ final class Controller
         '/api/records' => ['method' => 'GET', 'window' => true],
         '/api/record' => ['method' => 'GET', 'window' => true],
         '/api/relations/graph' => ['method' => 'GET', 'window' => true],
+        '/api/log' => ['method' => 'GET', 'window' => false],
+        '/api/show' => ['method' => 'GET', 'window' => false],
+        '/api/diff' => ['method' => 'GET', 'window' => false],
     ];
 
     public function __construct(
@@ -74,6 +77,9 @@ final class Controller
             '/api/records' => $this->recordsEnvelope($request, $window),
             '/api/record' => $this->recordEnvelope($request, $window),
             '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
+            '/api/log' => $this->logEnvelope($request, $window),
+            '/api/show' => $this->showEnvelope($request, $window),
+            '/api/diff' => $this->diffEnvelope($request, $window),
             default => throw new PanelException('panel.not_found', 'Маршрут не найден', 404),
         };
     }
@@ -136,6 +142,58 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (BUG-097). */
+    private function logEnvelope(Request $request, bool $window): array
+    {
+        $argv = ['log'];
+        $path = $request->queryParam('path');
+        if (is_string($path) && $path !== '') {
+            $argv[] = '--path';
+            $argv[] = $path;
+        }
+        $kind = $request->queryParam('kind');
+        if (is_string($kind) && $kind !== '') {
+            $argv[] = '--kind';
+            $argv[] = $kind;
+        }
+        $envelope = $this->listEnvelope($argv, $request, $window, 'panel.log');
+        return $envelope;
+    }
+
+    /** GET /api/show?path&rev — содержимое файла на ревизии (REV — позиционный). */
+    private function showEnvelope(Request $request, bool $window): array
+    {
+        $path = $this->requireParam($request, 'path');
+        $rev = $request->queryParam('rev');
+        $argv = ['show'];
+        if (is_string($rev) && $rev !== '') {
+            $argv[] = $rev;
+        }
+        $argv[] = '--path';
+        $argv[] = $path;
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        return $this->wrap(['command' => 'panel.show'] + ($envelope['data'] ?? []));
+    }
+
+    /** GET /api/diff?path&rev_a[&rev_b] — разница ревизий; без rev_b — с текущим. */
+    private function diffEnvelope(Request $request, bool $window): array
+    {
+        $path = $this->requireParam($request, 'path');
+        $revA = $request->queryParam('rev_a');
+        $revB = $request->queryParam('rev_b');
+        $argv = ['diff'];
+        if (is_string($revA) && $revA !== '') {
+            $argv[] = $revA;
+            if (is_string($revB) && $revB !== '') {
+                $argv[] = $revB;
+            }
+        }
+        $argv[] = '--path';
+        $argv[] = $path;
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        return $this->wrap(['command' => 'panel.diff'] + ($envelope['data'] ?? []));
     }
 
     /** Лимит узлов графа (шаг 4 T5: ≤300, при превышении — предупреждение). */
@@ -503,6 +561,16 @@ final class Controller
         /** @var list<string> $argv */
         $argv = $op['argv'];
         foreach ($params as $name => $value) {
+            // Позиционные аргументы (например, REV у show/diff/revert): {'_': [..]}.
+            if ($name === '_') {
+                $positionals = is_array($value) ? $value : [$value];
+                foreach ($positionals as $positional) {
+                    if (is_scalar($positional) && (string) $positional !== '') {
+                        $argv[] = (string) $positional;
+                    }
+                }
+                continue;
+            }
             if ($value === null || $value === false || $value === '') {
                 continue;
             }
