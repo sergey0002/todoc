@@ -441,14 +441,14 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - Produces: `CliBridge::run(array $argv): array` — конверт CLI; `::mutatePreview/::mutateApply`
   с токеном; `Cache::get/set(root,digest,argv)`.
 
-- [ ] **Шаг 1:** `run()` собирает `['tools/todoc', ...argv, '--root', root, '--output', 'json']`,
+- [x] **Шаг 1:** `run()` собирает `['tools/todoc', ...argv, '--root', root, '--output', 'json']`,
   `proc_open` без shell, таймаут из конфига, парсинг JSON, при не-JSON stdout —
   PanelException `cli.unparseable` с фрагментом вывода (защита от BUG-086-подобных
   дескрипторов: `meta.command` в ответе обязано соответствовать запрошенному —
   иначе трактуем как ошибку моста).
-- [ ] **Шаг 2:** readonly: если `config.readonly` — любой argv мутатора (`--apply`) отвергается
+- [x] **Шаг 2:** readonly: если `config.readonly` — любой argv мутатора (`--apply`) отвергается
   на мосту (`panel.readonly`) ещё до exec.
-- [ ] **Шаг 2b (D13/D16):** окно и семантика отказов: мост держит фокус-проект сессии; флаги окна — по
+- [x] **Шаг 2b (D13/D16):** окно и семантика отказов: мост держит фокус-проект сессии; флаги окна — по
   **реестру маршрутов контроллера** (эмпирически реверифицировано прогонами 2026-12-07:
   `--project` есть не у всех команд и это опция уровня команды, не корня): С флагом —
   `docs read|list|search|tree`, `records list|query|read`, `relations graph`, `skills tree`,
@@ -460,7 +460,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   маппятся на отказ конверта моста с подсказкой поведения: 2 — ошибка вызова, 3 — данные,
   4 — сменить окно (`project.out_of_scope`), 5 — пересоздать preview, 6 — предложить
   `index rebuild --apply`.
-- [ ] **Шаг 3:** кэш: перед чтением — `index status` (кэшируется по mtime `CURRENT.json`);
+- [x] **Шаг 3:** кэш: перед чтением — `index status` (кэшируется по mtime `CURRENT.json`);
   если digest не сменился — отдаём кэш; любая мутация сбрасывает кэш целиком.
 - [ ] **Шаг 4:** приёмка: 10 повторных `GET /api/documents` быстрее первого (кэш работает);
   правка файла + `sync` меняет digest → кэш пересобирается; readonly блокирует apply.
@@ -794,6 +794,22 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W2 (задача 2): `CliBridge` — proc_open argv-массивом без shell,
+  таймаут через stream_set_timeout (cli.timeout), guard `meta.command` только на ok:true
+  (анти-BUG-086; usage-ошибки с обобщённым command проходят), не-JSON → cli.unparseable
+  с фрагментом, ok:false — сквозь с `panel.exit_code`; окно D13 — флаги по opts
+  (реестр маршрутов — в контроллере W3), `TODOC_SESSION_ID=panel`, exit-коды в panel-блоке;
+  `python -m todoc` — cwd ищется вверх по маркеру tools/todoc + PYTHONPATH (все три пакета);
+  readonly — panel.readonly до exec; кэш `Cache` — key=sha1(root|digest|argv), digest
+  через `index status` с файловым мемо по mtime CURRENT.json (переживает мутации),
+  мутации минуют кэш и сбрасывают его; two-phase мутации D14: `mutatePreview` с
+  `--save-plan` во temp вне датасета + одноразовый `panel.token` → `mutateApply` через
+  `plan apply --plan-file` (CAS бесплатно, файл плана удаляется, кэш сбрасывается).
+  `PanelException` — {code,message,status,hint}. Тесты: мини-раннер `tests/php/run.php`
+  без composer + Reflection-гейт 100% классов/методов (cases: exception/bridge/cache/http);
+  php-тесты исполняются на машине владельца (в песочнице PHP нет — §10.3); **статический
+  гейт** `tests/python/static_php_gate.py` — 32 декларации, 0 непокрытых — зелёный здесь.
+  Отмечены шаги 1, 2, 2b, 3 задачи 2 (шаг 4 — приёмка Controller в W3).
 - Отклонений нет.
 
 ## 9. Открытые DESIGN-вопросы (обсуждение с владельцем)

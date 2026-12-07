@@ -24,19 +24,26 @@ final class Request
         $path = (string) (parse_url($uri, PHP_URL_PATH) ?: '/');
         parse_str((string) (parse_url($uri, PHP_URL_QUERY) ?? ''), $query);
         $raw = file_get_contents('php://input') ?: '';
-        $decoded = null;
-        if ($raw !== '') {
-            $parsed = json_decode($raw, true);
-            if (is_array($parsed)) {
-                $decoded = $parsed;
-            }
-        }
         return new self(
             strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')),
             '/' . trim($path, '/'),
             is_array($query) ? $query : [],
-            $decoded,
+            self::parseBody($raw),
         );
+    }
+
+    /**
+     * JSON-body запроса: объект → массив; пусто/не-JSON → null (честно, без исключения).
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function parseBody(string $raw): ?array
+    {
+        if ($raw === '') {
+            return null;
+        }
+        $decoded = json_decode($raw, true);
+        return is_array($decoded) ? $decoded : null;
     }
 
     /** @return mixed */
