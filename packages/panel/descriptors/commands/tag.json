@@ -1,0 +1,74 @@
+{
+  "id": "tag",
+  "argv": [
+    "tag"
+  ],
+  "title": "tag",
+  "description": "Метка на ревизии: привязка истории к релизу.",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--rev",
+      "label": "rev",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--message",
+      "label": "message",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

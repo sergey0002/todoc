@@ -1,0 +1,75 @@
+{
+  "id": "project init",
+  "argv": [
+    "project",
+    "init"
+  ],
+  "title": "project init",
+  "description": "Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/,",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--title",
+      "label": "title",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--description",
+      "label": "description",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--allow-layout-switch",
+      "label": "allow-layout-switch",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

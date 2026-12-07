@@ -1,0 +1,93 @@
+{
+  "id": "flows tree",
+  "argv": [
+    "flows",
+    "tree"
+  ],
+  "title": "flows tree",
+  "description": "Оглавление агентных флоу: что делает каждый и когда применять (по пути).",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--query",
+      "label": "query",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--for-type",
+      "label": "for-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": "100; 0<=x<=1000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--include-disabled",
+      "label": "include-disabled",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--disabled-only",
+      "label": "disabled-only",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

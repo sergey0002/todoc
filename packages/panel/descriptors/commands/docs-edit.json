@@ -1,0 +1,66 @@
+{
+  "id": "docs edit",
+  "argv": [
+    "docs",
+    "edit"
+  ],
+  "title": "docs edit",
+  "description": "Review-first patch edit (preview default, --apply to write).",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--patch-file",
+      "label": "patch-file",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

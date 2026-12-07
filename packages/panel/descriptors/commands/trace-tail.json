@@ -1,0 +1,120 @@
+{
+  "id": "trace tail",
+  "argv": [
+    "trace",
+    "tail"
+  ],
+  "title": "trace tail",
+  "description": "Bounded newest-first tail of operational CLI trace entries.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--global",
+      "label": "global",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--level",
+      "label": "level",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--command",
+      "label": "command",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--session",
+      "label": "session",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--since",
+      "label": "since",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--until",
+      "label": "until",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields-help",
+      "label": "fields-help",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": "50; 1<=x<=1000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--view",
+      "label": "view",
+      "type": "text",
+      "required": false,
+      "default": "flat",
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "skills read",
+  "argv": [
+    "skills",
+    "read"
+  ],
+  "title": "skills read",
+  "description": "Read one bounded skill source and its metadata.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--vault",
+      "label": "vault",
+      "type": "text",
+      "required": false,
+      "default": "skills",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--path",
+      "label": "path",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--line-range",
+      "label": "line-range",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "text",
+      "required": false,
+      "default": "4000; x>=1",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--mode",
+      "label": "mode",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "auto",
+        "compact",
+        "guided"
+      ],
+      "choices_from": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "docs links",
+  "argv": [
+    "docs",
+    "links"
+  ],
+  "title": "docs links",
+  "description": "Audit broken local Markdown links with source coordinates.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

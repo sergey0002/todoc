@@ -1,0 +1,20 @@
+{
+  "id": "check",
+  "argv": [
+    "check"
+  ],
+  "title": "check",
+  "description": "Short health summary + general diagnostics (multi-root isolated).",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--strict",
+      "label": "strict",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

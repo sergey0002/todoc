@@ -1,0 +1,88 @@
+{
+  "id": "interop export",
+  "argv": [
+    "interop",
+    "export"
+  ],
+  "title": "interop export",
+  "description": "Запись-источник → артефакт внешнего формата (derived-артефакт, review-",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": [
+        "dmn",
+        "asl",
+        "rasa"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--write",
+      "label": "write",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

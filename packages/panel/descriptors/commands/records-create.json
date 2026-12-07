@@ -1,0 +1,93 @@
+{
+  "id": "records create",
+  "argv": [
+    "records",
+    "create"
+  ],
+  "title": "records create",
+  "description": "Create-only new JSON record (preview default).",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--entity-type",
+      "label": "entity-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.entity_type"
+    },
+    {
+      "name": "--entity-type.",
+      "label": "entity-type.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--input-file",
+      "label": "input-file",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--path",
+      "label": "path",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

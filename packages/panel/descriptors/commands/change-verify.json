@@ -1,0 +1,11 @@
+{
+  "id": "change verify",
+  "argv": [
+    "change",
+    "verify"
+  ],
+  "title": "change verify",
+  "description": "Completeness / correctness / coherence — детерминированно, без модели.",
+  "kind": "read",
+  "options": []
+}

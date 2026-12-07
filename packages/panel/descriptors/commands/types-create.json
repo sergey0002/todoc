@@ -1,0 +1,71 @@
+{
+  "id": "types create",
+  "argv": [
+    "types",
+    "create"
+  ],
+  "title": "types create",
+  "description": "Создать дескриптор нового типа (строго snake_case, preview по умолчанию).",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "dir_type",
+        "doc_type",
+        "entity_type",
+        "relation_type"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--description",
+      "label": "description",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

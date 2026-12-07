@@ -1,0 +1,26 @@
+{
+  "id": "types show",
+  "argv": [
+    "types",
+    "show"
+  ],
+  "title": "types show",
+  "description": "Описание будет куратором (T10).",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "dir_type",
+        "doc_type",
+        "entity_type",
+        "relation_type"
+      ],
+      "choices_from": null
+    }
+  ]
+}

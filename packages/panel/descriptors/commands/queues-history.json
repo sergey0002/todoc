@@ -1,0 +1,48 @@
+{
+  "id": "queues history",
+  "argv": [
+    "queues",
+    "history"
+  ],
+  "title": "queues history",
+  "description": "События очереди: переходы (semantic) и прочие записи её файла (sync, move).",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--step",
+      "label": "step",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

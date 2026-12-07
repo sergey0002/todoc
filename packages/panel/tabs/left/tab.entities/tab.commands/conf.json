@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.commands",
+  "slot": "left",
+  "title": "Команды",
+  "kind": "command",
+  "order": 65,
+  "description": "Командный пульт: формы из JSON-дескрипторов, exec только для read (T10/W9)"
+}

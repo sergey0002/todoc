@@ -1,0 +1,11 @@
+{
+  "id": "change validate",
+  "argv": [
+    "change",
+    "validate"
+  ],
+  "title": "change validate",
+  "description": "Применимость дельт к живому состоянию: цель, якорь, base_hash, структура",
+  "kind": "read",
+  "options": []
+}

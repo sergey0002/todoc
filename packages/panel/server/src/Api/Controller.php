@@ -30,6 +30,8 @@ final class Controller
         '/api/record' => ['method' => 'GET', 'window' => true],
         '/api/relations/graph' => ['method' => 'GET', 'window' => true],
         '/api/calls' => ['method' => 'GET', 'window' => false],
+        '/api/descriptors' => ['method' => 'GET', 'window' => false],
+        '/api/descriptor' => ['method' => 'GET', 'window' => false],
         '/api/diagnostics' => ['method' => 'GET', 'window' => false],
         '/api/inspector' => ['method' => 'GET', 'window' => true],
         '/api/log' => ['method' => 'GET', 'window' => false],
@@ -40,6 +42,7 @@ final class Controller
     public function __construct(
         private readonly CliBridge $bridge,
         private readonly TabManifest $manifest,
+        private readonly string $descriptorsDir = '',
     ) {
     }
 
@@ -48,6 +51,10 @@ final class Controller
         try {
             if ($request->path === '/api/rpc' && $request->method === 'POST') {
                 $this->rpcEnvelope($request);
+                return;
+            }
+            if ($request->path === '/api/exec' && $request->method === 'POST') {
+                $this->execEnvelope($request);
                 return;
             }
             $route = self::ROUTES[$request->path] ?? null;
@@ -81,6 +88,8 @@ final class Controller
             '/api/record' => $this->recordEnvelope($request, $window),
             '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
             '/api/calls' => $this->callsEnvelope(),
+            '/api/descriptors' => $this->descriptorsEnvelope(),
+            '/api/descriptor' => $this->descriptorEnvelope($request),
             '/api/diagnostics' => $this->diagnosticsEnvelope($window),
             '/api/inspector' => $this->inspectorEnvelope($request, $window),
             '/api/log' => $this->logEnvelope($request, $window),
@@ -148,6 +157,115 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /**
+     * Реестр дескрипторов по группам (первый токен argv) — T10 шаг 2.
+     *
+     * @return array<string, mixed>
+     */
+    private function descriptorsEnvelope(): array
+    {
+        $descriptors = $this->loadDescriptors();
+        ksort($descriptors);
+        /** @var array<string, list<array<string, mixed>>> $groups */
+        $groups = [];
+        foreach ($descriptors as $descriptor) {
+            $group = (string) ($descriptor['argv'][0] ?? 'прочее');
+            $groups[$group][] = [
+                'id' => $descriptor['id'],
+                'title' => $descriptor['title'],
+                'kind' => $descriptor['kind'],
+            ];
+        }
+        return $this->wrap([
+            'command' => 'panel.descriptors',
+            'total' => count($descriptors),
+            'groups' => $groups,
+        ]);
+    }
+
+    /** GET /api/descriptor?id — полный дескриптор команды (форма пульта). */
+    private function descriptorEnvelope(Request $request): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $descriptor = $this->loadDescriptors()[$id] ?? null;
+        if ($descriptor === null) {
+            throw new PanelException('panel.descriptor_unknown', 'Дескриптор не найден: ' . $id, 404);
+        }
+        return $this->wrap(['command' => 'panel.descriptor'] + $descriptor);
+    }
+
+    /**
+     * POST /api/exec {id, args} — пульт (T10): мост выполняет только kind=read;
+     * kind=mutate → panel.mutator_forbidden (мутатор идёт через preview→Apply с
+     * CAS-токеном, D14); защитный guard: args с --apply/--ack тоже отказ.
+     * Опции моста (--root/--output/--project…) дескриптору не передаются.
+     */
+    private function execEnvelope(Request $request): void
+    {
+        $body = $request->body ?? [];
+        $id = is_string($body['id'] ?? null) ? $body['id'] : '';
+        if ($id === '') {
+            Response::error('panel.rpc_invalid', 'Ожидается поле id', 400);
+            return;
+        }
+        $descriptor = $this->loadDescriptors()[$id] ?? null;
+        if ($descriptor === null) {
+            Response::error('panel.descriptor_unknown', 'Дескриптор не найден: ' . $id, 404);
+            return;
+        }
+        $args = is_array($body['args'] ?? null) ? $body['args'] : [];
+        foreach ($args as $name => $value) {
+            if (in_array((string) $name, ['--apply', '--ack'], true) && $value !== null && $value !== false) {
+                Response::error(
+                    'panel.mutator_forbidden',
+                    sprintf('%s — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)', $id),
+                    403,
+                    'Формы мутаторов — в редакторе/истории; пульт исполняет только чтения.',
+                );
+                return;
+            }
+        }
+        if (($descriptor['kind'] ?? 'read') !== 'read') {
+            Response::error(
+                'panel.mutator_forbidden',
+                sprintf('%s — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)', $id),
+                403,
+                'Формы мутаторов — в редакторе/истории; пульт исполняет только чтения.',
+            );
+            return;
+        }
+        /** @var array<string, mixed> $args */
+        $argv = $this->buildOpArgv(['argv' => $descriptor['argv']], $args);
+        $result = $this->bridge->run($argv, ['window' => false]);
+        Response::json($result);
+    }
+
+    /**
+     * Дескрипторы из descriptors/commands/*.json (D12: файлы коммитятся, число
+     * не хардкодится); без каталога — честно пусто.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function loadDescriptors(): array
+    {
+        if ($this->descriptorsDir === '' || !is_dir($this->descriptorsDir)) {
+            return [];
+        }
+        /** @var list<string>|false $files */
+        $files = glob($this->descriptorsDir . '/*.json') ?: [];
+        sort($files);
+        /** @var array<string, array<string, mixed>> $descriptors */
+        $descriptors = [];
+        foreach ($files as $file) {
+            $raw = @file_get_contents($file);
+            $descriptor = is_string($raw) ? json_decode($raw, true) : null;
+            if (is_array($descriptor) && isset($descriptor['id'], $descriptor['argv'], $descriptor['kind'])) {
+                $descriptors[(string) $descriptor['id']] = $descriptor;
+            }
+        }
+        return $descriptors;
     }
 
     /** GET /api/calls — кольцевой журнал вызовов моста (T8, последние 200, новые сверху). */

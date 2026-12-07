@@ -1,0 +1,10 @@
+{
+  "id": "explain-path",
+  "argv": [
+    "explain-path"
+  ],
+  "title": "explain-path",
+  "description": "Show resolved type/rule for a path — документы И папки (с .config.json-метой",
+  "kind": "read",
+  "options": []
+}
