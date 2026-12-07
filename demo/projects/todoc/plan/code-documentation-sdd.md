@@ -629,7 +629,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [ ] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py`.
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
-- [ ] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
+- [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
 - [x] Карта §4.6: 78/78 файлов со статусом.
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
 - [ ] Скил и флоу сопровождения проходят на реальном PR (проба: изменить модуль → `stale` ловит прозу).
@@ -792,3 +792,21 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `staleness.dependency_changed` на `code/domain/projects.md`; правка откачена.
   Заодно заполнены `purpose` у 108 записей `cli_command` — `coverage --project todoc` теперь
   без пробелов.
+- `2026-12-07` — **закрытие плана: итоговый гейт.** Полный pytest с покрытием на `9b22bc5`:
+  3185 passed, 7 skipped (13 мин), `coverage report --fail-under=100` → `TOTAL 100%`
+  (17 452 строки, 6 558 ветвей). Первый прогон нашёл два дефекта, оба исправлены:
+  `test_demo_pilots_are_wired` знал только хранилище скилов `core` и витрины по локальной части
+  id (тест теперь принимает слой проекта и имя файла записи); ветка явного `--vault` у
+  `skills import` (исправление BUG-106) не была покрыта — добавлен тест.
+  `tools/bug_acceptance.py --gate` → exit 0: fixed=69, open=7 (BUG-023, BUG-093–097,
+  BUG-107), manual=2, n/a=5, duplicate=1, unverified=1; для BUG-093–097 добавлены пробы — без
+  них гейт падал на «non-terminal reports without a probe». Гейты данных: `validate --all` 0,
+  linkcheck 0 из 3513, `gen_code_docs.py all --check` и `counters --check` — exit 0,
+  `stale` = 0 во всех пяти проектах, `coverage --project todoc` — exit 0.
+  **Открытые пункты DoD (нужно решение владельца):** (1) BUG-086/087 — пробы `fixed`, но статус
+  репортов остаётся `open` до подтверждения закрытия пользователем (правило репортов);
+  (2) `gen_code_docs.py coverage` без `--project` даёт exit 1 — пробелы пакетов `skill-manager`
+  (23 команды без пользовательского текста и `purpose`, 66 кодов без `cause`/`fix`, 30 модулей
+  без `responsibility`) и `session-mining` (13/13/32/21): по критерию успеха 2 скоуп — todoc,
+  документирование пакетов — отдельная работа; (3) проба скила и флоу выполнена на рабочей
+  копии, а не на реальном PR.
