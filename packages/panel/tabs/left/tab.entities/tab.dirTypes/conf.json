@@ -1,0 +1,13 @@
+{
+  "id": "left.entities.dirTypes",
+  "slot": "left",
+  "title": "Типы папок",
+  "kind": "types",
+  "order": 30,
+  "params": [
+    {
+      "name": "kind",
+      "default": "dir_type"
+    }
+  ]
+}

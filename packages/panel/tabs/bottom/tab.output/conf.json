@@ -1,0 +1,8 @@
+{
+  "id": "bottom.output",
+  "slot": "bottom",
+  "title": "Вывод",
+  "kind": "output",
+  "order": 10,
+  "description": "Кольцевой журнал CLI-вызовов моста (W8)"
+}

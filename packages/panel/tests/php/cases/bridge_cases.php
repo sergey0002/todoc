@@ -28,8 +28,12 @@ function counterRead(string $file): int
 test('CliBridge::run строит argv: root/output в конец, project только с окном', function (T $t): void {
     $t->covers('Panel\Api\CliBridge', 'Panel\Api\CliBridge::__construct', 'Panel\Api\CliBridge::run',
         'Panel\Api\CliBridge::buildArgv', 'Panel\Api\CliBridge::exec', 'Panel\Api\CliBridge::expectedCommand',
-        'Panel\Api\CliBridge::childEnv', 'Panel\Api\CliBridge::cwd');
+        'Panel\Api\CliBridge::childEnv', 'Panel\Api\CliBridge::cwd', 'Panel\Api\CliBridge::root',
+        'Panel\Api\CliBridge::project', 'Panel\Api\CliBridge::readonly');
     $bridge = new CliBridge(stubCli(), '/data/root', 'todoc', false, 20);
+    $t->ok($bridge->root() === '/data/root', 'акцессор root()');
+    $t->ok($bridge->project() === 'todoc', 'акцессор project()');
+    $t->ok($bridge->readonly() === false, 'акцессор readonly()');
     putenv('STUB_MODE=echo');
     $withWindow = $bridge->run(['docs', 'read'], ['window' => true]);
     $t->ok(($withWindow['ok'] ?? null) === true, 'окно: конверт ok');

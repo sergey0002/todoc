@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.flows",
+  "slot": "left",
+  "title": "Флоу",
+  "kind": "placeholder",
+  "order": 70,
+  "description": "Подключается в T11 (v1.5)"
+}

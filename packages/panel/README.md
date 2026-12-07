@@ -27,14 +27,33 @@ python3 packages/panel/run.py --selfcheck
 `PANEL_PORT`, `PANEL_HOST`, `PANEL_ROOT`, `PANEL_PROJECT`, `PANEL_READONLY`,
 `PANEL_PHP`. В `config.json` ключ `project` задаёт фокус-проект по умолчанию (D13).
 
-## Статус (W1)
+## Статус (W3)
 
 - [x] `run.py`: selfcheck, probe/auto-port, spawn `php -S`, `PANEL_URL`,
       `.panel-session.json`, SIGTERM/Ctrl+C, UTF-8 end-to-end, python-тесты (100%).
 - [x] PHP-скелет: `router.php` (`/api/meta`, статика, честные 404), Autoload,
       Http\Request/Response.
 - [x] Дизайн-токены §4.4 в `assets/css/panel.css`, каркас `index.html`.
-- [ ] Дальше — по плану §11: W2 CliBridge → W3 движок вкладок → …
+- [x] **W2** — мост к CLI: `Api/CliBridge.php` (proc_open argv-массивом, таймаут,
+      guard `meta.command`, окно D13, readonly до exec), `Api/Cache.php` (ключ
+      root|digest|argv, digest по `index status` с мемо по mtime `CURRENT.json`),
+      `Api/PanelException.php`; двухфазные мутации D14 (`mutatePreview` c
+      `--save-plan` + одноразовый `panel.token` → `mutateApply` через
+      `plan apply --plan-file`); php-раннер `tests/php/run.php` с
+      Reflection-гейтом 100% классов/методов + статический гейт деклараций
+      `tests/python/static_php_gate.py` (исполняется везде).
+- [x] **W3** — плагинный движок: `Api/TabManifest.php` (скан `tabs/<слот>/tab.*/`,
+      валидация, сортировка, изоляция ошибок в `manifest.errors`, дети-папки),
+      `Api/Controller.php` (`/api/manifest`, `/api/types` ×4 + курсор + счётчики,
+      `/api/projects`, `/api/documents|document|records|record`, единый
+      `POST /api/rpc` — read-операции вкладок и preview→apply мутации);
+      фронтенд: ES-модули `assets/js/` (`api.js`, `bus.js`, `engine/tabs.js`,
+      `engine/accordion.js` — общий аккордеон D9, `layout/topbar.js` — заголовок
+      D10 + окно проектов D13, `layout/boot.js`, `views/fallback.js` — честная
+      заглушка D15); IDE-лейаут 5 слотов; стартовые вкладки `tabs/` (22 conf.json:
+      top.header, left.entities + 12 детей, 4 центральных, inspector, 3 нижних);
+      гейт вкладок `tests/python/tab_confs_gate.py`.
+- [ ] Дальше — по плану §11: W4 обзор/редактор D14 → W5 граф → W6 история → …
 
 ## Тесты
 
@@ -42,6 +61,7 @@ python3 packages/panel/run.py --selfcheck
 packages/panel/tests/run.sh
 ```
 
-Python-часть (лаунчер) — unittest + coverage, гейт 100% строк и веток; исполняется
-в любом окружении с Python 3.11+ (PHP не требуется — стабы). PHP-часть — при
-доступном PHP; без него раннер честно печатает SKIP.
+Python-часть (лаунчер) — unittest + coverage, гейт 100% строк и веток; статический
+гейт PHP-деклараций и гейт вкладок — исполняются в любом окружении (PHP не
+требуется). PHP-часть (модульные тесты + Reflection-гейт 100% классов/методов) —
+при доступном PHP; без него раннер честно печатает SKIP.

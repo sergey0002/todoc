@@ -3,22 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>todoc panel — W1 skeleton</title>
+  <title>todoc panel</title>
   <link rel="stylesheet" href="/assets/css/panel.css">
 </head>
 <body>
-  <main class="boot">
-    <h1>todoc panel</h1>
-    <p id="stage">Загрузка…</p>
-    <p class="hint">Каркас W1: движок вкладок подключается в W3 (план §11).</p>
+  <main class="ide">
+    <header data-slot="top" aria-label="Верхний слот"></header>
+    <nav data-slot="left" aria-label="Левый слот"></nav>
+    <section data-slot="center" aria-label="Центральный слот"></section>
+    <aside data-slot="right" aria-label="Правый слот"></aside>
+    <footer data-slot="bottom" aria-label="Нижний слот"></footer>
   </main>
-  <script type="module">
-    const res = await fetch('/api/meta');
-    const envelope = await res.json();
-    const stage = document.getElementById('stage');
-    stage.textContent = envelope.ok
-      ? `PHP ${envelope.data.result.php} · root: ${envelope.data.result.root || '—'} · readonly: ${envelope.data.result.readonly}`
-      : 'Ошибка: ' + (envelope.diagnostics?.[0]?.message ?? 'неизвестная');
-  </script>
+  <script type="module" src="/assets/js/layout/boot.js"></script>
 </body>
 </html>

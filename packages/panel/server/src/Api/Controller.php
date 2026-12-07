@@ -1,0 +1,348 @@
+<?php
+/**
+ * Диспетчер маршрутов /api/*: реестр маршрутов (per-route окно, D13/BUG-097),
+ * трансляция в argv CliBridge, /api/rpc — единая точка операций вкладок.
+ */
+
+declare(strict_types=1);
+
+namespace Panel\Api;
+
+use Panel\Http\Request;
+use Panel\Http\Response;
+
+final class Controller
+{
+    /**
+     * Реестр маршрутов: окно проектов per-route (реверифицировано прогонами CLI
+     * 2026-12-07: у log/show/diff/types list/validate/index status --project НЕТ).
+     *
+     * @var array<string, array{method: string, window: bool}>
+     */
+    private const ROUTES = [
+        '/api/meta' => ['method' => 'GET', 'window' => false],
+        '/api/manifest' => ['method' => 'GET', 'window' => false],
+        '/api/projects' => ['method' => 'GET', 'window' => false],
+        '/api/types' => ['method' => 'GET', 'window' => false],
+        '/api/documents' => ['method' => 'GET', 'window' => true],
+        '/api/document' => ['method' => 'GET', 'window' => true],
+        '/api/records' => ['method' => 'GET', 'window' => true],
+        '/api/record' => ['method' => 'GET', 'window' => true],
+    ];
+
+    public function __construct(
+        private readonly CliBridge $bridge,
+        private readonly TabManifest $manifest,
+    ) {
+    }
+
+    public function dispatch(Request $request): void
+    {
+        try {
+            if ($request->path === '/api/rpc' && $request->method === 'POST') {
+                $this->rpcEnvelope($request);
+                return;
+            }
+            $route = self::ROUTES[$request->path] ?? null;
+            if ($route === null || $route['method'] !== $request->method) {
+                Response::error('panel.not_found', 'Маршрут не найден: ' . $request->path, 404);
+                return;
+            }
+            $envelope = $this->buildEnvelope($request, (bool) $route['window']);
+            Response::json($envelope);
+        } catch (PanelException $exception) {
+            Response::error(
+                $exception->errorCode,
+                $exception->getMessage(),
+                $exception->status,
+                $exception->hint,
+            );
+        }
+    }
+
+    /** @return array<string, mixed> */
+    private function buildEnvelope(Request $request, bool $window): array
+    {
+        return match ($request->path) {
+            '/api/meta' => $this->metaEnvelope(),
+            '/api/manifest' => $this->manifestEnvelope(),
+            '/api/projects' => $this->projectsEnvelope(),
+            '/api/types' => $this->typesEnvelope($request),
+            '/api/documents' => $this->documentsEnvelope($request, $window),
+            '/api/document' => $this->documentEnvelope($request, $window),
+            '/api/records' => $this->recordsEnvelope($request, $window),
+            '/api/record' => $this->recordEnvelope($request, $window),
+            default => throw new PanelException('panel.not_found', 'Маршрут не найден', 404),
+        };
+    }
+
+    /** @return array<string, mixed> */
+    private function metaEnvelope(): array
+    {
+        $status = $this->bridge->run(['index', 'status'], ['window' => false]);
+        $digest = $status['data']['result']['corpus_digest'] ?? null;
+        return $this->wrap([
+            'command' => 'panel.meta',
+            'php' => PHP_VERSION,
+            'root' => $this->bridge->root(),
+            'project' => $this->bridge->project(),
+            'readonly' => $this->bridge->readonly(),
+            'todoc_version' => null,
+            'corpus_digest' => is_string($digest) ? $digest : null,
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function manifestEnvelope(): array
+    {
+        $manifest = $this->manifest->build();
+        return $this->wrap([
+            'command' => 'panel.manifest',
+            'slots' => $manifest['slots'],
+            'errors' => $manifest['errors'],
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function projectsEnvelope(): array
+    {
+        $envelope = $this->bridge->run(['project', 'list'], ['window' => false]);
+        $items = $envelope['data']['result']['items'] ?? [];
+        return $this->wrap(['command' => 'panel.projects', 'items' => is_array($items) ? $items : []]);
+    }
+
+    /** @return array<string, mixed> */
+    private function typesEnvelope(Request $request): array
+    {
+        $kinds = ['dir_type', 'doc_type', 'entity_type', 'relation_type'];
+        $cursor = $request->queryParam('cursor');
+        $lists = [];
+        foreach ($kinds as $kind) {
+            $argv = ['types', 'list', '--kind', $kind, '--limit', '1000'];
+            if (is_string($cursor) && $cursor !== '') {
+                $argv[] = '--cursor';
+                $argv[] = $cursor;
+            }
+            $envelope = $this->bridge->run($argv, ['window' => false]);
+            $items = $envelope['data']['result']['items'] ?? [];
+            $lists[$kind] = is_array($items) ? $items : [];
+        }
+        // Счётчики документов/записей по типам (шаг 1 T3): один list + группировка
+        // --origin document (JSON-зеркала records/documents не задваивают счётчики).
+        $counts = [
+            'doc_type' => $this->countByType(['docs', 'list', '--origin', 'document'], 'doc_type'),
+            'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
+        ];
+        return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /**
+     * Группировка списка по полю типа: {тип: число} (для бейджей аккордеона).
+     *
+     * @param list<string> $argv
+     * @return array<string, int>
+     */
+    private function countByType(array $argv, string $field): array
+    {
+        $envelope = $this->bridge->run($argv, ['window' => true]);
+        $items = $envelope['data']['result']['items'] ?? [];
+        if (!is_array($items)) {
+            return [];
+        }
+        /** @var array<string, int> $counts */
+        $counts = [];
+        foreach ($items as $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+            $type = $item[$field] ?? null;
+            if (is_string($type) && $type !== '') {
+                $counts[$type] = ($counts[$type] ?? 0) + 1;
+            }
+        }
+        return $counts;
+    }
+
+    /** @return array<string, mixed> */
+    private function documentsEnvelope(Request $request, bool $window): array
+    {
+        $argv = ['docs', 'list'];
+        $docType = $request->queryParam('doc_type');
+        if (is_string($docType) && $docType !== '') {
+            $argv[] = '--doc-type';
+            $argv[] = $docType;
+        }
+        $query = $request->queryParam('query');
+        if (is_string($query) && $query !== '') {
+            $argv[] = '--query';
+            $argv[] = $query;
+        }
+        $argv[] = '--origin';
+        $argv[] = 'document';
+        return $this->listEnvelope($argv, $request, $window, 'panel.documents');
+    }
+
+    /** @return array<string, mixed> */
+    private function documentEnvelope(Request $request, bool $window): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $envelope = $this->bridge->run(
+            ['docs', 'read', '--id', $id],
+            ['window' => $window],
+        );
+        return $this->wrap(['command' => 'panel.document'] + ($envelope['data'] ?? []));
+    }
+
+    /** @return array<string, mixed> */
+    private function recordsEnvelope(Request $request, bool $window): array
+    {
+        $argv = ['records', 'list'];
+        $entityType = $request->queryParam('entity_type');
+        if (is_string($entityType) && $entityType !== '') {
+            $argv[] = '--entity-type';
+            $argv[] = $entityType;
+        }
+        return $this->listEnvelope($argv, $request, $window, 'panel.records');
+    }
+
+    /** @return array<string, mixed> */
+    private function recordEnvelope(Request $request, bool $window): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $envelope = $this->bridge->run(
+            ['records', 'read', '--id', $id],
+            ['window' => $window],
+        );
+        return $this->wrap(['command' => 'panel.record'] + ($envelope['data'] ?? []));
+    }
+
+    /**
+     * Общий список: limit/cursor/fields поверх готовых argv (обе стороны окна).
+     *
+     * @param list<string> $argv
+     * @return array<string, mixed>
+     */
+    private function listEnvelope(array $argv, Request $request, bool $window, string $command): array
+    {
+        $limit = $request->queryParam('limit');
+        $argv[] = '--limit';
+        $argv[] = is_numeric($limit) ? (string) (int) $limit : '50';
+        $cursor = $request->queryParam('cursor');
+        if (is_string($cursor) && $cursor !== '') {
+            $argv[] = '--cursor';
+            $argv[] = $cursor;
+        }
+        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        return $this->wrap(['command' => $command] + ($envelope['data'] ?? []));
+    }
+
+    /**
+     * POST /api/rpc {tab, op, params?, token?}: единая точка операций вкладок (§4.1).
+     * kind=read → bridge.run; kind=mutate без token → mutatePreview (одноразовый
+     * panel.token в ответе); с token → mutateApply (D14).
+     */
+    private function rpcEnvelope(Request $request): void
+    {
+        $body = $request->body ?? [];
+        $tabId = is_string($body['tab'] ?? null) ? $body['tab'] : '';
+        $opName = is_string($body['op'] ?? null) ? $body['op'] : '';
+        if ($tabId === '' || $opName === '') {
+            Response::error('panel.rpc_invalid', 'Ожидаются поля tab и op', 400);
+            return;
+        }
+        $manifest = $this->manifest->build();
+        $node = $this->manifest->findNode($manifest['slots'], $tabId);
+        if ($node === null) {
+            Response::error('panel.tab_unknown', 'Вкладка не найдена: ' . $tabId, 404);
+            return;
+        }
+        $op = $node['ops'][$opName] ?? null;
+        if (!is_array($op)) {
+            Response::error('panel.op_unknown', 'Операция не объявлена: ' . $opName, 404);
+            return;
+        }
+        $params = is_array($body['params'] ?? null) ? $body['params'] : [];
+        $token = is_string($body['token'] ?? null) ? $body['token'] : null;
+
+        if ($op['kind'] === 'mutate') {
+            $envelope = $this->mutateEnvelope($op, $params, $token);
+            Response::json($envelope);
+            return;
+        }
+        $argv = $this->buildOpArgv($op, $params);
+        $result = $this->bridge->run($argv, ['window' => $op['window']]);
+        Response::json($result);
+    }
+
+    /**
+     * @param array<string, mixed> $op
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    private function mutateEnvelope(array $op, array $params, ?string $token): array
+    {
+        if (is_string($token) && $token !== '') {
+            return $this->bridge->mutateApply($token);
+        }
+        $envelope = $this->bridge->mutatePreview($this->buildOpArgv($op, $params));
+        return $envelope;
+    }
+
+    /**
+     * argv операции + параметры: {name: value} → [name, value] после фиксированного
+     * префикса argv; имя параметра с префиксом '--' передаётся как флаг.
+     *
+     * @param array<string, mixed> $op
+     * @param array<string, mixed> $params
+     * @return list<string>
+     */
+    private function buildOpArgv(array $op, array $params): array
+    {
+        /** @var list<string> $argv */
+        $argv = $op['argv'];
+        foreach ($params as $name => $value) {
+            if ($value === null || $value === false || $value === '') {
+                continue;
+            }
+            if ($value === true) {
+                $argv[] = str_starts_with((string) $name, '--') ? (string) $name : '--' . $name;
+                continue;
+            }
+            if (is_array($value)) {
+                $value = implode(',', array_map('strval', $value));
+            }
+            $argv[] = str_starts_with((string) $name, '--') ? (string) $name : '--' . $name;
+            $argv[] = (string) $value;
+        }
+        return $argv;
+    }
+
+    /** @return array<string, mixed> */
+    private function wrap(array $result): array
+    {
+        return [
+            'schema_version' => 2,
+            'ok' => true,
+            'data' => [
+                'meta' => ['command' => $result['command']],
+                'result' => $result,
+            ],
+            'diagnostics' => [],
+            'next_actions' => [],
+            'guidance' => ['profile' => 'ru', 'mode' => 'compact', 'items' => []],
+        ];
+    }
+
+    private function requireParam(Request $request, string $name): string
+    {
+        $value = $request->queryParam($name);
+        if (!is_string($value) || $value === '') {
+            throw new PanelException(
+                'panel.param_required',
+                sprintf('Обязательный query-параметр %s отсутствует', $name),
+                400,
+            );
+        }
+        return $value;
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "center.overview",
+  "slot": "center",
+  "title": "Обзор",
+  "kind": "overview",
+  "order": 10,
+  "description": "Конверт docs read выбранной сущности (W4)",
+  "ops": [{ "op": "read", "argv": ["docs", "read"], "kind": "read", "window": true }]
+}

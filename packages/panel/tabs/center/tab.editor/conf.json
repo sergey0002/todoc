@@ -1,0 +1,9 @@
+{
+  "id": "center.editor",
+  "slot": "center",
+  "title": "Редактор",
+  "kind": "editor",
+  "order": 20,
+  "description": "Textarea + preview→apply (D14, W4)",
+  "ops": [{ "op": "save", "argv": ["docs", "edit"], "kind": "mutate", "window": true }]
+}

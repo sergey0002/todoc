@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.diagnostics",
+  "slot": "left",
+  "title": "Диагностики",
+  "kind": "placeholder",
+  "order": 110,
+  "description": "Подключается в W8"
+}

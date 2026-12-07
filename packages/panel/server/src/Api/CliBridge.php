@@ -125,6 +125,21 @@ final class CliBridge
         return $envelope;
     }
 
+    public function root(): string
+    {
+        return $this->root;
+    }
+
+    public function project(): string
+    {
+        return $this->project;
+    }
+
+    public function readonly(): bool
+    {
+        return $this->readonly;
+    }
+
     /** @param list<string> $argv */
     private function isMutationArgv(array $argv): bool
     {

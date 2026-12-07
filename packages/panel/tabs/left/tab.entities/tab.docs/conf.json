@@ -1,0 +1,25 @@
+{
+  "id": "left.entities.docs",
+  "slot": "left",
+  "title": "Документы",
+  "kind": "list",
+  "order": 10,
+  "ops": [
+    {
+      "op": "list",
+      "argv": [
+        "docs",
+        "list"
+      ],
+      "kind": "read",
+      "window": true
+    }
+  ],
+  "params": [
+    {
+      "name": "--doc-type",
+      "type": "choice",
+      "choices_from": "types.doc_type"
+    }
+  ]
+}
