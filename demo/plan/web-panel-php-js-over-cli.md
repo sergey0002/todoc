@@ -1,0 +1,387 @@
+---
+id: doc:plan/web-panel-php-js-over-cli.md
+title: "Веб-панель todoc: отдельный проект panel/ на PHP 8.5 + JS поверх CLI — обзор, редактор, граф связей"
+doc_type: plan
+lang: ru
+created: 2026-12-07
+updated: 2026-12-07
+status: in_progress
+tags: [plan, web-panel, php, javascript, cli, graph, editor, ide]
+related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]]"]
+---
+
+# Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI
+
+> **Исполнителю (агенту):** план самодостаточен — читай его, а не историю сессии.
+> Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же
+> коммите, который делает шаг. Начинай всегда с первого неотмеченного.
+> Отклонения — в §8, открытое с пользователем — в §9 (DESIGN-вопросы).
+
+**Цель:** отдельный проект `panel/` в корне репозитория — веб-панель поверх CLI todoc
+(обзор всех сущностей датасета, текстовый редактор, граф связей), которая запускается
+одной командой на любой машине с PHP 8.5 CLI и Python 3.11+ и не является
+обязательной для работы todoc.
+
+**Спека:** этот план (проект новый, спеки-идеи в датасете нет; конституция
+[plan/constitution.md](constitution.md), контракт CLI [../notes/agent-contract.md](../notes/agent-contract.md),
+справочник CLI [../state/03-cli-reference.md](../state/03-cli-reference.md), контракт конверта [../state/03-cli-reference.md](../state/03-cli-reference.md)).
+
+**Стек:** backend PHP 8.5 CLI SAPI (встроенный сервер `php -S`, **ноль** composer-зависимостей:
+ext-json, ext-mbstring, ext-iconv — всё штатное); лаунчер `panel/run.py` на Python 3.11+
+(только stdlib: находит PHP, поднимает сервер, печатает URL); frontend — vanilla JS
+(ES-модули, без npm/сборки), единственная внешняя JS-библиотека — **vis-network**
+(vendored одним файлом в `panel/assets/vendor/`) для графа связей.
+
+**Суть простыми словами:** открыть датасет todoc в браузере как IDE: слева дерево всех
+сущностей по типам, в центре вкладки — обзор, редактор и граф связей выбранной сущности,
+справа инспектор контекста, снизу вывод CLI и диагностики. Панель ничего не знает о
+файлах датасета — она вызывает CLI todoc и рисует его JSON-конверты.
+
+**Зачем сейчас:** CLI-аудит завершён (130/130 команд проверены, BUG-086…102 зафиксированы),
+поверхность стабильна и документирована — самое время строить потребителя этой поверхности.
+Панель = «вторая витрина» датасета для человека, CLI остаётся витриной агента.
+
+**На выходе:** команда `python3 panel/run.py --root /path/to/dataset` поднимает локальную
+панель; полный просмотр всех типов сущностей; безопасное редактирование через
+preview→apply с CAS; граф связей с фильтром по типам; readonly-режим.
+
+**Не делаем:** прямые чтения/записи файлов датасета мимо CLI; авторизацию/мультипользователя;
+npm/webpack-сборку; серверные шаблоны и рендеринг HTML на PHP (только JSON API + статика);
+мобильную вёрстку (desktop-first); изменение кода ядра `src/todoc`; замену CLI для агентов;
+SQLite/БД.
+
+## 1. Критерии успеха
+
+1. `python3 panel/run.py --root <DATASET>` на чистой машине (PHP 8.5 CLI + Python 3.11+)
+   поднимает панель на `127.0.0.1:<port>`; `run.py --selfcheck` проверяет окружение
+   и выводит отчёт (php версии, cli доступен, root валиден, порт свободен).
+2. В левом аккордеоне видны **все** типы из датасета динамически (`types list`):
+   doc_type (34 в demo), dir_type (27), entity_type (26), relation_type (18) — плюс
+   разделы флоу/очереди/скилы/журнал/диагностики; создание нового типа через
+   `types create` сразу появляется в панели без изменения кода панели.
+3. Центральные табы на выбранной сущности: «Обзор», «Граф связей» (все связи с
+   фильтром по relation_type; клик по узлу открывает соседа новой вкладкой),
+   «Редактор» (textarea; сохранение = preview конверт → кнопка Apply с CAS `--if-hash`),
+   «История» (log/show/diff по пути). Сквозной сценарий: открыть `doc:home` →
+   отредактировать → preview → apply → прочитать → история содержит событие →
+   revert через панель — и `validate --root demo --all` остаётся 0 диагностик.
+4. Все записи панели — только через мутаторы CLI с превью; `readonly: true` в
+   `panel/config.json` скрывает Apply; попытка mutate в readonly — честная ошибка.
+
+## 2. Вне скоупа
+
+- Любой доступ к файлам датасета напрямую (PHP fopen/сканирование demo/) — только CLI.
+- Правки ядра todoc (`src/`, `packages/`) ради панели; если CLI-поверхности не хватает —
+  фиксировать ограничение в §8, не патчить ядро в этом плане.
+- Авторизация, HTTPS, сетевой режим (только 127.0.0.1), несколько датасетов одновременно.
+- Сборка JS (npm/webpack/vite), TypeScript, server-side rendering.
+- Мобильная/планшетная вёрстка; drag-n-drop файлов; загрузка картинок.
+- Переписывание журнала/истории мимо `log`/`show`/`revert`; пакетные мутации (SDK batch
+  plan) в v1 — отдельное расширение после v1.
+- Windows-харнесс в v1: панель должна **запускаться** на Windows/WSL, но full-приёмка
+  Windows отложена до закрытия BUG-030/BUG-032 (UnicodeEncodeError, backslash-пути) —
+  см. риски.
+
+## 3. Глобальные ограничения
+
+- PHP **8.5** (пользовательское требование), только CLI SAPI + встроенный сервер `php -S`.
+- Python **3.11+**, только stdlib в `run.py`.
+- Ноль composer/npm-зависимостей; vendored vis-network — единственный внешний JS-файл.
+- Клиентские вызовы CLI — argv-массивом через `proc_open`/`escapeshellarg` (без shell-строки).
+- Тонкие слои: router.php ≤ ~200 строк; контроллеры без бизнес-логики; вся «умность» — в
+  CliBridge и во фронтенде.
+- Правила датасета не нарушаются: панель не пишет в `demo/` и не меняет `created/updated`
+  руками — только CLI-мутаторы.
+- Кодировка UTF-8 end-to-end; пути в JSON — POSIX-слэши.
+- Тесты todoc после задач не ломаются (панель не трогает `src/`), гейты репозитория
+  (validate 0, linkcheck, pytest 100%) остаются зелёными — панель живёт в `panel/`.
+
+## 4. Архитектура и файловая карта
+
+Подход: панель — **клиент CLI**, а не второй движок. PHP-сервер принимает REST-вызовы
+фронтенда, транслирует их в argv `tools/todoc` (или `python3 -m todoc`), парсит JSON-конверт
+и отдаёт его как есть (плюс служебные поля панели). Кэш ответов чтения ключом
+`corpus_digest` (из `index status`) — панель не отстаёт от датасета и не пересканирует без нужды.
+Фронтенд — одностраничник на ES-модулях: CSS-grid layout «IDE», hash-роутер, компоненты
+без фреймворка.
+
+```
+panel/
+  run.py                      # лаунчер: selfcheck окружения, поиск php>=8.5, запуск php -S, URL в stdout
+  config.json                 # { "todoc_cli": "../tools/todoc", "root": null, "port": 8765, "readonly": false, "cli_timeout_s": 60 }
+  server/
+    router.php                # front controller: маршруты /api/*, отдача статики assets/
+    src/
+      Autoload.php            # мини-автолоадер (PSR-4 по префиксу Panel\)
+      Http/Request.php        # метод, путь, query, body(JSON), raw
+      Http/Response.php       # json($envelope, $status), статика с mime
+      Api/Controller.php      # диспетчер маршрутов -> методы, ловит PanelException
+      Api/CliBridge.php       # exec argv -> конверт; таймаут; readonly-фильтр мутаторов; canonical root
+      Api/Cache.php           # key=(root,corpus_digest,argv); инвалидация при смене digest
+      Api/PanelException.php  # {code,message,status} поверх конверта CLI
+  assets/
+    index.html                # разметка layout (top/left/center/right/bottom)
+    css/panel.css             # CSS grid, тема, вкладки, аккордеон
+    js/main.js                # загрузка, hash-роутер, state
+    js/api.js                 # fetch-обёртка /api/*, обработка конверта (ok/diagnostics/guidance)
+    js/layout/topbar.js       # root-селектор, digest-индикатор, validate-бейдж, поиск, readonly
+    js/layout/accordion.js    # левое меню: динамические секции из реестра типов
+    js/layout/tabs.js         # центральные вкладки сущности (Открыть/переиспользовать по id)
+    js/layout/inspector.js    # правый блок (фаза T7)
+    js/layout/output.js       # нижняя панель: вывод CLI + диагностики (фаза T8)
+    js/views/overview.js      # таб «Обзор»
+    js/views/editor.js        # таб «Редактор» (textarea, preview, apply с CAS)
+    js/views/graph.js         # таб «Граф связей» (vis-network, фильтры)
+    js/views/history.js       # таб «История» (log/show/diff/revert)
+    js/views/record.js        # JSON-записи (records read/edit)
+    js/views/queue.js         # work_queue: дерево шагов/попыток (v1.5)
+    vendor/vis-network.min.js # vendored, единственная внешняя либа
+  README.md                   # запуск, требования, скриншоты, конфиг, безопасность
+```
+
+API контракты (все ответы — конверт CLI + `panel` блок): `GET /api/meta`,
+`GET /api/types`, `GET /api/tree`, `GET /api/documents?doc_type&query&limit&cursor`,
+`GET /api/document?id`, `POST /api/document.save {id, content, expected_hash}`,
+`GET /api/records?entity_type&cursor`, `GET /api/record?id`, `POST /api/record.save`,
+`GET /api/relations?from&depth`, `GET /api/relations/graph?from&types&depth`,
+`GET /api/log?path&limit`, `GET /api/show?path&rev`, `POST /api/revert {path, rev}`,
+`GET /api/validate`, `GET /api/stale`, `GET /api/flows`, `GET /api/queues?id`,
+`GET /api/skills`, `GET /api/search?query&tag`. Мутаторы всегда двухфазные:
+`POST /api/mutate.preview {argv...}` → конверт preview (содержит expected_hash/plan_hash)
+→ `POST /api/mutate.apply {argv..., token}` (Apply только с токеном из preview той же сессии).
+
+## 5. Задачи
+
+### Задача 1: Каркас проекта и лаунчер `run.py`
+
+**Файлы:**
+- Create: `panel/run.py`, `panel/config.json`, `panel/README.md`, `panel/server/router.php`, `panel/server/src/Autoload.php`
+
+**Интерфейсы:**
+- Produces: `python3 panel/run.py --root R [--port P] [--no-browser]` — печатает
+  `PANEL_URL=http://127.0.0.1:P`; `--selfcheck` — отчёт окружения (exit 0/1).
+
+- [ ] **Шаг 1:** `run.py --selfcheck` печатает: версию Python, наличие `php` в PATH и его
+  major.minor (требование ≥ 8.5), доступность CLI todoc (`tools/todoc --version`),
+  валидность `--root` (через `todoc status --root R`), свободный порт. Ошибки — понятным
+  текстом, exit 1.
+- [ ] **Шаг 2:** лаунчер поднимает `php -S 127.0.0.1:P panel/server/router.php` (argv-массив,
+  без shell), ждёт готовности (TCP probe), печатает PANEL_URL, корректно завершается по
+  Ctrl+C (SIGTERM потомку).
+- [ ] **Шаг 3:** router.php отдаёт `GET /api/meta` → конверт с `{php, todoc_version, root,
+  corpus_digest, readonly}`; `GET /` → заглушка index.html.
+- [ ] **Шаг 4:** приёмка: `--selfcheck` exit 0 на этой машине; панель открывается в браузере;
+  Ctrl+C гасит сервер (не оставляет осиротевший процесс).
+
+### Задача 2: CliBridge — мост к CLI с кэшем и readonly
+
+**Файлы:**
+- Create: `panel/server/src/Api/CliBridge.php`, `Api/Cache.php`, `Api/PanelException.php`
+
+**Интерфейсы:**
+- Produces: `CliBridge::run(array $argv): array` — конверт CLI; `::mutatePreview/::mutateApply`
+  с токеном; `Cache::get/set(root,digest,argv)`.
+
+- [ ] **Шаг 1:** `run()` собирает `['tools/todoc', ...argv, '--root', root, '--output', 'json']`,
+  `proc_open` без shell, таймаут из конфига, парсинг JSON, при не-JSON stdout —
+  PanelException `cli.unparseable` с фрагментом вывода (защита от BUG-086-подобных
+  дескрипторов: `meta.command` в ответе обязано соответствовать запрошенному —
+  иначе трактуем как ошибку моста).
+- [ ] **Шаг 2:** readonly: если `config.readonly` — любой argv мутатора (`--apply`) отвергается
+  на мосту (`panel.readonly`) ещё до exec.
+- [ ] **Шаг 3:** кэш: перед чтением — `index status` (кэшируется по mtime `CURRENT.json`);
+  если digest не сменился — отдаём кэш; любая мутация сбрасывает кэш целиком.
+- [ ] **Шаг 4:** приёмка: 10 повторных `GET /api/documents` быстрее первого (кэш работает);
+  правка файла + `sync` меняет digest → кэш пересобирается; readonly блокирует apply.
+
+### Задача 3: Динамический реестр типов и левый аккордеон (полный охват)
+
+**Файлы:**
+- Create: `panel/server/src/Api/Controller.php` (маршруты types/documents/records), `assets/js/layout/accordion.js`, `assets/js/main.js`, `assets/css/panel.css`, `assets/index.html`
+
+**Интерфейсы:**
+- Consumes: Задача 2 (CliBridge). Produces: `GET /api/types` (агрегат 4 списков + счётчики),
+  левый аккордеон с секциями.
+
+- [ ] **Шаг 1:** `GET /api/types` = `types list --kind dir_type|doc_type|entity_type|relation_type`
+  (+`--limit 1000` и курсор при усечении) + счётчики документов по типам (`docs list` totals
+  по doc_type, records totals по entity_type).
+- [ ] **Шаг 2:** layout: CSS grid `top / left / center / right / bottom`; аккордеон рендерится
+  из `/api/types` **динамически** (секции: Документы по типам, Записи по типам, Типы папок,
+  Типы связей, Флоу, Очереди, Скилы, Журнал, Диагностики, Теги) — это ответ на «охватить все»:
+  панель не хардкодит типы, новые появляются сами.
+- [ ] **Шаг 3:** клик по типу — ленивый список сущностей (`docs list --doc-type X` /
+  `records list --entity-type X`) с пагинацией-курсором, поиском внутри секции и счётчиком total.
+- [ ] **Шаг 4:** приёмка на demo: секция «Документы по типам» содержит все 34 doc_type с
+  числами (moc 1, bug_report 101+…); `types create` нового типа в CLI → после refresh
+  панели тип виден; курсор-пагинация в длинных списках (bugs > 100).
+
+### Задача 4: Центральные табы: «Обзор» и «Редактор» с preview→apply (CAS)
+
+**Файлы:**
+- Create: `assets/js/layout/tabs.js`, `assets/js/views/overview.js`, `assets/js/views/editor.js`, `assets/js/api.js`
+- Modify: `panel/server/src/Api/Controller.php` (маршруты document/record read+save)
+
+**Интерфейсы:**
+- Consumes: Задача 2/3. Produces: `POST /api/mutate.preview`, `POST /api/mutate.apply`.
+
+- [ ] **Шаг 1:** выбор сущности из аккордеона открывает вкладку (id-ключ вкладки, переиспользуется
+  при повторном выборе; закрытие крестиком; активная вкладка — underline).
+- [ ] **Шаг 2:** «Обзор»: конверт `docs read --id` (title/status/tags/headings/related/mentions,
+  контент с подсветкой markdown-разметки простым рендером, ссылки-соседи кликабельны).
+- [ ] **Шаг 3:** «Редактор»: textarea с полным текстом файла (`show --path`/контент из read);
+  «Сохранить» = `docs edit`/`tags set` preview → показать конверт (expected_hash, план) и diff
+  (простой построчный) → кнопка Apply c `--if-hash` токеном; при `write.hash_mismatch` —
+  предложение перечитать.
+- [ ] **Шаг 4:** записи (entity_type): «Обзор» показывает JSON записи, «Редактор» — патч-режим
+  (поля записи) через `records edit --patch-file`; JSON.pretty-просмотр.
+- [ ] **Шаг 5:** приёмка: сквозной сценарий из §1.3 выполняется в браузере end-to-end;
+  `validate --all` = 0; в `log --path` появилось ровно одно событие; CAS-конфликт
+  (второй вкладкой) даёт честную ошибку без порчи.
+
+### Задача 5: Таб «Граф связей» (vis-network, фильтр по типам связей)
+
+**Файлы:**
+- Create: `assets/js/views/graph.js`, `assets/vendor/vis-network.min.js` (vendored)
+- Modify: `panel/server/src/Api/Controller.php` (`/api/relations/graph`)
+
+**Интерфейсы:**
+- Consumes: `relations graph --from --depth`, `relations tree`, `types list --kind relation_type`.
+
+- [ ] **Шаг 1:** скачать/положить в `panel/assets/vendor/` однофайловый билд vis-network
+  (UMD, без зависимостей на npm-рантайм); лицензия MIT — отметить в README.
+- [ ] **Шаг 2:** `GET /api/relations/graph?from=<id>&depth=N&types=<filter>`: конверт CLI в
+  узлы/рёбра vis-network: узлы — сущности (иконка/цвет по типу: doc_type/entity_type),
+  рёбра — relation_type (label + цвет из палитры по типу связи).
+- [ ] **Шаг 3:** таб «Граф»: панель фильтров сверху (чекбоксы relation_type, глубина 1–3,
+  «входящие/исходящие/оба»), клик по узлу — открыть сущность новой вкладкой, hover —
+  подсказка (title/path), зум/перетаскивание штатные.
+- [ ] **Шаг 4:** приёмка: граф `term:data-root` (глубина 2) содержит витрину glossary и
+  связанные документы; фильтр по одному relation_type оставляет только его рёбра;
+  клик по узлу открывает корректную сущность; на `doc:home` (много mentions) граф
+  не подвисает (лимит узлов с предупреждением).
+
+### Задача 6: Таб «История» — log/show/diff/revert
+
+**Файлы:**
+- Create: `assets/js/views/history.js`
+- Modify: `panel/server/src/Api/Controller.php` (`/api/log`, `/api/show`, `POST /api/revert`)
+
+**Интерфейсы:**
+- Consumes: `log --path`, `show --path <rev>`, `diff`, `revert --path <REV> --apply --if-hash`.
+
+- [ ] **Шаг 1:** лента событий по пути (kind/actor/at/rev), выбор ревизии → show контент;
+  diff между двумя ревизиями (A/B селекторы).
+- [ ] **Шаг 2:** revert: кнопка «Откатить к этой ревизии» — превью плана (кто knows BUG-100:
+  при range_conflict предупреждение показывается крупно и требует подтверждения),
+  apply с CAS; после revert — перезагрузка вкладок сущности и кэша.
+- [ ] **Шаг 3:** приёмка: откат правки из Задачи 4 через панель возвращает байты файла
+  (проверка sha256 через CLI `show`); известные ограничения BUG-092/093 видны в UI
+  как подсказки «для файлов вне git-бэкенда откат может быть недоступен».
+
+### Задача 7: Правый блок — инспектор контекста (предложение, согласовать в §9)
+
+**Файлы:**
+- Create: `assets/js/layout/inspector.js`
+- Modify: `panel/server/src/Api/Controller.php` (`/api/inspector?id` — агрегат)
+
+**Интерфейсы:**
+- Produces: агрегат выбранной сущности: mentions (из read), relations соседей, tags,
+  stale-диагностики этого пути (`stale` фильтр по path), next_actions последнего конверта.
+
+- [ ] **Шаг 1:** агрегатный маршрут одним CLI-пакетом (3–4 вызова) с кэшем.
+- [ ] **Шаг 2:** правый блок: карточки «Упоминания», «Связи», «Теги», «Дрейф»,
+  «Что дальше» (next_actions кликабельны → подсветка соответствующего действия).
+- [ ] **Шаг 3:** приёмка: для `term:data-root` правый блок показывает упоминание в
+  `exports/rasa-glossary.md` и dreyf-диагностику после правки зависимости (GT-сценарий аудита).
+
+### Задача 8: Нижняя панель — вывод CLI и диагностики (предложение, согласовать в §9)
+
+**Файлы:**
+- Create: `assets/js/layout/output.js`
+- Modify: `panel/server/src/Api/Controller.php` (журнал вызовов моста в конверт `panel.calls`)
+
+**Интерфейсы:**
+- Produces: вкладки «Вывод» (argv→статус→длительность→диагностики, фильтр по ошибкам,
+  раскрытие конверта), «Диагностики» (validate --all + stale сводка; клик по строке
+  открывает сущность).
+
+- [ ] **Шаг 1:** мост пишет журнал вызовов (кольцевой буфер 200), фронтенд рисует обе вкладки.
+- [ ] **Шаг 2:** приёмка: намеренный CAS-конфликт виден во «Выводе» как error-конверт;
+  «Диагностики» повторяют таблицу validate с кликабельными путями.
+
+### Задача 9: Запуск везде + документация
+
+**Файлы:**
+- Modify: `panel/run.py` (Windows-совместимость), `panel/README.md`, `demo/HOME.md`, `demo/notes/agent-contract.md`
+
+**Интерфейсы:**
+- Consumes: всё выше.
+
+- [ ] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; кодировка
+  stdout UTF-8 (учитывая BUG-030: принудительно `PYTHONIOENCODING=utf-8` потомку PHP
+  на Windows); поиск CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
+- [ ] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
+  без авторизации — не выставлять наружу), ограничение Windows (см. риски).
+- [ ] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
+  «Веб-панель»), абзац в notes/agent-contract.md: панель — человеческая витрина,
+  агенты продолжают работать CLI.
+- [ ] **Шаг 4:** приёмка: selfcheck на Linux (эта машина) — зелёный; сценарий §1.3
+  повторно на свежем порту; `validate --all`=0; linkcheck демо не тронут (новые ссылки
+  из HOME — в гейтах коммита).
+
+### Задача 10 (v1.5, за скоупом первой волны): очереди/флоу-виды и «терминал»
+
+- [ ] Вид work_queue: дерево steps/попыток, статусы, `queues next` (кнопка «что брать»).
+- [ ] Вид agent_flow: пошаговый проход `flows step` с квизом из GUI.
+- [ ] Нижняя вкладка «Терминал»: произвольные read-only CLI-команды с выбором из списка
+  (мутации — только через штатные формы Apply).
+- [ ] Явно вне задачи: экспорт/импорт, тёмная тема — по остаточному принципу.
+
+## 6. Definition of Done
+
+- [ ] Все задачи 1–9 отмечены; приёмочные сценарии каждой выполнены и записаны в §8.
+- [ ] `python3 panel/run.py --selfcheck` exit 0; панель работает против копии demo.
+- [ ] Сквозной сценарий §1.3 в браузере end-to-end без ошибок в консоли.
+- [ ] `validate --root demo --all` = 0; `tools/linkcheck.py` 0 битых; полный pytest+coverage
+  репозитория 100% (панель не влияет, но гейт обязателен).
+- [ ] panel/README.md полный; в demo/HOME.md есть раздел панели; BUG-030/032 упомянуты
+  как блокеры Windows-приёмки.
+- [ ] Ноль composer/npm-зависимостей подтверждён (нет vendor-манифестов, только vendored vis-network).
+
+## 7. Риски и митигации
+
+| Риск | В×В | Митигация |
+|---|---|---|
+| BUG-030/BUG-032 (Windows Unicode/backslash) ломают панель на Windows | С×В | v1: Linux/macOS/WSL-приёмка; на Windows — честное предупреждение selfcheck; фиксы репортов — предусловие Windows-фазы |
+| BUG-086 (неполный вызов → ok:true дескриптор) маскирует ошибки моста | С×В | Мост сверяет `meta.command` конверта с запрошенным; несоответствие → `cli.unparseable` |
+| BUG-093/BUG-100 (revert-ловушки) через GUI | С×С | История: крупное подтверждение, показ range_conflict, подсказки об ограничениях; рекомендация git-бэкенда |
+| Производительность чтений на 566+ доков (validate/scan) | С×С | Кэш по corpus_digest; тяжёлые агрегаты — по кнопке «обновить», не на каждый рендер |
+| Кириллические slug-пути (сложные URL) | В×Н | Клиент/сервер обмениваются `doc:<path>` id; URL — base64url/hash-часть |
+| Дрейф CLI-контракта сломает панель | Н×В | Панель зависит только от документированной поверхности (справочник + конверт); smoke-скрипт `panel/tools/smoke.sh` по критичным маршрутам после обновления todoc |
+| Осиротевшие php-процессы после падения лаунчера | Н×С | run.py пишет pid-файл, при старте предлагает убить прошлый; selfcheck проверяет занятый порт |
+
+## 8. Прогресс и отклонения
+
+- План создан 2026-12-07 (аудит CLI завершён, PR #180–182 влиты). Задачи 1–10 не начаты.
+- Отклонений нет.
+
+## 9. Открытые DESIGN-вопросы (обсуждение с владельцем)
+
+- **D1 Правый блок.** Предложение: инспектор сущности (упоминания/связи/теги/дрейф/
+  next_actions). Альтернативы: мини-карта датасета; предпросмотр markdown WYSIWYG.
+  Решение: ☐ согласовать.
+- **D2 Нижняя панель.** Предложение: «Вывод CLI» + «Диагностики» (+ «Терминал» в v1.5).
+  Альтернатива: превью предпросмотра рендера markdown внизу (как в IDE «Preview»).
+  Решение: ☐ согласовать.
+- **D3 Граф-либа.** Предложение: vis-network (один файл, простое API, слоёные layout,
+  достаточно для ≤200 узлов). Альтернатива: cytoscape.js (мощнее layout-алгоритмы,
+  чуть выше порог входа). Решение: ☐ vis-network по умолчанию, интерфейс-адаптер
+  оставляет замену дешёвой.
+- **D4 Полный охват левого меню.** Предложение: да — динамический реестр всех типов +
+  6 сервисных секций (флоу/очереди/скилы/журнал/диагностики/теги). Если что-то режем —
+  в v1, остальное в v1.5. Решение: ☐ согласовать.
+- **D5 Доступ.** Только 127.0.0.1, без авторизации; порт 8765 по умолчанию, конфигурируемый.
+  Решение: ☐ согласовать.
+- **D6 Правка записей.** Предложение: патч-режим (как `records edit`) вместо свободного
+  JSON-редактирования — безопаснее при схемах entity. Решение: ☐ согласовать.
