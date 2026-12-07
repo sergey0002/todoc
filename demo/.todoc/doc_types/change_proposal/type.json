@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "type_id": "change_proposal",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Предложение изменения (proposal.md в changes/<slug>/): зачем меняем и что затронем. Создаётся командой change open; не для идей (idea), планов (plan) и неподтверждённых утверждений (note).",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Суть"
+  ],
+  "prompts": {
+    "read": "prompts/read.md",
+    "create": "prompts/create.md",
+    "edit": "prompts/edit.md",
+    "delete": "prompts/delete.md"
+  }
+}

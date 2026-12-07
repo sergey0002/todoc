@@ -4,14 +4,14 @@
   "entity_type": "document",
   "title": "Очередь разборки входящих",
   "source_path": "projects/todoc/inbox/triage-queue.md",
-  "doc_type": "note",
+  "doc_type": "guide",
   "lang": "ru",
   "origin": "authored",
   "repo_source": "",
   "lines": 22,
   "tags": [
     "authored",
-    "note",
+    "guide",
     "ru"
   ],
   "relations": []

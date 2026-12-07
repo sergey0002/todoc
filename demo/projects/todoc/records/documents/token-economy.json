@@ -3,15 +3,15 @@
   "record_id": "document:token-economy",
   "entity_type": "document",
   "title": "Дисциплина token economy",
-  "source_path": "projects/todoc/notes/token-economy.md",
-  "doc_type": "note",
+  "source_path": "projects/todoc/references/token-economy.md",
+  "doc_type": "reference",
   "lang": "ru",
   "origin": "authored",
   "repo_source": "",
   "lines": 20,
   "tags": [
     "authored",
-    "note",
+    "reference",
     "ru"
   ],
   "relations": []

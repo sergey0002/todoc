@@ -79,4 +79,4 @@ Read-only команда `todoc plan portfolio --root KB [--project <slug>]` з�
 ## Связь с выпущенным CLI
 
 Общие статусы, диагностика и review-first операции выпущены. Команды планирования волн остаются в своей итерации.
-[Результаты выпуска](../../notes/unified-cli-release.md).
+[Результаты выпуска](../../reports/unified-cli-release.md).

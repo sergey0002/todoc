@@ -44,7 +44,7 @@ Capability-спека (OpenSpec + Spec Kit): пользовательские и
 ## Именование файла
 
 - Русский `title`, файл — на английском (слова-дефисы, латиница), канон:
-  `notes/agent-contract.md`; папка — по типу: flows/ (flow_doc), specs/ (spec_doc),
+  `references/agent-contract.md`; папка — по типу: flows/ (flow_doc), specs/ (spec_doc),
   reports/ (task_report и release_note).
 
 > **Метаданные:** `created` и `updated` во front matter ставит движок (`docs new`) — руками не заполнять. Заполни `tags` (2–8 kebab-тегов: папка + тип + тематические) и, если есть явные связи, `related`-wikilinks (`[[имя-без-.md]]`).

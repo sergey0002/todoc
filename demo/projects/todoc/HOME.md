@@ -23,7 +23,7 @@ tags: [moc, содержимого, датасета]
 `--project core`. Окно по умолчанию — `core`; для работы с этим проектом нужен `--project todoc`
 (или `TODOC_PROJECT=todoc`), `--all-projects` — только чтение. Окно задаёт
 `todoc project show|use|add|remove|focus`, списки группируются в `result.groups`, новые
-записи получают префикс проекта. Правила для агента — в [контракте CLI](notes/agent-contract.md),
+записи получают префикс проекта. Правила для агента — в [контракте CLI](references/agent-contract.md),
 реализация — [план мульти-проектного пространства](archive/plan/multi-project-workspace.md).
 
 | Проект | Что внутри |
@@ -40,19 +40,19 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1563 | 1083 |
+| проект `todoc` | 1566 | 1084 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1905** | **1322** |
+| **весь `demo/`** (`todoc status`) | **1908** | **1323** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
-| Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 94 |
+| Типы | 30 `dir_type`, 41 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 95 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3198 |
+| Тесты (`pytest --collect-only`) | 3215 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -134,8 +134,8 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Живая очередь работ: формат, попытки, привязки, скил и CLI](archive/plan/agent-flow-queue-implementation.md) — **исполнен и закрыт** (`status: done`, 12/12 задач; явное подтверждение пользователя 2026-11-29, слит PR #119): пакет `work_queue`, переходы и error policy, привязки, CAS/replay/recovery, CLI `todoc queues` (15 команд) с защитой от generic-записи, скил `process/queue-builder`, сквозные тесты жизненного цикла, документация и финальный аудит (все тесты матрицы и BUG-075–079 есть и проходят, покрытие 100%). Error policy: ветка исправления/вопрос/явный retry; успешные шаги повторяются добавлением новых. Очередь не требует agent_flow; task_ref только read-through, mandatory unverified conformance блокирует done.
 - [Границы индексации `.todocignore`, таксономия `snake_case` с папкой `state` и семантика архива `archive`](archive/plan/todocignore-state-and-archive-taxonomy.md) — **исполнен** (Задачи 1–10, Фазы 1–3, DoD 5/5; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-28): каскадный `.todocignore` (`pathspec>=1.0`, `74` вспомогательных файла скилов исключены из индекса `demo/`, `BUG-024` → `fixed`), `todoc ignore check` и `warning` на ссылки вне `skills/`, стандарт `1–2` слова `snake_case` (мягкий `warning` для старых типов, `error` для новых, `todoc types create`) + `dir_type: state` / `doc_type: state_doc` с переносом `demo/state/`, зарезервированный `dir_type: archive` с дефолтным скрытием архива `--scope active` в `docs` и `records` и OR-фильтром `--dir-type`.
 - [Настраиваемое логирование действий и вызовов CLI вне данных: `action_log` и `todoc trace`](archive/plan/action-logging-implementation.md) — **исполнен** (Задачи 1–6, DoD 8/8; fm **done**, закрыт по команде пользователя, 2026-11-28): уровни `off/error/warning/notice/all` (дефолт `notice` в `main()`), корреляция `TODOC_SESSION_ID`/`--session-id`, JSONL с ротацией в `~/.local/state/todoc/logs/` (`fail-open`) и CLI-группа `todoc trace tail/stats/clear`.
-- [Единый CLI: выпуск и приёмка](notes/unified-cli-release.md) — метаданные, фильтры, виды вывода и порты хранения.
-- [Исследование BUG‑022](archive/plan/metadata-overview-and-harness-efficiency.md) — исторический материал со статусом superseded. [Результаты приёмки](notes/unified-cli-release.md).
+- [Единый CLI: выпуск и приёмка](reports/unified-cli-release.md) — метаданные, фильтры, виды вывода и порты хранения.
+- [Исследование BUG‑022](archive/plan/metadata-overview-and-harness-efficiency.md) — исторический материал со статусом superseded. [Результаты приёмки](reports/unified-cli-release.md).
 - [Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах](archive/plan/direct-edit-and-sync.md) — **исполнен** (Задачи 1–5, DoD 7/7; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-26): ядро `sync_files` и команда `todoc sync`, защита автособираемых витрин (`"generated": true` + `guidance` `P15`), скрытие `.todoc/history/` из Git (`BUG-012` → `fixed`) и перевод всех правил, скилов и 56 типов на прямую правку + `todoc sync`.
 
 ### Хранилище скилов (`skills/`)
@@ -163,7 +163,7 @@ import`, оставлен на постоянку). Разделы описан�
 видны в дереве. Оглавление: `todoc skills tree --root demo`;
 тело: `todoc skills read --root demo --path <из дерева>`; диспетчер для
 платформ: `todoc skills attach`; импорт чужих: копия папки + validate или
-`todoc skills import`. Канон: [agent-contract → «Скилы»](notes/agent-contract.md).
+`todoc skills import`. Канон: [agent-contract → «Скилы»](references/agent-contract.md).
 
 ### Баг-репорты (`bugs/`, doc_type `bug_report`)
 
@@ -177,7 +177,7 @@ import`, оставлен на постоянку). Разделы описан�
 (статус `fixed`, строка-основание, перенос в архив, ссылки, `sync`). Архив скрыт из дефолтных
 выборок: `docs list --doc-type bug_report --scope archive|all`. Первый прогон 2026-12-07: закрыто
 16 репортов (BUG-086–092, BUG-098–106), в архив перенесено 95 (вместе с закрытыми ранее).
-Правила — [контракт CLI → «Баг-репорты: автозакрытие и архив»](notes/agent-contract.md#баг-репорты-автозакрытие-и-архив).
+Правила — [контракт CLI → «Баг-репорты: автозакрытие и архив»](references/agent-contract.md#баг-репорты-автозакрытие-и-архив).
 Аудит плана очередей: [BUG-075–079](archive/plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — обязательства реализации исполнены: пробы `bug_acceptance.py` дают `fixed` для всех пяти на `master`, репорты закрыты как `fixed` по подтверждению пользователя (2026-11-29).
 Сессия SDD-плана (2026-12-06): BUG-086–092 исправлены (коммит `54fedac`), пробы `bug_acceptance.py` → `fixed`; 2026-12-07 закрыты автоматически и перенесены в `bugs/archive/`. Перенос в `projects/` дал BUG-093–101: исправлены в коде и тестах (пробы → `fixed`, закрыты и в архиве) — [BUG-099](bugs/archive/bug-099-record-mirrors-in-projects-counted-as-documents.md) (JSON-зеркала в проектах считались документами), [BUG-100](bugs/archive/bug-100-next-actions-drop-project-scope.md) (`next_actions` теряли `--project`), [BUG-101](bugs/archive/bug-101-docs-tree-depth-counts-from-dataset-root.md) (глубина `docs tree` от корня датасета); открыты без исправления — [BUG-093](bugs/bug-093-move-rewrites-source-provenance.md) (перенос переписывает `source:`), [BUG-094](bugs/bug-094-move-preview-ignores-write-scope.md) (предпросмотр `docs move` без проверки окна), [BUG-095](bugs/bug-095-move-rejects-dot-directories.md) (`docs move` отказывает на `.research/`), [BUG-096](bugs/bug-096-docs-move-slow-no-batch.md) (~45 с на перенос, нет пакета), [BUG-097](bugs/bug-097-scope-flags-inconsistent.md) (флаги окна не у всех команд), [BUG-098](bugs/archive/bug-098-docs-new-integer-attribute-rejected.md) (`docs new` отказывает на числовом атрибуте).
 
@@ -195,13 +195,13 @@ import`, оставлен на постоянку). Разделы описан�
 `status`, `severity` и `agent_impact` (`none|friction|token_overrun`) во front
 matter; репорты не удаляются. **Перед созданием — поиск дубликата** (`--type
 bug_report --scope all` по симптому и компоненту, архив тоже); нашли — сослайтесь на `BUG-NNN`, не
-плодите дубль (канон: `notes/agent-contract.md` → «Баг-репорты», промпт:
+плодите дубль (канон: `references/agent-contract.md` → «Баг-репорты», промпт:
 `todoc types prompt bug_report --op create`). Создание: `todoc docs new --apply --type
 bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 Конвенция именования (2026-11-25): русский заголовок — в поле `title`
 (метаданные md/json), имя файла — на английском; канон —
-[Контракт CLI → «Именование документов»](notes/agent-contract.md).
+[Контракт CLI → «Именование документов»](references/agent-contract.md).
 
 Фильтрация: `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
 (фрикция) · `…/bugs-token-overrun.json` (перерасход токенов) ·
@@ -436,7 +436,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [BUG-110: превью change open возвращает не резолвящийся change_id](bugs/bug-110-change-open-preview-id-unresolvable.md) — `minor`, open.
 - [BUG-111: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-111-docs-read-section-inline-code-headings.md) — `minor`, open.
 - [BUG-112: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-112-cas-token-differs-docs-status-tags-set.md) — `minor`, open.
-- [BUG-113: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/bug-113-change-open-archive-schema-violating-files.md) — `major`, open.
+- [BUG-113: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/archive/bug-113-change-open-archive-schema-violating-files.md) — `major`, fixed.
 - [BUG-114: change revert пустого изменения → history.revision_unknown](bugs/bug-114-change-revert-empty-change-revision-unknown.md) — `minor`, open.
 - [BUG-115: sync вне git-бэкенда пишет событие с пустым before — revert невозможен](bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md) — `major`, open.
 - [BUG-116: plan apply сохранённого превью применяет сразу, флага --apply нет](bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md) — `minor`, open.
@@ -448,6 +448,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [BUG-122: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-122-revert-range-conflict-reports-applied.md) — `minor`, open.
 - [BUG-123: types list без --limit усекает до 100](bugs/bug-123-types-list-default-limit-truncates.md) — `docs`, open.
 - [BUG-124: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-124-stale-result-summary-only.md) — `docs`, open.
+- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, open.
 
 Открыты также Windows/harness-репорты ранних аудитов: BUG-023, BUG-028, BUG-030–034 (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
 
@@ -472,7 +473,9 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
   запись с `mentioned_in`; `relations tree --from term:<slug>` — витрина и `part_of`.
 - CSV-инвентарь: [docs-inventory.csv](attachments/docs-inventory.csv).
 - Экспорт: [Rasa-глоссарий](exports/rasa-glossary.md) (`interop export`); входящие: [очередь разборки](inbox/triage-queue.md).
-- Заметки: [как читать демо](notes/how-to-read-this-demo.md), [token economy](notes/token-economy.md), [контракт CLI](notes/agent-contract.md).
+- Справочники: [как читать демо](references/how-to-read-this-demo.md), [token economy](references/token-economy.md), [контракт CLI](references/agent-contract.md).
+- Заметки (`notes/`, тип `note` — одно непроверенное утверждение, исход verified / refuted / promoted):
+  [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open.
 
 ## Аудит Codex — 2026-11-28
 

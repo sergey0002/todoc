@@ -496,3 +496,21 @@ def test_change_list_refuses_incomplete_source(root, content):
     path.write_text(content, encoding="utf-8")
     result = _run(CliRunner(), ["change", "list", "--root", str(root), "--status", "archived"])
     assert result.exception.code == "change.unreadable"
+
+
+def test_open_materializes_typed_valid_proposal_and_tasks(root):
+    """BUG-113: proposal.md / tasks.md get own doc types and the full metadata of `docs new`."""
+    runner = CliRunner()
+    data = _json(_run(runner, ["--root", str(root), "change", "open", "--apply", "--title", "Типы \"изменения\""]))
+    folder = root / "changes" / data["data"]["result"]["change_id"].split(":", 1)[-1]
+    for name, doc_type in (("proposal.md", "change_proposal"), ("tasks.md", "change_tasks")):
+        text = (folder / name).read_text(encoding="utf-8")
+        assert f"doc_type: {doc_type}\n" in text and "lang: ru\n" in text
+        assert f'id: "doc:changes/{folder.name}/{name}"' in text
+    _run(runner, ["--root", str(root), "index", "rebuild", "--apply"])
+    tree = _json(_run(runner, ["--root", str(root), "docs", "list", "--limit", "50"]))["data"]["result"]
+    items = tree.get("items", tree) if isinstance(tree, dict) else tree
+    types = {item["path"]: item["doc_type"] for item in items if item["path"].endswith(".md") and "changes/" in item["path"]}
+    assert set(types.values()) == {"change_proposal", "change_tasks"}, types
+    report = _json(_run(runner, ["--root", str(root), "validate", "--all"]))
+    assert report["diagnostics"] == []

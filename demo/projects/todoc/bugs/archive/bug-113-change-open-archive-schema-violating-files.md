@@ -1,11 +1,11 @@
 ---
-id: "doc:projects/todoc/bugs/bug-113-change-open-archive-schema-violating-files.md"
+id: "doc:projects/todoc/bugs/archive/bug-113-change-open-archive-schema-violating-files.md"
 title: "BUG-113: change open/archive материализует proposal.md и tasks.md с front matter, нарушающим схему документа"
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
 updated: 2026-12-07
-status: open
+status: fixed
 severity: major
 agent_impact: friction
 tags: [bugs, bug-report, change, front-matter, schema]
@@ -31,7 +31,7 @@ tags: [bugs, bug-report, change, front-matter, schema]
 
 ## Шаги воспроизведения
 
-1. На копии датасета: `todoc change open --root R --title "Т" --artifact notes/agent-contract.md --apply` → созданы proposal.md, tasks.md.
+1. На копии датасета: `todoc change open --root R --title "Т" --artifact references/agent-contract.md --apply` → созданы proposal.md, tasks.md.
 2. `todoc change archive --root R change:<slug> --apply` → архив `changes/archive/2026-12-06-<slug>/`.
 3. `todoc validate --root R --all` → 8 диагностик `document.schema_violation` ('created'/'id'/'lang'/'updated' is a required property) на оба файла.
 4. `todoc docs move --root R --from … --to …` → exit 3 `move.baseline_invalid`, «Fix dataset errors before moving.»
@@ -107,3 +107,4 @@ error-диагностиках индекса move отказывается. Н�
 «широта» BUG-113 в том, что каждый `change archive` создаёт невалидные файлы
 и тем самым блокирует move (и любой другой мутатор с CAS-базелином) до ручной
 починки front matter.
+- 2026-12-07 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-113) → `fixed` (doc_types=['change_proposal', 'change_tasks'] validate exit=0 diagnostics=[]); перенесён в `bugs/archive/` (`--close-fixed --apply`).

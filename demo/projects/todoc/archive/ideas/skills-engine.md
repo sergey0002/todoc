@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-updated: 2026-12-06
+updated: 2026-12-07
 related: ["[[plan-skills-vault]]"]
 created: 2026-11-26
 tags: [ideas, idea, оглавление, хранилище]
@@ -345,4 +345,4 @@ skills/  (12 skills, 3 sections, 1 muted)
 ## Связь с выпуском единого CLI
 
 Приёмка проверила живое оглавление vault, виды, курсоры, проекции и наследование мьюта. Статус движка сохранён.
-[Сводка выпуска единого CLI](../../notes/unified-cli-release.md).
+[Сводка выпуска единого CLI](../../reports/unified-cli-release.md).

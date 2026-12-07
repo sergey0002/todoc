@@ -16,7 +16,7 @@ stale_ack_hashes: ["sha256:f48cca98dac03086714e5251391f8536a4ca34b9577d1177524ae
 ---
 
 > **Историческое исследование.** Реализация объединена с единым CLI.
-> Приёмка и ссылка на закрытый план в Git находятся в [сводке выпуска](../../notes/unified-cli-release.md).
+> Приёмка и ссылка на закрытый план в Git находятся в [сводке выпуска](../../reports/unified-cli-release.md).
 > При работе используйте [актуальный CLI](../../state/03-cli-reference.md).
 
 
@@ -95,7 +95,7 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 | [BUG-021](../../bugs/archive/bug-021-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
 | [BUG-028](../../bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
 | [Идея единого CLI](../ideas/unified-cli-output.md), «Принципы», «Поля, ограничения и фильтры» | Все поля по умолчанию; явная проекция; отбор до лимита | Не скрывать поля ради метрики; --fields и общий pipeline |
-| [План единого CLI](../../notes/unified-cli-release.md), §4, З0-S, З2–З5, З9 | Уже владеет общей архитектурой views/capabilities/read-only/миграции | Этот план — ограниченный инкремент З3/З5/З9, а не второй универсальный CLI |
+| [План единого CLI](../../reports/unified-cli-release.md), §4, З0-S, З2–З5, З9 | Уже владеет общей архитектурой views/capabilities/read-only/миграции | Этот план — ограниченный инкремент З3/З5/З9, а не второй универсальный CLI |
 | [Guidance/i18n](../ideas/cli-model-guidance-and-hint-catalog.md), «Предложение» | Коды отдельно от текстов; compact при успехе | З5 использует один каталог и envelope |
 | [План волн](bmad-wave-planning-skills.md), З2–З3 | Уже планирует guidance и несколько id у docs status | Пакетный status не заменяет фильтр типа; ядро guidance не реализовывать дважды |
 | [Теги](../ideas/unified-tags-and-tag-graph.md), «Принципы» | Таксономия отличается от history tag | Пока только существующие fm tags; будущие has_tag не выдумывать |
@@ -103,7 +103,7 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 | [SQLite](../../ideas/sqlite-storage-drivers.md), «Суть» | Хранение должно быть заменяемым | Чистый фильтр получает dict-снимок, не открывает JSON/SQLite |
 | [Логирование](../ideas/action-logging.md), «Суть» | Измерения нужны, но логи вне знаний | Стенд с явным --report; runtime trace не внедрять |
 | [Конституция](../../plan/constitution.md), P12/P13/P15 | Offline, объяснимость, прогрессивная опора | Без web/LLM в read; guidance и ссылки на источники |
-| [Контракт агента](../../notes/agent-contract.md), «Что агент может считать стабильным» | Стабильные коды, argv-массивы | Проверки реального subprocess, не только CliRunner |
+| [Контракт агента](../../references/agent-contract.md), «Что агент может считать стабильным» | Стабильные коды, argv-массивы | Проверки реального subprocess, не только CliRunner |
 
 Проверенный код на 2026-11-28:
 - src/todoc/domain/models.py:74–105: Document.status — технический статус файла.

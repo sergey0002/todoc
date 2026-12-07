@@ -209,6 +209,32 @@
       "priority": 200
     },
     {
+      "id": "fm-change-proposal",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "change_proposal"
+        }
+      },
+      "assign": {
+        "doc_type": "change_proposal"
+      },
+      "priority": 200
+    },
+    {
+      "id": "fm-change-tasks",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "change_tasks"
+        }
+      },
+      "assign": {
+        "doc_type": "change_tasks"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-guide",
       "match": {
         "kind": "file",

@@ -25,7 +25,7 @@ derived_from: ["projects/todoc/ideas/toggleable-rules.md#section:Перефор�
 **Чего ТОЧНО НЕ делаем:** не вводим свой тип документа `rules` и команды `todoc rules …` — правила, их включение и доставку в харнесы уже делает skill-manager (решение 4 его плана); не делаем команды `enable`/`disable` в todoc; не меняем индекс.
 
 **Цель:** единый контракт «выключенное скрыто по умолчанию» для собственных выборок todoc поверх существующих признаков выключения, без новых хранилищ.
-**Спека:** [идея toggleable-rules](../ideas/toggleable-rules.md), раздел «Переформулировка»; опоры — [план skill-manager](../../skill-manager/archive/plan/skill-manager.md) (задачи 16–17, решение 4), [план agent-flows](../archive/plan/agent-flows-implementation.md), [контракт агента](../notes/agent-contract.md).
+**Спека:** [идея toggleable-rules](../ideas/toggleable-rules.md), раздел «Переформулировка»; опоры — [план skill-manager](../../skill-manager/archive/plan/skill-manager.md) (задачи 16–17, решение 4), [план agent-flows](../archive/plan/agent-flows-implementation.md), [контракт агента](../references/agent-contract.md).
 **Стек:** Python 3.11+, click; пакет `skill-manager` (уже зависимость todoc) для чтения профиля. Без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха
@@ -95,7 +95,7 @@ derived_from: ["projects/todoc/ideas/toggleable-rules.md#section:Перефор�
 
 - Create: `src/todoc/application/visibility.py`.
 - Modify: `src/todoc/application/search.py:181-184` (жёсткое скрытие `!` → режим), `src/todoc/application/related_search.py:208` (`project_node`: пометка выключенного), `src/todoc/cli.py` (декоратор и восемь команд, `docs read`, `records read`, `skills read`, `flows step`), `src/todoc/application/tree_projection.py`, `src/todoc/application/skills.py` (профиль), `src/todoc/application/folder_config.py` (`enabled` в `_KNOWN_FIELDS`, проверка типа), `src/todoc/typing_system/descriptors.py` (ключ `toggle_field` у `entity_type`, проверка: поле есть в схеме и булево), `src/todoc/data/agent_flow/type.json` и `demo/.todoc/entity_types/agent_flow/type.json` (`"toggle_field": "enabled"`).
-- Modify: `docs/state/03-cli-reference.md`, `docs/state/04-config-and-types.md` (`toggle_field`, `enabled` в `.config.json`), `docs/state/cli.md` (генерируется), копии `demo/state/`, `demo/notes/agent-contract.md`, `demo/skills/docs/todoc-docs/SKILL.md` и шпаргалка, `demo/skills/process/flow-runner/SKILL.md`, раздел «Связь с выпущенным CLI» идеи.
+- Modify: `docs/state/03-cli-reference.md`, `docs/state/04-config-and-types.md` (`toggle_field`, `enabled` в `.config.json`), `docs/state/cli.md` (генерируется), копии `demo/state/`, `demo/references/agent-contract.md`, `demo/skills/docs/todoc-docs/SKILL.md` и шпаргалка, `demo/skills/process/flow-runner/SKILL.md`, раздел «Связь с выпущенным CLI» идеи.
 - Test: `tests/unit/test_visibility.py`, `tests/cli/test_disabled_selection.py`, эталоны `tests/cli/test_skills_characterization.py` (если затронуты), `tests/unit/test_agent_flows.py` (дескриптор `toggle_field`), `tests/unit/test_folder_config.py`, `tests/unit/test_validator_folder_config.py`.
 
 ## 5. Задачи

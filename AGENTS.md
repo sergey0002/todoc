@@ -2,7 +2,7 @@
 
 > **Временный файл** — на время тестирования и эксплуатации в этом чекауте.
 > Канонические правила системы живут в самой системе (датасете) и переносятся
-> с ней: [demo/projects/todoc/notes/agent-contract.md](demo/projects/todoc/notes/agent-contract.md),
+> с ней: [demo/projects/todoc/references/agent-contract.md](demo/projects/todoc/references/agent-contract.md),
 > стартовые промпты типов (`todoc types prompt <тип> --op create`),
 > [demo/projects/todoc/HOME.md](demo/projects/todoc/HOME.md), [SKILL.md](SKILL.md). Этот файл — сжатая
 > шпаргалка поверх них, не второй источник истины.
@@ -135,7 +135,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
    Один документ = один баг, **перед созданием — поиск дубликата**
    (`docs search --doc-type bug_report` по симптому и компоненту; нашёл — сослайся
-   на `BUG-NNN`, не создавай; канон: `demo/projects/todoc/notes/agent-contract.md` → «Баг-репорты»).
+   на `BUG-NNN`, не создавай; канон: `demo/projects/todoc/references/agent-contract.md` → «Баг-репорты»).
    Заполни все секции шаблона: шаги воспроизведения
    с точными командами, ожидание против факта, доказательства — выводы CLI и
    `файл:строка`. Статус (`open|triaged|in_progress|fixed|wontfix|duplicate`),
@@ -172,7 +172,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    и перед коммитом: `tools/gen_code_docs.py all --check` и `counters --check` (exit 0),
    `todoc stale --root demo --project todoc` = 0; при расхождении — скил
    `docs/code-docs-maintainer` и флоу `agent_flow:todoc-doc-sync` (канон —
-   `demo/projects/todoc/notes/agent-contract.md` → «Документация кода»). Изменения кода `src/`:
+   `demo/projects/todoc/references/agent-contract.md` → «Документация кода»). Изменения кода `src/`:
    полный `pytest` и гейт покрытия 100% (`coverage run --branch …`,
    `coverage report --fail-under=100`) — это проектное правило, падение
    останавливает коммит. Гейты запускаются локально: CI (GitHub Actions,
@@ -199,7 +199,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
 ## Именование: русский заголовок — в метаданных, файл — на английском
 
-Канон — в системе: `demo/projects/todoc/notes/agent-contract.md` → «Именование документов»
+Канон — в системе: `demo/projects/todoc/references/agent-contract.md` → «Именование документов»
 и раздел «Именование файла» в каждом стартовом промпте
 (`todoc types prompt <тип> --op create`). Коротко:
 
@@ -212,7 +212,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
 ## Скилы: подключение движка к агенту
 
-Канон — в системе: `demo/projects/todoc/notes/agent-contract.md` → «Скилы: хранилище,
+Канон — в системе: `demo/projects/todoc/references/agent-contract.md` → «Скилы: хранилище,
 диспетчер, мьют, импорт». Коротко: перед нетривиальной задачей —
 `todoc skills tree --root demo --project todoc` → выбрать скил по описанию →
 `todoc skills read --root demo --project todoc --path <путь>` → следовать SKILL.md.

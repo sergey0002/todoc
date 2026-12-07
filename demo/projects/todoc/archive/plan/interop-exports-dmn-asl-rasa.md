@@ -8,7 +8,7 @@ updated: 2026-12-07
 tags: [plan, interop, exports, dmn]
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-derived_from: ["projects/todoc/archive/ideas/interop-exports.md@sha256:ec2e7530a32ecd79bba08cbef9612f77ba305cee26ced25f195a5a525f601499"]
+derived_from: ["projects/todoc/archive/ideas/interop-exports.md@sha256:14d22e05b974a82b1572a375252992d52afe80e71318c3afd1b60aa95235a195"]
 ---
 
 # Интероп-экспорты: DMN, ASL, Rasa (план реализации)

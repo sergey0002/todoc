@@ -162,18 +162,19 @@ def test_explain_path_explicit_doc_type_without_rule(tmp_path):
     assert d["rule_source"] == "front-matter"  # явное объявление — высший приоритет
 
 
-def test_change_open_files_resolve_note(tmp_path):
+def test_change_open_files_resolve_own_types(tmp_path):
+    """BUG-002 → BUG-113: файлы change open резолвятся в свои типы, а не в `note`/`unknown`."""
     _init(tmp_path)
     runner = CliRunner()
     r = _run(runner, ["change", "open", "--apply", "--root", str(tmp_path), "--title", "Проверка"])
     assert r.exit_code == 0, r.output
     change_dir = PurePosixPath(_json(r)["data"]["result"]["path"]).parent.as_posix()
-    for name in ("proposal.md", "tasks.md"):
+    for name, doc_type in (("proposal.md", "change_proposal"), ("tasks.md", "change_tasks")):
         target = f"{change_dir}/{name}"
         assert (tmp_path / target).is_file(), target
         e = _run(runner, ["explain-path", "--root", str(tmp_path), target])
         d = _json(e)["data"]["result"]
-        assert d["doc_type"] == "note", (name, d["doc_type"], d["rule_source"])
+        assert d["doc_type"] == doc_type, (name, d["doc_type"], d["rule_source"])
 
 
 def test_docs_new_starts_in_first_allowed_status(tmp_path):

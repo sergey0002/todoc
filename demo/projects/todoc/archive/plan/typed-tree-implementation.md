@@ -26,7 +26,7 @@ derived_from: ["projects/todoc/archive/ideas/typed-tree-projection.md#section:П
 **Чего ТОЧНО НЕ делаем:** не переписываем `docs tree` (у него свой контракт, курсор и golden-тесты), не вводим новые типы папок и правила, не трогаем `skills tree` и `relations tree`.
 
 **Цель:** чистая функция проекции дерева со схлопыванием (Tree Contraction) поверх снимка индекса и команда верхнего уровня `todoc tree`.
-**Спека:** [идея typed-tree-projection](../ideas/typed-tree-projection.md); опоры — [идея .config.json](../ideas/folder-config.md), [план таксономии и архива](todocignore-state-and-archive-taxonomy.md), [контракт агента](../../notes/agent-contract.md).
+**Спека:** [идея typed-tree-projection](../ideas/typed-tree-projection.md); опоры — [идея .config.json](../ideas/folder-config.md), [план таксономии и архива](todocignore-state-and-archive-taxonomy.md), [контракт агента](../../references/agent-contract.md).
 **Стек:** Python 3.11+, click; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

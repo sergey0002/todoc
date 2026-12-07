@@ -40,4 +40,4 @@ tags: [ideas, idea, интероп, экспорт, dmn, asl, rasa]
 ## Связь с выпуском единого CLI
 
 Сохранены ASL, DMN и Rasa, ссылки на исходники и защита производных файлов. Для записи предусмотрен явный apply.
-[Сводка выпуска единого CLI](../../notes/unified-cli-release.md).
+[Сводка выпуска единого CLI](../../reports/unified-cli-release.md).

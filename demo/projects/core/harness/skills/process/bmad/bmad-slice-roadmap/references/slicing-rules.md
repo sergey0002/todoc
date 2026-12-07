@@ -75,7 +75,7 @@ tags: [skill, reference, bmad, roadmap, waves, slicing]
 - Перед нарезкой найти мастер-планы, AFTER-планы и открытые планы по теме
   (`docs search --doc-type 'plan|after_plan|roadmap'`, в репозитории todoc —
   ещё `docs/plan/todoc-master-refactoring-plan.md`, заметка
-  `notes/unified-cli-release.md`, `plan/after/*.after.md`).
+  `reports/unified-cli-release.md`, `plan/after/*.after.md`).
 - Идея уже покрыта таким планом — не заводить волну-конкурента: сослаться на
   план в «Отложено» или поставить волну в зависимость от него.
 - Статус чужого плана сверять по живому коду и тестам: поле `status` может

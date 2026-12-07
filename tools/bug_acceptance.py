@@ -269,10 +269,10 @@ def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
 
 def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
     idea = (ctx.live / "projects" / LIVE_PROJECT / "archive" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
-    release = (ctx.live / "projects" / LIVE_PROJECT / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
+    release = (ctx.live / "projects" / LIVE_PROJECT / "reports" / "unified-cli-release.md").read_text(encoding="utf-8")
     # Отсрочка снимается реализацией: идея в статусе done больше не «отложена».
     realized = re.search(r"^status:\s*done\s*$", idea, re.M) is not None
-    forward = "../../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
+    forward = "../../reports/unified-cli-release.md" in idea and ("отложена" in idea or realized)
     backward = "../archive/ideas/action-logging.md" in release
     return (FIXED if forward and backward else OPEN,
             f"idea->release={forward} release->idea={backward}")
@@ -1073,6 +1073,28 @@ def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
 
 
+def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
+    """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
+    root = ctx.base / "bug113"
+    code, body, err = call(root, "init", "--document-metadata", "--apply")
+    if code != 0:
+        return (ERROR, f"init failed: {code} {codes(body)} {err[:200]}")
+    code, body, _ = call(root, "change", "open", "--title", "Аудит CLI", "--apply")
+    cid = result(body).get("change_id")
+    if not cid:
+        return (ERROR, f"change open failed: exit={code} codes={codes(body)}")
+    folder = root / "changes" / cid.split(":", 1)[-1]
+    types = sorted(line.split(":", 1)[1].strip() for name in ("proposal.md", "tasks.md")
+                   for line in (folder / name).read_text(encoding="utf-8").splitlines()
+                   if line.startswith("doc_type:"))
+    call(root, "change", "archive", cid, "--apply")
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "validate", "--all")
+    bad = [d.get("code") for d in (body or {}).get("diagnostics", [])]
+    ok = types == ["change_proposal", "change_tasks"] and not bad
+    return (FIXED if ok else OPEN, f"doc_types={types} validate exit={code} diagnostics={bad[:4]}")
+
+
 def _md(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -1284,8 +1306,8 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
         Probe("BUG-111", "projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
-        Probe("BUG-113", "projects/todoc/bugs/bug-113-change-open-archive-schema-violating-files.md", "any",
-              manual("CLI audit 2026-12-06/07 (merged from master as BUG-091); no automated probe yet")),
+        Probe("BUG-113", "projects/todoc/bugs/archive/bug-113-change-open-archive-schema-violating-files.md", "any",
+              probe_bug_113),
         Probe("BUG-114", "projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-092); no automated probe yet")),
         Probe("BUG-115", "projects/todoc/bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md", "any",
@@ -1310,6 +1332,8 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
         Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
+        Probe("BUG-127", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
+              manual("found 2026-12-07 moving notes/agent-contract.md; no automated probe yet")),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),

@@ -155,4 +155,4 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 ## Связь с выпущенным CLI
 
 Доступны витрины и обход записей flow. С 2026-12-02 реализованы тип `agent_flow`, команды `todoc flows tree|step|clone|types install`, подсказки `flows.available` при чтении и скил `flow-runner` ([план](../plan/agent-flows-implementation.md)).
-[Результаты выпуска](../../notes/unified-cli-release.md).
+[Результаты выпуска](../../reports/unified-cli-release.md).

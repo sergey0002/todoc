@@ -188,4 +188,4 @@ todoc tree --root KB   [--within <dir> | --lineage-for <dir>]   [--dir-type "typ
 ## Связь с выпуском единого CLI
 
 Обычное дерево и плоская страница сохраняют полные пути, глубину и контекст предков. Типизированное сжатое дерево и lineage остаются в объёме идеи.
-[Сводка выпуска единого CLI](../../notes/unified-cli-release.md).
+[Сводка выпуска единого CLI](../../reports/unified-cli-release.md).

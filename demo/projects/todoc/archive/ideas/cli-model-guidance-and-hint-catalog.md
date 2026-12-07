@@ -90,4 +90,4 @@ related: ["[[constitution]]", "[[doc:note-agent-contract]]", "[[unified-cli-outp
 ## Связь с выпущенным CLI
 
 Конверт v2 и русский каталог выпущены. Идея закрыта на русской части по решению владельца 2026-12-02; английский профиль, `agent.guidance_profile`, локальный `.todoc/guidance.json` и конвертер `CSV ↔ JSON` вынесены в идею [английского профиля подсказок](../../ideas/cli-guidance-profiles-en.md).
-[Результаты выпуска](../../notes/unified-cli-release.md).
+[Результаты выпуска](../../reports/unified-cli-release.md).

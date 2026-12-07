@@ -3,15 +3,15 @@
   "record_id": "document:how-to-read-this-demo",
   "entity_type": "document",
   "title": "Как читать этот демо-датасет",
-  "source_path": "projects/todoc/notes/how-to-read-this-demo.md",
-  "doc_type": "note",
+  "source_path": "projects/todoc/references/how-to-read-this-demo.md",
+  "doc_type": "reference",
   "lang": "ru",
   "origin": "authored",
   "repo_source": "",
   "lines": 37,
   "tags": [
     "authored",
-    "note",
+    "reference",
     "ru"
   ],
   "relations": []

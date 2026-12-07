@@ -23,7 +23,7 @@ related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]
 обязательной для работы todoc.
 
 **Спека:** этот план (проект новый, спеки-идеи в датасете нет; конституция
-[constitution.md](constitution.md), контракт CLI [../notes/agent-contract.md](../notes/agent-contract.md),
+[constitution.md](constitution.md), контракт CLI [../references/agent-contract.md](../references/agent-contract.md),
 справочник CLI и контракт конверта [../state/03-cli-reference.md](../state/03-cli-reference.md)).
 
 **Стек:** backend PHP 8.5 CLI SAPI (встроенный сервер `php -S`, **ноль** composer-зависимостей:
@@ -496,7 +496,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 ### Задача 9: Запуск везде + документация
 
 **Файлы:**
-- Modify: `panel/run.py` (Windows-совместимость), `panel/README.md`, `demo/projects/todoc/HOME.md`, `demo/projects/todoc/notes/agent-contract.md`
+- Modify: `panel/run.py` (Windows-совместимость), `panel/README.md`, `demo/projects/todoc/HOME.md`, `demo/projects/todoc/references/agent-contract.md`
 
 **Интерфейсы:**
 - Consumes: всё выше.
@@ -512,7 +512,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [ ] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
   без авторизации — не выставлять наружу), ограничение Windows (см. риски).
 - [ ] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
-  «Веб-панель»), абзац в notes/agent-contract.md: панель — человеческая витрина,
+  «Веб-панель»), абзац в references/agent-contract.md: панель — человеческая витрина,
   агенты продолжают работать CLI.
 - [ ] **Шаг 4:** приёмка: selfcheck на Linux (эта машина) — зелёный; сценарий §1.3
   повторно на свежем порту; `validate --all`=0; linkcheck демо не тронут (новые ссылки

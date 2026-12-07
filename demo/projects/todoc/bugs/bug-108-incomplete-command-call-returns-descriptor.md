@@ -37,7 +37,7 @@ tags: [bugs, bug-report, cli, usage, exit-codes]
 
 ## Ожидаемое поведение
 
-Согласно контракту (`demo/notes/agent-contract.md` → «Что агент может считать
+Согласно контракту (`demo/references/agent-contract.md` → «Что агент может считать
 стабильным»: «Коды выхода: 0 успех, … 2 использование») пропуск обязательного
 параметра — usage-ошибка: ожидается `ok: false`, exit 2, диагностика
 `usage.*`. Полезный дескриптор параметров при этом можно сохранить — но в
@@ -89,7 +89,7 @@ $ tools/todoc docs read --root demo >/dev/null; echo exit=$?
 `parameters` в `data` (сам механизм самодокументации сохранить — он полезен,
 см. также BUG-021 о guidance в usage-ошибках). Обновить
 контрактные тесты `test_cli_contract.py` и пункт «Коды выхода» в
-`demo/notes/agent-contract.md` одним изменением.
+`demo/references/agent-contract.md` одним изменением.
 
 ## Заметки
 

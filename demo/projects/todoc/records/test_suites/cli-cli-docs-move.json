@@ -12,7 +12,7 @@
       "code_module:todoc-config",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:05fd8e75dba25fafdd838b390b2788298d59a52300bb7825437eb3ad04b93dbc"
+    "sha256": "sha256:5fe6c1949e81b704dc5af0c583f1260e482d12acda008efa64155d565a7d56ef"
   },
   "relations": [
     {

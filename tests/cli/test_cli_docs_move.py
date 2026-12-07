@@ -54,7 +54,11 @@ def test_demo_copy_move_apply_revert(tmp_path, monkeypatch):
     root=tmp_path/'demo'
     shutil.copytree(Path(__file__).resolve().parents[2]/'demo',root,
                     ignore=_skip_derived)
-    body(run(root,'docs','new','--apply','--type','note','--title','Move probe','--path','projects/todoc/inbox/move-probe.md'))
+    # `note` в демо — полноценный тип: claim/source/verify_by обязательны (schema.json типа).
+    attrs=tmp_path/'note.json'
+    attrs.write_text(json.dumps({'claim':'Перенос заметки сохраняет ссылки','source':'test','verify_by':'docs move'}),encoding='utf-8')
+    body(run(root,'docs','new','--apply','--type','note','--title','Move probe','--path','projects/todoc/inbox/move-probe.md',
+             '--attributes-file',str(attrs)))
     home=root/'projects/todoc/HOME.md';home.write_bytes(home.read_bytes()+b'\n[probe](inbox/move-probe.md)\n')
     body(run(root,'sync','--apply','projects/todoc/HOME.md'))
     def manifest():return {p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file() and '.todoc' not in p.parts}

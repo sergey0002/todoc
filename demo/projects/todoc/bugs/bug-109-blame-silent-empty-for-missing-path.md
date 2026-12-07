@@ -30,7 +30,7 @@ tags: [bugs, bug-report, history, blame, diagnostics]
 ## Шаги воспроизведения
 
 1. `todoc blame --root demo --path net-takogo-fayla.md` → `items: []`, `diagnostics: []`, exit 0.
-2. `todoc blame --root demo --path notes/agent-contract.md --section "Нет такой секции"` → `items: []`, `diagnostics: []`, exit 0.
+2. `todoc blame --root demo --path references/agent-contract.md --section "Нет такой секции"` → `items: []`, `diagnostics: []`, exit 0.
 3. Для контраста `todoc docs read --root demo --id doc:doc-home --section "Нет такой"` → диагностика `docs.section_not_found`.
 
 ## Ожидаемое поведение
@@ -54,7 +54,7 @@ tags: [bugs, bug-report, history, blame, diagnostics]
 ```
 $ tools/todoc blame --root demo --path net-takogo-fayla.md | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['ok'], d['data']['result']['items'], d['diagnostics'])"
 True [] []
-$ tools/todoc blame --root demo --path notes/agent-contract.md --section "Нет такой секции" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['ok'], len(d['data']['result']['items']), d['diagnostics'])"
+$ tools/todoc blame --root demo --path references/agent-contract.md --section "Нет такой секции" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['ok'], len(d['data']['result']['items']), d['diagnostics'])"
 True 0 []
 ```
 

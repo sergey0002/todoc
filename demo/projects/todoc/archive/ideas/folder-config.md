@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-updated: 2026-12-03
+updated: 2026-12-07
 related: ["[[folder-config-implementation]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 created: 2026-11-26
 tags: [ideas, idea, самоописание, заголовок]
@@ -355,4 +355,4 @@ CLI (`state set/get/list/unset`), fallback-цепочка скоупа (явны
 ## Связь с выпуском единого CLI
 
 Заголовки, описание, порядок и алиасы папок по-прежнему используются в навигации. Локальный конфиг входит в отпечаток снимка.
-[Сводка выпуска единого CLI](../../notes/unified-cli-release.md).
+[Сводка выпуска единого CLI](../../reports/unified-cli-release.md).

@@ -129,7 +129,7 @@ todoc sync --root KB <path> --if-hash sha256:...
 ## Связанные документы
 
 - [Конституция `todoc` (`P1` файлы — истина, `P6` review-first, `P15` поле `guidance`, `FR-12.1` Git)](../../plan/constitution.md)
-- [Контракт CLI для агента (`notes/agent-contract.md`)](../../notes/agent-contract.md)
+- [Контракт CLI для агента (`notes/agent-contract.md`)](../../references/agent-contract.md)
 - [Идея: система документирования кодовой базы через агента (git-дифы → черновики `todoc`)](documentation-system.md)
 - [Идея: самодокументируемое поле `guidance` для моделей и переключаемый каталог подсказок (`P15`)](cli-model-guidance-and-hint-catalog.md)
 - [Идея: переключаемые драйверы хранения кэша поиска и истории (`index.sqlite` и `history.sqlite`)](../../ideas/sqlite-storage-drivers.md)

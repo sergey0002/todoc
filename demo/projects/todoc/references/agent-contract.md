@@ -1,11 +1,11 @@
 ---
 id: doc:note-agent-contract
 title: Контракт CLI для агента
-doc_type: note
+doc_type: reference
 lang: ru
 created: 2026-11-26
 updated: 2026-12-07
-tags: [notes, note, контракт, агента]
+tags: [references, reference, контракт, агента]
 ---
 
 # Контракт CLI для агента
@@ -190,6 +190,21 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 5. `wontfix` и `duplicate` по-прежнему ставятся решением (пользователя или по найденному
    дублю, со ссылкой на основной) — автоматически закрывается только `fixed` по пробе.
 
+## Неподтверждённое — в заметки (`notes/`, тип `note`)
+
+Решение владельца (2026-12-07): утверждение о продукте или коде, которое агент не может
+сейчас доказать кодом или тестом, не попадает ни в `state`, ни в спеки, ни в идеи — оно
+становится заметкой в `projects/<slug>/notes/` (одна заметка = одно утверждение).
+
+1. Перед созданием — поиск дубля `docs search --query "<суть>" --within projects/<slug>/notes`
+   (и `--scope all`); быстрая проверка (`docs read`, `rg`, тест) — вместо заметки.
+2. Создание: `docs new --doc-type note --path projects/<slug>/notes/<slug>.md --attributes-file note.json`
+   с `claim`, `source`, `verify_by` (без них — `document.schema_violation`); статус `open`.
+3. Закрытие: поле `evidence` (или `promoted_to`) и раздел «Итог» прямой правкой → `docs status
+   --set verified|refuted|promoted --basis "…"` → факт в `state` / исправленный источник / новая
+   идея с `derived_from` на заметку → заметка в `archive/`. Заметку не удаляют.
+4. Открытую заметку не цитируют как факт. Канон — промпты типа (`todoc types prompt note --op create|edit`).
+
 ## Операционное логирование вызовов (`todoc trace`)
 
 Все вызовы штатного CLI сопровождаются операционной телеметрией строго **вне `DATA_ROOT`** (`$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl`, либо `global.jsonl` до открытия корня) с авторотацией и режимом `fail-open` на read-only окружениях:
@@ -241,6 +256,6 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 
 ## Перенос документов
 
-Перенос/переименование Markdown выполняй через `todoc docs move --root demo --from old.md --to notes/new.md`: preview → `--apply --if-hash H`. Ручной rename + sync не переписывает связи. Сам move финализирует свои файлы; дополнительный sync не нужен. Обратный ход: `todoc revert --root demo --change move:ID`, затем `--apply --if-hash H` из этого preview. Последующие чужие правки не затираются. Exit 6 требует прочитать `committed`/`recovery_required`: committed=true означает сохранённые данные и необходимость восстановления индекса, а не разрешение повторить перенос. Скоуп v1 и отказ на недоказуемых span — в справке CLI.
+Перенос/переименование Markdown выполняй через `todoc docs move --root demo --from old.md --to references/new.md`: preview → `--apply --if-hash H`. Ручной rename + sync не переписывает связи. Сам move финализирует свои файлы; дополнительный sync не нужен. Обратный ход: `todoc revert --root demo --change move:ID`, затем `--apply --if-hash H` из этого preview. Последующие чужие правки не затираются. Exit 6 требует прочитать `committed`/`recovery_required`: committed=true означает сохранённые данные и необходимость восстановления индекса, а не разрешение повторить перенос. Скоуп v1 и отказ на недоказуемых span — в справке CLI.
 
 Развернуть документ или запись в одноимённую папку (чтобы класть рядом план, исследования, задачи) — `todoc folderize --root demo --path ideas/x.md`: preview → `--apply --if-hash H`. Команда сама пишет `ideas/x/.config.json` с заголовком и описанием и пересчитывает ссылки; руками папку не создавать и файл не переносить. Обратный ход — `todoc revert --root demo --change folderize:ID` (папка удаляется, только если пуста). `new_stale` в preview — планы, чьи опоры изменятся от правки ссылок: их re-anchor/ack решает человек.

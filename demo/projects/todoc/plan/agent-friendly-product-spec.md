@@ -81,7 +81,8 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 2. `bmad-slice-roadmap` — волны из задач §5;
 3. `bmad-wave-plan` — план ближайшей волны.
 
-Этот документ — исходный материал для них. Маршрут выбирает владелец (вопрос в идее).
+Этот документ — исходный материал для них. **Маршрут утверждён владельцем 2026-12-07**: «да,
+используй план как идею» — `Full Portfolio`, вход — этот план, новых идей не заводится.
 
 ## 1. Критерии успеха
 
@@ -179,7 +180,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | Q16 | Что известно сломанным в этой области? | `bug_report` с ребром `affects` | `relations tree --from code_module:… --edge-type affected_by` † |
 
 Рецепты Q1–Q16 — содержимое скила `todoc-navigate` (В4) и раздела «Навигация» в
-`notes/agent-contract.md`. Если вопрос не решается за ≤3 вызова, это пробел системы: баг-репорт
+`references/agent-contract.md`. Если вопрос не решается за ≤3 вызова, это пробел системы: баг-репорт
 или правка рецепта.
 
 ### 4.3. Слои папок и устройство `state`
@@ -236,7 +237,7 @@ doc_type: note
 status: open                          # open | verified | refuted | promoted
 claim: "`docs move` применяет перенос по `--if-plan-hash`"
 source: "doc:projects/todoc/specs/move-folderize/spec.md#requirement-req-001"   # документ, аудит, чат, код
-scope: ["capability:todoc-move-folderize", "cli_command:todoc-docs-move"]
+scope: "capability:todoc-move-folderize"
 verify_by: "проба `docs move --apply --if-plan-hash …` + чтение `todoc.cli.docs_move`"
 found_in: "doc:projects/todoc/audits/state-verification-2026-12.md"
 ---
@@ -245,8 +246,16 @@ found_in: "doc:projects/todoc/audits/state-verification-2026-12.md"
 ## Утверждение
 ## Почему не подтверждено
 ## Как проверить
-## Итог                                 # заполняется при закрытии
+## Итог                                 # «Не проверено.» до закрытия, затем — что получилось
 ```
+
+**Реализовано 2026-12-07** (редакция 5): `demo/.todoc/doc_types/note/` — `type.json` v1.0
+(описание с «когда НЕ применять», четыре обязательных раздела, статусы, `status_basis`,
+`status_phases`), `schema.json` (обязательны `claim` 10–300 симв., `source`, `verify_by`;
+необязательны `scope`, `found_in`; `verified`/`refuted` требуют `evidence`, `promoted` —
+`promoted_to`), `template.md` и четыре промпта (создание через `docs new --attributes-file`,
+закрытие в два шага, «заметку не удаляют»). Тип папки `notes` описан заново. Первая заметка —
+`notes/small-corpus-read-vs-search.md`.
 
 Переходы (скил `todoc-transitions`):
 
@@ -257,19 +266,26 @@ found_in: "doc:projects/todoc/audits/state-verification-2026-12.md"
 | Не реализовано, но нужно продукту | `promoted` | `docs new --doc-type idea` с ребром `derived_from` на заметку; → `archive/` |
 
 Правила валидатора:
-- в `notes/` только `note` (`allowed_doc_types`);
-- у заметки обязательны `claim`, `source` и `verify_by` (`note.fields_missing`);
-- `verified`, `refuted` и `promoted` требуют заполненный раздел «Итог» (`note.outcome_missing`);
+- в `notes/` только `note` (`allowed_doc_types`) — **движок, задача 1**;
+- у заметки обязательны `claim`, `source` и `verify_by` — `document.schema_violation` по
+  `schema.json` типа (отдельный код `note.fields_missing` не нужен: указатель поля уже в диагностике);
+- раздел «Итог» обязателен всегда (`required_sections`); исход требует `status_basis`
+  (`status.basis_missing`) и `evidence` / `promoted_to` (`document.schema_violation`) — вместо
+  `note.outcome_missing`;
 - на заметку нельзя ссылаться ребром `implemented_by` или `verified_by`: неподтверждённое не
   становится нормой (`relation.condition_failed`).
 
-Текущее содержимое `notes/` todoc — не заметки в этом смысле. Его нужно перенести до включения
-`allowed_doc_types`:
-- `agent-contract.md` и `how-to-read-this-demo.md` — в `guides/` (`doc_type: guide`);
-- `token-economy.md` — в `.research/`;
-- `unified-cli-release.md` — в `reports/` (`release_note`).
+Прежнее содержимое `notes/` todoc заметками в этом смысле не было и **перенесено 2026-12-07**:
+- `agent-contract.md`, `how-to-read-this-demo.md`, `token-economy.md` — в `references/`
+  (`doc_type: reference`: это проверенные правила и справка, а не гайды; папка `references/` уже есть);
+- `unified-cli-release.md` — в `reports/` (`task_report`: разделы легли один в один, тип
+  `release_note` без правила и документов не понадобился).
 
-Перенос идёт через `docs move`, ссылки переписываются. Направления — рекомендация, решает владелец.
+Перенос шёл через `docs move` (ссылки переписаны); `agent-contract.md` перенесён вручную с
+переписыванием относительных ссылок — `docs move` отказал `move.wikilink_ambiguous` из-за
+одноимённой записи `records/documents/agent-contract.json` (BUG-127). Тип `note` раньше носили и
+файлы `change open`: теперь у них свои типы `change_proposal` / `change_tasks` (движок и демо),
+заодно закрыт BUG-113 (полные метаданные `id`/`lang`/`created`/`updated`).
 
 ADR остаются в `adr/`: решения — история с `supersedes`, а не факт AS-IS. Пользовательские
 документы `user/` описывают использование; их примеры проверяет doctest-харнесс.
@@ -464,7 +480,7 @@ relations:
 | M7 | У каждой настройки есть `effect` | `map.config_effect_missing` |
 | M8 | Каждый `test_suite` несёт хотя бы один маркер `req` | `map.test_unlinked` |
 | M9 | Каждый модуль реализует хотя бы одно требование (прямо или через команду, которая его вызывает) | `map.module_unspecified` |
-| M10 | Всё под `state` проверено (§4.3); неподтверждённое лежит в `notes/` (§4.3.1) | `state.unverified_status`, `state.unverified`, `note.fields_missing`, `note.outcome_missing` |
+| M10 | Всё под `state` проверено (§4.3); неподтверждённое лежит в `notes/` (§4.3.1) | `state.unverified_status`, `state.unverified`, `document.schema_violation` (схема `note`), `status.basis_missing` |
 | M11 | Импорты соблюдают `layers.json` | `architecture.layer_violation` |
 | M12 | Ссылки на код в ручных полях существуют: `term.code_names`, имена в `extension`, `targets` | `map.code_name_missing` |
 
@@ -545,7 +561,7 @@ relations:
 | `projects/todoc/records/**` (ручные поля) | `targets`, `entry_points`, `effect`, `verified`, `rev` | 5–8 |
 | `pyproject.toml`, `tests/conftest.py`, `tests/**` | маркер `req` | 7 |
 | `projects/{skill-manager,session-mining}/{state,audits,records}/**` | полная карта | 9 |
-| флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, `code-docs-maintainer`, новый `todoc-navigate`; `notes/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
+| флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, `code-docs-maintainer`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
 | `bench/` или `tests/docs/` — бенчмарк ориентации | 16 вопросов с эталонами | 11 |
 
 ## 5. Задачи
@@ -566,7 +582,7 @@ relations:
   - HOME и README todoc и shop-demo;
   - `state/13`, `state/19`;
   - `user/howto/interop-export.md`, `specs/interop-trace/spec.md`;
-  - `references/cli/interop.md`, `notes/agent-contract.md`;
+  - `references/cli/interop.md`, `references/agent-contract.md`;
   - упоминания в двух планах.
 - [ ] Гейт, коммит.
 
@@ -579,15 +595,16 @@ relations:
   - JSON-записи не ограничиваются.
 - [ ] `descriptors.py` (`allowed_doc_types`), проверка в валидаторе.
 - [ ] `config.py`: зарезервированные `ideas`/`audits`, описания по §4.3, `init_dataset`.
-- [ ] Тип папки `notes` (зарезервированный, `notes/` на любой глубине) и полноценный `doc_type: note`:
-      поля, секции, статусы, промпты create/edit/close, проверки `note.*` (§4.3.1).
+- [x] Полноценный `doc_type: note` в демо: поля (`schema.json`), секции, статусы, промпты
+      create/read/edit/delete, проверки схемой и `status_basis` (§4.3.1) — 2026-12-07.
+- [ ] Тип папки `notes` зарезервированным в движке (`notes/` на любой глубине, `config.py`).
 - [ ] Демо: описатели и правила, `audit_report` по §4.3.
 - [ ] Перенос нарушителей:
   - не-планы из `plan/` — по В2;
   - аудиты — в `audits/` и `archive/audits/`;
   - `state/15-benchmark` → `audits/benchmark.md`;
   - `user/explanation/*` → новый `doc_type: explanation`;
-  - текущие `notes/*` todoc → `guides/`, `.research/`, `reports/` (§4.3.1).
+  - [x] текущие `notes/*` todoc → `references/`, `reports/` (§4.3.1) — 2026-12-07.
 - [ ] Гейт, коммит.
 
 ### Задача 2. Факты v2 в генераторе
@@ -711,7 +728,7 @@ relations:
   - новый `todoc-navigate` — рецепты Q1–Q16;
   - `todoc-capture` — маршрут «заметка» ведёт в `notes/` с `claim`/`source`/`verify_by`;
   - `todoc-transitions` — переходы заметки (§4.3.1).
-- [ ] `notes/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
+- [ ] `references/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
 - [ ] Пилот: одна реальная фича todoc по новому пути. Гейт, коммит.
 
 ### Задача 11. Включение полноты и бенчмарк ориентации
@@ -726,7 +743,7 @@ relations:
 
 - Критерии успеха 1–9 выполнены и подтверждены выводом гейта в разделе 8.
 - Аудиты сверки трёх проектов закрыты (`done`) по фразе владельца.
-- Флоу, скилы и `notes/agent-contract.md` описывают §4.2, §4.8 и §4.9.
+- Флоу, скилы и `references/agent-contract.md` описывают §4.2, §4.8 и §4.9.
 - Ресёрч и план связаны рёбрами (`derived_from` / `covers`).
 - Полный pytest зелёный; `bug_acceptance --gate` без новых `open`.
 
@@ -775,3 +792,12 @@ relations:
   - Маршрут `Full Portfolio` предложен владельцу.
   - Идея перейдёт в `planned` только после утверждения плана (скил `todoc-plan`, флоу
     `dev-lifecycle`, шаг `mark-planned`).
+- `2026-12-07` — **редакция 5**: владелец — «1 да используй план как идею 2 тип документа заметка
+  добавить тип файла м д по всем правилам».
+  - Маршрут `Full Portfolio` утверждён; вход — этот план (шапка «Маршрут по скилу»).
+  - Тип `note` сделан по `user/howto/create-type.md` (`types create` → `type.json`/`schema.json`/
+    `template.md` → `check-config` → промпты → проба `docs new` с отказом без полей) — §4.3.1.
+  - Коллизии типа `note` сняты: `changes/*/proposal.md` и `tasks.md` получили типы
+    `change_proposal` / `change_tasks` (движок `changes.py` + `config.py`, демо, тест; BUG-113),
+    `inbox/triage-queue.md` — `guide`, прежние `notes/*` перенесены (§4.3.1).
+  - Заведён BUG-127: `docs move` и одноимённая запись `records/documents/<stem>.json`.
