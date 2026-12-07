@@ -93,8 +93,51 @@ python3 packages/panel/run.py --selfcheck
       read, мутаторы → `panel.mutator_forbidden`, D14); `views/command.js`
       (вертикальный аккордеон D9, ленивые формы, группы+поиск); терминал
       подсвечивает JSON; гейт `descriptor_gate.py` в run.sh.
-- [ ] Дальше — по плану §11: W10 портативность + документация → финальный
-      чеклист §9.
+- [x] **W10** — портативность: run.py соответствует шагу 1 (pathlib, UTF-8
+      везде, reconfigure, PYTHONIOENCODING, CLI-поиск с fallback
+      `python -m todoc`); `tools/fetch-runtime.py` — опциональный скачачик
+      portable PHP (static-php-cli / pmmp, в git не хранится, офлайн-путь и
+      лицензии в README); README: требования/конфиг/**безопасность**
+      (localhost-only, без авторизации)/Windows (BUG-030/032); датасет:
+      секция «Веб-панель» в HOME + абзац в references/agent-contract.md;
+      selfcheck на Linux: cli/port/UTF-8 OK, отсутствие PHP честно отмечается
+      (exit 1 в песочнице без PHP; зелёный при установленном PHP — машина
+      владельца, T9 шаг 4).
+- [ ] Дальше — приёмки на машине владельца (§9 чеклист: сценарий §1.3 в
+      браузере, Windows, полный pytest гейт).
+
+## Портативный PHP (bundled runtime, опционально)
+
+```bash
+python3 packages/panel/tools/fetch-runtime.py
+```
+
+Кладёт статический CLI-бинарник PHP (≈3–9 МБ) в
+`packages/panel/runtime/<os>-<arch>/php` — лаунчер найдёт его автоматически
+после системного `php`. В git не хранится. Офлайн-путь: скачайте prebuilt
+вручную (см. сообщения инструмента) и положите бинарник по напечатанному пути.
+
+Лицензии: PHP — PHP License v3.01 (php.net/license); сборки static-php-cli
+и pmmp/PHP-Binaries распространяются на условиях PHP License; vendored
+vis-network — Apache-2.0/MIT (`assets/vendor/vis-network.LICENSE`).
+
+## Безопасность
+
+Панель слушает **localhost** (по умолчанию 127.0.0.1:8765), авторизации нет
+(локальный инструмент, CLI-мутации идут через preview→Apply). **Не выставляйте
+панель наружу** (не меняйте `PANEL_HOST` на 0.0.0.0 в недоверенной сети): любой
+с localhost может выполнять read-команды датасета и мутации через двухфазный
+конверт. Кэш и журнал вызовов лежат в `packages/panel/.cache/` (вне датасета,
+вне git).
+
+## Windows
+
+Полноценная приёмка Windows — после BUG-030/032 (UTF-8 консоли и stdout
+потомков; блокеры зафиксированы в плане §0). Лаунчер уже: пути через
+`pathlib` без POSIX-предположений, `encoding="utf-8"` на всех I/O и
+subprocess, `reconfigure` stdout/stderr, `PYTHONIOENCODING=utf-8` потомку,
+CLI-поиск `tools/todoc` либо `python -m todoc`; selfcheck предупреждает о
+не-UTF-8 консоли. Portable PHP для Windows кладётся fetch-runtime.py.
 
 ## Тесты
 
