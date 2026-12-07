@@ -4,7 +4,7 @@ title: "Скил: стресс-ревью плана в четыре линзы 
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 name: "bmad-adversarial-review"
 description: "Use when the user asks to review or stress-test a wave plan, a roadmap or an architecture spine before execution («сделай ревью плана», «проверь план на прочность»). Runs four lenses separately — Adversarial, Edge-Case Hunter, Verification-Gap, Cross-Wave Wiring & Future-Rework — plus a mandatory 20-second readability check of every wave title and four-thesis summary for a busy person, then triages findings into BLOCKER / WARNING / NOTE with location, problem, fix and consequence. Never invoke uninvited, and not for reviewing code diffs of a finished wave (bmad-wave-retro) or acting on earlier review feedback."
 tags: ["skill", "agent-skill", "bmad", "review", "waves"]
@@ -51,7 +51,7 @@ tags: ["skill", "agent-skill", "bmad", "review", "waves"]
 4. Прогнать четыре линзы **по отдельности**, не смешивая позиции; если
    платформа умеет параллельных субагентов — по субагенту на линзу (скил
    `process/superpowers/dispatching-parallel-agents`). Метод и вопросы каждой линзы:
-   `todoc docs read --root KB --id doc:skills/process/bmad/bmad-adversarial-review/references/lenses.md --budget 10000`.
+   `todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-adversarial-review/references/lenses.md --budget 10000`.
    - **Adversarial** — чего не хватает и что неверно; набрать не меньше
      десяти кандидатов, пустой список — повод перепроверить.
    - **Edge-Case Hunter** — механический обход путей и границ: пустые
@@ -99,7 +99,7 @@ tags: ["skill", "agent-skill", "bmad", "review", "waves"]
 | 2 | WARNING | Cross-Wave | 4, швы | расчёт давности принимает только документы, а волне 2 нужны задачи | принимать дату и порог, а не документ | волна 2 перепишет функцию и её тесты |
 
 Заполненный образец стресс-ревью для сверки формата:
-`todoc docs read --root KB --id doc:skills/process/bmad/bmad-adversarial-review/references/worked-example.md --budget 8000`
+`todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-adversarial-review/references/worked-example.md --budget 8000`
 (или `todoc skills read --root KB --path process/bmad/bmad-adversarial-review --mode guided`).
 
 ## Pitfalls

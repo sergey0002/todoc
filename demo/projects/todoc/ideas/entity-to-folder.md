@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, folderize, folder, config, move, domain, иерархия]
-related: ["[[folder-config]]", "[[docs-move]]", "[[agent-state]]", "[[skills-engine]]", "[[constitution.md]]"]
+related: ["[[doc:folder-config-idea]]", "[[docs-move]]", "[[doc:agent-state-idea]]", "[[skills-engine]]", "[[constitution.md]]"]
 ---
 
 # Идея: `todoc folderize` — преобразование любой сущности в папку-домен
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/entity-to-folder.md`
+- Идентификатор: `doc:projects/todoc/ideas/entity-to-folder.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть

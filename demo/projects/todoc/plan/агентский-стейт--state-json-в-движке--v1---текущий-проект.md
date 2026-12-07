@@ -6,9 +6,9 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [plan, агентский, текущий]
-related: ["[[agent-state]]"]
+related: ["[[doc:agent-state-idea]]"]
 ---
 
 # Агентский стейт: state.json в движке (v1 — текущий проект) — план реализации

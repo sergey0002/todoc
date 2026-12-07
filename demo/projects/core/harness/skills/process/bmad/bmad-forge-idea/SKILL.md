@@ -4,7 +4,7 @@ title: "Скил: прожарка идеи (BMAD forge-idea)"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 name: "bmad-forge-idea"
 description: "Use when a half-formed idea needs pressure-testing before planning: the user says «прожарь идею / атакуй / защищай / проверь идею» or an idea doc is still captured and vague. Asks one sharp counter-question per turn (attack/defend/switch roles), checks facts in the KB and src/ itself, assigns Discovery Level 0-3, and rewrites the idea doc in plain language. Not for writing plans (todoc-plan) or for capturing a brand-new idea (todoc-capture)."
 tags: ["skill", "agent-skill", "bmad", "ideas", "forge"]
@@ -81,7 +81,7 @@ Discovery — `gsd-planner.md` из [get-shit-done](https://github.com/gsd-build
     архитектурное) и `bmad-wave-plan`.
 
 Разобранный пример сессии для сверки формата:
-`todoc docs read --root KB --id doc:skills/process/bmad/bmad-forge-idea/references/worked-example.md --budget 8000`
+`todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-forge-idea/references/worked-example.md --budget 8000`
 (или `todoc skills read --root KB --path process/bmad/bmad-forge-idea --mode guided` — скил вместе с примером).
 
 ### Discovery Level

@@ -4,9 +4,9 @@ title: "Ресёрч: системы управления, валидации и
 doc_type: research_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [research, skills, skill-manager, validation, evals, security, harness]
-related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]"]
+related: ["[[projects/skill-manager/plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]"]
 ---
 
 # Ресёрч: системы управления, валидации и тестирования скилов агентов — стандартные механизмы сред и сторонние инструменты, что взять и что улучшить в skill-manager

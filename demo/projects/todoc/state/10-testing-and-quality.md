@@ -17,7 +17,7 @@ tags: [state, as-is, состояние, качество]
 `validate --root demo --all` — 0 диагностик, `linkcheck` — 1729 ссылок / 0 broken,
 `render_cli_reference --check` и `refresh_demo_state --check` — ok (оба инструмента удалены 2026-12-06 по Р2 плана документации кода; их место занял `gen_code_docs.py all --check`).
 Прежний срез (merge PR #102/#103: 2369 тестов, 12346 stmts / 4626 branches) — в
-базовом результате рефакторинга.
+[базовом результате рефакторинга](../archive/refactoring-cli/baseline-results.md).
 
 На объединённом дереве `2c0085a` прошли 1699 тестов. Покрытие составило 8724 строки и 3242 ветви без пропусков. Проверка выполнена в WSL на Python 3.14.4. Обзор команд и токенизация проверены отдельными сценариями. [Выпуск и приёмка](../notes/unified-cli-release.md)
 
@@ -49,4 +49,4 @@ git diff --check
 - `tests/cli/test_cli_queues.py`, `tests/unit/test_queue_*.py` — контракт команд `queues`, guard generic-записи, модель, переходы, привязки и fault matrix записи.
 - Сценарии используют изолированные каталоги. Бенчмарк копирует демо перед проверками.
 
-[Воспроизводимый бенчмарк](15-benchmark.md) · Точный синтаксис команд
+[Воспроизводимый бенчмарк](15-benchmark.md) · [Точный синтаксис команд](../references/cli/README.md)

@@ -9,6 +9,7 @@ status: open
 severity: docs
 agent_impact: friction
 tokens_extra_est: 2000
+tags: [bugs, bug-report, records, bitemporal, query]
 ---
 
 # BUG-119: records query --as-of фильтрует по времени правды записей, но не восстанавливает прошлое содержимое правок

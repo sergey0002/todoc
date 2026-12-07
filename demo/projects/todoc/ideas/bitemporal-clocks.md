@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, temporal, bitemporal, records, query, timeline, валидация]
 related: ["[[constitution.md]]", "[[entity-catalog]]", "[[documentation-system]]"]
 ---
@@ -14,7 +14,7 @@ related: ["[[constitution.md]]", "[[entity-catalog]]", "[[documentation-system]]
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/bitemporal-clocks.md`
+- Идентификатор: `doc:projects/todoc/ideas/bitemporal-clocks.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть

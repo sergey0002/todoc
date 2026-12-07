@@ -8,6 +8,7 @@ updated: 2026-12-07
 status: open
 severity: major
 agent_impact: friction
+tags: [bugs, bug-report, cli, usage, exit-codes]
 ---
 
 # BUG-108: неполный вызов команды отдаёт дескриптор параметров с ok:true и exit 0 вместо usage-ошибки

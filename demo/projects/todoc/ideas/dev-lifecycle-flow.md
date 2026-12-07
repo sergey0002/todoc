@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "да закрывай"
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, agent-flow, folderize, lifecycle, plan, audit, tasks]
-related: ["[[agent-flows]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[type-naming-and-state-dir]]", "[[wave-planning-cli-helpers]]", "[[cli-model-guidance-and-hint-catalog]]", "[[constitution.md]]"]
+related: ["[[projects/todoc/ideas/agent-flows]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[type-naming-and-state-dir]]", "[[wave-planning-cli-helpers]]", "[[cli-model-guidance-and-hint-catalog]]", "[[constitution.md]]"]
 ---
 
 # Идея: сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize` (от идеи до петли аудита полноты)
 
 - Тип: `idea`
 - Создан: 2026-11-27
-- Идентификатор: `doc:ideas/dev-lifecycle-flow.md`
+- Идентификатор: `doc:projects/todoc/ideas/dev-lifecycle-flow.md`
 - Статус: `planned` — план реализации: [dev-lifecycle-flow-implementation.md](../plan/dev-lifecycle-flow-implementation.md)
 
 ## Суть

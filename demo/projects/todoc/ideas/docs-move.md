@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, move, refactor, links, relations, cli, перенос]
-related: ["[[entity-catalog]]", "[[folder-config]]", "[[agent-state]]", "[[todocignore]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[docs-move-implementation]]", "[[constitution.md]]"]
+related: ["[[entity-catalog]]", "[[doc:folder-config-idea]]", "[[doc:agent-state-idea]]", "[[todocignore]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[docs-move-implementation]]", "[[constitution.md]]"]
 ---
 
 # Идея: `todoc docs move` — транзакционный перенос и переименование документа
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/docs-move.md`
+- Идентификатор: `doc:projects/todoc/ideas/docs-move.md`
 - Статус: `done` (v1 принята и закрыта по явной команде пользователя 2026-11-28; план: [docs-move-implementation](../plan/docs-move-implementation.md))
 - Аудит кода до реализации: 2026-11-28 — команды и модуля реализации тогда не было; ниже идея сверена с фактическим состоянием `src/todoc/`.
 - Аудит готовности плана: 2026-11-28 — [план пересмотрен перед исполнением](../plan/docs-move-implementation.md), найдены BUG-070–074. После аудита пользователь разрешил исполнение: v1 реализована на рабочей ветке, финальные проверки — в §8 плана. Закрытие v1 подтверждено пользователем 2026-11-28; не весь первоначальный замысел входит в v1.

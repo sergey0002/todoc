@@ -4,12 +4,12 @@ title: "Превращение документа или записи в пап�
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 covers: ["doc:projects/todoc/ideas/entity-to-folder.md"]
 tags: ["plan", "folderize", "folder", "config", "move", "records", "within", "cli"]
-related: ["[[entity-to-folder]]", "[[docs-move-implementation]]", "[[folder-config]]", "[[agent-contract]]", "[[constitution.md]]"]
+related: ["[[entity-to-folder]]", "[[docs-move-implementation]]", "[[doc:folder-config-idea]]", "[[agent-contract]]", "[[constitution.md]]"]
 derived_from: ["projects/todoc/ideas/entity-to-folder.md#section:Предложение@sha256:d17213162c9898f753d714ae3e3af80002c651887bac5cea352be69a79a6e8ce"]
 ---
 

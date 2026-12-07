@@ -4,7 +4,7 @@ title: "Линзы стресс-ревью плана"
 doc_type: reference
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, reference, bmad, review, lenses]
 ---
 
@@ -12,7 +12,7 @@ tags: [skill, reference, bmad, review, lenses]
 
 - Тип: `reference`
 - Создан: 2026-12-02
-- Идентификатор: `doc:skills/process/bmad/bmad-adversarial-review/references/lenses.md`
+- Идентификатор: `doc:projects/core/harness/skills/process/bmad/bmad-adversarial-review/references/lenses.md`
 
 ## Суть
 

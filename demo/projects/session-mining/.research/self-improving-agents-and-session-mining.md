@@ -4,9 +4,9 @@ title: "Ресёрч: механизмы самоулучшения агенто
 doc_type: research_report
 lang: ru
 created: 2026-11-29
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [research, self-improvement, hermes, voyager, zep, trace2skill, session-mining, success-miner]
-related: ["[[doc:ideas/context-marking-and-session-mining.md]]"]
+related: ["[[context-marking-and-session-mining]]"]
 ---
 
 # Ресёрч: механизмы самоулучшения агентов и связь с session-mining

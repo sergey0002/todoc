@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, types, naming, snake-case, dir-type, state, таксономия]
-related: ["[[todocignore-state-and-archive-taxonomy]]", "[[constitution.md]]", "[[documentation-system]]", "[[agent-state]]", "[[entity-to-folder]]", "[[docs-move]]"]
+related: ["[[todocignore-state-and-archive-taxonomy]]", "[[constitution.md]]", "[[documentation-system]]", "[[doc:agent-state-idea]]", "[[entity-to-folder]]", "[[docs-move]]"]
 ---
 
 # Идея: стандарт именования типов (`1–2` слова `snake_case`) и тип папки `state` (реальная картина мира `AS-IS`)
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/type-naming-and-state-dir.md`
+- Идентификатор: `doc:projects/todoc/ideas/type-naming-and-state-dir.md`
 - Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть

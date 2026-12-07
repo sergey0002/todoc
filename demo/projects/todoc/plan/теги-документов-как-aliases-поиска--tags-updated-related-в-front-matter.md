@@ -6,8 +6,8 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [tags, front-matter, search, metadata, obsidian]
-updated: 2026-12-03
-related: ["[[folder-config]]", "[[agent-state]]"]
+updated: 2026-12-07
+related: ["[[doc:folder-config-idea]]", "[[doc:agent-state-idea]]"]
 created: 2026-11-26
 ---
 

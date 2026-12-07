@@ -6,11 +6,11 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, projects, workspace, scope, cli, state, harness, migration]
-related: ["[[multi-project-workspace]]", "[[agent-state]]", "[[folder-config]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
+related: ["[[projects/todoc/ideas/multi-project-workspace]]", "[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
 covers: ["doc:projects/todoc/ideas/multi-project-workspace.md"]
-derived_from: ["projects/todoc/ideas/multi-project-workspace.md@sha256:756891fa733781aa9a70affd447236e6fefa18190ebc941bfa73106024cc6575"]
+derived_from: ["projects/todoc/ideas/multi-project-workspace.md@sha256:9182681c3b94332dbeb500b737b65951c3fe15959a1ec1305921c8b4c9ff4616"]
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 stale_acknowledged_at: "2026-12-01T18:21:40Z"
 stale_ack_reason: "У идеи сменился только статус на done (закрытие плана); содержание, от которого зависит план, не менялось."
 stale_ack_hashes: ["sha256:20201af537f4165a03b5b9ff7397fff39b997e2afc77a351b19ea4cfa5e309fa"]

@@ -4,7 +4,7 @@ title: "BUG-085: docs new из шаблона agent_skill даёт второй 
 doc_type: bug_report
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-085"
 status: fixed
 severity: "minor"
@@ -12,7 +12,7 @@ agent_impact: ["friction"]
 component: "engine"
 found: "2026-12-02"
 tags: ["bugs", "bug-report", "docs-new", "template", "front-matter", "skills"]
-related: ["[[bugs/bug-084-duplicate-front-matter-key-silent]]", "[[plan/bmad-wave-planning-skills]]"]
+related: ["[[bug-084-duplicate-front-matter-key-silent]]", "[[projects/todoc/plan/bmad-wave-planning-skills]]"]
 ---
 
 # BUG-085: docs new из шаблона agent_skill даёт второй front matter в теле — name и description скила теряются

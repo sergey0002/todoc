@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, archive, dir-type, search, cli, lifecycle]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-move]]", "[[todocignore]]", "[[constitution.md]]", "[[agent-contract]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection
 
 - Тип: `idea`
 - Создан: 2026-11-28
-- Идентификатор: `doc:ideas/archive-dir-type.md`
+- Идентификатор: `doc:projects/todoc/ideas/archive-dir-type.md`
 - Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть

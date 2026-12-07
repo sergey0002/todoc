@@ -4,18 +4,18 @@ title: "Идея: самодокументируемое поле guidance дл�
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [idea, cli, guidance, self-documenting, skills, i18n, подсказки]
-related: ["[[constitution]]", "[[note-agent-contract]]", "[[unified-cli-output]]", "[[wave-planning-cli-helpers]]", "[[skills-engine]]", "[[bmad-wave-planning-skills]]"]
+related: ["[[constitution]]", "[[doc:note-agent-contract]]", "[[unified-cli-output]]", "[[wave-planning-cli-helpers]]", "[[skills-engine]]", "[[bmad-wave-planning-skills]]"]
 ---
 
 # Идея: самодокументируемое поле `guidance` для моделей во всех выводах CLI и переключаемый `i18n`-каталог подсказок
 
 - Тип: `idea`
 - Создан: 2026-11-27
-- Идентификатор: `doc:ideas/cli-model-guidance-and-hint-catalog.md`
+- Идентификатор: `doc:projects/todoc/ideas/cli-model-guidance-and-hint-catalog.md`
 - Статус: `done` (русская часть; английский профиль и переключение профилей вынесены в отдельную идею)
 
 ## Суть

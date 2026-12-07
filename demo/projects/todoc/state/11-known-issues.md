@@ -103,7 +103,7 @@ todoc --root demo docs list --type bug_report --status 'open|triaged|in_progress
 | [BUG-079: Общий commit и queue history спланированы без достаточного API контракта](../bugs/archive/bug-079-queue-history-and-commit-contract.md) | fixed |
 | [BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге](../bugs/archive/bug-080-skills-error-codes-missing-guidance.md) | fixed |
 | [BUG-081: логика skills tree/read/attach/import осталась в cli.py](../bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md) | fixed |
-| [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../../skill-manager/bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
+| [BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)](../../skill-manager/bugs/archive/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) | fixed |
 | [BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов](../bugs/archive/bug-083-skills-tree-depth-hides-sections.md) | fixed |
 | [BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется](../bugs/archive/bug-084-duplicate-front-matter-key-silent.md) | fixed |
 | [BUG-085: docs new из шаблона agent_skill даёт второй front matter в теле — name и description скила теряются](../bugs/archive/bug-085-template-front-matter-duplicated.md) | fixed |

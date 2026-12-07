@@ -4,7 +4,7 @@ title: "Идея: интероп-экспорты — DMN, ASL, Rasa"
 doc_type: idea
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [ideas, idea, интероп, экспорт, dmn, asl, rasa]
@@ -14,7 +14,7 @@ tags: [ideas, idea, интероп, экспорт, dmn, asl, rasa]
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/interop-exports.md`
+- Идентификатор: `doc:projects/todoc/ideas/interop-exports.md`
 - Статус: captured (fm)
 - Реализация: выполнена (2026-11-26) — план [интероп-экспорты](../plan/interop-exports-dmn-asl-rasa.md)
   исполнен (Задачи 1–2, DoD 3/3) и закрыт (`done`): конвертеры DMN 1.3 / ASL / Rasa NLU,

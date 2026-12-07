@@ -9,6 +9,7 @@ status: open
 severity: minor
 agent_impact: friction
 tokens_extra_est: 1000
+tags: [bugs, bug-report, revert, conflicts, history]
 ---
 
 # BUG-122: revert старой ревизии отчитывается ok:true и applied:true при range_conflict — откат перешагивает более новые правки с одним warning

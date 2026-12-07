@@ -4,12 +4,12 @@ title: "BUG-081: логика skills tree/read/attach/import осталась в
 doc_type: bug_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, skills, cli, refactoring, architecture]
-related: ["[[plan/skill-manager]]", "[[plan-skills-vault]]"]
+related: ["[[projects/skill-manager/plan/skill-manager]]", "[[plan-skills-vault]]"]
 ---
 
 # BUG-081: логика skills tree/read/attach/import осталась в cli.py — Этап 10 рефакторинга заявлял вынос skills tree

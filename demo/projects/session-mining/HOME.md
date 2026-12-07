@@ -1,5 +1,11 @@
 ---
+id: doc:session-mining-home
 title: "session-mining: разбор сессий агентов"
+doc_type: moc
+lang: ru
+created: 2026-12-06
+updated: 2026-12-07
+tags: [moc, session-mining, сессии, пакет]
 ---
 
 # session-mining: разбор сессий агентов

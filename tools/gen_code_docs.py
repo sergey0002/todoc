@@ -531,6 +531,16 @@ def render_cli(project: CodeProject, commands: list[dict[str, Any]]) -> dict[str
                 "`--log-*` …) перечислены в `facts.common_options` записей." if project.slug == "todoc" else
                 f"Команд: {len(items)}.", "", *lines]
         pages[rel_path] = (doc_id, title + "\n" + "\n".join(body))
+    if project.slug == "todoc":  # entry page: makes every group reachable from HOME and stands in for the old docs/state/cli.md
+        title = "Справочник CLI todoc"
+        rows = [f"| [{'команды верхнего уровня' if key == '_all' else key}]({'root' if key == '_all' else key}.md) "
+                f"| {len(items)} |" for key, items in sorted(groups.items())]
+        body = [f"# {title}", "", GENERATED_NOTE, "",
+                f"Команд: {len(commands)} в {len(groups)} группах. Каждая страница — параметры, эффект, "
+                "область и примеры команд группы; машиночитаемый источник — записи `cli_command` "
+                "(`todoc records list --type cli_command --project todoc`).", "",
+                "| Группа | Команд |", "|---|---|", *rows]
+        pages["references/cli/README.md"] = (f"doc:{project.slug}-ref-cli", title + "\n" + "\n".join(body))
     return pages
 
 

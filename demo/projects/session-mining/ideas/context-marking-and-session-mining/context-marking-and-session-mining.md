@@ -6,9 +6,9 @@ lang: ru
 status: planned
 status_basis: "приступай к реализации по итогу протестируй"
 tags: [ideas, idea, сессии, маркировка, скилы, токены, тупики]
-related: ["[[doc:ideas/action-logging.md]]", "[[doc:ideas/agent-state.md]]", "[[doc:skills-engine-idea]]"]
+related: ["[[projects/todoc/ideas/action-logging]]", "[[doc:agent-state-idea]]", "[[doc:skills-engine-idea]]"]
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Идея: независимая маркировка контекста и майнинг сессий (session-mining) для поиска тупиковых шагов агентов

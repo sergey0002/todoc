@@ -9,6 +9,7 @@ status: open
 severity: docs
 agent_impact: friction
 tokens_extra_est: 1000
+tags: [bugs, bug-report, stale, output, staleness]
 ---
 
 # BUG-124: stale в result отдаёт только сводку {path: null, stale: N} — детали дрейфа живут в diagnostics конверта

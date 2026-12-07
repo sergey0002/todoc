@@ -11,7 +11,7 @@ tags: ["imported", "guide", "guides"]
 
 # Python API для агентной работы в `todoc`: постулаты, архитектура и спецификация контракта
 
-> **Состояние:** спецификация реализована в Этап 17 (`docs/refactoring-cli/17-python-agent-api-ptc.md`).
+> **Состояние:** спецификация реализована в Этап 17 ([`todoc/archive/refactoring-cli/17-python-agent-api-ptc.md`](../../todoc/archive/refactoring-cli/17-python-agent-api-ptc.md)).
 > Пакет `src/todoc/sdk/` существует: `open_session(root, mode)`, `DatasetSession` с
 > пространствами имён docs/records/relations/staleness/types, `resolve()`, `Page[T]`,
 > `BatchPlanBuilder` + `apply_plan()` с CAS/идемпотентностью/откатом, `.todoc/write.lock`,
@@ -20,7 +20,7 @@ tags: ["imported", "guide", "guides"]
 
 ## Цель, задачи и принципы
 
-**Цель.** Задать полные инженерные критерии и проектную архитектуру публичного Python API (`todoc.sdk`) для вызова языковыми моделями — как напрямую из локальной coding-среды, так и через рантаймы **Programmatic Tool Calling (PTC / Code Mode)**. Документ стоит в одном ряду с [`cli-for-agents.md`](cli-for-agents.md) и [`mcp-for-agents.md`](mcp-for-agents.md) и отвечает на практический вопрос проекта `todoc`: **как дать агенту типизированный Python-доступ к базе знаний там, где цепочки вызовов простого CLI перерасходуют токены, время и порождают временные файлы, не нарушив ни одного инварианта конституции [`docs/plan/constitution.md`](../../todoc/plan/constitution.md) (`P1`–`P15`)**.
+**Цель.** Задать полные инженерные критерии и проектную архитектуру публичного Python API (`todoc.sdk`) для вызова языковыми моделями — как напрямую из локальной coding-среды, так и через рантаймы **Programmatic Tool Calling (PTC / Code Mode)**. Документ стоит в одном ряду с [`cli-for-agents.md`](cli-for-agents.md) и [`mcp-for-agents.md`](mcp-for-agents.md) и отвечает на практический вопрос проекта `todoc`: **как дать агенту типизированный Python-доступ к базе знаний там, где цепочки вызовов простого CLI перерасходуют токены, время и порождают временные файлы, не нарушив ни одного инварианта конституции [`todoc/plan/constitution.md`](../../todoc/plan/constitution.md) (`P1`–`P15`)**.
 
 **Для кого.** Для разработчиков ядра `todoc`, авторов `SKILL.md` и агентных харнесов (локальных coding-агентов, MCP-серверов, будущего веб-приложения Этапа 9 [`web-ui.after.md`](../../todoc/plan/after/web-ui.after.md)) и инженеров, подключающих к `todoc` песочницы исполнения кода (`pydantic-monty`, Claude PTC, изолированные worker-контейнеры).
 
@@ -38,7 +38,7 @@ tags: ["imported", "guide", "guides"]
 4. **Чтение гарантированно свободно от записи на диск; запись — двухфазная (`plan` → `apply`) и идемпотентная (`P6`).** Открытие сессии по умолчанию (`mode="readonly"`) не трогает ни `DATA_ROOT`, ни `.todoc/index/`, ни `.todoc/history/`. Любая мутация проходит через проверяемый план с CAS-защитой `expected_hash` и защитой от повторного запуска упавшего скрипта.
 5. **Оптимизируется весь рабочий цикл агента, а не число строк в одном методе.** Проза Markdown остаётся за нативными `Edit`/`Write` + `todoc sync`; одиночные проверки и опасные откаты — за простым CLI; многошаговая навигация, аналитика и пакетная подготовка записей — за `todoc.sdk`.
 
-**Как читать.** Часть I содержит 26 постулатов проектирования Python API под специфику `todoc`; Часть II — подробную архитектуру пакета `src/todoc/sdk/`, эталонный `.pyi`-стаб и референсную реализацию ключевых механизмов; Часть III — операционные правила безопасности для агента и песочниц; Часть IV — методику оценки, расширение бенчмарка и pre-release чек-лист. Эмпирические замеры на корпусе `demo/` и поштучная ревизия всех 64 команд CLI вынесены в парное исследование [`docs/research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md).
+**Как читать.** Часть I содержит 26 постулатов проектирования Python API под специфику `todoc`; Часть II — подробную архитектуру пакета `src/todoc/sdk/`, эталонный `.pyi`-стаб и референсную реализацию ключевых механизмов; Часть III — операционные правила безопасности для агента и песочниц; Часть IV — методику оценки, расширение бенчмарка и pre-release чек-лист. Эмпирические замеры на корпусе `demo/` и поштучная ревизия всех 64 команд CLI вынесены в парное исследование [`todoc/.research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md).
 
 **Срез:** 28 ноября 2026 года.  
 **Статус правил:** `[MUST/P]` обязательный инвариант конституции `todoc`; `[STD]` стандарт Python/спецификация формата; `[GUIDE]` проектная рекомендация; `[ЭВРИСТИКА]` измеряемый ориентир, проверяемый на бенчмарке.
@@ -1011,13 +1011,13 @@ def truncate_sandbox_output(stdout: str, max_chars: int = MAX_SANDBOX_STDOUT_CHA
 ## Источники и связанные документы
 
 ### Внутренние нормативные и проектные документы `todoc`
-- [`docs/plan/constitution.md`](../../todoc/plan/constitution.md) — конституция продукта (`P1`–`P15`, `FR`/`NFR`), приоритетный норматив.
-- [`docs/guides/cli-for-agents.md`](cli-for-agents.md) и [`docs/guides/mcp-for-agents.md`](mcp-for-agents.md) — парные руководства по проектированию CLI и MCP для агентов.
-- [`docs/guides/markdown-knowledge-for-agents.md`](markdown-knowledge-base.md) — правила организации Markdown-корпуса знаний для агентов.
-- [`docs/research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md) — эмпирические замеры на `demo/` и ревизия всех 64 команд CLI по уровням Tier A–D.
-- [`docs/plan/todoc-master-refactoring-plan.md`](../../todoc/archive/plan/todoc-master-refactoring-plan.md) и [`docs/research/cli-architecture-refactoring.md`](../../todoc/.research/cli-architecture-refactoring.md) — дорожная карта декомпозиции `cli.py` и выделения транспортно-нейтрального application-фасада (`З0-S`, `Э1`–`Э12`).
-- [`docs/plan/mcp-adapter.after.md`](../../todoc/plan/after/mcp-adapter.after.md) и [`docs/plan/web-ui.after.md`](../../todoc/plan/after/web-ui.after.md) — целевые адаптеры, переиспользующие сессии `todoc.sdk`.
-- [`docs/state/11-known-issues.md`](../../todoc/state/11-known-issues.md) и реестр `demo/bugs/` ([BUG-011](../../todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md), [BUG-012](../../todoc/bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md), [BUG-013](../../todoc/bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md), [BUG-015](../../todoc/bugs/archive/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md), [BUG-016](../../todoc/bugs/archive/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md), [DESIGN-Q01](../../todoc/bugs/archive/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md), [DESIGN-Q02](../../todoc/bugs/archive/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md)).
+- [`todoc/plan/constitution.md`](../../todoc/plan/constitution.md) — конституция продукта (`P1`–`P15`, `FR`/`NFR`), приоритетный норматив.
+- [`core/guides/cli-for-agents.md`](cli-for-agents.md) и [`core/guides/mcp-for-agents.md`](mcp-for-agents.md) — парные руководства по проектированию CLI и MCP для агентов.
+- [`core/guides/markdown-knowledge-base.md`](markdown-knowledge-base.md) — правила организации Markdown-корпуса знаний для агентов.
+- [`todoc/.research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md) — эмпирические замеры на `demo/` и ревизия всех 64 команд CLI по уровням Tier A–D.
+- [`todoc/archive/plan/todoc-master-refactoring-plan.md`](../../todoc/archive/plan/todoc-master-refactoring-plan.md) и [`todoc/.research/cli-architecture-refactoring.md`](../../todoc/.research/cli-architecture-refactoring.md) — дорожная карта декомпозиции `cli.py` и выделения транспортно-нейтрального application-фасада (`З0-S`, `Э1`–`Э12`).
+- [`todoc/plan/after/mcp-adapter.after.md`](../../todoc/plan/after/mcp-adapter.after.md) и [`todoc/plan/after/web-ui.after.md`](../../todoc/plan/after/web-ui.after.md) — целевые адаптеры, переиспользующие сессии `todoc.sdk`.
+- [`todoc/state/11-known-issues.md`](../../todoc/state/11-known-issues.md) и реестр `todoc/bugs/` (закрытые — `bugs/archive/`; [BUG-011](../../todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md), [BUG-012](../../todoc/bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md), [BUG-013](../../todoc/bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md), [BUG-015](../../todoc/bugs/archive/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md), [BUG-016](../../todoc/bugs/archive/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md), [DESIGN-Q01](../../todoc/bugs/archive/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md), [DESIGN-Q02](../../todoc/bugs/archive/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md)).
 
 ### Стандарты языка Python и форматов данных
 - [PEP 484 — Type Hints](https://peps.python.org/pep-0484/) и [PEP 561 — Distributing and Packaging Type Information](https://peps.python.org/pep-0561/) — стандарт `.pyi`-стабов и маркера `py.typed`.

@@ -6,9 +6,9 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [ideas, cli, поиск, связи, relations, граф, collection, подробность]
-related: ["[[doc:ideas/context-marking-and-session-mining.md]]", "[[plan-skill-manager]]"]
+related: ["[[context-marking-and-session-mining]]", "[[projects/skill-manager/plan/skill-manager]]"]
 created: 2026-11-29
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Идея: унифицированная команда поиска связанных сущностей (коллекция + подробность + глубина)

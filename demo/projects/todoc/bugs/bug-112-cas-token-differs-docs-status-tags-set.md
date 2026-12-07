@@ -4,10 +4,11 @@ title: "BUG-112: разнобой CAS у пишущих команд — docs st
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: minor
 agent_impact: friction
+tags: [bugs, bug-report, cas, write-plan, cli]
 ---
 
 # BUG-112: разнобой CAS у пишущих команд — docs status требует plan_hash, tags set ожидает expected_hash

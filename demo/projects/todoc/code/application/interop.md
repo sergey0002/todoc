@@ -8,7 +8,7 @@ updated: 2026-12-07
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-interop.json#/facts@sha256:e78d446e6c5768b122ec822fb1cf117947bef923ffd034197cc18e61658d4981"]
+derived_from: ["projects/todoc/records/code_modules/application-interop.json#/facts@sha256:2a47130be42ad95dfd6f9c7f3f13a3078d8b6dd8740d598dfad5ced345124cdd"]
 ---
 
 # Модуль `todoc.application.interop`

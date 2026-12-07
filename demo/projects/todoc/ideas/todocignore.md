@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, todocignore, gitignore, pathspec, scanner, индексация]
-related: ["[[todocignore-state-and-archive-taxonomy]]", "[[folder-config]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
+related: ["[[todocignore-state-and-archive-taxonomy]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
 ---
 
 # Идея: `.todocignore` — исключение посторонних файлов и папок из индексации
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/todocignore.md`
+- Идентификатор: `doc:projects/todoc/ideas/todocignore.md`
 - Статус: `done` (реализовано в плане [`plan/todocignore-state-and-archive-taxonomy.md`](../plan/todocignore-state-and-archive-taxonomy.md), 2026-11-28)
 
 ## Суть

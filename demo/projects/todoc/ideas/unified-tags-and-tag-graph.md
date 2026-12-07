@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, tags, graph, search, navigation, cli, теги]
-related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[folder-config]]", "[[entity-catalog]]", "[[constitution.md]]"]
+related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[doc:folder-config-idea]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
 
 # Идея: сквозная система тегов (`todoc tags`, граф связей по тегам и фильтр `--tag-in` во всех выборках)
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/unified-tags-and-tag-graph.md`
+- Идентификатор: `doc:projects/todoc/ideas/unified-tags-and-tag-graph.md`
 - Статус: `done` (каталог и запись тегов реализованы в фазе B [сводного плана](../plan/overview-tags-reanchor.md), 2026-12-01)
 
 ## Суть

@@ -4,10 +4,11 @@ title: "BUG-113: change open/archive материализует proposal.md и t
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: major
 agent_impact: friction
+tags: [bugs, bug-report, change, front-matter, schema]
 ---
 
 # BUG-113: change open/archive материализует proposal.md и tasks.md с front matter, нарушающим схему документа

@@ -12,7 +12,7 @@
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
 | Тестов | 3195 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1899 (+ 74 в `.todocignore`), записей — 1321; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1900 (+ 74 в `.todocignore`), записей — 1321; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -293,7 +293,7 @@ demo/                 демо-датасет (DATA_ROOT) и источник и
 | Норматив (что строить) | [`demo/projects/todoc/plan/constitution.md`](demo/projects/todoc/plan/constitution.md) |
 | План реализации (как строить) | [`demo/projects/todoc/plan/implementation-plan.md`](demo/projects/todoc/plan/implementation-plan.md) |
 | Конкурентный анализ | [`demo/projects/todoc/plan/competitive-analysis.md`](demo/projects/todoc/plan/competitive-analysis.md) |
-| Аудит реализации (завершённый снимок, в state) | [`demo/projects/todoc/state/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/state/audits/audit-implementation-2026-11-24.md) |
+| Аудит реализации (завершённый снимок, в архиве) | [`demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) |
 | Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | [`cli-for-agents`](demo/projects/core/guides/cli-for-agents.md), [`mcp-for-agents`](demo/projects/core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](demo/projects/core/guides/markdown-knowledge-base.md), [`python-api-for-agents`](demo/projects/core/guides/python-api-for-agents.md) |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |

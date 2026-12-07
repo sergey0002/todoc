@@ -4,7 +4,7 @@ title: "Скил: план волны (BMAD wave plan)"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 name: "bmad-wave-plan"
 description: "Use when one wave must get a detailed implementation plan: the next ready wave of a roadmap, or two to four clear related ideas on the Standard route of todoc-plan. Writes plan/wave-NN-<slug>.md (doc_type plan) with a plain-language title and a four-thesis summary for a busy person right under it, a multi-source coverage audit, Forward Seams, ADDED / MODIFIED / REMOVED deltas for living docs, and tasks free in decomposition but never silently cut in scope; runs a PASS / CONCERNS / FAIL readiness gate and binds ideas with todoc plan bind. Not for cutting many ideas into waves (bmad-slice-roadmap) or a single simple idea (todoc-plan)."
 tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
@@ -95,7 +95,7 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
    - в «5. Задачи» — строки `- Create:/Modify:/Test:` с точными путями: по ним
      `plan portfolio` ищет коллизии файлов.
 10. Ворота готовности: пройти чек-лист
-    `todoc docs read --root KB --id doc:skills/process/bmad/bmad-wave-plan/references/readiness-gate.md --budget 8000`
+    `todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-wave-plan/references/readiness-gate.md --budget 8000`
     и вынести вердикт `PASS / CONCERNS / FAIL` (что делать при каждом — там же).
 11. После `PASS` (или `CONCERNS`, принятых пользователем) привязать идеи:
     `todoc plan bind --root KB --plan doc:plan/wave-NN-<slug>.md --idea <id> [--idea <id> ...] --section "Предложение" --preview`,
@@ -109,7 +109,7 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
     задач, что отложено и почему.
 
 Заполненный образец плана волны для сверки формата:
-`todoc docs read --root KB --id doc:skills/process/bmad/bmad-wave-plan/references/worked-example.md --budget 8000`
+`todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-wave-plan/references/worked-example.md --budget 8000`
 (или `todoc skills read --root KB --path process/bmad/bmad-wave-plan --mode guided`).
 
 ### Каноническая карточка волны

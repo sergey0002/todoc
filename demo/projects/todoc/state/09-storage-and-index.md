@@ -247,7 +247,7 @@ DATA_ROOT. Изменённый путь, который является markdo
 - `--if-hash` связывает применение с исходником, `--if-plan-hash` — с планом.
 - Повторный `record_id` и занятая цель отклоняются при создании. Параллельное занятие пути может вернуть `write.target_exists`.
 
-[Архитектура](02-cli-architecture.md) · [Контекст](18-agent-state-and-context.md) · Точные опции
+[Архитектура](02-cli-architecture.md) · [Контекст](18-agent-state-and-context.md) · Точные опции: [history](../references/cli/history.md), [index](../references/cli/index.md), [trace](../references/cli/trace.md)
 
 ### Multi-path move events
 

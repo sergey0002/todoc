@@ -4,7 +4,7 @@ title: "Единый CLI: выпуск и результаты приёмки"
 doc_type: note
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [notes, note, cli, release]
 ---
 
@@ -12,7 +12,7 @@ tags: [notes, note, cli, release]
 
 - Тип: `note`
 - Создан: 2026-11-28
-- Идентификатор: `doc:notes/unified-cli-release.md`
+- Идентификатор: `doc:projects/todoc/notes/unified-cli-release.md`
 
 ## Суть
 

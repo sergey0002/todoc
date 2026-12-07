@@ -4,7 +4,7 @@ title: "Скил: приёмка и ретро волны (BMAD wave retro)"
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 name: "bmad-wave-retro"
 description: "Use when every task of a wave plan is ticked and the wave must be accepted and closed («прими волну», «закрой волну», «ретро волны»). Collects objective evidence (pytest with coverage, validate --all, stale, linkcheck, stale --git-range for living docs), checks the coverage audit against code and tests rather than checkboxes, appends a Convergence section with new tasks for any gap without rewriting closed ones, writes a 3–4 sentence plain-language report, and moves the plan, ideas and roadmap wave to done in one batch only after explicit user confirmation. Not for reviewing a plan before execution (bmad-adversarial-review)."
 tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
@@ -97,7 +97,7 @@ tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
     следующая волна видна в `ready_waves`, если её план уже написан.
 
 Заполненный образец приёмки для сверки формата:
-`todoc docs read --root KB --id doc:skills/process/bmad/bmad-wave-retro/references/worked-example.md --budget 8000`
+`todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-wave-retro/references/worked-example.md --budget 8000`
 (или `todoc skills read --root KB --path process/bmad/bmad-wave-retro --mode guided`).
 
 ## Example

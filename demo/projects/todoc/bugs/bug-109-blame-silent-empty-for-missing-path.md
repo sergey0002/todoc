@@ -4,10 +4,11 @@ title: "BUG-109: blame молча отдаёт пустой результат �
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: minor
 agent_impact: friction
+tags: [bugs, bug-report, history, blame, diagnostics]
 ---
 
 # BUG-109: blame молча отдаёт пустой результат для несуществующего пути или секции

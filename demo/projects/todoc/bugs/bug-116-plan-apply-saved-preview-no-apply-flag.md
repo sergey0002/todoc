@@ -9,6 +9,7 @@ status: open
 severity: minor
 agent_impact: friction
 tokens_extra_est: 800
+tags: [bugs, bug-report, plan, preview, apply]
 ---
 
 # BUG-116: plan apply сохранённого превью применяет изменения сразу — отдельного флага --apply у команды нет

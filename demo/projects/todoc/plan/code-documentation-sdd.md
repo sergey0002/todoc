@@ -8,7 +8,7 @@ updated: 2026-12-07
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
-related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
+related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[projects/todoc/ideas/multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
 # Документация кода и продукта todoc внутри todoc: SDD-профиль и проект в демо — план реализации
@@ -258,7 +258,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | `state/01…19`, `state/README.md` | 20 | копии через `tools/refresh_demo_state.py` | `projects/todoc/state/` | `state_doc` | imported (Р2: копия становится истиной) |
 | `state/cli.md` | 1 | нет | заменяется `reference/cli/*` | `reference` | derived |
-| `state/audit-implementation-2026-11-24.md`, `cliaudit.md` | 2 | нет | `projects/todoc/state/audits/` | `audit_report` | imported |
+| `state/audit-implementation-2026-11-24.md`, `cliaudit.md` | 2 | нет | `projects/todoc/state/audits/` → 2026-12-07 `projects/todoc/archive/audits/` (снимки истории не входят в `state`) | `audit_report` | imported |
 | `plan/constitution.md`, `implementation-plan.md`, `competitive-analysis.md` | 3 | копии с дрейфом (constitution — 152 строки) | `projects/core/constitution/`, `projects/todoc/plan/` | как сейчас | imported после сверки дрейфа |
 | `plan/*.after.md` | 6 | копии | `projects/todoc/plan/after/` | `after_plan` | imported |
 | `plan/engineering-draft.md`, `history-and-changes.md`, `todoc-master-refactoring-plan.md` | 3 | нет | `projects/todoc/archive/plan/` | `research_report` / `plan` (`superseded`) | imported |
@@ -817,3 +817,24 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   записано в AGENTS.md (правило 3), промпты `bug_report` (create/edit/read, шаблон), скилы
   `todoc-transitions` и `todoc-backlog`, контракт CLI («Баг-репорты: автозакрытие и архив»).
   Счётчик баг-репортов разделён на активные / архив.
+- `2026-12-07` — **аудит переноса `docs/` → демо** (запрос владельца: всё ли перенесено полно и
+  корректно, соблюдены ли правила папок, полны ли документация и ссылки). Содержание перенесено
+  без потерь (все 78 файлов на месте, заголовки `installation` понижены в форму `tutorial`).
+  Исправлено: 22 ссылки, ставшие при импорте текстом (state 06/08/09/10/13/15/16/17/18/README),
+  восстановлены на справочник CLI, архив и GitHub-URL; генератор пишет оглавление
+  `references/cli/README.md` (замена `docs/state/cli.md`); завершённые аудиты перенесены из
+  `state/audits/` в `archive/audits/` (описание `state` исключает историю), устаревшая копия
+  `plan/audit-implementation.md` — в `archive/plan/`; закрытый BUG-082 skill-manager — в
+  `bugs/archive/` (инвентарь `bug_acceptance.py` теперь читает все проекты); 61 неразрешённая
+  `related`-ссылка (коллизии имён `folder-config`/`agent-state`/`agent-flows`/
+  `multi-project-workspace` после появления `code/` и `user/`, старые плоские пути) переписана
+  на id/полные пути; 22 команды скилов `bmad-*`/`queue-builder` с плоскими id `doc:skills/…` и
+  20 строк «Идентификатор» с плоскими id исправлены; README демо и state/13 переписаны под
+  проектную раскладку (быстрые команды с `--project`, счётчики 2026-12-07); HOME проектов core,
+  skill-manager, session-mining, shop-demo получили front matter (`moc`; обязательные разделы
+  типа `moc`, списанные с HOME todoc, сняты); 17 баг-репортов получили `tags`; HOME связывает
+  все документы (конкуренты, флоу, архив, state 15–19, каталог скилов core, экспорты
+  shop-demo); старые пути `docs/…`/`demo/plan` убраны из кода, промптов `bug_report`/
+  `after_plan`, конституции, гайда Python API и контракта агента. Не тронуто по правилу
+  `todoc-transitions` (перенос в архив — только по фразе владельца): 23 `done`-плана и
+  23 `done`-идеи остаются рядом с идеями, 20 `done`-задач session-mining.

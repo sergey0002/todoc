@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/interop.py",
     "loc": 322,
-    "sha256": "sha256:f14dbc39a30e7c23f0bf0f318cf8f5b1f9c66ca5749d2e82df64351714888319",
+    "sha256": "sha256:3eeea9615fae80ea6137fff89b367e74185e2fec326d9d3fa0e4560fc87f1e3d",
     "public_symbols": [
       "anchor_for",
       "build_export_doc",

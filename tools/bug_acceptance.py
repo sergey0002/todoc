@@ -706,7 +706,7 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
             f"contract inventory tests exit={proc.returncode}")
 
 
-#: Queue plan reports (D12 of demo/plan/overview-tags-reanchor.md): test names per report.
+#: Queue plan reports (D12 of demo/projects/todoc/plan/overview-tags-reanchor.md): test names per report.
 QUEUE_REPORT_TESTS: dict[str, tuple[str, ...]] = {
     "BUG-075": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
                 "test_used_handler_falls_back_without_losing_error", "test_invalid_queue_mutation_does_not_route"),
@@ -1362,9 +1362,12 @@ def select_probes(probes: list[Probe], only: str) -> list[Probe]:
 
 
 def inventory(live: Path) -> dict[str, str]:
-    code, body, err = call(live, "docs", "list", "--type", "bug_report", "--origin", "document",
-                           "--file-format", "markdown", "--fields", "path,status",
-                           "--scope", "all", "--limit", "1000")
+    # Every project of the live demo files reports (todoc, skill-manager, …): read all of them, so a
+    # closed report of another project is archived too (skill-manager BUG-082 was missed before).
+    window = ["--all-projects"] if live.resolve() == LIVE_DEMO else []
+    code, body, err = call_args(["docs", "list", "--doc-type", "bug_report", "--origin", "document",
+                                 "--file-format", "markdown", "--fields", "path,status",
+                                 "--scope", "all", "--limit", "1000", *window, "--root", str(live)])
     if code != 0 or body is None:
         raise SystemExit(f"inventory failed: exit={code} stderr={err[:200]}")
     if meta(body).get("truncated"):

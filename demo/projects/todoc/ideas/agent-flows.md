@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, agent-flow, flow, quiz, harness, skills, cli]
-related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[multi-project-workspace]]", "[[cli-model-guidance-and-hint-catalog]]", "[[decision-tree-formats]]", "[[entity-catalog]]", "[[constitution.md]]"]
+related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[projects/todoc/ideas/multi-project-workspace]]", "[[cli-model-guidance-and-hint-catalog]]", "[[decision-tree-formats]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
 
 # Идея: агентные флоу (`agent_flow`) — исполняемые деревья решений для агента поверх `flow`, квиз из рёбер и скил `flow-runner`
 
 - Тип: `idea`
 - Создан: 2026-11-27
-- Идентификатор: `doc:ideas/agent-flows.md`
+- Идентификатор: `doc:projects/todoc/ideas/agent-flows.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть

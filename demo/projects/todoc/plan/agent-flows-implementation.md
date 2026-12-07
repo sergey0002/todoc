@@ -4,11 +4,11 @@ title: "Агентные флоу agent_flow: тип, пошаговый ран�
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: ["plan", "agent-flow", "flow", "quiz", "harness", "skills", "cli"]
-related: ["[[agent-flows]]", "[[agent-flow-queue]]", "[[decision-tree-formats]]", "[[agent-contract]]"]
+related: ["[[projects/todoc/ideas/agent-flows]]", "[[agent-flow-queue]]", "[[decision-tree-formats]]", "[[agent-contract]]"]
 covers: ["doc:projects/todoc/ideas/agent-flows.md"]
 derived_from: ["projects/todoc/ideas/agent-flows.md#section:Предложение@sha256:14ff8bfa7c550f37f1bf40df0b883e1abe8c872224f360581a8276dd46c77ab3"]
 ---

@@ -40,17 +40,17 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1557 | 1082 |
+| проект `todoc` | 1558 | 1082 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1899** | **1321** |
+| **весь `demo/`** (`todoc status`) | **1900** | **1321** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 93 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 94 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
 | Тесты (`pytest --collect-only`) | 3195 |
 <!-- counters:end -->
@@ -69,8 +69,8 @@ tags: [moc, содержимого, датасета]
 | `config_option` (`records/config_options/`) | 37 | 1 | 1 |
 | `test_suite` (`records/test_suites/`) | 157 | 20 | 9 |
 
-Витрины (`generated: true`, из записей): справочник CLI по группам `references/cli/<группа>.md`
-(например, [project](references/cli/project.md), [docs](references/cli/docs.md)),
+Витрины (`generated: true`, из записей): [справочник CLI](references/cli/README.md) — оглавление групп
+`references/cli/<группа>.md` (например, [project](references/cli/project.md), [docs](references/cli/docs.md)),
 [диагностики](references/diagnostics.md), [конфигурация](references/config.md).
 Проверка актуальности — `tools/gen_code_docs.py all --check` (тест
 `tests/unit/test_gen_code_docs.py`), пробелы покрытия — `tools/gen_code_docs.py coverage`.
@@ -106,7 +106,8 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Конституция](plan/constitution.md) — что строить.
 - [План реализации](plan/implementation-plan.md) — как строить.
 - [Конкурентный анализ](plan/competitive-analysis.md) — ландшафт и C01–C60.
-- [Аудит реализации](plan/audit-implementation.md) — что найдено в коде MVP.
+- [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [archive/audits](archive/audits/audit-implementation-2026-11-24.md), [аудит CLI](archive/audits/cliaudit.md)).
+- [Полное покрытие тестами](plan/test-coverage-comprehensive.md) — план контрактных, property-based, интеграционных и mutation-тестов (без статуса).
 
 ### Планы и выпуски
 
@@ -141,8 +142,8 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 [`queue-builder`](../core/harness/skills/process/queue-builder/SKILL.md) — составление живой очереди
 работ с человеком через `todoc queues`, и [`flow-runner`](../core/harness/skills/process/flow-runner/SKILL.md) —
 пошаговое прохождение агентного флоу через `todoc flows step`; девять флоу
-(`idea-prep`, `triz`, `brainstorm`, `deep-research`, `karpathy-wiki`, сквозной флоу разработки
-`dev-lifecycle` с подфлоу `plan-audit`, `task-exec` и
+([`idea-prep`](flows/agent/idea-prep.md), [`triz`](flows/agent/triz.md), [`brainstorm`](flows/agent/brainstorm.md), [`deep-research`](flows/agent/deep-research.md), [`karpathy-wiki`](flows/agent/karpathy-wiki.md), сквозной флоу разработки
+[`dev-lifecycle`](flows/agent/dev-lifecycle.md) с подфлоу [`plan-audit`](flows/agent/plan-audit.md), [`task-exec`](flows/agent/task-exec.md) и
 [`todoc-doc-sync`](flows/agent/doc-sync.md) — синхронизация документации кода по скилу проекта
 [`docs/code-docs-maintainer`](harness/skills/docs/code-docs-maintainer/SKILL.md)) в `records/agent_flows/`,
 витрины — в `flows/agent/` (`doc_type: agentflow_doc`); тип `idea` предлагает подготовку идеи,
@@ -338,7 +339,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Ingest/query/write/lint](../core/harness/skill/references/ingest-query-lint.md)
 - [Шаблоны страниц](../core/harness/skill/references/page-templates.md)
 
-## Состояние системы (`docs/state/` → `state/`)
+## Состояние системы (`state/`, AS-IS; до 2026-12-06 — `docs/state/`)
 
 - [Оглавление](state/README.md)
 - [Обзор и статус MVP](state/01-overview.md)
@@ -355,6 +356,21 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Работа агента](state/12-agent-operations.md)
 - [Демо-датасет](state/13-demo-dataset.md)
 - [Глоссарий](state/14-glossary.md)
+- [Бенчмарк качества](state/15-benchmark.md)
+- [Отчёт по остаткам](state/16-leftovers-report.md)
+- [Скилы и vault](state/17-skills-and-vault.md)
+- [Агентский стейт и контекст](state/18-agent-state-and-context.md)
+- [Интероп-экспорты](state/19-interop-exports.md)
+
+## Архив (`archive/`, скрыт при `--scope active`)
+
+- [Рефакторинг CLI](archive/refactoring-cli/README.md) — исполненный пошаговый план (16 шагов,
+  [итоговый отчёт](archive/refactoring-cli/final-report.md), [базовый результат](archive/refactoring-cli/baseline-results.md)).
+- [Мастер-план рефакторинга](archive/plan/todoc-master-refactoring-plan.md) и
+  [хронология и дельты](archive/plan/history-and-changes.md) — `superseded`.
+- Завершённые аудиты: [реализация 2026-11-24](archive/audits/audit-implementation-2026-11-24.md),
+  [CLI](archive/audits/cliaudit.md), [аудит MVP](archive/plan/audit-implementation.md).
+- Закрытые баг-репорты — `bugs/archive/` (см. «Баг-репорты»).
 
 ## Архитектура
 
@@ -382,9 +398,20 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Карточки конкурентов
 
-Полный список — в папке `competitors/`; примеры: [QMD](competitors/qmd.md),
-[Basic Memory](competitors/basic-memory.md), [OKF](competitors/okf.md),
-[OpenKB](competitors/openkb.md), [mdkb](competitors/mdkb.md).
+Сводка — в [конкурентном анализе](plan/competitive-analysis.md); карточки (`competitors/`, 30):
+[AnythingLLM](competitors/anythingllm.md), [Astro-Han/karpathy-llm-wiki](competitors/astro-han-llm-wiki.md),
+[Basic Memory](competitors/basic-memory.md), [bholmesdev/llm-knowledge-base-skills](competitors/bholmesdev-skills.md),
+[Capacities](competitors/capacities.md), [claude-obsidian](competitors/claude-obsidian.md),
+[ConardLi/rag-skill](competitors/conardli-rag-skill.md), [Foam](competitors/foam.md),
+[Karpathy LLM Wiki gist](competitors/karpathy-gist.md), [Khoj](competitors/khoj.md),
+[Letta](competitors/letta.md), [Logseq](competitors/logseq.md), [mdkb](competitors/mdkb.md),
+[Mem0 / OpenMemory MCP](competitors/mem0.md), [obsidian-second-brain](competitors/obsidian-second-brain.md),
+[Obsidian](competitors/obsidian.md), [OKF](competitors/okf.md), [Open Knowledge CLI](competitors/open-knowledge.md)
+([снимок](competitors/openknowledge-cli-skill.md)), [Open Notebook](competitors/open-notebook.md),
+[OpenKB](competitors/openkb.md), [QMD](competitors/qmd.md), [Quartz](competitors/quartz.md),
+[RAGFlow / Dify / FastGPT](competitors/ragflow-dify-fastgpt.md), [SilverBullet](competitors/silverbullet.md),
+[SiYuan](competitors/siyuan.md), [Tana](competitors/tana.md), [Trilium](competitors/trilium.md),
+[vanillaflava/llm-wiki-skills](competitors/vanillaflava-skills.md), [Zep / Graphiti](competitors/zep-graphiti.md).
 
 ## Аудит CLI — 2026-12-06/07
 
@@ -427,8 +454,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Записи и данные
 
-- Записи: `records/documents/`, `records/decisions/`, `records/guides/`, `records/competitors/`, `records/metrics/`, `records/terms/`.
-- **Справочник сущностей** — 10 терминов глоссария (`term:<slug>`, витрины `glossary/*.md`,
+- Записи: `records/documents/` (каталог документов), `records/decisions/`, `records/metrics/`, `records/terms/`, `records/guides/`, `records/competitors/`, `records/requirements/`, `records/capabilities/`, `records/agent_flows/` и записи кода (`code_modules`, `cli_commands`, `diagnostics`, `config_options`, `test_suites`).
+- **Справочник сущностей** — 10 терминов глоссария (`term:<slug>`, витрины `core/glossary/*.md`,
   определение и алиасы в записи): [term:envelope](records/terms/envelope.json),
   [term:dir-type](records/terms/dir-type.json), [term:doc-type](records/terms/doc-type.json),
   [term:entity-type](records/terms/entity-type.json), [term:relation-type](records/terms/relation-type.json),
@@ -437,6 +464,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
   [term:write-plan](records/terms/write-plan.json). `records read --id term:<slug>` —
   запись с `mentioned_in`; `relations tree --from term:<slug>` — витрина и `part_of`.
 - CSV-инвентарь: [docs-inventory.csv](attachments/docs-inventory.csv).
+- Экспорт: [Rasa-глоссарий](exports/rasa-glossary.md) (`interop export`); входящие: [очередь разборки](inbox/triage-queue.md).
 - Заметки: [как читать демо](notes/how-to-read-this-demo.md), [token economy](notes/token-economy.md), [контракт CLI](notes/agent-contract.md).
 
 ## Аудит Codex — 2026-11-28

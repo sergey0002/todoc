@@ -4,10 +4,11 @@ title: "BUG-110: превью change open возвращает change_id, кот
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: minor
 agent_impact: friction
+tags: [bugs, bug-report, change, preview, ids]
 ---
 
 # BUG-110: превью change open возвращает change_id, который не резолвится до --apply, без подсказки

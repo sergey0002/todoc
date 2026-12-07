@@ -79,4 +79,4 @@ todoc --root demo skills tree --vault skill --limit 1000
 (`skills` — 32 скила, 3 раздела, 1 мьют; `skill` — 6) и `validate --all`
 до и после перехода совпали байт в байт.
 
-Полные опции · [Контракт агента](../notes/agent-contract.md)
+[Полные опции](../references/cli/skills.md) · [Контракт агента](../notes/agent-contract.md)

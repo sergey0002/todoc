@@ -4,13 +4,13 @@ title: "BUG-083: skills tree --depth прячет скилы вместо сво
 doc_type: bug_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: major
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 9000
 tags: [bug, skills, skills-tree, progressive-disclosure, cli]
-related: ["[[plan/skill-manager]]", "[[plan-skills-vault]]", "[[bug-008-skills-tree-section-count-own-only]]", "[[skills-engine-idea]]"]
+related: ["[[projects/skill-manager/plan/skill-manager]]", "[[plan-skills-vault]]", "[[bug-008-skills-tree-section-count-own-only]]", "[[doc:skills-engine-idea]]"]
 ---
 
 # BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов — depth 1 пуст, разделы без прямых скилов пропадают, счётчики неполные; каскадной выдачи нет

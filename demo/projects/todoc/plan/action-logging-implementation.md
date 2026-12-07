@@ -6,11 +6,11 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 covers: ["doc:projects/todoc/ideas/action-logging.md"]
 derived_from: ["projects/todoc/ideas/action-logging.md#section:Суть@sha256:3b4bffc0e8041ac61dfaefead52c3874bc935ef89c17556f0364fbb341e7aa02", "projects/todoc/ideas/action-logging.md#section:Предложение@sha256:b67ccfbcb5aa736c6d40bc24024b9e0f979df37d3cbbbe9afd8ceb56e1567196", "projects/todoc/ideas/action-logging.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:73e8c36981a568aa23f62e22efda6a68a5e8ef13a64ce72b142fa70794bde926"]
 tags: [plan, logging, trace, cli, observability, session, state, debug]
-related: ["[[action-logging]]", "[[agent-state]]", "[[constitution.md]]", "[[agent-contract]]", "[[unified-cli-release]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]"]
+related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]", "[[agent-contract]]", "[[unified-cli-release]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]"]
 ---
 
 # Настраиваемое логирование действий и вызовов CLI вне данных: `action_log` и `todoc trace` — план реализации

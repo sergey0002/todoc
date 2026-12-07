@@ -1,5 +1,5 @@
 ---
-id: doc:projects/todoc/state/audits/audit-implementation-2026-11-24.md
+id: "doc:projects/todoc/archive/audits/audit-implementation-2026-11-24.md"
 title: "Аудит реализации todoc (24 ноября 2026) — завершённый снимок"
 doc_type: audit_report
 lang: ru
@@ -44,7 +44,7 @@ provenance). Но есть **5 критических багов (P0)**, из к
 
 **Это исторический снимок** коммита `dbfa749` от 24 ноября; вердикт выше описывает то состояние.
 Каждую находку перепроверили по коду 2026-11-25. Текущий реестр открытых дефектов —
-[11-known-issues.md](../11-known-issues.md); **нумерация здесь своя и с ним не совпадает**
+[11-known-issues.md](../../state/11-known-issues.md); **нумерация здесь своя и с ним не совпадает**
 (здешний P1-5 ≠ P1-5 в known-issues), поэтому ссылаться нужно на название находки, а не на номер.
 
 | Находка | Статус | Чем проверено |
@@ -75,8 +75,8 @@ provenance). Но есть **5 критических багов (P0)**, из к
 | P1-19 Traceback вместо envelope | ✅ закрыто | K25, K26 |
 | P1-20 Неполный `heading_path` | ✅ закрыто | путь к заголовку совпадения; K22 |
 
-Открытое из этого списка перенесено в [11-known-issues.md](../11-known-issues.md) и
-[16-leftovers-report.md](../16-leftovers-report.md) — там оно с воспроизведением.
+Открытое из этого списка перенесено в [11-known-issues.md](../../state/11-known-issues.md) и
+[16-leftovers-report.md](../../state/16-leftovers-report.md) — там оно с воспроизведением.
 
 ---
 

@@ -4,18 +4,18 @@ title: "Идея: CLI-команды волнового планирования
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [idea, cli, planning, roadmap, staleness, skills, планирование]
-related: ["[[skills-engine]]", "[[plan-lifecycle-skills]]", "[[trace-traversal]]", "[[entity-to-folder]]", "[[multi-project-workspace]]", "[[bmad-v6-wave-planning-skills]]", "[[bmad-wave-planning-skills]]"]
+related: ["[[skills-engine]]", "[[doc:plan-lifecycle-skills]]", "[[entity-to-folder]]", "[[projects/todoc/ideas/multi-project-workspace]]", "[[bmad-v6-wave-planning-skills]]", "[[bmad-wave-planning-skills]]"]
 ---
 
 # Идея: CLI-команды волнового планирования (`todoc stale anchor/reanchor`, `todoc plan portfolio` и пакетный `todoc plan bind`)
 
 - Тип: `idea`
 - Создан: 2026-11-27
-- Идентификатор: `doc:ideas/wave-planning-cli-helpers.md`
+- Идентификатор: `doc:projects/todoc/ideas/wave-planning-cli-helpers.md`
 - Статус: `done` (реализована планом [волнового планирования](../plan/bmad-wave-planning-skills.md), закрыта 2026-12-02)
 
 ## Суть

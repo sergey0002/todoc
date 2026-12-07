@@ -4,7 +4,7 @@ title: "Чек-лист архитектурного хребта"
 doc_type: reference
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, reference, bmad, architecture, spine, checklist]
 ---
 
@@ -12,7 +12,7 @@ tags: [skill, reference, bmad, architecture, spine, checklist]
 
 - Тип: `reference`
 - Создан: 2026-12-02
-- Идентификатор: `doc:skills/process/bmad/bmad-architecture-spine/references/spine-checklist.md`
+- Идентификатор: `doc:projects/core/harness/skills/process/bmad/bmad-architecture-spine/references/spine-checklist.md`
 
 ## Суть
 

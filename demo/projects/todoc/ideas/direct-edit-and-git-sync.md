@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, direct-edit, sync, rules, prompts, git, guidance]
 related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[sqlite-storage-drivers]]", "[[documentation-system]]", "[[action-logging]]", "[[docs-move]]", "[[constitution.md]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]",
 
 - Тип: `idea`
 - Создан: 2026-11-27
-- Идентификатор: `doc:ideas/direct-edit-and-git-sync.md`
+- Идентификатор: `doc:projects/todoc/ideas/direct-edit-and-git-sync.md`
 - Статус: `captured` (базовый этап v1 зафиксирован; этап 2 с Git и авто-конвейером отложен на развитие)
 
 ## Суть

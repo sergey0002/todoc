@@ -1,5 +1,5 @@
 ---
-id: doc:projects/todoc/state/audits/cliaudit.md
+id: "doc:projects/todoc/archive/audits/cliaudit.md"
 title: "Аудит CLI todoc: проблемы и рекомендации"
 doc_type: research_report
 lang: ru

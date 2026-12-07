@@ -9,6 +9,7 @@ status: open
 severity: minor
 agent_impact: friction
 tokens_extra_est: 1500
+tags: [bugs, bug-report, validate, envelope, output]
 ---
 
 # BUG-118: validate кладёт диагностики в конверт, а result содержит только сводку — асимметрия с остальным CLI

@@ -4,13 +4,13 @@ title: "Живая очередь работ: формат, попытки вы�
 doc_type: plan
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-derived_from: ["projects/todoc/ideas/agent-flow-queue.md@sha256:4db97725ec2ee23010dfd038fb087121a4b19acc7e3678731d4c419ee37425b8"]
+derived_from: ["projects/todoc/ideas/agent-flow-queue.md@sha256:b99c8aaf91edc55e866745d24ed44e22c485bb26c7c720a3add2d65160563122"]
 covers: ["doc:projects/todoc/ideas/agent-flow-queue.md"]
 tags: [plan, queue, workflow, tasks, agent-flow, cli]
-related: ["[[agent-flow-queue]]", "[[agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-contract]]"]
+related: ["[[agent-flow-queue]]", "[[projects/todoc/ideas/agent-flows]]", "[[dev-lifecycle-flow]]", "[[agent-contract]]"]
 ---
 
 # Живая очередь работ — проверенный план реализации

@@ -9,6 +9,7 @@ status: open
 severity: minor
 agent_impact: friction
 tokens_extra_est: 1200
+tags: [bugs, bug-report, plan, replay, paths]
 ---
 
 # BUG-117: сохранённый план прибит к root из argv — при replay на другом корне того же датасета --root молча игнорируется

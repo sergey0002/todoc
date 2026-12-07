@@ -4,11 +4,11 @@ title: "Интероп-экспорты: DMN, ASL, Rasa (план реализа
 doc_type: plan
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [plan, interop, exports, dmn]
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-derived_from: ["projects/todoc/ideas/interop-exports.md@sha256:1de83a6de9254917c0fb9236530324e7a5a13bbea1fe3773d9b18307a51b5d02"]
+derived_from: ["projects/todoc/ideas/interop-exports.md@sha256:759e3b75076b5e78f6cb28b8dfd2b917eee28f04d8213fe4d53d144e5a0a0938"]
 ---
 
 # Интероп-экспорты: DMN, ASL, Rasa (план реализации)

@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, sqlite, storage, cache, history, bm25, драйверы]
 related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[bitemporal-clocks]]", "[[docs-move]]", "[[entity-to-folder]]", "[[todocignore]]", "[[constitution.md]]"]
 ---
@@ -14,7 +14,7 @@ related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[t
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/sqlite-storage-drivers.md`
+- Идентификатор: `doc:projects/todoc/ideas/sqlite-storage-drivers.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть

@@ -1,6 +1,6 @@
 """Interop exports: записи → внешние форматы (ASL, DMN 1.3, Rasa NLU YML).
 
-План ``demo/plan/interop-exports-dmn-asl-rasa.md``. Запись — единственная истина;
+План ``demo/projects/todoc/plan/interop-exports-dmn-asl-rasa.md``. Запись — единственная истина;
 конвертеры чистые (без I/O) и только читают. Контракт маппинга зафиксирован в
 докстроках и тест-контрактах ``tests/unit/test_interop.py`` (Задача 1); генераторы
 форматного текста и CLI — Задача 2.

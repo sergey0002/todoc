@@ -4,11 +4,11 @@ title: "Дерево по типам todoc tree: схлопывание пром
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: ["plan", "tree", "hierarchy", "dir-type", "cli", "navigation", "records"]
-related: ["[[typed-tree-projection]]", "[[folder-config]]", "[[todocignore-state-and-archive-taxonomy]]", "[[agent-contract]]"]
+related: ["[[typed-tree-projection]]", "[[doc:folder-config-idea]]", "[[todocignore-state-and-archive-taxonomy]]", "[[agent-contract]]"]
 covers: ["doc:projects/todoc/ideas/typed-tree-projection.md"]
 derived_from: ["projects/todoc/ideas/typed-tree-projection.md#section:Предложение@sha256:72733176cea5a8f72cb557bdf9e6ed69d16cbc5476d1036918cf875ce7ccd485"]
 ---

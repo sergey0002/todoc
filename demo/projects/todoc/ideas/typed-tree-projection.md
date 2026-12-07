@@ -6,16 +6,16 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, tree, hierarchy, cli, skills, navigation, иерархия]
-related: ["[[folder-config]]", "[[skills-engine]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]"]
+related: ["[[doc:folder-config-idea]]", "[[skills-engine]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]"]
 ---
 
 # Идея: `todoc tree` — типизированная проекция дерева в CLI со схлопыванием промежуточных папок
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/typed-tree-projection.md`
+- Идентификатор: `doc:projects/todoc/ideas/typed-tree-projection.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть

@@ -1,15 +1,15 @@
 ---
-id: "doc:projects/skill-manager/bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md"
+id: "doc:projects/skill-manager/bugs/archive/bug-082-skill-manager-plan-stale-vs-cli-architecture.md"
 title: "BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)"
 doc_type: bug_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, plan, skills, audit, architecture]
-related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]"]
+related: ["[[projects/skill-manager/plan/skill-manager]]", "[[context-marking-and-session-mining]]"]
 ---
 
 # BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)

@@ -4,7 +4,7 @@ title: "BUG-084: повторный ключ front matter молча перек�
 doc_type: bug_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-084"
 status: fixed
 severity: "minor"
@@ -12,7 +12,7 @@ agent_impact: ["friction"]
 component: "engine"
 found: "2026-11-30"
 tags: ["bugs", "bug-report", "front-matter", "validate", "tags"]
-related: ["[[bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek]]", "[[plan/overview-tags-reanchor]]"]
+related: ["[[bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek]]", "[[projects/todoc/plan/overview-tags-reanchor]]"]
 ---
 
 # BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется

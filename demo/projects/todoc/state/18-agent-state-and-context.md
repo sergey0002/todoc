@@ -24,4 +24,4 @@ tags: [state, as-is, agent-state, context]
 
 Для проверки состояния фактов на дату используйте `records query --as-of`. Для ленты истории используйте `timeline` с темпоральным и путевым фильтром.
 
-Синтаксис · [Время и отношения](08-records-and-relations.md) · [История](09-storage-and-index.md)
+Синтаксис: [state](../references/cli/state.md), [trace](../references/cli/trace.md) · [Время и отношения](08-records-and-relations.md) · [История](09-storage-and-index.md)
