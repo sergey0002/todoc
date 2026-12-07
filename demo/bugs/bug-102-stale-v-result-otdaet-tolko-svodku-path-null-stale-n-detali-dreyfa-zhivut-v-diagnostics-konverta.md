@@ -1,0 +1,88 @@
+---
+id: doc:bugs/bug-102-stale-v-result-otdaet-tolko-svodku-path-null-stale-n-detali-dreyfa-zhivut-v-diagnostics-konverta.md
+title: "BUG-102: stale в result отдаёт только сводку {path: null, stale: N} — детали дрейфа живут в diagnostics конверта"
+doc_type: bug_report
+lang: ru
+created: 2026-12-07
+updated: 2026-12-07
+status: open
+severity: docs
+agent_impact: friction
+tokens_extra_est: 1000
+---
+
+# BUG-102: stale в result отдаёт только сводку {path: null, stale: N} — детали дрейфа живут в diagnostics конверта
+
+| Поле | Значение |
+|---|---|
+| Bug ID | BUG-102 |
+| Компонент | cli |
+| Обнаружено | 2026-12-07 — полный аудит CLI, дрейф-цикл stale (правка зависимости + sync) |
+| Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena) |
+
+## Сводка
+
+`stale --root R` при наличии дрейфа возвращает `data.result`
+`{"path": null, "stale": 1}` — `path` равен null даже при ровно одном
+затронутом документе. Какой именно документ устарел, что именно изменилось и
+какой хэш ожидался — только в конвертном `diagnostics[]`
+(`staleness.dependency_changed`, `path`, `evidence` с ожидаемым/фактическим
+хэшем). Агент, читающий result, не получает главного — адресата дрейфа.
+Категория: неочевидная форма конверта (сводка в result, содержимое — в
+диагностике).
+
+## Шаги воспроизведения
+
+1. Править зависимость записи редактором: `records/terms/data-root.json`,
+   поле definition; затем `todoc sync --root R records/terms/data-root.json --apply`.
+2. `todoc stale --root R`
+   → exit 0, result `{"path": null, "stale": 1}`;
+   `diagnostics[0]`: `{code: "staleness.dependency_changed", severity: "warning",
+   path: "exports/rasa-glossary.md", evidence: "records/terms/data-root.json#/definition@sha256:4431876e…"}`.
+
+## Ожидаемое поведение
+
+result со сводкой должен содержать список путей (`{"stale": 1, "paths":
+["exports/rasa-glossary.md"]}`) — как другие сводки CLI; либо асимметрия
+задокументирована в глоссарии [envelope](../glossary/envelope.md) и
+справочнике stale: «детали дрейфа — в diagnostics[] конверта».
+
+## Фактическое поведение
+
+- `result.path: null` при любом числе дрейфов; без чтения diagnostics агент
+  не знает, что чинить (ack/reanchor требуют пути).
+- Поля diagnostics при этом полноценны: путь, код, evidence с хэшами.
+
+## Доказательства
+
+```
+$ todoc stale --root R
+exit=0
+data.result: {"path": null, "stale": 1}
+diagnostics[0]: {"code": "staleness.dependency_changed", "severity": "warning",
+                 "path": "exports/rasa-glossary.md",
+                 "evidence": "records/terms/data-root.json#/definition@sha256:4431876e…"}
+```
+
+## Воздействие
+
+- Обязательный разбор конвертных diagnostics на каждом дрейф-цикле
+  (ack/reanchor без пути не построить); перерасход ~1k токенов на цикл.
+  Первая реакция «result пустой → дрейфа нет» — ложный вывод при беглом
+  парсинге.
+- severity docs: данные не искажаются, форма неочевидна; `agent_impact: friction`.
+
+## Предложение по исправлению
+
+1. Добавить в result агрегированные пути (`paths: [...]`) рядом со счётчиком.
+2. Минимальный вариант: задокументировать форму в справочнике stale и
+   глоссарии envelope (детали — в diagnostics[]).
+
+## Заметки
+
+- Сводно о формах конверта: validate (BUG-096) кладёт содержательные
+  диагностики в конверт; stale — детали дрейфа в конверт при result-сводке;
+  SDK idempotency-replay (BUG-098) возвращает реконструированный итог.
+  Полезно единое место «формы конвертов» в документации.
+- Проверка после фикса: result содержит пути (или документация описывает
+  форму).

@@ -4,7 +4,7 @@ title: "BUG-038: records read --view с неизвестным именем мо
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-07
 bug_id: BUG-038
 status: fixed
 severity: minor
@@ -108,3 +108,4 @@ budget, BUG-020 — неймспейс records list). Связанные: BUG-02
 выборки), BUG-037 (output-контракт).
 
 - 2026-11-28: `fixed` — коммит `7d32813`. Неизвестный `--view` даёт диагностику `view.fallback` с фактическим видом. Проверка: `tools/bug_acceptance.py --only BUG-038` → `fixed`. Тест: `tests/cli/test_unified_failures.py`.
+- 2026-12-07: та же семантика (ok:true + `view.fallback` info) подтверждена в `docs tree --view`; сигнал info-уровня теряется при ok-фильтрации конвертов — вынесено в BUG-099.

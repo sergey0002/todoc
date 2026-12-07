@@ -10,9 +10,9 @@
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня, 21 группа; 15 листовых — `todoc queues`, 4 — `todoc flows`) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
 | Тестов | 2713 |
-| Покрытие | 100% — 14505 инструкций, 5446 ветвей |
+| Покрытие | 100% — 17328 инструкций, 6494 ветвей |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/README.md): 513 документов (+ 75 в `.todocignore`), 216 записей, 38 скилов, 0 диагностик |
+| Демо-датасет | [`demo/`](demo/README.md): 566 документов (+ 74 в `.todocignore`), 235 записей, 39 скилов, 0 диагностик |
 
 ## Установка
 
@@ -242,8 +242,8 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 ## Демо-датасет
 
 [`demo/`](demo/README.md) — готовый DATA_ROOT со всей документацией проекта, разложенной по типам
-папок и документов: 26 `dir_types`, 32 `doc_types`, 25 `entity_types`, 18 `relation_types`,
-216 записей, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
+папок и документов: 27 `dir_types`, 34 `doc_types`, 26 `entity_types`, 18 `relation_types`,
+235 записей, JSON Schema для каждого типа записи, сохранённые запросы и CSV-инвентарь.
 
 ```bash
 todoc validate --root demo --all                       # 0 диагностик

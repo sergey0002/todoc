@@ -141,7 +141,8 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    (установка — см. «Запуск CLI»):
    `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q`
    и `.venv/bin/python -m coverage report -m --fail-under=100`.
-   Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей). Обычный
+   Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей); перепроверено
+   2026-12-06 в песочнице: `TOTAL 100%` (17328 стейтментов, 6494 ветвей). Обычный
    `env PYTHONPATH=src:packages/skill-manager/src python3 -m pytest` остаётся быстрым прогоном без покрытия.
 
 7. **Прогрессивная опора и самодокументация ошибок для моделей (`P15`).**
