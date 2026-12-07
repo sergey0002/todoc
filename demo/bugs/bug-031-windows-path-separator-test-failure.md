@@ -4,10 +4,10 @@ title: "BUG-031: Тест test_open_reports_path_and_status падает на Wi
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-05
 tags: [bugs, bug-report, windows, tests]
 bug_id: BUG-031
-status: open
+status: fixed
 severity: minor
 agent_impact: friction
 tokens_extra_est: 500
@@ -79,3 +79,11 @@ CLI код: `src/todoc/application/changes.py` (функция `open_change` / `
 - Аналогичная проблема может встречаться в других тестах, сравнивающих пути.
 - Поиск перед созданием: `--type bug_report --query path` → BUG-006 (cyrillic slug), BUG-010 (unicode escape location), BUG-012 (git status), `--query windows` → BUG-017/018/019/020/028, `--query separator` → 0.
 - Связан с BUG-028 (Windows runtime контракт) — нормализация путей часть кроссплатформенного контракта.
+
+## Закрытие
+
+- 2026-12-05, аудит-проверка: **симптом не воспроизводится**, статус `fixed`.
+  `change open` отдаёт путь через `.as_posix()` (`src/todoc/cli.py:1722`,
+  нормализация с `60b9f293`). Тест
+  `tests/cli/test_cli_changes.py::test_open_reports_path_and_status` проходит
+  (Linux-прогон: `... 3 passed`). Закрыто на `1a2d5bc`.

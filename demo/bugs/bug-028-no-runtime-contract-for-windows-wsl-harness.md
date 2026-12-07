@@ -4,10 +4,10 @@ title: "BUG-028: нет runtime-контракта для Windows/WSL-харне
 doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-11-30
+updated: 2026-12-05
 tags: [bugs, bug-report, windows, wsl]
 bug_id: BUG-028
-status: open
+status: fixed
 severity: docs
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 2500
@@ -143,3 +143,16 @@ $ wsl -d Ubuntu -- bash -lc "printf '[%s]' 'a b' --limit 5 --fields path,title"
 вместе с `--path` потерялся `--apply`). Рекомендация к правилу 12 из BUG-058:
 запретить внешние одинарные кавычки в `AGENTS.md` и добавить этот `printf`-пробник
 как обязательный шаг перед мутирующей командой.
+
+## Закрытие
+
+- 2026-12-05, аудит-проверка: **документарный пробел закрыт**, статус `fixed`.
+  В `AGENTS.md` добавлены раздел «Правило запуска» и «Не используй внешние
+  одинарные кавычки» с обязательным `printf`-пробником (AGENTS.md:185-205),
+  запрет Windows-Python по UNC-пути и указание WSL-маршрута (AGENTS.md:66-70).
+  Отдельно: заявленный «обрыв argv при внешних одинарных кавычках» на уровне
+  bash **не воспроизводится** — обе формы дают одинаковый результат:
+  `bash -lc 'printf "[%s]" "a b" --limit 5 --fields path,title'` →
+  `[a b][--limit][5][--fields][path,title]`. Обрыв — артефакт слоя
+  PowerShell→wsl.exe, а не bash. Документарная часть (единственное, что
+  закрывается в репозитории) выполнена. Закрыто на `1a2d5bc`.

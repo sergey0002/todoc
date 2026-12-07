@@ -32,3 +32,9 @@ tmp_pytest*.log
 
 # session-mining workspace: raw session analysis artefacts stay local
 session-mining/out/
+
+# CodeGraph index (rebuildable locally)
+/.codegraph/
+
+# CodePrism local config (agent tool)
+.codeprism.toml

@@ -1,9 +1,10 @@
 """Kilo Code driver: the local SQLite store ``kilo.db`` (tables ``session``, ``message``, ``part``).
 
 The same ``{info, parts}`` message shape is produced by ``kilo export <id>``; :func:`kilo_messages`
-maps both. The store is never opened in place: the database and its ``-wal``/``-shm`` companions
-are copied to a temporary folder first, so a running Kilo is not disturbed and nothing is written
-to the original.
+maps both. The store is opened read-only in place (``file:...?mode=ro`` plus ``PRAGMA query_only``),
+so a running Kilo is not disturbed and nothing is written to the original; if read-only opening is
+not possible (a WAL store whose ``-shm`` shared-memory file is missing or unreadable), the database
+and its ``-wal``/``-shm`` companions are copied to a temporary folder first as a fallback.
 """
 
 from __future__ import annotations
@@ -105,18 +106,22 @@ class KiloDriver:
             raise MiningError("driver.unavailable", f"Kilo store not found: {self.path}.", kind="access",
                               hint="Run `kilo db path` and put the path into config.json (drivers.kilo.db) or "
                                    "$KILO_DB; from WSL a Windows store is /mnt/c/Users/<name>/.local/share/kilo/kilo.db.")
-        with tempfile.TemporaryDirectory(prefix="session-mining-kilo-") as tmp:
-            copy = Path(tmp) / self.path.name
-            for suffix in ("", "-wal", "-shm"):
-                source = Path(str(self.path) + suffix)
-                if source.is_file():
-                    shutil.copyfile(source, Path(str(copy) + suffix))
-            conn = sqlite3.connect(copy)
-            try:
-                self._check_schema(conn)
-                yield conn
-            finally:
-                conn.close()
+        try:
+            conn = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True)
+            conn.execute("PRAGMA query_only=ON")
+        except sqlite3.Error:
+            with tempfile.TemporaryDirectory(prefix="session-mining-kilo-") as tmp:
+                copy = Path(tmp) / self.path.name
+                for suffix in ("", "-wal", "-shm"):
+                    source = Path(str(self.path) + suffix)
+                    if source.is_file():
+                        shutil.copyfile(source, Path(str(copy) + suffix))
+                conn = sqlite3.connect(copy)
+        try:
+            self._check_schema(conn)
+            yield conn
+        finally:
+            conn.close()
 
     def _check_schema(self, conn: sqlite3.Connection) -> None:
         missing: list[str] = []

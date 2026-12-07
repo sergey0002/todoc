@@ -1,4 +1,74 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "snapshot": false
+  "snapshot": false,
+  "mcp": {
+    "codebase-memory-mcp": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9131/mcp",
+      "enabled": true
+    },
+    "codeprism": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9203/mcp",
+      "enabled": true
+    },
+    "codegraph": {
+      "type": "local",
+      "command": [
+        "bash",
+        "/home/newuser/projects/todoc/.doc/agents/mcp/codegraph-mcp.sh"
+      ],
+      "enabled": true
+    },
+    "context7": {
+      "type": "local",
+      "command": [
+        "bash",
+        "/home/newuser/projects/todoc/.doc/agents/mcp/_env.sh",
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@3.2.2"
+      ],
+      "enabled": true
+    },
+    "git": {
+      "type": "local",
+      "command": [
+        "bash",
+        "/home/newuser/projects/todoc/.doc/agents/mcp/_env.sh",
+        "uvx",
+        "mcp-server-git",
+        "--repository",
+        "/home/newuser/projects/todoc"
+      ],
+      "enabled": true
+    },
+    "semgrep": {
+      "type": "local",
+      "command": [
+        "bash",
+        "/home/newuser/projects/todoc/.doc/agents/mcp/_env.sh",
+        "uvx",
+        "semgrep",
+        "mcp"
+      ],
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": [
+        "bash",
+        "/home/newuser/projects/todoc/.doc/agents/mcp/_env.sh",
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.38"
+      ],
+      "enabled": true,
+      "environment": {
+        "PLAYWRIGHT_MCP_EXECUTABLE_PATH": "/home/newuser/.local/chrome-for-testing/chrome-wrap.sh",
+        "CHROME_PATH": "/home/newuser/.local/chrome-for-testing/chrome-wrap.sh",
+        "LD_LIBRARY_PATH": "/home/newuser/.local/chrome-deps/root/usr/lib/x86_64-linux-gnu:/home/newuser/.local/chrome-deps/root/lib/x86_64-linux-gnu"
+      }
+    }
+  }
 }

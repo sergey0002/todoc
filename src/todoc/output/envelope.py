@@ -126,7 +126,7 @@ def render(envelope: Envelope, output: str) -> str:
 def write(text: str, out_path: str | None = None) -> None:
     """Transport only: send rendered text to a file or stdout."""
     if out_path:
-        with open(out_path, "w", encoding="utf-8") as fh:
+        with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
     else:
         sys.stdout.write(text)

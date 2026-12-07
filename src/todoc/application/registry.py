@@ -191,7 +191,7 @@ class RegistryStore:
                 (staged / f"{name}.json").write_bytes(raw)
                 meta["shards"][name] = "sha256:" + hashlib.sha256(raw).hexdigest()
             rendered = json.dumps(meta, indent=2, ensure_ascii=False) + "\n"
-            (staged / "meta.json").write_text(rendered, encoding="utf-8")
+            (staged / "meta.json").write_text(rendered, encoding="utf-8", newline="\n")
             if self.current_dir.exists():
                 self.current_dir.rename(previous)
             moved = False

@@ -9,7 +9,7 @@ that receives a compact, redacted feed instead of the whole transcript.
 - **Self-contained.** A workspace folder plus this package; no knowledge base or other tool is
   required. Skill mechanics (format, index, placement) come from `skill-manager`.
 - **Never guess.** Outcomes come from tool status and exit codes; a missing signal is `unknown`.
-- **Read-only on harness stores.** A store is copied to a temporary folder before it is opened.
+- **Read-only on harness stores.** A store is opened read-only in place (`file:...?mode=ro` + `PRAGMA query_only`); if that fails (a WAL store without a readable `-shm`), the store is copied to a temporary folder before it is opened.
 - **Preview first.** Writing commands print a plan with `plan_hash` and write only with
   `--apply --if-hash <plan_hash>`.
 - **Private by default.** `out/` is ignored by git; everything written there passes redaction.

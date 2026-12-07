@@ -71,6 +71,24 @@ def test_kilo_store(kilo_db: Path, tmp_path: Path) -> None:
     assert exc.value.code == "driver.unavailable" and exc.value.exit_code == 4
 
 
+def test_kilo_readonly_failure_falls_back_to_copy(kilo_db: Path,
+                                                  monkeypatch: pytest.MonkeyPatch) -> None:
+    """When read-only opening fails (e.g. a WAL store without a readable -shm), the store is read from a copy."""
+    Path(str(kilo_db) + "-wal").write_bytes(b"")
+    real = sqlite3.connect
+
+    def flaky(path: str | Path, *args: object, **kwargs: object) -> sqlite3.Connection:
+        if str(path).startswith("file:"):
+            raise sqlite3.OperationalError("attempt to write a readonly database")
+        return real(path, *args, **kwargs)
+
+    monkeypatch.setattr("session_mining.drivers.kilo.sqlite3.connect", flaky)
+    driver = KiloDriver({"drivers": {"kilo": {"db": str(kilo_db)}}})
+    assert driver.store_version() == "7.8.40" and driver.count() == 1
+    session = driver.read(KILO_SESSION)
+    assert len(session["messages"]) == 6
+
+
 def test_kilo_children_and_empty(tmp_path: Path) -> None:
     rows = kilo_rows()
     child = dict(rows["session"][0], id="ses_child", parent_id=KILO_SESSION, time_created=rows["session"][0]["time_created"] + 1)

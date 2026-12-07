@@ -42,8 +42,8 @@ def append_event(root: Path, event: dict[str, Any]) -> str:
     rev = event_rev(line)
     path = journal_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(line + "\n")
+    with path.open("ab") as fh:  # binary append: LF on every OS, no CRLF translation
+        fh.write((line + "\n").encode("utf-8"))
         fh.flush()
         os.fsync(fh.fileno())
     return rev

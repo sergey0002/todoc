@@ -107,7 +107,7 @@ def on_emit(envelope: Any) -> None:
     }
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.name + ".tmp")
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     os.replace(tmp, target)
     result["saved_plan"] = str(target)
     envelope.next_actions = [{"argv": ["todoc", "plan", "apply", "--plan-file", str(target)],

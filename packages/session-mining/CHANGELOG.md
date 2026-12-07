@@ -5,6 +5,13 @@ All notable changes of `session-mining` are recorded here. Versions follow
 
 ## [Unreleased] — 0.1.0.dev0
 
+### Changed
+
+- Kilo driver opens the store read-only in place (`file:...?mode=ro` + `PRAGMA query_only`)
+  instead of copying it to a temporary folder on every call; it falls back to the temporary
+  copy only when read-only opening is not possible (a WAL store without a readable `-shm`).
+  The harness store is still never written.
+
 ### Added
 
 - Workspace: `init` (preview first, `--apply --if-hash`), `CONTRACT.md`, `config.json`,

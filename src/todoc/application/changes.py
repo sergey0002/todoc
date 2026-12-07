@@ -216,7 +216,7 @@ def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
                             f"Добавьте пункты вида `- [ ] …`; `change verify` считает закрытые.\n")
 
     if history is not None:
-        history.record(str(record_path(root, change_id).relative_to(root)), None,
+        history.record(record_path(root, change_id).relative_to(root).as_posix(), None,
                        record_path(root, change_id).read_bytes(), "change.open",
                        f"change open {change_id}")
     return record
@@ -242,7 +242,7 @@ def _change_paths_in(root: Path, base: Path, *, strict: bool) -> Iterator[Path]:
     archive = base / "archive"
     for parent in (base, archive):
         if strict and parent.is_symlink():
-            raise IncompleteError(f"Change directory is a symlink: {parent.relative_to(root)}",
+            raise IncompleteError(f"Change directory is a symlink: {parent.relative_to(root).as_posix()}",
                                   "change.unreadable")
         if not parent.is_dir():
             continue
@@ -250,13 +250,13 @@ def _change_paths_in(root: Path, base: Path, *, strict: bool) -> Iterator[Path]:
             if parent == base and folder == archive:
                 continue
             if strict and folder.is_symlink():
-                raise IncompleteError(f"Change directory is a symlink: {folder.relative_to(root)}",
+                raise IncompleteError(f"Change directory is a symlink: {folder.relative_to(root).as_posix()}",
                                       "change.unreadable")
             if not folder.is_dir():
                 continue
             path = folder / "change.json"
             if strict and path.is_symlink():
-                raise IncompleteError(f"Change record is a symlink: {path.relative_to(root)}",
+                raise IncompleteError(f"Change record is a symlink: {path.relative_to(root).as_posix()}",
                                       "change.unreadable")
             if path.exists():
                 yield path
@@ -423,7 +423,7 @@ def validate_change(root: Path, change_id: str, dataset_id: str = "",
         return [_diag(dataset_id, f"changes/{change_id.split(':', 1)[-1]}/change.json",
                       "change.not_found", f"Изменение не найдено: {change_id}")]
     if str(record.get("status")) == "applied":
-        return [_diag(dataset_id, str(record_path(root, change_id).relative_to(root)),
+        return [_diag(dataset_id, record_path(root, change_id).relative_to(root).as_posix(),
                       "change.already_applied",
                       f"Изменение {change_id} уже применено; повторное применение запрещено")]
 
@@ -435,7 +435,7 @@ def validate_change(root: Path, change_id: str, dataset_id: str = "",
         dep_record = load_change(root, dep_id) if dep_id.startswith("change:") else None
         if dep_record is None or str(dep_record.get("status")) not in ("archived", "applied"):
             diags.append(_diag(
-                dataset_id, str(record_path(root, change_id).relative_to(root)),
+                dataset_id, record_path(root, change_id).relative_to(root).as_posix(),
                 "change.blocked_by_unresolved",
                 f"Зависимость {dep_id} не завершена (нужен статус archived или applied)",
                 severity="warning"))
@@ -446,7 +446,7 @@ def validate_change(root: Path, change_id: str, dataset_id: str = "",
         by_target.setdefault(delta["target"], []).append(delta)
 
     for target, group in by_target.items():
-        rel = str(record_path(root, change_id).relative_to(root))
+        rel = record_path(root, change_id).relative_to(root).as_posix()
         if not target:
             diags.append(_diag(dataset_id, rel, "change.delta_target_missing",
                                "Дельта без target: применять некуда"))
@@ -723,10 +723,10 @@ def archive_change(root: Path, change_id: str, tag: str | None = None,
             # по статусу, а папка осталась на месте. Молча делать вид нельзя.
             result["archive_warning"] = f"не удалось перенести папку в {target}"
         else:
-            result["path"] = str(target.relative_to(root))
+            result["path"] = target.relative_to(root).as_posix()
             if history is not None:
                 moved = target / "change.json"
-                history.record(str(moved.relative_to(root)), None, moved.read_bytes(),
+                history.record(moved.relative_to(root).as_posix(), None, moved.read_bytes(),
                                "change.archive", f"change archive {change_id}")
     if tag and history_root is not None:
         storage = default_history_store(history_root) if store is None else store

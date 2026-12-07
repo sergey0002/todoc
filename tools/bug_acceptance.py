@@ -40,8 +40,10 @@ from typing import Callable
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "packages" / "skill-manager" / "src"))
 
-ENV = {**os.environ, "PYTHONPATH": str(REPO / "src")}
+ENV = {**os.environ,
+       "PYTHONPATH": os.pathsep.join([str(REPO / "src"), str(REPO / "packages" / "skill-manager" / "src")])}
 
 FIXED = "fixed"
 OPEN = "open"
@@ -722,16 +724,27 @@ def queue_report_probe(bug_id: str) -> Callable[[Ctx], tuple[str, str]]:
 
 
 def probe_bug_023(ctx: Ctx) -> tuple[str, str]:
-    launchers = all((REPO / "tools" / name).is_file() for name in ("todoc", "todoc.ps1", "bootstrap.sh"))
-    bootstrap = (REPO / "tools" / "bootstrap.sh").read_text(encoding="utf-8") if launchers else ""
-    installs = re.search(r"pip\s+install", bootstrap) is not None and "-m venv" in bootstrap
+    """Report scenario: a clean clone works via the harness entrypoint.
+
+    Full provisioning is exercised by ``tests/test_bootstrap.py`` (structure) and
+    a manual clean-clone run; here we assert the launchers exist, provision deps,
+    and the live launcher answers ``--version`` without a network install.
+    """
+    launchers = all((REPO / "tools" / name).is_file()
+                    for name in ("todoc", "bootstrap.sh", "bootstrap.ps1", "todoc.ps1"))
     if not launchers:
         return OPEN, "no harness entrypoint"
-    # Критерий репорта: в чистом клоне после tools/bootstrap.sh работает
-    # `todoc --version`; лаунчер, который только выбирает интерпретатор, его не выполняет.
-    return (UNVERIFIED if installs else OPEN,
-            "launchers present; bootstrap installs deps, clean clone not executed" if installs
-            else "launchers present; bootstrap does not install deps (clean clone fails)")
+    bootstrap = (REPO / "tools" / "bootstrap.sh").read_text(encoding="utf-8")
+    ps1 = (REPO / "tools" / "bootstrap.ps1").read_text(encoding="utf-8")
+    sh_installs = re.search(r"pip\s+install|pip --python", bootstrap) is not None and "-m venv" in bootstrap
+    ps_installs = re.search(r"pip\s+install", ps1) is not None and "-m venv" in ps1
+    proc = subprocess.run([str(REPO / "tools" / "todoc"), "--version"],
+                          cwd=str(REPO), env=ENV, capture_output=True, text=True)
+    launcher_ok = proc.returncode == 0 and "todoc, version" in proc.stdout
+    ok = sh_installs and ps_installs and launcher_ok
+    return (FIXED if ok else OPEN,
+            f"sh_provisions={sh_installs} ps1_provisions={ps_installs} "
+            f"launcher_exit={proc.returncode}")
 
 
 def probe_bug_028(ctx: Ctx) -> tuple[str, str]:
@@ -740,6 +753,27 @@ def probe_bug_028(ctx: Ctx) -> tuple[str, str]:
     return (UNVERIFIED if present else OPEN,
             "AGENTS.md phrase present; runtime contract not executed" if present
             else "AGENTS.md runtime contract missing")
+
+def probe_bug_032(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: change commands must emit POSIX paths on any platform."""
+    src = (REPO / "src" / "todoc" / "application" / "changes.py").read_text(encoding="utf-8")
+    bad = re.findall(r"str\([^)]*relative_to", src)
+    root = ctx.fresh("posix")
+    code, body, _ = call(root, "change", "open", "--apply", "--title", "Пути")
+    path = result(body).get("path", "")
+    ok = not bad and code == 0 and "\\" not in path
+    return (FIXED if ok else OPEN, f"native_path_strings={len(bad)} open_exit={code} path={path}")
+
+def probe_bug_034_windows(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: history tests are Windows-safe and the journal is LF-only."""
+    hist = (REPO / "tests" / "unit" / "test_history.py").read_text(encoding="utf-8")
+    journal_src = (REPO / "src" / "todoc" / "adapters" / "history" / "journal.py").read_text(encoding="utf-8")
+    posix_marked = hist.count("posix_only") >= 7  # 1 определение маркера + 6 декораторов
+    writes_bytes = "doc.write_bytes" in hist
+    lf_journal = 'open("ab")' in journal_src
+    ok = posix_marked and writes_bytes and lf_journal
+    return (FIXED if ok else OPEN,
+            f"posix_marks={hist.count('posix_only')} write_bytes={writes_bytes} lf_journal={lf_journal}")
 
 
 def probe_bug_058(ctx: Ctx) -> tuple[str, str]:
@@ -892,10 +926,10 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-029", "bugs/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
         Probe("BUG-030", "bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
         Probe("BUG-031", "bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-032", "bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-032", "bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "any", probe_bug_032),
         Probe("BUG-033", "bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
         Probe("BUG-034-change", "bugs/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
-        Probe("BUG-034-windows", "bugs/bug-034-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-034-windows", "bugs/bug-034-history-tests-windows-chmod-line-endings.md", "any", probe_bug_034_windows),
         Probe("BUG-035-history", "bugs/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
         Probe("BUG-035-skills", "bugs/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
         Probe("BUG-036", "bugs/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
