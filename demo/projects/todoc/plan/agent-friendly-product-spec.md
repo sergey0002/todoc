@@ -16,7 +16,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 # Система ориентации агента в коде и продукте — план (редакция 5, утверждён)
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
-**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-15) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
+**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-16) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
 **Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
 14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
 только по фразе владельца (скил `todoc-transitions`).
@@ -73,10 +73,12 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | В3 | **Не подтверждённое кодом переходит в заметки** `notes/` (новый тип папки `notes` и тип файла `note`, §4.3.1). Нужное продукту, но ещё не реализованное становится идеей | владелец: «в заметки неподтверждённые переходят, notes — новый тип папки и файла» |
 | В4 | Скил `todoc-navigate` — рецепты CLI из §4.2 **с пояснениями**: зачем вопрос, какая команда, как читать ответ, что делать при промахе | владелец 2026-12-07: «да, но с пояснениями» |
 | П8 | `skill-manager` и `session-mining` — **отдельные проекты**: их карта кода — после todoc, своими планами; в этот план не входят. Генератор фактов, как и сейчас, обновляет их записи сам — ручной работы в пакетах нет | владелец 2026-12-07: «после тудок, это отдельные проекты, не включай в тудок» |
-| П9 | Правила полноты M1–M17 действуют только в проекте **с заведённой картой кода** (признак — файл `state/architecture/layers.json`); правило одно для всех, пакеты попадут под него, когда заведут карту | владелец 2026-12-07: «правила работают только там, где карта заведена» |
+| П9 | Правила полноты M1–M19 действуют только в проекте **с заведённой картой кода** (признак — файл `state/architecture/layers.json`); правило одно для всех, пакеты попадут под него, когда заведут карту | владелец 2026-12-07: «правила работают только там, где карта заведена» |
 | П11 | Процессы кода описываются **отдельным типом записи `system_process`** (не расширением бизнес-флоу `flow`) — §4.13 | владелец 2026-12-07: «сделать отдельный тип «процесс системы»» |
 | П12 | **Все процессы — без исключения**: каждая точка входа, каждая достижимая публичная функция, каждый исход, каждое побочное действие и каждый жизненный цикл; полноту проверяют правила M13–M17 по графу вызовов из фактов | владелец 2026-12-07: «все процессы должны быть задокументированы без исключения» |
 | П13 | Скилы документирования кода — **общие для любого проекта с кодом** (живут в `core`, проект — параметр, без зашитых путей todoc): два новых — `code-docs-describe` (описать и сверить код) и `code-docs-processes` (описать процессы); `code-docs-maintainer` и `doc-spec-write` переделываются под новый формат; все обкатываются на todoc — §4.14 | владелец 2026-12-07: «добавить два новых скила и сделать все общими для любого проекта» |
+| П14 | Шаг процесса ссылается на термины глоссария (`steps[].terms`), ссылка **проверяется**: шаг вызывает функцию термина — термин обязан быть указан; термин, не упомянутый ни в процессе, ни в требовании, — нарушение; та же связь `uses_term` разрешена требованиям, модулям и capability — §4.15 | владелец 2026-12-07: «да, ссылки в шагах с проверкой» |
+| П15 | Глоссарий — **одна запись `term` на термин** (все ~50 терминов todoc); страница глоссария собирается из записей, как справочник команд; дубли (таблица в `state`, документы `glossary_entry` в `core`) убираются — §4.15 | владелец 2026-12-07: «все ~50 терминов — записи, страница собирается из них» |
 | П10 | Проверка на живой правке (сквозной путь §4.9) — в конце плана, на ближайшей реальной задаче todoc, когда все правила включены | владелец 2026-12-07: «в конце плана, на ближайшей реальной задаче» |
 
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
@@ -93,9 +95,9 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 ## 1. Критерии успеха
 
-1. **18 вопросов (§4.2, §4.13) — 18/18** в бенчмарке ориентации (задача 11): только вызовы CLI, ≤3
+1. **19 вопросов (§4.2, §4.13, §4.15) — 19/19** в бенчмарке ориентации (задача 11): только вызовы CLI, ≤3
    вызова и ≤6K токенов на вопрос, ответ совпадает с эталоном, сверенным по коду.
-2. **Карта кода полная** (§4.7, правила M1–M17). `validate --all` даёт 0 нарушений в каждом
+2. **Карта кода полная** (§4.7, правила M1–M19). `validate --all` даёт 0 нарушений в каждом
    проекте с картой кода (П9) — в этом плане это todoc; правила включены как `error` и одинаковы везде.
 3. **Факты свежие.** `gen_code_docs.py all --check` чисто; факты v2 (§4.4) есть у всех записей,
    которые пишет генератор (у пакетов — тем же генератором, без ручной работы, П8).
@@ -106,7 +108,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
    `architecture.layer_violation` = 0.
 7. **Изменения через `change`** (§4.9) описаны во флоу и скилах. Закрыть план без обновления
    `state` нельзя: `plan.state_not_updated`.
-8. **Процессы описаны без исключений** (§4.13): M13–M17 = 0 в todoc; у каждой команды есть ответ на Q17 и Q18.
+8. **Процессы описаны без исключений** (§4.13): M13–M18 = 0 в todoc; глоссарий — только записи `term`, M19 = 0 (§4.15); у каждой команды есть ответ на Q17 и Q18.
 9. **Экспорты удалены:** ни одного `exports/`, нет типа `export`, `interop export` пишет в stdout.
 10. **Гейт зелёный:**
    - `validate` 0, linkcheck 0, `stale` 0 ×5;
@@ -133,7 +135,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
   только агент или человек. Генератор не трогает ручные поля и наоборот.
 - Запись — review-first (предпросмотр → `--apply --if-hash`) или прямая правка + `sync`.
 - **Гейт всегда зелёный, без временных профилей.** Каждая проверка входит одним коммитом с
-  контентом, уже приведённым к ней. Правила полноты M1–M17 включаются по одному, когда нарушений
+  контентом, уже приведённым к ней. Правила полноты M1–M19 включаются по одному, когда нарушений
   0 во всех проектах с картой кода (П9).
 - Новых зависимостей нет (AST — стандартный `ast`); офлайн и детерминизм (ADR-0005).
 - Архивация и терминальные статусы — только по фразе владельца.
@@ -350,7 +352,7 @@ ADR остаются в `adr/`: решения — история с `supersedes
 | `config_option` | `effect`, `default` | у каждой настройки (M7) |
 | `requirement` v2 | `title`, `statement` (= тело секции спеки), `rev`, `status`, `priority`, `kind`, `verified`; рёбра `belongs_to`, `implemented_by` (модуль или команда, с `rev`), `refines`, `decided_by` | §4.5.1 |
 | `spec_doc` v3 | §4.5.2 | — |
-| `term` | `code_names[]` — имена классов и функций, которые воплощают термин | имя существует в `facts.symbols` (M12) |
+| `term` | `code_names[]` — имена классов и функций, которые воплощают термин; `verified` (§4.15) | имя существует в `facts.symbols` (M12) |
 | `state/architecture/layers.json` | слои и разрешённые импорты | §4.5.3 |
 | fm документов | `relations:` (типизированные рёбра), `covers:` (у планов и `change`) | §4.6 |
 
@@ -500,6 +502,8 @@ relations:
 | M15 | Каждый код, который может выдать шаг, — в его `outcomes` или в `results` процесса | `process.outcome_undocumented` |
 | M16 | Каждое побочное действие шага (`layers.json` → `effects`) — в его `writes` | `process.effect_undocumented` |
 | M17 | У каждого типа со статусами есть процесс `lifecycle`, у каждого разрешённого перехода — шаг | `process.lifecycle_missing`, `process.transition_missing` |
+| M18 | Шаг процесса, вызывающий функцию термина, ссылается на термин (§4.15) | `process.term_missing` |
+| M19 | Каждый термин используется процессом или требованием; глоссарий — только записи `term` (§4.15) | `map.term_unused`, `glossary.inline_table` |
 
 Правила зашиты в валидатор и одинаковы для всех проектов. В проектах без кода (core, shop-demo) они
 выполняются тривиально. Отчёт `gen_code_docs.py coverage` показывает ту же матрицу для работы, но
@@ -511,7 +515,7 @@ relations:
 2. `gen_code_docs.py all` обновляет факты. Изменились символы, импорты, коды или тесты.
 3. `stale` помечает всё с якорями `derived_from` на изменившиеся факты: `module_doc`, документы
    `state`, требования.
-4. `validate` показывает новые нарушения M1–M17. Примеры: новый код без `cause`/`fix`, новый
+4. `validate` показывает новые нарушения M1–M19. Примеры: новый код без `cause`/`fix`, новый
    модуль без владельца, импорт против `layers.json`, новая функция или исход без шага процесса.
 5. Агент по флоу [doc-sync](../flows/agent/doc-sync.md):
    - сверяет смысл с диффом;
@@ -525,7 +529,7 @@ relations:
 
 | Ситуация | Путь | Что попадает в `state` |
 |---|---|---|
-| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M17) → закрытие по фразе → `change archive` | только применённая после кода дельта |
+| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M19) → закрытие по фразе → `change archive` | только применённая после кода дельта |
 | Баг: код разошёлся со `state` | баг-репорт (`affects` → модуль) → фикс кода и теста → авто-закрытие репорта | ничего: `state` уже прав |
 | Утверждение не подтверждено кодом | заметка `note` (`open`) в `notes/` с `claim`, `source`, `verify_by` → проверка → `verified` (в `state` через аудит) / `refuted` / `promoted` (в идею) | ничего до подтверждения |
 | Аудит: `state` разошёлся с кодом | находка в `audit_report` → прямая правка `state` + `sync`; `verified.audit` указывает на аудит; смысл поменялся → `rev+1` | исправленный факт |
@@ -605,6 +609,7 @@ relations:
   "preconditions": ["документ существует", "целевая папка существует"],
   "steps": [
     {"id": "s1", "title": "Построить план переноса", "code": ["todoc.application.move.plan_move"],
+     "terms": ["term:write-plan"],
      "reads": ["files", "index"], "writes": [], "outcomes": ["move.target_exists", "move.target_dir_missing"]},
     {"id": "s2", "title": "Режим: без --apply — показать план и выйти", "decision": {"if": "нет --apply", "then": "end:preview", "else": "s3"}},
     {"id": "s3", "title": "Применить через запись review-first", "code": ["todoc.application.move.apply_move"],
@@ -626,7 +631,8 @@ relations:
 **Связи процесса** — выводятся индексом из полей записи (как `fact_source`, AD-5):
 `triggers`/`triggered_by` (команда, функция SDK, скрипт → процесс, из `trigger`), `performs`/
 `performed_in` (процесс → `code_module` и функция, из `steps[].code`), `uses_process`/`used_by`
-(процесс → процесс), `can_emit`/`emitted_in` (процесс → `diagnostic_code`, из `outcomes`), вручную —
+(процесс → процесс), `can_emit`/`emitted_in` (процесс → `diagnostic_code`, из `outcomes`), `uses_term`/`used_in` (процесс → `term`, из
+`steps[].terms`, §4.15), вручную —
 `belongs_to` (процесс → capability) и `verifies` (test_suite → процесс).
 
 **Вопросы агента** (дополняют §4.2):
@@ -651,13 +657,42 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
 | Скил | Когда | Что делает | Чем проверяется | Задача |
 |---|---|---|---|---|
 | `code-docs-describe` (новый) | описать код с нуля или сверить описание с кодом | владение (`targets`, `entry_points`), ручные поля модулей, команд, кодов, настроек, требования с `rev`: прочитать код → найти тест → проба CLI → строка аудита → `verified`; недоказанное — заметка `note` | M1–M12 = 0 по области, `stale` = 0, строка аудита на каждую запись | 5 (пишется), 6, 8 (обкатка) |
-| `code-docs-processes` (новый) | описать процессы или дополнить после правки кода | от точки входа: механизмы → жизненные циклы → сценарии команд; шаги с функциями, `writes`, `outcomes`, `uses_process`; разбор пропусков M13–M17 и `map.function_unreachable` | M13–M17 = 0 по области | 12 (пишется и обкатывается) |
+| `code-docs-processes` (новый) | описать процессы или дополнить после правки кода | от точки входа: механизмы → жизненные циклы → сценарии команд; шаги с функциями, терминами, `writes`, `outcomes`, `uses_process`; разбор пропусков M13–M17 и `map.function_unreachable` | M13–M17 = 0 по области | 12 (пишется и обкатывается) |
 | `code-docs-maintainer` (переделка, перенос из `todoc` в `core`) | после правки кода | факты v2 и граф вызовов → устаревшее → ручные поля, шаги процессов, `rev`, маркеры, `layers.json` (§4.8) → гейты | гейт §4.8 | 10 |
 | `doc-spec-write` (переделка) | новое или изменённое требование | спека v3 в `state/<cap>/spec.md` или дельта `change`; `rev`, `verified`, сценарии WHEN/THEN | `requirement.*` = 0 | 10 |
 
 Скилы планирования (`todoc-plan`, `todoc-transitions`, `todoc-capture`) и памятка навигации
 `todoc-navigate` — в задаче 10. Флоу `doc-sync` ссылается на `code-docs-maintainer` и
 `code-docs-processes`.
+
+### 4.15. Глоссарий: термины как сущности (П14, П15)
+
+**Один дом термина** — запись `term` проекта (`records/terms/<slug>.json`, id `term:<slug>`): `definition`,
+`aliases`, `term_type`, `code_names[]`, `verified`. Сейчас глоссарий todoc в трёх местах: таблица
+`state/14-glossary.md` (~50 терминов, текст), 10 документов `glossary_entry` в `core/glossary/` и
+10 записей `term`, дублирующих эти документы. После задачи 8:
+- каждый термин таблицы — запись `term`; документы `glossary_entry` и таблица уходят в архив
+  (дубли), ссылки на них переписываются на записи;
+- страница глоссария `references/glossary.md` (`generated: true`) собирается из записей тем же
+  генератором, что справочники команд и кодов (`gen_code_docs.py glossary`, входит в `all`;
+  `--check` в гейте); правка руками отклоняется `sync`, как у других производных витрин.
+
+**Кто ссылается на термин** — связь `uses_term` (уже есть; концы расширяются: `system_process`,
+`requirement`, `code_module`, `capability`, плюс прежние `flow`, `rule`, `change` …). У процесса связь
+выводится из `steps[].terms` (AD-5), у остальных — ручное ребро у источника (AD-3).
+
+**Проверки** (входят в правила полноты, AD-12):
+
+| # | Правило | Код |
+|---|---|---|
+| M18 | Шаг, в `code` которого есть функция из `code_names` термина, указывает этот термин в `steps[].terms` | `process.term_missing` |
+| M19 | Каждый термин используется хотя бы одним процессом или требованием; каждый термин глоссария — запись `term` (таблиц терминов в Markdown нет) | `map.term_unused`, `glossary.inline_table` |
+
+**Вопрос агента:**
+
+| # | Вопрос | Где ответ | Вызов CLI |
+|---|---|---|---|
+| Q19 | Что значит термин T, где он в коде и в каких процессах участвует? | `term`: `definition`, `code_names`; обратные `used_in` | `records read --id term:T` → `relations tree --from term:T --edge-type used_in --depth 1` † |
 
 ### 4.12. Файловая карта
 
@@ -669,8 +704,8 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
 | `entity_types/{code_module,cli_command,diagnostic_code,config_option,test_suite}/schema.json` | поля фактов v2, ручные `extension`, `verified` | 2, 4 |
 | `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
 | `src/todoc/cli.py` (`relations tree/graph`, `records read`, `status`) | `--edge-type`, `--direction`, `--from-path`, `--project`, вложенные `--fields` | 3 |
-| `entity_types/{capability,requirement,term}/schema.json`, `doc_types/{spec_doc,state_doc,audit_report}/` | v2/v3, `verified` | 4 |
-| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M17, контракт `state`, `requirement.*`, `process.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11, 12 |
+| `entity_types/{capability,requirement,term}/schema.json`, `relation_types/uses_term/type.json` (концы), `doc_types/{spec_doc,state_doc,audit_report}/` | v2/v3, `verified` | 4 |
+| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M19, контракт `state`, `requirement.*`, `process.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11, 12 |
 | `projects/todoc/state/**`, `projects/todoc/specs/**` → `state/<cap>/spec.md`, `architecture/` → `state/architecture/` | перенос и сверка | 6 |
 | `projects/todoc/audits/state-verification-2026-12.md` | аудит сверки | 6 |
 | `projects/todoc/records/**` (ручные поля) | `targets`, `entry_points`, `effect`, `verified`, `rev` | 5–8 |
@@ -679,7 +714,8 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
 | `projects/todoc/harness/skills/docs/code-docs-maintainer/` → `projects/core/harness/skills/docs/code-docs-maintainer/`; `projects/core/harness/skill/doc-spec-write/` | перенос в `core`, общие для любого проекта (§4.14) | 10 |
 | флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
 | `entity_types/system_process/` (`type.json`, `schema.json`, `template.json`, промпты), `relation_types/{triggers,performs,uses_process,can_emit}/`, `projects/todoc/records/processes/**` | тип процесса и записи процессов (§4.13) | 4, 12 |
-| `bench/` или `tests/docs/` — бенчмарк ориентации | 18 вопросов с эталонами | 11 |
+| `projects/todoc/records/terms/**` (~50 записей), `references/glossary.md` (`generated`), `tools/gen_code_docs.py glossary`; `state/14-glossary.md`, `core/glossary/*.md` → архив | глоссарий как сущности (§4.15) | 8 |
+| `bench/` или `tests/docs/` — бенчмарк ориентации | 19 вопросов с эталонами | 11 |
 
 ## 5. Задачи
 
@@ -758,7 +794,8 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
   - `requirement.statement_drift`, `requirement.revision_mismatch`, `requirement.state_mismatch`;
   - `architecture.layer_violation`;
   - `map.code_name_missing`;
-  - `process.*` и `map.function_unreachable` на фикстуре (§4.13).
+  - `process.*` и `map.function_unreachable` на фикстуре (§4.13);
+  - `process.term_missing`, `map.term_unused`, `glossary.inline_table` (§4.15).
 - [ ] Тип `system_process` по `user/howto/create-type.md`: `types create` → схема → шаблон →
       `check-config` → промпты → проба `records create` с отказом без `trigger`/`steps`.
 - [ ] Схемы и промпты:
@@ -827,7 +864,10 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
       тесты.
 - [ ] Рецепты `howto` для разработчика (Q14): добавить команду, код диагностики, настройку, тип,
       модуль, изменить требование. Примеры проходят doctest-харнесс.
-- [ ] Включить M3, M4, M6, M7, M9, M12 для todoc-уровня данных. Гейт, коммит.
+- [ ] Глоссарий (§4.15): ~50 терминов таблицы → записи `term` с `code_names` и `verified`; страница
+      `references/glossary.md` из записей (`gen_code_docs.py glossary`, тест побайтного повтора);
+      таблица и документы `glossary_entry` — в архив, ссылки переписаны; `uses_term` у требований.
+- [ ] Включить M3, M4, M6, M7, M9, M12, M19 для todoc-уровня данных. Гейт, коммит.
 
 ### Задача 9. ~~skill-manager и session-mining — полная карта~~ — вынесена
 
@@ -846,29 +886,30 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
   - `todoc-transitions` — закрытие только после `state-apply`;
   - `code-docs-maintainer` — перенос в `core`, проект — параметр; факты v2, граф вызовов, смысловой слой и шаги процессов (§4.14);
   - `doc-spec-write` — спека v3 в `state/<cap>/spec.md`, `rev`, `verified`, дельты `change` (§4.14);
-  - новый `todoc-navigate` — рецепты Q1–Q18 с пояснениями: зачем вопрос, команда, как читать ответ, что делать при промахе (В4);
+  - новый `todoc-navigate` — рецепты Q1–Q19 с пояснениями: зачем вопрос, команда, как читать ответ, что делать при промахе (В4);
   - `todoc-capture` — маршрут «заметка» ведёт в `notes/` с `claim`/`source`/`verify_by`;
   - `todoc-transitions` — переходы заметки (§4.3.1).
 - [ ] `references/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
 - [ ] Пилот: одна реальная фича todoc по новому пути. Гейт, коммит.
 
-### Задача 12. Процессы todoc без исключений (П11, П12, M13–M17)
+### Задача 12. Процессы todoc без исключений (П11, П12, П14, M13–M18)
 
 - [ ] Первым шагом — общий скил `code-docs-processes` (§4.14); дальше записи — строго по нему.
 - [ ] Сначала механизмы (`kind: mechanism`): чтение, запись review-first, `sync`, индекс, история и
       откат, перенос со ссылками, блокировки — на них ссылаются остальные.
 - [ ] Жизненные циклы 11 типов (`kind: lifecycle`).
 - [ ] Сценарии команд — по одной capability за коммит; скрипты `tools/*`; сценарии SDK и `todoc.testing`.
+- [ ] В каждом шаге — термины `steps[].terms` (M18); термин, которого нет в глоссарии, — сначала запись `term`.
 - [ ] Каждая запись — по коду и пробе CLI, строка аудита, `verified`; недоказанное — в заметку `note`.
 - [ ] Недостижимые публичные функции: баг-репорт и удаление мёртвого кода или новая точка входа.
-- [ ] M13–M17 = 0 в todoc; Q17/Q18 добавлены в скил `todoc-navigate`. Гейт, коммит по capability.
+- [ ] M13–M18 = 0 в todoc; Q17/Q18/Q19 добавлены в скил `todoc-navigate`. Гейт, коммит по capability.
 
 ### Задача 11. Включение полноты и бенчмарк ориентации
 
-- [ ] Все M1–M17 — `error` во всех проектах с картой кода (П9). Проверка: нарушений 0 в todoc, в проектах без
+- [ ] Все M1–M19 — `error` во всех проектах с картой кода (П9). Проверка: нарушений 0 в todoc, в проектах без
       `state/architecture/layers.json` правила молчат (тест), гейт зелёный.
-- [ ] Бенчмарк: 18 вопросов (§4.2, §4.13) с эталонными ответами, сверенными по коду. Метрики — вызовы,
-      токены, правильность. Результат — в `audits/benchmark.md`. Цель — 18/18 за ≤3 вызова и ≤6K
+- [ ] Бенчмарк: 19 вопросов (§4.2, §4.13, §4.15) с эталонными ответами, сверенными по коду. Метрики — вызовы,
+      токены, правильность. Результат — в `audits/benchmark.md`. Цель — 19/19 за ≤3 вызова и ≤6K
       токенов.
 - [ ] Промахи — баг-репорты CLI или правка рецептов. Повторный прогон. Гейт, коммит.
 - [ ] Проверка на живой правке (П10): ближайшая реальная задача todoc проходит весь путь §4.9 — идея →
@@ -956,3 +997,5 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
 - `2026-12-07` — скилы документирования кода (П13, §4.14): новые `code-docs-describe` (задача 5) и
   `code-docs-processes` (задача 12), перенос `code-docs-maintainer` и переделка `doc-spec-write` (задача 10);
   все общие для любого проекта с кодом, обкатка на todoc; хребет — AD-15.
+- `2026-12-07` — глоссарий: термины в шагах процессов с проверкой (П14, M18), все ~50 терминов —
+  записи `term`, страница собирается из них, дубли в архив (П15, M19, Q19) — §4.15; хребет — AD-16.
