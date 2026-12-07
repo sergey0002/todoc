@@ -4,7 +4,7 @@ title: "BUG-086: неполный вызов команды отдаёт дес�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: major
 agent_impact: friction
@@ -97,3 +97,4 @@ $ tools/todoc docs read --root demo >/dev/null; echo exit=$?
 BUG-053 (контрактные тесты вложенных листьев). Поведение закреплено тестами,
 то есть осознанное решение — решение о сохранении `ok:true`/exit 0 за
 владельцем репозитория; репорт не закрывать без явного вердикта.
+- 2026-12-07: тот же класс подтверждён на `show`: вызов `todoc show <ROOT> <REV>` без `--path` отдаёт дескриптор команды (parameters/summary) с ok:true, exit 0 — вместо ошибки «укажите --path» или содержимого. С корректным `--path <файл> <REV` возвращается контент (sha256 контента совпадает с after-хэшем журнала — проверено GT).
