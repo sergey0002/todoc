@@ -108,13 +108,14 @@ def test_demo_records_and_views_are_up_to_date() -> None:
 
 
 def test_counter_blocks_replace_only_the_marked_region(tmp_path: Path, monkeypatch) -> None:
-    measured = {"documents": 10, "records": 4, "ignored": 2, "bugs": 3, "commands": 7, "top_level": 5, "tests": 99,
+    measured = {"documents": 10, "records": 4, "ignored": 2, "bugs": 3, "bugs_archived": 5, "commands": 7, "top_level": 5, "tests": 99,
                 "types": {"dir_type": 1, "doc_type": 2, "entity_type": 3, "relation_type": 4},
                 "per_project": {slug: {"documents": 2, "records": 1} for slug in gen.COUNTER_PROJECTS}}
     blocks = gen.counter_blocks(measured)
     assert set(blocks) == {"demo/projects/todoc/HOME.md", "README.md"}
     assert "| **весь `demo/`** (`todoc status`) | **10** | **4** |" in blocks["demo/projects/todoc/HOME.md"]
     assert "| Тестов | 99 " in blocks["README.md"] and "7 листовых (5 " in blocks["README.md"]
+    assert "закрытые в `bugs/archive/` | 3 / 5 |" in blocks["demo/projects/todoc/HOME.md"]
 
     text = f"head\n{gen.COUNTER_BEGIN}\nstale 46\n{gen.COUNTER_END}\ntail\n"
     assert gen.replace_block(text, "fresh") == f"head\n{gen.COUNTER_BEGIN}\nfresh\n{gen.COUNTER_END}\ntail\n"

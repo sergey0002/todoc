@@ -1,5 +1,5 @@
 ---
-id: doc:plan/web-panel-php-js-over-cli.md
+id: "doc:projects/todoc/plan/web-panel-php-js-over-cli.md"
 title: "Веб-панель todoc: отдельный проект panel/ на PHP 8.5 + JS поверх CLI — обзор, редактор, граф связей"
 doc_type: plan
 lang: ru

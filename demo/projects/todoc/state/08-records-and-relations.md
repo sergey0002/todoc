@@ -75,4 +75,4 @@ JSON-запись содержит `record_id` и `entity_type`. Тип сущн
 
 `relations graph|tree --from doc:<id>` для обычного документа ищет по его пути (упоминания хранятся по путям) и пишет его в `meta.scope.from_resolved`; связи, указывающие на этот id, переводятся на тот же путь.
 
-Точный синтаксис · [История и индексы](09-storage-and-index.md)
+Точный синтаксис: [records](../references/cli/records.md), [relations](../references/cli/relations.md) · [История и индексы](09-storage-and-index.md)

@@ -1,5 +1,11 @@
 ---
+id: doc:skill-manager-home
 title: "skill-manager: управление хранилищем Agent Skills"
+doc_type: moc
+lang: ru
+created: 2026-12-06
+updated: 2026-12-07
+tags: [moc, skill-manager, скилы, пакет]
 ---
 
 # skill-manager: управление хранилищем Agent Skills
@@ -18,8 +24,8 @@ harness-ы, роли, правила, оценки (evals), сканеры и li
 
 ## Документы проекта
 
-- [План: скил-менеджер](plan/skill-manager.md) — `done`.
-- [BUG-082: план расходился с CLI-архитектурой](bugs/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) — `fixed`.
+- [План: скил-менеджер](archive/plan/skill-manager.md) — `done`, в архиве.
+- [BUG-082: план расходился с CLI-архитектурой](bugs/archive/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) — `fixed`.
 - Ресёрч `.research/skill-management-validation-testing-landscape.md` — механизмы управления,
   валидации и тестирования скилов в средах агентов.
 

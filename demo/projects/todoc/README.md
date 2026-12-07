@@ -4,7 +4,7 @@ title: README демо-датасета todoc
 doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-07
 tags: [demo-readme, датасета, readme]
 ---
 
@@ -18,49 +18,66 @@ tags: [demo-readme, датасета, readme]
 
 ## Структура
 
+С 2026-12-06 датасет разложен по проектам (`demo/projects/<slug>/`, `todoc project migrate-flat`);
+этот README описывает проект `todoc`. Общие для всех проектов скил `todoc`, vault скилов,
+глоссарий и гайды лежат в проекте [`core`](../core/HOME.md); пакеты — в
+[`skill-manager`](../skill-manager/HOME.md) и [`session-mining`](../session-mining/HOME.md);
+учебный предметный пример — в [`shop-demo`](../shop-demo/HOME.md). Карта проекта — [HOME](HOME.md).
+
 | Папка | `dir_type` | Что внутри |
 |---|---|---|
-| `.todoc/` | — | Конфигурация: датасет, правила, типы, шаблоны, схемы, запросы |
-| `plan/` | `plan` (reserved) | Конституция, план реализации, конкурентный анализ, аудит, `after/` |
-| `.research/` | `research` (reserved) | Инженерный набросок, исследование MCP/CLI, аудит снимков |
-| `architecture/` | `architecture` (reserved) | Слои, поток данных, модель данных |
-| `glossary/` | `glossary` (reserved) | Определения терминов |
-| `guides/` | `guides` | Гайды с постулатами и чек-листами |
-| `references/` | `references` | Справка по подсистемам |
-| `state/` | `state` (reserved) | Снимок фактического состояния (AS-IS, `doc_type: state_doc`): только реализованное и действующее |
-| `archive/` | `archive` (reserved) | Холодный архив отработанных планов, спеков и записей (скрыт по умолчанию при `--scope active`) |
+| `demo/.todoc/` | — | Конфигурация датасета (общая для проектов): правила, типы, шаблоны, схемы, запросы |
+| `plan/` | `plan` (reserved) | Конституция, план реализации, конкурентный анализ, планы фич, `after/` |
+| `.research/` | `research` (reserved) | Инженерный набросок, исследования MCP/CLI, сравнительный аудит |
+| `architecture/` | `architecture` (reserved) | arc42, системная архитектура, модель данных |
+| `adr/` | `adr` | Архитектурные решения (ADR) |
+| `code/` | `code` | Документы модулей кода (`module_doc`), по слоям |
+| `specs/` | `specs` | Спецификации (`spec_doc`) с требованиями SHALL |
+| `references/` | `references` | Сгенерированные справочники: [CLI](references/cli/README.md), диагностики, конфигурация |
+| `user/` | `user` | Руководства по Diátaxis: tutorials, howto, explanation, troubleshooting |
+| `flows/` | `flows` | Агентские потоки (`agentflow_doc`) |
+| `state/` | `state` (reserved) | Снимок фактического состояния (AS-IS, `doc_type: state_doc`), `audits/` — завершённые аудиты |
+| `archive/` | `archive` (reserved) | Холодный архив: исполненные и вытесненные планы (`plan/`), реализованные идеи (`ideas/`), закрытые задачи (`tasks/`), завершённые аудиты (`audits/`), рефакторинг CLI (скрыт по умолчанию при `--scope active`) |
+| `bugs/` | `bugs` | Открытые баг-репорты; закрытые — в `bugs/archive/` (`dir_type: archive`) |
+| `ideas/` | `idea` | Идеи; планы идеи лежат во вложенной папке `plan/` |
+| `tasks/` | `tasks` | JSON-задачи очередей |
 | `competitors/` | `competitors` | Карточки конкурентов и Agent Skills |
-| `records/` | `records` | Типизированные JSON-записи |
+| `records/` | `records` | Типизированные JSON-записи (термины, решения, метрики, записи кода, требования, каталог документов) |
 | `notes/` | `notes` | Заметки со свободными связями |
-| `ideas/` | `idea` | Идеи, не перешедшие в планы |
+| `harness/` | `harness` | Скилы проекта (сопровождение документации кода) |
 | `inbox/` | `inbox` | Неотсортированные материалы |
 | `attachments/` | `attachments` | CSV-инвентарь документов |
-| `skill/` | `skill` | Копия `SKILL.md` |
+| `exports/` | — | Производные артефакты экспорта (`doc_type: export`) |
 
 ## Быстрая проверка
+
+Большинство команд принимает `--project <slug>`; без него действует проект по умолчанию
+(`core`), и документы `todoc` окажутся вне области (`project.out_of_scope`). Команды без опции
+`--project` берут проект из `TODOC_PROJECT`.
 
 ```bash
 todoc validate --root demo --all          # ожидается 0 диагностик
 todoc check --root demo                    # сводка по датасету
-todoc types list --root demo               # 27 dir_types, 33 doc_types, 25 entity_types, 18 relation_types
-todoc docs tree --root demo --max-depth 2  # дерево папок с типами
-todoc docs search --root demo --query "портабельность" --limit 3
-todoc docs read --root demo --id "doc:constitution#Принципы"   # fragment в id = --section
-todoc records list --root demo --type term --limit 12      # 10 терминов глоссария
-todoc records read --root demo --id term:envelope          # + mentioned_in: витрина и упоминания
-todoc records list --root demo --type decision --limit 5
-todoc records query --root demo --query-file demo/.todoc/queries/decisions-accepted.json
-todoc records aggregate --root demo --type metric --metric value --group-by aspect
-todoc relations graph --root demo --from decision:no-lsp --depth 2
-todoc relations tree --root demo --from term:dir-type --output markdown
-todoc records list --root demo --type dependency --limit 5  # dep:billing/pricing/payment-gateway
-todoc relations graph --root demo --from event:order-placed-v1 --depth 2
+todoc types list --root demo --limit 200   # 30 dir_types, 39 doc_types, 33 entity_types, 21 relation_types (`--limit 200`: по умолчанию выдача усечена до 100 — BUG-123)
+todoc project list --root demo             # пять проектов
+todoc docs tree --root demo --project todoc --max-depth 2
+todoc docs search --root demo --project todoc --query "портабельность" --limit 3
+todoc docs read --root demo --project todoc --id "doc:constitution#2. Принципы (конституционные, MUST)"   # fragment в id = --section
+todoc records list --root demo --project todoc --type term --limit 12      # 10 терминов глоссария
+todoc records read --root demo --project todoc --id term:envelope          # + mentioned_in: витрина и упоминания
+todoc records list --root demo --project todoc --type decision --limit 5
+todoc records query --root demo --project todoc --query-file demo/.todoc/queries/decisions-accepted.json
+todoc relations graph --root demo --project todoc --from decision:no-lsp --depth 2
+TODOC_PROJECT=todoc todoc records aggregate --root demo --entity-type metric --metric value --group-by aspect
+TODOC_PROJECT=todoc todoc relations tree --root demo --from term:dir-type --output markdown
 ```
 
-<!-- витрина софтового профиля: flows/, specs/, reports/, contracts/, ops/ -->
+<!-- витрина софтового профиля: проект shop-demo (records/, changes/, flows/, exports/) -->
 ```bash
-todoc records list --root demo --type rule --limit 5      # правила пилота с belongs_to
-todoc change show --root demo change:pilot-profil-dokumentirovaniya-softa
+todoc records list --root demo --project shop-demo --type dependency --limit 5  # dep:billing/pricing/payment-gateway
+todoc relations graph --root demo --project shop-demo --from event:order-placed-v1 --depth 2
+todoc records list --root demo --project shop-demo --type rule --limit 5      # правила пилота с belongs_to
+TODOC_PROJECT=shop-demo todoc change show --root demo change:pilot-profil-dokumentirovaniya-softa
 ```
 
 ## Что демонстрирует датасет
@@ -69,7 +86,7 @@ todoc change show --root demo change:pilot-profil-dokumentirovaniya-softa
    зарезервированные имена дают `dir_type`, когда правила молчат.
 2. **Записи с единицами измерения**: `records/metrics/*.json` → `records aggregate` возвращает `units` и `formula`.
 3. **Справочник сущностей (термины)**: `records/terms/*.json` (`entity_type: term`) с витринами
-   `glossary/<slug>.md`; упоминания записи в md видны в `records read` → `mentioned_in` и рёбрами
+   `core/glossary/<slug>.md`; упоминания записи в md видны в `records read` → `mentioned_in` и рёбрами
    `via:mention` в `relations graph`/`relations tree`; иерархия — `part_of` (reserved-basename → dir-type).
 4. **Откат ребра из журнала**: `records undo-relation --id … --pointer /relations/N [--apply]` —
    план из ревизий (режим restore/remove), apply — сплайс JSON с CAS по `--expected-hash`.
@@ -82,6 +99,9 @@ todoc change show --root demo change:pilot-profil-dokumentirovaniya-softa
 
 ## Связь с репозиторием
 
-Документы в демо — **копии** файлов репозитория (`docs/plan/`, `docs/state/`, `references/`, гайды,
-исследования, `SKILL.md`) с добавленным front matter и поправленными относительными ссылками.
-Исходники остаются на месте; демо можно пересобрать заново.
+Документация проекта живёт **здесь**, а не в `docs/` репозитория: 2026-12-06 каталоги
+`docs/state/`, `docs/plan/`, `docs/archive/`, `docs/guides/` и прочие перенесены в проект
+(решение Р2 плана [документации кода](plan/code-documentation-sdd.md), карта переноса — его §4.6),
+а `docs/README.md` оставлен картой-указателем. Поле `repo_source` во front matter хранит прежний
+путь файла (provenance). Справочники `references/` и записи кода генерирует
+`tools/gen_code_docs.py` — руками их не правят.

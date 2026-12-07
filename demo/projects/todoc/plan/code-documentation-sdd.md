@@ -8,7 +8,7 @@ updated: 2026-12-07
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
-related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
+related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
 # Документация кода и продукта todoc внутри todoc: SDD-профиль и проект в демо — план реализации
@@ -30,7 +30,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 вторым источником истины.
 
 **Зачем сейчас:** профиль документирования софта (план
-[документирование-софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
+[документирование-софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
 сделан для **бизнес-логики** (флоу, правила, события, API-контракты) на чужом пилоте
 «оформление заказа». Для **программного кода** в системе нет ни одного типа: модуль,
 команда CLI, код диагностики, требование, тестовый набор не моделируются; спек
@@ -51,12 +51,12 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Цель:** полная, проверяемая и самообновляемая документация todoc (для пользователей,
 агентов и разработчиков) внутри демо-датасета в раскладке `projects/`, построенная по
 практикам OpenSpec, Spec Kit, Kiro, arc42/C4, MADR и Diátaxis на типах todoc.
-**Спека:** [идея системы документирования](../ideas/documentation-system.md); опоры —
-[профиль документирования софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
-[мульти-проектное пространство](multi-project-workspace.md),
+**Спека:** [идея системы документирования](../archive/ideas/documentation-system.md); опоры —
+[профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
+[мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
 [конституция](constitution.md), [контракт агента](../notes/agent-contract.md);
-баги-блокеры [BUG-086](../bugs/bug-086-migrate-flat-term-schema-glossary-path.md) и
-[BUG-087](../bugs/bug-087-project-init-flat-layout-hides-corpus.md).
+баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
+[BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.
 Покрытие — 100 % веток `src/todoc`.
 
@@ -258,7 +258,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | `state/01…19`, `state/README.md` | 20 | копии через `tools/refresh_demo_state.py` | `projects/todoc/state/` | `state_doc` | imported (Р2: копия становится истиной) |
 | `state/cli.md` | 1 | нет | заменяется `reference/cli/*` | `reference` | derived |
-| `state/audit-implementation-2026-11-24.md`, `cliaudit.md` | 2 | нет | `projects/todoc/state/audits/` | `audit_report` | imported |
+| `state/audit-implementation-2026-11-24.md`, `cliaudit.md` | 2 | нет | `projects/todoc/state/audits/` → 2026-12-07 `projects/todoc/archive/audits/` (снимки истории не входят в `state`) | `audit_report` | imported |
 | `plan/constitution.md`, `implementation-plan.md`, `competitive-analysis.md` | 3 | копии с дрейфом (constitution — 152 строки) | `projects/core/constitution/`, `projects/todoc/plan/` | как сейчас | imported после сверки дрейфа |
 | `plan/*.after.md` | 6 | копии | `projects/todoc/plan/after/` | `after_plan` | imported |
 | `plan/engineering-draft.md`, `history-and-changes.md`, `todoc-master-refactoring-plan.md` | 3 | нет | `projects/todoc/archive/plan/` | `research_report` / `plan` (`superseded`) | imported |
@@ -626,7 +626,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 ## 6. Definition of Done
 
 - [x] Р1–Р6 решены владельцем, решения записаны в §8.
-- [ ] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py`.
+- [x] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py` (закрыты автоматически 2026-12-07, `bugs/archive/`).
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
@@ -810,3 +810,39 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   без `responsibility`) и `session-mining` (13/13/32/21): по критерию успеха 2 скоуп — todoc,
   документирование пакетов — отдельная работа; (3) проба скила и флоу выполнена на рабочей
   копии, а не на реальном PR.
+- `2026-12-07` — **автозакрытие баг-репортов** (решение владельца: «такие репорты закрывай и в
+  харнесе поправь, что их нужно автоматом закрывать и класть в архив»). `tools/bug_acceptance.py
+  --close-fixed --apply` закрыл 16 репортов с пробой `fixed` (BUG-086–092, 098–106) и перенёс 95
+  терминальных репортов в `bugs/archive/` (`dir_type: archive`); пункт DoD (1) закрыт. Правило
+  записано в AGENTS.md (правило 3), промпты `bug_report` (create/edit/read, шаблон), скилы
+  `todoc-transitions` и `todoc-backlog`, контракт CLI («Баг-репорты: автозакрытие и архив»).
+  Счётчик баг-репортов разделён на активные / архив.
+- `2026-12-07` — **аудит переноса `docs/` → демо** (запрос владельца: всё ли перенесено полно и
+  корректно, соблюдены ли правила папок, полны ли документация и ссылки). Содержание перенесено
+  без потерь (все 78 файлов на месте, заголовки `installation` понижены в форму `tutorial`).
+  Исправлено: 22 ссылки, ставшие при импорте текстом (state 06/08/09/10/13/15/16/17/18/README),
+  восстановлены на справочник CLI, архив и GitHub-URL; генератор пишет оглавление
+  `references/cli/README.md` (замена `docs/state/cli.md`); завершённые аудиты перенесены из
+  `state/audits/` в `archive/audits/` (описание `state` исключает историю), устаревшая копия
+  `plan/audit-implementation.md` — в `archive/plan/`; закрытый BUG-082 skill-manager — в
+  `bugs/archive/` (инвентарь `bug_acceptance.py` теперь читает все проекты); 61 неразрешённая
+  `related`-ссылка (коллизии имён `folder-config`/`agent-state`/`agent-flows`/
+  `multi-project-workspace` после появления `code/` и `user/`, старые плоские пути) переписана
+  на id/полные пути; 22 команды скилов `bmad-*`/`queue-builder` с плоскими id `doc:skills/…` и
+  20 строк «Идентификатор» с плоскими id исправлены; README демо и state/13 переписаны под
+  проектную раскладку (быстрые команды с `--project`, счётчики 2026-12-07); HOME проектов core,
+  skill-manager, session-mining, shop-demo получили front matter (`moc`; обязательные разделы
+  типа `moc`, списанные с HOME todoc, сняты); 17 баг-репортов получили `tags`; HOME связывает
+  все документы (конкуренты, флоу, архив, state 15–19, каталог скилов core, экспорты
+  shop-demo); старые пути `docs/…`/`demo/plan` убраны из кода, промптов `bug_report`/
+  `after_plan`, конституции, гайда Python API и контракта агента. Не тронуто по правилу
+  `todoc-transitions` (перенос в архив — только по фразе владельца): 23 `done`-плана и
+  23 `done`-идеи остаются рядом с идеями, 20 `done`-задач session-mining.
+- `2026-12-07` — **архив исполненного** (фраза владельца: «ДА» на вопрос «Переносить?» о 23 планах,
+  23 идеях и 20 задачах в статусе `done`). Новый `tools/archive_terminal.py` (пакетный перенос по
+  правилам `docs move`, переиспользует мувер `bug_acceptance.py`; `--apply` требует `--basis`)
+  перенёс 67 файлов: 24 плана (`done` + вытесненный `metadata-overview`) → `archive/plan/`
+  (skill-manager — в свой `archive/plan/`), 23 идеи → `archive/ideas/`, 12 задач todoc и 8 задач
+  session-mining → `archive/tasks/`. Ссылки, path-id, якоря и `source_path` переписаны,
+  6 зависимых документов переякорены, `validate`/linkcheck/stale = 0. Из master влит план
+  веб-панели; он лежал в плоском `demo/plan/` и перенесён в `projects/todoc/plan/`.

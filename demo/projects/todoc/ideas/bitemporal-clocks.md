@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, temporal, bitemporal, records, query, timeline, валидация]
 related: ["[[constitution.md]]", "[[entity-catalog]]", "[[documentation-system]]"]
 ---
@@ -14,7 +14,7 @@ related: ["[[constitution.md]]", "[[entity-catalog]]", "[[documentation-system]]
 
 - Тип: `idea`
 - Создан: 2026-11-26
-- Идентификатор: `doc:ideas/bitemporal-clocks.md`
+- Идентификатор: `doc:projects/todoc/ideas/bitemporal-clocks.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
 
 ## Суть
@@ -131,8 +131,8 @@ def visible_at(
 ## Связанные документы
 
 - [Конституция `todoc` (би-темпоральные связи и детерминизм P5)](../plan/constitution.md)
-- [Идея: справочник сущностей системы и граф связей](entity-catalog.md)
-- [Идея: система документирования кодовой базы (версионирование правил через `supersedes`)](documentation-system.md)
+- [Идея: справочник сущностей системы и граф связей](../archive/ideas/entity-catalog.md)
+- [Идея: система документирования кодовой базы (версионирование правил через `supersedes`)](../archive/ideas/documentation-system.md)
 
 ## Связь с выпуском единого CLI
 

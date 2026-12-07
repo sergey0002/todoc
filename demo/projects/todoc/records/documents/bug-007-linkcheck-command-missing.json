@@ -3,7 +3,7 @@
   "record_id": "document:bug-007-linkcheck-command-missing",
   "entity_type": "document",
   "title": "BUG-007: linkcheck из DoD планов не существует как команда CLI:friction, token_overrun:1500",
-  "source_path": "projects/todoc/bugs/bug-007--linkcheck-command-missing.md",
+  "source_path": "projects/todoc/bugs/archive/bug-007--linkcheck-command-missing.md",
   "doc_type": "bug_report",
   "lang": "ru",
   "origin": "authored",

@@ -7,7 +7,7 @@
   "decision": "Дублирующиеся ключи, NaN/Infinity и превышение глубины — ошибки; глубина считается итеративно.",
   "rationale": "Глубоко вложенный JSON ронял процесс RecursionError (P0 аудита).",
   "sources": [
-    "projects/todoc/plan/audit-implementation.md"
+    "projects/todoc/archive/plan/audit-implementation.md"
   ],
   "relations": [
     {

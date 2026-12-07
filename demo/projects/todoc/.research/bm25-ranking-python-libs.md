@@ -4,9 +4,9 @@ title: "Ресёрч: Python-библиотеки BM25/BM25F и стемминг
 doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [research, research-report, bm25, stemming, search, ranking, json, ранжирование]
-related: ["[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[folder-config]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
+related: ["[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[doc:folder-config-idea]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 ---
 
 # Ресёрч: Python-библиотеки BM25/BM25F и двуязычного стемминга (`RU+EN`) поверх JSON-индекса `todoc`
@@ -75,7 +75,7 @@ related: ["[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[fold
 
 ## Связанные документы
 
-- [План: теги документов как aliases поиска (волна 1)](../plan/теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter.md)
-- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../ideas/unified-tags-and-tag-graph.md)
-- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../ideas/typed-tree-projection.md)
-- [Идея: `.config.json` — самоописание папок](../ideas/folder-config.md)
+- [План: теги документов как aliases поиска (волна 1)](../archive/plan/теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter.md)
+- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../archive/ideas/unified-tags-and-tag-graph.md)
+- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../archive/ideas/typed-tree-projection.md)
+- [Идея: `.config.json` — самоописание папок](../archive/ideas/folder-config.md)

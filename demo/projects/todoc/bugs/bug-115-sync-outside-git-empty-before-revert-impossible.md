@@ -9,6 +9,7 @@ status: open
 severity: major
 agent_impact: friction
 tokens_extra_est: 6000
+tags: [bugs, bug-report, sync, history, git]
 ---
 
 # BUG-115: sync для файлов вне git-бэкенда записывает событие-модификацию с пустым before — revert таких ревизий невозможен

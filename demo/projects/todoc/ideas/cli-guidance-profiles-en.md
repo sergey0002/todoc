@@ -4,17 +4,17 @@ title: "Идея: английский профиль подсказок CLI и 
 doc_type: idea
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 status: captured
 tags: ["idea", "cli", "guidance", "i18n", "подсказки", "en"]
-related: ["[[cli-model-guidance-and-hint-catalog]]", "[[unified-cli-output]]", "[[note-agent-contract]]"]
+related: ["[[cli-model-guidance-and-hint-catalog]]", "[[unified-cli-output]]", "[[doc:note-agent-contract]]"]
 ---
 
 # Идея: английский профиль подсказок CLI и переключаемые профили guidance
 
 - Тип: `idea`
 - Создан: 2026-12-02
-- Идентификатор: `doc:ideas/cli-guidance-profiles-en.md`
+- Идентификатор: `doc:projects/todoc/ideas/cli-guidance-profiles-en.md`
 - Статус: идея (не перешла в план)
 
 ## Суть
@@ -37,7 +37,7 @@ related: ["[[cli-model-guidance-and-hint-catalog]]", "[[unified-cli-output]]", "
 - Тексты подсказок неудобно вычитывать человеку: табличного вида (`CSV`) нет.
 
 Русская часть закрыта вместе с идеей
-[поля guidance и каталога подсказок](cli-model-guidance-and-hint-catalog.md)
+[поля guidance и каталога подсказок](../archive/ideas/cli-model-guidance-and-hint-catalog.md)
 (решение владельца 2026-12-02); эта идея — остаток про другие языки и профили.
 
 ## Предложение

@@ -6,6 +6,8 @@
 > не удаляется никогда):
 >
 > - `status: open | triaged | in_progress | fixed | wontfix | duplicate`
+>   (закрытый репорт переносится в `bugs/archive/`; `fixed` по пробе — автоматически,
+>   `tools/bug_acceptance.py --close-fixed --apply`)
 > - `severity: critical | major | minor | docs`
 > - `agent_impact: none | friction | token_overrun` — можно списком.
 >   `friction` = баг потребовал повторных вызовов CLI / обходного пути и
@@ -37,7 +39,7 @@
 
 ## Ожидаемое поведение
 
-<!-- Что должно происходить — со ссылкой на источник ожидания: README, docs/state/*,
+<!-- Что должно происходить — со ссылкой на источник ожидания: README, state/*,
      конституция, код (файл:строка), здравый смысл контракта. -->
 
 ## Фактическое поведение

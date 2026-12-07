@@ -4,7 +4,7 @@ title: "Справочник: запросы queue-builder"
 doc_type: reference
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, reference, queue, work-queue]
 ---
 
@@ -12,7 +12,7 @@ tags: [skill, reference, queue, work-queue]
 
 - Тип: `reference`
 - Создан: 2026-11-30
-- Идентификатор: `doc:skills/process/queue-builder/references/requests.md`
+- Идентификатор: `doc:projects/core/harness/skills/process/queue-builder/references/requests.md`
 
 ## Суть
 

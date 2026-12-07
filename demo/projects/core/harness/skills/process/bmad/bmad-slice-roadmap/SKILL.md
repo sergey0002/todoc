@@ -4,7 +4,7 @@ title: "Скил: нарезка волн и дорожная карта (BMAD s
 doc_type: agent_skill
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 name: "bmad-slice-roadmap"
 description: "Use when open ideas (usually after bmad-architecture-spine on the Full Portfolio route) must be cut into ordered waves, or an existing roadmap needs re-slicing after ideas were added or dropped. Groups ideas by the Collisions and Shared Setup rules, embeds into existing master and AFTER plans instead of duplicating them, and writes plan/roadmap-<slug>.md (doc_type roadmap) where every wave follows the two-layer card: a plain-language title, four theses for a busy person, then a technical passport. Self-check: todoc plan portfolio with no orphan ideas and a clean wave_cards_lint. Not for detailing one wave (bmad-wave-plan)."
 tags: ["skill", "agent-skill", "bmad", "roadmap", "waves"]
@@ -54,7 +54,7 @@ tags: ["skill", "agent-skill", "bmad", "roadmap", "waves"]
 **Нарезка (High Freedom — группировка на вашем выборе):**
 
 5. Сгруппировать идеи в волны по правилам нарезки — полный список с проверками:
-   `todoc docs read --root KB --id doc:skills/process/bmad/bmad-slice-roadmap/references/slicing-rules.md --budget 8000`.
+   `todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-slice-roadmap/references/slicing-rules.md --budget 8000`.
    Коротко: одна волна — один видимый результат; волны без зависимости не
    делят код, настройки и подготовку (`Collisions`); общую подготовку делает
    самая ранняя волна, остальные её ждут (`Shared Setup`); у каждой открытой
@@ -98,7 +98,7 @@ tags: ["skill", "agent-skill", "bmad", "roadmap", "waves"]
     волн, тонкие волны карты в него не попадают).
 
 Заполненный образец карты для сверки формата:
-`todoc docs read --root KB --id doc:skills/process/bmad/bmad-slice-roadmap/references/worked-example.md --budget 8000`
+`todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-slice-roadmap/references/worked-example.md --budget 8000`
 (или `todoc skills read --root KB --path process/bmad/bmad-slice-roadmap --mode guided`).
 
 ## Example

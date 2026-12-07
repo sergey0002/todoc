@@ -33,6 +33,9 @@ description: "Use when asked «what is still open / what is not fixed / what to 
    По умолчанию активен `--scope active` (объекты в папках `archive` исключены);
    для просмотра отработанных артефактов передай `--scope archive` или `--scope all`.
    Проверь `data.meta.complete`, `truncated`, `next_cursor` и дочитай страницы, если нужно.
+   Закрытые баг-репорты (`fixed | wontfix | duplicate`) лежат в `bugs/archive/` и в обзор
+   открытых не попадают; репорт с пробой `fixed`, но статусом `open`, закрой сразу:
+   `tools/bug_acceptance.py --root demo --close-fixed --apply` (после предпросмотра без `--apply`).
 
    Обзор планов и идей («что не реализовано») — одна команда вместо перебора типов:
 

@@ -141,8 +141,15 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    `файл:строка`. Статус (`open|triaged|in_progress|fixed|wontfix|duplicate`),
    `severity` и **`agent_impact`** (`none | friction | token_overrun`, можно
    списком; при перерасходе — `tokens_extra_est`) — во front matter. Номер NNN
-   продолжай по папке `bugs/`. Репорт не удаляется: закрытие — смена статуса
-   с датой и коммитом в «Заметках».
+   продолжай по папке `bugs/` вместе с `bugs/archive/` (`docs list --scope all`).
+   Репорт не удаляется: закрытие — смена статуса с датой и коммитом в «Заметках».
+   **Исправленные закрываются автоматически, без подтверждения:** проба в
+   `tools/bug_acceptance.py` дала `fixed` → `tools/bug_acceptance.py --root demo --close-fixed`
+   (предпросмотр) → `--close-fixed --apply`: `status: fixed`, строка-основание и перенос в
+   `bugs/archive/` (`dir_type: archive`, скрыт из дефолтных выборок; смотреть —
+   `--scope archive|all`). Все закрытые (`fixed | wontfix | duplicate`) живут в архиве;
+   поиск дубликата — с `--scope all`, рецидив закрытого — вернуть репорт из архива.
+   Новый репорт с фиксом — сразу с пробой в `probe_registry()`.
 
    Фильтрация репортов для анализа:
    `todoc records query --root demo --project todoc --query-file demo/.todoc/queries/bugs-agent-friction.json`

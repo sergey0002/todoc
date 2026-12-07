@@ -10,7 +10,7 @@
 
 ```bash
 tools/todoc docs list --root demo --project todoc --doc-type state_doc
-tools/todoc docs read --root demo --project todoc --id doc:projects/todoc/state/README.md
+tools/todoc docs read --root demo --project todoc --id doc:state-readme
 tools/todoc relations graph --root demo --project todoc --from capability:todoc-search-read --depth 2
 ```
 
@@ -22,7 +22,7 @@ tools/todoc relations graph --root demo --project todoc --from capability:todoc-
 | Главная страница проекта todoc в демо | [projects/todoc/HOME.md](../demo/projects/todoc/HOME.md) |
 | Текущее состояние системы (state 01–19) | [projects/todoc/state/README.md](../demo/projects/todoc/state/README.md) |
 | Контракт CLI для агента | [state/03-cli-reference.md](../demo/projects/todoc/state/03-cli-reference.md) |
-| Справочник команд (генерируется из кода) | [references/cli/](../demo/projects/todoc/HOME.md#документация-кода-generated) (по группам, например [docs](../demo/projects/todoc/references/cli/docs.md)) |
+| Справочник команд (генерируется из кода) | [references/cli/](../demo/projects/todoc/references/cli/README.md) — оглавление групп (например, [docs](../demo/projects/todoc/references/cli/docs.md)) |
 | Справочник диагностик и настроек (генерируется) | [references/diagnostics.md](../demo/projects/todoc/references/diagnostics.md), [references/config.md](../demo/projects/todoc/references/config.md) |
 | Спеки способностей (SHALL-требования, трассировка до тестов) | [projects/todoc/specs/](../demo/projects/todoc/HOME.md#спеки-способностей-specs-doc-type-spec-doc) |
 | Как агенту работать безопасно | [state/12-agent-operations.md](../demo/projects/todoc/state/12-agent-operations.md) |
@@ -33,14 +33,16 @@ tools/todoc relations graph --root demo --project todoc --from capability:todoc-
 | Раздел | Где в демо | Тип документов |
 |---|---|---|
 | Состояние (`state/`) | [projects/todoc/state/](../demo/projects/todoc/state/README.md) | `state_doc` |
-| Аудиты | [projects/todoc/state/audits/](../demo/projects/todoc/state/audits/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
+| Аудиты (завершённые снимки, архив) | [projects/todoc/archive/audits/](../demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
 | Норматив и планы | [constitution](../demo/projects/todoc/plan/constitution.md), [implementation-plan](../demo/projects/todoc/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/plan/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
 | Пост-MVP направления | [plan/after/](../demo/projects/todoc/HOME.md#пост-mvp-направления-plan-after) | `after_plan` |
-| Архив планов и рефакторинга CLI | [archive/refactoring-cli/](../demo/projects/todoc/archive/refactoring-cli/README.md), [archive/plan/](../demo/projects/todoc/archive/plan/history-and-changes.md) | `research_report` (`--scope archive`) |
+| Архив планов и рефакторинга CLI | [archive/refactoring-cli/](../demo/projects/todoc/archive/refactoring-cli/README.md), [archive/plan/](../demo/projects/todoc/archive/plan/history-and-changes.md) | `plan`, `roadmap`, `research_report`, `audit_report` (`--scope archive`) |
 | Исследования | [projects/todoc/.research/](../demo/projects/todoc/HOME.md#исследования-и-срезы-research) | `research_report` |
 | Гайды для агентов | [projects/core/guides/](../demo/projects/core/guides/cli-for-agents.md) | `guide` |
-| Пакет skill-manager | [projects/skill-manager/HOME.md](../demo/projects/skill-manager/HOME.md) | — |
-| Пакет session-mining | [projects/session-mining/HOME.md](../demo/projects/session-mining/HOME.md) | — |
+| Пакет skill-manager | [projects/skill-manager/HOME.md](../demo/projects/skill-manager/HOME.md) | `moc` |
+| Пакет session-mining | [projects/session-mining/HOME.md](../demo/projects/session-mining/HOME.md) | `moc` |
+| Общий проект core (скил `todoc`, vault скилов, глоссарий) | [projects/core/HOME.md](../demo/projects/core/HOME.md) | `moc` |
+| Учебный пример shop-demo | [projects/shop-demo/HOME.md](../demo/projects/shop-demo/HOME.md) | `moc` |
 
 ## Что осталось в `docs/`
 

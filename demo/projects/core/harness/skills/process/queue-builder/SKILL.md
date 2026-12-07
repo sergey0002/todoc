@@ -4,7 +4,7 @@ title: "Скил: построение и адаптация очереди ра
 doc_type: agent_skill
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, agent-skill, queue, work-queue]
 name: queue-builder
 description: "Use when the user wants a work queue («очередь работ», «составь очередь», «добавь этапы», «повтори этап», «что делать после ошибки»): clarifies goal and acceptance, builds a work_queue from scratch, from source documents or from a flow, proposes error policies with a safe ask_user default, previews and applies only with permission, adapts a live queue (append steps, repeat_of, retry with effect reconciliation, incident decisions, cancel). Not for executing steps or editing tasks."
@@ -18,7 +18,7 @@ description: "Use when the user wants a work queue («очередь работ�
 
 ## Procedure
 
-Форматы JSON: `todoc docs read --root KB --id doc:skills/process/queue-builder/references/requests.md --budget 8000`.
+Форматы JSON: `todoc docs read --root KB --id doc:projects/core/harness/skills/process/queue-builder/references/requests.md --budget 8000`.
 
 0. Тип: `todoc queues types install --root KB` (если не установлен — apply из `next_actions`); правила: `todoc types prompt work_queue --root KB --kind entity_type --op create` (и `edit`/`read`/`delete`).
 1. Выяснить `goal`, этапы, `acceptance` каждого, обязательность и `actor`. Чего нет — спросить, не выдумывать.

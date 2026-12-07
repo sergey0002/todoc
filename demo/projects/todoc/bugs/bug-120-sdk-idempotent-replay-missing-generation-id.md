@@ -9,6 +9,7 @@ status: open
 severity: docs
 agent_impact: friction
 tokens_extra_est: 600
+tags: [bugs, bug-report, sdk, idempotency, history]
 ---
 
 # BUG-120: повтор SDK-плана с тем же idempotency-key возвращает реконструированный prior-итог без generation_id и corpus_digest

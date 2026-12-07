@@ -7,7 +7,7 @@
   "decision": "Схема лежит в папке своего типа — .todoc/entity_types/<entity_type>/schema.json; нарушение даёт record.schema_violation с JSON Pointer.",
   "rationale": "Зависимость jsonschema была заявлена, но не использовалась; записи не проверялись.",
   "sources": [
-    "projects/todoc/plan/audit-implementation.md",
+    "projects/todoc/archive/plan/audit-implementation.md",
     "projects/core/harness/skill/references/entities-relations-and-queries.md"
   ],
   "relations": [

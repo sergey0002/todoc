@@ -531,6 +531,16 @@ def render_cli(project: CodeProject, commands: list[dict[str, Any]]) -> dict[str
                 "`--log-*` …) перечислены в `facts.common_options` записей." if project.slug == "todoc" else
                 f"Команд: {len(items)}.", "", *lines]
         pages[rel_path] = (doc_id, title + "\n" + "\n".join(body))
+    if project.slug == "todoc":  # entry page: makes every group reachable from HOME and stands in for the old docs/state/cli.md
+        title = "Справочник CLI todoc"
+        rows = [f"| [{'команды верхнего уровня' if key == '_all' else key}]({'root' if key == '_all' else key}.md) "
+                f"| {len(items)} |" for key, items in sorted(groups.items())]
+        body = [f"# {title}", "", GENERATED_NOTE, "",
+                f"Команд: {len(commands)} в {len(groups)} группах. Каждая страница — параметры, эффект, "
+                "область и примеры команд группы; машиночитаемый источник — записи `cli_command` "
+                "(`todoc records list --type cli_command --project todoc`).", "",
+                "| Группа | Команд |", "|---|---|", *rows]
+        pages["references/cli/README.md"] = (f"doc:{project.slug}-ref-cli", title + "\n" + "\n".join(body))
     return pages
 
 
@@ -667,9 +677,11 @@ def measure(root: Path) -> dict[str, Any]:
                                    ["src", "packages/skill-manager/src", "packages/session-mining/src"])})
     tests = re.search(r"(\d+) tests? collected", collected.stdout)
     bugs = len(list(root.glob("projects/*/bugs/bug-*.md")))
+    bugs_archived = len(list(root.glob("projects/*/bugs/archive/bug-*.md")))
     return {"documents": dataset["documents"], "records": dataset["records"], "ignored": dataset["ignored"],
             "per_project": per_project, "types": types, "commands": len(commands), "top_level": len(top_level),
-            "tests": int(tests.group(1)) if tests else 0, "bugs": bugs}
+            "tests": int(tests.group(1)) if tests else 0, "bugs": bugs,
+            "bugs_archived": bugs_archived}
 
 
 def counter_blocks(m: dict[str, Any]) -> dict[str, str]:
@@ -687,7 +699,8 @@ def counter_blocks(m: dict[str, Any]) -> dict[str, str]:
         "|---|---|",
         f"| Исключено `.todocignore` | {m['ignored']} |",
         f"| Типы | {types} |",
-        f"| Баг-репорты `projects/*/bugs/bug-*.md` | {m['bugs']} |",
+        f"| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` "
+        f"| {m['bugs']} / {m['bugs_archived']} |",
         f"| Команды CLI (листовые / верхнего уровня) | {m['commands']} / {m['top_level']} |",
         f"| Тесты (`pytest --collect-only`) | {m['tests']} |",
     ])

@@ -3,7 +3,7 @@
   "record_id": "document:plan-skills-vault",
   "entity_type": "document",
   "title": "Хранилище-движок скилов: skills tree, валидация, мьют, импорт, диспетчер (план)",
-  "source_path": "projects/todoc/plan/skills-vault-implementation.md",
+  "source_path": "projects/todoc/archive/plan/skills-vault-implementation.md",
   "doc_type": "plan",
   "lang": "ru",
   "origin": "authored",

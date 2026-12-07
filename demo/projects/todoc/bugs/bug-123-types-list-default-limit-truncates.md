@@ -9,6 +9,7 @@ status: open
 severity: docs
 agent_impact: friction
 tokens_extra_est: 500
+tags: [bugs, bug-report, types, pagination, limits]
 ---
 
 # BUG-123: types list без --limit усекает выдачу до 100 — продолжение только через next_cursor в meta

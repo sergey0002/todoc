@@ -4,9 +4,9 @@ title: "Ресёрч: системы управления, валидации и
 doc_type: research_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [research, skills, skill-manager, validation, evals, security, harness]
-related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[ideas/toggleable-rules]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]"]
 ---
 
 # Ресёрч: системы управления, валидации и тестирования скилов агентов — стандартные механизмы сред и сторонние инструменты, что взять и что улучшить в skill-manager
@@ -14,7 +14,7 @@ related: ["[[plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[
 - Тип: `research_report`
 - Срез: 2026-11-29 … 2026-11-30 (веб-поиск, документация, README репозиториев)
 - Идентификатор: `doc:.research/skill-management-validation-testing-landscape.md`
-- Потребитель: [план skill-manager](../../skill-manager/plan/skill-manager.md) (ревизия 3), идея
+- Потребитель: [план skill-manager](../archive/plan/skill-manager.md) (ревизия 3), идея
   [context-marking-and-session-mining](../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) §11.7–§12
 
 ## Суть
@@ -339,8 +339,8 @@ Claude Code с `description: >`), каскад сломан (BUG-083), пров�
 
 ## Связанные документы
 
-- [План skill-manager](../../skill-manager/plan/skill-manager.md) — ревизия 3, фазы A–D.
-- [BUG-083](../../todoc/bugs/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
+- [План skill-manager](../archive/plan/skill-manager.md) — ревизия 3, фазы A–D.
+- [BUG-083](../../todoc/bugs/archive/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
 - [Идея session-mining](../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
 - [Идея toggleable-rules](../../todoc/ideas/toggleable-rules.md) — отключаемые правила харнеса.
 - [Ресёрч: самоулучшение агентов](../../session-mining/.research/self-improving-agents-and-session-mining.md) — метрики использования скилов.

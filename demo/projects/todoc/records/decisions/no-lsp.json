@@ -8,7 +8,7 @@
   "rationale": "LSP-сервер — долгоживущий процесс и новый протокол, что противоречит offline/CLI-first контракту.",
   "sources": [
     "projects/todoc/plan/constitution.md",
-    "projects/todoc/plan/audit-implementation.md"
+    "projects/todoc/archive/plan/audit-implementation.md"
   ],
   "relations": [
     {

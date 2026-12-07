@@ -3,7 +3,7 @@
   "record_id": "document:plan-folder-config",
   "entity_type": "document",
   "title": "Конфиг папок: .config.json — самоописание, дерево с описаниями, suggest-скоринг (план)",
-  "source_path": "projects/todoc/plan/folder-config-implementation.md",
+  "source_path": "projects/todoc/archive/plan/folder-config-implementation.md",
   "doc_type": "plan",
   "lang": "ru",
   "origin": "authored",

@@ -9,6 +9,7 @@ status: open
 severity: docs
 agent_impact: friction
 tokens_extra_est: 700
+tags: [bugs, bug-report, docs-tree, views, diagnostics]
 ---
 
 # BUG-121: неизвестное значение --view в docs tree откатывается к обычному виду с ok:true — info-сигнал fallback теряется при ok-фильтрации конвертов

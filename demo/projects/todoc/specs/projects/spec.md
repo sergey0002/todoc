@@ -4,7 +4,7 @@ title: "Спека: мульти-проектное пространство (pr
 doc_type: spec_doc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -14,7 +14,7 @@ tags: ["specs", "spec-doc", "projects", "capability"]
 # Спека: мульти-проектное пространство (projects)
 
 **Capability:** `capability:todoc-projects` · **Изменение:** — (спека текущего поведения)
-**Источники:** [план мульти-проектного пространства](../../plan/multi-project-workspace.md),
+**Источники:** [план мульти-проектного пространства](../../archive/plan/multi-project-workspace.md),
 [контракт CLI](../../notes/agent-contract.md), тесты `tests/unit/test_project_scope.py`,
 `tests/cli/test_cli_project.py`, `tests/unit/test_scope_next_actions.py`,
 `tests/integration/test_demo_migrate_flat.py`.

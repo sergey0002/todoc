@@ -4,10 +4,11 @@ title: "BUG-114: change revert пустого изменения (без дел�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: minor
 agent_impact: friction
+tags: [bugs, bug-report, change, revert, history]
 ---
 
 # BUG-114: change revert пустого изменения (без дельт) падает history.revision_unknown вместо честного отказа

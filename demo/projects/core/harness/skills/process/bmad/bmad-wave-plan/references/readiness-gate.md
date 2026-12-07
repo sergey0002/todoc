@@ -4,7 +4,7 @@ title: "Ворота готовности плана волны"
 doc_type: reference
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, reference, bmad, plan, waves, readiness]
 ---
 
@@ -12,7 +12,7 @@ tags: [skill, reference, bmad, plan, waves, readiness]
 
 - Тип: `reference`
 - Создан: 2026-12-02
-- Идентификатор: `doc:skills/process/bmad/bmad-wave-plan/references/readiness-gate.md`
+- Идентификатор: `doc:projects/core/harness/skills/process/bmad/bmad-wave-plan/references/readiness-gate.md`
 
 ## Суть
 

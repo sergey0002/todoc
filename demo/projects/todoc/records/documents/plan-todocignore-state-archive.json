@@ -3,7 +3,7 @@
   "record_id": "document:plan-todocignore-state-archive",
   "entity_type": "document",
   "title": "Границы индексации .todocignore, таксономия snake_case с папкой state и семантика архива archive (план реализации)",
-  "source_path": "projects/todoc/plan/todocignore-state-and-archive-taxonomy.md",
+  "source_path": "projects/todoc/archive/plan/todocignore-state-and-archive-taxonomy.md",
   "doc_type": "plan",
   "lang": "ru",
   "origin": "authored",

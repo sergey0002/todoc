@@ -4,10 +4,11 @@ title: "BUG-111: docs read --section не находит заголовки с �
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 status: open
 severity: minor
 agent_impact: friction
+tags: [bugs, bug-report, docs-read, sections, markdown]
 ---
 
 # BUG-111: docs read --section не находит заголовки с инлайн-кодом по их буквальному тексту

@@ -9,7 +9,7 @@ status: in_progress
 tags: ["plan", "rules", "harness", "skills", "flows", "cli", "disabled"]
 related: ["[[toggleable-rules]]", "[[skill-manager]]", "[[agent-flows-implementation]]", "[[agent-contract]]"]
 covers: ["doc:projects/todoc/ideas/toggleable-rules.md"]
-derived_from: ["projects/todoc/ideas/toggleable-rules.md#section:Переформулировка (решение 4 плана skill-manager, 2026-12-01)@sha256:d5a39ee821c2aea4968a54df8859f984de940e1acb97588c0fe517c7ca65e35f"]
+derived_from: ["projects/todoc/ideas/toggleable-rules.md#section:Переформулировка (решение 4 плана skill-manager, 2026-12-01)@sha256:8c6ddc4e584f4371bbc0cac0854b7db25a456ca0774a5c3e697702effc20b98a"]
 ---
 
 # Единое скрытие выключенного: флоу, скилы и записи в выборках todoc — план реализации
@@ -25,7 +25,7 @@ derived_from: ["projects/todoc/ideas/toggleable-rules.md#section:Перефор�
 **Чего ТОЧНО НЕ делаем:** не вводим свой тип документа `rules` и команды `todoc rules …` — правила, их включение и доставку в харнесы уже делает skill-manager (решение 4 его плана); не делаем команды `enable`/`disable` в todoc; не меняем индекс.
 
 **Цель:** единый контракт «выключенное скрыто по умолчанию» для собственных выборок todoc поверх существующих признаков выключения, без новых хранилищ.
-**Спека:** [идея toggleable-rules](../ideas/toggleable-rules.md), раздел «Переформулировка»; опоры — [план skill-manager](../../skill-manager/plan/skill-manager.md) (задачи 16–17, решение 4), [план agent-flows](agent-flows-implementation.md), [контракт агента](../notes/agent-contract.md).
+**Спека:** [идея toggleable-rules](../ideas/toggleable-rules.md), раздел «Переформулировка»; опоры — [план skill-manager](../../skill-manager/archive/plan/skill-manager.md) (задачи 16–17, решение 4), [план agent-flows](../archive/plan/agent-flows-implementation.md), [контракт агента](../notes/agent-contract.md).
 **Стек:** Python 3.11+, click; пакет `skill-manager` (уже зависимость todoc) для чтения профиля. Без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

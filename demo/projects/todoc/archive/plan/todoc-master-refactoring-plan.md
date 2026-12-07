@@ -28,7 +28,7 @@ tags: ["imported", "research-report", "plan"]
    целевые слои, SOLID, порты, безопасность и подробный handoff.
 3. [План unified CLI](https://github.com/sergey0002/todoc/blob/2c0085a0440f06148e9edc574e274c686e5b0259/demo/plan/unified-cli-output-implementation.md) —
    исторические требования и аудит. Выпуск завершён, см. [итоги](../../notes/unified-cli-release.md).
-4. [Идею unified CLI](../../ideas/unified-cli-output.md) — предметные цели
+4. [Идею unified CLI](../ideas/unified-cli-output.md) — предметные цели
    единого интерфейса.
 
 Пользователь выбрал публикацию **только этих четырёх документов** в master;
