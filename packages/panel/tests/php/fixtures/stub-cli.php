@@ -16,6 +16,13 @@ foreach ($tokens as $token) {
 }
 $commandName = $command === [] ? 'todoc' : implode(' ', $command);
 
+if ($mode === 'echo') {
+    echo json_encode([
+        'ok' => true,
+        'data' => ['meta' => ['command' => $commandName, 'argv' => $tokens], 'result' => []],
+    ]);
+    exit(0);
+}
 if ($mode === 'nonjson') {
     echo 'это точно не JSON';
     exit(0);

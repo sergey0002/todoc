@@ -571,9 +571,9 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 **Интерфейсы:**
 - Consumes: `log --path`, `show --path <rev>`, `diff`, `revert --path <REV> --apply --if-hash`.
 
-- [ ] **Шаг 1:** лента событий по пути (kind/actor/at/rev), выбор ревизии → show контент;
+- [x] **Шаг 1:** лента событий по пути (kind/actor/at/rev), выбор ревизии → show контент;
   diff между двумя ревизиями (A/B селекторы).
-- [ ] **Шаг 2:** revert: кнопка «Откатить к этой ревизии» — превью плана (кто knows BUG-100:
+- [x] **Шаг 2:** revert: кнопка «Откатить к этой ревизии» — превью плана (кто knows BUG-100:
   при range_conflict предупреждение показывается крупно и требует подтверждения),
   apply с CAS; после revert — перезагрузка вкладок сущности и кэша.
 - [ ] **Шаг 3:** приёмка: откат правки из Задачи 4 через панель возвращает байты файла
@@ -794,6 +794,26 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W6 (задача 6, шаги 1–2): маршруты /api/log (—path/—kind/
+  limit/cursor, БЕЗ —project по BUG-097), /api/show?path&rev (REV позиционный,
+  без rev — текущее), /api/diff?path&rev_a[&rev_b] (без rev_b — с текущим) —
+  все три без окна (эмпирика BUG-097); revert — op вкладки center.history через
+  /api/rpc (мутатор С окном — у revert есть --project). Позиционные аргументы
+  rpc: params {'_': [rev]} → buildOpArgv append verbatim в конец argv (Click
+  заполняет слот [REV] независимо от позиции). history.js: лента log
+  (rev/kind/actor/at/basis, раскрытие события → show контент ревизии в pre +
+  diff с текущим + revert-bar), A/B селекторы ревизий → diff (пустое B — с
+  текущим), revert: preview с --if-hash из selection.hash (CAS), BUG-100 —
+  range_conflict в warning → КРУПНОЕ предупреждение с рамкой + кнопка Apply с
+  danger-классом (явное подтверждение), apply = plan apply (токен), после
+  apply — setSelection того же id → перечитывание вкладок (шаг 2 T6). Лента
+  без выбора пути — глобальная (честная подпись). **Найден и починен латентный
+  баг php-тестов:** стаб CLI не имел режима echo — тесты bridge/controller
+  ожидали meta.argv, которого стаб не отдавал (упали бы на машине владельца);
+  добавлен явный STUB_MODE=echo с meta.argv. selection теперь несёт path/hash
+  (list rows). Тесты: history_cases (argv log/show/diff, позиционные, окна,
+  rpc revert с '_'); статический гейт 66/0; jsdom-smoke W6-сценарий зелёный.
+  Отмечены шаги 1–2 задачи 6 (приёмка шага 3 — машина владельца).
 - 2026-12-07, реализация W5 (задача 5, шаги 1–3): вендор vis-network 9.1.9
   (npm-тарбол registry.npmjs.org, UMD standalone dist/vis-network.min.js 476 КБ,
   dual-лицензия Apache-2.0/MIT — vis-network.LICENSE + README); CLI-факты:
