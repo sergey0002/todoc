@@ -176,4 +176,4 @@ todoc tree --root KB --within projects/shop --doc-type "rules|flow_doc|skill"
 ## Связь с выпущенным CLI
 
 Оглавление скилов поддерживает mute. Включение и отключение правил харнеса остаётся открытым.
-[Результаты выпуска](../notes/unified-cli-release.md).
+[Результаты выпуска](../reports/unified-cli-release.md).

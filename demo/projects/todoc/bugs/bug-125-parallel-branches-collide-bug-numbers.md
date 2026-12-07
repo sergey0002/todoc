@@ -144,7 +144,7 @@ BUG-112 как дубликат.
 | BUG-088 | [BUG-110](bug-110-change-open-preview-id-unresolvable.md) | BUG-097 | [BUG-119](bug-119-records-query-as-of-truth-time-only.md) |
 | BUG-089 | [BUG-111](bug-111-docs-read-section-inline-code-headings.md) | BUG-098 | [BUG-120](bug-120-sdk-idempotent-replay-missing-generation-id.md) |
 | BUG-090 | [BUG-112](bug-112-cas-token-differs-docs-status-tags-set.md) | BUG-099 | [BUG-121](bug-121-docs-tree-view-fallback-info-only.md) |
-| BUG-091 | [BUG-113](bug-113-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](bug-122-revert-range-conflict-reports-applied.md) |
+| BUG-091 | [BUG-113](archive/bug-113-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](bug-122-revert-range-conflict-reports-applied.md) |
 | BUG-092 | [BUG-114](bug-114-change-revert-empty-change-revision-unknown.md) | BUG-101 | [BUG-123](bug-123-types-list-default-limit-truncates.md) |
 | BUG-093 | [BUG-115](bug-115-sync-outside-git-empty-before-revert-impossible.md) | BUG-102 | [BUG-124](bug-124-stale-result-summary-only.md) |
 | BUG-094 | [BUG-116](bug-116-plan-apply-saved-preview-no-apply-flag.md) | | |

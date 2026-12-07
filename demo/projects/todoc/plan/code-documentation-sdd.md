@@ -54,7 +54,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Спека:** [идея системы документирования](../archive/ideas/documentation-system.md); опоры —
 [профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
 [мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
-[конституция](constitution.md), [контракт агента](../notes/agent-contract.md);
+[конституция](constitution.md), [контракт агента](../references/agent-contract.md);
 баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
 [BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.
@@ -621,7 +621,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `--check` → правка прозы по `stale` → `stale --reanchor` → `validate`/`linkcheck`.
 - [x] `agent_flow:doc-sync` (узлы шагов скила, развилка ask-user «обновить прозу / подтвердить
   `stale --ack`»), витрина `flows/agent/doc-sync.md`; подключить к `dev-lifecycle` как подфлоу.
-- [x] Обновить `notes/agent-contract.md` (раздел «Документация кода») и `AGENTS.md` (гейт `--check`).
+- [x] Обновить `references/agent-contract.md` (раздел «Документация кода») и `AGENTS.md` (гейт `--check`).
 
 ## 6. Definition of Done
 
@@ -785,7 +785,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   принимает `--project` — дописано в BUG-097 вместе с `docs links`/`docs suggest` (этим
   закрыт вопрос о ссылках на BUG-097 в трёх пользовательских документах). `AGENTS.md` §6:
   гейт `validate` исправлен (`--project` у него нет), добавлены `gen_code_docs.py all --check`,
-  `counters --check` и `stale`; `notes/agent-contract.md` — раздел «Документация кода».
+  `counters --check` и `stale`; `references/agent-contract.md` — раздел «Документация кода».
   Проба DoD на рабочей копии (без PR): в `src/todoc/domain/projects.py` добавлена публичная
   функция → `gen_code_docs.py all --check` назвал `records/code_modules/domain-projects.json`
   → после `all` команда `stale --project todoc` дала `stale: 1`,

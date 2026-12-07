@@ -26,7 +26,7 @@ derived_from: ["projects/todoc/archive/ideas/agent-flows.md#section:Предло
 **Чего ТОЧНО НЕ делаем:** не исполняем шаги за агента (CLI только навигирует), не храним прогресс прохождения в данных (курсор — сессионный `state.json`), не вводим новые режимы кроме `auto | ask-user`, не делаем обратное клонирование `agent_flow → flow` и проверку соответствия очереди флоу (`conforms_to`).
 
 **Цель:** исполняемый тип `agent_flow` поверх формата `flow` и пошаговый навигатор, который ведёт агента по графу шаг за шагом с квизом на развилках.
-**Спека:** [идея agent-flows](../ideas/agent-flows.md); опоры — [идея живой очереди](../ideas/agent-flow-queue.md), [ресёрч форматов деревьев решений](../../.research/decision-tree-formats.md), [контракт агента](../../notes/agent-contract.md).
+**Спека:** [идея agent-flows](../ideas/agent-flows.md); опоры — [идея живой очереди](../ideas/agent-flow-queue.md), [ресёрч форматов деревьев решений](../../.research/decision-tree-formats.md), [контракт агента](../../references/agent-contract.md).
 **Стек:** Python 3.11+, click, jsonschema; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

@@ -8,7 +8,7 @@ updated: 2026-12-07
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-document-metadata.json#/facts@sha256:32b4bf86aa4d17053acbf6333a13fdbde1c49c6472165c44b4ef82fd4749c5b4"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-document-metadata.json#/facts@sha256:82b374294b5780b7af255ac12577382c448c4d68d2495a0bd6e48589f6f5d250"]
 ---
 
 # Модуль `todoc.typing_system.document_metadata`

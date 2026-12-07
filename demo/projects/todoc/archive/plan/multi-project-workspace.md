@@ -8,7 +8,7 @@ status_basis: "Подтверждено пользователем до введ
 tags: [plan, projects, workspace, scope, cli, state, harness, migration]
 related: ["[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
 covers: ["doc:projects/todoc/archive/ideas/multi-project-workspace.md"]
-derived_from: ["projects/todoc/archive/ideas/multi-project-workspace.md@sha256:b12cdbb9a9cf0657e09e6f8f26a3c17d1af8c3424b813d7152d0a1699e0b5d90"]
+derived_from: ["projects/todoc/archive/ideas/multi-project-workspace.md@sha256:e2c03448e3f9bab37a85ec50b97015177bbd16374a4a1f299b1cd0abd8cfaa8b"]
 created: 2026-11-28
 updated: 2026-12-07
 stale_acknowledged_at: "2026-12-01T18:21:40Z"

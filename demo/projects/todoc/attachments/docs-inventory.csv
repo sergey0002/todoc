@@ -51,9 +51,9 @@ doc:guide-cli,guides/cli-for-agents.md,guide,guides,copied,ru,465
 doc:guide-markdown-kb,guides/markdown-knowledge-base.md,guide,guides,copied,ru,1261
 doc:guide-mcp,guides/mcp-for-agents.md,guide,guides,copied,ru,403
 doc:inbox-triage,inbox/triage-queue.md,note,inbox,authored,ru,22
-doc:note-agent-contract,notes/agent-contract.md,note,notes,authored,ru,25
-doc:note-how-to-read,notes/how-to-read-this-demo.md,note,notes,authored,ru,37
-doc:note-token-economy,notes/token-economy.md,note,notes,authored,ru,20
+doc:note-agent-contract,references/agent-contract.md,note,notes,authored,ru,25
+doc:note-how-to-read,references/how-to-read-this-demo.md,note,notes,authored,ru,37
+doc:note-token-economy,references/token-economy.md,note,notes,authored,ru,20
 doc:after-mcp-adapter,plan/after/mcp-adapter.after.md,after_plan,plan/after,copied,ru,520
 doc:after-memory-llm-wiki,plan/after/memory-llm-wiki.after.md,after_plan,plan/after,copied,ru,138
 doc:after-plugins-formats,plan/after/plugins-formats-import.after.md,after_plan,plan/after,copied,ru,126

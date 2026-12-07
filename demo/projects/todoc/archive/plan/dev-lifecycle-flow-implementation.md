@@ -4,7 +4,7 @@ title: "Сквозной флоу разработки: от идеи до пр�
 doc_type: plan
 lang: ru
 created: 2026-12-03
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "да закрывай"
 tags: ["plan", "agent-flow", "folderize", "lifecycle", "audit", "tasks"]
@@ -26,7 +26,7 @@ derived_from: ["projects/todoc/archive/ideas/dev-lifecycle-flow.md#section:Пр�
 **Чего ТОЧНО НЕ делаем:** не пишем новый движок и не автоматизируем решения агента кодом; не закрываем задачи по одной без пользователя; не добавляем `--subdirs` в `folderize` и не меняем раскладку уже закрытых планов.
 
 **Цель:** эталонный исполняемый процесс разработки поверх `agent_flow`, `folderize`, `stale` и `sync` с двумя барьерами свежести и петлёй проверки полноты.
-**Спека:** [идея dev-lifecycle-flow](../ideas/dev-lifecycle-flow.md); опоры — [план agent-flows](agent-flows-implementation.md), [план folderize](folderize-implementation.md), [контракт агента](../../notes/agent-contract.md).
+**Спека:** [идея dev-lifecycle-flow](../ideas/dev-lifecycle-flow.md); опоры — [план agent-flows](agent-flows-implementation.md), [план folderize](folderize-implementation.md), [контракт агента](../../references/agent-contract.md).
 **Стек:** Python 3.11+, click; JSON-записи `agent_flow`; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

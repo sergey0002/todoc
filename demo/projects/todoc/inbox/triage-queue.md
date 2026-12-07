@@ -1,17 +1,18 @@
 ---
 id: doc:inbox-triage
 title: Очередь разборки входящих
-doc_type: note
+doc_type: guide
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
-tags: [inbox, note, входящих, разборки]
+updated: 2026-12-07
+tags: [inbox, guide, входящих, разборки]
 ---
 
 # Очередь разборки входящих
 
 Папка `inbox/` — место для неотсортированных материалов: `dir_type` присваивается правилом по basename,
-`doc_type` остаётся `note`, пока материал не получит явное объявление в front matter.
+а `doc_type` материал получает только явным объявлением в front matter. Тип `note` для входящих
+не подходит: заметка — это одно непроверенное утверждение, и живёт она в `notes/`.
 
 ## Правила разборки
 
@@ -22,4 +23,4 @@ tags: [inbox, note, входящих, разборки]
 ## Связи
 
 - [Справка: workflow](../../core/harness/skill/references/workflow.md).
-- [Как читать этот демо-датасет](../notes/how-to-read-this-demo.md).
+- [Как читать этот демо-датасет](../references/how-to-read-this-demo.md).

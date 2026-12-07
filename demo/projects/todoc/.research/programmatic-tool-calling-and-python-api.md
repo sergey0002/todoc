@@ -66,7 +66,7 @@ tags: ["imported", "research-report", "research"]
 | Объём JSON, попадающий в контекст агента | **43 006 символов** (~10 750–12 000 токенов) | **1 676 символов** (~420 токенов, только целевая сводка) | **-96,1% токенов выдачи** |
 | Временные файлы на диске | Требуются для каждого ad-hoc `query` / `create` / `edit` | **0 временных файлов** (передача Python `dict`/`list` в памяти) | Полное устранение риска `P1-9` |
 
-Показательная деталь: при подготовке самого замера вызов `todoc docs read --id doc:notes/token-economy.md` завершился с кодом `3` (`docs.not_found`), поскольку фактический `document_id` файла `notes/token-economy.md` в индексе — `doc:note-token-economy`. В режиме простого CLI это стоит агенту лишнего хода и ручного поиска `id` (ровно механизм [BUG-013](../bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md)).
+Показательная деталь: при подготовке самого замера вызов `todoc docs read --id doc:references/token-economy.md` завершился с кодом `3` (`docs.not_found`), поскольку фактический `document_id` файла `references/token-economy.md` в индексе — `doc:note-token-economy`. В режиме простого CLI это стоит агенту лишнего хода и ручного поиска `id` (ровно механизм [BUG-013](../bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md)).
 
 ### 1.2. Пять структурных узких мест текущего CLI-only подхода
 

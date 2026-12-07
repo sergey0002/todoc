@@ -26,7 +26,7 @@ derived_from: ["projects/todoc/archive/ideas/entity-to-folder.md#section:Пре�
 **Чего ТОЧНО НЕ делаем:** обратное схлопывание папки отдельной командой, перенос уже существующих связанных планов внутрь, перенос папок целиком, CSV-источники, пустые подпапки «на вырост».
 
 **Цель:** транзакционная команда `todoc folderize` для одного Markdown-документа или одной JSON-записи: `<parent>/<stem>.<ext>` → `<parent>/<stem>/<stem>.<ext>` + `<parent>/<stem>/.config.json`, поверх ядра `docs move`, с предпросмотром, CAS-записью, одним событием истории и откатом; плюс фильтр `--within` для записей.
-**Спека:** [идея folderize](../ideas/entity-to-folder.md); опоры — [план docs move](docs-move-implementation.md), [идея .config.json](../ideas/folder-config.md), [контракт агента](../../notes/agent-contract.md), [конституция](../../plan/constitution.md).
+**Спека:** [идея folderize](../ideas/entity-to-folder.md); опоры — [план docs move](docs-move-implementation.md), [идея .config.json](../ideas/folder-config.md), [контракт агента](../../references/agent-contract.md), [конституция](../../plan/constitution.md).
 **Стек:** Python 3.11+, click; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

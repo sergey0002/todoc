@@ -12,7 +12,7 @@ stack: "Python 3.11+, Click, pytest, todoc CLI (WSL), Markdown/JSON/CSV без �
 tags: [plan, bugs, backlog, cli, security, docs, skills]
 related: ["[[bmad-wave-planning-skills]]", "[[metadata-overview-and-harness-efficiency]]", "[[direct-edit-and-sync]]"]
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Закрытие открытого бэклога багов: волны 0–4
@@ -227,7 +227,7 @@ updated: 2026-12-06
 
 ### 4.2. Связь отложенной идеи с планом: BUG-025
 
-- [x] Сверить [репорт](../../bugs/archive/bug-025-idea-plan-deferral-unlinked.md), [action-logging](../ideas/action-logging.md) и [сводку выпуска](../../notes/unified-cli-release.md). В паре «источник решения о выпуске ↔ идея» явно описать отсрочку и поставить взаимные ссылки, не редактировать interop. Не вводить неразрешённый статус `deferred`/`blocked`; при необходимости отдельное решение о типе связи.
+- [x] Сверить [репорт](../../bugs/archive/bug-025-idea-plan-deferral-unlinked.md), [action-logging](../ideas/action-logging.md) и [сводку выпуска](../../reports/unified-cli-release.md). В паре «источник решения о выпуске ↔ идея» явно описать отсрочку и поставить взаимные ссылки, не редактировать interop. Не вводить неразрешённый статус `deferred`/`blocked`; при необходимости отдельное решение о типе связи.
 - [x] Прочитать обе стороны после sync и проверить взаимность вручную или адресным тестом, затем `linkcheck`. Сам по себе `linkcheck` проверяет существование цели, а не смысл связи.
 
 ### 4.3. Обзор двух vault: BUG-029

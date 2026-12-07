@@ -205,21 +205,36 @@ def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
     # файла задач проверка полноты молча degenerates в «замечаний нет».
     proposal = folder / "proposal.md"
     if not proposal.exists():
-        atomic_write(proposal, f"---\ntitle: \"{title}\"\ndoc_type: note\n---\n\n"
-                               f"# {title}\n\n## Суть\n\nОпишите, зачем это изменение.\n")
+        atomic_write(proposal, _change_doc_front_matter(root, proposal, title, "change_proposal")
+                     + f"# {title}\n\n## Суть\n\nОпишите, зачем это изменение.\n")
     tasks = folder / "tasks.md"
     if not tasks.exists():
         # Пункты задач не выдумываются: незакрытый пункт — это находка verify, и
         # шаблонная задача сделала бы каждое свежее изменение «неполным» по умолчанию.
-        atomic_write(tasks, f"---\ntitle: \"Задачи: {title}\"\ndoc_type: note\n---\n\n"
-                            f"# Задачи: {title}\n\n## Суть\n\n"
-                            f"Добавьте пункты вида `- [ ] …`; `change verify` считает закрытые.\n")
+        atomic_write(tasks, _change_doc_front_matter(root, tasks, f"Задачи: {title}", "change_tasks")
+                     + f"# Задачи: {title}\n\n## Суть\n\n"
+                     f"Добавьте пункты вида `- [ ] …`; `change verify` считает закрытые.\n")
 
     if history is not None:
         history.record(str(record_path(root, change_id).relative_to(root)), None,
                        record_path(root, change_id).read_bytes(), "change.open",
                        f"change open {change_id}")
     return record
+
+
+def _change_doc_front_matter(root: Path, path: Path, title: str, doc_type: str) -> str:
+    """Front matter of a materialised change document (BUG-113).
+
+    Собственные типы ``change_proposal`` / ``change_tasks`` вместо ``note``: тип
+    ``note`` — это неподтверждённое утверждение со своей схемой. Поля ``id``,
+    ``lang``, ``created``, ``updated`` — те же, что ставит ``docs new``, иначе
+    датасет со схемой метаданных получает ``document.schema_violation``.
+    """
+    rel = path.relative_to(root).as_posix()
+    today = _utc_now()[:10]
+    return (f"---\nid: {json.dumps('doc:' + rel, ensure_ascii=False)}\n"
+            f"title: {json.dumps(title, ensure_ascii=False)}\ndoc_type: {doc_type}\n"
+            f"lang: ru\ncreated: {today}\nupdated: {today}\n---\n\n")
 
 
 def load_change(root: Path, change_id: str) -> dict[str, Any] | None:

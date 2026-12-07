@@ -26,7 +26,7 @@ derived_from: ["projects/session-mining/ideas/context-marking-and-session-mining
 **Чего ТОЧНО НЕ делаем:** не меняем код todoc и пакет `skill-manager`; не пишем в датасет todoc (баг-репорты из находок, флоу-записи — следующий план); не делаем драйверы Cursor, OpenCode и Claude Code; не выносим модуль в отдельный репозиторий.
 
 **Цель:** первая самостоятельная поставка session-mining: автономный разбор сессий Kilo и выпуск дочерних скилов без todoc, с разметкой, включаемой в этом репозитории после проверки протокола.
-**Спека:** [идея context-marking-and-session-mining](../context-marking-and-session-mining.md) — разделы «Предложение» (§1–§11) и «План внедрения»; опоры — [план skill-manager](../../../../skill-manager/archive/plan/skill-manager.md) (пакет уже отделён), [ресёрч по самоулучшению агентов](../../../.research/self-improving-agents-and-session-mining.md) (success-miner, приёмы M4, M5, M7, M12), [контракт агента](../../../../todoc/notes/agent-contract.md).
+**Спека:** [идея context-marking-and-session-mining](../context-marking-and-session-mining.md) — разделы «Предложение» (§1–§11) и «План внедрения»; опоры — [план skill-manager](../../../../skill-manager/archive/plan/skill-manager.md) (пакет уже отделён), [ресёрч по самоулучшению агентов](../../../.research/self-improving-agents-and-session-mining.md) (success-miner, приёмы M4, M5, M7, M12), [контракт агента](../../../../todoc/references/agent-contract.md).
 **Стек:** Python 3.11+, click, стандартная библиотека (`sqlite3`, `json`, `hashlib`, `re`); зависимость — пакет `skill-manager` (скан, проверка, оглавление, роутер, подбор раздела). Без сети и без новых runtime-зависимостей. Coverage — 100 % веток пакета `session_mining`, `mypy --strict`.
 
 ## 1. Критерии успеха

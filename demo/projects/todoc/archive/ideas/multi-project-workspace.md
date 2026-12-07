@@ -255,4 +255,4 @@ related: ["[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-en
 ## Связь с выпущенным CLI
 
 CLI использует явные корни, scope и курсоры, привязанные к снимку. Проектная адресация и workspace остаются открытыми.
-[Результаты выпуска](../../notes/unified-cli-release.md).
+[Результаты выпуска](../../reports/unified-cli-release.md).

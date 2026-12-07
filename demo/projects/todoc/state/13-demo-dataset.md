@@ -53,6 +53,6 @@ todoc --root demo skills tree
 | [Справочник CLI](../references/cli/README.md) | Витрины `generated: true` из записей кода (`tools/gen_code_docs.py`) |
 | Профиль метаданных (`demo/.todoc/document-metadata.schema.json`) | Общие поля Markdown и JSON-документов |
 
-История и артефакты демо не входят в числа командных возможностей. Подробности завершённого плана единого CLI перенесены в [сводку выпуска](../notes/unified-cli-release.md).
+История и артефакты демо не входят в числа командных возможностей. Подробности завершённого плана единого CLI перенесены в [сводку выпуска](../reports/unified-cli-release.md).
 
 [Схемы](04-config-and-types.md) · [Правила эксплуатации](12-agent-operations.md)

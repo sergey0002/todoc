@@ -1,11 +1,11 @@
 ---
 id: doc:note-token-economy
 title: Дисциплина token economy
-doc_type: note
+doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
-tags: [notes, note, дисциплина, economy]
+updated: 2026-12-07
+tags: [references, reference, дисциплина, economy]
 ---
 
 # Дисциплина token economy
@@ -15,7 +15,8 @@ tags: [notes, note, дисциплина, economy]
 - Сначала сводка, потом оглавление, потом конкретная ветка.
 - `--budget` ограничивает байты текста в ответе; `--limit` — число результатов.
 - Полный документ запрашиваем только по выбранному ID, а не «на всякий случай».
-- Retrieval не всегда экономит: для маленького корпуса одно чтение дешевле нескольких циклов поиска.
+- Retrieval не всегда экономит: для маленького корпуса одно чтение дешевле нескольких циклов поиска
+  (не замерено — [заметка](../notes/small-corpus-read-vs-search.md)).
 
 ## Связи
 

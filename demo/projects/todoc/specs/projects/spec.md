@@ -15,7 +15,7 @@ tags: ["specs", "spec-doc", "projects", "capability"]
 
 **Capability:** `capability:todoc-projects` · **Изменение:** — (спека текущего поведения)
 **Источники:** [план мульти-проектного пространства](../../archive/plan/multi-project-workspace.md),
-[контракт CLI](../../notes/agent-contract.md), тесты `tests/unit/test_project_scope.py`,
+[контракт CLI](../../references/agent-contract.md), тесты `tests/unit/test_project_scope.py`,
 `tests/cli/test_cli_project.py`, `tests/unit/test_scope_next_actions.py`,
 `tests/integration/test_demo_migrate_flat.py`.
 

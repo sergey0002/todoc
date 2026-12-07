@@ -101,11 +101,11 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-...]]"]
 
 Поиск перед созданием (2026-11-28): `--type bug_report --query "action-logging"` — совпадений нет.
 Связанные: идея [`ideas/action-logging.md`](../../archive/ideas/action-logging.md),
-история выпуска [`notes/unified-cli-release.md`](../../notes/unified-cli-release.md),
+история выпуска [`notes/unified-cli-release.md`](../../reports/unified-cli-release.md),
 BUG-022 (нет обзорной выборки по статусу — из-за чего статус читается по одному документу).
 
 2026-11-28. Отложенный объём action-logging указан в самой идее.
-Исторический план доступен через [сводку выпуска](../../notes/unified-cli-release.md).
+Исторический план доступен через [сводку выпуска](../../reports/unified-cli-release.md).
 Отдельное поле deferred_by и обязательная схема отсрочки остаются в объёме этого репорта.
 
 - 2026-11-28: `fixed` — коммит `7b671e0`. Идея `ideas/action-logging.md` явно фиксирует отсрочку и ссылается на `notes/unified-cli-release.md`; сводка выпуска ссылается обратно в разделе «Связанные работы». Проверка: `tools/bug_acceptance.py --only BUG-025` → `fixed`.

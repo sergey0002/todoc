@@ -4,7 +4,7 @@ title: "Скил: идея → план → задачи"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [skill, agent-skill, plan, tasks]
 name: todoc-plan
 description: "Use when the user approves an idea for implementation («make a plan», «let's do it») or asks to break an approved plan into tasks. Checks the idea readiness (open questions), creates a plan doc of type plan with spec link and derived_from edge, sets idea status planned, creates task records with implements edges and subtask_of for children. Two or more related ideas route to the process/bmad skills (Standard: bmad-wave-plan; Full Portfolio: bmad-architecture-spine, bmad-slice-roadmap, bmad-wave-plan)."
@@ -29,7 +29,7 @@ description: "Use when the user approves an idea for implementation («make a pl
 - Не загонять простую задачу в полный цикл: маршрут выбирается по фактам (`todoc plan portfolio --root KB --phase open`), а при сомнении между двумя — более лёгкий.
 
 0. Перед новым планом найти существующие по компоненту и симптому через `docs search --type plan --query ...`; читать нужные разделы. Сопоставить требования с задачами. Если они покрыты — дополнить критерии приёмки и дать ссылку, не создавать параллельный backlog. Пробелы включить в задачи владельца; новый план нужен для самостоятельного результата или явно выбранной отдельной поставки.
-   Пример: BUG‑022 закрыт в [выпуске единого CLI](../../../../../todoc/notes/unified-cli-release.md). Исследование metadata-overview имеет статус superseded.
+   Пример: BUG‑022 закрыт в [выпуске единого CLI](../../../../../todoc/reports/unified-cli-release.md). Исследование metadata-overview имеет статус superseded.
 1. Проверка готовности: статус идеи `captured` (`todoc docs status --root KB --id doc:<idea>`) и открытые вопросы закрыты; иначе — стоп и вопрос пользователю «делаем как есть?».
 2. Создание плана: `todoc docs new --apply --root KB --type plan --title "<Название>" --path plan/<slug>.md` → напрямую заполнить 8 секций шаблона; в шапке `Спека:` = id идеи; в fm плана — `status: active` и `derived_from` на файл идеи (якорь `путь@sha256`), затем выполнить `todoc sync --apply --root KB plan/<slug>.md`.
 3. Статус идеи: `todoc docs status --root KB --id doc:<idea> --set planned`.

@@ -231,4 +231,4 @@ todoc docs move --root KB --from inbox/draft.md --to notes/caching-strategy.md \
 
 Исторический срез до реализации move: в выпуске единого CLI конверт уже переведён на `schema_version: 2` с `data.meta`/`data.result`, `diagnostics`, `next_actions` и `guidance`; `docs move` в выпуск не входил и остаётся идеей. Перенос документа, переписывание ссылок и re-anchor остаются в объёме этой идеи.
 
-[Сводка выпуска единого CLI](../../notes/unified-cli-release.md).
+[Сводка выпуска единого CLI](../../reports/unified-cli-release.md).

@@ -8,7 +8,7 @@ updated: 2026-12-07
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:bde8523f223615fd1fe9c2913393f90dd750953fedda1b0daf2482ba451490d9"]
+derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:22dcf68464bd81317d256142dd375eda38b8e4f3be968ba0b2726583a7da6c94"]
 ---
 
 # Модуль `todoc.application.changes`

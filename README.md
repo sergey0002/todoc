@@ -10,9 +10,9 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3198 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3215 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1902 (+ 74 в `.todocignore`), записей — 1322; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1909 (+ 74 в `.todocignore`), записей — 1323; типы — 30 `dir_type`, 41 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -55,7 +55,7 @@ todoc validate --root ./knowledge --all
 ## Работа агентов с системой
 
 Канонические правила — в самой системе и переносятся с датасетом:
-`demo/projects/todoc/notes/agent-contract.md` (контракт CLI и конвенции, включая именование),
+`demo/projects/todoc/references/agent-contract.md` (контракт CLI и конвенции, включая именование),
 стартовые промпты типов (`todoc types prompt <тип> --op create`), карта
 `demo/projects/todoc/HOME.md`, скил [SKILL.md](SKILL.md). Сжатая шпаргалка поверх них —
 в [AGENTS.md](AGENTS.md) (временный файл на время тестирования). Кратко:
@@ -77,7 +77,7 @@ todoc validate --root demo --all                              # 0 диагнос
 
 Хранилище — `demo/projects/core/harness/skills/`: папка со SKILL.md = скил (опционально `references/`,
 `scripts/`); иерархия разделов = дерево решений. Канон правил —
-`demo/projects/todoc/notes/agent-contract.md` → «Скилы».
+`demo/projects/todoc/references/agent-contract.md` → «Скилы».
 
 ```bash
 todoc skills tree --root demo                    # оглавление на лету (live-scan, bounded)
@@ -354,7 +354,7 @@ todoc project migrate-flat --root ./knowledge --into todoc --extract-core --appl
   правила `.todocignore` переписываются за один проход, корпус проверяется
   виртуально до первой записи, конфликт пути → `migration.target_exists`.
 
-Контракт для агента — [`demo/projects/todoc/notes/agent-contract.md`](demo/projects/todoc/notes/agent-contract.md),
+Контракт для агента — [`demo/projects/todoc/references/agent-contract.md`](demo/projects/todoc/references/agent-contract.md),
 план и прогресс — [`demo/projects/todoc/archive/plan/multi-project-workspace.md`](demo/projects/todoc/archive/plan/multi-project-workspace.md).
 
 ## Тесты

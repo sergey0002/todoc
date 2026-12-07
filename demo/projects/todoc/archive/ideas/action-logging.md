@@ -127,5 +127,5 @@ related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-
 ## Связь с выпуском единого CLI
 
 Чистый stdout и отсутствие записи при read и preview подтверждены. Операционная трассировка вынесена из базового выпуска единого CLI в отдельный план реализации:
-- [Сводка выпуска единого CLI](../../notes/unified-cli-release.md)
+- [Сводка выпуска единого CLI](../../reports/unified-cli-release.md)
 - [План реализации: `action-logging-implementation.md`](../plan/action-logging-implementation.md) (статус идеи переведён в `planned` 2026-11-28).

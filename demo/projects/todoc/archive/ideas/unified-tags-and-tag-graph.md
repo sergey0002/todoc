@@ -152,7 +152,7 @@ todoc tags set --root KB --id folder:ideas --tags "backlog|roadmap" --mode add -
 2026-11-30: идея переведена в `planned`. `tags list`, `tags set` и теговый фильтр `docs tree` —
 задачи 5–7 (фаза B) плана [обзор статусов, каталог тегов, перепривязка якорей](../plan/overview-tags-reanchor.md).
 Граф связей по тегам и двухшаговая разметка в план не вошли и остаются идеей.
-[Результаты выпуска](../../notes/unified-cli-release.md).
+[Результаты выпуска](../../reports/unified-cli-release.md).
 
 2026-11-30: фазы 2–3 выпущены (фаза B сводного плана): `todoc tags list` — каталог
 с `count`/`docs`/`records`/`folders`/`mirrors` (JSON-зеркала не удваивают счёт),

@@ -4,7 +4,7 @@ title: "Самодокументируемый CLI: единые виды выв
 doc_type: idea
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [ideas, idea, cli, output]
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
@@ -188,10 +188,10 @@ status_basis: "Подтверждено пользователем до введ
 
 - [Идея хранилища скилов](skills-engine.md).
 - [Самоописание папок](folder-config.md).
-- [Контракт CLI для агента](../../notes/agent-contract.md).
+- [Контракт CLI для агента](../../references/agent-contract.md).
 - [Справочник CLI](../../state/03-cli-reference.md).
 
 ## Реализация
 
 Статус `done`. Контракт, приёмка и история работ собраны
-в [сводке выпуска](../../notes/unified-cli-release.md).
+в [сводке выпуска](../../reports/unified-cli-release.md).

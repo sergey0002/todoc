@@ -4,7 +4,7 @@ title: "Поиск связанных документов одной коман
 doc_type: plan
 lang: ru
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: ["plan", "relations", "search", "graph", "related", "covers", "cli"]
@@ -26,7 +26,7 @@ derived_from: ["projects/todoc/archive/ideas/unified-related-entities-search.md#
 **Чего ТОЧНО НЕ делаем:** не добавляем рёбра `related`/`covers` в выдачу `relations graph|tree` (меняет их контракт и эталоны — отдельная задача), не храним новые рёбра в индексе, не делаем полнотекстовый поиск (для `--query` — подстрока заголовка, пути и тегов).
 
 **Цель:** единая проекция графа связей поверх снимка индекса (связи записей, упоминания, `related`, `covers`) с канонической идентификацией вершин и команда `todoc relations search`.
-**Спека:** [идея unified-related-entities-search](../ideas/unified-related-entities-search.md); опоры — [план entity-catalog](entity-catalog-implementation.md), [контракт агента](../../notes/agent-contract.md).
+**Спека:** [идея unified-related-entities-search](../ideas/unified-related-entities-search.md); опоры — [план entity-catalog](entity-catalog-implementation.md), [контракт агента](../../references/agent-contract.md).
 **Стек:** Python 3.11+, click; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха

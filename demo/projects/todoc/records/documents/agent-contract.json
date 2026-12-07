@@ -3,15 +3,15 @@
   "record_id": "document:agent-contract",
   "entity_type": "document",
   "title": "Контракт CLI для агента",
-  "source_path": "projects/todoc/notes/agent-contract.md",
-  "doc_type": "note",
+  "source_path": "projects/todoc/references/agent-contract.md",
+  "doc_type": "reference",
   "lang": "ru",
   "origin": "authored",
   "repo_source": "",
   "lines": 25,
   "tags": [
     "authored",
-    "note",
+    "reference",
     "ru"
   ],
   "relations": []

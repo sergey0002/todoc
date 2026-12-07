@@ -148,4 +148,4 @@ related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection
 - [Идея: `todoc docs move` — транзакционный перенос документа](docs-move.md) — возможная механика переноса в архив.
 - [Идея: `.todocignore` — исключение посторонних файлов и папок](todocignore.md) — альтернативный механизм скрытия, но не семантический архив.
 - [Конституция `todoc`](../../plan/constitution.md) — типовая система и зарезервированные папки.
-- [Контракт CLI](../../notes/agent-contract.md) — правила именования и работы агента.
+- [Контракт CLI](../../references/agent-contract.md) — правила именования и работы агента.

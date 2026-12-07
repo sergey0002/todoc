@@ -30,7 +30,7 @@ tags: [bugs, bug-report, change, revert, history]
 
 ## Шаги воспроизведения
 
-1. `todoc change open --title "Т" --artifact notes/agent-contract.md --apply` (дельты не создаются).
+1. `todoc change open --title "Т" --artifact references/agent-contract.md --apply` (дельты не создаются).
 2. `todoc change apply <id> --apply` → `applied: true`, `files: []` (0 файлов, history-событие не пишется).
 3. `todoc change revert <id>` (превью) → ok, план с файлом и baseline-хэшами.
 4. `todoc change revert <id> --apply` → exit 3, `history.revision_unknown`.
@@ -56,9 +56,9 @@ tags: [bugs, bug-report, change, revert, history]
 $ tools/todoc change apply --root R change:audit-cikl-revert --apply | …
 applied: true, files: []
 $ tools/todoc change revert --root R change:audit-cikl-revert          # превью
-ok: true, files: [{path: notes/agent-contract.md, …}]
+ok: true, files: [{path: references/agent-contract.md, …}]
 $ tools/todoc change revert --root R change:audit-cikl-revert --apply; echo exit=$?
-exit=3  # history.revision_unknown: Не удалось восстановить notes/agent-contract.md из истории
+exit=3  # history.revision_unknown: Не удалось восстановить references/agent-contract.md из истории
 ```
 
 Код: `src/todoc/application/changes.py:778` — `first_before(...)` вернул None

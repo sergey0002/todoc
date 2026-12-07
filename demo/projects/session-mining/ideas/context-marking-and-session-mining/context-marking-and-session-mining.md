@@ -1020,7 +1020,7 @@ repo/проект, чтобы обновлениями управлять **од
   стыковки `context.session_id`.
 - [Идея: хранилище-движок скилов на todoc](../../../todoc/archive/ideas/skills-engine.md) — формат скила
   и место размещения `skills/analysis/context-mining/`.
-- [Контракт агента](../../../todoc/notes/agent-contract.md) — правила сессии и
+- [Контракт агента](../../../todoc/references/agent-contract.md) — правила сессии и
   баг-репорты как приёмник findings.
 - [Ресёрч: механизмы самоулучшения агентов и связь с session-mining](../../.research/self-improving-agents-and-session-mining.md) —
   ресёрч по механизмам самоулучшения агентов (Hermes, Voyager, ExpeL,
