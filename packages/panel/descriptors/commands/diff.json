@@ -6,6 +6,7 @@
   "title": "diff",
   "description": "Разница между двумя ревизиями файла; без rev_b — против текущего состояния.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--path",

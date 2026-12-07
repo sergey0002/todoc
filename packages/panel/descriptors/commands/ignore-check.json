@@ -7,6 +7,7 @@
   "title": "ignore check",
   "description": "Проверить, какие пути исключены каскадом .todocignore или системными",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--stdin",

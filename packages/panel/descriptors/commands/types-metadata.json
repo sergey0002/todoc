@@ -7,6 +7,7 @@
   "title": "types metadata",
   "description": "Preview adoption of the common document metadata schema.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--limit",

@@ -98,7 +98,7 @@ def parse_options(text: str) -> tuple[list[dict], str]:
             tokens = stripped.split()
             names = [tok for tok in tokens if tok.startswith("-")]
             value_type = next((tok for tok in tokens if not tok.startswith("-") and "[" not in tok), "flag")
-            if not names or names[-1] in SKIP_OPTIONS:
+            if not names:
                 current = None
                 continue
             current = {
@@ -166,13 +166,18 @@ def main() -> int:
         if target.is_file() and not args.force:
             kept += 1
             return
-        options, description = parse_options(help_text)
+        all_options, description = parse_options(help_text)
+        # Окно per-command (BUG-097): команда принимает --project? Детект по help
+        # до фильтрации мостовых опций (их ставит мост, в форму не отдаём).
+        window = any(opt.get("name") == "--project" for opt in all_options)
+        options = [opt for opt in all_options if opt.get("name") not in SKIP_OPTIONS]
         descriptor = {
             "id": command_id,
             "argv": argv,
             "title": command_id,
             "description": description or "Описание будет куратором (T10).",
             "kind": classify(argv, options),
+            "window": window,
             "options": options,
         }
         target.write_text(json.dumps(descriptor, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

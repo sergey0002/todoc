@@ -7,6 +7,7 @@
   "title": "plan portfolio",
   "description": "Read-only overview of plans and ideas: comparable phases and plan/idea",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--doc-type",

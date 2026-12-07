@@ -6,6 +6,7 @@
   "title": "show",
   "description": "Содержимое файла на ревизии (или текущее, если rev не задан).",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--path",

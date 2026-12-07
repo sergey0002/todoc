@@ -6,6 +6,7 @@
   "title": "doctor",
   "description": "Report checks and optionally repair the derived index.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--check",

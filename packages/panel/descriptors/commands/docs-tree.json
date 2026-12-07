@@ -7,6 +7,7 @@
   "title": "docs tree",
   "description": "Compact derived outline (folders + documents).",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--within",

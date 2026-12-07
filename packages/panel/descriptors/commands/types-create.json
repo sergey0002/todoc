@@ -7,6 +7,7 @@
   "title": "types create",
   "description": "Создать дескриптор нового типа (строго snake_case, preview по умолчанию).",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--kind",

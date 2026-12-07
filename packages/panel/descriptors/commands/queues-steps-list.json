@@ -8,6 +8,7 @@
   "title": "queues steps list",
   "description": "Этапы очереди: статус, активация, готовность, actor последней попытки.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--queue",

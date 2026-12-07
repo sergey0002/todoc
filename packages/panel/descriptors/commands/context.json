@@ -6,6 +6,7 @@
   "title": "context",
   "description": "Весь контекст задачи одним вызовом, в пределах бюджета в символах.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--change",

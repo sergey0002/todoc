@@ -7,6 +7,7 @@
   "title": "project init",
   "description": "Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/,",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--title",

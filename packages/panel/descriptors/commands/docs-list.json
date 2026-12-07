@@ -7,6 +7,7 @@
   "title": "docs list",
   "description": "List current document metadata. Filter with --attr-NAME 'value1|value2'.",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--doc-type",

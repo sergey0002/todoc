@@ -7,6 +7,7 @@
   "title": "trace stats",
   "description": "Aggregate operational trace statistics (errors, truncation, duration,",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--global",

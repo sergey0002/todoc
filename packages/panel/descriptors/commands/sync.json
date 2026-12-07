@@ -6,6 +6,7 @@
   "title": "sync",
   "description": "Finalize direct file edits: bump updated, record history, refresh index, and",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--out",

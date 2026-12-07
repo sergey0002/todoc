@@ -40,7 +40,9 @@ if ($mode === 'counter') {
             'ok' => true,
             'data' => [
                 'meta' => ['command' => 'index status'],
-                'result' => ['corpus_digest' => getenv('STUB_DIGEST') ?: 'd1'],
+                'result' => ['datasets' => [
+                    ['current' => true, 'corpus_digest' => getenv('STUB_DIGEST') ?: 'd1'],
+                ]],
             ],
         ]);
         exit(0);

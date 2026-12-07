@@ -7,6 +7,7 @@
   "title": "plan bind",
   "description": "Bind ideas to a plan: covers, derived_from anchors and optional idea status",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--plan",

@@ -7,6 +7,7 @@
   "title": "docs links",
   "description": "Audit broken local Markdown links with source coordinates.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--limit",

@@ -7,6 +7,7 @@
   "title": "history export",
   "description": "Preview a backup manifest and export it into a new directory.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--to",

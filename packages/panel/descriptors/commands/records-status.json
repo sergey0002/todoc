@@ -7,6 +7,7 @@
   "title": "records status",
   "description": "Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--id",

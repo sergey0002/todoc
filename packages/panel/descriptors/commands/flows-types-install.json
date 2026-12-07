@@ -8,6 +8,7 @@
   "title": "flows types install",
   "description": "Установить пакет типа agent_flow (только отсутствующий; изменённый —",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--preview",

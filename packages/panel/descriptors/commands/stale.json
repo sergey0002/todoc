@@ -6,6 +6,7 @@
   "title": "stale",
   "description": "Report documents whose dependencies drifted, acknowledge a drift, or re-",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--git-",

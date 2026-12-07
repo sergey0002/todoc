@@ -7,6 +7,7 @@
   "title": "project remove",
   "description": "Убрать проекты из окна (core защищён; фокус переходит к следующему",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--preview",

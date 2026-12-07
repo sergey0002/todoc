@@ -7,6 +7,7 @@
   "title": "project migrate-flat",
   "description": "Перенести плоский датасет в projects/<into>/ одной транзакцией (preview →",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--into",

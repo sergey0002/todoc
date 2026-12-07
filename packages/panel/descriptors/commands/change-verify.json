@@ -7,5 +7,6 @@
   "title": "change verify",
   "description": "Completeness / correctness / coherence — детерминированно, без модели.",
   "kind": "read",
+  "window": false,
   "options": []
 }

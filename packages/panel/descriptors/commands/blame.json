@@ -6,6 +6,7 @@
   "title": "blame",
   "description": "List changes to a file or one of its sections.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--path",

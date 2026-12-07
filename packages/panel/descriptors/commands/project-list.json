@@ -7,6 +7,7 @@
   "title": "project list",
   "description": "Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--fields",

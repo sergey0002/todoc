@@ -7,6 +7,7 @@
   "title": "skills read",
   "description": "Read one bounded skill source and its metadata.",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--vault",

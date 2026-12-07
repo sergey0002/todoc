@@ -6,6 +6,7 @@
   "title": "revert",
   "description": "Откат файла к ревизии. Без --apply — только план (review-first).",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--path",

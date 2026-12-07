@@ -7,6 +7,7 @@
   "title": "index rebuild",
   "description": "Preview or publish a rebuilt index.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--force",

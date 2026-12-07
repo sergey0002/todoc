@@ -6,6 +6,7 @@
   "title": "init",
   "description": "Create portable .todoc/ control files (never scans/moves user data).",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--dataset-id",

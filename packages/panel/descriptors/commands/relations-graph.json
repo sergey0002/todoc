@@ -7,6 +7,7 @@
   "title": "relations graph",
   "description": "Browse directed typed relations and source mentions.",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--from",

@@ -7,5 +7,6 @@
   "title": "change validate",
   "description": "Применимость дельт к живому состоянию: цель, якорь, base_hash, структура",
   "kind": "read",
+  "window": false,
   "options": []
 }

@@ -7,6 +7,7 @@
   "title": "docs read",
   "description": "Bounded projection read (section/pointer/columns).",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--id",

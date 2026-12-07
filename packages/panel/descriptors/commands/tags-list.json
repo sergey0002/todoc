@@ -7,6 +7,7 @@
   "title": "tags list",
   "description": "Tag catalog: each tag with counts of documents, records, folders and JSON",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--kind",

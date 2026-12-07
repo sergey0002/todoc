@@ -6,6 +6,7 @@
   "title": "tag",
   "description": "Метка на ревизии: привязка истории к релизу.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--rev",

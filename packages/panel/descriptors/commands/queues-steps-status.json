@@ -8,6 +8,7 @@
   "title": "queues steps status",
   "description": "Без --set — чтение этапа; с --set — старт, ожидание, завершение, ошибка или",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--queue",

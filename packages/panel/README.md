@@ -106,6 +106,18 @@ python3 packages/panel/run.py --selfcheck
 - [ ] Дальше — приёмки на машине владельца (§9 чеклист: сценарий §1.3 в
       браузере, Windows, полный pytest гейт).
 
+## Preview-сервер без PHP (dev)
+
+```bash
+PANEL_ROOT=/path/to/dataset PANEL_PROJECT=todoc PANEL_READONLY=1 \
+  node packages/panel/tools/preview-server.mjs
+```
+
+Точное повторение API-контракта `router.php` + `Api\Controller` на Node без
+зависимостей — для окружений без PHP (CI, песочницы). Фронтенд и CLI здесь
+настоящие; продакшн-рантайм панели — PHP. Использует те же env `PANEL_*`;
+`PANEL_READONLY=1` recommended для любого публичного доступа.
+
 ## Портативный PHP (bundled runtime, опционально)
 
 ```bash

@@ -7,6 +7,7 @@
   "title": "state unset",
   "description": "Показать или применить удаление переменной стейта.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--preview",

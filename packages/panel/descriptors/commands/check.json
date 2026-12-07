@@ -6,6 +6,7 @@
   "title": "check",
   "description": "Short health summary + general diagnostics (multi-root isolated).",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--strict",

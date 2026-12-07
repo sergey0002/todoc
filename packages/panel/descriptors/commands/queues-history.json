@@ -7,6 +7,7 @@
   "title": "queues history",
   "description": "События очереди: переходы (semantic) и прочие записи её файла (sync, move).",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--id",

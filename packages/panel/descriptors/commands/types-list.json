@@ -7,6 +7,7 @@
   "title": "types list",
   "description": "List registered types with their kind and descriptor summary.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--kind",
