@@ -21,5 +21,6 @@
       "type": "choice",
       "choices_from": "types.doc_type"
     }
-  ]
+  ],
+  "entity": "doc"
 }

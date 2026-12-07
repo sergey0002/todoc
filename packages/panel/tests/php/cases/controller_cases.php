@@ -137,6 +137,40 @@ test('Controller: /api/rpc — read op, unknown tab/op, invalid body', function 
     $t->ok(($envelope['ok'] ?? null) === true, 'rpc read работает и в readonly');
 });
 
+test('Controller: rpc mutate с patch — временный --patch-file, контент, удаление после', function (T $t): void {
+    $t->covers('Panel\Api\Controller::writePatchFile');
+    $tabs = makeTabsDir('panel-ctrl-tabs6', [
+        'center/tab.ed2/conf.json' => [
+            'id' => 'ed2', 'title' => 'E2', 'kind' => 'custom',
+            'ops' => [['op' => 'save', 'argv' => ['docs', 'edit'], 'kind' => 'mutate']],
+        ],
+    ]);
+    putenv('STUB_MODE=echo');
+    putenv('STUB_DIGEST=d1');
+    $root = tmpDir('panel-x8');
+    $patch = ['ops' => [['line' => 3, 'text' => 'новая строка', 'expect' => 'старая'], ['op' => 'insert_after', 'line' => 0, 'text' => ['первая']]]];
+    $c = new Controller(
+        new CliBridge(stubCli(), $root, 'todoc', false, 20, new Cache($root, tmpDir('panel-ctrl-cache2'))),
+        new TabManifest($tabs),
+    );
+    $envelope = capture(fn () => $c->dispatch(new Request('POST', '/api/rpc', [],
+        ['tab' => 'ed2', 'op' => 'save', 'params' => ['--id' => 'doc:home'], 'patch' => $patch])));
+    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $t->ok(($envelope['ok'] ?? null) === true, 'rpc с patch ok');
+    $patchIdx = array_search('--patch-file', $argv, true);
+    $t->ok($patchIdx !== false, 'argv содержит --patch-file');
+    $patchPath = $patchIdx !== false ? ($argv[$patchIdx + 1] ?? '') : '';
+    $t->ok(is_string($patchPath) && str_starts_with($patchPath, sys_get_temp_dir()), 'патч во временном каталоге вне датасета');
+    $t->ok(!is_file($patchPath), 'временный патч удалён после exec');
+    // путь от клиента игнорируется: params --patch-file перетирается
+    $envelope = capture(fn () => $c->dispatch(new Request('POST', '/api/rpc', [],
+        ['tab' => 'ed2', 'op' => 'save', 'params' => ['--patch-file' => '/etc/passwd'], 'patch' => $patch])));
+    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $idx = array_search('--patch-file', $argv, true);
+    $path2 = $idx !== false ? ($argv[$idx + 1] ?? '') : '';
+    $t->ok($path2 !== '/etc/passwd', 'путь патча от клиента отброшен (не trust client)');
+});
+
 test('Controller: /api/rpc mutate — preview с токеном, apply по токену, readonly', function (T $t): void {
     $t->covers('Panel\Api\Controller::mutateEnvelope');
     $tabs = makeTabsDir('panel-ctrl-tabs4', [

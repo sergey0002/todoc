@@ -92,6 +92,7 @@ final class TabManifest
             'kind' => (string) $conf['kind'],
             'view' => $conf['view'] ?? null,
             'ops' => $this->normalizeOps($conf['ops'] ?? []),
+            'entity' => isset($conf['entity']) && is_string($conf['entity']) ? $conf['entity'] : null,
             'flags' => is_array($conf['flags'] ?? null) ? $conf['flags'] : [],
             'params' => is_array($conf['params'] ?? null) ? $conf['params'] : [],
             'children' => $this->collectChildren($dir, $errors),

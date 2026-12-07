@@ -21,5 +21,6 @@
       "type": "choice",
       "choices_from": "types.entity_type"
     }
-  ]
+  ],
+  "entity": "record"
 }

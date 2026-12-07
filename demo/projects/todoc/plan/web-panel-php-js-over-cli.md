@@ -513,21 +513,21 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - Consumes: Задача 2/3. Produces: ops вкладок editor/record через `/api/rpc`
   (op.preview → `panel.token` → op.apply).
 
-- [ ] **Шаг 1:** выбор сущности в левой панели → хук `selection.changed` (D8): вкладки
+- [x] **Шаг 1:** выбор сущности в левой панели → хук `selection.changed` (D8): вкладки
   Обзор/Редактор/История переключаются на выбранную сущность; активная вкладка —
   underline; повторный выбор той же сущности — обновление контента.
-- [ ] **Шаг 2:** «Обзор»: конверт `docs read --id` (title/status/tags/headings/related/mentions,
+- [x] **Шаг 2:** «Обзор»: конверт `docs read --id` (title/status/tags/headings/related/mentions,
   контент с подсветкой markdown-разметки простым рендером, ссылки-соседи кликабельны).
   Чтение по умолчанию bounded (`--budget 2000`, D16): длинный документ показан фрагментом
   с честным `truncated`, «показать целиком» — явная кнопка (перечитывает без бюджета).
-- [ ] **Шаг 3:** «Редактор» (D14): textarea с полным текстом файла (`show --path`/контент из
+- [x] **Шаг 3:** «Редактор» (D14): textarea с полным текстом файла (`show --path`/контент из
   read); «Сохранить» = дифф textarea → patch-ops для `docs edit --patch-file` (замены строк
   с `expect`, `insert_after`; крупные переписывания — `replace_section` по заголовкам) →
   preview c `--save-plan` (вне датасета) → показать конверт (plan_hash, план) и diff →
   кнопка «Apply» = `plan apply --plan-file` (CAS бесплатно, DESIGN-Q02); при
   `write.hash_mismatch`/`plan.dataset_mismatch` — предложение пересоздать preview. Теги —
   отдельной формой (`tags set` preview/apply).
-- [ ] **Шаг 4:** записи (entity_type): «Обзор» показывает JSON записи, «Редактор» — патч-режим
+- [x] **Шаг 4:** записи (entity_type): «Обзор» показывает JSON записи, «Редактор» — патч-режим
   (поля записи) через `records edit --patch-file`; JSON.pretty-просмотр. Read-only виды
   редактора с объяснением: `generated: true` (references/, exports/ — правятся генератором),
   `work_queue` (только `queues*`, `queue.semantic_write_required`), `core` без явного фокуса.
@@ -794,6 +794,33 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W4 (задача 4, шаги 1–4): выбор сущности — модуль
+  selection.js (клиентский хук selection.changed, D8); выбор открывает «Обзор» в
+  центре, повторный выбор — обновление контента; после apply редактор перечитывает
+  себя на месте (без переключения на обзор). Вид «Обзор» (overview.js): docs read
+  --budget 2000 --fields <whitelist-с-text> (D16 — честный truncated + кнопка
+  «показать целиком» перечитывает без бюджета), markdown-lite (заголовки/списки/
+  код/wiki-ссылки двойными скобками/инлайн-код/жирный), связи и mentions кликабельны (→selection),
+  toc из headings; записи — JSON.pretty. Вид «Редактор» (editor.js, D14): textarea
+  с полным текстом, LCS-дифф → patch-ops ({line,text,expect}/insert_after/delete,
+  >60% изменений или >4000 строк — replace_section по первому заголовку);
+  round-trip верифицирован реальным CLI (3 ops → docs edit --patch-file --preview
+  ok, diff совпал); preview через rpc patch → сервер пишет патч во temp вне
+  датасета и подставляет --patch-file (путь от клиента всегда отбрасывается),
+  --if-hash от read.hash (CAS), конверт preview с panel.token → Apply =
+  plan apply (мост); write.hash_mismatch/plan.dataset_mismatch → подсказка
+  пересоздать preview; теги — отдельная форма (tags set --mode replace).
+  Записи: поля → {metadata:[{op:set|remove,field,value}]} через records edit.
+  Read-only причины честно: panel readonly, generated:true, work_queue
+  (queue.semantic_write_required), core без фокуса, references//exports/.
+  Центр: таб-бар (Обзор/Редактор/Граф/История, underline активной), выбор списка
+  в левом слоте открывает его view в центре; новый вид списка (ленивый, поиск
+  Enter, курсор «Ещё») и вид «типы» (списки ×4 + счётчики). TabManifest
+  пропускает entity-поле conf (doc|record) — список знает, что выбирает.
+  Тесты: jsdom-smoke полного сценария (список → выбор → обзор → редактор
+  preview→apply→re-read → read-only work_queue); controller_cases + writePatchFile
+  (патч во temp, удаление после, не-trust клиентского пути); static gate 59/0.
+  Отмечены шаги 1–4 задачи 4 (приёмка шага 5 — машина владельца, браузер).
 - 2026-12-07, реализация W3 (задача 3, шаги 1–3): `TabManifest` — скан
   tabs/<слот>/tab.*/conf.json (дети — вложенные папки tab.*, не массив в conf —
   §4.1 «вкладка = папка»), валидация, сортировка по order, изоляция ошибок

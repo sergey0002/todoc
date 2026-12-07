@@ -4,6 +4,11 @@
   "title": "Редактор",
   "kind": "editor",
   "order": 20,
-  "description": "Textarea + preview→apply (D14, W4)",
-  "ops": [{ "op": "save", "argv": ["docs", "edit"], "kind": "mutate", "window": true }]
+  "description": "Textarea + дифф → patch-ops → preview→apply (D14, W4)",
+  "ops": [
+    { "op": "load", "argv": ["docs", "read"], "kind": "read", "window": true },
+    { "op": "save", "argv": ["docs", "edit"], "kind": "mutate", "window": true },
+    { "op": "saveRecord", "argv": ["records", "edit"], "kind": "mutate", "window": true },
+    { "op": "tags", "argv": ["tags", "set"], "kind": "mutate", "window": true }
+  ]
 }
