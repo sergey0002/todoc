@@ -1,5 +1,5 @@
 ---
-id: doc:plan/web-panel-php-js-over-cli.md
+id: "doc:projects/todoc/plan/web-panel-php-js-over-cli.md"
 title: "Веб-панель todoc: отдельный проект panel/ на PHP 8.5 + JS поверх CLI — обзор, редактор, граф связей"
 doc_type: plan
 lang: ru
@@ -489,7 +489,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
 ### Задача 9: Запуск везде + документация
 
 **Файлы:**
-- Modify: `panel/run.py` (Windows-совместимость), `panel/README.md`, `demo/HOME.md`, `demo/notes/agent-contract.md`
+- Modify: `panel/run.py` (Windows-совместимость), `panel/README.md`, `demo/projects/todoc/HOME.md`, `demo/projects/todoc/notes/agent-contract.md`
 
 **Интерфейсы:**
 - Consumes: всё выше.
@@ -523,7 +523,7 @@ API контракты (все ответы — конверт CLI + `panel` б�
   `choices_from: "types.doc_type"` — динамический enum из `/api/types`.
 
 - [ ] **Шаг 1: схема дескриптора + генератор.** `gen-descriptors.py` создаёт 130 сид-файлов
-  из `tools/todoc <cmd> --help` + `demo/state/03-cli-reference.md` (заголовок и описание —
+  из `tools/todoc <cmd> --help` + `demo/projects/todoc/state/03-cli-reference.md` (заголовок и описание —
   по-русски, кураторство вручную; один файл на команду — требование владельца).
 - [ ] **Шаг 2: маршруты.** `GET /api/descriptors` (реестр по группам), `GET /api/descriptor?id`,
   `POST /api/exec {id, args}` — мост выполняет только kind=read; для kind=mutate exec →
