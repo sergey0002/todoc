@@ -575,3 +575,29 @@ body {
 .terminal-cmd { color: var(--accent); }
 .terminal-suggested { color: var(--accent); }
 .terminal-note { color: var(--text-dim); font-size: 11px; }
+
+/* ── W9: командный пульт ── */
+
+.command-view__select, .command-view select {
+  width: 100%;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.command-view__desc { font-size: 12px; margin: var(--sp-2) 0; }
+.command-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.command-form__field { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--text-dim); }
+.command-form__field input, .command-form__field select {
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+.command-view__output { max-height: 40vh; }

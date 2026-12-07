@@ -1,0 +1,39 @@
+{
+  "id": "plan apply",
+  "argv": [
+    "plan",
+    "apply"
+  ],
+  "title": "plan apply",
+  "description": "Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.",
+  "kind": "mutate",
+  "options": [
+    {
+      "name": "--plan-file",
+      "label": "plan-file",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--expected-digest",
+      "label": "expected-digest",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--idempotency-key",
+      "label": "idempotency-key",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

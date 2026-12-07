@@ -1,0 +1,10 @@
+{
+  "id": "status",
+  "argv": [
+    "status"
+  ],
+  "title": "status",
+  "description": "Quick state snapshot (distinct from doctor).",
+  "kind": "read",
+  "options": []
+}

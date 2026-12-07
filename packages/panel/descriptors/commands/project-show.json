@@ -1,0 +1,11 @@
+{
+  "id": "project show",
+  "argv": [
+    "project",
+    "show"
+  ],
+  "title": "project show",
+  "description": "Текущее окно чтения: раскладка, фокус, активные проекты и источник (env,",
+  "kind": "read",
+  "options": []
+}

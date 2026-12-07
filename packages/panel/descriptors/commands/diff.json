@@ -1,0 +1,38 @@
+{
+  "id": "diff",
+  "argv": [
+    "diff"
+  ],
+  "title": "diff",
+  "description": "Разница между двумя ревизиями файла; без rev_b — против текущего состояния.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--path",
+      "label": "path",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--context",
+      "label": "context",
+      "type": "integer",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "integer",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

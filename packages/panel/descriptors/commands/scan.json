@@ -1,0 +1,10 @@
+{
+  "id": "scan",
+  "argv": [
+    "scan"
+  ],
+  "title": "scan",
+  "description": "Deterministic traversal without writing indexes.",
+  "kind": "read",
+  "options": []
+}

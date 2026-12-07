@@ -56,6 +56,22 @@ export async function rpc(tab, op, params = {}, token = null, patch = null) {
   return { envelope, diagnostics: diagnosticsOf(envelope) };
 }
 
+/** POST /api/exec {id, args} — пульт (только kind=read на сервере). */
+export async function execCommand(id, args = {}) {
+  let response;
+  try {
+    response = await fetch(`${API}/exec`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ id, args }),
+    });
+  } catch (cause) {
+    return { envelope: null, diagnostics: [{ code: 'panel.network', severity: 'error', message: String(cause) }] };
+  }
+  const envelope = await envelopeFrom(response);
+  return { envelope, diagnostics: diagnosticsOf(envelope) };
+}
+
 export function resultOf(envelope) {
   return envelope && envelope.ok === true && envelope.data && typeof envelope.data === 'object'
     ? envelope.data.result ?? null

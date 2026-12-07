@@ -21,6 +21,9 @@ echo "== python: статический гейт покрытия PHP-кода (
 echo "== python: гейт вкладок-плагинов (W3): tabs/*/tab.*/conf.json существует и валиден =="
 "$PY" "$HERE/python/tab_confs_gate.py"
 
+echo "== python: гейт дескрипторов команд (W9/T10, D12) =="
+"$PY" "$HERE/python/descriptor_gate.py"
+
 echo "== php: сервер + Reflection-гейт (пропускается честно, если PHP не установлен) =="
 if command -v php >/dev/null 2>&1; then
   php "$HERE/php/run.php"

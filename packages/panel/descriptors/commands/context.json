@@ -1,0 +1,47 @@
+{
+  "id": "context",
+  "argv": [
+    "context"
+  ],
+  "title": "context",
+  "description": "Весь контекст задачи одним вызовом, в пределах бюджета в символах.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--change",
+      "label": "change",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag",
+      "label": "tag",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "text",
+      "required": false,
+      "default": "8000; x>=1",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--with-diff",
+      "label": "with-diff",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

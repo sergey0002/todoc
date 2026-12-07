@@ -1,0 +1,88 @@
+{
+  "id": "docs suggest",
+  "argv": [
+    "docs",
+    "suggest"
+  ],
+  "title": "docs suggest",
+  "description": "Rank folders using their declared titles, tags and aliases.",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--query",
+      "label": "query",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--dir-type",
+      "label": "dir-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--scope",
+      "label": "scope",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "active",
+        "archive",
+        "all"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

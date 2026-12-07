@@ -1,0 +1,158 @@
+{
+  "id": "relations search",
+  "argv": [
+    "relations",
+    "search"
+  ],
+  "title": "relations search",
+  "description": "Набор документов или записей и всё, что с ними связано (связи, упоминания,",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--from",
+      "label": "from",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--status",
+      "label": "status",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--tag-in",
+      "label": "tag-in",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--query",
+      "label": "query",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--relation-type",
+      "label": "relation-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.relation_type"
+    },
+    {
+      "name": "--related-type",
+      "label": "related-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--detail",
+      "label": "detail",
+      "type": "text",
+      "required": false,
+      "default": "brief",
+      "choices": [
+        "minimal",
+        "brief",
+        "full"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--depth",
+      "label": "depth",
+      "type": "text",
+      "required": false,
+      "default": "1; 0<=x<=100",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--view",
+      "label": "view",
+      "type": "text",
+      "required": false,
+      "default": "graph",
+      "choices": [
+        "graph",
+        "tree"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--scope",
+      "label": "scope",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "active",
+        "archive",
+        "all"
+      ],
+      "choices_from": null
+    }
+  ]
+}

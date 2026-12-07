@@ -1,0 +1,75 @@
+{
+  "id": "trace stats",
+  "argv": [
+    "trace",
+    "stats"
+  ],
+  "title": "trace stats",
+  "description": "Aggregate operational trace statistics (errors, truncation, duration,",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--global",
+      "label": "global",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--level",
+      "label": "level",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--command",
+      "label": "command",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--session",
+      "label": "session",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--since",
+      "label": "since",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--until",
+      "label": "until",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--top",
+      "label": "top",
+      "type": "text",
+      "required": false,
+      "default": "10; 1<=x<=100",
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

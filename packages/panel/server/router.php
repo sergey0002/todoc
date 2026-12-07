@@ -59,7 +59,11 @@ if (str_starts_with($request->path, '/api/')) {
         $timeoutS,
         new Cache($root, $cacheDir),
     );
-    $controller = new Controller($bridge, new TabManifest(dirname(__DIR__) . '/tabs'));
+    $controller = new Controller(
+        $bridge,
+        new TabManifest(dirname(__DIR__) . '/tabs'),
+        dirname(__DIR__) . '/descriptors/commands',
+    );
     $controller->dispatch($request);
     return;
 }

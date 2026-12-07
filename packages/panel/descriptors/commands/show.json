@@ -1,0 +1,29 @@
+{
+  "id": "show",
+  "argv": [
+    "show"
+  ],
+  "title": "show",
+  "description": "Содержимое файла на ревизии (или текущее, если rev не задан).",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--path",
+      "label": "path",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "integer",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

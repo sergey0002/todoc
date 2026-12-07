@@ -1,0 +1,66 @@
+{
+  "id": "plan portfolio",
+  "argv": [
+    "plan",
+    "portfolio"
+  ],
+  "title": "plan portfolio",
+  "description": "Read-only overview of plans and ideas: comparable phases and plan/idea",
+  "kind": "read",
+  "options": [
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--phase",
+      "label": "phase",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": "200; 1<=x<=1000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

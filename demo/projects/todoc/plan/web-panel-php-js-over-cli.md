@@ -657,19 +657,19 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   `{name, label, type: text|integer|choice|multi|flag, required, default, choices_from?}`;
   `choices_from: "types.doc_type"` — динамический enum из `/api/types`.
 
-- [ ] **Шаг 1: схема дескриптора + генератор.** `gen-descriptors.py` создаёт сид-файлы по листовым командам Click-дерева (108 на
+- [x] **Шаг 1: схема дескриптора + генератор.** `gen-descriptors.py` создаёт сид-файлы по листовым командам Click-дерева (108 на
   2026-12-07; число не хардкодится)
   из `tools/todoc <cmd> --help` + `demo/projects/todoc/state/03-cli-reference.md` (заголовок и описание —
   по-русски, кураторство вручную; один файл на команду — требование владельца).
-- [ ] **Шаг 2: маршруты.** `GET /api/descriptors` (реестр по группам), `GET /api/descriptor?id`,
+- [x] **Шаг 2: маршруты.** `GET /api/descriptors` (реестр по группам), `GET /api/descriptor?id`,
   `POST /api/exec {id, args}` — мост выполняет только kind=read; для kind=mutate exec →
   `panel.mutator_forbidden` (мутатор идёт через preview→Apply с CAS-токеном).
-- [ ] **Шаг 3: аккордеон «Команды».** Вертикальный, **одна развернутая вкладка за раз**;
+- [x] **Шаг 3: аккордеон «Команды».** Вертикальный, **одна развернутая вкладка за раз**;
   заголовок и описание команды — из JSON; в теле вкладки — форма атрибутов по options.
-- [ ] **Шаг 4: форма-билдер.** Типы полей: text/integer/choice/multi/flag; динамические
+- [x] **Шаг 4: форма-билдер.** Типы полей: text/integer/choice/multi/flag; динамические
   choices (типы/статусы/теги из /api/types); клиентская валидация required/min/max;
   «Выполнить» собирает argv (порядок опций = дескриптор).
-- [ ] **Шаг 5: вкладка «Терминал» нижней панели (между левой и правой).** AJAX-выполнение;
+- [x] **Шаг 5: вкладка «Терминал» нижней панели (между левой и правой).** AJAX-выполнение;
   JSON-конверт → pretty-print с подсветкой (свой мини-хайлайтер); MD-вывод (например
   `docs flow render`) → рендер с подсветкой; история команд скроллится, навигация
   стрелками ↑/↓ по прошлым командам (как в shell).
@@ -794,6 +794,27 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, реализация W9 (задача 10, шаги 1–5): генератор
+  tools/gen-descriptors.py — ход по Click-дереву через `<cmd> --help` (число
+  не хардкодится): 108 листовых дескрипторов, один JSON на команду
+  (требование владельца), опции с типами text/integer/choice/flag +
+  choices_from (--doc-type/--entity-type/--relation-type); мостовые опции
+  (--root/--output/--project/--log-*/--session-id…) в форму не попадают —
+  их ставит мост; классификация kind: маркеры записи + наличие --apply/--ack
+  (review-first CLI: 56 read / 52 mutate; seed-описания — docstring,
+  кураторство по-русски вручную, отмечено в README). Маршруты: /api/descriptors
+  (реестр по группам), /api/descriptor?id, POST /api/exec {id,args} — только
+  kind=read, mutate → panel.mutator_forbidden 403 с подсказкой preview→Apply
+  (D14) + защитный guard на --apply/--ack в args; exec без окна (честно).
+  Пульт views/command.js: вертикальный аккордеон команд (общий D9, одна
+  раскрыта), ленивая форма по дескриптору при раскрытии, фильтр группы+поиск,
+  результат pretty JSON в теле + строка/JSON в терминал (terminal.append);
+  терминал подсвечивает JSON-блоки. Вкладка left.entities/Команды (kind=
+  command). Гейт tests/python/descriptor_gate.py (валидность, id==argv-join,
+  slug-файл, уникальность, отсутствие мостовых опций, число не хардкодится)
+  подключён в run.sh. Тесты: command_cases (реестр/дескриптор/exec read/
+  mutate-отказ/guard); статический гейт 77/0; jsdom-smoke W9-сценарий зелёный.
+  Отмечены шаги 1–5 задачи 10 (приёмка шага 6 — машина владельца).
 - 2026-12-07, реализация W8 (задача 8, шаги 1–3): **починен пробел интеграции
   W2–W7** — router.php оставался W1-скелетом с жёстким /api/meta, Controller
   не был подключён (все новые маршруты не работали бы в реальном сервере);

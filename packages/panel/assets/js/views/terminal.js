@@ -61,6 +61,20 @@ export default async function terminalView(host) {
 }
 
 function appendLine(log, text, className = '') {
+  // Подсветка JSON (T10 шаг 5): строки с '{' рендерим pretty-блоком.
+  const trimmed = text.trim();
+  if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+    const pre = document.createElement('pre');
+    pre.className = `terminal-line json-view ${className}`.trim();
+    try {
+      pre.textContent = JSON.stringify(JSON.parse(trimmed), null, 2);
+    } catch {
+      pre.textContent = text;
+    }
+    log.append(pre);
+    log.scrollTop = log.scrollHeight;
+    return;
+  }
   const line = document.createElement('div');
   line.className = `terminal-line ${className}`.trim();
   line.textContent = text;

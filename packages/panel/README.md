@@ -87,7 +87,14 @@ python3 packages/panel/run.py --selfcheck
       `views/output.js` (таблица/фильтр ошибок/раскрытие конверта),
       `views/diagnostics.js` (кликабельные пути), `views/terminal.js`
       (история ↑/↓, action.suggested без исполнения — v1.5).
-- [ ] Дальше — по плану §11: W9 пульт + 108 дескрипторов → W10 портативность → …
+- [x] **W9** — командный пульт: `tools/gen-descriptors.py` → 108 сид-JSON
+      (`descriptors/commands/`, D12; seed-описания — docstring, кураторство
+      по-русски вручную); `/api/descriptors|descriptor|exec` (exec только
+      read, мутаторы → `panel.mutator_forbidden`, D14); `views/command.js`
+      (вертикальный аккордеон D9, ленивые формы, группы+поиск); терминал
+      подсвечивает JSON; гейт `descriptor_gate.py` в run.sh.
+- [ ] Дальше — по плану §11: W10 портативность + документация → финальный
+      чеклист §9.
 
 ## Тесты
 
