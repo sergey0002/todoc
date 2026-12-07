@@ -1,133 +1,88 @@
 ---
 id: "doc:projects/todoc/plan/agent-friendly-product-spec.md"
-title: "Агентно-дружественная спецификация продукта: слои папок idea → plan → state + research + audit, проверенный state, трассировка и единое полное покрытие"
+title: "Система ориентации агента в коде и продукте: карта кода, проверенный state, форматы спек и связей, полнота карты"
 doc_type: plan
 lang: ru
 created: 2026-12-07
 updated: 2026-12-07
 status: "active"
-status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам владельца на П1–П7: «какой к чертям генератор» (П2), П3 и П4 — да, «одинаково для всех, полное покрытие» (П5), «нет, у нас же cli есть» (П6), П7 — решить по документации и целям todoc; state — только реализованное и сверенное с кодом, добавить типы папок research и audit. Удаление exports/ решено владельцем («Удалить файлы и тип»)"
-tags: ["plan", "sdd", "spec", "state", "audit", "traceability", "relations", "agent-docs"]
+status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Удаление exports/ решено владельцем («Удалить файлы и тип»)"
+tags: ["plan", "sdd", "spec", "code-map", "state", "traceability", "relations", "agent-docs"]
 related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
-# Агентно-дружественная спецификация продукта — план (редакция 2)
+# Система ориентации агента в коде и продукте — план (редакция 3)
 
-> **Исполнителю (агенту):** план самодостаточен. Основание и обзор практик —
-> [ресёрч](../.research/agent-friendly-product-spec-formats.md) (§4 и §4.1 «Пересмотр»). Задачи
-> идут сверху вниз; шаг отмечается чекбоксом в том же коммите, который его делает.
-> **Статус — на согласование.** Задача 0 (удаление `exports/`) решена владельцем и может идти
-> сразу. Задачи 1–9 стартуют после ответов на В1–В4 (§ «Решения владельца»).
+> **Исполнителю (агенту):** план самодостаточен. Основание —
+> [ресёрч](../.research/agent-friendly-product-spec-formats.md) (§4, §4.1) и документы самого
+> датасета:
+> - [конституция](constitution.md);
+> - [идея триады idea → plan → state](../archive/ideas/type-naming-and-state-dir.md);
+> - [флоу dev-lifecycle](../flows/agent/dev-lifecycle.md);
+> - [скил code-docs-maintainer](../harness/skills/docs/code-docs-maintainer/SKILL.md).
+>
+> Задачи идут сверху вниз; шаг отмечается чекбоксом в том же коммите, который его делает.
+> **Статус — на согласование.** Задача 0 (удаление `exports/`) решена и может идти сразу.
 
-## Что такое todoc и откуда берётся этот план
+## Зачем редакция 3
 
-Редакция 2 опирается на документы самого датасета, а не на внешние образцы.
+Редакции 1–2 описывали документы о продукте. Владелец просит **систему, в которой агент отлично
+ориентируется по коду**. Поэтому код становится главным объектом, а документы — слоем смысла над
+ним. Мерило системы — 16 типовых вопросов агента (§4.2). Ответ на каждый вопрос:
+- лежит в одном каноническом месте;
+- достаётся 1–3 вызовами существующего CLI;
+- укладывается в ≤6K токенов;
+- проверен: факт — генератором фактов кода (`--check`), смысл — ручной сверкой с кодом и
+  аудитом.
 
-- **Продукт** ([конституция](constitution.md) §1–2, [обзор](../state/01-overview.md)): переносимая
-  папка типизированных файлов и CLI-контракт для агента. Файлы — истина (P1), индекс — производная.
-  Типы, правила и связи — декларативные данные (P3). Измерения `format` / `doc_type` / `dir_type` /
-  `entity_type` / `relation_type` не смешиваются (P4). Запись идёт только review-first (P6).
-  Ответ CLI ограничен по объёму (P7). Связи явные и проверяемые (P9). CLI — контракт, скил —
-  диалог (P11).
-- **Триада папок** ([идея type-naming-and-state-dir](../archive/ideas/type-naming-and-state-dir.md),
-  задача 6 [плана таксономии](../archive/plan/todocignore-state-and-archive-taxonomy.md)):
-  - `idea` — возможное будущее;
-  - `plan` — утверждённый переход;
-  - `state` — факт AS-IS, «только то, что реально работает сегодня».
+Что уже есть и на что система опирается (проверено 2026-12-07):
 
-  Закрытие плана обязано обновить `state/`. На вопрос «как это работает сейчас» агент отвечает
-  через `tree --dir-type state` и `docs search --within …/state`.
-- **Жизненный цикл разработки** ([флоу dev-lifecycle](../flows/agent/dev-lifecycle.md)):
-  `idea-prep` → `folderize` → план → `plan-audit` (дрейф мира) → задачи → `task-exec` (TDD,
-  100% ветвей) → сверка полноты → `doc-sync` → закрытие по фразе владельца → «обнови `state/`, HOME
-  и счётчики».
-- **Движок изменений** (`change open|validate|apply|verify|archive|revert`,
-  `src/todoc/application/changes.py`) уже есть. В папке `changes/<id>/` лежат `proposal.md`,
-  `tasks.md` и дельты `doc_type: delta` с операциями `## ADDED|MODIFIED|REMOVED: <якорь>`.
-  - `validate` проверяет применимость дельты к живому файлу: цель существует, якорь найден,
-    `base_hash` совпал.
-  - `apply` выполняет bundle-транзакцию.
-  - `verify` детерминированно проверяет три измерения:
-    - completeness — задачи закрыты;
-    - correctness — якоря дельт есть в цели;
-    - coherence — новых диагностик нет.
-- **Дрейф** ловит `stale`. Документ с якорем `derived_from` на `#/facts` записи `code_module`
-  становится устаревшим, когда `gen_code_docs.py` обновляет факты после изменения кода.
-- **Навигация уже есть в CLI:** `tree`, `docs tree|list|search|read --section`, `explain-path`,
-  `types prompt`, `relations tree --from requirement:… --depth 2`. Последний вызов уже показывает
-  путь «требование → capability → модули `implements` → тесты `verifies`».
-
-**Что не так сейчас** (срез 2026-12-07, проверено по индексу):
-1. `state/` содержит непроверенное и чужое:
-   - `11-known-issues` — ручная копия реестра багов;
-   - `15-benchmark` — результат измерения (это аудит);
-   - `16-leftovers-report` — TO-BE (это план или идеи).
-   - Есть и прямой дрейф: заголовок `03-cli-reference` говорит «27 команд», а листовых команд 108.
-2. Второй канон AS-IS — `specs/`: 14 спек в статусе `draft` и 71 запись `requirement` в статусе
-   `proposed`. Их собрали скрипты `mkspec.py`/`importdocs.py`, по коду их никто не сверял.
-3. В `plan/` лежат не планы: `constitution`, `competitive_analysis`, `implementation_plan`.
-4. Шесть `user/explanation/*` имеют `doc_type: state_doc`, но лежат вне `state/`.
-5. Аудиты разбросаны:
-   - `archive/audits/` без типа папки;
-   - `.research/comparative-audit.md`;
-   - `archive/plan/audit-implementation.md` с `doc_type: audit_report` в папке `plan`.
-
-   Типа папки `audit` нет.
-6. Тип папки не может ограничить допустимые типы документов: в описателе `dir_type` нет такого
-   ключа (`descriptors.py:110`). Поэтому правило «в `state` только `state_doc`» ничем не
-   проверяется.
-
-## Решения владельца (редакция 1 → 2)
-
-| # | Вопрос | Решение |
+| Есть | Сколько (todoc / skill-manager / session-mining) | Чего не хватает |
 |---|---|---|
-| П1 | Что делать со `state/` | Слои папок `idea` → `plan` → `state` + `research` + `audit` (§4.1). В `state` — только реализованное и сверенное с кодом. |
-| П2 | Откуда берутся записи `requirement` | **Без генератора.** Агент пишет и проверяет требования руками по коду, CLI и тестам. Результат сверки фиксирует аудит. |
-| П3 | Ревизия требования | **Да.** Поле `rev`; рост `rev` инвалидирует рёбра `implemented_by`/`verifies` со старой ревизией. |
-| П4 | Ссылки тестов и кода | **Да.** Маркер `@pytest.mark.req("<id>", rev=N)` у теста или модуля тестов, `targets:` у спеки. |
-| П5 | Строгость покрытия | **Одинаково для всех проектов, полное покрытие, `error`.** Профилей нет. |
-| П6 | Точки входа | **Нет `INDEX.md` и нет перекройки AGENTS.md** — навигация через CLI. Найденные пробелы CLI оформляются баг-репортами. Скил `todoc-navigate` — только последовательность вызовов CLI (В4). |
-| П7 | Обязательность `change` | Выведено из документации (§4.6): поведение меняется через план; в `state` оно попадает только дельтой `change`, которая применяется после кода и тестов. |
+| `code_module`: путь, слой, LOC, sha, публичные имена, внутренние импорты, тест-файлы + ручные `responsibility`/`invariants`/`gotchas` | 93 / 30 / 21; у двух пакетов ручные поля пусты (51) | сигнатур и вида символа, обратных импортов, внешних импортов, ссылок на владельца-capability |
+| `cli_command`: argv, параметры, эффект + ручной `purpose` | 108 / 23 / 13; у пакетов `purpose` пуст (36) | обработчика и вызываемых функций приложения, кодов, которые команда выдаёт, тестов, которые её вызывают |
+| `diagnostic_code`: код, `emitted_in` по файлам + ручные `cause`/`fix` | 387 / 66 / 32; у пакетов `cause`/`fix` пусты (98) | функции, которая выдаёт код |
+| `config_option`: имя, `read_in` | 37 / 1 / 1; `effect` пуст у всех (39) | смысла настройки |
+| `test_suite`: путь, число тестов, импорты | 160 / 20 / 9; без `verifies` — 80 / 20 / 9 | имён тестов, маркеров требований, вызываемых команд |
+| `capability` + `spec_doc` + `requirement` | 14 спек `draft`, 71 требование `proposed`; у пакетов нет | сверки с кодом (пример расхождения — §4.11), владения файлами |
+| `module_doc` (вид записи, генерируется) | 93 / 30 / 21 | — |
+| Слои архитектуры | только проза (`architecture/system-architecture.md`, `state/02`) | машинных правил импорта |
+| Навигация CLI | `tree`, `docs search/read`, `records read/query`, `relations tree`, `explain-path` | фильтров рёбер по типу и направлению, входа по пути файла |
 
-**Открытые вопросы к владельцу:**
+## Принятые решения
 
-| # | Вопрос | Варианты | Рекомендация |
-|---|---|---|---|
-| В1 | Где живут спеки возможностей | **A.** Внутри `state`: `state/<capability>/spec.md`; тип папки `specs` выводится из оборота. **B.** `specs/` остаётся отдельной папкой, но подчиняется тем же правилам, что `state` | **A**: один дом для AS-IS. Спека — нормативная часть того же факта |
-| В2 | Куда переносить не-планы из `plan/` | `competitive-analysis` → `.research/`; `constitution` → зарезервированная папка `constitution/`; `implementation-plan` (план MVP) → `archive/plan/`, если MVP закрыт | как в варианте; архив — только по фразе владельца |
-| В3 | Куда уходят TO-BE-фразы, не подтверждённые кодом при сверке | **A.** Удаляются, а в аудите остаётся строка с основанием. **B.** Уходят в идею или в план (`proposed`-требование в дельте `change`) | **B**, если это ещё нужно продукту; иначе **A** |
-| В4 | Скил `todoc-navigate` | **A.** Нужен: 5–7 шагов CLI под типовые вопросы. **B.** Не нужен: хватит раздела в `agent-contract` | **A**, коротко |
+| # | Решение | Источник |
+|---|---|---|
+| П1 | Слои папок `idea` → `plan` → `state` + `research` + `audit`; в `state` — только реализованное и сверенное с кодом | владелец |
+| П2 | Требования и смысловые поля — **руками** агентом по коду, CLI и тестам; генератор пишет только факты кода | владелец |
+| П3 | `rev` у требования; рост `rev` инвалидирует рёбра реализации и проверки | владелец |
+| П4 | `@pytest.mark.req("<id>", rev=N)` в тестах, `targets:` у capability | владелец |
+| П5 | Полнота карты — одно правило для всех проектов, уровень `error`, без профилей | владелец |
+| П6 | Без `INDEX.md` и без перекройки AGENTS.md; навигация — CLI; пробелы CLI — баг-репорты и общие опции CLI | владелец |
+| П7 | Новое поведение — через план; в `state` оно попадает только применённой после кода дельтой `change` (§4.9) | выведено из флоу и движка `change` |
+| В1 | Спеки живут в `state/<capability>/spec.md`; тип папки `specs` выводится из оборота | рекомендация, принята по умолчанию |
+| В2 | `competitive-analysis` → `.research/`; `constitution` → `constitution/`; `implementation-plan` → `archive/plan/` только по фразе владельца | рекомендация, принята по умолчанию |
+| В3 | Не подтверждённое кодом при сверке → в идею или план, если нужно продукту; иначе удаляется со строкой в аудите | рекомендация, принята по умолчанию |
+| В4 | Скил `todoc-navigate` — короткий, только рецепты CLI из §4.2 | рекомендация, принята по умолчанию |
+
+Решения В1–В4 владелец может отменить до старта задачи 1.
 
 ## 1. Критерии успеха
 
-1. **Слои папок.** Типы папок `idea`, `plan`, `state`, `research`, `audit` и `archive` имеют
-   содержательные описания. Каждый тип объявляет `allowed_doc_types`. `validate` даёт `error`
-   `folder.doc_type_not_allowed` на документ чужого типа. В todoc таких нарушений 0.
-2. **State = только проверенное.** В папках `state` нет статусов `draft` и `proposed`.
-   - У каждого `state_doc` и `spec_doc` в `state` есть блок `verified` (коммит, дата, аудит) и якоря
-     `derived_from` на факты модулей, которые он описывает.
-   - У каждого `active`-требования есть `verified` с текущим `rev`.
-   - `stale` по `state` = 0.
-3. **Ручная сверка.** Каждое из 71 требования и каждый документ `state/` сверены руками. Итог лежит
-   в аудите `audits/state-verification-2026-12.md`: строка на каждое утверждение (вердикт,
-   доказательство «код / тест / проба CLI», действие).
-4. **Трассировка (П3, П4).** У 100% `active`-требований есть рёбра `implemented_by` (модуль или
-   команда) и `verified_by` (тест с маркером `req` того же `rev`). Рост `rev` без обновления рёбер
-   даёт `error` `requirement.revision_mismatch`.
-5. **Полное покрытие одинаково для всех (П5).** `validate --all` даёт `error` в каждом проекте:
-   - на `active`-требование без реализации или теста;
-   - на `code_module` или `cli_command` без `active`-требования;
-   - на `test_suite` без маркера `req`.
-
-   В todoc, skill-manager и session-mining нарушений 0. В проектах без кода (core, shop-demo)
-   правило выполняется тривиально.
-6. **Изменения через `change` (П7).** Флоу `dev-lifecycle` и скилы `todoc-plan`,
-   `todoc-transitions` описывают путь из §4.6. Закрытие плана, который меняет поведение, без
-   применённой дельты в `state` даёт `error` `plan.state_not_updated`.
-7. **Экспорты.** Ни одного каталога `exports/`, тип `export` удалён, `interop export` по
-   умолчанию пишет в stdout.
-8. **Навигация CLI.** Бенчмарк ориентации (задача 9) — 10/10 вопросов только вызовами CLI, ≤3
-   вызова и ≤6K токенов на вопрос.
+1. **16 вопросов (§4.2) — 16/16** в бенчмарке ориентации (задача 11): только вызовы CLI, ≤3
+   вызова и ≤6K токенов на вопрос, ответ совпадает с эталоном, сверенным по коду.
+2. **Карта кода полная** (§4.7, правила M1–M12). `validate --all` даёт 0 нарушений в каждом
+   проекте; правила включены как `error` и одинаковы везде.
+3. **Факты свежие.** `gen_code_docs.py all --check` чисто; факты v2 (§4.4) есть у всех записей
+   todoc, skill-manager и session-mining.
+4. **Смысл проверен.** Каждое требование, каждая ручная запись и каждый документ `state` имеют
+   блок `verified`. Аудиты сверки лежат в `audits/` трёх проектов. `stale` = 0.
+5. **Слои папок** (§4.3) объявляют `allowed_doc_types`; `folder.doc_type_not_allowed` = 0.
+6. **Архитектура исполняема.** `state/architecture/layers.json` задаёт разрешённые импорты.
+   `architecture.layer_violation` = 0.
+7. **Изменения через `change`** (§4.9) описаны во флоу и скилах. Закрыть план без обновления
+   `state` нельзя: `plan.state_not_updated`.
+8. **Экспорты удалены:** ни одного `exports/`, нет типа `export`, `interop export` пишет в stdout.
 9. **Гейт зелёный:**
    - `validate` 0, linkcheck 0, `stale` 0 ×5;
    - `gen … --check` чисто;
@@ -136,394 +91,572 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 ## 2. Вне скоупа
 
-- Генерация требований или спек из кода и обратно (spec-as-source). Текст требований пишет агент
-  руками (П2). `gen_code_docs.py` по-прежнему пишет только факты кода: команды, коды, модули,
-  настройки, тесты.
-- `INDEX.md`, llms.txt-карты и перекройка AGENTS.md/HOME (П6).
-- Профили строгости по проектам (П5).
-- Формальные DSL (SDoc, ReqIF, Structurizr DSL). Диаграммы остаются Mermaid.
-- Веб-панель — отдельный план `web-panel-php-js-over-cli.md`.
+- Генерация требований, спек или смысловых полей (П2). spec-as-source.
+- Номера строк в фактах: агент получает строку через `rg` по квалифицированному имени (§4.1, п. 3).
+- Граф вызовов на уровне каждой функции (полный call graph) и типовой анализ. Фиксируются только
+  импорты, обработчики команд, вызовы из обработчиков и места выдачи кодов.
+- Эмбеддинги и семантический поиск по коду (`plan/after/search-embeddings-vector.after.md`).
+- `INDEX.md`, llms.txt-карты, перекройка AGENTS.md/HOME (П6).
+- Веб-панель (отдельный план `web-panel-php-js-over-cli.md`).
 
 ## 3. Глобальные ограничения
 
-- Файлы — истина, индекс — производная (ADR-0001). Новые поля и рёбра живут в файлах и проверяются
-  `validate`.
+- Файлы — истина, индекс — производная (ADR-0001). Факты пишет только `gen_code_docs.py`, смысл —
+  только агент или человек. Генератор не трогает ручные поля и наоборот.
 - Запись — review-first (предпросмотр → `--apply --if-hash`) или прямая правка + `sync`.
-- **Гейт всегда зелёный, без временных профилей.** Каждая новая проверка входит одним коммитом с
-  контентом, уже приведённым к ней. Проверка полного покрытия включается последней (задача 8).
-- Нет новых зависимостей; офлайн и детерминизм (ADR-0005).
-- Архивация и терминальные статусы — только по фразе владельца (скил `todoc-transitions`).
-- Документ в `state` правится только по факту кода. Источник правки — аудит (`derived_from` на
-  строку аудита) или применённая дельта `change`.
+- **Гейт всегда зелёный, без временных профилей.** Каждая проверка входит одним коммитом с
+  контентом, уже приведённым к ней. Правила полноты M1–M12 включаются по одному, когда нарушений
+  0 во всех проектах.
+- Новых зависимостей нет (AST — стандартный `ast`); офлайн и детерминизм (ADR-0005).
+- Архивация и терминальные статусы — только по фразе владельца.
+- Документ в `state` правится только по факту кода: из аудита или применённой дельты `change`.
 
 ## 4. Архитектура и файловая карта
 
-### 4.1. Слои папок: вопрос → тип папки → типы документов
+### 4.1. Принципы системы
 
-| Вопрос агента | Тип папки | Где | `allowed_doc_types` | Допустимые статусы |
+1. **Вопрос → одно место → рецепт CLI.** Для каждого типового вопроса заранее известно, где
+   канонический ответ и каким вызовом его взять (§4.2). Дублей нет: остальные места ссылаются.
+2. **Факты генерируются, смысл пишется руками.** Машинное — символы, импорты, обработчики, места
+   выдачи кодов, тесты — извлекает `gen_code_docs.py` через AST. Смысл — ответственность,
+   инварианты, подводные камни, требования, причины и исправления кодов, эффект настроек —
+   пишет агент после чтения кода и сверяет (П2).
+3. **Ссылки по имени, а не по строке.** Факты хранят квалифицированные имена
+   (`todoc.application.move.plan_move`, `todoc.cli.docs_move`). Строку агент находит через
+   `rg -n "def plan_move"`. Так факты не меняются при каждой правке соседнего кода.
+4. **Ребро объявляется один раз.** Ручные рёбра — в записях и fm документов. Рёбра из фактов
+   строит индекс по указателю, объявленному в реестре связей (`fact_source`, §4.6). Обратные рёбра
+   сшиваются автоматически.
+5. **Всё проверяется:**
+   - полнота — правилами `validate` (§4.7);
+   - свежесть фактов — `gen … --check`;
+   - свежесть смысла — якорями `derived_from` на `#/facts` и `stale`;
+   - правдивость — аудитом и `rev`.
+6. **`state` = только проверенное** (§4.3).
+7. **Ограниченные ответы** (P7). Одна карточка записи — не больше ~2K токенов; длинное — через
+   `--fields`, `--section` и курсоры.
+8. **Без новых хранилищ:** всё лежит в файлах датасета и в пересобираемом индексе.
+
+### 4.2. Вопросы агента → где ответ → вызов CLI
+
+`P` — проект (`--project P` или `TODOC_PROJECT=P`). Знак † отмечает общие опции, которые
+добавляет задача 3 (§4.10): `relations tree --edge-type/--direction/--from-path` и вложенные
+`--fields` у `records read`. Остальные вызовы работают уже сейчас.
+
+| # | Вопрос | Канонический ответ | Вызов CLI |
+|---|---|---|---|
+| Q1 | Что это за продукт, из каких возможностей? | `state/README.md` + записи `capability` | `records list --entity-type capability --fields record_id,title,summary` |
+| Q2 | Где в коде возможность X? | `capability.targets` → модули; `entry_points` → команды | `relations tree --from capability:P-X --edge-type owns\|exposes --depth 1` † |
+| Q3 | Что делает команда, где обработчик, что она вызывает? | `cli_command`: `purpose`, `facts.handler`, `facts.calls`, `facts.emits` | `records read --id cli_command:P-docs-move --fields purpose,facts.handler,facts.calls,facts.emits` † |
+| Q4 | Где определён символ S и что он делает? | `code_module.facts.symbols[]` (имя, вид, сигнатура, первая строка докстроки) | `docs search --query S --within projects/P/records/code_modules` → `records read --fields facts.symbols` † → `rg -n` |
+| Q5 | Что модуль обещает, что в нём опасно? | `code_module`: `responsibility`, `invariants`, `gotchas`, `extension` | `records read --id code_module:… --fields responsibility,invariants,gotchas,extension` † |
+| Q6 | Что система ДОЛЖНА делать в X? | `state/<cap>/spec.md` (требования SHALL + сценарии) | `docs read --id <спека> --section Требования` |
+| Q7 | Чем реализовано и чем проверено требование R? | рёбра `implemented_by`, `verified_by` | `relations tree --from requirement:R --edge-type implemented_by\|verified_by` † |
+| Q8 | Что сломается, если поменять файл F? | обратные импорты, тесты, требования, команды, устаревающие документы | `relations tree --from-path F --direction in --edge-type imports\|tests\|implements\|calls\|derived_from --depth 3` † |
+| Q9 | Какие тесты запустить после правки F? | `test_suite` с ребром `tests` на F и его обратные импорты + тесты требований F | тот же вызов, `--entity-type test_suite` †; `next_actions` содержит argv `pytest` |
+| Q10 | Откуда код диагностики и как его чинить? | `diagnostic_code`: `facts.emitted_by`, `cause`, `fix` | `records read --id diagnostic_code:P-move-target-exists` |
+| Q11 | Что делает настройка и где она читается? | `config_option`: `effect`, `facts.read_by` | `records read --id config_option:…` |
+| Q12 | Почему так сделано? | ADR, ребро `decided_by` от capability, требования или модуля | `relations tree --from <id> --edge-type decided_by` † → `docs read --id <adr>` |
+| Q13 | Какие правила слоёв нельзя нарушать? | `state/architecture/layers.json` + arc42 | `docs read --id <layers>`; нарушения — `validate --all` |
+| Q14 | Как правильно добавить команду, код, настройку, тип или модуль? | рецепты `howto` с `audience: developer` (примеры проверяет doctest-харнесс) | `docs list --doc-type howto --attribute audience developer --fields id,title` |
+| Q15 | Что сейчас меняется рядом (конфликты)? | планы и `change` с `covers` на capability или требование | `relations tree --from capability:P-X --edge-type covered_by` † |
+| Q16 | Что известно сломанным в этой области? | `bug_report` с ребром `affects` | `relations tree --from code_module:… --edge-type affected_by` † |
+
+Рецепты Q1–Q16 — содержимое скила `todoc-navigate` (В4) и раздела «Навигация» в
+`notes/agent-contract.md`. Если вопрос не решается за ≤3 вызова, это пробел системы: баг-репорт
+или правка рецепта.
+
+### 4.3. Слои папок и устройство `state`
+
+| Тип папки | Где | `allowed_doc_types` | Статусы | Вопрос |
 |---|---|---|---|---|
-| Что можно сделать потом? | `idea` | `ideas/`, `ideas/<slug>/` | `idea` | `captured`, `planned`, `in_progress` (терминальные → `archive/`) |
-| Что утверждено к переходу и как его делать? | `plan` | `plan/`, `ideas/<slug>/plan/` | `plan`, `after_plan`, `roadmap` | `active`, `in_progress`, `deferred` (терминальные → `archive/`) |
-| Как система работает **сейчас**? | `state` | `state/`, `state/<capability>/` | `state_doc`, `spec_doc` (В1=A) | `active`, `deprecated` |
-| Что известно снаружи, какие есть варианты? | `research` | `.research/` | `research_report`, `research_note`, `competitive_analysis` | любые; `done` не архивируется — это справка |
-| Совпадает ли факт с кодом, планом, критериями? | `audit` (**новый**) | `audits/`, `<папка-домен>/audits/` | `audit_report` | `active`, `done` |
-| Что сделано и закрыто? | `archive` | `archive/` | любые | терминальные |
+| `idea` | `ideas/`, `ideas/<slug>/` | `idea` | `captured`, `planned`, `in_progress` | что можно сделать потом |
+| `plan` | `plan/`, `ideas/<slug>/plan/` | `plan`, `after_plan`, `roadmap` | `active`, `in_progress`, `deferred` | что утверждено к переходу |
+| `state` | `state/` и всё под ним | `state_doc`, `spec_doc`, `architecture_doc` | `active`, `deprecated` | как работает **сейчас** |
+| `research` | `.research/` | `research_report`, `research_note`, `competitive_analysis` | любые | что известно снаружи |
+| `audit` (**новый**) | `audits/` на любой глубине | `audit_report` | `active`, `done` | совпадает ли факт с кодом |
+| `archive` | `archive/` | любые | терминальные | что закрыто |
 
-Остальные типы папок (`specs` — до решения В1, `architecture`, `adr`, `user`, `references`,
-`code`, `bugs`, `reports`, `changes`, `flows`, `glossary` …) не меняются. `allowed_doc_types` они
-получают тем же механизмом, но только из фактического состава. Это отдельный шаг задачи 1.
+Терминальные статусы `idea` и `plan` уводят документ в `archive/`. JSON-записи (`entity_type`)
+ключом `allowed_doc_types` не ограничиваются.
 
-**Правило `state`:**
-1. Только `active` или `deprecated`. Документ или требование, не сверенное с кодом, в `state` не
-   попадает.
-2. У каждого документа блок fm `verified`:
-   `verified: {commit: <sha>, date: <YYYY-MM-DD>, by: <агент|человек>, audit: "doc:…#строка"}`.
-3. У каждого документа якоря `derived_from` на `#/facts` модулей (`code_module`), которые он
-   описывает. Когда код меняется, `gen_code_docs.py` обновляет факты, `stale` помечает документ, и
-   агент сверяет его заново. Так работает инвалидация без генератора.
-4. Секции `state_doc`: `## Назначение`, `## Реализованное поведение`, `## Контракты и инварианты`
-   (по идее type-naming). Секции `spec_doc` — §4.2.
+```
+projects/<slug>/state/
+  README.md                    state_doc: продукт, таблица возможностей (Q1)
+  architecture/
+    arc42.md                   architecture_doc: контекст, слои, поток данных (из architecture/ и state/02)
+    layers.json                машинные правила импорта (Q13, правило M11)
+  <capability>/
+    spec.md                    spec_doc v3: назначение, требования SHALL + сценарии (Q6)
+    <тема>.md                  state_doc: как устроена возможность (по необходимости)
+```
 
-**Правило `audit`.** Отчёт аудита — снимок проверки на коммит. Обязательные секции:
-- `## Охват и метод` — что сверяли, на каком коммите, какими командами;
+**Контракт `state`** (для всего под `state/`):
+1. Только `active` или `deprecated`.
+2. В fm блок
+   `verified: {commit: <sha>, date: <YYYY-MM-DD>, by: agent|human, audit: "doc:…"}`.
+3. Якоря `derived_from` на `#/facts` модулей, о которых документ говорит. Когда код меняется,
+   генератор обновляет факты, `stale` помечает документ, и агент сверяет его заново.
+4. Секции `state_doc`: `## Назначение`, `## Реализованное поведение`, `## Контракты и инварианты`.
+
+**Контракт `audit_report`.** Секции:
+- `## Охват и метод` — коммит, что и какими командами сверяли;
 - `## Вердикт`;
-- `## Находки` — таблица «утверждение | вердикт | доказательство | действие»;
+- `## Находки` — таблица «утверждение | вердикт | доказательство (код / тест / проба CLI) |
+  действие»;
 - `## Действия`.
 
-Секции аудита реализации старого формата (P0/P1/P2) остаются допустимыми через
-`any_of_sections`. Перенос:
-- `archive/audits/*` получает тип папки `audit` внутри архива;
-- `.research/comparative-audit.md` уходит в `audits/`;
-- `15-benchmark` уходит в `audits/benchmark.md`.
+Старый формат (P0/P1/P2) остаётся допустимым через `any_of_sections`.
 
-### 4.2. Формат `spec_doc` v3 (руками, без генератора)
+ADR остаются в `adr/`: решения — история с `supersedes`, а не факт AS-IS. Пользовательские
+документы `user/` описывают использование; их примеры проверяет doctest-харнесс.
+
+### 4.4. Карта кода: факты v2 (генерирует `gen_code_docs.py`, AST)
+
+Все факты детерминированы и проверяются `gen … --check`. Новые поля:
+
+| Запись | Новые факты | Как извлекаются |
+|---|---|---|
+| `code_module` | `symbols[]`: `{name, qualname, kind: class\|function\|const, public, signature, doc}`; `imported_by[]`; `imports_external[]`; `defines_commands[]` | верхнеуровневые `def`/`class`/присваивания, `public` по `__all__` или отсутствию `_`; сигнатура — `ast.unparse` аргументов и аннотации результата; `doc` — первая строка докстроки; `imported_by` — обратный индекс `imports_internal`; `imports_external` — корни внешних импортов (`click`, `pathspec` …) |
+| `cli_command` | `handler: {module, function}`; `calls[]`: квалифицированные имена функций приложения; `emits[]`: коды в теле обработчика | декорированная функция `@<group>.command(...)`; импорты внутри тела обработчика (`from todoc.application.move import plan_move`) и использованные имена; строковые литералы, совпавшие с каталогом кодов |
+| `diagnostic_code` | `emitted_by[]`: `module.function` (вместо одних файлов) | литерал кода внутри тела функции |
+| `config_option` | `read_by[]`: `module.function` | литерал имени внутри тела функции |
+| `test_suite` | `tests[]`: `{name, reqs: [{id, rev}], commands: [["docs","move"], …]}` | функции `test_*`; маркеры `req` у функции и `pytestmark`; последовательности строковых литералов в вызовах, совпавшие с путями команд из записей `cli_command` |
+
+Пример факта `code_module` (сокращено):
+
+```json
+{
+  "record_id": "code_module:todoc-application-move",
+  "facts": {
+    "path": "src/todoc/application/move.py", "layer": "application", "loc": 410,
+    "symbols": [
+      {"name": "plan_move", "qualname": "todoc.application.move.plan_move", "kind": "function", "public": true,
+       "signature": "(ctx: DatasetContext, *, source: str | None = None, doc_id: str | None = None, target: str, keep_id: bool = False, pin_type: bool = False) -> MovePlan",
+       "doc": "Build a read-only move plan with link rewrites."},
+      {"name": "apply_move", "qualname": "todoc.application.move.apply_move", "kind": "function", "public": true, "signature": "(ctx, plan, *, if_plan_hash: str, …)", "doc": "…"}
+    ],
+    "imports_internal": ["code_module:todoc-application-move-rewrite", "code_module:todoc-application-write"],
+    "imported_by": ["code_module:todoc-cli", "code_module:todoc-application-folderize"],
+    "imports_external": [],
+    "test_files": ["tests/unit/test_move.py", "tests/unit/test_move_guards.py"]
+  },
+  "responsibility": "…", "invariants": ["…"], "gotchas": ["…"], "extension": "…",
+  "verified": {"commit": "…", "date": "…", "by": "agent", "audit": "doc:projects/todoc/audits/state-verification-2026-12.md"}
+}
+```
+
+Сигнатура и `doc` в примере показывают формат, а не точные значения. Значения пишет генератор.
+
+### 4.5. Смысловой слой (руками, сверяется с кодом)
+
+| Где | Ручные поля | Правило |
+|---|---|---|
+| `capability` v2 | `title`, `summary`, `spec_path` (в `state`), **`targets`** (glob-ы файлов, которыми capability владеет), **`entry_points`** (команды), `status`, `verified` | каждый файл кода принадлежит ровно одной capability (M1); общая инфраструктура — capability `P-platform` |
+| `code_module` | `responsibility` (одна фраза: зачем модуль), `invariants[]`, `gotchas[]`, `extension` (как правильно расширять), `verified` | заполнено у каждого модуля (M3) |
+| `cli_command` | `purpose`, `examples[]` (исполняет doctest-харнесс), `verified` | у каждой команды (M4) |
+| `diagnostic_code` | `cause`, `fix` | у каждого кода (M6) |
+| `config_option` | `effect`, `default` | у каждой настройки (M7) |
+| `requirement` v2 | `title`, `statement` (= тело секции спеки), `rev`, `status`, `priority`, `kind`, `verified`; рёбра `belongs_to`, `implemented_by` (модуль или команда, с `rev`), `refines`, `decided_by` | §4.5.1 |
+| `spec_doc` v3 | §4.5.2 | — |
+| `term` | `code_names[]` — имена классов и функций, которые воплощают термин | имя существует в `facts.symbols` (M12) |
+| `state/architecture/layers.json` | слои и разрешённые импорты | §4.5.3 |
+| fm документов | `relations:` (типизированные рёбра), `covers:` (у планов и `change`) | §4.6 |
+
+#### 4.5.1. Запись `requirement` v2
+
+```json
+{
+  "record_id": "requirement:todoc-move-folderize-001",
+  "entity_type": "requirement",
+  "title": "перенос с пересчётом ссылок",
+  "capability": "capability:todoc-move-folderize",
+  "statement": "`docs move` SHALL без `--apply` возвращать предпросмотр с `plan_hash`, …, а применять только с `--apply --if-hash`.",
+  "rev": 1, "status": "active", "priority": "P1", "kind": "functional",
+  "source_path": "projects/todoc/state/move-folderize/spec.md",
+  "verified": {"commit": "…", "date": "…", "by": "agent", "audit": "doc:projects/todoc/audits/state-verification-2026-12.md"},
+  "relations": [
+    {"type_id": "belongs_to", "target": {"kind": "record", "id": "capability:todoc-move-folderize"}},
+    {"type_id": "implemented_by", "target": {"kind": "record", "id": "cli_command:todoc-docs-move"}, "rev": 1},
+    {"type_id": "implemented_by", "target": {"kind": "record", "id": "code_module:todoc-application-move"}, "rev": 1}
+  ]
+}
+```
+
+Проверки:
+- `requirement.statement_drift` — `statement` ≠ тело секции в спеке;
+- `requirement.revision_mismatch` — ребро или маркер теста с другим `rev`;
+- `requirement.state_mismatch`:
+  - `active` разрешён только при `source_path` под `state`;
+  - `proposed` — только в дельте `change`, идее или плане.
+
+Поле `acceptance` удаляется: проверку указывает маркер в тесте.
+
+#### 4.5.2. Формат `spec_doc` v3
 
 ```markdown
 ---
-id: doc:projects/todoc/state/write-sync/spec.md
 doc_type: spec_doc
-status: active                       # в state только active | deprecated
-capability: capability:todoc-write-sync
-targets: ["src/todoc/application/write_plan.py", "src/todoc/application/sync.py"]  # владение кодом (П4)
-verified: {commit: 1a2b3c4, date: 2026-12-10, by: agent, audit: "doc:projects/todoc/audits/state-verification-2026-12.md"}
-derived_from: ["code_module:todoc-application-sync#/facts"]
+status: active
+capability: capability:todoc-move-folderize
+verified: {commit: …, date: …, by: agent, audit: "doc:projects/todoc/audits/state-verification-2026-12.md"}
+derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts@sha256:…"]
 ---
-# Write & sync
+# Move & folderize
 
 ## Назначение
-Одна-две фразы: зачем эта возможность.
+Одна-две фразы: зачем возможность.
 
 ## Требования
 
-### Requirement: todoc-write-sync-001 — предпросмотр по умолчанию
-Пишущие команды SHALL без `--apply` возвращать предпросмотр с хешем плана и ничего не менять.
+### Requirement: todoc-move-folderize-001 — перенос с пересчётом ссылок
+`docs move` SHALL без `--apply` возвращать предпросмотр с `plan_hash` и ничего не менять, …
 
 #### Scenario: предпросмотр не пишет
-- **WHEN** агент вызывает `docs new` без `--apply`
-- **THEN** ответ содержит `plan_hash`, а файлы датасета не меняются
+- **WHEN** агент вызывает `docs move --from a.md --to b.md`
+- **THEN** ответ содержит `plan_hash`, файлы датасета не меняются, `next_actions` содержит argv с `--apply --if-hash`
 
 ## Не цели
 ## Открытые вопросы
 ```
 
-- Заголовок требования начинается с id записи `requirement:<id>`. При переименовании заголовка id
-  не меняется.
-- Требование описывает одно поведение. В нём есть SHALL/MUST и минимум один `#### Scenario:`
-  WHEN/THEN, описание — не длиннее 500 символов.
-- Отдельных секций «Сценарии», «Пользовательские истории» и «Критерии успеха» нет. Истории и
-  критерии — материал плана, а не факта.
-- Спеку переводит из v2 в v3 агент вручную, во время сверки (задача 4). Скрипта миграции нет.
+Правила формата:
+- заголовок требования начинается с id записи;
+- одно поведение на требование;
+- в требовании SHALL/MUST, описание ≤500 символов, минимум один `#### Scenario:` WHEN/THEN.
 
-### 4.3. Запись `requirement` v2 (руками)
+Пользовательские истории и критерии успеха — материал плана, в `state` их нет. Владение кодом и
+интерфейсы спека не перечисляет: они берутся из `capability.targets` и графа (Q2).
 
-Новые поля:
-- `rev` — целое число, начальное значение 1;
-- `verified` — как в §4.2;
-- обязательное поле `statement`.
+#### 4.5.3. Исполняемые правила слоёв `layers.json`
 
-Ручные рёбра в `relations`:
-- `belongs_to` → capability;
-- `implemented_by` → `code_module:…` / `cli_command:…` с `rev`;
-- `refines` → requirement;
-- `decided_by` → `adr`.
+```json
+{
+  "schema_version": 1,
+  "layers": {
+    "cli":          {"paths": ["src/todoc/cli.py"], "may_import": ["*"]},
+    "sdk":          {"paths": ["src/todoc/sdk/**"], "may_import": ["application", "domain", "output", "errors"]},
+    "application":  {"paths": ["src/todoc/application/**"], "may_import": ["domain", "ports", "adapters", "typing_system", "errors", "composition", "service"], "forbid_external": ["click"]},
+    "domain":       {"paths": ["src/todoc/domain/**"], "may_import": ["errors"], "forbid_external": ["click"]},
+    "adapters":     {"paths": ["src/todoc/adapters/**"], "may_import": ["domain", "ports", "errors"]}
+  }
+}
+```
 
-Тексты `acceptance` удаляются: тесты указывают на требование маркером (§4.4).
+Значения в примере показывают формат. Настоящие слои и разрешения агент выводит из фактического
+кода при сверке. Существующие нарушения либо чинятся, либо фиксируются явным исключением
+`exceptions: [{module, imports, reason, adr}]`. `validate` проверяет `facts.imports_internal` и
+`imports_external` каждого модуля по правилам (M11).
 
-Проверки `validate`:
-- `requirement.statement_drift`: `statement` не совпадает с телом секции требования в спеке.
-  Правка текста без правки записи невозможна.
-- `requirement.revision_mismatch`: ребро `implemented_by` или маркер теста с другим `rev`.
-- `requirement.state_mismatch`:
-  - `active` разрешён только при `source_path` в папке `state`;
-  - `proposed` — только в дельте `change`, идее или плане.
-
-### 4.4. Тесты и код → требования (П4)
-
-- Маркер теста: `@pytest.mark.req("todoc-write-sync-001", rev=1)` у функции или
-  `pytestmark = pytest.mark.req(...)` у модуля тестов. Маркер регистрируется в `pyproject.toml`.
-- Существующий `gen_code_docs.py tests` уже собирает факты о тестах. Он дополнительно пишет
-  литералы маркеров в `facts.tests[].reqs` записи `test_suite`. Это факт кода, а не генерация
-  требований.
-- `validate` строит из этих фактов рёбра `verified_by` и проверяет:
-  - id существует;
-  - `rev` совпадает;
-  - требование `active`.
-- `targets:` у спеки — ручное владение файлами. `validate` проверяет, что файлы существуют и каждый
-  `code_module` из `targets` есть в `implemented_by` хотя бы одного требования capability.
-
-### 4.5. Реестр связей v2 и рёбра из Markdown
+### 4.6. Связи v2
 
 Каждый `relation_type/type.json` получает поля:
 - `inverse` — имя обратного ребра;
-- `source_types` и `target_types` — допустимые типы концов;
-- `target_condition` — условие валидности, например `status != deprecated`.
+- `source_types` и `target_types`;
+- `target_condition` — например, `status == active`;
+- `fact_source` — для рёбер из фактов: тип записи и JSON Pointer.
 
-Индекс сшивает обратные рёбра; `relations tree` показывает обе стороны под их именами. Новые
-типы связей:
-- `refines`;
-- `explains`;
-- `decided_by`;
-- `covers`;
-- `implemented_by` — обратное к `implements`;
-- `verified_by` — обратное к `verifies`.
+Индекс строит и сшивает обратные рёбра.
 
-Блок fm `relations:` в Markdown даёт типизированные рёбра с `source_path *.md`:
+| Ребро | Обратное | Источник → цель | Откуда |
+|---|---|---|---|
+| `owns` | `owned_by` | capability → code_module | `capability.targets` (glob → модули) |
+| `exposes` | `exposed_by` | capability → cli_command | `capability.entry_points` |
+| `belongs_to` | `has_part` | requirement → capability | вручную |
+| `implemented_by` | `implements` | requirement → code_module, cli_command (с `rev`) | вручную |
+| `verified_by` | `verifies` | requirement → test_suite (с `rev`) | `fact_source: test_suite /facts/tests/*/reqs` |
+| `imports` | `imported_by` | code_module → code_module | `fact_source: code_module /facts/imports_internal` |
+| `tests` | `tested_by` | test_suite → code_module | `fact_source: test_suite /facts/imports_internal` |
+| `invokes` | `invoked_by` | test_suite → cli_command | `fact_source: test_suite /facts/tests/*/commands` |
+| `handled_by` | `handles` | cli_command → code_module | `fact_source: cli_command /facts/handler/module` |
+| `calls` | `called_by` | cli_command → code_module | `fact_source: cli_command /facts/calls` (имя → модуль) |
+| `emits` | `emitted_by` | code_module → diagnostic_code | `fact_source: diagnostic_code /facts/emitted_by` |
+| `reads` | `read_by` | code_module → config_option | `fact_source: config_option /facts/read_by` |
+| `refines` | `refined_by` | requirement → requirement | вручную |
+| `decided_by` | `decides` | capability, requirement, code_module → adr, decision | вручную / fm `relations:` |
+| `explains` | `explained_by` | state_doc, architecture_doc, howto → capability, requirement, code_module | fm `relations:` |
+| `documents` | `documented_by` | howto, troubleshooting → cli_command, diagnostic_code | fm `relations:` |
+| `covers` | `covered_by` | plan, change, task → capability, requirement, idea | fm `covers:` |
+| `affects` | `affected_by` | bug_report → code_module, cli_command, capability | fm `relations:` |
+| `supersedes`, `depends_on`, `derived_from`, `fixes` | как сейчас + обратные | без изменений | — |
+
+Блок fm в Markdown:
 
 ```yaml
 relations:
-  - {type: explains, target: "requirement:todoc-write-sync-001"}
+  - {type: explains, target: "capability:todoc-move-folderize"}
+  - {type: affects, target: "code_module:todoc-application-move"}
 ```
 
-Поле fm `covers:` у плана и `change` превращается в рёбра `covers`. Поле `related:` остаётся
-нетипизированной навигацией.
+### 4.7. Полнота карты: единые правила (все проекты, `error`)
 
-### 4.6. Изменение поведения (П7), выведено из флоу и движка `change`
+| # | Правило | Код |
+|---|---|---|
+| M1 | Каждый файл кода принадлежит ровно одной capability (`targets`) | `map.file_unowned`, `map.file_multi_owned` |
+| M2 | Каждая команда входит в `entry_points` ровно одной capability | `map.command_unowned` |
+| M3 | У каждого модуля есть `responsibility`; `invariants`, `gotchas` и `extension` — по сверке, пустой список допустим, если указан `verified` | `map.module_intent_missing` |
+| M4 | У каждой команды есть `purpose`, хотя бы один тест вызывает её (`invoked_by`), и хотя бы одно требование её реализует | `map.command_purpose_missing`, `map.command_untested`, `map.command_unspecified` |
+| M5 | У каждого `active`-требования есть `implemented_by` и `verified_by` текущего `rev` | `map.requirement_uncovered`, `requirement.revision_mismatch` |
+| M6 | У каждого кода диагностики есть `cause` и `fix` | `map.diagnostic_undocumented` |
+| M7 | У каждой настройки есть `effect` | `map.config_effect_missing` |
+| M8 | Каждый `test_suite` несёт хотя бы один маркер `req` | `map.test_unlinked` |
+| M9 | Каждый модуль реализует хотя бы одно требование (прямо или через команду, которая его вызывает) | `map.module_unspecified` |
+| M10 | Всё под `state` проверено (§4.3) | `state.unverified_status`, `state.unverified` |
+| M11 | Импорты соблюдают `layers.json` | `architecture.layer_violation` |
+| M12 | Ссылки на код в ручных полях существуют: `term.code_names`, имена в `extension`, `targets` | `map.code_name_missing` |
+
+Правила зашиты в валидатор и одинаковы для всех проектов. В проектах без кода (core, shop-demo) они
+выполняются тривиально. Отчёт `gen_code_docs.py coverage` показывает ту же матрицу для работы, но
+решение выносит `validate`.
+
+### 4.8. Свежесть и правдивость: что происходит при правке кода
+
+1. Агент меняет `src/…`.
+2. `gen_code_docs.py all` обновляет факты. Изменились символы, импорты, коды или тесты.
+3. `stale` помечает всё с якорями `derived_from` на изменившиеся факты: `module_doc`, документы
+   `state`, требования.
+4. `validate` показывает новые нарушения M1–M12. Примеры: новый код без `cause`/`fix`, новый
+   модуль без владельца, импорт против `layers.json`.
+5. Агент по флоу [doc-sync](../flows/agent/doc-sync.md):
+   - сверяет смысл с диффом;
+   - правит ручные поля;
+   - если поменялось поведение требования — `rev+1` и маркеры тестов;
+   - выполняет `stale --reanchor`.
+
+Гейт пропускает только согласованное состояние.
+
+### 4.9. Путь изменения (П7)
 
 | Ситуация | Путь | Что попадает в `state` |
 |---|---|---|
-| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые требования и capability) → `change open` в папке плана → TO-BE-требования пишутся **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` (+ `validate` с полным покрытием) → закрытие по фразе → `change archive` | только применённая после кода дельта |
-| Баг: код разошёлся со `state` | баг-репорт → фикс кода и теста → `state` не меняется (он уже прав) → авто-закрытие репорта | ничего |
-| Аудит: `state` разошёлся с кодом | `audit_report` с находкой → прямая правка `state` + `sync`, `verified.audit` указывает на строку аудита; смысл требования изменился → `rev+1` и маркеры тестов | исправленный факт |
-| Микро-правка без изменения поведения (рефакторинг, текст) | `dev-lifecycle` «микро»: `task-exec` без `change`; `stale` и `doc-sync` обновляют якоря | ничего или переякорение |
+| Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M12) → закрытие по фразе → `change archive` | только применённая после кода дельта |
+| Баг: код разошёлся со `state` | баг-репорт (`affects` → модуль) → фикс кода и теста → авто-закрытие репорта | ничего: `state` уже прав |
+| Аудит: `state` разошёлся с кодом | находка в `audit_report` → прямая правка `state` + `sync`; `verified.audit` указывает на аудит; смысл поменялся → `rev+1` | исправленный факт |
+| Рефакторинг без изменения поведения | `dev-lifecycle` «микро»: `task-exec` → `doc-sync` (факты, якоря, смысловые поля модулей) | при необходимости — `targets` и `layers.json` |
 
-Шаг `close` флоу `dev-lifecycle` получает проверку: план со ссылкой `covers:` на требования
-закрывается в `done` только при применённом `change`, иначе `plan.state_not_updated`. Шаг
-`completeness` сверяет дельты с кодом: `change verify` + `relations tree` по каждому
-затронутому требованию.
+Шаг `close` флоу `dev-lifecycle` проверяет `plan.state_not_updated`: если у плана есть `covers:`
+на требования, а применённого `change` (или правки по аудиту) нет, план не закрывается.
 
-### 4.7. Навигация агента — только CLI (П6)
+### 4.10. Навигация: общие опции CLI вместо новых документов
 
-| Вопрос | Вызовы |
-|---|---|
-| Что todoc умеет сейчас? | `tree --project P --dir-type state` → `docs read --id <спека> --section Требования` |
-| Что ДОЛЖНО происходить в X? | `docs search --within projects/P/state "<X>"` → `docs read --section` |
-| Какой код и тест это проверяет? | `relations tree --from requirement:<id> --depth 2` |
-| Что меняем и почему? | `docs list --doc-type plan --fields id,title,status` → `relations tree --from <план>` (`covers`) |
-| Что проверено и когда? | `docs list --dir-type audit` → `docs read --section Находки` |
-| Почему папка или файл такого типа? | `explain-path <путь>` |
+Новых команд нет. Добавляются общие опции существующих команд:
 
-Пробелы CLI, найденные при сверке и в бенчмарке, оформляются баг-репортами (следующий номер —
-BUG-126). Пример: `status` и `relations tree` не принимают `--project`, работает только
-`TODOC_PROJECT`.
+| Опция | Где | Зачем |
+|---|---|---|
+| `--edge-type a\|b`, `--direction in\|out\|both` | `relations tree`, `relations graph` | Q2, Q7, Q8: только нужные рёбра и сторона |
+| `--from-path <файл кода>` | `relations tree` | Q8–Q9: вход по пути `src/…` → запись `code_module` |
+| `--project` | `status`, `relations tree` (сейчас только `TODOC_PROJECT`) | единообразие окна — баг-репорт BUG-126 |
+| `--fields` с вложенными путями (`facts.symbols`) | `records read` (сейчас опции нет) | Q3–Q5 без полной записи |
+| `next_actions` с argv `pytest …` | `relations tree --entity-type test_suite` | Q9 |
 
-### 4.8. Файловая карта
+### 4.11. Сквозной пример: `docs move` (проверено по коду 2026-12-07)
+
+| Вопрос | Ответ сегодня | Ответ в системе |
+|---|---|---|
+| Q3 обработчик | искать в `cli.py` (6827 строк) | `facts.handler = todoc.cli.docs_move`; `facts.calls = [todoc.application.move.plan_move, …apply_move, …digest]` |
+| Q4 сигнатура `plan_move` | `rg` + чтение файла | `facts.symbols[plan_move].signature` |
+| Q7 требование и тесты | спека `draft`, тесты перечислены текстом «и ещё 14» | `requirement:todoc-move-folderize-001` → `implemented_by` (команда, модуль), `verified_by` (`unit-move`, `unit-move-rewrite`, `cli-docs-move`) с `rev` |
+| Q8 последствия правки `move.py` | неизвестно | `imported_by`: `cli`, `folderize`; тесты: 10 файлов; требования `move-folderize-001..004` |
+
+**Расхождение, найденное при подготовке примера** (будущая строка аудита). Требование
+`move-folderize-001` в [спеке](../specs/move-folderize/spec.md) говорит «применять только с
+`--apply --if-plan-hash`». В коде (`docs_move`) канонический флаг — `--if-hash`, а
+`--if-plan-hash` помечен `deprecated`. Ещё пример: заголовок `state/03-cli-reference` говорит
+«27 команд», а листовых команд 108. Эти расхождения — довод за ручную сверку (П2).
+
+### 4.12. Файловая карта
 
 | Файл | Изменение | Задача |
 |---|---|---|
-| `src/todoc/cli.py` (`interop export`) | stdout по умолчанию, `--write` только явный путь | 0 |
-| `demo/.todoc/doc_types/export/`, `projects/*/exports/` | удалить | 0 |
-| `src/todoc/typing_system/descriptors.py` | ключ `allowed_doc_types` в `dir_type` | 1 |
-| `src/todoc/application/validator.py` | `folder.doc_type_not_allowed`; проверки `state` и `requirement`; покрытие | 1, 2, 8 |
-| `src/todoc/config.py` (правила 64–74, `DIR_TYPE_DESCRIPTIONS`, `init_dataset`) | зарезервированные `ideas` и `audits`, описания, `audit` | 1 |
-| `demo/.todoc/dir_types/{idea,plan,state,research,audit}/type.json`, `rules/*.json` | описания, `allowed_doc_types`, правило `**/audits/*.md` → `audit_report` | 1 |
-| `demo/.todoc/doc_types/{state_doc,spec_doc,audit_report}/` | секции, `verified`, промпты | 2 |
-| `demo/.todoc/entity_types/requirement/schema.json` | `rev`, `verified`, `implemented_by` | 2 |
-| `demo/.todoc/relation_types/*/type.json`, индексатор связей | связи v2, рёбра из fm | 3 |
-| `projects/todoc/specs/*` → `projects/todoc/state/<cap>/spec.md` (В1=A) | перенос | 4 |
-| `projects/todoc/state/*.md`, `user/explanation/*` | сверка, раскладка, новый тип `explanation` | 4 |
-| `projects/todoc/audits/state-verification-2026-12.md` | аудит сверки | 4 |
-| `pyproject.toml`, `tests/**` | маркер `req` | 5 |
-| `tools/gen_code_docs.py` (`tests`) | `facts.tests[].reqs` | 5 |
-| `projects/{skill-manager,session-mining}/state/` | новые `state` и спеки по их коду | 7 |
-| `projects/todoc/flows/agent/dev-lifecycle.md`, `records/agent_flows/dev-lifecycle.json`, скилы `todoc-plan`, `todoc-transitions`, `todoc-navigate` | путь §4.6 и навигация §4.7 | 6 |
+| `src/todoc/cli.py` (`interop export`); `doc_types/export/`; `projects/*/exports/` | stdout по умолчанию; удалить | 0 |
+| `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `dir_types/*`, `rules/*` | `allowed_doc_types`, тип `audit`, зарезервированные `ideas`/`audits`, описания | 1 |
+| `tools/gen_code_docs.py` (`modules`, `commands`, `diagnostics`, `config`, `tests`) | факты v2 (§4.4) | 2 |
+| `entity_types/{code_module,cli_command,diagnostic_code,config_option,test_suite}/schema.json` | поля фактов v2, ручные `extension`, `verified` | 2, 4 |
+| `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
+| `src/todoc/cli.py` (`relations tree/graph`, `records read`, `status`) | `--edge-type`, `--direction`, `--from-path`, `--project`, вложенные `--fields` | 3 |
+| `entity_types/{capability,requirement,term}/schema.json`, `doc_types/{spec_doc,state_doc,audit_report}/` | v2/v3, `verified` | 4 |
+| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M12, контракт `state`, `requirement.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11 |
+| `projects/todoc/state/**`, `projects/todoc/specs/**` → `state/<cap>/spec.md`, `architecture/` → `state/architecture/` | перенос и сверка | 6 |
+| `projects/todoc/audits/state-verification-2026-12.md` | аудит сверки | 6 |
+| `projects/todoc/records/**` (ручные поля) | `targets`, `entry_points`, `effect`, `verified`, `rev` | 5–8 |
+| `pyproject.toml`, `tests/conftest.py`, `tests/**` | маркер `req` | 7 |
+| `projects/{skill-manager,session-mining}/{state,audits,records}/**` | полная карта | 9 |
+| флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, `code-docs-maintainer`, новый `todoc-navigate`; `notes/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
+| `bench/` или `tests/docs/` — бенчмарк ориентации | 16 вопросов с эталонами | 11 |
 
 ## 5. Задачи
 
 ### Задача 0. Удалить `exports/` и тип `export` (решено владельцем)
 
 - [ ] Тест-контракт:
-  - `interop export` без `--write` возвращает текст в `data.result.text`;
-  - `--write` внутри датасета отклоняется с `interop.write_inside_dataset`;
+  - `interop export` без `--write` → текст в `data.result.text`;
+  - `--write` внутри датасета → `interop.write_inside_dataset`;
   - явный путь вне датасета пишется.
-- [ ] `src/todoc/cli.py`: убрать `_export_target` и ограничение `exports/`; обновить help и
-      диагностики (справочник — генератором фактов).
+- [ ] `cli.py`: убрать `_export_target` и ограничение `exports/`; обновить help и справочник
+      генератором фактов.
 - [ ] Удалить файлы:
   - `projects/todoc/exports/rasa-glossary.md`;
   - `projects/shop-demo/exports/*.md` (4 файла);
   - тип `doc_types/export/`.
-- [ ] Переписать ссылки и тексты:
+- [ ] Переписать ссылки:
   - HOME и README todoc и shop-demo;
   - `state/13`, `state/19`;
   - `user/howto/interop-export.md`, `specs/interop-trace/spec.md`;
   - `references/cli/interop.md`, `notes/agent-contract.md`;
-  - упоминания в планах `code-documentation-sdd` и `web-panel-php-js-over-cli`.
-
-  Примеры вывода вставить фрагментами в howto.
+  - упоминания в двух планах.
 - [ ] Гейт, коммит.
 
-### Задача 1. Типы папок: `audit`, описания, `allowed_doc_types`
+### Задача 1. Слои папок
 
 - [ ] Тест-контракт:
-  - `explain-path projects/x/audits` → `dir_type: audit` (на любой глубине, в том числе в архиве);
-  - документ `plan` в папке `state` → `error` `folder.doc_type_not_allowed`;
-  - тип папки без `allowed_doc_types` ничего не ограничивает (обратная совместимость).
-  - JSON-записи (`entity_type`, например задачи в `ideas/<slug>/tasks/`) этим ключом не
-    ограничиваются.
-- [ ] `descriptors.py`: допустимый ключ `allowed_doc_types` (список; `*` — любые). Проверка в
-      валидаторе.
-- [ ] `config.py`:
-  - зарезервированные правила `ideas` → `idea` и `audits` → `audit`;
-  - `DIR_TYPE_DESCRIPTIONS` для `idea`, `plan`, `state`, `research`, `audit`, `archive` по §4.1;
-  - `init_dataset` создаёт описатель `audit`.
-- [ ] Демо:
-  - `dir_types/{idea,plan,state,research,audit}/type.json` с описаниями и `allowed_doc_types`;
-  - правило документов `**/audits/*.md` → `audit_report`;
-  - секции `audit_report` по §4.1 с `any_of_sections` для старого формата.
-- [ ] Разложить нарушителей:
+  - `explain-path …/audits` → `audit` на любой глубине;
+  - документ чужого типа → `folder.doc_type_not_allowed`;
+  - тип папки без `allowed_doc_types` ничего не ограничивает;
+  - JSON-записи не ограничиваются.
+- [ ] `descriptors.py` (`allowed_doc_types`), проверка в валидаторе.
+- [ ] `config.py`: зарезервированные `ideas`/`audits`, описания по §4.3, `init_dataset`.
+- [ ] Демо: описатели и правила, `audit_report` по §4.3.
+- [ ] Перенос нарушителей:
   - не-планы из `plan/` — по В2;
-  - `.research/comparative-audit.md` и `archive/plan/audit-implementation.md` — в `audits/` и
-    `archive/audits/`;
+  - аудиты — в `audits/` и `archive/audits/`;
   - `state/15-benchmark` → `audits/benchmark.md`;
-  - `user/explanation/*` → новый `doc_type: explanation` (секции `## Вопрос`, `## Короткий
-    ответ`, `## Объяснение`).
-- [ ] `allowed_doc_types` для остальных типов папок — по фактическому составу индекса. Нарушений 0.
+  - `user/explanation/*` → новый `doc_type: explanation`.
 - [ ] Гейт, коммит.
 
-### Задача 2. Контракт `state` и записи `requirement` v2 (схемы и проверки)
+### Задача 2. Факты v2 в генераторе
 
-- [ ] Тест-контракт (на временном датасете):
-  - `draft` в `state` → `state.unverified_status`;
-  - документ `state` без `verified` или без якоря `derived_from` → `state.unverified`;
-  - `requirement.statement_drift`, `requirement.revision_mismatch`, `requirement.state_mismatch`.
-- [ ] Схемы и шаблоны:
-  - `state_doc`: секции §4.1, блок `verified`;
-  - `spec_doc` v3 (§4.2);
-  - `requirement` v2 (§4.3).
-  - Промпты create/edit типов описывают ручную сверку: «прочитай код, найди тест, выполни пробу
-    CLI, запиши строку аудита».
-- [ ] Проверки включаются в валидатор, но срабатывают только на папки `state` и записи
-      `requirement`. До задачи 4 текущий контент todoc живёт в `specs/` и `state/`, и он
-      **переводится в задаче 4 до включения**. Поэтому задачи 2 и 4 коммитятся одним пакетом:
-      код проверок + перенесённый контент.
+- [ ] Тест-контракт на маленьком фикстурном пакете:
+  - `symbols` с сигнатурами и видом;
+  - `imported_by`, `imports_external`;
+  - `handler`, `calls`, `emits` у команды;
+  - `emitted_by` и `read_by` на уровне функции;
+  - `tests[].reqs` и `tests[].commands`;
+  - повторный прогон без изменений — побайтно тот же результат.
+- [ ] Схемы записей фактов. Генератор не трогает ручные поля (тест).
+- [ ] Прогон по трём проектам, `--check` в гейте, `module_doc` показывает сигнатуры.
+- [ ] Гейт, коммит.
 
-### Задача 3. Реестр связей v2 и рёбра из Markdown
+### Задача 3. Связи v2 и навигационные опции CLI
 
 - [ ] Тест-контракт:
-  - fm `relations:` и `covers:` дают рёбра с `source_path *.md`;
-  - нарушение `source_types`, `target_types` или `target_condition` →
-    `relation.endpoint_invalid` или `relation.condition_failed`;
-  - `relations tree` показывает обратные рёбра под их именами.
-- [ ] Поля v2 во всех `relation_type`; новые `refines`, `explains`, `decided_by`, `covers`,
-      `implemented_by`, `verified_by`.
-- [ ] `covers:` планов и изменений становится рёбрами; планам без `covers` дописать поле.
+  - рёбра из `fact_source` и из fm `relations:`/`covers:` есть в индексе;
+  - обратные рёбра под своими именами;
+  - `relation.endpoint_invalid`, `relation.condition_failed`;
+  - `relations tree --edge-type --direction --from-path` и `--project`;
+  - вложенные `--fields` у `records read`.
+- [ ] Реестр связей v2 (§4.6); индексатор; опции CLI (§4.10); BUG-126 на `--project` и его
+      закрытие.
+- [ ] `covers:` планов и изменений — рёбра; дописать `covers` там, где его нет.
 - [ ] Гейт, коммит.
 
-### Задача 4. Ручная сверка todoc: `specs/` + `state/` → проверенный `state` (П2)
+### Задача 4. Схемы смыслового слоя и контракт `state`
 
-- [ ] Открыть аудит `audits/state-verification-2026-12.md` (коммит базы в `## Охват и метод`).
-- [ ] По каждой из 14 спек (по одной capability за коммит):
-  1. Прочитать модули из `targets` и связанные команды.
-  2. Для каждого требования выполнить пробу CLI на демо или временном датасете и найти тест.
-  3. Записать строку аудита: подтверждено, исправлено или не реализовано; доказательство — путь и
-     строка кода, имя теста, команда пробы.
-  4. Переписать спеку в v3 руками и перенести её в `state/<cap>/spec.md` (В1=A).
-  5. Записи `requirement`: `rev: 1`, `active`, `verified`, `implemented_by`, `statement` = текст.
-     Неподтверждённое — по В3.
-- [ ] По каждому из 19 документов `state/` — та же сверка. Затем раскладка (утверждает владелец
-      строкой в аудите):
+- [ ] Тест-контракт на временном датасете:
+  - `state.unverified_status`, `state.unverified`;
+  - `requirement.statement_drift`, `requirement.revision_mismatch`, `requirement.state_mismatch`;
+  - `architecture.layer_violation`;
+  - `map.code_name_missing`.
+- [ ] Схемы и промпты:
+  - `capability` v2, `requirement` v2, `spec_doc` v3, `state_doc`, `term.code_names`;
+  - формат `layers.json`.
+  - Промпты create и edit описывают ручную сверку: «прочитай код, найди тест, выполни пробу CLI,
+    запиши строку аудита».
+- [ ] Проверки срабатывают только на `state` и `requirement`. Включаются одним пакетом с задачей 6,
+      когда контент todoc приведён.
+
+### Задача 5. Владение кодом todoc (M1, M2)
+
+- [ ] `targets` и `entry_points` у 14 capability и новой `todoc-platform` (`errors`, `service`,
+      `composition`, `output`, `config`, `sdk` — по сверке). Каждый из 93 модулей и каждая из 108
+      команд — ровно у одного владельца.
+- [ ] `layers.json` todoc по фактическим импортам; нарушения — починить или оформить исключением с
+      ADR.
+- [ ] Включить M1, M2, M11. Гейт, коммит.
+
+### Задача 6. Ручная сверка todoc → проверенный `state` (П2)
+
+- [ ] Аудит `audits/state-verification-2026-12.md` (коммит базы в `## Охват и метод`).
+- [ ] По каждой capability — один коммит:
+  1. Прочитать модули из `targets`.
+  2. Проверить команды пробой CLI.
+  3. Найти тесты.
+  4. Каждое требование:
+     - подтвердить, исправить (как `--if-plan-hash` → `--if-hash`) или убрать по В3;
+     - переписать спеку в v3 руками;
+     - перенести её в `state/<cap>/spec.md`;
+     - записи `requirement` v2 (`rev: 1`, `active`, `verified`, `implemented_by`).
+- [ ] 19 документов `state/` — сверка и раскладка:
 
   | Документ | Действие |
   |---|---|
-  | `01-overview`, `README` | слить в `state/README.md` (обзор и оглавление возможностей) |
-  | `02-cli-architecture`, `09-storage-and-index` | остаются сквозными `state_doc` после сверки (или `architecture/`, если там дубль) |
-  | `03-cli-reference` | сократить до сверенного контракта конверта и кодов выхода; справка остаётся в генерируемых `references/` |
-  | `04`–`08`, `10`, `12`, `17`, `18` | сверенное поведение уходит в спеки своих capability, сквозное остаётся `state_doc` |
-  | `11-known-issues` | удалить: реестр отдаёт `docs list --doc-type bug_report` (П6) |
-  | `13-demo-dataset`, `14-glossary` | оставить после сверки (глоссарий — термины реализованной системы) |
-  | `15-benchmark` | → `audits/benchmark.md` (задача 1) |
-  | `16-leftovers-report` | TO-BE → строки в идеях или планах (В3), документ удалить |
-  | `19-interop-exports` | переписать после задачи 0, затем сверить |
+  | `01-overview`, `README` | → `state/README.md` |
+  | `02-cli-architecture` + `architecture/*` | → `state/architecture/arc42.md` (без дублей) |
+  | `03-cli-reference` | → сверенный контракт конверта и кодов выхода; справка остаётся в `references/` |
+  | `04`–`10`, `12`, `17`, `18` | поведение — в спеки своих capability, сквозное — `state_doc` |
+  | `11-known-issues` | удалить: реестр отдаёт `docs list --doc-type bug_report` |
+  | `13-demo-dataset`, `14-glossary` | оставить после сверки; термины получают `code_names` |
+  | `16-leftovers-report` | TO-BE → идеи или планы (В3), документ удалить |
+  | `19-interop-exports` | после задачи 0 переписать и сверить |
 
-- [ ] Якоря `derived_from` на факты модулей у каждого документа `state`; `stale` = 0.
-- [ ] Гейт (с проверками задачи 2), коммит пакета.
+- [ ] Якоря `derived_from` у всего под `state`; включить M10 и проверки задачи 4. `stale` = 0.
+      Гейт, коммит пакета.
 
-### Задача 5. Маркеры тестов и `targets` (П4)
+### Задача 7. Маркеры требований в тестах todoc (П4, M5, M8)
 
-- [ ] Регистрация маркера `req` (`pyproject.toml`, `tests/conftest.py`): неизвестный id в маркере
-      роняет сбор тестов.
-- [ ] `gen_code_docs.py tests` пишет `facts.tests[].reqs`. `validate` строит рёбра `verified_by` и
-      проверяет `rev`.
-- [ ] Расставить маркеры руками по итогам сверки задачи 4: тест, указанный доказательством в
-      аудите, получает маркер. Старые рёбра `verifies` на уровне файла и тексты `acceptance`
-      удалить.
-- [ ] Гейт, коммит.
+- [ ] Регистрация маркера `req`. Неизвестный id или неверный `rev` роняет сбор тестов
+      (`conftest.py` читает записи `requirement`).
+- [ ] Маркеры руками: тест, названный доказательством в аудите, получает маркер. Модуль тестов
+      целиком — `pytestmark`. 160 файлов `test_suite` todoc.
+- [ ] Удалить старые рёбра `verifies` на уровне файла и тексты `acceptance`. Включить M5 и M8.
+      Гейт, коммит.
 
-### Задача 6. Путь изменения (П7) во флоу и скилах
+### Задача 8. Смысловой слой todoc до полноты (M3, M4, M6, M7, M9, M12)
 
-- [ ] Флоу `dev-lifecycle`:
-  - шаг `change-open` после `make-tasks`, если `covers:` указывает на требования;
-  - шаг `state-apply` (`change validate` → `apply` → обновление записей `requirement` →
-    `change verify`) перед `doc-sync`;
-  - проверка `plan.state_not_updated` в `close`;
-  - запись `agent_flow`, `flows check`, `docs flow render`.
-- [ ] Скилы:
-  - `todoc-plan` — дельты требований в `change`;
-  - `todoc-transitions` — закрытие только после `state-apply`;
-  - `todoc-navigate` — таблица §4.7 (по В4).
-- [ ] Валидатор: `plan.state_not_updated` (план `done` с `covers` на требования без применённого
-      `change` или прямой правки по аудиту).
-- [ ] Пилот: провести одну реальную мелкую фичу todoc по новому пути (кандидат — задача 0 задним
-      числом или первая фича после плана).
-- [ ] Гейт, коммит.
+- [ ] `effect` у 37 настроек. `extension` и `verified` у 93 модулей (проверить существующие
+      `responsibility`/`invariants`/`gotchas` по коду). `examples` у команд, которые нужны
+      рецептам Q14.
+- [ ] Команды без теста-вызова и модули без требования: дописать требования (руками, по коду) или
+      тесты.
+- [ ] Рецепты `howto` для разработчика (Q14): добавить команду, код диагностики, настройку, тип,
+      модуль, изменить требование. Примеры проходят doctest-харнесс.
+- [ ] Включить M3, M4, M6, M7, M9, M12 для todoc-уровня данных. Гейт, коммит.
 
-### Задача 7. `state` для skill-manager и session-mining
+### Задача 9. skill-manager и session-mining — полная карта
 
-- [ ] Тем же методом, что в задаче 4 (ручная сверка, аудит на проект):
-  - capability и спеки по 30 модулям / 23 командам skill-manager и 21 / 13 session-mining;
-  - маркеры в их тестах (20 и 9 файлов).
+- [ ] По каждому пакету тем же методом, что в задачах 5–8, с аудитом сверки в `audits/` проекта:
+  - ручные поля: модули (30 / 21), команды (23 / 13), коды (66 / 32), настройки (1 / 1);
+  - `state/` с capability, спеками и `layers.json`;
+  - маркеры в тестах (20 / 9 файлов).
 - [ ] Гейт, коммит по проекту.
 
-### Задача 8. Единое полное покрытие (П5) — включение
+### Задача 10. Флоу, скилы, контракт агента
 
-- [ ] Тест-контракт: в каждом проекте `error` на:
-  - `active`-требование без `implemented_by` или `verified_by` текущего `rev`;
-  - `code_module` или `cli_command` без требования;
-  - `test_suite` без маркера.
+- [ ] `dev-lifecycle`:
+  - шаги `change-open` и `state-apply`;
+  - проверка `plan.state_not_updated` в `close`;
+  - запись `agent_flow`, `flows check`, `docs flow render`.
+- [ ] `doc-sync`: шаги §4.8 (ручные поля, `rev`, маркеры, `layers.json`).
+- [ ] Скилы:
+  - `todoc-plan` — дельты требований;
+  - `todoc-transitions` — закрытие только после `state-apply`;
+  - `code-docs-maintainer` — факты v2 и смысловой слой;
+  - новый `todoc-navigate` — рецепты Q1–Q16.
+- [ ] `notes/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
+- [ ] Пилот: одна реальная фича todoc по новому пути. Гейт, коммит.
 
-  Проектов-исключений и переключателей нет.
-- [ ] `gen_code_docs.py coverage` показывает матрицу в обе стороны как отчёт; проверку делает
-      `validate`.
-- [ ] Включение одним коммитом при 0 нарушений во всех проектах. Гейт, коммит.
+### Задача 11. Включение полноты и бенчмарк ориентации
 
-### Задача 9. Бенчмарк ориентации через CLI
-
-- [ ] 10 вопросов, отвечать только вызовами CLI по таблице §4.7. Например:
-  - «какой тест проверяет CAS-запись»;
-  - «почему нет LSP»;
-  - «что делает `docs move` с якорями»;
-  - «что проверено в последнем аудите».
-
-  Метрики: число вызовов, токены, правильность. Результат записать в `audits/benchmark.md`.
-- [ ] Цель — 10/10 за ≤3 вызова и ≤6K токенов. Промахи → баг-репорты CLI или правка скила
-      `todoc-navigate`.
+- [ ] Все M1–M12 — `error` во всех проектах. Проверка: нарушений 0, гейт зелёный.
+- [ ] Бенчмарк: 16 вопросов (§4.2) с эталонными ответами, сверенными по коду. Метрики — вызовы,
+      токены, правильность. Результат — в `audits/benchmark.md`. Цель — 16/16 за ≤3 вызова и ≤6K
+      токенов.
+- [ ] Промахи — баг-репорты CLI или правка рецептов. Повторный прогон. Гейт, коммит.
 
 ## 6. Definition of Done
 
 - Критерии успеха 1–9 выполнены и подтверждены выводом гейта в разделе 8.
-- Аудит сверки todoc, skill-manager и session-mining лежит в `audits/` и закрыт (`done`) по фразе
-  владельца.
-- Флоу `dev-lifecycle`, скилы `todoc-plan`, `todoc-transitions`, `todoc-navigate` и
-  `notes/agent-contract.md` описывают слои §4.1 и путь §4.6.
+- Аудиты сверки трёх проектов закрыты (`done`) по фразе владельца.
+- Флоу, скилы и `notes/agent-contract.md` описывают §4.2, §4.8 и §4.9.
 - Ресёрч и план связаны рёбрами (`derived_from` / `covers`).
 - Полный pytest зелёный; `bug_acceptance --gate` без новых `open`.
 
@@ -531,30 +664,33 @@ BUG-126). Пример: `status` и `relations tree` не принимают `--
 
 | Риск | Митигация |
 |---|---|
-| Ручная сверка большая: 71 требование, 19 документов, затем ~51 модуль двух пакетов | одна capability за коммит; аудит — журнал прогресса; задачи 4 и 7 можно продолжать между сессиями через `work_queue` |
-| Полное покрытие `error` блокирует работу до конца сверки | проверка включается последней (задача 8), одним коммитом при 0 нарушений; до этого матрица — отчёт `coverage` |
-| Маркеры на 3191 тест — тяжело | маркер на модуль тестов (`pytestmark`) достаточен; на функцию — только там, где модуль покрывает разные требования |
-| Ложное чувство контроля: метка есть, проверки нет | маркер ставится только на тест, названный доказательством в аудите; `rev` инвалидирует; бенчмарк задачи 9 |
-| `state` снова дрейфует | якоря `derived_from` на факты модулей + `stale` в гейте; правка `state` только из аудита или `change` |
-| Многословие спек (критика Böckeler) | одно поведение на требование, ≤500 символов; истории и критерии — в плане, а не в `state` |
-| Ломается чтение старых спек и ссылки | перенос `docs move` (якоря и ссылки переписываются), linkcheck в гейте |
-| Конфликт с веб-панелью | панель читает только CLI JSON; новые поля аддитивны |
+| Объём ручной работы: 71 требование, 19 документов, 51 модуль, 36 команд, 98 кодов, 39 настроек | одна capability или одна группа записей за коммит; аудит — журнал прогресса; задачи 6–9 ведутся через `work_queue` между сессиями |
+| Полнота `error` блокирует работу | правила включаются по одному, только при 0 нарушений во всех проектах; до этого — отчёт `coverage` |
+| Факты шумят в диффах | имена вместо строк (§4.1, п. 3); сигнатуры меняются только при реальной смене API |
+| Эвристика `tests[].commands` пропускает вызовы | совпадение только с известными путями команд; пропуск ловит M4 (`map.command_untested`) — тогда агент добавляет маркер или тест |
+| Ложное чувство контроля | маркер ставится только на тест-доказательство из аудита; `rev` инвалидирует; бенчмарк с эталонами |
+| `state` снова дрейфует | якоря на факты + `stale` и M10 в гейте; правка `state` — только из аудита или `change` |
+| `layers.json` вскрывает много нарушений | исключения с ADR; ужесточение — отдельными планами |
+| Многословие спек | одно поведение на требование, ≤500 символов; истории — в планах |
+| Конфликт с веб-панелью | панель читает CLI JSON; новые поля аддитивны |
 
 ## 8. Прогресс и отклонения
 
-- `2026-12-07` — план создан по ресёрчу
-  [agent-friendly-product-spec-formats](../.research/agent-friendly-product-spec-formats.md);
-  ждёт ответов на П1–П7. Задача 0 решена владельцем: «Удалить файлы и тип».
-- `2026-12-07` — **редакция 2** по ответам владельца:
-  - П2 — без генератора;
-  - П3 и П4 — да;
-  - П5 — единое полное покрытие;
-  - П6 — без `INDEX.md`, навигация через CLI;
-  - П7 — выведено из документации: флоу `dev-lifecycle`, движок `change`, идея
-    type-naming-and-state-dir.
+- `2026-12-07` — редакция 1 по ресёрчу
+  [agent-friendly-product-spec-formats](../.research/agent-friendly-product-spec-formats.md). Задача
+  0 решена: «Удалить файлы и тип».
+- `2026-12-07` — редакция 2 по ответам на П1–П7: слои папок, без генератора требований, единое
+  покрытие, навигация CLI, путь `change`.
+- `2026-12-07` — **редакция 3**: «полноценная система, идеальная для агента, чтобы он отлично по
+  коду ориентировался». Изменения:
+  - мерило — 16 вопросов агента с рецептами CLI (§4.2);
+  - карта кода: факты v2 (символы с сигнатурами, обратные импорты, обработчики и вызовы команд,
+    места выдачи кодов на уровне функций, тесты с маркерами и вызываемыми командами);
+  - владение кодом через `capability.targets`;
+  - исполняемые правила слоёв `layers.json`;
+  - рёбра из фактов через `fact_source`;
+  - 12 правил полноты карты;
+  - общие опции `relations tree` вместо новых документов.
 
-  Перед редакцией изучены: конституция; `state/` (01, 11–19); архивные идеи documentation-system,
-  type-naming-and-state-dir, dev-lifecycle-flow; планы таксономии, профиля документирования и
-  dev-lifecycle; флоу `dev-lifecycle`, `plan-audit`, `doc-sync`; `application/changes.py`; реестры
-  типов и правил. Слои переделаны на `idea` → `plan` → `state` + `research` + `audit`. Убраны
-  `INDEX.md`, `coverage.json`, генератор требований и скрипт миграции спек. Ждёт ответов на В1–В4.
+  При подготовке найдены расхождения `state`/спек с кодом (§4.11). В1–В4 приняты по
+  рекомендациям до решения владельца.
