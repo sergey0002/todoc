@@ -18,9 +18,14 @@
     ],
     "docstring": "flow_view: витрина и навигатор дерева решений флоу (план entity-catalog З8, T1/T2)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Витрина и навигатор флоу: markdown из записи `flow`/`agent_flow` — state machine, таблица решений, Mermaid, lineage, термины, шаги.",
+  "invariants": [
+    "Чистая сборка текста: без I/O.",
+    "Витрина `agent_flow` получает `doc_type: agentflow_doc` и раздел «Шаги»."
+  ],
+  "gotchas": [
+    "Витрина — производный файл: прямую правку отклонит `sync` (`docs.derived_edited_directly`); править надо запись."
+  ],
   "relations": [
     {
       "type_id": "implements",

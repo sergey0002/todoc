@@ -34,8 +34,14 @@
     ],
     "docstring": "Folder self-description: ``.config.json`` per folder (idea folder-config)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Самоописание папок `.config.json`: загрузка, проверка, кросс-папочные коллизии псевдонимов и скоринг папок по запросу.",
+  "invariants": [
+    "Конфиги читаются на лету, постоянного индекса папок нет.",
+    "Отсутствие конфига — не ошибка.",
+    "Fail-open на вывод, fail-closed на валидацию: битый конфиг выпадает из вывода, но виден в `validate`."
+  ],
+  "gotchas": [
+    "Неизвестное поле — `folder.config.unknown_field`; повтор псевдонима в разных папках — `folder.config.alias_collision`."
+  ],
   "relations": []
 }

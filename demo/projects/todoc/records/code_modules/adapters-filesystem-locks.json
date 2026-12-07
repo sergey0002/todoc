@@ -19,9 +19,14 @@
     ],
     "docstring": "Exclusive write staging on filesystems that support atomic directory creation."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Эксклюзивная блокировка записи через атомарное создание каталога.",
+  "invariants": [
+    "Блокировку держит только одна запись; второй писатель получает `write.busy`.",
+    "Каталог блокировки удаляется в `finally` после записи."
+  ],
+  "gotchas": [
+    "Аварийно оставленный каталог блокировки блокирует запись до ручного удаления — удалять, только убедившись, что писателя нет."
+  ],
   "relations": [
     {
       "type_id": "implements",

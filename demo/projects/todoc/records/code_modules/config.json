@@ -69,9 +69,14 @@
     ],
     "docstring": "Dataset config loading and portable ``init``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Загрузка конфигурации датасета и переносимый `init`: `dataset.json`, правила, каркасы типов.",
+  "invariants": [
+    "`init` создаёт только `.todoc/` и не сканирует и не двигает данные.",
+    "`init` по умолчанию — предпросмотр."
+  ],
+  "gotchas": [
+    "Повторный init — `config.already_initialized`; нет `dataset.json` — `config.missing_dataset`."
+  ],
   "relations": [
     {
       "type_id": "implements",

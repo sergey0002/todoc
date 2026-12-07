@@ -23,9 +23,14 @@
     ],
     "docstring": "JSON adapter: strict parsing, duplicate-key rejection, JSON Pointer, schema check."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Строгий разбор JSON: отказ от дублей ключей и `NaN`/`Infinity`, итеративный контроль глубины, JSON Pointer и проверка по JSON Schema 2020-12.",
+  "invariants": [
+    "`parse_json` возвращает `(value, errors)`, ошибки — строки `код: сообщение`.",
+    "Глубина считается итеративно, без рекурсии (ADR-0010)."
+  ],
+  "gotchas": [
+    "`resolve_pointer` бросает `KeyError`/`IndexError` на промахе — вызывающий переводит их в `docs.pointer_not_found`."
+  ],
   "relations": [
     {
       "type_id": "implements",

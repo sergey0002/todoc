@@ -23,8 +23,13 @@
     ],
     "docstring": "``todoc plan bind``: attach ideas to a wave plan (plan bmad-wave-planning-skills, task 3)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`todoc plan bind`: привязка идей к плану волны одним вызовом.",
+  "invariants": [
+    "Id идей добавляются в `covers`, текущий якорь фрагмента — в `derived_from` (старый якорь того же фрагмента заменяется).",
+    "Front matter переписывается через общий переписчик атрибутов."
+  ],
+  "gotchas": [
+    "Цель не план или источник не идея — `plan.bind_not_plan` / `plan.bind_not_idea`."
+  ],
   "relations": []
 }

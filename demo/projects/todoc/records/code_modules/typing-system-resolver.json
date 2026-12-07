@@ -27,9 +27,14 @@
     ],
     "docstring": "Profile resolution: dir_type / doc_type assignment with explicit priorities."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Назначение `dir_type`/`doc_type` пути по правилам с явными приоритетами и грамматикой масок.",
+  "invariants": [
+    "Порядок: hard-exclude → явное объявление → ближайшие локальные правила, затем правила датасета → умолчания зарезервированных имён → generic.",
+    "Внутри правил: точный путь → точное имя → маска; при равном приоритете побеждает маска с большим числом литеральных сегментов."
+  ],
+  "gotchas": [
+    "Равный результат от разных правил — ошибка: валидатор показывает её как `config.ambiguous_rule`."
+  ],
   "relations": [
     {
       "type_id": "implements",

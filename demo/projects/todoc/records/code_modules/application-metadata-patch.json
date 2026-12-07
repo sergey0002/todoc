@@ -29,9 +29,14 @@
     ],
     "docstring": "Plan edits to stored document and record attributes without touching the source."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Планирование правки атрибутов документа или записи без изменения тела источника.",
+  "invariants": [
+    "Меняются только атрибуты; тело markdown сохраняется байт в байт.",
+    "Результат проверяется схемой до записи."
+  ],
+  "gotchas": [
+    "Неверный патч — `metadata.invalid_patch`; устаревший хэш — `write.hash_mismatch`."
+  ],
   "relations": [
     {
       "type_id": "implements",

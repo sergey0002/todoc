@@ -31,9 +31,14 @@
     "test_files": [],
     "docstring": "Use-cases of the ``todoc project`` group (plan multi-project-workspace, tasks 7–8)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Use-case группы `todoc project`: инвентарь проектов, сводка скоупа, `project init` и команды окна `use|add|remove|focus`.",
+  "invariants": [
+    "Каждая запись сначала предпросмотр; без `--apply` ничего не меняется.",
+    "`project init` — одно событие `commit_sources`, затем публикация индекса; окно — одна атомарная запись `state.json`."
+  ],
+  "gotchas": [
+    "Повторный init — `project.exists`; недопустимый слаг — `project.invalid_slug`."
+  ],
   "relations": [
     {
       "type_id": "implements",

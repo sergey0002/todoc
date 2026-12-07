@@ -23,9 +23,13 @@
     ],
     "docstring": "Resolve progressive help from the bundled catalog."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Прогрессивные подсказки из встроенного каталога `data/guidance/ru.json` по коду ситуации.",
+  "invariants": [
+    "Подсказки не выдумывают диагностик: только по известному коду или явной успешной ситуации (P15)."
+  ],
+  "gotchas": [
+    "Код без своей подсказки получает подсказку `usage.error`; новые коды требуют записи в каталоге (тесты guidance)."
+  ],
   "relations": [
     {
       "type_id": "implements",

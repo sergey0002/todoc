@@ -24,8 +24,10 @@
     ],
     "docstring": "Starter templates and CRUD prompts shipped inside a type folder."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Стартовые шаблоны и CRUD-промпты типа (`prompts/read|create|edit|delete.md`).",
+  "invariants": [
+    "Тип несёт свою инструкцию рядом с `type.json`; тексты собираются из дескриптора: описание, обязательные разделы, шаблон."
+  ],
   "gotchas": [],
   "relations": [
     {

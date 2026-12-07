@@ -41,9 +41,14 @@
     ],
     "docstring": "Type descriptor loading and validation (all JSON, all versioned)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Загрузка и проверка дескрипторов типов (dir/doc/entity/relation), реестр типов, фазы статусов.",
+  "invariants": [
+    "Все дескрипторы — версионированный JSON.",
+    "Новые id типов — 1–2 слова в `snake_case`."
+  ],
+  "gotchas": [
+    "Дубль типа — `config.duplicate_type`; старый формат id — `config.legacy_type_id`."
+  ],
   "relations": [
     {
       "type_id": "implements",

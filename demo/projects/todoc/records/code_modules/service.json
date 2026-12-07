@@ -76,8 +76,13 @@
     ],
     "docstring": "Application orchestration shared by CLI commands (thin Click layer calls here)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Оркестрация датасета для команд CLI: `DatasetContext` (снимок, реестр типов, индекс), запись истории, разрешение корней.",
+  "invariants": [
+    "Индекс публикуется из живых файлов; изменение файла во время чтения — `read.changed`.",
+    "Эффективный `dir_type` — ближайший предок с известным типом."
+  ],
+  "gotchas": [
+    "Сбой публикации индекса или истории — `index.publish_failed` / `index.history_failed`."
+  ],
   "relations": []
 }

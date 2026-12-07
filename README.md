@@ -12,7 +12,7 @@
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
 | Тестов | 3191 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1784 (+ 74 в `.todocignore`), записей — 1319; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1877 (+ 74 в `.todocignore`), записей — 1319; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка

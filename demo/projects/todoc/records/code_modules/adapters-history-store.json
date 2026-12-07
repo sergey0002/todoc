@@ -29,9 +29,14 @@
     ],
     "docstring": "Dataset-scoped JSONL journal and local object-store adapter."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`FileHistoryStore`: журнал и объекты одного датасета, ссылки `refs.json`, экспорт резервной копии.",
+  "invariants": [
+    "Все пути истории — внутри DATA_ROOT (`access.outside_data_root` иначе).",
+    "Чтение журнала и refs валидирует схему (`history.journal_invalid`, `history.refs_invalid`)."
+  ],
+  "gotchas": [
+    "Резервная копия пишется в новую папку; частичный экспорт — `history.backup_incomplete`."
+  ],
   "relations": [
     {
       "type_id": "implements",

@@ -29,9 +29,14 @@
     ],
     "docstring": "Агентский стейт сессии (план agent-state, v1): ``state.json`` вне данных."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Агентский стейт сессии `state.json` вне данных: белый список ключей, лимиты, атомарная запись.",
+  "invariants": [
+    "Файл `{XDG_STATE_HOME|~/.local/state}/todoc/state-<dataset_id>.json`; датасет не мутирует.",
+    "Ключи — белый список v1; несколько ключей пишутся одной атомарной записью."
+  ],
+  "gotchas": [
+    "Битый файл стейта — `state.file_unavailable`; неизвестный ключ — `state.unknown_key`."
+  ],
   "relations": [
     {
       "type_id": "implements",

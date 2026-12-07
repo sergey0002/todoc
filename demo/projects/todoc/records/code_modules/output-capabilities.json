@@ -39,8 +39,11 @@
     ],
     "docstring": "Inventory of the public Click command tree and the capability registry."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Инвентарь дерева команд Click и реестр возможностей: эффект, скоуп, форматы, профиль подсказок, канонические ключи запуска.",
+  "invariants": [
+    "Реестр — единственный источник метаданных команд; справка, discovery и контрактные тесты читают из него.",
+    "Устаревшие написания ключей распознаются и помечаются."
+  ],
   "gotchas": [],
   "relations": []
 }

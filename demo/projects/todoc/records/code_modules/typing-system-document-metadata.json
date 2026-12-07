@@ -24,9 +24,13 @@
     ],
     "docstring": "Load the optional dataset-wide schema shared by Markdown and JSON documents."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Общая для датасета схема метаданных Markdown и JSON и нормализация скаляров YAML-lite.",
+  "invariants": [
+    "Схема необязательна; без неё применяется схема по умолчанию."
+  ],
+  "gotchas": [
+    "Неверная схема — `metadata.invalid_schema`."
+  ],
   "relations": [
     {
       "type_id": "implements",

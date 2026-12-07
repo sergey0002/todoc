@@ -15,8 +15,10 @@
     "test_files": [],
     "docstring": "Порт бэкенда истории."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Порт бэкенда истории `HistoryBackend`: где хранится образ файла «до» изменения.",
+  "invariants": [
+    "Ядро работает только с методами порта и не знает, git это или встроенное хранилище."
+  ],
   "gotchas": [],
   "relations": []
 }

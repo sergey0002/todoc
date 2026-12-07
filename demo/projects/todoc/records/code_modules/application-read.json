@@ -37,9 +37,14 @@
     ],
     "docstring": "Read-side use-cases: document tree building and the Retriever port (stage 10)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Use-case чтения: построение дерева документов, порт `Retriever` и лексический поиск по умолчанию, описание типа пути.",
+  "invariants": [
+    "Построитель дерева чистый: из payload индекса, скоупа и глубины — плоский список и диагностики.",
+    "Обработчики CLI только разбирают аргументы и рендерят результат."
+  ],
+  "gotchas": [
+    "`explain_path_info` возвращает `rule_source`, а `title` — заголовок папки, а не правила."
+  ],
   "relations": [
     {
       "type_id": "implements",

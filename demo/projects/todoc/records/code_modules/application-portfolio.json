@@ -27,9 +27,14 @@
     ],
     "docstring": "Cross-type status overview of plans and ideas (``todoc plan portfolio``, BUG-069)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн.",
+  "invariants": [
+    "Каждый тип отображает свои статусы на общие фазы через `status_phases`.",
+    "Раздел покрытия только сообщает о расхождениях, статусы не меняет."
+  ],
+  "gotchas": [
+    "Статус без фазы — `portfolio.unmapped_status`; ссылка на неизвестную волну — `portfolio.unknown_wave_dependency`."
+  ],
   "relations": [
     {
       "type_id": "implements",

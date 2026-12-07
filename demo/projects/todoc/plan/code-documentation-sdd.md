@@ -602,9 +602,9 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ### Задача 22: `module_doc` на 93 модуля
 
-- [ ] Очередь работ: шаг = модуль; черновик пишет агент по коду и `facts`, `derived_from`
+- [x] Очередь работ: шаг = модуль; черновик пишет агент по коду и `facts`, `derived_from`
   на `records/code_modules/<slug>.json#/facts`; `responsibility` в записи заполняется тем же шагом.
-- [ ] `coverage --only modules` = 0; `stale` = 0.
+- [x] `coverage --only modules` = 0; `stale` = 0.
 
 ### Задача 23: ADR и contributing
 
@@ -759,3 +759,17 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   Найдено: гейт в `AGENTS.md` (`validate --root demo --project todoc --all`) падает
   `usage.error` — у `validate` нет `--project`; исправляется в задаче 24 вместе с правкой
   `AGENTS.md`.
+- `2026-12-07` — **задача 22 исполнена.** 93 документа `module_doc` в `code/<слой>/<модуль>.md`
+  (`root`, `application`, `typing-system`, `domain`, `ports`, `adapters`, `output`, `sdk`,
+  `testing`); у каждого `derived_from` на `records/code_modules/<slug>.json#/facts@sha256:…`.
+  Ответственность, инварианты и подводные камни написаны по коду и докстрокам модулей и
+  одновременно записаны в поля `responsibility`/`invariants`/`gotchas` записей; разделы
+  «Устройство» (публичные символы с первой фразой докстроки, импорты) и «Связи» (запись,
+  возможность и спека по связи `implements`, обратные импорты, тесты, коды отказа со ссылками на
+  записи диагностик) собраны из фактов генератора. Отступление от плана: очередь работ не
+  заводилась — все 93 шага выполнены за одну сессию одним пакетом, а возобновление (ради которого
+  очередь была в плане) не понадобилось. Итог: `modules_without_responsibility` = 0, `stale` = 0
+  во всех проектах, `validate` 0, linkcheck 0. В arc42 добавлен раздел «Документы модулей» со
+  ссылками на все 93 документа. Остаётся пробел `commands_without_purpose` = 108 — поле `purpose`
+  записей `cli_command` планом не назначено ни одной задаче; пользовательский текст на каждую
+  команду уже есть (`commands_without_user_doc` = 0).

@@ -29,8 +29,13 @@
     ],
     "docstring": "Exact source commits shared by use-cases, independent of their CLI contracts."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Точный коммит исходников для use-case: публикация байтов и одного события истории с откатом до публикации события.",
+  "invariants": [
+    "Блокировку операции держит вызывающий; модуль берёт только транзакцию истории, один раз.",
+    "Точка коммита — дописывание события истории; публикация кэша и индекса — отдельный шаг, который не откатывает коммит."
+  ],
+  "gotchas": [
+    "Цель-симлинк или зарезервированное имя отклоняется (`source.target_symlink`, `source.target_reserved`)."
+  ],
   "relations": []
 }

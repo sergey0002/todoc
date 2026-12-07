@@ -56,8 +56,15 @@
     ],
     "docstring": "Записи изменений и дельты: жизненный цикл, проверка применимости, применение."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Записи изменений (`change`) и дельты (`delta`): жизненный цикл, проверка применимости, применение и откат, архивирование.",
+  "invariants": [
+    "Изменение — обычная запись `entity_type: change`: схема, запросы и граф `blocked_by` работают без особых случаев.",
+    "Дельта — markdown с операциями `ADDED/MODIFIED/REMOVED: <якорь>`; цель дельты обязана лежать внутри DATA_ROOT.",
+    "Применение сверяет базовый хэш цели (`change.base_hash_mismatch`) и повторно валидирует результат."
+  ],
+  "gotchas": [
+    "Повторное применение — `change.already_applied`; неразрешённые `blocked_by` — `change.blocked_by_unresolved`.",
+    "Неоднозначный порядок дельт к одному файлу — `change.apply_order_ambiguous`."
+  ],
   "relations": []
 }

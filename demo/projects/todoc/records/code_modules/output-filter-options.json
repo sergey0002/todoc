@@ -17,8 +17,10 @@
     "test_files": [],
     "docstring": "Map dynamic source-attribute flags to a declared, repeatable Click option."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Опции-фильтры по атрибутам источника как объявленная повторяемая опция Click.",
+  "invariants": [
+    "Динамические флаги отображаются на одну объявленную опцию."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -38,9 +38,15 @@
     ],
     "docstring": "Declarative filters shared by document and record collections."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Декларативные фильтры коллекций документов и записей: условия `поле/оператор/значение`, скоуп архива, фильтр `dir_type`, разбор значений через `|`.",
+  "invariants": [
+    "Никакого eval: только заранее объявленные операторы.",
+    "Скоуп архива `active | archive | all` проверяется на конфликт с другими флагами."
+  ],
+  "gotchas": [
+    "Пустой фильтр — `usage.empty_filter`; конфликт `--scope` с другими флагами — `usage.scope_conflict`.",
+    "Неизвестное значение перечисления — `usage.unknown_value`, а не пустой результат."
+  ],
   "relations": [
     {
       "type_id": "implements",

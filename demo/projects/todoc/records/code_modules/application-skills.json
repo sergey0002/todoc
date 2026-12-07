@@ -51,9 +51,14 @@
     ],
     "docstring": "Skills vault of todoc: a thin adapter over the ``skill-manager`` package."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Хранилище скилов todoc — тонкий адаптер над пакетом `skill-manager` плюс проектные слои, `.todocignore` и границы DATA_ROOT.",
+  "invariants": [
+    "Механика скилов живёт только в пакете; модуль переводит его ошибки в `TodocError` с тем же `code`.",
+    "Порядок слоёв: фокус → другие проекты → `core`."
+  ],
+  "gotchas": [
+    "Скил без front matter — `skills.missing_front_matter`; путь вне DATA_ROOT — `access.outside_data_root`."
+  ],
   "relations": [
     {
       "type_id": "implements",

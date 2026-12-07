@@ -44,8 +44,14 @@
     ],
     "docstring": "Select a stable page of document metadata from one dataset snapshot."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Выборка страницы метаданных документов из одного снимка: окна `--within`, фильтры тегов и атрибутов, проекция полей, чтение фрагментов.",
+  "invariants": [
+    "Все страницы одной выборки берутся из одного снимка индекса.",
+    "JSON-зеркала в `records/` отличаются от авторских документов (`document_origin`)."
+  ],
+  "gotchas": [
+    "Неверный селектор фрагмента — `docs.invalid_selector`; несуществующий раздел или указатель — `docs.section_not_found` / `docs.pointer_not_found`.",
+    "Бюджет применим не ко всем видам чтения — `docs.budget_not_applicable`."
+  ],
   "relations": []
 }

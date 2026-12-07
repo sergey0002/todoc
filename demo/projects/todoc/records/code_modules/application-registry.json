@@ -38,8 +38,11 @@
     ],
     "docstring": "Portable registry: a single atomic index snapshot + per-doc parse cache (E6)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Переносимый реестр: один атомарный снимок индекса в `.todoc/index/` и кэш разбора по документам.",
+  "invariants": [
+    "Индекс производный и пересобирается из файлов.",
+    "Имя записи кэша зависит только от пути; ошибка записи кэша не фатальна."
+  ],
   "gotchas": [],
   "relations": [
     {

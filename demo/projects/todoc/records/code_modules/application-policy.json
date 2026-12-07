@@ -26,8 +26,11 @@
     ],
     "docstring": "Unified path-containment policy (stage 3)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Единая политика вложенности путей: каждый сценарий записи разрешает цель через этот модуль.",
+  "invariants": [
+    "Симлинки, `..` и абсолютные пути разрешаются до проверки вложенности.",
+    "Цель вне DATA_ROOT — всегда `access.outside_data_root`."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -285,8 +285,15 @@
     ],
     "docstring": "Click CLI: thin input layer over application services (constitution §8)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Слой Click: определение всех команд, сквозные опции, сбор конверта, коды выхода; делегирует application-слою.",
+  "invariants": [
+    "Команда — декоратор Click и делегирование, логика — в `application/`.",
+    "Каждый ответ — конверт `schema_version/ok/data/diagnostics/next_actions` (ADR-0002).",
+    "Следующие действия наследуют окно проектов текущего вызова."
+  ],
+  "gotchas": [
+    "Самый большой модуль (≈6800 строк): часть логики ещё живёт здесь — см. риски в arc42.",
+    "Опции `--project` есть не у всех команд; неизвестная опция — `usage.error` (exit 2)."
+  ],
   "relations": []
 }

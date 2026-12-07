@@ -21,8 +21,11 @@
     ],
     "docstring": "Disabled items in todoc selections (plan toggleable-rules §4)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Выключенные элементы в выборках: мьют `!`, `enabled: false` папки, профиль, поле-переключатель записи.",
+  "invariants": [
+    "Модуль чистый: вызывающие собирают признаки, он отвечает «выключено и почему».",
+    "Выборки по умолчанию скрывают выключенное; прямое чтение не фильтрует, а сообщает признак."
+  ],
   "gotchas": [],
   "relations": []
 }

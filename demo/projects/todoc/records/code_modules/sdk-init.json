@@ -18,8 +18,10 @@
     ],
     "docstring": "Public Python Agent API for todoc (Stage 17, PTC standard)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Публичный Python Agent API: реэкспорт `open_session` и типов.",
+  "invariants": [
+    "Импорт SDK не тянет CLI."
+  ],
   "gotchas": [],
   "relations": []
 }

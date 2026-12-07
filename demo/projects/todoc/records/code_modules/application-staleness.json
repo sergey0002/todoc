@@ -45,8 +45,14 @@
     ],
     "docstring": "Staleness: fragment-anchored dependencies (``derived_from``) and acknowledgement."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Устаревание: зависимости `derived_from` на фрагменты, проверка, подтверждение (`ack`) и переякорение.",
+  "invariants": [
+    "Зависимость — фрагмент файла (JSON Pointer или раздел), а не файл целиком.",
+    "Подтверждение хранится рядом с источником, а не в `.todoc/` (P1)."
+  ],
+  "gotchas": [
+    "Нерезолвящийся якорь — `staleness.anchor_unresolved` (exit 3).",
+    "Переякорение неоднозначного раздела — `staleness.reanchor_ambiguous`."
+  ],
   "relations": []
 }

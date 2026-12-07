@@ -23,8 +23,11 @@
     ],
     "docstring": "Public Python Agent API types for :mod:`todoc.sdk` (Stage 17, PTC standard)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Публичные типы SDK: `Page`, `DocDetail`, `PlanOperation`, `TodocSDKError`, дайджест плана.",
+  "invariants": [
+    "Только dataclass и typing; CLI не импортируется.",
+    "Одинаковые операции в одном порядке дают одинаковый дайджест плана."
+  ],
   "gotchas": [],
   "relations": []
 }

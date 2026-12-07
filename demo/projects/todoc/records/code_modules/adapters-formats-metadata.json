@@ -15,8 +15,10 @@
     "test_files": [],
     "docstring": "Source-format adapters for the common document metadata model."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Единая точка получения метаданных документа из Markdown или JSON с указателем источника.",
+  "invariants": [
+    "Возвращает и признак, подпадает ли документ под общую схему метаданных."
+  ],
   "gotchas": [],
   "relations": [
     {

@@ -38,9 +38,15 @@
     ],
     "docstring": "``todoc project migrate-flat``: one transactional move of a flat dataset into ``projects/``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`todoc project migrate-flat`: перенос плоского датасета в `projects/` одной транзакцией.",
+  "invariants": [
+    "Миграция — пакет, а не цикл `docs move`: одна карта старый→новый путь, один проход переписывания ссылок, одна проверка до записи.",
+    "Применение перепланирует под блокировкой, сверяет хэши и коммитит один раз."
+  ],
+  "gotchas": [
+    "Датасет уже в раскладке проектов — `layout.already_projects`.",
+    "Невалидная база до миграции — `migration.baseline_invalid`; конфликт с активным изменением — `migration.active_change_conflict`."
+  ],
   "relations": [
     {
       "type_id": "implements",

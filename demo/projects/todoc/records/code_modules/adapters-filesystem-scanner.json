@@ -49,9 +49,15 @@
     ],
     "docstring": "Deterministic recursive scanning with containment and hard-excludes."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Детерминированный рекурсивный обход DATA_ROOT, хэши файлов, проверка вложенности и атомарная запись байтов.",
+  "invariants": [
+    "Обход отсортирован — одинаковое дерево даёт одинаковый порядок.",
+    "Hard-excludes и проверка вложенности применяются до классификации.",
+    "`atomic_write` публикует файл целиком (временный файл + замена), опционально требуя отсутствия цели."
+  ],
+  "gotchas": [
+    "`read_verified_text` сверяет хэш со снимком: изменение файла во время чтения — `read.changed`, а не тихо новые байты."
+  ],
   "relations": [
     {
       "type_id": "implements",

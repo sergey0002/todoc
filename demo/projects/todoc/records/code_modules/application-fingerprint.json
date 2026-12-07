@@ -18,8 +18,11 @@
     "test_files": [],
     "docstring": "Fingerprint the source corpus and its configuration independently of the index."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Отпечаток корпуса и конфигурации независимо от индекса: по нему проверяется свежесть снимка и курсоров.",
+  "invariants": [
+    "SHA-256 по отсортированным парам `(путь, хэш содержимого)` плюс дайджест конфигурации.",
+    "Изменение любого файла или конфига меняет отпечаток."
+  ],
   "gotchas": [],
   "relations": []
 }

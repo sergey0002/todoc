@@ -15,8 +15,10 @@
     "test_files": [],
     "docstring": "Domain models (no Click/filesystem/search-provider knowledge)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Пакет доменных моделей: реэкспорт dataclass-контрактов из `domain/models.py`.",
+  "invariants": [
+    "Без зависимостей от Click, файловой системы и поиска."
+  ],
   "gotchas": [],
   "relations": []
 }

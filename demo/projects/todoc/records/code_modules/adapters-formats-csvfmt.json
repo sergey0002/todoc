@@ -19,9 +19,13 @@
     ],
     "docstring": "CSV adapter: explicit dialect, header/width checks, row locations."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Разбор CSV с явным диалектом: проверка заголовка и ширины строк, координаты строк для диагностик.",
+  "invariants": [
+    "Каждая строка проверяется на ширину заголовка."
+  ],
+  "gotchas": [
+    "Диалект не угадывается: нестандартный разделитель даст ошибки разбора."
+  ],
   "relations": [
     {
       "type_id": "implements",

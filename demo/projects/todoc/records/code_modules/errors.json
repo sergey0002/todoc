@@ -102,8 +102,11 @@
     ],
     "docstring": "Stable exit codes and operation errors."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Стабильные коды выхода и классы ошибок операций.",
+  "invariants": [
+    "Карта кодов выхода — часть контракта CLI: 0 успех, 1 ошибка операции, 2 синтаксис, 3 валидация, 4 доступ, 5 конфликт, 6 неполная генерация.",
+    "Каждая ошибка несёт машинный `code`."
+  ],
   "gotchas": [],
   "relations": []
 }

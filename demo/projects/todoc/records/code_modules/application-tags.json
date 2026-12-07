@@ -30,9 +30,14 @@
     ],
     "docstring": "Tag catalog and tag writes (``todoc tags list`` / ``tags set``, BUG-056)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Каталог тегов и запись тегов (`todoc tags list` / `tags set`).",
+  "invariants": [
+    "Единица счёта — сущность: документ, запись или папка с `.config.json`.",
+    "JSON-зеркало документа считается в своей колонке и не раздувает общий счёт."
+  ],
+  "gotchas": [
+    "Запись тегов в зеркало отклоняется — `tags.mirror_record`."
+  ],
   "relations": [
     {
       "type_id": "implements",

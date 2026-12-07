@@ -66,9 +66,15 @@
     ],
     "docstring": "Review-first writes: WritePlan, create record, fix, edit (E9)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Запись по схеме review-first: `WritePlan`, создание записей и документов, `fix`, `edit`, правка атрибутов, хук истории.",
+  "invariants": [
+    "Любая запись — предпросмотр с хэшем, затем `--apply` с CAS.",
+    "Слаг файла из заголовка транслитерируется в `[a-z0-9-]`."
+  ],
+  "gotchas": [
+    "Существующая цель — `docs.target_exists` (exit 5); небезопасный путь — `docs.unsafe_path`.",
+    "Поле CAS-хэша называется по-разному в разных командах (BUG-107)."
+  ],
   "relations": [
     {
       "type_id": "implements",

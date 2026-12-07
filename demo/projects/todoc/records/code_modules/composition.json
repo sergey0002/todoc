@@ -32,8 +32,12 @@
     ],
     "docstring": "Default storage wiring for CLI and standalone application entry points."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Подключение хранилищ по умолчанию: индекс, кэш разбора, хранилище и бэкенд истории.",
+  "invariants": [
+    "Единственное место, где application получает конкретные адаптеры хранилища."
+  ],
+  "gotchas": [
+    "Неверная конфигурация бэкенда — `config.invalid`."
+  ],
   "relations": []
 }

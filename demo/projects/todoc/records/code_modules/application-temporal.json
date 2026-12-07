@@ -28,9 +28,14 @@
     ],
     "docstring": "Би-темпоральные факты: время правды и время знания (план §5.5)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Би-темпоральные факты: время правды (`valid_from/valid_to`) и время знания (`observed_at/superseded_at`).",
+  "invariants": [
+    "Оба интервала необязательны и обратно совместимы.",
+    "Даты и моменты ISO-8601 нормализуются в сравнимые строки."
+  ],
+  "gotchas": [
+    "Неразбираемая дата — `temporal.invalid_instant`."
+  ],
   "relations": [
     {
       "type_id": "implements",

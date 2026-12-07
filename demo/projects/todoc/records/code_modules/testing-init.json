@@ -13,8 +13,10 @@
     "test_files": [],
     "docstring": "In-memory test doubles for the storage ports (stage 6)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики."
+  ],
   "gotchas": [],
   "relations": []
 }

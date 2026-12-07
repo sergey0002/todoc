@@ -34,8 +34,13 @@
     ],
     "docstring": "Read side of ``todoc queues`` (queue plan T9 §4.9): bounded, side-effect free."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Сторона чтения `todoc queues`: ограниченные бюджетом выборки очередей, шагов, событий без побочных эффектов.",
+  "invariants": [
+    "Чтение не перестраивает индекс, не пишет историю и кэши.",
+    "Отпечаток просканированных источников привязывает курсоры к снимку."
+  ],
+  "gotchas": [
+    "Из списков append-only при бюджете возвращаются самые новые элементы (хвост)."
+  ],
   "relations": []
 }

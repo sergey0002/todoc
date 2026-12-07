@@ -21,8 +21,12 @@
     ],
     "docstring": "Shared projection rules for CLI results."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Общие правила проекции результатов: выбор полей и безопасный Mermaid.",
+  "invariants": [
+    "Метки Mermaid экранируются: ввод не может вставить синтаксис."
+  ],
+  "gotchas": [
+    "`--fields` и `--exclude-fields` вместе — `fields.conflict`; неизвестное поле — `fields.unknown`."
+  ],
   "relations": []
 }

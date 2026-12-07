@@ -160,7 +160,7 @@ C4Component
   Rel(ad, ports, "реализует")
 ```
 
-| Слой | Модулей | Строк | Ответственность | Примеры записей `code_module` |
+| Слой | Модулей | Строк | Ответственность | Примеры записей `code_module` (документы модулей — ниже) |
 |---|---|---|---|---|
 | Корень (`cli.py`, `composition.py`, `service.py`, `config.py`, `errors.py`) | 7 | 7732 | Команды, сборка зависимостей, контекст датасета, ошибки с кодами | [cli](../records/code_modules/cli.json), [composition](../records/code_modules/composition.json), [service](../records/code_modules/service.json) |
 | `application/` | 49 | 15540 | Use-case всех подсистем | [read](../records/code_modules/application-read.json), [write](../records/code_modules/application-write.json), [move](../records/code_modules/application-move.json), [queues](../records/code_modules/application-queues.json) |
@@ -179,6 +179,22 @@ C4Component
 [history](../specs/history/spec.md), хранилище — [storage-index](../specs/storage-index/spec.md),
 типы — [types-config](../specs/types-config/spec.md), проекты —
 [projects](../specs/projects/spec.md), очереди и флоу — [flows-queues](../specs/flows-queues/spec.md).
+
+### Документы модулей (C4 «код», `module_doc`)
+
+На каждый из 93 модулей — документ в `code/<слой>/<модуль>.md`: ответственность, устройство,
+инварианты, подводные камни, связи. Текст зависит от фактов записи `code_module` через
+`derived_from`, поэтому изменение модуля делает документ устаревшим в `todoc stale`.
+
+- Корень: [cli](../code/root/cli.md), [composition](../code/root/composition.md), [config](../code/root/config.md), [errors](../code/root/errors.md), [`__init__`](../code/root/init.md), [`__main__`](../code/root/main.md), [service](../code/root/service.md).
+- `application/`: [action_log](../code/application/action-log.md), [agent_flows](../code/application/agent-flows.md), [changes](../code/application/changes.md), [context](../code/application/context.md), [documents](../code/application/documents.md), [filters](../code/application/filters.md), [fingerprint](../code/application/fingerprint.md), [flow_view](../code/application/flow-view.md), [folder_config](../code/application/folder-config.md), [folderize](../code/application/folderize.md), [history](../code/application/history.md), [`__init__`](../code/application/init.md), [interop](../code/application/interop.md), [metadata_patch](../code/application/metadata-patch.md), [migrate](../code/application/migrate.md), [modules](../code/application/modules.md), [move_rewrite](../code/application/move-rewrite.md), [move](../code/application/move.md), [paging](../code/application/paging.md), [plan_bind](../code/application/plan-bind.md), [policy](../code/application/policy.md), [portfolio](../code/application/portfolio.md), [project_admin](../code/application/project-admin.md), [project_scope](../code/application/project-scope.md), [query](../code/application/query.md), [queue_assets](../code/application/queue-assets.md), [queue_bindings](../code/application/queue-bindings.md), [queue_execution](../code/application/queue-execution.md), [queue_model](../code/application/queue-model.md), [queue_reads](../code/application/queue-reads.md), [queues](../code/application/queues.md), [ranker](../code/application/ranker.md), [read](../code/application/read.md), [registry](../code/application/registry.md), [related_search](../code/application/related-search.md), [search](../code/application/search.md), [skills](../code/application/skills.md), [source_commit](../code/application/source-commit.md), [staleness](../code/application/staleness.md), [state](../code/application/state.md), [storage](../code/application/storage.md), [sync](../code/application/sync.md), [tags](../code/application/tags.md), [temporal](../code/application/temporal.md), [tree_projection](../code/application/tree-projection.md), [validator](../code/application/validator.md), [visibility](../code/application/visibility.md), [write_guard](../code/application/write-guard.md), [write](../code/application/write.md).
+- `typing_system/`: [descriptors](../code/typing-system/descriptors.md), [document_metadata](../code/typing-system/document-metadata.md), [`__init__`](../code/typing-system/init.md), [prompts](../code/typing-system/prompts.md), [resolver](../code/typing-system/resolver.md).
+- `domain/`: [`__init__`](../code/domain/init.md), [models](../code/domain/models.md), [projects](../code/domain/projects.md).
+- `ports/`: [history](../code/ports/history.md), [`__init__`](../code/ports/init.md).
+- `adapters/`: [filesystem.ignore](../code/adapters/filesystem-ignore.md), [`filesystem.__init__`](../code/adapters/filesystem-init.md), [filesystem.locks](../code/adapters/filesystem-locks.md), [filesystem.scanner](../code/adapters/filesystem-scanner.md), [formats.csvfmt](../code/adapters/formats-csvfmt.md), [`formats.__init__`](../code/adapters/formats-init.md), [formats.jsonfmt](../code/adapters/formats-jsonfmt.md), [formats.markdown](../code/adapters/formats-markdown.md), [formats.metadata](../code/adapters/formats-metadata.md), [history.backends](../code/adapters/history-backends.md), [`history.__init__`](../code/adapters/history-init.md), [history.journal](../code/adapters/history-journal.md), [history.objects](../code/adapters/history-objects.md), [history.store](../code/adapters/history-store.md), [`__init__`](../code/adapters/init.md).
+- `output/`: [capabilities](../code/output/capabilities.md), [envelope](../code/output/envelope.md), [filter_options](../code/output/filter-options.md), [guidance](../code/output/guidance.md), [`__init__`](../code/output/init.md), [saved_plan](../code/output/saved-plan.md), [views](../code/output/views.md).
+- `sdk/`: [`__init__`](../code/sdk/init.md), [session](../code/sdk/session.md), [types](../code/sdk/types.md).
+- `testing/`: [fakes](../code/testing/fakes.md), [`__init__`](../code/testing/init.md).
 
 ## Runtime-сценарии
 

@@ -59,9 +59,15 @@
     ],
     "docstring": "Dataset validation: parse + schema + relation checks -> diagnostics."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.",
+  "invariants": [
+    "Каждая находка получает детерминированный `stable_id`.",
+    "Проверяются все просканированные файлы; результат — диагностики и сведения о документах."
+  ],
+  "gotchas": [
+    "Неоднозначное правило типа — `config.ambiguous_rule`; статус вне перечня типа — `docs.status_not_allowed`.",
+    "Самый большой модуль application-слоя (≈1160 строк) — правка требует прогона тестов валидатора целиком."
+  ],
   "relations": [
     {
       "type_id": "implements",

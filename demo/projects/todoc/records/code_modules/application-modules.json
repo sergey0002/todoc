@@ -19,8 +19,11 @@
     ],
     "docstring": "Declarative module registry and config (stage 14)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Реестр модулей и их включение через декларативный `.todoc/config.json`.",
+  "invariants": [
+    "Модули объявлены один раз: имя, вид, зависимости, включён ли по умолчанию.",
+    "Неизвестные модули и циклы отключённых зависимостей — явные ошибки, без молчаливых пропусков."
+  ],
   "gotchas": [],
   "relations": []
 }

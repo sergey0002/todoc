@@ -19,8 +19,11 @@
     ],
     "docstring": "Project geometry of a DATA_ROOT: ``projects/<slug>/...`` (pure, no I/O)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Геометрия проектов DATA_ROOT `projects/<slug>/…`: владелец пути, путь внутри проекта, проверка слага.",
+  "invariants": [
+    "Принадлежность лексическая: первый сегмент после `projects` на любой глубине.",
+    "Без I/O, стейта и флагов."
+  ],
   "gotchas": [],
   "relations": [
     {

@@ -33,9 +33,14 @@
     ],
     "docstring": "``todoc folderize``: a document or record becomes a same-named folder (plan folderize-implementation)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`todoc folderize`: превращение документа или записи в одноимённую папку с выведенным `.config.json`.",
+  "invariants": [
+    "План — это `docs move` плюс `.config.json`; конфиг проверяется той же функцией, что и в `validate`, до записи.",
+    "Применение пересчитывает план под `move.lock` и коммитит одно событие `doc.folderize`."
+  ],
+  "gotchas": [
+    "Устаревший план — `folderize.plan_stale`; цель уже существует или игнорируется — `folderize.target_exists` / `folderize.target_ignored`."
+  ],
   "relations": [
     {
       "type_id": "implements",

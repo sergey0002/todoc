@@ -17,8 +17,10 @@
     ],
     "docstring": "Filesystem adapter: scanning, containment, atomic writes."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики."
+  ],
   "gotchas": [],
   "relations": []
 }

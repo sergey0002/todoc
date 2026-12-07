@@ -52,9 +52,16 @@
     ],
     "docstring": "Review-first single-document moves. Sources, not a published index, are truth."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Перенос одного документа по схеме review-first: проверка путей, план, предпросмотр, применение под блокировкой.",
+  "invariants": [
+    "Истина — исходники, а не опубликованный индекс: план строится по живому корпусу.",
+    "Проверяются лексические и физические компоненты пути, включая висячие симлинки.",
+    "Перенос запрещён при невалидной базе датасета."
+  ],
+  "gotchas": [
+    "Любая ошибка `validate` в датасете (даже битая ссылка) блокирует перенос — `move.baseline_invalid`.",
+    "Перенос только сменой регистра — `move.case_only_rename`; смена расширения — `move.extension_mismatch`."
+  ],
   "relations": [
     {
       "type_id": "implements",

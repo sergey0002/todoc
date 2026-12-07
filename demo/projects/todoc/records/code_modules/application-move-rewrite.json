@@ -34,9 +34,14 @@
     ],
     "docstring": "Pure, byte-preserving Markdown metadata and link transformations for moves."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Чистые побайтовые преобразования при переносе: идентичность, ссылки, атрибуты и `derived_from` во всём корпусе.",
+  "invariants": [
+    "Меняются только затронутые строки; остальной текст сохраняется дословно.",
+    "Неоднозначные wikilinks не переписываются молча — предупреждение `move.wikilink_ambiguous`."
+  ],
+  "gotchas": [
+    "Перенос может сбросить подтверждения устаревания — `move.ack_invalidated`."
+  ],
   "relations": [
     {
       "type_id": "implements",

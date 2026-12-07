@@ -31,8 +31,11 @@
     ],
     "docstring": "JSON envelope {schema_version, ok, data, diagnostics, next_actions}."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "JSON-конверт и рендер в форматах json/table/markdown, запись в stdout или файл.",
+  "invariants": [
+    "Рендер не трогает stdout и файловую систему; транспорт — отдельная функция.",
+    "Форма конверта фиксирована: `schema_version`, `ok`, `data`, `diagnostics`, `next_actions`."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -30,8 +30,10 @@
     ],
     "docstring": "Application use cases (no Click/filesystem knowledge beyond ports)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики; правило слоя — use-case не знают о Click."
+  ],
   "gotchas": [],
   "relations": []
 }

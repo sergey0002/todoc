@@ -19,8 +19,11 @@
     ],
     "docstring": "Single packaged work_queue bundle, safe to import from fresh dataset init."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Чтение упакованного бандла типа `work_queue` из ресурсов пакета для `init` нового датасета.",
+  "invariants": [
+    "Без импортов `service`/`config`: иначе цикл инициализации config → service → очереди.",
+    "Существующие датасеты получают тип только через транзакционный установщик, не через этот модуль."
+  ],
   "gotchas": [],
   "relations": []
 }

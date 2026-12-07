@@ -18,8 +18,10 @@
     ],
     "docstring": "Type descriptors and profile resolution (declarative JSON only)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики; типы — только декларативный JSON."
+  ],
   "gotchas": [],
   "relations": []
 }

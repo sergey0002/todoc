@@ -25,8 +25,12 @@
     ],
     "docstring": "Snapshot-bound cursors for ordered result sets."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Курсоры страниц, привязанные к снимку упорядоченной выборки.",
+  "invariants": [
+    "Курсор кодирует ключ выборки и смещение; при смене снимка курсор недействителен, а не пропускает строки."
+  ],
+  "gotchas": [
+    "Курсор от другой выборки или устаревшего снимка — `cursor.invalid`."
+  ],
   "relations": []
 }

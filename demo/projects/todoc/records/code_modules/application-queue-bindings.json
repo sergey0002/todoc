@@ -23,8 +23,11 @@
     ],
     "docstring": "Read-only resolver for work_queue references and honest bindings (plan §4.6, T6)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Резолвер ссылок очереди работ: статусы задач и ссылок (`resolved|missing|changed|unsupported`) для чистой модели и переходов.",
+  "invariants": [
+    "Читает только файлы внутри DATA_ROOT; сеть, процедуры и команды не запускаются.",
+    "Только чтение: результат — контекст для `queue_status`/`transition_queue`."
+  ],
   "gotchas": [],
   "relations": []
 }

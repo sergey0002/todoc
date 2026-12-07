@@ -26,8 +26,10 @@
     ],
     "docstring": "Storage contracts used by dataset orchestration."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Контракты хранилища (протоколы `IndexRead`, `IndexWrite`, `IndexStore`, `SnapshotQuery`) для оркестрации датасета.",
+  "invariants": [
+    "Только протоколы и dataclass; реализации — в адаптерах и `testing/fakes.py`."
+  ],
   "gotchas": [],
   "relations": [
     {

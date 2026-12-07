@@ -17,8 +17,10 @@
     ],
     "docstring": "todoc: portable typed knowledge substrate."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Корневой пакет `todoc`: версия и краткое описание продукта.",
+  "invariants": [
+    "Импорт пакета не выполняет I/O."
+  ],
   "gotchas": [],
   "relations": []
 }

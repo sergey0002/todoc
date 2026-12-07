@@ -21,8 +21,13 @@
     ],
     "docstring": "Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (DESIGN-Q02, option b)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Сохранённые предпросмотры: `--save-plan FILE` и последующий `todoc plan apply --plan-file FILE`.",
+  "invariants": [
+    "Сохраняются командная строка без `--preview/--save-plan`, cwd, хэш и предпросмотр.",
+    "Повтор идёт с `--apply --if-hash`: изменённый источник даёт конфликт CAS."
+  ],
+  "gotchas": [
+    "Команда без CAS-хэша в ответе не сохраняется — `plan.not_saved`."
+  ],
   "relations": []
 }

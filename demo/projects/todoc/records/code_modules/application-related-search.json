@@ -26,9 +26,15 @@
     ],
     "docstring": "One graph of everything related, for ``todoc relations search`` (plan related-search-implementation)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Единый граф всего связанного для `todoc relations search`: типизированные связи, упоминания, wikilinks и `covers`.",
+  "invariants": [
+    "Чистые функции над строками индекса.",
+    "Все концы связей приводятся к одному каноническому id узла; рёбра дедуплицируются.",
+    "Обход в ширину в обе стороны от затравок."
+  ],
+  "gotchas": [
+    "Неоднозначный wikilink возвращает кандидатов вместо узла."
+  ],
   "relations": [
     {
       "type_id": "implements",

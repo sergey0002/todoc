@@ -30,9 +30,14 @@
     ],
     "docstring": "Safe declarative records query/aggregate (E7). No eval/SQL/shell."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Безопасные декларативные запросы и агрегаты по записям, обход графа связей и дерево связей.",
+  "invariants": [
+    "Без eval, SQL и shell.",
+    "`as_of` отбирает записи по времени правды; агрегат возвращает единицы и происхождение."
+  ],
+  "gotchas": [
+    "Сумма разных единиц — `query.unit_mismatch`; переполнение агрегата — `query.aggregate_overflow`."
+  ],
   "relations": [
     {
       "type_id": "implements",

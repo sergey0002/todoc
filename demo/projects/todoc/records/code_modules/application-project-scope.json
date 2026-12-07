@@ -39,9 +39,16 @@
     ],
     "docstring": "Multi-project scope: layout detection and the effective project window."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Мультипроектный скоуп: определение раскладки и вычисление эффективного окна видимых проектов.",
+  "invariants": [
+    "Принадлежность пути лексическая (`project_of`).",
+    "Окно берётся из одного источника по приоритету: флаги CLI → `TODOC_PROJECT(S)` → `state.json` → только `core`.",
+    "Плоский датасет скоупа не имеет: все проверки — no-op."
+  ],
+  "gotchas": [
+    "Без `--project` демо видит только `core`; путь чужого проекта — `project.out_of_scope` (exit 4).",
+    "`core` защищён от записи без явного выбора — `project.core_protected` / `project.core_readonly`."
+  ],
   "relations": [
     {
       "type_id": "implements",

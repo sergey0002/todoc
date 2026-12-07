@@ -26,9 +26,14 @@
     ],
     "docstring": "Pure work_queue invariants and deterministic DAG readiness."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Инварианты очереди работ и готовность шагов DAG: проверка схемы и снимка, статус активации и завершения.",
+  "invariants": [
+    "Без чтения файлов, мутаций и исполнения команд; контекст подаёт резолвер.",
+    "Схема пакета загружается один раз при импорте, а не из изменяемой папки типов датасета."
+  ],
+  "gotchas": [
+    "`validate_queue` проверяет согласованность снимка, но не подлинность прошлых действий."
+  ],
   "relations": [
     {
       "type_id": "implements",

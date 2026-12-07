@@ -30,9 +30,14 @@
     ],
     "docstring": "Снимки «до»: ``.todoc/history/objects/<2hex>/<rest>``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Хранилище снимков «до» `objects/<2hex>/<rest>`: zlib-сжатие, имя — sha256 несжатого содержимого.",
+  "invariants": [
+    "Повторная запись того же содержимого — no-op (дедупликация).",
+    "Хранится только образ «до» изменения."
+  ],
+  "gotchas": [
+    "Удаление объекта (`history gc`) делает ревизию нечитаемой — `history.object_missing`."
+  ],
   "relations": [
     {
       "type_id": "implements",

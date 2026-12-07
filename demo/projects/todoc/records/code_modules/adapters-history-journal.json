@@ -33,9 +33,14 @@
     ],
     "docstring": "Append-only журнал событий истории: ``.todoc/history/journal.jsonl``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Append-only журнал `journal.jsonl`: дописывание событий, чтение, вычисление `rev`, атомарная перезапись при уплотнении.",
+  "invariants": [
+    "Одна строка — одно событие; `rev` — 12 hex SHA-256 строки.",
+    "Уплотнение сохраняет исходные `rev`."
+  ],
+  "gotchas": [
+    "`iter_events`/`read_events` молча пропускают битые строки; оборванную последнюю запись выявляет только `truncated_last_line`."
+  ],
   "relations": [
     {
       "type_id": "implements",

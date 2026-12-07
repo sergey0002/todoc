@@ -29,8 +29,11 @@
     ],
     "docstring": "Domain dataclasses: stable contracts shared by CLI, MCP and web adapters."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Доменные dataclass-контракты: `Diagnostic`, `Document`, `Record`, `Relation`, `WritePlan` и др.",
+  "invariants": [
+    "Без зависимостей от Click, файловой системы и поиска.",
+    "Общие контракты для CLI, SDK и будущих адаптеров."
+  ],
   "gotchas": [],
   "relations": []
 }

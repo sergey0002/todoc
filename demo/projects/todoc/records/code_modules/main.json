@@ -17,8 +17,10 @@
     ],
     "docstring": "Entry point for ``python -m todoc``."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Точка входа `python -m todoc`: вызывает `cli.main`.",
+  "invariants": [
+    "Никакой логики, кроме вызова CLI."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -32,9 +32,15 @@
     ],
     "docstring": "Post-direct-edit finalization service (`todoc sync`)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "`todoc sync`: финализация прямой правки — бамп `updated`, событие истории, обновление индекса и проверка.",
+  "invariants": [
+    "Чистый application-модуль: без `click` и консольного ввода-вывода.",
+    "Пути принимаются относительными к корню, к cwd или абсолютными, но всегда внутри DATA_ROOT."
+  ],
+  "gotchas": [
+    "Прямая правка производного файла отклоняется — `docs.derived_edited_directly`.",
+    "Путь в `.todoc/` — `sync.internal_path`."
+  ],
   "relations": [
     {
       "type_id": "implements",

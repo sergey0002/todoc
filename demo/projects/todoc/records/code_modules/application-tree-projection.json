@@ -23,8 +23,11 @@
     ],
     "docstring": "Typed tree projection with contraction for ``todoc tree`` (plan typed-tree-implementation)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Типизированная проекция дерева со сжатием для `todoc tree`: поддеревья, родословная, обрезка по глубине.",
+  "invariants": [
+    "Чистые функции над выбранными строками индекса; файлы не читаются.",
+    "Несовпадающие папки сжимаются, совпадающие потомки поднимаются к ближайшему совпавшему предку."
+  ],
   "gotchas": [],
   "relations": [
     {

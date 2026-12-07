@@ -21,8 +21,10 @@
     ],
     "docstring": "In-memory fakes for the storage ports."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Фейки портов хранилища в памяти: `FakeIndexStore`, `FakeParseCache`, `FakeHistoryStore`.",
+  "invariants": [
+    "Контракт тот же, что у файловых адаптеров; контрактные тесты прогоняют обе реализации."
+  ],
   "gotchas": [],
   "relations": []
 }

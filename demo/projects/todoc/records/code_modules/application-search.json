@@ -32,8 +32,10 @@
     ],
     "docstring": "Deterministic lexical search over registry documents (E4/E5, offline)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Детерминированный офлайн лексический поиск по документам реестра.",
+  "invariants": [
+    "Ранжирование детерминировано, равенство разрешается по id."
+  ],
   "gotchas": [],
   "relations": [
     {
