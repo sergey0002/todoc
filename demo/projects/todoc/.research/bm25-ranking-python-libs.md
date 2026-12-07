@@ -75,7 +75,7 @@ related: ["[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[doc:
 
 ## Связанные документы
 
-- [План: теги документов как aliases поиска (волна 1)](../plan/теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter.md)
-- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../ideas/unified-tags-and-tag-graph.md)
-- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../ideas/typed-tree-projection.md)
-- [Идея: `.config.json` — самоописание папок](../ideas/folder-config.md)
+- [План: теги документов как aliases поиска (волна 1)](../archive/plan/теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter.md)
+- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../archive/ideas/unified-tags-and-tag-graph.md)
+- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../archive/ideas/typed-tree-projection.md)
+- [Идея: `.config.json` — самоописание папок](../archive/ideas/folder-config.md)

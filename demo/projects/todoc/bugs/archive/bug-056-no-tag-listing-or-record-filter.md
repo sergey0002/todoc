@@ -9,7 +9,7 @@ severity: major
 agent_impact: friction
 tokens_extra_est: 4000
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, tags, cli]
 ---
 
@@ -89,7 +89,7 @@ $ todoc records query --root demo --query-file /tmp/q-tag.json
 
 ## Заметки
 
-- Идея полной системы: [Сквозная система тегов](../../ideas/unified-tags-and-tag-graph.md) — `todoc tags`, `has_tag`, `--tag-in`.
+- Идея полной системы: [Сквозная система тегов](../../archive/ideas/unified-tags-and-tag-graph.md) — `todoc tags`, `has_tag`, `--tag-in`.
 - Временный скрипт для сбора тегов удалён; в репозиторий ничего не добавлено — команда ещё не реализована.
 - Связано с BUG-055 (неизвестные фильтры поиска дают тихий ноль).
 - Закрытие: смена `status` во front matter с датой и коммитом.
@@ -100,9 +100,9 @@ $ todoc records query --root demo --query-file /tmp/q-tag.json
   Статус `open`.
 
 - 2026-11-30, план: оставшаяся часть (каталог тегов `tags list`, запись `tags set`,
-  `docs tree --tag-in`) — задачи 5–7, фаза B [сводного плана](../../plan/overview-tags-reanchor.md). Статус `open`.
+  `docs tree --tag-in`) — задачи 5–7, фаза B [сводного плана](../../archive/plan/overview-tags-reanchor.md). Статус `open`.
 
-- 2026-11-30, фаза B [сводного плана](../../plan/overview-tags-reanchor.md) (задачи 5–7):
+- 2026-11-30, фаза B [сводного плана](../../archive/plan/overview-tags-reanchor.md) (задачи 5–7):
   `todoc tags list` (каталог `tag`/`count`/`docs`/`records`/`folders`/`mirrors`,
   `--kind`/`--within`/`--match`/`--sort`/`--limit`/`--cursor`), `todoc tags set`
   (`doc:`/`record_id`/`folder:`, `replace|add|remove`, preview по умолчанию,

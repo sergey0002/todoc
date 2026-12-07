@@ -199,7 +199,7 @@ def probe_bug_018(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_068(ctx: Ctx) -> tuple[str, str]:
-    doc_id = "doc:projects/todoc/plan/bmad-wave-planning-skills.md"
+    doc_id = "doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md"
     code, body, _ = call(ctx.live, "docs", "read", "--id", doc_id, "--budget", "120")
     data = result(body)
     budget = meta(body).get("budget") or {}
@@ -268,12 +268,12 @@ def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
-    idea = (ctx.live / "projects" / LIVE_PROJECT / "ideas" / "action-logging.md").read_text(encoding="utf-8")
+    idea = (ctx.live / "projects" / LIVE_PROJECT / "archive" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
     release = (ctx.live / "projects" / LIVE_PROJECT / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
     # Отсрочка снимается реализацией: идея в статусе done больше не «отложена».
     realized = re.search(r"^status:\s*done\s*$", idea, re.M) is not None
-    forward = "../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
-    backward = "../ideas/action-logging.md" in release
+    forward = "../../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
+    backward = "../archive/ideas/action-logging.md" in release
     return (FIXED if forward and backward else OPEN,
             f"idea->release={forward} release->idea={backward}")
 
@@ -706,7 +706,7 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
             f"contract inventory tests exit={proc.returncode}")
 
 
-#: Queue plan reports (D12 of demo/projects/todoc/plan/overview-tags-reanchor.md): test names per report.
+#: Queue plan reports (D12 of demo/projects/todoc/archive/plan/overview-tags-reanchor.md): test names per report.
 QUEUE_REPORT_TESTS: dict[str, tuple[str, ...]] = {
     "BUG-075": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
                 "test_used_handler_falls_back_without_losing_error", "test_invalid_queue_mutation_does_not_route"),
@@ -943,7 +943,7 @@ def probe_bug_099(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_100(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "docs", "read", "--id", "doc:projects/todoc/plan/bmad-wave-planning-skills.md",
+    code, body, _ = call(ctx.live, "docs", "read", "--id", "doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md",
                          "--budget", "120")
     argv = ((body or {}).get("next_actions") or [{}])[0].get("argv") or []
     carried = "--project" in argv
@@ -953,7 +953,8 @@ def probe_bug_100(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_101(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,kind")
+    code, body, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,kind",
+                         "--scope", "all")  # tagged plans are archived since 2026-12-07
     kinds = [item.get("kind") for item in result(body).get("items") or []]
     ok = code == 0 and kinds.count("document") >= 3
     return (FIXED if ok else OPEN, f"docs tree --tag-in tags exit={code} documents={kinds.count('document')}")

@@ -10,9 +10,9 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3195 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3198 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1900 (+ 74 в `.todocignore`), записей — 1321; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1902 (+ 74 в `.todocignore`), записей — 1322; типы — 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -327,7 +327,7 @@ todoc --root demo queues read --id work_queue:release        # прогресс,
 Новый `init` ставит пакет типа сам. Как составить очередь с человеком —
 скил [`queue-builder`](demo/projects/core/harness/skills/process/queue-builder/SKILL.md); контракт
 команд — [`demo/projects/todoc/state/03-cli-reference.md`](demo/projects/todoc/state/03-cli-reference.md#очереди-работ-todoc-queues),
-план и прогресс — [`demo/projects/todoc/plan/agent-flow-queue-implementation.md`](demo/projects/todoc/plan/agent-flow-queue-implementation.md).
+план и прогресс — [`demo/projects/todoc/archive/plan/agent-flow-queue-implementation.md`](demo/projects/todoc/archive/plan/agent-flow-queue-implementation.md).
 
 ## Проекты: раскладка `projects/<slug>` и скоуп
 
@@ -355,7 +355,7 @@ todoc project migrate-flat --root ./knowledge --into todoc --extract-core --appl
   виртуально до первой записи, конфликт пути → `migration.target_exists`.
 
 Контракт для агента — [`demo/projects/todoc/notes/agent-contract.md`](demo/projects/todoc/notes/agent-contract.md),
-план и прогресс — [`demo/projects/todoc/plan/multi-project-workspace.md`](demo/projects/todoc/plan/multi-project-workspace.md).
+план и прогресс — [`demo/projects/todoc/archive/plan/multi-project-workspace.md`](demo/projects/todoc/archive/plan/multi-project-workspace.md).
 
 ## Тесты
 

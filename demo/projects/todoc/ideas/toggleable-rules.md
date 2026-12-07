@@ -21,7 +21,7 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
 ## Переформулировка (решение 4 плана skill-manager, 2026-12-01)
 
 Владелец правил сменился: по решению 4 плана
-[skill-manager](../../skill-manager/plan/skill-manager.md) формат правил, их включение и
+[skill-manager](../../skill-manager/archive/plan/skill-manager.md) формат правил, их включение и
 выключение и проекция в харнесы — в пакете skill-manager, а todoc своего
 типа `doc_type: rules` не вводит и читает правила через адаптер
 `application/skills.py`, как скилы. Из исходной формулировки ниже это
@@ -67,7 +67,7 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
    - `rules` — *инварианты и ограничения* («какие правила соблюдать при работе в корне или домене»).
 2. **Включение/выключение — метаданное состояния (`enabled: bool`), а не переименование файла.** Поле `enabled: true | false` во front matter `.md` (и в JSON-записи `flow`) по умолчанию равно `true`. Переключение `enable` / `disable` не меняет `id` и `path` документа, поэтому ни одна ссылка в базе не бьётся. Существующий мьют папки `!<folder>` у скилов продолжает поддерживаться и в индексе сводится к тому же единому признаку `enabled = false`.
 3. **Fail-safe по умолчанию для агента: выключенное невидимо без спецфлага.** В обычном рабочем цикле агент вызывает поиск, `tree` или выборку правил домена и получает **только включённые (`enabled: true`)** правила, флоу и скилы — не тратя токены на отключённые инструкции и случайно не применяя устаревшие/экспериментальные правила.
-4. **Разведение с предметным `entity_type: rule`.** Имя нового типа файла и папки — **`rules`** (`1` слово в строгом соответствии со стандартом [`type-naming-and-state-dir`](type-naming-and-state-dir.md)), чтобы не конфликтовать с JSON-записями предметных бизнес-правил `entity_type: rule`.
+4. **Разведение с предметным `entity_type: rule`.** Имя нового типа файла и папки — **`rules`** (`1` слово в строгом соответствии со стандартом [`type-naming-and-state-dir`](../archive/ideas/type-naming-and-state-dir.md)), чтобы не конфликтовать с JSON-записями предметных бизнес-правил `entity_type: rule`.
 
 ## Предложение
 
@@ -138,7 +138,7 @@ todoc records disable --root KB --id flow:checkout-v1
 
 ### 4. Совместная работа с `todoc tree` в харнесе домена
 
-В связке с [`todoc tree`](typed-tree-projection.md) агент при старте задачи в папке проекта `projects/shop/checkout` может одной командой собрать все **активные** правила вдоль ветки папок или внутри поддерева:
+В связке с [`todoc tree`](../archive/ideas/typed-tree-projection.md) агент при старте задачи в папке проекта `projects/shop/checkout` может одной командой собрать все **активные** правила вдоль ветки папок или внутри поддерева:
 
 ```bash
 todoc tree --root KB --lineage-for projects/shop/checkout --doc-type "rules"
@@ -166,12 +166,12 @@ todoc tree --root KB --within projects/shop --doc-type "rules|flow_doc|skill"
 
 ## Связанные документы
 
-- [Идея: движок скилов (`skills-engine`) и мьют скилов](skills-engine.md)
-- [Идея: `todoc tree` — типизированная проекция дерева в CLI](typed-tree-projection.md)
-- [Идея: стандарт именования типов (`snake_case`) и тип папки `state`](type-naming-and-state-dir.md)
-- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](unified-tags-and-tag-graph.md)
+- [Идея: движок скилов (`skills-engine`) и мьют скилов](../archive/ideas/skills-engine.md)
+- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../archive/ideas/typed-tree-projection.md)
+- [Идея: стандарт именования типов (`snake_case`) и тип папки `state`](../archive/ideas/type-naming-and-state-dir.md)
+- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../archive/ideas/unified-tags-and-tag-graph.md)
 - [Идея: переключаемые драйверы хранения (`index.sqlite` и `history.sqlite`)](sqlite-storage-drivers.md)
-- [Идея: справочник сущностей и витрины `flow`](entity-catalog.md)
+- [Идея: справочник сущностей и витрины `flow`](../archive/ideas/entity-catalog.md)
 
 ## Связь с выпущенным CLI
 

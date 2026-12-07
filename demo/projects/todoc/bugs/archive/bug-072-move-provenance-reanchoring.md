@@ -4,7 +4,7 @@ title: "BUG-072: план docs move может скрыть старый дре�
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: docs
 component: docs
@@ -62,11 +62,11 @@ PY
 
 Добавить чистый fragment_hash_text с точной семантикой старого API. Переписывать путь всегда, hash только для совпавшей опоры; старый drift/ack сохранять, неоднозначный ack удалять с warning. См. задачу 3 плана.
 
-[Пересмотренный план](../../plan/docs-move-implementation.md). Проверка исправления — соответствующие именованные regression-тесты при реализации, затем полный pytest/coverage.
+[Пересмотренный план](../../archive/plan/docs-move-implementation.md). Проверка исправления — соответствующие именованные regression-тесты при реализации, затем полный pytest/coverage.
 
 ## Заметки
 
 - Поиск перед созданием (2026-11-28): `docs search --root demo --type bug_report --query "move" --limit 100 --budget 45000 --fields id,path,title` и такой же запрос `--query "план"`; выдачи полны, совпадения по компоненту и корневой причине не найдены.
 - 2026-11-28: требования исправлены в плане по результатам аудита; код не менялся, статус оставлен `open` до реализации и проверки. Репорт не удалять.
 
-- 2026-11-28: исправлено и закрыто по явному подтверждению пользователя вместе с v1 docs move. Проверки: полный pytest (1923 теста), 100% branch coverage; подробные regression-сценарии — §8 [плана](../../plan/docs-move-implementation.md). Commit реализации: `2c0e829` (`feat(docs): implement transactional document moves and safe revert`).
+- 2026-11-28: исправлено и закрыто по явному подтверждению пользователя вместе с v1 docs move. Проверки: полный pytest (1923 теста), 100% branch coverage; подробные regression-сценарии — §8 [плана](../../archive/plan/docs-move-implementation.md). Commit реализации: `2c0e829` (`feat(docs): implement transactional document moves and safe revert`).

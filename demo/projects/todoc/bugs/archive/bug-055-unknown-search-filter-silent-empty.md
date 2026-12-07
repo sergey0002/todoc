@@ -9,7 +9,7 @@ severity: major
 agent_impact: friction
 tokens_extra_est: 3000
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, search, validation]
 ---
 
@@ -71,13 +71,13 @@ $ todoc docs search --root demo --query "archive" --within no/such/dir --limit 1
 ## Предложение по исправлению
 
 1. В `docs_search` (и общий слой для `docs tree`/`records list`) валидировать `--type` против `ctx.registry_types.doc_types`, `--within` — против существующих папок индекса; неизвестное значение — `ValidationError` с кодом `usage.unknown_value`/`usage.path_not_found` и `suggested_fixes`.
-2. Либо реализовать `|`-списки с OR-семантикой (см. идею [archive-dir-type](../../ideas/archive-dir-type.md)), либо явно отклонять `|` как неподдерживаемый синтаксис.
+2. Либо реализовать `|`-списки с OR-семантикой (см. идею [archive-dir-type](../../archive/ideas/archive-dir-type.md)), либо явно отклонять `|` как неподдерживаемый синтаксис.
 3. Повторный флаг: оставить last wins для совместимости или отклонять как `usage.conflicting_filters` — зафиксировать в справке.
 4. Тесты: неизвестный тип, путь вне датасета, `|`-значение, повтор флага; проверить, что валидные фильтры не меняют выдачу.
 
 ## Заметки
 
-- Связано с идеей [«Тип папки `archive` и семантика поиска по архиву»](../../ideas/archive-dir-type.md) — там же предложены `--dir-type`/`--scope` и общий парсер `|`-фильтров.
+- Связано с идеей [«Тип папки `archive` и семантика поиска по архиву»](../../archive/ideas/archive-dir-type.md) — там же предложены `--dir-type`/`--scope` и общий парсер `|`-фильтров.
 - Пересечение по теме: BUG-022 (обзор знаний одним запросом), BUG-054 (дрейф справки поиска).
 - Закрытие: смена `status` во front matter с датой и коммитом.
 

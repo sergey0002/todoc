@@ -12,7 +12,7 @@ agent_impact: ["friction"]
 component: "engine"
 found: "2026-12-02"
 tags: ["bugs", "bug-report", "docs-new", "template", "front-matter", "skills"]
-related: ["[[bug-084-duplicate-front-matter-key-silent]]", "[[projects/todoc/plan/bmad-wave-planning-skills]]"]
+related: ["[[bug-084-duplicate-front-matter-key-silent]]", "[[projects/todoc/archive/plan/bmad-wave-planning-skills]]"]
 ---
 
 # BUG-085: docs new из шаблона agent_skill даёт второй front matter в теле — name и description скила теряются
@@ -21,7 +21,7 @@ related: ["[[bug-084-duplicate-front-matter-key-silent]]", "[[projects/todoc/pla
 |---|---|
 | Bug ID | BUG-085 |
 | Компонент | engine (`application/write.py`, `create_document_plan`) + шаблон `demo/.todoc/doc_types/agent_skill/template.md` |
-| Обнаружено | 2026-12-02 — создание скила `bmad-forge-idea` по Задаче 4 плана [bmad-wave-planning-skills](../../plan/bmad-wave-planning-skills.md) |
+| Обнаружено | 2026-12-02 — создание скила `bmad-forge-idea` по Задаче 4 плана [bmad-wave-planning-skills](../../archive/plan/bmad-wave-planning-skills.md) |
 | Окружение | todoc 0.1.0, Python 3.11, Linux; копия датасета `demo` |
 
 ## Сводка

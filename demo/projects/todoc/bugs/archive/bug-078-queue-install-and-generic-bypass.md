@@ -4,7 +4,7 @@ title: "BUG-078: Установка типа и generic writers не имеют 
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: docs
 agent_impact: friction
@@ -61,7 +61,7 @@ config.py:202–212 устанавливает assets через init, не го
   как параметризованный `test_modified_or_partial_bundle_refused`
   (`tests/unit/test_queue_assets.py`), проходит; `test_custom_entity_type_directory_install`
   проходит. Остались три теста generic-обходов T9. Закрытие — по таблице D12
-  [сводного плана](../../plan/overview-tags-reanchor.md) (фаза D). Статус `open`.
+  [сводного плана](../../archive/plan/overview-tags-reanchor.md) (фаза D). Статус `open`.
 - 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
   в `master` ещё не слито): runtime-обязательства реализованы в задачах T2, T3, T8, T9; все
   5 тестов из «Предложения» (с переименованиями из заметок выше) существуют и проходят:

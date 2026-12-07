@@ -9,7 +9,7 @@ status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, skills, cli, refactoring, architecture]
-related: ["[[projects/skill-manager/plan/skill-manager]]", "[[plan-skills-vault]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[plan-skills-vault]]"]
 ---
 
 # BUG-081: логика skills tree/read/attach/import осталась в cli.py — Этап 10 рефакторинга заявлял вынос skills tree

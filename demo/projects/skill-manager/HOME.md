@@ -24,7 +24,7 @@ harness-ы, роли, правила, оценки (evals), сканеры и li
 
 ## Документы проекта
 
-- [План: скил-менеджер](plan/skill-manager.md) — `done`.
+- [План: скил-менеджер](archive/plan/skill-manager.md) — `done`, в архиве.
 - [BUG-082: план расходился с CLI-архитектурой](bugs/archive/bug-082-skill-manager-plan-stale-vs-cli-architecture.md) — `fixed`.
 - Ресёрч `.research/skill-management-validation-testing-landscape.md` — механизмы управления,
   валидации и тестирования скилов в средах агентов.

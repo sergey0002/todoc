@@ -135,7 +135,7 @@ tags: ["imported", "guide", "guides"]
 ### 11. Проектировать двойное прогрессивное раскрытие: компактные проекции данных (`detail`, `fields`) и модульные стабы (`P7`)
 **Правило.** Даже внутри Python-скрипта не нужно тащить лишние мегабайты текста без запроса, а при возврате данных из функций в изолированную песочницу (где каждый вызов сериализуется через RPC/snapshot) объём особенно важен. Списочные методы `todoc.sdk` поддерживают:
 1. `detail: Literal["concise", "detailed"] = "concise"` — в режиме `concise` возвращаются идентификаторы, путь, тип, статус, заголовок/ключевые скалярные поля и хеш; тяжёлые текстовые поля, полные массивы `examples` или дерева `tree` опускаются либо запрашиваются через `detail="detailed"` / `get(ref)`.
-2. `fields: Sequence[str] | None` и `exclude_fields: Sequence[str] | None` — точечная проекция полей (в том числе по точечным путям внутри `data`, согласовано с [`demo/ideas/unified-cli-output.md`](../../todoc/ideas/unified-cli-output.md)).
+2. `fields: Sequence[str] | None` и `exclude_fields: Sequence[str] | None` — точечная проекция полей (в том числе по точечным путям внутри `data`, согласовано с [`demo/ideas/unified-cli-output.md`](../../todoc/archive/ideas/unified-cli-output.md)).
 3. Для слабых моделей и MCP Code Mode `.pyi`-контракт делится по подпространствам (`docs`, `records`, `relations`, `staleness`, `flows`, `batch`), чтобы при необходимости отдавать стаб только нужного домена (~150–250 токенов). **[MUST/P: P7; GUIDE]**
 
 - **Удачно:** `ds.records.query(entity_type="flow", fields=("record_id", "title", "status"))` не тянет в память полные JSON-деревья всех флоу, когда агенту нужен только реестр.

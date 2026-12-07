@@ -8,7 +8,7 @@ updated: 2026-12-07
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
-related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[projects/todoc/ideas/multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
+related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
 # Документация кода и продукта todoc внутри todoc: SDD-профиль и проект в демо — план реализации
@@ -30,7 +30,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 вторым источником истины.
 
 **Зачем сейчас:** профиль документирования софта (план
-[документирование-софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
+[документирование-софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
 сделан для **бизнес-логики** (флоу, правила, события, API-контракты) на чужом пилоте
 «оформление заказа». Для **программного кода** в системе нет ни одного типа: модуль,
 команда CLI, код диагностики, требование, тестовый набор не моделируются; спек
@@ -51,9 +51,9 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Цель:** полная, проверяемая и самообновляемая документация todoc (для пользователей,
 агентов и разработчиков) внутри демо-датасета в раскладке `projects/`, построенная по
 практикам OpenSpec, Spec Kit, Kiro, arc42/C4, MADR и Diátaxis на типах todoc.
-**Спека:** [идея системы документирования](../ideas/documentation-system.md); опоры —
-[профиль документирования софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
-[мульти-проектное пространство](multi-project-workspace.md),
+**Спека:** [идея системы документирования](../archive/ideas/documentation-system.md); опоры —
+[профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
+[мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
 [конституция](constitution.md), [контракт агента](../notes/agent-contract.md);
 баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
 [BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
@@ -838,3 +838,11 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `after_plan`, конституции, гайда Python API и контракта агента. Не тронуто по правилу
   `todoc-transitions` (перенос в архив — только по фразе владельца): 23 `done`-плана и
   23 `done`-идеи остаются рядом с идеями, 20 `done`-задач session-mining.
+- `2026-12-07` — **архив исполненного** (фраза владельца: «ДА» на вопрос «Переносить?» о 23 планах,
+  23 идеях и 20 задачах в статусе `done`). Новый `tools/archive_terminal.py` (пакетный перенос по
+  правилам `docs move`, переиспользует мувер `bug_acceptance.py`; `--apply` требует `--basis`)
+  перенёс 67 файлов: 24 плана (`done` + вытесненный `metadata-overview`) → `archive/plan/`
+  (skill-manager — в свой `archive/plan/`), 23 идеи → `archive/ideas/`, 12 задач todoc и 8 задач
+  session-mining → `archive/tasks/`. Ссылки, path-id, якоря и `source_path` переписаны,
+  6 зависимых документов переякорены, `validate`/linkcheck/stale = 0. Из master влит план
+  веб-панели; он лежал в плоском `demo/plan/` и перенесён в `projects/todoc/plan/`.

@@ -11,7 +11,7 @@ tokens_extra_est: 2000
 component: demo
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, demo, ideas, plan, status, links]
 ---
 
@@ -100,7 +100,7 @@ related: ["[[agent-state]]", "[[constitution.md]]", "[[bug-012-...]]"]
 ## Заметки
 
 Поиск перед созданием (2026-11-28): `--type bug_report --query "action-logging"` — совпадений нет.
-Связанные: идея [`ideas/action-logging.md`](../../ideas/action-logging.md),
+Связанные: идея [`ideas/action-logging.md`](../../archive/ideas/action-logging.md),
 история выпуска [`notes/unified-cli-release.md`](../../notes/unified-cli-release.md),
 BUG-022 (нет обзорной выборки по статусу — из-за чего статус читается по одному документу).
 

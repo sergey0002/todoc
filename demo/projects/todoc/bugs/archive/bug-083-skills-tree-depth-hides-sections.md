@@ -10,7 +10,7 @@ severity: major
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 9000
 tags: [bug, skills, skills-tree, progressive-disclosure, cli]
-related: ["[[projects/skill-manager/plan/skill-manager]]", "[[plan-skills-vault]]", "[[bug-008-skills-tree-section-count-own-only]]", "[[doc:skills-engine-idea]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[plan-skills-vault]]", "[[bug-008-skills-tree-section-count-own-only]]", "[[doc:skills-engine-idea]]"]
 ---
 
 # BUG-083: skills tree --depth прячет скилы вместо сворачивания разделов — depth 1 пуст, разделы без прямых скилов пропадают, счётчики неполные; каскадной выдачи нет
@@ -46,11 +46,11 @@ related: ["[[projects/skill-manager/plan/skill-manager]]", "[[plan-skills-vault]
 ## Ожидаемое поведение
 
 - План хранилища, таблица тиров Hermes ↔ todoc
-  ([skills-vault-implementation.md](../../plan/skills-vault-implementation.md)):
+  ([skills-vault-implementation.md](../../archive/plan/skills-vault-implementation.md)):
   «0 | `skills_categories()` — разделы + счётчики | `skills tree --depth 1`».
 - BUG-008 (fixed): счётчик раздела каскадный — свои скилы плюс все скилы
   подразделов; узел с непустым поддеревом печатается.
-- Идея [skills-engine](../../ideas/skills-engine.md): дерево работает как
+- Идея [skills-engine](../../archive/ideas/skills-engine.md): дерево работает как
   меню-оглавление разделов и подразделов (progressive disclosure L1).
 
 Ожидается: глубина **сворачивает** папки — узел за границей глубины
@@ -106,7 +106,7 @@ tree --query debug                 3246 /  1157
 
 ## Предложение по исправлению
 
-Запланировано: [план skill-manager](../../../skill-manager/plan/skill-manager.md), Задача 0
+Запланировано: [план skill-manager](../../../skill-manager/archive/plan/skill-manager.md), Задача 0
 (ревизия 3), до характеризационных эталонов Задачи 1.
 
 1. Счётчики и узлы строятся по всему срезу `--within` (после мьюта и `--query`),
@@ -131,7 +131,7 @@ tree --query debug                 3246 /  1157
   returned. Сценарий «разделы + счётчики одним вызовом» из сводки не работает.
   Зафиксировано в ходе аудита всех 130 команд; статус `fixed` не менял —
   решение о повторном открытии за владельцем.
-- 2026-11-30: исправлено Задачей 0 [плана skill-manager](../../../skill-manager/plan/skill-manager.md)
+- 2026-11-30: исправлено Задачей 0 [плана skill-manager](../../../skill-manager/archive/plan/skill-manager.md)
   (исполнение по указанию пользователя «делай дальше по плану»). `skills tree`:
   срез отделён от глубины, папки получают каскадный `count` и `collapsed`,
   свёрнутые разделы печатаются с `▸`, `next_actions` — «Развернуть раздел»

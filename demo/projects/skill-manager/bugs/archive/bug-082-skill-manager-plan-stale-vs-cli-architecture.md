@@ -9,7 +9,7 @@ status: fixed
 severity: docs
 agent_impact: friction
 tags: [bug, plan, skills, audit, architecture]
-related: ["[[projects/skill-manager/plan/skill-manager]]", "[[context-marking-and-session-mining]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]"]
 ---
 
 # BUG-082: план skill-manager расходится с CLI-архитектурой после рефакторинга (контракт, слои, стандарт имён)

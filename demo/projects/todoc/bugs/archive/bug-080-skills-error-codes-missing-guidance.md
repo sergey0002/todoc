@@ -10,7 +10,7 @@ severity: minor
 agent_impact: friction
 tokens_extra_est: 600
 tags: [bug, skills, guidance, i18n, cli]
-related: ["[[projects/skill-manager/plan/skill-manager]]", "[[bug-021-usage-errors-without-guidance]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[bug-021-usage-errors-without-guidance]]"]
 ---
 
 # BUG-080: коды ошибок skills.* и attach.exists не описаны в guidance-каталоге — агент получает подсказку «Проверьте синтаксис»

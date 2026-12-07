@@ -4,7 +4,7 @@ title: "BUG-069: нет обзора планов и идей с признак�
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: BUG-069
 status: fixed
 severity: minor
@@ -96,8 +96,8 @@ $ todoc plan --help
 - Связанный репорт: BUG-068 (стоимость чтения шапок) — вторая половина перерасхода того же эпизода.
 - Причина, по которой `after_plan` без статуса не поймана валидацией: `status` для типа необязателен, `allowed_statuses` не задан — предлагается закрыть вместе с п.1 фикса.
 - 2026-11-30, план: фазы статусов, статусы `after_plan`, `--status-not` и `plan portfolio` —
-  задачи 1–3, фаза A [сводного плана](../../plan/overview-tags-reanchor.md). Статус `open`.
-- 2026-11-30, фаза A [сводного плана](../../plan/overview-tags-reanchor.md) исполнена (задачи 1–3), доказательства:
+  задачи 1–3, фаза A [сводного плана](../../archive/plan/overview-tags-reanchor.md). Статус `open`.
+- 2026-11-30, фаза A [сводного плана](../../archive/plan/overview-tags-reanchor.md) исполнена (задачи 1–3), доказательства:
   - типы `plan`, `idea`, `after_plan` объявляют `status_phases`; у `after_plan` есть
     `allowed_statuses`, шесть документов демо — `deferred` по проверке каждого
     (таблица в §8 плана); `validate --all` = 0;

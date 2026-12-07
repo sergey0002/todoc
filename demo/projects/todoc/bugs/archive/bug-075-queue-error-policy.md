@@ -4,7 +4,7 @@ title: "BUG-075: В плане очереди отсутствует полит�
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 status: fixed
 severity: docs
 agent_impact: friction
@@ -57,7 +57,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[agent-flow-queue]]"]
   из «Предложения» не совпадает с выбранным контрактом плана очереди — отработавший
   обработчик повторно не используется (§1, §4.4 плана), ему соответствует
   `test_used_handler_falls_back_without_losing_error` в T5. Закрытие репорта —
-  по таблице D12 [сводного плана](../../plan/overview-tags-reanchor.md) (фаза D):
+  по таблице D12 [сводного плана](../../archive/plan/overview-tags-reanchor.md) (фаза D):
   сейчас 0 из 4 тестов, все в T5/T9. Статус `open`.
 - 2026-11-29, финальный аудит T12 плана очереди (ветка `arena/a2e79220-todoc`, `3ca3a88`,
   в `master` ещё не слито): runtime-обязательства реализованы в задачах T5, T9; все

@@ -12,7 +12,7 @@ agent_impact: ["friction"]
 component: "engine"
 found: "2026-11-30"
 tags: ["bugs", "bug-report", "front-matter", "validate", "tags"]
-related: ["[[bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek]]", "[[projects/todoc/plan/overview-tags-reanchor]]"]
+related: ["[[bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek]]", "[[projects/todoc/archive/plan/overview-tags-reanchor]]"]
 ---
 
 # BUG-084: повторный ключ front matter молча перекрывается — validate не предупреждает, первое значение теряется
@@ -21,7 +21,7 @@ related: ["[[bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kav
 |---|---|
 | Bug ID | BUG-084 |
 | Компонент | engine (`adapters/formats/markdown.py`, `_parse_front_matter`) + validate |
-| Обнаружено | 2026-11-30 — проверка риска R4 при Задаче 5 сводного плана ([overview-tags-reanchor](../../plan/overview-tags-reanchor.md)) |
+| Обнаружено | 2026-11-30 — проверка риска R4 при Задаче 5 сводного плана ([overview-tags-reanchor](../../archive/plan/overview-tags-reanchor.md)) |
 | Окружение | todoc 0.1.0, Python 3.11, Linux; датасет `demo` |
 
 ## Сводка

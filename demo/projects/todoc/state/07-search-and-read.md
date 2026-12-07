@@ -78,8 +78,8 @@ AND):
 Если поля автоматически опущены, успешный ответ содержит `guidance` с кодом `docs.read.metadata_budget` и исполнимый `next_actions` для их явного чтения. Это подсказка, не диагностическая ошибка; `ok: true`, `diagnostics: []`. Команда из подсказки читает метаданные всего документа без повторной выдачи текста. Все варианты чтения остаются read-only.
 
 ```bash
-todoc docs read --root demo --project todoc --id doc:projects/todoc/plan/bmad-wave-planning-skills.md --budget 120
-todoc docs read --root demo --project todoc --id doc:projects/todoc/plan/bmad-wave-planning-skills.md --budget 120 --fields headings
+todoc docs read --root demo --project todoc --id doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md --budget 120
+todoc docs read --root demo --project todoc --id doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md --budget 120 --fields headings
 ```
 
 `data.meta.complete` позволяет отличить пустую выборку от неполной. `next_cursor` связан с запросом и отпечатком источников. После изменения корпуса начните с первой страницы.

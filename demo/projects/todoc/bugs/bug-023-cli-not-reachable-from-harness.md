@@ -11,7 +11,7 @@ tokens_extra_est: 4000
 component: engine
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, harness, environment, entrypoint, wsl]
 ---
 
@@ -112,7 +112,7 @@ logging|todoc: line 1: action: command not found
 
 Поиск перед созданием (2026-11-28): `--type bug_report --query "entrypoint PATH venv"` — совпадений нет.
 Связанные: BUG-012 (гигиена `git status`), идея
-[`ideas/action-logging.md`](../ideas/action-logging.md) (отладка сессий агента
+[`ideas/action-logging.md`](../archive/ideas/action-logging.md) (отладка сессий агента
 невозможна без рабочего entrypoint).
 
 - 2026-11-30, сверка статуса: исправлено частично, статус остаётся `open`.

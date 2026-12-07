@@ -13,8 +13,8 @@ tags: [state, as-is, interop, exports]
 # 19. Интероп-экспорты: DMN 1.3, ASL, Rasa NLU
 
 Реализовано (Задачи 1–2, DoD 3/3). Источники: идея
-[«Интероп-экспорты»](../ideas/interop-exports.md) (fm done) → план
-[interop-exports-dmn-asl-rasa](../plan/interop-exports-dmn-asl-rasa.md)
+[«Интероп-экспорты»](../archive/ideas/interop-exports.md) (fm done) → план
+[interop-exports-dmn-asl-rasa](../archive/plan/interop-exports-dmn-asl-rasa.md)
 (fm done, PR #85/#86); задачи `task:interop-formats-revision`,
 `task:interop-converters-cli` (fm done). Модуль: `application/interop.py`
 и CLI `interop export`. Вне скоупа (§2 плана):

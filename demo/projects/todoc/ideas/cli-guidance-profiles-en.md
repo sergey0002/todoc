@@ -37,7 +37,7 @@ related: ["[[cli-model-guidance-and-hint-catalog]]", "[[unified-cli-output]]", "
 - Тексты подсказок неудобно вычитывать человеку: табличного вида (`CSV`) нет.
 
 Русская часть закрыта вместе с идеей
-[поля guidance и каталога подсказок](cli-model-guidance-and-hint-catalog.md)
+[поля guidance и каталога подсказок](../archive/ideas/cli-model-guidance-and-hint-catalog.md)
 (решение владельца 2026-12-02); эта идея — остаток про другие языки и профили.
 
 ## Предложение

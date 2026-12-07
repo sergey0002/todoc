@@ -4,7 +4,7 @@ title: "Ресёрч: машиночитаемые форматы деревье
 doc_type: research_report
 lang: ru
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-07
 tags: [research, research-report, decision-tree, форматы, dmn, asl, bpmn]
 related: ["[[documentation-system]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 ---
@@ -19,7 +19,7 @@ related: ["[[documentation-system]]", "[[теги-документов-как-al
 
 **Контекст:** сейчас флоу в этом датасете — `flow_doc` (markdown: state machine +
 таблица решений + mermaid flowchart + lineage, эталон в
-[documentation-system](../ideas/documentation-system.md)); истина — таблица решений,
+[documentation-system](../archive/ideas/documentation-system.md)); истина — таблица решений,
 mermaid — проекция. Ресёрч отвечает на вопрос, чем дополнить/заменить markdown-таблицу
 структурированным форматом.
 

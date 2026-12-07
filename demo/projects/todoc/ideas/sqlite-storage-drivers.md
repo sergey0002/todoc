@@ -122,7 +122,7 @@ related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[t
 Подтверждённая операция записи или явный rebuild может опубликовать
 инкрементальное обновление. Read/preview проверяет свежий снимок либо
 строит временную проекцию без записи. Для обнаружения кандидатов на
-изменение используется обход с учётом каскадных [`.todocignore`](todocignore.md).
+изменение используется обход с учётом каскадных [`.todocignore`](../archive/ideas/todocignore.md).
 `mtime_ns` и size служат оптимизацией, а при строгой свежести нужны хеши
 или согласованный механизм доказательства неизменности.
 
@@ -169,7 +169,7 @@ PRAGMA busy_timeout = 5000;
    - `path TEXT PRIMARY KEY`, `folder_id TEXT UNIQUE NOT NULL`, `parent_path TEXT`, `depth INTEGER NOT NULL`,
    - `dir_type TEXT NOT NULL`, `rule_source TEXT NOT NULL`, `muted INTEGER NOT NULL DEFAULT 0`,
    - `has_config INTEGER NOT NULL DEFAULT 0`, `title TEXT`, `description TEXT`, `sort_order INTEGER`, `icon TEXT`, `lang TEXT`, `aliases_json TEXT`, `tags_json TEXT`, `ancestor_tokens TEXT`.
-   - Индексы: `idx_folders_type_path(dir_type, path)`, `idx_folders_parent_order(parent_path, sort_order, path)` — обслуживают `docs suggest` и проекцию сжатого дерева [`todoc tree`](typed-tree-projection.md) (`--dir-type`, `--within`, `--lineage-for`) без чтения диска!
+   - Индексы: `idx_folders_type_path(dir_type, path)`, `idx_folders_parent_order(parent_path, sort_order, path)` — обслуживают `docs suggest` и проекцию сжатого дерева [`todoc tree`](../archive/ideas/typed-tree-projection.md) (`--dir-type`, `--within`, `--lineage-for`) без чтения диска!
 4. **`items` — единый унифицированный каталог всех сущностей (`document` + `record` + `folder` + `skill`):**
    - `rowid INTEGER PRIMARY KEY` (целочисленный ключ связки с `FTS5`!),
    - `item_id TEXT UNIQUE NOT NULL` (`doc:...`, `task:...`, `rule:...`, `folder:...`, `skill:...`),
@@ -193,11 +193,11 @@ PRAGMA busy_timeout = 5000;
    - Индекс: `idx_sections_lookup(source_path, line_start, line_end)` — даёт мгновенные хлебные крошки для сниппетов поиска (без второго парсинга файла!), `docs read --section`, `log/blame --section` и проверку фрагментных якорей `derived_from`.
 6. **`doc_links` — все исходящие ссылки и wikilinks с номерами строк:**
    - `link_id INTEGER PRIMARY KEY`, `source_path TEXT NOT NULL REFERENCES files(path) ON DELETE CASCADE`, `line INTEGER NOT NULL`, `col INTEGER NOT NULL`, `link_kind TEXT NOT NULL` (`'md_rel' | 'wikilink' | 'fm_related'`), `raw_target TEXT NOT NULL`, `resolved_path TEXT`, `target_stem TEXT`, `anchor TEXT`, `state TEXT NOT NULL` (`'ok' | 'broken' | 'ambiguous'`).
-   - Индексы: `idx_links_resolved(resolved_path)`, `idx_links_stem(target_stem)` — делают `docs links`, `linkcheck` и переписывание ссылок при [`todoc docs move`](docs-move.md) / [`todoc folderize`](entity-to-folder.md) мгновенными!
+   - Индексы: `idx_links_resolved(resolved_path)`, `idx_links_stem(target_stem)` — делают `docs links`, `linkcheck` и переписывание ссылок при [`todoc docs move`](../archive/ideas/docs-move.md) / [`todoc folderize`](../archive/ideas/entity-to-folder.md) мгновенными!
 7. **`edges` — единый типизированный граф связей (`relations` + `mentions` + `has_tag`):**
    - `edge_id INTEGER PRIMARY KEY`, `source_id TEXT NOT NULL`, `target_id TEXT NOT NULL`, `type_id TEXT NOT NULL`, `via TEXT NOT NULL` (`'relation' | 'mention' | 'tag' | 'related'`), `source_path TEXT REFERENCES files(path) ON DELETE CASCADE`, `pointer TEXT`, `valid_from TEXT`, `valid_to TEXT`, `observed_at TEXT`, `superseded_at TEXT`, `is_dangling INTEGER NOT NULL DEFAULT 0`.
    - Индексы: `idx_edges_out(source_id, type_id, via)` и `idx_edges_in(target_id, type_id, via)` — обслуживают `WITH RECURSIVE` обходы `relations graph` и `relations tree` за `< 1 мс`.
-8. **`item_tags` — сквозной индекс тегов всех объектов ([`todoc tags`](unified-tags-and-tag-graph.md)):**
+8. **`item_tags` — сквозной индекс тегов всех объектов ([`todoc tags`](../archive/ideas/unified-tags-and-tag-graph.md)):**
    - `tag TEXT NOT NULL`, `item_rowid INTEGER NOT NULL REFERENCES items(rowid) ON DELETE CASCADE`, `item_id TEXT NOT NULL`, `item_kind TEXT NOT NULL`, `folder_path TEXT NOT NULL`, `source_path TEXT REFERENCES files(path) ON DELETE CASCADE`, `PRIMARY KEY (tag, item_rowid)`.
    - Индексы: `idx_item_tags_rowid(item_rowid)`, `idx_item_tags_folder(folder_path, tag)` — выдают `todoc tags list` и мульти-фильтр `--tag-in "a|b|c"` с подсчётом числа совпавших тегов одним `GROUP BY`!
 9. **`derived_deps` и `record_metrics` — устаревание витрин и числовые агрегации:**
@@ -288,12 +288,12 @@ PRAGMA busy_timeout = 5000;
 ## Связанные документы
 
 - [Ресёрч: Python-библиотеки `BM25`/`BM25F` и двуязычного стемминга (`RU+EN`)](../.research/bm25-ranking-python-libs.md)
-- [Идея: сквозная система тегов (`todoc tags`, граф связей и `--tag-in`)](unified-tags-and-tag-graph.md)
-- [Идея: `todoc tree` — типизированная проекция дерева в CLI](typed-tree-projection.md)
+- [Идея: сквозная система тегов (`todoc tags`, граф связей и `--tag-in`)](../archive/ideas/unified-tags-and-tag-graph.md)
+- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../archive/ideas/typed-tree-projection.md)
 - [Идея: раздельные часы `valid_at` и `known_at` для би-темпоральных выборок](bitemporal-clocks.md)
-- [Идея: `todoc docs move` — транзакционный перенос документа](docs-move.md)
-- [Идея: `todoc folderize` — преобразование сущности в папку-домен](entity-to-folder.md)
-- [Идея: `.todocignore` — исключение посторонних файлов и папок](todocignore.md)
+- [Идея: `todoc docs move` — транзакционный перенос документа](../archive/ideas/docs-move.md)
+- [Идея: `todoc folderize` — преобразование сущности в папку-домен](../archive/ideas/entity-to-folder.md)
+- [Идея: `.todocignore` — исключение посторонних файлов и папок](../archive/ideas/todocignore.md)
 - [Конституция `todoc` (переносимость данных и отказ от фоновых демонов)](../plan/constitution.md)
 
 ## Связь с выпущенным CLI

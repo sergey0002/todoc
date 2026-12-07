@@ -11,7 +11,7 @@ tokens_extra_est: 15000
 component: cli
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, cli, projection, status, overview]
 ---
 
@@ -109,7 +109,7 @@ front matter и в усечённом дереве. Это ~15k токенов �
 
 Поиск перед созданием (2026-11-28): `--type bug_report --query "status проекция docs list"` — совпадений нет.
 Связанные: BUG-017 (дерево усечено), BUG-019 (пустой query), BUG-020 (неймспейс записей),
-идея [`ideas/unified-cli-output.md`](../../ideas/unified-cli-output.md).
+идея [`ideas/unified-cli-output.md`](../../archive/ideas/unified-cli-output.md).
 
 ### Повторный эпизод 2026-11-28: вопрос «какие идеи не выполнены?»
 

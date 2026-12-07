@@ -114,7 +114,7 @@ def test_bmad_references_are_one_level_deep():
 
 def test_bmad_plan_wave_card_is_clean():
     """The plan's own card passes ``wave_cards_lint`` rules even after the plan is closed."""
-    path = DEMO / "projects" / "todoc" / "plan" / "bmad-wave-planning-skills.md"
+    path = DEMO / "projects" / "todoc" / "archive" / "plan" / "bmad-wave-planning-skills.md"
     text = path.read_text(encoding="utf-8")
     doc = {"document_id": PLAN_ID, "path": "plan/bmad-wave-planning-skills.md", "attributes": {"wave": 0}}
     card = _plan_card(doc, text)

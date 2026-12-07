@@ -11,7 +11,7 @@ tokens_extra_est: 9000
 component: docs
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, docs, skills, agents-md, routing, discoverability, cli]
 ---
 
@@ -275,9 +275,9 @@ BUG-017 (усечение дерева). Связанные: BUG-057 (CLI-обз
 - Статус остаётся `open`: правка `AGENTS.md` не покрыла кросс-типовой обзор и отрицательный фильтр статуса.
 
 - 2026-11-30, план: маршрут «что из планов и идей не реализовано» и исполняемые примеры
-  шпаргалки — задача 4, фаза A [сводного плана](../../plan/overview-tags-reanchor.md). Статус `open`.
+  шпаргалки — задача 4, фаза A [сводного плана](../../archive/plan/overview-tags-reanchor.md). Статус `open`.
 
-- 2026-11-30, задача 4 [сводного плана](../../plan/overview-tags-reanchor.md), доказательства:
+- 2026-11-30, задача 4 [сводного плана](../../archive/plan/overview-tags-reanchor.md), доказательства:
   - в шпаргалке `AGENTS.md` и в скиле `process/todoc-backlog` — маршрут обзора
     планов и идей: `plan portfolio` и `docs list … --status-not …`;
   - устаревший `--type` у `docs list/search/new` заменён на `--doc-type`

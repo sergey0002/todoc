@@ -4,7 +4,7 @@ title: "BUG-011: дрейф derived_from при смене статуса/тел
 doc_type: bug_report
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [bugs, bug-report, derived-from, drift]
 bug_id: BUG-011
 status: fixed
@@ -109,8 +109,8 @@ docs edit → stale 0; без внешних вычислений.
 - Связанные: BUG-004 (docs edit line-ops — благодаря ему ре-анкоринг внутри CLI
   хотя бы возможен), план «скилы-взаимодействия» §8 (уроки про дрейф якоря).
 - 2026-11-30, план: `stale --anchor`, `stale --reanchor` и подсказки о дрейфе после записи —
-  задачи 8–9, фаза C [сводного плана](../../plan/overview-tags-reanchor.md). Статус `open`.
-- 2026-11-30, фаза C [сводного плана](../../plan/overview-tags-reanchor.md) (задачи 8–9):
+  задачи 8–9, фаза C [сводного плана](../../archive/plan/overview-tags-reanchor.md). Статус `open`.
+- 2026-11-30, фаза C [сводного плана](../../archive/plan/overview-tags-reanchor.md) (задачи 8–9):
   `todoc stale --anchor <путь[#фрагмент]>` печатает текущий якорь (тем же хешированием,
   что и `stale`); `todoc stale --reanchor <владелец.md> [--only <путь>]` — preview с
   `changes`/`unresolved`/`expected_hash`, `--apply --if-hash` переписывает только

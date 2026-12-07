@@ -45,7 +45,7 @@ todoc --root demo skills tree
 | Раздел | Что демонстрирует |
 |---|---|
 | Идеи (`ideas/`), планы (`plan/`) и [состояние](README.md) | Жизненный цикл `idea → plan → state` (`state_doc`), метаданные и выборки |
-| Архив (`archive/`) | Холодный архив отработанных артефактов (`dir_type: archive`, скрыт по умолчанию при `--scope active`) |
+| Архив (`archive/`: `plan/`, `ideas/`, `tasks/`, `audits/`, `refactoring-cli/`) | Холодный архив отработанных артефактов (`dir_type: archive`, скрыт по умолчанию при `--scope active`) |
 | Баги (`bugs/`, закрытые — `bugs/archive/`) | Воспроизводимость, состояние дефекта и фиксы; закрытые отчёты переносятся в `bugs/archive/` автоматически (`tools/bug_acceptance.py --close-fixed`) |
 | Записи (`records/`) и изменения (`shop-demo/changes/`) | Типы сущностей, отношения, дельты и проверяемый apply |
 | Скилы (`core/harness/skills/`) | Вложенное хранилище, конфигурация разделов, mute и навигация |

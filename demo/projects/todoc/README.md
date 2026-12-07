@@ -37,7 +37,7 @@ tags: [demo-readme, датасета, readme]
 | `user/` | `user` | Руководства по Diátaxis: tutorials, howto, explanation, troubleshooting |
 | `flows/` | `flows` | Агентские потоки (`agentflow_doc`) |
 | `state/` | `state` (reserved) | Снимок фактического состояния (AS-IS, `doc_type: state_doc`), `audits/` — завершённые аудиты |
-| `archive/` | `archive` (reserved) | Холодный архив отработанных планов, спеков и записей (скрыт по умолчанию при `--scope active`) |
+| `archive/` | `archive` (reserved) | Холодный архив: исполненные и вытесненные планы (`plan/`), реализованные идеи (`ideas/`), закрытые задачи (`tasks/`), завершённые аудиты (`audits/`), рефакторинг CLI (скрыт по умолчанию при `--scope active`) |
 | `bugs/` | `bugs` | Открытые баг-репорты; закрытые — в `bugs/archive/` (`dir_type: archive`) |
 | `ideas/` | `idea` | Идеи; планы идеи лежат во вложенной папке `plan/` |
 | `tasks/` | `tasks` | JSON-задачи очередей |

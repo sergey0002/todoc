@@ -6,7 +6,7 @@ lang: ru
 status: planned
 status_basis: "приступай к реализации по итогу протестируй"
 tags: [ideas, idea, сессии, маркировка, скилы, токены, тупики]
-related: ["[[projects/todoc/ideas/action-logging]]", "[[doc:agent-state-idea]]", "[[doc:skills-engine-idea]]"]
+related: ["[[projects/todoc/archive/ideas/action-logging]]", "[[doc:agent-state-idea]]", "[[doc:skills-engine-idea]]"]
 created: 2026-11-28
 updated: 2026-12-07
 ---
@@ -1014,11 +1014,11 @@ repo/проект, чтобы обновлениями управлять **од
 - [План: модуль session-mining (первая поставка)](plan/context-marking-and-session-mining-implementation.md) —
   план реализации и его аудит против кода (2026-12-03): решения пользователя,
   разбор расхождений идеи с текущим репозиторием.
-- [Идея: настраиваемое логирование всех действий и вызовов CLI](../../../todoc/ideas/action-logging.md) —
+- [Идея: настраиваемое логирование всех действий и вызовов CLI](../../../todoc/archive/ideas/action-logging.md) —
   движковый JSONL-лог argv/exit codes, дополняющий транскрипт.
-- [Идея: агентский стейт — state.json в движке](../../../todoc/ideas/agent-state.md) — точка
+- [Идея: агентский стейт — state.json в движке](../../../todoc/archive/ideas/agent-state.md) — точка
   стыковки `context.session_id`.
-- [Идея: хранилище-движок скилов на todoc](../../../todoc/ideas/skills-engine.md) — формат скила
+- [Идея: хранилище-движок скилов на todoc](../../../todoc/archive/ideas/skills-engine.md) — формат скила
   и место размещения `skills/analysis/context-mining/`.
 - [Контракт агента](../../../todoc/notes/agent-contract.md) — правила сессии и
   баг-репорты как приёмник findings.

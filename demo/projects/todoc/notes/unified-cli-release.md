@@ -16,7 +16,7 @@ tags: [notes, note, cli, release]
 
 ## Суть
 
-<!-- ЗАПОЛНИ: одна-две фразы, о чём документ. -->
+Сводка выпуска единого CLI (2026-11-28): что вошло в выпуск — конверт v2, обзор и поиск по метаданным, проекции, проверяемые планы записи и слой хранения, — как он принят и какие соседние работы в него не вошли.
 
 ## Что вошло в выпуск
 
@@ -32,23 +32,23 @@ tags: [notes, note, cli, release]
 и 0 диагностик. Для BUG‑022 обзор 20 идей занял 3654 байта и 1077 токенов
 `o200k_base`. Путь PowerShell → WSL проверен.
 
-- [Исходная идея](../ideas/unified-cli-output.md)
+- [Исходная идея](../archive/ideas/unified-cli-output.md)
 - [BUG‑022 и доказательства](../bugs/archive/bug-022-no-type-overview-query.md)
 - [Справочник CLI](../state/03-cli-reference.md)
 - [Закрытый план в истории Git](https://github.com/sergey0002/todoc/blob/2c0085a0440f06148e9edc574e274c686e5b0259/demo/plan/unified-cli-output-implementation.md)
 
 ## Связанные работы
 
-- [Подсказки](../ideas/cli-model-guidance-and-hint-catalog.md): русский каталог
+- [Подсказки](../archive/ideas/cli-model-guidance-and-hint-catalog.md): русский каталог
   и автоматический режим ошибок работают. Переключение профилей остаётся в идее.
-- [Логирование действий](../ideas/action-logging.md): в выпуск не входит и
+- [Логирование действий](../archive/ideas/action-logging.md): в выпуск не входит и
   отложено до отдельного плана; идея сохраняет статус `captured` и собственные
   критерии приёмки.
 - [Драйвер SQLite](../ideas/sqlite-storage-drivers.md): порты готовы. SQLite и FTS
   остаются отдельной реализацией.
-- [Граф тегов](../ideas/unified-tags-and-tag-graph.md): отбор по тегам работает.
+- [Граф тегов](../archive/ideas/unified-tags-and-tag-graph.md): отбор по тегам работает.
   Каталог и граф тегов остаются открытыми.
-- [Волновое планирование](../ideas/wave-planning-cli-helpers.md),
-  [агентные флоу](../ideas/agent-flows.md), [жизненный цикл разработки](../ideas/dev-lifecycle-flow.md),
-  [мультипроектность](../ideas/multi-project-workspace.md) и [отключаемые правила](../ideas/toggleable-rules.md)
+- [Волновое планирование](../archive/ideas/wave-planning-cli-helpers.md),
+  [агентные флоу](../archive/ideas/agent-flows.md), [жизненный цикл разработки](../archive/ideas/dev-lifecycle-flow.md),
+  [мультипроектность](../archive/ideas/multi-project-workspace.md) и [отключаемые правила](../ideas/toggleable-rules.md)
   используют общий контракт CLI и сохраняют собственные условия приёмки.

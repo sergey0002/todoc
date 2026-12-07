@@ -4,7 +4,7 @@ title: "BUG-100: next_actions теряют --project — повтор коман
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 bug_id: "BUG-100"
 status: fixed
 severity: "major"
@@ -32,7 +32,7 @@ tags: ["bugs", "bug-report", "projects", "next-actions", "scope"]
 
 ## Шаги воспроизведения
 
-1. `todoc docs read --root demo --project todoc --id doc:projects/todoc/plan/bmad-wave-planning-skills.md --budget 120`
+1. `todoc docs read --root demo --project todoc --id doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md --budget 120`
 2. Выполнить `next_actions[0].argv` как есть.
 
 ## Ожидаемое поведение

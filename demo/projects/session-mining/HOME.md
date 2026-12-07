@@ -25,7 +25,7 @@ tags: [moc, session-mining, сессии, пакет]
 
 - [Идея: маркировка контекста и майнинг сессий](ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — `planned`.
 - [План первой поставки](ideas/context-marking-and-session-mining/plan/context-marking-and-session-mining-implementation.md)
-  — `in_progress`; задачи T1–T8 — записи в `ideas/context-marking-and-session-mining/plan/tasks/`.
+  — `in_progress`; задачи T1–T8 выполнены (`done`) и с 2026-12-07 лежат в архиве `archive/tasks/` (`--scope archive|all`).
 - Ресёрч `.research/self-improving-agents-and-session-mining.md` — механизмы самоулучшения агентов.
 
 ## Исходники и справка

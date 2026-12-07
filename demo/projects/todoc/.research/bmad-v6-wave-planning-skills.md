@@ -6,7 +6,7 @@ lang: ru
 created: 2026-11-26
 updated: 2026-12-07
 tags: [research-report, bmad, gsd, spec-kit, openspec, skills, roadmap, планирование]
-related: ["[[skills-engine]]", "[[doc:plan-lifecycle-skills]]", "[[wave-planning-cli-helpers]]", "[[type-naming-and-state-dir]]", "[[entity-to-folder]]", "[[projects/todoc/ideas/multi-project-workspace]]", "[[toggleable-rules]]", "[[bmad-wave-planning-skills]]"]
+related: ["[[skills-engine]]", "[[doc:plan-lifecycle-skills]]", "[[wave-planning-cli-helpers]]", "[[type-naming-and-state-dir]]", "[[entity-to-folder]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[toggleable-rules]]", "[[bmad-wave-planning-skills]]"]
 ---
 
 # Исследование: скилы волнового синтеза идей и защиты от переделок (`BMAD Method v6.12.4/v7`, `GSD`, `Spec Kit`, `OpenSpec`)
