@@ -29,6 +29,7 @@ final class Controller
         '/api/records' => ['method' => 'GET', 'window' => true],
         '/api/record' => ['method' => 'GET', 'window' => true],
         '/api/relations/graph' => ['method' => 'GET', 'window' => true],
+        '/api/inspector' => ['method' => 'GET', 'window' => true],
         '/api/log' => ['method' => 'GET', 'window' => false],
         '/api/show' => ['method' => 'GET', 'window' => false],
         '/api/diff' => ['method' => 'GET', 'window' => false],
@@ -77,6 +78,7 @@ final class Controller
             '/api/records' => $this->recordsEnvelope($request, $window),
             '/api/record' => $this->recordEnvelope($request, $window),
             '/api/relations/graph' => $this->relationsGraphEnvelope($request, $window),
+            '/api/inspector' => $this->inspectorEnvelope($request, $window),
             '/api/log' => $this->logEnvelope($request, $window),
             '/api/show' => $this->showEnvelope($request, $window),
             '/api/diff' => $this->diffEnvelope($request, $window),
@@ -142,6 +144,74 @@ final class Controller
             'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
         ];
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
+    }
+
+    /**
+     * GET /api/inspector?id=<id> — агрегат правой панели (T7): одним пакетом
+     * 3 вызова CLI с кэшем по digest (шаг 2): docs read (--fields без text —
+     * дёшево) → meta/теги/путь, relations graph --depth 1 → упоминания и
+     * соседи, stale --path → дрейф пути. next_actions собираются со всех
+     * конвертов (D16: только подсказки, без auto-execution).
+     *
+     * @return array<string, mixed>
+     */
+    private function inspectorEnvelope(Request $request, bool $window): array
+    {
+        $id = $this->requireParam($request, 'id');
+        $meta = $this->bridge->run(
+            ['docs', 'read', '--id', $id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'],
+            ['window' => $window],
+        );
+        $metaResult = $meta['data']['result'] ?? [];
+        $path = is_string($metaResult['path'] ?? null) ? $metaResult['path'] : '';
+        $graph = $this->bridge->run(
+            ['relations', 'graph', '--from', $id, '--depth', '1', '--limit', '1000'],
+            ['window' => $window],
+        );
+        $graphResult = $graph['data']['result'] ?? [];
+        /** @var list<array<string, mixed>> $mentions */
+        $mentions = [];
+        /** @var list<array<string, mixed>> $neighbors */
+        $neighbors = [];
+        foreach (is_array($graphResult['edges'] ?? null) ? $graphResult['edges'] : [] as $edge) {
+            if (!is_array($edge) || !isset($edge['from'], $edge['to'], $edge['type_id'])) {
+                continue;
+            }
+            $typeId = (string) $edge['type_id'];
+            $peer = (string) $edge['to'] === $id ? (string) $edge['from'] : (string) $edge['to'];
+            $entry = ['peer' => $peer, 'type' => $typeId, 'via' => (string) ($edge['via'] ?? '')];
+            if ($typeId === 'mention' || (string) ($edge['via'] ?? '') === 'mention') {
+                $mentions[] = $entry;
+            } else {
+                $neighbors[] = $entry;
+            }
+        }
+        $drifts = [];
+        if ($path !== '') {
+            $stale = $this->bridge->run(['stale', '--path', $path, '--limit', '100'], ['window' => $window]);
+            $items = $stale['data']['result']['items'] ?? [];
+            if (is_array($items)) {
+                $drifts = array_values(array_filter($items, static fn ($item): bool => is_array($item)));
+            }
+        }
+        /** @var list<array<string, mixed>> $nextActions */
+        $nextActions = [];
+        foreach ([$meta, $graph] as $envelope) {
+            foreach ($envelope['next_actions'] ?? [] as $action) {
+                if (is_array($action)) {
+                    $nextActions[] = $action;
+                }
+            }
+        }
+        return $this->wrap([
+            'command' => 'panel.inspector',
+            'id' => $id,
+            'meta' => is_array($metaResult) ? $metaResult : [],
+            'mentions' => $mentions,
+            'neighbors' => $neighbors,
+            'drifts' => $drifts,
+            'next_actions' => $nextActions,
+        ]);
     }
 
     /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (BUG-097). */

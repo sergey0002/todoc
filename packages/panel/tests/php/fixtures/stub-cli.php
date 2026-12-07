@@ -66,6 +66,44 @@ if ($mode === 'wrongcmd') {
     ]);
     exit(0);
 }
+if ($mode === 'inspector') {
+    if ($commandName === 'docs read') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'docs read'], 'result' => [
+                'id' => 'doc:home', 'title' => 'HOME', 'doc_type' => 'moc',
+                'hash' => 'sha256:ih1', 'path' => 'projects/todoc/HOME.md',
+                'updated' => '2026-12-07', 'tags' => ['moc'], 'truncated' => false,
+            ]],
+            'next_actions' => [['command' => 'docs list', 'reason' => 'смежные документы']],
+        ]);
+        exit(0);
+    }
+    if ($commandName === 'relations graph') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'relations graph'], 'result' => [
+                'nodes' => ['doc:home', 'projects/todoc/exports/rasa.md', 'doc:adr:0002'],
+                'edges' => [
+                    ['type_id' => 'mention', 'from' => 'projects/todoc/exports/rasa.md', 'to' => 'doc:home', 'via' => 'mention'],
+                    ['type_id' => 'depends_on', 'from' => 'doc:home', 'to' => 'doc:adr:0002', 'via' => 'relation'],
+                ],
+            ]],
+        ]);
+        exit(0);
+    }
+    if ($commandName === 'stale') {
+        echo json_encode([
+            'ok' => true,
+            'data' => ['meta' => ['command' => 'stale'], 'result' => ['items' => [
+                ['owner' => 'projects/todoc/HOME.md', 'severity' => 'warning', 'reason' => 'зависимость изменилась'],
+            ]]],
+        ]);
+        exit(0);
+    }
+    echo json_encode(['ok' => true, 'data' => ['meta' => ['command' => $commandName], 'result' => []]]);
+    exit(0);
+}
 if ($mode === 'graph') {
     if ($commandName === 'types list') {
         echo json_encode([
