@@ -18,7 +18,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Неверные параметры фильтрации трассы.",
+  "fix": "Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно.",
   "relations": []
 }

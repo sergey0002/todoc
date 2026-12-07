@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "JSON-файл не разбирается — проекция невозможна.",
+  "fix": "Исправьте синтаксис JSON и повторите чтение.",
   "relations": []
 }

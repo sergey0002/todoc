@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Неизвестная операция в патче.",
+  "fix": "Допустимые операции перечислены в `state/03-cli-reference.md` (раздел `docs edit`).",
   "relations": []
 }

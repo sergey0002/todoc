@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Во флоу нет терминала с нужным `error_code`.",
+  "fix": "Добавьте терминальный узел с этим `error_code` или исправьте код в утверждении.",
   "relations": []
 }

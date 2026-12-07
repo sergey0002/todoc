@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`default_branch` узла указывает на узел, в который не ведёт ни одно его ребро.",
+  "fix": "default_branch должен быть целью одного из исходящих рёбер этого узла.",
   "relations": []
 }

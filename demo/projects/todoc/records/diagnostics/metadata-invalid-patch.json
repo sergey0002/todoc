@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Патч метаданных некорректен или значение не представимо во front matter.",
+  "fix": "Передай массив metadata с операциями set, remove, add_item или remove_item. Повтори preview и проверь типы полей.",
   "relations": []
 }

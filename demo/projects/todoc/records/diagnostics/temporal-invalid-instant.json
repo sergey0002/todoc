@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Значение времени не ISO-8601 UTC.",
+  "fix": "Запишите время как `YYYY-MM-DDTHH:MM:SSZ`.",
   "relations": []
 }

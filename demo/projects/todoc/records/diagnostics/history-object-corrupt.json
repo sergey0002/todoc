@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Снимок содержимого в журнале повреждён или его id неверен.",
+  "fix": "Восстановите `.todoc/history/objects/` из резервной копии (`history export`).",
   "relations": []
 }

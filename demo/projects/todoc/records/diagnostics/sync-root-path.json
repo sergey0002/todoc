@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь `sync` — сам DATA_ROOT, а не файл.",
+  "fix": "Передайте путь файла или запустите `sync --apply` без путей.",
   "relations": []
 }

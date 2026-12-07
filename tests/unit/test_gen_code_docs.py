@@ -85,6 +85,17 @@ def test_tests_and_diagnostics_collectors(mini) -> None:
     assert "pkg.broken" in codes
 
 
+def test_diagnostics_render_marks_fix_equal_to_hint(mini) -> None:
+    project, _root = mini
+    codes = [
+        {"facts": {"code": "pkg.a", "family": "pkg", "hint": "Do X."}, "cause": "Why.", "fix": "Do X."},
+        {"facts": {"code": "pkg.b", "family": "pkg", "hint": None}, "cause": "Why.", "fix": "Do Y."},
+    ]
+    (_doc_id, text), = gen.render_diagnostics(project, codes).values()
+    assert "| `pkg.a` | Do X. | Why. | = подсказка |" in text
+    assert "| `pkg.b` | — | Why. | Do Y. |" in text
+
+
 def test_cells_escape_pipes_and_link_syntax() -> None:
     assert gen._cell(None) == "—"
     assert gen._cell("a|b") == "a\\|b"

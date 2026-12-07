@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--idea` указывает не на документ типа idea.",
+  "fix": "--idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea.",
   "relations": []
 }

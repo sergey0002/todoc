@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Структура очереди нарушает схему.",
+  "fix": "Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions.",
   "relations": []
 }

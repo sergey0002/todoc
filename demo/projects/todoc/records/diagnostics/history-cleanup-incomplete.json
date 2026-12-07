@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`history gc` удалил только часть запланированных снимков.",
+  "fix": "Повторите `history gc` с предпросмотром; проверьте права на `.todoc/history/objects/`.",
   "relations": []
 }

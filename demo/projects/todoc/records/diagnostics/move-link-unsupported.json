@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Затронутую ссылку нельзя безопасно переписать.",
+  "fix": "Для затронутой ссылки нет доказанного editable span. Перепишите её вручную в простой inline link/wikilink, выполните sync и запросите новый preview.",
   "relations": []
 }

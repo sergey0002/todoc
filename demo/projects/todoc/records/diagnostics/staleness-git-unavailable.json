@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет git или корень не в рабочем дереве git.",
+  "fix": "`stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`.",
   "relations": []
 }

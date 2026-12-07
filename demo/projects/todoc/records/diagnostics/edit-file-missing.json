@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл для правки не найден.",
+  "fix": "Проверьте id/путь (`docs list`); новый документ создаёт `docs new`.",
   "relations": []
 }

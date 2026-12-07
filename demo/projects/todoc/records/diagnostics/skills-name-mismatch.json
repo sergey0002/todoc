@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`name` скила не совпадает с папкой.",
+  "fix": "name должен совпадать с именем папки без префикса !. Переименуйте name или папку.",
   "relations": []
 }

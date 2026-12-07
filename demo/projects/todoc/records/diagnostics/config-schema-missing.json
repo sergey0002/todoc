@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Объявленная в типе JSON Schema отсутствует.",
+  "fix": "Создайте `schema.json` в папке типа или уберите объявление `schema`.",
   "relations": []
 }

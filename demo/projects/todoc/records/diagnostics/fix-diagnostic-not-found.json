@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Диагностики с таким id нет в текущей валидации.",
+  "fix": "Повторите `todoc validate` и возьмите свежий id диагностики.",
   "relations": []
 }

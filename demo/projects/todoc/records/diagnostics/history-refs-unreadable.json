@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл ссылок журнала не читается.",
+  "fix": "Проверьте права и JSON `.todoc/history/refs.json`.",
   "relations": []
 }

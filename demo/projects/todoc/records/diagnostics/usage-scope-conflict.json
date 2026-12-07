@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель в архиве при `--scope active`.",
+  "fix": "Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all.",
   "relations": []
 }

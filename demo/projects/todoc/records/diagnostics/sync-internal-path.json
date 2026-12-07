@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь `sync` указывает в служебную `.todoc/`.",
+  "fix": "Синхронизируйте только файлы данных.",
   "relations": []
 }

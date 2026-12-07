@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Целевой путь исключён `.todocignore`.",
+  "fix": "Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета.",
   "relations": []
 }

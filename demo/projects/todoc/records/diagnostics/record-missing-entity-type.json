@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У записи нет `entity_type`.",
+  "fix": "Добавьте `entity_type` из `todoc types list --kind entity_type`.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Папка `changes/` или запись изменения не читается (симлинк, битый JSON, права).",
+  "fix": "Проверьте `changes/<slug>/change.json` и права; симлинки в `changes/` не поддерживаются.",
   "relations": []
 }

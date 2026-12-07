@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Slug проекта не в формате `[a-z0-9]` через дефис.",
+  "fix": "Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list.",
   "relations": []
 }

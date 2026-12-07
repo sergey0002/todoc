@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Повторяется id этапа, ребра, попытки, инцидента или `request_id`.",
+  "fix": "Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки.",
   "relations": []
 }

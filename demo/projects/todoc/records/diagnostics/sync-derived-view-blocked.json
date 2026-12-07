@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`sync` затронул витрину с `derived_from`, правленную вручную.",
+  "fix": "Верните витрину к сгенерированному виду и правьте источник.",
   "relations": []
 }

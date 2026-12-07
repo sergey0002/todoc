@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`explain-path` получил путь, которого нет в датасете.",
+  "fix": "Путь относителен DATA_ROOT: уберите префикс с именем корня и сверьтесь с docs tree; next_actions содержит исправленный argv.",
   "relations": []
 }

@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Событие истории не записалось; файл очереди восстановлен.",
+  "fix": "Событие истории не записано; файл очереди восстановлен до прежних байтов (committed=false). Проверьте .todoc/history и повторите preview/apply.",
   "relations": []
 }

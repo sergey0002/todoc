@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Объявленный в типе промпт не найден на диске.",
+  "fix": "Создайте файл промпта или уберите объявление; `todoc types prompts build` пересоберёт стандартные.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--ack` вызван для записи JSON — он пишет только front matter Markdown.",
+  "fix": "Обновите `derived_from` записи через `records edit`.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл в раскладке projects лежит вне `projects/`.",
+  "fix": "В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore.",
   "relations": []
 }

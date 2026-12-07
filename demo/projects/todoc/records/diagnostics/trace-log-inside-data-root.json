@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь операционного лога внутри DATA_ROOT.",
+  "fix": "Укажите путь лога вне DATA_ROOT (по умолчанию используется ~/.local/state/todoc/logs/), чтобы не загрязнять репозиторий данных.",
   "relations": []
 }

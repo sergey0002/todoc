@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Зависимости (`requires`) этапа не завершены.",
+  "fix": "Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires.",
   "relations": []
 }

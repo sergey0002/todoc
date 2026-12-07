@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл стейта превысил лимит размера.",
+  "fix": "Удалите лишние ключи (`state unset`).",
   "relations": []
 }

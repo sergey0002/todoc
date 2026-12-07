@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запись нарушает JSON Schema своего типа.",
+  "fix": "Исправьте поле по JSON Pointer диагностики (`records edit`).",
   "relations": []
 }

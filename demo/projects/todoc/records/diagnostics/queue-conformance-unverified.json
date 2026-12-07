@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Соответствие обязательству не проверено: нет checker.",
+  "fix": "Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие.",
   "relations": []
 }

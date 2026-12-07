@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ключ вне белого списка стейта.",
+  "fix": "Используйте ключ из списка в сообщении (`context.current_project`, `log.level`, …).",
   "relations": []
 }

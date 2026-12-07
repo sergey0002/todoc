@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Узла `--at` нет во флоу.",
+  "fix": "Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла.",
   "relations": []
 }

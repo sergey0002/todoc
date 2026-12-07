@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Раздел для `replace_section` не найден.",
+  "fix": "Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён.",
   "relations": []
 }

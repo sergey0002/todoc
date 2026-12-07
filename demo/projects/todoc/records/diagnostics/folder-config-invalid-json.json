@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`.config.json` папки не объект JSON или не UTF-8.",
+  "fix": "Исправьте файл: JSON-объект в UTF-8.",
   "relations": []
 }

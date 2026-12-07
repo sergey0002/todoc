@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Метаданные события истории (change_id, basis) неверны.",
+  "fix": "Передайте корректные значения (`change:<id>`, непустой basis).",
   "relations": []
 }

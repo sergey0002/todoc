@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет summary или локального evidence для завершения этапа.",
+  "fix": "Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения.",
   "relations": []
 }

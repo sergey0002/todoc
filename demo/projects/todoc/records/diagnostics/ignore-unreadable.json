@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл `.todocignore` не читается как UTF-8.",
+  "fix": "Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check.",
   "relations": []
 }

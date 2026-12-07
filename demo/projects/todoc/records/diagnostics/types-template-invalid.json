@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Шаблон типа начинается со своего front matter.",
+  "fix": "Уберите front matter из шаблона — его пишет движок.",
   "relations": []
 }

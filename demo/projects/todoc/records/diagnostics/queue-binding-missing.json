@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ссылка привязки (`based_on`/`procedure`/`origin`) не найдена.",
+  "fix": "Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit.",
   "relations": []
 }

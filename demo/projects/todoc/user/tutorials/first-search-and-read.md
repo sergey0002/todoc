@@ -84,4 +84,4 @@ todoc explain-path --root demo projects/todoc/state/README.md --output json
 
 - [Найти и прочитать раздел](../howto/read-section.md) — рецепт со всеми фильтрами.
 - [Первая запись и связь](first-record-and-relation.md).
-- Объяснение модели: [DATA_ROOT и «файлы — истина»](../../state/09-storage-and-index.md).
+- Объяснение модели: [DATA_ROOT и «файлы — истина»](../explanation/files-are-truth.md).

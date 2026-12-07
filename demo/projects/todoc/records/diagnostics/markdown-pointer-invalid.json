@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Фрагмент ссылки на запись не JSON Pointer (не начинается с `/`).",
+  "fix": "Запишите фрагмент как `#/поле/…`.",
   "relations": []
 }

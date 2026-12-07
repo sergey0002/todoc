@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь цели содержит зарезервированный сегмент (`.todoc`, `.git`).",
+  "fix": "Путь содержит hard-exclude сегмент (.todoc/.git и т.п.). Выберите обычную папку данных.",
   "relations": []
 }

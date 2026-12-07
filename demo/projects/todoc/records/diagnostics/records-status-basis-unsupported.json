@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Схема типа не допускает поле основания статуса.",
+  "fix": "Добавьте поле (`status_basis`) в схему типа или не передавайте `--basis`.",
   "relations": []
 }

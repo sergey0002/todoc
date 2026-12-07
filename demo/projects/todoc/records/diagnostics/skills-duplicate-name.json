@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Два скила в vault с одним `name`.",
+  "fix": "Имя скила должно быть уникальным во всём vault. Переименуйте один из скилов из диагностики.",
   "relations": []
 }

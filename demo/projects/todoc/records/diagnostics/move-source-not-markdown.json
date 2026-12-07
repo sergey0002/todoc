@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Источник не Markdown-документ (JSON, CSV, запись, папка).",
+  "fix": "v1 переносит только один Markdown, не JSON/CSV, запись или каталог.",
   "relations": []
 }

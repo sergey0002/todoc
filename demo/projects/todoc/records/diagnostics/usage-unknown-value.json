@@ -21,7 +21,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Неизвестное значение фильтра.",
+  "fix": "Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type.",
   "relations": []
 }

@@ -16,7 +16,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Очередь или её входы изменились после предпросмотра.",
+  "fix": "Очередь, её входы, evidence, control assets или корпус изменились после preview (или expected_revision устарел). Перечитайте очередь, сделайте новый preview с тем же request и примените новый plan_hash.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--within` не путь относительно DATA_ROOT.",
+  "fix": "Укажите путь относительно DATA_ROOT, например ideas.",
   "relations": []
 }

@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "С явным `--budget` объёмные метаданные (headings, tags, related) опущены.",
+  "fix": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
   "relations": []
 }

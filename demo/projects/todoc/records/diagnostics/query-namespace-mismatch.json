@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запросу записей передан тип документа.",
+  "fix": "Для doc_type используйте docs list (обзор по статусам, origin и полям) или docs search. Список объявленных типов даёт types list.",
   "relations": []
 }

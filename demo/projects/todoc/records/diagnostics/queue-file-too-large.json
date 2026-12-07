@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл очереди превысил бы `limits.max_file_bytes`.",
+  "fix": "Файл очереди превысил бы limits.max_file_bytes; ничего не записано и receipts не удаляются. Разделите работу на несколько очередей или явно увеличьте лимит в конфигурации датасета.",
   "relations": []
 }

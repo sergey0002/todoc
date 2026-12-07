@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Узел, на который ссылается утверждение, отсутствует в дереве флоу.",
+  "fix": "Сверьте id узла с `docs flow render` и исправьте ссылку.",
   "relations": []
 }

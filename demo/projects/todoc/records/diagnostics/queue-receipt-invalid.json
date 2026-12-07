@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Квитанции нарушают неизменяемость или порядок ревизий.",
+  "fix": "Receipts сохраняются без перезаписи: уникальные request_id/change_id и возрастающие revision не выше текущей revision очереди.",
   "relations": []
 }

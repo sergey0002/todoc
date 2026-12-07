@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запись в раскладке projects без выбранного проекта-фокуса.",
+  "fix": "Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list.",
   "relations": []
 }

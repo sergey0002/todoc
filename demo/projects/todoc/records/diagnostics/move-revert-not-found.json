@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Событие `doc.move` с таким `change_id` не найдено.",
+  "fix": "Событие doc.move с таким change_id не найдено. Используйте полный change_id из ответа успешного переноса или log.",
   "relations": []
 }

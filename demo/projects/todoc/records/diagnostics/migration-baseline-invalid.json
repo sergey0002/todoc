@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В датасете есть ошибки валидации до миграции.",
+  "fix": "Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat.",
   "relations": []
 }

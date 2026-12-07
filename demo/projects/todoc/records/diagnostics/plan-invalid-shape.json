@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл плана — не объект BatchPlan со списком `operations`.",
+  "fix": "Используйте файл, сохранённый предпросмотром, без ручного редактирования.",
   "relations": []
 }

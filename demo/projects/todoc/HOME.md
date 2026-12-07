@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1411 | 1080 |
+| проект `todoc` | 1426 | 1080 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1753** | **1319** |
+| **весь `demo/`** (`todoc status`) | **1768** | **1319** |
 
 | Показатель | Значение |
 |---|---|
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 30 `dir_type`, 39 `doc_type`, 33 `entity_type`, 21 `relation_type` |
 | Баг-репорты `projects/*/bugs/bug-*.md` | 106 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3174 |
+| Тесты (`pytest --collect-only`) | 3190 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -282,6 +282,30 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Журнал вызовов: trace](user/howto/trace-journal.md)
 - [Пройти флоу](user/howto/walk-flow.md)
 - [Вести очередь работ](user/howto/work-queue.md)
+
+### Разбор проблем (`user/troubleshooting/`, doc_type `troubleshooting`)
+
+Симптом → коды диагностик → причины → решение. Все 387 кодов с причиной и исправлением —
+в [справочнике диагностик](references/diagnostics.md).
+
+- [Документ или запись «не найдены»](user/troubleshooting/not-found-and-scope.md)
+- [Запись отклонена: устаревший план или занятый датасет](user/troubleshooting/write-rejected.md)
+- [validate находит ошибки в документах и записях](user/troubleshooting/validation-errors.md)
+- [Ошибки окна проектов и раскладки](user/troubleshooting/projects-window.md)
+- [Перенос или folderize не выполняется](user/troubleshooting/move-and-folderize.md)
+- [stale: устаревшие или неразрешимые зависимости](user/troubleshooting/stale-dependencies.md)
+- [История: ревизия недоступна, откат конфликтует](user/troubleshooting/history-and-revert.md)
+- [Очередь работ не даёт сделать переход](user/troubleshooting/queue-errors.md)
+- [Конфигурация не читается, индекс устарел](user/troubleshooting/config-and-index.md)
+
+### Объяснения (`user/explanation/`, doc_type `state_doc`, `diataxis: explanation`)
+
+- [DATA_ROOT и принцип «файлы — истина»](user/explanation/files-are-truth.md)
+- [Конверт ответа, коды выхода и guidance](user/explanation/envelope-and-guidance.md)
+- [Review-first запись и CAS](user/explanation/review-first-and-cas.md)
+- [История и поколения индекса](user/explanation/history-and-index.md)
+- [Модель типов](user/explanation/type-model.md)
+- [Проекты и окно чтения](user/explanation/projects-and-window.md)
 
 ## Гайды
 

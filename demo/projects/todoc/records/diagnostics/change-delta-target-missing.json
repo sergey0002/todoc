@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У дельты нет `target:` во front matter или целевой файл не существует.",
+  "fix": "Укажите `target:` относительно DATA_ROOT на существующий файл; новый файл создавайте `docs new` до применения.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ссылка разрешилась не в документ (запись, папка, связь).",
+  "fix": "Передайте `doc:<id>` или путь Markdown-документа; записи читает `records read`.",
   "relations": []
 }

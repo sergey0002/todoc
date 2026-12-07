@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Тип `work_queue` не установлен в этом корне.",
+  "fix": "Тип work_queue не установлен в этом корне. Выполните preview установки типа очередей, проверьте план и примените его с --if-hash.",
   "relations": []
 }

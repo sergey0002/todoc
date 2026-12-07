@@ -16,7 +16,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь принадлежит проекту вне активного окна.",
+  "fix": "Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение).",
   "relations": []
 }

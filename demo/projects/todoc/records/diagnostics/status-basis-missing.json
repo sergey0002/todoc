@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Терминальный статус ставится без основания.",
+  "fix": "Передайте `--basis` с фразой пользователя или ссылкой на evidence.",
   "relations": []
 }

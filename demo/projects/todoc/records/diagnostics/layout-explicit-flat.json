@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В `dataset.json` явно указан `layout: legacy_flat`.",
+  "fix": "В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat.",
   "relations": []
 }

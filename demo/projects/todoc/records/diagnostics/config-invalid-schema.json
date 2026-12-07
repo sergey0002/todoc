@@ -17,7 +17,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`dataset.json` без обязательных полей (например `dataset_id`) или с неверными типами.",
+  "fix": "Сверьте `dataset.json` с примером из `todoc init` и заполните обязательные поля.",
   "relations": []
 }

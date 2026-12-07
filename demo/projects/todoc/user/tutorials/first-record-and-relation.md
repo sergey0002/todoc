@@ -102,4 +102,4 @@ todoc records list --root kb --entity-type workout --output json
 ## Что дальше
 
 - [Создать свой тип](../howto/create-type.md) — своя схема записей и шаблон документов.
-- Объяснение: [модель типов](../../state/04-config-and-types.md).
+- Объяснение: [модель типов](../explanation/type-model.md).

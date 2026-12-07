@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Время UTC нарушает порядок (created ≤ started ≤ finished).",
+  "fix": "Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок.",
   "relations": []
 }

@@ -588,9 +588,9 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 ### Задача 20: troubleshooting и explanation
 
-- [ ] Troubleshooting по семействам кодов; у каждой записи `diag:` заполнены `cause`/`fix`;
+- [x] Troubleshooting по семействам кодов; у каждой записи `diag:` заполнены `cause`/`fix`;
   `coverage --only diagnostics` = 0.
-- [ ] 6 explanation-документов (§4.7) как `architecture_doc`/`state_doc` с `diataxis: explanation`.
+- [x] 6 explanation-документов (§4.7) как `architecture_doc`/`state_doc` с `diataxis: explanation`.
 
 ### Волна 6 — разработчикам (arc42, C4, ADR, module_doc)
 
@@ -728,3 +728,16 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   = 0), BUG-106 (`skills import` по умолчанию писал мимо хранилища проектов); заведён без
   исправления BUG-107 (токен `--if-hash` называется по-разному: `plan_hash`, `expected_hash`,
   `current_hash`).
+- `2026-12-07` — **задача 20 исполнена.** У всех 387 записей `diagnostic_code` проекта todoc
+  заполнены `cause` и `fix` (русский текст; источники — подсказка каталога guidance и
+  сообщения в местах `raise`, извлечённые разбором AST); где исправление совпадает с
+  подсказкой, `fix` равен ей, а витрина `references/diagnostics.md` пишет «= подсказка», чтобы
+  не дублировать колонку. `coverage`: `codes_without_cause_fix = 0`. 9 документов
+  `user/troubleshooting/` (не найдено и окно, отказ записи по CAS, ошибки `validate`, окно
+  проектов, перенос и folderize, `stale`, история, очереди, конфигурация и индекс) — у каждого
+  исполняемое воспроизведение кода и рецепт выхода. 6 объяснений `user/explanation/` с
+  `doc_type: state_doc` во front matter (правило `fm-state-doc`) и `diataxis: explanation`;
+  ссылки учебников, временно ведшие в `state/04` и `state/09`, переведены на них. Отклонение:
+  `coverage --only` у генератора нет — проверка по ключу `codes_without_cause_fix` полного
+  отчёта. Попутно: в how-to «Сбой этапа» время `observed_at` было зашито константой и после
+  смены дня стало раньше начала попытки — помощник `req.py` подставляет `@NOW`.

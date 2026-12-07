@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У связи нет `target.id`.",
+  "fix": "Добавьте `target.id` к связи.",
   "relations": []
 }

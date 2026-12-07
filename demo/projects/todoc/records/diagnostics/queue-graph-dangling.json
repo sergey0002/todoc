@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ребро ссылается на несуществующий этап.",
+  "fix": "Исправьте from/to ребра: оба этапа должны существовать в tree.nodes.",
   "relations": []
 }

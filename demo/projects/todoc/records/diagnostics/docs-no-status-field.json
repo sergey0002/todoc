@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У документа нет front matter или поля `status`; `docs status --set` не добавляет поле молча.",
+  "fix": "Добавьте `status:` во front matter правкой и `sync --apply`, затем повторите.",
   "relations": []
 }

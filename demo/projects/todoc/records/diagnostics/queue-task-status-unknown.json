@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У задачи (`task_ref`) неизвестный статус.",
+  "fix": "Сверьте статус отдельной task с open/in_progress/done/cancelled. Не угадывайте соответствие неизвестного статуса.",
   "relations": []
 }

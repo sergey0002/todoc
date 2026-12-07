@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Установка типа `work_queue` не записалась.",
+  "fix": "Установка типа work_queue не записана (committed=false). Проверьте права и место на диске, затем запросите новый preview.",
   "relations": []
 }

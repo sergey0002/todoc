@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--reanchor` вызван для JSON-записи или файла без закрытого front matter.",
+  "fix": "--reanchor пишет только front matter markdown-владельца с закрытым блоком ---. JSON-запись правьте напрямую (records edit), якорь возьмите из stale --anchor.",
   "relations": []
 }

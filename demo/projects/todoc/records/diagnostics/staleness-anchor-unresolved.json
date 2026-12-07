@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель якоря `derived_from` не найдена или не разбирается.",
+  "fix": "Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью).",
   "relations": []
 }

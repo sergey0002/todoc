@@ -16,7 +16,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Не выполнено предусловие: `expected_status`, `attempt_id` или порядок времени.",
+  "fix": "Состояние изменилось или условие не выполнено: expected_status, attempt_id или завершённость обработчика. Перечитайте очередь, обновите payload и запросите новый preview.",
   "relations": []
 }

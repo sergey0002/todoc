@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--if-hash` передан при нескольких путях.",
+  "fix": "Синхронизируйте по одному файлу с `--if-hash` или уберите его.",
   "relations": []
 }

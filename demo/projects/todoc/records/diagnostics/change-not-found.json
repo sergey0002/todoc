@@ -17,7 +17,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Изменения с таким id нет в `changes/`.",
+  "fix": "Список — `todoc change list`; id имеет вид `change:<slug>`.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`name` скила нарушает стандарт Agent Skills.",
+  "fix": "name по стандарту Agent Skills: строчная латиница, цифры, дефисы, ≤64 символов, совпадает с папкой.",
   "relations": []
 }

@@ -4,7 +4,7 @@ title: "Справочник диагностик todoc"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,656 +15,656 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Кодов: 387 в 53 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code`.
+Кодов: 387 в 53 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
 
 ## access
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `access.outside_data_root` | — | — | — |
+| `access.outside_data_root` | — | Путь, который команда должна прочитать или записать, выходит за DATA_ROOT: абсолютный путь, `..`, симлинк служебной папки или `--out` вне датасета. | Передайте путь относительно корня датасета внутри него; служебные папки `.todoc/` не должны быть симлинками. |
 
 ## agent_flow
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `agent_flow.dead_end` | У не-терминального узла нет выхода. Добавьте ребро или сделайте узел terminal. | — | — |
-| `agent_flow.default_branch_invalid` | default_branch должен быть целью одного из исходящих рёбер этого узла. | — | — |
-| `agent_flow.edge_dangling` | Ребро указывает на несуществующий узел. Исправьте from/to или добавьте узел. | — | — |
-| `agent_flow.no_terminal` | Из стартового узла не достижим ни один terminal. Циклы возврата разрешены, но нужен выход. | — | — |
-| `agent_flow.node_duplicate` | Два узла флоу с одним id. Переименуйте один и поправьте рёбра, которые на него указывают. | — | — |
-| `agent_flow.subflow_target` | Узлу subflow нужен props.flow_id — id другой записи agent_flow (не самого флоу). | — | — |
-| `agent_flow.type_flow_unknown` | Дескриптор типа предлагает в flows несуществующий агентный флоу. Исправьте id или создайте флоу. | — | — |
+| `agent_flow.dead_end` | У не-терминального узла нет выхода. Добавьте ребро или сделайте узел terminal. | У нетерминального узла агентного флоу нет исходящих рёбер — проход застрянет. | = подсказка |
+| `agent_flow.default_branch_invalid` | default_branch должен быть целью одного из исходящих рёбер этого узла. | `default_branch` узла указывает на узел, в который не ведёт ни одно его ребро. | = подсказка |
+| `agent_flow.edge_dangling` | Ребро указывает на несуществующий узел. Исправьте from/to или добавьте узел. | Ребро флоу ссылается в `from`/`to` на несуществующий узел. | = подсказка |
+| `agent_flow.no_terminal` | Из стартового узла не достижим ни один terminal. Циклы возврата разрешены, но нужен выход. | Из стартового узла не достижим ни один терминальный узел. | = подсказка |
+| `agent_flow.node_duplicate` | Два узла флоу с одним id. Переименуйте один и поправьте рёбра, которые на него указывают. | В дереве флоу два узла с одинаковым `id`. | = подсказка |
+| `agent_flow.subflow_target` | Узлу subflow нужен props.flow_id — id другой записи agent_flow (не самого флоу). | Узел `subflow` без `props.flow_id` или вызывает собственный флоу. | = подсказка |
+| `agent_flow.type_flow_unknown` | Дескриптор типа предлагает в flows несуществующий агентный флоу. Исправьте id или создайте флоу. | Поле `flows` дескриптора типа предлагает агентный флоу, которого нет в датасете. | = подсказка |
 
 ## attach
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `attach.exists` | Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview. | — | — |
+| `attach.exists` | Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview. | В целевом каталоге харнеса уже есть скил-диспетчер `todoc`. | = подсказка |
 
 ## change
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `change.already_applied` | — | — | — |
-| `change.apply_order_ambiguous` | — | — | — |
-| `change.base_hash_mismatch` | — | — | — |
-| `change.blocked_by_unresolved` | — | — | — |
-| `change.delta_anchor_missing` | — | — | — |
-| `change.delta_target_missing` | — | — | — |
-| `change.delta_target_outside_root` | Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета. | — | — |
-| `change.id_invalid` | — | — | — |
-| `change.not_found` | — | — | — |
-| `change.post_apply_invalid` | — | — | — |
-| `change.target_outside_root` | — | — | — |
-| `change.unreadable` | — | — | — |
+| `change.already_applied` | — | Изменение уже в статусе `applied`; повторное применение запрещено. | Посмотрите `todoc change show`; для отката — `change revert`, для завершения — `change archive`. |
+| `change.apply_order_ambiguous` | — | Несколько дельт меняют один файл, но у них нет `order` — порядок применения неоднозначен. | Задайте `order:` во front matter каждой дельты на этот файл или объедините дельты. |
+| `change.base_hash_mismatch` | — | Целевой файл изменился после того, как дельта зафиксировала `base_hash`. | Перечитайте цель, обновите дельту и её `base_hash` (или переоткройте изменение), затем `change validate`. |
+| `change.blocked_by_unresolved` | — | Изменение из `blocked_by` ещё не применено и не архивировано. | Сначала завершите блокирующее изменение (`change apply`/`archive`) или уберите зависимость. |
+| `change.delta_anchor_missing` | — | Якорь `## MODIFIED\|REMOVED: <заголовок>` не найден в целевом документе. | Сверьте заголовок с `todoc docs read --fields headings` и поправьте якорь дельты. |
+| `change.delta_target_missing` | — | У дельты нет `target:` во front matter или целевой файл не существует. | Укажите `target:` относительно DATA_ROOT на существующий файл; новый файл создавайте `docs new` до применения. |
+| `change.delta_target_outside_root` | Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета. | `target:` дельты указывает за пределы DATA_ROOT. | = подсказка |
+| `change.id_invalid` | — | Изменение с таким id уже существует или передан недопустимый статус. | Выберите другой `--title` (id выводится из него) или допустимый статус из ответа. |
+| `change.not_found` | — | Изменения с таким id нет в `changes/`. | Список — `todoc change list`; id имеет вид `change:<slug>`. |
+| `change.post_apply_invalid` | — | После пробного применения (или отката) документ не прошёл валидацию; файлы возвращены в исходное состояние. | Исправьте дельту по диагностике (обязательные разделы, front matter) и повторите `change validate`. |
+| `change.target_outside_root` | — | Артефакт изменения (`--artifact`) лежит вне датасета. | Передайте путь артефакта относительно DATA_ROOT. |
+| `change.unreadable` | — | Папка `changes/` или запись изменения не читается (симлинк, битый JSON, права). | Проверьте `changes/<slug>/change.json` и права; симлинки в `changes/` не поддерживаются. |
 
 ## config
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `config.already_initialized` | — | — | — |
-| `config.ambiguous_rule` | — | — | — |
-| `config.duplicate_asset` | — | — | — |
-| `config.duplicate_type` | — | — | — |
-| `config.invalid` | — | — | — |
-| `config.invalid_json` | — | — | — |
-| `config.invalid_logging` | Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100). | — | — |
-| `config.invalid_schema` | — | — | — |
-| `config.invalid_type_id` | Имя нового типа должно быть из 1–2 слов в snake_case: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$ (например state_doc, api_endpoint). | — | — |
-| `config.legacy_type_id` | Двусловный дефисный идентификатор типа (kebab-case) сохранён для обратной совместимости; новые типы создавайте в snake_case через todoc types create. | — | — |
-| `config.missing_dataset` | — | — | — |
-| `config.prompt_missing` | — | — | — |
-| `config.schema_missing` | — | — | — |
-| `config.template_missing` | — | — | — |
-| `config.type_dir_mismatch` | Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json. | — | — |
-| `config.unknown_field` | — | — | — |
-| `config.unknown_type` | — | — | — |
-| `config.unreadable` | — | — | — |
-| `config.unsupported_version` | — | — | — |
+| `config.already_initialized` | — | В корне уже есть `.todoc/dataset.json`: `init` не перезаписывает датасет. | Работайте с существующим датасетом (`todoc status`) или выберите пустой `--root`. |
+| `config.ambiguous_rule` | — | Путь подходит под несколько правил `rules` с одинаковым приоритетом. | Уточните шаблоны правил или задайте им разный приоритет; `todoc explain-path` покажет конфликт. |
+| `config.duplicate_asset` | — | В папке типа одновременно объявленная схема и `schema.json`. | Оставьте один файл схемы и одно объявление в `type.json`. |
+| `config.duplicate_type` | — | Два описания типа с одинаковым `type_id`. | Переименуйте или удалите один из типов в `.todoc/<kind>s/`. |
+| `config.invalid` | — | Конфигурация датасета или типа не проходит схему. | Запустите `todoc check-config` и исправьте поле из диагностики. |
+| `config.invalid_json` | — | Файл конфигурации не разбирается как JSON. | Исправьте синтаксис JSON в указанном файле (запятые, кавычки, кодировка UTF-8). |
+| `config.invalid_logging` | Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100). | Раздел `logging` в `dataset.json` с недопустимым уровнем или лимитами ротации. | = подсказка |
+| `config.invalid_schema` | — | `dataset.json` без обязательных полей (например `dataset_id`) или с неверными типами. | Сверьте `dataset.json` с примером из `todoc init` и заполните обязательные поля. |
+| `config.invalid_type_id` | Имя нового типа должно быть из 1–2 слов в snake_case: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$ (например state_doc, api_endpoint). | Новый `type_id` не в snake_case из 1–2 слов. | = подсказка |
+| `config.legacy_type_id` | Двусловный дефисный идентификатор типа (kebab-case) сохранён для обратной совместимости; новые типы создавайте в snake_case через todoc types create. | Тип назван в устаревшем kebab-case. | = подсказка |
+| `config.missing_dataset` | — | В корне нет `.todoc/dataset.json` — это не датасет todoc. | Проверьте `--root`; новый датасет создаёт `todoc init --root <путь> --apply`. |
+| `config.prompt_missing` | — | Объявленный в типе промпт не найден на диске. | Создайте файл промпта или уберите объявление; `todoc types prompts build` пересоберёт стандартные. |
+| `config.schema_missing` | — | Объявленная в типе JSON Schema отсутствует. | Создайте `schema.json` в папке типа или уберите объявление `schema`. |
+| `config.template_missing` | — | Объявленный в типе шаблон отсутствует. | Создайте файл шаблона в папке типа или исправьте поле `template`. |
+| `config.type_dir_mismatch` | Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json. | Имя папки типа не совпадает с `type_id` в `type.json`. | = подсказка |
+| `config.unknown_field` | — | В конфигурации поле или операция промпта, которых нет в схеме. | Уберите поле или исправьте опечатку; допустимые поля перечислены в сообщении. |
+| `config.unknown_type` | — | Правило `rules` ссылается на несуществующий `dir_type`/`doc_type`. | Создайте тип (`todoc types create`) или исправьте имя в правиле. |
+| `config.unreadable` | — | Файл конфигурации не читается (права, кодировка). | Проверьте права и кодировку UTF-8 указанного файла. |
+| `config.unsupported_version` | — | `schema_version` конфигурации не 1. | Приведите файл к `schema_version: 1` (текущая версия формата). |
 
 ## cursor
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `cursor.invalid` | Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа. | — | — |
+| `cursor.invalid` | Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа. | Курсор пагинации не относится к этой выборке или передан к запросу без страниц. | = подсказка |
 
 ## docs
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `docs.ambiguous_id` | — | — | — |
-| `docs.budget_not_applicable` | — | — | — |
-| `docs.derived_edited_directly` | — | — | — |
-| `docs.empty_title` | — | — | — |
-| `docs.flow_not_found` | — | — | — |
-| `docs.flow_render_not_derived` | — | — | — |
-| `docs.invalid_csv` | — | — | — |
-| `docs.invalid_json` | — | — | — |
-| `docs.invalid_scope` | Укажите путь относительно DATA_ROOT, например ideas. | — | — |
-| `docs.invalid_selector` | Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV. | — | — |
-| `docs.multiple_roots` | Укажите один --root для обзора документов. | — | — |
-| `docs.no_status_field` | — | — | — |
-| `docs.not_document` | — | — | — |
-| `docs.not_found` | — | — | — |
-| `docs.pointer_not_found` | — | — | — |
-| `docs.read.metadata_budget` | При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста. | — | — |
-| `docs.section_not_found` | — | — | — |
-| `docs.status_not_allowed` | — | — | — |
-| `docs.target_exists` | — | — | — |
-| `docs.unknown_status` | Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing. | — | — |
-| `docs.unknown_type` | Сверьте --doc-type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --doc-type <тип> --filter-fields. | — | — |
-| `docs.unsafe_path` | — | — | — |
+| `docs.ambiguous_id` | — | Несколько документов объявляют один и тот же `id`. | Сделайте `id` уникальными (`todoc validate --all` покажет оба файла) или обращайтесь по пути. |
+| `docs.budget_not_applicable` | — | `--budget` ограничивает текст, а запрошена структурная проекция JSON/CSV. | Для JSON используйте `--pointer`, для CSV — `--rows`/`--columns`. |
+| `docs.derived_edited_directly` | — | Автособираемую витрину (с `derived_from`) правили руками. | Правьте исходную запись и пересоберите витрину (`docs flow render --write`, `interop export --write`); ручная правка будет потеряна. |
+| `docs.empty_title` | — | Передан пустой `--title`. | Задайте непустой заголовок документа. |
+| `docs.flow_not_found` | — | Запись флоу с таким id не найдена. | Список флоу — `todoc flows tree` или `records list --entity-type flow`. |
+| `docs.flow_render_not_derived` | — | По пути `--write` лежит ручной документ без `derived_from`. | Выберите другой путь или переименуйте ручной файл; витрина перезаписывает только сгенерированные файлы. |
+| `docs.invalid_csv` | — | CSV-файл не разбирается — проекция невозможна. | Исправьте CSV (разделители, кавычки, кодировку) и повторите чтение. |
+| `docs.invalid_json` | — | JSON-файл не разбирается — проекция невозможна. | Исправьте синтаксис JSON и повторите чтение. |
+| `docs.invalid_scope` | Укажите путь относительно DATA_ROOT, например ideas. | `--within` не путь относительно DATA_ROOT. | = подсказка |
+| `docs.invalid_selector` | Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV. | Селектор не подходит к формату файла (например `--section` для CSV). | = подсказка |
+| `docs.multiple_roots` | Укажите один --root для обзора документов. | Обзор документов получил несколько `--root`. | = подсказка |
+| `docs.no_status_field` | — | У документа нет front matter или поля `status`; `docs status --set` не добавляет поле молча. | Добавьте `status:` во front matter правкой и `sync --apply`, затем повторите. |
+| `docs.not_document` | — | Ссылка разрешилась не в документ (запись, папка, связь). | Передайте `doc:<id>` или путь Markdown-документа; записи читает `records read`. |
+| `docs.not_found` | — | Документ с таким id или путём не найден в окне чтения. | Найдите его `docs search`/`docs list`; в раскладке projects проверьте `--project`. |
+| `docs.pointer_not_found` | — | JSON Pointer не резолвится в читаемом файле. | Сверьте путь указателя со структурой файла (`docs read --fields keys`). |
+| `docs.read.metadata_budget` | При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста. | С явным `--budget` объёмные метаданные (headings, tags, related) опущены. | = подсказка |
+| `docs.section_not_found` | — | Раздел с таким заголовком не найден (или пуст во флоу). | Возьмите заголовок из `docs read --fields headings`. |
+| `docs.status_not_allowed` | — | Статус не входит в `allowed_statuses` типа документа. | Выберите статус из `todoc types show <тип>` или расширьте `allowed_statuses` типа. |
+| `docs.target_exists` | — | Файл по целевому пути уже существует. | Выберите другой `--path`/`--title` или правьте существующий документ. |
+| `docs.unknown_status` | Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing. | Фильтр `--status` называет статусы, которых нет у документов выборки. | = подсказка |
+| `docs.unknown_type` | Сверьте --doc-type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --doc-type <тип> --filter-fields. | Фильтр `--doc-type` называет необъявленный тип. | = подсказка |
+| `docs.unsafe_path` | — | Целевой путь небезопасен (вне DATA_ROOT, служебный сегмент). | Передайте обычный путь внутри датасета без `..` и `.todoc/`. |
 
 ## document
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `document.metadata_conflict` | — | — | — |
-| `document.metadata_type` | — | — | — |
-| `document.schema_violation` | Открой эффективную схему через types show с --kind doc_type. Для существующего датасета types metadata покажет набор нарушений до включения общей схемы. | — | — |
+| `document.metadata_conflict` | — | Одно поле метаданных задано по-разному в разных источниках (front matter и вложенный блок). | Оставьте одно значение поля. |
+| `document.metadata_type` | — | Метаданные JSON-документа — не объект. | Сделайте корень JSON-документа объектом с полями метаданных. |
+| `document.schema_violation` | Открой эффективную схему через types show с --kind doc_type. Для существующего датасета types metadata покажет набор нарушений до включения общей схемы. | Front matter документа нарушает общую схему метаданных или схему типа. | = подсказка |
 
 ## edit
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `edit.expect_mismatch` | Строка не совпала с `expect`: перечитайте актуальный текст (docs read) и повторите патч; файл не изменён. | — | — |
-| `edit.file_missing` | — | — | — |
-| `edit.file_unreadable` | — | — | — |
-| `edit.invalid_patch` | — | — | — |
-| `edit.line_out_of_range` | Номера строк относятся к состоянию после предыдущих операций; сверьтесь с `numbered` из preview и длиной файла. | — | — |
-| `edit.op_unknown` | — | — | — |
-| `edit.relation_missing` | — | — | — |
-| `edit.section_not_found` | Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён. | — | — |
+| `edit.expect_mismatch` | Строка не совпала с `expect`: перечитайте актуальный текст (docs read) и повторите патч; файл не изменён. | Строка файла не совпала с `expect` операции патча — файл изменился. | = подсказка |
+| `edit.file_missing` | — | Файл для правки не найден. | Проверьте id/путь (`docs list`); новый документ создаёт `docs new`. |
+| `edit.file_unreadable` | — | Файл для правки не читается. | Проверьте права и кодировку UTF-8. |
+| `edit.invalid_patch` | — | Патч не в формате `docs edit`: нет списка `ops` или смешаны режимы. | Передайте `{"ops": [...]}` с операциями строк или `replace_section`, либо `{"metadata": [...]}` отдельно. |
+| `edit.line_out_of_range` | Номера строк относятся к состоянию после предыдущих операций; сверьтесь с `numbered` из preview и длиной файла. | Номер строки операции вне файла (с учётом предыдущих операций). | = подсказка |
+| `edit.op_unknown` | — | Неизвестная операция в патче. | Допустимые операции перечислены в `state/03-cli-reference.md` (раздел `docs edit`). |
+| `edit.relation_missing` | — | Указатель на ребро вне массива `relations` записи. | Сверьте `/relations/N` с `records read`. |
+| `edit.section_not_found` | Раздел не найден: укажите заголовок из `docs read --fields headings` (`## Текст` или просто текст); файл не изменён. | Раздел для `replace_section` не найден. | = подсказка |
 
 ## explain
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `explain.path_not_found` | Путь относителен DATA_ROOT: уберите префикс с именем корня и сверьтесь с docs tree; next_actions содержит исправленный argv. | — | — |
+| `explain.path_not_found` | Путь относителен DATA_ROOT: уберите префикс с именем корня и сверьтесь с docs tree; next_actions содержит исправленный argv. | `explain-path` получил путь, которого нет в датасете. | = подсказка |
 
 ## fields
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `fields.conflict` | Выберите --fields или --exclude-fields. | — | — |
-| `fields.unknown` | Проверь поля выбранной команды. Для списка документов доступен docs list --fields-help. | — | — |
+| `fields.conflict` | Выберите --fields или --exclude-fields. | Переданы одновременно `--fields` и `--exclude-fields`. | = подсказка |
+| `fields.unknown` | Проверь поля выбранной команды. Для списка документов доступен docs list --fields-help. | `--fields` называет поле, которого нет в проекции команды. | = подсказка |
 
 ## file
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `file.permission_denied` | Проверьте доступ к файлу из диагностики и повторите выборку. | — | — |
-| `file.unreadable` | Проверьте читаемость и кодировку файла из диагностики. | — | — |
-| `file.unsupported` | Проверьте ограничения размера и формат файла из диагностики. | — | — |
+| `file.permission_denied` | Проверьте доступ к файлу из диагностики и повторите выборку. | Нет прав на чтение файла. | = подсказка |
+| `file.unreadable` | Проверьте читаемость и кодировку файла из диагностики. | Файл не читается: кодировка не UTF-8 или ошибка ввода-вывода. | = подсказка |
+| `file.unsupported` | Проверьте ограничения размера и формат файла из диагностики. | Файл больше лимита или формат не поддерживается. | = подсказка |
 
 ## filter
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `filter.invalid` | Сверь ключ и его тип через docs list --filter-fields. Передавай значения через \| одним аргументом; даты задавай календарным YYYY-MM-DD. | — | — |
+| `filter.invalid` | Сверь ключ и его тип через docs list --filter-fields. Передавай значения через \| одним аргументом; даты задавай календарным YYYY-MM-DD. | Фильтр выборки неверен: неизвестный ключ, тип значения или формат (`--relation TYPE=ID`). | = подсказка |
 
 ## fix
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `fix.cannot_apply` | — | — | — |
-| `fix.diagnostic_not_found` | — | — | — |
-| `fix.file_missing` | — | — | — |
-| `fix.no_fixes` | — | — | — |
-| `fix.target_not_found` | — | — | — |
+| `fix.cannot_apply` | — | Для диагностики нельзя однозначно вывести исправление (цель ссылки неоднозначна). | Исправьте файл вручную по диагностике и `sync --apply`. |
+| `fix.diagnostic_not_found` | — | Диагностики с таким id нет в текущей валидации. | Повторите `todoc validate` и возьмите свежий id диагностики. |
+| `fix.file_missing` | — | Файл из диагностики больше не существует. | Повторите `validate`; диагностика устарела. |
+| `fix.no_fixes` | — | У диагностики нет предложенных исправлений. | Исправьте вручную по сообщению диагностики. |
+| `fix.target_not_found` | — | Фрагмент, который должно заменить исправление, не найден в файле. | Файл изменился: повторите `validate` и получите новое исправление. |
 
 ## flows
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `flows.available` | У типа этого объекта есть агентные флоу (поле flows дескриптора). Предложите пользователю пройти подходящий: todoc flows step --id <flow> --save-cursor. | — | — |
-| `flows.bundle_conflict` | Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную. | — | — |
-| `flows.disabled` | Флоу выключен (enabled: false). Включите его правкой записи и todoc sync --apply <путь> или выберите другой флоу в todoc flows tree. | — | — |
-| `flows.no_cursor` | Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor. | — | — |
-| `flows.node_not_found` | Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла. | — | — |
-| `flows.not_found` | Агентный флоу не найден. Список — todoc flows tree (с --include-disabled — и выключенные); id имеет вид agent_flow:<slug>. | — | — |
-| `flows.plan_stale` | Превью устарело: запросите новое превью и примените с его --if-hash. | — | — |
+| `flows.available` | У типа этого объекта есть агентные флоу (поле flows дескриптора). Предложите пользователю пройти подходящий: todoc flows step --id <flow> --save-cursor. | У типа объекта есть агентные флоу (поле `flows` дескриптора) — подсказка, не ошибка. | = подсказка |
+| `flows.bundle_conflict` | Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную. | Пакет типа `agent_flow` в датасете изменён или неполон. | = подсказка |
+| `flows.disabled` | Флоу выключен (enabled: false). Включите его правкой записи и todoc sync --apply <путь> или выберите другой флоу в todoc flows tree. | Агентный флоу выключен (`enabled: false`). | = подсказка |
+| `flows.no_cursor` | Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor. | Нет сохранённой позиции флоу в стейте. | = подсказка |
+| `flows.node_not_found` | Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла. | Узла `--at` нет во флоу. | = подсказка |
+| `flows.not_found` | Агентный флоу не найден. Список — todoc flows tree (с --include-disabled — и выключенные); id имеет вид agent_flow:<slug>. | Агентный флоу с таким id не найден. | = подсказка |
+| `flows.plan_stale` | Превью устарело: запросите новое превью и примените с его --if-hash. | Предпросмотр флоу устарел. | = подсказка |
 
 ## folder
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `folder.config.alias_collision` | — | — | — |
-| `folder.config.bad_alias` | — | — | — |
-| `folder.config.bad_order` | — | — | — |
-| `folder.config.duplicate_alias` | — | — | — |
-| `folder.config.invalid_json` | — | — | — |
-| `folder.config.unknown_field` | — | — | — |
-| `folder.config.unknown_harness_id` | disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение. | — | — |
+| `folder.config.alias_collision` | — | Один алиас объявлен в нескольких папках. | Оставьте алиас у одной папки (`.config.json`), другим дайте свои. |
+| `folder.config.bad_alias` | — | Алиас длиннее допустимого. | Сократите алиас в `.config.json`. |
+| `folder.config.bad_order` | — | `order` в `.config.json` — не целое число. | Укажите `order` целым числом. |
+| `folder.config.duplicate_alias` | — | Алиас повторяется в одной папке. | Уберите повтор из `aliases`. |
+| `folder.config.invalid_json` | — | `.config.json` папки не объект JSON или не UTF-8. | Исправьте файл: JSON-объект в UTF-8. |
+| `folder.config.unknown_field` | — | В `.config.json` неизвестные поля. | Уберите лишние поля; допустимые — в `state/04-config-and-types.md`. |
+| `folder.config.unknown_harness_id` | disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение. | `disabled_harness` ссылается на id без файла. | = подсказка |
 
 ## folderize
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `folderize.alias_collision` | Такой алиас уже называет другую папку (без учёта регистра). Выберите другой --aliases или уберите алиас у той папки. | — | — |
-| `folderize.already_folderized` | Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней. | — | — |
-| `folderize.config_invalid` | Описание папки не проходит схему .config.json: явный --title ≤ 80 симв., --description ≤ 500, алиасы через «\|» не длиннее 80. Сократите значение — явные значения не обрезаются. | — | — |
-| `folderize.plan_stale` | Корпус изменился после предпросмотра (или сменилась дата). Запросите новый предпросмотр todoc folderize и примените его свежий plan_hash. | — | — |
-| `folderize.source_ambiguous` | --id совпал с несколькими файлами: документ объявляет в front matter тот же id, что и запись (record_id). Укажите нужный файл через --path (путь от DATA_ROOT). | — | — |
-| `folderize.source_not_found` | По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите. | — | — |
-| `folderize.source_unsupported` | Folderize работает с Markdown-документом и JSON-файлом с одной записью. SKILL.md уже сам по себе папка, CSV и прочие форматы, а также JSON без записи не разворачиваются. | — | — |
-| `folderize.target_exists` | Рядом уже есть папка или файл с именем сущности без расширения. Разберитесь, что это (docs tree --within <путь>), и при необходимости перенесите документ туда вручную через docs move. | — | — |
-| `folderize.target_ignored` | Будущая папка, файл или её .config.json попадают под .todocignore — сущность выпала бы из индекса. Проверьте правило (todoc ignore check <путь>) до folderize. | — | — |
-| `folderize.type_changed` | В новой папке тип сущности стал бы другим даже после закрепления doc_type (для JSON-записи закрепить тип нельзя). Проверьте правило типа (todoc explain-path <путь>) или оставьте сущность на месте. | — | — |
+| `folderize.alias_collision` | Такой алиас уже называет другую папку (без учёта регистра). Выберите другой --aliases или уберите алиас у той папки. | Алиас новой папки уже занят другой папкой. | = подсказка |
+| `folderize.already_folderized` | Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней. | Документ уже лежит в одноимённой папке. | = подсказка |
+| `folderize.config_invalid` | Описание папки не проходит схему .config.json: явный --title ≤ 80 симв., --description ≤ 500, алиасы через «\|» не длиннее 80. Сократите значение — явные значения не обрезаются. | Описание будущей папки не проходит схему `.config.json`. | = подсказка |
+| `folderize.plan_stale` | Корпус изменился после предпросмотра (или сменилась дата). Запросите новый предпросмотр todoc folderize и примените его свежий plan_hash. | Корпус или дата изменились после предпросмотра `folderize`. | = подсказка |
+| `folderize.source_ambiguous` | --id совпал с несколькими файлами: документ объявляет в front matter тот же id, что и запись (record_id). Укажите нужный файл через --path (путь от DATA_ROOT). | `--id` совпал с несколькими файлами. | = подсказка |
+| `folderize.source_not_found` | По --path или --id ничего не найдено. Путь — от DATA_ROOT; --id принимает doc_id или record_id. Найдите сущность через docs search / records list и повторите. | По `--path`/`--id` ничего не найдено. | = подсказка |
+| `folderize.source_unsupported` | Folderize работает с Markdown-документом и JSON-файлом с одной записью. SKILL.md уже сам по себе папка, CSV и прочие форматы, а также JSON без записи не разворачиваются. | Сущность нельзя превратить в папку (SKILL.md, CSV, несколько записей в файле). | = подсказка |
+| `folderize.target_exists` | Рядом уже есть папка или файл с именем сущности без расширения. Разберитесь, что это (docs tree --within <путь>), и при необходимости перенесите документ туда вручную через docs move. | Рядом уже есть папка или файл с именем сущности. | = подсказка |
+| `folderize.target_ignored` | Будущая папка, файл или её .config.json попадают под .todocignore — сущность выпала бы из индекса. Проверьте правило (todoc ignore check <путь>) до folderize. | Будущая папка попадает под `.todocignore`. | = подсказка |
+| `folderize.type_changed` | В новой папке тип сущности стал бы другим даже после закрепления doc_type (для JSON-записи закрепить тип нельзя). Проверьте правило типа (todoc explain-path <путь>) или оставьте сущность на месте. | В новой папке тип сущности изменился бы. | = подсказка |
 
 ## generation
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `generation.incomplete` | Проверьте доступ к датасету и повторите запрос после завершения текущих правок. | — | — |
+| `generation.incomplete` | Проверьте доступ к датасету и повторите запрос после завершения текущих правок. | Публикация поколения индекса не завершилась (конкурентная запись или ошибка доступа). | = подсказка |
 
 ## history
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `history.adopt_refs_failed` | Запись базовой линии сохранилась. Проверь её через log и восстанови ссылку head после проверки. | — | — |
-| `history.backup_incomplete` | — | — | — |
-| `history.backup_unreadable` | — | — | — |
-| `history.cleanup_incomplete` | — | — | — |
-| `history.journal_invalid` | Проверь указанную строку журнала и восстанови целостность по проверенной копии перед операциями записи. | — | — |
-| `history.journal_truncated_line` | Последняя строка журнала требует проверки. Сохрани исходный журнал перед восстановлением. | — | — |
-| `history.journal_unreadable` | — | — | — |
-| `history.metadata_invalid` | — | — | — |
-| `history.multiple_roots` | — | — | — |
-| `history.object_corrupt` | — | — | — |
-| `history.object_missing` | — | — | — |
-| `history.range_conflict` | — | — | — |
-| `history.refs_invalid` | — | — | — |
-| `history.refs_unreadable` | — | — | — |
-| `history.revision_missing` | — | — | — |
-| `history.revision_unknown` | — | — | — |
-| `history.source_changed` | — | — | — |
-| `history.source_unreadable` | — | — | — |
-| `history.tagged_revision` | — | — | — |
+| `history.adopt_refs_failed` | Запись базовой линии сохранилась. Проверь её через log и восстанови ссылку head после проверки. | Базовая линия журнала записана, но ссылка `head` не обновилась. | = подсказка |
+| `history.backup_incomplete` | — | Резервная копия журнала могла записаться не полностью. | Удалите неполную папку экспорта и повторите `history export` в новую папку. |
+| `history.backup_unreadable` | — | Не удалось перечислить файлы журнала для резервной копии. | Проверьте права на `.todoc/history/`. |
+| `history.cleanup_incomplete` | — | `history gc` удалил только часть запланированных снимков. | Повторите `history gc` с предпросмотром; проверьте права на `.todoc/history/objects/`. |
+| `history.journal_invalid` | Проверь указанную строку журнала и восстанови целостность по проверенной копии перед операциями записи. | Строка журнала истории не проходит схему события. | = подсказка |
+| `history.journal_truncated_line` | Последняя строка журнала требует проверки. Сохрани исходный журнал перед восстановлением. | Последняя строка журнала обрезана (прерванная запись). | = подсказка |
+| `history.journal_unreadable` | — | Журнал истории не читается или не UTF-8 (в том числе бинарное содержимое ревизии). | Проверьте `.todoc/history/journal.jsonl`; для бинарных файлов история содержимого недоступна. |
+| `history.metadata_invalid` | — | Метаданные события истории (change_id, basis) неверны. | Передайте корректные значения (`change:<id>`, непустой basis). |
+| `history.multiple_roots` | — | Команде истории передано несколько `--root`. | Передайте один `--root`. |
+| `history.object_corrupt` | — | Снимок содержимого в журнале повреждён или его id неверен. | Восстановите `.todoc/history/objects/` из резервной копии (`history export`). |
+| `history.object_missing` | — | Снимок содержимого для ревизии утрачен. | Восстановите объект из резервной копии или примите новую базовую линию `history adopt`. |
+| `history.range_conflict` | — | Файл менялся после откатываемой ревизии — откат сотрёт более поздние правки. | Посмотрите `todoc diff`; если откат нужен — подтвердите его, иначе откатите более позднюю ревизию. |
+| `history.refs_invalid` | — | Файл ссылок журнала (`refs.json`, метки) не проходит схему. | Восстановите `refs.json` из резервной копии или удалите повреждённую метку. |
+| `history.refs_unreadable` | — | Файл ссылок журнала не читается. | Проверьте права и JSON `.todoc/history/refs.json`. |
+| `history.revision_missing` | — | В журнале нет ревизии, которая меняла указанное ребро. | Ребро было в записи с создания: удалите его патчем `records edit`. |
+| `history.revision_unknown` | — | Ревизия или метка неизвестна, либо журнал не хранит состояние файла на ней (только образы «до»; прямая правка + `sync`). | Возьмите ревизию из `todoc log --path`; правьте через `docs edit`, чтобы история сохраняла содержимое. |
+| `history.source_changed` | — | Файл изменился во время чтения для журнала. | Повторите команду, когда другие записи завершатся. |
+| `history.source_unreadable` | — | Исходные файлы датасета не читаются для журнала. | Проверьте права и кодировку перечисленных файлов. |
+| `history.tagged_revision` | — | Очистка удалила бы ревизии, на которые указывают метки истории. | Снимите метки или сузьте план `history gc`. |
 
 ## ignore
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `ignore.unreadable` | Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check. | — | — |
+| `ignore.unreadable` | Проверьте права доступа и кодировку UTF-8 указанного файла .todocignore; затем проверьте правила через todoc ignore check. | Файл `.todocignore` не читается как UTF-8. | = подсказка |
 
 ## index
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `index.history_failed` | Снимок индекса опубликован. Проверь состояние журнала перед следующей записью. | — | — |
-| `index.publish_failed` | Проверь права на каталог индекса. Сначала проверь состояние командой index status. | — | — |
-| `index.stats_failed` | Снимок индекса опубликован. Отдельно проверь возможность обновления производной статистики. | — | — |
+| `index.history_failed` | Снимок индекса опубликован. Проверь состояние журнала перед следующей записью. | Снимок индекса опубликован, но событие истории не записалось. | = подсказка |
+| `index.publish_failed` | Проверь права на каталог индекса. Сначала проверь состояние командой index status. | Не удалось опубликовать новый снимок индекса (права, место, конкурентная запись). | = подсказка |
+| `index.stats_failed` | Снимок индекса опубликован. Отдельно проверь возможность обновления производной статистики. | Индекс опубликован, но производная статистика сканирования не сохранилась. | = подсказка |
 
 ## interop
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `interop.anchor_failed` | — | — | — |
-| `interop.flow_missing` | — | — | — |
-| `interop.no_error_code` | — | — | — |
-| `interop.no_node` | — | — | — |
-| `interop.no_question` | — | — | — |
-| `interop.no_terminal_for_code` | — | — | — |
-| `interop.no_terms` | — | — | — |
-| `interop.target_not_derived` | — | — | — |
-| `interop.write_outside_exports` | — | — | — |
-| `interop.wrong_entity_type` | — | — | — |
-| `interop.yes_branch_missing` | — | — | — |
+| `interop.anchor_failed` | — | Не удалось вычислить якорь `derived_from` для источника экспорта. | Проверьте, что источник существует и читается, затем повторите `interop export`. |
+| `interop.flow_missing` | — | У записи-утверждения нет связанного флоу или он не найден. | Добавьте связь утверждения с записью флоу (`records edit`) и повторите экспорт. |
+| `interop.no_error_code` | — | Утверждение не объявляет код ошибки в ВЕРХНЕМ_РЕГИСТРЕ — экспорт не знает, какой терминал искать. | Добавьте код ошибки (ALLCAPS) в текст утверждения. |
+| `interop.no_node` | — | Узел, на который ссылается утверждение, отсутствует в дереве флоу. | Сверьте id узла с `docs flow render` и исправьте ссылку. |
+| `interop.no_question` | — | У узла нет входящего ребра-вопроса — нечем сформулировать условие. | Добавьте во флоу ребро-вопрос, ведущее в этот узел. |
+| `interop.no_terminal_for_code` | — | Во флоу нет терминала с нужным `error_code`. | Добавьте терминальный узел с этим `error_code` или исправьте код в утверждении. |
+| `interop.no_terms` | — | В датасете нет записей терминов — экспортировать глоссарий нечего. | Создайте записи `term` (`records create`) или выберите другой `--kind`. |
+| `interop.target_not_derived` | — | По пути `--write` лежит ручной файл без `derived_from`. | Выберите другой путь в `exports/`; ручные файлы экспорт не перезаписывает. |
+| `interop.write_outside_exports` | — | `--write` указывает за пределы `exports/` (или `projects/<slug>/exports/`). | Пишите экспорт в `exports/…` или `projects/<slug>/exports/…`. |
+| `interop.wrong_entity_type` | — | Выбранный `--kind` ожидает запись другого типа (например `rasa` — термин). | Передайте запись подходящего типа или другой `--kind`. |
+| `interop.yes_branch_missing` | — | Ветвь «да» из узла не доходит до терминала. | Достройте ветвь «да» во флоу до терминального узла. |
 
 ## json
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `json.syntax_error` | — | — | — |
+| `json.syntax_error` | — | JSON-файл данных не разбирается. | Исправьте синтаксис JSON в указанной строке и `sync --apply`. |
 
 ## layout
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `layout.already_projects` | Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>. | — | — |
-| `layout.explicit_flat` | В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat. | — | — |
-| `layout.not_projects` | Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat). | — | — |
-| `layout.outside_projects` | В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore. | — | — |
+| `layout.already_projects` | Датасет уже в раскладке projects: migrate-flat больше не нужен. Состояние окна: todoc project show; новые проекты — todoc project init <slug>. | Датасет уже в раскладке projects. | = подсказка |
+| `layout.explicit_flat` | В .todoc/dataset.json явно указан layout: legacy_flat. Уберите ключ (или поставьте projects) и повторите превью migrate-flat. | В `dataset.json` явно указан `layout: legacy_flat`. | = подсказка |
+| `layout.not_projects` | Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat). | Команде нужны проекты, а датасет плоский. | = подсказка |
+| `layout.outside_projects` | В раскладке projects каждый файл принадлежит проекту. Перенесите элемент в projects/<slug>/ или добавьте его в .todocignore. | Файл в раскладке projects лежит вне `projects/`. | = подсказка |
 
 ## markdown
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `markdown.anchor_not_found` | — | — | — |
-| `markdown.front_matter.duplicate_key` | Ключ front matter повторяется: индекс берёт последнее значение, первое теряется. Оставьте одну строку (объедините значения), затем sync. | — | — |
-| `markdown.front_matter.yaml_unsafe` | Проверьте front matter файла из диагностики. | — | — |
-| `markdown.link.target_ignored` | Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore. | — | — |
-| `markdown.link.target_missing` | — | — | — |
-| `markdown.pointer_invalid` | — | — | — |
-| `markdown.record_not_found` | — | — | — |
-| `markdown.related_invalid` | — | — | — |
-| `markdown.section.empty` | — | — | — |
-| `markdown.section.missing` | — | — | — |
-| `markdown.tags_invalid` | — | — | — |
-| `markdown.unreadable` | — | — | — |
+| `markdown.anchor_not_found` | — | Ссылка или витрина указывает на якорь/файл, которого нет. | Пересоберите витрину или исправьте якорь ссылки. |
+| `markdown.front_matter.duplicate_key` | Ключ front matter повторяется: индекс берёт последнее значение, первое теряется. Оставьте одну строку (объедините значения), затем sync. | Ключ front matter повторяется — первое значение теряется. | = подсказка |
+| `markdown.front_matter.yaml_unsafe` | Проверьте front matter файла из диагностики. | Front matter использует конструкции YAML вне безопасного подмножества (якоря, теги, многострочные значения). | = подсказка |
+| `markdown.link.target_ignored` | Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore. | Цель локальной ссылки исключена `.todocignore`. | = подсказка |
+| `markdown.link.target_missing` | — | Цель локальной ссылки не существует. | Исправьте путь ссылки (относительно файла) или создайте цель; `todoc fix` предложит замену, если цель однозначна. |
+| `markdown.pointer_invalid` | — | Фрагмент ссылки на запись не JSON Pointer (не начинается с `/`). | Запишите фрагмент как `#/поле/…`. |
+| `markdown.record_not_found` | — | Ссылка указывает на запись, которой нет в датасете. | Исправьте `record_id` в ссылке или создайте запись. |
+| `markdown.related_invalid` | — | `related` содержит не wikilinks вида `[[имя]]`. | Запишите элементы `related` как `[[имя]]`. |
+| `markdown.section.empty` | — | Раздел, обязательный для типа, содержит меньше подразделов, чем требует тип. | Добавьте требуемые подразделы (`todoc types show <тип>`). |
+| `markdown.section.missing` | — | Нет раздела, обязательного для типа документа. | Добавьте раздел с точным заголовком из `todoc types show <тип>`. |
+| `markdown.tags_invalid` | — | `tags` во front matter нарушают правило тегов. | 0–8 kebab-тегов по 2–32 символа; используйте `todoc tags set`. |
+| `markdown.unreadable` | — | Markdown-файл не читается. | Проверьте права и кодировку UTF-8. |
 
 ## metadata
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `metadata.invalid_patch` | Передай массив metadata с операциями set, remove, add_item или remove_item. Повтори preview и проверь типы полей. | — | — |
-| `metadata.invalid_schema` | Проверь JSON Schema датасета через check-config. Допустимые поля перечисляет types show с --kind doc_type. | — | — |
-| `metadata.protected` | — | — | — |
-| `metadata.schema_exists` | — | — | — |
+| `metadata.invalid_patch` | Передай массив metadata с операциями set, remove, add_item или remove_item. Повтори preview и проверь типы полей. | Патч метаданных некорректен или значение не представимо во front matter. | = подсказка |
+| `metadata.invalid_schema` | Проверь JSON Schema датасета через check-config. Допустимые поля перечисляет types show с --kind doc_type. | Схема метаданных датасета — не JSON-объект схемы. | = подсказка |
+| `metadata.protected` | — | `--attributes-file` пытается переопределить генерируемые id или даты. | Уберите `id`, `created`, `updated` из файла атрибутов. |
+| `metadata.schema_exists` | — | Схема метаданных уже существует. | Правьте существующую схему вместо повторного создания. |
 
 ## migration
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `migration.active_change_conflict` | Открытое изменение (changes/*) целится в файл, байты которого миграция переписывает, и его base_hash устарел бы. Примените или архивируйте изменение, затем повторите превью. | — | — |
-| `migration.baseline_invalid` | Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat. | — | — |
-| `migration.ignore_changed` | После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply. | — | — |
-| `migration.ignore_rules_kept` | Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/. | — | — |
-| `migration.link_unsupported` | Ссылку, которую нужно переписать, нельзя безопасно отредактировать (на строке есть < или \ ). Перепишите её в простом виде [текст]&#40;путь) и повторите превью. | — | — |
-| `migration.owned_record_paths_kept` | Запись с владельцем (work_queue) перенесена без изменения байтов: пути внутри неё обновите её собственными командами (todoc queues ...). | — | — |
-| `migration.target_exists` | Целевой путь миграции уже занят (или два файла попадают в один путь, например skills/x и harness/skills/x). Ничего не записано: разведите пути и запросите новое превью. | — | — |
-| `migration.validation_failed` | После переноса корпус был бы невалиден; ничего не записано. Частая причина — схема типа фиксирует старый путь (например pattern ^glossary/ для source_path): ослабьте её до projects-совместимого вида и повторите превью. | — | — |
+| `migration.active_change_conflict` | Открытое изменение (changes/*) целится в файл, байты которого миграция переписывает, и его base_hash устарел бы. Примените или архивируйте изменение, затем повторите превью. | Открытое изменение целится в файл, который миграция перепишет. | = подсказка |
+| `migration.baseline_invalid` | Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat. | В датасете есть ошибки валидации до миграции. | = подсказка |
+| `migration.ignore_changed` | После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply. | После миграции у части файлов изменится статус ignore. | = подсказка |
+| `migration.ignore_rules_kept` | Правила .todocignore с маской в первом сегменте нельзя переякорить автоматически: проверьте их вручную под новые пути projects/. | Правила `.todocignore` с маской в первом сегменте не переякорены автоматически. | = подсказка |
+| `migration.link_unsupported` | Ссылку, которую нужно переписать, нельзя безопасно отредактировать (на строке есть < или \ ). Перепишите её в простом виде [текст]&#40;путь) и повторите превью. | Ссылку, которую нужно переписать, нельзя безопасно отредактировать. | = подсказка |
+| `migration.owned_record_paths_kept` | Запись с владельцем (work_queue) перенесена без изменения байтов: пути внутри неё обновите её собственными командами (todoc queues ...). | Запись с владельцем перенесена без правки путей внутри неё. | = подсказка |
+| `migration.target_exists` | Целевой путь миграции уже занят (или два файла попадают в один путь, например skills/x и harness/skills/x). Ничего не записано: разведите пути и запросите новое превью. | Целевой путь миграции занят или два файла попадают в один путь. | = подсказка |
+| `migration.validation_failed` | После переноса корпус был бы невалиден; ничего не записано. Частая причина — схема типа фиксирует старый путь (например pattern ^glossary/ для source_path): ослабьте её до projects-совместимого вида и повторите превью. | Корпус после миграции был бы невалиден. | = подсказка |
 
 ## move
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `move.ack_invalidated` | Перенесённая опора затрагивает ранее подтверждённый hash. Проверьте зависимость вручную; подтверждение удалено консервативно, не переносите ACK вслепую. | — | — |
-| `move.active_change_conflict` | Затронут change delta или его target. Сначала завершите/перепланируйте изменение; v1 не пересчитывает патчи и номера строк. | — | — |
-| `move.baseline_invalid` | Сначала устраните error-диагностики из validate --all с тем же --root. Старые warning не блокируют перенос. | — | — |
-| `move.case_only_rename` | Переименование только регистра не поддерживается. Выберите другое имя и заново запросите preview. | — | — |
-| `move.dependency_cycle` | Перенос требует ре-анкоринга цикла derived_from. Устраните цикл; автоматическое вычисление неподвижной точки не поддерживается. | — | — |
-| `move.extension_mismatch` | Сохраните расширение исходного Markdown-файла (.md или .markdown). | — | — |
-| `move.hash_mismatch` | Байты источника/затронутого пути изменились. Перечитайте файл и запросите новый preview; не подставляйте старый hash. | — | — |
-| `move.history_failed` | Публикация события истории не состоялась; обработанный rollback восстановил файлы. Проверьте доступ/место для истории и получите новый preview. | — | — |
-| `move.index_failed` | Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions. | — | — |
-| `move.link_unsupported` | Для затронутой ссылки нет доказанного editable span. Перепишите её вручную в простой inline link/wikilink, выполните sync и запросите новый preview. | — | — |
-| `move.metadata_collision` | В baseline.artifacts уже есть ключ нового пути. Разрешите коллизию вручную, не заменяя исторические hashes. | — | — |
-| `move.path_invalid` | Используйте DATA_ROOT-relative POSIX-путь без .., backslash, drive/UNC и пустых сегментов; целевое имя должно быть переносимым между ОС. | — | — |
-| `move.pin_type_unavailable` | Тип источника не определён: --pin-type нечего закреплять. При необходимости задайте поддержанный doc_type явно и выполните sync. | — | — |
-| `move.plan_stale` | Корпус, правила, опции, дата или байты плана изменились. Повторите preview и применяйте только новый plan_hash. | — | — |
-| `move.preexisting_stale` | Опора была устаревшей до переноса. Её expected hash сохранён: нужен содержательный review, не автоматическое подтверждение. | — | — |
-| `move.revert_ambiguous` | В истории несколько doc.move с таким change_id. Проверьте/восстановите журнал; нельзя выбирать событие по догадке. | — | — |
-| `move.revert_conflict` | После операции затронутые файлы изменились или перенос уже отменён. Безопасный revert не затирает последующие правки; согласуйте их вручную. | — | — |
-| `move.revert_not_found` | Событие doc.move с таким change_id не найдено. Используйте полный change_id из ответа успешного переноса или log. | — | — |
-| `move.revert_unsupported` | Для точного отката не хватает exists-флагов/снимка или событие повреждено. Восстановите историю из резервной копии; не подменяйте отсутствие пустым файлом. | — | — |
-| `move.rollback_failed` | Rollback не завершён: recovery_required=true, applied=null. Сохраните журнал и вручную проверьте recovery_paths перед повторными командами. | — | — |
-| `move.same_path` | Источник и цель совпадают. Укажите другое имя/папку; no-op не создаёт событие. | — | — |
-| `move.source_ambiguous` | Источник выбран неоднозначно. Используйте точный --from относительно DATA_ROOT или устраните дубли id. | — | — |
-| `move.source_not_found` | Источник не найден. Проверьте --root и точный путь/id через docs list/tree. | — | — |
-| `move.source_not_markdown` | v1 переносит только один Markdown, не JSON/CSV, запись или каталог. | — | — |
-| `move.source_unreadable` | Не удалось надёжно прочитать источник. Проверьте доступ, UTF-8 и конкурентные изменения, затем повторите preview. | — | — |
-| `move.source_unsupported` | Перенос SKILL.md требует виртуального сканирования vault и не поддержан в v1. Не обходите проверку ручным rename. | — | — |
-| `move.target_dir_missing` | Родительская папка цели должна существовать. Создайте её отдельно или выберите существующую; move не создаёт папки. | — | — |
-| `move.target_exists` | Целевой путь уже существует или создан конкурентным писателем. Выберите незанятый путь; overwrite не поддерживается. | — | — |
-| `move.target_reserved` | Путь содержит hard-exclude сегмент (.todoc/.git и т.п.). Выберите обычную папку данных. | — | — |
-| `move.target_symlink` | В цепочке пути найден symlink, включая битый. Выберите физический путь внутри DATA_ROOT; symlink не разыменовывается для записи. | — | — |
-| `move.validation_failed` | Виртуальное состояние переноса/отката не прошло валидацию. Устраните указанные причины (включая новые входящие ссылки при revert), затем запросите preview. | — | — |
-| `move.wikilink_ambiguous` | Старый или новый basename/stem wikilink неоднозначен. Задайте однозначную поддержанную ссылку; v1 не угадывает цель. | — | — |
-| `move.write_failed` | Запись источников не завершилась; обработанный rollback восстановил прежние байты. Проверьте доступ/место и получите новый preview. | — | — |
+| `move.ack_invalidated` | Перенесённая опора затрагивает ранее подтверждённый hash. Проверьте зависимость вручную; подтверждение удалено консервативно, не переносите ACK вслепую. | Перенос затронул опору с подтверждённым hash; подтверждение снято. | = подсказка |
+| `move.active_change_conflict` | Затронут change delta или его target. Сначала завершите/перепланируйте изменение; v1 не пересчитывает патчи и номера строк. | Перенос затрагивает дельту открытого изменения или её цель. | = подсказка |
+| `move.baseline_invalid` | Сначала устраните error-диагностики из validate --all с тем же --root. Старые warning не блокируют перенос. | В датасете есть ошибки валидации до переноса. | = подсказка |
+| `move.case_only_rename` | Переименование только регистра не поддерживается. Выберите другое имя и заново запросите preview. | Новое имя отличается только регистром. | = подсказка |
+| `move.dependency_cycle` | Перенос требует ре-анкоринга цикла derived_from. Устраните цикл; автоматическое вычисление неподвижной точки не поддерживается. | Перенос требует переякорить цикл `derived_from`. | = подсказка |
+| `move.extension_mismatch` | Сохраните расширение исходного Markdown-файла (.md или .markdown). | Цель переноса меняет расширение Markdown-файла. | = подсказка |
+| `move.hash_mismatch` | Байты источника/затронутого пути изменились. Перечитайте файл и запросите новый preview; не подставляйте старый hash. | Байты источника или затронутого файла изменились во время планирования. | = подсказка |
+| `move.history_failed` | Публикация события истории не состоялась; обработанный rollback восстановил файлы. Проверьте доступ/место для истории и получите новый preview. | Событие истории не записалось; файлы восстановлены откатом. | = подсказка |
+| `move.index_failed` | Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions. | Файлы и история записаны, но индекс не обновился. | = подсказка |
+| `move.link_unsupported` | Для затронутой ссылки нет доказанного editable span. Перепишите её вручную в простой inline link/wikilink, выполните sync и запросите новый preview. | Затронутую ссылку нельзя безопасно переписать. | = подсказка |
+| `move.metadata_collision` | В baseline.artifacts уже есть ключ нового пути. Разрешите коллизию вручную, не заменяя исторические hashes. | В `baseline.artifacts` уже есть ключ нового пути. | = подсказка |
+| `move.path_invalid` | Используйте DATA_ROOT-relative POSIX-путь без .., backslash, drive/UNC и пустых сегментов; целевое имя должно быть переносимым между ОС. | Путь не DATA_ROOT-relative POSIX (есть `..`, `\`, диск или пустые сегменты). | = подсказка |
+| `move.pin_type_unavailable` | Тип источника не определён: --pin-type нечего закреплять. При необходимости задайте поддержанный doc_type явно и выполните sync. | У источника нет определённого типа — `--pin-type` нечего закреплять. | = подсказка |
+| `move.plan_stale` | Корпус, правила, опции, дата или байты плана изменились. Повторите preview и применяйте только новый plan_hash. | Корпус, правила, опции, дата или байты изменились после предпросмотра. | = подсказка |
+| `move.preexisting_stale` | Опора была устаревшей до переноса. Её expected hash сохранён: нужен содержательный review, не автоматическое подтверждение. | Опора была устаревшей ещё до переноса. | = подсказка |
+| `move.revert_ambiguous` | В истории несколько doc.move с таким change_id. Проверьте/восстановите журнал; нельзя выбирать событие по догадке. | В истории несколько `doc.move` с одним `change_id`. | = подсказка |
+| `move.revert_conflict` | После операции затронутые файлы изменились или перенос уже отменён. Безопасный revert не затирает последующие правки; согласуйте их вручную. | Затронутые файлы изменились после переноса или перенос уже отменён. | = подсказка |
+| `move.revert_not_found` | Событие doc.move с таким change_id не найдено. Используйте полный change_id из ответа успешного переноса или log. | Событие `doc.move` с таким `change_id` не найдено. | = подсказка |
+| `move.revert_unsupported` | Для точного отката не хватает exists-флагов/снимка или событие повреждено. Восстановите историю из резервной копии; не подменяйте отсутствие пустым файлом. | Событию переноса не хватает данных для точного отката. | = подсказка |
+| `move.rollback_failed` | Rollback не завершён: recovery_required=true, applied=null. Сохраните журнал и вручную проверьте recovery_paths перед повторными командами. | Откат после сбоя записи не завершился. | = подсказка |
+| `move.same_path` | Источник и цель совпадают. Укажите другое имя/папку; no-op не создаёт событие. | Источник и цель совпадают. | = подсказка |
+| `move.source_ambiguous` | Источник выбран неоднозначно. Используйте точный --from относительно DATA_ROOT или устраните дубли id. | Источник неоднозначен: несколько файлов с этим id. | = подсказка |
+| `move.source_not_found` | Источник не найден. Проверьте --root и точный путь/id через docs list/tree. | Источник переноса не найден. | = подсказка |
+| `move.source_not_markdown` | v1 переносит только один Markdown, не JSON/CSV, запись или каталог. | Источник не Markdown-документ (JSON, CSV, запись, папка). | = подсказка |
+| `move.source_unreadable` | Не удалось надёжно прочитать источник. Проверьте доступ, UTF-8 и конкурентные изменения, затем повторите preview. | Источник не удалось надёжно прочитать. | = подсказка |
+| `move.source_unsupported` | Перенос SKILL.md требует виртуального сканирования vault и не поддержан в v1. Не обходите проверку ручным rename. | Источник — SKILL.md; перенос скилов не поддержан. | = подсказка |
+| `move.target_dir_missing` | Родительская папка цели должна существовать. Создайте её отдельно или выберите существующую; move не создаёт папки. | Родительской папки цели нет. | = подсказка |
+| `move.target_exists` | Целевой путь уже существует или создан конкурентным писателем. Выберите незанятый путь; overwrite не поддерживается. | Целевой путь уже занят. | = подсказка |
+| `move.target_reserved` | Путь содержит hard-exclude сегмент (.todoc/.git и т.п.). Выберите обычную папку данных. | Путь цели содержит зарезервированный сегмент (`.todoc`, `.git`). | = подсказка |
+| `move.target_symlink` | В цепочке пути найден symlink, включая битый. Выберите физический путь внутри DATA_ROOT; symlink не разыменовывается для записи. | В пути цели есть симлинк. | = подсказка |
+| `move.validation_failed` | Виртуальное состояние переноса/отката не прошло валидацию. Устраните указанные причины (включая новые входящие ссылки при revert), затем запросите preview. | Состояние после переноса или отката не прошло валидацию. | = подсказка |
+| `move.wikilink_ambiguous` | Старый или новый basename/stem wikilink неоднозначен. Задайте однозначную поддержанную ссылку; v1 не угадывает цель. | Wikilink по basename неоднозначен до или после переноса. | = подсказка |
+| `move.write_failed` | Запись источников не завершилась; обработанный rollback восстановил прежние байты. Проверьте доступ/место и получите новый preview. | Запись файлов переноса не завершилась; откат восстановил байты. | = подсказка |
 
 ## plan
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `plan.bind_not_idea` | --idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea. | — | — |
-| `plan.bind_not_plan` | --plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio. | — | — |
-| `plan.bind_nothing` | Привязывать нечего: план уже содержит эти идеи в covers и актуальные якоря в derived_from, статусы совпадают. Файлы не изменены. | — | — |
-| `plan.dataset_mismatch` | — | — | — |
-| `plan.digest_mismatch` | — | — | — |
-| `plan.empty` | — | — | — |
-| `plan.history_failed` | — | — | — |
-| `plan.invalid_shape` | — | — | — |
-| `plan.not_saved` | — | — | — |
-| `plan.unreadable` | — | — | — |
-| `plan.unsupported_op` | — | — | — |
+| `plan.bind_not_idea` | --idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea. | `--idea` указывает не на документ типа idea. | = подсказка |
+| `plan.bind_not_plan` | --plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio. | `--plan` указывает не на документ типа plan/roadmap. | = подсказка |
+| `plan.bind_nothing` | Привязывать нечего: план уже содержит эти идеи в covers и актуальные якоря в derived_from, статусы совпадают. Файлы не изменены. | Привязка ничего не меняет: идеи и якоря уже на месте. | = подсказка |
+| `plan.dataset_mismatch` | — | Сохранённый план относится к другому датасету. | Постройте предпросмотр заново в нужном датасете. |
+| `plan.digest_mismatch` | — | Дайджест плана изменился между предпросмотром и применением. | Повторите предпросмотр и применяйте новый план без ручных правок файла. |
+| `plan.empty` | — | Пакетный план не содержит операций. | Проверьте условия выборки, из которой строился план. |
+| `plan.history_failed` | — | Пакетный план применён, но событие истории не записалось. | Проверьте `.todoc/history/` (права, место) и `todoc log`; файлы уже изменены. |
+| `plan.invalid_shape` | — | Файл плана — не объект BatchPlan со списком `operations`. | Используйте файл, сохранённый предпросмотром, без ручного редактирования. |
+| `plan.not_saved` | — | Предпросмотр не сохранил план для применения. | Повторите предпросмотр с `--save-plan`/без `--no-save` и примените сохранённый файл. |
+| `plan.unreadable` | — | Файл плана не читается. | Проверьте путь и права к файлу плана. |
+| `plan.unsupported_op` | — | Операция плана не поддерживается применением. | Обновите todoc или постройте план поддерживаемыми командами. |
 
 ## portfolio
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `portfolio.unknown_wave_dependency` | Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой. | — | — |
-| `portfolio.unmapped_status` | Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано». | — | — |
+| `portfolio.unknown_wave_dependency` | Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой. | `depends_on_waves` не находит план волны. | = подсказка |
+| `portfolio.unmapped_status` | Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано». | Статус документа не отображён на фазу портфеля. | = подсказка |
 
 ## project
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `project.all_projects_readonly` | --all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply. | — | — |
-| `project.core_protected` | core всегда остаётся в окне чтения: убрать его нельзя (в core — разделяемые харнес, гайды и словарь). Уберите прикладные проекты или смените фокус: todoc project focus <slug>. | — | — |
-| `project.core_readonly` | core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core. | — | — |
-| `project.exists` | Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug. | — | — |
-| `project.invalid_slug` | Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list. | — | — |
-| `project.layout_switch` | Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch. | — | — |
-| `project.not_found` | Такого проекта нет в projects/. Посмотрите todoc project list или создайте его: todoc project init <slug>. | — | — |
-| `project.not_selected` | Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list. | — | — |
-| `project.out_of_scope` | Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение). | — | — |
-| `project.outside_projects` | В раскладке projects новые файлы создаются только внутри projects/<slug>/. Укажите путь внутри проекта или перенесите плоский контент: todoc project migrate-flat --into <slug>. | — | — |
+| `project.all_projects_readonly` | --all-projects расширяет только чтение. Для записи выберите проект: --project <slug> или todoc project use <slug> --apply. | Запись запрошена с `--all-projects`, а это окно только для чтения. | = подсказка |
+| `project.core_protected` | core всегда остаётся в окне чтения: убрать его нельзя (в core — разделяемые харнес, гайды и словарь). Уберите прикладные проекты или смените фокус: todoc project focus <slug>. | Попытка убрать `core` из окна или класть в него прикладные данные. | = подсказка |
+| `project.core_readonly` | core подключён неявно и открыт только для чтения: в нём разделяемые harness/, guides/, glossary/, constitution/. Чтобы править core, выберите его явно: todoc project use core --apply или --project core. | Запись в `core` без явного `--project core`. | = подсказка |
+| `project.exists` | Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug. | Проект с таким slug уже существует. | = подсказка |
+| `project.invalid_slug` | Slug проекта — латиница в нижнем регистре и цифры через дефис (billing, crm-2). Список существующих: todoc project list. | Slug проекта не в формате `[a-z0-9]` через дефис. | = подсказка |
+| `project.layout_switch` | Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch. | Первый проект в плоском датасете переключит раскладку на projects. | = подсказка |
+| `project.not_found` | Такого проекта нет в projects/. Посмотрите todoc project list или создайте его: todoc project init <slug>. | Проекта с таким slug нет в `projects/`. | = подсказка |
+| `project.not_selected` | Запись в раскладке projects идёт в проект-фокус, а он не выбран. Выберите фокус: todoc project use <slug> --apply (или разово --project <slug>). Список проектов: todoc project list. | Запись в раскладке projects без выбранного проекта-фокуса. | = подсказка |
+| `project.out_of_scope` | Путь принадлежит проекту вне активного окна. Подключите его: todoc project add <slug> (превью, затем --apply), разово — флаг --project <slug> или --all-projects (только чтение). | Путь принадлежит проекту вне активного окна. | = подсказка |
+| `project.outside_projects` | В раскладке projects новые файлы создаются только внутри projects/<slug>/. Укажите путь внутри проекта или перенесите плоский контент: todoc project migrate-flat --into <slug>. | Новый файл создаётся вне `projects/<slug>/`. | = подсказка |
 
 ## query
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `query.aggregate_overflow` | — | — | — |
-| `query.invalid_file` | — | — | — |
-| `query.namespace_mismatch` | Для doc_type используйте docs list (обзор по статусам, origin и полям) или docs search. Список объявленных типов даёт types list. | — | — |
-| `query.no_records` | — | — | — |
-| `query.unit_mismatch` | — | — | — |
-| `query.unknown_metric` | — | — | — |
-| `query.unknown_type` | Сверьте entity_type с объявленными типами через types list и повторите запрос. | — | — |
+| `query.aggregate_overflow` | — | Агрегат вышел за допустимый числовой диапазон. | Сузьте группу или агрегируйте другую метрику. |
+| `query.invalid_file` | — | Файл запроса или фильтра не разбирается или нарушает схему. | Исправьте `--filter-file`/файл запроса: JSON-объект с допустимыми ключами. |
+| `query.namespace_mismatch` | Для doc_type используйте docs list (обзор по статусам, origin и полям) или docs search. Список объявленных типов даёт types list. | Запросу записей передан тип документа. | = подсказка |
+| `query.no_records` | — | Записей указанного типа нет. | Проверьте `--entity-type` и окно проектов (`--project`). |
+| `query.unit_mismatch` | — | В группе смешаны значения с разными единицами. | Отфильтруйте по единице или приведите записи к одной единице. |
+| `query.unknown_metric` | — | Поле метрики не конечное число в части записей. | Исправьте значения в записях или выберите числовое поле. |
+| `query.unknown_type` | Сверьте entity_type с объявленными типами через types list и повторите запрос. | `entity_type` не объявлен. | = подсказка |
 
 ## queue
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `queue.attempt_open` | Зафиксируйте исход открытой попытки перед закрытием очереди. Не теряйте работающего внешнего исполнителя при паузе или отмене. | — | — |
-| `queue.binding_changed` | Содержимое привязанного источника изменилось относительно закреплённого hash. Это предупреждение; перепроверьте источник и при необходимости обновите pin через edit. | — | — |
-| `queue.binding_missing` | Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit. | — | — |
-| `queue.binding_unsupported` | Тип привязки не поддерживается текущей версией (например ссылка на скил вне SKILL.md или небезопасный путь). Привязка сохраняется как advisory и ничего не проверяет. | — | — |
-| `queue.branch_unresolved` | Сначала завершите вопрос и явно выберите ветвь. Неразрешённая ветка не равна невыбранной. | — | — |
-| `queue.bundle_conflict` | Пакет типа work_queue в датасете частичный или изменён. Установщик ничего не перезаписывает: сравните перечисленные файлы с пакетом и решите вручную. | — | — |
-| `queue.bundle_path_invalid` | Папка типов в настройках датасета небезопасна для установки work_queue. Исправьте dataset.entity_types на относительный путь внутри .todoc. | — | — |
-| `queue.confirmation_required` | Завершение или отмена очереди требует явного подтверждения человека с причиной. Не подставляйте подтверждение от имени пользователя. | — | — |
-| `queue.conformance_unverified` | Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие. | — | — |
-| `queue.dependency_incomplete` | Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires. | — | — |
-| `queue.duplicate_id` | Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки. | — | — |
-| `queue.effect_unknown` | Внешний эффект прошлой попытки неизвестен или уже применён. Перед повтором передайте effect_resolution: not_applied с evidence или repeat_authorized от человека. | — | — |
-| `queue.evidence_missing` | Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения. | — | — |
-| `queue.execution_invalid` | Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by. | — | — |
-| `queue.file_too_large` | Файл очереди превысил бы limits.max_file_bytes; ничего не записано и receipts не удаляются. Разделите работу на несколько очередей или явно увеличьте лимит в конфигурации датасета. | — | — |
-| `queue.graph_branch_invalid` | Развилка требует question с mode и минимум двумя branch-рёбрами. Метки ветвей — данные, не исполняемые условия. | — | — |
-| `queue.graph_component_invalid` | Укажите entry только у корней. Основная компонента содержит normal-корни, обработчик — ровно один on_error-корень. | — | — |
-| `queue.graph_cycle` | Уберите обратное ребро. Для повторения успешной работы добавьте новый этап с repeat_of; не перезаписывайте прошлый результат. | — | — |
-| `queue.graph_dangling` | Исправьте from/to ребра: оба этапа должны существовать в tree.nodes. | — | — |
-| `queue.handler_unavailable` | Обработчик уже использован и повторно не запускается. Добавьте новый обработчик с repeat_of через queues edit и направьте инцидент туда решением route. | — | — |
-| `queue.history_failed` | Событие истории не записано; файл очереди восстановлен до прежних байтов (committed=false). Проверьте .todoc/history и повторите preview/apply. | — | — |
-| `queue.human_required` | Это решение принимает человек: ответ на вопрос ask_user, решение по инциденту awaiting_user/stopped или разрешение повтора. Передайте actor.kind=human только с реальным решением человека. | — | — |
-| `queue.incident_invalid` | Не обходите ожидающее решение по ошибке изменением статуса. Сохраните исходную error/attempt и используйте явное решение incident. | — | — |
-| `queue.incident_unresolved` | Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап. | — | — |
-| `queue.index_failed` | Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions. | — | — |
-| `queue.install_failed` | Установка типа work_queue не записана (committed=false). Проверьте права и место на диске, затем запросите новый preview. | — | — |
-| `queue.not_found` | Этап, инцидент, попытка или ребро с таким id не найдены в этой очереди. Проверьте id через queues read / steps list. | — | — |
-| `queue.path_invalid` | Путь файла очереди небезопасен (вне DATA_ROOT, служебный компонент или symlink). Укажите относительный POSIX-путь внутри корня, например queues/<id>.json. | — | — |
-| `queue.paused` | Очередь приостановлена. Перед новым стартом нужен явный resume; фактический итог уже начатой работы фиксируется отдельно. | — | — |
-| `queue.plan_stale` | Очередь, её входы, evidence, control assets или корпус изменились после preview (или expected_revision устарел). Перечитайте очередь, сделайте новый preview с тем же request и примените новый plan_hash. | — | — |
-| `queue.policy_invalid` | Route должен ссылаться на существующий корень on_error. Правила политики проверяются последовательно; их id должны быть уникальны. | — | — |
-| `queue.precondition_failed` | Состояние изменилось или условие не выполнено: expected_status, attempt_id или завершённость обработчика. Перечитайте очередь, обновите payload и запросите новый preview. | — | — |
-| `queue.receipt_invalid` | Receipts сохраняются без перезаписи: уникальные request_id/change_id и возрастающие revision не выше текущей revision очереди. | — | — |
-| `queue.reference_changed` | Источник изменился относительно закреплённого hash. Проверьте изменения и подготовьте новый preview, не подтверждайте старый автоматически. | — | — |
-| `queue.reference_invalid` | Используйте безопасный относительный путь без абсолютного диска, обратных слешей, dot-segments и служебных каталогов. | — | — |
-| `queue.reference_missing` | Проверьте наличие источника ссылки и id этапа. Не заменяйте отсутствующее доказательство фиктивным успешным результатом. | — | — |
-| `queue.reference_unsupported` | Источник или профиль ссылки не поддержан. Не объявляйте отсутствующий resolver или checker реализованным. | — | — |
-| `queue.replan_required` | Результатом этапа уже воспользовались последующие шаги или этап начат. Не переписывайте прошлое: добавьте новые этапы с repeat_of через queues edit. | — | — |
-| `queue.request_conflict` | Этот request_id уже использован с другим payload/планом, либо очередь или целевой файл уже существует. Для повтора отправьте тот же request с исходным plan_hash; для новой операции возьмите новый request_id. | — | — |
-| `queue.request_invalid` | Запрос не соответствует схеме операции. Исправьте поле по указанному JSON Pointer и повторите preview. | — | — |
-| `queue.required_incomplete` | Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди. | — | — |
-| `queue.rollback_failed` | Откат не выполнен: файл очереди был изменён посторонним автором во время записи. Посторонняя правка сохранена; проверьте пути из recovery_paths вручную, затем выполните validate и новый preview. | — | — |
-| `queue.schema_invalid` | Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions. | — | — |
-| `queue.semantic_write_required` | Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён. | — | — |
-| `queue.step_inactive` | Этот этап принадлежит невыбранной ветви или ещё не активированному обработчику. Не помечайте его автоматически cancelled. | — | — |
-| `queue.step_not_pending` | Этап не ожидает нового старта. Проверьте текущую попытку; повтор неуспешной работы должен сохранять её историю. | — | — |
-| `queue.task_readonly` | task_ref только читается. Меняйте самостоятельную задачу её штатным интерфейсом, не через статус этапа очереди. | — | — |
-| `queue.task_status_unknown` | Сверьте статус отдельной task с open/in_progress/done/cancelled. Не угадывайте соответствие неизвестного статуса. | — | — |
-| `queue.terminal` | Очередь уже завершена или отменена. Новые попытки не начинаются; для позднего факта отменённой попытки предусмотрен отдельный report. | — | — |
-| `queue.time_invalid` | Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок. | — | — |
-| `queue.transition_invalid` | Такой переход для текущего состояния этапа или очереди не предусмотрен (таблица §4.3 плана очереди). Прочитайте queues status и выберите разрешённую операцию; во время паузы закрывайте попытку через report. | — | — |
-| `queue.type_missing` | Тип work_queue не установлен в этом корне. Выполните preview установки типа очередей, проверьте план и примените его с --if-hash. | — | — |
-| `queue.write_failed` | Запись файла очереди не удалась; изменения откатаны, событие истории не создано (committed=false). Устраните причину (права, место на диске) и повторите preview/apply. | — | — |
+| `queue.attempt_open` | Зафиксируйте исход открытой попытки перед закрытием очереди. Не теряйте работающего внешнего исполнителя при паузе или отмене. | У этапа осталась открытая попытка при закрытии очереди. | = подсказка |
+| `queue.binding_changed` | Содержимое привязанного источника изменилось относительно закреплённого hash. Это предупреждение; перепроверьте источник и при необходимости обновите pin через edit. | Привязанный источник изменился относительно закреплённого hash. | = подсказка |
+| `queue.binding_missing` | Ссылка привязки (based_on/procedure/origin) не найдена. Это предупреждение: готовность шагов не блокируется; обновите или удалите привязку через edit. | Ссылка привязки (`based_on`/`procedure`/`origin`) не найдена. | = подсказка |
+| `queue.binding_unsupported` | Тип привязки не поддерживается текущей версией (например ссылка на скил вне SKILL.md или небезопасный путь). Привязка сохраняется как advisory и ничего не проверяет. | Тип привязки не поддерживается. | = подсказка |
+| `queue.branch_unresolved` | Сначала завершите вопрос и явно выберите ветвь. Неразрешённая ветка не равна невыбранной. | Ветвь развилки ещё не выбрана. | = подсказка |
+| `queue.bundle_conflict` | Пакет типа work_queue в датасете частичный или изменён. Установщик ничего не перезаписывает: сравните перечисленные файлы с пакетом и решите вручную. | Пакет типа `work_queue` в датасете частичный или изменён. | = подсказка |
+| `queue.bundle_path_invalid` | Папка типов в настройках датасета небезопасна для установки work_queue. Исправьте dataset.entity_types на относительный путь внутри .todoc. | Папка типов в настройках датасета небезопасна для установки. | = подсказка |
+| `queue.confirmation_required` | Завершение или отмена очереди требует явного подтверждения человека с причиной. Не подставляйте подтверждение от имени пользователя. | Завершение или отмена очереди без подтверждения человека. | = подсказка |
+| `queue.conformance_unverified` | Соответствие не проверено: checker отсутствует. Mandatory-обязательство блокирует done; based_on не означает проверенное соответствие. | Соответствие обязательству не проверено: нет checker. | = подсказка |
+| `queue.dependency_incomplete` | Завершите перечисленные зависимости. Порядок показа этапов не заменяет requires. | Зависимости (`requires`) этапа не завершены. | = подсказка |
+| `queue.duplicate_id` | Задайте уникальные id этапов, рёбер, попыток, incidents и request_id receipts. Не переиспользуйте идентификатор прошлой попытки. | Повторяется id этапа, ребра, попытки, инцидента или `request_id`. | = подсказка |
+| `queue.effect_unknown` | Внешний эффект прошлой попытки неизвестен или уже применён. Перед повтором передайте effect_resolution: not_applied с evidence или repeat_authorized от человека. | Внешний эффект прошлой попытки неизвестен или уже применён. | = подсказка |
+| `queue.evidence_missing` | Для action/terminal нужны summary и локальный evidence. Для question нужны ответ, допустимая ветвь и зафиксированный автор решения. | Нет summary или локального evidence для завершения этапа. | = подсказка |
+| `queue.execution_invalid` | Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by. | Статус этапа не согласован с его попытками. | = подсказка |
+| `queue.file_too_large` | Файл очереди превысил бы limits.max_file_bytes; ничего не записано и receipts не удаляются. Разделите работу на несколько очередей или явно увеличьте лимит в конфигурации датасета. | Файл очереди превысил бы `limits.max_file_bytes`. | = подсказка |
+| `queue.graph_branch_invalid` | Развилка требует question с mode и минимум двумя branch-рёбрами. Метки ветвей — данные, не исполняемые условия. | Развилка без `question` с `mode` или с менее чем двумя ветвями. | = подсказка |
+| `queue.graph_component_invalid` | Укажите entry только у корней. Основная компонента содержит normal-корни, обработчик — ровно один on_error-корень. | `entry` не у корня или неверная структура компонент графа. | = подсказка |
+| `queue.graph_cycle` | Уберите обратное ребро. Для повторения успешной работы добавьте новый этап с repeat_of; не перезаписывайте прошлый результат. | В графе этапов есть цикл. | = подсказка |
+| `queue.graph_dangling` | Исправьте from/to ребра: оба этапа должны существовать в tree.nodes. | Ребро ссылается на несуществующий этап. | = подсказка |
+| `queue.handler_unavailable` | Обработчик уже использован и повторно не запускается. Добавьте новый обработчик с repeat_of через queues edit и направьте инцидент туда решением route. | Обработчик ошибок уже использован. | = подсказка |
+| `queue.history_failed` | Событие истории не записано; файл очереди восстановлен до прежних байтов (committed=false). Проверьте .todoc/history и повторите preview/apply. | Событие истории не записалось; файл очереди восстановлен. | = подсказка |
+| `queue.human_required` | Это решение принимает человек: ответ на вопрос ask_user, решение по инциденту awaiting_user/stopped или разрешение повтора. Передайте actor.kind=human только с реальным решением человека. | Решение должен принять человек, а действует агент. | = подсказка |
+| `queue.incident_invalid` | Не обходите ожидающее решение по ошибке изменением статуса. Сохраните исходную error/attempt и используйте явное решение incident. | Попытка обойти ожидающее решение по инциденту. | = подсказка |
+| `queue.incident_unresolved` | Разрешите сохранённый incident: вопрос пользователю, обработчик, безопасный retry или явный stop. Успех обработчика не завершает исходный этап. | Есть неразрешённый инцидент. | = подсказка |
+| `queue.index_failed` | Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions. | Очередь и история записаны, но индекс не обновился. | = подсказка |
+| `queue.install_failed` | Установка типа work_queue не записана (committed=false). Проверьте права и место на диске, затем запросите новый preview. | Установка типа `work_queue` не записалась. | = подсказка |
+| `queue.not_found` | Этап, инцидент, попытка или ребро с таким id не найдены в этой очереди. Проверьте id через queues read / steps list. | Этап, инцидент, попытка или ребро с таким id не найдены. | = подсказка |
+| `queue.path_invalid` | Путь файла очереди небезопасен (вне DATA_ROOT, служебный компонент или symlink). Укажите относительный POSIX-путь внутри корня, например queues/<id>.json. | Путь файла очереди небезопасен. | = подсказка |
+| `queue.paused` | Очередь приостановлена. Перед новым стартом нужен явный resume; фактический итог уже начатой работы фиксируется отдельно. | Очередь приостановлена. | = подсказка |
+| `queue.plan_stale` | Очередь, её входы, evidence, control assets или корпус изменились после preview (или expected_revision устарел). Перечитайте очередь, сделайте новый preview с тем же request и примените новый plan_hash. | Очередь или её входы изменились после предпросмотра. | = подсказка |
+| `queue.policy_invalid` | Route должен ссылаться на существующий корень on_error. Правила политики проверяются последовательно; их id должны быть уникальны. | Правило политики ссылается на несуществующий обработчик. | = подсказка |
+| `queue.precondition_failed` | Состояние изменилось или условие не выполнено: expected_status, attempt_id или завершённость обработчика. Перечитайте очередь, обновите payload и запросите новый preview. | Не выполнено предусловие: `expected_status`, `attempt_id` или порядок времени. | = подсказка |
+| `queue.receipt_invalid` | Receipts сохраняются без перезаписи: уникальные request_id/change_id и возрастающие revision не выше текущей revision очереди. | Квитанции нарушают неизменяемость или порядок ревизий. | = подсказка |
+| `queue.reference_changed` | Источник изменился относительно закреплённого hash. Проверьте изменения и подготовьте новый preview, не подтверждайте старый автоматически. | Источник ссылки изменился относительно закреплённого hash. | = подсказка |
+| `queue.reference_invalid` | Используйте безопасный относительный путь без абсолютного диска, обратных слешей, dot-segments и служебных каталогов. | Ссылка — небезопасный путь. | = подсказка |
+| `queue.reference_missing` | Проверьте наличие источника ссылки и id этапа. Не заменяйте отсутствующее доказательство фиктивным успешным результатом. | Источник ссылки или этап не найден. | = подсказка |
+| `queue.reference_unsupported` | Источник или профиль ссылки не поддержан. Не объявляйте отсутствующий resolver или checker реализованным. | Источник или профиль ссылки не поддержан. | = подсказка |
+| `queue.replan_required` | Результатом этапа уже воспользовались последующие шаги или этап начат. Не переписывайте прошлое: добавьте новые этапы с repeat_of через queues edit. | Результатом этапа уже воспользовались или этап начат — менять его нельзя. | = подсказка |
+| `queue.request_conflict` | Этот request_id уже использован с другим payload/планом, либо очередь или целевой файл уже существует. Для повтора отправьте тот же request с исходным plan_hash; для новой операции возьмите новый request_id. | `request_id` уже использован с другим запросом или цель уже существует. | = подсказка |
+| `queue.request_invalid` | Запрос не соответствует схеме операции. Исправьте поле по указанному JSON Pointer и повторите preview. | Запрос не соответствует схеме операции. | = подсказка |
+| `queue.required_incomplete` | Обязательный активный этап ещё не завершён либо его ветвь не разрешена. Отсутствие доступных шагов не означает готовность очереди. | Обязательный этап не завершён или его ветвь не выбрана. | = подсказка |
+| `queue.rollback_failed` | Откат не выполнен: файл очереди был изменён посторонним автором во время записи. Посторонняя правка сохранена; проверьте пути из recovery_paths вручную, затем выполните validate и новый preview. | Откат не выполнен: файл очереди изменён посторонним автором во время записи. | = подсказка |
+| `queue.schema_invalid` | Исправьте структуру очереди по JSON Pointer диагностики; управляющие поля проверяются строго. Расширения храните только в props.extensions. | Структура очереди нарушает схему. | = подсказка |
+| `queue.semantic_write_required` | Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён. | Запись очереди меняют общими командами (`records edit`, `docs edit`). | = подсказка |
+| `queue.step_inactive` | Этот этап принадлежит невыбранной ветви или ещё не активированному обработчику. Не помечайте его автоматически cancelled. | Этап в невыбранной ветви или в неактивированном обработчике. | = подсказка |
+| `queue.step_not_pending` | Этап не ожидает нового старта. Проверьте текущую попытку; повтор неуспешной работы должен сохранять её историю. | Этап не ожидает старта. | = подсказка |
+| `queue.task_readonly` | task_ref только читается. Меняйте самостоятельную задачу её штатным интерфейсом, не через статус этапа очереди. | Попытка изменить отдельную задачу (`task_ref`) через этап. | = подсказка |
+| `queue.task_status_unknown` | Сверьте статус отдельной task с open/in_progress/done/cancelled. Не угадывайте соответствие неизвестного статуса. | У задачи (`task_ref`) неизвестный статус. | = подсказка |
+| `queue.terminal` | Очередь уже завершена или отменена. Новые попытки не начинаются; для позднего факта отменённой попытки предусмотрен отдельный report. | Очередь уже завершена или отменена. | = подсказка |
+| `queue.time_invalid` | Исправьте UTC-время: created/updated, начало/завершение попыток, incidents и решений должны сохранять хронологический порядок. | Время UTC нарушает порядок (created ≤ started ≤ finished). | = подсказка |
+| `queue.transition_invalid` | Такой переход для текущего состояния этапа или очереди не предусмотрен (таблица §4.3 плана очереди). Прочитайте queues status и выберите разрешённую операцию; во время паузы закрывайте попытку через report. | Переход не предусмотрен для текущего состояния этапа или очереди. | = подсказка |
+| `queue.type_missing` | Тип work_queue не установлен в этом корне. Выполните preview установки типа очередей, проверьте план и примените его с --if-hash. | Тип `work_queue` не установлен в этом корне. | = подсказка |
+| `queue.write_failed` | Запись файла очереди не удалась; изменения откатаны, событие истории не создано (committed=false). Устраните причину (права, место на диске) и повторите preview/apply. | Запись файла очереди не удалась; изменения откатаны. | = подсказка |
 
 ## read
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `read.changed` | Повтори исходную команду с первой страницы, чтобы использовать актуальный снимок датасета. | — | — |
+| `read.changed` | Повтори исходную команду с первой страницы, чтобы использовать актуальный снимок датасета. | Датасет изменился во время чтения или постраничной выдачи. | = подсказка |
 
 ## record
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `record.duplicate_id` | — | — | — |
-| `record.invalid` | — | — | — |
-| `record.invalid_input` | — | — | — |
-| `record.invalid_json` | — | — | — |
-| `record.missing_entity_type` | — | — | — |
-| `record.missing_field` | — | — | — |
-| `record.missing_id` | — | — | — |
-| `record.not_found` | — | — | — |
-| `record.schema_violation` | — | — | — |
-| `record.target_exists` | — | — | — |
-| `record.unknown_entity_type` | — | — | — |
-| `record.unreadable_input` | — | — | — |
-| `record.unsafe_path` | — | — | — |
+| `record.duplicate_id` | — | Два файла объявляют один `record_id`. | Сделайте `record_id` уникальными; `validate --all` покажет оба файла. |
+| `record.invalid` | — | Запись — не объект с `record_id`. | Передайте JSON-объект записи с `record_id`, `entity_type` и полями схемы типа. |
+| `record.invalid_input` | — | Входной файл записи — не JSON-объект. | Положите в `--input` один JSON-объект записи. |
+| `record.invalid_json` | — | Входной файл не разбирается как JSON. | Исправьте синтаксис JSON во входном файле. |
+| `record.missing_entity_type` | — | У записи нет `entity_type`. | Добавьте `entity_type` из `todoc types list --kind entity_type`. |
+| `record.missing_field` | — | Нет поля, обязательного по схеме типа. | Добавьте поле; обязательные поля — в `todoc types show <тип>`. |
+| `record.missing_id` | — | У записи нет `record_id`. | Добавьте `record_id` вида `<тип>:<slug>`. |
+| `record.not_found` | — | Записи с таким id нет в датасете. | Найдите id через `records list`/`docs search`; проверьте окно проектов. |
+| `record.schema_violation` | — | Запись нарушает JSON Schema своего типа. | Исправьте поле по JSON Pointer диагностики (`records edit`). |
+| `record.target_exists` | — | Файл для новой записи уже существует. | Выберите другой `record_id` или правьте существующую запись. |
+| `record.unknown_entity_type` | — | `entity_type` записи не объявлен. | Создайте тип (`types create --kind entity_type`) или исправьте имя. |
+| `record.unreadable_input` | — | Входной файл записи не читается. | Проверьте путь и права к файлу `--input`. |
+| `record.unsafe_path` | — | `path_template` типа дал небезопасный путь. | Исправьте `path_template` типа или `record_id` (без `/`, `..`). |
 
 ## records
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `records.ambiguous_id` | — | — | — |
-| `records.not_found` | — | — | — |
-| `records.status_basis_unsupported` | — | — | — |
-| `records.status_not_allowed` | — | — | — |
+| `records.ambiguous_id` | — | Несколько записей совпали с переданным id. | Передайте полный `record_id`. |
+| `records.not_found` | — | Ссылка не нашла ровно одну запись. | Проверьте id через `records list`. |
+| `records.status_basis_unsupported` | — | Схема типа не допускает поле основания статуса. | Добавьте поле (`status_basis`) в схему типа или не передавайте `--basis`. |
+| `records.status_not_allowed` | — | Статус не входит в enum статусов типа записи. | Выберите статус из схемы типа (`types show`). |
 
 ## relation
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `relation.dangling_target` | — | — | — |
-| `relation.malformed` | — | — | — |
-| `relation.missing_target` | — | — | — |
-| `relation.unknown_type` | — | — | — |
+| `relation.dangling_target` | — | Цель связи не существует. | Исправьте `target.id` или создайте целевую запись/документ. |
+| `relation.malformed` | — | Поле `relations` — не список объектов. | Приведите `relations` к списку `{type_id, target:{id}}`. |
+| `relation.missing_target` | — | У связи нет `target.id`. | Добавьте `target.id` к связи. |
+| `relation.unknown_type` | — | Тип связи не объявлен. | Используйте тип из `todoc types list --kind relation_type` или объявите новый. |
 
 ## relations
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `relations.multiple_roots` | — | — | — |
-| `relations.unknown_node` | Вершина --from не найдена. Передайте doc_id, путь документа от DATA_ROOT или record_id; найти id поможет docs search или docs list. | — | — |
+| `relations.multiple_roots` | — | Передано несколько `--root`. | Передайте один `--root`. |
+| `relations.unknown_node` | Вершина --from не найдена. Передайте doc_id, путь документа от DATA_ROOT или record_id; найти id поможет docs search или docs list. | Вершина `--from` не найдена. | = подсказка |
 
 ## resolve
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `resolve.not_found` | — | — | — |
+| `resolve.not_found` | — | Ссылка не разрешилась ни в документ, ни в запись, ни в связь, ни в папку. | Проверьте id (`docs search`) и окно проектов. |
 
 ## session
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `session.invalid_mode` | — | — | — |
-| `session.readonly` | — | — | — |
+| `session.invalid_mode` | — | Сессия Python API открыта с неизвестным режимом. | Используйте `mode='readonly'` или `'readwrite'`. |
+| `session.readonly` | — | Запись в сессии, открытой только для чтения. | Откройте сессию с `mode='readwrite'`. |
 
 ## skills
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `skills.bad_name` | name по стандарту Agent Skills: строчная латиница, цифры, дефисы, ≤64 символов, совпадает с папкой. | — | — |
-| `skills.duplicate_name` | Имя скила должно быть уникальным во всём vault. Переименуйте один из скилов из диагностики. | — | — |
-| `skills.empty_description` | Опишите скил одной строкой: что делает, когда применять, когда нет. | — | — |
-| `skills.lock_invalid` | Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt. | — | — |
-| `skills.long_description` | description длиннее 1024 символов: перенесите детали в тело SKILL.md или references/. | — | — |
-| `skills.missing_front_matter` | SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML). | — | — |
-| `skills.name_mismatch` | name должен совпадать с именем папки без префикса !. Переименуйте name или папку. | — | — |
-| `skills.not_found` | Скил или хранилище не найдены. Посмотрите пути через skills tree --vault <vault> и передайте --path относительно vault. | — | — |
-| `skills.path_exists` | Цель импорта уже существует: импорт не перезаписывает. Выберите другой --into или удалите папку вручную после ревью. | — | — |
-| `skills.unsupported_source` | В источнике есть не обычный файл (сокет, устройство). Скопируйте только папку скила с обычными файлами. | — | — |
-| `skills.update_conflict` | Файл скила изменён и локально, и в источнике — обновление ничего не записало. Сведите правки вручную, затем повторите preview. | — | — |
+| `skills.bad_name` | name по стандарту Agent Skills: строчная латиница, цифры, дефисы, ≤64 символов, совпадает с папкой. | `name` скила нарушает стандарт Agent Skills. | = подсказка |
+| `skills.duplicate_name` | Имя скила должно быть уникальным во всём vault. Переименуйте один из скилов из диагностики. | Два скила в vault с одним `name`. | = подсказка |
+| `skills.empty_description` | Опишите скил одной строкой: что делает, когда применять, когда нет. | У скила пустое `description`. | = подсказка |
+| `skills.lock_invalid` | Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt. | Lock-файл vault битый или другой версии. | = подсказка |
+| `skills.long_description` | description длиннее 1024 символов: перенесите детали в тело SKILL.md или references/. | `description` длиннее 1024 символов. | = подсказка |
+| `skills.missing_front_matter` | SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML). | У SKILL.md нет читаемого front matter. | = подсказка |
+| `skills.name_mismatch` | name должен совпадать с именем папки без префикса !. Переименуйте name или папку. | `name` скила не совпадает с папкой. | = подсказка |
+| `skills.not_found` | Скил или хранилище не найдены. Посмотрите пути через skills tree --vault <vault> и передайте --path относительно vault. | Скил или vault не найдены. | = подсказка |
+| `skills.path_exists` | Цель импорта уже существует: импорт не перезаписывает. Выберите другой --into или удалите папку вручную после ревью. | Цель импорта уже существует. | = подсказка |
+| `skills.unsupported_source` | В источнике есть не обычный файл (сокет, устройство). Скопируйте только папку скила с обычными файлами. | В источнике скила есть не обычные файлы. | = подсказка |
+| `skills.update_conflict` | Файл скила изменён и локально, и в источнике — обновление ничего не записало. Сведите правки вручную, затем повторите preview. | Файл скила изменён и локально, и в источнике. | = подсказка |
 
 ## source
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `source.duplicate_path` | — | — | — |
-| `source.hash_mismatch` | — | — | — |
-| `source.path_invalid` | — | — | — |
-| `source.target_exists` | — | — | — |
-| `source.target_reserved` | — | — | — |
-| `source.target_symlink` | — | — | — |
+| `source.duplicate_path` | — | Один путь дважды в одной транзакции записи. | Сообщите об ошибке: это внутренний инвариант; повторите команду. |
+| `source.hash_mismatch` | — | Затронутый файл изменился во время записи. | Повторите предпросмотр и применение. |
+| `source.path_invalid` | — | Путь записи не DATA_ROOT-relative POSIX. | Используйте относительный путь без `..` и `\`. |
+| `source.target_exists` | — | Цель создана конкурентным писателем. | Выберите другой путь или повторите после завершения другой записи. |
+| `source.target_reserved` | — | Путь содержит зарезервированный сегмент. | Не пишите в `.todoc/`, `.git/`. |
+| `source.target_symlink` | — | В пути записи есть симлинк. | Пишите по физическому пути внутри DATA_ROOT. |
 
 ## staleness
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `staleness.ack_unsupported` | — | — | — |
-| `staleness.anchor_unresolved` | Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью). | — | — |
-| `staleness.code_changed` | Документ называет файлы, изменённые в диапазоне коммитов, а сам не менялся: сверьте описание с кодом и обновите документ (или убедитесь, что он по-прежнему верен). | — | — |
-| `staleness.dependency_outside_root` | Укажите в derived_from путь относительно DATA_ROOT; зависимости вне датасета не поддерживаются. | — | — |
-| `staleness.git_range_invalid` | git не разрешил диапазон: передайте `БАЗА..HEAD` с существующей базой (ветка, тег или хэш коммита). | — | — |
-| `staleness.git_unavailable` | `stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`. | — | — |
-| `staleness.not_document` | — | — | — |
-| `staleness.nothing_to_reanchor` | Дрейфнувших разрешимых якорей нет: запись не нужна. Неразрешимые (удалённый файл, переименованный заголовок) — в unresolved, правятся вручную. | — | — |
-| `staleness.owner_not_found` | — | — | — |
-| `staleness.reanchor_ambiguous` | Старый якорь встречается во front matter не ровно один раз — автоматическая замена небезопасна. Оставьте одну строку с якорем или правьте вручную, новый якорь — stale --anchor. | — | — |
-| `staleness.reanchor_unsupported` | --reanchor пишет только front matter markdown-владельца с закрытым блоком ---. JSON-запись правьте напрямую (records edit), якорь возьмите из stale --anchor. | — | — |
+| `staleness.ack_unsupported` | — | `--ack` вызван для записи JSON — он пишет только front matter Markdown. | Обновите `derived_from` записи через `records edit`. |
+| `staleness.anchor_unresolved` | Цель якоря не найдена или не разбирается. Формы: путь, путь#/json/pointer, путь#section:Заголовок (или --section с одной целью). | Цель якоря `derived_from` не найдена или не разбирается. | = подсказка |
+| `staleness.code_changed` | Документ называет файлы, изменённые в диапазоне коммитов, а сам не менялся: сверьте описание с кодом и обновите документ (или убедитесь, что он по-прежнему верен). | Документ ссылается на файлы, изменённые в диапазоне коммитов, а сам не менялся. | = подсказка |
+| `staleness.dependency_outside_root` | Укажите в derived_from путь относительно DATA_ROOT; зависимости вне датасета не поддерживаются. | `derived_from` указывает за пределы DATA_ROOT. | = подсказка |
+| `staleness.git_range_invalid` | git не разрешил диапазон: передайте `БАЗА..HEAD` с существующей базой (ветка, тег или хэш коммита). | git не разрешил диапазон коммитов. | = подсказка |
+| `staleness.git_unavailable` | `stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`. | Нет git или корень не в рабочем дереве git. | = подсказка |
+| `staleness.not_document` | — | Ссылка разрешилась не в документ. | Передайте путь или `doc:<id>` документа. |
+| `staleness.nothing_to_reanchor` | Дрейфнувших разрешимых якорей нет: запись не нужна. Неразрешимые (удалённый файл, переименованный заголовок) — в unresolved, правятся вручную. | Нет дрейфнувших разрешимых якорей. | = подсказка |
+| `staleness.owner_not_found` | — | У владельца нет объявленных зависимостей `derived_from`. | Добавьте `derived_from` во front matter или выберите другой документ. |
+| `staleness.reanchor_ambiguous` | Старый якорь встречается во front matter не ровно один раз — автоматическая замена небезопасна. Оставьте одну строку с якорем или правьте вручную, новый якорь — stale --anchor. | Старый якорь встречается во front matter не ровно один раз. | = подсказка |
+| `staleness.reanchor_unsupported` | --reanchor пишет только front matter markdown-владельца с закрытым блоком ---. JSON-запись правьте напрямую (records edit), якорь возьмите из stale --anchor. | `--reanchor` вызван для JSON-записи или файла без закрытого front matter. | = подсказка |
 
 ## state
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `state.file_unavailable` | — | — | — |
-| `state.invalid_value` | — | — | — |
-| `state.limit_exceeded` | — | — | — |
-| `state.unknown_key` | — | — | — |
+| `state.file_unavailable` | — | Файл стейта повреждён (нет объекта с `vars`). | Восстановите `.todoc/state.json` или удалите его — стейт создастся заново. |
+| `state.invalid_value` | — | Значение стейта не строка допустимой длины. | Передайте непустую строку в пределах лимита. |
+| `state.limit_exceeded` | — | Файл стейта превысил лимит размера. | Удалите лишние ключи (`state unset`). |
+| `state.unknown_key` | — | Ключ вне белого списка стейта. | Используйте ключ из списка в сообщении (`context.current_project`, `log.level`, …). |
 
 ## status
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `status.basis_missing` | — | — | — |
+| `status.basis_missing` | — | Терминальный статус ставится без основания. | Передайте `--basis` с фразой пользователя или ссылкой на evidence. |
 
 ## sync
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `sync.derived_view_blocked` | — | — | — |
-| `sync.empty_path` | — | — | — |
-| `sync.if_hash_multi_target` | — | — | — |
-| `sync.internal_path` | — | — | — |
-| `sync.preview_only` | Это предпросмотр: файлы, история и индекс не изменены. Чтобы финализировать правку (updated, история, индекс, валидация), повторите команду с --apply — она есть в next_actions. | — | — |
-| `sync.root_path` | — | — | — |
-| `sync.validation_failed` | — | — | — |
+| `sync.derived_view_blocked` | — | `sync` затронул витрину с `derived_from`, правленную вручную. | Верните витрину к сгенерированному виду и правьте источник. |
+| `sync.empty_path` | — | Передан пустой путь для `sync`. | Передайте путь файла относительно DATA_ROOT. |
+| `sync.if_hash_multi_target` | — | `--if-hash` передан при нескольких путях. | Синхронизируйте по одному файлу с `--if-hash` или уберите его. |
+| `sync.internal_path` | — | Путь `sync` указывает в служебную `.todoc/`. | Синхронизируйте только файлы данных. |
+| `sync.preview_only` | Это предпросмотр: файлы, история и индекс не изменены. Чтобы финализировать правку (updated, история, индекс, валидация), повторите команду с --apply — она есть в next_actions. | `sync` запущен без `--apply` — это предпросмотр. | = подсказка |
+| `sync.root_path` | — | Путь `sync` — сам DATA_ROOT, а не файл. | Передайте путь файла или запустите `sync --apply` без путей. |
+| `sync.validation_failed` | — | После правки файл не проходит валидацию — `sync` не финализирует его. | Исправьте ошибки из диагностики и повторите `sync --apply`. |
 
 ## tags
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `tags.invalid` | Набор тегов нарушает правило: 0–8 kebab-тегов, строки 2–32, [a-z0-9-], кириллица допустима. Исправьте --tags; запись не выполнялась. | — | — |
-| `tags.mirror_record` | Цель — JSON-зеркало records/documents: теги живут в исходном документе. Повторите tags set с --id исходника из next_actions. | — | — |
-| `tags.new_tag` | В наборе есть теги, которых ещё нет в базе (new_tags). Проверьте tags list --match <часть>: не плодите синонимы существующих тегов. | — | — |
-| `tags.target_not_found` | Цель не найдена. Формы --id: doc:<id или путь>, record_id записи, folder:<путь> папки с валидным .config.json. Найти цель: docs list / records list. | — | — |
+| `tags.invalid` | Набор тегов нарушает правило: 0–8 kebab-тегов, строки 2–32, [a-z0-9-], кириллица допустима. Исправьте --tags; запись не выполнялась. | Набор тегов нарушает правило. | = подсказка |
+| `tags.mirror_record` | Цель — JSON-зеркало records/documents: теги живут в исходном документе. Повторите tags set с --id исходника из next_actions. | Цель — JSON-зеркало документа. | = подсказка |
+| `tags.new_tag` | В наборе есть теги, которых ещё нет в базе (new_tags). Проверьте tags list --match <часть>: не плодите синонимы существующих тегов. | В наборе есть теги, которых ещё нет в базе. | = подсказка |
+| `tags.target_not_found` | Цель не найдена. Формы --id: doc:<id или путь>, record_id записи, folder:<путь> папки с валидным .config.json. Найти цель: docs list / records list. | Цель `tags set` не найдена. | = подсказка |
 
 ## temporal
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `temporal.invalid_instant` | — | — | — |
+| `temporal.invalid_instant` | — | Значение времени не ISO-8601 UTC. | Запишите время как `YYYY-MM-DDTHH:MM:SSZ`. |
 
 ## trace
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `trace.invalid_filter` | Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно. | — | — |
-| `trace.log_inside_data_root` | Укажите путь лога вне DATA_ROOT (по умолчанию используется ~/.local/state/todoc/logs/), чтобы не загрязнять репозиторий данных. | — | — |
+| `trace.invalid_filter` | Проверьте параметры фильтрации trace: даты --since/--until должны быть в формате ISO-8601 (since <= until), а --root и --global нельзя сочетать одновременно. | Неверные параметры фильтрации трассы. | = подсказка |
+| `trace.log_inside_data_root` | Укажите путь лога вне DATA_ROOT (по умолчанию используется ~/.local/state/todoc/logs/), чтобы не загрязнять репозиторий данных. | Путь операционного лога внутри DATA_ROOT. | = подсказка |
 
 ## types
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `types.exists` | — | — | — |
-| `types.prompt_missing` | — | — | — |
-| `types.template_invalid` | — | — | — |
-| `types.template_missing` | — | — | — |
-| `types.unknown` | — | — | — |
+| `types.exists` | — | Тип с таким id уже существует. | Выберите другой `type_id` или правьте существующий тип. |
+| `types.prompt_missing` | — | У типа нет промпта нужной операции. | Соберите промпты `todoc types prompts build` или добавьте файл. |
+| `types.template_invalid` | — | Шаблон типа начинается со своего front matter. | Уберите front matter из шаблона — его пишет движок. |
+| `types.template_missing` | — | Объявленный шаблон типа отсутствует. | Создайте файл шаблона или исправьте `template`. |
+| `types.unknown` | — | Тип не найден. | Список — `todoc types list`. |
 
 ## usage
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `usage.empty_filter` | В списке альтернатив через \| встретился пустой элемент. Укажите непустые значения без ведущих и завершающих \|. | — | — |
-| `usage.error` | Проверьте синтаксис в справке команды. | — | — |
-| `usage.invalid_cursor` | — | — | — |
-| `usage.invalid_id` | Идентификатор изменения имеет вид change:<id>, где <id> — латиница, цифры, точка, дефис или подчёркивание. Пути, `..` и абсолютные пути недопустимы. | — | — |
-| `usage.invalid_line_range` | — | — | — |
-| `usage.missing_root` | Передайте --root с путём к датасету. | — | — |
-| `usage.path_not_found` | Путь относителен DATA_ROOT и должен указывать на существующую папку датасета; проверьте путь через docs tree. | — | — |
-| `usage.scope_conflict` | Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all. | — | — |
-| `usage.unknown_value` | Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type. | — | — |
+| `usage.empty_filter` | В списке альтернатив через \| встретился пустой элемент. Укажите непустые значения без ведущих и завершающих \|. | В списке альтернатив через `\|` пустой элемент. | = подсказка |
+| `usage.error` | Проверьте синтаксис в справке команды. | Нарушен синтаксис команды (конфликт флагов, недопустимая комбинация). | = подсказка |
+| `usage.invalid_cursor` | — | `--cursor` не неотрицательное целое. | Передайте `next_cursor` из предыдущего ответа. |
+| `usage.invalid_id` | Идентификатор изменения имеет вид change:<id>, где <id> — латиница, цифры, точка, дефис или подчёркивание. Пути, `..` и абсолютные пути недопустимы. | Идентификатор изменения не вида `change:<id>`. | = подсказка |
+| `usage.invalid_line_range` | — | `--line-range` не вида `N` или `N-M`. | Передайте `N` или `N-M` при `N ≥ 1`, `M ≥ N`. |
+| `usage.missing_root` | Передайте --root с путём к датасету. | Нет `--root`, и `TODOC_ROOT` не задан. | = подсказка |
+| `usage.path_not_found` | Путь относителен DATA_ROOT и должен указывать на существующую папку датасета; проверьте путь через docs tree. | Путь папки не найден в датасете. | = подсказка |
+| `usage.scope_conflict` | Путь или тип папки указывает на архив при активном --scope active. Передайте явно --scope archive или --scope all. | Цель в архиве при `--scope active`. | = подсказка |
+| `usage.unknown_value` | Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type. | Неизвестное значение фильтра. | = подсказка |
 
 ## view
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `view.conflict` | — | — | — |
-| `view.fallback` | — | — | — |
+| `view.conflict` | — | Переданы одновременно `--record-view` и `--view`. | Оставьте один из флагов. |
+| `view.fallback` | — | Запрошенное представление недоступно — вывод в формате по умолчанию. | Проверьте имя представления (`types show`). |
 
 ## write
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `write.busy` | Дождись завершения команды записи, затем заново получи preview и проверь его хеш. | — | — |
-| `write.create_failed` | — | — | — |
-| `write.hash_mismatch` | — | — | — |
-| `write.history_failed` | Файл уже записан. Прочитай его по указанному пути и сравни хеш. Проверь журнал перед повтором команды. | — | — |
-| `write.path_ignored` | Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета. | — | — |
-| `write.target_exists` | — | — | — |
-| `write.target_missing` | — | — | — |
+| `write.busy` | Дождись завершения команды записи, затем заново получи preview и проверь его хеш. | Идёт другая команда записи (захвачен lock). | = подсказка |
+| `write.create_failed` | — | Не удалось опубликовать новый файл. | Проверьте права и место на диске, затем повторите. |
+| `write.hash_mismatch` | — | План записи устарел: байты изменились после предпросмотра. | Повторите предпросмотр и примените новый hash. |
+| `write.history_failed` | Файл уже записан. Прочитай его по указанному пути и сравни хеш. Проверь журнал перед повтором команды. | Файл записан, но событие истории не записалось. | = подсказка |
+| `write.path_ignored` | Целевой путь исключён правилом .todocignore. Проверьте источник правила через todoc ignore check <path> или выберите активную папку датасета. | Целевой путь исключён `.todocignore`. | = подсказка |
+| `write.target_exists` | — | Цель (или резервная копия) уже существует. | Выберите другой путь или удалите старую резервную копию. |
+| `write.target_missing` | — | Цели правки не существует. | Проверьте путь; новый файл создаёт `docs new`/`records create`. |

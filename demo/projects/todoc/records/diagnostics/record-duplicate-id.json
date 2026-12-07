@@ -17,7 +17,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Два файла объявляют один `record_id`.",
+  "fix": "Сделайте `record_id` уникальными; `validate --all` покажет оба файла.",
   "relations": []
 }

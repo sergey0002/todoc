@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ссылка не разрешилась ни в документ, ни в запись, ни в связь, ни в папку.",
+  "fix": "Проверьте id (`docs search`) и окно проектов.",
   "relations": []
 }

@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Будущая папка попадает под `.todocignore`.",
+  "fix": "Будущая папка, файл или её .config.json попадают под .todocignore — сущность выпала бы из индекса. Проверьте правило (todoc ignore check <путь>) до folderize.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--write` указывает за пределы `exports/` (или `projects/<slug>/exports/`).",
+  "fix": "Пишите экспорт в `exports/…` или `projects/<slug>/exports/…`.",
   "relations": []
 }

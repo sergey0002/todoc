@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл для новой записи уже существует.",
+  "fix": "Выберите другой `record_id` или правьте существующую запись.",
   "relations": []
 }

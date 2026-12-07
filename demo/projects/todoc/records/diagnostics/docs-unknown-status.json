@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Фильтр `--status` называет статусы, которых нет у документов выборки.",
+  "fix": "Сверьте --status/--status-not с наблюдаемыми статусами: docs list --doc-type <тип> --fields status. Для документов без статуса используйте --status-missing.",
   "relations": []
 }

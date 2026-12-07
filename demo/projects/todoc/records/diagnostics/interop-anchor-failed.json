@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Не удалось вычислить якорь `derived_from` для источника экспорта.",
+  "fix": "Проверьте, что источник существует и читается, затем повторите `interop export`.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл стейта повреждён (нет объекта с `vars`).",
+  "fix": "Восстановите `.todoc/state.json` или удалите его — стейт создастся заново.",
   "relations": []
 }

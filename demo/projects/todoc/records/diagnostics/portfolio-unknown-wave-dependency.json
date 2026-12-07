@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`depends_on_waves` не находит план волны.",
+  "fix": "Запись depends_on_waves не нашла план: укажите id плана волны (doc:plan/wave-01-….md) или номер волны той же дорожной карты (поле roadmap); до исправления волна не считается готовой.",
   "relations": []
 }

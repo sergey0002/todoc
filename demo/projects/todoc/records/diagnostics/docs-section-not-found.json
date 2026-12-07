@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Раздел с таким заголовком не найден (или пуст во флоу).",
+  "fix": "Возьмите заголовок из `docs read --fields headings`.",
   "relations": []
 }

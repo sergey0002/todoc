@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл для правки не читается.",
+  "fix": "Проверьте права и кодировку UTF-8.",
   "relations": []
 }

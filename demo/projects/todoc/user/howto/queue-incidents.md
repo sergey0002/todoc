@@ -40,8 +40,8 @@ JSON
 todoc queues create --root kb --input-file create.json --save-plan plan.json --output json >/dev/null
 todoc plan apply --root kb --plan-file plan.json --output json >/dev/null
 cat > req.py <<'PY'
-"""req.py ACTOR PAYLOAD — запрос к очереди с текущей ревизией; @ATT/@INC — последняя попытка/инцидент build."""
-import json, subprocess, sys, uuid
+"""req.py ACTOR PAYLOAD — запрос к очереди с текущей ревизией; @ATT/@INC — последняя попытка/инцидент build, @NOW — текущее время UTC."""
+import datetime, json, subprocess, sys, uuid
 def read(*args):
     out = subprocess.run(["todoc", *args, "--root", "kb", "--output", "json"], capture_output=True, text=True).stdout
     return json.loads(out)["data"]["result"]
@@ -49,6 +49,7 @@ revision = read("queues", "read", "--id", "work_queue:release")["queue"]["revisi
 step = read("queues", "steps", "read", "--queue", "work_queue:release", "--id", "build")["step"]
 payload = sys.argv[2].replace("@ATT", (step.get("last_attempt") or {}).get("attempt_id", ""))
 payload = payload.replace("@INC", step["incidents"][-1]["incident_id"] if step["incidents"] else "")
+payload = payload.replace("@NOW", datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
 actor = {"kind": "human", "id": "sergey"} if sys.argv[1] == "human" else {"kind": "agent", "id": "worker-1"}
 print(json.dumps({"request_id": uuid.uuid4().hex, "actor": actor, "expected_revision": revision,
                   "payload": json.loads(payload)}, ensure_ascii=False))
@@ -112,7 +113,7 @@ python3 req.py agent '{"status": "paused", "expected_status": "in_progress", "re
 todoc queues status --root kb --id work_queue:release --set paused --input-file r.json --save-plan plan.json --output json >/dev/null
 todoc plan apply --root kb --plan-file plan.json --output json >/dev/null
 mkdir -p kb/dist && echo pkg > kb/dist/build.txt
-python3 req.py agent '{"attempt_id": "@ATT", "observed_at": "2026-12-07T08:00:00Z", "result": {"summary": "Пакет собран", "evidence_refs": [{"kind": "file", "path": "dist/build.txt"}]}}' > r.json
+python3 req.py agent '{"attempt_id": "@ATT", "observed_at": "@NOW", "result": {"summary": "Пакет собран", "evidence_refs": [{"kind": "file", "path": "dist/build.txt"}]}}' > r.json
 todoc queues steps report --root kb --queue work_queue:release --id build --input-file r.json --save-plan plan.json --output json >/dev/null
 todoc plan apply --root kb --plan-file plan.json --output json
 # expect: "operation": "step.report"

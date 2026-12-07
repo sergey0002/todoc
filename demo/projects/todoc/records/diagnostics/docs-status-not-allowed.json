@@ -17,7 +17,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Статус не входит в `allowed_statuses` типа документа.",
+  "fix": "Выберите статус из `todoc types show <тип>` или расширьте `allowed_statuses` типа.",
   "relations": []
 }

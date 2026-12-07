@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Статус не входит в enum статусов типа записи.",
+  "fix": "Выберите статус из схемы типа (`types show`).",
   "relations": []
 }

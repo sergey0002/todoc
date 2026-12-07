@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Внешний эффект прошлой попытки неизвестен или уже применён.",
+  "fix": "Внешний эффект прошлой попытки неизвестен или уже применён. Перед повтором передайте effect_resolution: not_applied с evidence или repeat_authorized от человека.",
   "relations": []
 }

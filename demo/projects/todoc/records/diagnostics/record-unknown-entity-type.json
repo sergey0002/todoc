@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`entity_type` записи не объявлен.",
+  "fix": "Создайте тип (`types create --kind entity_type`) или исправьте имя.",
   "relations": []
 }

@@ -18,7 +18,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Скил или vault не найдены.",
+  "fix": "Скил или хранилище не найдены. Посмотрите пути через skills tree --vault <vault> и передайте --path относительно vault.",
   "relations": []
 }

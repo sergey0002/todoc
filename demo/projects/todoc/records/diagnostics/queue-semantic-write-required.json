@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запись очереди меняют общими командами (`records edit`, `docs edit`).",
+  "fix": "Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён.",
   "relations": []
 }

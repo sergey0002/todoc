@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Ссылка не нашла ровно одну запись.",
+  "fix": "Проверьте id через `records list`.",
   "relations": []
 }

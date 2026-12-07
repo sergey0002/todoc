@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В папке типа одновременно объявленная схема и `schema.json`.",
+  "fix": "Оставьте один файл схемы и одно объявление в `type.json`.",
   "relations": []
 }

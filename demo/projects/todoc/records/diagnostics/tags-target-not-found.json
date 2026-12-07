@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель `tags set` не найдена.",
+  "fix": "Цель не найдена. Формы --id: doc:<id или путь>, record_id записи, folder:<путь> папки с валидным .config.json. Найти цель: docs list / records list.",
   "relations": []
 }

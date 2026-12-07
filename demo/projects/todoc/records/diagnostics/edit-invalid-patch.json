@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Патч не в формате `docs edit`: нет списка `ops` или смешаны режимы.",
+  "fix": "Передайте `{\"ops\": [...]}` с операциями строк или `replace_section`, либо `{\"metadata\": [...]}` отдельно.",
   "relations": []
 }

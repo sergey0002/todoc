@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Фильтр выборки неверен: неизвестный ключ, тип значения или формат (`--relation TYPE=ID`).",
+  "fix": "Сверь ключ и его тип через docs list --filter-fields. Передавай значения через | одним аргументом; даты задавай календарным YYYY-MM-DD.",
   "relations": []
 }

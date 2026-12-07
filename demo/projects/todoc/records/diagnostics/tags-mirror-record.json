@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель — JSON-зеркало документа.",
+  "fix": "Цель — JSON-зеркало records/documents: теги живут в исходном документе. Повторите tags set с --id исходника из next_actions.",
   "relations": []
 }

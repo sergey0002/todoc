@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Front matter использует конструкции YAML вне безопасного подмножества (якоря, теги, многострочные значения).",
+  "fix": "Проверьте front matter файла из диагностики.",
   "relations": []
 }

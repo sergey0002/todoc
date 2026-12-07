@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Папка типов в настройках датасета небезопасна для установки.",
+  "fix": "Папка типов в настройках датасета небезопасна для установки work_queue. Исправьте dataset.entity_types на относительный путь внутри .todoc.",
   "relations": []
 }

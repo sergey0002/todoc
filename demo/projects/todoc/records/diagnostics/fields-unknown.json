@@ -16,7 +16,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--fields` называет поле, которого нет в проекции команды.",
+  "fix": "Проверь поля выбранной команды. Для списка документов доступен docs list --fields-help.",
   "relations": []
 }

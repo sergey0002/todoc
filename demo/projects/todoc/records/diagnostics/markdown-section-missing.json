@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет раздела, обязательного для типа документа.",
+  "fix": "Добавьте раздел с точным заголовком из `todoc types show <тип>`.",
   "relations": []
 }

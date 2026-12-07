@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`description` длиннее 1024 символов.",
+  "fix": "description длиннее 1024 символов: перенесите детали в тело SKILL.md или references/.",
   "relations": []
 }

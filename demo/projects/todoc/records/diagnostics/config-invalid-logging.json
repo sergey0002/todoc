@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Раздел `logging` в `dataset.json` с недопустимым уровнем или лимитами ротации.",
+  "fix": "Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100).",
   "relations": []
 }

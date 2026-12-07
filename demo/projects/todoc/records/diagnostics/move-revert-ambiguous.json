@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В истории несколько `doc.move` с одним `change_id`.",
+  "fix": "В истории несколько doc.move с таким change_id. Проверьте/восстановите журнал; нельзя выбирать событие по догадке.",
   "relations": []
 }

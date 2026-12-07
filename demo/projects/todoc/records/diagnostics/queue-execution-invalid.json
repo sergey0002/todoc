@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Статус этапа не согласован с его попытками.",
+  "fix": "Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by.",
   "relations": []
 }

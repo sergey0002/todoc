@@ -16,7 +16,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Первый проект в плоском датасете переключит раскладку на projects.",
+  "fix": "Первый проект в плоском датасете переключает раскладку на projects, и всё вне projects/ пропадает из окна по умолчанию. Сначала перенесите контент: todoc project migrate-flat --into <slug> (превью, затем --apply --if-hash). Осознанная смена без переноса — флаг --allow-layout-switch.",
   "relations": []
 }

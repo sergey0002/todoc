@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`derived_from` указывает за пределы DATA_ROOT.",
+  "fix": "Укажите в derived_from путь относительно DATA_ROOT; зависимости вне датасета не поддерживаются.",
   "relations": []
 }

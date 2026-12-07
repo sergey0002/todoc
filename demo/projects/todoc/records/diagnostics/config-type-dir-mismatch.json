@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Имя папки типа не совпадает с `type_id` в `type.json`.",
+  "fix": "Имя папки типа в .todoc/<kind>s/<dir>/ должно совпадать с полем type_id внутри type.json.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У владельца нет объявленных зависимостей `derived_from`.",
+  "fix": "Добавьте `derived_from` во front matter или выберите другой документ.",
   "relations": []
 }

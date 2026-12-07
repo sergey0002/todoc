@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет сохранённой позиции флоу в стейте.",
+  "fix": "Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor.",
   "relations": []
 }

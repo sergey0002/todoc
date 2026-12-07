@@ -21,7 +21,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Front matter документа нарушает общую схему метаданных или схему типа.",
+  "fix": "Открой эффективную схему через types show с --kind doc_type. Для существующего датасета types metadata покажет набор нарушений до включения общей схемы.",
   "relations": []
 }

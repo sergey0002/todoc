@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Wikilink по basename неоднозначен до или после переноса.",
+  "fix": "Старый или новый basename/stem wikilink неоднозначен. Задайте однозначную поддержанную ссылку; v1 не угадывает цель.",
   "relations": []
 }

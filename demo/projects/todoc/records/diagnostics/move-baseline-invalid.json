@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В датасете есть ошибки валидации до переноса.",
+  "fix": "Сначала устраните error-диагностики из validate --all с тем же --root. Старые warning не блокируют перенос.",
   "relations": []
 }

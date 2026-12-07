@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель связи не существует.",
+  "fix": "Исправьте `target.id` или создайте целевую запись/документ.",
   "relations": []
 }

@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Путь не DATA_ROOT-relative POSIX (есть `..`, `\\`, диск или пустые сегменты).",
+  "fix": "Используйте DATA_ROOT-relative POSIX-путь без .., backslash, drive/UNC и пустых сегментов; целевое имя должно быть переносимым между ОС.",
   "relations": []
 }

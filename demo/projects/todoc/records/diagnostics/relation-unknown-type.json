@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Тип связи не объявлен.",
+  "fix": "Используйте тип из `todoc types list --kind relation_type` или объявите новый.",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "JSON Pointer не резолвится в читаемом файле.",
+  "fix": "Сверьте путь указателя со структурой файла (`docs read --fields keys`).",
   "relations": []
 }

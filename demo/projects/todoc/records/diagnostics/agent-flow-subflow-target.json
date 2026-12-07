@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Узел `subflow` без `props.flow_id` или вызывает собственный флоу.",
+  "fix": "Узлу subflow нужен props.flow_id — id другой записи agent_flow (не самого флоу).",
   "relations": []
 }

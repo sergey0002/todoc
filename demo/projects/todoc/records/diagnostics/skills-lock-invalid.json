@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Lock-файл vault битый или другой версии.",
+  "fix": "Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt.",
   "relations": []
 }

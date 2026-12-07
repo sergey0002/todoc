@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Схема метаданных датасета — не JSON-объект схемы.",
+  "fix": "Проверь JSON Schema датасета через check-config. Допустимые поля перечисляет types show с --kind doc_type.",
   "relations": []
 }

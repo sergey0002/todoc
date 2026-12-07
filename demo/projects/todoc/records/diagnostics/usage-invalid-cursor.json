@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--cursor` не неотрицательное целое.",
+  "fix": "Передайте `next_cursor` из предыдущего ответа.",
   "relations": []
 }

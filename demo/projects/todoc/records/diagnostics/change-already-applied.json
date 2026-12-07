@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Изменение уже в статусе `applied`; повторное применение запрещено.",
+  "fix": "Посмотрите `todoc change show`; для отката — `change revert`, для завершения — `change archive`.",
   "relations": []
 }

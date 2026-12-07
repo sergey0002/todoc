@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "По пути `--write` лежит ручной файл без `derived_from`.",
+  "fix": "Выберите другой путь в `exports/`; ручные файлы экспорт не перезаписывает.",
   "relations": []
 }

@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Вершина `--from` не найдена.",
+  "fix": "Вершина --from не найдена. Передайте doc_id, путь документа от DATA_ROOT или record_id; найти id поможет docs search или docs list.",
   "relations": []
 }

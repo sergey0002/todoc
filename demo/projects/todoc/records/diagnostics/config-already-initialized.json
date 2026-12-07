@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В корне уже есть `.todoc/dataset.json`: `init` не перезаписывает датасет.",
+  "fix": "Работайте с существующим датасетом (`todoc status`) или выберите пустой `--root`.",
   "relations": []
 }

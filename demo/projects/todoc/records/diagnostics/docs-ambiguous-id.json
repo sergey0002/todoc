@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Несколько документов объявляют один и тот же `id`.",
+  "fix": "Сделайте `id` уникальными (`todoc validate --all` покажет оба файла) или обращайтесь по пути.",
   "relations": []
 }

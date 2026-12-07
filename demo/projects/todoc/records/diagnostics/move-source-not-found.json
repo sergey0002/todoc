@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Источник переноса не найден.",
+  "fix": "Источник не найден. Проверьте --root и точный путь/id через docs list/tree.",
   "relations": []
 }

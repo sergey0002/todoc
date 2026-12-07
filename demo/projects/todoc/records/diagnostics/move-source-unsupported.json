@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Источник — SKILL.md; перенос скилов не поддержан.",
+  "fix": "Перенос SKILL.md требует виртуального сканирования vault и не поддержан в v1. Не обходите проверку ручным rename.",
   "relations": []
 }

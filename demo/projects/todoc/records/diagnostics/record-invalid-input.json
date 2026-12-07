@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Входной файл записи — не JSON-объект.",
+  "fix": "Положите в `--input` один JSON-объект записи.",
   "relations": []
 }

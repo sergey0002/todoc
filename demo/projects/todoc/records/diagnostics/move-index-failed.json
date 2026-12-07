@@ -17,7 +17,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файлы и история записаны, но индекс не обновился.",
+  "fix": "Источники и событие истории уже сохранены (committed=true). Не повторяйте apply: выполните index rebuild --apply с тем же --root из next_actions.",
   "relations": []
 }

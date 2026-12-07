@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В `baseline.artifacts` уже есть ключ нового пути.",
+  "fix": "В baseline.artifacts уже есть ключ нового пути. Разрешите коллизию вручную, не заменяя исторические hashes.",
   "relations": []
 }

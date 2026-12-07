@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В целевом каталоге харнеса уже есть скил-диспетчер `todoc`.",
+  "fix": "Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview.",
   "relations": []
 }

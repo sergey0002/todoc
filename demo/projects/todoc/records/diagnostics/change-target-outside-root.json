@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Артефакт изменения (`--artifact`) лежит вне датасета.",
+  "fix": "Передайте путь артефакта относительно DATA_ROOT.",
   "relations": []
 }

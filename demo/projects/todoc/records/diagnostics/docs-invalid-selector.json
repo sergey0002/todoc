@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Селектор не подходит к формату файла (например `--section` для CSV).",
+  "fix": "Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV.",
   "relations": []
 }

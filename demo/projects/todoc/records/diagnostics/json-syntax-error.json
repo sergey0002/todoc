@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "JSON-файл данных не разбирается.",
+  "fix": "Исправьте синтаксис JSON в указанной строке и `sync --apply`.",
   "relations": []
 }

@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет поля, обязательного по схеме типа.",
+  "fix": "Добавьте поле; обязательные поля — в `todoc types show <тип>`.",
   "relations": []
 }

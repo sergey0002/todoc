@@ -17,7 +17,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Пакет типа `agent_flow` в датасете изменён или неполон.",
+  "fix": "Пакет agent_flow в датасете изменён или неполон; установщик его не перезаписывает. Сравните файлы .todoc/entity_types/agent_flow с пакетом движка и исправьте вручную.",
   "relations": []
 }

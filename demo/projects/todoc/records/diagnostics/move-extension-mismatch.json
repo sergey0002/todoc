@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Цель переноса меняет расширение Markdown-файла.",
+  "fix": "Сохраните расширение исходного Markdown-файла (.md или .markdown).",
   "relations": []
 }

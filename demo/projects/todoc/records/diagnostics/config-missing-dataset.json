@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В корне нет `.todoc/dataset.json` — это не датасет todoc.",
+  "fix": "Проверьте `--root`; новый датасет создаёт `todoc init --root <путь> --apply`.",
   "relations": []
 }

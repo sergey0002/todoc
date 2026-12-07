@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`path_template` типа дал небезопасный путь.",
+  "fix": "Исправьте `path_template` типа или `record_id` (без `/`, `..`).",
   "relations": []
 }

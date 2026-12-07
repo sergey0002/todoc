@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--attributes-file` пытается переопределить генерируемые id или даты.",
+  "fix": "Уберите `id`, `created`, `updated` из файла атрибутов.",
   "relations": []
 }

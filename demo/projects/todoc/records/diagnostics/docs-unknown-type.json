@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Фильтр `--doc-type` называет необъявленный тип.",
+  "fix": "Сверьте --doc-type с объявленными типами через types list. Для списка доступных полей типа используйте docs list --doc-type <тип> --filter-fields.",
   "relations": []
 }

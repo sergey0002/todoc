@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`entity_type` не объявлен.",
+  "fix": "Сверьте entity_type с объявленными типами через types list и повторите запрос.",
   "relations": []
 }

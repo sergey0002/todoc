@@ -15,7 +15,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У скила пустое `description`.",
+  "fix": "Опишите скил одной строкой: что делает, когда применять, когда нет.",
   "relations": []
 }

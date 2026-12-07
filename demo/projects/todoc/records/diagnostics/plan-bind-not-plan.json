@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--plan` указывает не на документ типа plan/roadmap.",
+  "fix": "--plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio.",
   "relations": []
 }

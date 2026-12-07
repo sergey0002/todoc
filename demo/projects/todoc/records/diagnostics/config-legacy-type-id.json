@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Тип назван в устаревшем kebab-case.",
+  "fix": "Двусловный дефисный идентификатор типа (kebab-case) сохранён для обратной совместимости; новые типы создавайте в snake_case через todoc types create.",
   "relations": []
 }

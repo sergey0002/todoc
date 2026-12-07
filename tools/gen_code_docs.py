@@ -541,12 +541,16 @@ def render_diagnostics(project: CodeProject, codes: list[dict[str, Any]]) -> dic
     title = f"Справочник диагностик {project.program}"
     lines = [f"# {title}", "", GENERATED_NOTE, "",
              f"Кодов: {len(codes)} в {len(families)} семействах. Подсказка — из каталога guidance; "
-             "причина и исправление — человеческие поля записи `diagnostic_code`.", ""]
+             "причина и исправление — человеческие поля записи `diagnostic_code` "
+             "(«= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — "
+             "`user/troubleshooting/`.", ""]
     for family, items in sorted(families.items()):
         lines += [f"## {family}", "", "| Код | Подсказка | Причина | Исправление |", "|---|---|---|---|"]
         for item in sorted(items, key=lambda i: i["facts"]["code"]):
             f = item["facts"]
-            lines.append(f"| `{f['code']}` | {_cell(f.get('hint'))} | {_cell(item.get('cause'))} | {_cell(item.get('fix'))} |")
+            fix = item.get("fix")
+            fix_cell = "= подсказка" if fix and fix == f.get("hint") else _cell(fix)
+            lines.append(f"| `{f['code']}` | {_cell(f.get('hint'))} | {_cell(item.get('cause'))} | {fix_cell} |")
         lines.append("")
     return {"references/diagnostics.md": (f"doc:{project.slug}-ref-diagnostics", title + "\n" + "\n".join(lines))}
 

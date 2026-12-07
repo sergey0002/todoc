@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл из диагностики больше не существует.",
+  "fix": "Повторите `validate`; диагностика устарела.",
   "relations": []
 }

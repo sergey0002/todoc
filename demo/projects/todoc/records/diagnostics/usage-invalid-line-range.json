@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--line-range` не вида `N` или `N-M`.",
+  "fix": "Передайте `N` или `N-M` при `N ≥ 1`, `M ≥ N`.",
   "relations": []
 }

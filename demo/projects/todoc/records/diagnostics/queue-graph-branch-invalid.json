@@ -13,7 +13,7 @@
     "emitted_in": [],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Развилка без `question` с `mode` или с менее чем двумя ветвями.",
+  "fix": "Развилка требует question с mode и минимум двумя branch-рёбрами. Метки ветвей — данные, не исполняемые условия.",
   "relations": []
 }

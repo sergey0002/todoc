@@ -15,7 +15,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет `--root`, и `TODOC_ROOT` не задан.",
+  "fix": "Передайте --root с путём к датасету.",
   "relations": []
 }

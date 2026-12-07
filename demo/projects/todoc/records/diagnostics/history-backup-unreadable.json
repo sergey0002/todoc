@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Не удалось перечислить файлы журнала для резервной копии.",
+  "fix": "Проверьте права на `.todoc/history/`.",
   "relations": []
 }

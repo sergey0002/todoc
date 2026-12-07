@@ -17,7 +17,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У SKILL.md нет читаемого front matter.",
+  "fix": "SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML).",
   "relations": []
 }

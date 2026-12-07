@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запись — не объект с `record_id`.",
+  "fix": "Передайте JSON-объект записи с `record_id`, `entity_type` и полями схемы типа.",
   "relations": []
 }
