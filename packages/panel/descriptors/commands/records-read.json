@@ -7,6 +7,7 @@
   "title": "records read",
   "description": "Read one record and its source references.",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--id",

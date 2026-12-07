@@ -7,5 +7,6 @@
   "title": "state get",
   "description": "Прочитать переменную стейта (value: null — не установлена).",
   "kind": "read",
+  "window": false,
   "options": []
 }

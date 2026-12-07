@@ -8,6 +8,7 @@
   "title": "queues steps report",
   "description": "Отчёт факта по попытке, начатой до паузы/отмены (payload: attempt_id,",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--queue",

@@ -8,6 +8,7 @@
   "title": "docs flow render",
   "description": "Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений,",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--id",

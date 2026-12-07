@@ -7,6 +7,7 @@
   "title": "records undo-relation",
   "description": "Точечный откат ребра из ревизий журнала (preview по умолчанию).",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--id",

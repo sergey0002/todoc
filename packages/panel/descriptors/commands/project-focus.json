@@ -7,6 +7,7 @@
   "title": "project focus",
   "description": "Сменить фокус (проект записи по умолчанию) и добавить его в окно.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--preview",

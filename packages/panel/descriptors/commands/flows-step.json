@@ -7,6 +7,7 @@
   "title": "flows step",
   "description": "Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--id",

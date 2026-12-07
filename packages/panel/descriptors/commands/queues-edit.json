@@ -7,6 +7,7 @@
   "title": "queues edit",
   "description": "Изменить очередь структурированными операциями payload.ops (одна ревизия).",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--id",

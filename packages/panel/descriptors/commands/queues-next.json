@@ -7,6 +7,7 @@
   "title": "queues next",
   "description": "Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--id",

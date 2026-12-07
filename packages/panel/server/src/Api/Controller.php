@@ -103,7 +103,21 @@ final class Controller
     private function metaEnvelope(): array
     {
         $status = $this->bridge->run(['index', 'status'], ['window' => false]);
-        $digest = $status['data']['result']['corpus_digest'] ?? null;
+        $datasets = $status['data']['result']['datasets'] ?? null;
+        $digest = null;
+        if (is_array($datasets)) {
+            foreach ($datasets as $dataset) {
+                if (is_array($dataset) && ($dataset['current'] ?? false) === true
+                    && is_string($dataset['corpus_digest'] ?? null)) {
+                    $digest = $dataset['corpus_digest'];
+                    break;
+                }
+            }
+            if ($digest === null && is_array($datasets[0] ?? null)
+                && is_string($datasets[0]['corpus_digest'] ?? null)) {
+                $digest = $datasets[0]['corpus_digest'];
+            }
+        }
         return $this->wrap([
             'command' => 'panel.meta',
             'php' => PHP_VERSION,
@@ -237,8 +251,11 @@ final class Controller
             return;
         }
         /** @var array<string, mixed> $args */
+        // Окно per-command (BUG-097): дескриптор несёт window=true, если команда
+        // принимает --project (генератор парсит help); иначе окно не передаётся.
+        $window = ($descriptor['window'] ?? false) === true && $this->bridge->project() !== '';
         $argv = $this->buildOpArgv(['argv' => $descriptor['argv']], $args);
-        $result = $this->bridge->run($argv, ['window' => false]);
+        $result = $this->bridge->run($argv, ['window' => $window]);
         Response::json($result);
     }
 
@@ -595,7 +612,7 @@ final class Controller
      */
     private function countByType(array $argv, string $field): array
     {
-        $envelope = $this->bridge->run($argv, ['window' => true]);
+        $envelope = $this->bridge->run([...$argv, '--limit', '1000'], ['window' => true]);
         $items = $envelope['data']['result']['items'] ?? [];
         if (!is_array($items)) {
             return [];

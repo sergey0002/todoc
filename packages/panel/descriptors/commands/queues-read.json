@@ -7,6 +7,7 @@
   "title": "queues read",
   "description": "Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--id",

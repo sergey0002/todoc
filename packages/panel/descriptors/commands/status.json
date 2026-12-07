@@ -6,5 +6,6 @@
   "title": "status",
   "description": "Quick state snapshot (distinct from doctor).",
   "kind": "read",
+  "window": false,
   "options": []
 }

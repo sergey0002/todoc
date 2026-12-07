@@ -8,6 +8,7 @@
   "title": "docs flow walk",
   "description": "Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--id",

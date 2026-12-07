@@ -7,6 +7,7 @@
   "title": "skills attach",
   "description": "Диспетчер-скил todoc → одна точка входа для любого агента.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--to",

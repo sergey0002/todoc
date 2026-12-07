@@ -7,5 +7,6 @@
   "title": "project show",
   "description": "Текущее окно чтения: раскладка, фокус, активные проекты и источник (env,",
   "kind": "read",
+  "window": false,
   "options": []
 }

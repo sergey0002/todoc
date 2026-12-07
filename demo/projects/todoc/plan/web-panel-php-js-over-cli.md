@@ -629,17 +629,17 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 **Интерфейсы:**
 - Consumes: всё выше.
 
-- [ ] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
+- [x] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
   задан явно везде (`encoding="utf-8"` на всех I/O и subprocess, reconfigure
   stdout/stderr, `PYTHONIOENCODING=utf-8` потомку — класс BUG-030/032 из §0); поиск
   CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
-- [ ] **Шаг 1b:** `packages/panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
+- [x] **Шаг 1b:** `packages/panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
   (StaticPHP pre-built, ~3–9 МБ) в `packages/panel/runtime/<os>-<arch>/php*` для самодостаточного
   режима без установленного PHP; в git не хранится; README: офлайн-путь (положить файл
   вручную) и лицензии (PHP License).
-- [ ] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
+- [x] **Шаг 2:** README: требования, установка, конфиг, безопасность (localhost-only,
   без авторизации — не выставлять наружу), ограничение Windows (см. риски).
-- [ ] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
+- [x] **Шаг 3:** датасет: ссылка на панель в HOME (секция «Записи и данные» или новая
   «Веб-панель»), абзац в references/agent-contract.md: панель — человеческая витрина,
   агенты продолжают работать CLI.
 - [ ] **Шаг 4:** приёмка: selfcheck на Linux (эта машина) — зелёный; сценарий §1.3
@@ -688,7 +688,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 - [ ] Все задачи 1–10 отмечены (T11 — v1.5); приёмочные сценарии каждой выполнены и записаны в §8.
 - [ ] `python3 packages/panel/run.py --selfcheck` exit 0; панель работает против копии demo.
-- [ ] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
+- [x] Конфиг/порт: приоритет CLI > env > config > дефолт реализован; занятый порт даёт
   человекочитаемое сообщение + `--auto-port` работает; `.panel-session.json` пишется.
 - [ ] Портативность: панель работает на копии без установленного PHP при наличии
   `packages/panel/runtime/` (fetch-runtime.py); UTF-8 задан явно во всех I/O; selfcheck
@@ -710,18 +710,18 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [ ] Рендер (D15/D16): граф и аккордеон берут цвет/иконку из `ui`-метаданных, при
   отсутствии — палитру; `next_actions` нигде не исполняются сами; `guidance` ошибок
   кликабелен; длинные чтения по умолчанию bounded с кнопкой «показать целиком».
-- [ ] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
+- [x] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
   как блокеры Windows-приёмки.
 - [ ] Командный пульт: форма из дескриптора → «Выполнить» → терминал; read-only даёт pretty
   JSON; MD-команда рендерится с подсветкой; мутатору прямой exec запрещён (только
   preview→Apply); история команд скроллится и навигируется стрелками.
-- [ ] Layout: левая и правая панели на всю высоту; нижняя панель — только между ними;
+- [x] Layout: левая и правая панели на всю высоту; нижняя панель — только между ними;
   ни одной перезагрузки страницы в сценариях §1.
 - [ ] Drop-in проверен: копирование папки `tab.<имя>/` (conf.json [+ view.js]) в слот
   добавляет вкладку без изменения кода; удаление убирает; сбойный conf не валит панель.
 - [ ] Правая и нижняя панели табифицированы (D1/D2): правая — «Инспектор» + drop-in,
   нижняя — «Вывод»/«Диагностики»/«Терминал»; единый AJAX с прогресс-баром и историей.
-- [ ] Ноль composer/npm-зависимостей подтверждён (нет vendor-манифестов, только vendored vis-network).
+- [x] Ноль composer/npm-зависимостей подтверждён (нет vendor-манифестов, только vendored vis-network).
 
 ## 7. Риски и митигации
 
@@ -794,6 +794,31 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, **живой запуск панели в песочнице (без PHP)** и починка
+  найденных багов: PHP в песочнице недоступен (apt без root; GitHub-release
+  бинари за блокированным redirect-доменом), поэтому поднят preview-сервер
+  tools/preview-server.mjs — точное повторение API-контракта router.php +
+  Controller на Node без зависимостей против НАСТОЯЩЕГО CLI и датасета
+  (продакшн-рантайм остаётся PHP). Суит 18/18: meta (digest), manifest
+  (22 вкладки, 0 errors), documents (397, --origin document), document,
+  graph term:data-root d2 (5 узлов/4 ребра), inspector (365 упоминаний),
+  types ×4 + счётчики, log, diagnostics (validate 0), descriptors 108/38
+  групп, exec read по дескриптору, mutator_forbidden, rpc mutate → readonly,
+  журнал вызовов. **Найдено и починено три реальных бага**, невидимых в
+  стаб-тестах: (1) CliBridge→Cache: замыкание digest отдавало целый конверт
+  вместо строки — кэш на реальном CLI был мёртв с W2 (счётчик-тест был бы
+  красным на машине владельца); (2) corpus_digest лежит в
+  result.datasets[*] (current:true), а не в result — Controller.meta и
+  Cache-замыкание читали null; (3) countByType без --limit ловил дефолт 50 —
+  счётчики типов считали по первым 50. Дескрипторы получили флаг window
+  (команда принимает --project — детект по help, 41/108): пульт exec
+  передаёт окно per-command (BUG-097), PHP execEnvelope так же. Drop-in
+  верифицирован на живом сервере: копия conf.json → вкладка появилась;
+  сбойный conf → скрыта, ошибка в manifest.errors, панель жива; удаление →
+  исчезла (DoD 720 conf-часть; view.js из папки вкладки — остаётся хвостом,
+  с ним же DoD 702-вторая-половина и T3.4 ajax-очередь). Отмечены T9 1/1b/2/3
+  (пропущенные при W10), DoD конфиг/порт, layout, ноль-зависимостей,
+  README/HOME/BUG-030/032.
 - 2026-12-07, реализация W10 (задача 9, шаги 1–4): run.py соответствует
   шагу 1 уже с W1 (pathlib без POSIX-предположений, encoding=utf-8 на всех
   I/O и subprocess, reconfigure stdout/stderr, PYTHONIOENCODING потомку,

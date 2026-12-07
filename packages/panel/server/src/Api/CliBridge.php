@@ -230,9 +230,22 @@ final class CliBridge
         if ($this->cache === null) {
             return null;
         }
-        $digest = $this->cache->digest(
-            fn (): array => $this->exec($this->buildArgv(['index', 'status'], false)),
-        );
+        $digest = $this->cache->digest(function (): ?string {
+            $status = $this->exec($this->buildArgv(['index', 'status'], false));
+            // Настоящий CLI: corpus_digest в result.datasets[*] (current:true).
+            $datasets = $status['data']['result']['datasets'] ?? null;
+            if (!is_array($datasets)) {
+                return null;
+            }
+            foreach ($datasets as $dataset) {
+                if (is_array($dataset) && ($dataset['current'] ?? false) === true
+                    && is_string($dataset['corpus_digest'] ?? null)) {
+                    return $dataset['corpus_digest'];
+                }
+            }
+            return is_array($datasets[0] ?? null) && is_string($datasets[0]['corpus_digest'] ?? null)
+                ? $datasets[0]['corpus_digest'] : null;
+        });
         if (!is_string($digest) || $digest === '') {
             return null;
         }

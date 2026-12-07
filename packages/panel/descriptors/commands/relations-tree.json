@@ -7,6 +7,7 @@
   "title": "relations tree",
   "description": "Return a page of relation traversal with ancestor context.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--from",

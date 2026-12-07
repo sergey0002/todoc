@@ -6,6 +6,7 @@
   "title": "timeline",
   "description": "List journal events and fact intervals in chronological order.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--as-of",

@@ -7,6 +7,7 @@
   "title": "project add",
   "description": "Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--preview",

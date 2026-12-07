@@ -7,6 +7,7 @@
   "title": "trace clear",
   "description": "Review-first removal of operational log and rotated backups.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--global",

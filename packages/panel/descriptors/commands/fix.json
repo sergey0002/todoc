@@ -6,6 +6,7 @@
   "title": "fix",
   "description": "Preview/apply a supported fix (review-first).",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--diagnostic",

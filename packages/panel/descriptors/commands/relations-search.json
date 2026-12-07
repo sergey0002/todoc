@@ -7,6 +7,7 @@
   "title": "relations search",
   "description": "Набор документов или записей и всё, что с ними связано (связи, упоминания,",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--from",

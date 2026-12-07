@@ -7,6 +7,7 @@
   "title": "history gc",
   "description": "Удаляет события и снимки согласно плану очистки.",
   "kind": "mutate",
+  "window": false,
   "options": [
     {
       "name": "--keep-objects",

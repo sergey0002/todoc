@@ -8,6 +8,7 @@
   "title": "queues steps decide",
   "description": "Решение по инциденту этапа: route | retry | stop (payload: incident_id,",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--queue",

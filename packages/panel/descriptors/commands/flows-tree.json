@@ -7,6 +7,7 @@
   "title": "flows tree",
   "description": "Оглавление агентных флоу: что делает каждый и когда применять (по пути).",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--within",

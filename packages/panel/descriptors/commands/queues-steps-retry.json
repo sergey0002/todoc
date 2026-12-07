@@ -8,6 +8,7 @@
   "title": "queues steps retry",
   "description": "Повторить failed/cancelled этап (payload: expected_status, reason,",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--queue",

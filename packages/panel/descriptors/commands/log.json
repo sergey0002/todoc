@@ -6,6 +6,7 @@
   "title": "log",
   "description": "List matching history events in reverse journal order.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--path",

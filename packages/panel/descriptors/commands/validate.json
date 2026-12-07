@@ -6,6 +6,7 @@
   "title": "validate",
   "description": "Detailed file/rule/location report.",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--all",

@@ -6,6 +6,7 @@
   "title": "folderize",
   "description": "Превратить документ или запись в одноимённую папку с .config.json (preview →",
   "kind": "mutate",
+  "window": true,
   "options": [
     {
       "name": "--path",

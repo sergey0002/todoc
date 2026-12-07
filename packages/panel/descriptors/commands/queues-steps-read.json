@@ -8,6 +8,7 @@
   "title": "queues steps read",
   "description": "Этап: определение, вычисленный статус, блокеры, последняя попытка,",
   "kind": "read",
+  "window": false,
   "options": [
     {
       "name": "--queue",

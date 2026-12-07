@@ -7,5 +7,6 @@
   "title": "change show",
   "description": "Запись изменения и её дельты.",
   "kind": "read",
+  "window": false,
   "options": []
 }

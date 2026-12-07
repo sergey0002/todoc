@@ -6,6 +6,7 @@
   "title": "tree",
   "description": "Дерево по типам: только папки и файлы нужных типов, промежуточные папки",
   "kind": "read",
+  "window": true,
   "options": [
     {
       "name": "--within",
