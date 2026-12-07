@@ -6,12 +6,19 @@ lang: ru
 created: 2026-12-07
 updated: 2026-12-07
 status: "active"
-status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Удаление exports/ решено владельцем («Удалить файлы и тип»)"
-tags: ["plan", "sdd", "spec", "code-map", "state", "traceability", "relations", "agent-docs"]
+status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Редакция 4 — «в заметки неподтверждённые переходят, notes — это новый тип папки и файла»; план приведён к скилу todoc-plan (идея, derived_from, covers). Удаление exports/ решено владельцем («Удалить файлы и тип»)"
+tags: ["plan", "sdd", "spec", "code-map", "state", "notes", "traceability", "agent-docs"]
+derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Предложение@sha256:747587ce9e694cbed57f7eeee9e8032ba7c6184018e57a13eaada6aeb9928385"]
+covers: ["doc:projects/todoc/ideas/agent-code-orientation.md"]
 related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]", "[[agent-contract]]", "[[constitution]]"]
 ---
 
-# Система ориентации агента в коде и продукте — план (редакция 3)
+# Система ориентации агента в коде и продукте — план (редакция 4)
+
+**Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
+**Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
+14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
+только по фразе владельца (скил `todoc-transitions`).
 
 > **Исполнителю (агенту):** план самодостаточен. Основание —
 > [ресёрч](../.research/agent-friendly-product-spec-formats.md) (§4, §4.1) и документы самого
@@ -62,10 +69,19 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | П7 | Новое поведение — через план; в `state` оно попадает только применённой после кода дельтой `change` (§4.9) | выведено из флоу и движка `change` |
 | В1 | Спеки живут в `state/<capability>/spec.md`; тип папки `specs` выводится из оборота | рекомендация, принята по умолчанию |
 | В2 | `competitive-analysis` → `.research/`; `constitution` → `constitution/`; `implementation-plan` → `archive/plan/` только по фразе владельца | рекомендация, принята по умолчанию |
-| В3 | Не подтверждённое кодом при сверке → в идею или план, если нужно продукту; иначе удаляется со строкой в аудите | рекомендация, принята по умолчанию |
+| В3 | **Не подтверждённое кодом переходит в заметки** `notes/` (новый тип папки `notes` и тип файла `note`, §4.3.1). Нужное продукту, но ещё не реализованное становится идеей | владелец: «в заметки неподтверждённые переходят, notes — новый тип папки и файла» |
 | В4 | Скил `todoc-navigate` — короткий, только рецепты CLI из §4.2 | рекомендация, принята по умолчанию |
 
-Решения В1–В4 владелец может отменить до старта задачи 1.
+Решения В1, В2 и В4 владелец может отменить до старта задачи 1.
+
+**Маршрут по скилу `todoc-plan`.** Идея одна, но со сквозными развилками: поля fm (`verified`,
+`relations:`, `claim`), имена типов (`audit`, `note`, связи v2), флаги CLI (`--edge-type`,
+`--from-path`), правила валидатора. По скилу это маршрут `Full Portfolio`:
+1. `bmad-architecture-spine` — решения AD-n из §4;
+2. `bmad-slice-roadmap` — волны из задач §5;
+3. `bmad-wave-plan` — план ближайшей волны.
+
+Этот документ — исходный материал для них. Маршрут выбирает владелец (вопрос в идее).
 
 ## 1. Критерии успеха
 
@@ -173,6 +189,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | `idea` | `ideas/`, `ideas/<slug>/` | `idea` | `captured`, `planned`, `in_progress` | что можно сделать потом |
 | `plan` | `plan/`, `ideas/<slug>/plan/` | `plan`, `after_plan`, `roadmap` | `active`, `in_progress`, `deferred` | что утверждено к переходу |
 | `state` | `state/` и всё под ним | `state_doc`, `spec_doc`, `architecture_doc` | `active`, `deprecated` | как работает **сейчас** |
+| `notes` (**новый как полноценный тип**) | `notes/` на любой глубине | `note` | `open`, `verified`, `refuted`, `promoted` (закрытые → `archive/`) | что утверждается, но **не подтверждено** кодом |
 | `research` | `.research/` | `research_report`, `research_note`, `competitive_analysis` | любые | что известно снаружи |
 | `audit` (**новый**) | `audits/` на любой глубине | `audit_report` | `active`, `done` | совпадает ли факт с кодом |
 | `archive` | `archive/` | любые | терминальные | что закрыто |
@@ -207,6 +224,52 @@ projects/<slug>/state/
 - `## Действия`.
 
 Старый формат (P0/P1/P2) остаётся допустимым через `any_of_sections`.
+
+#### 4.3.1. Заметки `notes/` и тип `note`
+
+Заметка — **одно** неподтверждённое утверждение или наблюдение. Сюда попадает всё, что сверка
+выносит из `state`, спек и записей, а также непроверенные факты из чатов, Jira и исследований.
+
+```markdown
+---
+doc_type: note
+status: open                          # open | verified | refuted | promoted
+claim: "`docs move` применяет перенос по `--if-plan-hash`"
+source: "doc:projects/todoc/specs/move-folderize/spec.md#requirement-req-001"   # документ, аудит, чат, код
+scope: ["capability:todoc-move-folderize", "cli_command:todoc-docs-move"]
+verify_by: "проба `docs move --apply --if-plan-hash …` + чтение `todoc.cli.docs_move`"
+found_in: "doc:projects/todoc/audits/state-verification-2026-12.md"
+---
+# Заметка: <утверждение коротко>
+
+## Утверждение
+## Почему не подтверждено
+## Как проверить
+## Итог                                 # заполняется при закрытии
+```
+
+Переходы (скил `todoc-transitions`):
+
+| Итог проверки | Статус | Что дальше |
+|---|---|---|
+| Подтверждено кодом | `verified` | строка аудита → правка `state` (§4.9, строка «аудит»); заметка → `archive/` |
+| Опровергнуто | `refuted` | основание в «Итог»; при необходимости — исправление источника; → `archive/` |
+| Не реализовано, но нужно продукту | `promoted` | `docs new --doc-type idea` с ребром `derived_from` на заметку; → `archive/` |
+
+Правила валидатора:
+- в `notes/` только `note` (`allowed_doc_types`);
+- у заметки обязательны `claim`, `source` и `verify_by` (`note.fields_missing`);
+- `verified`, `refuted` и `promoted` требуют заполненный раздел «Итог» (`note.outcome_missing`);
+- на заметку нельзя ссылаться ребром `implemented_by` или `verified_by`: неподтверждённое не
+  становится нормой (`relation.condition_failed`).
+
+Текущее содержимое `notes/` todoc — не заметки в этом смысле. Его нужно перенести до включения
+`allowed_doc_types`:
+- `agent-contract.md` и `how-to-read-this-demo.md` — в `guides/` (`doc_type: guide`);
+- `token-economy.md` — в `.research/`;
+- `unified-cli-release.md` — в `reports/` (`release_note`).
+
+Перенос идёт через `docs move`, ссылки переписываются. Направления — рекомендация, решает владелец.
 
 ADR остаются в `adr/`: решения — история с `supersedes`, а не факт AS-IS. Пользовательские
 документы `user/` описывают использование; их примеры проверяет doctest-харнесс.
@@ -401,7 +464,7 @@ relations:
 | M7 | У каждой настройки есть `effect` | `map.config_effect_missing` |
 | M8 | Каждый `test_suite` несёт хотя бы один маркер `req` | `map.test_unlinked` |
 | M9 | Каждый модуль реализует хотя бы одно требование (прямо или через команду, которая его вызывает) | `map.module_unspecified` |
-| M10 | Всё под `state` проверено (§4.3) | `state.unverified_status`, `state.unverified` |
+| M10 | Всё под `state` проверено (§4.3); неподтверждённое лежит в `notes/` (§4.3.1) | `state.unverified_status`, `state.unverified`, `note.fields_missing`, `note.outcome_missing` |
 | M11 | Импорты соблюдают `layers.json` | `architecture.layer_violation` |
 | M12 | Ссылки на код в ручных полях существуют: `term.code_names`, имена в `extension`, `targets` | `map.code_name_missing` |
 
@@ -431,6 +494,7 @@ relations:
 |---|---|---|
 | Новая или изменённая функция | `dev-lifecycle` «фича»: идея → план (`covers:` — затронутые capability и требования) → `change open` → TO-BE-требования **дельтами** `## ADDED/MODIFIED/REMOVED: Requirement: <id>` на `state/<cap>/spec.md` со статусом `proposed` → `task-exec` (код, тесты с маркером нового `rev`) → `doc-sync` → `change validate` → `change apply` → записи `requirement`: `rev+1`, `active`, `verified` → `change verify` + `validate` (M1–M12) → закрытие по фразе → `change archive` | только применённая после кода дельта |
 | Баг: код разошёлся со `state` | баг-репорт (`affects` → модуль) → фикс кода и теста → авто-закрытие репорта | ничего: `state` уже прав |
+| Утверждение не подтверждено кодом | заметка `note` (`open`) в `notes/` с `claim`, `source`, `verify_by` → проверка → `verified` (в `state` через аудит) / `refuted` / `promoted` (в идею) | ничего до подтверждения |
 | Аудит: `state` разошёлся с кодом | находка в `audit_report` → прямая правка `state` + `sync`; `verified.audit` указывает на аудит; смысл поменялся → `rev+1` | исправленный факт |
 | Рефакторинг без изменения поведения | `dev-lifecycle` «микро»: `task-exec` → `doc-sync` (факты, якоря, смысловые поля модулей) | при необходимости — `targets` и `layers.json` |
 
@@ -469,7 +533,7 @@ relations:
 | Файл | Изменение | Задача |
 |---|---|---|
 | `src/todoc/cli.py` (`interop export`); `doc_types/export/`; `projects/*/exports/` | stdout по умолчанию; удалить | 0 |
-| `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `dir_types/*`, `rules/*` | `allowed_doc_types`, тип `audit`, зарезервированные `ideas`/`audits`, описания | 1 |
+| `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `dir_types/*`, `rules/*` | `allowed_doc_types`, типы `audit` и `notes`, полноценный `doc_type: note` (`doc_types/note/`), зарезервированные `ideas`/`audits`/`notes`, описания | 1 |
 | `tools/gen_code_docs.py` (`modules`, `commands`, `diagnostics`, `config`, `tests`) | факты v2 (§4.4) | 2 |
 | `entity_types/{code_module,cli_command,diagnostic_code,config_option,test_suite}/schema.json` | поля фактов v2, ручные `extension`, `verified` | 2, 4 |
 | `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
@@ -515,12 +579,15 @@ relations:
   - JSON-записи не ограничиваются.
 - [ ] `descriptors.py` (`allowed_doc_types`), проверка в валидаторе.
 - [ ] `config.py`: зарезервированные `ideas`/`audits`, описания по §4.3, `init_dataset`.
+- [ ] Тип папки `notes` (зарезервированный, `notes/` на любой глубине) и полноценный `doc_type: note`:
+      поля, секции, статусы, промпты create/edit/close, проверки `note.*` (§4.3.1).
 - [ ] Демо: описатели и правила, `audit_report` по §4.3.
 - [ ] Перенос нарушителей:
   - не-планы из `plan/` — по В2;
   - аудиты — в `audits/` и `archive/audits/`;
   - `state/15-benchmark` → `audits/benchmark.md`;
-  - `user/explanation/*` → новый `doc_type: explanation`.
+  - `user/explanation/*` → новый `doc_type: explanation`;
+  - текущие `notes/*` todoc → `guides/`, `.research/`, `reports/` (§4.3.1).
 - [ ] Гейт, коммит.
 
 ### Задача 2. Факты v2 в генераторе
@@ -581,7 +648,8 @@ relations:
   2. Проверить команды пробой CLI.
   3. Найти тесты.
   4. Каждое требование:
-     - подтвердить, исправить (как `--if-plan-hash` → `--if-hash`) или убрать по В3;
+     - подтвердить; исправить (как `--if-plan-hash` → `--if-hash`); не подтверждённое — в
+       заметку `notes/` по В3 (`claim`, `source`, `verify_by`);
      - переписать спеку в v3 руками;
      - перенести её в `state/<cap>/spec.md`;
      - записи `requirement` v2 (`rev: 1`, `active`, `verified`, `implemented_by`).
@@ -595,7 +663,7 @@ relations:
   | `04`–`10`, `12`, `17`, `18` | поведение — в спеки своих capability, сквозное — `state_doc` |
   | `11-known-issues` | удалить: реестр отдаёт `docs list --doc-type bug_report` |
   | `13-demo-dataset`, `14-glossary` | оставить после сверки; термины получают `code_names` |
-  | `16-leftovers-report` | TO-BE → идеи или планы (В3), документ удалить |
+  | `16-leftovers-report` | TO-BE → идеи (если в плане продукта) или заметки (если не проверено), документ удалить |
   | `19-interop-exports` | после задачи 0 переписать и сверить |
 
 - [ ] Якоря `derived_from` у всего под `state`; включить M10 и проверки задачи 4. `stale` = 0.
@@ -640,7 +708,9 @@ relations:
   - `todoc-plan` — дельты требований;
   - `todoc-transitions` — закрытие только после `state-apply`;
   - `code-docs-maintainer` — факты v2 и смысловой слой;
-  - новый `todoc-navigate` — рецепты Q1–Q16.
+  - новый `todoc-navigate` — рецепты Q1–Q16;
+  - `todoc-capture` — маршрут «заметка» ведёт в `notes/` с `claim`/`source`/`verify_by`;
+  - `todoc-transitions` — переходы заметки (§4.3.1).
 - [ ] `notes/agent-contract.md`: раздел «Навигация по коду» со ссылкой на скил.
 - [ ] Пилот: одна реальная фича todoc по новому пути. Гейт, коммит.
 
@@ -694,3 +764,14 @@ relations:
 
   При подготовке найдены расхождения `state`/спек с кодом (§4.11). В1–В4 приняты по
   рекомендациям до решения владельца.
+- `2026-12-07` — **редакция 4**: «в заметки неподтверждённые переходят, notes — это новый тип
+  папки и файла».
+  - В3 заменён: неподтверждённое уходит в заметки `notes/`, контракт заметки описан в §4.3.1.
+  - План приведён к скилу `todoc-plan`:
+    - проверены дубли (`docs search --doc-type idea`);
+    - создана идея `ideas/agent-code-orientation.md` (`captured`);
+    - у плана появились шапка «Спека», `derived_from` с якорем на «Предложение» и `covers`;
+    - шаг 0 нашёл пересечение с `code-documentation-sdd` — его открытые пункты поглощены.
+  - Маршрут `Full Portfolio` предложен владельцу.
+  - Идея перейдёт в `planned` только после утверждения плана (скил `todoc-plan`, флоу
+    `dev-lifecycle`, шаг `mark-planned`).

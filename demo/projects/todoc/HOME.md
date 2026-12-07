@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1562 | 1083 |
+| проект `todoc` | 1563 | 1083 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1904** | **1322** |
+| **весь `demo/`** (`todoc status`) | **1905** | **1322** |
 
 | Показатель | Значение |
 |---|---|
@@ -251,6 +251,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [`todoc tree` — типизированная проекция дерева в CLI со схлопыванием промежуточных папок](archive/ideas/typed-tree-projection.md) — выборка в директории по `--dir-type`, `--doc-type`, `--entity-type`, `--format` через `|` со сжатием папок других типов и сохранением иерархии (`--within` / `--lineage-for`). **Реализована** (fm done, план [typed-tree-implementation](archive/plan/typed-tree-implementation.md), 2026-12-02).
 - [Унифицированная команда поиска связанных сущностей (набор + подробность + глубина)](archive/ideas/unified-related-entities-search.md) — один вызов: набор документов или записей и все связанные сущности с фильтрами типов, подробностью и глубиной; учитывает `related` и `covers`. **Реализована** (fm done, 2026-12-02; [план из 3 задач](archive/plan/related-search-implementation.md) исполнен): команда `todoc relations search` — набор по `--from` или фильтрам, рёбра из связей записей, упоминаний, `related` и `covers`, подробность, глубина, граф или дерево.
 - [Переключаемые драйверы хранения кэша поиска и истории (`SQLite + FTS5 BM25` vs `JSON`/`JSONL`)](ideas/sqlite-storage-drivers.md) — раздельные БД `index.sqlite` (инкрементальный кэш `O(Δ)`, `FTS5 bm25()` + стемминг `RU+EN`, ранжирование выборок `-q ... --sort relevance --limit 100`) и `history.sqlite` с независимым переключением контуров. **Зафиксирована** (fm captured, 2026-11-26).
+- [Система ориентации агента в коде и продукте (карта кода, проверенный `state`, заметки `notes/` для неподтверждённого)](ideas/agent-code-orientation.md) — факты кода генератором, смысл руками со сверкой, 16 вопросов агента с рецептами CLI, 12 правил полноты; план — [agent-friendly-product-spec](plan/agent-friendly-product-spec.md). **Зафиксирована** (fm captured, 2026-12-07).
 - [Отключаемые правила харнеса (`doc_type: rules`, `enable`/`disable` и фильтр `--include-disabled`)](ideas/toggleable-rules.md) — замыкание триады `skills + flows + rules`: тип файла и папки `rules` с переключателем `enabled: true|false` и скрытием отключённых правил/флоу/скилов во всех CLI-выборках без спецфлага. **Зафиксирована** (fm captured, 2026-11-26).
 - [Мульти-проектное рабочее пространство (`projects/*`, системный проект `core` и параллельный скоуп CLI через `state.json`)](archive/ideas/multi-project-workspace.md) — единая структура `projects/<slug>/` с всегда доступным на чтение ядром `projects/core/`, параллельной работой над связкой проектов (`context.projects = "core|billing|auth"`), каскадным харнесом и разбором 12 архитектурных подводных камней. **Зафиксирована** (fm captured, 2026-11-26).
 - [CLI-команды волнового планирования (`todoc stale anchor/reanchor`, `todoc plan portfolio` и пакетный `todoc plan bind`)](archive/ideas/wave-planning-cli-helpers.md) — детерминированная механика якорей свежести, рентгена сирот/дублей/файловых коллизий волн, секционных правок `docs edit` и сверки `git diff → state/`. **Реализована** (fm done, план [bmad-wave-planning-skills](archive/plan/bmad-wave-planning-skills.md) закрыт; явное подтверждение пользователя 2026-12-02).
