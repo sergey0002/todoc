@@ -38,9 +38,10 @@ export async function get(route, params = {}) {
  * POST /api/rpc {tab, op, params?, token?}.
  * Мутации: первый вызов без token → preview c panel.token; apply — с token.
  */
-export async function rpc(tab, op, params = {}, token = null) {
+export async function rpc(tab, op, params = {}, token = null, patch = null) {
   const body = { tab, op, params };
   if (token) body.token = token;
+  if (patch) body.patch = patch;
   let response;
   try {
     response = await fetch(`${API}/rpc`, {

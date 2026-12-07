@@ -53,7 +53,16 @@ python3 packages/panel/run.py --selfcheck
       заглушка D15); IDE-лейаут 5 слотов; стартовые вкладки `tabs/` (22 conf.json:
       top.header, left.entities + 12 детей, 4 центральных, inspector, 3 нижних);
       гейт вкладок `tests/python/tab_confs_gate.py`.
-- [ ] Дальше — по плану §11: W4 обзор/редактор D14 → W5 граф → W6 история → …
+- [x] **W4** — обзор и редактор (D14): `selection.js` (хук selection.changed,
+      D8), `views/overview.js` (bounded read --budget 2000, честный truncated +
+      «показать целиком», markdown-lite, кликабельные связи), `views/editor.js`
+      (textarea → LCS-дифф → patch-ops → preview `--save-plan` → Apply
+      `plan apply`, CAS по hash; записи — {metadata:[…]} через records edit;
+      теги отдельной формой; честные read-only причины), `views/list.js` /
+      `views/types.js`, `difftool.js` (LCS → ops CLI, round-trip верифицирован
+      реальным CLI); центральные табы с underline; rpc принимает `patch` →
+      временный `--patch-file` вне датасета (путь от клиента не trust).
+- [ ] Дальше — по плану §11: W5 граф vis-network → W6 история → W7 инспектор → …
 
 ## Тесты
 

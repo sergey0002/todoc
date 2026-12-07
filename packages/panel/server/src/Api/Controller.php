@@ -263,15 +263,48 @@ final class Controller
         }
         $params = is_array($body['params'] ?? null) ? $body['params'] : [];
         $token = is_string($body['token'] ?? null) ? $body['token'] : null;
+        // Тело патча (D14): {ops:[...]} для line-правок, {metadata:[...]} для
+        // полей записи; сервер пишет его во временный файл вне датасета и
+        // подставляет --patch-file (мутации никогда не принимают путь от клиента).
+        $patch = $body['patch'] ?? null;
+        if (is_array($patch) && $op['kind'] === 'mutate') {
+            $patchFile = $this->writePatchFile($patch);
+            unset($params['--patch-file'], $params['patch-file']);
+            $params['--patch-file'] = $patchFile;
+        }
 
         if ($op['kind'] === 'mutate') {
-            $envelope = $this->mutateEnvelope($op, $params, $token);
+            try {
+                $envelope = $this->mutateEnvelope($op, $params, $token);
+            } finally {
+                if (isset($patchFile) && is_string($patchFile) && is_file($patchFile)) {
+                    @unlink($patchFile);
+                }
+            }
             Response::json($envelope);
             return;
         }
         $argv = $this->buildOpArgv($op, $params);
         $result = $this->bridge->run($argv, ['window' => $op['window']]);
         Response::json($result);
+    }
+
+    /**
+     * Патч во временный файл вне датасета (sys-темп); возвращает путь.
+     *
+     * @param array<string, mixed> $patch
+     */
+    private function writePatchFile(array $patch): string
+    {
+        $raw = json_encode($patch, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if (!is_string($raw)) {
+            throw new PanelException('panel.patch_invalid', 'Патч не сериализуется в JSON', 400);
+        }
+        $file = (string) tempnam(sys_get_temp_dir(), 'panel-patch-');
+        if (@file_put_contents($file, $raw) === false) {
+            throw new PanelException('panel.patch_unwritable', 'Временный файл патча не записан', 500);
+        }
+        return $file;
     }
 
     /**
