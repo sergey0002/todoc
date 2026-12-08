@@ -23,7 +23,7 @@ status: "active"
 - Создан: 2026-12-08
 - Идентификатор: `doc:projects/core/harness/agents/orchestrator.md`
 
-Роль субагента команды (флоу `agent_flow:team-task`). Конфиг агента Kilo собирает `tools/gen_kilo_agents.py` из шапки и разделов этого документа.
+Главный агент команды (флоу `agent_flow:team-task`). Конфиг агента Kilo собирает `tools/gen_kilo_agents.py` из шапки и разделов этого документа.
 
 ## Роль
 
