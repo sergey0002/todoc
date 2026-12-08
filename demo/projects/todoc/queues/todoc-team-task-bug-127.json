@@ -5,9 +5,9 @@
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
   "status": "in_progress",
-  "revision": 20,
+  "revision": 22,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:48:31Z",
+  "updated": "2026-12-08T20:49:27Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -490,8 +490,42 @@
           "node_id": "accept"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-6269c509c99f1c9f",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:49:11Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:49:27Z",
+              "result": {
+                "summary": "Приёмка: итоги этапов сверены с планом по evidence_refs. Критерии §1: 1 — test_record_twin_does_not_block_move зелёный; 2 — test_ambiguity_message_names_link и test_reference_and_ambiguity зелёные; 3 — перенос constitution --preview ok:true (до исправления move.wikilink_ambiguous), критерий исправлен на constitution, agent-contract упирается в отдельный BUG-129 (§8 плана). DoD: шаги отмечены, покрытие 100 %, ревью APPROVE, validate 0, stale 0, проба bug_acceptance BUG-127 fixed. Статус плана done ставит человек.",
+                "evidence_refs": [
+                  {
+                    "kind": "record",
+                    "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -879,6 +913,37 @@
         "status": "done",
         "queue_id": "work_queue:todoc-team-task-bug-127",
         "revision": 20,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "accept-start-cd1f66dd",
+      "request_digest": "sha256:de5a9e39186160609a155d30ffb0ae977895990085d125abcb278b8f174aada0",
+      "plan_hash": "250dc89a7a939ee1d47cfb6b46994e2638c64b317289a94e90e4a57040a22997",
+      "revision": 21,
+      "change_id": "queue:cbdea8af72989449514ba4c989b4ece6",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-6269c509c99f1c9f",
+        "node_id": "accept",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 21,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "accept-done-2a763aaa",
+      "request_digest": "sha256:6d91b4314bc5b0138f81ae0391e66e9850dda1db4c01bf1db9540f91549da9c9",
+      "plan_hash": "7a037fb3574141dccf75214008985282fa76515ecf7e06d61de25824b7d91517",
+      "revision": 22,
+      "change_id": "queue:b5b75a34ee1f707deb77ebe64a52973a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "accept",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 22,
         "queue_status": "in_progress"
       }
     }
