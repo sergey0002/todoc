@@ -14,6 +14,9 @@ final class CliBridge
     private array $pendingMutations = [];
     private int $tokenSeq = 0;
 
+    /** Статус кэша последнего run(): off | bypassed | miss | hit (план cli-freshness). */
+    private string $lastCacheStatus = 'off';
+
     /**
      * @param list<string> $cliCommand путь к CLI (tools/todoc или python -m todoc)
      * @param string $root корень датасета
@@ -49,22 +52,39 @@ final class CliBridge
         if ($isMutation && $this->readonly) {
             throw PanelException::readonly();
         }
+        // Статус кэша этого вызова: off (кэш не настроен) / bypassed (fresh или
+        // мутация) / miss / hit — попадает в panel.cache конверта.
+        if ($this->cache === null) {
+            $this->lastCacheStatus = 'off';
+        } elseif (!$useCache || $isMutation) {
+            $this->lastCacheStatus = 'bypassed';
+        } else {
+            $this->lastCacheStatus = 'miss';
+        }
         $full = $this->buildArgv($argv, $window);
         $key = ($useCache && !$isMutation) ? $this->cacheKey($full) : null;
         if ($key !== null) {
             $hit = $this->cache?->get($key);
             if ($hit !== null) {
+                $this->lastCacheStatus = 'hit';
+                $hit['panel'] = ($hit['panel'] ?? []) + ['cache' => 'hit'];
                 return $hit;
             }
         }
         $envelope = $this->exec($full);
-        $envelope['panel'] = ($envelope['panel'] ?? []) + ['window' => $window];
+        $envelope['panel'] = ($envelope['panel'] ?? []) + ['window' => $window, 'cache' => $this->lastCacheStatus];
         if ($isMutation && $this->cache !== null) {
             $this->cache->clear();
         } elseif ($key !== null && ($envelope['ok'] ?? false)) {
             $this->cache?->set($key, $envelope);
         }
         return $envelope;
+    }
+
+    /** Статус кэша последнего run(): off | bypassed | miss | hit. */
+    public function cacheStatus(): string
+    {
+        return $this->lastCacheStatus;
     }
 
     /**

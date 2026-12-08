@@ -21,6 +21,9 @@ echo "== python: статический гейт покрытия PHP-кода (
 echo "== python: гейт вкладок-плагинов (W3): tabs/*/tab.*/conf.json существует и валиден =="
 "$PY" "$HERE/python/tab_confs_gate.py"
 
+echo "== python: гейт оболочки (css-грид слотов, index.html ↔ boot.js) =="
+"$PY" "$HERE/python/css_gate.py"
+
 echo "== python: гейт дескрипторов команд (W9/T10, D12) =="
 "$PY" "$HERE/python/descriptor_gate.py"
 

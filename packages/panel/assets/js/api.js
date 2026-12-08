@@ -46,12 +46,14 @@ async function viaQueue({ label, tab, slot, url, init }) {
   });
 }
 
-/** GET /api/<route>?params → {envelope, diagnostics}. Бросает только на сетевой сбой. */
-export function get(route, params = {}) {
+/** GET /api/<route>?params → {envelope, diagnostics}.
+ *  opts.fresh — обход серверного кэша чтений на этот вызов (panel.cache=bypassed). */
+export function get(route, params = {}, opts = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== '') query.set(key, String(value));
   }
+  if (opts.fresh === true) query.set('fresh', '1');
   const qs = query.toString();
   return viaQueue({
     label: `GET ${route}`,

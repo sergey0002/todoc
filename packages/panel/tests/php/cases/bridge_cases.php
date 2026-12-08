@@ -133,6 +133,35 @@ test('CliBridge+Cache: повторное чтение из кэша, digest п�
     $t->ok(($third['data']['result']['n'] ?? 0) === 4, 'смена digest → пересборка (index status + docs read)');
 });
 
+test('CliBridge: статусы кэша panel.cache (off/bypassed/miss/hit) и cacheStatus()', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::cacheStatus');
+    $tmpRoot = tmpDir('panel-root3');
+    $cacheDir = tmpDir('panel-cache3');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    file_put_contents($tmpRoot . '/.todoc/index/CURRENT.json', '{"generation":1}');
+    $counterFile = tmpDir('panel-counter3') . '/counter';
+    putenv('STUB_MODE=counter');
+    putenv('STUB_COUNTER=' . $counterFile);
+    putenv('STUB_DIGEST=d1');
+    // Без Cache → off
+    $bare = new CliBridge(stubCli(), $tmpRoot, '', false, 20);
+    $bareRun = $bare->run(['docs', 'read']);
+    $t->ok(($bareRun['panel']['cache'] ?? '') === 'off', 'без Cache: panel.cache=off');
+    $t->ok($bare->cacheStatus() === 'off', 'cacheStatus()=off');
+    // С Cache: miss → hit → bypassed
+    $bridge = new CliBridge(stubCli(), $tmpRoot, '', false, 20, new Cache($tmpRoot, $cacheDir));
+    $first = $bridge->run(['docs', 'read']);
+    $t->ok(($first['panel']['cache'] ?? '') === 'miss', 'первый вызов: panel.cache=miss');
+    $second = $bridge->run(['docs', 'read']);
+    $t->ok(($second['panel']['cache'] ?? '') === 'hit', 'второй вызов: panel.cache=hit (переопределён в кэш-копии)');
+    $t->ok($bridge->cacheStatus() === 'hit', 'cacheStatus()=hit');
+    $t->ok(counterRead($counterFile) === 3, 'после miss+hit: 3 exec-а (status+read; digest мемоизён по mtime — hit без exec)');
+    $fresh = $bridge->run(['docs', 'read'], ['cache' => false]);
+    $t->ok(($fresh['panel']['cache'] ?? '') === 'bypassed', 'cache=false: panel.cache=bypassed');
+    $t->ok(counterRead($counterFile) === 4, 'bypass: без key-статуса, только read=4');
+    $t->ok($bridge->cacheStatus() === 'bypassed', 'cacheStatus()=bypassed');
+});
+
 test('CliBridge: мутация минует кэш и сбрасывает его', function (T $t): void {
     $tmpRoot = tmpDir('panel-root2');
     $cacheDir = tmpDir('panel-cache2');
