@@ -33,7 +33,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 
 1. В копии демо документ с `doc_type: audit_report` в шапке, положенный руками в `projects/todoc/plan/`, после `sync --apply` есть в индексе (статус `synced`), а в ответе `sync` и в `validate --root <копия> --all` — ошибка `folder.doc_type_not_allowed` с `path` документа, `location.doc_type`, `location.dir_type`, `location.allowed` и `suggested_fixes[0].replacement` = готовая команда `todoc docs move --source <путь> --target <папка audits/…>/<имя> --preview`.
 2. `docs new --doc-type audit_report --path projects/todoc/plan/x.md --preview` и `docs move --source <аудит> --target projects/todoc/plan/<имя> --preview` возвращают `ok: true` и предупреждение `folder.doc_type_not_allowed` (severity `warning`) в `diagnostics` и в `guidance`; `--apply` с тем же `--if-hash` пишет файл (выход 0).
-3. Пока в базе есть такая ошибка, `docs move`, `folderize`, `history revert` переноса и `project migrate` не отказывают из-за неё (`move.baseline_invalid`, `move.validation_failed`, `migration.baseline_invalid` её не считают); ошибки других кодов блокируют, как раньше.
+3. Пока в базе есть такая ошибка, `docs move`, `folderize`, `revert` переноса и `project migrate-flat` не отказывают из-за неё (`move.baseline_invalid`, `move.validation_failed`, `migration.baseline_invalid` её не считают); ошибки других кодов блокируют, как раньше.
 4. `explain-path projects/todoc/audits` → `dir_type: audit`, `explain-path projects/todoc/ideas/<что угодно>/audits` → тоже `audit`; ответ про папку содержит `allowed_doc_types` (список или `null`). В новой базе (`todoc init`) правила `reserved-ideas`, `reserved-audits`, `reserved-notes` и описатели `idea`, `audit`, `notes` с `allowed_doc_types` по §4.3 созданы.
 5. Вид папки без `allowed_doc_types` ничего не ограничивает; JSON-записи (`entity_type`), документы в `archive/` и документы без `doc_type` в шапке (вид назначен правилом) не проверяются.
 6. Демо: `validate --root demo --all` = 0 (в том числе 0 `folder.doc_type_not_allowed`); `plan/` содержит только `plan`, `after_plan`, `roadmap`; бенчмарк — `audits/benchmark.md` (`audit_report`); объяснения `user/explanation/*` — `doc_type: explanation`; `tools/linkcheck.py` — 0 битых.
@@ -75,7 +75,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 | AD-9 | новый код с подсказкой в каталоге и тестом в том же коммите | Задача 1 | покрыт |
 | AD-24 | ошибка размещения не блокирует писателей; гейт и `validate` видят `error` | Задача 1 | покрыт |
 | AD-10 | командная строка и ответы — только добавлением | Задачи 2, 3 (`allowed_doc_types` в `explain-path` — новое поле) | покрыт |
-| Найдено при сборе | писатели (`docs move`, `folderize`, `history revert`, `project migrate`) отказывают при любой ошибке базы — с новой ошибкой они заблокировали бы и исправляющий перенос | Задача 1: общий фильтр блокирующих ошибок | покрыт |
+| Найдено при сборе | писатели (`docs move`, `folderize`, `revert` переноса, `project migrate-flat`) отказывают при любой ошибке базы — с новой ошибкой они заблокировали бы и исправляющий перенос | Задача 1: общий фильтр блокирующих ошибок | покрыт |
 | Найдено при сборе | у переносимых `constitution`, `competitive-analysis`, `implementation-plan`, `15-benchmark` есть записи-двойники `records/documents/*.json` (`source_path`); `docs move` может отказать `move.wikilink_ambiguous` (BUG-127) | Задача 5: обход и правка `source_path` | покрыт |
 | Найдено при сборе | папка навыка `harness/skills/coding/review/adr/` получает вид папки `adr` по имени | §2: у `adr` списка нет — не ограничивается; заметка в рисках | покрыт |
 
@@ -136,9 +136,13 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   `placement_diagnostics` для одного виртуального документа (путь, вид из `--doc-type` или
   шаблона, `dir_type` по `effective_dir_type` и папкам индекса, плюс папки, которые создаст
   запись — их вид разрешается правилами `resolve_type`) с `severity="warning"` и передаёт их в
-  `_emit_command_result(..., diagnostics=...)` и на предпросмотре, и на `--apply`. `docs move`
-  (`cli.py:6121-6150`) — берёт из `plan.diagnostics` диагностики этого кода для целевого пути и
-  отдаёт их с `severity: warning`. `guidance_for` (`output/guidance.py:15`) сам разрешает только
+  `_emit_command_result(..., diagnostics=...)` и на предпросмотре, и на `--apply`. `docs move`:
+  `MovePlan.diagnostics` сейчас — только находки переписывания ссылок и `pin_type`, а диагностики
+  виртуального состояния `validate_files` возвращает и выбрасывает; поэтому `plan_relocation`
+  (`move.py:141-192`) берёт из `virtual["diagnostics"]` записи `folder.doc_type_not_allowed` с
+  `path == target`, переводит в `severity: warning` и добавляет к `findings` (как
+  `move.pin_type_unavailable`); `plan_hash` от диагностик не зависит, `apply_move` (`move.py:292`)
+  предупреждение не блокирует; `docs_move` (`cli.py:6121-6150`) отдаёт их как сейчас. `guidance_for` (`output/guidance.py:15`) сам разрешает только
   ошибки, поэтому обе команды при наличии предупреждения передают
   `guidance=guidance_for(diags, codes=("folder.doc_type_not_allowed",))`; для этого
   `_emit_command_result` (`cli.py:1357`) получает необязательный параметр `guidance` (добавлением,
@@ -214,7 +218,8 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   - `test_foreign_type_reported_with_move_fix` — документы-словари: `projects/p/plan/a.md` с `attributes.doc_type="audit_report"`, папки `projects/p/plan` (`plan`), `projects/p/audits` (`audit`), описатели с `allowed_doc_types` → одна ошибка; `location.allowed == ["plan","after_plan","roadmap"]`; `suggested_fixes[0].replacement == "todoc docs move --source projects/p/plan/a.md --target projects/p/audits/a.md --preview"`;
   - `test_rule_assigned_type_not_checked` — тот же документ без `doc_type` в `attributes` (вид назначен правилом) → пусто;
   - `test_no_allowed_list_no_restriction`, `test_archived_skipped`, `test_record_skipped` (`entity_type` в документе);
-  - `test_suggest_same_project_nearest` — две папки `audits` в `projects/p` и `projects/q` → выбрана из `p`; нет подходящей → `suggested_fixes == []`, в `message` — виды папок, разрешающих вид;
+  - `test_suggest_flat_layout` — база без `projects/`: подсказка ищет по всему корню;
+  - `test_suggest_same_project_nearest` — две папки `audits` в `projects/p` и `projects/q` → выбрана из `p`; при двух подходящих в `p` — ближайшая по общему префиксу, затем короче путь, затем по алфавиту; нет подходящей → `suggested_fixes == []`, в `message` — виды папок, разрешающих вид;
   - `test_blocking_errors_filters_placement` — `[{code: folder.doc_type_not_allowed, severity: error}, {code: x, severity: error}]` → только второй.
   Run: `.venv/bin/python -m pytest tests/unit/test_placement.py -q` → FAIL (нет модуля).
 - [ ] **Шаг 2:** `placement.py` по §4; `KIND_FIELDS["dir_type"]` + проверка формы в `descriptor_diagnostics` (`config.invalid_schema`) с тестами в `tests/unit/test_placement.py` (`test_descriptor_allowed_doc_types_shape`: не список / пустая строка / повтор → `config.invalid_schema`; вид, которого нет в реестре, — без диагностики). Run: `tests/unit/test_placement.py tests/cli/test_type_assets_cli.py -q` → PASS.
@@ -222,16 +227,18 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   - `test_sync_accepts_and_reports` — файл с `doc_type: audit_report` в `plan/` → `sync --apply`: статус `synced`, `ok: false`, ошибка с кодом; `validate --all` — выход 1 с тем же кодом;
   - `test_move_not_blocked_by_placement_error` — при такой ошибке `docs move` этого файла в `audits/` проходит предпросмотр и `--apply`; после — `validate` чист;
   - `test_move_blocked_by_other_error` — битая ссылка в базе → `move.baseline_invalid`, как раньше;
-  - `test_folderize_not_blocked_by_placement_error`.
+  - `test_folderize_not_blocked_by_placement_error`;
+  - `test_revert_move_not_blocked_by_placement_error` — перенос аудита в `audits/`, затем `todoc revert <rev> --path <новый путь>` возвращает его в `plan/`: предпросмотр и `--apply` проходят (виртуальная проверка `history.py:799`), `validate` снова показывает ошибку;
+  - `test_migrate_flat_not_blocked_by_placement_error` — плоская база с такой ошибкой: `project migrate-flat --into p` проходит предпросмотр и `--apply` (`migrate.py:249,533`), ошибка остаётся у перенесённого пути.
   Run → FAIL.
 - [ ] **Шаг 4:** вызов в `scan_and_validate`; `blocking_errors` в шести местах из §4. Run: `tests/cli/test_cli_placement.py tests/unit/test_placement.py tests/unit/test_move*.py tests/cli/test_cli_docs_move.py tests/unit/test_folderize.py tests/unit/test_migrate.py -q` → PASS.
 - [ ] **Шаг 5:** подсказка `folder.doc_type_not_allowed` в `ru.json` (словарь: `hint` «Документ этого вида не кладут в эту папку. Перенесите его командой из suggested_fixes (предпросмотр → --apply --if-hash) или, если вид указан неверно, исправьте doc_type в шапке», `skills: ["docs/todoc-docs"]`, `docs: ["doc:projects/todoc/state/04-config-and-types.md"]`) — дописыванием перед закрывающей скобкой; тест `test_placement_code_has_hint` в `tests/unit/test_placement.py` (запись есть, `hint` непустой, скил существует) — PASS.
-- [ ] **Шаг 6:** узкий прогон `tests/unit tests/cli -q -k "placement or move or folderize or migrate or descriptor or guidance"` → PASS; коммит `feat(placement): allowed_doc_types check in sync/validate, non-blocking for writers (wave 2, task 1)`.
+- [ ] **Шаг 6:** узкий прогон `tests/unit tests/cli -q -k "placement or move or folderize or migrate or revert or descriptor or guidance"` → PASS; покрытие нового модуля: `.venv/bin/python -m coverage run --branch -m pytest -q tests/unit/test_placement.py tests/cli/test_cli_placement.py && .venv/bin/python -m coverage report --include=src/todoc/application/placement.py` → 100% строк и ветвей; коммит `feat(placement): allowed_doc_types check in sync/validate, non-blocking for writers (wave 2, task 1)`.
 
 ### Задача 2: предупреждение в предпросмотре `docs new` и `docs move`
 
 **Файлы:**
-- Modify: `src/todoc/cli.py:1357-1366` (`_emit_command_result`, параметр `guidance`), `src/todoc/cli.py:2110-2170` (`docs_new`), `src/todoc/cli.py:6121-6150` (`docs_move`)
+- Modify: `src/todoc/cli.py:1357-1366` (`_emit_command_result`, параметр `guidance`), `src/todoc/cli.py:2110-2170` (`docs_new`), `src/todoc/cli.py:6121-6150` (`docs_move`), `src/todoc/application/move.py:141-192` (`plan_relocation`)
 - Test: `tests/cli/test_cli_placement.py`
 
 **Интерфейсы:**
@@ -324,3 +331,8 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   у задач пути, интерфейсы и команды проверки; волна 1 закрыта; `plan portfolio` — у плана нет `missing`, `jargon`,
   коллизий файлов. Идея `[[agent-code-orientation]]` остаётся в `covers` плана `agent-friendly-product-spec` (как у
   волны 1) — `plan bind` не нужен, чтобы не было двойного назначения.
+- `2026-12-08` — самопроверка плана по коду (вопрос владельца «готов к реализации?»), исправлено: (1) `docs move` —
+  диагностики виртуального состояния в `MovePlan` не попадают, предупреждение добавляет `plan_relocation` (задача 2);
+  (2) имена команд — `todoc revert` и `project migrate-flat`, а не `history revert`/`project migrate`; (3) сквозные тесты
+  на `revert` и `migrate-flat` (критерий 3 их обещал, тестов не было); (4) тест подсказки для базы без `projects/` и
+  порядок выбора папки; (5) команда проверки 100% покрытия нового модуля.
