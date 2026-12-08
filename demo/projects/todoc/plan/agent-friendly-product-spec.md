@@ -1148,11 +1148,14 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 
 ### Задача 0. Удалить `exports/` и тип `export` (решено владельцем)
 
+Детальный план — [wave-01-exports-to-stdout](wave-01-exports-to-stdout.md) (волна 1).
+
+
 - [ ] Тест-контракт:
-  - `interop export` без `--write` → текст в `data.result.text`;
+  - `interop export` без `--write` → текст в `data.result.artifact` (ключ уже есть, AD-10);
   - `--write` внутри датасета → `interop.write_inside_dataset`;
   - явный путь вне датасета пишется.
-- [ ] `cli.py`: убрать `_export_target` и ограничение `exports/`; обновить help и справочник
+- [ ] `cli.py`: убрать `_is_exports_path` и ограничение `exports/`; обновить help и справочник
       генератором фактов.
 - [ ] Удалить файлы:
   - `projects/todoc/exports/rasa-glossary.md`;
