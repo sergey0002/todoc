@@ -5,11 +5,11 @@
   "title": "tests/unit/test_demo_placement.py",
   "facts": {
     "path": "tests/unit/test_demo_placement.py",
-    "test_count": 5,
+    "test_count": 7,
     "imports_internal": [
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:b4e2ba93a8b4a5bd9ab495b63eab5f3c26fe71f4f024aa1e8ef0326bd6dff094"
+    "sha256": "sha256:429ddd5ba3c6de9462d6313868f4619b2234986a4b59ff105378f491a80684ef"
   },
   "relations": []
 }

@@ -24,6 +24,17 @@
       "priority": 100
     },
     {
+      "id": "demo-plan-folder",
+      "match": {
+        "kind": "directory",
+        "main_doc_type": "plan"
+      },
+      "assign": {
+        "dir_type": "plan_folder"
+      },
+      "priority": 100
+    },
+    {
       "id": "reserved-architecture",
       "match": {
         "kind": "directory",
@@ -174,6 +185,17 @@
       },
       "assign": {
         "dir_type": "skill"
+      },
+      "priority": 100
+    },
+    {
+      "id": "demo-dir-agents",
+      "match": {
+        "kind": "directory",
+        "glob": "**/harness/agents"
+      },
+      "assign": {
+        "dir_type": "agents"
       },
       "priority": 100
     },

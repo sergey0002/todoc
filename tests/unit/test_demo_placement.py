@@ -72,3 +72,30 @@ def test_demo_has_no_placement_errors() -> None:
     ctx = DatasetContext(DEMO)
     diagnostics = ctx.scan_and_validate(write_cache=False)[4]
     assert [d["path"] for d in diagnostics if d["code"] == "folder.doc_type_not_allowed"] == []
+
+
+def _rule(rule_id: str) -> tuple[int, dict]:
+    rules = json.loads((DEMO / ".todoc/rules/directory-rules.json").read_text(encoding="utf-8"))["rules"]
+    return next((index, rule) for index, rule in enumerate(rules) if rule["id"] == rule_id)
+
+
+def _rule_index(rule_id: str) -> int:
+    return _rule(rule_id)[0]
+
+
+def test_demo_plan_folder_rule() -> None:
+    index, rule = _rule("demo-plan-folder")
+    assert rule["match"] == {"kind": "directory", "main_doc_type": "plan"}
+    assert rule["assign"] == {"dir_type": "plan_folder"} and index > _rule_index("reserved-plan")
+    descriptor = _descriptor("dir_types", "plan_folder")
+    assert descriptor["allowed_doc_types"] == ["plan", "task_context", "research_report", "audit_report", "note"]
+    assert descriptor["kind"] == "dir_type" and descriptor["description"].strip()
+    assert "план" in _descriptor("dir_types", "tasks")["description"]
+
+
+def test_demo_agents_rule() -> None:
+    index, rule = _rule("demo-dir-agents")
+    assert rule["match"] == {"kind": "directory", "glob": "**/harness/agents"}
+    assert rule["assign"] == {"dir_type": "agents"} and index > _rule_index("demo-dir-skill")
+    descriptor = _descriptor("dir_types", "agents")
+    assert descriptor["allowed_doc_types"] == ["agent_role"] and descriptor["description"].strip()

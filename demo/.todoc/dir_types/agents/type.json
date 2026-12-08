@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "type_id": "agents",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Роли субагентов (harness/agents/): по одному документу agent_role на роль. Проект переопределяет роль core файлом с тем же именем; конфиги Kilo собирает tools/gen_kilo_agents.py.",
+  "allowed_doc_types": [
+    "agent_role"
+  ]
+}

@@ -250,8 +250,8 @@ def main(argv: list[str] | None = None) -> int:
 - Consumes: правило `match.main_doc_type` (задача 1).
 - Produces: правила демо `demo-plan-folder` (после `reserved-plan`), `demo-dir-agents` (`glob: **/harness/agents`, после `demo-dir-skill`).
 
-- [ ] **Шаг 1:** тесты в `tests/unit/test_demo_placement.py`: `test_demo_plan_folder_rule` (правило есть, вид и список по §4), `test_demo_agents_rule` (`agents` → `["agent_role"]`). Run → FAIL.
-- [ ] **Шаг 2:** описатели (`kind`, описание по-русски, `allowed_doc_types`) и правила; `tools/todoc check-config --root demo` → `ok`, `[]`; `TODOC_PROJECT=todoc tools/todoc sync --root demo --apply`; `tools/todoc validate --root demo --all` → 0. Run тестов → PASS; коммит `chore(demo): plan_folder and agents folder types (wave 18, task 2)`.
+- [x] **Шаг 1:** тесты в `tests/unit/test_demo_placement.py`: `test_demo_plan_folder_rule` (правило есть, вид и список по §4), `test_demo_agents_rule` (`agents` → `["agent_role"]`). Run → FAIL.
+- [x] **Шаг 2:** описатели (`kind`, описание по-русски, `allowed_doc_types`) и правила; `tools/todoc check-config --root demo` → `ok`, `[]`; `TODOC_PROJECT=todoc tools/todoc sync --root demo --apply`; `tools/todoc validate --root demo --all` → 0. Run тестов → PASS; коммит `chore(demo): plan_folder and agents folder types (wave 18, task 2)`.
 
 ### Задача 3: проверки папки плана `planning.*`
 

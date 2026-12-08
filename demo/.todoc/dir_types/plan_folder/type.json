@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "type_id": "plan_folder",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Папка плана plan/<slug>/: папка, чей одноимённый главный файл <slug>.md — план. Здесь план, одна сводка контекста задачи (task_context), исследования, аудиты и заметки; записи задач плана — в tasks/. Вид снимается, если главный файл переименован или перестал быть планом.",
+  "allowed_doc_types": [
+    "plan",
+    "task_context",
+    "research_report",
+    "audit_report",
+    "note"
+  ]
+}
