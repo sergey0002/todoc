@@ -4,7 +4,7 @@ title: "Веб-панель todoc: отдельный проект packages/pane
 doc_type: plan
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: in_progress
 tags: [plan, web-panel, php, javascript, cli, graph, editor, ide]
 related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]]"]
@@ -529,7 +529,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   отдельной формой (`tags set` preview/apply).
 - [x] **Шаг 4:** записи (entity_type): «Обзор» показывает JSON записи, «Редактор» — патч-режим
   (поля записи) через `records edit --patch-file`; JSON.pretty-просмотр. Read-only виды
-  редактора с объяснением: `generated: true` (references/, exports/ — правятся генератором),
+  редактора с объяснением: `generated: true` (references/, code/ — правятся генератором),
   `work_queue` (только `queues*`, `queue.semantic_write_required`), `core` без явного фокуса.
 - [ ] **Шаг 5:** приёмка: сквозной сценарий из §1.3 выполняется в браузере end-to-end;
   `validate --all` = 0; в `log --path` появилось ровно одно событие; CAS-конфликт
@@ -596,8 +596,8 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [x] **Шаг 3:** клик по next_actions подсвечивает действие и заполняет им форму/терминал —
   без auto-execution (D16); клик по упоминанию/соседу выбирает сущность в центре
   (selection.changed, D8).
-- [ ] **Шаг 4: приёмка.** GT-сценарий аудита: `term:data-root` — упоминание в
-  `exports/rasa-glossary.md` и дрейф после правки зависимости; второй таб правой панели
+- [ ] **Шаг 4: приёмка.** GT-сценарий аудита: `term:data-root` — упоминания в документах;
+  дрейф — у сгенерированного `code/application/interop.md` после правки его записи `code_module`; второй таб правой панели
   добавляется копированием папки (демо из T3) и рендерится рядом с инспектором.
 
 ### Задача 8: Нижняя панель (между левой и правой) — табы «Вывод»/«Диагностики»/«Терминал» (D2 ✅)
@@ -908,7 +908,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   правой панели добавляется drop-in папкой (движок уже это делает — W3).
   GET /api/inspector?id — агрегат 3 вызовов с кэшем моста по digest (шаг 2):
   docs read --fields без text (мета/теги/путь/hash — дёшево), relations graph
-  --depth 1 (упоминания: type/via mention, GT-сценарий exports/rasa-glossary;
+  --depth 1 (упоминания: type/via mention, GT-сценарий code/application/interop;
   соседи — остальные связи), stale --path (дрейф пути, path берётся из docs
   read); next_actions собираются со всех конвертов. inspector.js: секции
   Упоминания/Соседи/Дрейф/Дальше; клик по упоминанию/соседу → selection
@@ -975,7 +975,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   пересоздать preview; теги — отдельная форма (tags set --mode replace).
   Записи: поля → {metadata:[{op:set|remove,field,value}]} через records edit.
   Read-only причины честно: panel readonly, generated:true, work_queue
-  (queue.semantic_write_required), core без фокуса, references//exports/.
+  (queue.semantic_write_required), core без фокуса, references//code/.
   Центр: таб-бар (Обзор/Редактор/Граф/История, underline активной), выбор списка
   в левом слоте открывает его view в центре; новый вид списка (ленивый, поиск
   Enter, курсор «Ещё») и вид «типы» (списки ×4 + счётчики). TabManifest

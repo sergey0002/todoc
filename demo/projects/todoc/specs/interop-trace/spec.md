@@ -4,7 +4,7 @@ title: "Спека: интероп-экспорты и операционный 
 doc_type: spec_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -29,11 +29,11 @@ tags: ["specs", "spec-doc", "capability", "interop-trace"]
 
 - **Проверка:** `test_first_node_is_node_without_incoming_edges`, `test_first_node_falls_back_to_first_node_when_cycle`, `test_ordered_branches_sort_by_priority_stable` и ещё 46 (`tests/unit/test_interop.py`, `tests/cli/test_cli_interop.py`).
 
-### Requirement: req-002 — запись экспорта только в exports/
+### Requirement: req-002 — запись выгрузки только вне базы
 
-`--write` SHALL писать документ `doc_type: export` только внутри `exports/` (`interop.write_outside_exports`) и перезаписывать только derived-цели (`interop.target_not_derived`).
+`--write` SHALL писать сырой артефакт (без front matter) только в файл вне корня базы знаний, после предпросмотра с `plan_hash` и `--apply --if-hash`; путь внутри базы SHALL отклоняться кодом `interop.write_inside_dataset`.
 
-- **Проверка:** `test_build_export_doc_front_matter_and_body`, `test_asl_export_to_stdout`, `test_dmn_export_to_stdout` и ещё 10 (`tests/unit/test_interop.py`, `tests/cli/test_cli_interop.py`).
+- **Проверка:** `test_write_inside_dataset_refused`, `test_write_outside_dataset_preview_then_apply`, `test_write_outside_overwrites_with_cas` и ещё 4 (`tests/cli/test_cli_interop.py`).
 
 ### Requirement: req-003 — журнал вызовов
 
@@ -43,10 +43,15 @@ tags: ["specs", "spec-doc", "capability", "interop-trace"]
 
 ## Сценарии
 
-#### Scenario: дрейф экспорта
+#### Scenario: запись выгрузки внутрь базы
 
-- **WHEN** правка записи flow после `interop export --write`
-- **THEN** `todoc stale` показывает дрейф якоря `derived_from` экспорта.
+- **WHEN** `interop export --write` указывает путь внутри корня базы знаний
+- **THEN** команда завершается с выходом 2 и кодом `interop.write_inside_dataset`, файл не создаётся.
+
+#### Scenario: запись выгрузки вне базы
+
+- **WHEN** `interop export --write /tmp/x.json` без `--apply`, затем с `--apply --if-hash <plan_hash>`
+- **THEN** предпросмотр файла не создаёт, применение пишет сырой артефакт, равный `data.result.artifact`.
 
 ## Критерии успеха
 

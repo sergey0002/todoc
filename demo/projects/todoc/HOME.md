@@ -474,7 +474,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
   [term:write-plan](records/terms/write-plan.json). `records read --id term:<slug>` —
   запись с `mentioned_in`; `relations tree --from term:<slug>` — витрина и `part_of`.
 - CSV-инвентарь: [docs-inventory.csv](attachments/docs-inventory.csv).
-- Экспорт: [Rasa-глоссарий](exports/rasa-glossary.md) (`interop export`); входящие: [очередь разборки](inbox/triage-queue.md).
+- Выгрузка глоссария в Rasa: `todoc interop export --kind rasa` (артефакт в ответе, в базе не хранится); входящие: [очередь разборки](inbox/triage-queue.md).
 - Справочники: [как читать демо](references/how-to-read-this-demo.md), [token economy](references/token-economy.md), [контракт CLI](references/agent-contract.md).
 - Заметки (`notes/`, тип `note` — одно непроверенное утверждение, исход verified / refuted / promoted):
   [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open.

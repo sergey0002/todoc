@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [references, reference, контракт, агента]
 ---
 
@@ -32,7 +32,7 @@ tags: [references, reference, контракт, агента]
    предпросмотр с `--save-plan /tmp/<имя>.json` (вне датасета), показать пользователю,
    затем `todoc plan apply --plan-file /tmp/<имя>.json` — применится ровно показанное
    или отказ, если данные изменились (DESIGN-Q02).
-5. **Три жёсткие границы прямой правки:** не редактировать руками поля `created`/`updated` во front matter; не редактировать вручную автособираемые витрины (`"generated": true`, например `exports/*` и рендеры `flow render --write` — `todoc sync` остановит такую правку с ошибкой `docs.derived_edited_directly` и подскажет оригинал в `guidance`); не переносить файлы простым `mv` в обход ссылочного контроля.
+5. **Три жёсткие границы прямой правки:** не редактировать руками поля `created`/`updated` во front matter; не редактировать вручную автособираемые витрины (`"generated": true`, например справочники `references/` и рендеры `docs flow render --write` — `todoc sync` остановит такую правку с ошибкой `docs.derived_edited_directly` и подскажет оригинал в `guidance`); не переносить файлы простым `mv` в обход ссылочного контроля.
 
 ## Что считать нестабильным
 

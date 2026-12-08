@@ -131,7 +131,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 | `docs flow walk --id flow:X [--at NODE] [--all-paths]` | проход дерева решений: ветви по приоритету, props развилок (`mode`/`default_branch`), все ациклические пути до терминалов |
 | `docs status --id ID [--set V]` | чтение/смена статуса md-документа: fm `status`, набор — `allowed_statuses` doc_type; set бампает `updated:` и пишет ревизию; документ без поля статуса не получает его молча |
 | `records status --id ID [--set V]` | чтение/смена поля `status` JSON-записи (набор — enum схемы entity_type); меняется только `status`, атомарно, с ревизией |
-| `interop export --kind dmn|asl|rasa --id ID [--write exports/…md]` | экспорт витрины во внешний формат: derived-артефакт с fm `derived_from` на записи-источники (дрейф ловит `stale`); перезапись только derived-целей; без `--write` — артефакт в stdout |
+| `interop export --kind dmn|asl|rasa --id ID [--write PATH]` | выгрузка записи во внешний формат: без `--write` — артефакт в ответе (`data.result.artifact`); `--write` — сырой артефакт в файл только вне базы знаний (путь от текущего каталога, предпросмотр → `--apply --if-hash`); путь внутри базы — `interop.write_inside_dataset` |
 
 #### Конфиги папок (`.config.json`)
 

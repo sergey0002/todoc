@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-08
 id: doc:state-demo
 title: "Состояние: демо-датасет"
 doc_type: state_doc
@@ -49,7 +49,6 @@ todoc --root demo skills tree
 | Баги (`bugs/`, закрытые — `bugs/archive/`) | Воспроизводимость, состояние дефекта и фиксы; закрытые отчёты переносятся в `bugs/archive/` автоматически (`tools/bug_acceptance.py --close-fixed`) |
 | Записи (`records/`) и изменения (`shop-demo/changes/`) | Типы сущностей, отношения, дельты и проверяемый apply |
 | Скилы (`core/harness/skills/`) | Вложенное хранилище, конфигурация разделов, mute и навигация |
-| [Экспорты](../exports/rasa-glossary.md) (`exports/`) | Производные артефакты и `derived_from` |
 | [Справочник CLI](../references/cli/README.md) | Витрины `generated: true` из записей кода (`tools/gen_code_docs.py`) |
 | Профиль метаданных (`demo/.todoc/document-metadata.schema.json`) | Общие поля Markdown и JSON-документов |
 

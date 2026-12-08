@@ -4,7 +4,7 @@ title: "Python API для агентной работы в todoc: постула
 doc_type: guide
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 repo_source: "docs/guides/python-api-for-agents.md"
 tags: ["imported", "guide", "guides"]
 ---
@@ -193,9 +193,9 @@ tags: ["imported", "guide", "guides"]
 - **Неудачно:** отдавать только «зависимость изменилась» со старым хешем, вынуждая агента запускать внешний `hashlib.sha256`, вручную канонизировать JSON Pointer и искать номер строки во front matter.
 
 ### 19. Защищать автособираемые витрины (`generated`) и давать чистый API для `flow` и `interop`
-**Правило.** Производные представления в `todoc` — витрины `flow_doc` ([`src/todoc/application/flow_view.py`](https://github.com/sergey0002/todoc/blob/master/src/todoc/application/flow_view.py)) и экспорты интероперабельности `flow → ASL`, `rule → DMN 1.3 (hitPolicy="UNIQUE")`, `term → Rasa NLU` ([`src/todoc/application/interop.py`](https://github.com/sergey0002/todoc/blob/master/src/todoc/application/interop.py)) — подчиняются правилу единственного источника истины: правятся исходные записи `flow`/`rule`/`term`, а витрины пересобираются детерминированно с маркером `<!-- СГЕНЕРИРОВАНО:` и якорями `derived_from`. В `todoc.sdk`:
+**Правило.** Производные представления в `todoc` — витрины `flow_doc` ([`src/todoc/application/flow_view.py`](https://github.com/sergey0002/todoc/blob/master/src/todoc/application/flow_view.py)) и экспорты интероперабельности `flow → ASL`, `rule → DMN 1.3 (hitPolicy="UNIQUE")`, `term → Rasa NLU` ([`src/todoc/application/interop.py`](https://github.com/sergey0002/todoc/blob/master/src/todoc/application/interop.py)) — подчиняются правилу единственного источника истины: правятся исходные записи `flow`/`rule`/`term`. Витрины `flow_doc` пересобираются детерминированно с маркером `<!-- СГЕНЕРИРОВАНО:` и якорями `derived_from`; выгрузки в базе знаний не хранятся и `derived_from` не несут — `interop export` печатает артефакт в ответ, а `--write` пишет сырой файл только вне базы. В `todoc.sdk`:
 - `ds.flows.inspect(flow_ref, *, start_at=None)` и `ds.flows.walk_all(flow_ref)` дают чистый в памяти обход состояний, таблицы решений и всех ациклических путей до терминалов;
-- `ds.interop.preview_export(target="dmn" | "asl" | "rasa", ...)` и `ds.interop.check_drift()` проверяют корректность маппинга (включая наличие `ALLCAPS` кодов отказа вне слов RFC 2119 и комплементарной ветви `да`) без записи на диск;
+- `ds.interop.preview_export(target="dmn" | "asl" | "rasa", ...)` проверяет корректность маппинга, а `ds.interop.check_drift()` — дрейф только витрин `flow_doc` (включая наличие `ALLCAPS` кодов отказа вне слов RFC 2119 и комплементарной ветви `да`) без записи на диск;
 - попытка прямой точечной правки файла витрины через `ds.docs` или `ds.sync()` без явного `allow_derived=True` отклоняется с кодом `docs.derived_edited_directly` и списком исходников `sources` из `derived_from`. **[MUST/P: P1, P5, P6]**
 
 - **Удачно:** агент проверяет покрытие всех правил флоу в памяти через `ds.flows.walk_all("flow:payment")` и `ds.interop.check_drift()`, и материализует обновлённые витрины через единый `BatchWritePlan`.

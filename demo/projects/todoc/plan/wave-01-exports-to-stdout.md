@@ -165,14 +165,14 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 - Consumes: поведение задачи 1 (тексты описывают его).
 - Produces: демо без `exports/` и типа `export`; ссылки целы.
 
-- [ ] **Шаг 1: падающий тест** `tests/unit/test_demo_exports_removed.py`: в `demo/` нет каталогов `exports`; нет `demo/.todoc/doc_types/export`; в `document-rules.json` нет правила с `assign.doc_type == "export"`; ни один `*.md` вне `archive/` и `bugs/archive/` в `demo/projects` не содержит `doc_type: export` в front matter.
-- [ ] **Шаг 2: тест падает** — `.venv/bin/python -m pytest tests/unit/test_demo_exports_removed.py -q` → FAIL.
-- [ ] **Шаг 3: удалить файлы** (`git rm`), правило `fm-export` и тип; затем `TODOC_PROJECT=todoc tools/todoc sync --apply --root demo --project todoc <удалённые пути> --output json` (и `--project shop-demo` для своих путей) — `ok: true`.
-- [ ] **Шаг 4: переписать тексты** по таблице «Дельты живых документов» (§4): ссылки на удалённые файлы убрать; фразы о `exports/`, `doc_type: export`, `derived_from` выгрузок — заменить описанием задачи 1. В BUG-124 добавить абзац «2026-12-08: выгрузки удалены волной 1; воспроизведение — на `code/application/interop.md` (тоже `derived_from`)» и проверить, что `stale` по нему даёт ту же асимметрию; исходные строки бага не переписывать. Строки журналов прошлых планов не трогать. После правок — `sync --apply` по списку файлов.
-- [ ] **Шаг 5: проверки**
+- [x] **Шаг 1: падающий тест** `tests/unit/test_demo_exports_removed.py`: в `demo/` нет каталогов `exports`; нет `demo/.todoc/doc_types/export`; в `document-rules.json` нет правила с `assign.doc_type == "export"`; ни один `*.md` вне `archive/` и `bugs/archive/` в `demo/projects` не содержит `doc_type: export` в front matter.
+- [x] **Шаг 2: тест падает** — `.venv/bin/python -m pytest tests/unit/test_demo_exports_removed.py -q` → FAIL.
+- [x] **Шаг 3: удалить файлы** (`git rm`), правило `fm-export` и тип; затем `TODOC_PROJECT=todoc tools/todoc sync --apply --root demo --project todoc <удалённые пути> --output json` (и `--project shop-demo` для своих путей) — `ok: true`.
+- [x] **Шаг 4: переписать тексты** по таблице «Дельты живых документов» (§4): ссылки на удалённые файлы убрать; фразы о `exports/`, `doc_type: export`, `derived_from` выгрузок — заменить описанием задачи 1. В BUG-124 добавить абзац «2026-12-08: выгрузки удалены волной 1; воспроизведение — на `code/application/interop.md` (тоже `derived_from`)» и проверить, что `stale` по нему даёт ту же асимметрию; исходные строки бага не переписывать. Строки журналов прошлых планов не трогать. После правок — `sync --apply` по списку файлов.
+- [x] **Шаг 5: проверки**
   Run: `.venv/bin/python -m pytest tests/unit/test_demo_exports_removed.py -q`; `tools/todoc validate --root demo --all --output json`; `.venv/bin/python tools/linkcheck.py`; `rg -n "exports/" demo/projects --glob '!**/archive/**' --glob '!**/.todoc/**'`
   Expected: PASS; 0 диагностик; 0 битых; `rg` находит только строки журналов прошлых планов и исследование `.research/agent-friendly-product-spec-formats.md` (там `exports` — внешние форматы, не папка базы).
-- [ ] **Шаг 6: коммит** `chore(demo): remove exports folders and export doc type, rewrite links (wave 1, task 2)`.
+- [x] **Шаг 6: коммит** `chore(demo): remove exports folders and export doc type, rewrite links (wave 1, task 2)`.
 
 ### Задача 3: перегенерировать факты, закрыть волну
 
@@ -213,3 +213,10 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 ## 8. Прогресс и отклонения
 
 - `2026-12-08` — план создан скилом `bmad-wave-plan` по карточке волны 1 и задаче 0 плана `agent-friendly-product-spec`. Сверено с кодом: `interop_export` (`cli.py:4086`), проверка `_is_exports_path` (в задаче 0 названа `_export_target`), `build_export_doc` (`interop.py:295`), ответ без `--write` уже несёт `data.result.artifact`. Поправка источника: шов карточки «`data.result.text`» противоречит AD-10 (форма ответа не меняется) — по иерархии «правила > AD > карта > план» остаётся `artifact`; паспорт волны 1 и задача 0 исправлены. Решение исполнения из решения владельца: `--write` пишет сырой артефакт (без front matter): вне базы `derived_from` и `stale` не работают. `references/agent-contract.md` упоминаний выгрузок не содержит. Идея `agent-code-orientation` уже покрыта планом `agent-friendly-product-spec` (этот план детализирует его задачу 0), поэтому `plan bind` не выполняется — иначе двойное назначение. `plan portfolio`: единственное пересечение файлов — `src/todoc/data/guidance/ru.json` с планом `code-documentation-sdd`; тот план поглощён (`agent-friendly-product-spec`, закрытие ждёт фразы владельца) и не исполняется, правки независимы (новая запись каталога) — зависимость не нужна. Ворота готовности: PASS.
+- `2026-12-08` — исполнение задач 1–2. Отклонения от плана: (1) подсказки в `ru.json` добавлены всем
+  десяти кодам `interop.*`, а не одному: тест задачи 1 требует подсказку у каждого выдаваемого кода, а в
+  каталоге не было ни одной; (2) `references/agent-contract.md` всё же упоминал `exports/*` в границах прямой
+  правки — заменено на справочники `references/` и `docs flow render --write`; (3) сценарий спеки «дрейф
+  экспорта» заменён двумя сценариями (отказ внутри базы и запись вне базы), а не просто удалён — у
+  требования с кодом ошибки должен быть сценарий отказа (П24); (4) путь `--write`, указывающий на каталог,
+  отклоняется `usage.error`. BUG-124 воспроизведён на `code/application/interop.md`.

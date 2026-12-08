@@ -4,7 +4,7 @@ title: README демо-датасета todoc
 doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [demo-readme, датасета, readme]
 ---
 
@@ -47,7 +47,6 @@ tags: [demo-readme, датасета, readme]
 | `harness/` | `harness` | Скилы проекта (сопровождение документации кода) |
 | `inbox/` | `inbox` | Неотсортированные материалы |
 | `attachments/` | `attachments` | CSV-инвентарь документов |
-| `exports/` | — | Производные артефакты экспорта (`doc_type: export`) |
 
 ## Быстрая проверка
 
@@ -72,7 +71,7 @@ TODOC_PROJECT=todoc todoc records aggregate --root demo --entity-type metric --m
 TODOC_PROJECT=todoc todoc relations tree --root demo --from term:dir-type --output markdown
 ```
 
-<!-- витрина софтового профиля: проект shop-demo (records/, changes/, flows/, exports/) -->
+<!-- витрина софтового профиля: проект shop-demo (records/, changes/, flows/) -->
 ```bash
 todoc records list --root demo --project shop-demo --type dependency --limit 5  # dep:billing/pricing/payment-gateway
 todoc relations graph --root demo --project shop-demo --from event:order-placed-v1 --depth 2

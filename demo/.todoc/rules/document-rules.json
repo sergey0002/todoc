@@ -196,19 +196,6 @@
       "priority": 200
     },
     {
-      "id": "fm-export",
-      "match": {
-        "kind": "file",
-        "front_matter": {
-          "doc_type": "export"
-        }
-      },
-      "assign": {
-        "doc_type": "export"
-      },
-      "priority": 200
-    },
-    {
       "id": "fm-change-proposal",
       "match": {
         "kind": "file",
