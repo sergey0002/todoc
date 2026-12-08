@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "data-root", "index"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "data-root", "index"]
 
 ## Контекст и проблема
 
-Где хранить истину базы знаний: в файлах пользователя (Markdown, JSON, CSV) или во внутренней базе, из которой файлы генерируются. Принцип P1 [конституция](../plan/constitution.md), запись [`decision:source-native`](../records/decisions/source-native.json).
+Где хранить истину базы знаний: в файлах пользователя (Markdown, JSON, CSV) или во внутренней базе, из которой файлы генерируются. Принцип P1 [конституция](../constitution/constitution.md), запись [`decision:source-native`](../records/decisions/source-native.json).
 
 ## Варианты
 

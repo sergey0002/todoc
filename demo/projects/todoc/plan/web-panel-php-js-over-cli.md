@@ -23,7 +23,7 @@ related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]
 обязательной для работы todoc.
 
 **Спека:** этот план (проект новый, спеки-идеи в датасете нет; конституция
-[constitution.md](constitution.md), контракт CLI [../references/agent-contract.md](../references/agent-contract.md),
+[constitution.md](../constitution/constitution.md), контракт CLI [../references/agent-contract.md](../references/agent-contract.md),
 справочник CLI и контракт конверта [../state/03-cli-reference.md](../state/03-cli-reference.md)).
 После ресёрча 2026-12-07 канон согласован с [AFTER-планом веб-интерфейса](after/web-ui.after.md)
 (инварианты §8): панель — **adapter, не истина** (P1: удаление панели не теряет данные);

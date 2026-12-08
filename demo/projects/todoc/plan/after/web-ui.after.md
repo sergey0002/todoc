@@ -6,7 +6,7 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/web-ui.after.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, after-plan, интерфейс, after]
 ---
 
@@ -14,7 +14,7 @@ tags: [plan, after-plan, интерфейс, after]
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** веб вставится поверх CLI/API/снапшотов без дублирования истины.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../implementation-plan.md) §2 (порты E8/E10), §4 Этап 7; [`constitution.md`](../constitution.md) §6.12, FR-9, S10, S12, C30–C31, C56; [`competitive-analysis.md`](../competitive-analysis.md) §4.1 (Obsidian, Quartz), §4.3 (OpenKB `visualize`), §4.5 (Open Notebook), §6 C30–C31.
+**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E8/E10), §4 Этап 7; [`constitution.md`](../../constitution/constitution.md) §6.12, FR-9, S10, S12, C30–C31, C56; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.1 (Obsidian, Quartz), §4.3 (OpenKB `visualize`), §4.5 (Open Notebook), §6 C30–C31.
 
 ---
 

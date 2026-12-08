@@ -103,9 +103,9 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 
 ## Нормативный слой
 
-- [Конституция](plan/constitution.md) — что строить.
-- [План реализации](plan/implementation-plan.md) — как строить.
-- [Конкурентный анализ](plan/competitive-analysis.md) — ландшафт и C01–C60.
+- [Конституция](constitution/constitution.md) — что строить.
+- [План реализации](archive/plan/implementation-plan.md) — как строить.
+- [Конкурентный анализ](.research/competitive-analysis.md) — ландшафт и C01–C60.
 - [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [archive/audits](archive/audits/audit-implementation-2026-11-24.md), [аудит CLI](archive/audits/cliaudit.md)).
 - [Полное покрытие тестами](plan/test-coverage-comprehensive.md) — план контрактных, property-based, интеграционных и mutation-тестов (без статуса).
 
@@ -364,7 +364,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Работа агента](state/12-agent-operations.md)
 - [Демо-датасет](state/13-demo-dataset.md)
 - [Глоссарий](state/14-glossary.md)
-- [Бенчмарк качества](state/15-benchmark.md)
+- [Бенчмарк качества](audits/benchmark.md)
 - [Отчёт по остаткам](state/16-leftovers-report.md)
 - [Скилы и vault](state/17-skills-and-vault.md)
 - [Агентский стейт и контекст](state/18-agent-state-and-context.md)
@@ -407,7 +407,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Карточки конкурентов
 
-Сводка — в [конкурентном анализе](plan/competitive-analysis.md); карточки (`competitors/`, 30):
+Сводка — в [конкурентном анализе](.research/competitive-analysis.md); карточки (`competitors/`, 30):
 [AnythingLLM](competitors/anythingllm.md), [Astro-Han/karpathy-llm-wiki](competitors/astro-han-llm-wiki.md),
 [Basic Memory](competitors/basic-memory.md), [bholmesdev/llm-knowledge-base-skills](competitors/bholmesdev-skills.md),
 [Capacities](competitors/capacities.md), [claude-obsidian](competitors/claude-obsidian.md),

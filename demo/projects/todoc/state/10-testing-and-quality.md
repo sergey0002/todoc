@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-08
 id: doc:state-testing
 title: "Состояние: тесты и качество"
 doc_type: state_doc
@@ -49,4 +49,4 @@ git diff --check
 - `tests/cli/test_cli_queues.py`, `tests/unit/test_queue_*.py` — контракт команд `queues`, guard generic-записи, модель, переходы, привязки и fault matrix записи.
 - Сценарии используют изолированные каталоги. Бенчмарк копирует демо перед проверками.
 
-[Воспроизводимый бенчмарк](15-benchmark.md) · [Точный синтаксис команд](../references/cli/README.md)
+[Воспроизводимый бенчмарк](../audits/benchmark.md) · [Точный синтаксис команд](../references/cli/README.md)

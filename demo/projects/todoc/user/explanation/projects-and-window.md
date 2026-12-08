@@ -1,11 +1,11 @@
 ---
 id: doc:projects/todoc/user/explanation/projects-and-window.md
 title: "Проекты и окно чтения"
-doc_type: state_doc
+doc_type: explanation
 status: active
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["user", "agent", "developer"]
 tags: ["explanation", "docs", "user-docs", "projects", "scope"]

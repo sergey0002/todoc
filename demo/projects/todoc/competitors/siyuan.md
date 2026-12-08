@@ -6,7 +6,7 @@ lang: ru
 category: vault-app
 portability: mostly-portable
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-08
 tags: [competitors, competitor-card, siyuan]
 ---
 
@@ -32,9 +32,9 @@ Block-level PKM с локальной БД, HTTP API и импортом Markdow
 
 ## Источник
 
-[competitive-analysis.md](../plan/competitive-analysis.md) — раздел конкурентного анализа и срезов.
+[competitive-analysis.md](../.research/competitive-analysis.md) — раздел конкурентного анализа и срезов.
 
 ## Связи
 
-- [Конкурентный анализ](../plan/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
+- [Конкурентный анализ](../.research/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
 - [Сравнительный аудит Agent Skills](../.research/comparative-audit.md) — coverage matrix по снимкам.

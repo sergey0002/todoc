@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "review-first", "cas"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "review-first", "cas"]
 
 ## Контекст и проблема
 
-Агент может испортить данные пользователя молча, а параллельные писатели — затереть правки друг друга. Принцип P6 [конституция](../plan/constitution.md), запись [`decision:review-first-writes`](../records/decisions/review-first-writes.json).
+Агент может испортить данные пользователя молча, а параллельные писатели — затереть правки друг друга. Принцип P6 [конституция](../constitution/constitution.md), запись [`decision:review-first-writes`](../records/decisions/review-first-writes.json).
 
 ## Варианты
 

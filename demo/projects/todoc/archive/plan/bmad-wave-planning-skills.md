@@ -4,7 +4,7 @@ title: "Пакет скилов волнового планирования ид
 doc_type: plan
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 wave: 0
@@ -27,7 +27,7 @@ related: ["[[bmad-v6-wave-planning-skills]]", "[[wave-planning-cli-helpers]]", "
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** внедрить в `demo/skills/process/bmad/<skill-name>/SKILL.md` пакет из **6 процессных скилов** на базе `BMAD Method v6.12.4/v7` + `GSD` + `GitHub Spec Kit` + `OpenSpec` (с калибровкой степеней свободы по `Anthropic Agent Skills` и `SkillsBench`), легковесный тип документа `doc_type: roadmap`, дословный человекопонятный стандарт карточки каждой волны, маршрутизацию из `todoc-plan` и детерминированные CLI-команды `todoc` (`stale anchor/reanchor`, `stale --git-range`, `plan portfolio`, `plan bind`, секционный `docs edit`).
-**Спека:** [Исследование скилов волнового синтеза идей](../../.research/bmad-v6-wave-planning-skills.md) (`doc:.research/bmad-v6-wave-planning-skills.md`), [Идея: CLI-команды волнового планирования](../ideas/wave-planning-cli-helpers.md) (`doc:ideas/wave-planning-cli-helpers.md`), [Идея: поле guidance и i18n-каталог подсказок CLI](../ideas/cli-model-guidance-and-hint-catalog.md) (`doc:ideas/cli-model-guidance-and-hint-catalog.md`), [Конституция P15](../../plan/constitution.md) (`doc:constitution`), [Идея: хранилище-движок скилов](../ideas/skills-engine.md) (`doc:skills-engine-idea`).
+**Спека:** [Исследование скилов волнового синтеза идей](../../.research/bmad-v6-wave-planning-skills.md) (`doc:.research/bmad-v6-wave-planning-skills.md`), [Идея: CLI-команды волнового планирования](../ideas/wave-planning-cli-helpers.md) (`doc:ideas/wave-planning-cli-helpers.md`), [Идея: поле guidance и i18n-каталог подсказок CLI](../ideas/cli-model-guidance-and-hint-catalog.md) (`doc:ideas/cli-model-guidance-and-hint-catalog.md`), [Конституция P15](../../constitution/constitution.md) (`doc:constitution`), [Идея: хранилище-движок скилов](../ideas/skills-engine.md) (`doc:skills-engine-idea`).
 **Стек:** Python 3.11 (стандартная библиотека + `click`, без новых runtime-зависимостей; дескрипторы `.todoc/` + стандарт Agent Skills `SKILL.md` + `pytest`/`CliRunner` со `100%` branch coverage в `src/`).
 
 ## 1. Критерии успеха

@@ -34,7 +34,7 @@ tools/todoc relations graph --root demo --project todoc --from capability:todoc-
 |---|---|---|
 | Состояние (`state/`) | [projects/todoc/state/](../demo/projects/todoc/state/README.md) | `state_doc` |
 | Аудиты (завершённые снимки, архив) | [projects/todoc/archive/audits/](../demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
-| Норматив и планы | [constitution](../demo/projects/todoc/plan/constitution.md), [implementation-plan](../demo/projects/todoc/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/plan/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
+| Норматив и планы | [constitution](../demo/projects/todoc/constitution/constitution.md), [implementation-plan](../demo/projects/todoc/archive/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/.research/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
 | Пост-MVP направления | [plan/after/](../demo/projects/todoc/HOME.md#пост-mvp-направления-plan-after) | `after_plan` |
 | Архив планов и рефакторинга CLI | [archive/refactoring-cli/](../demo/projects/todoc/archive/refactoring-cli/README.md), [archive/plan/](../demo/projects/todoc/archive/plan/history-and-changes.md) | `plan`, `roadmap`, `research_report`, `audit_report` (`--scope archive`) |
 | Исследования | [projects/todoc/.research/](../demo/projects/todoc/HOME.md#исследования-и-срезы-research) | `research_report` |

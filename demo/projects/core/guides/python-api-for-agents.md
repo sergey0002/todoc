@@ -20,7 +20,7 @@ tags: ["imported", "guide", "guides"]
 
 ## Цель, задачи и принципы
 
-**Цель.** Задать полные инженерные критерии и проектную архитектуру публичного Python API (`todoc.sdk`) для вызова языковыми моделями — как напрямую из локальной coding-среды, так и через рантаймы **Programmatic Tool Calling (PTC / Code Mode)**. Документ стоит в одном ряду с [`cli-for-agents.md`](cli-for-agents.md) и [`mcp-for-agents.md`](mcp-for-agents.md) и отвечает на практический вопрос проекта `todoc`: **как дать агенту типизированный Python-доступ к базе знаний там, где цепочки вызовов простого CLI перерасходуют токены, время и порождают временные файлы, не нарушив ни одного инварианта конституции [`todoc/plan/constitution.md`](../../todoc/plan/constitution.md) (`P1`–`P15`)**.
+**Цель.** Задать полные инженерные критерии и проектную архитектуру публичного Python API (`todoc.sdk`) для вызова языковыми моделями — как напрямую из локальной coding-среды, так и через рантаймы **Programmatic Tool Calling (PTC / Code Mode)**. Документ стоит в одном ряду с [`cli-for-agents.md`](cli-for-agents.md) и [`mcp-for-agents.md`](mcp-for-agents.md) и отвечает на практический вопрос проекта `todoc`: **как дать агенту типизированный Python-доступ к базе знаний там, где цепочки вызовов простого CLI перерасходуют токены, время и порождают временные файлы, не нарушив ни одного инварианта конституции [`todoc/constitution/constitution.md`](../../todoc/constitution/constitution.md) (`P1`–`P15`)**.
 
 **Для кого.** Для разработчиков ядра `todoc`, авторов `SKILL.md` и агентных харнесов (локальных coding-агентов, MCP-серверов, будущего веб-приложения Этапа 9 [`web-ui.after.md`](../../todoc/plan/after/web-ui.after.md)) и инженеров, подключающих к `todoc` песочницы исполнения кода (`pydantic-monty`, Claude PTC, изолированные worker-контейнеры).
 
@@ -43,7 +43,7 @@ tags: ["imported", "guide", "guides"]
 **Срез:** 28 ноября 2026 года.  
 **Статус правил:** `[MUST/P]` обязательный инвариант конституции `todoc`; `[STD]` стандарт Python/спецификация формата; `[GUIDE]` проектная рекомендация; `[ЭВРИСТИКА]` измеряемый ориентир, проверяемый на бенчмарке.
 
-> **Граница норм:** PEP 484 / PEP 561 / PEP 589 (`TypedDict`) задают стандарт статической типизации Python и распространения `.pyi`-стабов; RFC 8259 (JSON) и RFC 6901 (JSON Pointer) задают синтаксис структур и адресации; JSON Schema Draft 2020-12 задаёт валидацию записей. Конституция [`constitution.md`](../../todoc/plan/constitution.md) (`P1`–`P15`) нормативна для всех слоёв `todoc`. Пороги кроссовера PTC (`N >= 3` последовательных шагов, `fan-out >= 15..25`), лимиты страниц и размеры усечения `stdout` — инженерные эвристики, калибруемые на корпусе `bench/`.
+> **Граница норм:** PEP 484 / PEP 561 / PEP 589 (`TypedDict`) задают стандарт статической типизации Python и распространения `.pyi`-стабов; RFC 8259 (JSON) и RFC 6901 (JSON Pointer) задают синтаксис структур и адресации; JSON Schema Draft 2020-12 задаёт валидацию записей. Конституция [`constitution.md`](../../todoc/constitution/constitution.md) (`P1`–`P15`) нормативна для всех слоёв `todoc`. Пороги кроссовера PTC (`N >= 3` последовательных шагов, `fan-out >= 15..25`), лимиты страниц и размеры усечения `stdout` — инженерные эвристики, калибруемые на корпусе `bench/`.
 
 ---
 
@@ -1011,7 +1011,7 @@ def truncate_sandbox_output(stdout: str, max_chars: int = MAX_SANDBOX_STDOUT_CHA
 ## Источники и связанные документы
 
 ### Внутренние нормативные и проектные документы `todoc`
-- [`todoc/plan/constitution.md`](../../todoc/plan/constitution.md) — конституция продукта (`P1`–`P15`, `FR`/`NFR`), приоритетный норматив.
+- [`todoc/constitution/constitution.md`](../../todoc/constitution/constitution.md) — конституция продукта (`P1`–`P15`, `FR`/`NFR`), приоритетный норматив.
 - [`core/guides/cli-for-agents.md`](cli-for-agents.md) и [`core/guides/mcp-for-agents.md`](mcp-for-agents.md) — парные руководства по проектированию CLI и MCP для агентов.
 - [`core/guides/markdown-knowledge-base.md`](markdown-knowledge-base.md) — правила организации Markdown-корпуса знаний для агентов.
 - [`todoc/.research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md) — эмпирические замеры на `demo/` и ревизия всех 64 команд CLI по уровням Tier A–D.

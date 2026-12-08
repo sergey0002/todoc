@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, types, naming, snake-case, dir-type, state, таксономия]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[constitution.md]]", "[[documentation-system]]", "[[doc:agent-state-idea]]", "[[entity-to-folder]]", "[[docs-move]]"]
 ---
@@ -100,7 +100,7 @@ TYPE_ID_MAX = 40
 
 ## Связанные документы
 
-- [Конституция `todoc` (§5: типовая система, дескрипторы и зарезервированные папки)](../../plan/constitution.md)
+- [Конституция `todoc` (§5: типовая система, дескрипторы и зарезервированные папки)](../../constitution/constitution.md)
 - [Идея: система документирования кодовой базы (жизненный цикл дельт и спецификаций)](documentation-system.md)
 - [Идея: агентский стейт — `state.json` вне данных (отличие сессионного стейта от предметной папки `state/`)](agent-state.md)
 - [Идея: `todoc folderize` — преобразование сущности в папку-домен (вложенные `plan/` и `state/`)](entity-to-folder.md)

@@ -1,0 +1,74 @@
+"""Demo folder layers (wave 2, tasks 4–5): ``allowed_doc_types`` per §4.3 and no misplaced documents."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEMO = REPO_ROOT / "demo"
+TODOC = DEMO / "projects" / "todoc"
+LAYERS = {
+    "idea": ["idea"],
+    "plan": ["plan", "after_plan", "roadmap"],
+    "state": ["state_doc", "spec_doc", "architecture_doc"],
+    "notes": ["note"],
+    "research": ["research_report", "research_note", "competitive_analysis"],
+    "audit": ["audit_report"],
+}
+
+
+def _descriptor(kind: str, type_id: str) -> dict:
+    return json.loads((DEMO / ".todoc" / kind / type_id / "type.json").read_text(encoding="utf-8"))
+
+
+def _doc_type(path: Path) -> str | None:
+    match = re.search(r"^doc_type:\s*(\S+)\s*$", path.read_text(encoding="utf-8").split("\n---", 1)[0], re.M)
+    return match.group(1) if match else None
+
+
+@pytest.mark.parametrize("dir_type", sorted(LAYERS))
+def test_demo_layers_declare_allowed_doc_types(dir_type: str) -> None:
+    descriptor = _descriptor("dir_types", dir_type)
+    assert descriptor["allowed_doc_types"] == LAYERS[dir_type]
+    assert descriptor["kind"] == "dir_type" and descriptor["description"].strip()
+
+
+def test_demo_audits_rule_and_types() -> None:
+    rules = json.loads((DEMO / ".todoc/rules/directory-rules.json").read_text(encoding="utf-8"))["rules"]
+    audits = next(rule for rule in rules if rule["id"] == "demo-dir-audits")
+    assert audits["match"] == {"kind": "directory", "basename": "audits"} and audits["assign"] == {"dir_type": "audit"}
+    report = _descriptor("doc_types", "audit_report")
+    assert report["required_sections"] == ["## Вердикт"]
+    assert report["any_of_sections"] == ["## Находки", "## P0 — критические баги (все доказаны эмпирически)"]
+    template = (DEMO / ".todoc/doc_types/audit_report/template.md").read_text(encoding="utf-8")
+    assert re.findall(r"^## .+$", template, re.M) == ["## Охват и метод", "## Вердикт", "## Находки", "## Действия"]
+    explanation = _descriptor("doc_types", "explanation")
+    assert explanation["required_sections"] == ["## Связанные тексты"]
+    assert set(explanation["prompts"]) == {"create", "read", "edit", "delete"}
+
+
+def test_demo_plan_folder_holds_plans_only() -> None:
+    for path in sorted((TODOC / "plan").glob("*.md")):
+        assert _doc_type(path) in LAYERS["plan"], path
+
+
+def test_demo_misplaced_documents_moved() -> None:
+    assert (TODOC / "audits/benchmark.md").is_file() and not (TODOC / "state/15-benchmark.md").exists()
+    assert _doc_type(TODOC / "audits/benchmark.md") == "audit_report"
+    assert (TODOC / ".research/competitive-analysis.md").is_file()
+    assert (TODOC / "constitution/constitution.md").is_file()
+    assert (TODOC / "archive/plan/implementation-plan.md").is_file()
+    explanations = sorted((TODOC / "user/explanation").glob("*.md"))
+    assert len(explanations) == 6
+    assert {_doc_type(path) for path in explanations} == {"explanation"}
+
+
+def test_demo_has_no_placement_errors() -> None:
+    from todoc.service import DatasetContext
+
+    ctx = DatasetContext(DEMO)
+    diagnostics = ctx.scan_and_validate(write_cache=False)[4]
+    assert [d["path"] for d in diagnostics if d["code"] == "folder.doc_type_not_allowed"] == []

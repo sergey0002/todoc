@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, tags, graph, search, navigation, cli, теги]
 related: ["[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]", "[[doc:folder-config-idea]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
@@ -143,7 +143,7 @@ todoc tags set --root KB --id folder:ideas --tags "backlog|roadmap" --mode add -
 - [Идея: `.config.json` — самоописание и теги папок](folder-config.md)
 - [Идея: справочник сущностей и единый граф связей (`u-graph`)](entity-catalog.md)
 - [Идея: `todoc folderize` — преобразование сущности в папку-домен](entity-to-folder.md)
-- [Конституция `todoc` (прогрессивное раскрытие и единые фильтры поиска, FR-5.6–5.7)](../../plan/constitution.md)
+- [Конституция `todoc` (прогрессивное раскрытие и единые фильтры поиска, FR-5.6–5.7)](../../constitution/constitution.md)
 
 ## Связь с выпущенным CLI
 

@@ -6,7 +6,7 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/sync-collab-export.after.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, after-plan, синхронизация, совместная]
 ---
 
@@ -14,7 +14,7 @@ tags: [plan, after-plan, синхронизация, совместная]
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** sync/collab/export вставятся поверх Git-friendly файлов без превращения `todoc` в hosted-сервис.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../implementation-plan.md) §2 (порты E6/E9/E10), §4 Этап 5–6; [`constitution.md`](../constitution.md) §6.13, FR-12, C32–C33, C46, C50, C55; [`competitive-analysis.md`](../competitive-analysis.md) §4.1 (Obsidian Sync, SiYuan sync), §4.5 (AnythingLLM Live Sync), §6 C32–C33, C46, C50, C55, §8 портабельность.
+**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E6/E9/E10), §4 Этап 5–6; [`constitution.md`](../../constitution/constitution.md) §6.13, FR-12, C32–C33, C46, C50, C55; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.1 (Obsidian Sync, SiYuan sync), §4.5 (AnythingLLM Live Sync), §6 C32–C33, C46, C50, C55, §8 портабельность.
 
 ---
 

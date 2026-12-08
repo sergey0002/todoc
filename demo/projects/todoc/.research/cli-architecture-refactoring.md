@@ -4,7 +4,7 @@ title: "Архитектурное предложение: модульный CL
 doc_type: research_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 repo_source: "docs/research/cli-architecture-refactoring.md"
 status: "done"
 tags: ["imported", "research-report", "research"]
@@ -359,7 +359,7 @@ scope, права, план и повторно прочитанные пред�
 В [истории и изменениях](../archive/plan/history-and-changes.md) отдельно важны разница
 между file revision, change и временем знания, а также сохранность данных.
 Нормативные ограничения и исторические контракты необходимо сверить с
-[конституцией](../plan/constitution.md), текущим кодом и планом CLI; при
+[конституцией](../constitution/constitution.md), текущим кодом и планом CLI; при
 конфликте не объявлять все идеи одновременно выполненными.
 
 ## 9. Пошаговая миграция и gates

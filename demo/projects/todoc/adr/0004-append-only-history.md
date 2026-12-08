@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "history"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "history"]
 
 ## Контекст и проблема
 
-Как откатывать правки, сделанные агентом, без git и без хранения полных копий на каждую команду. Раздел хранилища [конституция](../plan/constitution.md) и [состояние хранилища](../state/09-storage-and-index.md).
+Как откатывать правки, сделанные агентом, без git и без хранения полных копий на каждую команду. Раздел хранилища [конституция](../constitution/constitution.md) и [состояние хранилища](../state/09-storage-and-index.md).
 
 ## Варианты
 

@@ -4,7 +4,7 @@ title: "BUG-127: docs move отказывает move.wikilink_ambiguous, ког�
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: "open"
 severity: "minor"
 agent_impact: "friction"
@@ -76,3 +76,7 @@ candidates old=['projects/todoc/notes/agent-contract.md', 'projects/todoc/record
    `.md`/документа перед записью), либо исключить из кандидатов пути вне типа документа ссылки.
 2. В диагностике отдавать `path` файла со ссылкой и `evidence` с самой ссылкой и кандидатами.
 3. Тест: перенос документа с записью-двойником и вики-ссылкой по имени проходит, ссылка не меняется.
+
+## Повторное воспроизведение
+
+- 2026-12-08 — волна 2, задача 5: `docs move --from projects/todoc/plan/constitution.md --to projects/todoc/constitution/constitution.md` → `move.wikilink_ambiguous` (двойник `records/documents/constitution.json`); обход — `git mv`, 61 файл со ссылками переписан скриптом, `source_path` двойника поправлен. Переносы `implementation-plan.md` и `15-benchmark.md` с двойниками прошли штатно.

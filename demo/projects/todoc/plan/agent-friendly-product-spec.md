@@ -24,7 +24,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 > **Исполнителю (агенту):** план самодостаточен. Основание —
 > [ресёрч](../.research/agent-friendly-product-spec-formats.md) (§4, §4.1) и документы самого
 > датасета:
-> - [конституция](constitution.md);
+> - [конституция](../constitution/constitution.md);
 > - [идея триады idea → plan → state](../archive/ideas/type-naming-and-state-dir.md);
 > - [флоу dev-lifecycle](../flows/agent/dev-lifecycle.md);
 > - [скил code-docs-maintainer](../harness/skills/docs/code-docs-maintainer/SKILL.md).

@@ -144,6 +144,19 @@
       "priority": 200
     },
     {
+      "id": "fm-explanation",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "explanation"
+        }
+      },
+      "assign": {
+        "doc_type": "explanation"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-competitive-analysis",
       "match": {
         "kind": "file",

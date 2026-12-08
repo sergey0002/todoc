@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-08
 covers: ["doc:projects/todoc/archive/ideas/todocignore.md", "doc:projects/todoc/archive/ideas/type-naming-and-state-dir.md", "doc:projects/todoc/archive/ideas/archive-dir-type.md"]
 derived_from: ["projects/todoc/archive/ideas/todocignore.md#section:Предложение@sha256:b095399652c4336233a87c103160b88ea9cd65aa23262af648bd6642ea970565", "projects/todoc/archive/ideas/type-naming-and-state-dir.md#section:Предложение@sha256:ba3957e03a31e218cf84bc6a30757c8e2ccf2f42252983ab2342d5bd7777ab26", "projects/todoc/archive/ideas/archive-dir-type.md#section:Предложение@sha256:ab80fe9fc50a3778bb41c8b06b91592934d76fa8f7a8b2aeaf1ae0111e4c8a37"]
 tags: [plan, todocignore, state, archive, snake-case, search, scanner, cli]
@@ -26,7 +26,7 @@ related: ["[[todocignore]]", "[[type-naming-and-state-dir]]", "[[archive-dir-typ
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** реализовать каскадный `.todocignore` с командой `todoc ignore check`, валидацию `1–2`-словных `snake_case` типов в мягком режиме со слоем реальности `state/` (`doc_type: state_doc`, перенос `demo/references/state/` → `demo/state/`), а также зарезервированный `dir_type: archive`, мультизначные OR-фильтры (`|`, `--dir-type`) и дефолтное исключение архива (`--scope active`) во всех выборках документов, папок и записей.
-**Спека:** [Идея: `.todocignore`](../ideas/todocignore.md) (`doc:ideas/todocignore.md`), [Идея: стандарт именования типов и папка `state`](../ideas/type-naming-and-state-dir.md) (`doc:ideas/type-naming-and-state-dir.md`), [Идея: тип папки `archive` и семантика поиска по архиву](../ideas/archive-dir-type.md) (`doc:ideas/archive-dir-type.md`), [Баг-репорт BUG-024](../../bugs/archive/bug-024-skills-noise-no-todocignore.md) (`doc:bugs/bug-024-skills-noise-no-todocignore.md`), [Конституция `todoc`](../../plan/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`).
+**Спека:** [Идея: `.todocignore`](../ideas/todocignore.md) (`doc:ideas/todocignore.md`), [Идея: стандарт именования типов и папка `state`](../ideas/type-naming-and-state-dir.md) (`doc:ideas/type-naming-and-state-dir.md`), [Идея: тип папки `archive` и семантика поиска по архиву](../ideas/archive-dir-type.md) (`doc:ideas/archive-dir-type.md`), [Баг-репорт BUG-024](../../bugs/archive/bug-024-skills-noise-no-todocignore.md) (`doc:bugs/bug-024-skills-noise-no-todocignore.md`), [Конституция `todoc`](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`).
 **Стек:** Python 3.11+, `click>=8.1`, `jsonschema>=4.18`, `markdown-it-py>=3.0`, новая чистая Python-зависимость `pathspec>=1.0` (`GitIgnoreSpec`, `0` транзитивных зависимостей, MPL-2.0); `pytest` + `coverage` со `100%` branch coverage на всём `src/todoc/`.
 
 ## 1. Критерии успеха
@@ -732,7 +732,7 @@ git commit -m "feat(state): register reserved dir_type state and doc_type state_
 
 - [x] **Шаг 1: расширить существующий `tests/unit/test_refresh_demo_state.py` падающим тестом и ожиданиями глубины `demo/state/`**
 
-Обновить в `tests/unit/test_refresh_demo_state.py` фикстуру `layout` (`dst = tmp_path / "demo" / "state"`, `(dst.parent / "ideas").mkdir(...)`), ожидания `test_link_remap_delink_and_after_plan` (`"[asset](../../README.md)"`, `"[after](../../plan/after/foo.after.md)"`, `"[plan](../../plan/constitution.md)"`) и дописать в конец файла:
+Обновить в `tests/unit/test_refresh_demo_state.py` фикстуру `layout` (`dst = tmp_path / "demo" / "state"`, `(dst.parent / "ideas").mkdir(...)`), ожидания `test_link_remap_delink_and_after_plan` (`"[asset](../../README.md)"`, `"[after](../../plan/after/foo.after.md)"`, `"[plan](../../constitution/constitution.md)"`) и дописать в конец файла:
 
 ```python
 def test_demo_state_lives_at_root_with_state_doc_and_refresh_check_passes() -> None:

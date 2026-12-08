@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-08
 covers: ["doc:projects/todoc/archive/ideas/action-logging.md"]
 derived_from: ["projects/todoc/archive/ideas/action-logging.md#section:Суть@sha256:3b4bffc0e8041ac61dfaefead52c3874bc935ef89c17556f0364fbb341e7aa02", "projects/todoc/archive/ideas/action-logging.md#section:Предложение@sha256:b67ccfbcb5aa736c6d40bc24024b9e0f979df37d3cbbbe9afd8ceb56e1567196", "projects/todoc/archive/ideas/action-logging.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:73e8c36981a568aa23f62e22efda6a68a5e8ef13a64ce72b142fa70794bde926"]
 tags: [plan, logging, trace, cli, observability, session, state, debug]
@@ -26,7 +26,7 @@ related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** реализовать прикладной модуль `src/todoc/application/action_log.py`, сквозной перехват вызовов и метрик CLI с уровнями `off | error | warning | notice | all` и корреляцией `session_id` в JSONL-файлы вне данных (`{XDG_STATE_HOME|~/.local/state}/todoc/logs/`), а также группу команд `todoc trace` (`tail`, `stats`, `clear`).
-**Спека:** [Идея: настраиваемое логирование всех действий и вызовов CLI вне данных](../ideas/action-logging.md) (`doc:ideas/action-logging.md`), [Идея: агентский стейт — `state.json` вне данных](../ideas/agent-state.md) (`doc:agent-state-idea`), [Конституция `todoc` (`P1`, `P8`, `P11`, `P15`)](../../plan/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`), [Единый CLI: выпуск и результаты приёмки](../../reports/unified-cli-release.md) (`doc:notes/unified-cli-release.md`), [BUG-012](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
+**Спека:** [Идея: настраиваемое логирование всех действий и вызовов CLI вне данных](../ideas/action-logging.md) (`doc:ideas/action-logging.md`), [Идея: агентский стейт — `state.json` вне данных](../ideas/agent-state.md) (`doc:agent-state-idea`), [Конституция `todoc` (`P1`, `P8`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`), [Единый CLI: выпуск и результаты приёмки](../../reports/unified-cli-release.md) (`doc:notes/unified-cli-release.md`), [BUG-012](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
 **Стек:** Python 3.11+ (`logging.handlers.RotatingFileHandler`, `contextvars`, `time.perf_counter`), `click`, `jsonschema`, `markdown-it-py` — ноль новых runtime-зависимостей; `pytest` + `coverage` со `100%` branch coverage на всех новых и затронутых модулях `src/todoc/`.
 
 ## 1. Критерии успеха

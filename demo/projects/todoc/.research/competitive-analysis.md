@@ -5,14 +5,14 @@ doc_type: competitive_analysis
 lang: ru
 repo_source: "docs/plan/competitive-analysis.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, competitive-analysis, конкурентный, competitive]
 ---
 
 # Конкурентный анализ `todoc`: CLI, возможности, портабельность, аудитория
 
 **Дата:** 24 ноября 2026 года. **Статус:** feature audit по официально описанным функциям и документации; не benchmark качества, не market sizing, не доказательство спроса.
-**Связанные документы:** [`constitution.md`](constitution.md) — нормативные требования и итоговый продукт; [`../plan.md`](../.research/engineering-plan.md) §3 — исходный срез аналогов; [`../docs/research/knowledge-base-comparative-audit.md`](../.research/comparative-audit.md) — статический аудит Agent Skills по снимкам в `docs/research/skills-audit/`.
+**Связанные документы:** [`constitution.md`](../constitution/constitution.md) — нормативные требования и итоговый продукт; [`../plan.md`](engineering-plan.md) §3 — исходный срез аналогов; [`../docs/research/knowledge-base-comparative-audit.md`](comparative-audit.md) — статический аудит Agent Skills по снимкам в `docs/research/skills-audit/`.
 **Метод:** (1) разбор референсов из `docs/research/skills-audit/` (8 репозиториев, snapshot commit hashes — в аудите); (2) веб-поиск дополнительных конкурентов (24 ноября 2026); (3) сверка CLI-вход/выход по официальным README/docs/releases. Версии быстро меняются (особенно QMD, Open Knowledge, obsidian-second-brain, Basic Memory) — перед реализацией перепроверить лицензии, стабильные релизы и фактические команды на закреплённых версиях.
 
 > **Как читать таблицы.** `●` — полная поддержка, `◐` — частичная/опциональная/через плагин, `○` — нет, `—` — неприменимо. «todoc (план)» — целевое состояние по конституции, не существующая функция (реализации пока нет).
@@ -38,7 +38,7 @@ tags: [plan, competitive-analysis, конкурентный, competitive]
 
 ## 2. Референсы из `docs/research/skills-audit/` (8 репозиториев)
 
-Статический разбор по снимкам; репозитории не устанавливались, скрипты не запускались. Детали и commit hashes — в [`../docs/research/knowledge-base-comparative-audit.md`](../.research/comparative-audit.md).
+Статический разбор по снимкам; репозитории не устанавливались, скрипты не запускались. Детали и commit hashes — в [`../docs/research/knowledge-base-comparative-audit.md`](comparative-audit.md).
 
 | Репозиторий | Что это | Что взять в `todoc` | Что не копировать |
 |---|---|---|---|

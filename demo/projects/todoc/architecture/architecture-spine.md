@@ -31,7 +31,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 несовместимо. Детали полей, таблиц и ответов CLI — в планах волн.
 
 Унаследованные правила (выше хребта):
-- `AGENTS.md` и конституция `doc:projects/todoc/plan/constitution.md`;
+- `AGENTS.md` и конституция `doc:constitution` (`projects/todoc/constitution/constitution.md`);
 - ADR-0001 (файлы — истина, индекс — производная), ADR-0002 (CLI-first), ADR-0003 (review-first
   и CAS), ADR-0005 (офлайн и детерминизм), ADR-0007 (подсказки `guidance`), ADR-0008 (без LSP:
   факты — стандартный `ast`), ADR-0009 (схемы записей), ADR-0011 (ссылки из токенов парсера);

@@ -6,7 +6,7 @@ lang: ru
 category: mcp-server
 portability: vendor-lock
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-08
 tags: [competitors, competitor-card, graphiti, zep]
 ---
 
@@ -36,5 +36,5 @@ Temporal knowledge graph: интервалы валидности, инвали�
 
 ## Связи
 
-- [Конкурентный анализ](../plan/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
+- [Конкурентный анализ](../.research/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
 - [Сравнительный аудит Agent Skills](../.research/comparative-audit.md) — coverage matrix по снимкам.

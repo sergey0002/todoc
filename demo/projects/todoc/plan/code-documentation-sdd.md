@@ -4,7 +4,7 @@ title: "Документация кода и продукта todoc внутри
 doc_type: plan
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
@@ -54,7 +54,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Спека:** [идея системы документирования](../archive/ideas/documentation-system.md); опоры —
 [профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
 [мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
-[конституция](constitution.md), [контракт агента](../references/agent-contract.md);
+[конституция](../constitution/constitution.md), [контракт агента](../references/agent-contract.md);
 баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
 [BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.

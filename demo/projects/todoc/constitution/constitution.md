@@ -5,7 +5,7 @@ doc_type: constitution
 lang: ru
 repo_source: "docs/plan/constitution.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, constitution, конституция, нормативная]
 ---
 
@@ -13,7 +13,7 @@ tags: [plan, constitution, конституция, нормативная]
 
 **Статус:** нормативный документ-основа. При конфликте с `plan.md` приоритет имеет этот файл; `plan.md` остаётся подробным инженерным наброском и историей решений.
 **Дата:** 24 ноября 2026 года. **Версия:** 0.1 (первая конституция, до реализации).
-**Связанные документы:** [`engineering-plan`](../.research/engineering-plan.md) — инженерный план; [`competitive-analysis.md`](competitive-analysis.md) — конкурентный анализ, CLI-вход/выход, мастер-список возможностей и сравнительные таблицы; [`comparative-audit`](../.research/comparative-audit.md) — статический аудит Agent Skills; гайды [`cli-for-agents`](../../core/guides/cli-for-agents.md), [`mcp-for-agents`](../../core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](../../core/guides/markdown-knowledge-base.md) (проект `core`), [`mcp-cli-agents-research`](../.research/mcp-cli-agents-research.md) — принципы CLI/MCP/Markdown для агентов.
+**Связанные документы:** [`engineering-plan`](../.research/engineering-plan.md) — инженерный план; [`competitive-analysis.md`](../.research/competitive-analysis.md) — конкурентный анализ, CLI-вход/выход, мастер-список возможностей и сравнительные таблицы; [`comparative-audit`](../.research/comparative-audit.md) — статический аудит Agent Skills; гайды [`cli-for-agents`](../../core/guides/cli-for-agents.md), [`mcp-for-agents`](../../core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](../../core/guides/markdown-knowledge-base.md) (проект `core`), [`mcp-cli-agents-research`](../.research/mcp-cli-agents-research.md) — принципы CLI/MCP/Markdown для агентов.
 
 > **Как читать.** Слова **MUST / SHOULD / MAY** — нормативные: MUST — обязательно для соответствия конституции, SHOULD — рекомендуется, отклонение требует обоснования, MAY — опционально. Идентификаторы требований: **FR** (функциональные), **NFR** (нефункциональные), **P** (принципы), **S** (сценарии). Все пути в примерах — POSIX-style relative от `DATA_ROOT`, если не сказано иначе.
 
@@ -810,7 +810,7 @@ todoc-web/                           # отдельный пакет/репоз�
 
 - Инженерный набросок: [`engineering-plan`](../.research/engineering-plan.md) (§1–§18, особенно §1.3 — пользовательское видение, §3 — аналоги, §3.6 — аудит Skills, §5–§16 — архитектура/CLI/этапы).
 - Статический аудит Skills: [`comparative-audit`](../.research/comparative-audit.md) (snapshot commit hashes, coverage matrix, пробелы memory-профиля).
-- Конкурентный анализ: [`competitive-analysis.md`](competitive-analysis.md) — полный список CLI команд (вход/выход), мастер-список возможностей с вердиктом «нужен ли todoc», сравнительные таблицы, портабельность как критерий, аудитория, сравнение между собой и с `todoc`.
+- Конкурентный анализ: [`competitive-analysis.md`](../.research/competitive-analysis.md) — полный список CLI команд (вход/выход), мастер-список возможностей с вердиктом «нужен ли todoc», сравнительные таблицы, портабельность как критерий, аудитория, сравнение между собой и с `todoc`.
 - Принципы CLI/MCP/Markdown: [`cli-for-agents`](../../core/guides/cli-for-agents.md), [`mcp-for-agents`](../../core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](../../core/guides/markdown-knowledge-base.md) (проект `core`), [`mcp-cli-agents-research`](../.research/mcp-cli-agents-research.md).
 - Первичные спецификации: Agent Skills specification, PyPA (src layout, `pyproject.toml`, entry points), Click, Python `typing.Protocol`, `pluggy`, JSON Schema 2020-12 + `jsonschema`, Python `csv`, `markdown-it-py`/CommonMark, `pathlib`, OWASP Input Validation, SQLite FTS5. Полные ссылки — в `plan.md` §18.
 

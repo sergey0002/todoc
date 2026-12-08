@@ -4,7 +4,7 @@ title: "Programmatic Tool Calling (PTC) и Python Agent API для todoc: ауд
 doc_type: research_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 repo_source: "docs/research/programmatic-tool-calling-and-python-api.md"
 status: "done"
 tags: ["imported", "research-report", "research"]
@@ -21,7 +21,7 @@ tags: ["imported", "research-report", "research"]
 205 записей и т.д.) — на корпусе `demo/` на тот срез и остаются
 актуальными для методики. Текущие гейтовые цифры — в
 [`docs/refactoring-cli/baseline-results.md`](../archive/refactoring-cli/baseline-results.md).
-**Основание:** аудит исходного кода [`src/todoc/`](https://github.com/sergey0002/todoc/blob/master/src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../plan/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/after/mcp-adapter.after.md).
+**Основание:** аудит исходного кода [`src/todoc/`](https://github.com/sergey0002/todoc/blob/master/src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../constitution/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/after/mcp-adapter.after.md).
 
 ---
 

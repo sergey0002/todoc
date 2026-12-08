@@ -123,6 +123,17 @@
       "priority": 100
     },
     {
+      "id": "demo-dir-audits",
+      "match": {
+        "kind": "directory",
+        "basename": "audits"
+      },
+      "assign": {
+        "dir_type": "audit"
+      },
+      "priority": 100
+    },
+    {
       "id": "demo-dir-records",
       "match": {
         "kind": "directory",

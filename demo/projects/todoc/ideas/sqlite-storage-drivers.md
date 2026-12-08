@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, sqlite, storage, cache, history, bm25, драйверы]
 related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[bitemporal-clocks]]", "[[docs-move]]", "[[entity-to-folder]]", "[[todocignore]]", "[[constitution.md]]"]
 ---
@@ -294,7 +294,7 @@ PRAGMA busy_timeout = 5000;
 - [Идея: `todoc docs move` — транзакционный перенос документа](../archive/ideas/docs-move.md)
 - [Идея: `todoc folderize` — преобразование сущности в папку-домен](../archive/ideas/entity-to-folder.md)
 - [Идея: `.todocignore` — исключение посторонних файлов и папок](../archive/ideas/todocignore.md)
-- [Конституция `todoc` (переносимость данных и отказ от фоновых демонов)](../plan/constitution.md)
+- [Конституция `todoc` (переносимость данных и отказ от фоновых демонов)](../constitution/constitution.md)
 
 ## Связь с выпущенным CLI
 

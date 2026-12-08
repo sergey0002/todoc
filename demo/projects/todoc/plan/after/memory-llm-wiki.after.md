@@ -6,7 +6,7 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/memory-llm-wiki.after.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, after-plan, профиль, память]
 ---
 
@@ -14,7 +14,7 @@ tags: [plan, after-plan, профиль, память]
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** memory-профиль вставится поверх generic record-операций MVP без превращения `doc_type` в task manager.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../implementation-plan.md) §2 (порты E2/E3/E6/E7), §4 Этап 0/0.5 (scope gate), §5 (slice C/D); [`constitution.md`](../constitution.md) §6.10, FR-6.10, G1–G4, C25–C28, C47–C49; [`competitive-analysis.md`](../competitive-analysis.md) §4.3 (Karpathy, OpenKB, second-brain, claude-obsidian), §4.4 (Mem0/Zep/Letta), §4.6 (Tana/Capacities), §6 C25–C28.
+**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E2/E3/E6/E7), §4 Этап 0/0.5 (scope gate), §5 (slice C/D); [`constitution.md`](../../constitution/constitution.md) §6.10, FR-6.10, G1–G4, C25–C28, C47–C49; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.3 (Karpathy, OpenKB, second-brain, claude-obsidian), §4.4 (Mem0/Zep/Letta), §4.6 (Tana/Capacities), §6 C25–C28.
 
 ---
 

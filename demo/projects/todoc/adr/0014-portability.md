@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "portability"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "portability"]
 
 ## Контекст и проблема
 
-По какому критерию сравнивать todoc с аналогами и принимать решения о форматах. Запись [`decision:portability`](../records/decisions/portability.json), принцип P2 [конституция](../plan/constitution.md).
+По какому критерию сравнивать todoc с аналогами и принимать решения о форматах. Запись [`decision:portability`](../records/decisions/portability.json), принцип P2 [конституция](../constitution/constitution.md).
 
 ## Варианты
 

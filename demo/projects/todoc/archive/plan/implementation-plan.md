@@ -5,15 +5,15 @@ doc_type: implementation_plan
 lang: ru
 repo_source: "docs/plan/implementation-plan.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, implementation-plan, implementation, реализации]
 ---
 
 # todoc — Пошаговый план реализации (MVP сейчас + перспективы в `.after.md`)
 
-**Статус:** план реализации. При конфликте с [`constitution.md`](constitution.md) приоритет имеет конституция; этот файл — **как** строить, конституция — **что** строить.
+**Статус:** план реализации. При конфликте с [`constitution.md`](../../constitution/constitution.md) приоритет имеет конституция; этот файл — **как** строить, конституция — **что** строить.
 **Дата:** 24 ноября 2026 года. **Версия:** 0.3 (до реализации; §13–§15 — финальный аудит и ресерч по референсам, §16 — лучшие традиции MCP и хранилища памяти по корневому гайду MCP, research MCP/CLI, гайдам CLI/Markdown и аудиту Skills, дополнено 24 ноября 2026).
-**Связанные документы:** [`constitution.md`](constitution.md) — требования FR/NFR, принципы P1–P14, сценарии S1–S12, CLI-контракт, структура файлов; [`competitive-analysis.md`](competitive-analysis.md) — CLI вход/выход конкурентов, мастер-список C01–C60, сравнительные таблицы, портабельность; [`../plan.md`](../.research/engineering-plan.md) — инженерный набросок (§15 — этапы, §14 — тесты, §17 — открытые вопросы); [`../docs/research/knowledge-base-comparative-audit.md`](../.research/comparative-audit.md) — аудит Skills.
+**Связанные документы:** [`constitution.md`](../../constitution/constitution.md) — требования FR/NFR, принципы P1–P14, сценарии S1–S12, CLI-контракт, структура файлов; [`competitive-analysis.md`](../../.research/competitive-analysis.md) — CLI вход/выход конкурентов, мастер-список C01–C60, сравнительные таблицы, портабельность; [`../plan.md`](../../.research/engineering-plan.md) — инженерный набросок (§15 — этапы, §14 — тесты, §17 — открытые вопросы); [`../docs/research/knowledge-base-comparative-audit.md`](../../.research/comparative-audit.md) — аудит Skills.
 
 > **Как читать.** Слова **MUST / SHOULD / MAY** — нормативные (см. конституцию). **MVP** — то, что строится сейчас (Этап 0 → Этап 7 ниже). Всё, помеченное «перспектива», **не реализуется сейчас** и вынесено в отдельные файлы с постфиксом **`.after.md`** (см. §9). Архитектура MVP спроектирована так, чтобы каждая перспектива вставлялась **без переписывания ядра** — через заранее заложенные порты и точки расширения (§2).
 
@@ -180,11 +180,11 @@ MVP: 1 новый файл (`docs new` / `records create`) или 1 review-first
 #### Статус реализации на 2026-11-25
 
 MVP построен: **46 листовых команд / 25 верхнеуровневых**, 988 тестов, покрытие 100%.
-Как устроено реализованное — в [`state/`](../state/README.md) проекта; ниже отмечено только то, что расходится с планом.
+Как устроено реализованное — в [`state/`](../../state/README.md) проекта; ниже отмечено только то, что расходится с планом.
 
 | Этап | Статус | Расхождение с планом |
 |---|---|---|
-| 0 — Discovery | ✅ по существу | отдельного `plan/discovery-report.md` нет: сравнение с конкурентами живёт в [`competitive-analysis.md`](competitive-analysis.md) и `docs/research/`, метрики — в [`15-benchmark.md`](../state/15-benchmark.md) |
+| 0 — Discovery | ✅ по существу | отдельного `plan/discovery-report.md` нет: сравнение с конкурентами живёт в [`competitive-analysis.md`](../../.research/competitive-analysis.md) и `docs/research/`, метрики — в [`15-benchmark.md`](../../audits/benchmark.md) |
 | 0.5 — Design contracts | ✅ по существу | JSON Schemas есть **у типов** (`schema.json` в папке типа), а не у `dataset.json`/правил/описателей: их проверяет код (`config.invalid_schema`), а не схема |
 | 1 — Скелет Skill/CLI | ✅ | — |
 | 2 — Data schema и `init` | ✅ | в `assets/data-root-template/` лежит только README с раскладкой, JSON-шаблонов нет: `.todoc/` собирает `config.init_dataset` |
@@ -480,10 +480,10 @@ MVP построен: **46 листовых команд / 25 верхнеуро
 
 ## 12. Источники
 
-- Конституция: [`constitution.md`](constitution.md) (§0–§16).
-- Конкурентный анализ: [`competitive-analysis.md`](competitive-analysis.md) (§1–§12, особенно §5 CLI, §6 C01–C60, §7 таблицы, §8 портабельность, §10 копировать/не копировать).
-- Инженерный набросок: [`../plan.md`](../.research/engineering-plan.md) (§1–§18, особенно §3 аналоги, §3.6 аудит Skills, §5–§16 архитектура/CLI/этапы).
-- Аудит Skills: [`../docs/research/knowledge-base-comparative-audit.md`](../.research/comparative-audit.md).
+- Конституция: [`constitution.md`](../../constitution/constitution.md) (§0–§16).
+- Конкурентный анализ: [`competitive-analysis.md`](../../.research/competitive-analysis.md) (§1–§12, особенно §5 CLI, §6 C01–C60, §7 таблицы, §8 портабельность, §10 копировать/не копировать).
+- Инженерный набросок: [`../plan.md`](../../.research/engineering-plan.md) (§1–§18, особенно §3 аналоги, §3.6 аудит Skills, §5–§16 архитектура/CLI/этапы).
+- Аудит Skills: [`../docs/research/knowledge-base-comparative-audit.md`](../../.research/comparative-audit.md).
 - Принципы CLI/MCP/Markdown (корень репозитория, срез 24 ноября 2026): `docs/guides/cli-for-agents.md` (постулаты 1–26, часть II — безопасный вызов агентом, часть III — оценка + pre-release чек-лист), `docs/guides/mcp-for-agents.md` (постулаты 1–26, часть II — вызов агентом/клиентом, часть III — оценка + чек-лист; редакция MCP 2026-07-28), `docs/guides/markdown-knowledge-for-agents.md` (§I слои и LLM Wiki, §II диалекты, §III архитектура хранилища, §IV структура/ID/front matter/шаблоны, §V provenance/конфликты/свежесть, §VI ссылки/граф, §VII процедуры ingest/query/write/lint, §VIII ступени поиска, §IX docs-as-code/CI, §X trust/authority/freshness/access, §XI сравнение качества/токенов/времени + протокол benchmark-а, §XII план внедрения, §XIII Python CLI-каталог), `docs/research/mcp-cli-agents.md` (§1 как читать рекомендации, §2 базовая модель, §3 набор tools, §4 входы, §5 выходы, §6 CLI-входы, §7 CLI-выходы, §8 экономия контекста, §9 безопасность, §10 практическая карта MCP/CLI, §11 проверка качества, §12 анти-паттерны, §13 чек-лист).
 - Первичные спецификации: Agent Skills specification, PyPA (src layout, `pyproject.toml`, entry points), Click, Python `typing.Protocol`, `pluggy`, JSON Schema 2020-12 + `jsonschema`, Python `csv`, `markdown-it-py`/CommonMark, `pathlib`, OWASP Input Validation, SQLite FTS5. Полные ссылки — в `plan.md` §18 и `competitive-analysis.md` §12.
 
@@ -693,7 +693,7 @@ MVP построен: **46 листовых команд / 25 верхнеуро
 
 ## 16. Лучшие традиции MCP и хранилища памяти (обогащение 0.3)
 
-> **Статус:** нормативные традиции для MCP-готовности MVP и для будущей реализации MCP. MCP в MVP не реализуется; традиции закладываются в контракты CLI (E8/E10), чтобы MCP вставился без переписывания ядра. Полные формулировки M1–M26 — в [`mcp-adapter.after.md`](after/mcp-adapter.after.md) §3; здесь — сводка и привязка к этапам MVP.
+> **Статус:** нормативные традиции для MCP-готовности MVP и для будущей реализации MCP. MCP в MVP не реализуется; традиции закладываются в контракты CLI (E8/E10), чтобы MCP вставился без переписывания ядра. Полные формулировки M1–M26 — в [`mcp-adapter.after.md`](../../plan/after/mcp-adapter.after.md) §3; здесь — сводка и привязка к этапам MVP.
 
 ### 16.1. Традиции MCP (M1–M26, сводка)
 

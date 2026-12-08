@@ -288,11 +288,11 @@ demo/                 демо-датасет (DATA_ROOT) и источник и
 | Справочник CLI для агента | [`demo/projects/todoc/state/03-cli-reference.md`](demo/projects/todoc/state/03-cli-reference.md) |
 | Как агенту работать безопасно | [`demo/projects/todoc/state/12-agent-operations.md`](demo/projects/todoc/state/12-agent-operations.md) |
 | Известные проблемы | [`demo/projects/todoc/state/11-known-issues.md`](demo/projects/todoc/state/11-known-issues.md) |
-| Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md) |
+| Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/audits/benchmark.md`](demo/projects/todoc/audits/benchmark.md) |
 | Отчёт по остаткам: что открыто и в каком порядке | [`demo/projects/todoc/state/16-leftovers-report.md`](demo/projects/todoc/state/16-leftovers-report.md) |
-| Норматив (что строить) | [`demo/projects/todoc/plan/constitution.md`](demo/projects/todoc/plan/constitution.md) |
-| План реализации (как строить) | [`demo/projects/todoc/plan/implementation-plan.md`](demo/projects/todoc/plan/implementation-plan.md) |
-| Конкурентный анализ | [`demo/projects/todoc/plan/competitive-analysis.md`](demo/projects/todoc/plan/competitive-analysis.md) |
+| Норматив (что строить) | [`demo/projects/todoc/constitution/constitution.md`](demo/projects/todoc/constitution/constitution.md) |
+| План реализации (как строить, в архиве) | [`demo/projects/todoc/archive/plan/implementation-plan.md`](demo/projects/todoc/archive/plan/implementation-plan.md) |
+| Конкурентный анализ | [`demo/projects/todoc/.research/competitive-analysis.md`](demo/projects/todoc/.research/competitive-analysis.md) |
 | Аудит реализации (завершённый снимок, в архиве) | [`demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) |
 | Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | [`cli-for-agents`](demo/projects/core/guides/cli-for-agents.md), [`mcp-for-agents`](demo/projects/core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](demo/projects/core/guides/markdown-knowledge-base.md), [`python-api-for-agents`](demo/projects/core/guides/python-api-for-agents.md) |
@@ -379,7 +379,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
 Число тестов — в таблице показателей вверху; покрытие строк и ветвей — 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
-разбор и план улучшений — [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md).
+разбор и план улучшений — [`demo/projects/todoc/audits/benchmark.md`](demo/projects/todoc/audits/benchmark.md).
 
 ## Ограничения MVP
 

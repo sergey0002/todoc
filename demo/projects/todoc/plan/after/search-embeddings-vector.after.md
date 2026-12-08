@@ -6,7 +6,7 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/search-embeddings-vector.after.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [plan, after-plan, эмбеддинги, векторный]
 ---
 
@@ -14,7 +14,7 @@ tags: [plan, after-plan, эмбеддинги, векторный]
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** перспектива вставится в архитектуру MVP без переписывания ядра.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../implementation-plan.md) §2 (порты E4/E5), §4 Этап 5 (lexical backend); [`constitution.md`](../constitution.md) §5.3, §6.6, FR-5.9, C11–C12; [`competitive-analysis.md`](../competitive-analysis.md) §4.2 (QMD, Basic Memory, Khoj), §6 C11–C12, §7 таблицы.
+**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E4/E5), §4 Этап 5 (lexical backend); [`constitution.md`](../../constitution/constitution.md) §5.3, §6.6, FR-5.9, C11–C12; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, Basic Memory, Khoj), §6 C11–C12, §7 таблицы.
 
 ---
 

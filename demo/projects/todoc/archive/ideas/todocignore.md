@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, todocignore, gitignore, pathspec, scanner, индексация]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[constitution.md]]", "[[agent-brainstorming-and-research-packs]]"]
 ---
@@ -35,7 +35,7 @@ related: ["[[todocignore-state-and-archive-taxonomy]]", "[[doc:folder-config-ide
 2. **Точка истины рядом с данными и иерархический каскад (P1).** Корневой `<DATA_ROOT>/.todocignore` задаёт базовые правила датасета, а вложенный `<folder>/.todocignore` действует относительно своей папки и переопределяет родительские правила — по аналогии с `.gitignore` в Git и `.config.json` в [folder-config](folder-config.md). При копировании папки раздела её правила игнорирования переносятся вместе с ней.
 3. **Разделение системного инварианта `todoc` и пользовательских правил.** Безусловно зарезервированными в коде остаются только собственные служебные артефакты движка: директория `.todoc/`, контейнер `.git/` и служебные файлы `.todocignore`, `.config.json`, `.todoc.json` (они никогда не становятся документами индекса, даже если `.todocignore` отсутствует или содержит `!*`). Все окруженческие и проектные маски (`__pycache__/`, `node_modules/`, `.venv/`, `venv/`, `.obsidian/`, `dist/`, `skills/**/scripts/` и др.) переезжают из хардкода в `.todocignore`.
 4. **Единый источник истины во всех модулях («везде в коде»).** Ни один модуль не хранит собственный список `SKIP_DIRS` / `HARD_EXCLUDE_DIRS` для пользовательского мусора — все обходчики вызывают общий матчер.
-5. **Наблюдаемость вместо «тихого исчезновения» ([Конституция, FR-5.1](../../plan/constitution.md)).** Исключённый путь не попадает в `documents`/`records`, но `todoc explain-path` явно сообщает `ignored: true` с указанием файла `.todocignore` и номера строки сработавшего правила.
+5. **Наблюдаемость вместо «тихого исчезновения» ([Конституция, FR-5.1](../../constitution/constitution.md)).** Исключённый путь не попадает в `documents`/`records`, но `todoc explain-path` явно сообщает `ignored: true` с указанием файла `.todocignore` и номера строки сработавшего правила.
 
 ## Предложение
 
@@ -127,7 +127,7 @@ skills/**/evals/
 
 ## Связанные документы
 
-- [Конституция `todoc` (FR-4.6, FR-5.1)](../../plan/constitution.md)
+- [Конституция `todoc` (FR-4.6, FR-5.1)](../../constitution/constitution.md)
 - [Инженерный набросок (§7.1–7.3: границы сканирования и грамматика масок)](../../.research/engineering-plan.md)
 - [Идея: `.config.json` — самоописание папок](folder-config.md)
 - [Идея: хранилище-движок скилов на `todoc`](skills-engine.md)

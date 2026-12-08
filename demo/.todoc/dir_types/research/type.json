@@ -2,5 +2,11 @@
   "schema_version": 1,
   "type_id": "research",
   "version": "0.1",
-  "description": "Folder type research."
+  "kind": "dir_type",
+  "description": "Исследования (.research/): что известно снаружи — источники, сравнения, разборы. Сюда — только research_report, research_note и competitive_analysis. Решения — в adr/, планы — в plan/.",
+  "allowed_doc_types": [
+    "research_report",
+    "research_note",
+    "competitive_analysis"
+  ]
 }

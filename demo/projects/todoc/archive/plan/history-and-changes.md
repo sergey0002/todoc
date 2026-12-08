@@ -4,7 +4,7 @@ title: "Хронология, дельты изменений и редизай�
 doc_type: research_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 repo_source: "docs/plan/history-and-changes.md"
 status: "superseded"
 tags: ["imported", "research-report", "plan"]
@@ -22,12 +22,12 @@ tags: ["imported", "research-report", "plan"]
 **Область:** `application/registry.py`, `application/write.py`, `service.py`, `cli.py`,
 новый `application/history.py`, новый `application/changes.py`, новый `adapters/history/`.
 
-**Связанные документы:** [`constitution.md`](../../plan/constitution.md) — принципы P1–P10, решения C25–C32;
+**Связанные документы:** [`constitution.md`](../../constitution/constitution.md) — принципы P1–P10, решения C25–C32;
 [`09-storage-and-index.md`](../../state/09-storage-and-index.md) — текущее разделение «истина / производное»;
 [`02-cli-architecture.md`](../../state/02-cli-architecture.md) — слои и поток данных;
 [`11-known-issues.md`](../../state/11-known-issues.md) — P1-1, P1-2, P1-3;
 [`memory-llm-wiki.after.md`](../../plan/after/memory-llm-wiki.after.md) — Шаг 5 «Bundle-транзакции»;
-[`competitive-analysis.md`](../../plan/competitive-analysis.md) — Zep/Graphiti, Mem0, OpenSpec.
+[`competitive-analysis.md`](../../.research/competitive-analysis.md) — Zep/Graphiti, Mem0, OpenSpec.
 
 ---
 
@@ -538,7 +538,7 @@ K47 и K48 — сквозные: их тест должен вызываться
 - **Веток, слияний, 3-way merge, packing с дельта-сжатием, remote.** Это git; переделывать
   его хуже бессмысленно. История todoc линейна.
 - **LLM-извлечения фактов** (Mem0 phase 1). Нарушает P5; остаётся за пределами ядра.
-- **Graph DB.** Убивает переносимость; в [`competitive-analysis.md`](../../plan/competitive-analysis.md)
+- **Graph DB.** Убивает переносимость; в [`competitive-analysis.md`](../../.research/competitive-analysis.md)
   Zep отмечен именно за это («портабельность: низкая, graph DB — истина»).
 - **Автообнаружения противоречий.** Только явная инвалидация.
 - **Разделения на «истину» и «копию» документов.** Файлы остаются единственной истиной (P1).
@@ -657,7 +657,7 @@ todoc context --tag <name>  [--budget N] [--with-diff] [--output json]
 ## 16. Сравнение с конкурентами после реализации
 
 Честная оценка: **не «мы лучше во всём», а «мы сильнее на одной оси и сознательно слабее
-на другой»**. OpenSpec и SpecKit в [`competitive-analysis.md`](../../plan/competitive-analysis.md)
+на другой»**. OpenSpec и SpecKit в [`competitive-analysis.md`](../../.research/competitive-analysis.md)
 до сих пор не описаны (проверено: 0 упоминаний каждого) — пробел закрыт отдельной правкой.
 
 | Способность | OpenSpec | SpecKit | Swimm | Docusaurus/MkDocs | git | **todoc после плана** |

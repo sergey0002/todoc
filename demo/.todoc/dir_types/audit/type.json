@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "type_id": "audit",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Аудиты (audits/ на любой глубине): совпадает ли факт с кодом — отчёты сверки, ревью, журналы разбора документации, бенчмарки. Сюда — только audit_report. Планы исправлений — в plan/, баги — в bugs/, закрытые аудиты — в archive/audits/.",
+  "allowed_doc_types": [
+    "audit_report"
+  ]
+}
