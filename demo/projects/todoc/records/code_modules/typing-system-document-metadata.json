@@ -19,6 +19,7 @@
       "code_module:todoc-typing-system-descriptors"
     ],
     "test_files": [
+      "tests/unit/test_demo_agent_roles.py",
       "tests/unit/test_demo_note_type.py",
       "tests/unit/test_metadata_predicates.py",
       "tests/unit/test_release_contracts.py"

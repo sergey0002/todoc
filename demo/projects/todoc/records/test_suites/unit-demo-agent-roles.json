@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-agent-roles",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_agent_roles.py",
+  "facts": {
+    "path": "tests/unit/test_demo_agent_roles.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-typing-system-document-metadata"
+    ],
+    "sha256": "sha256:d584f637d6ef202ecd7ae4412ccf58def10743d0965e949a3a190381dbf1c6d0"
+  },
+  "relations": []
+}

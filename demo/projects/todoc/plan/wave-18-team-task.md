@@ -320,8 +320,8 @@ def main(argv: list[str] | None = None) -> int:
 
 Классы — по §4.19 п. 3 (`orchestrator`, `planner`, `auditor` — `smart`, остальные дешёвые); `free` у тестера — запуск гейтов и чтение вывода не требует рассуждений.
 
-- [ ] **Шаг 1:** восемь файлов через `docs new --doc-type agent_role --path projects/core/harness/agents/<имя>.md --project core` (предпросмотр → `--apply --if-hash`), затем прямая правка шапки и разделов + `TODOC_PROJECT=core tools/todoc sync --root demo --apply --project core <пути>`. «Запреты» каждой подчинённой роли: не задавать вопросов человеку, не править чужие задачи, не менять план и контекст (кроме `planner` и `context-manager` соответственно).
-- [ ] **Шаг 2:** `tests/unit/test_demo_agent_roles.py`: восемь ролей, у всех вид `agent_role`; ровно одна `primary` (`orchestrator`); `permission_task` оркестратора = остальные семь; каждый путь из `skills` существует в хранилище (после задачи 8 — включая новые; до неё тест помечает отсутствующие новые скилы как ожидаемые через список `PENDING_SKILLS`, который задача 8 очищает). `validate --root demo --all` → 0. Коммит `docs(core): eight subagent roles (wave 18, task 6)`.
+- [x] **Шаг 1:** восемь файлов через `docs new --doc-type agent_role --path projects/core/harness/agents/<имя>.md --project core` (предпросмотр → `--apply --if-hash`), затем прямая правка шапки и разделов + `TODOC_PROJECT=core tools/todoc sync --root demo --apply --project core <пути>`. «Запреты» каждой подчинённой роли: не задавать вопросов человеку, не править чужие задачи, не менять план и контекст (кроме `planner` и `context-manager` соответственно).
+- [x] **Шаг 2:** `tests/unit/test_demo_agent_roles.py`: восемь ролей, у всех вид `agent_role`; ровно одна `primary` (`orchestrator`); `permission_task` оркестратора = остальные семь; каждый путь из `skills` существует в хранилище (после задачи 8 — включая новые; до неё тест помечает отсутствующие новые скилы как ожидаемые через список `PENDING_SKILLS`, который задача 8 очищает). `validate --root demo --all` → 0. Коммит `docs(core): eight subagent roles (wave 18, task 6)`.
 
 ### Задача 7: генератор конфига Kilo `tools/gen_kilo_agents.py`
 
