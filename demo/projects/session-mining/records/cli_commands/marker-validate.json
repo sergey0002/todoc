@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-marker-validate",
+  "entity_type": "cli_command",
+  "title": "session-mining marker validate",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "marker",
+      "validate"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "file",
+        "spellings": [
+          "file"
+        ],
+        "kind": "argument",
+        "type": "file",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "from_stdin",
+        "spellings": [
+          "--stdin"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Check marker grammar, pairing and nesting of an assistant transcript.",
+    "deprecated": false,
+    "sha256": "sha256:75861096f4c3effcbf29294483c401180abfa8cf7894c7c55aff8c12bc166417"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

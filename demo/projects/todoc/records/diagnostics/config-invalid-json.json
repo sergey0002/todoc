@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-invalid-json",
+  "entity_type": "diagnostic_code",
+  "title": "config.invalid_json",
+  "program": "todoc",
+  "facts": {
+    "code": "config.invalid_json",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Файл конфигурации не разбирается как JSON.",
+  "fix": "Исправьте синтаксис JSON в указанном файле (запятые, кавычки, кодировка UTF-8).",
+  "relations": []
+}

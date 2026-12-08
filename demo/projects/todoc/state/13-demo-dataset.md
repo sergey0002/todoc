@@ -1,0 +1,58 @@
+---
+created: 2026-11-24
+updated: 2026-12-07
+id: doc:state-demo
+title: "Состояние: демо-датасет"
+doc_type: state_doc
+status: active
+lang: ru
+repo_source: "docs/state/13-demo-dataset.md"
+tags: [state, as-is, состояние, датасет]
+---
+
+# 13. Демо-датасет
+
+[HOME](../HOME.md) — карта проекта `todoc`. `demo/` — переносимый DATA_ROOT из пяти проектов
+(`demo/projects/<slug>/`, плоская раскладка переведена командой `todoc project migrate-flat`).
+Индекс на 2026-12-07: 1900 документов (577 Markdown, 1 CSV, остальное — JSON-записи) и
+1321 типизированная запись; 117 документов лежат в архивных папках (`dir_type: archive`,
+скрыты при `--scope active`). Реестр `demo/.todoc/` содержит 30 типов папок, 39 типов документа,
+33 типа записей и 21 тип отношений. Тип живой очереди `work_queue` в демо намеренно не установлен:
+существующий датасет получает его только явной командой `todoc queues types install` (новый
+`init` ставит пакет сам). Перед использованием счётчиков перепроверьте их командами ниже.
+
+```bash
+todoc --root demo validate --all
+todoc --root demo index rebuild --preview
+todoc --root demo types list --limit 200
+todoc --root demo project list
+todoc --root demo docs list --project todoc --doc-type 'plan|idea|bug_report' --fields id,path,title,status
+todoc --root demo skills tree
+```
+
+## Проекты
+
+| Проект | Документы (Markdown / записи) | Что содержит |
+|---|---|---|
+| [`todoc`](../HOME.md) | 474 / 1082 | Идеи, планы, состояние, баги, архив, справочники кода, спецификации, записи |
+| [`core`](../../core/HOME.md) | 81 / — | Общее для всех проектов: скил `todoc`, vault скилов, глоссарий, гайды; запись — только с `--project core` |
+| [`skill-manager`](../../skill-manager/HOME.md) | 7 / 140 | Документация пакета `packages/skill-manager` |
+| [`session-mining`](../../session-mining/HOME.md) | 7 / 85 | Документация пакета `packages/session-mining` |
+| [`shop-demo`](../../shop-demo/HOME.md) | 8 / 14 | Учебный предметный пример: записи, изменения, потоки, экспорты |
+
+## Разделы проекта `todoc`
+
+| Раздел | Что демонстрирует |
+|---|---|
+| Идеи (`ideas/`), планы (`plan/`) и [состояние](README.md) | Жизненный цикл `idea → plan → state` (`state_doc`), метаданные и выборки |
+| Архив (`archive/`: `plan/`, `ideas/`, `tasks/`, `audits/`, `refactoring-cli/`) | Холодный архив отработанных артефактов (`dir_type: archive`, скрыт по умолчанию при `--scope active`) |
+| Баги (`bugs/`, закрытые — `bugs/archive/`) | Воспроизводимость, состояние дефекта и фиксы; закрытые отчёты переносятся в `bugs/archive/` автоматически (`tools/bug_acceptance.py --close-fixed`) |
+| Записи (`records/`) и изменения (`shop-demo/changes/`) | Типы сущностей, отношения, дельты и проверяемый apply |
+| Скилы (`core/harness/skills/`) | Вложенное хранилище, конфигурация разделов, mute и навигация |
+| [Экспорты](../exports/rasa-glossary.md) (`exports/`) | Производные артефакты и `derived_from` |
+| [Справочник CLI](../references/cli/README.md) | Витрины `generated: true` из записей кода (`tools/gen_code_docs.py`) |
+| Профиль метаданных (`demo/.todoc/document-metadata.schema.json`) | Общие поля Markdown и JSON-документов |
+
+История и артефакты демо не входят в числа командных возможностей. Подробности завершённого плана единого CLI перенесены в [сводку выпуска](../reports/unified-cli-release.md).
+
+[Схемы](04-config-and-types.md) · [Правила эксплуатации](12-agent-operations.md)

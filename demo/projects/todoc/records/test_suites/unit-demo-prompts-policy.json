@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-prompts-policy",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_prompts_policy.py",
+  "facts": {
+    "path": "tests/unit/test_demo_prompts_policy.py",
+    "test_count": 5,
+    "imports_internal": [],
+    "sha256": "sha256:ed0ea253b54dc030d715f0d3d22e68a95746ab664ea3d0901d6e64e04a9d8e66"
+  },
+  "relations": []
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-archive-terminal",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_archive_terminal.py",
+  "facts": {
+    "path": "tests/unit/test_archive_terminal.py",
+    "test_count": 3,
+    "imports_internal": [],
+    "sha256": "sha256:bca21b448e0ec9c98ebbbf8c9500e9f1911a5ca241f273093416706768fc6335"
+  },
+  "relations": []
+}

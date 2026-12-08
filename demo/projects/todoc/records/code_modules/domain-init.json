@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-domain-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/domain/__init__.py",
+  "layer": "domain",
+  "facts": {
+    "path": "src/todoc/domain/__init__.py",
+    "loc": 25,
+    "sha256": "sha256:d9929a1463e4060fc0d3c4da1617aecbbe014a1839f4d42e9ce456d4dfd9d8e4",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-domain-models"
+    ],
+    "test_files": [],
+    "docstring": "Domain models (no Click/filesystem/search-provider knowledge)."
+  },
+  "responsibility": "Пакет доменных моделей: реэкспорт dataclass-контрактов из `domain/models.py`.",
+  "invariants": [
+    "Без зависимостей от Click, файловой системы и поиска."
+  ],
+  "gotchas": [],
+  "relations": []
+}

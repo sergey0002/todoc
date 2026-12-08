@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:triage-queue",
+  "entity_type": "document",
+  "title": "Очередь разборки входящих",
+  "source_path": "projects/todoc/inbox/triage-queue.md",
+  "doc_type": "guide",
+  "lang": "ru",
+  "origin": "authored",
+  "repo_source": "",
+  "lines": 22,
+  "tags": [
+    "authored",
+    "guide",
+    "ru"
+  ],
+  "relations": []
+}

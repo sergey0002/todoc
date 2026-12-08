@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-same-path",
+  "entity_type": "diagnostic_code",
+  "title": "move.same_path",
+  "program": "todoc",
+  "facts": {
+    "code": "move.same_path",
+    "family": "move",
+    "hint": "Источник и цель совпадают. Укажите другое имя/папку; no-op не создаёт событие.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник и цель совпадают.",
+  "fix": "Источник и цель совпадают. Укажите другое имя/папку; no-op не создаёт событие.",
+  "relations": []
+}

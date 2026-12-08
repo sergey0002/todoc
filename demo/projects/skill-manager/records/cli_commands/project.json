@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-project",
+  "entity_type": "cli_command",
+  "title": "skill-manager project",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "project"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "project_root",
+        "spellings": [
+          "--project-root"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Folder the target directories and configs are relative to."
+      },
+      {
+        "name": "targets",
+        "spellings": [
+          "--target"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": true,
+        "multiple": true,
+        "default": null,
+        "help": "Harness to project into (repeatable)."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Mount vault skills and role agents into harnesses by the profile (preview first).",
+    "deprecated": false,
+    "sha256": "sha256:e231a3ef6c53253f851d3685ae1cf5c5896535d4464015dac949bef7e22ca756"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

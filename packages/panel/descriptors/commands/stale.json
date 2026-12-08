@@ -1,0 +1,138 @@
+{
+  "id": "stale",
+  "argv": [
+    "stale"
+  ],
+  "title": "stale",
+  "description": "Report documents whose dependencies drifted, acknowledge a drift, or re-",
+  "kind": "mutate",
+  "window": true,
+  "options": [
+    {
+      "name": "--git-",
+      "label": "git-",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--severity",
+      "label": "severity",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--ack",
+      "label": "ack",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--reason",
+      "label": "reason",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--ack).",
+      "label": "ack).",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--anchor",
+      "label": "anchor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--anchor",
+      "label": "anchor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--reanchor",
+      "label": "reanchor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--reanchor:",
+      "label": "reanchor:",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--git-range",
+      "label": "git-range",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

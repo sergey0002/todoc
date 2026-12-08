@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-read",
+  "entity_type": "cli_command",
+  "title": "skill-manager read",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "read"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "scope",
+        "spellings": [
+          "--path"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Skill folder (or its SKILL.md) relative to the vault."
+      },
+      {
+        "name": "line_range",
+        "spellings": [
+          "--line-range"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "N, N-M or N-."
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 4000,
+        "help": null
+      },
+      {
+        "name": "role_name",
+        "spellings": [
+          "--role"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only skills this role may use."
+      }
+    ],
+    "common_options": [],
+    "help": "Read the body of one skill with a bounded budget.",
+    "deprecated": false,
+    "sha256": "sha256:6528d59a00599c6f353fd18ce82dae82a5f709b54cf1f20911156bbf0421a177"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

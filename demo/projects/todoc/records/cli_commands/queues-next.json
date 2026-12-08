@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-queues-next",
+  "entity_type": "cli_command",
+  "title": "todoc queues next",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "queues",
+      "next"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "queue_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 20,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.",
+    "deprecated": false,
+    "sha256": "sha256:e9bb5aa6022c4f48c8b72485477e999e5cbba3a98e3b3a1a0df1cc663abd3281"
+  },
+  "purpose": "Узнать, какие этапы очереди готовы к старту, или почему готовых нет.",
+  "examples": [],
+  "relations": []
+}

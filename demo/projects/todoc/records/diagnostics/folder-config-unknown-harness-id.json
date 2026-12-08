@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-unknown-harness-id",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.unknown_harness_id",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.unknown_harness_id",
+    "family": "folder",
+    "hint": "disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`disabled_harness` ссылается на id без файла.",
+  "fix": "disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение.",
+  "relations": []
+}

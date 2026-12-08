@@ -92,6 +92,8 @@ def default_document_rules() -> dict[str, Any]:
             {"id": "change-delta", "match": {"kind": "file", "glob": "**/changes/*/deltas/*.md"}, "assign": {"doc_type": "delta"}, "priority": 150},
             {"id": "glossary-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "glossary_entry"}}, "assign": {"doc_type": "glossary_entry"}, "priority": 200},
             {"id": "note-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "note"}}, "assign": {"doc_type": "note"}, "priority": 200},
+            {"id": "change-proposal-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "change_proposal"}}, "assign": {"doc_type": "change_proposal"}, "priority": 200},
+            {"id": "change-tasks-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "change_tasks"}}, "assign": {"doc_type": "change_tasks"}, "priority": 200},
             {"id": "state-by-front-matter", "match": {"kind": "file", "front_matter": {"doc_type": "state_doc"}}, "assign": {"doc_type": "state_doc"}, "priority": 200},
         ],
     }
@@ -111,6 +113,9 @@ DEFAULT_DOC_TYPES: dict[str, list[str]] = {
     "glossary_entry": ["## Определение", "## Пример"],
     "research_note": ["## Вопрос", "## Источники", "## Вывод"],
     "note": ["## Суть"],
+    # BUG-113: proposal.md / tasks.md папки изменения (`change open`) — свои типы, не `note`.
+    "change_proposal": ["## Суть"],
+    "change_tasks": ["## Суть"],
 }
 
 #: Default entity types of a fresh dataset: type_id -> required fields.

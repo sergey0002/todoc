@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "title": "core: общее для всех проектов",
+  "description": "Разделяемое: хранилище скилов harness/skills, скил-диспетчер todoc с references/, гайды и словарь терминов."
+}

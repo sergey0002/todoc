@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "title": "todoc: движок и CLI",
+  "description": "Документация движка todoc (src/todoc): спеки, архитектура, справочник CLI, диагностики, планы, идеи, баги, состояние.",
+  "related_projects": [
+    "skill-manager"
+  ]
+}

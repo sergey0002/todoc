@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "type_id": "verifies",
+  "version": "0.1",
+  "kind": "relation_type",
+  "description": "Тест проверяет требование, модуль или команду (test_suite → requirement | code_module | cli_command).",
+  "endpoints": {
+    "source": [
+      "test_suite"
+    ],
+    "target": [
+      "requirement",
+      "capability",
+      "code_module",
+      "cli_command"
+    ]
+  }
+}

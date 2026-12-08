@@ -1,0 +1,8 @@
+{
+  "id": "left.entities.log",
+  "slot": "left",
+  "title": "Журнал",
+  "kind": "placeholder",
+  "order": 100,
+  "description": "Подключается в W6"
+}

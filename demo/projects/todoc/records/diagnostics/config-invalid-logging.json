@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-invalid-logging",
+  "entity_type": "diagnostic_code",
+  "title": "config.invalid_logging",
+  "program": "todoc",
+  "facts": {
+    "code": "config.invalid_logging",
+    "family": "config",
+    "hint": "Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100).",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/action_log.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Раздел `logging` в `dataset.json` с недопустимым уровнем или лимитами ротации.",
+  "fix": "Укажите допустимый уровень логирования (off, error, warning, notice, all) и корректные лимиты ротации (max_bytes >= 1024, backup_count 0..100).",
+  "relations": []
+}

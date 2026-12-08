@@ -1,0 +1,40 @@
+{
+  "id": "records read",
+  "argv": [
+    "records",
+    "read"
+  ],
+  "title": "records read",
+  "description": "Read one record and its source references.",
+  "kind": "read",
+  "window": true,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--view",
+      "label": "view",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--record-view",
+      "label": "record-view",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

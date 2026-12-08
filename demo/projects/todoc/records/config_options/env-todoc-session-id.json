@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-env-todoc-session-id",
+  "entity_type": "config_option",
+  "title": "TODOC_SESSION_ID (env)",
+  "scope": "env",
+  "facts": {
+    "name": "TODOC_SESSION_ID",
+    "read_in": [
+      "src/todoc/application/action_log.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

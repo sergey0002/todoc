@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "type_id": "architecture_doc",
-  "version": "0.1",
+  "version": "0.2",
   "kind": "doc_type",
-  "description": "Архитектурное описание подсистемы.",
+  "description": "Архитектурное описание подсистемы по arc42: контекст и границы, строительные блоки, runtime, решения, риски; обязательны «Контекст и границы» и «Связи».",
   "format": "markdown",
   "template": "template.md",
   "required_sections": [
+    "## Контекст и границы",
     "## Связи"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-flows-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_flows_cli.py",
+  "facts": {
+    "path": "tests/cli/test_flows_cli.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-application-queues",
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:f2da11aec0c588b95e8b0d648731565b7e93a4febd5631bea2f94c66eaa99eda"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-001"
+      }
+    }
+  ]
+}

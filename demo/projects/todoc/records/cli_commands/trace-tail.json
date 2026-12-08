@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-trace-tail",
+  "entity_type": "cli_command",
+  "title": "todoc trace tail",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "trace",
+      "tail"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "global_scope",
+        "spellings": [
+          "--global"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Read global.jsonl instead of dataset trace."
+      },
+      {
+        "name": "level",
+        "spellings": [
+          "--level"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Minimum severity filter (error|warning|notice|all)."
+      },
+      {
+        "name": "commands",
+        "spellings": [
+          "--command"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Filter by command name (repeatable or '|')."
+      },
+      {
+        "name": "sessions",
+        "spellings": [
+          "--session"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Filter by session_id (repeatable or '|')."
+      },
+      {
+        "name": "since",
+        "spellings": [
+          "--since"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Lower ISO-8601 date/time bound."
+      },
+      {
+        "name": "until",
+        "spellings": [
+          "--until"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Upper ISO-8601 date/time bound."
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "fields_help",
+        "spellings": [
+          "--fields-help"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 50,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "flat",
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Bounded newest-first tail of operational CLI trace entries.",
+    "deprecated": false,
+    "sha256": "sha256:7cec6c2b2bca9d9f7f03f4c79fb909f4c3199e37923bbb7849732d3aad8a5d14"
+  },
+  "purpose": "Посмотреть последние записи операционного журнала вызовов CLI.",
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-record-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.record_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.record_not_found",
+    "family": "markdown",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ссылка указывает на запись, которой нет в датасете.",
+  "fix": "Исправьте `record_id` в ссылке или создайте запись.",
+  "relations": []
+}

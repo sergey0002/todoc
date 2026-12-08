@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-budget-not-applicable",
+  "entity_type": "diagnostic_code",
+  "title": "docs.budget_not_applicable",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.budget_not_applicable",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/documents.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`--budget` ограничивает текст, а запрошена структурная проекция JSON/CSV.",
+  "fix": "Для JSON используйте `--pointer`, для CSV — `--rows`/`--columns`.",
+  "relations": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-profile-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "skills.profile_invalid",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.profile_invalid",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/profile.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

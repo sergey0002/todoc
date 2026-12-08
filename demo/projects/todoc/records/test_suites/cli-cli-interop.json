@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-interop",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_interop.py",
+  "facts": {
+    "path": "tests/cli/test_cli_interop.py",
+    "test_count": 19,
+    "imports_internal": [
+      "code_module:todoc-application-move",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:826411e344b9033ab71a8f8ab714e7d81c708a51f0c7250008ce79be372c1dbf"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-interop-trace-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-interop-trace-002"
+      }
+    }
+  ]
+}

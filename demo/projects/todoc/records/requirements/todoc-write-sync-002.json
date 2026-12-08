@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-write-sync-002",
+  "entity_type": "requirement",
+  "title": "req-002: применение только по хешу",
+  "capability": "capability:todoc-write-sync",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/write-sync/spec.md",
+  "source_anchor": "requirement-req-002-применение-только-по-хешу",
+  "statement": "`--apply` SHALL проверять `--if-hash`/`--if-plan-hash` против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.",
+  "acceptance": [
+    "test_execute_metadata_patch_requires_hash, test_execute_metadata_patch_stale_hash"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

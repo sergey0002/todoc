@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-rule-read",
+  "entity_type": "cli_command",
+  "title": "skill-manager rule read",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "rule",
+      "read"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--name"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [],
+    "help": "Read one rule: its fields and text.",
+    "deprecated": false,
+    "sha256": "sha256:ccc0a23a308eadfba8bcdd70604bdc7ac573e50b38202c4099668adcc13a5525"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

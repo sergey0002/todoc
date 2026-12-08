@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-workspace-protocol-missing",
+  "entity_type": "diagnostic_code",
+  "title": "workspace.protocol_missing",
+  "program": "session-mining",
+  "facts": {
+    "code": "workspace.protocol_missing",
+    "family": "workspace",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/workspace.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

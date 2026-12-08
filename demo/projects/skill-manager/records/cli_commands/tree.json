@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-tree",
+  "entity_type": "cli_command",
+  "title": "skill-manager tree",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "tree"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "within",
+        "spellings": [
+          "--within"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": ".",
+        "help": "Section to slice."
+      },
+      {
+        "name": "query",
+        "spellings": [
+          "--query"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Substring of names, descriptions, paths or section metadata."
+      },
+      {
+        "name": "show_all",
+        "spellings": [
+          "--all"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Include muted skills."
+      },
+      {
+        "name": "max_depth",
+        "spellings": [
+          "--max-depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 6,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Print the ASCII tree instead of JSON."
+      },
+      {
+        "name": "role_name",
+        "spellings": [
+          "--role"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only skills this role may use."
+      }
+    ],
+    "common_options": [],
+    "help": "Show the vault as a tree of sections and skills.",
+    "deprecated": false,
+    "sha256": "sha256:77ab1ac743721bd82632651f46cca88473e30fe59a06f0a51ed9644b104756bc"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

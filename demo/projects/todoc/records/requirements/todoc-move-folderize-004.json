@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-move-folderize-004",
+  "entity_type": "requirement",
+  "title": "req-004: folderize",
+  "capability": "capability:todoc-move-folderize",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/move-folderize/spec.md",
+  "source_anchor": "requirement-req-004-folderize",
+  "statement": "`folderize` SHALL переносить сущность в `<имя>/<имя>.<ext>` и создавать `.config.json` в том же наборе изменений, закрепляя тип (`type_pinned`) или отказывая `folderize.type_changed`.",
+  "acceptance": [
+    "test_markdown_idea_becomes_a_folder, test_config_is_not_a_document_of_the_virtual_state, test_inferred_type_is_pinned, test_type_change_after_pin_is_refused, test_unpinned_validation_failure_retries_with_pin"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-move-folderize"
+      }
+    }
+  ]
+}

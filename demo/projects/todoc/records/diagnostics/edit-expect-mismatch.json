@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-edit-expect-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "edit.expect_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "edit.expect_mismatch",
+    "family": "edit",
+    "hint": "Строка не совпала с `expect`: перечитайте актуальный текст (docs read) и повторите патч; файл не изменён.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Строка файла не совпала с `expect` операции патча — файл изменился.",
+  "fix": "Строка не совпала с `expect`: перечитайте актуальный текст (docs read) и повторите патч; файл не изменён.",
+  "relations": []
+}

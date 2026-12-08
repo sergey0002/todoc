@@ -1,0 +1,67 @@
+{
+  "id": "history export",
+  "argv": [
+    "history",
+    "export"
+  ],
+  "title": "history export",
+  "description": "Preview a backup manifest and export it into a new directory.",
+  "kind": "mutate",
+  "window": false,
+  "options": [
+    {
+      "name": "--to",
+      "label": "to",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

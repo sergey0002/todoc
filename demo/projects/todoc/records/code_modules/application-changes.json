@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-changes",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/changes.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/changes.py",
+    "loc": 824,
+    "sha256": "sha256:ae82b9c82fdfe3822e2adf23da70f97bc5c6eedb82005da6f84e3ae583e9ae19",
+    "public_symbols": [
+      "apply_change",
+      "apply_ops",
+      "archive_change",
+      "archive_dir",
+      "change_dir",
+      "change_id_for",
+      "changes_dir",
+      "changes_dirs",
+      "collect_deltas",
+      "contained_delta_target",
+      "deltas_dir",
+      "list_change_entries",
+      "list_changes",
+      "load_change",
+      "open_change",
+      "parse_delta",
+      "plan_apply",
+      "record_path",
+      "require_change_id",
+      "revert_change",
+      "set_status",
+      "slugify",
+      "validate_change",
+      "verify_change"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-storage",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-composition",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "test_files": [
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_release_contracts.py"
+    ],
+    "docstring": "Записи изменений и дельты: жизненный цикл, проверка применимости, применение."
+  },
+  "responsibility": "Записи изменений (`change`) и дельты (`delta`): жизненный цикл, проверка применимости, применение и откат, архивирование.",
+  "invariants": [
+    "Изменение — обычная запись `entity_type: change`: схема, запросы и граф `blocked_by` работают без особых случаев.",
+    "Дельта — markdown с операциями `ADDED/MODIFIED/REMOVED: <якорь>`; цель дельты обязана лежать внутри DATA_ROOT.",
+    "Применение сверяет базовый хэш цели (`change.base_hash_mismatch`) и повторно валидирует результат."
+  ],
+  "gotchas": [
+    "Повторное применение — `change.already_applied`; неразрешённые `blocked_by` — `change.blocked_by_unresolved`.",
+    "Неоднозначный порядок дельт к одному файлу — `change.apply_order_ambiguous`."
+  ],
+  "relations": []
+}

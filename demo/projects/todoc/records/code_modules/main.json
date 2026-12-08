@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-main",
+  "entity_type": "code_module",
+  "title": "src/todoc/__main__.py",
+  "layer": "root",
+  "facts": {
+    "path": "src/todoc/__main__.py",
+    "loc": 6,
+    "sha256": "sha256:4afef3ce81c1abc705e5212b471c3fc192fd3baf0f72912cc951eb0d98ceaa01",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "test_files": [
+      "tests/unit/test_coverage_final.py"
+    ],
+    "docstring": "Entry point for ``python -m todoc``."
+  },
+  "responsibility": "Точка входа `python -m todoc`: вызывает `cli.main`.",
+  "invariants": [
+    "Никакой логики, кроме вызова CLI."
+  ],
+  "gotchas": [],
+  "relations": []
+}

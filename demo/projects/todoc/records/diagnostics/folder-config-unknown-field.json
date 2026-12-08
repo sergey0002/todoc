@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-unknown-field",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.unknown_field",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.unknown_field",
+    "family": "folder",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folder_config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В `.config.json` неизвестные поля.",
+  "fix": "Уберите лишние поля; допустимые — в `state/04-config-and-types.md`.",
+  "relations": []
+}

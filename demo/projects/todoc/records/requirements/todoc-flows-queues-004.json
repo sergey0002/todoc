@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-queues-004",
+  "entity_type": "requirement",
+  "title": "req-004: ошибки этапа и incidents",
+  "capability": "capability:todoc-flows-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-queues/spec.md",
+  "source_anchor": "requirement-req-004-ошибки-этапа-и-incidents",
+  "statement": "Этап `failed` SHALL сверяться с `on_error`: совпавшее правило активирует обработчик, иначе создаётся incident `awaiting_user`, который решает `steps decide`.",
+  "acceptance": [
+    "test_attempt_lifecycle_preserves_actor_time_error, test_cli_error_routes_to_recovery, test_error_rule_order_and_exact_match, test_error_falls_back_to_user, test_used_handler_falls_back_without_losing_error"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

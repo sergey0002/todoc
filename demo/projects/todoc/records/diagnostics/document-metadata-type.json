@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-document-metadata-type",
+  "entity_type": "diagnostic_code",
+  "title": "document.metadata_type",
+  "program": "todoc",
+  "facts": {
+    "code": "document.metadata_type",
+    "family": "document",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Метаданные JSON-документа — не объект.",
+  "fix": "Сделайте корень JSON-документа объектом с полями метаданных.",
+  "relations": []
+}

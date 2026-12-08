@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-types-exists",
+  "entity_type": "diagnostic_code",
+  "title": "types.exists",
+  "program": "todoc",
+  "facts": {
+    "code": "types.exists",
+    "family": "types",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Тип с таким id уже существует.",
+  "fix": "Выберите другой `type_id` или правьте существующий тип.",
+  "relations": []
+}

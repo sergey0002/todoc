@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-evals-missing",
+  "entity_type": "diagnostic_code",
+  "title": "skills.evals_missing",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.evals_missing",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/evals.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

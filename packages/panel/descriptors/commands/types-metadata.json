@@ -1,0 +1,31 @@
+{
+  "id": "types metadata",
+  "argv": [
+    "types",
+    "metadata"
+  ],
+  "title": "types metadata",
+  "description": "Preview adoption of the common document metadata schema.",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

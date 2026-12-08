@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-003",
+  "entity_type": "requirement",
+  "title": "req-003: фильтры метаданных и operator-tree",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-003-фильтры-метаданных-и-operator-tree",
+  "statement": "Система SHALL фильтровать по `--attr-<поле>` (альтернативы через `|`, разные поля пересекаются) и по `--filter-file` с `conditions` или деревом `and/or/not`; неизвестный узел или оператор — `filter.invalid` (exit 2).",
+  "acceptance": [
+    "test_and_tree_matches_all, test_or_tree_matches_any, test_not_tree_negates, test_nested_tree, test_compile_expression_from_file"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

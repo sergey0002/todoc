@@ -1,0 +1,93 @@
+{
+  "id": "docs flow render",
+  "argv": [
+    "docs",
+    "flow",
+    "render"
+  ],
+  "title": "docs flow render",
+  "description": "Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений,",
+  "kind": "mutate",
+  "window": false,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--section",
+      "label": "section",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "state",
+        "steps",
+        "table",
+        "mermaid",
+        "lineage",
+        "terms"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--write",
+      "label": "write",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash.",
+      "label": "if-hash.",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

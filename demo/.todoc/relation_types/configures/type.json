@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type_id": "configures",
+  "version": "0.1",
+  "kind": "relation_type",
+  "description": "Параметр конфигурации влияет на модуль или команду (config_option → code_module | cli_command).",
+  "endpoints": {
+    "source": [
+      "config_option"
+    ],
+    "target": [
+      "code_module",
+      "cli_command"
+    ]
+  }
+}

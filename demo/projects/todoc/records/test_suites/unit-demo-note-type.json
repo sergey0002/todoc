@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-note-type",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_note_type.py",
+  "facts": {
+    "path": "tests/unit/test_demo_note_type.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-typing-system-document-metadata"
+    ],
+    "sha256": "sha256:f7ce6f1e969e8a68ef937a2ebdf53010426cbc7dc4321bbeee72534fd99ca956"
+  },
+  "relations": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-records-create-path",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_records_create_path.py",
+  "facts": {
+    "path": "tests/cli/test_records_create_path.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:65327d02988d222bee41f844efae53fcc48efa6eca4237288a8d11b6eaac468d"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-001"
+      }
+    }
+  ]
+}

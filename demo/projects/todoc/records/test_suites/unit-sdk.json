@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-sdk",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_sdk.py",
+  "facts": {
+    "path": "tests/unit/test_sdk.py",
+    "test_count": 72,
+    "imports_internal": [
+      "code_module:todoc-application-history",
+      "code_module:todoc-cli",
+      "code_module:todoc-sdk-init",
+      "code_module:todoc-sdk-session",
+      "code_module:todoc-sdk-types"
+    ],
+    "sha256": "sha256:cb350533c78a806b4b497df7cf33099f0ab5560f96934fe6b848a4b6d1fc6673"
+  },
+  "relations": []
+}

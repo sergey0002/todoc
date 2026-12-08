@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-status-phases",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_status_phases.py",
+  "facts": {
+    "path": "tests/unit/test_status_phases.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:be98d1124380de17e025bda6b974c9084347af5fd4c02285d6149e06e7424bfa"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-003"
+      }
+    }
+  ]
+}

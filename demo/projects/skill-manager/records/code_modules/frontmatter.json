@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-frontmatter",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/frontmatter.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/frontmatter.py",
+    "loc": 162,
+    "sha256": "sha256:10f39f4f46ce22533984f52956ea0c0296bc34f4cbc0dcd33264ccbc52caa67c",
+    "public_symbols": [
+      "body_of",
+      "parse_front_matter",
+      "parse_scalar",
+      "parse_yaml_lite",
+      "split_front_matter"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_frontmatter.py",
+      "packages/skill-manager/tests/test_scan.py"
+    ],
+    "docstring": "Front matter parsers for ``SKILL.md``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

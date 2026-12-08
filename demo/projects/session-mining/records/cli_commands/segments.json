@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-segments",
+  "entity_type": "cli_command",
+  "title": "session-mining segments",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "segments"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "session",
+        "spellings": [
+          "session"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Candidate segments with verdict success | failure | unknown.",
+    "deprecated": false,
+    "sha256": "sha256:d9e23c66283da4ff2d2aa492cf542db0d9c9fb6b1ccb534c10eb037551cfa84f"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

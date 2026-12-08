@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-sync-root-path",
+  "entity_type": "diagnostic_code",
+  "title": "sync.root_path",
+  "program": "todoc",
+  "facts": {
+    "code": "sync.root_path",
+    "family": "sync",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/sync.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Путь `sync` — сам DATA_ROOT, а не файл.",
+  "fix": "Передайте путь файла или запустите `sync --apply` без путей.",
+  "relations": []
+}

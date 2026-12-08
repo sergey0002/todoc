@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-find",
+  "entity_type": "cli_command",
+  "title": "session-mining find",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "find"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "needle",
+        "spellings": [
+          "needle"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "driver_name",
+        "spellings": [
+          "--driver"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "kilo",
+        "help": null
+      },
+      {
+        "name": "cwd",
+        "spellings": [
+          "--cwd"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only sessions started in this directory."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 50,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Sessions where NEEDLE occurs (title, text, tool input and output), newest first.",
+    "deprecated": false,
+    "sha256": "sha256:31c1cf1e6762f896c27671c41727b705807afdb6627202901c53bc5ed4942af2"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

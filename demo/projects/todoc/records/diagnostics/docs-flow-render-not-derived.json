@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-flow-render-not-derived",
+  "entity_type": "diagnostic_code",
+  "title": "docs.flow_render_not_derived",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.flow_render_not_derived",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "По пути `--write` лежит ручной документ без `derived_from`.",
+  "fix": "Выберите другой путь или переименуйте ручной файл; витрина перезаписывает только сгенерированные файлы.",
+  "relations": []
+}

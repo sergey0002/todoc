@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-backup-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "history.backup_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "history.backup_unreadable",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Не удалось перечислить файлы журнала для резервной копии.",
+  "fix": "Проверьте права на `.todoc/history/`.",
+  "relations": []
+}

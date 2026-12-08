@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-typing-system-document-metadata",
+  "entity_type": "code_module",
+  "title": "src/todoc/typing_system/document_metadata.py",
+  "layer": "typing_system",
+  "facts": {
+    "path": "src/todoc/typing_system/document_metadata.py",
+    "loc": 80,
+    "sha256": "sha256:3bf5bf54b1d48920629f6e1b96771efe791c50330f56a4b36391a7df93b64c1c",
+    "public_symbols": [
+      "default_metadata_schema",
+      "load_metadata_schema",
+      "metadata_errors",
+      "normalize_markdown_attributes"
+    ],
+    "imports_internal": [
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "test_files": [
+      "tests/unit/test_demo_note_type.py",
+      "tests/unit/test_metadata_predicates.py",
+      "tests/unit/test_release_contracts.py"
+    ],
+    "docstring": "Load the optional dataset-wide schema shared by Markdown and JSON documents."
+  },
+  "responsibility": "Общая для датасета схема метаданных Markdown и JSON и нормализация скаляров YAML-lite.",
+  "invariants": [
+    "Схема необязательна; без неё применяется схема по умолчанию."
+  ],
+  "gotchas": [
+    "Неверная схема — `metadata.invalid_schema`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

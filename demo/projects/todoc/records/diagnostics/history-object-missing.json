@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-object-missing",
+  "entity_type": "diagnostic_code",
+  "title": "history.object_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "history.object_missing",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py",
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Снимок содержимого для ревизии утрачен.",
+  "fix": "Восстановите объект из резервной копии или примите новую базовую линию `history adopt`.",
+  "relations": []
+}

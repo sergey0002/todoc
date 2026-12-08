@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:entities-relations-and-queries",
+  "entity_type": "document",
+  "title": "Reference: entities, relations and queries",
+  "source_path": "projects/core/harness/skill/references/entities-relations-and-queries.md",
+  "doc_type": "reference",
+  "lang": "en",
+  "origin": "copied",
+  "repo_source": "projects/todoc/references/entities-relations-and-queries.md",
+  "lines": 15,
+  "tags": [
+    "copied",
+    "en",
+    "reference"
+  ],
+  "relations": []
+}

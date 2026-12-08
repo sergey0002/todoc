@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-plan-stale",
+  "entity_type": "diagnostic_code",
+  "title": "queue.plan_stale",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.plan_stale",
+    "family": "queue",
+    "hint": "Очередь, её входы, evidence, control assets или корпус изменились после preview (или expected_revision устарел). Перечитайте очередь, сделайте новый preview с тем же request и примените новый plan_hash.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queues.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Очередь или её входы изменились после предпросмотра.",
+  "fix": "Очередь, её входы, evidence, control assets или корпус изменились после preview (или expected_revision устарел). Перечитайте очередь, сделайте новый preview с тем же request и примените новый plan_hash.",
+  "relations": []
+}

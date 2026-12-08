@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-history-move",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_history_move.py",
+  "facts": {
+    "path": "tests/unit/test_history_move.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-adapters-history-objects",
+      "code_module:todoc-adapters-history-store",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-move",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:cdd776cc10e33d033322e27ad5d8243dca129e6319410608a868a46a99f63068"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-history-004"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-003"
+      }
+    }
+  ]
+}

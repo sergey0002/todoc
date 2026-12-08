@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/__init__.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/__init__.py",
+    "loc": 8,
+    "sha256": "sha256:5d722782490b9e0dd1427d37c67167154e8a9c1da71e555451e6deffa38576a1",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-application-registry",
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-application-write"
+    ],
+    "test_files": [
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_flow_runner_skill.py",
+      "tests/unit/test_folder_config.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_history.py",
+      "tests/unit/test_ignore_integration.py",
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_queue_write.py",
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "Application use cases (no Click/filesystem knowledge beyond ports)."
+  },
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики; правило слоя — use-case не знают о Click."
+  ],
+  "gotchas": [],
+  "relations": []
+}

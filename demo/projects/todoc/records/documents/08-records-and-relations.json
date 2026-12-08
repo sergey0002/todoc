@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:08-records-and-relations",
+  "entity_type": "document",
+  "title": "Состояние: записи, отношения, запросы",
+  "source_path": "projects/todoc/state/08-records-and-relations.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/08-records-and-relations.md",
+  "lines": 117,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": []
+}

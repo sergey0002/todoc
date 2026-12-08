@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-write-sync-006",
+  "entity_type": "requirement",
+  "title": "req-006: структурированная правка и expect",
+  "capability": "capability:todoc-write-sync",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/write-sync/spec.md",
+  "source_anchor": "requirement-req-006-структурированная-правка-и-expect",
+  "statement": "`docs edit` SHALL применять патч `{ops}` с нумерацией результата в предпросмотре; операция с `expect` при несовпадении строки отклоняется `edit.expect_mismatch` без изменения файла.",
+  "acceptance": [
+    "test_apply_edit_ops, test_apply_edit_ops_out_of_range, test_apply_edit_ops_hash_mismatch, test_docs_edit_invalid_patch, test_docs_edit_document_not_found"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

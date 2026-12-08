@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-domain-models",
+  "entity_type": "code_module",
+  "title": "src/todoc/domain/models.py",
+  "layer": "domain",
+  "facts": {
+    "path": "src/todoc/domain/models.py",
+    "loc": 209,
+    "sha256": "sha256:81a457b1d35073c557996ed9e6921409e8764af7f2932b434dbd7dd9a8ece4a8",
+    "public_symbols": [
+      "Diagnostic",
+      "Document",
+      "Folder",
+      "Record",
+      "Relation",
+      "SearchHit",
+      "SuggestedFix",
+      "ValidationReport",
+      "WritePlan"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_policy.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_storage_contracts.py"
+    ],
+    "docstring": "Domain dataclasses: stable contracts shared by CLI, MCP and web adapters."
+  },
+  "responsibility": "Доменные dataclass-контракты: `Diagnostic`, `Document`, `Record`, `Relation`, `WritePlan` и др.",
+  "invariants": [
+    "Без зависимостей от Click, файловой системы и поиска.",
+    "Общие контракты для CLI, SDK и будущих адаптеров."
+  ],
+  "gotchas": [],
+  "relations": []
+}

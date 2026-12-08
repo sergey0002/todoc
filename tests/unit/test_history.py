@@ -535,12 +535,16 @@ def test_content_at_unreadable_file(root):
 def test_content_at_falls_back_to_git(root, git_repo):
     """Когда снимка нет, содержимое достаётся из git по сохранённому HEAD."""
     backend = GitBackend(git_repo)
-    first = H.record_write(git_repo, "a.md", None, "x\n".encode("utf-8"),
+    first = H.record_write(git_repo, "a.md", None, "первая\n".encode("utf-8"),
                            kind="doc.create", backend=backend)
     H.record_write(git_repo, "a.md", None, "y\n".encode("utf-8"),
                    kind="doc.create", backend=backend)
     data, status = H.content_at(git_repo, first, "a.md", backend)
     assert status == "ok" and data == "первая\n".encode("utf-8")
+    # git at the recorded HEAD holds another state than the revision wrote (BUG-104)
+    other = H.record_write(git_repo, "a.md", None, "x\n".encode("utf-8"), kind="doc.create", backend=backend)
+    H.record_write(git_repo, "a.md", None, "z\n".encode("utf-8"), kind="doc.create", backend=backend)
+    assert H.content_at(git_repo, other, "a.md", backend) == (None, "not_recorded")
 
 
 def test_before_content_falls_back_to_git(root, git_repo):
@@ -557,8 +561,9 @@ def test_invalid_utf8_reported_as_unreadable(root, doc):
     broken = b"\xff\xfe\x00" + "бинарь".encode("utf-8")
     doc.write_bytes(broken)
     H.record_write(root, "notes/a.md", broken, broken, kind="doc.edit")
-    text, status = H.show(root, first, "notes/a.md")
+    text, status = H.show(root, journal.read_events(root)[-1]["rev"], "notes/a.md")
     assert text is None and status == "unreadable"
+    assert H.show(root, first, "notes/a.md") == (None, "not_recorded")   # BUG-104: not the binary
     plan = H.revert_plan(root, journal.read_events(root)[-1]["rev"], "notes/a.md")
     assert plan["status"] == "unreadable"
 
@@ -1045,3 +1050,28 @@ def test_revert_warnings_reports_range_conflict():
     assert warnings[0]["severity"] == "warning"
     assert warnings[0]["id"] == "history.range_conflict:a.md:r1"
     assert warnings[0]["path"] == "a.md"
+
+
+def test_content_at_never_answers_with_another_version(root, doc):
+    """BUG-104: direct edits fixed by sync keep no «before» image — say so, do not guess."""
+    first = _edit(doc, 9, "первая")
+    doc.write_text(doc.read_text(encoding="utf-8").replace("первая", "прямая"), encoding="utf-8")
+    direct = H.record_write(root, "notes/a.md", None, doc.read_bytes(), kind="doc.sync")
+    later = _edit(doc, 10, "вторая")
+    assert H.content_at(root, direct, "notes/a.md")[1] == "ok"           # before of the later edit
+    data, status = H.content_at(root, first, "notes/a.md")
+    assert (data, status) == (None, "not_recorded")
+    assert H.content_at(root, later, "notes/a.md")[1] == "ok"
+    assert H.revert_plan(root, first, "notes/a.md")["range_conflict"] is True   # later edits exist
+    error = H.history_unavailable_error("not_recorded", "notes/a.md")
+    assert error.code == "history.revision_unknown" and "sync" in str(error)
+
+
+def test_content_at_without_revision_hash_stops_at_first_unrecoverable(root, doc):
+    """A revision without its own `after` hash cannot verify older images: not_recorded."""
+    rev = _crafted(root, [{"path": "notes/a.md", "before": None, "after": None, "git_head": None, "ranges": []}])
+    other = _crafted(root, [{"path": "notes/a.md", "before": None, "after": None, "git_head": None,
+                             "ranges": [[1, 1]]}])
+    assert other != rev
+    _edit(doc, 10, "вторая")
+    assert H.content_at(root, rev, "notes/a.md") == (None, "not_recorded")

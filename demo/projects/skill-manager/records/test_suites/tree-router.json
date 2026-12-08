@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-tree-router",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_tree_router.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_tree_router.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-sections",
+      "code_module:skill-manager-tree"
+    ],
+    "sha256": "sha256:ce106131f105ee5083d4d76b3de500a3ebd56acb297fd8079c70c7722a9e94bc"
+  },
+  "relations": []
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-operator-tree",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_operator_tree.py",
+  "facts": {
+    "path": "tests/unit/test_operator_tree.py",
+    "test_count": 21,
+    "imports_internal": [
+      "code_module:todoc-application-documents",
+      "code_module:todoc-application-filters",
+      "code_module:todoc-application-read",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:1a1824cb07b256ea88c4ac0e71bb7606f0e8eae21408935923310cce0362ea57"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-003"
+      }
+    }
+  ]
+}

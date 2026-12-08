@@ -18,9 +18,17 @@ Statuses: ``fixed`` / ``open`` / ``stale`` / ``duplicate`` / ``manual`` /
 only saw a proxy signal (a file exists, a string is present); it must never be
 promoted to ``fixed`` without the report's own scenario.
 
-This is a planning aid, not a product: it is not imported by ``todoc`` and it
-does not change any dataset. Keep it in sync with ``demo/bugs/`` when a probe
-stops matching the report.
+Auto-close (harness rule, user decision 2026-12-07): ``--close-fixed`` lists the
+reports whose probe is ``fixed`` but whose status is not terminal, plus every
+terminal report still outside ``bugs/archive/``; ``--close-fixed --apply`` sets
+``status: fixed`` with a dated note, moves the reports into ``bugs/archive/``
+(``dir_type: archive`` — hidden from default selections, ``--scope all`` shows
+them), rewrites links/ids/registry paths and runs ``todoc sync --apply``.
+Closed reports keep their probes as regression checks.
+
+Apart from ``--close-fixed --apply`` it is a planning aid, not a product: it is
+not imported by ``todoc`` and does not change any dataset. Keep it in sync with
+``demo/projects/*/bugs/`` when a probe stops matching the report.
 """
 from __future__ import annotations
 
@@ -44,6 +52,10 @@ sys.path.insert(0, str(REPO / "packages" / "skill-manager" / "src"))
 
 ENV = {**os.environ,
        "PYTHONPATH": os.pathsep.join([str(REPO / "src"), str(REPO / "packages" / "skill-manager" / "src")])}
+LIVE_DEMO = (REPO / "demo").resolve()
+LIVE_PROJECT = "todoc"
+#: Р2=A: the state documentation lives only in the demo project.
+STATE = REPO / "demo" / "projects" / "todoc" / "state"
 
 FIXED = "fixed"
 OPEN = "open"
@@ -57,8 +69,22 @@ ERROR = "error"
 TERMINAL_REPORT_STATUSES = {"fixed", "wontfix", "duplicate"}
 
 
+def accepts_project(args: tuple[str, ...]) -> bool:
+    """True when the Click command addressed by ``args`` has a ``--project`` option."""
+    import click
+    from todoc.cli import cli
+    command: click.Command = cli
+    for token in args:
+        if not isinstance(command, click.Group) or token not in command.commands:
+            break
+        command = command.commands[token]
+    return any("--project" in getattr(param, "opts", ()) for param in command.params)
+
+
 def call(root: Path, *args: str) -> tuple[int, dict | None, str]:
-    return call_args([*args, "--root", str(root)])
+    # The live demo uses the projects layout: its reports live in project `todoc` (+ shared `core`).
+    project = ["--project", LIVE_PROJECT] if root.resolve() == LIVE_DEMO and accepts_project(args) else []
+    return call_args([*args, *project, "--root", str(root)])
 
 
 def call_args(args: list[str]) -> tuple[int, dict | None, str]:
@@ -127,7 +153,7 @@ def probe_bug_015(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_016(ctx: Ctx) -> tuple[str, str]:
-    doc = (REPO / "docs" / "state" / "08-records-and-relations.md").read_text(encoding="utf-8")
+    doc = (STATE / "08-records-and-relations.md").read_text(encoding="utf-8")
     operators = all(token in doc for token in ("$in", "$gte", "$lte", "query.invalid_file"))
     example = '"entity_type"' in doc and '"filters"' in doc and "volume.value" in doc
     tags_note = "целиком" in doc and "--tag-in" in doc
@@ -137,9 +163,9 @@ def probe_bug_016(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_054(ctx: Ctx) -> tuple[str, str]:
-    architecture = (REPO / "docs" / "state" / "02-cli-architecture.md").read_text(encoding="utf-8")
-    formats = (REPO / "docs" / "state" / "05-formats.md").read_text(encoding="utf-8")
-    search = (REPO / "docs" / "state" / "07-search-and-read.md").read_text(encoding="utf-8")
+    architecture = (STATE / "02-cli-architecture.md").read_text(encoding="utf-8")
+    formats = (STATE / "05-formats.md").read_text(encoding="utf-8")
+    search = (STATE / "07-search-and-read.md").read_text(encoding="utf-8")
     read_only = "не публикуют индекс" in architecture
     csv_filter = "перед `--rows`" in formats
     cursor = "next_cursor" in search and "complete" in search
@@ -149,10 +175,13 @@ def probe_bug_054(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_059(ctx: Ctx) -> tuple[str, str]:
-    proc = subprocess.run([sys.executable, str(REPO / "tools" / "refresh_demo_state.py"), "--check"],
-                          cwd=str(REPO), env=ENV, capture_output=True, text=True)
-    ok = proc.returncode == 0 and "up to date" in proc.stdout
-    return (FIXED if ok else OPEN, proc.stdout.strip() or proc.stderr.strip()[:200])
+    # Plan code-documentation-sdd, Р2=A: the demo state is the source of truth, so the
+    # copy step (tools/refresh_demo_state.py) and the drifting second copy in docs/state are gone.
+    tool = (REPO / "tools" / "refresh_demo_state.py").exists()
+    copies = sorted(p.name for p in (REPO / "docs" / "state").glob("*.md")) if (REPO / "docs" / "state").exists() else []
+    own = len(list(STATE.glob("[0-9][0-9]-*.md")))
+    ok = not tool and not copies and own >= 19
+    return (FIXED if ok else OPEN, f"refresh tool={tool} docs/state copies={len(copies)} demo state docs={own}")
 
 
 def probe_bug_017(ctx: Ctx) -> tuple[str, str]:
@@ -172,7 +201,7 @@ def probe_bug_018(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_068(ctx: Ctx) -> tuple[str, str]:
-    doc_id = "doc:plan/bmad-wave-planning-skills.md"
+    doc_id = "doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md"
     code, body, _ = call(ctx.live, "docs", "read", "--id", doc_id, "--budget", "120")
     data = result(body)
     budget = meta(body).get("budget") or {}
@@ -207,11 +236,11 @@ def probe_bug_020(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_021(ctx: Ctx) -> tuple[str, str]:
-    code, body, _ = call(ctx.live, "explain-path", "demo/skill/SKILL.md")
+    code, body, _ = call(ctx.live, "explain-path", "demo/projects/core/harness/skill/SKILL.md")
     diag = ((body or {}).get("diagnostics") or [{}])[0]
     actions = (body or {}).get("next_actions") or []
     retry = actions[0]["argv"] if actions else []
-    retry_ok = bool(retry) and retry[-1] == "skill/SKILL.md"
+    retry_ok = bool(retry) and retry[-1] == "projects/core/harness/skill/SKILL.md"
     code2, body2, _ = call_args([*retry[1:]]) if retry_ok else (None, None, "")
     ok = (code == 3 and "DATA_ROOT" in diag.get("message", "") and retry_ok and code2 == 0)
     return (FIXED if ok else OPEN,
@@ -222,7 +251,7 @@ def probe_bug_024(ctx: Ctx) -> tuple[str, str]:
     # Предмет репорта — шум скилов в индексе; unknown вне skills/ (например,
     # changes/*/change.json) к нему не относится.
     code, body, _ = call(ctx.live, "docs", "list", "--type", "unknown",
-                         "--origin", "document", "--within", "skills", "--limit", "1000")
+                         "--origin", "document", "--within", "projects/core/harness/skills", "--limit", "1000")
     total = meta(body).get("total")
     ok = code == 0 and total == 0
     return (FIXED if ok else OPEN,
@@ -241,25 +270,25 @@ def probe_bug_026(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_025(ctx: Ctx) -> tuple[str, str]:
-    idea = (REPO / "demo" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
-    release = (REPO / "demo" / "notes" / "unified-cli-release.md").read_text(encoding="utf-8")
+    idea = (ctx.live / "projects" / LIVE_PROJECT / "archive" / "ideas" / "action-logging.md").read_text(encoding="utf-8")
+    release = (ctx.live / "projects" / LIVE_PROJECT / "reports" / "unified-cli-release.md").read_text(encoding="utf-8")
     # Отсрочка снимается реализацией: идея в статусе done больше не «отложена».
     realized = re.search(r"^status:\s*done\s*$", idea, re.M) is not None
-    forward = "../notes/unified-cli-release.md" in idea and ("отложена" in idea or realized)
-    backward = "../ideas/action-logging.md" in release
+    forward = "../../reports/unified-cli-release.md" in idea and ("отложена" in idea or realized)
+    backward = "../archive/ideas/action-logging.md" in release
     return (FIXED if forward and backward else OPEN,
             f"idea->release={forward} release->idea={backward}")
 
 
 def probe_bug_029(ctx: Ctx) -> tuple[str, str]:
-    doc = (REPO / "docs" / "state" / "17-skills-and-vault.md").read_text(encoding="utf-8")
+    doc = (STATE / "17-skills-and-vault.md").read_text(encoding="utf-8")
     documented = "--vault skills" in doc and "--vault skill" in doc
-    code, body, _ = call(ctx.live, "skills", "tree", "--vault", "skills", "--limit", "1000")
+    code, body, _ = call(ctx.live, "skills", "tree", "--vault", "projects/core/harness/skills", "--limit", "1000")
     main_ok = code == 0 and bool(result(body).get("skills"))
-    code2, body2, _ = call(ctx.live, "skills", "tree", "--vault", "skill", "--limit", "1000")
+    code2, body2, _ = call(ctx.live, "skills", "tree", "--vault", "projects/core/harness/skill", "--limit", "1000")
     legacy_ok = code2 == 0 and bool(result(body2).get("skills"))
     vaults = {meta(body).get("scope", {}).get("vault"), meta(body2).get("scope", {}).get("vault")}
-    ok = documented and main_ok and legacy_ok and vaults == {"skills", "skill"}
+    ok = documented and main_ok and legacy_ok and vaults == {"projects/core/harness/skills", "projects/core/harness/skill"}
     return (FIXED if ok else OPEN,
             f"documented={documented} skills={main_ok} skill={legacy_ok} vaults={sorted(map(str, vaults))}")
 
@@ -356,7 +385,7 @@ def probe_bug_056(ctx: Ctx) -> tuple[str, str]:
     rows = result(body).get("items") or []
     catalog = code == 0 and bool(rows) and all({"count", "mirrors"} <= set(row) for row in rows)
     mirrors = sum(row.get("mirrors", 0) for row in rows)
-    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:bugs/bug-056-no-tag-listing-or-record-filter.md",
+    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:projects/todoc/bugs/archive/bug-056-no-tag-listing-or-record-filter.md",
                            "--tags", "tags", "--mode", "add")
     preview = code2 == 0 and result(body2).get("preview") is True and result(body2).get("applied") is False
     code3, body3, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,path,kind")
@@ -679,7 +708,7 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
             f"contract inventory tests exit={proc.returncode}")
 
 
-#: Queue plan reports (D12 of demo/plan/overview-tags-reanchor.md): test names per report.
+#: Queue plan reports (D12 of demo/projects/todoc/archive/plan/overview-tags-reanchor.md): test names per report.
 QUEUE_REPORT_TESTS: dict[str, tuple[str, ...]] = {
     "BUG-075": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
                 "test_used_handler_falls_back_without_losing_error", "test_invalid_queue_mutation_does_not_route"),
@@ -860,6 +889,316 @@ def probe_bug_085(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"docs new exit={code} codes={codes(body)}; live templates with front matter={starts}")
 
 
+def probe_bug_086(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario, after the fact: the live demo was moved by migrate-flat; its glossary terms
+    now point into projects/core/glossary/ and the dataset stays valid."""
+    code, body, _ = call(ctx.live, "validate", "--all")
+    terms = [json.loads(path.read_text(encoding="utf-8")).get("source_path", "")
+             for path in ctx.live.glob("projects/*/records/terms/*.json")]
+    projected = bool(terms) and all(term.startswith("projects/") for term in terms)
+    ok = code == 0 and codes(body) == [] and projected
+    return (FIXED if ok else OPEN, f"validate exit={code} codes={codes(body)[:3]}; terms={len(terms)} projected={projected}")
+
+
+def probe_bug_087(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: first project init in a flat dataset with content."""
+    root = ctx.fresh("layout-switch")
+    (root / "notes").mkdir()
+    (root / "notes" / "a.md").write_text("---\ntitle: A\n---\n\n# A\n", encoding="utf-8")
+    code, body, _ = call(root, "project", "init", "todoc")
+    switch = result(body).get("layout_switch") or {}
+    code2, body2, _ = call(root, "project", "init", "todoc", "--apply", "--if-hash", str(result(body).get("plan_hash")))
+    ok = (code == 0 and switch.get("documents_outside") == 1 and "project.layout_switch" in codes(body)
+          and code2 != 0 and codes(body2) == ["project.layout_switch"] and not (root / "projects").exists())
+    return (FIXED if ok else OPEN, f"preview switch={bool(switch)} codes={codes(body)}; apply exit={code2} {codes(body2)}")
+
+
+def probe_bug_088(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: edit a file, `sync` without --apply must say it wrote nothing and offer --apply."""
+    root = ctx.fresh("sync-preview")
+    call(root, "docs", "new", "--apply", "--type", "note", "--title", "N", "--path", "notes/n.md")
+    note = root / "notes" / "n.md"
+    note.write_text(note.read_text(encoding="utf-8") + "\nabc\n", encoding="utf-8")
+    code, body, _ = call(root, "sync", "notes/n.md")
+    hinted = [item.get("code") for item in ((body or {}).get("guidance") or {}).get("items") or []] == ["sync.preview_only"]
+    offered = any("--apply" in (action.get("argv") or []) for action in (body or {}).get("next_actions") or [])
+    rules = "todoc sync --root" not in (REPO / "AGENTS.md").read_text(encoding="utf-8")
+    ok = code == 0 and hinted and offered and rules
+    return (FIXED if ok else OPEN, f"sync exit={code} guidance={hinted} next_actions --apply={offered} AGENTS.md={rules}")
+
+
+def probe_bug_089(ctx: Ctx) -> tuple[str, str]:
+    template = ctx.live / ".todoc" / "doc_types" / "bug_report" / "template.md"
+    heading = next((line for line in template.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), "")
+    return (FIXED if "{title}" in heading else OPEN, f"bug_report template H1={heading!r}")
+
+
+def probe_bug_090(ctx: Ctx) -> tuple[str, str]:
+    """Report scenario: one vault read as a project layer and as a flat vault gives the same slice."""
+    root = ctx.fresh("skills-depth")
+    vault = "projects/core/harness/skills"
+    for rel in ("top", "process/plan", "process/bmad/deep/wave"):
+        folder = root / vault / rel
+        folder.mkdir(parents=True)
+        name = folder.name
+        (folder / "SKILL.md").write_text(f"---\nname: {name}\ndescription: Probe {name}.\n---\n\n# {name}\n",
+                                         encoding="utf-8")
+    (root / "projects" / "core" / ".config.json").write_text('{"schema_version": 1, "title": "Core"}', encoding="utf-8")
+    code, body, _ = call(root, "skills", "tree", "--project", "core", "--view", "flat", "--limit", "100")
+    code2, body2, _ = call(root, "skills", "tree", "--vault", vault, "--view", "flat", "--limit", "100")
+    layered, flat = result(body), result(body2)
+    ok = code == 0 and code2 == 0 and layered.get("counts") == flat.get("counts") \
+        and len(layered.get("items") or []) == len(flat.get("items") or []) == 3
+    return (FIXED if ok else OPEN, f"layer counts={layered.get('counts')} items={len(layered.get('items') or [])}; "
+                                   f"flat counts={flat.get('counts')} items={len(flat.get('items') or [])}")
+
+
+def probe_bug_091(ctx: Ctx) -> tuple[str, str]:
+    import tomllib
+    options = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["pytest"]["ini_options"]
+    addopts = str(options.get("addopts", ""))
+    return (FIXED if "-q" not in addopts.split() else OPEN, f"pyproject addopts={addopts!r}")
+
+
+def probe_bug_092(ctx: Ctx) -> tuple[str, str]:
+    def body(path: Path) -> str:
+        return re.sub(r"^---\n.*?\n---\n", "", path.read_text(encoding="utf-8"), count=1, flags=re.S).lstrip("\n")
+    same = body(ctx.live / "projects" / "core" / "harness" / "skill" / "SKILL.md") == body(REPO / "SKILL.md")
+    return (FIXED if same else OPEN, f"demo/projects/core/harness/skill/SKILL.md body == SKILL.md body: {same}")
+
+
+def probe_bug_099(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "list", "--doc-type", "after_plan", "--origin", "document",
+                         "--fields", "id,path", "--limit", "1000")
+    paths = [item.get("path", "") for item in result(body).get("items") or []]
+    mirrors = [path for path in paths if "/records/" in f"/{path}"]
+    ok = code == 0 and bool(paths) and not mirrors
+    return (FIXED if ok else OPEN, f"after_plan documents={len(paths)} record mirrors counted as documents={len(mirrors)}")
+
+
+def probe_bug_100(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "read", "--id", "doc:projects/todoc/archive/plan/bmad-wave-planning-skills.md",
+                         "--budget", "120")
+    argv = ((body or {}).get("next_actions") or [{}])[0].get("argv") or []
+    carried = "--project" in argv
+    code2, _body2, _ = call_args(argv[1:]) if argv else (None, None, "")
+    ok = code == 0 and carried and code2 == 0
+    return (FIXED if ok else OPEN, f"next_action carries --project={carried} retry_exit={code2}")
+
+
+def probe_bug_101(ctx: Ctx) -> tuple[str, str]:
+    code, body, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,kind",
+                         "--scope", "all")  # tagged plans are archived since 2026-12-07
+    kinds = [item.get("kind") for item in result(body).get("items") or []]
+    ok = code == 0 and kinds.count("document") >= 3
+    return (FIXED if ok else OPEN, f"docs tree --tag-in tags exit={code} documents={kinds.count('document')}")
+
+
+def probe_bug_098(ctx: Ctx) -> tuple[str, str]:
+    """Preview only (no --apply): the integer the bug_report template asks for is accepted."""
+    with tempfile.TemporaryDirectory(prefix="acc-attrs-") as tmp:
+        attrs = Path(tmp) / "attrs.json"
+        attrs.write_text(json.dumps({"tokens_extra_est": 6000}), encoding="utf-8")
+        code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "bug_report", "--title", "probe",
+                             "--path", "bugs/zz-probe-098.md", "--attributes-file", str(attrs))
+    ok = code == 0 and (result(body).get("attributes") or {}).get("tokens_extra_est") == 6000
+    return (FIXED if ok else OPEN, f"docs new preview tokens_extra_est=6000 exit={code} codes={codes(body)}")
+
+
+def probe_bug_102(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: a relation to a document id is refused before the write."""
+    with tempfile.TemporaryDirectory(prefix="acc-rel-") as tmp:
+        draft = Path(tmp) / "cap.json"
+        draft.write_text(json.dumps({
+            "schema_version": 1, "record_id": "capability:probe-102", "entity_type": "capability",
+            "title": "probe", "spec_path": "x.md", "summary": "probe",
+            "relations": [{"type_id": "describes", "target": {"kind": "document", "id": "doc:no-such.md"}}],
+        }), encoding="utf-8")
+        code, body, err = call(ctx.live, "records", "create", "--entity-type", "capability",
+                               "--input-file", str(draft), "--preview")
+    refused = code != 0 and ("relation.dangling_target" in codes(body) or "relation.dangling_target" in err)
+    return (FIXED if refused else OPEN, f"records create --preview dangling target exit={code} refused={refused}")
+
+
+def probe_bug_103(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: a fresh document of a type with allowed_statuses carries its first status."""
+    code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "idea",
+                         "--title", "probe 103", "--path", "projects/todoc/ideas/probe-103.md")
+    attributes = (((body or {}).get("data") or {}).get("result") or {}).get("attributes") or {}
+    status = attributes.get("status")
+    return (FIXED if code == 0 and status == "captured" else OPEN,
+            f"docs new --doc-type idea preview exit={code} status={status!r}")
+
+
+def probe_bug_104(ctx: Ctx) -> tuple[str, str]:
+    """`show REV` after direct edits + sync must not answer with another version."""
+    with tempfile.TemporaryDirectory(prefix="acc-hist-") as tmp:
+        root = Path(tmp) / "kb"
+        call_args(["init", "--root", str(root), "--apply"])
+        call_args(["docs", "new", "--root", str(root), "--doc-type", "note", "--title", "Заметка",
+                   "--dir", "notes", "--apply"])
+        doc = root / "notes" / "zametka.md"
+        revs = []
+        for text in ("Версия 1.", "Версия 2."):
+            body = doc.read_text(encoding="utf-8")
+            doc.write_text(re.sub(r"<!-- ЗАПОЛНИ.*?-->|Версия \d\.", text, body), encoding="utf-8")
+            call_args(["sync", "--root", str(root), "notes/zametka.md", "--apply"])
+            _, log, _ = call_args(["log", "--root", str(root), "--path", "notes/zametka.md", "--limit", "1"])
+            revs.append(log["data"]["result"]["items"][0]["rev"])
+        code, body, _ = call_args(["show", revs[0], "--root", str(root), "--path", "notes/zametka.md"])
+    content = (((body or {}).get("data") or {}).get("result") or {}).get("content") or ""
+    wrong = code == 0 and "Версия 1." not in content
+    honest = code != 0 and "history.revision_unknown" in codes(body)
+    return (FIXED if honest or (code == 0 and not wrong) else OPEN,
+            f"show <first sync rev> exit={code} wrong_version={wrong} codes={codes(body)}")
+
+
+def probe_bug_105(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: in the projects layout `interop export --write` accepts projects/<slug>/exports/."""
+    code, body, _ = call(ctx.live, "interop", "export", "--kind", "asl", "--id", "flow:order-placement",
+                         "--write", "projects/shop-demo/exports/asl-order-placement.md")
+    return (FIXED if code == 0 else OPEN,
+            f"interop export --write projects/shop-demo/exports/… preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_106(ctx: Ctx) -> tuple[str, str]:
+    """Preview only: `skills import` without --vault targets the vault `skills tree` reads."""
+    with tempfile.TemporaryDirectory(prefix="acc-skill-") as tmp:
+        skill = Path(tmp) / "probe-106"
+        skill.mkdir()
+        (skill / "SKILL.md").write_text("---\nname: probe-106\ndescription: Probe.\n---\n\n# probe\n",
+                                        encoding="utf-8")
+        code, body, _ = call(ctx.live, "skills", "import", "--src", str(skill), "--into", "docs/probe")
+    imported = ((((body or {}).get("data") or {}).get("result") or {}).get("imported") or [{}])[0]
+    path = str(imported.get("path", ""))
+    return (FIXED if code == 0 and path.startswith("projects/core/harness/skills/") else OPEN,
+            f"skills import preview exit={code} path={path!r}")
+
+
+def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
+    """Every review-first preview should name its --if-hash token the same way (plan_hash).
+
+    Absorbed the probe of BUG-107 (duplicate of BUG-112, glued on the 2026-12-07 merge).
+    """
+    previews = {
+        "tags set": ["tags", "set", "--id", "doc:projects/todoc/HOME.md", "--tags", "probe-107", "--mode", "add"],
+        "stale --reanchor": ["stale", "--reanchor", "projects/todoc/plan/toggleable-rules-implementation.md"],
+    }
+    missing = []
+    for name, args in previews.items():
+        code, body, _ = call(ctx.live, *args)
+        result = (((body or {}).get("data") or {}).get("result") or {})
+        if code == 0 and "plan_hash" not in result:
+            missing.append(name)
+    return (OPEN if missing else FIXED, f"previews without plan_hash: {missing}")
+
+
+def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
+    """``validate`` must flag two bug reports that claim the same ``bug_id``."""
+    root = ctx.fresh("bug125")
+    fm = ('---\nid: doc:bugs/{name}\ntitle: "BUG-001: {title}"\ndoc_type: bug_report\nbug_id: BUG-001\n'
+          'status: open\nseverity: minor\n---\n\n# BUG-001: {title}\n')
+    _md(root / "bugs" / "bug-001-a.md", fm.format(name="bug-001-a.md", title="A"))
+    _md(root / "bugs" / "bug-001-b.md", fm.format(name="bug-001-b.md", title="B"))
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "validate", "--all")
+    hits = [d for d in (body or {}).get("diagnostics", [])
+            if "bug_id" in str(d.get("code", "")) or "BUG-001" in str(d.get("message", ""))]
+    return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
+
+
+def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
+    """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
+    root = ctx.base / "bug113"
+    code, body, err = call(root, "init", "--document-metadata", "--apply")
+    if code != 0:
+        return (ERROR, f"init failed: {code} {codes(body)} {err[:200]}")
+    code, body, _ = call(root, "change", "open", "--title", "Аудит CLI", "--apply")
+    cid = result(body).get("change_id")
+    if not cid:
+        return (ERROR, f"change open failed: exit={code} codes={codes(body)}")
+    folder = root / "changes" / cid.split(":", 1)[-1]
+    types = sorted(line.split(":", 1)[1].strip() for name in ("proposal.md", "tasks.md")
+                   for line in (folder / name).read_text(encoding="utf-8").splitlines()
+                   if line.startswith("doc_type:"))
+    call(root, "change", "archive", cid, "--apply")
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "validate", "--all")
+    bad = [d.get("code") for d in (body or {}).get("diagnostics", [])]
+    ok = types == ["change_proposal", "change_tasks"] and not bad
+    return (FIXED if ok else OPEN, f"doc_types={types} validate exit={code} diagnostics={bad[:4]}")
+
+
+def _md(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def probe_bug_093(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` must not rewrite the repository provenance ``source:`` of a copy."""
+    root = ctx.fresh("bug093")
+    _md(root / "a" / "x.md", '---\nid: doc:x\ntitle: "X"\nsource: a/x.md\ncopied: true\n---\n\n# X\n')
+    _md(root / "b" / "y.md", '---\nid: doc:y\ntitle: "Y"\n---\n\n# Y\n')
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md")
+    plan = result(body).get("plan_hash")
+    if code != 0 or not plan:
+        return OPEN, f"move preview exit={code} codes={codes(body)}"
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md", "--apply", "--if-hash", plan)
+    moved = root / "b" / "x.md"
+    line = next((ln for ln in moved.read_text(encoding="utf-8").splitlines() if ln.startswith("source:")), "") \
+        if moved.is_file() else ""
+    ok = code == 0 and line.strip() == "source: a/x.md"
+    return (FIXED if ok else OPEN, f"move apply exit={code}; after move {line!r}")
+
+
+def probe_bug_094(ctx: Ctx) -> tuple[str, str]:
+    """A cross-project move preview must refuse what its apply would refuse (write window)."""
+    root = ctx.fresh("bug094")
+    _md(root / "projects" / "p" / "notes" / "a.md", '---\nid: doc:a\ntitle: "A"\n---\n\n# A\n')
+    _md(root / "projects" / "core" / "notes" / "c.md", '---\nid: doc:c\ntitle: "C"\n---\n\n# C\n')
+    args = ("docs", "move", "--project", "core", "--from", "projects/p/notes/a.md", "--to", "projects/core/notes/a.md")
+    code, body, _ = call(root, *args)
+    plan = result(body).get("plan_hash")
+    if code != 0 or not plan:
+        return FIXED, f"preview exit={code} codes={codes(body)} (refused before apply)"
+    code2, body2, _ = call(root, *args, "--apply", "--if-hash", plan)
+    if code2 == 0:
+        return NOT_APPLICABLE, "apply succeeded: nothing to refuse"
+    return OPEN, f"preview exit=0 plan_hash, apply exit={code2} codes={codes(body2)}"
+
+
+def probe_bug_095(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` must accept indexed dot-directories such as ``.research/``."""
+    root = ctx.fresh("bug095")
+    _md(root / ".research" / "r.md", '---\nid: doc:r\ntitle: "R"\n---\n\n# R\n')
+    (root / ".archive").mkdir()
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", ".research/r.md", "--to", ".archive/r.md")
+    return (OPEN if "move.path_invalid" in codes(body) else FIXED, f"move preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_096(ctx: Ctx) -> tuple[str, str]:
+    """A batch / folder move must exist (one rebuild for many files)."""
+    from todoc import cli as cli_mod
+
+    move = cli_mod.cli.commands["docs"].commands["move"]
+    batch = [p.name for p in move.params if getattr(p, "multiple", False) and p.name in {"from_path", "source", "src"}]
+    batch += [p.name for p in move.params if p.name in {"plan_file", "map_file", "batch", "from_dir", "folder"}]
+    return (FIXED if batch else OPEN, f"docs move batch options={batch}")
+
+
+def probe_bug_097(ctx: Ctx) -> tuple[str, str]:
+    """Every read command over project content should accept the project window flags."""
+    rejected = []
+    for args in (["tags", "list"], ["plan", "portfolio"], ["status"], ["docs", "links"],
+                 ["docs", "flow", "walk", "--id", "agent_flow:dev-lifecycle"]):
+        code, body, _ = call_args([*args, "--root", str(ctx.live), "--project", LIVE_PROJECT])
+        if code == 2 or "usage.error" in codes(body):
+            rejected.append(" ".join(a for a in args if not a.startswith(("--", "agent_flow:"))))
+    return (OPEN if rejected else FIXED, f"--project rejected by: {rejected}")
+
+
 def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
     from todoc.output.guidance import _catalog
 
@@ -907,69 +1246,137 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "bugs/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
-        Probe("BUG-013", "bugs/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
-        Probe("BUG-014", "bugs/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
-        Probe("BUG-015", "bugs/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
-        Probe("BUG-016", "bugs/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md", "any", probe_bug_016),
-        Probe("BUG-017", "bugs/bug-017-docs-tree-silent-truncation.md", "any", probe_bug_017),
-        Probe("BUG-018", "bugs/bug-018-docs-read-full-ignores-budget.md", "any", probe_bug_018),
-        Probe("BUG-019", "bugs/bug-019-docs-search-empty-query.md", "any", probe_bug_019),
-        Probe("BUG-020", "bugs/bug-020-records-list-wrong-namespace.md", "any", probe_bug_020),
-        Probe("BUG-021", "bugs/bug-021-usage-errors-without-guidance.md", "any", probe_bug_021),
-        Probe("BUG-023", "bugs/bug-023-cli-not-reachable-from-harness.md", "any", probe_bug_023),
-        Probe("BUG-024", "bugs/bug-024-skills-noise-no-todocignore.md", "any", probe_bug_024),
-        Probe("BUG-025", "bugs/bug-025-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
-        Probe("BUG-026", "bugs/bug-026-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
-        Probe("BUG-027", "bugs/bug-027-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
-        Probe("BUG-028", "bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
-        Probe("BUG-029", "bugs/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
-        Probe("BUG-030", "bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-031", "bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-032", "bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "any", probe_bug_032),
-        Probe("BUG-033", "bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-034-change", "bugs/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
-        Probe("BUG-034-windows", "bugs/bug-034-history-tests-windows-chmod-line-endings.md", "any", probe_bug_034_windows),
-        Probe("BUG-035-history", "bugs/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
-        Probe("BUG-035-skills", "bugs/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
-        Probe("BUG-036", "bugs/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
-        Probe("BUG-037", "bugs/bug-037-global-output-ignored.md", "any", probe_bug_037),
-        Probe("BUG-038", "bugs/bug-038-records-read-unknown-view.md", "any", probe_bug_038),
-        Probe("BUG-039", "bugs/bug-039-records-aggregate-hidden-default.md", "any", probe_bug_039),
-        Probe("BUG-040", "bugs/bug-040-skills-read-invalid-range.md", "any", probe_bug_040),
-        Probe("BUG-041", "bugs/bug-041-records-list-post-limit-filters.md", "any", probe_bug_041),
-        Probe("BUG-042", "bugs/bug-042-records-query-invalid-spec.md", "any", probe_bug_042),
-        Probe("BUG-043", "bugs/bug-043-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
-        Probe("BUG-044", "bugs/bug-044-status-next-actions-contract.md", "any", probe_bug_044),
-        Probe("BUG-045", "bugs/bug-045-docs-search-budget-not-honest.md", "any", probe_bug_045),
-        Probe("BUG-046", "bugs/bug-046-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
-        Probe("BUG-047", "bugs/bug-047-malformed-relation-target.md", "any", probe_bug_047),
-        Probe("BUG-048", "bugs/bug-048-invalid-utf8-search-crash.md", "any", probe_bug_048),
-        Probe("BUG-049", "bugs/bug-049-edit-preview-invalid-ops.md", "any", probe_bug_049),
-        Probe("BUG-050", "bugs/bug-050-zero-limit-search-cursor.md", "any", probe_bug_050),
-        Probe("BUG-051", "bugs/bug-051-create-only-concurrent-overwrite.md", "any", probe_bug_051),
-        Probe("BUG-052", "bugs/bug-052-index-publish-loses-snapshot.md", "any", probe_bug_052),
-        Probe("BUG-053", "bugs/bug-053-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
-        Probe("BUG-054", "bugs/bug-054-current-docs-search-csv-drift.md", "any", probe_bug_054),
-        Probe("BUG-055", "bugs/bug-055-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
-        Probe("BUG-056", "bugs/bug-056-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
-        Probe("BUG-057", "bugs/bug-057-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
-        Probe("BUG-058", "bugs/bug-058-routing-docs-gap.md", "any", probe_bug_058),
-        Probe("BUG-059", "bugs/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
-        Probe("BUG-060", "bugs/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
-        Probe("BUG-068", "bugs/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
-        Probe("BUG-069", "bugs/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
-        Probe("BUG-084", "bugs/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
-        Probe("BUG-085", "bugs/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
-        Probe("BUG-080", "bugs/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
-        Probe("BUG-081", "bugs/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
-        Probe("BUG-075", "bugs/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
-        Probe("BUG-076", "bugs/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
-        Probe("BUG-077", "bugs/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
-        Probe("BUG-078", "bugs/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
-        Probe("BUG-079", "bugs/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
-        Probe("DESIGN-Q01", "bugs/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
-        Probe("DESIGN-Q02", "bugs/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
+        Probe("BUG-011", "projects/todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
+        Probe("BUG-013", "projects/todoc/bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
+        Probe("BUG-014", "projects/todoc/bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
+        Probe("BUG-015", "projects/todoc/bugs/archive/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
+        Probe("BUG-016", "projects/todoc/bugs/archive/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md", "any", probe_bug_016),
+        Probe("BUG-017", "projects/todoc/bugs/archive/bug-017-docs-tree-silent-truncation.md", "any", probe_bug_017),
+        Probe("BUG-018", "projects/todoc/bugs/archive/bug-018-docs-read-full-ignores-budget.md", "any", probe_bug_018),
+        Probe("BUG-019", "projects/todoc/bugs/archive/bug-019-docs-search-empty-query.md", "any", probe_bug_019),
+        Probe("BUG-020", "projects/todoc/bugs/archive/bug-020-records-list-wrong-namespace.md", "any", probe_bug_020),
+        Probe("BUG-021", "projects/todoc/bugs/archive/bug-021-usage-errors-without-guidance.md", "any", probe_bug_021),
+        Probe("BUG-023", "projects/todoc/bugs/bug-023-cli-not-reachable-from-harness.md", "any", probe_bug_023),
+        Probe("BUG-024", "projects/todoc/bugs/archive/bug-024-skills-noise-no-todocignore.md", "any", probe_bug_024),
+        Probe("BUG-025", "projects/todoc/bugs/archive/bug-025-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
+        Probe("BUG-026", "projects/todoc/bugs/archive/bug-026-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
+        Probe("BUG-027", "projects/todoc/bugs/archive/bug-027-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
+        Probe("BUG-028", "projects/todoc/bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
+        Probe("BUG-029", "projects/todoc/bugs/archive/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
+        Probe("BUG-030", "projects/todoc/bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-031", "projects/todoc/bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-032", "projects/todoc/bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-033", "projects/todoc/bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-034-change", "projects/todoc/bugs/archive/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
+        Probe("BUG-034-windows", "projects/todoc/bugs/bug-034-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("BUG-035-history", "projects/todoc/bugs/archive/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
+        Probe("BUG-035-skills", "projects/todoc/bugs/archive/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
+        Probe("BUG-036", "projects/todoc/bugs/archive/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
+        Probe("BUG-037", "projects/todoc/bugs/archive/bug-037-global-output-ignored.md", "any", probe_bug_037),
+        Probe("BUG-038", "projects/todoc/bugs/archive/bug-038-records-read-unknown-view.md", "any", probe_bug_038),
+        Probe("BUG-039", "projects/todoc/bugs/archive/bug-039-records-aggregate-hidden-default.md", "any", probe_bug_039),
+        Probe("BUG-040", "projects/todoc/bugs/archive/bug-040-skills-read-invalid-range.md", "any", probe_bug_040),
+        Probe("BUG-041", "projects/todoc/bugs/archive/bug-041-records-list-post-limit-filters.md", "any", probe_bug_041),
+        Probe("BUG-042", "projects/todoc/bugs/archive/bug-042-records-query-invalid-spec.md", "any", probe_bug_042),
+        Probe("BUG-043", "projects/todoc/bugs/archive/bug-043-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
+        Probe("BUG-044", "projects/todoc/bugs/archive/bug-044-status-next-actions-contract.md", "any", probe_bug_044),
+        Probe("BUG-045", "projects/todoc/bugs/archive/bug-045-docs-search-budget-not-honest.md", "any", probe_bug_045),
+        Probe("BUG-046", "projects/todoc/bugs/archive/bug-046-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
+        Probe("BUG-047", "projects/todoc/bugs/archive/bug-047-malformed-relation-target.md", "any", probe_bug_047),
+        Probe("BUG-048", "projects/todoc/bugs/archive/bug-048-invalid-utf8-search-crash.md", "any", probe_bug_048),
+        Probe("BUG-049", "projects/todoc/bugs/archive/bug-049-edit-preview-invalid-ops.md", "any", probe_bug_049),
+        Probe("BUG-050", "projects/todoc/bugs/archive/bug-050-zero-limit-search-cursor.md", "any", probe_bug_050),
+        Probe("BUG-051", "projects/todoc/bugs/archive/bug-051-create-only-concurrent-overwrite.md", "any", probe_bug_051),
+        Probe("BUG-052", "projects/todoc/bugs/archive/bug-052-index-publish-loses-snapshot.md", "any", probe_bug_052),
+        Probe("BUG-053", "projects/todoc/bugs/archive/bug-053-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
+        Probe("BUG-054", "projects/todoc/bugs/archive/bug-054-current-docs-search-csv-drift.md", "any", probe_bug_054),
+        Probe("BUG-055", "projects/todoc/bugs/archive/bug-055-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
+        Probe("BUG-056", "projects/todoc/bugs/archive/bug-056-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
+        Probe("BUG-057", "projects/todoc/bugs/archive/bug-057-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
+        Probe("BUG-058", "projects/todoc/bugs/archive/bug-058-routing-docs-gap.md", "any", probe_bug_058),
+        Probe("BUG-059", "projects/todoc/bugs/archive/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
+        Probe("BUG-060", "projects/todoc/bugs/archive/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
+        Probe("BUG-068", "projects/todoc/bugs/archive/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
+        Probe("BUG-069", "projects/todoc/bugs/archive/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
+        Probe("BUG-084", "projects/todoc/bugs/archive/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
+        Probe("BUG-085", "projects/todoc/bugs/archive/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
+        Probe("BUG-086", "projects/todoc/bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md", "any", probe_bug_086),
+        Probe("BUG-087", "projects/todoc/bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md", "any", probe_bug_087),
+        Probe("BUG-088", "projects/todoc/bugs/archive/bug-088-sync-preview-default-agents-md.md", "any", probe_bug_088),
+        Probe("BUG-089", "projects/todoc/bugs/archive/bug-089-bug-report-template-h1-placeholder.md", "any", probe_bug_089),
+        Probe("BUG-090", "projects/todoc/bugs/archive/bug-090-skills-tree-project-layers-depth.md", "any", probe_bug_090),
+        Probe("BUG-091", "projects/todoc/bugs/archive/bug-091-pytest-addopts-q-hides-summary.md", "any", probe_bug_091),
+        Probe("BUG-092", "projects/todoc/bugs/archive/bug-092-demo-skill-copy-drift.md", "any", probe_bug_092),
+        Probe("BUG-099", "projects/todoc/bugs/archive/bug-099-record-mirrors-in-projects-counted-as-documents.md", "any",
+              probe_bug_099),
+        Probe("BUG-100", "projects/todoc/bugs/archive/bug-100-next-actions-drop-project-scope.md", "any", probe_bug_100),
+        Probe("BUG-101", "projects/todoc/bugs/archive/bug-101-docs-tree-depth-counts-from-dataset-root.md", "any",
+              probe_bug_101),
+        Probe("BUG-093", "projects/todoc/bugs/bug-093-move-rewrites-source-provenance.md", "any", probe_bug_093),
+        Probe("BUG-094", "projects/todoc/bugs/bug-094-move-preview-ignores-write-scope.md", "any", probe_bug_094),
+        Probe("BUG-095", "projects/todoc/bugs/bug-095-move-rejects-dot-directories.md", "any", probe_bug_095),
+        Probe("BUG-096", "projects/todoc/bugs/bug-096-docs-move-slow-no-batch.md", "any", probe_bug_096),
+        Probe("BUG-097", "projects/todoc/bugs/bug-097-scope-flags-inconsistent.md", "any", probe_bug_097),
+        Probe("BUG-098", "projects/todoc/bugs/archive/bug-098-docs-new-integer-attribute-rejected.md", "any", probe_bug_098),
+        Probe("BUG-102", "projects/todoc/bugs/archive/bug-102-records-create-skips-relation-targets.md", "any",
+              probe_bug_102),
+        Probe("BUG-103", "projects/todoc/bugs/archive/bug-103-docs-new-omits-initial-status.md", "any",
+              probe_bug_103),
+        Probe("BUG-104", "projects/todoc/bugs/archive/bug-104-show-diff-vozvraschayut-chuzhuyu-versiyu-dlya-reviziy-sync.md", "any",
+              probe_bug_104),
+        Probe("BUG-105", "projects/todoc/bugs/archive/bug-105-interop-export-write-ignores-project-exports.md", "any",
+              probe_bug_105),
+        Probe("BUG-106", "projects/todoc/bugs/archive/bug-106-skills-import-default-vault-ignores-projects.md", "any",
+              probe_bug_106),
+        Probe("BUG-107", "projects/todoc/bugs/archive/bug-107-if-hash-token-differs-per-command.md", "any",
+              lambda ctx: (DUPLICATE, "duplicate of bugs/bug-112-cas-token-differs-docs-status-tags-set.md")),
+        Probe("BUG-112", "projects/todoc/bugs/bug-112-cas-token-differs-docs-status-tags-set.md", "any",
+              probe_bug_112),
+        Probe("BUG-108", "projects/todoc/bugs/bug-108-incomplete-command-call-returns-descriptor.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-086); no automated probe yet")),
+        Probe("BUG-109", "projects/todoc/bugs/bug-109-blame-silent-empty-for-missing-path.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-087); no automated probe yet")),
+        Probe("BUG-110", "projects/todoc/bugs/bug-110-change-open-preview-id-unresolvable.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
+        Probe("BUG-111", "projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
+        Probe("BUG-113", "projects/todoc/bugs/archive/bug-113-change-open-archive-schema-violating-files.md", "any",
+              probe_bug_113),
+        Probe("BUG-114", "projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-092); no automated probe yet")),
+        Probe("BUG-115", "projects/todoc/bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-093); no automated probe yet")),
+        Probe("BUG-116", "projects/todoc/bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-094); no automated probe yet")),
+        Probe("BUG-117", "projects/todoc/bugs/bug-117-saved-plan-pinned-to-argv-root.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-095); no automated probe yet")),
+        Probe("BUG-118", "projects/todoc/bugs/bug-118-validate-diagnostics-in-envelope-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-096); no automated probe yet")),
+        Probe("BUG-119", "projects/todoc/bugs/bug-119-records-query-as-of-truth-time-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-097); no automated probe yet")),
+        Probe("BUG-120", "projects/todoc/bugs/bug-120-sdk-idempotent-replay-missing-generation-id.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-098); no automated probe yet")),
+        Probe("BUG-121", "projects/todoc/bugs/bug-121-docs-tree-view-fallback-info-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-099); no automated probe yet")),
+        Probe("BUG-122", "projects/todoc/bugs/bug-122-revert-range-conflict-reports-applied.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-100); no automated probe yet")),
+        Probe("BUG-123", "projects/todoc/bugs/bug-123-types-list-default-limit-truncates.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-101); no automated probe yet")),
+        Probe("BUG-124", "projects/todoc/bugs/bug-124-stale-result-summary-only.md", "any",
+              manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
+        Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
+              probe_bug_125),
+        Probe("BUG-127", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
+              manual("found 2026-12-07 moving notes/agent-contract.md; no automated probe yet")),
+        Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
+        Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
+        Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
+        Probe("BUG-076", "projects/todoc/bugs/archive/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
+        Probe("BUG-077", "projects/todoc/bugs/archive/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
+        Probe("BUG-078", "projects/todoc/bugs/archive/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
+        Probe("BUG-079", "projects/todoc/bugs/archive/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
+        Probe("DESIGN-Q01", "projects/todoc/bugs/archive/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
+        Probe("DESIGN-Q02", "projects/todoc/bugs/archive/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
     ]
 
 
@@ -1014,9 +1421,12 @@ def select_probes(probes: list[Probe], only: str) -> list[Probe]:
 
 
 def inventory(live: Path) -> dict[str, str]:
-    code, body, err = call(live, "docs", "list", "--type", "bug_report", "--origin", "document",
-                           "--file-format", "markdown", "--fields", "path,status",
-                           "--limit", "1000")
+    # Every project of the live demo files reports (todoc, skill-manager, …): read all of them, so a
+    # closed report of another project is archived too (skill-manager BUG-082 was missed before).
+    window = ["--all-projects"] if live.resolve() == LIVE_DEMO else []
+    code, body, err = call_args(["docs", "list", "--doc-type", "bug_report", "--origin", "document",
+                                 "--file-format", "markdown", "--fields", "path,status",
+                                 "--scope", "all", "--limit", "1000", *window, "--root", str(live)])
     if code != 0 or body is None:
         raise SystemExit(f"inventory failed: exit={code} stderr={err[:200]}")
     if meta(body).get("truncated"):
@@ -1046,16 +1456,173 @@ def run_gate(live: Path, probes: list[Probe], rows: list[dict]) -> list[str]:
     return problems
 
 
+# --- auto-close: fixed probe -> status fixed -> bugs/archive/ ---------------
+
+ARCHIVE_DIR = "archive"
+_MD_LINK = re.compile(r"(\]\()([^)\s]+)(\))")
+_STATUS_LINE = re.compile(r'^status:\s*"?([A-Za-z_]+)"?\s*$', re.M)
+
+
+def _archived(rel_path: str) -> bool:
+    return ARCHIVE_DIR in Path(rel_path).parts[:-1]
+
+
+def _archive_target(rel_path: str) -> str:
+    path = Path(rel_path)
+    return (path.parent / ARCHIVE_DIR / path.name).as_posix()
+
+
+def close_plan(report: dict[str, str], rows: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """What ``--close-fixed`` would do: reports to close and files to move.
+
+    * close: the probe says ``fixed`` (with evidence) and the report status is not terminal;
+    * move: every terminal report (``fixed`` / ``wontfix`` / ``duplicate``, including the ones
+      closed now) that is not yet inside a ``bugs/archive/`` folder (``dir_type: archive``);
+      a terminal report whose probe says ``open``/``stale`` again is a recurrence and stays put.
+    """
+    close = [row for row in rows if row["status"] == FIXED and row["evidence"].strip()
+             and row["doc_id"] in report and report[row["doc_id"]] not in TERMINAL_REPORT_STATUSES]
+    closing = {row["doc_id"] for row in close}
+    recurring = {row["doc_id"] for row in rows if row["status"] in {OPEN, STALE}}
+    moves = sorted((path, _archive_target(path)) for path, status in report.items()
+                   if (status in TERMINAL_REPORT_STATUSES or path in closing)
+                   and not _archived(path) and path not in recurring)
+    return close, moves
+
+
+def _text_files(repo: Path, live: Path) -> list[Path]:
+    """Files that may reference a report: the dataset (minus ``.todoc/`` service data), tools, tests, repo docs."""
+    skip = {".git", ".venv", "node_modules", "__pycache__", ".todoc"}
+    found: set[Path] = set()
+    for base in (live, repo / "tools", repo / "tests", repo / ".kilo"):
+        for path in base.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".json", ".csv", ".py", ".yaml", ".yml"} \
+                    and not skip.intersection(path.relative_to(repo).parts):
+                found.add(path)
+    found.update(p for p in repo.glob("*.md") if p.is_file())
+    return sorted(found)
+
+
+def _rewrite_links(text: str, file_old: Path, file_new: Path, moved: dict[Path, Path]) -> str:
+    """Re-point relative Markdown links after a batch move.
+
+    A file that moved (``file_old != file_new``) gets every relative link recomputed from its
+    new directory; a file that stayed only changes links whose target moved.
+    """
+    relocated = file_old != file_new
+
+    def repl(match: re.Match) -> str:
+        target = match.group(2)
+        if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("#", "/")):
+            return match.group(0)
+        raw, sep, anchor = target.partition("#")
+        if not raw:
+            return match.group(0)
+        resolved = Path(os.path.normpath(file_old.parent / raw))
+        if resolved not in moved and not relocated:
+            return match.group(0)
+        new = Path(os.path.relpath(moved.get(resolved, resolved), file_new.parent)).as_posix()
+        return f"{match.group(1)}{new}{sep}{anchor}{match.group(3)}"
+    return _MD_LINK.sub(repl, text)
+
+
+def apply_close(live: Path, close: list[dict], moves: list[tuple[str, str]], today: str) -> list[str]:
+    """Edit statuses, move reports into ``bugs/archive/`` and rewrite every reference.
+
+    ``docs move`` is the single-file review-first path; it takes ~35 s per report and has no
+    batch mode (BUG-096), so the batch is done here with the same rules: relative links are
+    recomputed from each file's own directory, path-based ids/strings are rewritten, and
+    ``todoc sync --apply`` re-indexes the dataset afterwards (``validate`` + linkcheck gate).
+    """
+    changed: list[str] = []
+    for row in close:
+        path = live / row["doc_id"]
+        text = path.read_text(encoding="utf-8")
+        text, count = _STATUS_LINE.subn("status: fixed", text, count=1)
+        if count != 1:
+            raise SystemExit(f"{row['doc_id']}: no status line in front matter")
+        note = (f"- {today} — закрыт автоматически: проба `tools/bug_acceptance.py` ({row['key']}) → "
+                f"`fixed` ({row['evidence']}); перенесён в `bugs/{ARCHIVE_DIR}/` (`--close-fixed --apply`).")
+        text = text.rstrip("\n") + ("\n\n" if "\n## Заметки" not in text else "\n") + note + "\n"
+        if "\n## Заметки" not in text:
+            text = text.replace(note, "## Заметки\n\n" + note)
+        path.write_text(text, encoding="utf-8")
+        changed.append(row["doc_id"])
+
+    moved = {Path(os.path.normpath(live / old)): Path(os.path.normpath(live / new)) for old, new in moves}
+    closed_abs = {Path(os.path.normpath(live / row["doc_id"])) for row in close}
+    for old_abs, new_abs in moved.items():
+        new_abs.parent.mkdir(parents=True, exist_ok=True)
+        text = old_abs.read_text(encoding="utf-8")
+        new_abs.write_text(_rewrite_links(text, old_abs, new_abs, moved), encoding="utf-8")
+        old_abs.unlink()
+
+    repo = REPO.resolve()
+    prefix = live.relative_to(repo).as_posix()
+    string_map = {f"{prefix}/{old}": f"{prefix}/{new}" for old, new in moves}
+    string_map.update({old: new for old, new in moves})
+    pattern = re.compile("|".join(re.escape(key) for key in sorted(string_map, key=len, reverse=True))) \
+        if string_map else None
+    status_of: dict[Path, str] = {}  # every moved/closed report -> its status after the change
+    for target in {moved.get(path, path) for path in closed_abs} | set(moved.values()):
+        found = _STATUS_LINE.search(target.read_text(encoding="utf-8"))
+        if found:
+            status_of[target] = found.group(1)
+    for path in _text_files(repo, live):
+        text = path.read_text(encoding="utf-8")
+        new_text = text
+        if path.suffix == ".md":
+            new_text = _rewrite_links(new_text, path, path, moved)
+            lines = []
+            for line in new_text.split("\n"):  # lists such as HOME: "[BUG-NNN: …](bugs/…) — `major`, open."
+                targets = [Path(os.path.normpath(path.parent / m.group(2).partition("#")[0]))
+                           for m in _MD_LINK.finditer(line) if m.group(2).partition("#")[0]]
+                statuses = [status_of[t] for t in targets if t in status_of]
+                if len(statuses) == 1:
+                    line = re.sub(r"(— `[a-z]+`, )(open|triaged|in_progress|fixed|wontfix|duplicate)\b",
+                                  lambda m: m.group(1) + statuses[0], line)
+                lines.append(line)
+            new_text = "\n".join(lines)
+        if pattern is not None:
+            new_text = pattern.sub(lambda m: string_map[m.group(0)], new_text)
+        if new_text != text:
+            path.write_text(new_text, encoding="utf-8")
+            changed.append(path.relative_to(repo).as_posix())
+    return changed
+
+
+def sync_changed(live: Path, changed: list[str]) -> dict[str, int]:
+    """``todoc sync --apply`` per project: a write outside the focus window is refused
+    (``project.core_readonly`` / ``project.out_of_scope``), so each project syncs its own files."""
+    prefix = live.relative_to(REPO.resolve()).as_posix() + "/"
+    by_project: dict[str, list[str]] = {}
+    for rel in changed:
+        if rel.startswith(prefix + "projects/"):
+            inner = rel[len(prefix):]
+            by_project.setdefault(inner.split("/")[1], []).append(inner)
+    exits: dict[str, int] = {}
+    for slug, paths in sorted(by_project.items()):
+        code, _, _ = call_args(["sync", "--apply", "--root", str(live), "--project", slug, *paths])
+        exits[slug] = code
+    return exits
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Acceptance matrix for demo/bugs.")
     parser.add_argument("--root", default="demo", help="live dataset root (read-only)")
     parser.add_argument("--only", default="", help="comma-separated keys, e.g. BUG-020 or BUG-034-change")
     parser.add_argument("--gate", action="store_true", help="fail on inventory gaps and unconfirmed fixed rows")
     parser.add_argument("--json", action="store_true", help="emit the matrix as JSON")
+    parser.add_argument("--close-fixed", action="store_true",
+                        help="close reports whose probe is fixed and move terminal reports to bugs/archive/ "
+                             "(preview; add --apply to write)")
+    parser.add_argument("--apply", action="store_true", help="with --close-fixed: write the changes")
     args = parser.parse_args()
 
     if args.gate and args.only.strip():
         parser.error("--gate requires a full run; drop --only")
+    if args.apply and not args.close_fixed:
+        parser.error("--apply is only meaningful with --close-fixed")
 
     live = (REPO / args.root).resolve()
     probes = select_probes(probe_registry(), args.only)
@@ -1092,6 +1659,33 @@ def main() -> int:
             print("\nGATE FAILED:")
             for problem in problems:
                 print(f"- {problem}")
+    if args.close_fixed:
+        report = inventory(live)
+        close, moves = close_plan(report, rows)
+        print(f"# close-fixed: close={len(close)} move_to_archive={len(moves)} apply={args.apply}")
+        for row in close:
+            print(f"close  {row['key']:<12} {row['doc_id']}  ({row['evidence']})")
+        for old, new in moves:
+            print(f"move   {old} -> {new}")
+        for row in rows:  # a closed report whose probe fails again is a recurrence, not an archive item
+            if report.get(row["doc_id"]) in TERMINAL_REPORT_STATUSES and row["status"] in {OPEN, STALE}:
+                print(f"WARNING recurrence? {row['key']} report={report[row['doc_id']]} probe={row['status']}: "
+                      f"{row['evidence']}")
+        if args.apply and problems:
+            print("# refusing --apply: the gate failed")
+            return 1
+        if args.apply and (close or moves):
+            changed = apply_close(live, close, moves, today)
+            exits = sync_changed(live, changed)
+            print(f"# changed files: {len(changed)}; sync exits: {exits}")
+            if any(exits.values()):
+                return 1
+            # Rewritten links change section hashes: derived_from anchors on moved reports drift.
+            for slug in sorted(exits):
+                _, body, _ = call_args(["stale", "--root", str(live), "--project", slug])
+                for diag in (body or {}).get("diagnostics") or []:
+                    print(f"STALE {slug}: {diag.get('path')}: {diag.get('message')} — check, then "
+                          f"`todoc stale --root {live.name} --project {slug} --reanchor <path>` → --apply --if-hash")
     return 1 if problems else 0
 
 

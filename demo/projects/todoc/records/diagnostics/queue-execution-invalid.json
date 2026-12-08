@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-execution-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.execution_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.execution_invalid",
+    "family": "queue",
+    "hint": "Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Статус этапа не согласован с его попытками.",
+  "fix": "Согласуйте текущий статус и attempts. Открытая попытка только одна и последняя; закрытая содержит finished_at и finished_by.",
+  "relations": []
+}

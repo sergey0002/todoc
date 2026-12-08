@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "type_id": "code",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Документация кода проекта: module_doc по модулям и подсистемам (C4 «код»)."
+}

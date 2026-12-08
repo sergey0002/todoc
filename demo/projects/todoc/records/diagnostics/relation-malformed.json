@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-relation-malformed",
+  "entity_type": "diagnostic_code",
+  "title": "relation.malformed",
+  "program": "todoc",
+  "facts": {
+    "code": "relation.malformed",
+    "family": "relation",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Поле `relations` — не список объектов.",
+  "fix": "Приведите `relations` к списку `{type_id, target:{id}}`.",
+  "relations": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-relations-search-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_relations_search_cli.py",
+  "facts": {
+    "path": "tests/cli/test_relations_search_cli.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:74cf8b30da88a152f2ac84ea80f3e32701b08f7fc8939cf69ea86807c80fcfd3"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-005"
+      }
+    }
+  ]
+}

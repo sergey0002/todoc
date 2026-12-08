@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-backup-incomplete",
+  "entity_type": "diagnostic_code",
+  "title": "history.backup_incomplete",
+  "program": "todoc",
+  "facts": {
+    "code": "history.backup_incomplete",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Резервная копия журнала могла записаться не полностью.",
+  "fix": "Удалите неполную папку экспорта и повторите `history export` в новую папку.",
+  "relations": []
+}

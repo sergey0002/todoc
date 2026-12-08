@@ -209,6 +209,32 @@
       "priority": 200
     },
     {
+      "id": "fm-change-proposal",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "change_proposal"
+        }
+      },
+      "assign": {
+        "doc_type": "change_proposal"
+      },
+      "priority": 200
+    },
+    {
+      "id": "fm-change-tasks",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "change_tasks"
+        }
+      },
+      "assign": {
+        "doc_type": "change_tasks"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-guide",
       "match": {
         "kind": "file",
@@ -554,6 +580,61 @@
         "doc_type": "agent_skill"
       },
       "priority": 60
+    },
+    {
+      "id": "code-doc-tutorial",
+      "match": {
+        "kind": "file",
+        "glob": "user/tutorials/**"
+      },
+      "assign": {
+        "doc_type": "tutorial"
+      },
+      "priority": 100
+    },
+    {
+      "id": "code-doc-howto",
+      "match": {
+        "kind": "file",
+        "glob": "user/howto/**"
+      },
+      "assign": {
+        "doc_type": "howto"
+      },
+      "priority": 100
+    },
+    {
+      "id": "code-doc-troubleshooting",
+      "match": {
+        "kind": "file",
+        "glob": "user/troubleshooting/**"
+      },
+      "assign": {
+        "doc_type": "troubleshooting"
+      },
+      "priority": 100
+    },
+    {
+      "id": "code-doc-design-doc",
+      "match": {
+        "kind": "file",
+        "glob": "changes/*/design.md"
+      },
+      "assign": {
+        "doc_type": "design_doc"
+      },
+      "priority": 100
+    },
+    {
+      "id": "code-doc-module-doc",
+      "match": {
+        "kind": "file",
+        "glob": "code/**"
+      },
+      "assign": {
+        "doc_type": "module_doc"
+      },
+      "priority": 100
     }
   ]
 }

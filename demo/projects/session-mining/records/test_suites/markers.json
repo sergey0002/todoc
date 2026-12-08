@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-markers",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_markers.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_markers.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:session-mining-init",
+      "code_module:session-mining-markers"
+    ],
+    "sha256": "sha256:f122eff495f5a0a5805ff7c06a81e734eedc36dce5dae1e86650a3a4dbad207e"
+  },
+  "relations": []
+}

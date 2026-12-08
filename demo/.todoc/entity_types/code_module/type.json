@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type_id": "code_module",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Модуль исходного кода (Python-файл) проекта: факты из AST пишет генератор, ответственность, инварианты и подводные камни — люди и агенты.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "layer",
+    "facts"
+  ],
+  "path_template": "records/code_modules/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "layer",
+      "responsibility"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

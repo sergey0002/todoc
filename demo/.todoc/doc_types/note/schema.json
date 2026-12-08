@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "note metadata",
+  "description": "Заметка = одно непроверенное утверждение. claim/source/verify_by обязательны всегда; исход verified/refuted требует evidence, promoted — promoted_to (основание перехода — status_basis, его проверяет движок).",
+  "type": "object",
+  "required": [
+    "claim",
+    "source",
+    "verify_by"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "open",
+        "verified",
+        "refuted",
+        "promoted"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "Утверждение одной фразой — проверяемое: да или нет."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Откуда утверждение: путь#раздел документа, коммит, сессия или «разговор с владельцем, дата»."
+    },
+    "verify_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Чем проверить: команда, тест, модуль кода или запись records/."
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Что затрагивает: id capability, CLI-команды или модуля кода (record id или путь)."
+    },
+    "found_in": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Где утверждение встречается сейчас (путь документа), если не совпадает с source."
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Доказательство исхода: прогон теста, вывод команды, строка кода, коммит."
+    },
+    "promoted_to": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Путь idea, в которую выросла заметка (у idea derived_from на заметку)."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "verified",
+              "refuted"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "promoted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "promoted_to"
+        ]
+      }
+    }
+  ]
+}

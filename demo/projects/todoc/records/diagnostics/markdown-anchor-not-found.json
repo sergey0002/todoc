@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-anchor-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.anchor_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.anchor_not_found",
+    "family": "markdown",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Ссылка или витрина указывает на якорь/файл, которого нет.",
+  "fix": "Пересоберите витрину или исправьте якорь ссылки.",
+  "relations": []
+}

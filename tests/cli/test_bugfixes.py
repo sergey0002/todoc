@@ -1,5 +1,6 @@
 # tests/cli/test_bugfixes.py — регресс-тесты исправлений BUG-001..010 (исполнение репортов)
 import json
+import re
 from pathlib import PurePosixPath
 
 from click.testing import CliRunner
@@ -161,15 +162,37 @@ def test_explain_path_explicit_doc_type_without_rule(tmp_path):
     assert d["rule_source"] == "front-matter"  # явное объявление — высший приоритет
 
 
-def test_change_open_files_resolve_note(tmp_path):
+def test_change_open_files_resolve_own_types(tmp_path):
+    """BUG-002 → BUG-113: файлы change open резолвятся в свои типы, а не в `note`/`unknown`."""
     _init(tmp_path)
     runner = CliRunner()
     r = _run(runner, ["change", "open", "--apply", "--root", str(tmp_path), "--title", "Проверка"])
     assert r.exit_code == 0, r.output
     change_dir = PurePosixPath(_json(r)["data"]["result"]["path"]).parent.as_posix()
-    for name in ("proposal.md", "tasks.md"):
+    for name, doc_type in (("proposal.md", "change_proposal"), ("tasks.md", "change_tasks")):
         target = f"{change_dir}/{name}"
         assert (tmp_path / target).is_file(), target
         e = _run(runner, ["explain-path", "--root", str(tmp_path), target])
         d = _json(e)["data"]["result"]
-        assert d["doc_type"] == "note", (name, d["doc_type"], d["rule_source"])
+        assert d["doc_type"] == doc_type, (name, d["doc_type"], d["rule_source"])
+
+
+def test_docs_new_starts_in_first_allowed_status(tmp_path):
+    """BUG-103: a type with allowed_statuses gives the new document its first status."""
+    _init(tmp_path)
+    runner = CliRunner()
+    base = ["--root", str(tmp_path), "docs", "new", "--doc-type", "state_doc", "--apply", "--output", "json"]
+    assert _run(runner, [*base, "--title", "Срез", "--path", "state/a.md"]).exit_code == 0
+    assert re.search(r'^status: "?active"?$', (tmp_path / "state" / "a.md").read_text(encoding="utf-8"), re.M)
+    switched = _run(runner, ["--root", str(tmp_path), "docs", "status", "--id", "doc:state/a.md",
+                             "--set", "deprecated", "--output", "json"])
+    assert switched.exit_code == 0, switched.output                      # preview no longer refused
+
+    attrs = tmp_path / "attrs.json"
+    attrs.write_text(json.dumps({"status": "superseded"}), encoding="utf-8")
+    assert _run(runner, [*base, "--title", "Старый", "--path", "state/b.md",
+                         "--attributes-file", str(attrs)]).exit_code == 0
+    assert re.search(r'^status: "?superseded"?$', (tmp_path / "state" / "b.md").read_text(encoding="utf-8"), re.M)
+    assert _run(runner, [*base[:4], "--doc-type", "note", "--title", "Заметка", "--path", "notes/n.md",
+                         "--apply"]).exit_code == 0
+    assert "status:" not in (tmp_path / "notes" / "n.md").read_text(encoding="utf-8")  # no status set

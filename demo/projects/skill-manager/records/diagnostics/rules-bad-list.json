@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-rules-bad-list",
+  "entity_type": "diagnostic_code",
+  "title": "rules.bad_list",
+  "program": "skill-manager",
+  "facts": {
+    "code": "rules.bad_list",
+    "family": "rules",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/rules.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

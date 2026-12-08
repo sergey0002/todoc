@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-write-hash-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "write.hash_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "write.hash_mismatch",
+    "family": "write",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/changes.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/metadata_patch.py",
+      "src/todoc/application/migrate.py",
+      "src/todoc/application/project_admin.py",
+      "src/todoc/application/sync.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "План записи устарел: байты изменились после предпросмотра.",
+  "fix": "Повторите предпросмотр и примените новый hash.",
+  "relations": []
+}

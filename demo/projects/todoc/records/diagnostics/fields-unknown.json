@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fields-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "fields.unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "fields.unknown",
+    "family": "fields",
+    "hint": "Проверь поля выбранной команды. Для списка документов доступен docs list --fields-help.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/output/views.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`--fields` называет поле, которого нет в проекции команды.",
+  "fix": "Проверь поля выбранной команды. Для списка документов доступен docs list --fields-help.",
+  "relations": []
+}

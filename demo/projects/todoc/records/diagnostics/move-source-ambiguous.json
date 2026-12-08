@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-source-ambiguous",
+  "entity_type": "diagnostic_code",
+  "title": "move.source_ambiguous",
+  "program": "todoc",
+  "facts": {
+    "code": "move.source_ambiguous",
+    "family": "move",
+    "hint": "Источник выбран неоднозначно. Используйте точный --from относительно DATA_ROOT или устраните дубли id.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник неоднозначен: несколько файлов с этим id.",
+  "fix": "Источник выбран неоднозначно. Используйте точный --from относительно DATA_ROOT или устраните дубли id.",
+  "relations": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-contract",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_contract.py",
+  "facts": {
+    "path": "tests/cli/test_cli_contract.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-output-capabilities"
+    ],
+    "sha256": "sha256:31e7216fd62056f8c47a730e30741d8eb56635b8363beb310864f14c95a97cda"
+  },
+  "relations": []
+}

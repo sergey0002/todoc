@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-related-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.related_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.related_invalid",
+    "family": "markdown",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`related` содержит не wikilinks вида `[[имя]]`.",
+  "fix": "Запишите элементы `related` как `[[имя]]`.",
+  "relations": []
+}

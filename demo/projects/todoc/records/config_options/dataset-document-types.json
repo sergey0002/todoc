@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-document-types",
+  "entity_type": "config_option",
+  "title": "document_types (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "document_types",
+    "read_in": [
+      "src/todoc/config.py",
+      "src/todoc/typing_system/descriptors.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

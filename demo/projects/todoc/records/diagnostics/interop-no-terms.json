@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-no-terms",
+  "entity_type": "diagnostic_code",
+  "title": "interop.no_terms",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.no_terms",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В датасете нет записей терминов — экспортировать глоссарий нечего.",
+  "fix": "Создайте записи `term` (`records create`) или выберите другой `--kind`.",
+  "relations": []
+}

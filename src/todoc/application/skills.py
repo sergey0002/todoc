@@ -233,6 +233,11 @@ class ImportPlan:
     install: Any = field(default=None, repr=False)
 
 
+def _vault_relative(section: str, vault: str) -> str:
+    """Section path inside its vault: ``projects/core/harness/skills/process`` → ``process``."""
+    return section[len(vault) + 1:] if section.startswith(vault + "/") else ""
+
+
 def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     """Живой скан vault и срез дерева (P1: без индекса).
 
@@ -241,10 +246,16 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     """
     scope = normalize_scope(req.within or ".")
     layer_meta: dict[str, dict[str, Any]] = {}
+    depth = req.max_depth
     if req.scope is not None:  # слои проектов: пути от DATA_ROOT, корневой vault не нужен
         vault_root = ctx.root
         layers, scan_diags = scan_skill_layers(ctx.root, req.scope, ignore_matcher=ctx.ignore_matcher)
         skills_list = [layer.skill for layer in layers]
+        # BUG-090: глубина и счётчик разделов — от корня хранилища проекта, а не от DATA_ROOT;
+        # уровни префикса projects/<slug>/harness/skills, не покрытые within, глубину не тратят.
+        depth += max(0, len(PurePosixPath(project_vault("x")).parts) - len(PurePosixPath(scope).parts))
+        counted = [replace(layer.skill, section=_vault_relative(layer.skill.section, layer.vault))
+                   for layer in layers]
         layer_meta = {layer.skill.path: {"project": layer.project, "shadowed_by": layer.shadowed_by}
                       for layer in layers}
         vault_configs, config_diags = {}, []
@@ -263,26 +274,27 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
                              EXIT_OPERATION, "skills.not_found")
         vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
                                                           prefix=prefix)
+        counted = skills_list
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
                     for rel, fc in vault_configs.items()}
     search_meta = {rel: SectionMeta(rel, title=fc.title, description=fc.description,
                                     aliases=tuple(fc.aliases), tags=tuple(fc.tags))
                    for rel, fc in vault_configs.items()}
     matched = match_skills(skills_list, within=scope, show_all=req.show_all, query=req.query, sections=search_meta)
-    shown = [skill for skill in matched if within_depth(skill.path, scope, req.max_depth)]
-    cascade, collapsed = skills_fold(scope, req.max_depth, [s.path for s in matched])
+    shown = [skill for skill in matched if within_depth(skill.path, scope, depth)]
+    cascade, collapsed = skills_fold(scope, depth, [s.path for s in matched])
     items = [{"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
               "section": skill.section, "description": skill.description, "muted": skill.muted,
               "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets,
               **layer_meta.get(skill.path, {})}
              for skill in shown]
     relevant = [finding for finding in scan_diags
-                if within_depth(PurePosixPath(finding["path"]).parent.as_posix(), scope, req.max_depth)]
+                if within_depth(PurePosixPath(finding["path"]).parent.as_posix(), scope, depth)]
     folders = [{"path": path, "count": count, "collapsed": path in collapsed,
                 "title": (section_meta.get(path) or {}).get("title", ""),
                 "description": (section_meta.get(path) or {}).get("description", "")}
                for path, count in sorted(cascade.items())]
-    counts = vault_counts(skills_list)
+    counts = vault_counts(counted)
     return vault_root, TreeResult(
         items=items, folders=folders, counts=counts, section_meta=section_meta,
         warnings=[{**finding, "severity": "warning"} for finding in relevant],

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-smoke",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_smoke.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_smoke.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors"
+    ],
+    "sha256": "sha256:01774ff5019096fc81820f28fea7a687f40a73e186826381a0e11d90d775402c"
+  },
+  "relations": []
+}

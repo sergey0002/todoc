@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/__init__.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/__init__.py",
+    "loc": 1,
+    "sha256": "sha256:ff11c75237c2d240a2c42c4456bd995f0907bb3c689508eaa19231dcc5d63c78",
+    "public_symbols": [],
+    "imports_internal": [],
+    "test_files": [],
+    "docstring": "Adapters: filesystem, formats, indexes, search."
+  },
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики и не реэкспортирует символы."
+  ],
+  "gotchas": [
+    "Описание в докстроке («indexes, search») историческое: индекс и поиск живут в `application/`."
+  ],
+  "relations": []
+}

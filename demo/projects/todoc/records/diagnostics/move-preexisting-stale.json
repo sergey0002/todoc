@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-preexisting-stale",
+  "entity_type": "diagnostic_code",
+  "title": "move.preexisting_stale",
+  "program": "todoc",
+  "facts": {
+    "code": "move.preexisting_stale",
+    "family": "move",
+    "hint": "Опора была устаревшей до переноса. Её expected hash сохранён: нужен содержательный review, не автоматическое подтверждение.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move_rewrite.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Опора была устаревшей ещё до переноса.",
+  "fix": "Опора была устаревшей до переноса. Её expected hash сохранён: нужен содержательный review, не автоматическое подтверждение.",
+  "relations": []
+}

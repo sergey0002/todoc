@@ -11,7 +11,7 @@
    ```
 
    `change_id` = `change:<транслитерация заголовка>` (slugify); рядом создаются
-   `proposal.md`, `tasks.md` (fm `doc_type: note`) и `deltas/`. Зависимость от
+   `proposal.md` (fm `doc_type: change_proposal`), `tasks.md` (fm `doc_type: change_tasks`) и `deltas/`. Зависимость от
    другого изменения — `change open --blocked-by change:<slug>`.
 
 2. **Capture-уровень (OpenSpec-интероп)** — заполнить `requirements_delta`:

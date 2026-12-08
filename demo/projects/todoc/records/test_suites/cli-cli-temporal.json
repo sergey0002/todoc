@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-temporal",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_temporal.py",
+  "facts": {
+    "path": "tests/cli/test_cli_temporal.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:b9d04ac6ec38efd0c6206184cb8b3f2b86c6238b90e182f603022b53b46a6318"
+  },
+  "relations": []
+}

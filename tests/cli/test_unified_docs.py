@@ -4,7 +4,7 @@ from collections import Counter
 from importlib.resources import files
 import json
 from pathlib import Path
-from shutil import copytree, ignore_patterns
+from shutil import copytree
 import subprocess
 import sys
 
@@ -18,10 +18,15 @@ from todoc.service import DatasetContext
 V2_SCHEMA = json.loads(files("todoc").joinpath("data", "output", "envelope-v2.json").read_text(encoding="utf-8"))
 
 
+def _skip_derived(src, names):
+    """Skip only the derived `.todoc/{history,index,cache}`: a data folder may be named `history`."""
+    return {n for n in names if Path(src).name == ".todoc" and n in {"history", "index", "cache"}}
+
+
 def _fixture(root: Path) -> None:
     config = Path(__file__).resolve().parents[2] / "demo" / ".todoc"
     copytree(config, root / ".todoc", dirs_exist_ok=True,
-             ignore=ignore_patterns("history", "index", "cache"))
+             ignore=_skip_derived)
     folder = root / "ideas"
     folder.mkdir()
     statuses = ["captured"] * 11 + ["planned"] * 2 + ["done"] * 6 + [None]

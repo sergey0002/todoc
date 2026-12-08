@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "docs.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.not_found",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Документ с таким id или путём не найден в окне чтения.",
+  "fix": "Найдите его `docs search`/`docs list`; в раскладке projects проверьте `--project`.",
+  "relations": []
+}

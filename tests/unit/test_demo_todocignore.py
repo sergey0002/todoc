@@ -25,9 +25,9 @@ def test_demo_todocignore_removes_superpowers_unknown_and_script_noise() -> None
     ctx = DatasetContext(DEMO)
     _folders, docs, _records, _rels, diags = ctx.scan_and_validate(write_cache=False)
     assert diags == []
-    skill_docs = [d for d in docs if d["path"].startswith("skills/")]
+    skill_docs = [d for d in docs if d["path"].startswith("projects/core/harness/skills/")]
     assert not any(d["doc_type"] == "unknown" or d["format"] == "opaque" for d in skill_docs)
-    superpowers_docs = [d for d in skill_docs if d["path"].startswith("skills/process/superpowers/")]
+    superpowers_docs = [d for d in skill_docs if d["path"].startswith("projects/core/harness/skills/process/superpowers/")]
     assert len(superpowers_docs) == 15
     assert all(d["path"].endswith("/SKILL.md") for d in superpowers_docs)
-    assert any(d["path"] == "skills/docs/todoc-docs/references/query-cheatsheet.md" for d in skill_docs)
+    assert any(d["path"] == "projects/core/harness/skills/docs/todoc-docs/references/query-cheatsheet.md" for d in skill_docs)

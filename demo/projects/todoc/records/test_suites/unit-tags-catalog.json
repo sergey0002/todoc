@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-tags-catalog",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_tags_catalog.py",
+  "facts": {
+    "path": "tests/unit/test_tags_catalog.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-application-tags",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:2c7259e7f98c00948bdafa776e547ef2828d45bb520ea44c3cb29a286e243abd"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-007"
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ sources:
   - ../demo/notes/unified-cli-release.md
   - ../docs/plan/todoc-master-refactoring-plan.md
   - ../docs/state/03-cli-reference.md
-  - ../docs/installation.md
+  - ../demo/projects/todoc/user/tutorials/installation.md
 ---
 
 # План завершения остатка аудита CLI todoc
@@ -20,7 +20,7 @@ sources:
 
 > **2026-11-28 — консолидация.** Исходный `.doc/cli_audit.md` удалён: карта
 > «закрыто, не переоткрывать», воспроизведения и полный остаток R-A…R-I
-> перенесены в [план закрытия бэклога](../demo/plan/open-bug-backlog-closure.md)
+> перенесены в [план закрытия бэклога](../demo/projects/todoc/archive/plan/open-bug-backlog-closure.md)
 > §9. Часть воспроизведений в §1.1 ниже устарела (обход `change_id` больше не
 > читает внешний файл, `skills import --into` отклоняется) — актуальный статус
 > в §9.2 плана. История удалённого файла — в Git (`d45a064` и рабочее дерево).
@@ -32,7 +32,7 @@ sources:
 | `change_id` без грамматики | `change_dir` берёт `change_id.split(":", 1)[-1]` как сегмент пути; `archive_change` строит из него цель `rename`; CLI передаёт аргумент без проверки | [`changes.py:83`](../src/todoc/application/changes.py), [`changes.py:89`](../src/todoc/application/changes.py), [`changes.py:651`](../src/todoc/application/changes.py), [`cli.py:1413`](../src/todoc/cli.py) |
 | `derived_from` вне root | `fragment_hash` и `collect_owners` читают `root / rel` без `is_within_root`; путь приходит из front matter/данных | [`staleness.py:62`](../src/todoc/application/staleness.py), [`staleness.py:207`](../src/todoc/application/staleness.py) |
 | `plan_ack` теряет CRLF | `splitlines()` + `"\n".join` пересобирает тело; без front matter бросает `ValueError`; `_stale_ack` его не ловит | [`staleness.py:256`](../src/todoc/application/staleness.py), [`cli.py:896`](../src/todoc/cli.py) |
-| `missing_root` exit 3 | `resolve_roots` бросает `ValidationError` (exit 3), документация обещает exit 2, тест фиксирует 3 | [`service.py:310`](../src/todoc/service.py), [`installation.md:145`](../docs/installation.md), [`test_cli.py:295`](../tests/cli/test_cli.py) |
+| `missing_root` exit 3 | `resolve_roots` бросает `ValidationError` (exit 3), документация обещает exit 2, тест фиксирует 3 | [`service.py:310`](../src/todoc/service.py), [`installation.md:145`](../demo/projects/todoc/user/tutorials/installation.md), [`test_cli.py:295`](../tests/cli/test_cli.py) |
 | `validate --all` не используется | `all_` принимается и не участвует в обработчике; команда всегда проверяет весь корпус | [`cli.py:360`](../src/todoc/cli.py) |
 | `table` ≈ `markdown` | Обе «человеческие» ветки строят `key: value`; различие только у `mermaid` | [`envelope.py:61`](../src/todoc/output/envelope.py) |
 | Нет stdin | `--patch-file`, `--query-file`, `--input-file` читают только путь; `-` не поддержан | [`cli.py:2601`](../src/todoc/cli.py) |
@@ -46,7 +46,7 @@ sources:
 | `todoc change show --root demo change:../../../../../../tmp/trav` при существующем `/tmp/trav/change.json` | `ok: true`, в ответе заголовок `SENTINEL-OUTSIDE`: файл вне `DATA_ROOT` прочитан |
 | `stale` на документе с `derived_from: ["../secret.md@sha256:deadbeef"]` | `staleness.dependency_changed` с фактическим хешем `/tmp/secret.md`: внешний файл прочитан |
 | `stale --ack --apply` на CRLF-документе | `HAS_CRLF False`, тело `line-one\r\nline-two\r\n` не сохранено |
-| `todoc check` без root | exit 3 и `usage.missing_root`; [`installation.md`](../docs/installation.md) обещает 2 |
+| `todoc check` без root | exit 3 и `usage.missing_root`; [`installation.md`](../demo/projects/todoc/user/tutorials/installation.md) обещает 2 |
 
 Воспроизведения выполнялись в `/tmp` на временных датасетах; живой `demo` не
 менялся. Это подтверждает, что P1 и P2 — дефекты, а не косметика.
@@ -122,7 +122,7 @@ exit 2; внешний sentinel не читается и не переимено
 
 Выбрать **exit 2** (рекомендация): код `usage.*` по карте
 [`errors.py`](../src/todoc/errors.py) — usage-ошибка, и
-[`installation.md`](../docs/installation.md) уже обещает 2.
+[`installation.md`](../demo/projects/todoc/user/tutorials/installation.md) уже обещает 2.
 
 1. [`service.py:310`](../src/todoc/service.py): `ValidationError` →
    `TodocError(..., EXIT_USAGE, "usage.missing_root")`.

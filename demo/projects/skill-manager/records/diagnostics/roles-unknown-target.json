@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-roles-unknown-target",
+  "entity_type": "diagnostic_code",
+  "title": "roles.unknown_target",
+  "program": "skill-manager",
+  "facts": {
+    "code": "roles.unknown_target",
+    "family": "roles",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/roles.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

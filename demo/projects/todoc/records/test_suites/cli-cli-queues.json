@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-queues",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_queues.py",
+  "facts": {
+    "path": "tests/cli/test_cli_queues.py",
+    "test_count": 22,
+    "imports_internal": [
+      "code_module:todoc-application-move",
+      "code_module:todoc-application-queue-reads",
+      "code_module:todoc-application-queues",
+      "code_module:todoc-application-write-guard",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-init",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:a2f60397cb5a55489338ab6a567411e75f3568459a83cfb7613f59c43e305a8a"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-007"
+      }
+    }
+  ]
+}

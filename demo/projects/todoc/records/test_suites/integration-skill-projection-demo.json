@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-integration-skill-projection-demo",
+  "entity_type": "test_suite",
+  "title": "tests/integration/test_skill_projection_demo.py",
+  "facts": {
+    "path": "tests/integration/test_skill_projection_demo.py",
+    "test_count": 2,
+    "imports_internal": [],
+    "sha256": "sha256:3e44a5e75ae0a8b61d63966f52779244822019389a5eae1efb3963d7423fa95e"
+  },
+  "relations": []
+}

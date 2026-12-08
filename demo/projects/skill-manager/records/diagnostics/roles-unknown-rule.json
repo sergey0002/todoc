@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-roles-unknown-rule",
+  "entity_type": "diagnostic_code",
+  "title": "roles.unknown_rule",
+  "program": "skill-manager",
+  "facts": {
+    "code": "roles.unknown_rule",
+    "family": "roles",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/rules.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

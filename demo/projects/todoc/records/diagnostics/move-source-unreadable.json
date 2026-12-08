@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-source-unreadable",
+  "entity_type": "diagnostic_code",
+  "title": "move.source_unreadable",
+  "program": "todoc",
+  "facts": {
+    "code": "move.source_unreadable",
+    "family": "move",
+    "hint": "Не удалось надёжно прочитать источник. Проверьте доступ, UTF-8 и конкурентные изменения, затем повторите preview.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник не удалось надёжно прочитать.",
+  "fix": "Не удалось надёжно прочитать источник. Проверьте доступ, UTF-8 и конкурентные изменения, затем повторите preview.",
+  "relations": []
+}

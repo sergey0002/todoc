@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-scan",
+  "entity_type": "cli_command",
+  "title": "todoc scan",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "scan"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Deterministic traversal without writing indexes.",
+    "deprecated": false,
+    "sha256": "sha256:99b1baf86d7733bf3fb2e60bc0aa9c3943c826f8b4b79f1bdbd9068e7e5ce0c1"
+  },
+  "purpose": "Обойти датасет детерминированно без записи индекса — проверить, что увидит todoc.",
+  "examples": [],
+  "relations": []
+}

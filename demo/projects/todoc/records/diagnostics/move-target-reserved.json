@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-target-reserved",
+  "entity_type": "diagnostic_code",
+  "title": "move.target_reserved",
+  "program": "todoc",
+  "facts": {
+    "code": "move.target_reserved",
+    "family": "move",
+    "hint": "Путь содержит hard-exclude сегмент (.todoc/.git и т.п.). Выберите обычную папку данных.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Путь цели содержит зарезервированный сегмент (`.todoc`, `.git`).",
+  "fix": "Путь содержит hard-exclude сегмент (.todoc/.git и т.п.). Выберите обычную папку данных.",
+  "relations": []
+}

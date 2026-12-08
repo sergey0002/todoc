@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-scan",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/scan.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/scan.py",
+    "loc": 195,
+    "sha256": "sha256:9c913c54ee002f379526bf24294a8aa478c88bff80c37bc9c5728dd8262a1a42",
+    "public_symbols": [
+      "check_duplicates",
+      "effective_name",
+      "scan_vault"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-paths"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_place_index.py",
+      "packages/skill-manager/tests/test_read.py",
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_scan.py",
+      "packages/skill-manager/tests/test_scan_edges.py",
+      "packages/skill-manager/tests/test_scanners.py",
+      "packages/skill-manager/tests/test_state.py",
+      "packages/skill-manager/tests/test_tree_router.py"
+    ],
+    "docstring": "Live vault scanner and cross-file checks."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

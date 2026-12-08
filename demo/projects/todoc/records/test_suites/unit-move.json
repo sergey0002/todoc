@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-move",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_move.py",
+  "facts": {
+    "path": "tests/unit/test_move.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-move",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:a7f9888f4c23e69982bf2f53f14cd017c97c2ecce6cad225896c9989eec7bf84"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-001"
+      }
+    }
+  ]
+}

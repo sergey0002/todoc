@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "type_id": "capability",
+  "version": "0.1",
+  "kind": "entity_type",
+  "description": "Возможность продукта (OpenSpec capability): одна живая спека specs/<capability>/spec.md, к ней принадлежат требования, команды и модули.",
+  "format": "json",
+  "required_fields": [
+    "record_id",
+    "entity_type",
+    "title",
+    "spec_path",
+    "summary"
+  ],
+  "path_template": "records/capabilities/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "spec_path"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

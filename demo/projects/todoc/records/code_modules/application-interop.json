@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-interop",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/interop.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/interop.py",
+    "loc": 322,
+    "sha256": "sha256:c15341156d43add5366465b781f308c3881727cbc451105b1396f3400fafbcec",
+    "public_symbols": [
+      "anchor_for",
+      "build_export_doc",
+      "definition_examples",
+      "find_error_code",
+      "first_node",
+      "flow_to_asl",
+      "intent_name",
+      "ordered_branches",
+      "question_before",
+      "related_flow_id",
+      "rule_to_dmn",
+      "terminal_for_code",
+      "terms_to_rasa",
+      "yes_outcome"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_interop.py"
+    ],
+    "docstring": "Interop exports: записи → внешние форматы (ASL, DMN 1.3, Rasa NLU YML)."
+  },
+  "responsibility": "Экспорт записей во внешние форматы: AWS Step Functions (ASL), DMN 1.3 и Rasa NLU YAML.",
+  "invariants": [
+    "Запись — единственная истина; конвертеры чистые и только читают.",
+    "Контракт маппинга закреплён в докстроках и в `tests/unit/test_interop.py`."
+  ],
+  "gotchas": [
+    "Правило без кода отказа в тексте — `interop.no_error_code`; флоу без нужного терминала — `interop.no_terminal_for_code`.",
+    "Результат экспорта — производный файл с `derived_from`: правка записи делает его stale."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-interop-trace"
+      }
+    }
+  ]
+}

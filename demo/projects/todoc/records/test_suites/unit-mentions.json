@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-mentions",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_mentions.py",
+  "facts": {
+    "path": "tests/unit/test_mentions.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:d47be00bb13c636f9c4decdcfb1e170df929bce94c95512ec8bb99979ebb492b"
+  },
+  "relations": []
+}

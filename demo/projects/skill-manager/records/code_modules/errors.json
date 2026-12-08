@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-errors",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/errors.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/errors.py",
+    "loc": 34,
+    "sha256": "sha256:560acfe0d764a1c4410c629695b1aa6deb0b81f6b203ab216b1f594f616238bc",
+    "public_symbols": [
+      "SkillError"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/skill-manager/tests/test_attach.py",
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_install.py",
+      "packages/skill-manager/tests/test_install_edges.py",
+      "packages/skill-manager/tests/test_lock_mounts.py",
+      "packages/skill-manager/tests/test_place_index.py",
+      "packages/skill-manager/tests/test_profile_targets.py",
+      "packages/skill-manager/tests/test_project.py",
+      "packages/skill-manager/tests/test_read.py",
+      "packages/skill-manager/tests/test_roles.py",
+      "packages/skill-manager/tests/test_rules.py",
+      "packages/skill-manager/tests/test_scanners.py",
+      "packages/skill-manager/tests/test_smoke.py",
+      "packages/skill-manager/tests/test_state.py"
+    ],
+    "docstring": "Errors of the package: a stable situation ``code`` plus a ``kind`` mapped to an exit code."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

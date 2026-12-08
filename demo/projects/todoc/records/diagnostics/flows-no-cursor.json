@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-no-cursor",
+  "entity_type": "diagnostic_code",
+  "title": "flows.no_cursor",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.no_cursor",
+    "family": "flows",
+    "hint": "Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor.",
+    "skills": [
+      "process/flow-runner"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Нет сохранённой позиции флоу в стейте.",
+  "fix": "Сохранённой позиции нет. Начните с todoc flows step --id agent_flow:<slug> --save-cursor.",
+  "relations": []
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-changes",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_changes.py",
+  "facts": {
+    "path": "tests/cli/test_cli_changes.py",
+    "test_count": 45,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:acae96b5a6ce39828af8aea6c698f635613318403713274476999d629bd71de4"
+  },
+  "relations": []
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-rule-list",
+  "entity_type": "cli_command",
+  "title": "skill-manager rule list",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "rule",
+      "list"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "role_name",
+        "spellings": [
+          "--role"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Rules this role always gets."
+      },
+      {
+        "name": "conditional",
+        "spellings": [
+          "--conditional"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "With --role: also the project rules loaded by globs or on request."
+      },
+      {
+        "name": "show_all",
+        "spellings": [
+          "--all"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also the rules the profile disables."
+      }
+    ],
+    "common_options": [],
+    "help": "Rules of the vault; --role R: the always rules of the project plus the rules of R.",
+    "deprecated": false,
+    "sha256": "sha256:bd901fc9c8436d0afdeff97e57f299bfd326dd4ad7b9f330abc6bcb20df060c0"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

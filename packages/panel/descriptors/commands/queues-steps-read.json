@@ -1,0 +1,59 @@
+{
+  "id": "queues steps read",
+  "argv": [
+    "queues",
+    "steps",
+    "read"
+  ],
+  "title": "queues steps read",
+  "description": "Этап: определение, вычисленный статус, блокеры, последняя попытка,",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--queue",
+      "label": "queue",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

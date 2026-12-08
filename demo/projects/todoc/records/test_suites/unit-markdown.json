@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-markdown",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_markdown.py",
+  "facts": {
+    "path": "tests/unit/test_markdown.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown"
+    ],
+    "sha256": "sha256:5175efd14e1b0103af91edb0e727c51c990157b7bf8749d1828a838686ffff2e"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-formats-001"
+      }
+    }
+  ]
+}

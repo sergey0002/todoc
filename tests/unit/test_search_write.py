@@ -319,3 +319,35 @@ def test_snippet_is_deterministic_regardless_of_term_order():
     from todoc.application.search import _snippet
     text = "альфа и бета\n\n" + ("наполнитель. " * 40) + "\nбета и альфа снова\n"
     assert _snippet(text, ["альфа", "бета"]) == _snippet(text, ["бета", "альфа"])
+
+
+@pytest.mark.parametrize(("relations", "code"), [
+    ([{"type_id": "ghost", "target": {"kind": "record", "id": "w:0"}}], "relation.unknown_type"),
+    ([{"target": {"kind": "record", "id": "w:0"}}], "relation.unknown_type"),
+    ([{"type_id": "depends_on", "target": {"kind": "document", "id": "doc:a.md"}}], "relation.dangling_target"),
+])
+def test_create_record_plan_refuses_relations_validate_would_report(relations, code):
+    """BUG-102: the declared ``relations`` validation runs before the write."""
+    record = {"record_id": "w:1", "entity_type": "workout", "relations": relations}
+    with pytest.raises(ValidationError) as caught:
+        create_record_plan({"dataset_id": "ds"}, {"workout": {}}, record, {"w:0"}, set(),
+                           relation_types={"depends_on"})
+    assert caught.value.code == code
+    assert "/relations/0/" in str(caught.value)
+
+
+@pytest.mark.parametrize("relations", [
+    None,
+    "not-a-list",
+    ["not-an-object", {"type_id": "depends_on"}, {"type_id": "depends_on", "target": "w:0"}],
+    [{"type_id": "depends_on", "target": {"kind": "record", "id": "w:0"}},
+     {"type_id": "depends_on", "target": {"kind": "record", "id": "w:1"}}],
+])
+def test_create_record_plan_leaves_malformed_relations_to_validate(relations):
+    """Shapes are the schema's and validate's job; existing and self targets pass."""
+    record = {"record_id": "w:1", "entity_type": "workout"}
+    if relations is not None:
+        record["relations"] = relations
+    plan = create_record_plan({"dataset_id": "ds"}, {"workout": {}}, record, {"w:0"}, set(),
+                              relation_types={"depends_on"})
+    assert plan.target_path.endswith(".json")

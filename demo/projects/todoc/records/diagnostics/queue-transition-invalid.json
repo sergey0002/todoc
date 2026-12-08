@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-transition-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "queue.transition_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.transition_invalid",
+    "family": "queue",
+    "hint": "Такой переход для текущего состояния этапа или очереди не предусмотрен (таблица §4.3 плана очереди). Прочитайте queues status и выберите разрешённую операцию; во время паузы закрывайте попытку через report.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Переход не предусмотрен для текущего состояния этапа или очереди.",
+  "fix": "Такой переход для текущего состояния этапа или очереди не предусмотрен (таблица §4.3 плана очереди). Прочитайте queues status и выберите разрешённую операцию; во время паузы закрывайте попытку через report.",
+  "relations": []
+}

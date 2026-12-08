@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-no-error-code",
+  "entity_type": "diagnostic_code",
+  "title": "interop.no_error_code",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.no_error_code",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/interop.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Утверждение не объявляет код ошибки в ВЕРХНЕМ_РЕГИСТРЕ — экспорт не знает, какой терминал искать.",
+  "fix": "Добавьте код ошибки (ALLCAPS) в текст утверждения.",
+  "relations": []
+}

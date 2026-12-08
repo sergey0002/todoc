@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-prompt-missing",
+  "entity_type": "diagnostic_code",
+  "title": "config.prompt_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "config.prompt_missing",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Объявленный в типе промпт не найден на диске.",
+  "fix": "Создайте файл промпта или уберите объявление; `todoc types prompts build` пересоберёт стандартные.",
+  "relations": []
+}

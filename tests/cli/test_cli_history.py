@@ -428,9 +428,12 @@ def test_show_binary_content_reports_unreadable(root, kb):
     kb["patch"].write_text(json.dumps({"ops": [{"line": 11, "text": "после"}]}), encoding="utf-8")
     _run(runner, ["--root", str(root), "docs", "edit", "--id", "doc:notes/a.md",
                   "--patch-file", str(kb["patch"]), "--apply"])
-    result = _run(runner, ["--root", str(root), "show", rev, "--path", "notes/a.md"])
+    result = _run(runner, ["--root", str(root), "show", "--path", "notes/a.md"])   # current = binary
     assert isinstance(result.exception, TodocError)
     assert result.exception.code == "history.journal_unreadable"
+    # the first revision recorded another state: the binary is not its content (BUG-104)
+    result = _run(runner, ["--root", str(root), "show", rev, "--path", "notes/a.md"])
+    assert isinstance(result.exception, TodocError) and result.exception.code == "history.revision_unknown"
 
 
 def test_missing_patch_file_is_envelope(root, kb):

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-agent-flows",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/agent_flows.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/agent_flows.py",
+    "loc": 297,
+    "sha256": "sha256:0e66cbe246965b4cb709d369975d0823dd4a14b4481b759286c879ad2f522b28",
+    "public_symbols": [
+      "agent_flow_assets",
+      "build_step",
+      "clone_record",
+      "declared_flows",
+      "find_node",
+      "format_cursor",
+      "graph_findings",
+      "matches_query",
+      "next_stack",
+      "node_mode",
+      "outgoing",
+      "parse_cursor",
+      "reference_findings",
+      "start_node",
+      "step_options",
+      "toc_row"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_agent_flows.py",
+      "tests/unit/test_flow_runner_skill.py"
+    ],
+    "docstring": "Agent flows (``agent_flow``): packaged type, graph checks and the step navigator."
+  },
+  "responsibility": "Агентские флоу (`agent_flow`): пакет типа, проверки графа, навигатор шагов с квизом, стек курсоров подфлоу, оглавление и клонирование.",
+  "invariants": [
+    "Всё чистое: CLI читает индекс и стейт сессии, модуль только вычисляет.",
+    "Граф совместим с бизнес-`flow`; добавлены узлы `subflow` и режимы `auto | ask-user`.",
+    "Стартовый узел — первый в `tree.nodes`; рёбра обходятся по `priority`, затем по id цели."
+  ],
+  "gotchas": [
+    "Граф без терминала или с тупиком отклоняется (`agent_flow.no_terminal`, `agent_flow.dead_end`).",
+    "Проверки ссылок на подфлоу и скилы — отдельный проход (`reference_findings`), не часть `graph_findings`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

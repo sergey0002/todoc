@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-unsafe-path",
+  "entity_type": "diagnostic_code",
+  "title": "record.unsafe_path",
+  "program": "todoc",
+  "facts": {
+    "code": "record.unsafe_path",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`path_template` типа дал небезопасный путь.",
+  "fix": "Исправьте `path_template` типа или `record_id` (без `/`, `..`).",
+  "relations": []
+}

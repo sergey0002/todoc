@@ -1,113 +1,56 @@
-# Документация `todoc`
+# Документация `todoc` — карта
 
-Документация разделена по назначению: **что строить** (норматив), **что построено**
-(фактическое состояние), **как пользоваться** (гайды и установка) и **что изучали**
-(исследования).
+Документация `todoc` живёт **в демо-датасете** и ведётся самим `todoc`: каждый документ имеет
+тип, front matter и проверяется `validate`. Здесь, в `docs/`, только эта карта (решение Р2 плана
+[документации кода](../demo/projects/todoc/plan/code-documentation-sdd.md)). Прежние файлы
+`docs/` перенесены в демо 2026-12-06; у импортированных документов поле `repo_source`
+хранит старый путь.
 
-Дата снимка состояния: 2026-11-25.
+Читать через CLI (из корня репозитория):
+
+```bash
+tools/todoc docs list --root demo --project todoc --doc-type state_doc
+tools/todoc docs read --root demo --project todoc --id doc:state-readme
+tools/todoc relations graph --root demo --project todoc --from capability:todoc-search-read --depth 2
+```
 
 ## С чего начать
 
-| Вы хотите… | Читайте |
+| Что нужно | Где |
 |---|---|
-| Установить и запустить | [installation.md](installation.md) |
-| Понять, что это за продукт | [state/01-overview.md](state/01-overview.md) |
-| Команду и её флаги | [state/03-cli-reference.md](state/03-cli-reference.md) |
-| Работать с DATA_ROOT из агента | [state/12-agent-operations.md](state/12-agent-operations.md) |
-| Узнать, что сломано | [state/11-known-issues.md](state/11-known-issues.md) |
-| Посмотреть живой пример | [`demo/`](../demo/README.md) |
+| Установка и первый запуск | [user/tutorials/installation.md](../demo/projects/todoc/user/tutorials/installation.md) |
+| Главная страница проекта todoc в демо | [projects/todoc/HOME.md](../demo/projects/todoc/HOME.md) |
+| Текущее состояние системы (state 01–19) | [projects/todoc/state/README.md](../demo/projects/todoc/state/README.md) |
+| Контракт CLI для агента | [state/03-cli-reference.md](../demo/projects/todoc/state/03-cli-reference.md) |
+| Справочник команд (генерируется из кода) | [references/cli/](../demo/projects/todoc/references/cli/README.md) — оглавление групп (например, [docs](../demo/projects/todoc/references/cli/docs.md)) |
+| Справочник диагностик и настроек (генерируется) | [references/diagnostics.md](../demo/projects/todoc/references/diagnostics.md), [references/config.md](../demo/projects/todoc/references/config.md) |
+| Спеки способностей (SHALL-требования, трассировка до тестов) | [projects/todoc/specs/](../demo/projects/todoc/HOME.md#спеки-способностей-specs-doc-type-spec-doc) |
+| Как агенту работать безопасно | [state/12-agent-operations.md](../demo/projects/todoc/state/12-agent-operations.md) |
+| Известные проблемы и баг-репорты | [state/11-known-issues.md](../demo/projects/todoc/state/11-known-issues.md) |
 
-## Разделы документации
+## Разделы
 
-### Установка и быстрый старт
+| Раздел | Где в демо | Тип документов |
+|---|---|---|
+| Состояние (`state/`) | [projects/todoc/state/](../demo/projects/todoc/state/README.md) | `state_doc` |
+| Аудиты (завершённые снимки, архив) | [projects/todoc/archive/audits/](../demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
+| Норматив и планы | [constitution](../demo/projects/todoc/plan/constitution.md), [implementation-plan](../demo/projects/todoc/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/plan/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
+| Пост-MVP направления | [plan/after/](../demo/projects/todoc/HOME.md#пост-mvp-направления-plan-after) | `after_plan` |
+| Архив планов и рефакторинга CLI | [archive/refactoring-cli/](../demo/projects/todoc/archive/refactoring-cli/README.md), [archive/plan/](../demo/projects/todoc/archive/plan/history-and-changes.md) | `plan`, `roadmap`, `research_report`, `audit_report` (`--scope archive`) |
+| Исследования | [projects/todoc/.research/](../demo/projects/todoc/HOME.md#исследования-и-срезы-research) | `research_report` |
+| Гайды для агентов | [projects/core/guides/](../demo/projects/core/guides/cli-for-agents.md) | `guide` |
+| Пакет skill-manager | [projects/skill-manager/HOME.md](../demo/projects/skill-manager/HOME.md) | `moc` |
+| Пакет session-mining | [projects/session-mining/HOME.md](../demo/projects/session-mining/HOME.md) | `moc` |
+| Общий проект core (скил `todoc`, vault скилов, глоссарий) | [projects/core/HOME.md](../demo/projects/core/HOME.md) | `moc` |
+| Учебный пример shop-demo | [projects/shop-demo/HOME.md](../demo/projects/shop-demo/HOME.md) | `moc` |
 
-| Файл | О чём |
-|---|---|
-| [installation.md](installation.md) | Требования, установка из исходников, проверка, первый датасет, устранение неполадок |
-| [`../README.md`](../README.md) | Быстрый старт, все 46 команд, контракт вывода, коды выхода |
-| [`../SKILL.md`](../SKILL.md) | Точка входа Agent Skill: короткий сценарий работы агента |
+## Что осталось в `docs/`
 
-### `state/` — фактическое состояние системы
+- `research/skills-audit/` — снимки сторонних репозиториев (материал аудита скилов); не
+  документация проекта, в демо не импортируются, `linkcheck` их пропускает.
 
-Описывает то, что **реально работает сейчас**; каждый факт получен прогоном кода или CLI.
-Индекс разделов — [`state/README.md`](state/README.md).
+## Правила ведения
 
-| Файл | Аспект |
-|---|---|
-| [01-overview.md](state/01-overview.md) | Продукт, границы, статус MVP |
-| [02-cli-architecture.md](state/02-cli-architecture.md) | Слои, модули, поток данных |
-| [03-cli-reference.md](state/03-cli-reference.md) | Все 63 команды: флаги, вход, выход, коды выхода |
-| [cli.md](state/cli.md) | Полный справочник CLI: атрибуты, вывод, примеры, применение |
-| [04-config-and-types.md](state/04-config-and-types.md) | `dataset.json`, правила, типы, резолвер |
-| [05-formats.md](state/05-formats.md) | Адаптеры Markdown/JSON/CSV |
-| [06-validation-and-diagnostics.md](state/06-validation-and-diagnostics.md) | Каталог диагностик, фиксы |
-| [07-search-and-read.md](state/07-search-and-read.md) | Поиск, ранжирование, бюджетное чтение |
-| [08-records-and-relations.md](state/08-records-and-relations.md) | Записи, отношения, запросы, агрегация |
-| [09-storage-and-index.md](state/09-storage-and-index.md) | Поколения индекса, кэш парсинга, атомарность |
-| [10-testing-and-quality.md](state/10-testing-and-quality.md) | Тесты, покрытие, как запускать |
-| [11-known-issues.md](state/11-known-issues.md) | Подтверждённые дефекты с воспроизведением |
-| [12-agent-operations.md](state/12-agent-operations.md) | Как агенту работать безопасно |
-| [13-demo-dataset.md](state/13-demo-dataset.md) | Устройство демо-датасета |
-| [14-glossary.md](state/14-glossary.md) | Термины |
-| [15-benchmark.md](state/15-benchmark.md) | Бенчмарк качества, сравнение с конкурентами |
-| [16-leftovers-report.md](state/16-leftovers-report.md) | Отчёт по остаткам: что открыто и в каком порядке |
-
-### `plan/` — норматив и планы
-
-| Файл | О чём |
-|---|---|
-| [constitution.md](plan/constitution.md) | Конституция: требования FR/NFR, что обязательно |
-| [implementation-plan.md](plan/implementation-plan.md) | План реализации по этапам |
-| [engineering-draft.md](plan/engineering-draft.md) | Инженерный набросок §1–§18 |
-| [competitive-analysis.md](plan/competitive-analysis.md) | Сравнение с аналогами |
-| [audit-implementation-2026-11-24.md](state/audit-implementation-2026-11-24.md) | Аудит реализации: находки и их статус (завершённый снимок, в state) |
-
-Пост-MVP направления — шесть планов `*.after.md`:
-[MCP-адаптер](plan/mcp-adapter.after.md),
-[память и LLM-wiki](plan/memory-llm-wiki.after.md),
-[векторный поиск](plan/search-embeddings-vector.after.md),
-[веб-интерфейс](plan/web-ui.after.md),
-[форматы и импорт](plan/plugins-formats-import.after.md),
-[синхронизация и экспорт](plan/sync-collab-export.after.md).
-
-### `guides/` — гайды для агентов
-
-| Файл | О чём |
-|---|---|
-| [cli-for-agents.md](guides/cli-for-agents.md) | Как агенту работать через CLI |
-| [mcp-for-agents.md](guides/mcp-for-agents.md) | Требования к MCP-интеграции |
-| [python-api-for-agents.md](guides/python-api-for-agents.md) | Архитектура и постулаты Python API (`todoc.sdk`) и PTC для агентов |
-| [markdown-knowledge-for-agents.md](guides/markdown-knowledge-for-agents.md) | Работа с markdown-базой знаний |
-
-### `research/` — исследования
-
-| Файл | О чём |
-|---|---|
-| [knowledge-base-comparative-audit.md](research/knowledge-base-comparative-audit.md) | Сравнительный аудит баз знаний |
-| [mcp-cli-agents.md](research/mcp-cli-agents.md) | MCP и CLI-агенты |
-| [cli-architecture-refactoring.md](research/cli-architecture-refactoring.md) | Архитектура рефакторинга CLI и ядра |
-| [programmatic-tool-calling-and-python-api.md](research/programmatic-tool-calling-and-python-api.md) | Замеры PTC и ревизия 64 команд CLI под Python Agent API |
-| [skills-audit/](research/skills-audit) | Материалы аудита навыков |
-
-## Связанные каталоги вне `docs/`
-
-| Где | Что |
-|---|---|
-| [`../demo/`](../demo/README.md) | Демо-датасет: живой DATA_ROOT со всей документацией проекта |
-| [`../references/`](../references/) | Справка по подсистемам, входит в Skill |
-| [`../bench/`](../bench/criteria.md) | Бенчмарк качества: 30 критериев, скрипт, результаты |
-| [`../tools/`](../tools/) | Служебные скрипты: пересборка demo-копий, линкчекер |
-
-## Правила ведения документации
-
-1. Факт (число, код, поведение) добавляется только после проверки командой.
-2. Числа, которые растут сами по себе (поколения индекса, размер кэша), не фиксируются —
-   описывается механизм.
-3. Новый дефект попадает в [state/11-known-issues.md](state/11-known-issues.md)
-   с командой воспроизведения.
-4. Изменение контракта CLI отражается в [state/03-cli-reference.md](state/03-cli-reference.md).
-5. Копии разделов `state/` в демо-датасете пересобираются скриптом
-   [`tools/refresh_demo_state.py`](../tools/refresh_demo_state.py), а не правятся вручную.
-6. Ссылки проверяются скриптом [`tools/linkcheck.py`](../tools/linkcheck.py): он считает
-   только те ссылки, которые реально обходит рендерер, — примеры внутри блоков кода,
-   inline-кода и снимки сторонних репозиториев в `research/skills-audit/` не проверяются.
+Документы создаются и правятся по правилам [AGENTS.md](../AGENTS.md): навигация и шаблоны —
+через CLI (`docs new`, `records create`), прямая правка — с `todoc sync --apply`, после правки —
+`validate --root demo --all` = 0 и `tools/linkcheck.py` = 0 битых ссылок.

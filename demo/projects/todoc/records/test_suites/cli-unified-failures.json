@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-unified-failures",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_unified_failures.py",
+  "facts": {
+    "path": "tests/cli/test_unified_failures.py",
+    "test_count": 56,
+    "imports_internal": [
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-skills",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:6f87d6c38c20216b5d1963bfc82742a536e9c6f34a19ceb751976eb22d628a3a"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-005"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-006"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-queues-steps-read",
+  "entity_type": "cli_command",
+  "title": "todoc queues steps read",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "queues",
+      "steps",
+      "read"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "queue_id",
+        "spellings": [
+          "--queue"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "node_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Add 'attempts' for the full attempt history of this step."
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Max newest attempts."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Этап: определение, вычисленный статус, блокеры, последняя попытка, инциденты.",
+    "deprecated": false,
+    "sha256": "sha256:ba048299364d00eb2f2749dd3d3fdd41b11e26a444c08dc194b6bf3f54be3c04"
+  },
+  "purpose": "Прочитать этап: определение, вычисленный статус, блокеры, попытки, инциденты.",
+  "examples": [],
+  "relations": []
+}

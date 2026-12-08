@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-missing-id",
+  "entity_type": "diagnostic_code",
+  "title": "record.missing_id",
+  "program": "todoc",
+  "facts": {
+    "code": "record.missing_id",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "У записи нет `record_id`.",
+  "fix": "Добавьте `record_id` вида `<тип>:<slug>`.",
+  "relations": []
+}

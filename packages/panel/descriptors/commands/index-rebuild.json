@@ -1,0 +1,40 @@
+{
+  "id": "index rebuild",
+  "argv": [
+    "index",
+    "rebuild"
+  ],
+  "title": "index rebuild",
+  "description": "Preview or publish a rebuilt index.",
+  "kind": "mutate",
+  "window": false,
+  "options": [
+    {
+      "name": "--force",
+      "label": "force",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

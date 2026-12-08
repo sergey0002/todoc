@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-changes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_changes.py",
+  "facts": {
+    "path": "tests/unit/test_changes.py",
+    "test_count": 87,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-init",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal",
+      "code_module:todoc-application-changes",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:0374eca896ff71a52d00db232c5e71dcabc4e70433530ac1c9cb4c71556c37dc"
+  },
+  "relations": []
+}

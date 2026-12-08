@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-config-unknown-field",
+  "entity_type": "diagnostic_code",
+  "title": "config.unknown_field",
+  "program": "todoc",
+  "facts": {
+    "code": "config.unknown_field",
+    "family": "config",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/typing_system/descriptors.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "В конфигурации поле или операция промпта, которых нет в схеме.",
+  "fix": "Уберите поле или исправьте опечатку; допустимые поля перечислены в сообщении.",
+  "relations": []
+}

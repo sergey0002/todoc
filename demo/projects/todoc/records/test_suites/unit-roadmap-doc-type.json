@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-roadmap-doc-type",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_roadmap_doc_type.py",
+  "facts": {
+    "path": "tests/unit/test_roadmap_doc_type.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-application-portfolio",
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:12967961481b5f4751a3fa86175a23bf79952c9e60e8148606e999545de285dd"
+  },
+  "relations": []
+}

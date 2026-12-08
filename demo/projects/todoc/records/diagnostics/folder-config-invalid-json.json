@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-invalid-json",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.invalid_json",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.invalid_json",
+    "family": "folder",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folder_config.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`.config.json` папки не объект JSON или не UTF-8.",
+  "fix": "Исправьте файл: JSON-объект в UTF-8.",
+  "relations": []
+}

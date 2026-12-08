@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-source-hash-mismatch",
+  "entity_type": "diagnostic_code",
+  "title": "source.hash_mismatch",
+  "program": "todoc",
+  "facts": {
+    "code": "source.hash_mismatch",
+    "family": "source",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queues.py",
+      "src/todoc/application/source_commit.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Затронутый файл изменился во время записи.",
+  "fix": "Повторите предпросмотр и применение.",
+  "relations": []
+}

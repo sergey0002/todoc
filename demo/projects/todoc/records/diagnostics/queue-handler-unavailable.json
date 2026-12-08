@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-handler-unavailable",
+  "entity_type": "diagnostic_code",
+  "title": "queue.handler_unavailable",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.handler_unavailable",
+    "family": "queue",
+    "hint": "Обработчик уже использован и повторно не запускается. Добавьте новый обработчик с repeat_of через queues edit и направьте инцидент туда решением route.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_execution.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Обработчик ошибок уже использован.",
+  "fix": "Обработчик уже использован и повторно не запускается. Добавьте новый обработчик с repeat_of через queues edit и направьте инцидент туда решением route.",
+  "relations": []
+}

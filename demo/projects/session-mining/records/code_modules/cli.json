@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-cli",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/cli.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/cli.py",
+    "loc": 340,
+    "sha256": "sha256:a14931eb127d920212af693441dccd21e5a623d934188a6e3acd4a1dd40831a5",
+    "public_symbols": [
+      "check_cmd",
+      "command",
+      "draft_cmd",
+      "drivers_cmd",
+      "feed_cmd",
+      "find_cmd",
+      "findings_cmd",
+      "index_cmd",
+      "init_cmd",
+      "main",
+      "marker_group",
+      "marker_new",
+      "marker_validate",
+      "parse_cmd",
+      "segments_cmd",
+      "skill_group",
+      "stats_cmd"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-config",
+      "code_module:session-mining-detectors",
+      "code_module:session-mining-draft",
+      "code_module:session-mining-drivers-file",
+      "code_module:session-mining-drivers-init",
+      "code_module:session-mining-errors",
+      "code_module:session-mining-feed",
+      "code_module:session-mining-init",
+      "code_module:session-mining-jsonio",
+      "code_module:session-mining-markers",
+      "code_module:session-mining-metrics",
+      "code_module:session-mining-parse",
+      "code_module:session-mining-redact",
+      "code_module:session-mining-render",
+      "code_module:session-mining-segments",
+      "code_module:session-mining-workspace"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_cli.py"
+    ],
+    "docstring": "``session-mining`` command line: a JSON envelope ``{ok, command, result, diagnostics}`` on stdout."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

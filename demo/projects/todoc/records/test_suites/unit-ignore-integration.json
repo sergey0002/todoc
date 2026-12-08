@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-ignore-integration",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_ignore_integration.py",
+  "facts": {
+    "path": "tests/unit/test_ignore_integration.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-skills",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:195ff6319faf0d9b50cff2ae5ed517dc6a9dab89a712336fd6945750c7cc9e58"
+  },
+  "relations": []
+}

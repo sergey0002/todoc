@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-skills-001",
+  "entity_type": "requirement",
+  "title": "req-001: оглавление без индекса",
+  "capability": "capability:todoc-skills",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/skills/spec.md",
+  "source_anchor": "requirement-req-001-оглавление-без-индекса",
+  "statement": "`skills tree` SHALL обходить хранилище живьём, поддерживать `--query`, `--within`, `--depth` с каскадным `count` и `collapsed`, а папку с префиксом `!` скрывать до `--all`.",
+  "acceptance": [
+    "test_tree_json_bounded, test_tree_table_query_within_all, test_tree_sections_from_config_order_and_titles, test_tree_query_matches_section_config, test_tree_max_depth_cuts_recursion"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-skills"
+      }
+    }
+  ]
+}

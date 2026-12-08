@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "record_id",
+    "entity_type",
+    "title",
+    "scope",
+    "facts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^config_option:[a-z0-9][a-z0-9-]*$"
+    },
+    "entity_type": {
+      "const": "config_option"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "env",
+        "dataset",
+        "folder",
+        "state",
+        "module"
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "description": "Пишет только генератор tools/gen_code_docs.py; руками не править (перезапишется).",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "read_in"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_in": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "removed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "default": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effect": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "На что влияет параметр."
+    },
+    "relations": {
+      "type": "array"
+    }
+  }
+}

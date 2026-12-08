@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-visibility",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/visibility.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/visibility.py",
+    "loc": 81,
+    "sha256": "sha256:90d12c8b7dcfd0fdcfe781ec55c133297dc9a65e472b5297c9cd6b1504391959",
+    "public_symbols": [
+      "disabled_folders",
+      "disabled_mode",
+      "disabled_reason_for_path",
+      "disabled_reason_for_record",
+      "select"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_visibility.py"
+    ],
+    "docstring": "Disabled items in todoc selections (plan toggleable-rules §4)."
+  },
+  "responsibility": "Выключенные элементы в выборках: мьют `!`, `enabled: false` папки, профиль, поле-переключатель записи.",
+  "invariants": [
+    "Модуль чистый: вызывающие собирают признаки, он отвечает «выключено и почему».",
+    "Выборки по умолчанию скрывают выключенное; прямое чтение не фильтрует, а сообщает признак."
+  ],
+  "gotchas": [],
+  "relations": []
+}

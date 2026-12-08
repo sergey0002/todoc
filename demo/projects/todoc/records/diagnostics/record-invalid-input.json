@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-invalid-input",
+  "entity_type": "diagnostic_code",
+  "title": "record.invalid_input",
+  "program": "todoc",
+  "facts": {
+    "code": "record.invalid_input",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Входной файл записи — не JSON-объект.",
+  "fix": "Положите в `--input` один JSON-объект записи.",
+  "relations": []
+}

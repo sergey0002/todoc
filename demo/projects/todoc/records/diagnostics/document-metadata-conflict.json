@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-document-metadata-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "document.metadata_conflict",
+  "program": "todoc",
+  "facts": {
+    "code": "document.metadata_conflict",
+    "family": "document",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Одно поле метаданных задано по-разному в разных источниках (front matter и вложенный блок).",
+  "fix": "Оставьте одно значение поля.",
+  "relations": []
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-documents",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/documents.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/documents.py",
+    "loc": 383,
+    "sha256": "sha256:19665e914e35b133cb583757481a2837584d8cd7e143963d10b302d90dc337be",
+    "public_symbols": [
+      "check_line_start",
+      "document_origin",
+      "errors_csv",
+      "folder_tree",
+      "folders_with_documents",
+      "list_documents",
+      "matching_documents",
+      "normalize_scope",
+      "normalize_scopes",
+      "parse_line_range",
+      "project_document",
+      "select_document_attributes",
+      "tag_filter_terms",
+      "within_any",
+      "within_depth"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-csvfmt",
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-filters",
+      "code_module:todoc-application-paging",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-visibility",
+      "code_module:todoc-domain-projects",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/unit/test_cli_helpers.py",
+      "tests/unit/test_operator_tree.py",
+      "tests/unit/test_project_scope.py",
+      "tests/unit/test_release_contracts.py"
+    ],
+    "docstring": "Select a stable page of document metadata from one dataset snapshot."
+  },
+  "responsibility": "Выборка страницы метаданных документов из одного снимка: окна `--within`, фильтры тегов и атрибутов, проекция полей, чтение фрагментов.",
+  "invariants": [
+    "Все страницы одной выборки берутся из одного снимка индекса.",
+    "JSON-зеркала в `records/` отличаются от авторских документов (`document_origin`)."
+  ],
+  "gotchas": [
+    "Неверный селектор фрагмента — `docs.invalid_selector`; несуществующий раздел или указатель — `docs.section_not_found` / `docs.pointer_not_found`.",
+    "Бюджет применим не ко всем видам чтения — `docs.budget_not_applicable`."
+  ],
+  "relations": []
+}

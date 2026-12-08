@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-modules",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/modules.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/modules.py",
+    "loc": 121,
+    "sha256": "sha256:ac3a7af97df9c058f0333a4fc6d606127aa610c84e8540650e73c05957b7623c",
+    "public_symbols": [
+      "Module",
+      "ModuleRegistry",
+      "load_module_config"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_modules.py"
+    ],
+    "docstring": "Declarative module registry and config (stage 14)."
+  },
+  "responsibility": "Реестр модулей и их включение через декларативный `.todoc/config.json`.",
+  "invariants": [
+    "Модули объявлены один раз: имя, вид, зависимости, включён ли по умолчанию.",
+    "Неизвестные модули и циклы отключённых зависимостей — явные ошибки, без молчаливых пропусков."
+  ],
+  "gotchas": [],
+  "relations": []
+}

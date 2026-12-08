@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-types-list",
+  "entity_type": "cli_command",
+  "title": "todoc types list",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "types",
+      "list"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "kind",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "include",
+        "spellings": [
+          "--fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "exclude",
+        "spellings": [
+          "--exclude-fields"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 100,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "view",
+        "spellings": [
+          "--view"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "flat",
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "List registered types with their kind and descriptor summary.",
+    "deprecated": false,
+    "sha256": "sha256:6ddbc327f9d0db7110c2807eba870d99e21d3affbf61804f472b9421c9bae289"
+  },
+  "purpose": "Перечислить зарегистрированные типы с видом и описанием.",
+  "examples": [],
+  "relations": []
+}

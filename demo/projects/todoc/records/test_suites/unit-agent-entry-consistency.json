@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-agent-entry-consistency",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_agent_entry_consistency.py",
+  "facts": {
+    "path": "tests/unit/test_agent_entry_consistency.py",
+    "test_count": 4,
+    "imports_internal": [],
+    "sha256": "sha256:785c5e7af3ac685bf9a95a0a2be6e53698c6c00b8d2d3ef709c050f96bd88365"
+  },
+  "relations": []
+}

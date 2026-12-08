@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-check",
+  "entity_type": "cli_command",
+  "title": "session-mining check",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "check"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Workspace check: skills (strict), index freshness, protocol, ignored out/.",
+    "deprecated": false,
+    "sha256": "sha256:8f88f2762102b83a20b23324e1a1e5cf34f8d03eb0fb0c405e27b50aa16a9f81"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

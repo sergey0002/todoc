@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-types-template-missing",
+  "entity_type": "diagnostic_code",
+  "title": "types.template_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "types.template_missing",
+    "family": "types",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Объявленный шаблон типа отсутствует.",
+  "fix": "Создайте файл шаблона или исправьте `template`.",
+  "relations": []
+}

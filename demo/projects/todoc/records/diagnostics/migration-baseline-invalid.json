@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-baseline-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "migration.baseline_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.baseline_invalid",
+    "family": "migration",
+    "hint": "Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В датасете есть ошибки валидации до миграции.",
+  "fix": "Перед миграцией датасет должен быть без ошибок: todoc validate --all, исправьте ошибки и повторите превью migrate-flat.",
+  "relations": []
+}

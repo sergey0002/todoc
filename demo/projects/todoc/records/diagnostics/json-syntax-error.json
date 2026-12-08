@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-json-syntax-error",
+  "entity_type": "diagnostic_code",
+  "title": "json.syntax_error",
+  "program": "todoc",
+  "facts": {
+    "code": "json.syntax_error",
+    "family": "json",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/formats/jsonfmt.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "JSON-файл данных не разбирается.",
+  "fix": "Исправьте синтаксис JSON в указанной строке и `sync --apply`.",
+  "relations": []
+}

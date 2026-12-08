@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-action-log-metrics",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_action_log_metrics.py",
+  "facts": {
+    "path": "tests/unit/test_action_log_metrics.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-sync",
+      "code_module:todoc-config",
+      "code_module:todoc-output-envelope",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:fec8c1ff1b0b5b468d963adfaa3cacc733818d5fae8f3bacad15770984fa588a"
+  },
+  "relations": []
+}

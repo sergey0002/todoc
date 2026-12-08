@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-change-revert",
+  "entity_type": "cli_command",
+  "title": "todoc change revert",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "change",
+      "revert"
+    ],
+    "effect": "write",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "change_id",
+        "spellings": [
+          "change_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "preview",
+        "spellings": [
+          "--preview"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Откат применения к базовой линии изменения. Без --apply — только план.",
+    "deprecated": false,
+    "sha256": "sha256:56895b0c83ff263c96db5e0a581222fecadd8e60a9380cb1a8fcf764c2849e3c"
+  },
+  "purpose": "Вернуть цели изменения к его базовой линии, если применение оказалось ошибкой.",
+  "examples": [],
+  "relations": []
+}

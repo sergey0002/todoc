@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-wikilink-ambiguous",
+  "entity_type": "diagnostic_code",
+  "title": "move.wikilink_ambiguous",
+  "program": "todoc",
+  "facts": {
+    "code": "move.wikilink_ambiguous",
+    "family": "move",
+    "hint": "Старый или новый basename/stem wikilink неоднозначен. Задайте однозначную поддержанную ссылку; v1 не угадывает цель.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move_rewrite.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Wikilink по basename неоднозначен до или после переноса.",
+  "fix": "Старый или новый basename/stem wikilink неоднозначен. Задайте однозначную поддержанную ссылку; v1 не угадывает цель.",
+  "relations": []
+}

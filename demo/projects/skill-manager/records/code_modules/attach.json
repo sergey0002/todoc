@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-attach",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/attach.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/attach.py",
+    "loc": 101,
+    "sha256": "sha256:2a40f62f5b0777e686089113b19ed2c2ff0be8ac1f2f47ac142ac73aa2b88c90",
+    "public_symbols": [
+      "AttachPlan",
+      "apply_attach",
+      "plan_attach"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-paths"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_attach.py"
+    ],
+    "docstring": "Install a dispatcher package into a platform skills directory."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

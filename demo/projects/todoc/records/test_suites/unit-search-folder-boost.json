@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-search-folder-boost",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_search_folder_boost.py",
+  "facts": {
+    "path": "tests/unit/test_search_folder_boost.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-application-search"
+    ],
+    "sha256": "sha256:fcca8021c26b8c3817aca0f77fa74d0c557239885ded59f10c47402f22e46ea3"
+  },
+  "relations": []
+}

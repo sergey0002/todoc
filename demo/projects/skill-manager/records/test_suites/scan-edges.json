@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-scan-edges",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_scan_edges.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_scan_edges.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:skill-manager-paths",
+      "code_module:skill-manager-scan"
+    ],
+    "sha256": "sha256:0f249e4a58abd92d49e24a255eadb59a2a9948ba815ebe6c4eebe8a163d7a061"
+  },
+  "relations": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-change-show",
+  "entity_type": "cli_command",
+  "title": "todoc change show",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "change",
+      "show"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "change_id",
+        "spellings": [
+          "change_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Запись изменения и её дельты.",
+    "deprecated": false,
+    "sha256": "sha256:de858b212b7e58f4ba0804132ba11fb4ac32905337a6e7902c29da5c7f5a61c1"
+  },
+  "purpose": "Прочитать запись изменения вместе с его дельтами.",
+  "examples": [],
+  "relations": []
+}

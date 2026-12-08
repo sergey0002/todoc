@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-errors",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/errors.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/errors.py",
+    "loc": 40,
+    "sha256": "sha256:13d5fb502ced3c0a5147d07d4bc5aeec3dc72c169fb0a15024392c9378f62464",
+    "public_symbols": [
+      "MiningError"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py",
+      "packages/session-mining/tests/test_basics.py",
+      "packages/session-mining/tests/test_draft.py",
+      "packages/session-mining/tests/test_drivers.py"
+    ],
+    "docstring": "Machine-readable failures with stable codes and exit statuses."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

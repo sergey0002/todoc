@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-types-show",
+  "entity_type": "cli_command",
+  "title": "todoc types show",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "types",
+      "show"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "type_id",
+        "spellings": [
+          "type_id"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "requested_kind",
+        "spellings": [
+          "--kind"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": null,
+    "deprecated": false,
+    "sha256": "sha256:bb6cef5bf55574fd55ca7c58ee20c132460a1fc104ce45ee0723a6ae79328e41"
+  },
+  "purpose": "Прочитать дескриптор одного типа.",
+  "examples": [],
+  "relations": []
+}

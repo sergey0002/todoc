@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-lock-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "skills.lock_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.lock_invalid",
+    "family": "skills",
+    "hint": "Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Lock-файл vault битый или другой версии.",
+  "fix": "Lock-файл vault (.skill-manager/lock.json) битый или другой версии схемы. Восстановите его из git или удалите и повторите импорт с --adopt.",
+  "relations": []
+}

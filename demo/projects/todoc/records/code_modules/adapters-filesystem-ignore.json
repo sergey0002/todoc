@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-filesystem-ignore",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/filesystem/ignore.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/filesystem/ignore.py",
+    "loc": 186,
+    "sha256": "sha256:e01c52e58ebf0d9d3d923569be8b0d887a664c60ca9726c865265880f52555ba",
+    "public_symbols": [
+      "IgnoreMatcher",
+      "IgnoreRuleHit",
+      "load_ignore_matcher"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_ignore_matcher.py"
+    ],
+    "docstring": "Cascading .todocignore matcher built on pathspec.GitIgnoreSpec."
+  },
+  "responsibility": "Каскадный сопоставитель `.todocignore` на `pathspec.GitIgnoreSpec`: какие пути исключены из индекса и каким правилом.",
+  "invariants": [
+    "Правила применяются от корня к листу, побеждает последнее совпавшее (семантика gitignore).",
+    "Результат — победившее правило с источником (`IgnoreRuleHit`), а не только булево."
+  ],
+  "gotchas": [
+    "Нечитаемый `.todocignore` даёт `ignore.unreadable`, а не молчаливое игнорирование правил.",
+    "Служебные hard-excludes (`.todoc`, `.git`) применяются сканером до этих правил."
+  ],
+  "relations": []
+}

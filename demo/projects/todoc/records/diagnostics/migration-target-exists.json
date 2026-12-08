@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-target-exists",
+  "entity_type": "diagnostic_code",
+  "title": "migration.target_exists",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.target_exists",
+    "family": "migration",
+    "hint": "Целевой путь миграции уже занят (или два файла попадают в один путь, например skills/x и harness/skills/x). Ничего не записано: разведите пути и запросите новое превью.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Целевой путь миграции занят или два файла попадают в один путь.",
+  "fix": "Целевой путь миграции уже занят (или два файла попадают в один путь, например skills/x и harness/skills/x). Ничего не записано: разведите пути и запросите новое превью.",
+  "relations": []
+}

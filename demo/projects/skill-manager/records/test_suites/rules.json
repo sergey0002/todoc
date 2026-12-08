@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-rules",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_rules.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_rules.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:skill-manager-cli",
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-lock",
+      "code_module:skill-manager-project",
+      "code_module:skill-manager-roles",
+      "code_module:skill-manager-rules",
+      "code_module:skill-manager-validate"
+    ],
+    "sha256": "sha256:536241ccae14b7e6375164613d51ac9d840d4958842d2715a5f4ad0064a1d0a4"
+  },
+  "relations": []
+}

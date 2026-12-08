@@ -346,3 +346,17 @@ def test_missing_root():
     result = _run(runner, ["check", "--output", "json"])
     assert result.exit_code == 2
     assert result.exception.code == "usage.missing_root"
+
+
+def test_records_create_preview_refuses_a_dangling_relation(root, tmp_path):
+    """BUG-102: a relation that validate would report is refused at preview."""
+    runner = CliRunner()
+    draft = tmp_path / "draft.json"
+    draft.write_text(json.dumps({"record_id": "workout:2026-11-25-02", "entity_type": "workout",
+                                 "date": "2026-11-25", "relations": [
+                                     {"type_id": "depends_on", "target": {"kind": "document", "id": "doc:notes/x.md"}}]}))
+    result = _run(runner, ["--root", str(root), "records", "create", "--entity-type", "workout",
+                           "--input-file", str(draft), "--preview", "--output", "json"])
+    assert result.exit_code != 0
+    assert getattr(result.exception, "code", None) in ("relation.dangling_target", "relation.unknown_type") \
+        or "relation." in result.output

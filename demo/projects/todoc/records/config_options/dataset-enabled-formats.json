@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-dataset-enabled-formats",
+  "entity_type": "config_option",
+  "title": "enabled_formats (dataset)",
+  "scope": "dataset",
+  "facts": {
+    "name": "enabled_formats",
+    "read_in": [
+      "src/todoc/config.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

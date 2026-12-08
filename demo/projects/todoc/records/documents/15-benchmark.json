@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_id": "document:15-benchmark",
+  "entity_type": "document",
+  "title": "Состояние: бенчмарк качества и сравнение с конкурентами",
+  "source_path": "projects/todoc/state/15-benchmark.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/15-benchmark.md",
+  "lines": 174,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": [
+    {
+      "type_id": "derived_from",
+      "target": {
+        "kind": "record",
+        "id": "document:11-known-issues"
+      }
+    },
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "document:13-demo-dataset"
+      }
+    },
+    {
+      "type_id": "analyzes",
+      "target": {
+        "kind": "record",
+        "id": "competitor:open-knowledge"
+      }
+    }
+  ]
+}

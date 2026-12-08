@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-unknown-value",
+  "entity_type": "diagnostic_code",
+  "title": "usage.unknown_value",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.unknown_value",
+    "family": "usage",
+    "hint": "Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/filters.py",
+      "src/todoc/application/tags.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Неизвестное значение фильтра.",
+  "fix": "Передано неизвестное значение фильтра (--dir-type или --scope). Сверьте список зарегистрированных типов через todoc types list --kind dir_type.",
+  "relations": []
+}

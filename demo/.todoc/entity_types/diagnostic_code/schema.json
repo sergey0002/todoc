@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "record_id",
+    "entity_type",
+    "title",
+    "program",
+    "facts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^diagnostic_code:[a-z0-9][a-z0-9-]*$"
+    },
+    "entity_type": {
+      "const": "diagnostic_code"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "program": {
+      "type": "string",
+      "enum": [
+        "todoc",
+        "skill-manager",
+        "session-mining"
+      ]
+    },
+    "facts": {
+      "type": "object",
+      "description": "Пишет только генератор tools/gen_code_docs.py; руками не править (перезапишется).",
+      "additionalProperties": true,
+      "required": [
+        "code",
+        "family",
+        "emitted_in"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "emitted_in": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "removed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "cause": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Когда код появляется (симптом и причина)."
+    },
+    "fix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Что делать агенту или человеку."
+    },
+    "relations": {
+      "type": "array"
+    }
+  }
+}

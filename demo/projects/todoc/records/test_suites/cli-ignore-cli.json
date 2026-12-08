@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-ignore-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_ignore_cli.py",
+  "facts": {
+    "path": "tests/cli/test_ignore_cli.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:bc0bcf51add3f5123d122e051b1cbe9179e83c2a7a101ecaa6b97ed7984c3424"
+  },
+  "relations": []
+}

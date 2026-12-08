@@ -22,9 +22,14 @@
 1. **Дедуп — поиск ПЕРЕД записью, всегда.** Два запроса:
 
    ```bash
-   todoc docs search --root KB --type bug_report --query "<симптом>" --limit 10
-   todoc docs search --root KB --type bug_report --query "<компонент>" --limit 10
+   todoc docs search --root KB --type bug_report --scope all --query "<симптом>" --limit 10
+   todoc docs search --root KB --type bug_report --scope all --query "<компонент>" --limit 10
    ```
+
+   `--scope all` обязателен: закрытые репорты лежат в `bugs/archive/` (`dir_type: archive`)
+   и без него в выдачу не попадают. Совпал **закрытый** репорт, а дефект вернулся —
+   это рецидив: верни репорт из архива (`docs move` обратно в `bugs/`, `status: open`,
+   строка «рецидив YYYY-MM-DD» с доказательством в «Заметках»), новый не заводи.
 
    Найден тот же дефект (компонент + корневая причина совпадают) — **не создавай
    новый**: сослайся на существующий `BUG-NNN` в своей работе; новые
@@ -33,7 +38,10 @@
    поставь `status: duplicate` и в «Заметки» укажи основной репорт.
    Не создал — в «Заметки» нового репорта первой строкой зафиксируй поиск:
    `Поиск перед созданием (YYYY-MM-DD): --type bug_report --query "…" — совпадений нет.`
-2. Номер: продолжи нумерацию папки `bugs/` (BUG-001, BUG-002, …).
+2. Номер: продолжи нумерацию папки `bugs/` **вместе с `bugs/archive/`** (BUG-001, BUG-002, …):
+   максимум — по `todoc docs list --root KB --type bug_report --scope all --fields path --limit 1000`.
+   Номера не переиспользуются; при параллельной работе в ветках возможны столкновения
+   номеров — см. BUG-125.
 3. Скелет:
 
    ```bash
@@ -48,7 +56,7 @@
 
 - **Воспроизводимость**: шаги с точными командами и ключевым выводом каждой.
   Не воспроизводится — зафиксируй условия и частоту честно.
-- **Ожидание со ссылкой**: на что опираешься — README, docs/state, конституция,
+- **Ожидание со ссылкой**: на что опираешься — README, `state/` проекта, конституция,
   код `файл:строка`. «Должно работать правильно» — не ожидание.
 - **Evidence, не воспоминания**: выводы CLI, ссылки на файлы и документы;
   ничего «из головы».
@@ -97,9 +105,19 @@ todoc docs search --root KB --type bug_report --query "component engine" --limit
 
 ## Жизненный цикл
 
-- `status: open → triaged → in_progress → fixed | wontfix | duplicate`;
-  `fixed/wontfix` — только после явного подтверждения, с датой и коммитом
-  в «Заметках». Репорт не удаляется и не переписывается задним числом.
+- `status: open → triaged → in_progress → fixed | wontfix | duplicate`.
+  Репорт не удаляется и не переписывается задним числом.
+- **`fixed` ставится автоматически**, подтверждения пользователя не нужно: когда проба
+  репорта в `tools/bug_acceptance.py` даёт `fixed` (с доказательством), агент закрывает его
+  командой `tools/bug_acceptance.py --root demo --close-fixed` (предпросмотр) →
+  `--close-fixed --apply`. Новый баг-репорт с фиксом — сразу с пробой в реестре
+  `probe_registry()`, иначе гейт `--gate` падает («non-terminal reports without a probe»).
+- **Закрытый репорт (`fixed | wontfix | duplicate`) живёт в `bugs/archive/`** (`dir_type: archive`):
+  скрыт из дефолтных выборок и поиска (`--scope active`), виден с `--scope archive|all`,
+  `docs read --id`, `validate --all`. Тот же `--close-fixed --apply` переносит туда все
+  терминальные репорты, переписывает ссылки и пути в реестре проб и делает `todoc sync --apply`.
+  `wontfix` и `duplicate` (со ссылкой на основной) по-прежнему ставятся решением —
+  пользователя или по найденному дублю — и тоже уходят в архив.
 - Набор статусов — конвенция; полевая валидация придёт с allowed_statuses
   (план жизненного цикла).
 
@@ -111,7 +129,7 @@ todoc docs search --root KB --type bug_report --query "component engine" --limit
 
 Формат собран из практик качественных репортов: воспроизводимость и минимальный
 пример (как в отчётах дефектов популярных проектов), разделение ожидание/факт,
-evidence-first и честный severity — см. `docs/state/06-validation-and-diagnostics.md`
+evidence-first и честный severity — см. `state/06-validation-and-diagnostics.md` проекта `todoc`
 (философия точных локаций) и шаблон `template.md`.
 
 ## Именование файла
@@ -123,7 +141,7 @@ matter (md) или поле `title` записи (json). Имя файла — �
 `todoc docs new --apply --path <dir>/<english-slug>.md` (слаг из заголовка наследует
 кириллицу — BUG-006). Поле `name` для заголовка не вводится: `title` — уже
 стандарт, дубль = два источника истины. Существующие кириллические имена —
-legacy, не размножать. Подробно: `notes/agent-contract.md` → «Именование
+legacy, не размножать. Подробно: `references/agent-contract.md` → «Именование
 документов».
 
 > **Метаданные:** `created` и `updated` во front matter ставит движок (`docs new`) — руками не заполнять. Заполни `tags` (2–8 kebab-тегов: папка + тип + тематические) и, если есть явные связи, `related`-wikilinks (`[[имя-без-.md]]`).

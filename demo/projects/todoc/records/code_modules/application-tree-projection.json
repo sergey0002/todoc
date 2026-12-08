@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-tree-projection",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/tree_projection.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/tree_projection.py",
+    "loc": 215,
+    "sha256": "sha256:ed3c16f14671ed97e5970beda4a61bacd5f719aef81d180cd1aa958befaabb30",
+    "public_symbols": [
+      "apply_limit",
+      "count",
+      "cut_depth",
+      "lineage_paths",
+      "project_lineage",
+      "project_subtree",
+      "render_outline"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_tree_projection.py"
+    ],
+    "docstring": "Typed tree projection with contraction for ``todoc tree`` (plan typed-tree-implementation)."
+  },
+  "responsibility": "Типизированная проекция дерева со сжатием для `todoc tree`: поддеревья, родословная, обрезка по глубине.",
+  "invariants": [
+    "Чистые функции над выбранными строками индекса; файлы не читаются.",
+    "Несовпадающие папки сжимаются, совпадающие потомки поднимаются к ближайшему совпавшему предку."
+  ],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-move-folderize"
+      }
+    }
+  ]
+}

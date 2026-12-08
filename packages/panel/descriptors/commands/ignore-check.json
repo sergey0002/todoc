@@ -1,0 +1,22 @@
+{
+  "id": "ignore check",
+  "argv": [
+    "ignore",
+    "check"
+  ],
+  "title": "ignore check",
+  "description": "Проверить, какие пути исключены каскадом .todocignore или системными",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--stdin",
+      "label": "stdin",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

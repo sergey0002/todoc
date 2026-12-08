@@ -60,8 +60,10 @@ Drafts start as `mode: recommend`, `trust: provisional` in their `metadata`.
 Sessions live in SQLite `kilo.db`: `kilo db path` prints its location (Linux/macOS
 `~/.local/share/kilo/kilo.db`, Windows `%USERPROFILE%\.local\share\kilo\kilo.db`, from WSL
 `/mnt/c/Users/<name>/.local/share/kilo/kilo.db`). Put it into `config.json` → `drivers.kilo.db`
-or `$KILO_DB` when it is not the default. The store is copied to a temporary folder before
-reading; the original is never written. A saved `kilo export <id>` works with `parse --file`.
+or `$KILO_DB` when it is not the default. The store is opened read-only in place
+(`file:...?mode=ro` + `PRAGMA query_only`), falling back to a temporary copy only when read-only
+opening is not possible; the original is never written. A saved `kilo export <id>` works with
+`parse --file`.
 
 ## Without and with a knowledge base
 

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-flow-view",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/flow_view.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/flow_view.py",
+    "loc": 316,
+    "sha256": "sha256:01bf90cf6ae1351b453fbdc1d4f11723625e7ba37fda1a7cd87d7669af7537ed",
+    "public_symbols": [
+      "build_flow_view"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_agent_flows.py",
+      "tests/unit/test_flow_render.py"
+    ],
+    "docstring": "flow_view: витрина и навигатор дерева решений флоу (план entity-catalog З8, T1/T2)."
+  },
+  "responsibility": "Витрина и навигатор флоу: markdown из записи `flow`/`agent_flow` — state machine, таблица решений, Mermaid, lineage, термины, шаги.",
+  "invariants": [
+    "Чистая сборка текста: без I/O.",
+    "Витрина `agent_flow` получает `doc_type: agentflow_doc` и раздел «Шаги»."
+  ],
+  "gotchas": [
+    "Витрина — производный файл: прямую правку отклонит `sync` (`docs.derived_edited_directly`); править надо запись."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-queues"
+      }
+    }
+  ]
+}

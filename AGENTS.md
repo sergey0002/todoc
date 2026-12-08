@@ -2,15 +2,15 @@
 
 > **Временный файл** — на время тестирования и эксплуатации в этом чекауте.
 > Канонические правила системы живут в самой системе (датасете) и переносятся
-> с ней: [demo/notes/agent-contract.md](demo/notes/agent-contract.md),
+> с ней: [demo/projects/todoc/references/agent-contract.md](demo/projects/todoc/references/agent-contract.md),
 > стартовые промпты типов (`todoc types prompt <тип> --op create`),
-> [demo/HOME.md](demo/HOME.md), [SKILL.md](SKILL.md). Этот файл — сжатая
+> [demo/projects/todoc/HOME.md](demo/projects/todoc/HOME.md), [SKILL.md](SKILL.md). Этот файл — сжатая
 > шпаргалка поверх них, не второй источник истины.
 
 > Файл для кодинг-агентов (Codex, Claude Code, Cursor и др.). Здесь — как
 > работать с системой `todoc` и её демо-датасетом: железные правила сессии,
 > команды, границы. Для людей — [README.md](README.md), карта демо —
-> [demo/HOME.md](demo/HOME.md).
+> [demo/projects/todoc/HOME.md](demo/projects/todoc/HOME.md).
 
 ## Что это за проект
 
@@ -18,6 +18,36 @@
 (Markdown/CSV/JSON): source-native валидатор, типизированные записи,
 ограниченный поиск и чтение. CLI-first и agent-first. **Файлы — источник
 истины; индекс и кэш — производные и пересобираемые.**
+
+## Проекты демо (раскладка `projects`)
+
+Демо — мульти-проектный датасет: всё лежит в `demo/projects/<slug>/`, вне `projects/`
+файлов нет (`project migrate-flat`, 2026-12-06).
+
+| Проект | Что внутри |
+|---|---|
+| `core` | общее для всех проектов: `harness/skills/` (хранилище скилов), `harness/skill/` (скил-диспетчер + `references/`), `guides/`, `glossary/` |
+| `todoc` | документация движка todoc: планы, идеи, баги, состояние, спеки, справочник CLI |
+| `skill-manager` | отдельный пакет `packages/skill-manager` (CLI `skill-manager`): план, баги, ресёрч |
+| `session-mining` | отдельный пакет `packages/session-mining` (CLI `session-mining`): идея, план, задачи, ресёрч |
+| `shop-demo` | пилот профиля бизнес-логики «оформление заказа»: флоу, правила, события, изменение |
+
+Карта каждого проекта — его `HOME.md`. Меняешь структуру демо — обнови `HOME.md` затронутых
+проектов и счётчики в `demo/projects/todoc/HOME.md`.
+
+- **Окно по умолчанию — только `core`.** Для работы с проектом передавай
+  `--project <slug>` (core подключается сам, только на чтение) или один раз
+  `todoc project use <slug> --root demo --apply`; переменная `TODOC_PROJECT` — то же.
+- Обзор по всем проектам — `--all-projects` (только чтение).
+- Править `core` — `--project core` или `--projects 'core|<slug>'` (core назван явно).
+- Новый документ: `docs new --project <slug> --path <раздел>/<slug>.md` — путь
+  от корня проекта; ID записей проекта получают префикс `<project>-`.
+- `validate --all`, `types`, `check-config`, `status`, `tags list`, `plan portfolio`
+  работают по всему датасету (флагов окна у них нет, BUG-097); `sync` и другие записи
+  проверяют окно: файлы `core` финализируются с `--project core`.
+- Перенос между проектами — `docs move --projects '<цель>|<источник>'` (оба открыты на запись;
+  предпросмотр окно не проверяет, BUG-094); папки с точкой (`.research/`) `docs move` не
+  переносит (BUG-095).
 
 ## Запуск CLI
 
@@ -77,7 +107,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    а также создание новых каркасов по шаблонам (`docs new`, `records create`) выполняй
    через CLI `todoc`. **Существующие файлы датасета (`.md`, `.json`, `.csv`) редактируй
    напрямую штатным инструментом редактора, сразу после чего обязательно запускай короткую
-   команду финализации `todoc sync --root demo <path>`** (она обновит `updated:`, историю,
+   команду финализации `todoc sync --apply --root demo <path>`** (без `--apply` это только предпросмотр — BUG-088; она обновит `updated:`, историю,
    кэш индекса и проверит валидность). Не правь руками даты `created`/`updated` и
    автособираемые витрины (`export`, рендеры `flow render --write`).
 
@@ -96,7 +126,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    быть дешевле прямого доступа — каждый эпизод обратного фиксируй:
 
    ```bash
-   todoc docs new --root demo --doc-type bug_report --title "BUG-NNN: суть" --dir bugs
+   todoc docs new --root demo --project todoc --doc-type bug_report --title "BUG-NNN: суть" --dir bugs
    todoc types prompt bug_report --op create --root demo   # инструкция по заполнению
    ```
 
@@ -105,24 +135,31 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
    Один документ = один баг, **перед созданием — поиск дубликата**
    (`docs search --doc-type bug_report` по симптому и компоненту; нашёл — сослайся
-   на `BUG-NNN`, не создавай; канон: `demo/notes/agent-contract.md` → «Баг-репорты»).
+   на `BUG-NNN`, не создавай; канон: `demo/projects/todoc/references/agent-contract.md` → «Баг-репорты»).
    Заполни все секции шаблона: шаги воспроизведения
    с точными командами, ожидание против факта, доказательства — выводы CLI и
    `файл:строка`. Статус (`open|triaged|in_progress|fixed|wontfix|duplicate`),
    `severity` и **`agent_impact`** (`none | friction | token_overrun`, можно
    списком; при перерасходе — `tokens_extra_est`) — во front matter. Номер NNN
-   продолжай по папке `bugs/`. Репорт не удаляется: закрытие — смена статуса
-   с датой и коммитом в «Заметках».
+   продолжай по папке `bugs/` вместе с `bugs/archive/` (`docs list --scope all`).
+   Репорт не удаляется: закрытие — смена статуса с датой и коммитом в «Заметках».
+   **Исправленные закрываются автоматически, без подтверждения:** проба в
+   `tools/bug_acceptance.py` дала `fixed` → `tools/bug_acceptance.py --root demo --close-fixed`
+   (предпросмотр) → `--close-fixed --apply`: `status: fixed`, строка-основание и перенос в
+   `bugs/archive/` (`dir_type: archive`, скрыт из дефолтных выборок; смотреть —
+   `--scope archive|all`). Все закрытые (`fixed | wontfix | duplicate`) живут в архиве;
+   поиск дубликата — с `--scope all`, рецидив закрытого — вернуть репорт из архива.
+   Новый репорт с фиксом — сразу с пробой в `probe_registry()`.
 
    Фильтрация репортов для анализа:
-   `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
+   `todoc records query --root demo --project todoc --query-file demo/.todoc/queries/bugs-agent-friction.json`
    (фрикция) и `…/bugs-token-overrun.json` (перерасход токенов);
    быстрый ранжирующий вариант — `docs search --doc-type bug_report --query "agent_impact friction"`.
 
 4. **Создание по шаблонам и финализация правок (`todoc sync`).** Новые записи —
    `records create --preview` → `--apply` (create-only: дубль отклоняется), новые
    документы — `docs new`. Правки существующих файлов — напрямую в файле + сразу
-   `todoc sync --root demo <path>` (при конкуренции — `--if-hash <hash>`). Команда
+   `todoc sync --apply --root demo <path>` (при конкуренции — `--if-hash <hash>`). Команда
    `docs edit` сохранена для внешних скриптов, но не навязывается агенту.
 
 5. **Счётчики — от факта.** Источник истины — `todoc types list --root demo`
@@ -130,7 +167,12 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    обнови документ и/или заведи баг-репорт (см. BUG-003 как пример).
 
 6. **Гейты перед коммитом.** Изменения данных: `validate --root demo --all`
-   = 0 диагностик + `tools/linkcheck.py` (0 битых). Изменения кода `src/`:
+   = 0 диагностик (флага `--project` у `validate` нет — проверяется весь датасет)
+   + `tools/linkcheck.py` (0 битых). Документация кода — после любого изменения `src/`
+   и перед коммитом: `tools/gen_code_docs.py all --check` и `counters --check` (exit 0),
+   `todoc stale --root demo --project todoc` = 0; при расхождении — скил
+   `docs/code-docs-maintainer` и флоу `agent_flow:todoc-doc-sync` (канон —
+   `demo/projects/todoc/references/agent-contract.md` → «Документация кода»). Изменения кода `src/`:
    полный `pytest` и гейт покрытия 100% (`coverage run --branch …`,
    `coverage report --fail-under=100`) — это проектное правило, падение
    останавливает коммит. Гейты запускаются локально: CI (GitHub Actions,
@@ -141,7 +183,9 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    (установка — см. «Запуск CLI»):
    `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q`
    и `.venv/bin/python -m coverage report -m --fail-under=100`.
-   Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей). Обычный
+   Проверено 2026-11-28: `TOTAL 100%` (9660 строк, 3586 ветвей); перепроверено
+   2026-12-06 в песочнице: `TOTAL 100%` (17328 стейтментов, 6494 ветвей), 2026-12-07 —
+   `TOTAL 100%` (17452 стейтмента, 6558 ветвей). Обычный
    `env PYTHONPATH=src:packages/skill-manager/src python3 -m pytest` остаётся быстрым прогоном без покрытия.
 
 7. **Прогрессивная опора и самодокументация ошибок для моделей (`P15`).**
@@ -155,7 +199,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
 ## Именование: русский заголовок — в метаданных, файл — на английском
 
-Канон — в системе: `demo/notes/agent-contract.md` → «Именование документов»
+Канон — в системе: `demo/projects/todoc/references/agent-contract.md` → «Именование документов»
 и раздел «Именование файла» в каждом стартовом промпте
 (`todoc types prompt <тип> --op create`). Коротко:
 
@@ -168,10 +212,10 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
 ## Скилы: подключение движка к агенту
 
-Канон — в системе: `demo/notes/agent-contract.md` → «Скилы: хранилище,
+Канон — в системе: `demo/projects/todoc/references/agent-contract.md` → «Скилы: хранилище,
 диспетчер, мьют, импорт». Коротко: перед нетривиальной задачей —
-`todoc skills tree --root demo` → выбрать скил по описанию →
-`todoc skills read --root demo --path <путь>` → следовать SKILL.md.
+`todoc skills tree --root demo --project todoc` → выбрать скил по описанию →
+`todoc skills read --root demo --project todoc --path <путь>` → следовать SKILL.md.
 Платформам с нативными скилами — только диспетчер:
 `todoc skills attach --to <каталог скилов платформы> --root demo`
 (витрина в платформы не монтируется). В этом чекауте диспетчер уже смонтирован
@@ -202,31 +246,31 @@ wsl -d Ubuntu -- bash -lc "printf '[%s]' 'a b' --limit 5 --fields path,title"
 
 ```bash
 # обзор документов типа и статуса — одна команда (вместо N чтений тел)
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --doc-type bug_report --status open --fields id,path,title,status --limit 1000"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --project todoc --doc-type bug_report --status open --fields id,path,title,status --limit 1000"
 
 # что из планов и идей открыто, отложено, сделано; расхождения покрытия план↔идея
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc plan portfolio --root demo"
 
 # незакрытые планы и идеи списком; документы без статуса входят
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document --fields id,doc_type,status"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs list --root demo --project todoc --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document --fields id,doc_type,status"
 
 # найти документы; в ответе поле id — его передавай в docs read
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs search --root demo --query 'лимит' --limit 5"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs search --root demo --project todoc --query 'лимит' --limit 5"
 
 # прочитать секцию: --section — точный текст заголовка без '#'
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs read --root demo --id 'doc:bug-001-fm-doc-type-unknown' --section 'Сводка'"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs read --root demo --project todoc --id 'doc:bug-001-fm-doc-type-unknown' --section 'Сводка'"
 
 # карта папок; по умолчанию отдаёт 50 узлов — смотри truncated/next_cursor
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs tree --root demo --max-depth 2 --limit 200"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs tree --root demo --project todoc --max-depth 2 --limit 200"
 
 # какие теги есть: каталог со счётчиками документов, записей, папок (перед tags set — не плоди синонимы)
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc tags list --root demo --match sec"
 
 # поставить тег: без --apply — preview с expected_hash, затем --apply --if-hash <hash>
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc tags set --root demo --id 'doc:<путь>' --tags 'a|b' --mode add"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc tags set --root demo --project todoc --id 'doc:<путь>' --tags 'a|b' --mode add"
 
 # записи entity_type (json); фильтр — --entity-type, не doc_type
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc records list --root demo --entity-type task"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc records list --root demo --project todoc --entity-type task"
 
 # все объявленные типы: doc_type / entity_type / dir_type / relation_type
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types list --root demo"
@@ -235,7 +279,7 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types prompt bug_report --op create --root demo"
 
 # финализация прямой правки файла: updated, история, индекс, валидация
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --root demo demo/bugs/bug-023-cli-not-reachable-from-harness.md"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --apply --root demo projects/todoc/bugs/bug-023-cli-not-reachable-from-harness.md"
 
 # гейт данных: 0 диагностик
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc validate --root demo --all"
@@ -285,5 +329,5 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
 - Никаких фоновых процессов, скрытой сети и `eval`; каждый шаг воспроизводим.
 - Не удалять и не переименовывать репорт-документы и журналы; история —
   это часть знания (append-only для версий и репортов).
-- Обновлённые счётчики и HOME-карта (`demo/HOME.md`) — часть любого PR,
+- Обновлённые счётчики и HOME-карта (`demo/projects/todoc/HOME.md`) — часть любого PR,
   меняющего структуру демо.

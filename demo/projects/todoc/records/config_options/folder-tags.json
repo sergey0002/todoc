@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-tags",
+  "entity_type": "config_option",
+  "title": "tags (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "tags",
+    "read_in": [
+      "src/todoc/adapters/history/store.py",
+      "src/todoc/application/agent_flows.py",
+      "src/todoc/application/documents.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/folderize.py",
+      "src/todoc/application/history.py",
+      "src/todoc/application/related_search.py",
+      "src/todoc/application/search.py",
+      "src/todoc/application/tags.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py",
+      "src/todoc/sdk/session.py",
+      "src/todoc/service.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

@@ -16,7 +16,7 @@ Only links a Markdown renderer would actually follow. Links inside fenced code
 blocks (```` ``` ````/``~~~``) and inside inline code spans are documentation
 *about* links — examples, templates, and diagnostic ``evidence`` payloads — and
 are skipped, matching the parser's own behaviour documented in
-``docs/state/05-formats.md`` ("ссылка внутри fenced-блока | нет").
+``demo/projects/todoc/state/05-formats.md`` ("ссылка внутри fenced-блока | нет").
 
 Vendored snapshots of third-party repositories are skipped wholesale: their
 links belong to the upstream projects, not to this one.

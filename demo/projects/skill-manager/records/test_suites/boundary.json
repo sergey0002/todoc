@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:skill-manager-boundary",
+  "entity_type": "test_suite",
+  "title": "packages/skill-manager/tests/test_boundary.py",
+  "facts": {
+    "path": "packages/skill-manager/tests/test_boundary.py",
+    "test_count": 1,
+    "imports_internal": [],
+    "sha256": "sha256:b17ac2cefa0b44f6a77c446550e3563ebae2a959f59ce3166029baaa5c7351b9"
+  },
+  "relations": []
+}

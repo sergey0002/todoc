@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-interop-trace-003",
+  "entity_type": "requirement",
+  "title": "req-003: журнал вызовов",
+  "capability": "capability:todoc-interop-trace",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/interop-trace/spec.md",
+  "source_anchor": "requirement-req-003-журнал-вызовов",
+  "statement": "Вызовы CLI уровня не ниже `notice` SHALL записываться по строке JSONL в `$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl`; `trace tail|stats` читают его с фильтрами, `trace clear` — по контракту preview.",
+  "acceptance": [
+    "test_sanitize_argv_truncates_and_hashes_payload_files, test_classify_event_level_and_inclusion_matrix, test_rotating_jsonl_writer_stderr_suppress_and_fail_open, test_trace_tail_stats_and_clear_end_to_end, test_trace_reader_and_summarizer_edge_cases"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-interop-trace"
+      }
+    }
+  ]
+}

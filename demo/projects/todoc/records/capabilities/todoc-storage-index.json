@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-storage-index",
+  "entity_type": "capability",
+  "title": "хранилище, индекс и кэш",
+  "spec_path": "projects/todoc/specs/storage-index/spec.md",
+  "summary": "Разделение истины и производного, снимок индекса с хешами частей, атомарная публикация, блокировки, doctor.",
+  "relations": []
+}

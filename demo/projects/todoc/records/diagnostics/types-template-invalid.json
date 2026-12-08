@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-types-template-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "types.template_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "types.template_invalid",
+    "family": "types",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Шаблон типа начинается со своего front matter.",
+  "fix": "Уберите front matter из шаблона — его пишет движок.",
+  "relations": []
+}

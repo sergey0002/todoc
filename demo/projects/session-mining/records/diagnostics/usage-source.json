@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:session-mining-usage-source",
+  "entity_type": "diagnostic_code",
+  "title": "usage.source",
+  "program": "session-mining",
+  "facts": {
+    "code": "usage.source",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/session-mining/src/session_mining/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

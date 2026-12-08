@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-status-not-allowed",
+  "entity_type": "diagnostic_code",
+  "title": "docs.status_not_allowed",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.status_not_allowed",
+    "family": "docs",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py",
+      "src/todoc/application/write.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Статус не входит в `allowed_statuses` типа документа.",
+  "fix": "Выберите статус из `todoc types show <тип>` или расширьте `allowed_statuses` типа.",
+  "relations": []
+}

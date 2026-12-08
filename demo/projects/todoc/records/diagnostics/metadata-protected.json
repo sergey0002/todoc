@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-metadata-protected",
+  "entity_type": "diagnostic_code",
+  "title": "metadata.protected",
+  "program": "todoc",
+  "facts": {
+    "code": "metadata.protected",
+    "family": "metadata",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`--attributes-file` пытается переопределить генерируемые id или даты.",
+  "fix": "Уберите `id`, `created`, `updated` из файла атрибутов.",
+  "relations": []
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-testing-fakes",
+  "entity_type": "code_module",
+  "title": "src/todoc/testing/fakes.py",
+  "layer": "testing",
+  "facts": {
+    "path": "src/todoc/testing/fakes.py",
+    "loc": 169,
+    "sha256": "sha256:0812d49baf075c5974c5683dfdf14c4a6dea306b176c5bcefb73727297c5d3cf",
+    "public_symbols": [
+      "FakeHistoryStore",
+      "FakeIndexStore",
+      "FakeParseCache"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-storage"
+    ],
+    "test_files": [
+      "tests/unit/test_storage_fakes.py"
+    ],
+    "docstring": "In-memory fakes for the storage ports."
+  },
+  "responsibility": "Фейки портов хранилища в памяти: `FakeIndexStore`, `FakeParseCache`, `FakeHistoryStore`.",
+  "invariants": [
+    "Контракт тот же, что у файловых адаптеров; контрактные тесты прогоняют обе реализации."
+  ],
+  "gotchas": [],
+  "relations": []
+}

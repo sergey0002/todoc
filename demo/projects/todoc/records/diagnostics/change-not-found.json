@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "change.not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "change.not_found",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py",
+      "src/todoc/application/context.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Изменения с таким id нет в `changes/`.",
+  "fix": "Список — `todoc change list`; id имеет вид `change:<slug>`.",
+  "relations": []
+}

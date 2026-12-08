@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-env-todoc-root",
+  "entity_type": "config_option",
+  "title": "TODOC_ROOT (env)",
+  "scope": "env",
+  "facts": {
+    "name": "TODOC_ROOT",
+    "read_in": [
+      "src/todoc/output/capabilities.py",
+      "src/todoc/service.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

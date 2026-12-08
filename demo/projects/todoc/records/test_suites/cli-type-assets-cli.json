@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-type-assets-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_type_assets_cli.py",
+  "facts": {
+    "path": "tests/cli/test_type_assets_cli.py",
+    "test_count": 35,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:36e4a6393cdf8c894cb53b1787bd2894aa770ed1bdb323a465d4651a42e78239"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-005"
+      }
+    }
+  ]
+}

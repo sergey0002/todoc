@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-semantic-write-required",
+  "entity_type": "diagnostic_code",
+  "title": "queue.semantic_write_required",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.semantic_write_required",
+    "family": "queue",
+    "hint": "Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write_guard.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Запись очереди меняют общими командами (`records edit`, `docs edit`).",
+  "fix": "Записи work_queue меняются только через todoc queues: generic records create/edit/status, docs edit, fix, revert, change apply и смена entity_type их не трогают. Для смысла используйте queues create/edit/status/steps …; удаления нет — отмена через queues status --set cancelled; вместо отката — queues history и новые этапы с repeat_of. Перенос файла без изменения байтов (docs move) разрешён.",
+  "relations": []
+}

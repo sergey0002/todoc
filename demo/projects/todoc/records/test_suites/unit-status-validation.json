@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-status-validation",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_status_validation.py",
+  "facts": {
+    "path": "tests/unit/test_status_validation.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-validator",
+      "code_module:todoc-config",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:f311a9e06929bd887f3074ed941e27f0ab891d00c3ef6e7a4842ca8063623881"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-002"
+      }
+    }
+  ]
+}

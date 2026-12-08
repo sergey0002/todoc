@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-eval-import",
+  "entity_type": "cli_command",
+  "title": "skill-manager eval import",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "eval",
+      "import"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "report",
+        "spellings": [
+          "--report"
+        ],
+        "kind": "option",
+        "type": "file",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "skill-creator benchmark.json, promptfoo results JSON or skillgrade report(s)."
+      },
+      {
+        "name": "variant",
+        "spellings": [
+          "--variant"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Label of a single-configuration report (default: the active one)."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Read a runner report, store it and recommend what to do with each variant.",
+    "deprecated": false,
+    "sha256": "sha256:3cddbaa7f60ea902809741e829cd9e8bf77b0623f7d8062e1f72aa190cd7f4c4"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

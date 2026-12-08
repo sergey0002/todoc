@@ -1,0 +1,12 @@
+{
+  "id": "index status",
+  "argv": [
+    "index",
+    "status"
+  ],
+  "title": "index status",
+  "description": "Описание будет куратором (T10).",
+  "kind": "read",
+  "window": false,
+  "options": []
+}

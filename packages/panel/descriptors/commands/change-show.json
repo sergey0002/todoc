@@ -1,0 +1,12 @@
+{
+  "id": "change show",
+  "argv": [
+    "change",
+    "show"
+  ],
+  "title": "change show",
+  "description": "Запись изменения и её дельты.",
+  "kind": "read",
+  "window": false,
+  "options": []
+}

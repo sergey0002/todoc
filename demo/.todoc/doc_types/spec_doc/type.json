@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
   "type_id": "spec_doc",
-  "version": "0.1",
+  "version": "0.2",
   "kind": "doc_type",
-  "description": "Capability-спека в нотации OpenSpec: SHALL-требования и WHEN/THEN-сценарии; дельта требований — в записи change (requirements_delta).",
+  "description": "Capability-спека (OpenSpec + Spec Kit): пользовательские истории с приоритетом, SHALL-требования с ID req-NNN (каждое — запись requirement), WHEN/THEN-сценарии, критерии успеха; маркер [NEEDS CLARIFICATION: …] запрещён в status: active.",
   "format": "markdown",
   "template": "template.md",
   "required_sections": [
+    "## Пользовательские истории",
     "## Требования",
     "## Сценарии",
+    "## Критерии успеха",
     "## Открытые вопросы"
   ]
 }

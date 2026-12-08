@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-ignore-matcher",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_ignore_matcher.py",
+  "facts": {
+    "path": "tests/unit/test_ignore_matcher.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore"
+    ],
+    "sha256": "sha256:65de1c55daf9842ab2c93a7bec7500d7b9556371885e623854ea2b0684a17b54"
+  },
+  "relations": []
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-variant-list",
+  "entity_type": "cli_command",
+  "title": "skill-manager variant list",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "variant",
+      "list"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [],
+    "help": "Variants of every skill (or one) with the active label.",
+    "deprecated": false,
+    "sha256": "sha256:c95e69c4b5ede1a8e1a1bc9f8343061983f1983022015f9603182ef4d23eee08"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

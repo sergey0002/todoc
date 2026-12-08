@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-graph-cycle",
+  "entity_type": "diagnostic_code",
+  "title": "queue.graph_cycle",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.graph_cycle",
+    "family": "queue",
+    "hint": "Уберите обратное ребро. Для повторения успешной работы добавьте новый этап с repeat_of; не перезаписывайте прошлый результат.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "В графе этапов есть цикл.",
+  "fix": "Уберите обратное ребро. Для повторения успешной работы добавьте новый этап с repeat_of; не перезаписывайте прошлый результат.",
+  "relations": []
+}

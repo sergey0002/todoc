@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-staleness",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_staleness.py",
+  "facts": {
+    "path": "tests/unit/test_staleness.py",
+    "test_count": 41,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:74058decc36af12ef11a79f4992651e7378badd7a96074c8cd457329c4417665"
+  },
+  "relations": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:skill-manager-env-skill-manager-vault",
+  "entity_type": "config_option",
+  "title": "SKILL_MANAGER_VAULT (env)",
+  "scope": "env",
+  "facts": {
+    "name": "SKILL_MANAGER_VAULT",
+    "read_in": [
+      "packages/skill-manager/src/skill_manager/cli.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

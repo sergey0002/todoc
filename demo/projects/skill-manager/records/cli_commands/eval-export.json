@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-eval-export",
+  "entity_type": "cli_command",
+  "title": "skill-manager eval export",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "eval",
+      "export"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "fmt",
+        "spellings": [
+          "--format"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "variants",
+        "spellings": [
+          "--variants"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "main",
+        "help": "Comma-separated labels; main is the vault folder."
+      },
+      {
+        "name": "out",
+        "spellings": [
+          "--out"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "New or empty folder for the workspace."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Write a runner workspace with the variants and the tests of a skill.",
+    "deprecated": false,
+    "sha256": "sha256:723a3f914a476f17b8fd64c3802fafff1673716f8730d8762a6f247ae1ec4483"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

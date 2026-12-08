@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-queue-model-invariants",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_queue_model_invariants.py",
+  "facts": {
+    "path": "tests/unit/test_queue_model_invariants.py",
+    "test_count": 19,
+    "imports_internal": [
+      "code_module:todoc-application-queue-model",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:343aa231a50777dbafb37c9ecb5154b8a88c54e840f6034ecfcfab9bf31374c2"
+  },
+  "relations": []
+}

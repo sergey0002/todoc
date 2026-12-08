@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-skills-update-conflict",
+  "entity_type": "diagnostic_code",
+  "title": "skills.update_conflict",
+  "program": "skill-manager",
+  "facts": {
+    "code": "skills.update_conflict",
+    "family": "skills",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/install.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

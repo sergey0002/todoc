@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-typing-system-prompts",
+  "entity_type": "code_module",
+  "title": "src/todoc/typing_system/prompts.py",
+  "layer": "typing_system",
+  "facts": {
+    "path": "src/todoc/typing_system/prompts.py",
+    "loc": 312,
+    "sha256": "sha256:cb7d35b36a3e67ac8ba34b58034be72a6c229abd594decf882ea643f01065c27",
+    "public_symbols": [
+      "build_prompts",
+      "build_template",
+      "create_prompt",
+      "delete_prompt",
+      "edit_prompt",
+      "read_prompt"
+    ],
+    "imports_internal": [
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "test_files": [
+      "tests/unit/test_type_assets.py"
+    ],
+    "docstring": "Starter templates and CRUD prompts shipped inside a type folder."
+  },
+  "responsibility": "Стартовые шаблоны и CRUD-промпты типа (`prompts/read|create|edit|delete.md`).",
+  "invariants": [
+    "Тип несёт свою инструкцию рядом с `type.json`; тексты собираются из дескриптора: описание, обязательные разделы, шаблон."
+  ],
+  "gotchas": [],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

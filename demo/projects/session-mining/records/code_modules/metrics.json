@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-metrics",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/metrics.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/metrics.py",
+    "loc": 99,
+    "sha256": "sha256:5832d1df04d57a9645fa94d399b00f98f5c8f99e7c22fd156811e1d9eb86b739",
+    "public_symbols": [
+      "by_level",
+      "compute",
+      "is_orientation",
+      "marker_compliance",
+      "skill_spans",
+      "tool_events"
+    ],
+    "imports_internal": [
+      "code_module:session-mining-parse",
+      "code_module:session-mining-tokens"
+    ],
+    "test_files": [
+      "packages/session-mining/tests/test_analysis.py"
+    ],
+    "docstring": "Session metrics by level: whole session, question–answer turns and skills."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

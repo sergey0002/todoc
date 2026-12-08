@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-folder-meta",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_folder_meta.py",
+  "facts": {
+    "path": "tests/cli/test_cli_folder_meta.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:de9fc2f48d87b28118a86c69b0f67a25c32f6c3e93dc3b4b8709c5bf6876eaa3"
+  },
+  "relations": []
+}

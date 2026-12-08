@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-meta-tags",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_meta_tags.py",
+  "facts": {
+    "path": "tests/unit/test_meta_tags.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-application-search",
+      "code_module:todoc-application-write",
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:56e853611c996fb427542dffc795ba1aee637d96ec5ec3003ab6252c48db3676"
+  },
+  "relations": []
+}

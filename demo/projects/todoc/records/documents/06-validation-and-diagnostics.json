@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:06-validation-and-diagnostics",
+  "entity_type": "document",
+  "title": "Состояние: валидация и каталог диагностик",
+  "source_path": "projects/todoc/state/06-validation-and-diagnostics.md",
+  "doc_type": "state_doc",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/state/06-validation-and-diagnostics.md",
+  "lines": 174,
+  "tags": [
+    "copied",
+    "state_doc",
+    "ru"
+  ],
+  "relations": []
+}

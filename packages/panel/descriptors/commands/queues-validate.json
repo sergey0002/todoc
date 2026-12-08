@@ -1,0 +1,22 @@
+{
+  "id": "queues validate",
+  "argv": [
+    "queues",
+    "validate"
+  ],
+  "title": "queues validate",
+  "description": "Проверить одну очередь: структура, инварианты, привязки (exit 3 при",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

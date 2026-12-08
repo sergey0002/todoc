@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-bugfixes",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_bugfixes.py",
+  "facts": {
+    "path": "tests/cli/test_bugfixes.py",
+    "test_count": 10,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:e3b870a17ed30b78e81367a203d2469748514767ba08660d68a0ec4f59abee93"
+  },
+  "relations": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:cli-for-agents",
+  "entity_type": "document",
+  "title": "Guide: CLI для агентов (постулаты и чек-лист)",
+  "source_path": "projects/core/guides/cli-for-agents.md",
+  "doc_type": "guide",
+  "lang": "ru",
+  "origin": "copied",
+  "repo_source": "docs/guides/cli-for-agents.md",
+  "lines": 465,
+  "tags": [
+    "copied",
+    "guide",
+    "ru"
+  ],
+  "relations": []
+}

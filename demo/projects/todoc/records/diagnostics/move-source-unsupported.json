@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-move-source-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "move.source_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "move.source_unsupported",
+    "family": "move",
+    "hint": "Перенос SKILL.md требует виртуального сканирования vault и не поддержан в v1. Не обходите проверку ручным rename.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/docs-move-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/move.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник — SKILL.md; перенос скилов не поддержан.",
+  "fix": "Перенос SKILL.md требует виртуального сканирования vault и не поддержан в v1. Не обходите проверку ручным rename.",
+  "relations": []
+}

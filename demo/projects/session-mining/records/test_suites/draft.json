@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:session-mining-draft",
+  "entity_type": "test_suite",
+  "title": "packages/session-mining/tests/test_draft.py",
+  "facts": {
+    "path": "packages/session-mining/tests/test_draft.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:session-mining-config",
+      "code_module:session-mining-detectors",
+      "code_module:session-mining-draft",
+      "code_module:session-mining-errors",
+      "code_module:session-mining-redact",
+      "code_module:session-mining-segments"
+    ],
+    "sha256": "sha256:f36ab83e77a227b93300d3104cfe27e001f9873664de725d61fc646bd15d767d"
+  },
+  "relations": []
+}

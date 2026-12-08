@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-integration-e2e",
+  "entity_type": "test_suite",
+  "title": "tests/integration/test_e2e.py",
+  "facts": {
+    "path": "tests/integration/test_e2e.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:62d96ce6d302779fda086b8e8fe13fe0719f82a36c31c6e3727c99dc2832adaa"
+  },
+  "relations": []
+}

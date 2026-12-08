@@ -1,0 +1,40 @@
+{
+  "id": "queues next",
+  "argv": [
+    "queues",
+    "next"
+  ],
+  "title": "queues next",
+  "description": "Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-relations-002",
+  "entity_type": "requirement",
+  "title": "req-002: выборка до пагинации",
+  "capability": "capability:todoc-records-relations",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-relations/spec.md",
+  "source_anchor": "requirement-req-002-выборка-до-пагинации",
+  "statement": "`records list` и `records query` SHALL применять фильтры типа, дат, отношения `TYPE=ID`, тегов, атрибутов и `--within` до лимита; неизвестный тип — `query.unknown_type`, тип другого пространства имён — `query.namespace_mismatch`.",
+  "acceptance": [
+    "test_records_list_within_subtree_and_union, test_records_list_within_archive_needs_explicit_scope, test_records_query_within_with_filters_and_spec_scope, test_records_within_cursor_is_bound_to_the_subtree, test_records_within_is_project_relative"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-relations"
+      }
+    }
+  ]
+}

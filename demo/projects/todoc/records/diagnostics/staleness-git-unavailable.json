@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-git-unavailable",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.git_unavailable",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.git_unavailable",
+    "family": "staleness",
+    "hint": "`stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Нет git или корень не в рабочем дереве git.",
+  "fix": "`stale --git-range` работает только внутри рабочего дерева git с установленным git; без git используйте `stale` по якорям `derived_from`.",
+  "relations": []
+}

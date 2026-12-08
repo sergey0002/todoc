@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-typing-system-resolver",
+  "entity_type": "code_module",
+  "title": "src/todoc/typing_system/resolver.py",
+  "layer": "typing_system",
+  "facts": {
+    "path": "src/todoc/typing_system/resolver.py",
+    "loc": 177,
+    "sha256": "sha256:4d544b01f0ff13e2b9c907ec44718d91d3ada8595c7721ff52ec3bd067ecf6d9",
+    "public_symbols": [
+      "RuleMatch",
+      "glob_match",
+      "glob_to_regex",
+      "literal_segments",
+      "resolve_type"
+    ],
+    "imports_internal": [
+      "code_module:todoc-domain-projects"
+    ],
+    "test_files": [
+      "tests/unit/test_archive_snapshot.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_project_rules.py",
+      "tests/unit/test_resolver.py",
+      "tests/unit/test_state_taxonomy.py"
+    ],
+    "docstring": "Profile resolution: dir_type / doc_type assignment with explicit priorities."
+  },
+  "responsibility": "Назначение `dir_type`/`doc_type` пути по правилам с явными приоритетами и грамматикой масок.",
+  "invariants": [
+    "Порядок: hard-exclude → явное объявление → ближайшие локальные правила, затем правила датасета → умолчания зарезервированных имён → generic.",
+    "Внутри правил: точный путь → точное имя → маска; при равном приоритете побеждает маска с большим числом литеральных сегментов."
+  ],
+  "gotchas": [
+    "Равный результат от разных правил — ошибка: валидатор показывает её как `config.ambiguous_rule`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

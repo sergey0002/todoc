@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-write-guard",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/write_guard.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/write_guard.py",
+    "loc": 92,
+    "sha256": "sha256:4c5e0a8fcd842ae75d034159beff0b6817dfc160ed553d4d34e0064a00872dd3",
+    "public_symbols": [
+      "guard_source_changes",
+      "guard_text_write",
+      "refuse_owned_record",
+      "semantic_entity_type"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-errors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_queues.py",
+      "tests/unit/test_folderize.py"
+    ],
+    "docstring": "One guard for every generic source write (queue plan T9 §4.10, multi-project §4.1 G)."
+  },
+  "responsibility": "Единый страж общих записей: защита записей с владельцем (`work_queue`) и окна записи проектов.",
+  "invariants": [
+    "Все общие писатели вызывают страж с байтами «до/после» до первой записи.",
+    "Перенос тех же байтов на другой путь не считается семантической правкой."
+  ],
+  "gotchas": [
+    "Прямые правки в редакторе страж не перехватывает (их ловит `sync`).",
+    "Правка записи очереди общим путём — `queue.semantic_write_required`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

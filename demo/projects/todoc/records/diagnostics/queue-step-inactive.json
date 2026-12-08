@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-step-inactive",
+  "entity_type": "diagnostic_code",
+  "title": "queue.step_inactive",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.step_inactive",
+    "family": "queue",
+    "hint": "Этот этап принадлежит невыбранной ветви или ещё не активированному обработчику. Не помечайте его автоматически cancelled.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/queue_model.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Этап в невыбранной ветви или в неактивированном обработчике.",
+  "fix": "Этот этап принадлежит невыбранной ветви или ещё не активированному обработчику. Не помечайте его автоматически cancelled.",
+  "relations": []
+}

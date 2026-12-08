@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-metadata-patch",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/metadata_patch.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/metadata_patch.py",
+    "loc": 146,
+    "sha256": "sha256:c870ef843a01a89e1de041989787f7d72f28827869fcfb4e6a9c5c716f4a5f4e",
+    "public_symbols": [
+      "patch_attributes",
+      "plan_metadata_patch",
+      "rewrite_markdown_attributes"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-jsonfmt",
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-adapters-formats-metadata",
+      "code_module:todoc-application-policy",
+      "code_module:todoc-domain-models",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-document-metadata"
+    ],
+    "test_files": [
+      "tests/unit/test_metadata_predicates.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_write_usecases.py"
+    ],
+    "docstring": "Plan edits to stored document and record attributes without touching the source."
+  },
+  "responsibility": "Планирование правки атрибутов документа или записи без изменения тела источника.",
+  "invariants": [
+    "Меняются только атрибуты; тело markdown сохраняется байт в байт.",
+    "Результат проверяется схемой до записи."
+  ],
+  "gotchas": [
+    "Неверный патч — `metadata.invalid_patch`; устаревший хэш — `write.hash_mismatch`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-write-sync"
+      }
+    }
+  ]
+}

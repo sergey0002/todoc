@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:skill-manager-roles-bad-list",
+  "entity_type": "diagnostic_code",
+  "title": "roles.bad_list",
+  "program": "skill-manager",
+  "facts": {
+    "code": "roles.bad_list",
+    "family": "roles",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "packages/skill-manager/src/skill_manager/roles.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

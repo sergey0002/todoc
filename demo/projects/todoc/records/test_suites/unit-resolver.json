@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-resolver",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_resolver.py",
+  "facts": {
+    "path": "tests/unit/test_resolver.py",
+    "test_count": 17,
+    "imports_internal": [
+      "code_module:todoc-typing-system-resolver"
+    ],
+    "sha256": "sha256:20d4d00dc2808cb72eb5b90ecca7658f253ace020b53c10bcf746d9e958b073a"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-types-config-001"
+      }
+    }
+  ]
+}

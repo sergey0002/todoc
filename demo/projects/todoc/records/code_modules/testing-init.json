@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-testing-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/testing/__init__.py",
+  "layer": "testing",
+  "facts": {
+    "path": "src/todoc/testing/__init__.py",
+    "loc": 1,
+    "sha256": "sha256:964eb758b7bdafe1c2119050c740d07db36b5acb8a97a7f256ec7b4e381accc1",
+    "public_symbols": [],
+    "imports_internal": [],
+    "test_files": [],
+    "docstring": "In-memory test doubles for the storage ports (stage 6)."
+  },
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики."
+  ],
+  "gotchas": [],
+  "relations": []
+}

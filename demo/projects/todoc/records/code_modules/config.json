@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-config",
+  "entity_type": "code_module",
+  "title": "src/todoc/config.py",
+  "layer": "root",
+  "facts": {
+    "path": "src/todoc/config.py",
+    "loc": 342,
+    "sha256": "sha256:90e1c5b93d9a4c77b095d3f5579c9e781e6b3fc1de6a0a033640bd7412298715",
+    "public_symbols": [
+      "build_type_scaffold",
+      "default_dataset",
+      "default_directory_rules",
+      "default_document_rules",
+      "init_dataset",
+      "load_dataset",
+      "load_rules"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-ignore",
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-action-log",
+      "code_module:todoc-application-agent-flows",
+      "code_module:todoc-application-queue-assets",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-descriptors",
+      "code_module:todoc-typing-system-document-metadata",
+      "code_module:todoc-typing-system-prompts"
+    ],
+    "test_files": [
+      "tests/cli/test_cli.py",
+      "tests/cli/test_cli_docs_move.py",
+      "tests/cli/test_cli_extra.py",
+      "tests/cli/test_cli_project.py",
+      "tests/cli/test_cli_queues.py",
+      "tests/cli/test_disabled_selection.py",
+      "tests/cli/test_flows_cli.py",
+      "tests/cli/test_folderize_cli.py",
+      "tests/cli/test_project_init_layout_switch.py",
+      "tests/cli/test_records_create_path.py",
+      "tests/cli/test_relations_search_cli.py",
+      "tests/cli/test_tree_cli.py",
+      "tests/cli/test_unified_failures.py",
+      "tests/cli/test_validate_skill_package.py",
+      "tests/integration/test_queue_lifecycle.py",
+      "tests/unit/test_action_log_config.py",
+      "tests/unit/test_action_log_metrics.py",
+      "tests/unit/test_agent_flows.py",
+      "tests/unit/test_config_envelope.py",
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_coverage_final.py",
+      "tests/unit/test_demo_todocignore.py",
+      "tests/unit/test_folderize.py",
+      "tests/unit/test_migrate.py",
+      "tests/unit/test_move.py",
+      "tests/unit/test_project_rules.py",
+      "tests/unit/test_project_scope.py",
+      "tests/unit/test_queue_builder_skill.py",
+      "tests/unit/test_records_within.py",
+      "tests/unit/test_release_contracts.py",
+      "tests/unit/test_scope_next_actions.py",
+      "tests/unit/test_search_write.py",
+      "tests/unit/test_skills_usecases.py",
+      "tests/unit/test_status_validation.py",
+      "tests/unit/test_sync.py",
+      "tests/unit/test_type_assets.py",
+      "tests/unit/test_validator.py"
+    ],
+    "docstring": "Dataset config loading and portable ``init``."
+  },
+  "responsibility": "Загрузка конфигурации датасета и переносимый `init`: `dataset.json`, правила, каркасы типов.",
+  "invariants": [
+    "`init` создаёт только `.todoc/` и не сканирует и не двигает данные.",
+    "`init` по умолчанию — предпросмотр."
+  ],
+  "gotchas": [
+    "Повторный init — `config.already_initialized`; нет `dataset.json` — `config.missing_dataset`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

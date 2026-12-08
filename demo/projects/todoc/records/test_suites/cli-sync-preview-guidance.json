@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-sync-preview-guidance",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_sync_preview_guidance.py",
+  "facts": {
+    "path": "tests/cli/test_sync_preview_guidance.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:90db73bbfb2ba1b280daaaeb760ff2e3824071be9ddaa52db44aaf0a169f4953"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-write-sync-001"
+      }
+    }
+  ]
+}

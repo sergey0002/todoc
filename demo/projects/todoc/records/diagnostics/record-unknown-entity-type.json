@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-record-unknown-entity-type",
+  "entity_type": "diagnostic_code",
+  "title": "record.unknown_entity_type",
+  "program": "todoc",
+  "facts": {
+    "code": "record.unknown_entity_type",
+    "family": "record",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py",
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`entity_type` записи не объявлен.",
+  "fix": "Создайте тип (`types create --kind entity_type`) или исправьте имя.",
+  "relations": []
+}

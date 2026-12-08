@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-agent-flows",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_agent_flows.py",
+  "facts": {
+    "path": "tests/unit/test_agent_flows.py",
+    "test_count": 14,
+    "imports_internal": [
+      "code_module:todoc-application-agent-flows",
+      "code_module:todoc-application-flow-view",
+      "code_module:todoc-config",
+      "code_module:todoc-service",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:8393dac4eef311bb4c13eb5924c6aed19121cd769e44f18a57bfed6e3c0e728d"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-queues-002"
+      }
+    }
+  ]
+}

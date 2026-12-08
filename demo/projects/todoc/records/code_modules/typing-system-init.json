@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-typing-system-init",
+  "entity_type": "code_module",
+  "title": "src/todoc/typing_system/__init__.py",
+  "layer": "typing_system",
+  "facts": {
+    "path": "src/todoc/typing_system/__init__.py",
+    "loc": 6,
+    "sha256": "sha256:4f795474bc8b2e79b92bac9a7865f886284f297528b30f6d13c8314191897201",
+    "public_symbols": [],
+    "imports_internal": [
+      "code_module:todoc-typing-system-descriptors",
+      "code_module:todoc-typing-system-resolver"
+    ],
+    "test_files": [
+      "tests/unit/test_release_contracts.py"
+    ],
+    "docstring": "Type descriptors and profile resolution (declarative JSON only)."
+  },
+  "responsibility": "Маркер пакета: докстрока описывает назначение подпакета, кода нет.",
+  "invariants": [
+    "Не содержит логики; типы — только декларативный JSON."
+  ],
+  "gotchas": [],
+  "relations": []
+}

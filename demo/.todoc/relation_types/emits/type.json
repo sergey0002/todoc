@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "type_id": "emits",
+  "version": "0.1",
+  "kind": "relation_type",
+  "description": "Модуль или команда выдаёт код диагностики (code_module | cli_command → diagnostic_code).",
+  "endpoints": {
+    "source": [
+      "code_module",
+      "cli_command"
+    ],
+    "target": [
+      "diagnostic_code"
+    ]
+  }
+}

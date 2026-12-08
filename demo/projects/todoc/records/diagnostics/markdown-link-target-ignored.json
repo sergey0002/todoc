@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-markdown-link-target-ignored",
+  "entity_type": "diagnostic_code",
+  "title": "markdown.link.target_ignored",
+  "program": "todoc",
+  "facts": {
+    "code": "markdown.link.target_ignored",
+    "family": "markdown",
+    "hint": "Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Цель локальной ссылки исключена `.todocignore`.",
+  "fix": "Ссылка указывает на заигноренный в .todocignore файл (вне индекса базы знаний). Перенесите целевой документ в индексируемую папку или добавьте !-исключение в .todocignore.",
+  "relations": []
+}

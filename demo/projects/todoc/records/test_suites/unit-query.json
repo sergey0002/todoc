@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-query",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_query.py",
+  "facts": {
+    "path": "tests/unit/test_query.py",
+    "test_count": 18,
+    "imports_internal": [
+      "code_module:todoc-application-query",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:0d5fbdb91a0eac52eab5019d1bdd85a7c9e27e21e55b7c3b84cb88589905bd2a"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-relations-003"
+      }
+    }
+  ]
+}

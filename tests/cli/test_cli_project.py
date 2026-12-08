@@ -884,3 +884,30 @@ def test_dod_scenario_flat_to_projects_end_to_end(tmp_path, monkeypatch):
     assert _error(_run(root, "project", "migrate-flat", "--into", "billing")) == "layout.already_projects"
     validate = json.loads(_run(root, "validate", "--all").output)
     assert [d for d in validate["diagnostics"] if d["severity"] == "error"] == []
+
+
+def test_skills_tree_depth_and_sections_count_from_project_vault(projects_root):
+    """BUG-090: the projects/<slug>/harness/skills prefix spends neither depth nor the section count."""
+    vault = "projects/core/harness/skills"
+    _skill(projects_root, vault, "top")
+    _skill(projects_root, f"{vault}/process", "plan")
+    _skill(projects_root, f"{vault}/process/bmad/deep", "wave")
+    _skill(projects_root, f"{vault}/coding/git", "commit")
+    out = _json(_run(projects_root, "skills", "tree", "--project", "core", "--view", "flat", "--limit", "100"))
+    assert out["meta"]["total"] == 4
+    assert out["result"]["counts"] == {"skills": 4, "sections": 2, "muted": 0}
+    assert sorted(item["name"] for item in out["result"]["items"]) == ["commit", "plan", "top", "wave"]
+    # The same vault as a flat dataset vault gives the same slice.
+    flat = _json(_run(projects_root, "skills", "tree", "--vault", vault, "--view", "flat", "--limit", "100"))
+    assert flat["meta"]["total"] == 4 and flat["result"]["counts"] == out["result"]["counts"]
+    # Depth counts from the vault: depth 2 shows top and process/plan, like the flat vault does.
+    shallow = _json(_run(projects_root, "skills", "tree", "--project", "core", "--view", "flat",
+                         "--max-depth", "2", "--limit", "100"))
+    assert sorted(item["name"] for item in shallow["result"]["items"]) == ["plan", "top"]
+    flat_shallow = _json(_run(projects_root, "skills", "tree", "--vault", vault, "--view", "flat",
+                              "--max-depth", "2", "--limit", "100"))
+    assert sorted(item["name"] for item in flat_shallow["result"]["items"]) == ["plan", "top"]
+    # A within inside the vault needs no shift.
+    inner = _json(_run(projects_root, "skills", "tree", "--project", "core", "--view", "flat",
+                       "--within", f"{vault}/process", "--max-depth", "1", "--limit", "100"))
+    assert [item["name"] for item in inner["result"]["items"]] == ["plan"]

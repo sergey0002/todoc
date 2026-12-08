@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-role-show",
+  "entity_type": "cli_command",
+  "title": "skill-manager role show",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "role",
+      "show"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--name"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [],
+    "help": "Show one role with the skills it may use.",
+    "deprecated": false,
+    "sha256": "sha256:cb8f5d9abd6a6f111ddb9c7a58aa9f186643a8cbf16b66579ef6cfe47ff9b020"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

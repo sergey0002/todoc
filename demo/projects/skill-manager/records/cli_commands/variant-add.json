@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-variant-add",
+  "entity_type": "cli_command",
+  "title": "skill-manager variant add",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "variant",
+      "add"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--skill"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "label",
+        "spellings": [
+          "--label"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "source",
+        "spellings": [
+          "--from"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Folder of the variant; default: the current vault folder of the skill."
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Copy a skill (or --from DIR) as a new variant.",
+    "deprecated": false,
+    "sha256": "sha256:678df526be5a7862cba3994569ae3c5d6b48c411a07b23f631945c8582b6f395"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

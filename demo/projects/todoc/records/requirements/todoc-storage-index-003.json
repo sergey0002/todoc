@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-storage-index-003",
+  "entity_type": "requirement",
+  "title": "req-003: атомарная публикация",
+  "capability": "capability:todoc-storage-index",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/storage-index/spec.md",
+  "source_anchor": "requirement-req-003-атомарная-публикация",
+  "statement": "Запись SHALL идти через временный файл и `os.replace` (перезапись) или `os.link` (create-only, отклоняет занятую цель); сбой публикации указателя индекса восстанавливает прежний каталог.",
+  "acceptance": [
+    "test_index_contract_reads_current_source_without_publishing, test_atomic_write_plan_keeps_a_competing_creation, test_published_index_failure_matrix, test_atomic_write_reports_unsupported_exclusive_publication, test_publish_reports_which_stage_completed"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-storage-index"
+      }
+    }
+  ]
+}

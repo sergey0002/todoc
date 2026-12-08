@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-wrong-entity-type",
+  "entity_type": "diagnostic_code",
+  "title": "interop.wrong_entity_type",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.wrong_entity_type",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Выбранный `--kind` ожидает запись другого типа (например `rasa` — термин).",
+  "fix": "Передайте запись подходящего типа или другой `--kind`.",
+  "relations": []
+}

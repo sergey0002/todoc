@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-records-status-not-allowed",
+  "entity_type": "diagnostic_code",
+  "title": "records.status_not_allowed",
+  "program": "todoc",
+  "facts": {
+    "code": "records.status_not_allowed",
+    "family": "records",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Статус не входит в enum статусов типа записи.",
+  "fix": "Выберите статус из схемы типа (`types show`).",
+  "relations": []
+}

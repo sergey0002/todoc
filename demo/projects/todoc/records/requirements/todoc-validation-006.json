@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-validation-006",
+  "entity_type": "requirement",
+  "title": "req-006: fix по предложенному исправлению",
+  "capability": "capability:todoc-validation",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/validation/spec.md",
+  "source_anchor": "requirement-req-006-fix-по-предложенному-исправлению",
+  "statement": "`fix --diagnostic ID` SHALL строить план из `suggested_fixes` диагностики, отказывать при неоднозначном доказательстве и применять план только с хешем предпросмотра.",
+  "acceptance": [
+    "test_apply_fix, test_apply_fix_hash_mismatch, test_apply_fix_target_not_found, test_apply_fix_file_missing"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

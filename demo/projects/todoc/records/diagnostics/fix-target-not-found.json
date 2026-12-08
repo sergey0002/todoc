@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-fix-target-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "fix.target_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "fix.target_not_found",
+    "family": "fix",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/write.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Фрагмент, который должно заменить исправление, не найден в файле.",
+  "fix": "Файл изменился: повторите `validate` и получите новое исправление.",
+  "relations": []
+}

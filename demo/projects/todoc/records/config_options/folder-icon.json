@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-icon",
+  "entity_type": "config_option",
+  "title": "icon (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "icon",
+    "read_in": [
+      "src/todoc/application/folder_config.py"
+    ]
+  },
+  "default": null,
+  "effect": null,
+  "relations": []
+}

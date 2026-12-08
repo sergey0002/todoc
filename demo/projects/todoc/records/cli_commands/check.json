@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-check",
+  "entity_type": "cli_command",
+  "title": "todoc check",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "check"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "strict",
+        "spellings": [
+          "--strict"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Warnings become failures."
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Short health summary + general diagnostics (multi-root isolated).",
+    "deprecated": false,
+    "sha256": "sha256:da1e7971be99e889e46ebb821ae45fe798246b7bfe2de67f846f995ae14a87a4"
+  },
+  "purpose": "Получить короткую сводку здоровья датасета и общие диагностики.",
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-docs-move",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_docs_move.py",
+  "facts": {
+    "path": "tests/cli/test_cli_docs_move.py",
+    "test_count": 7,
+    "imports_internal": [
+      "code_module:todoc-application-move",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:5fe6c1949e81b704dc5af0c583f1260e482d12acda008efa64155d565a7d56ef"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-move-folderize-003"
+      }
+    }
+  ]
+}

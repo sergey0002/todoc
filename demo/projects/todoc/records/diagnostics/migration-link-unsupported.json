@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-migration-link-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "migration.link_unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "migration.link_unsupported",
+    "family": "migration",
+    "hint": "Ссылку, которую нужно переписать, нельзя безопасно отредактировать (на строке есть < или \\ ). Перепишите её в простом виде [текст](путь) и повторите превью.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/migrate.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Ссылку, которую нужно переписать, нельзя безопасно отредактировать.",
+  "fix": "Ссылку, которую нужно переписать, нельзя безопасно отредактировать (на строке есть < или \\ ). Перепишите её в простом виде [текст](путь) и повторите превью.",
+  "relations": []
+}

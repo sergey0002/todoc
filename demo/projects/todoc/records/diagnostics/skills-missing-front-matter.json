@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-missing-front-matter",
+  "entity_type": "diagnostic_code",
+  "title": "skills.missing_front_matter",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.missing_front_matter",
+    "family": "skills",
+    "hint": "SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML).",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/application/skills.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "У SKILL.md нет читаемого front matter.",
+  "fix": "SKILL.md без читаемого front matter: добавьте блок --- с name и description (UTF-8, без многострочного YAML).",
+  "relations": []
+}

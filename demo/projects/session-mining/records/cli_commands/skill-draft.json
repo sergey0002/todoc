@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-skill-draft",
+  "entity_type": "cli_command",
+  "title": "session-mining skill draft",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "skill",
+      "draft"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "session",
+        "spellings": [
+          "session"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "segment_index",
+        "spellings": [
+          "--segment"
+        ],
+        "kind": "option",
+        "type": "integer",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "name",
+        "spellings": [
+          "--name"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "description",
+        "spellings": [
+          "--description"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "section",
+        "spellings": [
+          "--section"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": "auto",
+        "help": "Folder under skills/ or auto."
+      },
+      {
+        "name": "apply",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Draft skills/<section>/<name>/SKILL.md from a successful segment (preview first).",
+    "deprecated": false,
+    "sha256": "sha256:1c11261341b3c7251738e5fbff8790fd85b75ecd4d2e2d5a755331b03bc51208"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-docs-doc-examples",
+  "entity_type": "test_suite",
+  "title": "tests/docs/test_doc_examples.py",
+  "facts": {
+    "path": "tests/docs/test_doc_examples.py",
+    "test_count": 2,
+    "imports_internal": [],
+    "sha256": "sha256:f1f318f6d7ef5f47d62b0003a511d91e44f97efa39a38e245ac78cc6588f32ae"
+  },
+  "relations": []
+}

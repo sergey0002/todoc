@@ -57,6 +57,28 @@
         "type": "string",
         "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
       }
+    },
+    "audience": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "user",
+          "agent",
+          "developer",
+          "operator"
+        ]
+      }
+    },
+    "diataxis": {
+      "type": "string",
+      "enum": [
+        "tutorial",
+        "howto",
+        "reference",
+        "explanation"
+      ]
     }
   }
 }

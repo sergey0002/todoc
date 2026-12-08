@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-reanchor",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_reanchor.py",
+  "facts": {
+    "path": "tests/cli/test_cli_reanchor.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:7fd26d401ee7ecea0faa2a7a1d5d49db9019bbece077a1049d087942444bf087"
+  },
+  "relations": []
+}

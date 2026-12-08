@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-history-journal",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/history/journal.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/history/journal.py",
+    "loc": 115,
+    "sha256": "sha256:14ced8c326b41a05f59880f4ad9f84db5c32e82036b28b5d567dd27a0a06a293",
+    "public_symbols": [
+      "append_event",
+      "event_rev",
+      "events_bytes",
+      "history_dir",
+      "iter_events",
+      "journal_path",
+      "read_events",
+      "rewrite",
+      "truncated_last_line"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_history.py",
+      "tests/unit/test_changes.py",
+      "tests/unit/test_context.py",
+      "tests/unit/test_entity_catalog_coverage.py",
+      "tests/unit/test_history.py",
+      "tests/unit/test_records_undo.py",
+      "tests/unit/test_temporal.py"
+    ],
+    "docstring": "Append-only журнал событий истории: ``.todoc/history/journal.jsonl``."
+  },
+  "responsibility": "Append-only журнал `journal.jsonl`: дописывание событий, чтение, вычисление `rev`, атомарная перезапись при уплотнении.",
+  "invariants": [
+    "Одна строка — одно событие; `rev` — 12 hex SHA-256 строки.",
+    "Уплотнение сохраняет исходные `rev`."
+  ],
+  "gotchas": [
+    "`iter_events`/`read_events` молча пропускают битые строки; оборванную последнюю запись выявляет только `truncated_last_line`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

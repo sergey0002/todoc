@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-state-get",
+  "entity_type": "cli_command",
+  "title": "todoc state get",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "state",
+      "get"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "key",
+        "spellings": [
+          "key"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Прочитать переменную стейта (value: null — не установлена).",
+    "deprecated": false,
+    "sha256": "sha256:64ff2a1e1b3bd4c99dac1a4e28852a3d0ef828b7be2951361688acceee83bc4f"
+  },
+  "purpose": "Прочитать переменную агентского стейта сессии.",
+  "examples": [],
+  "relations": []
+}

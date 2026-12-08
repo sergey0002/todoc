@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-types-metadata",
+  "entity_type": "cli_command",
+  "title": "todoc types metadata",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "types",
+      "metadata"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": 50,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "output",
+      "roots",
+      "session_id"
+    ],
+    "help": "Preview adoption of the common document metadata schema.",
+    "deprecated": false,
+    "sha256": "sha256:13527a0c1b0c165a3745b84b50325b0e5675e34b06ee38e66ec6897f7301d8dd"
+  },
+  "purpose": "Предпросмотреть подключение общей схемы метаданных документов.",
+  "examples": [],
+  "relations": []
+}

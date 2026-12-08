@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-published-examples",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_published_examples.py",
+  "facts": {
+    "path": "tests/unit/test_published_examples.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:fcbab2de0e3bc5ecb4eab590ca2192b1dc99109f8beae24d48a2ad0af7e08210"
+  },
+  "relations": []
+}

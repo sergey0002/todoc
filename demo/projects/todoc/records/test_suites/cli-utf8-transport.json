@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-utf8-transport",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_utf8_transport.py",
+  "facts": {
+    "path": "tests/cli/test_utf8_transport.py",
+    "test_count": 5,
+    "imports_internal": [
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:4bf84b46b9ed31347b29fb3fd52c7de6ce3e409ec603fc5e59a5d71e3ed88b42"
+  },
+  "relations": []
+}

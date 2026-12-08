@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-skills-tree",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_skills_tree.py",
+  "facts": {
+    "path": "tests/cli/test_cli_skills_tree.py",
+    "test_count": 11,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:ff4ea9e3085b45abf0095e71565bde64a55e6719c074a280de48bfec1cde202c"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-skills-001"
+      }
+    }
+  ]
+}

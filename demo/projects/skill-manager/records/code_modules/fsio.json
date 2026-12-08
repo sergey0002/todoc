@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-fsio",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/fsio.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/fsio.py",
+    "loc": 51,
+    "sha256": "sha256:a9877d59b5e6a213d89dbb1e9ecb4d4c0ab9648da9f65521faa41f74bf712ac8",
+    "public_symbols": [
+      "atomic_write",
+      "read_verified"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-paths"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_read.py"
+    ],
+    "docstring": "Verified reads and atomic writes."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:<project>-<slug>",
+  "entity_type": "diagnostic_code",
+  "title": null,
+  "program": "todoc",
+  "facts": {},
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

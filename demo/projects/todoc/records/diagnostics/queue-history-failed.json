@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-queue-history-failed",
+  "entity_type": "diagnostic_code",
+  "title": "queue.history_failed",
+  "program": "todoc",
+  "facts": {
+    "code": "queue.history_failed",
+    "family": "queue",
+    "hint": "Событие истории не записано; файл очереди восстановлен до прежних байтов (committed=false). Проверьте .todoc/history и повторите preview/apply.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [],
+    "in_catalogue": true
+  },
+  "cause": "Событие истории не записалось; файл очереди восстановлен.",
+  "fix": "Событие истории не записано; файл очереди восстановлен до прежних байтов (committed=false). Проверьте .todoc/history и повторите preview/apply.",
+  "relations": []
+}

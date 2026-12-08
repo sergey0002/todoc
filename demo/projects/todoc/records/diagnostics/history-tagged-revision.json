@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-tagged-revision",
+  "entity_type": "diagnostic_code",
+  "title": "history.tagged_revision",
+  "program": "todoc",
+  "facts": {
+    "code": "history.tagged_revision",
+    "family": "history",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Очистка удалила бы ревизии, на которые указывают метки истории.",
+  "fix": "Снимите метки или сузьте план `history gc`.",
+  "relations": []
+}

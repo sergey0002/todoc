@@ -1,0 +1,13 @@
+{
+  "id": "left.entities.relationTypes",
+  "slot": "left",
+  "title": "Типы связей",
+  "kind": "types",
+  "order": 60,
+  "params": [
+    {
+      "name": "kind",
+      "default": "relation_type"
+    }
+  ]
+}

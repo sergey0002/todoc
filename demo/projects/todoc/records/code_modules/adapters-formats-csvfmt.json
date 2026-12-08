@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-adapters-formats-csvfmt",
+  "entity_type": "code_module",
+  "title": "src/todoc/adapters/formats/csvfmt.py",
+  "layer": "adapters",
+  "facts": {
+    "path": "src/todoc/adapters/formats/csvfmt.py",
+    "loc": 63,
+    "sha256": "sha256:c0e118ebc809ca581ed1ae12783fc2691e734e0de913b1d01309f72291054717",
+    "public_symbols": [
+      "CsvDoc",
+      "parse_csv"
+    ],
+    "imports_internal": [],
+    "test_files": [
+      "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_csv_json.py"
+    ],
+    "docstring": "CSV adapter: explicit dialect, header/width checks, row locations."
+  },
+  "responsibility": "Разбор CSV с явным диалектом: проверка заголовка и ширины строк, координаты строк для диагностик.",
+  "invariants": [
+    "Каждая строка проверяется на ширину заголовка."
+  ],
+  "gotchas": [
+    "Диалект не угадывается: нестандартный разделитель даст ошибки разбора."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-formats"
+      }
+    }
+  ]
+}

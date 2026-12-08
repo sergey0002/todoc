@@ -10,7 +10,7 @@ def test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file() -> No
         (REPO_ROOT / "demo" / ".todoc" / "entity_types").iterdir()
     )
     type_dirs = [d for d in type_dirs if d.is_dir()]
-    assert len(type_dirs) == 60  # + agent_flow (plan agent-flows, task 2) + agentflow_doc (after-plan touch-ups)
+    assert len(type_dirs) == 74  # + agent_flow, agentflow_doc; + 12 code documentation types (plan code-documentation-sdd, wave 1); + change_proposal, change_tasks (BUG-113)
 
     offenders: list[str] = []
     for tdir in type_dirs:
@@ -28,14 +28,14 @@ def test_rules_contracts_and_skills_reference_todoc_sync_without_patch_file_mand
     for rel in (
         "AGENTS.md",
         "SKILL.md",
-        "demo/skill/SKILL.md",
-        "demo/notes/agent-contract.md",
-        "demo/skills/docs/todoc-docs/SKILL.md",
-        "demo/skills/process/todoc-capture/SKILL.md",
-        "demo/skills/process/todoc-plan/SKILL.md",
-        "demo/skills/process/todoc-execute/SKILL.md",
-        "demo/skill/doc-flow-capture/SKILL.md",
-        "demo/skill/doc-spec-write/SKILL.md",
+        "demo/projects/core/harness/skill/SKILL.md",
+        "demo/projects/todoc/references/agent-contract.md",
+        "demo/projects/core/harness/skills/docs/todoc-docs/SKILL.md",
+        "demo/projects/core/harness/skills/process/todoc-capture/SKILL.md",
+        "demo/projects/core/harness/skills/process/todoc-plan/SKILL.md",
+        "demo/projects/core/harness/skills/process/todoc-execute/SKILL.md",
+        "demo/projects/core/harness/skill/doc-flow-capture/SKILL.md",
+        "demo/projects/core/harness/skill/doc-spec-write/SKILL.md",
     ):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         assert "todoc sync" in text, f"{rel} must document todoc sync"
@@ -43,7 +43,7 @@ def test_rules_contracts_and_skills_reference_todoc_sync_without_patch_file_mand
 
 def test_agent_contract_mentions_project_start() -> None:
     """Plan multi-project task 18: the session starts with the project window."""
-    text = (REPO_ROOT / "demo" / "notes" / "agent-contract.md").read_text(encoding="utf-8")
+    text = (REPO_ROOT / "demo" / "projects" / "todoc" / "references" / "agent-contract.md").read_text(encoding="utf-8")
     assert "todoc project show" in text
     assert "result.groups" in text
     for needle in ("project.core_readonly", "migrate-flat", "note:billing-", "projects/core/"):
@@ -51,7 +51,7 @@ def test_agent_contract_mentions_project_start() -> None:
 
 
 def test_home_mentions_projects_layout() -> None:
-    text = (REPO_ROOT / "demo" / "HOME.md").read_text(encoding="utf-8")
+    text = (REPO_ROOT / "demo" / "projects" / "todoc" / "HOME.md").read_text(encoding="utf-8")
     assert "projects/<slug>" in text
     assert "migrate-flat" in text
 

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folderize-plan-stale",
+  "entity_type": "diagnostic_code",
+  "title": "folderize.plan_stale",
+  "program": "todoc",
+  "facts": {
+    "code": "folderize.plan_stale",
+    "family": "folderize",
+    "hint": "Корпус изменился после предпросмотра (или сменилась дата). Запросите новый предпросмотр todoc folderize и примените его свежий plan_hash.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:plan/folderize-implementation.md"
+    ],
+    "emitted_in": [
+      "src/todoc/application/folderize.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Корпус или дата изменились после предпросмотра `folderize`.",
+  "fix": "Корпус изменился после предпросмотра (или сменилась дата). Запросите новый предпросмотр todoc folderize и примените его свежий plan_hash.",
+  "relations": []
+}

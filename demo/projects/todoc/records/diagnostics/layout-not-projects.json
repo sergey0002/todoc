@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-layout-not-projects",
+  "entity_type": "diagnostic_code",
+  "title": "layout.not_projects",
+  "program": "todoc",
+  "facts": {
+    "code": "layout.not_projects",
+    "family": "layout",
+    "hint": "Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_scope.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Команде нужны проекты, а датасет плоский.",
+  "fix": "Датасет плоский: проектов нет. Создайте первый проект (todoc project init <slug>) или перенесите датасет (todoc project migrate-flat).",
+  "relations": []
+}

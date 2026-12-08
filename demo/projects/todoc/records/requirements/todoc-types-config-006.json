@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-types-config-006",
+  "entity_type": "requirement",
+  "title": "req-006: общая схема метаданных",
+  "capability": "capability:todoc-types-config",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/types-config/spec.md",
+  "source_anchor": "requirement-req-006-общая-схема-метаданных",
+  "statement": "Общая JSON Schema `.todoc/document-metadata.schema.json` и схема типа SHALL проверять front matter Markdown и `/meta` JSON-документов; значения YAML-lite нормализуются по объявленным типам.",
+  "acceptance": [
+    "test_common_schema_reports_invalid_definition_and_disables_remote_references, test_metadata_schema_requires_object_and_reports_escaped_nested_pointer, test_docs_new_checks_attributes_without_common_schema"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-types-config"
+      }
+    }
+  ]
+}

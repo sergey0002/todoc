@@ -1,0 +1,70 @@
+{
+  "id": "tags list",
+  "argv": [
+    "tags",
+    "list"
+  ],
+  "title": "tags list",
+  "description": "Tag catalog: each tag with counts of documents, records, folders and JSON",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--match",
+      "label": "match",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--sort",
+      "label": "sort",
+      "type": "text",
+      "required": false,
+      "default": "count",
+      "choices": [
+        "count",
+        "tag"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "text",
+      "required": false,
+      "default": "200; 1<=x<=1000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

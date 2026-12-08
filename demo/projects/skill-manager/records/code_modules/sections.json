@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-sections",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/sections.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/sections.py",
+    "loc": 76,
+    "sha256": "sha256:962fdba2f290e9c008253200cc6c0434a1eaadfec7cf0a766440c4ce8e748b54",
+    "public_symbols": [
+      "load_section_meta"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-model"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_place_index.py",
+      "packages/skill-manager/tests/test_tree_router.py"
+    ],
+    "docstring": "Section metadata of a standalone vault: a lenient subset of ``.config.json``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

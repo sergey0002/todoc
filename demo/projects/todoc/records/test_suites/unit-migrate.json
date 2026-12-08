@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-migrate",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_migrate.py",
+  "facts": {
+    "path": "tests/unit/test_migrate.py",
+    "test_count": 22,
+    "imports_internal": [
+      "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-application-history",
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-migrate",
+      "code_module:todoc-application-project-scope",
+      "code_module:todoc-application-source-commit",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-config",
+      "code_module:todoc-errors",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:5f92235c8462b4e907fb7d2a38142098528b050fb6d44c2cea581906901633d3"
+  },
+  "relations": []
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:skill-manager-variant-activate",
+  "entity_type": "cli_command",
+  "title": "skill-manager variant activate",
+  "program": "skill-manager",
+  "facts": {
+    "argv": [
+      "skill-manager",
+      "variant",
+      "activate"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "vault",
+        "spellings": [
+          "--vault"
+        ],
+        "kind": "option",
+        "type": "directory",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Vault root (env SKILL_MANAGER_VAULT)."
+      },
+      {
+        "name": "spec",
+        "spellings": [
+          "spec"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "apply_",
+        "spellings": [
+          "--apply"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Write; without it only the plan is shown."
+      },
+      {
+        "name": "if_hash",
+        "spellings": [
+          "--if-hash"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Apply only if the plan still has this hash."
+      }
+    ],
+    "common_options": [],
+    "help": "Make SKILL@LABEL the variant `project` mounts (LABEL main: the vault folder).",
+    "deprecated": false,
+    "sha256": "sha256:8568a7568d876279c886b069654157fd9fe6f548e16f5a8da8bd4ad615d94af6"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

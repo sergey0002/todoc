@@ -1,0 +1,39 @@
+{
+  "id": "types prompt",
+  "argv": [
+    "types",
+    "prompt"
+  ],
+  "title": "types prompt",
+  "description": "Starter prompt of a type for one CRUD operation (read/create/edit/delete).",
+  "kind": "read",
+  "window": false,
+  "options": [
+    {
+      "name": "--kind",
+      "label": "kind",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": [
+        "doc_type",
+        "entity_type"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--op",
+      "label": "op",
+      "type": "text",
+      "required": false,
+      "default": "create",
+      "choices": [
+        "read",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "choices_from": null
+    }
+  ]
+}

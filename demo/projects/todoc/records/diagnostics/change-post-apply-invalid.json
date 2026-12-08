@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-change-post-apply-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "change.post_apply_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "change.post_apply_invalid",
+    "family": "change",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/changes.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "После пробного применения (или отката) документ не прошёл валидацию; файлы возвращены в исходное состояние.",
+  "fix": "Исправьте дельту по диагностике (обязательные разделы, front matter) и повторите `change validate`.",
+  "relations": []
+}

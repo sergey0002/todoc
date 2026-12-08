@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-variants",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/variants.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/variants.py",
+    "loc": 121,
+    "sha256": "sha256:ad467cd7559ed025be218d243fe11a36c6b6feb7caceb91bce4c6d2688134055",
+    "public_symbols": [
+      "VariantPlan",
+      "apply_variant_add",
+      "check_label",
+      "list_variants",
+      "plan_variant_add",
+      "resolve_variant_path",
+      "variant_info",
+      "variant_rel"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-frontmatter",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-paths",
+      "code_module:skill-manager-scan"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py",
+      "packages/skill-manager/tests/test_state.py"
+    ],
+    "docstring": "Skill variants: ``<vault>/.skill-manager/variants/<skill>@<label>/``."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

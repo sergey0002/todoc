@@ -60,7 +60,7 @@
     },
     "source_path": {
       "type": "string",
-      "pattern": "^glossary/[a-z0-9][a-z0-9-]*\\.md$"
+      "pattern": "^(projects/[a-z0-9][a-z0-9-]*/)?glossary/[a-z0-9][a-z0-9-]*\\.md$"
     },
     "artifacts": {
       "type": "array",

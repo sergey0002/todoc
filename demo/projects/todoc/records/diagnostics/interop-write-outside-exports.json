@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-write-outside-exports",
+  "entity_type": "diagnostic_code",
+  "title": "interop.write_outside_exports",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.write_outside_exports",
+    "family": "interop",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`--write` указывает за пределы `exports/` (или `projects/<slug>/exports/`).",
+  "fix": "Пишите экспорт в `exports/…` или `projects/<slug>/exports/…`.",
+  "relations": []
+}

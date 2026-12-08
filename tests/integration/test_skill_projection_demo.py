@@ -11,7 +11,7 @@ from pathlib import Path
 
 from skill_manager import apply_project, plan_project
 
-DEMO_SKILLS = Path(__file__).resolve().parents[2] / "demo" / "skills"
+DEMO_SKILLS = Path(__file__).resolve().parents[2] / "demo" / "projects" / "core" / "harness" / "skills"
 
 
 def _project(tmp_path: Path) -> tuple[Path, Path]:

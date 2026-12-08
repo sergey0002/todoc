@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:session-mining-init",
+  "entity_type": "code_module",
+  "title": "packages/session-mining/src/session_mining/__init__.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/session-mining/src/session_mining/__init__.py",
+    "loc": 10,
+    "sha256": "sha256:35f75b5dc8c3ea85d821bf1eda3ccfb6f18913212155cbf40c0d30f677a1b4bf",
+    "public_symbols": [],
+    "imports_internal": [],
+    "test_files": [
+      "packages/session-mining/tests/test_cli.py",
+      "packages/session-mining/tests/test_markers.py"
+    ],
+    "docstring": "session-mining: mining of AI agent sessions."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

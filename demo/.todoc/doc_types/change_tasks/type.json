@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "type_id": "change_tasks",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Список задач изменения (tasks.md в changes/<slug>/): пункты - [ ] / - [x], которые считает change verify. Создаётся командой change open; не для планов (plan) и бэклога (tasks/).",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Суть"
+  ],
+  "prompts": {
+    "read": "prompts/read.md",
+    "create": "prompts/create.md",
+    "edit": "prompts/edit.md",
+    "delete": "prompts/delete.md"
+  }
+}

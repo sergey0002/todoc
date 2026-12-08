@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:<project>-<slug>",
+  "entity_type": "code_module",
+  "title": null,
+  "layer": null,
+  "facts": {},
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

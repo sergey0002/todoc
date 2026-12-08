@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-unsupported-op",
+  "entity_type": "diagnostic_code",
+  "title": "plan.unsupported_op",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.unsupported_op",
+    "family": "plan",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/sdk/session.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Операция плана не поддерживается применением.",
+  "fix": "Обновите todoc или постройте план поддерживаемыми командами.",
+  "relations": []
+}

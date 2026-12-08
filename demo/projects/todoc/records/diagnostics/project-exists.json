@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-project-exists",
+  "entity_type": "diagnostic_code",
+  "title": "project.exists",
+  "program": "todoc",
+  "facts": {
+    "code": "project.exists",
+    "family": "project",
+    "hint": "Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/project_admin.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Проект с таким slug уже существует.",
+  "fix": "Проект уже существует: init только создаёт. Откройте его HOME.md или выберите другой slug.",
+  "relations": []
+}

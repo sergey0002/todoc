@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-file-unsupported",
+  "entity_type": "diagnostic_code",
+  "title": "file.unsupported",
+  "program": "todoc",
+  "facts": {
+    "code": "file.unsupported",
+    "family": "file",
+    "hint": "Проверьте ограничения размера и формат файла из диагностики.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/read.py",
+      "src/todoc/application/validator.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Файл больше лимита или формат не поддерживается.",
+  "fix": "Проверьте ограничения размера и формат файла из диагностики.",
+  "relations": []
+}

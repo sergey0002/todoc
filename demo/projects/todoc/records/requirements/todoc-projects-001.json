@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-projects-001",
+  "entity_type": "requirement",
+  "title": "req-001: раскладка определяется папкой `projects/`",
+  "capability": "capability:todoc-projects",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/projects/spec.md",
+  "source_anchor": "requirement-req-001-раскладка-определяется-папкой-projects",
+  "statement": "Система SHALL считать датасет мульти-проектным (`layout: projects`), если в корне есть папка `projects/` или `dataset.json` явно задаёт раскладку; иначе — плоским (`legacy_flat`), и флаги окна на плоском датасете не меняют вывод.",
+  "acceptance": [
+    "`test_layout_detects_projects_dir`, `test_explicit_dataset_layout_wins`, `test_flat_dataset_output_has_no_scope_fields`."
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-projects"
+      }
+    }
+  ]
+}

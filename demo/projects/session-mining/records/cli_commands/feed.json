@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:session-mining-feed",
+  "entity_type": "cli_command",
+  "title": "session-mining feed",
+  "program": "session-mining",
+  "facts": {
+    "argv": [
+      "session-mining",
+      "feed"
+    ],
+    "effect": null,
+    "scope": null,
+    "formats": [],
+    "parameters": [
+      {
+        "name": "session",
+        "spellings": [
+          "session"
+        ],
+        "kind": "argument",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": null
+      },
+      {
+        "name": "budget",
+        "spellings": [
+          "--budget"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Token budget (config feed.budget_tokens)."
+      },
+      {
+        "name": "text",
+        "spellings": [
+          "--text"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Human-readable output instead of JSON."
+      }
+    ],
+    "common_options": [],
+    "help": "Compact feed for an analysing model → out/<session>/feed.json.",
+    "deprecated": false,
+    "sha256": "sha256:0d06faac0a68bc3197e1a7347f66b0c4140478e27d8d919c75c1f5fd5715dc47"
+  },
+  "purpose": null,
+  "examples": [],
+  "relations": []
+}

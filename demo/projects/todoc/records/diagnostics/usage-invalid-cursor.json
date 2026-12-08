@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-usage-invalid-cursor",
+  "entity_type": "diagnostic_code",
+  "title": "usage.invalid_cursor",
+  "program": "todoc",
+  "facts": {
+    "code": "usage.invalid_cursor",
+    "family": "usage",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "`--cursor` не неотрицательное целое.",
+  "fix": "Передайте `next_cursor` из предыдущего ответа.",
+  "relations": []
+}

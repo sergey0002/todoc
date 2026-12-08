@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:skill-manager-evals",
+  "entity_type": "code_module",
+  "title": "packages/skill-manager/src/skill_manager/evals.py",
+  "layer": "root",
+  "facts": {
+    "path": "packages/skill-manager/src/skill_manager/evals.py",
+    "loc": 481,
+    "sha256": "sha256:1439523300cf000656cc9887f8b25d799d6bb59b2a4d708c6209e8b3f6524f84",
+    "public_symbols": [
+      "EvalCase",
+      "EvalSet",
+      "ExportPlan",
+      "ImportPlan",
+      "TriggerCase",
+      "apply_export",
+      "apply_import",
+      "check_evals",
+      "load_evals",
+      "plan_export",
+      "plan_import",
+      "recommend",
+      "to_yaml"
+    ],
+    "imports_internal": [
+      "code_module:skill-manager-errors",
+      "code_module:skill-manager-fsio",
+      "code_module:skill-manager-hashing",
+      "code_module:skill-manager-install",
+      "code_module:skill-manager-model",
+      "code_module:skill-manager-paths",
+      "code_module:skill-manager-profile",
+      "code_module:skill-manager-scan",
+      "code_module:skill-manager-variants"
+    ],
+    "test_files": [
+      "packages/skill-manager/tests/test_evals.py"
+    ],
+    "docstring": "Evaluation layer without an agent runner: check test sets, export them to external runners, import reports."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

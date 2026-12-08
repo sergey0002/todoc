@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-skills",
+  "entity_type": "capability",
+  "title": "скилы и хранилище скилов",
+  "spec_path": "projects/todoc/specs/skills/spec.md",
+  "summary": "skills tree/read/attach/import через адаптер к пакету skill-manager, слои проектов, мьют через !, каскад глубины.",
+  "relations": []
+}
