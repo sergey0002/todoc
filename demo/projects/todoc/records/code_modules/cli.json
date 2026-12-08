@@ -216,6 +216,7 @@
       "tests/cli/test_cli_history.py",
       "tests/cli/test_cli_interop.py",
       "tests/cli/test_cli_placement.py",
+      "tests/cli/test_cli_plan_folder.py",
       "tests/cli/test_cli_project.py",
       "tests/cli/test_cli_queues.py",
       "tests/cli/test_cli_reanchor.py",

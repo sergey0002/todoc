@@ -21,7 +21,7 @@ from todoc.application.storage import (
 )
 from todoc.application import temporal
 from todoc.application.project_scope import dataset_layout
-from todoc.application.placement import placement_diagnostics
+from todoc.application.placement import main_doc_types, placement_diagnostics
 from todoc.application.validator import build_mentions, stable_id, validate_dataset, validate_relations
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
@@ -120,10 +120,14 @@ class DatasetContext:
             })
 
         folders: list[dict[str, Any]] = []
+        # Folder type by its same-named main document (wave 18): documents are typed first, no cycle.
+        mains = main_doc_types((f.rel_path for f in scanned_folders),
+                               {path: str(info.get("doc_type", "unknown")) for path, info in doc_info.items()})
         for folder in scanned_folders:
             basename = Path(folder.rel_path).name if folder.rel_path != "." else self.root.name
             dir_type, source, conflicts = resolve_type(
-                self.dir_rules, folder.rel_path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown"
+                self.dir_rules, folder.rel_path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown",
+                main_doc_type=mains.get(folder.rel_path),
             )
             for conflict_id in conflicts:
                 diags.append({
@@ -198,6 +202,23 @@ class DatasetContext:
         diag_dicts = [d.to_dict() if hasattr(d, "to_dict") else d for d in diags]
         return folders, documents, records, relations, diag_dicts
 
+    def main_doc_type(self, folder: str) -> str | None:
+        """doc_type of ``<folder>/<basename>.md`` resolved from its front matter, ``None`` without a main file."""
+        if folder in ("", "."):
+            return None
+        rel = f"{folder}/{PurePosixPath(folder).name}.md"
+        target = self.root / rel
+        if not target.is_file():
+            return None
+        try:
+            text = target.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return None
+        from todoc.adapters.formats.markdown import parse_markdown
+        front_matter = parse_markdown(text).front_matter
+        return resolve_type(self.doc_rules, rel, PurePosixPath(rel).name, front_matter or None, "doc_type", {},
+                            "unknown")[0]
+
     def placement_preview(self, rel_path: str, doc_type: str | None, *, file_format: str = "markdown") -> list[dict[str, Any]]:
         """Placement warning for a document about to be written at ``rel_path`` (``docs new`` preview).
 
@@ -215,7 +236,8 @@ class DatasetContext:
         folders = []
         for path in sorted(paths):
             basename = Path(path).name if path != "." else self.root.name
-            dir_type = resolve_type(self.dir_rules, path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown")[0]
+            dir_type = resolve_type(self.dir_rules, path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown",
+                                    main_doc_type=self.main_doc_type(path))[0]
             folders.append({"path": path, "dir_type": dir_type})
         folder_types = {f["path"]: f["dir_type"] for f in folders}
         document = {"path": rel_path, "format": file_format, "attributes": {"doc_type": doc_type},

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-plan-folder",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_plan_folder.py",
+  "facts": {
+    "path": "tests/cli/test_cli_plan_folder.py",
+    "test_count": 9,
+    "imports_internal": [
+      "code_module:todoc-application-placement",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:7a7a908d1a785458379e768495fd06c10c660e72c78e3eef42be65969cd78ecc"
+  },
+  "relations": []
+}

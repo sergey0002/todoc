@@ -72,6 +72,10 @@ def default_directory_rules() -> dict[str, Any]:
             {"id": "reserved-ideas", "match": {"kind": "directory", "basename": "ideas"}, "assign": {"dir_type": "idea"}, "priority": 100},
             {"id": "reserved-audits", "match": {"kind": "directory", "basename": "audits"}, "assign": {"dir_type": "audit"}, "priority": 100},
             {"id": "reserved-notes", "match": {"kind": "directory", "basename": "notes"}, "assign": {"dir_type": "notes"}, "priority": 100},
+            # Wave 18 (§4.17.1, §4.19): a folder whose same-named main file is a plan is a plan folder.
+            {"id": "default-plan-folder", "match": {"kind": "directory", "main_doc_type": "plan"}, "assign": {"dir_type": "plan_folder"}, "priority": 100},
+            {"id": "default-tasks", "match": {"kind": "directory", "basename": "tasks"}, "assign": {"dir_type": "tasks"}, "priority": 100},
+            {"id": "default-agents", "match": {"kind": "directory", "glob": "**/harness/agents"}, "assign": {"dir_type": "agents"}, "priority": 100},
             # Root-only: masks starting with the container are never project-relative.
             {"id": "reserved-projects", "match": {"kind": "directory", "glob": "projects"}, "assign": {"dir_type": "projects"}, "priority": 100},
             {"id": "projects-subdirs", "match": {"kind": "directory", "glob": "projects/*"}, "assign": {"dir_type": "project"}, "priority": 110},
@@ -94,6 +98,11 @@ DIR_TYPE_DESCRIPTIONS: dict[str, str] = {
     "research": "Research (.research/): what is known from outside. Only research_report, research_note and "
                 "competitive_analysis.",
     "audit": "Audits (audits/ at any depth): does the fact match the code. Only audit_report.",
+    "plan_folder": "Plan folder plan/<slug>/: the folder of a plan whose same-named main file <slug>.md is a plan. "
+                   "Plan, one task_context, research, audits and notes; task records live in tasks/.",
+    "tasks": "Tasks (tasks/ at any depth): task records, one JSON file per task; in a plan folder — the plan's tasks.",
+    "agents": "Subagent roles (harness/agents/): one agent_role document per role; a project overrides a core role "
+              "with a file of the same name.",
 }
 
 #: Layer restrictions written into fresh datasets (plan agent-friendly-product-spec §4.3, П1).
@@ -105,6 +114,8 @@ DEFAULT_ALLOWED_DOC_TYPES: dict[str, list[str]] = {
     "notes": ["note"],
     "research": ["research_report", "research_note", "competitive_analysis"],
     "audit": ["audit_report"],
+    "plan_folder": ["plan", "task_context", "research_report", "audit_report", "note"],
+    "agents": ["agent_role"],
 }
 
 
@@ -244,7 +255,7 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
     )
 
     for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive",
-                    "projects", "project", "idea", "audit", "notes"):
+                    "projects", "project", "idea", "audit", "notes", "plan_folder", "tasks", "agents"):
         d = todoc_dir / "dir_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
         allowed = DEFAULT_ALLOWED_DOC_TYPES.get(type_id)

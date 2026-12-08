@@ -5,12 +5,12 @@
   "title": "tests/unit/test_placement.py",
   "facts": {
     "path": "tests/unit/test_placement.py",
-    "test_count": 13,
+    "test_count": 14,
     "imports_internal": [
       "code_module:todoc-application-placement",
       "code_module:todoc-typing-system-descriptors"
     ],
-    "sha256": "sha256:79a9f01b8db373708fd88856c4189e2f10dfbc295cadbf0495c4cb07809d6ec8"
+    "sha256": "sha256:d6d722a278d078644da293d4cae218f934a5fd9c9f851e43d49211d1fb7ec655"
   },
   "relations": []
 }

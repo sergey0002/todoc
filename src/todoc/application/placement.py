@@ -31,6 +31,19 @@ def allowed_doc_types(dir_types: Mapping[str, dict[str, Any]], dir_type: str) ->
     return tuple(str(item) for item in allowed)
 
 
+def main_doc_types(folder_paths: Iterable[str], doc_types: Mapping[str, str]) -> dict[str, str]:
+    """``folder -> doc_type`` of its same-named main file ``<folder>/<basename>.md`` (only folders that have one)."""
+    out: dict[str, str] = {}
+    for folder in folder_paths:
+        if folder in ("", "."):
+            continue
+        main = f"{folder}/{PurePosixPath(folder).name}.md"
+        doc_type = doc_types.get(main)
+        if doc_type is not None:
+            out[folder] = doc_type
+    return out
+
+
 def _project_prefix(path: str) -> str:
     parts = PurePosixPath(path).parts
     if len(parts) >= 2 and parts[0] == "projects":

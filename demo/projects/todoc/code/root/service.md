@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:ccb5e84e93a9225e4d206f09c8ed7b8976685f3675a9cec6ebc23e9a94552f3b"]
+derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:bb167da705a695e70ad196ca9e2b45b0096e2883123c4a09d6c2de9e1d353a58"]
 ---
 
 # Модуль `todoc.service`
@@ -30,12 +30,13 @@ derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:c
 - `resolve_roots`
 - `todoc_root_is_used` — True when the process resolves DATA_ROOT via the deprecated ``TODOC_ROOT``.
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.application.action_log`](../../code/application/action-log.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.config`](../../code/root/config.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.action_log`](../../code/application/action-log.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.config`](../../code/root/config.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
 
 ## Инварианты
 
 - Индекс публикуется из живых файлов; изменение файла во время чтения — `read.changed`.
 - Эффективный `dir_type` — ближайший предок с известным типом.
+- Вид папки по главному файлу (волна 18): полный обход берёт вид одноимённого `<папка>/<имя>.md` из уже разобранных документов (`placement.main_doc_types`), а `placement_preview` и `DatasetContext.main_doc_type` читают шапку главного файла с диска; нечитаемый файл — вида нет.
 
 ## Подводные камни
 

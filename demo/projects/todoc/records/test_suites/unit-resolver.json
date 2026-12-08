@@ -5,11 +5,11 @@
   "title": "tests/unit/test_resolver.py",
   "facts": {
     "path": "tests/unit/test_resolver.py",
-    "test_count": 17,
+    "test_count": 28,
     "imports_internal": [
       "code_module:todoc-typing-system-resolver"
     ],
-    "sha256": "sha256:20d4d00dc2808cb72eb5b90ecca7658f253ace020b53c10bcf746d9e958b073a"
+    "sha256": "sha256:addf6486ef160791a184af6bf45e7fe5b5eb4c0270f1f2538cf381f5708f7527"
   },
   "relations": [
     {

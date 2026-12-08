@@ -142,3 +142,9 @@ def test_placement_code_has_hint() -> None:
     assert entry["hint"].strip()
     for skill in entry["skills"]:
         assert list((REPO_ROOT / "demo/projects/core/harness/skills").glob(f"**/{skill.split('/')[-1]}/SKILL.md"))
+
+
+def test_main_doc_types_only_same_named() -> None:
+    from todoc.application.placement import main_doc_types
+    doc_types = {"plan/x/x.md": "plan", "plan/y/z.md": "plan", "plan/w/w.json": "plan", "a.md": "note"}
+    assert main_doc_types(["plan/x", "plan/y", "plan/w", "plan", "."], doc_types) == {"plan/x": "plan"}

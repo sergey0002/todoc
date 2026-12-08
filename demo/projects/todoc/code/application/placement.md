@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-placement.json#/facts@sha256:0c5b68a8129e2614a5b91875a00d4dcd0f3fe774377e88ec667339a4dd5c9a87"]
+derived_from: ["projects/todoc/records/code_modules/application-placement.json#/facts@sha256:b511f91f8645bbcc6314fb63ef96c2f3dad9448124794681f159b0239db6a84c"]
 ---
 
 # Модуль `todoc.application.placement`
@@ -27,6 +27,7 @@ derived_from: ["projects/todoc/records/code_modules/application-placement.json#/
 - `suggest_folder` — Nearest non-archived folder of the same project whose kind allows ``doc_type``.
 - `placement_diagnostics` — ``folder.doc_type_not_allowed`` for every document whose declared type its folder does not allow.
 - `blocking_errors` — Errors that make a writer refuse: everything except :data:`NON_BLOCKING_CODES`.
+- `main_doc_types` — ``folder -> doc_type`` of its same-named main file ``<folder>/<basename>.md`` (only folders that have one).
 
 Константы: `CODE` — сам код; `NON_BLOCKING_CODES` — коды, которые гейт и `validate` видят как
 ошибки, а писатели не считают блокирующими.
@@ -42,6 +43,7 @@ derived_from: ["projects/todoc/records/code_modules/application-placement.json#/
 
 - Подсказка переноса (`suggested_fixes[0].replacement`) берёт ближайшую неархивную папку того же проекта; если такой нет — сообщение называет виды папок, которые разрешают вид документа.
 - Новый код, который отказывает по ошибкам датасета, должен звать `blocking_errors`, иначе ручная раскладка заблокирует запись.
+- `main_doc_types` считает главным только `<папка>/<имя папки>.md`: `x/y.md` и `x/x.json` вид папки не задают (волна 18).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

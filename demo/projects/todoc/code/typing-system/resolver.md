@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:dd3b6ac2a1251fe4153476287342f45ea4027598856bd72c96de53227abcbc3a"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:37b4e4c0916668499ec33e97471bde9b8581862f8b4e2af7e88cef811e3d902f"]
 ---
 
 # Модуль `todoc.typing_system.resolver`
@@ -35,10 +35,12 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#
 
 - Порядок: hard-exclude → явное объявление → ближайшие локальные правила, затем правила датасета → умолчания зарезервированных имён → generic.
 - Внутри правил: точный путь → точное имя → маска; при равном приоритете побеждает маска с большим числом литеральных сегментов.
+- Правило папки `match.main_doc_type` (волна 18) совпадает, когда вид одноимённого главного файла папки равен значению; его специфичность `MAIN_DOC_TYPE_SPECIFICITY` = 150 — выше точного имени (100), ниже шапки (200). Вид главного файла передаёт вызывающий (`resolve_type(..., main_doc_type=...)`).
 
 ## Подводные камни
 
 - Равный результат от разных правил — ошибка: валидатор показывает её как `config.ambiguous_rule`.
+- `match.main_doc_type` не строка — правило молча не совпадает: проверки формы правил в `check-config` нет.
 - Зарезервированные имена (`RESERVED_DIR_TYPES`, в том числе `ideas`, `audits`, `notes`) действуют на любой глубине, включая `archive/`: новое имя меняет `dir_type` и там.
 
 ## Связи

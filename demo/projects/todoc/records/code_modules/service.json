@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/service.py",
-    "loc": 429,
-    "sha256": "sha256:f58abe078b73c30c13d6b7252dc8558695a1952231091a819998a3cc4c98b35f",
+    "loc": 451,
+    "sha256": "sha256:4b31d129d76b4504450a2276e65f16703b2708657cbb151bd916eb8839983ec7",
     "public_symbols": [
       "DatasetContext",
       "HistoryRecorder",
@@ -19,6 +19,7 @@
     "imports_internal": [
       "code_module:todoc-adapters-filesystem-ignore",
       "code_module:todoc-adapters-filesystem-scanner",
+      "code_module:todoc-adapters-formats-markdown",
       "code_module:todoc-application-action-log",
       "code_module:todoc-application-fingerprint",
       "code_module:todoc-application-history",
@@ -39,6 +40,7 @@
       "tests/cli/test_cli_changes.py",
       "tests/cli/test_cli_docs_move.py",
       "tests/cli/test_cli_final.py",
+      "tests/cli/test_cli_plan_folder.py",
       "tests/cli/test_cli_queues.py",
       "tests/cli/test_cli_trace.py",
       "tests/cli/test_unified_docs.py",

@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:7faf51c3755069311d421d37ddd7951e3470353ab3994a24d5e2ddbc95e96d90"]
+derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:f66110076bc83a2bb755280a01a7e48bba7ec45f21ecc984a30d0abfa79a5643"]
 ---
 
 # Модуль `todoc.config`
@@ -38,6 +38,7 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:7f
 - `init` создаёт только `.todoc/` и не сканирует и не двигает данные.
 - `init` по умолчанию — предпросмотр.
 - `init` пишет в описатели зарезервированных видов папок `allowed_doc_types` из `DEFAULT_ALLOWED_DOC_TYPES`; вид без списка не ограничен.
+- Волна 18: `init` добавляет правила `default-plan-folder` (папка с одноимённым главным планом → `plan_folder`), `default-tasks` (`tasks/` → `tasks`, без списка) и `default-agents` (`**/harness/agents` → `agents`, только `agent_role`).
 
 ## Подводные камни
 
