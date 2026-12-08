@@ -1073,6 +1073,26 @@ def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
 
 
+def probe_bug_127(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` of a document with a record twin ``records/documents/<stem>.json`` and a ``[[<stem>]]`` link."""
+    root = ctx.fresh("bug127")
+    _md(root / "a" / "x.md", '---\nid: doc:a/x.md\ntitle: "X"\n---\n\n# X\n')
+    _md(root / "b" / "hub.md", '---\nid: doc:b/hub.md\ntitle: "Hub"\n---\n\n# Hub\n\n[[x]]\n')
+    _md(root / "records" / "documents" / "x.json", json.dumps(
+        {"schema_version": 1, "record_id": "document:x", "entity_type": "document", "title": "X", "source_path": "a/x.md"}))
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md")
+    return (FIXED if code == 0 and not codes(body) else OPEN, f"docs move preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_129(ctx: Ctx) -> tuple[str, str]:
+    """A link after a code span broken across lines keeps its real line and a proven edit span."""
+    from todoc.adapters.formats.markdown import editable_link_spans
+    spans = editable_link_spans("a `x\ny` b\n[c](d.md)\n")
+    line, start = (spans[0].link.line, spans[0].destination_start) if spans else (None, None)
+    return (FIXED if line == 3 and start is not None else OPEN, f"link line={line} (real 3) destination_start={start}")
+
+
 def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
     """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
     root = ctx.base / "bug113"
@@ -1333,7 +1353,9 @@ def probe_registry() -> list[Probe]:
         Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
         Probe("BUG-127", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
-              manual("found 2026-12-07 moving notes/agent-contract.md; no automated probe yet")),
+              probe_bug_127),
+        Probe("BUG-129", "projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md", "any",
+              probe_bug_129),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
