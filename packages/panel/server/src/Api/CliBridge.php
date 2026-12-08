@@ -94,10 +94,20 @@ final class CliBridge
      * @param list<string> $argv команда без --apply/--preview
      * @return array<string, mixed>
      */
-    public function mutatePreview(array $argv): array
+    public function mutatePreview(array $argv, ?string $expectedHash = null): array
     {
         if ($this->readonly) {
             throw PanelException::readonly();
+        }
+        // CAS (D14): CLI не принимает --if-hash вместе с --save-plan, поэтому
+        // хэш проверяется на стороне панели — на preview и на apply (аудит 2026-12-08).
+        if ($expectedHash !== null && !$this->assertFreshHash($argv, $expectedHash)) {
+            throw new PanelException(
+                'panel.hash_mismatch',
+                'Хэш сущности изменился — перечитайте документ и повторите правку',
+                409,
+                'Обзор/редактор покажут актуальный текст; создайте preview заново',
+            );
         }
         $planFile = (string) tempnam(sys_get_temp_dir(), 'panel-plan-');
         $envelope = $this->run(
@@ -110,7 +120,9 @@ final class CliBridge
         }
         $this->tokenSeq += 1;
         $token = 'mut-' . $this->tokenSeq . '-' . bin2hex(random_bytes(4));
-        $this->pendingMutations[$token] = ['argv' => $argv, 'planFile' => $planFile];
+        $patchIndex = array_search('--patch-file', $argv, true);
+        $patchFile = is_int($patchIndex) ? ($argv[$patchIndex + 1] ?? null) : null;
+        $this->pendingMutations[$token] = ['argv' => $argv, 'planFile' => $planFile, 'expectedHash' => $expectedHash, 'patchFile' => $patchFile];
         $envelope['panel'] = ($envelope['panel'] ?? []) + ['token' => $token];
         return $envelope;
     }
@@ -134,6 +146,16 @@ final class CliBridge
             );
         }
         unset($this->pendingMutations[$token]);
+        $expectedHash = $pending['expectedHash'] ?? null;
+        if ($expectedHash !== null && !$this->assertFreshHash($pending['argv'], $expectedHash)) {
+            @unlink($pending['planFile']);
+            throw new PanelException(
+                'panel.hash_mismatch',
+                'Хэш сущности изменился между preview и apply — правка не применена',
+                409,
+                'Перечитайте документ, повторите правку и preview',
+            );
+        }
         $envelope = $this->run(
             ['plan', 'apply', '--plan-file', $pending['planFile']],
             ['window' => false, 'cache' => false],
@@ -141,8 +163,38 @@ final class CliBridge
         if (($envelope['ok'] ?? false) && $this->cache !== null) {
             $this->cache->clear();
         }
+        if (is_string($pending['patchFile'] ?? null) && is_file($pending['patchFile'])) {
+            @unlink($pending['patchFile']);
+        }
         @unlink($pending['planFile']);
         return $envelope;
+    }
+
+    /** CAS-проверка: текущий хэш сущности по --id из argv (null → нет данных,
+     *  проверка не блокирует — честная деградация). */
+    private function assertFreshHash(array $argv, string $expectedHash): bool
+    {
+        $current = $this->currentEntityHash($argv);
+        return $current === null || hash_equals($expectedHash, $current);
+    }
+
+    private function currentEntityHash(array $argv): ?string
+    {
+        $idIndex = array_search('--id', $argv, true);
+        $id = is_int($idIndex) ? ($argv[$idIndex + 1] ?? null) : null;
+        if (!is_string($id) || $id === '') {
+            return null;
+        }
+        $readArgv = ($argv[0] ?? '') === 'records'
+            ? ['records', 'read', '--id', $id]
+            : ['docs', 'read', '--id', $id, '--fields', 'hash'];
+        try {
+            $envelope = $this->run($readArgv, ['window' => true, 'cache' => false]);
+        } catch (PanelException) {
+            return null;
+        }
+        $hash = $envelope['data']['result']['hash'] ?? null;
+        return is_string($hash) && $hash !== '' ? $hash : null;
     }
 
     public function root(): string
@@ -366,6 +418,31 @@ final class CliBridge
     private function expectedCommand(array $full): string
     {
         $tokens = array_slice($full, count($this->cliCommand));
+        // plan apply повторяет команду из сохранённого плана (D14): конверт несёт
+        // meta.command повторённой команды — сверяем с планом, а не с «plan apply».
+        if (($tokens[0] ?? null) === 'plan' && ($tokens[1] ?? null) === 'apply') {
+            $planIndex = array_search('--plan-file', $tokens, true);
+            $planFile = is_int($planIndex) ? ($tokens[$planIndex + 1] ?? null) : null;
+            if (is_string($planFile) && $planFile !== '' && is_file($planFile)) {
+                $plan = json_decode((string) file_get_contents($planFile), true);
+                if (is_array($plan)) {
+                    $replay = is_array($plan['argv'] ?? null) ? $plan['argv'] : [];
+                    $command = [];
+                    foreach ($replay as $token) {
+                        if (!is_string($token) || ($token !== '' && $token[0] === '-')) {
+                            break;
+                        }
+                        $command[] = $token;
+                    }
+                    if ($command !== []) {
+                        return implode(' ', $command);
+                    }
+                    if (is_string($plan['command'] ?? null) && $plan['command'] !== '') {
+                        return $plan['command'];
+                    }
+                }
+            }
+        }
         $command = [];
         foreach ($tokens as $token) {
             if ($token !== '' && $token[0] === '-') {

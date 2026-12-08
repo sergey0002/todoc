@@ -2,7 +2,7 @@
   "id": "left.entities.tags",
   "slot": "left",
   "title": "Теги",
-  "kind": "placeholder",
+  "kind": "tags",
   "order": 120,
-  "description": "Подключается в W4+"
+  "description": "Теги с счётчиками; клик — подсказка docs list --tag в терминал (D16)"
 }

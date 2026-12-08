@@ -2,7 +2,7 @@
   "id": "left.entities.log",
   "slot": "left",
   "title": "Журнал",
-  "kind": "placeholder",
+  "kind": "history",
   "order": 100,
-  "description": "Подключается в W6"
+  "description": "Лента изменений (log) — глобальная или по выбранной сущности (T6)"
 }

@@ -2,7 +2,7 @@
   "id": "left.entities.flows",
   "slot": "left",
   "title": "Флоу",
-  "kind": "placeholder",
+  "kind": "flows",
   "order": 70,
-  "description": "Подключается в T11 (v1.5)"
+  "description": "Агентные флоу (records agent_flow) с шагом flows step (v1.5: без мутаций)"
 }

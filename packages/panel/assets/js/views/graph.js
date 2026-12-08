@@ -135,10 +135,12 @@ async function renderGraphBody(status, result, activeTypes, direction, applyDire
     bodyHost.append(note);
     return;
   }
+  // Вендор (аудит 2026-12-08): vis-network 10.1.5 ESM — самодостаточный бандл,
+  // именованные экспорты Network/DataSet; раньше файла не было и граф всегда
+  // уходил в табличный fallback.
   let vis = null;
   try {
-    await import('../vendor/vis-network.min.js');
-    vis = window.vis ?? null;
+    vis = await import('../vendor/vis-network.min.js');
   } catch {
     vis = null;
   }

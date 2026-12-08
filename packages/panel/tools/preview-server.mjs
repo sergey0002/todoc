@@ -57,6 +57,28 @@ let tokenSeq = 0;
 const pendingMutations = new Map();
 
 function expectedCommand(argv) {
+  // plan apply повторяет команду из сохранённого плана (D14): конверт несёт
+  // meta.command повторённой команды — сверяем с планом, а не с «plan apply».
+  if (argv[0] === 'plan' && argv[1] === 'apply') {
+    const idx = argv.indexOf('--plan-file');
+    const planFile = idx >= 0 ? argv[idx + 1] : null;
+    if (typeof planFile === 'string' && planFile !== '') {
+      try {
+        const plan = JSON.parse(readFileSync(planFile, 'utf8'));
+        const replay = Array.isArray(plan.argv) ? plan.argv : [];
+        const tokens = [];
+        for (const token of replay) {
+          if (typeof token !== 'string') break;
+          if (token.startsWith('-')) break;
+          tokens.push(token);
+        }
+        if (tokens.length > 0) return tokens.join(' ');
+        if (typeof plan.command === 'string' && plan.command !== '') return plan.command;
+      } catch {
+        /* план не читается — останется базовое имя, mismatch честно покажет */
+      }
+    }
+  }
   const tokens = [];
   for (const token of argv) {
     if (token.startsWith('-')) break;
@@ -697,12 +719,19 @@ function writePatchFile(patch) {
 }
 
 function mutateEnvelope(op, params, token) {
+  const expectedHash = typeof params?.['--if-hash'] === 'string' && params['--if-hash'] !== '' ? params['--if-hash'] : null;
+  delete params?.['--if-hash'];
   if (typeof token === 'string' && token !== '') return mutateApply(token);
-  return mutatePreview(buildOpArgv(op, params));
+  return mutatePreview(buildOpArgv(op, params), expectedHash);
 }
 
-function mutatePreview(argv) {
+function mutatePreview(argv, expectedHash = null) {
   if (READONLY) throw new PanelError('panel.readonly', 'Панель в read-only режиме', 403);
+  // CAS (D14): CLI не принимает --if-hash вместе с --save-plan — сверяем на панели.
+  if (expectedHash !== null && !assertFreshHash(argv, expectedHash)) {
+    throw new PanelError('panel.hash_mismatch', 'Хэш сущности изменился — перечитайте документ и повторите правку', 409,
+      'Обзор/редактор покажут актуальный текст; создайте preview заново');
+  }
   const dir = mkdtempSync(path.join(tmpdir(), 'panel-plan-'));
   const planFile = path.join(dir, 'plan.json');
   const envelope = bridgeRun([...argv, '--save-plan', planFile], { window: true });
@@ -712,7 +741,7 @@ function mutatePreview(argv) {
   }
   tokenSeq += 1;
   const token = `mut-${tokenSeq}-${randomBytes(4).toString('hex')}`;
-  pendingMutations.set(token, { planFile });
+  pendingMutations.set(token, { planFile, argv, expectedHash, patchFile: argv.includes('--patch-file') ? argv[argv.indexOf('--patch-file') + 1] : null });
   envelope.panel = { ...(envelope.panel ?? {}), token };
   return envelope;
 }
@@ -722,10 +751,39 @@ function mutateApply(token) {
   const pending = pendingMutations.get(token);
   if (!pending) throw new PanelError('panel.token_unknown', 'Токен не найден или уже применён', 409,
     'Preview одноразовый — пересоздайте его');
+  if (pending.expectedHash !== null && !assertFreshHash(pending.argv, pending.expectedHash)) {
+    unlinkSafe(pending.planFile);
+    pendingMutations.delete(token);
+    throw new PanelError('panel.hash_mismatch', 'Хэш сущности изменился между preview и apply — правка не применена', 409,
+      'Перечитайте документ, повторите правку и preview');
+  }
   const envelope = bridgeRun(['plan', 'apply', '--plan-file', pending.planFile], { window: true });
+  if (pending.patchFile) unlinkSafe(pending.patchFile);
   unlinkSafe(pending.planFile);
   pendingMutations.delete(token);
   return envelope;
+}
+
+function assertFreshHash(argv, expectedHash) {
+  const current = currentEntityHash(argv);
+  return current === null || current === expectedHash;
+}
+
+function currentEntityHash(argv) {
+  const idIndex = argv.indexOf('--id');
+  const id = idIndex >= 0 ? argv[idIndex + 1] : null;
+  if (typeof id !== 'string' || id === '') return null;
+  const readArgv = argv[0] === 'records'
+    ? ['records', 'read', '--id', id]
+    : ['docs', 'read', '--id', id, '--fields', 'hash'];
+  let envelope;
+  try {
+    envelope = bridgeRun(readArgv, { window: true });
+  } catch {
+    return null;
+  }
+  const hash = envelope?.data?.result?.hash;
+  return typeof hash === 'string' && hash !== '' ? hash : null;
 }
 
 function unlinkSafe(file) {
@@ -759,11 +817,15 @@ function rpcEnvelope(body) {
       params['--patch-file'] = patchFile;
     }
     try {
-      return mutateEnvelope(op, params, token);
-    } finally {
+      const envelope = mutateEnvelope(op, params, token);
+      // Патч-файл НЕ удаляем после preview: сохранённый план повторяет argv с
+      // --patch-file, apply перечитывает его. Удалит mutateApply (аудит 2026-12-08).
+      return envelope;
+    } catch (error) {
       if (patchFile) {
         try { unlinkSafe(patchFile); } catch { /* temp */ }
       }
+      throw error;
     }
   }
   const argv = buildOpArgv(op, params);
@@ -809,6 +871,7 @@ function sendFile(res, filePath, status = 200) {
   res.writeHead(status, {
     'Content-Type': MIME[path.extname(filePath)] ?? 'application/octet-stream',
     'Content-Length': body.length,
+    'Cache-Control': 'no-cache, must-revalidate',
   });
   res.end(body);
 }

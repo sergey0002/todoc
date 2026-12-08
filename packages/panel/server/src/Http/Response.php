@@ -51,6 +51,9 @@ final class Response
         $mime = $mimeMap[$extension] ?? 'application/octet-stream';
         header('Content-Type: ' . $mime);
         header('Content-Length: ' . (string) (filesize($path) ?: 0));
+        // ES-модули и CSS кэшируются браузером агрессивно; панель разворачивается
+        // из git — no-cache гарантирует свежую оболочку после pull (аудит 2026-12-08).
+        header('Cache-Control: no-cache, must-revalidate');
         readfile($path);
     }
 }
