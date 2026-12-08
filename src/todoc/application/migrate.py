@@ -43,6 +43,7 @@ from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
+from todoc.application.placement import blocking_errors
 from todoc.adapters.filesystem.ignore import IgnoreMatcher, _parse_ignore_file
 from todoc.adapters.filesystem.locks import directory_lock
 from todoc.adapters.filesystem.scanner import FORMAT_BY_SUFFIX, HARD_EXCLUDE_DIRS, ScannedFile, ScannedFolder
@@ -246,7 +247,7 @@ def _check_preconditions(ctx: DatasetContext, into: str) -> dict[str, Any]:
     if dataset_layout(ctx.root, ctx.dataset) == "projects":
         raise ValidationError("The dataset already has the projects layout.", "layout.already_projects")
     payload = ctx.ensure_index()
-    errors = [d for d in payload["diagnostics"] if d["severity"] == "error"]
+    errors = blocking_errors(payload["diagnostics"])
     if errors:
         raise ValidationError(f"Fix {len(errors)} dataset error(s) before migrating (todoc validate --all).",
                               "migration.baseline_invalid")
@@ -530,7 +531,7 @@ def _validate_virtual(ctx: DatasetContext, changes: tuple[SourceChange, ...], mo
                                             overlay=created, deleted=deleted)[4]
     finally:
         ctx.ignore_matcher = original
-    errors = [d for d in diagnostics if d["severity"] == "error"]
+    errors = blocking_errors(diagnostics)
     if errors:
         raise ValidationError(f"The migrated corpus would have {len(errors)} error(s): "
                               + "; ".join(f"{d['code']}:{d['path']}" for d in errors[:10]),

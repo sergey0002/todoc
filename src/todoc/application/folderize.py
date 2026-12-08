@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Any
 
+from todoc.application.placement import blocking_errors
 from todoc.application.folder_config import (
     _DESCRIPTION_MAX, _LANG_MAX, _TAG_MAX, _TITLE_MAX, check_config_text,
 )
@@ -241,7 +242,7 @@ def plan_folderize(ctx, *, path: str | None = None, entity_id: str | None = None
     payload = ctx.read_index()
     doc, record = _resolve(payload, ctx.root, path, entity_id)
     record_id = record["record_id"] if record is not None else None
-    if any(d["severity"] == "error" for d in payload["diagnostics"]):
+    if blocking_errors(payload["diagnostics"]):
         raise ValidationError("Fix dataset errors before folderizing.", "move.baseline_invalid")
     if record_id is not None and keep_id:
         raise TodocError("--keep-id applies to Markdown documents only: a record keeps its record_id anyway.",

@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
+from todoc.application.placement import blocking_errors
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
 from todoc.application.paging import selection_key
 from todoc.application.write import portable_name, bump_front_matter_updated
@@ -132,7 +133,7 @@ def plan_move(ctx: DatasetContext, *, source: str | None = None, doc_id: str | N
         checked_path(ctx.root, source)
     payload = ctx.read_index()
     doc = resolve_source(payload, source, doc_id)
-    if any(d['severity'] == 'error' for d in payload['diagnostics']):
+    if blocking_errors(payload['diagnostics']):
         raise ValidationError('Fix dataset errors before moving.', 'move.baseline_invalid')
     target = resolve_target(ctx.root, doc['path'], target)
     return plan_relocation(ctx, payload, doc, target, keep_id=keep_id, pin_type=pin_type)
@@ -211,8 +212,8 @@ def validate_files(ctx: DatasetContext, files: tuple[MoveFile, ...], *, create_d
     scanned = virtual_scan(ctx, files, create_dir=create_dir)
     folders, docs, records, relations, diags = ctx.scan_and_validate(
         scanned, write_cache=False, verify_sources=True, overlay=overlay, deleted=deleted)
-    if any(d['severity'] == 'error' for d in diags):
-        raise ValidationError('Virtual state is invalid: ' + '; '.join(d['code'] + ':' + d['path'] for d in diags),
+    if blocking := blocking_errors(diags):
+        raise ValidationError('Virtual state is invalid: ' + '; '.join(d['code'] + ':' + d['path'] for d in blocking),
                               'move.validation_failed')
     mentions = ctx.build_mentions(scanned, records, folders, docs, verify_sources=True, overlay=overlay, deleted=deleted)
     return {'documents': docs, 'records': records, 'relations': relations, 'mentions': mentions, 'diagnostics': diags}
@@ -289,7 +290,7 @@ def apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
         if (plan.dataset_id != live.dataset_id or plan.corpus_digest != payload['corpus_digest']
                 or plan.planned_on != today() or plan.plan_hash != if_plan_hash):
             raise ConflictError('Preview is stale; request a new preview.', 'move.plan_stale')
-        if any(d['severity'] == 'error' for d in plan.diagnostics):
+        if blocking_errors(plan.diagnostics):
             raise ValidationError('Cannot apply an invalid plan.', 'move.validation_failed')
         candidate = plan_move(live, source=plan.source, target=plan.target, **plan.options)
         if candidate.plan_hash != if_plan_hash:

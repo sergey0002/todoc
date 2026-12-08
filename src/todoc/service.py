@@ -21,6 +21,7 @@ from todoc.application.storage import (
 )
 from todoc.application import temporal
 from todoc.application.project_scope import dataset_layout
+from todoc.application.placement import placement_diagnostics
 from todoc.application.validator import build_mentions, stable_id, validate_dataset, validate_relations
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
@@ -163,6 +164,8 @@ class DatasetContext:
                 updated=updated if isinstance(updated, str) else None,
                 tags=[tag for tag in tags if isinstance(tag, str)] if isinstance(tags, list) else [],
             )
+        # Folder placement (П1, AD-24): an error for sync/validate, never a writer block.
+        diags.extend(placement_diagnostics(self.dataset_id, documents, folders, self.registry_types.dir_types))
         # Records + relations from JSON files.
         records: list[dict[str, Any]] = []
         relations: list[dict[str, Any]] = []
