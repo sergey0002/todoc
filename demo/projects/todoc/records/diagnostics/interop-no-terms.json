@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.no_terms",
     "family": "interop",
-    "hint": null,
+    "hint": "В базе нет записей term — глоссарию нечего выгружать. Создайте термины (todoc records create --entity-type term, превью, затем --apply) или выберите другой --kind.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/cli.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "В датасете нет записей терминов — экспортировать глоссарий нечего.",
   "fix": "Создайте записи `term` (`records create`) или выберите другой `--kind`.",

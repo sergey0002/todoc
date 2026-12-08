@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.yes_branch_missing",
     "family": "interop",
-    "hint": null,
+    "hint": "Ветка «да» вопроса не доходит до терминального узла. Проверьте рёбра флоу: у вопроса должна быть ветка when=«да», ведущая к терминалу.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Ветвь «да» из узла не доходит до терминала.",
   "fix": "Достройте ветвь «да» во флоу до терминального узла.",

@@ -40,7 +40,6 @@
     ],
     "test_files": [
       "tests/cli/test_cli_docs_move.py",
-      "tests/cli/test_cli_interop.py",
       "tests/cli/test_cli_queues.py",
       "tests/unit/test_folderize.py",
       "tests/unit/test_history_move.py",

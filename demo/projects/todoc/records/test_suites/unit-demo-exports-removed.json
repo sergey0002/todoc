@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-exports-removed",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_exports_removed.py",
+  "facts": {
+    "path": "tests/unit/test_demo_exports_removed.py",
+    "test_count": 3,
+    "imports_internal": [],
+    "sha256": "sha256:68f87eff91d08bf6c26af0994cef14acd31693d88223d7674b1b7e46e5459eec"
+  },
+  "relations": []
+}

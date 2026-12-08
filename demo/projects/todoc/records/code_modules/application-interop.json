@@ -6,11 +6,10 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/interop.py",
-    "loc": 322,
-    "sha256": "sha256:c15341156d43add5366465b781f308c3881727cbc451105b1396f3400fafbcec",
+    "loc": 292,
+    "sha256": "sha256:b89372ad5a250ac3d7dcc386344207b6afdaffbbbfbb5cb816b74d14c32cc0db",
     "public_symbols": [
       "anchor_for",
-      "build_export_doc",
       "definition_examples",
       "find_error_code",
       "first_node",

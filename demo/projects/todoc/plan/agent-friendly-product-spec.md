@@ -1473,23 +1473,23 @@ projects/core/harness/skills/docs/usage-book/
 Детальный план — [wave-01-exports-to-stdout](wave-01-exports-to-stdout.md) (волна 1).
 
 
-- [ ] Тест-контракт:
+- [x] Тест-контракт:
   - `interop export` без `--write` → текст в `data.result.artifact` (ключ уже есть, AD-10);
   - `--write` внутри датасета → `interop.write_inside_dataset`;
   - явный путь вне датасета пишется.
-- [ ] `cli.py`: убрать `_is_exports_path` и ограничение `exports/`; обновить help и справочник
+- [x] `cli.py`: убрать `_is_exports_path` и ограничение `exports/`; обновить help и справочник
       генератором фактов.
-- [ ] Удалить файлы:
+- [x] Удалить файлы:
   - `projects/todoc/exports/rasa-glossary.md`;
   - `projects/shop-demo/exports/*.md` (4 файла);
   - тип `doc_types/export/`.
-- [ ] Переписать ссылки:
+- [x] Переписать ссылки:
   - HOME и README todoc и shop-demo;
   - `state/13`, `state/19`;
   - `user/howto/interop-export.md`, `specs/interop-trace/spec.md`;
   - `references/cli/interop.md`, `references/agent-contract.md`;
   - упоминания в двух планах.
-- [ ] Гейт, коммит.
+- [x] Гейт, коммит.
 
 ### Задача 1. Слои папок
 
@@ -1971,3 +1971,7 @@ projects/core/harness/skills/docs/usage-book/
   (§4.5.1), строки маршрутизации по волнам и пилот в волне 5, разведение с `karpathy-wiki`, гайд письма и
   чек-лист (§4.16), P2 по скилам (§4.14), BUG-095/096/111 до волны 11; критерий 14, задачи 4, 5, 10,
   11, AD-23, карточки волн 5, 6, 7, 11, 12, 13. Действие 5 (скил `adr`) выполнено отдельным коммитом.
+- `2026-12-08` — задача 0 исполнена волной 1 (`[[wave-01-exports-to-stdout]]`): `interop export` без `--write`
+  печатает артефакт в `data.result.artifact`, `--write` пишет сырой артефакт только вне базы (иначе
+  `interop.write_inside_dataset`, выход 2); папки `exports/`, тип `export` и правило `fm-export` удалены, ссылки
+  переписаны, факты перегенерированы. Отклонения — в §8 плана волны.

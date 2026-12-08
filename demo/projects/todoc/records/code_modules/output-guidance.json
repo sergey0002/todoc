@@ -17,6 +17,7 @@
       "tests/cli/test_folderize_cli.py",
       "tests/unit/test_action_log_config.py",
       "tests/unit/test_config_envelope.py",
+      "tests/unit/test_guidance_interop_codes.py",
       "tests/unit/test_guidance_project_codes.py",
       "tests/unit/test_guidance_skills_codes.py",
       "tests/unit/test_queue_model_invariants.py"

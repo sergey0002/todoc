@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.wrong_entity_type",
     "family": "interop",
-    "hint": null,
+    "hint": "Вид выгрузки не подходит к записи: --kind asl принимает flow, dmn — rule, rasa — term. Проверьте тип записи: todoc records read --id <id>.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/cli.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Выбранный `--kind` ожидает запись другого типа (например `rasa` — термин).",
   "fix": "Передайте запись подходящего типа или другой `--kind`.",

@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.no_error_code",
     "family": "interop",
-    "hint": null,
+    "hint": "В утверждении правила нет кода ошибки в ВЕРХНЕМ_РЕГИСТРЕ — выгрузка DMN не знает, какой исход искать. Добавьте код в statement правила.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Утверждение не объявляет код ошибки в ВЕРХНЕМ_РЕГИСТРЕ — экспорт не знает, какой терминал искать.",
   "fix": "Добавьте код ошибки (ALLCAPS) в текст утверждения.",

@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.anchor_failed",
     "family": "interop",
-    "hint": null,
+    "hint": "Не удалось поставить якорь на фрагмент записи-источника (нет поля или запись не читается). Проверьте запись: todoc validate --root KB --all.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Не удалось вычислить якорь `derived_from` для источника экспорта.",
   "fix": "Проверьте, что источник существует и читается, затем повторите `interop export`.",

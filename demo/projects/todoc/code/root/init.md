@@ -4,11 +4,11 @@ title: "Модуль todoc.__init__"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/init.json#/facts@sha256:420a5d1c43640104e8afef606da488eff8c701afaa68ba634f0e678f5b536159"]
+derived_from: ["projects/todoc/records/code_modules/init.json#/facts@sha256:882761a206fa4f3a2983de2e2ea5fc8066cf779aacb5b6973a54f0b4fef49aa9"]
 ---
 
 # Модуль `todoc.__init__`
@@ -37,5 +37,5 @@ derived_from: ["projects/todoc/records/code_modules/init.json#/facts@sha256:420a
 
 - Запись: [`code_module:todoc-init`](../../records/code_modules/init.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
-- Тесты: `tests/cli/test_cli_queues.py`, `tests/unit/test_queue_write.py`, `tests/unit/test_skills_usecases.py`.
+- Тесты: `tests/cli/test_cli_interop.py`, `tests/cli/test_cli_queues.py`, `tests/unit/test_queue_write.py`, `tests/unit/test_skills_usecases.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

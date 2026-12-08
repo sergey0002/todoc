@@ -5,13 +5,13 @@
   "title": "tests/unit/test_interop.py",
   "facts": {
     "path": "tests/unit/test_interop.py",
-    "test_count": 31,
+    "test_count": 30,
     "imports_internal": [
       "code_module:todoc-application-interop",
       "code_module:todoc-application-staleness",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:f5911c69def34daaecce3fde21f2e0358d22ee0e30fdc1585b2fed58df3db2d3"
+    "sha256": "sha256:04e087adf8956b98c7cbef0c8fcd13d682ff15b2a90cc6d456a4357afb21bae6"
   },
   "relations": [
     {

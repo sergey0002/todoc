@@ -7,14 +7,14 @@
   "facts": {
     "code": "interop.flow_missing",
     "family": "interop",
-    "hint": null,
+    "hint": "Правило не связано с флоу или флоу не найден: добавьте записи правила связь belongs_to на существующую запись flow и повторите выгрузку.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py",
       "src/todoc/cli.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "У записи-утверждения нет связанного флоу или он не найден.",
   "fix": "Добавьте связь утверждения с записью флоу (`records edit`) и повторите экспорт.",

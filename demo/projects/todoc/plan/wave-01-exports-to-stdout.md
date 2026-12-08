@@ -186,11 +186,11 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 - Consumes: задачи 1 и 2.
 - Produces: справочники и записи совпадают с кодом; волна 1 `done` в карте.
 
-- [ ] **Шаг 1:** `env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src .venv/bin/python tools/gen_code_docs.py all` (пишет и синхронизирует), затем в новой записи `diagnostic_code:todoc-interop-write-inside-dataset` заполнить `cause` («`--write` указывает внутрь корня базы знаний: выгрузки в базе не хранятся») и `fix` («уберите `--write` — текст придёт в ответе; или укажите файл вне базы»); `sync --apply`.
-- [ ] **Шаг 2:** `gen_code_docs.py all --check` и `counters --check` → 0; `rg -n "write_outside_exports|target_not_derived" demo/projects --glob '!**/archive/**'` → только строки журналов.
-- [ ] **Шаг 3: полный гейт** — `pytest` целиком (через фоновый процесс с логом, ~11 мин) зелёный; `validate --root demo --all` = 0; `linkcheck` 0; `stale --root demo --project todoc` = 0; `plan portfolio --doc-type 'plan|idea|after_plan|roadmap'` — карточки чисты; `git diff --check`.
-- [ ] **Шаг 4:** отметить чекбоксы задачи 0 в `agent-friendly-product-spec.md` и строку §8; в карте — `Статус волны: done (план: [[wave-01-exports-to-stdout]])`; этот план — `status: done` только по фразе владельца.
-- [ ] **Шаг 5: коммит** `docs(wave-1): regenerate facts, close wave 1 (task 3)`.
+- [x] **Шаг 1:** `env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src .venv/bin/python tools/gen_code_docs.py all` (пишет и синхронизирует), затем в новой записи `diagnostic_code:todoc-interop-write-inside-dataset` заполнить `cause` («`--write` указывает внутрь корня базы знаний: выгрузки в базе не хранятся») и `fix` («уберите `--write` — текст придёт в ответе; или укажите файл вне базы»); `sync --apply`.
+- [x] **Шаг 2:** `gen_code_docs.py all --check` и `counters --check` → 0; `rg -n "write_outside_exports|target_not_derived" demo/projects --glob '!**/archive/**'` → только строки журналов.
+- [x] **Шаг 3: полный гейт** — `pytest` целиком (через фоновый процесс с логом, ~11 мин) зелёный; `validate --root demo --all` = 0; `linkcheck` 0; `stale --root demo --project todoc` = 0; `plan portfolio --doc-type 'plan|idea|after_plan|roadmap'` — карточки чисты; `git diff --check`.
+- [x] **Шаг 4:** отметить чекбоксы задачи 0 в `agent-friendly-product-spec.md` и строку §8; в карте — `Статус волны: done (план: [[wave-01-exports-to-stdout]])`; этот план — `status: done` только по фразе владельца.
+- [x] **Шаг 5: коммит** `docs(wave-1): regenerate facts, close wave 1 (task 3)`.
 
 ## 6. Definition of Done
 
@@ -220,3 +220,9 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
   экспорта» заменён двумя сценариями (отказ внутри базы и запись вне базы), а не просто удалён — у
   требования с кодом ошибки должен быть сценарий отказа (П24); (4) путь `--write`, указывающий на каталог,
   отклоняется `usage.error`. BUG-124 воспроизведён на `code/application/interop.md`.
+- `2026-12-08` — задача 3 исполнена, волна 1 закрыта (статус плана — по фразе владельца). Отклонения: (1) генератор фактов
+  append-only — записи `diagnostic_code` двух убранных кодов не удаляются, а получают `facts.removed: true` и
+  выпадают из справочника `references/diagnostics.md`; (2) факты шести модулей изменились (`loc`, тесты), их описания
+  `code/{application/interop,application/move,output/guidance,root/cli,root/init,root/service}.md` сверены с записями и
+  переякорены (`stale --reanchor`), из `interop.md` убран `build_export_doc`, из `cli.md` — два убранных кода; (3) счётчик
+  типов в `tests/unit/test_demo_prompts_policy.py` 74 → 73 (удалён тип `export`). Полный `pytest`: 3212 passed, 7 skipped.

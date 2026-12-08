@@ -52,7 +52,7 @@
         "required": false,
         "multiple": false,
         "default": null,
-        "help": "Путь экспорта относительно корня (только exports/… или projects/<slug>/exports/…); без него артефакт печатается в stdout."
+        "help": "Файл вне базы знаний (путь от текущего каталога); без него артефакт печатается в ответ."
       },
       {
         "name": "preview",
@@ -124,9 +124,9 @@
       "roots",
       "session_id"
     ],
-    "help": "Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).\n\n    Без --write артефакт печатается в stdout; с --write — markdown-документ в\n    exports/ с fm derived_from на записи-источники (дрейф ловит `todoc stale`).\n    Перезапись поверх CAS разрешена только для derived-целей; записи не трогаются.",
+    "help": "Запись-источник → артефакт внешнего формата (review-first).\n\n    Без --write артефакт печатается в ответ (`data.result.artifact`). С --write —\n    сырой артефакт в файл вне базы знаний (путь от текущего каталога): предпросмотр\n    с `plan_hash`, затем `--apply --if-hash`. Путь внутри любого корня базы\n    отклоняется `interop.write_inside_dataset`: выгрузки в базе не хранятся.\n    Записи датасета экспорт не меняет.",
     "deprecated": false,
-    "sha256": "sha256:9dd1c3a34987fde7a1dd9a3e3fb99a71dc6896cc2aa82af7b169580ed9ee7f33"
+    "sha256": "sha256:6598fbbbe2cec73214309ce1b347caebff842b705392884569182a3ea7ddbef1"
   },
   "purpose": "Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.",
   "examples": [],

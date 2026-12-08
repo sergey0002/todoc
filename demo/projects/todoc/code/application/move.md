@@ -4,11 +4,11 @@ title: "Модуль todoc.application.move"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts@sha256:f513b26e49a9f4385f0981a26c860923606df7eafc44bd120ea2d12786435e28"]
+derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts@sha256:179dff125adfa2ac4c9b6cc49bb35378bc87a76e02eefa2c0ace0428da313d0e"]
 ---
 
 # Модуль `todoc.application.move`
@@ -63,5 +63,5 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 - Запись: [`code_module:todoc-application-move`](../../records/code_modules/application-move.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-move-folderize`](../../records/capabilities/todoc-move-folderize.json), спека — [move-folderize](../../specs/move-folderize/spec.md).
 - Используется в: [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.cli`](../../code/root/cli.md).
-- Тесты: `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_interop.py`, `tests/cli/test_cli_queues.py`, `tests/unit/test_folderize.py`, `tests/unit/test_history_move.py`, `tests/unit/test_move.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_overlay.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_source_commit.py`.
+- Тесты: `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_queues.py`, `tests/unit/test_folderize.py`, `tests/unit/test_history_move.py`, `tests/unit/test_move.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_overlay.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_source_commit.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).
