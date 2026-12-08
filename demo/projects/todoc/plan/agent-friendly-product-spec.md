@@ -16,7 +16,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 # Система ориентации агента в коде и продукте — план (редакция 5, утверждён)
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
-**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-19) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
+**Хребет:** [architecture-spine](../architecture/architecture-spine.md) (AD-1…AD-20) — выше этого плана; где §4.5.1 и §4.6 расходятся с AD-3/AD-4 (направление рёбер, ключ `endpoints`), действует хребет.
 **Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
 14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
 только по фразе владельца (скил `todoc-transitions`).
@@ -30,7 +30,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 > - [скил code-docs-maintainer](../harness/skills/docs/code-docs-maintainer/SKILL.md).
 >
 > Задачи идут сверху вниз; шаг отмечается чекбоксом в том же коммите, который его делает.
-> **Статус — на согласование.** Задача 0 (удаление `exports/`) решена и может идти сразу.
+> **Статус — утверждён владельцем 2026-12-07**; решения после утверждения — П16–П19 и раздел 8.
 
 ## Зачем редакция 3
 
@@ -82,6 +82,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | П16 | **Работа по документированию идёт по агентным флоу** — по назначению типа `agent_flow`: флоу = методика (маршрут, развилки, короткая инструкция шага, скил шага, проверка выхода, вопрос человеку с рекомендацией); скил = подробное «как и почему»; бланк и инструкции типа (`template`, `prompts`) = что и откуда заполнять; очередь `work_queue` = конкретный прогон по списку документов или процессов между сессиями; ключ `flows` у типа сам предлагает флоу. Пять общих флоу в `core` (проект — параметр): приём документации проекта, разбор одного документа, описание процесса кода, описание бизнес-процесса, термин в глоссарий — §4.16. Волны 6, 7, 11 и пилот волны 10 выполняются по ним | владелец 2026-12-07: «агентный флоу по документированию проекта, разбору документации статической и помещению в наш формат», «применить по назначению» |
 | П17 | **Домен программы = `capability` v2** (новый тип не нужен): признак `domain_kind` — `feature` (функция для пользователя) или `platform` (техническая подсистема, которой пользуются другие: хранилище и индекс, запись, история); поддомены — ребро `part_of`; «кто чем пользуется» вычисляет индекс из импортов модулей; общие механизмы-процессы принадлежат доменам `platform`; домен связан с контекстом предметной области бизнес-проекта ребром `realizes` — §4.5.4 | владелец 2026-12-07: «расширить возможность до домена», «связать домен программы с бизнес-контекстом» |
 | П18 | **Разбор без потерь и одно место у каждого вида знания**: таблица маршрутизации §4.16.1 дополнена видами, которых в ней не было (план целиком, замер, правило работы, описание тестов, история, обзор, пользовательская история, открытый вопрос, инструкция для агента); **выполненные планы архива — полный разбор** через `doc-intake-one`, как прочие документы (задача 6); **решение живёт только в `adr`** — записи `decision` todoc переносятся в архив, ссылки — на ADR, новые записи `decision` разбор не создаёт | владелец 2026-12-07: «полный разбор, как остальные документы», «один дом — документ-решение» |
+| П19 | **Работа с планами лучше OpenSpec и Spec Kit** — девять улучшений (§4.17): сводка «где я и что дальше», контекст задачи одним вызовом, цепочка артефактов плана с готовностью, пометки «нужно уточнить», задачи плана в машинном формате, проверка плана до реализации, доводка после реализации, действия на переходах статусов, импорт и экспорт OpenSpec и Spec Kit; всё считается из графа без модели; волны 14–16 этой же карты; бенчмарк — 24 вопроса | владелец 2026-12-08: «в текущий план, новыми этапами», «все девять» |
 | П10 | Проверка на живой правке (сквозной путь §4.9) — в конце плана, на ближайшей реальной задаче todoc, когда все правила включены | владелец 2026-12-07: «в конце плана, на ближайшей реальной задаче» |
 
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
@@ -118,6 +119,8 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
    - `gen … --check` чисто;
    - pytest зелёный;
    - `bug_acceptance --gate` без новых `open`.
+11. **Планирование лучше OpenSpec и Spec Kit** (§4.17): У1–У9 работают, Q21–Q24 — 4/4 в бенчмарке,
+   круговой тест «экспорт → импорт» OpenSpec и Spec Kit зелёный.
 
 ## 2. Вне скоупа
 
@@ -946,6 +949,64 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
 |---|---|---|---|
 | Q19 | Что значит термин T, где он в коде, в каких процессах и документах участвует? | `term`: `definition`, `code_names`; обратные `uses_term`; `mentioned_in` | `records read --id term:T` (в ответе `mentioned_in`; T — `core-<slug>` или `<проект>-<slug>`, `docs search --query` по названию находит запись) → `relations tree --from term:T --direction in --edge-type uses_term --depth 1` † |
 
+### 4.17. Работа с планами лучше OpenSpec и Spec Kit (П19)
+
+**Откуда цель.** Идея `documentation-system` (2026-11-25, архив) ставила «как OpenSpec и Spec Kit, но в
+todoc и одним графом, с импортом и экспортом OpenSpec». Сделано: движок `change` (дельты
+ADDED/MODIFIED/REMOVED, `change validate`, транзакция `change apply`, `change revert`, детерминированный
+`change verify`, `change archive`), спеки SHALL + WHEN/THEN, конституция. Выпало: импорт и экспорт
+OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = `validate --all`», «context =
+`status`» — а `status` отдаёт только размер индекса, `context` знает только `--change`.
+
+**Сверка с текущими версиями** (OpenSpec 2.3.0 от 2026-12-02, Spec Kit 1.4.8 от 2026-12-04; README,
+`docs/agent-contract.md`, `docs-lab/reference/{cli,schemas/schema-yaml,configuration/change-metadata}.md`,
+`docs-lab/customize/lifecycle-actions.md` OpenSpec; `docs/reference/agentic-sdd.md`,
+`docs/how-to/{evolving-specs,existing-projects}.md` Spec Kit):
+
+| Возможность у них | Где у них | todoc сейчас / по плану | После §4.17 |
+|---|---|---|---|
+| Живая спека по возможности | OpenSpec `specs/<cap>/spec.md` | `spec_doc` v3 + `requirement` с id и `rev` (волна 7) | — (уже сильнее) |
+| Изменение с дельтами, архив со слиянием | OpenSpec `changes/`, `archive` | `change` + откат и журнал истории | — (уже сильнее) |
+| Трассировка к коду и тестам | нет / текстом | граф в обе стороны, факты кода, маркеры тестов (волны 3–8) | — (уже сильнее) |
+| Статус артефактов и следующий шаг | OpenSpec `status` (`nextSteps`, `artifactPaths`) | нет | **У1, У3** |
+| Контекст реализации одним вызовом | OpenSpec `instructions apply` (`contextFiles`, `tasks`, `state`) | `context --change` без графа | **У2** |
+| Схема цепочки артефактов (`requires`) | OpenSpec `schema.yaml` | цепочка idea → plan → state в скилах, не в типах | **У3** |
+| Маркер неясности, `clarify` | Spec Kit `[NEEDS CLARIFICATION]`, `/speckit.clarify` | раздел «Открытые вопросы», заметки | **У4** |
+| Задачи с id, `[P]`, ссылкой на историю и путь | Spec Kit `tasks.md` | чекбоксы свободным текстом | **У5** |
+| Проверка согласованности до реализации | Spec Kit `/speckit.analyze` (модель) | общий `validate` | **У6** (без модели) |
+| Доводка после реализации | Spec Kit `/speckit.converge`, OpenSpec `verify-change` (модель) | `change verify` без графа | **У7** (без модели) |
+| Действия на переходах | OpenSpec `lifecycle` (hook, trigger, mode), Spec Kit hooks | `flows.available` при открытии и создании | **У8** |
+| Импорт и экспорт форматов | — | нет | **У9** |
+| Отдельный репозиторий планов, каталоги расширений | OpenSpec stores/worksets, Spec Kit catalogs | проекты, `core`, несколько `--root` | не берём |
+
+**Девять улучшений.** Новых команд — только `interop import`; остальное — опции существующих команд и
+проверки `validate` (AD-10, AD-20). Всё считается из графа и фактов, модель не нужна.
+
+| # | Что | Поверхность CLI | Как устроено |
+|---|---|---|---|
+| У1 | Сводка «где я и что дальше» | `status --project P` (новые разделы, бюджет `--budget`) | активная волна карты; планы с прогрессом задач (У5) и готовностью (У3); открытые `change`; флоу с курсором из стейта; очереди с открытыми шагами; открытые баги и заметки; `stale`; число ошибок `validate`; `next_actions` — argv следующего шага каждого незакрытого элемента |
+| У2 | Всё для задачи одним вызовом | `context --plan <id> [--task T…] \| --requirement <id> \| --path <файл> \| --wave N`, `--budget` | ранжированные разделы в пределах бюджета: требования задачи (текст текущего `rev`), домен и его модули (`responsibility`, `invariants`, `gotchas`), команды, ADR (`decided_by`), статьи конституции, термины, процессы, баги (`affected_by`), заметки, устаревшие документы, argv `pytest` по тестам (Q9); усечение — с `truncated` и `next_cursor` |
+| У3 | Цепочка артефактов с готовностью | ключ `artifacts` в описателе типа: `requires` (тип, связь), `next` (скил или флоу); `status --plan <id>` | цепочка `idea` → `plan` → хребет → `roadmap` → план волны → `change` → `state` объявлена в типах, а не в скилах; ответ — что готово, чего нет и чем сделать следующий шаг; проверка `artifact.requires_missing` при переходе статуса |
+| У4 | Пометка «нужно уточнить» | разметка `[УТОЧНИТЬ: вопрос]` (синоним `[NEEDS CLARIFICATION: …]`) в любом документе | парсер считает пометки; `validate` — `clarify.open`: предупреждение в черновике, ошибка у плана `approved`/`active`, у волны при старте и у спеки `active`; ответ вшивается на место пометки (скил `todoc-capture`) |
+| У5 | Задачи плана в машинном формате | строка ``- [ ] T<задача>.<n> [P] [req:<id>] [cap:<id>] текст — `путь` `` | парсер плана выдаёт факты задач: id, готовность, параллельность, ссылки; рёбра `task → requirement`, `task → capability`, `task → code_module`; прогресс в `status` и `plan portfolio`; старые свободные чекбоксы — предупреждение `plan.task_format` |
+| У6 | Проверка плана до реализации | `validate` семейство `plan.*`; срез `validate --path <план>` | `plan.task_unlinked` (задача без требования и домена), `plan.requirement_without_task` (требование из `covers` без задачи и дельты), `plan.spec_delta_missing` (задача трогает файлы домена, дельты его спеки нет), `plan.adr_conflict` (требование под действующим ADR без ссылки на него или ребро `contradicts` на действующий ADR), `plan.constitution_check_missing` (нет раздела «Сверка с конституцией» у утверждённого плана), `clarify.open`; ошибка — при `approved` и старте волны |
+| У7 | Доводка после реализации | `change verify` — новое измерение `trace`; `--append-tasks` (предпросмотр → `--apply --if-hash`) | у каждого ADDED/MODIFIED требования есть `implemented_by` и `verified_by` нового `rev`, тесты с маркером есть, `stale` по затронутому = 0, M1–M19 по затронутому домену = 0; вердикт `converged` / `gaps`; недоделанное — задачами раздела «Доводка» плана (только добавление, как converge) |
+| У8 | Действия на переходах статусов | ключ `flows` описателя типа: `{flow, on: "<статус>→<статус>", mode: auto\|ask}` | команда, меняющая статус, возвращает в `next_actions` шаг флоу и режим; `ask` — вопрос владельцу с рекомендацией; примеры: план `done` → `bmad-wave-retro` и архив; `change applied` → `doc-sync`; идея `promoted` → `todoc-plan`; todoc не запускает агента сам |
+| У9 | Импорт и экспорт OpenSpec и Spec Kit | `interop export --kind openspec\|speckit` (stdout, П9c); `interop import --kind openspec\|speckit --from <путь>` (предпросмотр → `--apply`) | экспорт: `specs/<cap>/spec.md` из `spec_doc` v3 (id в заголовке требования сохраняется), `changes/<id>/{proposal,design,tasks}.md` + дельты из `change`; Spec Kit — `constitution.md`, `specs/NNN-<план>/{spec,plan,tasks}.md` с FR-/SC-/T-id из требований и задач У5. Импорт кладёт структуру в черновики (`draft`, требования — `note` до сверки, AD-11), дальше — `docs-intake` по коду; круговая проверка «экспорт → импорт → тот же граф» — тест |
+
+**Вопросы агента** (бенчмарк — 24 вопроса):
+
+| # | Вопрос | Где ответ | Вызов CLI |
+|---|---|---|---|
+| Q21 | С чего начать, что сейчас в работе? | сводка У1 | `status --project P` |
+| Q22 | Дай всё, что нужно для задачи T | контекст У2 | `context --plan <id> --task T5.3 --budget 6000` |
+| Q23 | Готов ли план к реализации? | цепочка У3 + проверки У6 | `status --plan <id>` → `validate --path <план>` |
+| Q24 | Доделано ли изменение? | доводка У7 | `change verify <id>` → `--append-tasks` |
+
+**Чем лучше их:** проверки У6 и У7 детерминированы и воспроизводимы (у Spec Kit и OpenSpec это проход
+модели); готовность и прогресс считаются из графа, а не из чекбоксов; изменение откатывается и
+оставляет журнал; контекст задачи собирается по связям с бюджетом, а не списком файлов.
+
 ### 4.12. Файловая карта
 
 | Файл | Изменение | Задача |
@@ -968,7 +1029,11 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
 | флоу `dev-lifecycle`, `doc-sync`; скилы `todoc-plan`, `todoc-transitions`, новый `todoc-navigate`; `references/agent-contract.md` | §4.8, §4.9, §4.2 | 10 |
 | `entity_types/system_process/` (`type.json`, `schema.json`, `template.json`, промпты), `relation_types/{triggers,performs,uses_process,can_emit}/`, `projects/todoc/records/processes/**` | тип процесса и записи процессов (§4.13) | 4, 12 |
 | `projects/core/glossary/{glossary.md,terms/*.json}`, `projects/todoc/glossary/{glossary.md,terms/*.json}` (`glossary.md` — `generated`), `tools/gen_code_docs.py glossary --project`; `projects/todoc/records/terms/*.json` → `core/glossary/terms/` с id `term:core-*` и переписанными ссылками; `state/14-glossary.md`, `core/glossary/*.md` (10 страниц) → архив; проверка `glossary.misplaced_term`; фикстура межпроектных `uses_term`/`[[term:core-…]]` | один глоссарий на проект, два уровня (§4.15) | 4, 8 |
-| `bench/` или `tests/docs/` — бенчмарк ориентации | 20 вопросов с эталонами | 11 |
+| `bench/` или `tests/docs/` — бенчмарк ориентации | 20 вопросов с эталонами (24 — после задачи 15) | 11, 15 |
+| `src/todoc/cli.py` (`status`, `context`, `change verify`, `interop`), `src/todoc/application/{context,changes,portfolio,interop}.py`, новый модуль разбора задач плана | У1, У2, У7, У9 (§4.17) | 13–15 |
+| `typing_system/descriptors.py` (ключи `artifacts`, `flows.on/mode`), `doc_types/{idea,plan,roadmap,change_tasks}/type.json`, `entity_types/change/` | У3, У8 | 13, 14 |
+| `src/todoc/application/validator.py` (`plan.*`, `clarify.open`, `artifact.requires_missing`), парсер разметки `[УТОЧНИТЬ: …]` | У4–У6 | 14 |
+| `projects/core/harness/skills/process/{todoc-plan,todoc-execute,todoc-transitions}/`, `bmad-wave-plan`, скил `todoc-navigate` (Q21–Q24) | формат задач, сверка с конституцией, путь планирования | 13–15 |
 
 ## 5. Задачи
 
@@ -1197,9 +1262,42 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
       план → `change open` → код и тесты с маркером → `change apply` → `state` обновлён → закрытие по фразе.
       Итог и найденные шероховатости — в `audits/benchmark.md`, промахи — баг-репорты.
 
+### Задача 13. Сводка, контекст задачи и цепочка артефактов (У1–У3, волна 14)
+
+- [ ] Ключ `artifacts` описателя типа (`requires`, `next`), заполнить у `idea`, `plan`, `roadmap`,
+      `change`; проверка `artifact.requires_missing` при переходе статуса; тесты.
+- [ ] `status --project P [--plan <id>] [--budget]`: разделы §4.17 У1 и готовность У3, `next_actions`;
+      поля только добавляются (панель).
+- [ ] `context --plan/--task/--requirement/--path/--wave` по графу с бюджетом (У2); тест на усечение
+      с `next_cursor`.
+- [ ] Рецепты Q21, Q22 в `todoc-navigate`; эталоны в бенчмарк. Гейт, коммит.
+
+### Задача 14. Пометки, задачи в машинном формате, проверки до и после, действия на переходах (У4–У8, волна 15)
+
+- [ ] Разметка `[УТОЧНИТЬ: …]` / `[NEEDS CLARIFICATION: …]`, проверка `clarify.open` по статусам.
+- [ ] Формат строки задачи (У5), разбор в факты и рёбра; перевести задачи активных планов todoc
+      (этот план, `test-coverage-comprehensive`, `toggleable-rules-implementation`,
+      `web-panel-php-js-over-cli`) — без смены смысла; скилы `todoc-plan`, `bmad-wave-plan` пишут
+      задачи в новом формате и раздел «Сверка с конституцией».
+- [ ] Семейство `plan.*` (У6) с подсказками (AD-9); ошибка — при `approved` и старте волны.
+- [ ] `change verify`: измерение `trace`, вердикт `converged`/`gaps`, `--append-tasks` (У7).
+- [ ] `flows` с `on` и `mode` (У8): план `done`, `change applied`, идея `promoted`; `next_actions`
+      у команд смены статуса; флоу `dev-lifecycle` использует их.
+- [ ] Рецепты Q23, Q24; эталоны в бенчмарк. Гейт, коммит.
+
+### Задача 15. Импорт и экспорт OpenSpec и Spec Kit, бенчмарк 24 вопросов (У9, волна 16)
+
+- [ ] `interop export --kind openspec|speckit` в stdout по §4.17 У9.
+- [ ] `interop import --kind openspec|speckit --from <путь>`: предпросмотр плана записи → `--apply`;
+      черновики и заметки до сверки (AD-11); дальше — `docs-intake`.
+- [ ] Круговой тест «экспорт → импорт → тот же граф» на `shop-demo` и на копии демо todoc; фикстуры
+      эталонных деревьев OpenSpec и Spec Kit.
+- [ ] Бенчмарк 24 вопроса (Q1–Q24): 24/24 за ≤3 вызова и ≤6K токенов; итог в `audits/benchmark.md`.
+      Гейт, коммит.
+
 ## 6. Definition of Done
 
-- Критерии успеха 1–10 выполнены и подтверждены выводом гейта в разделе 8.
+- Критерии успеха 1–11 выполнены и подтверждены выводом гейта в разделе 8.
 - Аудит сверки todoc закрыт (`done`) по фразе владельца; проверка на живой правке (П10) пройдена.
 - Флоу, скилы и `references/agent-contract.md` описывают §4.2, §4.8 и §4.9.
 - Ресёрч и план связаны рёбрами (`derived_from` / `covers`).
@@ -1329,3 +1427,9 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
   Владелец: «полный разбор, как остальные документы», «один дом — документ-решение». П18; §4.16.1
   (шаг 2, 12 новых строк маршрутизации, правило «одно место»); §4.6 `decided_by` → только ADR; задача 6
   (очередь архива планов, перенос записей `decision`); §4.12; AD-19.
+- `2026-12-08` — владелец: «что изменить и добавить, чтобы агент максимально легко ориентировался через
+  CLI; по планам лучше Spec Kit и OpenSpec; была ли такая цель?». Проверка: цель ставила идея
+  `documentation-system` (2026-11-25); сделан движок `change` и формат спек, выпали импорт и экспорт
+  OpenSpec, «analyze» и содержательный `status`. Сверка с OpenSpec 2.3.0 и Spec Kit 1.4.8 дала девять
+  улучшений. Владелец: «в текущий план, новыми этапами», «все девять». П19, §4.17 (У1–У9, Q21–Q24),
+  критерий 11, задачи 13–15, §4.12, AD-20, волны 14–16 карты.
