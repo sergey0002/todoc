@@ -4,10 +4,10 @@
   "entity_type": "work_queue",
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
-  "status": "open",
-  "revision": 1,
+  "status": "in_progress",
+  "revision": 11,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:00:43Z",
+  "updated": "2026-12-08T20:04:11Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -39,8 +39,34 @@
         ],
         "entry": "normal",
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-f889f8bac763e4a9",
+              "actor": {
+                "kind": "agent",
+                "id": "researcher",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:01:10Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "researcher",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:01:34Z",
+              "result": {
+                "summary": "Исследование: причина — rewrite_links требует одного кандидата без предпочтения Markdown; валидатор неоднозначность не флагует; три пары в демо. Проверки: docs move --preview agent-contract → move.wikilink_ambiguous; validate --all → 0 диагностик",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -60,8 +86,34 @@
           "node_id": "context"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-7c0dfae19150500d",
+              "actor": {
+                "kind": "agent",
+                "id": "context-manager",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:01:50Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "context-manager",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:02:15Z",
+              "result": {
+                "summary": "Контекст: семь разделов, 3 якоря с хэшами (stale --anchor), planning.* нет. Проверки: validate --all → нет planning.* в папке; stale --path context.md → 0",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/context.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -81,8 +133,34 @@
           "node_id": "plan"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-b85f605b47a53372",
+              "actor": {
+                "kind": "agent",
+                "id": "planner",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:02:32Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "planner",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:02:54Z",
+              "result": {
+                "summary": "План: одна задача, критерии, вне скоупа, файловая карта, риски. Проверки: linkcheck → 0 битых",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -102,8 +180,38 @@
           "node_id": "split"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-92fe424987326004",
+              "actor": {
+                "kind": "agent",
+                "id": "planner",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:03:10Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "planner",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:03:31Z",
+              "result": {
+                "summary": "Разбиение: одна запись task v2 в tasks/, planning.* нет. Проверки: validate --all → нет planning.* в папке",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/tasks/01-markdown-over-twin.json"
+                  },
+                  {
+                    "kind": "record",
+                    "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -123,8 +231,34 @@
           "node_id": "audit"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-a738ad4a4f532ba9",
+              "actor": {
+                "kind": "agent",
+                "id": "auditor",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:03:47Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "auditor",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:04:11Z",
+              "result": {
+                "summary": "Аудит: CONCERNS — шаг 3 без команды покрытия; тестовый двойник не той формы. Проверки: validate --all → нет planning.*",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/audits/2026-12-08-audit.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -325,6 +459,161 @@
         "status": "open",
         "revision": 1,
         "queue_status": "open"
+      }
+    },
+    {
+      "request_id": "research-start-9c8e21b8",
+      "request_digest": "sha256:b6f25420a0454684e8a839991547b3792f882a6a35459e6225806707eee09c6f",
+      "plan_hash": "ad555617a5c994102f8c1956f0116d5b1e25ea753f5caf0f5cddd2289bfc8ce0",
+      "revision": 2,
+      "change_id": "queue:cdf065c13466d824564df64840635aec",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-f889f8bac763e4a9",
+        "node_id": "research",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 2,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-done-fbe3cc37",
+      "request_digest": "sha256:49e254b6983c4e0c7858fdd2c040b85770e4d285fd7f259c17c05bc027ccdaba",
+      "plan_hash": "562bba1a7667a0304bce7a9b325a6a25a985951f26361f182800b5091f6dc227",
+      "revision": 3,
+      "change_id": "queue:e8c9937242a5a3b856354fe36c13f684",
+      "result": {
+        "operation": "step.status",
+        "node_id": "research",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 3,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "context-start-d2e661e5",
+      "request_digest": "sha256:97627e896fb43e36d6e5581e9287a783b5d292b9f01473ed9808166301409b3a",
+      "plan_hash": "d397415a10392ce56ca4c391cbafc906bd4e3b8712e3b1673ed22cc90c71cfbf",
+      "revision": 4,
+      "change_id": "queue:68109d0f1dd3be1c214d67a47513fd41",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-7c0dfae19150500d",
+        "node_id": "context",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 4,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "context-done-b686e5b7",
+      "request_digest": "sha256:b261886c9576a9484d5308c2397e6d88bfb16eb49c20123f49d8f19181ce9a4f",
+      "plan_hash": "13e7aaa1f8f69eee6e6cfe8cf4bff0f6acaf6bf65c5bc28d2c18cb0e8481f16e",
+      "revision": 5,
+      "change_id": "queue:1f04297a60d34adff0149042cd447a9d",
+      "result": {
+        "operation": "step.status",
+        "node_id": "context",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 5,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-start-7b9b6289",
+      "request_digest": "sha256:c115aab47eb9b7a7b150e4cb6ed7d64ea9e36f2b7a4be651fd72e957ef9df8e3",
+      "plan_hash": "d790f0103ade4d343377bda307f8ec8073e03f3f243662e0a4b076d1479b6a18",
+      "revision": 6,
+      "change_id": "queue:bfaacf82fc54417f77657fde0a33b103",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-b85f605b47a53372",
+        "node_id": "plan",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 6,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-done-617f3de4",
+      "request_digest": "sha256:af132e626e319cc4b5ad4f3ce985fd3865736ef1cd601726c4e18652e432b31b",
+      "plan_hash": "278176c7fbf19e15b4cdd7c0629eb8e4d7ca56626e5bbb2255ca96b48e60bfe7",
+      "revision": 7,
+      "change_id": "queue:091d7090207c8c81a6b000436437f866",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 7,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "split-start-f3fe1035",
+      "request_digest": "sha256:45afded9181eed553ef3ab6a7c2a64d87d29887f1105cf87d1da08665db26030",
+      "plan_hash": "79f38a9e9a7e484afb55859e8b3908feb45c8e74aa0f61183e99a0da2546a3f9",
+      "revision": 8,
+      "change_id": "queue:b9789b1252da8961e4f47412637288d9",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-92fe424987326004",
+        "node_id": "split",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 8,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "split-done-181beed8",
+      "request_digest": "sha256:6162b54d6147e2bce609194da4cddbd08abaf8afac2b7d61946316046b3279e5",
+      "plan_hash": "e610615b508244748141dca1e920095a0e24621000aac0eb77f2126f182884bf",
+      "revision": 9,
+      "change_id": "queue:61e8a06ae94e2fb312be60b7abca79df",
+      "result": {
+        "operation": "step.status",
+        "node_id": "split",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 9,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "audit-start-23fc60a3",
+      "request_digest": "sha256:dd815ae06765b814ae7a4f1ee6be40682757496dcf20616866382b79b013a3ea",
+      "plan_hash": "825b9ac6460302c733578dc3db88074b2194c951e401a1d1dcaf82071406f5ad",
+      "revision": 10,
+      "change_id": "queue:8c46d2ff9b2cf3b98fbc79f898e93858",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-a738ad4a4f532ba9",
+        "node_id": "audit",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 10,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "audit-done-3a34966f",
+      "request_digest": "sha256:e4b12070c1183c1c55f8175ccd7a34b7fdc3b2ec4fe76b095aff6a853261ad3d",
+      "plan_hash": "38823b831d5f204f85f0ec59c06cbaa5497677a821c696dc89dc1d4658656a6c",
+      "revision": 11,
+      "change_id": "queue:88b41bfc0f5050df68531063747778e4",
+      "result": {
+        "operation": "step.status",
+        "node_id": "audit",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 11,
+        "queue_status": "in_progress"
       }
     }
   ],

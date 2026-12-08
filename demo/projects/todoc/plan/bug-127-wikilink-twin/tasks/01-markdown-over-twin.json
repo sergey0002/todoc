@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "record_id": "task:todoc-bug-127-01-markdown-over-twin",
+  "entity_type": "task",
+  "title": "BUG-127: Markdown важнее записи-двойника при переносе",
+  "status": "open",
+  "plan": "doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md",
+  "context": "doc:projects/todoc/plan/bug-127-wikilink-twin/context.md",
+  "plan_section": "Задача 1: Markdown важнее записи-двойника при переносе",
+  "agent": "coder",
+  "files": {
+    "modify": [
+      "src/todoc/application/validator.py",
+      "src/todoc/application/move_rewrite.py"
+    ],
+    "test": [
+      "tests/unit/test_move_rewrite.py"
+    ]
+  },
+  "steps": [
+    {
+      "text": "Падающие тесты test_record_twin_does_not_block_move и test_ambiguity_message_names_link",
+      "verify": ".venv/bin/python -m pytest tests/unit/test_move_rewrite.py -q",
+      "expected": "2 failed"
+    },
+    {
+      "text": "prefer_markdown в validator.py, вызов в rewrite_links до и после переноса, текст отказа с файлом, ссылкой и кандидатами",
+      "verify": ".venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q",
+      "expected": "все passed"
+    },
+    {
+      "text": "Проверка в демо и покрытие",
+      "verify": "TODOC_PROJECT=todoc tools/todoc docs move --root demo --from projects/todoc/references/agent-contract.md --to projects/todoc/notes/agent-contract.md --preview",
+      "expected": "ok: true; покрытие validator.py и move_rewrite.py — 100 %"
+    }
+  ]
+}
