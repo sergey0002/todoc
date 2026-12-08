@@ -14,9 +14,9 @@ tags: [state, as-is, состояние, датасет]
 
 [HOME](../HOME.md) — карта проекта `todoc`. `demo/` — переносимый DATA_ROOT из пяти проектов
 (`demo/projects/<slug>/`, плоская раскладка переведена командой `todoc project migrate-flat`).
-Индекс на 2026-12-07: 1900 документов (577 Markdown, 1 CSV, остальное — JSON-записи) и
-1321 типизированная запись; 117 документов лежат в архивных папках (`dir_type: archive`,
-скрыты при `--scope active`). Реестр `demo/.todoc/` содержит 30 типов папок, 39 типов документа,
+Индекс на 2026-12-08: 1949 документов (Markdown, CSV и JSON-записи) и
+1347 типизированных записей; 192 документа лежат в архивных папках (`dir_type: archive`,
+скрыты при `--scope active`). Реестр `demo/.todoc/` содержит 33 типа папок, 43 типа документа,
 33 типа записей и 21 тип отношений. Тип живой очереди `work_queue` в демо намеренно не установлен:
 существующий датасет получает его только явной командой `todoc queues types install` (новый
 `init` ставит пакет сам). Перед использованием счётчиков перепроверьте их командами ниже.
@@ -51,6 +51,7 @@ todoc --root demo skills tree
 | Баги (`bugs/`, закрытые — `bugs/archive/`) | Воспроизводимость, состояние дефекта и фиксы; закрытые отчёты переносятся в `bugs/archive/` автоматически (`tools/bug_acceptance.py --close-fixed`) |
 | Записи (`records/`) и изменения (`shop-demo/changes/`) | Типы сущностей, отношения, дельты и проверяемый apply |
 | Скилы (`core/harness/skills/`) | Вложенное хранилище, конфигурация разделов, mute и навигация |
+| Роли субагентов (`core/harness/agents/`) | Восемь документов `agent_role` (вид папки `agents`): `orchestrator`, `researcher`, `context-manager`, `planner`, `auditor`, `coder`, `reviewer`, `tester`; из них `tools/gen_kilo_agents.py` собирает `.kilo/agents/*.md` |
 | [Справочник CLI](../references/cli/README.md) | Витрины `generated: true` из записей кода (`tools/gen_code_docs.py`) |
 | Профиль метаданных (`demo/.todoc/document-metadata.schema.json`) | Общие поля Markdown и JSON-документов |
 

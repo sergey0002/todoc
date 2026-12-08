@@ -30,6 +30,8 @@ tags: [state, as-is, диагностик, валидация]
 | `usage.unknown_value`, `usage.empty_filter`, `usage.scope_conflict` | Ошибка значения фильтра `--dir-type`/`--scope`, пустой элемент `\|` или конфликт `--scope active` с путём/типом `archive` |
 | `relation.dangling_target` | Цель отношения отсутствует |
 | `folder.doc_type_not_allowed` | Вид документа из шапки не входит в `allowed_doc_types` вида папки; `suggested_fixes` — команда `docs move … --preview`. Ошибка `sync`/`validate` (гейт требует 0), но писателей не блокирует: `docs new`/`docs move` показывают её предупреждением, `docs move`, `folderize` и `project migrate-flat` её не считают ([размещение](04-config-and-types.md#размещение-документов-по-видам-папок)) |
+| `planning.context_duplicate`, `planning.context_too_long`, `planning.task_ref_unresolved`, `planning.task_misplaced` | Папка плана (волна 18, AD-26): больше одного `task_context` в папке `plan_folder`; контекст длиннее 8000 символов текста (`warning`); у записи `task` с `plan` не находится `plan`, `context`, `plan_section` или `agent` (поле — в `location.field`); задача лежит не в `tasks/` папки своего плана (`suggested_fixes` — команда переноса). Три ошибки не блокируют писателей, гейт требует 0 |
+| `agent_flow.agent_unknown`, `agent_flow.ask_user_subagent` | У шага флоу `props.agent` — роль, которой нет в `harness/agents/` ядра и проекта флоу; шаг `ask-user` отдан роли с `mode` не `primary` (AD-25) |
 | `filter.invalid`, `fields.unknown` | Неподходящий фильтр или поле проекции |
 | `cursor.invalid` | Курсор не подходит к выборке или снимку |
 | `file.unreadable`, `read.changed` | Источник недоступен или изменился во время чтения |
@@ -37,6 +39,8 @@ tags: [state, as-is, диагностик, валидация]
 | `index.publish_failed`, `index.stats_failed`, `index.history_failed` | Ошибки на разных стадиях публикации индекса |
 | `write.history_failed` | Файл опубликован, запись истории завершилась ошибкой |
 | `history.adopt_refs_failed` | Базовое событие добавлено, ссылка head не обновлена |
+
+Неблокирующие коды. Ошибки размещения и папки плана (`folder.doc_type_not_allowed`, `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced`) входят в `NON_BLOCKING_CODES` (`src/todoc/application/placement.py`): их показывают `sync`, `validate` и гейт, но писатели (`docs new`, `docs move`, `records create` и другие) из-за них не отказывают — отказ считается только по `blocking_errors` (AD-24, AD-26).
 
 ## Подсказки и исправления
 

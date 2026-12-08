@@ -1629,7 +1629,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
   - `state/15-benchmark` → `audits/benchmark.md`;
   - `user/explanation/*` → новый `doc_type: explanation`;
   - [x] текущие `notes/*` todoc → `references/`, `reports/` (§4.3.1) — 2026-12-07.
-- [x] Гейт, коммит — 2026-12-08, волна 2 (`1e634a8`, `b94762f`, `2f35769`, `de70f36` и закрывающий коммит задачи 6).
+- [x] Гейт, коммит — 2026-12-08, волна 2 (`1e634a8`, `b94762f`, `2f35769`, `de70f36`, `44f78ae`).
 
 ### Задача 2. Факты v2 в генераторе
 

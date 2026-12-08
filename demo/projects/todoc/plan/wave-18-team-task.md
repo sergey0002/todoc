@@ -11,6 +11,8 @@ roadmap: doc:projects/todoc/plan/roadmap-agent-code-orientation.md
 depends_on_waves: [2]
 tags: ["plan", "wave", "subagents", "kilo", "planning"]
 related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]", "[[wave-02-folder-placement-check]]"]
+covers: ["doc:projects/todoc/ideas/agent-code-orientation.md"]
+derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Предложение@sha256:747587ce9e694cbed57f7eeee9e8032ba7c6184018e57a13eaada6aeb9928385"]
 ---
 
 # Волна 18: Задачу решает команда субагентов, и дешёвые модели не сбиваются — план реализации
@@ -376,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
 
 - [x] **Шаг 1:** `env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src .venv/bin/python tools/gen_code_docs.py all`; у шести новых `diagnostic_code` — ручные `cause`/`fix`; у нового `code_module` (`application-planning`) — `responsibility`, `invariants`, `gotchas`, `relations` (`implements` → `capability:todoc-validation`); `sync --apply`; `gen_code_docs.py all --check` → `changed: {}`; `coverage --project todoc` — все пробелы 0; `counters` → `counters --check` = 0.
 - [x] **Шаг 2:** описания модулей: `stale --root demo --project todoc` → сверить `loc`, импорты, тесты, коды с записью `code_module`; новый `code/application/planning.md` по образцу `code/application/placement.md`; `stale --reanchor <путь>` → `--apply --if-hash <expected_hash>`; итог `data.result.stale == 0`.
-- [ ] **Шаг 3:** дельты живых документов (§4) и рецепт `user/howto/team-task-kilo.md` (как собрать конфиг Kilo, завести папку плана, запустить оркестратор, где смотреть очередь); `sync --apply`; `tools/linkcheck.py` → 0.
+- [x] **Шаг 3:** дельты живых документов (§4) и рецепт `user/howto/team-task-kilo.md` (как собрать конфиг Kilo, завести папку плана, запустить оркестратор, где смотреть очередь); `sync --apply`; `tools/linkcheck.py` → 0.
 - [ ] **Шаг 4: полный гейт** — `pytest` целиком через фоновый процесс зелёный; `validate --root demo --all` = 0; `stale` = 0; `gen_kilo_agents --check` = 0; `plan portfolio --doc-type 'plan|idea|after_plan|roadmap'` — у плана нет `missing`, `jargon`, `file_collisions`, `duplicate_assignments`; `git diff --check`.
 - [ ] **Шаг 5:** отметить чекбоксы задачи 17 в `agent-friendly-product-spec.md` и строку §8; в карте — `Статус волны: done (план: [[wave-18-team-task]])` и строка §5; этот план — `status: done` только по фразе владельца. Коммит `docs(wave-18): regenerate facts, close wave 18 (task 10)`.
 
@@ -436,3 +438,8 @@ def main(argv: list[str] | None = None) -> int:
   `responsibility`, `invariants`, `gotchas`, `implements` → `capability:todoc-validation`; `gen_code_docs coverage` — у todoc
   все пробелы 0; `stale` = 0; рецепт `user/howto/team-task-kilo.md` написан. Полный `pytest` (на коммите задачи 8):
   3334 passed, 7 skipped. Дельты `state/*` и закрытие волны — после пилота (задача 9, шаги 2–4).
+- `2026-12-08` — задача 10, шаг 3: дельты живых документов по §4 — `state/04` (`match.main_doc_type`, правила `init`,
+  виды `plan_folder`/`agents`, `task_context`/`agent_role`), `state/06` (коды `planning.*`, `agent_flow.*`, неблокирующие
+  коды), `state/08` (`task` 0.2), `state/12` (задача командой), `state/13` (роли в `core/harness/agents/`, счётчики
+  реестра и индекса), `state/17` (флоу `team-task`, скилы ролей, генератор Kilo). Строка про папку пилота в `state/13` —
+  после пилота. План привязан к идее `agent-code-orientation` (раздел «Предложение», `plan bind`).

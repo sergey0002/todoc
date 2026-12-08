@@ -48,6 +48,15 @@ tags: [state, as-is, конфигурация, состояние]
 
 В демо те же списки заданы в `demo/.todoc/dir_types/*/type.json`; `audits/` назначается правилом `demo-dir-audits`.
 
+**Папка плана и роли (волна 18).** Правило папки может сопоставляться по виду её главного файла: `match: {"kind": "directory", "main_doc_type": "<вид>"}` срабатывает, когда в папке лежит одноимённый файл `<папка>/<имя папки>.md` этого вида (специфичность 150 — выше точного имени папки, ниже шапки; не строка или неизвестный вид — правило молча не срабатывает). `init` пишет три правила: `default-plan-folder` (главный файл — `plan` → вид `plan_folder`), `default-tasks` (папка `tasks` → `tasks`), `default-agents` (`**/harness/agents` → `agents`); вид снимается, если главный файл переименован или перестал быть планом. Разрешённые виды:
+
+| Вид папки | `allowed_doc_types` |
+|---|---|
+| `plan_folder` | `plan`, `task_context`, `research_report`, `audit_report`, `note` |
+| `agents` | `agent_role` |
+
+В демо добавлены виды документов `task_context` (контекст задачи; обязателен `plan`, длина текста — до 8000 символов, см. `planning.context_too_long`) и `agent_role` (роль субагента; обязательны `description`, `mode` из `primary|subagent|all`, `model_class` из `smart|cheap|free`; необязательны `temperature`, `steps`, `permission_edit`, `permission_bash`, `permission_task`, `skills`, `flow_steps` вида `agent_flow:<id>#<узел>` — вложенный `permission` Kilo записывается тремя плоскими ключами, потому что шапка Markdown не держит словарей). Вид записи `task` поднят до 0.2 (поля — в [08](08-records-and-relations.md)).
+
 ## Изменяемый контракт документов
 
 При `init --document-metadata --apply` устанавливается общая JSON Schema Draft 2020‑12. В демо она включена. Базовая схема требует `id`, `title`, `lang`, `created` и `updated`. `status`, `tags` и `related` объявлены отдельно. Даты имеют формат `YYYY-MM-DD`. `doc_type` является также вычисляемым селектором `--type`.

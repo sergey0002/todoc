@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-08
 id: doc:state-records
 title: "Состояние: записи, отношения, запросы"
 doc_type: state_doc
@@ -55,6 +55,10 @@ JSON-запись содержит `record_id` и `entity_type`. Тип сущн
 Тип `work_queue` (живая очередь работ) — обычная JSON-запись для чтения: `records list --entity-type work_queue`, `records read`, `docs list` и поиск видят её как любую другую. Менять её можно только через `todoc queues`: generic `records create|edit|status`, `docs edit`, `fix`, `revert`, `records undo-relation` и `change apply` проверяют байты «до» и «после» и отклоняют создание, правку, удаление или смену типа такой записи (`queue.semantic_write_required`, exit 4) с подсказкой нужной команды. Перенос тех же байтов на другой путь (`docs move`) разрешён. Схема очереди: дерево `tree{nodes,edges}` (этапы, ветви, обработчики `on_error`), попытки в `execution.attempts`, `incidents`, `receipts`, привязки `based_on`/`conforms_to`/`task_ref`. Контракт команд — [03. CLI](03-cli-reference.md#очереди-работ-todoc-queues).
 
 Тип `agent_flow` (агентный флоу) — обычная запись для `records`, но со своими командами `todoc flows` и проверкой графа в `validate`; в отличие от `work_queue`, generic-правка не запрещена. Поле `flows` в описателе типа связывает тип с флоу, которые предлагаются при чтении. Контракт — [03. CLI](03-cli-reference.md#агентные-флоу-todoc-flows).
+
+### Задача плана (`task` 0.2)
+
+Запись `task` с полем `plan` (id главного файла плана, `doc:…`) — задача плана для команды субагентов (волна 18). Тогда схема требует (`dependentRequired`) ещё `context` (id `task_context` папки плана), `plan_section` (заголовок раздела плана дословно), `agent` (имя роли из `harness/agents/`), `files` (`create`, `modify`, `test`) и `steps` — не меньше одного шага `{text, verify, expected}` с необязательной отметкой `done`. Без `plan` запись остаётся прежней задачей (минимум — заголовок). Место задачи плана — `tasks/NN-slug.json` папки плана; разрешимость ссылок и место проверяют коды `planning.*` ([06](06-validation-and-diagnostics.md)).
 
 ## Связи и время
 
