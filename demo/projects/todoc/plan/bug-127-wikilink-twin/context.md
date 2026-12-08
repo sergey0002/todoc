@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-08
 updated: 2026-12-08
 plan: "doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
-derived_from: ["projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Выводы@sha256:8b7dd3ce024b87a8c8a7836bf4ddcbf28731d5133b0443bc4d0b9eaf6c020c50", "projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Код@sha256:f5561f42c65d29ded9b209a35708797935bb4863bbf184488d03ba05f522f64e", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md#section:Ожидаемое поведение@sha256:a4b8831d1419de0352401a4bcde3f34b199e83bd3b8a8bface708b54e612ef4b"]
+derived_from: ["projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Выводы@sha256:8b7dd3ce024b87a8c8a7836bf4ddcbf28731d5133b0443bc4d0b9eaf6c020c50", "projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Код@sha256:f5561f42c65d29ded9b209a35708797935bb4863bbf184488d03ba05f522f64e", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md#section:Ожидаемое поведение@sha256:a4b8831d1419de0352401a4bcde3f34b199e83bd3b8a8bface708b54e612ef4b"]
 status: "active"
 ---
 

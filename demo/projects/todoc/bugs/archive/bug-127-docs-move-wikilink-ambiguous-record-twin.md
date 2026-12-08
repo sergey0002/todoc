@@ -1,11 +1,11 @@
 ---
-id: doc:projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md
+id: doc:projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md
 title: "BUG-127: docs move отказывает move.wikilink_ambiguous, когда у документа есть одноимённая запись records/documents/<stem>.json"
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
 updated: 2026-12-08
-status: "open"
+status: fixed
 severity: "minor"
 agent_impact: "friction"
 tokens_extra_est: 3000
@@ -80,3 +80,8 @@ candidates old=['projects/todoc/notes/agent-contract.md', 'projects/todoc/record
 ## Повторное воспроизведение
 
 - 2026-12-08 — волна 2, задача 5: `docs move --from projects/todoc/plan/constitution.md --to projects/todoc/constitution/constitution.md` → `move.wikilink_ambiguous` (двойник `records/documents/constitution.json`); обход — `git mv`, 61 файл со ссылками переписан скриптом, `source_path` двойника поправлен. Переносы `implementation-plan.md` и `15-benchmark.md` с двойниками прошли штатно.
+
+## Заметки
+
+- 2026-12-08 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-127) → `fixed` (docs move preview exit=0 codes=[]); перенесён в `bugs/archive/` (`--close-fixed --apply`).
+- 2026-12-08 — исправлено в репетиции флоу `team-task` ([план](../../plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md), коммит `722721c`): `prefer_markdown` (`src/todoc/application/validator.py`) — короткая вики-ссылка без расширения с одним Markdown-кандидатом ведёт на документ, а не на запись-двойник; `rewrite_links` применяет правило до и после переноса, отказ `move.wikilink_ambiguous` называет файл, ссылку и кандидатов. Перенос `agent-contract.md` в демо упирается в отдельный [BUG-129](../bug-129-link-line-drift-after-multiline-code-span.md).

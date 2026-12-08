@@ -34,7 +34,7 @@
         "input_refs": [
           {
             "kind": "file",
-            "path": "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md"
+            "path": "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md"
           }
         ],
         "entry": "normal",

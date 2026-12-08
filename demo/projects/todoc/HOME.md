@@ -50,7 +50,7 @@ tags: [moc, содержимого, датасета]
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 33 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 32 / 95 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 96 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
 | Тесты (`pytest --collect-only`) | 3345 |
 <!-- counters:end -->
@@ -450,7 +450,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [BUG-122: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-122-revert-range-conflict-reports-applied.md) — `minor`, open.
 - [BUG-123: types list без --limit усекает до 100](bugs/bug-123-types-list-default-limit-truncates.md) — `docs`, open.
 - [BUG-124: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-124-stale-result-summary-only.md) — `docs`, open.
-- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, open.
+- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, fixed.
 
 Открыты также Windows/harness-репорты ранних аудитов: BUG-023, BUG-028, BUG-030–034 (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
 

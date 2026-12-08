@@ -1352,7 +1352,7 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
         Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
-        Probe("BUG-127", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
+        Probe("BUG-127", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
               probe_bug_127),
         Probe("BUG-129", "projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md", "any",
               probe_bug_129),

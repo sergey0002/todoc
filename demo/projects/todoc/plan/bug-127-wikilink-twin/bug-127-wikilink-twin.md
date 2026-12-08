@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-08
 updated: 2026-12-08
 status: "active"
-covers: ["doc:projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md"]
+covers: ["doc:projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md"]
 tags: ["plan", "bug-fix", "team-task", "pilot"]
 ---
 
@@ -16,7 +16,7 @@ tags: ["plan", "bug-fix", "team-task", "pilot"]
 > Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же коммите, который делает шаг.
 
 **Цель:** `docs move` переносит документ с одноимённой записью-двойником `records/documents/<stem>.json`, когда на него ведут вики-ссылки по имени.
-**Спека:** [BUG-127](../../bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md); исследование [wikilink-resolution](research/wikilink-resolution.md); контекст [context](context.md).
+**Спека:** [BUG-127](../../bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md); исследование [wikilink-resolution](research/wikilink-resolution.md); контекст [context](context.md).
 **Стек:** Python 3.11, pytest; `src/todoc/application/{validator,move_rewrite}.py`.
 
 ## 1. Критерии успеха
