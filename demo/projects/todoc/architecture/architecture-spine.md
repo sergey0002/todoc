@@ -4,7 +4,7 @@ title: "Архитектурный хребет: система ориентац
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 tags: ["architecture", "architecture-doc", "spine", "bmad", "code-map", "state", "notes", "relations"]
 related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[arc42]]"]
 ---
@@ -116,7 +116,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 ### AD-8 — Слой папки = `dir_type` с ключом `allowed_doc_types`
 - **Binds:** задача 1; план отключаемых правил (папка `rules/`); любой будущий тип папки
 - **Prevents:** одна волна запрещает чужие типы в `notes/` правилом валидатора, другая — тестом или правилом в `rules/document-rules.json`
-- **Rule:** ограничение объявляет только `dir_types/<id>/type.json` → `allowed_doc_types`; проверка — одна диагностика `folder.doc_type_not_allowed` для Markdown; JSON-записи не ограничиваются; тип папки без ключа ничего не ограничивает; тест `test_demo_note_type.py` держит правило для `notes/` до появления ключа в движке
+- **Rule:** ограничение объявляет только `dir_types/<id>/type.json` → `allowed_doc_types`; проверка — одна диагностика `folder.doc_type_not_allowed` (`error`) для Markdown, с подсказкой разрешённой папки; это проверка, а не запрет: ручной перенос и `sync` не блокируются, гейт требует 0, `docs new`/`docs move` выдают то же предупреждение на предпросмотре из той же функции и не отказывают; JSON-записи не ограничиваются; тип папки без ключа ничего не ограничивает; тест `test_demo_note_type.py` держит правило для `notes/` до появления ключа в движке
 - **Why:** решение П1; описатели папок уже живут [ADOPTED частично]
 
 ### AD-9 — Новые коды диагностик — в своих семействах и с подсказкой в том же коммите
