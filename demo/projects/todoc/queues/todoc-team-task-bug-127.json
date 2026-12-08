@@ -5,9 +5,9 @@
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
   "status": "in_progress",
-  "revision": 11,
+  "revision": 14,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:04:11Z",
+  "updated": "2026-12-08T20:06:18Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -279,8 +279,35 @@
         },
         "mode": "ask_user",
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-dbf4f95957d68bba",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:04:46Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "human",
+                "id": "owner"
+              },
+              "finished_at": "2026-12-08T20:05:34Z",
+              "result": {
+                "summary": "Исполнять [Рекомендуется] — замечания аудита учесть в исполнении.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/audits/2026-12-08-audit.md"
+                  }
+                ],
+                "selected_edge_id": "q-audit-implement",
+                "answer": "Исполнять [Рекомендуется] — замечания аудита учесть в исполнении."
+              }
+            }
+          ]
         }
       },
       {
@@ -302,7 +329,17 @@
         "execution": {
           "status": "pending",
           "attempts": []
-        }
+        },
+        "input_refs": [
+          {
+            "kind": "record",
+            "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/bug-127-wikilink-twin/context.md"
+          }
+        ]
       },
       {
         "id": "review",
@@ -613,6 +650,52 @@
         "status": "done",
         "queue_id": "work_queue:todoc-team-task-bug-127",
         "revision": 11,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "q-audit-start-1773058f",
+      "request_digest": "sha256:6430d901a5258616c4aee7b8c848fb1781c146cdf6a3d92a89ce6605ea5b7ffb",
+      "plan_hash": "3f9bb076a9d43c43f5876bd11ce138d429e5142377992f2bbd0f2a8be3e99f9c",
+      "revision": 12,
+      "change_id": "queue:911561fdc7cb4ded501b868314be1814",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-dbf4f95957d68bba",
+        "node_id": "q-audit",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 12,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "q-audit-done-c09589f2",
+      "request_digest": "sha256:ef905c4a696b729eb050c0b9aefc88818d03c6e0fde4180ec550c74682731988",
+      "plan_hash": "4e8eb5283f1e6e52f5a49dc9015eff51dd3ba373ef67f69e41cce4dd07d37f2b",
+      "revision": 13,
+      "change_id": "queue:db6bd6fc1e06c2c57fd2fca63f761411",
+      "result": {
+        "operation": "step.status",
+        "node_id": "q-audit",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 13,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "edit-implement-inputs-1",
+      "request_digest": "sha256:89836bdcde24b07dd4128836e358d5b08d3a627903e96749c1c545b237cd51d9",
+      "plan_hash": "41f77b4139edcd7de44e4b25e45e649c6a47f08247889ec475ca5444993013b7",
+      "revision": 14,
+      "change_id": "queue:3f446ff3ea59399f4bb8eb92af6f100a",
+      "result": {
+        "operation": "edit",
+        "reason": "Разбиение и решение по аудиту готовы: исполнитель получает запись задачи и контекст.",
+        "ops": 1,
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 14,
         "queue_status": "in_progress"
       }
     }

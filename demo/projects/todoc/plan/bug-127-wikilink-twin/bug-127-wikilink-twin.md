@@ -58,12 +58,12 @@ tags: ["plan", "bug-fix", "team-task", "pilot"]
 - Consumes: `_wikilink_candidates(target, by_basename, *, source_path)` (`validator.py`).
 - Produces: `prefer_markdown(target: str, candidates: list[str]) -> list[str]` — если у `target` нет расширения, кандидатов больше одного и ровно один оканчивается на `.md`, возвращает `[этот]`; иначе — `candidates` без изменений.
 
-- [ ] **Шаг 1: падающие тесты** в `tests/unit/test_move_rewrite.py`: `test_record_twin_does_not_block_move` (в `kb`: `notes/a.json` — запись `{"record_id": "note:a", "entity_type": "note", "title": "A"}`, `notes/hub.md` с `[[a]]`; `plan_move(..., source="inbox/a.md", target="other/a.md")` проходит, `hub` не в изменённых файлах) и `test_ambiguity_message_names_link` (два `a.md`: отказ, в тексте — `notes/hub.md`, `[[a]]` и оба пути).
+- [ ] **Шаг 1: падающие тесты** в `tests/unit/test_move_rewrite.py`: `test_record_twin_does_not_block_move` (в `kb`: двойник формы демо `records/documents/a.json` — `{"record_id": "document:a", "entity_type": "document", "title": "A", "source_path": "inbox/a.md"}`, `notes/hub.md` с `[[a]]`; `plan_move(..., source="inbox/a.md", target="other/a.md")` проходит, `hub` не в изменённых файлах) и `test_ambiguity_message_names_link` (два `a.md`: отказ, в тексте — `notes/hub.md`, `[[a]]` и оба пути).
   Проверка: `.venv/bin/python -m pytest tests/unit/test_move_rewrite.py -q` → ожидается: 2 failed.
 - [ ] **Шаг 2: `prefer_markdown`** в `validator.py` и её вызов в `rewrite_links` для старого и нового индекса; текст отказа: `Ambiguous wikilink [[<ссылка>]] in <файл>: <кандидаты через запятую>.`
   Проверка: `.venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q` → ожидается: все passed.
 - [ ] **Шаг 3: проверка в демо и покрытие**.
-  Проверка: `TODOC_PROJECT=todoc tools/todoc docs move --root demo --from projects/todoc/references/agent-contract.md --to projects/todoc/notes/agent-contract.md --preview` → ожидается: `ok: true`; `coverage` по `validator.py` и `move_rewrite.py` — 100 %.
+  Проверка: `TODOC_PROJECT=todoc tools/todoc docs move --root demo --from projects/todoc/references/agent-contract.md --to projects/todoc/notes/agent-contract.md --preview` → ожидается: `ok: true`; `.venv/bin/coverage run --branch -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q && .venv/bin/coverage report -m --include=src/todoc/application/validator.py,src/todoc/application/move_rewrite.py` → строки `prefer_markdown` и `rewrite_links` не в Missing.
 
 ## 6. Definition of Done
 
@@ -81,3 +81,4 @@ tags: ["plan", "bug-fix", "team-task", "pilot"]
 ## 8. Прогресс и отклонения
 
 - `2026-12-08` — план написан ролью `planner` в репетиции `team-task` (волна 18, задача 9).
+- `2026-12-08` — аудит: CONCERNS ([отчёт](audits/2026-12-08-audit.md)); человек на `q-audit`: «Исполнять [Рекомендуется]». Planner учёл оба замечания: двойник в тесте — формы `document:<stem>`, в шаге 3 — команда покрытия (план и запись задачи).
