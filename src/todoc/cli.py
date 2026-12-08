@@ -43,7 +43,7 @@ from todoc.application.flow_view import build_flow_view
 from todoc.application.agent_flows import (AGENT_FLOW_TYPE, build_step, clone_record, declared_flows, find_node,
                                            format_cursor, matches_query, next_stack, parse_cursor, start_node,
                                            step_options, toc_row)
-from todoc.application.interop import (anchor_for, build_export_doc, flow_to_asl,
+from todoc.application.interop import (anchor_for, flow_to_asl,
                                        related_flow_id, rule_to_dmn, terms_to_rasa)
 from todoc.application.context import build_context
 from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, within_any, folder_tree,
@@ -4091,8 +4091,8 @@ def interop() -> None:
 @click.option("--id", "record_id", default=None,
               help="record_id источника (для rasa можно опустить — весь глоссарий).")
 @click.option("--write", "write_path", default=None, metavar="PATH",
-              help="Путь экспорта относительно корня (только exports/… или projects/<slug>/exports/…); "
-                   "без него артефакт печатается в stdout.")
+              help="Файл вне базы знаний (путь от текущего каталога); "
+                   "без него артефакт печатается в ответ.")
 @click.option("--preview", is_flag=True)
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
@@ -4100,11 +4100,13 @@ def interop() -> None:
 def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: str,
                    record_id: str | None, write_path: str | None, preview: bool, apply_: bool,
                      if_hash: str | None, if_plan_hash: str | None) -> None:
-    """Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).
+    """Запись-источник → артефакт внешнего формата (review-first).
 
-    Без --write артефакт печатается в stdout; с --write — markdown-документ в
-    exports/ с fm derived_from на записи-источники (дрейф ловит `todoc stale`).
-    Перезапись поверх CAS разрешена только для derived-целей; записи не трогаются.
+    Без --write артефакт печатается в ответ (`data.result.artifact`). С --write —
+    сырой артефакт в файл вне базы знаний (путь от текущего каталога): предпросмотр
+    с `plan_hash`, затем `--apply --if-hash`. Путь внутри любого корня базы
+    отклоняется `interop.write_inside_dataset`: выгрузки в базе не хранятся.
+    Записи датасета экспорт не меняет.
     """
     del no_input
     _check_action_flags(preview, apply_)
@@ -4112,54 +4114,41 @@ def interop_export(roots: tuple[str, ...], output: str, no_input: bool, kind: st
         raise TodocError("--apply requires --write.", EXIT_USAGE, "usage.error")
     ctx = _single_context(roots, "interop")
     payload = ctx.read_index(sections=("records",))
-    doc_id, title, artifact, lang, anchors = _interop_artifact(ctx, payload, kind, record_id)
+    doc_id, _title, artifact, _lang, anchors = _interop_artifact(ctx, payload, kind, record_id)
     if write_path is None:
         _emit_command_result(ctx, {"kind": kind, "record_id": record_id,
                   "id": doc_id, "artifact": artifact, "anchors": anchors}, output)
         return
-    target = resolve_output_within(ctx.root, write_path)
-    rel = target.relative_to(ctx.root).as_posix()
-    if not _is_exports_path(rel):
-        raise TodocError(f"--write принимает путь только внутри exports/ или projects/<slug>/exports/: {rel!r}",
-                         EXIT_USAGE, "interop.write_outside_exports")
-    target = ctx.root / rel
-    expected_hash: str | None = None
-    if target.is_file():
-        existing_fm = parse_markdown(target.read_text(encoding="utf-8")).front_matter
-        if not isinstance(existing_fm, dict) or "derived_from" not in existing_fm:
-            raise ConflictError(
-                f"Target is not a generated export (no derived_from): {rel}. "
-                "Ручной файл не перезаписывается.",
-                "interop.target_not_derived")
-        expected_hash = file_hash(target)
-    content = build_export_doc(doc_id=doc_id, title=title, kind=kind, anchors=anchors,
-                               artifact=artifact, lang=lang, today=utc_date())
+    target = Path(write_path).expanduser()
+    if not target.is_absolute():
+        target = Path.cwd() / target
+    target = target.resolve()
+    for root in {ctx.root, *resolve_roots(_effective_roots(roots))}:
+        if is_within_root(root, target):
+            raise TodocError(f"--write пишет только вне базы знаний: {str(target)!r} внутри {str(root)!r}.",
+                             EXIT_USAGE, "interop.write_inside_dataset")
+    if target.is_dir():
+        raise TodocError(f"--write ожидает путь к файлу, а не к каталогу: {str(target)!r}.",
+                         EXIT_USAGE, "usage.error")
+    expected_hash = file_hash(target) if target.is_file() else None
+    content = artifact if artifact.endswith("\n") else artifact + "\n"
     new_hash = "sha256:" + hashlib.sha256(content.encode("utf-8")).hexdigest()
-    plan = WritePlan(dataset_id=ctx.dataset_id, target_path=rel, new_content=content,
-                     expected_hash=expected_hash, new_hash=new_hash,
-                     basis=f"interop export {kind} {record_id or '(glossary)'}")
-    plan_hash = selection_key([ctx.dataset_id, plan.to_dict()])
+    plan = {"target_path": str(target), "expected_hash": expected_hash, "new_hash": new_hash}
+    plan_hash = selection_key([ctx.dataset_id, plan])
     if_hash = _cas_precondition(if_hash, if_plan_hash)
     if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The generated artifact plan is stale.", "write.hash_mismatch")
     if not apply_:
-        _emit_command_result(ctx, {"path": rel, "plan": plan.preview_dict(), "plan_hash": plan_hash,
+        _emit_command_result(ctx, {"path": str(target), "plan": plan, "plan_hash": plan_hash,
                                    "preview": True, "applied": False}, output)
         return
-    apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
-    ctx.ensure_index()
-    _emit_command_result(ctx, {"kind": kind, "id": doc_id,
-              "written": rel, "hash": new_hash, "plan_hash": plan_hash, "applied": True, "derived_from": len(anchors)}, output,
-             next_actions=[{"argv": _root_argv(roots) + ["stale"],
-                            "purpose": "Проверить дрейф экспортов"}])
-
-
-def _is_exports_path(rel: str) -> bool:
-    """`exports/<file>` or, in the projects layout, `projects/<slug>/exports/<file>` (BUG-105)."""
-    parts = rel.split("/")
-    if parts[0] == "exports":
-        return len(parts) > 1 and all(parts[1:])
-    return len(parts) > 3 and parts[0] == "projects" and parts[2] == "exports" and all(parts[1:])
+    current_hash = file_hash(target) if target.is_file() else None
+    if current_hash != expected_hash:
+        raise ConflictError(f"Target changed after preview: {str(target)!r}.", "write.hash_mismatch")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(target, content)
+    _emit_command_result(ctx, {"kind": kind, "id": doc_id, "written": str(target), "hash": new_hash,
+                               "plan_hash": plan_hash, "applied": True, "derived_from": len(anchors)}, output)
 
 
 def _interop_artifact(ctx: DatasetContext, payload: dict[str, Any], kind: str,

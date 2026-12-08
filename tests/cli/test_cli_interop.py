@@ -1,7 +1,8 @@
-# tests/cli/test_cli_interop.py — план «Интероп-экспорты» Задача 2:
-# CLI `interop export --kind dmn|asl|rasa --id [--write PATH] [--force]` —
-# derived-артефакты (fm derived_from на записи-источники), review-first,
-# CAS + history, дрейф ловится `todoc stale`.
+# tests/cli/test_cli_interop.py — план «Интероп-экспорты» Задача 2 и волна 1 плана
+# `agent-friendly-product-spec`: CLI `interop export --kind dmn|asl|rasa --id [--write PATH]` —
+# артефакт в ответе; `--write` — сырой артефакт в файл только вне базы знаний
+# (review-first: предпросмотр с plan_hash → --apply --if-hash), внутри базы —
+# `interop.write_inside_dataset`.
 import json
 import xml.etree.ElementTree as ET
 
@@ -74,17 +75,6 @@ def _entity_type(tmp_path, type_id, path_dir):
 def _init_interop(tmp_path):
     runner = CliRunner()
     assert _run(runner, ["init", "--apply", "--root", str(tmp_path), "--no-input"]).exit_code == 0
-    export_type = tmp_path / ".todoc" / "doc_types" / "export"
-    export_type.mkdir(parents=True)
-    (export_type / "type.json").write_text(json.dumps(
-        {"schema_version": 1, "type_id": "export", "version": "0.1", "kind": "doc_type",
-         "description": "Derived-артефакт экспорта.", "format": "markdown"},
-        ensure_ascii=False) + "\n", encoding="utf-8")
-    rules_file = tmp_path / ".todoc" / "rules" / "document-rules.json"
-    rules = json.loads(rules_file.read_text(encoding="utf-8"))
-    rules["rules"].append({"id": "fm-export", "match": {"kind": "file", "front_matter": {"doc_type": "export"}},
-                           "assign": {"doc_type": "export"}, "priority": 200})
-    rules_file.write_text(json.dumps(rules, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rel = tmp_path / ".todoc" / "relation_types" / "belongs_to"
     rel.mkdir(parents=True)
     (rel / "type.json").write_text(json.dumps(
@@ -179,82 +169,9 @@ def test_dmn_rule_without_flow_relation(tmp_path):
     assert getattr(r.exception, "code", "") == "interop.flow_missing"
 
 
-def test_write_only_inside_exports(tmp_path):
-    runner = _init_interop(tmp_path)
-    r = _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "asl",
-                      "--id", "flow:checkout", "--write", "tasks/x.md"])
-    assert r.exit_code != 0
-    assert getattr(r.exception, "code", "") == "interop.write_outside_exports"
-    r = _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "asl",
-                      "--id", "flow:checkout", "--write", "../escape.md"])
-    assert r.exit_code != 0
-    assert getattr(r.exception, "code", "") == "access.outside_data_root"
-    r = _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "asl",
-                      "--id", "flow:checkout", "--write", "/abs/x.md"])
-    assert r.exit_code != 0
-    assert getattr(r.exception, "code", "") == "access.outside_data_root"
 
 
-def test_write_creates_derived_doc_and_is_fresh(tmp_path):
-    runner = _init_interop(tmp_path)
-    r = _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "asl",
-                      "--id", "flow:checkout", "--write", "exports/asl-checkout.md"])
-    assert r.exit_code == 0, r.output
-    data = _json(r)["data"]["result"]
-    target = tmp_path / "exports" / "asl-checkout.md"
-    text = target.read_text(encoding="utf-8")
-    fm_lines = text.splitlines()[:text.index("\n---", 3) + 1]
-    assert "doc_type: export" in fm_lines
-    anchor_line = next(ln for ln in fm_lines if ln.startswith("derived_from:"))
-    assert anchor_line.startswith('derived_from: ["records/flows/checkout.json#/tree@sha256:')
-    assert "```json" in text and '"StartAt": "start"' in text
-    assert data["written"] == "exports/asl-checkout.md"
-    assert data["hash"].startswith("sha256:") and data["derived_from"] == 1
-    assert _run(runner, ["validate", "--root", str(tmp_path), "--all"]).exit_code == 0
-    s = _run(runner, ["stale", "--root", str(tmp_path)])
-    assert s.exit_code == 0 and _json(s)["data"]["result"]["stale"] == 0
 
-
-def test_write_overwrites_derived_target_and_refuses_manual_file(tmp_path):
-    runner = _init_interop(tmp_path)
-    args = ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "rasa", "--id", "term:cart",
-            "--write", "exports/rasa-cart.md"]
-    assert _run(runner, args).exit_code == 0
-    assert _run(runner, args).exit_code == 0  # derived-цель (fm derived_from) перезаписывается
-    manual = tmp_path / "exports" / "manual.md"
-    manual.write_text("---\ntitle: Ручной файл\n---\n\nТекст агента.\n", encoding="utf-8")
-    r = _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "rasa",
-                      "--id", "term:cart", "--write", "exports/manual.md"])
-    assert r.exit_code != 0
-    assert getattr(r.exception, "code", "") == "interop.target_not_derived"
-
-
-def test_stale_sees_drift_after_record_edit(tmp_path):
-    runner = _init_interop(tmp_path)
-    assert _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "asl",
-                         "--id", "flow:checkout", "--write", "exports/asl-checkout.md"]).exit_code == 0
-    flow_path = tmp_path / "records" / "flows" / "checkout.json"
-    original = flow_path.read_text(encoding="utf-8")
-    rec = json.loads(original)
-    rec["tree"]["nodes"][0]["prompt"] = "Правка после экспорта"
-    flow_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    s = _run(runner, ["stale", "--root", str(tmp_path)])
-    assert s.exit_code == 0 and _json(s)["data"]["result"]["stale"] == 1
-    assert _json(s)["diagnostics"][0]["code"] == "staleness.dependency_changed"
-    flow_path.write_text(original, encoding="utf-8")
-    s = _run(runner, ["stale", "--root", str(tmp_path)])
-    assert _json(s)["data"]["result"]["stale"] == 0
-
-
-def test_written_export_is_valid_doc_with_export_type(tmp_path):
-    runner = _init_interop(tmp_path)
-    assert _run(runner, ["interop", "export", "--apply", "--root", str(tmp_path), "--kind", "dmn",
-                         "--id", "rule:no-funds-v1", "--write", "exports/dmn-no-funds.md"]).exit_code == 0
-    docs = _run(runner, ["docs", "tree", "--root", str(tmp_path), "--view", "flat", "--output", "json"])
-    assert docs.exit_code == 0
-    payload = _json(docs)
-    paths = [item["path"] for item in payload["data"]["result"]["items"] if item["kind"] == "document"]
-    assert "exports/dmn-no-funds.md" in paths
 
 
 def test_rasa_glossary_without_terms(tmp_path):
@@ -291,47 +208,114 @@ def test_dmn_rejects_non_rule_and_rasa_rejects_non_term(tmp_path):
     assert getattr(r.exception, "code", "") == "interop.wrong_entity_type"
 
 
+def _kb(tmp_path):
+    """Base root inside tmp_path, so that tmp_path itself is a place outside the base."""
+    kb = tmp_path / "kb"
+    kb.mkdir()
+    return kb, _init_interop(kb)
 
-def test_generated_export_preview_is_read_only_and_stale_hash_is_rejected(tmp_path):
+
+def test_export_without_write_shape_unchanged(tmp_path):
     runner = _init_interop(tmp_path)
-    args = ["interop", "export", "--root", str(tmp_path), "--kind", "rasa", "--write", "exports/rasa.md"]
-    result = _run(runner, args)
-    assert result.exit_code == 0, result.exception
-    preview = _json(result)["data"]["result"]
-    assert preview["preview"] and "new_content" in preview["plan"]
-    assert not (tmp_path / "exports").exists()
+    r = _run(runner, ["interop", "export", "--root", str(tmp_path), "--kind", "asl", "--id", "flow:checkout"])
+    assert r.exit_code == 0, r.output
+    data = _json(r)["data"]["result"]
+    assert set(data) == {"kind", "record_id", "id", "artifact", "anchors"}
+    assert '"StartAt": "start"' in data["artifact"]
+
+
+def test_write_inside_dataset_refused(tmp_path, monkeypatch):
+    kb, runner = _kb(tmp_path)
+    monkeypatch.chdir(kb)
+    for bad in ("tasks/x.yml", str(kb / "exports" / "x.md"), str(kb / ".todoc" / "x"), "."):
+        r = _run(runner, ["interop", "export", "--root", str(kb), "--kind", "asl", "--id", "flow:checkout",
+                          "--write", bad])
+        assert r.exit_code == 2, bad
+        assert getattr(r.exception, "code", "") == "interop.write_inside_dataset", bad
+    assert not (kb / "tasks" / "x.yml").exists() and not (kb / "exports").exists()
+    assert not (kb / ".todoc" / "x").exists()
+
+
+def test_write_outside_dataset_preview_then_apply(tmp_path):
+    kb, runner = _kb(tmp_path)
+    base = ["interop", "export", "--root", str(kb), "--kind", "asl", "--id", "flow:checkout"]
+    artifact = _json(_run(runner, base))["data"]["result"]["artifact"]
+    target = tmp_path / "out" / "asl-checkout.json"
+    r = _run(runner, [*base, "--write", str(target)])
+    assert r.exit_code == 0, r.output
+    preview = _json(r)["data"]["result"]
+    assert preview["preview"] is True and preview["applied"] is False
+    assert preview["path"] == str(target) and preview["plan"]["expected_hash"] is None
+    assert not target.exists()
+    r = _run(runner, [*base, "--write", str(target), "--apply", "--if-hash", preview["plan_hash"]])
+    assert r.exit_code == 0, r.output
+    data = _json(r)["data"]["result"]
+    assert data["applied"] is True and data["written"] == str(target) and data["derived_from"] == 1
+    text = target.read_text(encoding="utf-8")
+    assert text.rstrip("\n") == artifact.rstrip("\n") and not text.startswith("---")
+    assert _run(runner, ["validate", "--root", str(kb), "--all"]).exit_code == 0
+    docs = _json(_run(runner, ["docs", "tree", "--root", str(kb), "--view", "flat", "--output", "json"]))
+    assert not any("asl-checkout" in item["path"] for item in docs["data"]["result"]["items"])
+
+
+def test_write_outside_relative_to_cwd(tmp_path, monkeypatch):
+    kb, runner = _kb(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    r = _run(runner, ["interop", "export", "--root", str(kb), "--kind", "rasa", "--write", "out/rasa.yml",
+                      "--apply"])
+    assert r.exit_code == 0, r.output
+    assert (tmp_path / "out" / "rasa.yml").read_text(encoding="utf-8").startswith("version:")
+
+
+def test_write_outside_overwrites_with_cas(tmp_path):
+    kb, runner = _kb(tmp_path)
+    target = tmp_path / "rasa.yml"
+    args = ["interop", "export", "--root", str(kb), "--kind", "rasa", "--write", str(target)]
+    assert _run(runner, [*args, "--apply"]).exit_code == 0
+    old_hash = _json(_run(runner, args))["data"]["result"]["plan_hash"]
+    target.write_text("ручная правка\n", encoding="utf-8")
+    denied = _run(runner, [*args, "--apply", "--if-hash", old_hash])
+    assert getattr(denied.exception, "code", "") == "write.hash_mismatch"
+    assert target.read_text(encoding="utf-8") == "ручная правка\n"
+    fresh = _json(_run(runner, args))["data"]["result"]
+    assert fresh["plan"]["expected_hash"].startswith("sha256:")
+    r = _run(runner, [*args, "--apply", "--if-hash", fresh["plan_hash"]])
+    assert r.exit_code == 0, r.output
+    assert target.read_text(encoding="utf-8").startswith("version:")
+
+
+def test_write_preview_stale_hash_rejected(tmp_path):
+    kb, runner = _kb(tmp_path)
+    target = tmp_path / "rasa.yml"
+    args = ["interop", "export", "--root", str(kb), "--kind", "rasa", "--write", str(target)]
     denied = _run(runner, [*args, "--apply", "--if-plan-hash", "stale"])
     assert denied.exception.code == "write.hash_mismatch"
-    assert not (tmp_path / "exports").exists()
+    assert not target.exists()
 
 
-def test_generated_view_move_preserves_regenerated_payload(tmp_path):
-    """A generated export may move, but its fenced artifact is not rewritten."""
-    from todoc.application.move import plan_move, apply_move
-    from todoc.service import DatasetContext
-    runner=_init_interop(tmp_path)
-    (tmp_path/'exports/archive').mkdir(parents=True)
-    args=['interop','export','--root',str(tmp_path),'--kind','asl','--id','flow:checkout']
-    first=_json(_run(runner,args))['data']['result']['artifact']
-    r=_run(runner,args+['--write','exports/generated.md','--apply'])
-    assert r.exit_code==0,r.output
-    ctx=DatasetContext(tmp_path)
-    p=plan_move(ctx,source='exports/generated.md',target='exports/archive/generated.md')
-    apply_move(ctx,p,if_plan_hash=p.plan_hash)
-    r=_run(runner,args+['--write','exports/archive/generated.md','--apply'])
-    assert r.exit_code==0,r.output
-    assert _json(_run(runner,args))['data']['result']['artifact']==first
-    assert first.strip() in (tmp_path/'exports/archive/generated.md').read_text()
+def test_write_target_changed_between_preview_and_apply(tmp_path, monkeypatch):
+    """The file is re-hashed right before the atomic write (race window after the CAS check)."""
+    kb, runner = _kb(tmp_path)
+    target = tmp_path / "rasa.yml"
+    target.write_text("old\n", encoding="utf-8")
+    args = ["interop", "export", "--root", str(kb), "--kind", "rasa", "--write", str(target)]
+    plan_hash = _json(_run(runner, args))["data"]["result"]["plan_hash"]
+    from todoc import cli as cli_module
+    real_hash = cli_module.file_hash
+    calls = {"n": 0}
+
+    def racing_hash(path):
+        calls["n"] += 1
+        return real_hash(path) if calls["n"] == 1 else "sha256:changed-meanwhile"
+    monkeypatch.setattr(cli_module, "file_hash", racing_hash)
+    denied = _run(runner, [*args, "--apply", "--if-hash", plan_hash])
+    assert getattr(denied.exception, "code", "") == "write.hash_mismatch"
+    assert target.read_text(encoding="utf-8") == "old\n"
 
 
-def test_write_accepts_project_exports_folder(tmp_path):
-    """BUG-105: in the projects layout exports live in projects/<slug>/exports/."""
-    runner = _init_interop(tmp_path)
-    r = _run(runner, ["interop", "export", "--root", str(tmp_path), "--kind", "asl",
-                      "--id", "flow:checkout", "--write", "projects/shop/exports/asl-checkout.md"])
-    assert r.exit_code == 0, r.output
-    assert json.loads(r.output)["data"]["result"]["path"] == "projects/shop/exports/asl-checkout.md"
-    for bad in ("projects/shop/tasks/x.md", "projects/exports/x.md", "exports/", "projects/shop/exports/"):
-        r = _run(runner, ["interop", "export", "--root", str(tmp_path), "--kind", "asl",
-                          "--id", "flow:checkout", "--write", bad])
-        assert getattr(r.exception, "code", "") in ("interop.write_outside_exports", "usage.error"), bad
+def test_write_to_directory_refused(tmp_path):
+    kb, runner = _kb(tmp_path)
+    (tmp_path / "outdir").mkdir()
+    r = _run(runner, ["interop", "export", "--root", str(kb), "--kind", "rasa", "--write",
+                      str(tmp_path / "outdir")])
+    assert r.exit_code == 2 and getattr(r.exception, "code", "") == "usage.error"
