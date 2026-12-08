@@ -16,7 +16,7 @@ SCHEMA = json.loads((REPO_ROOT / "demo/.todoc/doc_types/agent_role/schema.json")
 ROLES = {"orchestrator", "researcher", "context-manager", "planner", "auditor", "coder", "reviewer", "tester"}
 SECTIONS = ["Роль", "Что получаешь", "Что отдаёшь", "Скилы", "Запреты"]
 #: Skills written by wave 18, task 8; that task empties this set.
-PENDING_SKILLS = {"process/team-task", "process/task-context", "process/task-audit"}
+PENDING_SKILLS: set[str] = set()
 
 
 def roles() -> dict[str, dict]:

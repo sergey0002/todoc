@@ -83,7 +83,7 @@ def test_demo_pilots_are_wired() -> None:
     assert set(flows) == {'agent_flow:idea-prep', 'agent_flow:triz', 'agent_flow:brainstorm',
                           'agent_flow:deep-research', 'agent_flow:karpathy-wiki',
                           'agent_flow:plan-audit', 'agent_flow:task-exec', 'agent_flow:dev-lifecycle',
-                          'agent_flow:todoc-doc-sync'}
+                          'agent_flow:todoc-doc-sync', 'agent_flow:team-task'}
     subflows = [node['props']['flow_id'] for node in flows['agent_flow:idea-prep']['tree']['nodes']
                 if node['type'] == 'subflow']
     assert subflows == ['agent_flow:triz']

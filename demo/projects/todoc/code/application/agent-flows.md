@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:679848b152036b2b77f14268bef2d5bda305ab20cd12291f7b735673d82012ea"]
+derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:9dca0a632d8592b755865a48d6e8455dcfdaf33f35536f93a50f5e26fd3c2435"]
 ---
 
 # Модуль `todoc.application.agent_flows`
@@ -64,5 +64,5 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 - Запись: [`code_module:todoc-application-agent-flows`](../../records/code_modules/application-agent-flows.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md).
 - Используется в: [`todoc.application.queues`](../../code/application/queues.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md).
-- Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_flow_runner_skill.py`.
+- Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_flow_runner_skill.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

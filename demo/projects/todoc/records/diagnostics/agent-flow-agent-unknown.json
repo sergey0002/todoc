@@ -9,7 +9,7 @@
     "family": "agent_flow",
     "hint": "У шага флоу указана роль (props.agent), которой нет: роль — документ agent_role в harness/agents/ ядра или проекта флоу, имя файла — имя роли. Исправьте имя или заведите роль (todoc types prompt agent_role --op create).",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

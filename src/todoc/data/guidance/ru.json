@@ -1056,7 +1056,8 @@
   "planning.context_duplicate": {
     "hint": "В папке плана больше одного контекста задачи. Контекст один: оставьте главный task_context, нужное из второго перенесите в него (кратко, ссылками на разделы исследований), остальное — в research/ или notes/. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task",
+      "process/task-context"
     ],
     "docs": [
       "doc:state-validation"
@@ -1065,7 +1066,8 @@
   "planning.context_too_long": {
     "hint": "Контекст задачи длиннее 8000 символов текста. Субагент читает его целиком — сожмите: факты и решения оставьте одной строкой со ссылкой на раздел исследования, пересказы уберите.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task",
+      "process/task-context"
     ],
     "docs": [
       "doc:state-validation"
@@ -1074,7 +1076,7 @@
   "planning.task_ref_unresolved": {
     "hint": "Ссылка задачи плана не находится (поле — в location.field): plan и context — id существующих документов, context — вида task_context, plan_section — заголовок главного файла плана дословно, agent — имя роли из harness/agents/ ядра или проекта. Исправьте поле записи задачи.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"
@@ -1083,7 +1085,7 @@
   "planning.task_misplaced": {
     "hint": "Задача плана лежит не в tasks/ папки своего плана. Перенесите файл командой из suggested_fixes (mv … && todoc sync --apply); если план ещё файл — сначала todoc folderize. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"
@@ -1092,7 +1094,7 @@
   "agent_flow.agent_unknown": {
     "hint": "У шага флоу указана роль (props.agent), которой нет: роль — документ agent_role в harness/agents/ ядра или проекта флоу, имя файла — имя роли. Исправьте имя или заведите роль (todoc types prompt agent_role --op create).",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"
@@ -1101,7 +1103,7 @@
   "agent_flow.ask_user_subagent": {
     "hint": "Шаг ask-user — вопрос человеку — отдан роли, которая не главная (mode не primary). Субагенты Kilo не говорят с человеком: отдайте шаг роли orchestrator или другой роли с mode: primary.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

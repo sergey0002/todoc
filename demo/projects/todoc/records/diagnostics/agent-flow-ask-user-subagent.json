@@ -9,7 +9,7 @@
     "family": "agent_flow",
     "hint": "Шаг ask-user — вопрос человеку — отдан роли, которая не главная (mode не primary). Субагенты Kilo не говорят с человеком: отдайте шаг роли orchestrator или другой роли с mode: primary.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

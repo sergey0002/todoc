@@ -9,7 +9,7 @@
     "family": "planning",
     "hint": "Ссылка задачи плана не находится (поле — в location.field): plan и context — id существующих документов, context — вида task_context, plan_section — заголовок главного файла плана дословно, agent — имя роли из harness/agents/ ядра или проекта. Исправьте поле записи задачи.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

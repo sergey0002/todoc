@@ -9,7 +9,7 @@
     "family": "planning",
     "hint": "Задача плана лежит не в tasks/ папки своего плана. Перенесите файл командой из suggested_fixes (mv … && todoc sync --apply); если план ещё файл — сначала todoc folderize. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
-      "docs/todoc-docs"
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

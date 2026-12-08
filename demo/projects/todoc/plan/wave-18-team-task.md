@@ -348,9 +348,9 @@ def main(argv: list[str] | None = None) -> int:
 - Consumes: роли (задача 6), `props.agent` (задача 5), флоу `deep-research`, `task-exec`.
 - Produces: флоу из §4; три скила по `writing-skills`. Скил `team-task` (оркестратор): собрать очередь из флоу для папки плана по `process/queue-builder` (этап задачи — `task_ref` на запись), поручение субагенту = роль + id контекста + id задачи + узел флоу (не текст), приём итога с `evidence_refs`, попытка с `actor {kind: agent, id: <роль>, session_id}`, возврат на доработку — повтор этапа (`queues steps … retry`), вопросы человеку — только на `q-audit` и при инциденте. Скил `task-context`: бланк семи разделов, `derived_from` на `#section:` исследований, ≤ 8000 символов, по `stale` — сверка и `stale --reanchor`. Скил `task-audit`: по каждой задаче — соответствие разделу плана, самодостаточность (файлы, шаги с проверкой и ожидаемым), машинные `planning.*` сначала (`validate --root KB --all`, диагностики с путём папки плана), вердикт PASS / CONCERNS / FAIL в `audit_report` папки `audits/`.
 
-- [ ] **Шаг 1:** тесты `tests/unit/test_demo_team_task_flow.py`: десять узлов §4.19 п. 5 + терминалы; у каждого рабочего узла роль; единственный `ask-user` — у `orchestrator`; `flow_steps` всех ролей разрешаются в узлы существующих флоу; `task-exec` — роли по §4. Run → FAIL.
-- [ ] **Шаг 2:** флоу `team-task.json` (через `records create --entity-type agent_flow --path projects/todoc/records/agent_flows/team-task.json`, предпросмотр → `--apply --if-hash`) и правка `task-exec.json` (прямая правка + `sync --apply`); описание `flows/agent/team-task.md`; три скила (`skills` проверка `validate --root demo --all` без `skills.*`). Run тестов → PASS; `flows step --id agent_flow:team-task --at audit` → `node.agent == "auditor"`.
-- [ ] **Шаг 3:** подсказки `planning.*` → скил `process/team-task`; `PENDING_SKILLS` пуст; перегенерация `.kilo/agents`; `validate --root demo --all` → 0; коммит `feat(flows): team-task flow, roles on task-exec steps, role skills (wave 18, task 8)`.
+- [x] **Шаг 1:** тесты `tests/unit/test_demo_team_task_flow.py`: десять узлов §4.19 п. 5 + терминалы; у каждого рабочего узла роль; единственный `ask-user` — у `orchestrator`; `flow_steps` всех ролей разрешаются в узлы существующих флоу; `task-exec` — роли по §4. Run → FAIL.
+- [x] **Шаг 2:** флоу `team-task.json` (через `records create --entity-type agent_flow --path projects/todoc/records/agent_flows/team-task.json`, предпросмотр → `--apply --if-hash`) и правка `task-exec.json` (прямая правка + `sync --apply`); описание `flows/agent/team-task.md`; три скила (`skills` проверка `validate --root demo --all` без `skills.*`). Run тестов → PASS; `flows step --id agent_flow:team-task --at audit` → `node.agent == "auditor"`.
+- [x] **Шаг 3:** подсказки `planning.*` → скил `process/team-task`; `PENDING_SKILLS` пуст; перегенерация `.kilo/agents`; `validate --root demo --all` → 0; коммит `feat(flows): team-task flow, roles on task-exec steps, role skills (wave 18, task 8)`.
 
 ### Задача 9: пилот на реальной задаче
 
@@ -420,3 +420,11 @@ def main(argv: list[str] | None = None) -> int:
   для видов `BODY_CHARS_DOC_TYPES` (`task_context`) — кэш разбора текста не хранит, и длина стоит чтения файла; на проверку
   `planning.context_too_long` это не влияет. Описание модуля `code/application/planning.md` написано сразу (шаг 2 задачи 10),
   чтобы ссылки из описаний `placement` и `service` не были битыми.
+- `2026-12-08` — задачи 4–8 сделаны. Отступления: задача 4 — `task_context` требует `plan`, поэтому `docs new` контекста
+  идёт с `--attributes-file`; вид `task` поднят до версии 0.2. Задача 7 — генератор пишет `.kilo/agents/*.md` с пометкой в
+  первой строке тела; у главного агента хвост «вопросы человеку — только твои», у субагентов — «человеку вопросов не задавать».
+  Задача 8 — `records create` по правилу §4.1 J дал флоу id `agent_flow:todoc-team-task`; id исправлен в файле на
+  `agent_flow:team-task` (как у `task-exec`, `deep-research`, и как в `flow_steps` ролей и критерии 7) + `sync --apply`.
+  У подсказок `planning.context_*` к `process/team-task` добавлен `process/task-context`; `process/team-task` получили и
+  обе подсказки `agent_flow.agent_unknown`/`ask_user_subagent`. Рендер `docs flow render` колонку роли (`props.agent`) не
+  показывает — улучшение рендера вне волны.

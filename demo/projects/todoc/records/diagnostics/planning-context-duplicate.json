@@ -9,7 +9,8 @@
     "family": "planning",
     "hint": "В папке плана больше одного контекста задачи. Контекст один: оставьте главный task_context, нужное из второго перенесите в него (кратко, ссылками на разделы исследований), остальное — в research/ или notes/. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
-      "docs/todoc-docs"
+      "process/task-context",
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"

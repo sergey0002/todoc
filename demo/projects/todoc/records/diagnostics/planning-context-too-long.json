@@ -9,7 +9,8 @@
     "family": "planning",
     "hint": "Контекст задачи длиннее 8000 символов текста. Субагент читает его целиком — сожмите: факты и решения оставьте одной строкой со ссылкой на раздел исследования, пересказы уберите.",
     "skills": [
-      "docs/todoc-docs"
+      "process/task-context",
+      "process/team-task"
     ],
     "docs": [
       "doc:state-validation"
