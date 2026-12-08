@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У узла флоу `props.agent` называет роль, которой нет: роли флоу — документы `agent_role` в `projects/core/harness/agents/` и в `harness/agents/` проекта флоу, имя роли — имя файла (AD-25).",
+  "fix": "Исправить имя роли в записи флоу (прямая правка + `todoc sync --apply`) или завести роль: `todoc types prompt agent_role --op create`, затем `docs new --doc-type agent_role --path projects/<проект>/harness/agents/<имя>.md`.",
   "relations": []
 }

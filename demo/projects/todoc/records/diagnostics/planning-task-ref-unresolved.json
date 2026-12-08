@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У записи `task` с полем `plan` не находится ссылка из `location.field`: `plan` или `context` — нет документа с таким id; `context` — документ не вида `task_context`; `plan_section` — в главном файле плана нет такого заголовка; `agent` — нет роли `harness/agents/<имя>.md` в ядре или проекте задачи.",
+  "fix": "Исправить поле записи задачи (`todoc records edit --id <задача> --patch-file … --preview` → `--apply --if-hash`): id документа — из `todoc docs list`, заголовок — дословно из плана, роль — имя файла роли. Писателей не блокирует (AD-26), гейт требует 0.",
   "relations": []
 }

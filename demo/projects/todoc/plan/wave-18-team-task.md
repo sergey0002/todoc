@@ -362,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
 - Consumes: всё из задач 1–8; локальный `.kilo/model-classes.json` владельца.
 - Produces: отчёт аудита пилота (`audit_report`: Охват и метод / Вердикт / Находки / Действия).
 
-- [ ] **Шаг 1 (владелец):** выбрать задачу пилота (решение владельца 2026-12-08: «выберу сам перед пилотом»; подсказка — исправление BUG-128: маленькая, с готовым воспроизведением, кодом и тестом, задевает все роли). Владелец заполняет `.kilo/model-classes.json` и запускает `tools/gen_kilo_agents.py --root demo --project todoc --out .kilo/agents --models .kilo/model-classes.json`.
+- [x] **Шаг 1 (владелец):** выбрать задачу пилота (решение владельца 2026-12-08: «выберу сам перед пилотом»; подсказка — исправление BUG-128: маленькая, с готовым воспроизведением, кодом и тестом, задевает все роли). Владелец заполняет `.kilo/model-classes.json` и запускает `tools/gen_kilo_agents.py --root demo --project todoc --out .kilo/agents --models .kilo/model-classes.json`.
 - [ ] **Шаг 2 (владелец, Kilo):** главный агент `orchestrator`, поручение «задача: <пилот> по флоу team-task». Команда проходит узлы `research` → `accept`; todoc ничего не запускает.
 - [ ] **Шаг 3:** после прогона — `validate --root demo --all` (критерий 15: `planning.task_ref_unresolved` = `planning.task_misplaced` = `planning.context_duplicate` = 0 в папке пилота); `queues read`/`queues history` очереди: все этапы с `actor.kind == "agent"`, `id` — роль, `session_id` есть; вопросов человеку от субагентов нет (`ask_user` только у узлов оркестратора).
 - [ ] **Шаг 4:** отчёт `audits/team-task-pilot.md` (`docs new --doc-type audit_report --path projects/todoc/audits/team-task-pilot.md`): расход токенов умной модели (из статистики сессии Kilo — со слов владельца), число возвратов на доработку по ролям (повторы этапов в истории очереди), находки с доказательствами, действия; коммит `docs(wave-18): team-task pilot report (task 9)`.
@@ -374,8 +374,8 @@ def main(argv: list[str] | None = None) -> int:
 - Create: `demo/projects/todoc/user/howto/team-task-kilo.md`
 - Test: полный `pytest`
 
-- [ ] **Шаг 1:** `env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src .venv/bin/python tools/gen_code_docs.py all`; у шести новых `diagnostic_code` — ручные `cause`/`fix`; у нового `code_module` (`application-planning`) — `responsibility`, `invariants`, `gotchas`, `relations` (`implements` → `capability:todoc-validation`); `sync --apply`; `gen_code_docs.py all --check` → `changed: {}`; `coverage --project todoc` — все пробелы 0; `counters` → `counters --check` = 0.
-- [ ] **Шаг 2:** описания модулей: `stale --root demo --project todoc` → сверить `loc`, импорты, тесты, коды с записью `code_module`; новый `code/application/planning.md` по образцу `code/application/placement.md`; `stale --reanchor <путь>` → `--apply --if-hash <expected_hash>`; итог `data.result.stale == 0`.
+- [x] **Шаг 1:** `env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src .venv/bin/python tools/gen_code_docs.py all`; у шести новых `diagnostic_code` — ручные `cause`/`fix`; у нового `code_module` (`application-planning`) — `responsibility`, `invariants`, `gotchas`, `relations` (`implements` → `capability:todoc-validation`); `sync --apply`; `gen_code_docs.py all --check` → `changed: {}`; `coverage --project todoc` — все пробелы 0; `counters` → `counters --check` = 0.
+- [x] **Шаг 2:** описания модулей: `stale --root demo --project todoc` → сверить `loc`, импорты, тесты, коды с записью `code_module`; новый `code/application/planning.md` по образцу `code/application/placement.md`; `stale --reanchor <путь>` → `--apply --if-hash <expected_hash>`; итог `data.result.stale == 0`.
 - [ ] **Шаг 3:** дельты живых документов (§4) и рецепт `user/howto/team-task-kilo.md` (как собрать конфиг Kilo, завести папку плана, запустить оркестратор, где смотреть очередь); `sync --apply`; `tools/linkcheck.py` → 0.
 - [ ] **Шаг 4: полный гейт** — `pytest` целиком через фоновый процесс зелёный; `validate --root demo --all` = 0; `stale` = 0; `gen_kilo_agents --check` = 0; `plan portfolio --doc-type 'plan|idea|after_plan|roadmap'` — у плана нет `missing`, `jargon`, `file_collisions`, `duplicate_assignments`; `git diff --check`.
 - [ ] **Шаг 5:** отметить чекбоксы задачи 17 в `agent-friendly-product-spec.md` и строку §8; в карте — `Статус волны: done (план: [[wave-18-team-task]])` и строка §5; этот план — `status: done` только по фразе владельца. Коммит `docs(wave-18): regenerate facts, close wave 18 (task 10)`.
@@ -428,3 +428,11 @@ def main(argv: list[str] | None = None) -> int:
   У подсказок `planning.context_*` к `process/team-task` добавлен `process/task-context`; `process/team-task` получили и
   обе подсказки `agent_flow.agent_unknown`/`ask_user_subagent`. Рендер `docs flow render` колонку роли (`props.agent`) не
   показывает — улучшение рендера вне волны.
+- `2026-12-08` — задача 9, шаг 1: владелец выбрал пилот — исправление BUG-128 («BUG-128 [Рекомендуется]»); файл
+  `.kilo/model-classes.json` не заводится («Без файла [Рекомендуется]») — субагенты наследуют модель главного агента,
+  в репозитории остаются `.kilo/agents/*.md` без ключа `model`. Шаг 2 — прогон в Kilo владельцем.
+- `2026-12-08` — задача 10, шаги 1–2 и часть шага 3: у шести новых `diagnostic_code` (`planning.*`,
+  `agent_flow.agent_unknown`, `agent_flow.ask_user_subagent`) — `cause`/`fix`; у `code_module:todoc-application-planning` —
+  `responsibility`, `invariants`, `gotchas`, `implements` → `capability:todoc-validation`; `gen_code_docs coverage` — у todoc
+  все пробелы 0; `stale` = 0; рецепт `user/howto/team-task-kilo.md` написан. Полный `pytest` (на коммите задачи 8):
+  3334 passed, 7 skipped. Дельты `state/*` и закрытие волны — после пилота (задача 9, шаги 2–4).

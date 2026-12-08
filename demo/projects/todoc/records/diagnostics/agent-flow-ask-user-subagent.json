@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Узел `ask-user` (вопрос человеку) отдан роли с `mode` не `primary`: субагенты Kilo неинтерактивны и с человеком не говорят (AD-25).",
+  "fix": "Отдать узел главной роли (`orchestrator` или другой с `mode: primary`) в `props.agent` либо сделать вопрос `auto`, если решение может принять сам субагент; затем `todoc sync --apply <флоу>`.",
   "relations": []
 }

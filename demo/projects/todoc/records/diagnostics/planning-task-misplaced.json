@@ -19,7 +19,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Запись `task` с полем `plan` лежит не в `tasks/` папки своего плана: ожидаемая папка — `<папка плана>/tasks` (если план — главный файл папки) или `<папка рядом>/<имя плана>/tasks` (если план ещё файл).",
+  "fix": "Перенести файл командой из `suggested_fixes` (`mv … && todoc sync --apply`); если план ещё файл — сначала `todoc folderize --path <план> --preview` → `--apply --if-hash`. Писателей не блокирует (AD-26), гейт требует 0.",
   "relations": []
 }

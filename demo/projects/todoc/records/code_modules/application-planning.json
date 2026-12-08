@@ -22,8 +22,24 @@
     ],
     "docstring": "Plan folder checks (wave 18, AD-26): one task context, resolvable task refs, task placement."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
-  "relations": []
+  "responsibility": "Проверки папки плана (AD-26): один контекст задачи на папку `plan_folder`, длина контекста, разрешимость ссылок записей `task` v2 (`plan`, `context`, `plan_section`, `agent`) и место задачи в `tasks/` папки своего плана — коды `planning.*`.",
+  "invariants": [
+    "Это проверка, а не запрет (AD-24, AD-26): три ошибки — в `NON_BLOCKING_CODES`, их видят `sync`/`validate` и гейт, писатели не отказывают; `planning.context_too_long` — предупреждение.",
+    "Проверяются только записи `task` с непустым `plan`: старые задачи без плана кодов не получают.",
+    "Роли задачи — как у флоу (AD-25): `projects/core/harness/agents` плюс `harness/agents` проекта задачи, имя роли — имя файла."
+  ],
+  "gotchas": [
+    "Длина контекста берётся из `body_chars`, который `sync` считает только для видов `BODY_CHARS_DOC_TYPES` (`task_context`): новый вид с пределом длины надо добавить туда.",
+    "Папка плана ищется вверх по дереву, архивные папки тоже считаются: контекст в `archive/plan/<slug>/` участвует в проверке дублей своей папки.",
+    "`plan_section` сравнивается с заголовками главного файла плана без `#` и пробелов по краям, но с учётом регистра."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
 }

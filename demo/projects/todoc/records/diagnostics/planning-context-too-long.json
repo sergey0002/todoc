@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Текст `task_context` (тело без шапки) длиннее `CONTEXT_MAX_CHARS` = 8000 символов; длина считается при `sync` только для этого вида (`body_chars`). Предупреждение, не ошибка.",
+  "fix": "Сжать контекст по скилу `process/task-context`: факты и решения — одной строкой со ссылкой на раздел исследования (`derived_from` `#section:`), пересказы убрать; затем `todoc sync --apply <путь>`.",
   "relations": []
 }
