@@ -4,7 +4,7 @@ title: "Веб-панель todoc: отдельный проект packages/pane
 doc_type: plan
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: in_progress
 tags: [plan, web-panel, php, javascript, cli, graph, editor, ide]
 related: ["[[agent-contract]]", "[[constitution]]", "[[docs-move-implementation]]"]
@@ -794,6 +794,25 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   интеграция SIGTERM). Примечания: `selfcheck` в песочнице exit 1 — PHP отсутствует,
   деградация честная (§10.3), приёмка шага 4 остаётся на машине владельца; поля
   `todoc_version`/`corpus_digest` в `/api/meta` заполнены `null` до W2 (CliBridge).
+- 2026-12-07, **T3.5 — вертикальный аккордеон слотов (доделано честно)**.
+  Поправка: в PR #206 шаг 5 был отмечен выполненным преждевременно — слот слева
+  оставался плоским списком детей с переходом в центр; владелец вернул его на
+  скриншоте с точной формулировкой (клик по пункту → инлайн-спойлер с детьми,
+  одновременно открыт один). Теперь: `views/accordion.js` — общий вид
+  вкладок-контейнеров ЛЮБОГО слота (children = секции, single-open, ленивый
+  контент через `Accordion` `load` — узел или Promise, кэшируется); дети
+  kind=list гнездятся «по типам» — секции «Все» + типы из /api/types с
+  бейджами-счётчиками (выбор параметра и ключа счётчиков из choices_from
+  ребёнка), секция типа лениво монтирует список по типу (поиск/курсор —
+  listView, синтетическая вкладка через params[].default); прочие дети
+  (types/command) монтируются инлайн своими видами; клик по сущности —
+  selection.changed (D8) → Обзор в центре. Движок `engine/accordion.js`
+  документирован как API для кастомных видов (README). Верификация: смоук —
+  13 закрытых секций, по-типам с бейджами (adr_doc=12), single-open
+  (Документы закрывается при открытии Типов документов), инлайн-типы,
+  пульт инлайн в секции; **живой boot против preview**: типы (41 строка),
+  бейджи реальных типов, список документов инлайн, single-open. run.sh 0
+  (85 тестов, static 79/0, css_gate, tab_confs 23/0, descriptors 108/0).
 - 2026-12-07, **T3.4 — единый AJAX-диспетчер** (последний крупный хвост
   реализации v1): `assets/js/engine/ajax.js` — worker-pool из 3 воркеров,
   per-item статусы (pending/running/done/failed/cancelled), общий

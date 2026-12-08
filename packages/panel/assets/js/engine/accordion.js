@@ -17,7 +17,7 @@ export class Accordion {
     for (const id of this.open) this.apply(id, true);
   }
 
-  buildSection({ id, title, badge, content }) {
+  buildSection({ id, title, badge, content, load }) {
     const item = document.createElement('div');
     item.className = 'accordion__item';
     item.dataset.section = id;
@@ -42,7 +42,7 @@ export class Accordion {
     body.className = 'accordion__body';
     if (content) body.append(content);
     button.addEventListener('click', () => this.toggle(id));
-    this.buttons.set(id, { button, caret, item });
+    this.buttons.set(id, { button, caret, item, body, load, loaded: false, loading: false });
     item.append(button, body);
     return item;
   }
@@ -72,6 +72,34 @@ export class Accordion {
     entry.button.setAttribute('aria-expanded', String(open));
     entry.item.classList.toggle('accordion__item--open', open);
     entry.caret.textContent = open ? '▾' : '▸';
+    if (open) this.ensureLoaded(id);
+  }
+
+  /** Ленивая загрузка секции (T3.5/D9): content секции может быть async —
+   *  load() вызывается при первом раскрытии; может вернуть узел синхронно
+   *  или Promise<узел>, результат кэшируется. */
+  ensureLoaded(id) {
+    const entry = this.buttons.get(id);
+    if (!entry?.load || entry.loaded || entry.loading) return;
+    entry.loading = true;
+    const stub = document.createElement('div');
+    stub.className = 'accordion__loading muted';
+    stub.textContent = 'Загрузка…';
+    entry.body.append(stub);
+    Promise.resolve(entry.load()).then((node) => {
+      stub.remove();
+      if (node) entry.body.append(node);
+      entry.loaded = true;
+      entry.loading = false;
+    }).catch((cause) => {
+      stub.remove();
+      entry.loaded = true;
+      entry.loading = false;
+      const error = document.createElement('div');
+      error.className = 'view-error';
+      error.textContent = `Секция ${id}: ${cause?.message ?? cause}`;
+      entry.body.append(error);
+    });
   }
 
   /** Обновить бейдж секции (например, счётчик записей). */
