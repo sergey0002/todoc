@@ -245,14 +245,14 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 - Consumes: `placement_diagnostics(..., severity="warning")`, `resolve_type`, `effective_dir_type`, `guidance_for(diagnostics, *, codes=())`.
 - Produces: `diagnostics` с предупреждением и `guidance` в ответах предпросмотра и `--apply`; форма `data.result` прежняя.
 
-- [ ] **Шаг 1: падающие тесты**:
+- [x] **Шаг 1: падающие тесты**:
   - `test_docs_new_preview_warns` — `docs new --doc-type audit_report --path plan/x.md --preview` → `ok: true`, `diagnostics[0].code == "folder.doc_type_not_allowed"`, `severity == "warning"`, `guidance.items` содержит код; `--apply --if-hash <plan_hash>` → выход 0, файл создан, предупреждение то же;
   - `test_docs_new_new_folder_type_resolved` — `--path notes/sub/x.md` с видом `audit_report` при несуществующей `notes/sub` → предупреждение (вид папки разрешён правилом `reserved-notes`);
   - `test_docs_new_allowed_no_warning` — `--doc-type audit_report --path audits/x.md` → `diagnostics == []`;
   - `test_docs_move_preview_warns` — перенос аудита из `audits/` в `plan/` → предупреждение на предпросмотре, `--apply` проходит.
   Run → FAIL.
-- [ ] **Шаг 2:** реализация по §4. Run: `tests/cli/test_cli_placement.py tests/cli/test_cli.py tests/cli/test_cli_extra.py tests/cli/test_cli_docs_move.py -q` → PASS.
-- [ ] **Шаг 3:** коммит `feat(docs): placement warning in docs new/move preview (wave 2, task 2)`.
+- [x] **Шаг 2:** реализация по §4. Run: `tests/cli/test_cli_placement.py tests/cli/test_cli.py tests/cli/test_cli_extra.py tests/cli/test_cli_docs_move.py -q` → PASS.
+- [x] **Шаг 3:** коммит `feat(docs): placement warning in docs new/move preview (wave 2, task 2)`.
 
 ### Задача 3: зарезервированные `ideas`, `audits`, `notes` и описания слоёв в движке
 

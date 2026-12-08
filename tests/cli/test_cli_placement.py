@@ -30,6 +30,12 @@ def _restrict(root: Path) -> None:
         "schema_version": 1, "type_id": "audit", "version": 1, "kind": "dir_type", "description": "Audits."}
     descriptor["allowed_doc_types"] = ["audit_report"]
     _write_json(audit, descriptor)
+    report = todoc / "doc_types/audit_report"
+    if not (report / "type.json").exists():
+        _write_json(report / "type.json", {"schema_version": 1, "type_id": "audit_report", "version": 1,
+                                           "kind": "doc_type", "description": "Audit report.",
+                                           "format": "markdown", "template": "template.md"})
+        (report / "template.md").write_text("# {{title}}\n\n## Вердикт\n\nТекст.\n", encoding="utf-8")
     rules_path = todoc / "rules/directory-rules.json"
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
     if not any(rule.get("match", {}).get("basename") == "audits" for rule in rules["rules"]):
@@ -117,3 +123,47 @@ def test_migrate_flat_not_blocked_by_placement_error(root):
     assert (root / "projects/p/plan/a.md").exists()
     after = json.loads(run(root, "validate", "--all").stdout)
     assert codes(after) == [CODE] and after["diagnostics"][0]["path"] == "projects/p/plan/a.md"
+
+
+def _warning(payload) -> dict:
+    assert payload["ok"] is True
+    [diag] = payload["diagnostics"]
+    assert diag["code"] == CODE and diag["severity"] == "warning"
+    assert CODE in [item["code"] for item in payload["guidance"]["items"]]
+    return diag
+
+
+def test_docs_new_preview_warns(root):
+    run(root, "sync", "--apply")
+    preview = body(run(root, "docs", "new", "--title", "X", "--doc-type", "audit_report", "--path", "plan/x.md",
+                       "--preview"))
+    assert _warning(preview)["path"] == "plan/x.md"
+    applied = body(run(root, "docs", "new", "--title", "X", "--doc-type", "audit_report", "--path", "plan/x.md",
+                       "--apply", "--if-hash", preview["data"]["result"]["plan_hash"]))
+    assert _warning(applied)["suggested_fixes"][0]["replacement"].endswith("--to audits/x.md --preview")
+    assert (root / "plan/x.md").exists()
+
+
+def test_docs_new_new_folder_type_resolved(root):
+    preview = body(run(root, "docs", "new", "--title", "X", "--doc-type", "audit_report",
+                       "--path", "fresh/plan/x.md", "--preview"))
+    assert _warning(preview)["location"]["dir_type"] == "plan"
+    assert not (root / "fresh").exists()
+
+
+def test_docs_new_allowed_no_warning(root):
+    preview = body(run(root, "docs", "new", "--title", "X", "--doc-type", "audit_report", "--path", "audits/x.md",
+                       "--preview"))
+    assert preview["diagnostics"] == [] and preview["guidance"]["items"] == []
+    untyped = body(run(root, "docs", "new", "--title", "Y", "--path", "plan/y.md", "--preview"))
+    assert untyped["diagnostics"] == []
+
+
+def test_docs_move_preview_warns(root):
+    (root / "plan/a.md").rename(root / "audits/a.md")
+    (root / "HOME.md").write_text("# Home\n\n[a](audits/a.md)\n", encoding="utf-8")
+    run(root, "sync", "--apply")
+    preview = body(run(root, "docs", "move", "--from", "audits/a.md", "--to", "plan/a.md"))
+    assert _warning(preview)["path"] == "plan/a.md"
+    applied = _apply(preview)
+    assert applied["data"]["result"]["applied"] and _warning(applied)

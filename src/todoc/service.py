@@ -198,6 +198,32 @@ class DatasetContext:
         diag_dicts = [d.to_dict() if hasattr(d, "to_dict") else d for d in diags]
         return folders, documents, records, relations, diag_dicts
 
+    def placement_preview(self, rel_path: str, doc_type: str | None, *, file_format: str = "markdown") -> list[dict[str, Any]]:
+        """Placement warning for a document about to be written at ``rel_path`` (``docs new`` preview).
+
+        Folder kinds come from the same rules as ``scan_and_validate``; folders the write would create are
+        resolved by path, so a warning is shown before the folder exists (П1: warn, never refuse).
+        """
+        if not doc_type:
+            return []
+        scanned_folders, _ = self.scan()
+        paths = {folder.rel_path for folder in scanned_folders}
+        cur = PurePosixPath(rel_path).parent
+        while str(cur) not in ("", "."):
+            paths.add(cur.as_posix())
+            cur = cur.parent
+        folders = []
+        for path in sorted(paths):
+            basename = Path(path).name if path != "." else self.root.name
+            dir_type = resolve_type(self.dir_rules, path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown")[0]
+            folders.append({"path": path, "dir_type": dir_type})
+        folder_types = {f["path"]: f["dir_type"] for f in folders}
+        document = {"path": rel_path, "format": file_format, "attributes": {"doc_type": doc_type},
+                    "dir_type": effective_dir_type(rel_path, folder_types),
+                    "archived": is_archived_path(rel_path, folder_types)}
+        return placement_diagnostics(self.dataset_id, [document], folders, self.registry_types.dir_types,
+                                     severity="warning")
+
     def build_mentions(self, scanned: tuple[Any, Any], records: list[dict[str, Any]],
                        folders: list[dict[str, Any]], documents: list[dict[str, Any]], *,
                        verify_sources: bool = False, overlay: dict[str, bytes] | None = None,

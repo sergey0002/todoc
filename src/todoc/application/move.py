@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
-from todoc.application.placement import blocking_errors
+from todoc.application.placement import CODE as PLACEMENT_CODE, blocking_errors
 from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS
 from todoc.application.paging import selection_key
 from todoc.application.write import portable_name, bump_front_matter_updated
@@ -165,6 +165,9 @@ def plan_relocation(ctx: DatasetContext, payload: dict, doc: dict, target: str, 
     if pin_type and doc['doc_type'] == 'unknown':
         findings += (warning('move.pin_type_unavailable', source),)
     virtual = validate_files(ctx, files, create_dir=create_dir)
+    # П1: a target folder that does not allow the document's declared type is a warning, never a refusal.
+    findings += tuple({**d, 'severity': 'warning'} for d in virtual['diagnostics']
+                      if d['code'] == PLACEMENT_CODE and d['path'] == target)
     before_stale = stale_findings(ctx, payload, {}, set())
     overlay = {f.path: f.after for f in files if f.after is not None}
     deleted = {f.path for f in files if f.after is None}

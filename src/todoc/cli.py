@@ -100,6 +100,7 @@ from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach,
                                      find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
                                      render_tree_text, section_sort_key)
 from todoc.application.plan_bind import plan_binding
+from todoc.application.placement import CODE as PLACEMENT_CODE
 from todoc.application.staleness import (anchors_for, check_all, code_drift, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
@@ -1357,13 +1358,23 @@ def _check_action_flags(preview: bool, apply_: bool) -> None:
 def _emit_command_result(ctx: DatasetContext, result: dict[str, Any], output: str,
                          diagnostics: list[dict[str, Any]] | None = None, *,
                          next_actions: list[dict[str, Any]] | None = None,
-                         scope_extra: dict[str, Any] | None = None) -> None:
+                         scope_extra: dict[str, Any] | None = None,
+                         guidance: dict[str, Any] | None = None) -> None:
     scope = {"dataset_id": ctx.dataset_id, "root": str(ctx.root), **(scope_extra or {})}
     envelope = Envelope.result({"command": command_name(click.get_current_context()), "scope": scope},
                                result, diagnostics=diagnostics)
     if next_actions is not None:
         envelope.next_actions = next_actions
+    if guidance is not None:
+        envelope.guidance = guidance
     emit(envelope, output)
+
+
+def _placement_guidance(diagnostics: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Guidance for a placement warning: ``guidance_for`` resolves only errors unless a code is requested."""
+    if not any(d.get("code") == PLACEMENT_CODE for d in diagnostics):
+        return None
+    return guidance_for(diagnostics, codes=(PLACEMENT_CODE,))
 
 
 @cli.command("show", cls=UnifiedCommand)
@@ -2153,9 +2164,14 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
     if_hash = _cas_precondition(if_hash, if_plan_hash)
     if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The document creation plan is stale.", "write.hash_mismatch")
+    # П1: a folder that does not allow this type gets a warning on preview and apply, never a refusal.
+    placement = ctx.placement_preview(rel, metadata.get("doc_type") if isinstance(metadata, dict) else None,
+                                      file_format="json" if is_json else "markdown")
+    placement_guidance = _placement_guidance(placement)
     if not apply_:
         _emit_command_result(ctx, {"plan": plan.preview_dict(), "plan_hash": plan_hash,
-                                   "preview": True, "applied": False, "attributes": metadata}, output)
+                                   "preview": True, "applied": False, "attributes": metadata}, output,
+                             diagnostics=placement, guidance=placement_guidance)
         return
     apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
     payload = ctx.ensure_index()
@@ -2166,6 +2182,7 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
     _emit_command_result(ctx, {"path": rel, "id": doc_id, "record_id": mirror, "title": title,
                                "doc_type": type_id, "template": source,
                                "hash": plan.new_hash, "applied": True, "plan_hash": plan_hash}, output,
+                         diagnostics=placement, guidance=placement_guidance,
                          next_actions=[{"argv": _root_argv(roots) + ["docs", "read", "--id", doc_id],
                                         "purpose": "Прочитать созданный документ"},
                                        {"argv": _root_argv(roots) + ["types", "prompt", type_id or "note", "--op", "edit"],
@@ -6146,6 +6163,8 @@ def docs_move(roots, output, no_input, source, doc_id, target, preview, apply_,
             result.update(apply_move(ctx, plan, if_plan_hash=if_hash))
         response = Envelope.result({'command': 'docs move', 'scope': {'dataset_id': ctx.dataset_id}}, result,
                                    diagnostics=list(plan.diagnostics))
+        if (placement_guidance := _placement_guidance(list(plan.diagnostics))) is not None:
+            response.guidance = placement_guidance
         if apply_:
             response.next_actions = [
                 {'argv': _root_argv(roots) + ['docs', 'read', '--id', plan.new_id], 'purpose': 'Прочитать перенесённый документ'},
