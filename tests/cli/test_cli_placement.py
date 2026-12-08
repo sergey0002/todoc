@@ -167,3 +167,40 @@ def test_docs_move_preview_warns(root):
     assert _warning(preview)["path"] == "plan/a.md"
     applied = _apply(preview)
     assert applied["data"]["result"]["applied"] and _warning(applied)
+
+
+LAYERS = {"idea": ["idea"], "plan": ["plan", "after_plan", "roadmap"],
+          "state": ["state_doc", "spec_doc", "architecture_doc"], "notes": ["note"],
+          "research": ["research_report", "research_note", "competitive_analysis"], "audit": ["audit_report"]}
+
+
+def test_init_reserves_layer_folders(tmp_path):
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    init_dataset(fresh)
+    rules = json.loads((fresh / ".todoc/rules/directory-rules.json").read_text(encoding="utf-8"))["rules"]
+    by_id = {rule["id"]: rule for rule in rules}
+    for rule_id, basename, dir_type in (("reserved-ideas", "ideas", "idea"), ("reserved-audits", "audits", "audit"),
+                                        ("reserved-notes", "notes", "notes")):
+        assert by_id[rule_id]["match"] == {"kind": "directory", "basename": basename}
+        assert by_id[rule_id]["assign"] == {"dir_type": dir_type}
+    for dir_type, allowed in LAYERS.items():
+        descriptor = json.loads((fresh / f".todoc/dir_types/{dir_type}/type.json").read_text(encoding="utf-8"))
+        assert descriptor["allowed_doc_types"] == allowed and descriptor["description"].strip()
+    harness = json.loads((fresh / ".todoc/dir_types/harness/type.json").read_text(encoding="utf-8"))
+    assert "allowed_doc_types" not in harness
+    assert body(run(fresh, "check-config"))["ok"] is True
+
+
+def test_explain_path_audits_any_depth(tmp_path):
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    init_dataset(fresh)
+    (fresh / "audits").mkdir()
+    (fresh / "ideas/a/audits").mkdir(parents=True)
+    (fresh / "misc").mkdir()
+    for path in ("audits", "ideas/a/audits"):
+        info = body(run(fresh, "explain-path", path))["data"]["result"]
+        assert info["dir_type"] == "audit" and info["allowed_doc_types"] == ["audit_report"]
+    assert body(run(fresh, "explain-path", "ideas"))["data"]["result"]["allowed_doc_types"] == ["idea"]
+    assert body(run(fresh, "explain-path", "misc"))["data"]["result"]["allowed_doc_types"] is None

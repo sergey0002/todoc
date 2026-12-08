@@ -263,9 +263,9 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 **Интерфейсы:**
 - Produces: правила `reserved-ideas`, `reserved-audits`, `reserved-notes`; описатели `idea`, `audit`, `notes` в новой базе; `allowed_doc_types` слоёв; поле `allowed_doc_types` в ответе `explain-path` про папку.
 
-- [ ] **Шаг 1: падающие тесты**: `todoc init` → в `directory-rules.json` три новых правила; описатели `idea`/`audit`/`notes` есть, у шести слоёв `allowed_doc_types` по §4.3; `explain-path audits` и `explain-path ideas/a/audits` → `dir_type: audit`, `allowed_doc_types: ["audit_report"]`; папка без списка → `allowed_doc_types: null`. Run → FAIL.
-- [ ] **Шаг 2:** реализация. Проверить, что существующие тесты `init` и снимки конфигурации обновлены осознанно (`rg -n "reserved-archive|dir_types" tests/` — каждое падение — ожидаемое новое правило). Run: `tests/unit -q -k "init or config or explain"` и `tests/cli -q -k "init or explain"` → PASS.
-- [ ] **Шаг 3:** коммит `feat(config): reserve ideas/audits/notes folders, layer allowed_doc_types (wave 2, task 3)`.
+- [x] **Шаг 1: падающие тесты**: `todoc init` → в `directory-rules.json` три новых правила; описатели `idea`/`audit`/`notes` есть, у шести слоёв `allowed_doc_types` по §4.3; `explain-path audits` и `explain-path ideas/a/audits` → `dir_type: audit`, `allowed_doc_types: ["audit_report"]`; папка без списка → `allowed_doc_types: null`. Run → FAIL.
+- [x] **Шаг 2:** реализация. Проверить, что существующие тесты `init` и снимки конфигурации обновлены осознанно (`rg -n "reserved-archive|dir_types" tests/` — каждое падение — ожидаемое новое правило). Run: `tests/unit -q -k "init or config or explain"` и `tests/cli -q -k "init or explain"` → PASS.
+- [x] **Шаг 3:** коммит `feat(config): reserve ideas/audits/notes folders, layer allowed_doc_types (wave 2, task 3)`.
 
 ### Задача 4: демо — описатели слоёв, `audit_report` по §4.3, тип `explanation`
 
@@ -340,3 +340,6 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   `--source`/`--target` — исправлено в подсказке `suggested_fixes` и в тексте плана; `validate` с ошибкой выходит с кодом 3;
   в подсказке каталога — id документов `doc:state-config-types`, `doc:state-validation`. Проверено: без фильтра
   `blocking_errors` четыре сквозных теста писателей падают.
+- `2026-12-08` — задачи 2 и 3 исполнены. Задача 3, разбор падений полного `pytest` (осознанно, не подгонкой): документ
+  в `archive/ideas/` теперь имеет вид папки `idea` (как `archive/plan/` — `plan`), признак `archived` прежний; фикстура
+  `test_sync` держала `doc_type: note` в `plan/` — вид снят, смысл теста (план с `derived_from`) прежний.

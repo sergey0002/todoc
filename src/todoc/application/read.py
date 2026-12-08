@@ -8,11 +8,13 @@ item list (folders + documents) plus diagnostics and the corpus digest.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Protocol
 
 from todoc.application.documents import within_depth
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
+from todoc.application.placement import allowed_doc_types
 from todoc.application.search import search_documents
 from todoc.domain.models import SearchHit
 
@@ -105,7 +107,8 @@ def ancestor_fields(path: str, folder_configs: dict[str, Any]) -> dict[str, Any]
 
 
 def explain_path_info(path: str, folders: list[dict[str, Any]], documents: list[dict[str, Any]],
-                      folder_configs: dict[str, Any]) -> dict[str, Any] | None:
+                      folder_configs: dict[str, Any],
+                      dir_types: Mapping[str, dict[str, Any]] | None = None) -> dict[str, Any] | None:
     """Resolve the type/rule description for a path (folder or document).
 
     Pure lookup: returns ``None`` when the path is neither a known folder nor
@@ -114,8 +117,10 @@ def explain_path_info(path: str, folders: list[dict[str, Any]], documents: list[
     folder_map = {f["path"]: f for f in folders}
     fm = folder_map.get(path)
     if fm is not None:
+        allowed = allowed_doc_types(dir_types or {}, fm["dir_type"])
         return {"path": path, "folder": True,
                 "dir_type": fm["dir_type"], "rule_source": fm["rule_source"],
+                "allowed_doc_types": list(allowed) if allowed is not None else None,
                 **ancestor_fields(path, folder_configs)}
     for doc in documents:
         if doc["path"] == path:

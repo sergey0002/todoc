@@ -56,6 +56,9 @@ def test_explain_path_folder() -> None:
     info = explain_path_info("notes", folders, documents, {})
     assert info is not None and info["folder"] is True
     assert info["dir_type"] == "input"
+    assert info["allowed_doc_types"] is None
+    typed = explain_path_info("notes", folders, documents, {}, {"input": {"allowed_doc_types": ["note"]}})
+    assert typed is not None and typed["allowed_doc_types"] == ["note"]
 
 
 def test_explain_path_document() -> None:

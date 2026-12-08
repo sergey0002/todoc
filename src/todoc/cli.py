@@ -100,7 +100,7 @@ from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach,
                                      find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
                                      render_tree_text, section_sort_key)
 from todoc.application.plan_bind import plan_binding
-from todoc.application.placement import CODE as PLACEMENT_CODE
+from todoc.application.placement import CODE as PLACEMENT_CODE, allowed_doc_types as placement_allowed_doc_types
 from todoc.application.staleness import (anchors_for, check_all, code_drift, collect_owners, current_hashes,
                                          drifted_dependents, fragment_hash, plan_ack, plan_reanchor)
 from todoc.application.temporal import InvalidInstant, timeline as build_timeline
@@ -2049,8 +2049,10 @@ def explain_path(path: str, roots: tuple[str, ...], output: str, no_input: bool)
         folder_map = {f["path"]: f for f in folders}
         fm = folder_map.get(path)
         if fm is not None:
+            allowed = placement_allowed_doc_types(ctx.registry_types.dir_types, fm["dir_type"])
             _emit_command_result(ctx, {"path": path, "folder": True,
                       "dir_type": fm["dir_type"], "rule_source": fm["rule_source"],
+                      "allowed_doc_types": list(allowed) if allowed is not None else None,
                       **_ancestor_fields(path)}, output)
             return
         for doc in documents:

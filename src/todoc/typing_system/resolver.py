@@ -27,6 +27,9 @@ RESERVED_DIR_TYPES: dict[str, str] = {
     "plan": "plan",
     "state": "state",
     "archive": "archive",
+    "ideas": "idea",
+    "audits": "audit",
+    "notes": "notes",
 }
 
 # Алиасов здесь намеренно нет: зарезервированное имя совпадает только буквально.

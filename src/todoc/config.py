@@ -69,6 +69,9 @@ def default_directory_rules() -> dict[str, Any]:
             {"id": "reserved-glossary", "match": {"kind": "directory", "basename": "glossary"}, "assign": {"dir_type": "glossary"}, "priority": 100},
             {"id": "reserved-state", "match": {"kind": "directory", "glob": "**/state"}, "assign": {"dir_type": "state"}, "priority": 100},
             {"id": "reserved-archive", "match": {"kind": "directory", "glob": "**/archive"}, "assign": {"dir_type": "archive"}, "priority": 100},
+            {"id": "reserved-ideas", "match": {"kind": "directory", "basename": "ideas"}, "assign": {"dir_type": "idea"}, "priority": 100},
+            {"id": "reserved-audits", "match": {"kind": "directory", "basename": "audits"}, "assign": {"dir_type": "audit"}, "priority": 100},
+            {"id": "reserved-notes", "match": {"kind": "directory", "basename": "notes"}, "assign": {"dir_type": "notes"}, "priority": 100},
             # Root-only: masks starting with the container are never project-relative.
             {"id": "reserved-projects", "match": {"kind": "directory", "glob": "projects"}, "assign": {"dir_type": "projects"}, "priority": 100},
             {"id": "projects-subdirs", "match": {"kind": "directory", "glob": "projects/*"}, "assign": {"dir_type": "project"}, "priority": 110},
@@ -76,10 +79,32 @@ def default_directory_rules() -> dict[str, Any]:
     }
 
 
-#: Descriptions of default folder types that need more than a stub.
+#: Descriptions of default folder types that need more than a stub: the layer's question, what goes in, what not.
 DIR_TYPE_DESCRIPTIONS: dict[str, str] = {
     "projects": "Project container: the root folder projects/, each child is a project.",
     "project": "Project projects/<slug>/: passport .config.json, own harness, ideas, plans and tasks.",
+    "idea": "Ideas (ideas/, ideas/<slug>/): what could be done later. Only idea documents; a plan goes to plan/, "
+            "a finished idea to archive/.",
+    "plan": "Plans (plan/, ideas/<slug>/plan/): what is approved for the transition. Only plan, after_plan and "
+            "roadmap; research, audits, constitution and finished plans live elsewhere.",
+    "state": "Current state (state/ and below): how the system works now, proven by code. Only state_doc, "
+             "spec_doc and architecture_doc; unproven claims go to notes/, user explanations to user/.",
+    "notes": "Notes (notes/ at any depth): claims not yet confirmed by code, one per file. Only note; a closed "
+             "note (verified, refuted, promoted) goes to archive/.",
+    "research": "Research (.research/): what is known from outside. Only research_report, research_note and "
+                "competitive_analysis.",
+    "audit": "Audits (audits/ at any depth): does the fact match the code. Only audit_report.",
+}
+
+#: Layer restrictions written into fresh datasets (plan agent-friendly-product-spec §4.3, П1).
+#: A listed type the registry does not know yet is fine: the user creates it later.
+DEFAULT_ALLOWED_DOC_TYPES: dict[str, list[str]] = {
+    "idea": ["idea"],
+    "plan": ["plan", "after_plan", "roadmap"],
+    "state": ["state_doc", "spec_doc", "architecture_doc"],
+    "notes": ["note"],
+    "research": ["research_report", "research_note", "competitive_analysis"],
+    "audit": ["audit_report"],
 }
 
 
@@ -219,14 +244,13 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
     )
 
     for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive",
-                    "projects", "project"):
+                    "projects", "project", "idea", "audit", "notes"):
         d = todoc_dir / "dir_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
-        (d / "type.json").write_text(
-            json.dumps(_type_stub(type_id, DIR_TYPE_DESCRIPTIONS.get(type_id, f"Folder type {type_id}."), "dir_type"),
-                       indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+        allowed = DEFAULT_ALLOWED_DOC_TYPES.get(type_id)
+        stub = _type_stub(type_id, DIR_TYPE_DESCRIPTIONS.get(type_id, f"Folder type {type_id}."), "dir_type",
+                          {"allowed_doc_types": allowed} if allowed is not None else None)
+        (d / "type.json").write_text(json.dumps(stub, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for type_id, sections in DEFAULT_DOC_TYPES.items():
         d = todoc_dir / "doc_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
