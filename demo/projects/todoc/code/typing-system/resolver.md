@@ -4,11 +4,11 @@ title: "Модуль todoc.typing_system.resolver"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:1266bc2b29637b1eb2bc0088c4100304aede7134ecb2b69e004a5475263ec0a7"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:dd3b6ac2a1251fe4153476287342f45ea4027598856bd72c96de53227abcbc3a"]
 ---
 
 # Модуль `todoc.typing_system.resolver`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#
 
 Назначение `dir_type`/`doc_type` пути по правилам с явными приоритетами и грамматикой масок.
 
-Файл `src/todoc/typing_system/resolver.py` (строк кода: 177), слой `typing_system`.
+Файл `src/todoc/typing_system/resolver.py` (строк кода: 180), слой `typing_system`.
 
 ## Устройство
 
@@ -39,6 +39,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#
 ## Подводные камни
 
 - Равный результат от разных правил — ошибка: валидатор показывает её как `config.ambiguous_rule`.
+- Зарезервированные имена (`RESERVED_DIR_TYPES`, в том числе `ideas`, `audits`, `notes`) действуют на любой глубине, включая `archive/`: новое имя меняет `dir_type` и там.
 
 ## Связи
 

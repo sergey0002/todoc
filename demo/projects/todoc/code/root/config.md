@@ -4,11 +4,11 @@ title: "Модуль todoc.config"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:c9284b4bd5c8ad19731dbe8b95e8253c680fed8b30b2c93967c5ea6476eef2b4"]
+derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:7faf51c3755069311d421d37ddd7951e3470353ab3994a24d5e2ddbc95e96d90"]
 ---
 
 # Модуль `todoc.config`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:c9
 
 Загрузка конфигурации датасета и переносимый `init`: `dataset.json`, правила, каркасы типов.
 
-Файл `src/todoc/config.py` (строк кода: 337), слой `root`.
+Файл `src/todoc/config.py` (строк кода: 366), слой `root`.
 
 ## Устройство
 
@@ -37,6 +37,7 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:c9
 
 - `init` создаёт только `.todoc/` и не сканирует и не двигает данные.
 - `init` по умолчанию — предпросмотр.
+- `init` пишет в описатели зарезервированных видов папок `allowed_doc_types` из `DEFAULT_ALLOWED_DOC_TYPES`; вид без списка не ограничен.
 
 ## Подводные камни
 
@@ -51,5 +52,5 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:c9
 - Запись: [`code_module:todoc-config`](../../records/code_modules/config.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
 - Используется в: [`todoc.application.queues`](../../code/application/queues.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
-- Тесты: `tests/cli/test_cli.py`, `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_extra.py`, `tests/cli/test_cli_project.py`, `tests/cli/test_cli_queues.py`, `tests/cli/test_disabled_selection.py`, `tests/cli/test_flows_cli.py`, `tests/cli/test_folderize_cli.py`, `tests/cli/test_project_init_layout_switch.py`, `tests/cli/test_records_create_path.py`, `tests/cli/test_relations_search_cli.py`, `tests/cli/test_tree_cli.py`, `tests/cli/test_unified_failures.py`, `tests/cli/test_validate_skill_package.py`, `tests/integration/test_queue_lifecycle.py`, `tests/unit/test_action_log_config.py`, `tests/unit/test_action_log_metrics.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_demo_todocignore.py`, `tests/unit/test_folderize.py`, `tests/unit/test_migrate.py`, `tests/unit/test_move.py`, `tests/unit/test_project_rules.py`, `tests/unit/test_project_scope.py`, `tests/unit/test_queue_builder_skill.py`, `tests/unit/test_records_within.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_scope_next_actions.py`, `tests/unit/test_search_write.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`.
+- Тесты: `tests/cli/test_cli.py`, `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_extra.py`, `tests/cli/test_cli_placement.py`, `tests/cli/test_cli_project.py`, `tests/cli/test_cli_queues.py`, `tests/cli/test_disabled_selection.py`, `tests/cli/test_flows_cli.py`, `tests/cli/test_folderize_cli.py`, `tests/cli/test_project_init_layout_switch.py`, `tests/cli/test_records_create_path.py`, `tests/cli/test_relations_search_cli.py`, `tests/cli/test_tree_cli.py`, `tests/cli/test_unified_failures.py`, `tests/cli/test_validate_skill_package.py`, `tests/integration/test_queue_lifecycle.py`, `tests/unit/test_action_log_config.py`, `tests/unit/test_action_log_metrics.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_demo_todocignore.py`, `tests/unit/test_folderize.py`, `tests/unit/test_migrate.py`, `tests/unit/test_move.py`, `tests/unit/test_project_rules.py`, `tests/unit/test_project_scope.py`, `tests/unit/test_queue_builder_skill.py`, `tests/unit/test_records_within.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_scope_next_actions.py`, `tests/unit/test_search_write.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

@@ -40,7 +40,7 @@ tags: [state, as-is, оглавление, состояние]
 | [12-agent-operations.md](12-agent-operations.md) | Как агенту работать с системой безопасно | агент (основной) |
 | [13-demo-dataset.md](13-demo-dataset.md) | Демо-датасет: состав, планы, задачи, баги | человек + агент |
 | [14-glossary.md](14-glossary.md) | Термины | человек + агент |
-| [15-benchmark.md](../audits/benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами | человек |
+| [audits/benchmark.md](../audits/benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами (отчёт аудита, перенесён из `state/` в волне 2) | человек |
 | [16-leftovers-report.md](16-leftovers-report.md) | Отчёт по остаткам: что открыто и в каком порядке | человек |
 | [17-skills-and-vault.md](17-skills-and-vault.md) | Скилы: vault, Agent Skills, жизненный цикл | агент |
 | [18-agent-state-and-context.md](18-agent-state-and-context.md) | state.json, операционный лог trace, context, би-темпоральность | агент |

@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-08
 id: doc:state-validation
 title: "Состояние: валидация и каталог диагностик"
 doc_type: state_doc
@@ -29,6 +29,7 @@ tags: [state, as-is, диагностик, валидация]
 | `config.invalid_type_id`, `config.legacy_type_id`, `config.type_dir_mismatch` | Нарушение конвенции `snake_case` у нового типа, легаси kebab-тип (`warning`) или расхождение имени папки и `type_id` |
 | `usage.unknown_value`, `usage.empty_filter`, `usage.scope_conflict` | Ошибка значения фильтра `--dir-type`/`--scope`, пустой элемент `\|` или конфликт `--scope active` с путём/типом `archive` |
 | `relation.dangling_target` | Цель отношения отсутствует |
+| `folder.doc_type_not_allowed` | Вид документа из шапки не входит в `allowed_doc_types` вида папки; `suggested_fixes` — команда `docs move … --preview`. Ошибка `sync`/`validate` (гейт требует 0), но писателей не блокирует: `docs new`/`docs move` показывают её предупреждением, `docs move`, `folderize` и `project migrate-flat` её не считают ([размещение](04-config-and-types.md#размещение-документов-по-видам-папок)) |
 | `filter.invalid`, `fields.unknown` | Неподходящий фильтр или поле проекции |
 | `cursor.invalid` | Курсор не подходит к выборке или снимку |
 | `file.unreadable`, `read.changed` | Источник недоступен или изменился во время чтения |

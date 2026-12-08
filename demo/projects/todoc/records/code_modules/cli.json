@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/cli.py",
-    "loc": 6816,
-    "sha256": "sha256:fcdd8fb0cc94faf077fca6e6fd37705a65edfbad9cf76351e391185a9e6c0191",
+    "loc": 6837,
+    "sha256": "sha256:3530e9bab64e083e78c6362d7d9a722cfcfc65ca18dad146b259dc74c0dede99",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",
@@ -161,6 +161,7 @@
       "code_module:todoc-application-migrate",
       "code_module:todoc-application-move",
       "code_module:todoc-application-paging",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-plan-bind",
       "code_module:todoc-application-policy",
       "code_module:todoc-application-portfolio",
@@ -214,6 +215,7 @@
       "tests/cli/test_cli_folder_meta.py",
       "tests/cli/test_cli_history.py",
       "tests/cli/test_cli_interop.py",
+      "tests/cli/test_cli_placement.py",
       "tests/cli/test_cli_project.py",
       "tests/cli/test_cli_queues.py",
       "tests/cli/test_cli_reanchor.py",

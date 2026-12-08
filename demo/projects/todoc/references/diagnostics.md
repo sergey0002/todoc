@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Кодов: 386 в 53 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
+Кодов: 387 в 53 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
 
 ## access
 
@@ -196,6 +196,7 @@ tags: [reference, generated]
 | `folder.config.invalid_json` | — | `.config.json` папки не объект JSON или не UTF-8. | Исправьте файл: JSON-объект в UTF-8. |
 | `folder.config.unknown_field` | — | В `.config.json` неизвестные поля. | Уберите лишние поля; допустимые — в `state/04-config-and-types.md`. |
 | `folder.config.unknown_harness_id` | disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение. | `disabled_harness` ссылается на id без файла. | = подсказка |
+| `folder.doc_type_not_allowed` | Документ этого вида не кладут в эту папку. Перенесите его командой из suggested_fixes (предпросмотр → --apply --if-hash) или, если вид указан неверно, исправьте doc_type в шапке. Ручной перенос не блокируется, но гейт требует 0 таких ошибок. | `doc_type` из шапки документа не входит в `allowed_doc_types` вида его папки (`dir_type`). | Перенести командой из `suggested_fixes` (`todoc docs move --from … --to … --preview` → `--apply --if-hash`) или исправить `doc_type` в шапке; вид, назначенный правилом папки, JSON-записи и архив не проверяются. Писателей ошибка не блокирует (AD-24), гейт требует 0. |
 
 ## folderize
 

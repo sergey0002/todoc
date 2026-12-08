@@ -4,7 +4,7 @@ title: "Модуль todoc.application.validator"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -52,6 +52,6 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Запись: [`code_module:todoc-application-validator`](../../records/code_modules/application-validator.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
-- Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
+- Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
 - Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

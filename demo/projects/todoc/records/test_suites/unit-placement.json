@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-placement",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_placement.py",
+  "facts": {
+    "path": "tests/unit/test_placement.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:todoc-application-placement",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:79a9f01b8db373708fd88856c4189e2f10dfbc295cadbf0495c4cb07809d6ec8"
+  },
+  "relations": []
+}

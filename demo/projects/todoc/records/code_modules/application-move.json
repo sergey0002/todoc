@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/move.py",
-    "loc": 303,
-    "sha256": "sha256:d499f071127d5e3b513b86fa706b6987edb40075509328d8fea1475d07ba7717",
+    "loc": 307,
+    "sha256": "sha256:257e9300f3c128e2e38424ab724e11e3bcff86348d57c1e4ef6c9625b2126b2f",
     "public_symbols": [
       "MoveFailure",
       "MoveFile",
@@ -32,6 +32,7 @@
       "code_module:todoc-adapters-filesystem-scanner",
       "code_module:todoc-application-move-rewrite",
       "code_module:todoc-application-paging",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-source-commit",
       "code_module:todoc-application-staleness",
       "code_module:todoc-application-write",

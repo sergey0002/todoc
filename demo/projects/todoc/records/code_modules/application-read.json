@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/read.py",
-    "loc": 239,
-    "sha256": "sha256:a8b45ece6f93c63284a23b0aea584ebabff94ad909d6d5d51ad015b62ce3bb18",
+    "loc": 244,
+    "sha256": "sha256:a96080d7e628b7711e7a9f17f84b3fbba7888bc1ad3fb1cb80550918c2503b3c",
     "public_symbols": [
       "LexicalRetriever",
       "Retriever",
@@ -26,6 +26,7 @@
       "code_module:todoc-adapters-formats-markdown",
       "code_module:todoc-application-documents",
       "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-search",
       "code_module:todoc-application-validator",
       "code_module:todoc-domain-models"

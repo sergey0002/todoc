@@ -4,11 +4,11 @@ title: "Модуль todoc.application.folderize"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-folderize.json#/facts@sha256:563691af1fb0bdb11938694999ac6afe67308872a4f54f7a18787595442d5d68"]
+derived_from: ["projects/todoc/records/code_modules/application-folderize.json#/facts@sha256:3083e1b4fac28be589a9c700e55d18aad8b9bdceead9e392611ae82eb7165dbe"]
 ---
 
 # Модуль `todoc.application.folderize`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-folderize.json#/
 
 `todoc folderize`: превращение документа или записи в одноимённую папку с выведенным `.config.json`.
 
-Файл `src/todoc/application/folderize.py` (строк кода: 360), слой `application`.
+Файл `src/todoc/application/folderize.py` (строк кода: 361), слой `application`.
 
 ## Устройство
 
@@ -31,7 +31,7 @@ derived_from: ["projects/todoc/records/code_modules/application-folderize.json#/
 - `remove_empty_folder` — Remove ``folder`` if it is a real directory with nothing left in it.
 - `apply_folderize` — Recompute on the live corpus under ``move.lock`` and commit one ``doc.folderize`` event.
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.move`](../../code/application/move.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.write_guard`](../../code/application/write-guard.md), [`todoc.errors`](../../code/root/errors.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.move`](../../code/application/move.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.write_guard`](../../code/application/write-guard.md), [`todoc.errors`](../../code/root/errors.md).
 
 ## Инварианты
 

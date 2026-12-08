@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/config.py",
-    "loc": 342,
-    "sha256": "sha256:90e1c5b93d9a4c77b095d3f5579c9e781e6b3fc1de6a0a033640bd7412298715",
+    "loc": 366,
+    "sha256": "sha256:bf32f3a8e998d6310e04f645fb084ddc2e25b152469230b4178627330692c861",
     "public_symbols": [
       "build_type_scaffold",
       "default_dataset",
@@ -32,6 +32,7 @@
       "tests/cli/test_cli.py",
       "tests/cli/test_cli_docs_move.py",
       "tests/cli/test_cli_extra.py",
+      "tests/cli/test_cli_placement.py",
       "tests/cli/test_cli_project.py",
       "tests/cli/test_cli_queues.py",
       "tests/cli/test_disabled_selection.py",

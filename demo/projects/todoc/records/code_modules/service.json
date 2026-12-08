@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/service.py",
-    "loc": 400,
-    "sha256": "sha256:d5fb5aa6b911c67c088fc736018b2002187aadcefb665716b21548ffec536edb",
+    "loc": 429,
+    "sha256": "sha256:f58abe078b73c30c13d6b7252dc8558695a1952231091a819998a3cc4c98b35f",
     "public_symbols": [
       "DatasetContext",
       "HistoryRecorder",
@@ -23,6 +23,7 @@
       "code_module:todoc-application-fingerprint",
       "code_module:todoc-application-history",
       "code_module:todoc-application-init",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-project-scope",
       "code_module:todoc-application-storage",
       "code_module:todoc-application-temporal",
@@ -49,6 +50,7 @@
       "tests/unit/test_agent_flows.py",
       "tests/unit/test_archive_snapshot.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_demo_placement.py",
       "tests/unit/test_demo_todocignore.py",
       "tests/unit/test_folderize.py",
       "tests/unit/test_formats_hardened.py",

@@ -1608,7 +1608,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
 
 Детальный план — [wave-02-folder-placement-check](wave-02-folder-placement-check.md) (волна 2).
 
-- [ ] Тест-контракт:
+- [x] Тест-контракт:
   - `explain-path …/audits` → `audit` на любой глубине;
   - документ чужого типа → `folder.doc_type_not_allowed` (severity `error`) с `suggested_fixes`
     (разрешённая папка и команда `docs move`);
@@ -1616,20 +1616,20 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
   - `docs new` и `docs move` в чужую папку: предупреждение уже на `--preview`, `--apply` не отказывает;
   - тип папки без `allowed_doc_types` ничего не ограничивает;
   - JSON-записи не ограничиваются.
-- [ ] `descriptors.py` (`allowed_doc_types`), проверка в валидаторе; предупреждение в предпросмотре
+- [x] `descriptors.py` (`allowed_doc_types`), проверка в валидаторе; предупреждение в предпросмотре
       `docs new` и `docs move` (общая функция с валидатором).
-- [ ] `config.py`: зарезервированные `ideas`/`audits`, описания по §4.3, `init_dataset`.
+- [x] `config.py`: зарезервированные `ideas`/`audits`, описания по §4.3, `init_dataset`.
 - [x] Полноценный `doc_type: note` в демо: поля (`schema.json`), секции, статусы, промпты
       create/read/edit/delete, проверки схемой и `status_basis` (§4.3.1) — 2026-12-07.
-- [ ] Тип папки `notes` зарезервированным в движке (`notes/` на любой глубине, `config.py`).
-- [ ] Демо: описатели и правила, `audit_report` по §4.3.
-- [ ] Перенос нарушителей:
+- [x] Тип папки `notes` зарезервированным в движке (`notes/` на любой глубине, `config.py`).
+- [x] Демо: описатели и правила, `audit_report` по §4.3.
+- [x] Перенос нарушителей:
   - не-планы из `plan/` — по В2;
   - аудиты — в `audits/` и `archive/audits/`;
   - `state/15-benchmark` → `audits/benchmark.md`;
   - `user/explanation/*` → новый `doc_type: explanation`;
   - [x] текущие `notes/*` todoc → `references/`, `reports/` (§4.3.1) — 2026-12-07.
-- [ ] Гейт, коммит.
+- [x] Гейт, коммит — 2026-12-08, волна 2 (`1e634a8`, `b94762f`, `2f35769`, `de70f36` и закрывающий коммит задачи 6).
 
 ### Задача 2. Факты v2 в генераторе
 
@@ -2115,3 +2115,10 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
   Kilo; волна 18 — сразу после волны 2. Из задачи 14 (волна 16) в задачу 17 переехали схема `task` v2, тип папки
   `plan_folder` с правилом по главному файлу и `planning.task_misplaced`. Формат субагентов Kilo сверен по их
   документации (`custom-subagents.md`): субагенты неинтерактивны, поэтому вопросы человеку — только у оркестратора.
+- `2026-12-08` — **задача 1 исполнена волной 2** ([wave-02-folder-placement-check](wave-02-folder-placement-check.md)):
+  проверка размещения `folder.doc_type_not_allowed` (ошибка `sync`/`validate`, писатели не блокируются — AD-24),
+  предупреждение и подсказка в предпросмотре `docs new`/`docs move`, зарезервированные `ideas`/`audits`/`notes`,
+  `allowed_doc_types` в `init` и `explain-path`, слои демо по §4.3, типы `audit_report` (редакция 2) и `explanation`.
+  Нарушители перенесены: конституция — в `constitution/`, конкурентный анализ — в `.research/`, план реализации —
+  в `archive/plan/`, бенчмарк — `audits/benchmark.md` (`audit_report`), шесть объяснений — `explanation`.
+  Отклонения: два переноса сделаны в обход `docs move` (BUG-127 — повтор; новый BUG-128 — цель в `.research/`).

@@ -40,19 +40,19 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 81 | 0 |
-| проект `todoc` | 1573 | 1087 |
+| проект `todoc` | 1580 | 1092 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **1911** | **1326** |
+| **весь `demo/`** (`todoc status`) | **1918** | **1331** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
-| Типы | 30 `dir_type`, 40 `doc_type`, 33 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 95 |
+| Типы | 31 `dir_type`, 41 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 95 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3219 |
+| Тесты (`pytest --collect-only`) | 3257 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
