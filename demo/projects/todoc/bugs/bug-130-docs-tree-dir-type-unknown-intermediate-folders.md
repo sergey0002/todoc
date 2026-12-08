@@ -67,6 +67,36 @@ folder:projects/todoc/flows            [flows]
     doc:.../agent/brainstorm.md        [flows]
 ```
 
+### Дополнительные инстансы (вторая проверка, тот же день)
+
+**Инстанс 2 — карточки скилов** (`projects/core/harness/skill`, parent
+`dir_type: "skill"` — тип объявлен, дети-подпапки нет):
+
+```
+projects/core/harness/skill            [skill]
+  projects/core/harness/skill/doc-flow-capture     [unknown]
+  projects/core/harness/skill/doc-release-notes    [unknown]
+  projects/core/harness/skill/doc-spec-write       [unknown]
+```
+
+**Инстанс 3 — расхождение вывода папка vs документ в одном поддереве.**
+Секция `harness/skills/docs/` имеет `.config.json` (только
+`{title, description, order}` — dir_type не объявлен) → папка честно
+`unknown`, но документ SKILL.md внутри неё несёт `dir_type: "harness"`:
+
+```
+projects/core/harness/skills/docs          dir_type='unknown'
+  .../docs/jira-fetch                      dir_type='unknown'
+    .../jira-fetch/SKILL.md                dir_type='harness'   ← документ типизирован
+  .../docs/todoc-docs                      dir_type='unknown'
+    .../todoc-docs/references              dir_type='references' ← тип на глубине 3
+    .../todoc-docs/SKILL.md                dir_type='harness'
+```
+
+Правило вывода dir_type для документов (откуда `harness` при всей-unknown
+цепочке папок) нигде не описано и не совпадает с выводом для папок:
+дерево показывает тип документа «из ниоткуда» над неизвестной папкой.
+
 ## Воздействие
 
 - Подсчёт/фильтрация по узлам дерева с условием `dir_type != "unknown"`
@@ -90,7 +120,13 @@ folder:projects/todoc/flows            [flows]
 - Контейнерная семантика «folders stay above a match» уже документирована
   для `--tag` (help docs tree); расширить её формулировку на `--dir-type`
   и маркер промежуточных папок.
+- Вторая проверка добавила инстансы 2–3 (см. Доказательства): паттерн не
+  единичный — подпапки карточек `harness/skill/doc-*` и расхождение
+  папка/документ в vault скилов. Валидация `--dir-type` при этом честна
+  (usage.unknown_value, exit 2, с окном и без — проверено дважды).
 - Смежные: BUG-128 (формы result docs tree), BUG-121 (fallback --view),
-  BUG-055 (тихие пустые фильтры — здесь фильтрация честная).
-- Проверка после фикса: справочник/help описывает маркер; тест на узел
-  промежуточной папки в отфильтрованном дереве.
+  BUG-055 (тихие пустые фильтры — здесь фильтрация честная), BUG-131
+  (словари полей docs list vs docs read).
+- Проверка после фикса: справочник/help описывает маркер и правило вывода
+  dir_type для документов; тест на узел промежуточной папки и на
+  папка/документ-расхождение в отфильтрованном дереве.
