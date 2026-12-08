@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:4a5b5adb52068f8a5bab0081c09df1f3ff77be0698979122787a144b2c90a499"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:b0e9b9bfa90f6459b041369cfb2b3bf6801f9dcf468354b54a03d137b8501346"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.
 
-Файл `src/todoc/application/validator.py` (строк кода: 1171), слой `application`.
+Файл `src/todoc/application/validator.py` (строк кода: 1194), слой `application`.
 
 ## Устройство
 
@@ -31,6 +31,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 - `entries_outside_projects` — Top-level data entries that do not belong to ``projects/`` (sorted by name).
 - `skills_lint_diagnostics` — Quality warnings ``skills.lint_*`` of every skills vault, as diagnostic dicts (``validate --lint``).
 - `validate_relations` — Check relations: declared type_id must exist, target must exist.
+- `flow_roles` — ``project -> role name -> mode`` of ``agent_role`` documents in ``harness/agents/`` (``""`` — a flat dataset).
 
 Импортирует модули todoc: [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.csvfmt`](../../code/adapters/formats-csvfmt.md), [`todoc.adapters.formats.jsonfmt`](../../code/adapters/formats-jsonfmt.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.adapters.formats.metadata`](../../code/adapters/formats-metadata.md), [`todoc.application.agent_flows`](../../code/application/agent-flows.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.queue_model`](../../code/application/queue-model.md), [`todoc.application.skills`](../../code/application/skills.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.domain.projects`](../../code/domain/projects.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.document_metadata`](../../code/typing-system/document-metadata.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
 

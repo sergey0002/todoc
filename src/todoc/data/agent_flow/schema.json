@@ -144,6 +144,10 @@
                   "flow_id": {
                     "type": "string",
                     "pattern": "^agent_flow:[a-z0-9][a-z0-9-]*$"
+                  },
+                  "agent": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
                   }
                 }
               }

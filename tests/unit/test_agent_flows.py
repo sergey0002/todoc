@@ -7,7 +7,8 @@ import jsonschema
 import pytest
 
 from todoc.application.agent_flows import (
-    AGENT_FLOW_ASSET_PATHS, agent_flow_assets, declared_flows, graph_findings, reference_findings,
+    AGENT_FLOW_ASSET_PATHS, agent_findings, agent_flow_assets, build_step, declared_flows, graph_findings,
+    reference_findings,
 )
 from todoc.application.flow_view import build_flow_view
 from todoc.service import DatasetContext
@@ -238,3 +239,99 @@ def test_toggle_field_without_a_readable_schema(root):
     schema.unlink()
     found = descriptor_diagnostics(root, ctx.dataset, "entity_type", flow, "p")
     assert [d["code"] for d in found] == ["config.invalid_schema"]
+
+
+# --- wave 18, task 5: the role of a flow step (props.agent) ---------------------------------------------
+
+REPO = Path(__file__).resolve().parents[2]
+ROLES = {"core": {"coder": "subagent", "orchestrator": "primary"}, "p": {"local": "subagent", "coder": "primary"}}
+
+
+def flow_record(path, *nodes):
+    return {"record_id": "agent_flow:r", "entity_type": "agent_flow", "path": path, "data": flow(list(nodes), [])}
+
+
+def agent_codes(records, roles=ROLES):
+    return [(path, f["code"], f["location"]["pointer"]) for path, f in agent_findings(records, roles)]
+
+
+def test_agent_unknown():
+    found = agent_codes([flow_record("projects/p/flows/f.json", node("a", agent="ghost"))])
+    assert found == [("projects/p/flows/f.json", "agent_flow.agent_unknown", "/tree/nodes/0/props/agent")]
+
+
+def test_agent_known_core_role():
+    assert agent_codes([flow_record("projects/q/flows/f.json", node("a", agent="coder"))]) == []
+    assert agent_codes([flow_record("flows/f.json", node("a", agent="coder"))]) == []
+
+
+def test_agent_project_override_visible_only_in_project():
+    assert agent_codes([flow_record("projects/p/flows/f.json", node("a", agent="local"))]) == []
+    assert [c for _, c, _ in agent_codes([flow_record("projects/q/flows/f.json", node("a", agent="local"))])] == [
+        "agent_flow.agent_unknown"]
+    # the project's coder is primary: it overrides the core subagent inside the project only
+    ask = node("q", "question", mode="ask-user", agent="coder")
+    assert agent_codes([flow_record("projects/p/flows/f.json", ask)]) == []
+    assert [c for _, c, _ in agent_codes([flow_record("projects/q/flows/f.json", ask)])] == [
+        "agent_flow.ask_user_subagent"]
+
+
+def test_ask_user_subagent():
+    found = agent_codes([flow_record("flows/f.json", node("q", "question", mode="ask-user", agent="coder"))])
+    assert found == [("flows/f.json", "agent_flow.ask_user_subagent", "/tree/nodes/0/props/agent")]
+
+
+def test_ask_user_primary_ok():
+    assert agent_codes([flow_record("flows/f.json", node("q", "question", mode="ask-user", agent="orchestrator"))]) == []
+
+
+def test_node_without_agent_not_checked():
+    records = [flow_record("flows/f.json", node("a"), node("q", "question", mode="ask-user"), node("n", agent=5)),
+               {"record_id": "task:1", "entity_type": "task", "path": "t.json", "data": {"agent": "ghost"}}]
+    assert agent_codes(records) == [] and agent_codes(records, {}) == []
+
+
+def test_build_step_exposes_agent():
+    record = flow_record("flows/f.json", node("a", agent="coder"), node("b"))
+    data = record["data"]
+    assert build_step(record, data["tree"]["nodes"][0], {})["node"]["agent"] == "coder"
+    assert build_step(record, data["tree"]["nodes"][1], {})["node"]["agent"] is None
+
+
+def test_schema_copies_identical():
+    packaged = REPO / "src/todoc/data/agent_flow/schema.json"
+    demo = REPO / "demo/.todoc/entity_types/agent_flow/schema.json"
+    assert packaged.read_bytes() == demo.read_bytes()
+    schema = json.loads(packaged.read_text(encoding="utf-8"))
+    agent = schema["properties"]["tree"]["properties"]["nodes"]["items"]["properties"]["props"]["properties"]["agent"]
+    assert agent == {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}
+
+
+def test_validate_checks_flow_roles(root):
+    role = root / "harness/agents/coder.md"
+    role.parent.mkdir(parents=True)
+    role.write_text("---\ntitle: Coder\ndoc_type: agent_role\nmode: subagent\n---\n# Coder\n", encoding="utf-8")
+    write_flow(root, "flows/r.json", flow(
+        [node("a", agent="coder"), node("q", "question", mode="ask-user", agent="coder"), node("g", agent="ghost"),
+         node("end", "terminal")],
+        [{"from": "a", "to": "q"}, {"from": "q", "to": "g", "when": "да"}, {"from": "q", "to": "end", "when": "нет"},
+         {"from": "g", "to": "end"}],
+        record_id="agent_flow:r"))
+    found = diagnostics(root)
+    assert sorted((d["code"], d["location"]["pointer"]) for d in found) == [
+        ("agent_flow.agent_unknown", "/tree/nodes/2/props/agent"),
+        ("agent_flow.ask_user_subagent", "/tree/nodes/1/props/agent")]
+
+
+def test_flow_roles_from_doc_info():
+    from todoc.application.validator import flow_roles
+    role = {"doc_type": "agent_role", "front_matter": {"mode": "primary"}}
+    doc_info = {
+        "projects/core/harness/agents/orchestrator.md": role,
+        "projects/p/harness/agents/local.md": {"doc_type": "agent_role", "front_matter": {"mode": 3}},
+        "harness/agents/solo.md": {"doc_type": "agent_role", "front_matter": {}},
+        "projects/p/deep/harness/agents/nested.md": role,
+        "projects/p/notes/stray.md": role,
+        "projects/p/harness/agents/readme.md": {"doc_type": "note"},
+    }
+    assert flow_roles(doc_info) == {"core": {"orchestrator": "primary"}, "p": {"local": ""}, "": {"solo": ""}}

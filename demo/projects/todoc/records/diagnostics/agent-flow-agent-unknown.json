@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-agent-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.agent_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.agent_unknown",
+    "family": "agent_flow",
+    "hint": "У шага флоу указана роль (props.agent), которой нет: роль — документ agent_role в harness/agents/ ядра или проекта флоу, имя файла — имя роли. Исправьте имя или заведите роль (todoc types prompt agent_role --op create).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

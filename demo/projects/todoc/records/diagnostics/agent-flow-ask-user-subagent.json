@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-ask-user-subagent",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.ask_user_subagent",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.ask_user_subagent",
+    "family": "agent_flow",
+    "hint": "Шаг ask-user — вопрос человеку — отдан роли, которая не главная (mode не primary). Субагенты Kilo не говорят с человеком: отдайте шаг роли orchestrator или другой роли с mode: primary.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

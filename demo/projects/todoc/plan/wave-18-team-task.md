@@ -293,9 +293,9 @@ def main(argv: list[str] | None = None) -> int:
 - Consumes: `doc_info` (вид `agent_role`, шапка `mode`).
 - Produces: `agent_findings(records, roles: Mapping[str, Mapping[str, str]]) -> list[tuple[str, dict]]` (`roles`: проект → имя → `mode`); `node.agent` в `build_step`.
 
-- [ ] **Шаг 1: падающие тесты** `tests/unit/test_agent_flows.py`: `test_agent_unknown`, `test_agent_known_core_role`, `test_agent_project_override_visible_only_in_project`, `test_ask_user_subagent` (узел `ask-user` с ролью `mode: subagent` → error), `test_ask_user_primary_ok`, `test_node_without_agent_not_checked`, `test_build_step_exposes_agent`; `test_schema_copies_identical` (если такого теста нет — добавить: две копии схемы совпадают). Run → FAIL.
-- [ ] **Шаг 2:** схема (обе копии), `agent_findings`, роли из `doc_info` в `_agent_flow_diagnostics` (подпись получает `doc_info`), `build_step`. Run → PASS.
-- [ ] **Шаг 3:** подсказки двух кодов в `ru.json` + тест подсказок; `tests/cli/test_flows_cli.py::test_flows_step_agent_field` (временная база с ролью и флоу → `flows step` отдаёт `node.agent`). Регрессия `tests -q -k "flow or guidance"` → PASS; покрытие `agent_flows.py` — 100%; коммит `feat(flows): agent role on flow nodes, unknown role and subagent ask-user checks (wave 18, task 5)`.
+- [x] **Шаг 1: падающие тесты** `tests/unit/test_agent_flows.py`: `test_agent_unknown`, `test_agent_known_core_role`, `test_agent_project_override_visible_only_in_project`, `test_ask_user_subagent` (узел `ask-user` с ролью `mode: subagent` → error), `test_ask_user_primary_ok`, `test_node_without_agent_not_checked`, `test_build_step_exposes_agent`; `test_schema_copies_identical` (если такого теста нет — добавить: две копии схемы совпадают). Run → FAIL.
+- [x] **Шаг 2:** схема (обе копии), `agent_findings`, роли из `doc_info` в `_agent_flow_diagnostics` (подпись получает `doc_info`), `build_step`. Run → PASS.
+- [x] **Шаг 3:** подсказки двух кодов в `ru.json` + тест подсказок; `tests/cli/test_flows_cli.py::test_flows_step_agent_field` (временная база с ролью и флоу → `flows step` отдаёт `node.agent`). Регрессия `tests -q -k "flow or guidance"` → PASS; покрытие `agent_flows.py` — 100%; коммит `feat(flows): agent role on flow nodes, unknown role and subagent ask-user checks (wave 18, task 5)`.
 
 ### Задача 6: восемь ролей в `core`
 
