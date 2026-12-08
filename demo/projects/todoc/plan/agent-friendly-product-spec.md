@@ -1493,6 +1493,8 @@ projects/core/harness/skills/docs/usage-book/
 
 ### Задача 1. Слои папок
 
+Детальный план — [wave-02-folder-placement-check](wave-02-folder-placement-check.md) (волна 2).
+
 - [ ] Тест-контракт:
   - `explain-path …/audits` → `audit` на любой глубине;
   - документ чужого типа → `folder.doc_type_not_allowed` (severity `error`) с `suggested_fixes`
@@ -1975,3 +1977,7 @@ projects/core/harness/skills/docs/usage-book/
   печатает артефакт в `data.result.artifact`, `--write` пишет сырой артефакт только вне базы (иначе
   `interop.write_inside_dataset`, выход 2); папки `exports/`, тип `export` и правило `fm-export` удалены, ссылки
   переписаны, факты перегенерированы. Отклонения — в §8 плана волны.
+- `2026-12-08` — создан план волны 2 (`[[wave-02-folder-placement-check]]`, задача 1). При сборе найдено:
+  `docs move`, `folderize`, `history revert` и `project migrate` отказывают при любой ошибке базы — с ошибкой
+  размещения они заблокировали бы и исправляющий перенос; правило «ошибка размещения не блокирует писателей»
+  выведено из П1 и записано как AD-24. Бенчмарк при переносе в `audits/` становится отчётом аудита (разделы §4.3).
