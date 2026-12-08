@@ -83,6 +83,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 | П17 | **Домен программы = `capability` v2** (новый тип не нужен): признак `domain_kind` — `feature` (функция для пользователя) или `platform` (техническая подсистема, которой пользуются другие: хранилище и индекс, запись, история); поддомены — ребро `part_of`; «кто чем пользуется» вычисляет индекс из импортов модулей; общие механизмы-процессы принадлежат доменам `platform`; домен связан с контекстом предметной области бизнес-проекта ребром `realizes` — §4.5.4 | владелец 2026-12-07: «расширить возможность до домена», «связать домен программы с бизнес-контекстом» |
 | П18 | **Разбор без потерь и одно место у каждого вида знания**: таблица маршрутизации §4.16.1 дополнена видами, которых в ней не было (план целиком, замер, правило работы, описание тестов, история, обзор, пользовательская история, открытый вопрос, инструкция для агента); **выполненные планы архива — полный разбор** через `doc-intake-one`, как прочие документы (задача 6); **решение живёт только в `adr`** — записи `decision` todoc переносятся в архив, ссылки — на ADR, новые записи `decision` разбор не создаёт | владелец 2026-12-07: «полный разбор, как остальные документы», «один дом — документ-решение» |
 | П19 | **Работа с планами лучше OpenSpec и Spec Kit** — девять улучшений (§4.17): сводка «где я и что дальше», контекст задачи одним вызовом, цепочка артефактов плана с готовностью, пометки «нужно уточнить», задачи плана в машинном формате, проверка плана до реализации, доводка после реализации, действия на переходах статусов, импорт и экспорт OpenSpec и Spec Kit; всё считается из графа без модели; волны 14–16 этой же карты; бенчмарк — 24 вопроса | владелец 2026-12-08: «в текущий план, новыми этапами», «все девять» |
+| П20 | **Реализация П19 согласована с архитектурой** (§4.17.1): задача плана — **отдельная запись `task`** (тип уже есть, флоу `task-exec` читает её), шаги — массив внутри записи, связи — рёбра `covers`, `blocked_by`, `implements`; раздел «5. Задачи» плана — список ссылок на записи; неясность — **пометка в тексте** `[УТОЧНИТЬ: …]`; готовность плана — **проверка, не запрет** (как папки, П1); проверки планов — семейство `planning.*` (имя `planning.*` занято сохранёнными пакетами правок); доводка дописывает задачи изменения; противоречие решению — только по явной связи | владелец 2026-12-08: «задачи — отдельными записями», «пометка в тексте», «проверка, не запрет» |
 | П10 | Проверка на живой правке (сквозной путь §4.9) — в конце плана, на ближайшей реальной задаче todoc, когда все правила включены | владелец 2026-12-07: «в конце плана, на ближайшей реальной задаче» |
 
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
@@ -111,7 +112,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 6. **Архитектура исполняема.** `state/architecture/layers.json` задаёт разрешённые импорты.
    `architecture.layer_violation` = 0.
 7. **Изменения через `change`** (§4.9) описаны во флоу и скилах. Закрыть план без обновления
-   `state` нельзя: `plan.state_not_updated`.
+   `state` нельзя: `planning.state_not_updated`.
 8. **Процессы описаны без исключений** (§4.13): M13–M18 = 0 в todoc; один глоссарий на проект (общий — в `core`, свой — в `todoc`), каждый термин — запись с префиксом проекта, раздел глоссария своего проекта и хотя бы один потребитель, M19 = 0 (§4.15); у каждой команды есть ответ на Q17 и Q18.
 9. **Экспорты удалены:** ни одного `exports/`, нет типа `export`, `interop export` пишет в stdout.
 10. **Гейт зелёный:**
@@ -582,7 +583,7 @@ relations:
 | Аудит: `state` разошёлся с кодом | находка в `audit_report` → прямая правка `state` + `sync`; `verified.audit` указывает на аудит; смысл поменялся → `rev+1` | исправленный факт |
 | Рефакторинг без изменения поведения | `dev-lifecycle` «микро»: `task-exec` → `doc-sync` (факты, якоря, смысловые поля модулей) | при необходимости — `targets` и `layers.json` |
 
-Шаг `close` флоу `dev-lifecycle` проверяет `plan.state_not_updated`: если у плана есть `covers:`
+Шаг `close` флоу `dev-lifecycle` проверяет `planning.state_not_updated`: если у плана есть `covers:`
 на требования, а применённого `change` (или правки по аудиту) нет, план не закрывается.
 
 ### 4.10. Навигация: общие опции CLI вместо новых документов
@@ -984,22 +985,67 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 
 | # | Что | Поверхность CLI | Как устроено |
 |---|---|---|---|
-| У1 | Сводка «где я и что дальше» | `status --project P` (новые разделы, бюджет `--budget`) | активная волна карты; планы с прогрессом задач (У5) и готовностью (У3); открытые `change`; флоу с курсором из стейта; очереди с открытыми шагами; открытые баги и заметки; `stale`; число ошибок `validate`; `next_actions` — argv следующего шага каждого незакрытого элемента |
-| У2 | Всё для задачи одним вызовом | `context --plan <id> [--task T…] \| --requirement <id> \| --path <файл> \| --wave N`, `--budget` | ранжированные разделы в пределах бюджета: требования задачи (текст текущего `rev`), домен и его модули (`responsibility`, `invariants`, `gotchas`), команды, ADR (`decided_by`), статьи конституции, термины, процессы, баги (`affected_by`), заметки, устаревшие документы, argv `pytest` по тестам (Q9); усечение — с `truncated` и `next_cursor` |
+| У1 | Сводка «где я и что дальше» | `status --project P` (новые разделы, бюджет `--budget`) | собирается из готового: краткая сводка `check`, обзор и этапы `plan portfolio`, курсор `flow.active` из стейта, открытые очереди, `change list`; плюс прогресс записей `task` по планам (У5) и готовность (У3), открытые баги и заметки, `stale`; `next_actions` — argv следующего шага каждого незакрытого элемента |
+| У2 | Всё для задачи одним вызовом | `context --task <task-id> \| --plan <id> \| --requirement <id> \| --path <файл> \| --wave N`, `--budget` (расширение существующей `context --change`) | ранжированные разделы в пределах бюджета: запись задачи и её шаги, требования из `covers` (текст текущего `rev`), домен и модули из `files` и `targets` (`responsibility`, `invariants`, `gotchas`), команды, решения ADR по `decided_by` требований (показываются, не проверяются), статьи конституции, термины, процессы, баги (`affected_by`), заметки, устаревшие документы, argv `pytest` (Q9); усечение — с `truncated` и `next_cursor` |
 | У3 | Цепочка артефактов с готовностью | ключ `artifacts` в описателе типа: `requires` (тип, связь), `next` (скил или флоу); `status --plan <id>` | цепочка `idea` → `plan` → хребет → `roadmap` → план волны → `change` → `state` объявлена в типах, а не в скилах; ответ — что готово, чего нет и чем сделать следующий шаг; проверка `artifact.requires_missing` при переходе статуса |
-| У4 | Пометка «нужно уточнить» | разметка `[УТОЧНИТЬ: вопрос]` (синоним `[NEEDS CLARIFICATION: …]`) в любом документе | парсер считает пометки; `validate` — `clarify.open`: предупреждение в черновике, ошибка у плана `approved`/`active`, у волны при старте и у спеки `active`; ответ вшивается на место пометки (скил `todoc-capture`) |
-| У5 | Задачи плана в машинном формате | строка ``- [ ] T<задача>.<n> [P] [req:<id>] [cap:<id>] текст — `путь` `` | парсер плана выдаёт факты задач: id, готовность, параллельность, ссылки; рёбра `task → requirement`, `task → capability`, `task → code_module`; прогресс в `status` и `plan portfolio`; старые свободные чекбоксы — предупреждение `plan.task_format` |
-| У6 | Проверка плана до реализации | `validate` семейство `plan.*`; срез `validate --path <план>` | `plan.task_unlinked` (задача без требования и домена), `plan.requirement_without_task` (требование из `covers` без задачи и дельты), `plan.spec_delta_missing` (задача трогает файлы домена, дельты его спеки нет), `plan.adr_conflict` (требование под действующим ADR без ссылки на него или ребро `contradicts` на действующий ADR), `plan.constitution_check_missing` (нет раздела «Сверка с конституцией» у утверждённого плана), `clarify.open`; ошибка — при `approved` и старте волны |
-| У7 | Доводка после реализации | `change verify` — новое измерение `trace`; `--append-tasks` (предпросмотр → `--apply --if-hash`) | у каждого ADDED/MODIFIED требования есть `implemented_by` и `verified_by` нового `rev`, тесты с маркером есть, `stale` по затронутому = 0, M1–M19 по затронутому домену = 0; вердикт `converged` / `gaps`; недоделанное — задачами раздела «Доводка» плана (только добавление, как converge) |
-| У8 | Действия на переходах статусов | ключ `flows` описателя типа: `{flow, on: "<статус>→<статус>", mode: auto\|ask}` | команда, меняющая статус, возвращает в `next_actions` шаг флоу и режим; `ask` — вопрос владельцу с рекомендацией; примеры: план `done` → `bmad-wave-retro` и архив; `change applied` → `doc-sync`; идея `promoted` → `todoc-plan`; todoc не запускает агента сам |
-| У9 | Импорт и экспорт OpenSpec и Spec Kit | `interop export --kind openspec\|speckit` (stdout, П9c); `interop import --kind openspec\|speckit --from <путь>` (предпросмотр → `--apply`) | экспорт: `specs/<cap>/spec.md` из `spec_doc` v3 (id в заголовке требования сохраняется), `changes/<id>/{proposal,design,tasks}.md` + дельты из `change`; Spec Kit — `constitution.md`, `specs/NNN-<план>/{spec,plan,tasks}.md` с FR-/SC-/T-id из требований и задач У5. Импорт кладёт структуру в черновики (`draft`, требования — `note` до сверки, AD-11), дальше — `docs-intake` по коду; круговая проверка «экспорт → импорт → тот же граф» — тест |
+| У4 | Пометка «нужно уточнить» | разметка `[УТОЧНИТЬ: вопрос]` (синоним `[NEEDS CLARIFICATION: …]`) в тексте Markdown и в `description` записей `task` | разбор Markdown (`adapters/formats/markdown.py`; пометки в блоках кода и во встроенном коде — примеры, не считаются) выдаёт пометки с координатами, кэш разбора — новая версия; `clarify.open`: ошибка у плана `in_progress`, спеки `active` и задачи `in_progress`, иначе предупреждение; ответ вшивается на место пометки (скил `todoc-capture`); вопрос, переживший план, — в `note` |
+| У5 | Задачи плана — отдельные записи | тип `task` v2 в `projects/<P>/tasks/`; `records create/edit/status`; пакет задач — одним сохранённым пакетом (`--save-plan` → `plan apply`) | §4.17.1: id `task:<P>-<план>-<N>`, поля `order`, `parallel`, `files{create,modify,test}`, `steps[{title,done}]`, `status`, `stage`; рёбра `implements` → план, `covers` → требование и домен, `blocked_by` → задача; раздел «5. Задачи» плана — список ссылок `[[task:…]]`, расхождение списка и записей — `planning.task_list_mismatch`; прогресс = закрытые шаги и задачи |
+| У6 | Проверка плана до реализации | `validate` семейство `planning.*`; срез `validate --path <план>` | `planning.task_unlinked` (задача без `covers`), `planning.requirement_without_task` (требование из `covers` плана без задачи и дельты), `planning.spec_delta_missing` (файлы задачи в `targets` домена, дельты его спеки нет), `planning.adr_conflict` (ребро `contradicts` плана или задачи на действующий ADR), `planning.constitution_check_missing` (нет раздела «Сверка с конституцией»), `clarify.open`; ошибка — у плана `in_progress`, предупреждение на предпросмотре `docs status`; переход не запрещается, гейт этапа требует 0 (П20) |
+| У7 | Доводка после реализации | `change verify` — новое измерение `trace` к существующим трём; `--append-tasks` (предпросмотр → `--apply --if-hash`) | у каждого ADDED/MODIFIED требования есть `implemented_by` и `verified_by` нового `rev`, тесты с маркером есть, `stale` по затронутому = 0, M1–M19 по затронутому домену = 0; открытые записи `task` изменения — `completeness` (рядом со старой проверкой `tasks.md`); вердикт `converged` / `gaps`; недоделанное — новые записи `task` с `implements` на изменение и план, стадия `convergence` (только добавление) |
+| У8 | Действия на переходах статусов | ключ `flows` описателя типа принимает и объект `{id, on: "<статус>→<статус>", mode: auto\|ask}` (строка-id — как сейчас) | `docs status` и `records status` после смены статуса добавляют предложение тем же механизмом, что предложение флоу при чтении (`flows.available`): пункт guidance с режимом и `next_actions` на `flows step`; `ask` — вопрос владельцу с рекомендацией; примеры: план `done` → `bmad-wave-retro` и архив; `change applied` → `todoc-doc-sync`; идея `promoted` → `todoc-plan`; задача `done` → следующая незаблокированная задача; todoc не запускает агента сам |
+| У9 | Импорт и экспорт OpenSpec и Spec Kit | `interop export --kind openspec\|speckit` (stdout, П9c); `interop import --kind openspec\|speckit --from <путь>` (предпросмотр → `--apply`) | экспорт — список `{path, content}` в ответе, на диск только `--write <каталог вне базы>`: `specs/<cap>/spec.md` из `spec_doc` v3 (id в заголовке требования сохраняется), `changes/<id>/{proposal,design,tasks}.md` + дельты из `change`; Spec Kit — `constitution.md`, `specs/NNN-<план>/{spec,plan,tasks}.md` с FR-/SC-/T-id из требований и записей `task`. Загрузка идёт сохранённым пакетом правок (предпросмотр → `plan apply`) и кладёт структуру в черновики (`draft`, требования — `note` до сверки, AD-11), дальше — `docs-intake` по коду; круговая проверка «экспорт → импорт → тот же граф» — тест |
+
+#### 4.17.1. Как реализуем: опора на то, что уже есть (П20, сверено с кодом 2026-12-08)
+
+| Улучшение | На что опирается в коде | Что добавляется |
+|---|---|---|
+| У1 сводка | `check` (краткая сводка), `plan portfolio` (фазы, этапы, пересечения файлов), стейт `flow.active`, чтение очередей, `change list` | раздел `status --project` и сборка из этих источников |
+| У2 контекст | `application/context.py` (бюджет, порядок «структура → текст», усечение) | источники `task`, план, требование, путь; данные — из индекса связей (волна 4) |
+| У3 цепочка | `status_phases` и `covers` в описателях, `plan bind`, `types prompt --op create` (аналог `instructions` OpenSpec) | ключ `artifacts.requires/next`, проверка `artifact.requires_missing` |
+| У4 пометки | разбор Markdown с координатами и областями кода, кэш разбора | пометки в `MarkdownDoc`, версия кэша, `clarify.open` |
+| У5 задачи | тип `task` и папка `tasks/`, флоу `task-exec` уже читает запись задачи, `records status`, связи `implements`, `blocked_by`, план §4.6 `covers` | схема `task` v2, связь плана со списком, проверка `planning.task_list_mismatch` |
+| У6 проверки до | семейства диагностик с подсказкой (AD-9) | семейство `planning.*` |
+| У7 доводка | `change verify` (completeness / correctness / coherence без модели) | измерение `trace`, записи `task` в completeness, `--append-tasks` |
+| У8 переходы | предложение флоу при чтении (`_offered_flows`, `flows.available`), `docs status`, `records status` | ключ `flows` с `on`/`mode`, предложение после смены статуса |
+| У9 форматы | `interop` (реестр видов выгрузки), сохранённые пакеты правок (`--save-plan`, `plan apply`) | виды `openspec`, `speckit`; `interop import` |
+
+**Запись задачи `task` v2** (поля сверх нынешних; поля Jira остаются для внешних задач):
+
+```json
+{
+  "record_id": "task:todoc-afps-14",
+  "entity_type": "task",
+  "title": "Пометки, задачи-записи, проверки до и после, действия на переходах",
+  "status": "open", "stage": null, "order": 14, "parallel": false,
+  "files": {"create": [], "modify": ["src/todoc/application/changes.py"], "test": ["tests/unit/test_changes_verify.py"]},
+  "steps": [{"title": "Разметка [УТОЧНИТЬ: …] и clarify.open", "done": false}],
+  "description": "Что сделать и как проверить; пометки [УТОЧНИТЬ: …] допустимы.",
+  "relations": [
+    {"type_id": "implements", "target": {"kind": "document", "id": "doc:projects/todoc/plan/agent-friendly-product-spec.md"}},
+    {"type_id": "covers", "target": {"kind": "record", "id": "capability:todoc-flows-queues"}},
+    {"type_id": "blocked_by", "target": {"kind": "record", "id": "task:todoc-afps-13"}}
+  ]
+}
+```
+
+Правила:
+- План держит замысел, критерии, файловую карту и решения; задача держит работу. Раздел «5. Задачи»
+  плана — список `- [[task:…]] — название` в порядке `order`; текст задачи живёт только в записи (AD-19).
+- Шаг отмечается `records edit` (патч `steps[i].done`), статус — `records status`; пакет новых задач
+  создаётся одним сохранённым пакетом правок. Прогресс плана = закрытые задачи и шаги.
+- Задачи изменения — те же записи с `implements` на `change`; старый `tasks.md` изменения читается как
+  раньше (обратная совместимость), новые изменения пишут записи.
+- Id `task:<P>-<короткое имя плана>-<N>`; короткое имя — поле `short_name` плана (новое, необязательное,
+  по умолчанию — имя файла).
+- Готовность — проверка, не запрет (П20): `docs status --set in_progress` показывает ошибки `planning.*` и
+  `clarify.open` предупреждением в предпросмотре и не отказывает; гейт этапа и закрытие плана требуют 0.
 
 **Вопросы агента** (бенчмарк — 24 вопроса):
 
 | # | Вопрос | Где ответ | Вызов CLI |
 |---|---|---|---|
 | Q21 | С чего начать, что сейчас в работе? | сводка У1 | `status --project P` |
-| Q22 | Дай всё, что нужно для задачи T | контекст У2 | `context --plan <id> --task T5.3 --budget 6000` |
+| Q22 | Дай всё, что нужно для задачи T | контекст У2 | `context --task task:P-<план>-<N> --budget 6000` |
 | Q23 | Готов ли план к реализации? | цепочка У3 + проверки У6 | `status --plan <id>` → `validate --path <план>` |
 | Q24 | Доделано ли изменение? | доводка У7 | `change verify <id>` → `--append-tasks` |
 
@@ -1018,7 +1064,7 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 | `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
 | `src/todoc/cli.py` (`relations tree/graph`, `records read`, `status`) | `--edge-type`, `--direction`, `--from-path`, `--project`, вложенные `--fields` | 3 |
 | `entity_types/{capability,requirement,term}/schema.json`, `relation_types/uses_term/type.json` (концы), `doc_types/{spec_doc,state_doc,audit_report}/` | v2/v3, `verified` | 4 |
-| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M19, контракт `state`, `requirement.*`, `process.*`, `architecture.layer_violation`, `plan.state_not_updated` | 4, 5, 11, 12 |
+| `src/todoc/application/validator.py` (+ модуль `code_map.py`) | M1–M19, контракт `state`, `requirement.*`, `process.*`, `architecture.layer_violation`, `planning.state_not_updated` | 4, 5, 11, 12 |
 | `projects/todoc/state/**`, `projects/todoc/specs/**` → `state/<cap>/spec.md`, `architecture/` → `state/architecture/` | перенос и сверка | 6 |
 | `projects/todoc/audits/state-verification-2026-12.md`, `audits/docs-intake-<дата>-archive-plans.md` | аудит сверки и журнал разбора архива планов | 6 |
 | `projects/todoc/records/decisions/*.json` → архив; ссылки → `adr/` | одно место решения (П18) | 6 |
@@ -1031,8 +1077,8 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 | `projects/core/glossary/{glossary.md,terms/*.json}`, `projects/todoc/glossary/{glossary.md,terms/*.json}` (`glossary.md` — `generated`), `tools/gen_code_docs.py glossary --project`; `projects/todoc/records/terms/*.json` → `core/glossary/terms/` с id `term:core-*` и переписанными ссылками; `state/14-glossary.md`, `core/glossary/*.md` (10 страниц) → архив; проверка `glossary.misplaced_term`; фикстура межпроектных `uses_term`/`[[term:core-…]]` | один глоссарий на проект, два уровня (§4.15) | 4, 8 |
 | `bench/` или `tests/docs/` — бенчмарк ориентации | 20 вопросов с эталонами (24 — после задачи 15) | 11, 15 |
 | `src/todoc/cli.py` (`status`, `context`, `change verify`, `interop`), `src/todoc/application/{context,changes,portfolio,interop}.py`, новый модуль разбора задач плана | У1, У2, У7, У9 (§4.17) | 13–15 |
-| `typing_system/descriptors.py` (ключи `artifacts`, `flows.on/mode`), `doc_types/{idea,plan,roadmap,change_tasks}/type.json`, `entity_types/change/` | У3, У8 | 13, 14 |
-| `src/todoc/application/validator.py` (`plan.*`, `clarify.open`, `artifact.requires_missing`), парсер разметки `[УТОЧНИТЬ: …]` | У4–У6 | 14 |
+| `typing_system/descriptors.py` (ключи `artifacts`, `flows.on/mode`), `doc_types/{idea,plan,roadmap}/type.json`, `entity_types/{change,task}/` (`task` v2), `projects/todoc/tasks/*.json` | У3, У5, У8 | 13, 14 |
+| `src/todoc/application/validator.py` (`planning.*`, `clarify.open`, `artifact.requires_missing`), парсер разметки `[УТОЧНИТЬ: …]` | У4–У6 | 14 |
 | `projects/core/harness/skills/process/{todoc-plan,todoc-execute,todoc-transitions}/`, `bmad-wave-plan`, скил `todoc-navigate` (Q21–Q24) | формат задач, сверка с конституцией, путь планирования | 13–15 |
 
 ## 5. Задачи
@@ -1220,7 +1266,7 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 
 - [ ] `dev-lifecycle`:
   - шаги `change-open` и `state-apply`;
-  - проверка `plan.state_not_updated` в `close`;
+  - проверка `planning.state_not_updated` в `close`;
   - запись `agent_flow`, `flows check`, `docs flow render`.
 - [ ] `doc-sync`: шаги §4.8 (ручные поля, шаги процессов, `rev`, маркеры, `layers.json`); ссылки на `code-docs-maintainer` и `code-docs-processes` в `core`.
 - [ ] Скилы:
@@ -1272,15 +1318,20 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
       с `next_cursor`.
 - [ ] Рецепты Q21, Q22 в `todoc-navigate`; эталоны в бенчмарк. Гейт, коммит.
 
-### Задача 14. Пометки, задачи в машинном формате, проверки до и после, действия на переходах (У4–У8, волна 15)
+### Задача 14. Пометки, задачи-записи, проверки до и после, действия на переходах (У4–У8, волна 15)
 
 - [ ] Разметка `[УТОЧНИТЬ: …]` / `[NEEDS CLARIFICATION: …]`, проверка `clarify.open` по статусам.
-- [ ] Формат строки задачи (У5), разбор в факты и рёбра; перевести задачи активных планов todoc
-      (этот план, `test-coverage-comprehensive`, `toggleable-rules-implementation`,
-      `web-panel-php-js-over-cli`) — без смены смысла; скилы `todoc-plan`, `bmad-wave-plan` пишут
-      задачи в новом формате и раздел «Сверка с конституцией».
-- [ ] Семейство `plan.*` (У6) с подсказками (AD-9); ошибка — при `approved` и старте волны.
-- [ ] `change verify`: измерение `trace`, вердикт `converged`/`gaps`, `--append-tasks` (У7).
+- [ ] Схема `task` v2 (§4.17.1) по правилам создания типа; связь плана со списком задач,
+      `planning.task_list_mismatch`; поле `short_name` у `plan`.
+- [ ] Перевести задачи активных планов todoc в записи (этот план, `test-coverage-comprehensive`,
+      `toggleable-rules-implementation`, `web-panel-php-js-over-cli`) — без смены смысла, одним пакетом
+      на план; раздел «5. Задачи» — список ссылок. Флоу `task-exec`, скилы `todoc-plan`, `todoc-execute`,
+      `bmad-wave-plan` работают с записями и пишут раздел «Сверка с конституцией».
+- [ ] Семейство `planning.*` (У6) с подсказками (AD-9); переименовать `plan.state_not_updated` →
+      `planning.state_not_updated`; ошибка у плана `in_progress`, предупреждение на предпросмотре смены
+      статуса, отказа нет (П20).
+- [ ] `change verify`: измерение `trace`, открытые записи `task` в completeness, вердикт
+      `converged`/`gaps`, `--append-tasks` создаёт записи `task` (У7).
 - [ ] `flows` с `on` и `mode` (У8): план `done`, `change applied`, идея `promoted`; `next_actions`
       у команд смены статуса; флоу `dev-lifecycle` использует их.
 - [ ] Рецепты Q23, Q24; эталоны в бенчмарк. Гейт, коммит.
@@ -1433,3 +1484,8 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
   OpenSpec, «analyze» и содержательный `status`. Сверка с OpenSpec 2.3.0 и Spec Kit 1.4.8 дала девять
   улучшений. Владелец: «в текущий план, новыми этапами», «все девять». П19, §4.17 (У1–У9, Q21–Q24),
   критерий 11, задачи 13–15, §4.12, AD-20, волны 14–16 карты.
+- `2026-12-08` — согласование реализации П19 с архитектурой (сверено с кодом: `context`, `check`,
+  `plan portfolio`, `change verify`, стейт `flow.active`, `_offered_flows`, `docs/records status`, тип `task`
+  и флоу `task-exec`, `interop`, сохранённые пакеты правок). Найдено: имя `plan.*` занято пакетами правок →
+  `planning.*`; у плана нет статуса «утверждён» → проверки у `in_progress`. Владелец: «задачи — отдельными
+  записями», «пометка в тексте», «проверка, не запрет». П20, §4.17.1, строки У1–У9, задача 14, AD-20.
