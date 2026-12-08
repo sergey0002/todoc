@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-guidance-planning-codes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_guidance_planning_codes.py",
+  "facts": {
+    "path": "tests/unit/test_guidance_planning_codes.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-planning",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:f469378a7901592d4f00352e45ecbaf6f6fae5274a5fe3f631ef2c7bc59e09f0"
+  },
+  "relations": []
+}

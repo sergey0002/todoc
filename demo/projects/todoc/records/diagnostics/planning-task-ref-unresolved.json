@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-planning-task-ref-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "planning.task_ref_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "planning.task_ref_unresolved",
+    "family": "planning",
+    "hint": "Ссылка задачи плана не находится (поле — в location.field): plan и context — id существующих документов, context — вида task_context, plan_section — заголовок главного файла плана дословно, agent — имя роли из harness/agents/ ядра или проекта. Исправьте поле записи задачи.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

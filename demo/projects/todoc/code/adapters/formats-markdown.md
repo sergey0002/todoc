@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.formats.markdown"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:33b70633d1e72db1c3145a8aac871f4741176b47476f86bd37950d18f9447c60"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:c492dd4a6c9168e80032b54d66c4908e1e5ea4efe815f3e9539736fe88471c20"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.
 
-Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 535), слой `adapters`.
+Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 540), слой `adapters`.
 
 ## Устройство
 
@@ -26,6 +26,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 - `Heading` (класс)
 - `Link` (класс)
 - `MarkdownDoc` (класс)
+- `body_text` — Document text without its front matter (a leading BOM is dropped).
 - `parse_markdown`
 - `resolve_link_target` — Normalize a link target to a root-relative path (pure, no filesystem).
 - `build_backlink_index` — Map normalized target path -> sorted source paths linking to it.

@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "output"]
-derived_from: ["projects/todoc/records/code_modules/output-guidance.json#/facts@sha256:43fa1e6206d0f5118e5c90b8c0677ef9959c9d0d7f7045fb981de6e48e11a942"]
+derived_from: ["projects/todoc/records/code_modules/output-guidance.json#/facts@sha256:719f0620fe6b06016183abca30c72392b19cb568fd1f703fbea093ce8e211c76"]
 ---
 
 # Модуль `todoc.output.guidance`

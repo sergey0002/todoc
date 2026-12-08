@@ -15,12 +15,13 @@ from collections.abc import Iterable, Mapping
 from pathlib import PurePosixPath
 from typing import Any
 
+from todoc.application.planning import NON_BLOCKING as PLANNING_NON_BLOCKING
 from todoc.application.validator import stable_id
 
 CODE = "folder.doc_type_not_allowed"
 
-#: Codes the gate and ``validate`` see as errors but writers do not treat as blocking (AD-24).
-NON_BLOCKING_CODES: frozenset[str] = frozenset({CODE})
+#: Codes the gate and ``validate`` see as errors but writers do not treat as blocking (AD-24, AD-26).
+NON_BLOCKING_CODES: frozenset[str] = frozenset({CODE}) | PLANNING_NON_BLOCKING
 
 
 def allowed_doc_types(dir_types: Mapping[str, dict[str, Any]], dir_type: str) -> tuple[str, ...] | None:

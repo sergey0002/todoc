@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-planning-context-too-long",
+  "entity_type": "diagnostic_code",
+  "title": "planning.context_too_long",
+  "program": "todoc",
+  "facts": {
+    "code": "planning.context_too_long",
+    "family": "planning",
+    "hint": "Контекст задачи длиннее 8000 символов текста. Субагент читает его целиком — сожмите: факты и решения оставьте одной строкой со ссылкой на раздел исследования, пересказы уберите.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

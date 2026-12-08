@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/validator.py",
-    "loc": 1162,
-    "sha256": "sha256:8e86ca42cd1b746afb05efd7606641fa8e8c8c73e8dcbb97c0d59adfa2f658d4",
+    "loc": 1171,
+    "sha256": "sha256:09adb98b900d50d4b7398f4d0858a09ed53debf86d383706472417dd470d2f95",
     "public_symbols": [
       "build_mentions",
       "entries_outside_projects",

@@ -13,7 +13,7 @@ from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS, ScannedFile, is
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
-from todoc.adapters.formats.markdown import (doc_from_payload, doc_to_payload, parse_markdown,
+from todoc.adapters.formats.markdown import (body_text, doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
 from todoc.application.project_scope import scoped_link_candidates
 from todoc.domain.projects import project_relative
@@ -166,6 +166,11 @@ def _markdown_doc(cache: ParseCache, scanned: ScannedFile) -> Any:
         return doc_from_payload(cached)
     except (KeyError, IndexError, TypeError, ValueError):
         return None
+
+
+#: Markdown kinds whose body length goes to ``doc_info[path]["body_chars"]`` (``planning.context_too_long``).
+#: Only these: the parse cache keeps no text, so the length costs a file read.
+BODY_CHARS_DOC_TYPES = frozenset({"task_context"})
 
 
 def _read_validation_text(root: Path, scanned: ScannedFile, verify: bool,
@@ -779,6 +784,10 @@ def validate_dataset(
                 for heading in headings
             ],
         }
+        if fmt == "markdown" and doc_type in BODY_CHARS_DOC_TYPES:
+            # An unreadable file counts as empty: file.unreadable already reports it.
+            body_source = _read_validation_text(root, scanned, verify_sources, overlay) or ""
+            doc_info[scanned.rel_path]["body_chars"] = len(body_text(body_source).strip())
 
     # Record validation: JSON files with record_id/entity_type.
     records = _validate_records(dataset_id, root, scanned_files, doc_info, dataset, registry)

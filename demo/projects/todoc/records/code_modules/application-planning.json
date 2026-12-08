@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-planning",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/planning.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/planning.py",
+    "loc": 168,
+    "sha256": "sha256:3eb497b5222b34cb6b692c3b0091d6b19666b7b0f04cc61294ba7fe41741605d",
+    "public_symbols": [
+      "plan_folder_of",
+      "planning_diagnostics",
+      "role_names"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-validator"
+    ],
+    "test_files": [
+      "tests/unit/test_guidance_planning_codes.py",
+      "tests/unit/test_planning.py"
+    ],
+    "docstring": "Plan folder checks (wave 18, AD-26): one task context, resolvable task refs, task placement."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:5b12b0bf14eb6f7ee82349bb48549c398a5e066efbe939bab5c206c15e671855"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:4a5b5adb52068f8a5bab0081c09df1f3ff77be0698979122787a144b2c90a499"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.
 
-Файл `src/todoc/application/validator.py` (строк кода: 1162), слой `application`.
+Файл `src/todoc/application/validator.py` (строк кода: 1171), слой `application`.
 
 ## Устройство
 
@@ -38,6 +38,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Каждая находка получает детерминированный `stable_id`.
 - Проверяются все просканированные файлы; результат — диагностики и сведения о документах.
+- `doc_info[path]["body_chars"]` — длина текста без шапки — есть только у видов `BODY_CHARS_DOC_TYPES` (`task_context`, волна 18): кэш разбора текста не хранит, длина стоит чтения файла.
 
 ## Подводные камни
 

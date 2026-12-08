@@ -297,6 +297,11 @@ def _wikilinks(body_lines: list[str], body_start: int, regions: list[tuple[int, 
     return links
 
 
+def body_text(text: str) -> str:
+    """Document text without its front matter (a leading BOM is dropped)."""
+    return _parse_front_matter(text.lstrip("\ufeff"))[1]
+
+
 def parse_markdown(text: str, *, include_links: bool = True) -> MarkdownDoc:
     if text.startswith("\ufeff"):
         text = text[1:]

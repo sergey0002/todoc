@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-placement.json#/facts@sha256:b511f91f8645bbcc6314fb63ef96c2f3dad9448124794681f159b0239db6a84c"]
+derived_from: ["projects/todoc/records/code_modules/application-placement.json#/facts@sha256:9c7ce02cefd5c12f33aac97f360472476b31d4ada913c710fc7e1166c1d4c110"]
 ---
 
 # Модуль `todoc.application.placement`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-placement.json#/
 
 Проверка размещения: объявленный в шапке `doc_type` документа против `allowed_doc_types` вида его папки (`folder.doc_type_not_allowed`).
 
-Файл `src/todoc/application/placement.py` (строк кода: 132), слой `application`.
+Файл `src/todoc/application/placement.py` (строк кода: 146), слой `application`.
 
 ## Устройство
 
@@ -30,9 +30,9 @@ derived_from: ["projects/todoc/records/code_modules/application-placement.json#/
 - `main_doc_types` — ``folder -> doc_type`` of its same-named main file ``<folder>/<basename>.md`` (only folders that have one).
 
 Константы: `CODE` — сам код; `NON_BLOCKING_CODES` — коды, которые гейт и `validate` видят как
-ошибки, а писатели не считают блокирующими.
+ошибки, а писатели не считают блокирующими: сам код размещения и три ошибки `planning.*` (`planning.NON_BLOCKING`, волна 18).
 
-Импортирует модули todoc: [`todoc.application.validator`](../../code/application/validator.md).
+Импортирует модули todoc: [`todoc.application.planning`](../../code/application/planning.md), [`todoc.application.validator`](../../code/application/validator.md).
 
 ## Инварианты
 

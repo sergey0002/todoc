@@ -22,6 +22,7 @@ from todoc.application.storage import (
 from todoc.application import temporal
 from todoc.application.project_scope import dataset_layout
 from todoc.application.placement import main_doc_types, placement_diagnostics
+from todoc.application.planning import planning_diagnostics
 from todoc.application.validator import build_mentions, stable_id, validate_dataset, validate_relations
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
@@ -199,6 +200,10 @@ class DatasetContext:
         rel_diags = validate_relations(self.dataset_id, records, set(self.registry_types.relation_types),
                                        texts=record_texts)
         diags.extend(d.to_dict() for d in rel_diags)
+        # Plan folder checks (AD-26): errors for the gate, never a writer block.
+        diags.extend(planning_diagnostics(
+            self.dataset_id, documents, folders, records,
+            {path: int(info["body_chars"]) for path, info in doc_info.items() if "body_chars" in info}))
         diag_dicts = [d.to_dict() if hasattr(d, "to_dict") else d for d in diags]
         return folders, documents, records, relations, diag_dicts
 

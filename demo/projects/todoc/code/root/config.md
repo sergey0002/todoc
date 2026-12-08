@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:f66110076bc83a2bb755280a01a7e48bba7ec45f21ecc984a30d0abfa79a5643"]
+derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:8f393839caecfb5795ef43dfa7bdd93b519f0839525eda28a9e0ea4f8801309e"]
 ---
 
 # Модуль `todoc.config`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:f6
 
 Загрузка конфигурации датасета и переносимый `init`: `dataset.json`, правила, каркасы типов.
 
-Файл `src/todoc/config.py` (строк кода: 366), слой `root`.
+Файл `src/todoc/config.py` (строк кода: 377), слой `root`.
 
 ## Устройство
 

@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/service.py",
-    "loc": 451,
-    "sha256": "sha256:4b31d129d76b4504450a2276e65f16703b2708657cbb151bd916eb8839983ec7",
+    "loc": 456,
+    "sha256": "sha256:f08f1421830152761088d5d802a9d3a5912a5e0ae5b572628af6642290dae61e",
     "public_symbols": [
       "DatasetContext",
       "HistoryRecorder",
@@ -25,6 +25,7 @@
       "code_module:todoc-application-history",
       "code_module:todoc-application-init",
       "code_module:todoc-application-placement",
+      "code_module:todoc-application-planning",
       "code_module:todoc-application-project-scope",
       "code_module:todoc-application-storage",
       "code_module:todoc-application-temporal",

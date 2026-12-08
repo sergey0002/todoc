@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:bb167da705a695e70ad196ca9e2b45b0096e2883123c4a09d6c2de9e1d353a58"]
+derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:117b06616145c09b0db06a9470ebbf130ae1f0b3bf672e9b3d89688bd615617a"]
 ---
 
 # Модуль `todoc.service`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:b
 
 Оркестрация датасета для команд CLI: `DatasetContext` (снимок, реестр типов, индекс), запись истории, разрешение корней.
 
-Файл `src/todoc/service.py` (строк кода: 429), слой `root`.
+Файл `src/todoc/service.py` (строк кода: 456), слой `root`.
 
 ## Устройство
 
@@ -30,13 +30,14 @@ derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:b
 - `resolve_roots`
 - `todoc_root_is_used` — True when the process resolves DATA_ROOT via the deprecated ``TODOC_ROOT``.
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.action_log`](../../code/application/action-log.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.config`](../../code/root/config.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.action_log`](../../code/application/action-log.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.planning`](../../code/application/planning.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.config`](../../code/root/config.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
 
 ## Инварианты
 
 - Индекс публикуется из живых файлов; изменение файла во время чтения — `read.changed`.
 - Эффективный `dir_type` — ближайший предок с известным типом.
 - Вид папки по главному файлу (волна 18): полный обход берёт вид одноимённого `<папка>/<имя>.md` из уже разобранных документов (`placement.main_doc_types`), а `placement_preview` и `DatasetContext.main_doc_type` читают шапку главного файла с диска; нечитаемый файл — вида нет.
+- Проверки папки плана (`planning_diagnostics`, AD-26) идут после записей и связей; длины текста контекстов берутся из `doc_info[path]["body_chars"]`.
 
 ## Подводные камни
 

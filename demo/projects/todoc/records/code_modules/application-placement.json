@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/placement.py",
-    "loc": 145,
-    "sha256": "sha256:e7bbf3421b46b2ed6831d47c9fa8f4d4e0e6b7708483afb8118bc4effe1dbfc4",
+    "loc": 146,
+    "sha256": "sha256:b82968e215fcf087660cd376c4b116f4ea7ee53b253fffd5b4f7c5fcf23bb77e",
     "public_symbols": [
       "allowed_doc_types",
       "blocking_errors",
@@ -16,12 +16,14 @@
       "suggest_folder"
     ],
     "imports_internal": [
+      "code_module:todoc-application-planning",
       "code_module:todoc-application-validator"
     ],
     "test_files": [
       "tests/cli/test_cli_placement.py",
       "tests/cli/test_cli_plan_folder.py",
-      "tests/unit/test_placement.py"
+      "tests/unit/test_placement.py",
+      "tests/unit/test_planning.py"
     ],
     "docstring": "Folder placement check: a document's declared ``doc_type`` against its folder's ``allowed_doc_types``."
   },

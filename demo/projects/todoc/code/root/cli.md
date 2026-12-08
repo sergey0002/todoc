@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:83d00c0046db8ca686929e30801618c201156ccdc33cbd1a4bff452139329ddb"]
+derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:f0e0acc92c3915569f80b32e8bf7b2c0fad304d8cb47baf30d32c9ff77b49006"]
 ---
 
 # Модуль `todoc.cli`

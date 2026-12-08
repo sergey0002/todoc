@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#
 
 Назначение `dir_type`/`doc_type` пути по правилам с явными приоритетами и грамматикой масок.
 
-Файл `src/todoc/typing_system/resolver.py` (строк кода: 180), слой `typing_system`.
+Файл `src/todoc/typing_system/resolver.py` (строк кода: 196), слой `typing_system`.
 
 ## Устройство
 

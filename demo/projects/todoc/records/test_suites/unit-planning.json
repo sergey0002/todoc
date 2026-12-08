@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-planning",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_planning.py",
+  "facts": {
+    "path": "tests/unit/test_planning.py",
+    "test_count": 14,
+    "imports_internal": [
+      "code_module:todoc-application-init",
+      "code_module:todoc-application-placement",
+      "code_module:todoc-application-planning"
+    ],
+    "sha256": "sha256:4f2bad4c7cf7d7476bc8e8956f3f2c212173ed86c94f2d12158f436dccb9c6bd"
+  },
+  "relations": []
+}

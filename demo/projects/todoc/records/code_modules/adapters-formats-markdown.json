@@ -6,13 +6,14 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
-    "loc": 535,
-    "sha256": "sha256:ffdb04159bb4ec5443799911c876726379454bf54e5491f55f06cdc6dddb2b2f",
+    "loc": 540,
+    "sha256": "sha256:0e13c9065d456e651ea46663120ba99a158a397432345a9d4e3999ce31c3af52",
     "public_symbols": [
       "Heading",
       "Link",
       "LinkEditSpan",
       "MarkdownDoc",
+      "body_text",
       "build_backlink_index",
       "doc_from_payload",
       "doc_to_payload",
