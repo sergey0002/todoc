@@ -26,9 +26,9 @@
       "roots",
       "session_id"
     ],
-    "help": "Validate dataset configs before use.\n\n    Reports unknown descriptor fields, malformed structure rules and declared\n    template/prompt files that are missing on disk — a config that silently accepts\n    a rule it never enforces is worse than one that refuses it.",
+    "help": "Validate dataset configs before use.\n\nReports unknown descriptor fields, malformed structure rules and declared\ntemplate/prompt files that are missing on disk — a config that silently accepts\na rule it never enforces is worse than one that refuses it.",
     "deprecated": false,
-    "sha256": "sha256:a11836e35a0a7a667818c841d06cb0c438b7a6df2390f96c4188550823aa0837"
+    "sha256": "sha256:2c8788d9152925d51191cab2dc751a6fcb2d29eb6cd4298a9ebcb71037c17ea8"
   },
   "purpose": "Проверить конфигурацию датасета (дескрипторы типов, правила) до работы с данными.",
   "examples": [],

@@ -4,11 +4,11 @@ title: "Модуль todoc.config"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:c9284b4bd5c8ad19731dbe8b95e8253c680fed8b30b2c93967c5ea6476eef2b4"]
+derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:995be99232955e6d82bede088a3d4068c778f47d429bf0724561b6e4081c2ddc"]
 ---
 
 # Модуль `todoc.config`

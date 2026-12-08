@@ -68,9 +68,9 @@
       "scope_projects",
       "session_id"
     ],
-    "help": "Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.\n\n    A saved preview (DESIGN-Q02, option b) replays its command line with\n    ``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``\n    (exit 5) when the data changed since the preview.",
+    "help": "Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.\n\nA saved preview (DESIGN-Q02, option b) replays its command line with\n``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``\n(exit 5) when the data changed since the preview.",
     "deprecated": false,
-    "sha256": "sha256:39843e321f320331f6a193c5d47c6a634939b5558f05c101949ac9f4ce967b5b"
+    "sha256": "sha256:8e37e02d304e2e5d5f51669c234e83cbdc3eab5c2b2823be03de0da57144ab0c"
   },
   "purpose": "Применить сохранённый предпросмотр (`--save-plan`) или пакетный план SDK позже, с проверкой CAS.",
   "examples": [],

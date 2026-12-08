@@ -124,9 +124,9 @@
       "roots",
       "session_id"
     ],
-    "help": "Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).\n\n    Без --write артефакт печатается в stdout; с --write — markdown-документ в\n    exports/ с fm derived_from на записи-источники (дрейф ловит `todoc stale`).\n    Перезапись поверх CAS разрешена только для derived-целей; записи не трогаются.",
+    "help": "Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).\n\nБез --write артефакт печатается в stdout; с --write — markdown-документ в\nexports/ с fm derived_from на записи-источники (дрейф ловит `todoc stale`).\nПерезапись поверх CAS разрешена только для derived-целей; записи не трогаются.",
     "deprecated": false,
-    "sha256": "sha256:9dd1c3a34987fde7a1dd9a3e3fb99a71dc6896cc2aa82af7b169580ed9ee7f33"
+    "sha256": "sha256:bf4ab831de2b90fa9b3e7c281d5d792594bf9141f6b91796abd97af673b3f8db"
   },
   "purpose": "Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.",
   "examples": [],

@@ -128,9 +128,9 @@
       "scope_projects",
       "session_id"
     ],
-    "help": "Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.\n\n    План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса\n    из схемы entity_type (до записи — records.status_not_allowed, файл не трогается);\n    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет\n    `status_basis`; смена статуса без него убирает прежнее основание; терминальный статус\n    без основания — предупреждение `status.basis_missing`, не отказ.",
+    "help": "Чтение/смена статуса JSON-записи: меняется ТОЛЬКО поле `status`.\n\nПлан «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса\nиз схемы entity_type (до записи — records.status_not_allowed, файл не трогается);\nатомарная запись поверх CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет\n`status_basis`; смена статуса без него убирает прежнее основание; терминальный статус\nбез основания — предупреждение `status.basis_missing`, не отказ.",
     "deprecated": false,
-    "sha256": "sha256:b6d63718387a344f2ecf32530155af13cf552c19a4526fd6fa0f61449863ddf7"
+    "sha256": "sha256:4ceaabd337fa312aa582264ce17e74e84780f5915f728dbff3a1fe39094b94f4"
   },
   "purpose": "Прочитать или сменить поле `status` записи.",
   "examples": [],

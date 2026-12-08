@@ -4,11 +4,11 @@ title: "Модуль todoc.cli"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:710eb612bf26fb934ee78d5f0a7644a0e560eb444d9939f2e3afa624c6fcb7b3"]
+derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:3d7a7267a5fa49c2725dfdb6a007a0c1e9ed415558f1a27c31411d58f0f10cce"]
 ---
 
 # Модуль `todoc.cli`

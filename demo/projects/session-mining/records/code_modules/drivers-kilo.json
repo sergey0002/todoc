@@ -6,8 +6,8 @@
   "layer": "drivers",
   "facts": {
     "path": "packages/session-mining/src/session_mining/drivers/kilo.py",
-    "loc": 179,
-    "sha256": "sha256:fea5e8d2179940c7aba9890f00e78a24fe3845f2a4fb943ebc856eddab4a8738",
+    "loc": 184,
+    "sha256": "sha256:3f3f3028f24dc3a17573a031128fa7d7a1acf19db087c1499e21076d6bf02394",
     "public_symbols": [
       "KiloDriver",
       "kilo_message",

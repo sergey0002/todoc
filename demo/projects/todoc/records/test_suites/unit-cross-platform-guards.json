@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-cross-platform-guards",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_cross_platform_guards.py",
+  "facts": {
+    "path": "tests/unit/test_cross_platform_guards.py",
+    "test_count": 5,
+    "imports_internal": [],
+    "sha256": "sha256:c60e67d9762e1154dd4447d5d7a9a59358b51aa4c736663678790da50560131d"
+  },
+  "relations": []
+}

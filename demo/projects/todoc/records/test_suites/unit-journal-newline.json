@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-journal-newline",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_journal_newline.py",
+  "facts": {
+    "path": "tests/unit/test_journal_newline.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-adapters-history-init",
+      "code_module:todoc-adapters-history-journal"
+    ],
+    "sha256": "sha256:f482c0dd6fe72aec56bb13a7ac053f124a6e7893d345f70f8b7e56764b7bd92e"
+  },
+  "relations": []
+}

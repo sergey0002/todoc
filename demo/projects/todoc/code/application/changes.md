@@ -4,11 +4,11 @@ title: "Модуль todoc.application.changes"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:22dcf68464bd81317d256142dd375eda38b8e4f3be968ba0b2726583a7da6c94"]
+derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:86015025fea0dcf4abbabac4b37dfd8653b89a4fc807666541d65081112a3562"]
 ---
 
 # Модуль `todoc.application.changes`

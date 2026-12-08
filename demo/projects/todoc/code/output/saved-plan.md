@@ -4,11 +4,11 @@ title: "Модуль todoc.output.saved_plan"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "output"]
-derived_from: ["projects/todoc/records/code_modules/output-saved-plan.json#/facts@sha256:2cad2dc6980bd4b497282525a9ce799f457e8c51d5586fcaf242aee98eb060ed"]
+derived_from: ["projects/todoc/records/code_modules/output-saved-plan.json#/facts@sha256:ea0511869b9ea7583b60e3880ab6de85bf9b81927f0fa3231fc365a055c57f3b"]
 ---
 
 # Модуль `todoc.output.saved_plan`

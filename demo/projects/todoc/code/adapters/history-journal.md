@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.history.journal"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-history-journal.json#/facts@sha256:387ef83261dd8b437837245d0ef3697915122175a9d92db9d4737c5a1e19b0cf"]
+derived_from: ["projects/todoc/records/code_modules/adapters-history-journal.json#/facts@sha256:941828b4fcc2dc67a78153bafe90b1288900d405e4db05f1f22109ce72dc6461"]
 ---
 
 # Модуль `todoc.adapters.history.journal`

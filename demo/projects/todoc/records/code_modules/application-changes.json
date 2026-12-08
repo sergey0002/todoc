@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/changes.py",
     "loc": 824,
-    "sha256": "sha256:ae82b9c82fdfe3822e2adf23da70f97bc5c6eedb82005da6f84e3ae583e9ae19",
+    "sha256": "sha256:1fbc9c27435552954b1067977a5a48ab7bf323a2fbb66fd39993091332f5319c",
     "public_symbols": [
       "apply_change",
       "apply_ops",

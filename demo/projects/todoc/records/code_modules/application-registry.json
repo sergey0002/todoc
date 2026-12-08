@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/registry.py",
     "loc": 319,
-    "sha256": "sha256:99a2dd0d492a0c195de5a6513aa617024a473db12384d225943e780770a716e7",
+    "sha256": "sha256:4d0a4b066fa6639c5295dd9641bd6414956dd4c2cc1d1112e307014c4356b022",
     "public_symbols": [
       "JsonParseCache",
       "RegistryStore",

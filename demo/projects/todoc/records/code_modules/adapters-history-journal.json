@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/adapters/history/journal.py",
     "loc": 115,
-    "sha256": "sha256:14ced8c326b41a05f59880f4ad9f84db5c32e82036b28b5d567dd27a0a06a293",
+    "sha256": "sha256:940198d9bb05ba90f2dc7b5e10f196c0ba1c97c8d7dc86bd8c425aae318bf319",
     "public_symbols": [
       "append_event",
       "event_rev",
@@ -28,6 +28,7 @@
       "tests/unit/test_context.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_history.py",
+      "tests/unit/test_journal_newline.py",
       "tests/unit/test_records_undo.py",
       "tests/unit/test_temporal.py"
     ],
