@@ -9,7 +9,7 @@ export default async function diagnosticsView(host) {
   const box = document.createElement('div');
   box.className = 'diagnostics-view';
   host.append(box);
-  const { envelope, diagnostics } = await get('diagnostics');
+  const { envelope, diagnostics } = await get('diagnostics', {}, { fresh: true });
   if (diagnostics.length > 0) {
     const status = document.createElement('div');
     box.append(status);

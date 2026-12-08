@@ -28,6 +28,19 @@ function capture(callable $fn): array
     return is_array($decoded) ? $decoded : [];
 }
 
+test('Controller: fresh=1 — обход кэша чтений (panel.cache=bypassed), без fresh — miss', function (T $t): void {
+    $t->covers('Panel\Api\Controller::run', 'Panel\Api\Controller::metaEnvelope', 'Panel\Api\Controller::wrap');
+    $root = tmpDir('panel-ctrl-fresh');
+    @mkdir($root . '/.todoc/index', 0777, true);
+    file_put_contents($root . '/.todoc/index/CURRENT.json', '{}');
+    $c = controllerFor($root, tmpDir('panel-ctrl-fresh-tabs'), 'counter');
+    $plain = capture(fn () => $c->dispatch(new Request('GET', '/api/meta', [], null)));
+    $t->ok((($plain['data']['result']['cache'] ?? '') === 'miss'), 'без fresh: meta cache=miss');
+    $fresh = capture(fn () => $c->dispatch(new Request('GET', '/api/meta', ['fresh' => '1'], null)));
+    $t->ok((($fresh['data']['result']['cache'] ?? '') === 'bypassed'), 'fresh=1: meta cache=bypassed');
+    $t->ok((($fresh['data']['result']['corpus_digest'] ?? null) !== null), 'fresh не ломает digest');
+});
+
 test('Controller: /api/meta — php, root, project, readonly, digest', function (T $t): void {
     $t->covers('Panel\Api\Controller', 'Panel\Api\Controller::__construct', 'Panel\Api\Controller::dispatch',
         'Panel\Api\Controller::metaEnvelope', 'Panel\Api\Controller::wrap');

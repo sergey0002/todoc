@@ -39,6 +39,9 @@ final class Controller
         '/api/diff' => ['method' => 'GET', 'window' => false],
     ];
 
+    /** fresh=1 в query — обход кэша чтений этого запроса (план cli-freshness, B1). */
+    private bool $fresh = false;
+
     public function __construct(
         private readonly CliBridge $bridge,
         private readonly TabManifest $manifest,
@@ -46,9 +49,19 @@ final class Controller
     ) {
     }
 
+    /** Обёртка моста: fresh=1 отключает кэш чтений на этот запрос. */
+    private function run(array $argv, array $opts = []): array
+    {
+        if ($this->fresh) {
+            $opts['cache'] = false;
+        }
+        return $this->bridge->run($argv, $opts);
+    }
+
     public function dispatch(Request $request): void
     {
         try {
+            $this->fresh = in_array((string) $request->queryParam('fresh'), ['1', 'true'], true);
             if ($request->path === '/api/rpc' && $request->method === 'POST') {
                 $this->rpcEnvelope($request);
                 return;
@@ -102,7 +115,7 @@ final class Controller
     /** @return array<string, mixed> */
     private function metaEnvelope(): array
     {
-        $status = $this->bridge->run(['index', 'status'], ['window' => false]);
+        $status = $this->run(['index', 'status'], ['window' => false]);
         $datasets = $status['data']['result']['datasets'] ?? null;
         $digest = null;
         if (is_array($datasets)) {
@@ -126,6 +139,7 @@ final class Controller
             'readonly' => $this->bridge->readonly(),
             'todoc_version' => null,
             'corpus_digest' => is_string($digest) ? $digest : null,
+            'cache' => $this->bridge->cacheStatus(),
         ]);
     }
 
@@ -143,7 +157,7 @@ final class Controller
     /** @return array<string, mixed> */
     private function projectsEnvelope(): array
     {
-        $envelope = $this->bridge->run(['project', 'list'], ['window' => false]);
+        $envelope = $this->run(['project', 'list'], ['window' => false]);
         $items = $envelope['data']['result']['items'] ?? [];
         return $this->wrap(['command' => 'panel.projects', 'items' => is_array($items) ? $items : []]);
     }
@@ -160,7 +174,7 @@ final class Controller
                 $argv[] = '--cursor';
                 $argv[] = $cursor;
             }
-            $envelope = $this->bridge->run($argv, ['window' => false]);
+            $envelope = $this->run($argv, ['window' => false]);
             $items = $envelope['data']['result']['items'] ?? [];
             $lists[$kind] = is_array($items) ? $items : [];
         }
@@ -255,7 +269,7 @@ final class Controller
         // принимает --project (генератор парсит help); иначе окно не передаётся.
         $window = ($descriptor['window'] ?? false) === true && $this->bridge->project() !== '';
         $argv = $this->buildOpArgv(['argv' => $descriptor['argv']], $args);
-        $result = $this->bridge->run($argv, ['window' => $window]);
+        $result = $this->run($argv, ['window' => $window]);
         Response::json($result);
     }
 
@@ -303,8 +317,8 @@ final class Controller
      */
     private function diagnosticsEnvelope(bool $window): array
     {
-        $validate = $this->bridge->run(['validate', '--all'], ['window' => false, 'cache' => false]);
-        $stale = $this->bridge->run(['stale', '--limit', '500'], ['window' => $window]);
+        $validate = $this->run(['validate', '--all'], ['window' => false, 'cache' => false]);
+        $stale = $this->run(['stale', '--limit', '500'], ['window' => $window]);
         $manifest = $this->manifest->build();
         return $this->wrap([
             'command' => 'panel.diagnostics',
@@ -329,13 +343,13 @@ final class Controller
     private function inspectorEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $meta = $this->bridge->run(
+        $meta = $this->run(
             ['docs', 'read', '--id', $id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'],
             ['window' => $window],
         );
         $metaResult = $meta['data']['result'] ?? [];
         $path = is_string($metaResult['path'] ?? null) ? $metaResult['path'] : '';
-        $graph = $this->bridge->run(
+        $graph = $this->run(
             ['relations', 'graph', '--from', $id, '--depth', '1', '--limit', '1000'],
             ['window' => $window],
         );
@@ -359,7 +373,7 @@ final class Controller
         }
         $drifts = [];
         if ($path !== '') {
-            $stale = $this->bridge->run(['stale', '--path', $path, '--limit', '100'], ['window' => $window]);
+            $stale = $this->run(['stale', '--path', $path, '--limit', '100'], ['window' => $window]);
             $items = $stale['data']['result']['items'] ?? [];
             if (is_array($items)) {
                 $drifts = array_values(array_filter($items, static fn ($item): bool => is_array($item)));
@@ -414,7 +428,7 @@ final class Controller
         }
         $argv[] = '--path';
         $argv[] = $path;
-        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        $envelope = $this->run($argv, ['window' => $window]);
         return $this->wrap(['command' => 'panel.show'] + ($envelope['data'] ?? []));
     }
 
@@ -433,7 +447,7 @@ final class Controller
         }
         $argv[] = '--path';
         $argv[] = $path;
-        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        $envelope = $this->run($argv, ['window' => $window]);
         return $this->wrap(['command' => 'panel.diff'] + ($envelope['data'] ?? []));
     }
 
@@ -455,7 +469,7 @@ final class Controller
         $depthRaw = $request->queryParam('depth');
         $depth = is_numeric($depthRaw) ? max(1, min(3, (int) $depthRaw)) : 2;
         $argv = ['relations', 'graph', '--from', $from, '--depth', (string) $depth, '--limit', '1000'];
-        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        $envelope = $this->run($argv, ['window' => $window]);
         $result = $envelope['data']['result'] ?? [];
         $rawNodes = is_array($result['nodes'] ?? null) ? $result['nodes'] : [];
         $rawEdges = is_array($result['edges'] ?? null) ? $result['edges'] : [];
@@ -546,7 +560,7 @@ final class Controller
      */
     private function relationTypeUi(): array
     {
-        $envelope = $this->bridge->run(['types', 'list', '--kind', 'relation_type', '--limit', '1000'], ['window' => false]);
+        $envelope = $this->run(['types', 'list', '--kind', 'relation_type', '--limit', '1000'], ['window' => false]);
         $items = $envelope['data']['result']['items'] ?? [];
         if (!is_array($items)) {
             return [];
@@ -612,7 +626,7 @@ final class Controller
      */
     private function countByType(array $argv, string $field): array
     {
-        $envelope = $this->bridge->run([...$argv, '--limit', '1000'], ['window' => true]);
+        $envelope = $this->run([...$argv, '--limit', '1000'], ['window' => true]);
         $items = $envelope['data']['result']['items'] ?? [];
         if (!is_array($items)) {
             return [];
@@ -654,7 +668,7 @@ final class Controller
     private function documentEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $envelope = $this->bridge->run(
+        $envelope = $this->run(
             ['docs', 'read', '--id', $id],
             ['window' => $window],
         );
@@ -677,7 +691,7 @@ final class Controller
     private function recordEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $envelope = $this->bridge->run(
+        $envelope = $this->run(
             ['records', 'read', '--id', $id],
             ['window' => $window],
         );
@@ -700,7 +714,7 @@ final class Controller
             $argv[] = '--cursor';
             $argv[] = $cursor;
         }
-        $envelope = $this->bridge->run($argv, ['window' => $window]);
+        $envelope = $this->run($argv, ['window' => $window]);
         return $this->wrap(['command' => $command] + ($envelope['data'] ?? []));
     }
 
@@ -753,7 +767,7 @@ final class Controller
             return;
         }
         $argv = $this->buildOpArgv($op, $params);
-        $result = $this->bridge->run($argv, ['window' => $op['window']]);
+        $result = $this->run($argv, ['window' => $op['window']]);
         Response::json($result);
     }
 
@@ -838,6 +852,7 @@ final class Controller
                 'meta' => ['command' => $result['command']],
                 'result' => $result,
             ],
+            'panel' => ['cache' => $this->bridge->cacheStatus()],
             'diagnostics' => [],
             'next_actions' => [],
             'guidance' => ['profile' => 'ru', 'mode' => 'compact', 'items' => []],

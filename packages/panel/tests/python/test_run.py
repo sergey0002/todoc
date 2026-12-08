@@ -605,8 +605,11 @@ class TestSelfcheck(Base):
         return code, buffer.getvalue()
 
     def test_happy(self) -> None:
+        # Свободный порт, а не дефолт 8765: selfcheck не должен зависеть от того,
+        # занят ли дефолтный порт на машине (панель уже запущена, другой сервис).
         cfg = self._cfg(str(self.cli), root=str(self.tmp),
-                        env_overrides={"PANEL_PHP": str(self.php)})
+                        env_overrides={"PANEL_PHP": str(self.php),
+                                       "PANEL_PORT": str(free_port())})
         code, out = self._report(cfg, self.no_external)
         self.assertEqual(code, 0, out)
         self.assertIn("php: OK", out)

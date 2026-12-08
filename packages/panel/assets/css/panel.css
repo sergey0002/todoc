@@ -66,7 +66,7 @@ body {
   grid-template:
     "top top top top" auto
     "left center center right" 1fr
-    ". bottom ." auto
+    "left bottom bottom right" auto
     / minmax(200px, 24%) 1fr minmax(220px, 22%) auto;
   gap: var(--sp-2);
   height: 100vh;
