@@ -1583,7 +1583,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
 
 ### Задача 0. Удалить `exports/` и тип `export` (решено владельцем)
 
-Детальный план — [wave-01-exports-to-stdout](wave-01-exports-to-stdout.md) (волна 1).
+Детальный план — [wave-01-exports-to-stdout](../archive/plan/wave-01-exports-to-stdout.md) (волна 1).
 
 
 - [x] Тест-контракт:
@@ -1606,7 +1606,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
 
 ### Задача 1. Слои папок
 
-Детальный план — [wave-02-folder-placement-check](wave-02-folder-placement-check.md) (волна 2).
+Детальный план — [wave-02-folder-placement-check](../archive/plan/wave-02-folder-placement-check.md) (волна 2).
 
 - [x] Тест-контракт:
   - `explain-path …/audits` → `audit` на любой глубине;
@@ -2115,7 +2115,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
   Kilo; волна 18 — сразу после волны 2. Из задачи 14 (волна 16) в задачу 17 переехали схема `task` v2, тип папки
   `plan_folder` с правилом по главному файлу и `planning.task_misplaced`. Формат субагентов Kilo сверен по их
   документации (`custom-subagents.md`): субагенты неинтерактивны, поэтому вопросы человеку — только у оркестратора.
-- `2026-12-08` — **задача 1 исполнена волной 2** ([wave-02-folder-placement-check](wave-02-folder-placement-check.md)):
+- `2026-12-08` — **задача 1 исполнена волной 2** ([wave-02-folder-placement-check](../archive/plan/wave-02-folder-placement-check.md)):
   проверка размещения `folder.doc_type_not_allowed` (ошибка `sync`/`validate`, писатели не блокируются — AD-24),
   предупреждение и подсказка в предпросмотре `docs new`/`docs move`, зарезервированные `ideas`/`audits`/`notes`,
   `allowed_doc_types` в `init` и `explain-path`, слои демо по §4.3, типы `audit_report` (редакция 2) и `explanation`.

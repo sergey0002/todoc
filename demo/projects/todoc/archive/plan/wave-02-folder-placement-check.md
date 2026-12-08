@@ -1,11 +1,12 @@
 ---
-id: doc:projects/todoc/plan/wave-02-folder-placement-check.md
+id: doc:projects/todoc/archive/plan/wave-02-folder-placement-check.md
 title: "Волна 2: Каждая папка принимает только документы своего вида"
 doc_type: plan
 lang: ru
 created: 2026-12-08
 updated: 2026-12-08
-status: "active"
+status: done
+status_basis: "Да, закрыть обе (рекомендую)"
 wave: 2
 roadmap: doc:projects/todoc/plan/roadmap-agent-code-orientation.md
 depends_on_waves: [1]
@@ -26,7 +27,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** описатель вида папки (`dir_type`) получает ключ `allowed_doc_types`; документ, чей вид задан в шапке и не входит в список своей папки, даёт ошибку `folder.doc_type_not_allowed` в `sync`/`validate` с подсказкой папки и командой `docs move`; `docs new`/`docs move` выдают то же как предупреждение уже на предпросмотре и не отказывают; ошибка размещения не блокирует другие команды записи; движок резервирует папки `ideas`, `audits`, `notes`; демо объявляет списки по §4.3 плана и очищено от нарушителей.
-**Спека:** задача 1 плана [agent-friendly-product-spec](agent-friendly-product-spec.md) (§4.3, §4.3.1, решения П1, В2, В3; критерий успеха 5); карточка волны 2 карты [roadmap-agent-code-orientation](roadmap-agent-code-orientation.md); решение владельца 2026-12-07 «ошибка в проверке + предупреждение у команд агента»; AD-8 хребта [architecture-spine](../architecture/architecture-spine.md).
+**Спека:** задача 1 плана [agent-friendly-product-spec](../../plan/agent-friendly-product-spec.md) (§4.3, §4.3.1, решения П1, В2, В3; критерий успеха 5); карточка волны 2 карты [roadmap-agent-code-orientation](../../plan/roadmap-agent-code-orientation.md); решение владельца 2026-12-07 «ошибка в проверке + предупреждение у команд агента»; AD-8 хребта [architecture-spine](../../architecture/architecture-spine.md).
 **Стек:** Python 3.11, `click`, `pytest`; без новых зависимостей.
 
 ## 1. Критерии успеха

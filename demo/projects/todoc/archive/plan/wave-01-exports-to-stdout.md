@@ -1,11 +1,12 @@
 ---
-id: doc:projects/todoc/plan/wave-01-exports-to-stdout.md
+id: doc:projects/todoc/archive/plan/wave-01-exports-to-stdout.md
 title: "Волна 1: Выгрузки печатаются прямо в ответ, папок с выгрузками больше нет"
 doc_type: plan
 lang: ru
 created: 2026-12-08
 updated: 2026-12-08
-status: "active"
+status: done
+status_basis: "Да, закрыть обе (рекомендую)"
 wave: 1
 roadmap: doc:projects/todoc/plan/roadmap-agent-code-orientation.md
 depends_on_waves: []
@@ -26,7 +27,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** `todoc interop export` перестаёт создавать документы в базе: без `--write` — артефакт в ответе (`data.result.artifact`), с `--write` — сырой артефакт в файл только вне корня базы; папки `exports/`, тип `export` и правило `fm-export` удалены, ссылки переписаны.
-**Спека:** задача 0 плана [agent-friendly-product-spec](agent-friendly-product-spec.md) (критерий успеха 9); карточка волны 1 дорожной карты [roadmap-agent-code-orientation](roadmap-agent-code-orientation.md); решение владельца «нет папок `exports`: `interop export` печатает в ответ, `--write` — только вне базы или по явному пути».
+**Спека:** задача 0 плана [agent-friendly-product-spec](../../plan/agent-friendly-product-spec.md) (критерий успеха 9); карточка волны 1 дорожной карты [roadmap-agent-code-orientation](../../plan/roadmap-agent-code-orientation.md); решение владельца «нет папок `exports`: `interop export` печатает в ответ, `--write` — только вне базы или по явному пути».
 **Стек:** Python 3.11, `click`, `pytest`; без новых зависимостей.
 
 ## 1. Критерии успеха
