@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "task_context metadata",
+  "type": "object",
+  "required": [
+    "plan"
+  ],
+  "properties": {
+    "plan": {
+      "type": "string",
+      "pattern": "^doc:",
+      "description": "Id главного файла плана, к которому относится контекст (doc:<путь>)."
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Якоря на разделы исследований (<путь>#<раздел>@sha256:…): изменился раздел — stale помечает контекст."
+    }
+  }
+}

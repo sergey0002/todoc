@@ -8,6 +8,9 @@
 - **Смена статуса/этапа**: `status` (`open → in_progress → done` — конвенция
   проекта), `stage`. После каждой правки запускается `todoc sync`.
 - **Чек-лист**: переключение `done` у подшага, добавление новых `text`.
+- **Задача плана (v2)**: отметка шага — `steps[i].done: true` только после того, как `verify` дал `expected`;
+  `plan`, `context`, `plan_section`, `agent`, `files`, `steps[]` с `verify` и `expected` — не удалять (без них
+  `record.schema_violation`). Без `plan` — задача трекера, как раньше.
 - **Дозаполнение Jira-полей**: после фетча из трекера (`jira_key`, `comments[]`,
   `attachments[]`, `fetched_at`).
 

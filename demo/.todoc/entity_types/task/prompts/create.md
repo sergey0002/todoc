@@ -33,6 +33,16 @@ REST v3: `summary→title`, `status.name→status`, `duedate→due`, комме�
 `{author, created, body}` как есть, вложение — `{name, path, mime, url}`
 (`path: attachments/tasks/<key>/<имя>` при скачивании).
 
+## Задача плана (v2): команда субагентов
+
+Задача, которую исполняет команда по плану, — с полем `plan` (id главного файла плана). Тогда обязательны
+(`dependentRequired`, иначе `record.schema_violation`): `context` — id контекста задачи (`task_context`) той же папки
+плана; `plan_section` — заголовок раздела плана дословно; `agent` — имя роли из `harness/agents/`; `files` —
+`{create, modify, test}` списками путей; `steps[]` — `{text, verify, expected}` (что сделать, команда проверки,
+ожидаемый итог), `done` — необязательно. Запись кладётся в `tasks/` папки плана:
+`--path projects/<slug>/plan/<план>/tasks/<NN>-<slug>.json`. Ссылки проверяет `planning.task_ref_unresolved`,
+место — `planning.task_misplaced`. Без `plan` — задача трекера, как раньше.
+
 ## Как создавать
 
 1. Дедуп: `todoc records list --root KB --type task --output json` — нет ли задачи

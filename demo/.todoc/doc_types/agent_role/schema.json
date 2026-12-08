@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent_role metadata",
+  "type": "object",
+  "required": [
+    "description",
+    "mode",
+    "model_class"
+  ],
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "По этой строке главный агент выбирает субагента."
+    },
+    "mode": {
+      "enum": [
+        "primary",
+        "subagent",
+        "all"
+      ],
+      "description": "primary — главный агент (говорит с человеком); subagent — зовётся главным; all — оба."
+    },
+    "model_class": {
+      "enum": [
+        "smart",
+        "cheap",
+        "free"
+      ],
+      "description": "Класс модели; конкретная модель — в .kilo/model-classes.json."
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "permission_edit": {
+      "enum": [
+        "allow",
+        "ask",
+        "deny"
+      ],
+      "description": "Право править файлы."
+    },
+    "permission_bash": {
+      "enum": [
+        "allow",
+        "ask",
+        "deny"
+      ],
+      "description": "Право запускать команды."
+    },
+    "permission_task": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "description": "Кого роль может звать (имена ролей)."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Пути скилов хранилища: process/todoc-execute и т. п."
+    },
+    "flow_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^agent_flow:[a-z0-9][a-z0-9-]*#[a-z0-9][a-z0-9-]*$"
+      },
+      "description": "Шаги флоу роли: agent_flow:<id>#<узел>."
+    }
+  }
+}

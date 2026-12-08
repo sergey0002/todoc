@@ -157,6 +157,32 @@
       "priority": 200
     },
     {
+      "id": "fm-task-context",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "task_context"
+        }
+      },
+      "assign": {
+        "doc_type": "task_context"
+      },
+      "priority": 200
+    },
+    {
+      "id": "fm-agent-role",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "agent_role"
+        }
+      },
+      "assign": {
+        "doc_type": "agent_role"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-competitive-analysis",
       "match": {
         "kind": "file",
