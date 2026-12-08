@@ -2,7 +2,7 @@
   "id": "left.entities.queues",
   "slot": "left",
   "title": "Очереди",
-  "kind": "placeholder",
+  "kind": "queues",
   "order": 80,
-  "description": "Подключается в T11 (v1.5)"
+  "description": "Очереди датасета (queues list) — read-only, semantic_write_required"
 }

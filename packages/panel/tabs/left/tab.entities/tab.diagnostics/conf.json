@@ -2,7 +2,7 @@
   "id": "left.entities.diagnostics",
   "slot": "left",
   "title": "Диагностики",
-  "kind": "placeholder",
+  "kind": "diagnostics",
   "order": 110,
-  "description": "Подключается в W8"
+  "description": "validate/stale/manifest одним экраном (W8, D2)"
 }

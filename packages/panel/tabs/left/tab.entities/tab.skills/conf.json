@@ -2,7 +2,7 @@
   "id": "left.entities.skills",
   "slot": "left",
   "title": "Скилы",
-  "kind": "placeholder",
+  "kind": "skills",
   "order": 90,
-  "description": "Подключается в W4+"
+  "description": "Дерево хранилища скилов (live-scan, P1): секции, инлайн-чтение SKILL.md"
 }

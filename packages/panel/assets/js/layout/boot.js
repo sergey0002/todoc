@@ -7,6 +7,7 @@ import { TabRegistry } from '../engine/tabs.js';
 import { Accordion } from '../engine/accordion.js';
 import { Topbar } from './topbar.js';
 import { renderView } from '../views/fallback.js';
+import { mountResizers } from './split.js';
 
 const SLOT_LAYOUT = [
   ['top', 'topbar-slot'],
@@ -98,6 +99,8 @@ async function boot() {
     await renderCenter();
   });
   await renderCenter();
+  // W11: перетаскиваемые границы панелей (left/center/right, bottom) с сохранением
+  mountResizers(document.querySelector('main.ide'));
 }
 
 /** Слоты: left/bottom — аккордеоны, right — таб-контейнер (T7); плоский список. */

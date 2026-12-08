@@ -749,6 +749,13 @@ final class Controller
         // полей записи; сервер пишет его во временный файл вне датасета и
         // подставляет --patch-file (мутации никогда не принимают путь от клиента).
         $patch = $body['patch'] ?? null;
+        // CAS (D14): --if-hash не совместим с --save-plan на стороне CLI —
+        // изымаем и сверяем на мосту (preview + apply).
+        $expectedHash = null;
+        if (isset($params['--if-hash']) && is_string($params['--if-hash']) && $params['--if-hash'] !== '') {
+            $expectedHash = $params['--if-hash'];
+        }
+        unset($params['--if-hash']);
         if (is_array($patch) && $op['kind'] === 'mutate') {
             $patchFile = $this->writePatchFile($patch);
             unset($params['--patch-file'], $params['patch-file']);
@@ -756,12 +763,15 @@ final class Controller
         }
 
         if ($op['kind'] === 'mutate') {
+            // Патч-файл НЕ удаляется после preview: сохранённый план повторяет
+            // argv с --patch-file, apply перечитывает его. Удалит mutateApply.
             try {
-                $envelope = $this->mutateEnvelope($op, $params, $token);
-            } finally {
+                $envelope = $this->mutateEnvelope($op, $params, $token, $expectedHash);
+            } catch (PanelException) {
                 if (isset($patchFile) && is_string($patchFile) && is_file($patchFile)) {
                     @unlink($patchFile);
                 }
+                throw;
             }
             Response::json($envelope);
             return;
@@ -794,12 +804,12 @@ final class Controller
      * @param array<string, mixed> $params
      * @return array<string, mixed>
      */
-    private function mutateEnvelope(array $op, array $params, ?string $token): array
+    private function mutateEnvelope(array $op, array $params, ?string $token, ?string $expectedHash = null): array
     {
         if (is_string($token) && $token !== '') {
             return $this->bridge->mutateApply($token);
         }
-        $envelope = $this->bridge->mutatePreview($this->buildOpArgv($op, $params));
+        $envelope = $this->bridge->mutatePreview($this->buildOpArgv($op, $params), $expectedHash);
         return $envelope;
     }
 
