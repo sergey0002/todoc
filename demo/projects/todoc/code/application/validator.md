@@ -8,7 +8,7 @@ updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:b0e9b9bfa90f6459b041369cfb2b3bf6801f9dcf468354b54a03d137b8501346"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:5c4261bf835521d0797b5e129b4ebecab36fc9fa86ee798b3fc704fd8091a928"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -17,13 +17,14 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.
 
-Файл `src/todoc/application/validator.py` (строк кода: 1194), слой `application`.
+Файл `src/todoc/application/validator.py` (строк кода: 1206), слой `application`.
 
 ## Устройство
 
 Публичные символы (первая строка докстроки):
 
 - `stable_id` — Deterministic id for a finding.
+- `prefer_markdown` — A short link without an extension means its one Markdown candidate over record twins (BUG-127).
 - `build_mentions` — Плоский индекс упоминаний md → цели (план entity-catalog З2, T8).
 - `is_skill_source` — A file of a skill package: flat ``skills/``/``skill/`` or a project ``harness/`` vault (task 15).
 - `validate_tag_list` — One rule for a tag set: front matter validation and ``tags set`` call it alike.
@@ -55,5 +56,5 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 - Запись: [`code_module:todoc-application-validator`](../../records/code_modules/application-validator.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
 - Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
-- Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
+- Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

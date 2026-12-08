@@ -4,11 +4,11 @@ title: "Модуль todoc.application.move_rewrite"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.json#/facts@sha256:4222a010221416d080f526b20bb42e277bfb594b5f695b7fd52a36b14d71c23a"]
+derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.json#/facts@sha256:f0396646368faefcd5924d1bd11b6470a2cec59a3f7c98f7e0b5f4c93ae44e69"]
 ---
 
 # Модуль `todoc.application.move_rewrite`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 
 Чистые побайтовые преобразования при переносе: идентичность, ссылки, атрибуты и `derived_from` во всём корпусе.
 
-Файл `src/todoc/application/move_rewrite.py` (строк кода: 254), слой `application`.
+Файл `src/todoc/application/move_rewrite.py` (строк кода: 257), слой `application`.
 
 ## Устройство
 
@@ -38,6 +38,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 
 - Меняются только затронутые строки; остальной текст сохраняется дословно.
 - Неоднозначные wikilinks не переписываются молча — предупреждение `move.wikilink_ambiguous`.
+- Короткая вики-ссылка без расширения с одним Markdown-кандидатом и записью-двойником `records/documents/<stem>.json` ведёт на документ (`prefer_markdown`, BUG-127); отказ `move.wikilink_ambiguous` называет файл, ссылку и кандидатов.
 
 ## Подводные камни
 

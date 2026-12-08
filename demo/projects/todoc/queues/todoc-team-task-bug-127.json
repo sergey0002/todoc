@@ -5,9 +5,9 @@
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
   "status": "in_progress",
-  "revision": 16,
+  "revision": 19,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:22:27Z",
+  "updated": "2026-12-08T20:24:05Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -388,8 +388,38 @@
           "node_id": "review"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-a232f0c038e2aa8c",
+              "actor": {
+                "kind": "agent",
+                "id": "reviewer",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:23:04Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "reviewer",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:23:44Z",
+              "result": {
+                "summary": "Вердикт: APPROVE, замечаний по существу нет. Соответствие задаче 1: prefer_markdown (validator.py:90-100) по интерфейсу плана, вызов до и после переноса (move_rewrite.py:64,68), текст отказа с файлом, ссылкой и кандидатами (move_rewrite.py:71-72); тесты двойника формы document:<stem>, текста отказа и правила. Не по существу: (1) validate/read/docs links по-прежнему считают [[agent-contract]] неоднозначной — вне скоупа по §2 плана, кандидат в отдельную задачу; (2) move_rewrite.py:70 — при пустом after текст отказа кончится на ': .' (недостижимо: target всегда в new_index). Проверки: git diff d736278 722721c -- src tests",
+                "evidence_refs": [
+                  {
+                    "kind": "record",
+                    "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -409,8 +439,19 @@
           "node_id": "test"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "in_progress",
+          "attempts": [
+            {
+              "attempt_id": "att-baa20f310da134e1",
+              "actor": {
+                "kind": "agent",
+                "id": "tester",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:24:05Z",
+              "outcome": "in_progress"
+            }
+          ]
         }
       },
       {
@@ -757,6 +798,53 @@
         "status": "done",
         "queue_id": "work_queue:todoc-team-task-bug-127",
         "revision": 16,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "review-start-a4a0482b",
+      "request_digest": "sha256:b959f6f81458ed9f39d34f57d9d032bab6d5629ea305c8155ee906bf2f211327",
+      "plan_hash": "16c82d712fc91f57d5cfe68629feddce42ae3b227f4e6cd935ecf665f149148a",
+      "revision": 17,
+      "change_id": "queue:4873641056e9fde58a279ea3d792c692",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-a232f0c038e2aa8c",
+        "node_id": "review",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 17,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "review-done-80ad3086",
+      "request_digest": "sha256:3fa6aea349d8a1b69da2c22bc4e5472bdbf399fe46395e7a8e23b780a4a10a0d",
+      "plan_hash": "d7a5ff59ff75d1dd5265175b11a77d6b1fcdd694a2b027d4591737b7bd7eb9a0",
+      "revision": 18,
+      "change_id": "queue:7f209373b394a0e37ba438f83997bf22",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 18,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "test-start-276a85b4",
+      "request_digest": "sha256:a267a49d0e367369897d8ffc93273d50b19dc7f25a114a329fb1056ffb96e75c",
+      "plan_hash": "adf951d651a711740c03985854316378aa30b8520b21a758ec3846f8193abdde",
+      "revision": 19,
+      "change_id": "queue:b3ddc310f7d8f47858ea02f40f24edd5",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-baa20f310da134e1",
+        "node_id": "test",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 19,
         "queue_status": "in_progress"
       }
     }

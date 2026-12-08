@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/move_rewrite.py",
-    "loc": 254,
-    "sha256": "sha256:62895ad463a215a6b64f5134cebf39c7b24c1f258d720600205d78ded5637c69",
+    "loc": 257,
+    "sha256": "sha256:8e47e8da2bfe5e6c5c0145a7dfc9ef4648cbac9b47e18bf83bd0657ca487680e",
     "public_symbols": [
       "rewrite_attributes",
       "rewrite_corpus",
