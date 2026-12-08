@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "record_id": "work_queue:todoc-team-task-bug-127",
+  "entity_type": "work_queue",
+  "title": "Репетиция team-task: BUG-127",
+  "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
+  "status": "open",
+  "revision": 1,
+  "created": "2026-12-08T20:00:43Z",
+  "updated": "2026-12-08T20:00:43Z",
+  "created_by": {
+    "kind": "agent",
+    "id": "orchestrator",
+    "session_id": "arena-cb2cea85-rehearsal"
+  },
+  "tree": {
+    "nodes": [
+      {
+        "id": "research",
+        "type": "action",
+        "prompt": "researcher: исследование BUG-127 в research/ папки плана",
+        "props": {
+          "required": true,
+          "acceptance": "research_report с воспроизведением, кодом и выводами"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "research"
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md"
+          }
+        ],
+        "entry": "normal",
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "context",
+        "type": "action",
+        "prompt": "context-manager: context.md папки плана по бланку",
+        "props": {
+          "required": true,
+          "acceptance": "task_context ≤ 8000 символов, derived_from на разделы исследования, нет planning.*"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "context"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan",
+        "type": "action",
+        "prompt": "planner: план bug-127-wikilink-twin.md",
+        "props": {
+          "required": true,
+          "acceptance": "разделы плана заполнены, задача с файлами, шагами, проверкой"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "plan"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "split",
+        "type": "action",
+        "prompt": "planner: записи task v2 в tasks/",
+        "props": {
+          "required": true,
+          "acceptance": "записи проходят схему, нет planning.task_*"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "split"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "audit",
+        "type": "action",
+        "prompt": "auditor: audit_report в audits/",
+        "props": {
+          "required": true,
+          "acceptance": "вердикт PASS / CONCERNS / FAIL с находками"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "audit"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "q-audit",
+        "type": "question",
+        "prompt": "orchestrator: вердикт аудита — исполнять или остановить?",
+        "props": {
+          "required": true,
+          "acceptance": "ответ человека записан в итог этапа"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "q-audit"
+        },
+        "mode": "ask_user",
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "implement",
+        "type": "action",
+        "prompt": "coder: исполнение задач по флоу task-exec",
+        "props": {
+          "required": true,
+          "acceptance": "тест красный→зелёный, код в границах задачи, задаче stage: verified"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "implement"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review",
+        "type": "action",
+        "prompt": "reviewer: ревью изменений против плана",
+        "props": {
+          "required": true,
+          "acceptance": "замечаний по существу нет или они исправлены"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "review"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "test",
+        "type": "action",
+        "prompt": "tester: гейты проекта",
+        "props": {
+          "required": true,
+          "acceptance": "pytest затронутых модулей, validate, linkcheck, stale — зелёные"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "test"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "accept",
+        "type": "action",
+        "prompt": "orchestrator: приёмка по доказательствам",
+        "props": {
+          "required": true,
+          "acceptance": "итог показан человеку; done ставит человек"
+        },
+        "origin": {
+          "ref": {
+            "kind": "file",
+            "path": "projects/todoc/records/agent_flows/team-task.json"
+          },
+          "hash": "sha256:e1af90403c3b189554e8be02155237955b2ea0be0cc9043bae3980bfe0945fe9",
+          "node_id": "accept"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "stopped",
+        "type": "action",
+        "prompt": "orchestrator: зафиксировать остановку по решению человека",
+        "props": {
+          "required": false,
+          "acceptance": "причина остановки записана"
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "research-context",
+        "from": "research",
+        "to": "context",
+        "kind": "requires"
+      },
+      {
+        "id": "context-plan",
+        "from": "context",
+        "to": "plan",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-split",
+        "from": "plan",
+        "to": "split",
+        "kind": "requires"
+      },
+      {
+        "id": "split-audit",
+        "from": "split",
+        "to": "audit",
+        "kind": "requires"
+      },
+      {
+        "id": "audit-q-audit",
+        "from": "audit",
+        "to": "q-audit",
+        "kind": "requires"
+      },
+      {
+        "id": "q-audit-implement",
+        "from": "q-audit",
+        "to": "implement",
+        "kind": "branch",
+        "label": "исполнять"
+      },
+      {
+        "id": "q-audit-stopped",
+        "from": "q-audit",
+        "to": "stopped",
+        "kind": "branch",
+        "label": "остановить"
+      },
+      {
+        "id": "implement-review",
+        "from": "implement",
+        "to": "review",
+        "kind": "requires"
+      },
+      {
+        "id": "review-test",
+        "from": "review",
+        "to": "test",
+        "kind": "requires"
+      },
+      {
+        "id": "test-accept",
+        "from": "test",
+        "to": "accept",
+        "kind": "requires"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "request_id": "create-team-task-bug-127-1",
+      "request_digest": "sha256:ea904ac218be1a97ca133c19c6daf4f71338aba3dfc5c34c05da2fd95af48bba",
+      "plan_hash": "5567b7b0f01a33b88bcdeb75d67b865a7ae9c9313b375383b1b7e9c527e0473c",
+      "revision": 1,
+      "change_id": "queue:9f880c144da1706b4c70d49d6e8f40d7",
+      "result": {
+        "operation": "create",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "status": "open",
+        "revision": 1,
+        "queue_status": "open"
+      }
+    }
+  ],
+  "incidents": [],
+  "on_error": {
+    "rules": [],
+    "default": {
+      "kind": "ask_user",
+      "prompt": "Этап упал: повторить, переразбить или остановить?"
+    }
+  }
+}
