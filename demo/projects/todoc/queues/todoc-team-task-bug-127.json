@@ -5,9 +5,9 @@
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
   "status": "in_progress",
-  "revision": 14,
+  "revision": 16,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:06:18Z",
+  "updated": "2026-12-08T20:22:27Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -327,8 +327,38 @@
           "node_id": "implement"
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-aad23ae9e66ba402",
+              "actor": {
+                "kind": "agent",
+                "id": "coder",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "started_at": "2026-12-08T20:06:47Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "coder",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:22:27Z",
+              "result": {
+                "summary": "Шаги 1–3 задачи 1 выполнены: prefer_markdown + rewrite_links, текст отказа с файлом/ссылкой/кандидатами; красная фаза 3 failed, зелёная 42 passed; constitution-перенос ok:true (до — move.wikilink_ambiguous). Отклонение: agent-contract упирается в BUG-129 (вне скоупа), шаг 3 перенесён на constitution. Проверки: .venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q → 42 passed; coverage move_rewrite: новые строки не в Missing; docs move constitution --preview → ok:true",
+                "evidence_refs": [
+                  {
+                    "kind": "record",
+                    "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "input_refs": [
           {
@@ -696,6 +726,37 @@
         "ops": 1,
         "queue_id": "work_queue:todoc-team-task-bug-127",
         "revision": 14,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "implement-start-4ac46af4",
+      "request_digest": "sha256:f147173dcb1800c056a9d7cc67e1f9cc8f884dadcc6dc2048b53e85254dadb52",
+      "plan_hash": "fc9179106d8f57b386a7f74bc82cd197341912cc5735464f41d3e6934c780993",
+      "revision": 15,
+      "change_id": "queue:8103269e4123cf29baf0933e3a18357f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-aad23ae9e66ba402",
+        "node_id": "implement",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 15,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "implement-done-d1a87331",
+      "request_digest": "sha256:f72f4fa2df8479a30643f540edf4d5c1b1041c87853e8c2c83ab950ac7e412ba",
+      "plan_hash": "1aa75c49cae6ce27097ba42111e50f621c982f4b14301a68ac807b47d2be14eb",
+      "revision": 16,
+      "change_id": "queue:253f89b93204df4834c502c37747d207",
+      "result": {
+        "operation": "step.status",
+        "node_id": "implement",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 16,
         "queue_status": "in_progress"
       }
     }

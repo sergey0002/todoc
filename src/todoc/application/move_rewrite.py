@@ -40,7 +40,7 @@ from pathlib import PurePosixPath
 from urllib.parse import quote
 from todoc.adapters.formats.markdown import editable_link_spans, resolve_link_target
 from todoc.adapters.formats.metadata import get_attributes
-from todoc.application.validator import _basename_index, _wikilink_candidates
+from todoc.application.validator import _basename_index, _wikilink_candidates, prefer_markdown
 from todoc.application.staleness import parse_anchor, format_anchor, fragment_hash_text, dependencies_of
 from todoc.application.write import bump_front_matter_updated
 from todoc.errors import ValidationError, ConflictError
@@ -61,12 +61,15 @@ def rewrite_links(text: str, path: str, source: str, target: str, paths: set[str
         if link.target in records:
             continue
         if link.is_wikilink:
-            candidates = _wikilink_candidates(link.target, old_index, source_path=path)
+            candidates = prefer_markdown(link.target, _wikilink_candidates(link.target, old_index, source_path=path))
             if source not in candidates:
                 continue
             name = PurePosixPath(target).name if link.target.endswith(PurePosixPath(source).suffix) else PurePosixPath(target).stem
-            if len(candidates) != 1 or _wikilink_candidates(name, new_index, source_path=new_path) != [target]:
-                raise ValidationError('Ambiguous wikilink.', 'move.wikilink_ambiguous')
+            after = prefer_markdown(name, _wikilink_candidates(name, new_index, source_path=new_path))
+            if len(candidates) != 1 or after != [target]:
+                listed = candidates if len(candidates) != 1 else after
+                raise ValidationError(f'Ambiguous wikilink [[{link.target}]] in {path}: {", ".join(listed)}.',
+                                      'move.wikilink_ambiguous')
             replacement = name
             original = link.target
         else:

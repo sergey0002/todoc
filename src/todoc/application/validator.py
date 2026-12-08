@@ -87,6 +87,18 @@ def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
     return candidates if source_path is None else scoped_link_candidates(source_path, candidates)
 
 
+def prefer_markdown(target: str, candidates: list[str]) -> list[str]:
+    """A short link without an extension means its one Markdown candidate over record twins (BUG-127).
+
+    ``[[agent-contract]]`` with ``…/agent-contract.md`` and ``records/documents/agent-contract.json``
+    is the document; two Markdown candidates stay ambiguous, and ``[[x.json]]`` keeps its meaning.
+    """
+    if len(candidates) < 2 or PurePosixPath(target).suffix in (".md", ".json", ".csv"):
+        return candidates
+    markdown = [path for path in candidates if path.endswith(".md")]
+    return markdown if len(markdown) == 1 else candidates
+
+
 #: Flat skill package roots; their files may link into ignored scripts/references.
 SKILL_PREFIXES: tuple[str, ...] = ("skills/", "skill/")
 FUZZY_CUTOFF = 0.8  # typos score 0.92+; unrelated names ("runbok.md" vs "okf.md") reach 0.67
