@@ -5,9 +5,9 @@
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
   "status": "in_progress",
-  "revision": 19,
+  "revision": 20,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:24:05Z",
+  "updated": "2026-12-08T20:48:31Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -439,7 +439,7 @@
           "node_id": "test"
         },
         "execution": {
-          "status": "in_progress",
+          "status": "done",
           "attempts": [
             {
               "attempt_id": "att-baa20f310da134e1",
@@ -449,7 +449,26 @@
                 "session_id": "arena-cb2cea85-rehearsal"
               },
               "started_at": "2026-12-08T20:24:05Z",
-              "outcome": "in_progress"
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "tester",
+                "session_id": "arena-cb2cea85-rehearsal"
+              },
+              "finished_at": "2026-12-08T20:48:31Z",
+              "result": {
+                "summary": "Гейты зелёные. Полный pytest под coverage: 3336 passed, 8 skipped, 1 failed (test_demo_prompts_policy: число типов 76→77 из-за установленного work_queue; edit.md типа очереди не называл todoc sync) — исправлено (счётчик 77, в пакетном и установленном edit.md — todoc sync --apply), перепрогон связанных наборов: 148+22 passed. Покрытие src/todoc: 17760 stmts, 0 miss, 100 %. validate --all 0, linkcheck 0 битых из 3846, stale 0, git diff --check чисто. Проба bug_acceptance BUG-127: fixed (на коде до исправления — open, move.wikilink_ambiguous). Проверки: coverage run -m pytest -q → 1 failed, 3336 passed, 8 skipped (20:46), coverage report --fail-under=100 → TOTAL 100%; pytest tests/unit/test_queue_assets.py tests/unit/test_type_assets.py tests/unit/test_demo_prompts_policy.py tests/unit/test_queue_model.py tests/unit/test_queue_write.py → 148 passed; tests/cli/test_cli_queues.py → 22 passed; gate.sh → validate 0, broken 0, stale 0; tools/bug_acceptance.py --only BUG-127 → fixed",
+                "evidence_refs": [
+                  {
+                    "kind": "record",
+                    "record_id": "task:todoc-bug-127-01-markdown-over-twin"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -845,6 +864,21 @@
         "status": "in_progress",
         "queue_id": "work_queue:todoc-team-task-bug-127",
         "revision": 19,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "test-done-3af87fac",
+      "request_digest": "sha256:19b03959bd40e6d96da62242ebc33a0df6bb7de0f0435639fc792fe27d85a8ec",
+      "plan_hash": "22abb20af31054ac1cbb47beac35a55dc4a079a4934eea6b1c0d434201a02946",
+      "revision": 20,
+      "change_id": "queue:755a51935a96d29aa059a1cf6e5beda3",
+      "result": {
+        "operation": "step.status",
+        "node_id": "test",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 20,
         "queue_status": "in_progress"
       }
     }

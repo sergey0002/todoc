@@ -10,7 +10,7 @@ def test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file() -> No
         (REPO_ROOT / "demo" / ".todoc" / "entity_types").iterdir()
     )
     type_dirs = [d for d in type_dirs if d.is_dir()]
-    assert len(type_dirs) == 76  # + agent_flow, agentflow_doc; + 12 code documentation types (plan code-documentation-sdd, wave 1); + change_proposal, change_tasks (BUG-113); − export (wave 1 of agent-friendly-product-spec); + explanation (wave 2); + task_context, agent_role (wave 18)
+    assert len(type_dirs) == 77  # + agent_flow, agentflow_doc; + 12 code documentation types (plan code-documentation-sdd, wave 1); + change_proposal, change_tasks (BUG-113); − export (wave 1 of agent-friendly-product-spec); + explanation (wave 2); + task_context, agent_role (wave 18); + work_queue (queues types install, team-task rehearsal)
 
     offenders: list[str] = []
     for tdir in type_dirs:
