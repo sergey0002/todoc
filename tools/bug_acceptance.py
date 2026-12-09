@@ -1094,17 +1094,22 @@ def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
-    """``validate`` must flag two bug reports that claim the same ``bug_id``."""
+    """The live ``bug_report`` type makes ``validate`` refuse one slug id in two folders (``identity.duplicate``).
+
+    Ids are file names (ADR adr-slug-identity): two branches that file the same slug meet as a git
+    add/add conflict, or — in different folders — as this error. Fixed once the live type declares
+    ``identity`` and enforces it.
+    """
     root = ctx.fresh("bug125")
-    fm = ('---\nid: doc:bugs/{name}\ntitle: "BUG-001: {title}"\ndoc_type: bug_report\nbug_id: BUG-001\n'
-          'status: open\nseverity: minor\n---\n\n# BUG-001: {title}\n')
-    _md(root / "bugs" / "bug-001-a.md", fm.format(name="bug-001-a.md", title="A"))
-    _md(root / "bugs" / "bug-001-b.md", fm.format(name="bug-001-b.md", title="B"))
+    shutil.copytree(ctx.live / ".todoc" / "doc_types" / "bug_report", root / ".todoc" / "doc_types" / "bug_report")
+    fm = ('---\nid: doc:{path}\ntitle: "Same slug"\ndoc_type: bug_report\nstatus: open\n---\n\n# Same slug\n')
+    for path in ("bugs/bug-same-slug.md", "bugs/archive/bug-same-slug.md"):
+        _md(root / path, fm.format(path=path))
     call(root, "sync", "--apply")
     code, body, _ = call(root, "validate", "--all")
     hits = [d for d in (body or {}).get("diagnostics", [])
-            if "bug_id" in str(d.get("code", "")) or "BUG-001" in str(d.get("message", ""))]
-    return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
+            if d.get("code") == "identity.duplicate" and d.get("severity") == "error"]
+    return (FIXED if len(hits) == 2 else OPEN, f"validate exit={code} identity.duplicate errors={len(hits)} (expected 2)")
 
 
 def probe_bug_127(ctx: Ctx) -> tuple[str, str]:

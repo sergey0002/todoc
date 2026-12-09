@@ -1148,5 +1148,85 @@
     "docs": [
       "doc:state-validation"
     ]
+  },
+  "identity.duplicate": {
+    "hint": "Два документа одного типа и одной области носят одно имя файла (часто: копия в bugs/ и в bugs/archive/ или одинаковый слаг из двух веток). Идентификатор — имя файла, он должен быть уникальным: если это одно и то же — оставьте один файл; если разное — переименуйте один через `todoc docs move` с новым слагом. Дубль по сути склеивайте статусом duplicate и полем duplicate_of.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.slug_invalid": {
+    "hint": "Слаг после префикса типа — латиница в нижнем регистре, цифры и одиночные дефисы, не длиннее 60 знаков, суть по-английски (`bug-docs-move-refuses-dot-folder`). Переименуйте файл через `todoc docs move`: ссылки перепишутся сами.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.prefix_missing": {
+    "hint": "Имя файла без префикса типа (`bug-`, `adr-`, `design-q-` — см. identity.prefix в type.json). Переименуйте файл в `<префикс><слаг>.md` через `todoc docs move`; старый номер сохраните в поле legacy_id.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.duplicate_of_missing": {
+    "hint": "Статус duplicate без поля duplicate_of. Репорт не удаляется: впишите `duplicate_of: bug-<слаг>` — идентификатор документа, который этот повторяет.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.duplicate_of_unresolved": {
+    "hint": "duplicate_of не называет существующий документ того же типа в той же области или указывает на сам документ. Проверьте имя (`todoc docs list --doc-type <тип> --scope all`) и впишите идентификатор живого документа — имя файла без .md.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.mention_unresolved": {
+    "hint": "В тексте Markdown вне кода упомянут идентификатор с префиксом типа (`bug-…`, `adr-…`), но файла с таким именем нет. Проверьте написание; старый номер ищется по legacy_id и таблице attachments/id-migration.csv. Ссылку в тексте лучше оформить как `[[bug-<слаг>]]`.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.taken": {
+    "hint": "Идентификатор уже занят: в сообщении путь существующего документа. Скорее всего это тот же баг или решение — откройте его и дополните, вместо нового файла. Если суть другая — выберите другой слаг (`--slug`).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.slug_required": {
+    "hint": "Тип идентифицирует документы слагом (identity в type.json): передайте `--slug <суть-по-английски>` — файл получит имя `<префикс><слаг>.md`, без номера. Перед созданием поищите похожий документ: занятый слаг вернёт identity.taken.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
   }
 }

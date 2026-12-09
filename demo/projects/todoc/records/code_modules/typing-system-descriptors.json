@@ -6,8 +6,8 @@
   "layer": "typing_system",
   "facts": {
     "path": "src/todoc/typing_system/descriptors.py",
-    "loc": 482,
-    "sha256": "sha256:5edb7e1dd159d5aefbbffd04770e4ea3f45cf0e95df5ae44c4eb478be8fe79ea",
+    "loc": 498,
+    "sha256": "sha256:f53083d125399dfb2292e63b324a177dfc566b6e747e19ba3145487a7f530aa9",
     "public_symbols": [
       "TypeRegistry",
       "descriptor_diagnostics",
@@ -25,6 +25,7 @@
       "validate_type_id_for_create"
     ],
     "imports_internal": [
+      "code_module:todoc-domain-identity",
       "code_module:todoc-errors"
     ],
     "test_files": [
@@ -32,6 +33,7 @@
       "tests/unit/test_agent_flows.py",
       "tests/unit/test_config_envelope.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_identity.py",
       "tests/unit/test_placement.py",
       "tests/unit/test_queue_assets.py",
       "tests/unit/test_status_phases.py",

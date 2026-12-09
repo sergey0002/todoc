@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:6b17e28cebb013bef0e18ce2ae1595f9cde5cf7b131b9ef8e39c4f7dcb5254c5"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:55577d8bbd83da1847290a4892d3a1bbef9b3ffac262c10531b2a599f3ef3721"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -43,6 +43,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 - Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (ADR-0011).
 - Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой.
+- `MarkdownDoc.mentions` — голые слова прозы из трёх и более частей через дефис вне кода, вики-ссылок, адресов ссылок и путей; хранятся в кэше разбора (версия 4), чтобы `identity.mention_unresolved` не перечитывал файлы ([ADR: слаг вместо номера](../../adr/adr-slug-identity.md)).
 
 ## Подводные камни
 
@@ -58,5 +59,5 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 - Запись: [`code_module:todoc-adapters-formats-markdown`](../../records/code_modules/adapters-formats-markdown.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-formats`](../../records/capabilities/todoc-formats.json), спека — [formats](../../specs/formats/spec.md).
 - Используется в: [`todoc.adapters.formats.__init__`](../../code/adapters/formats-init.md), [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.documents`](../../code/application/documents.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.metadata_patch`](../../code/application/metadata-patch.md), [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.plan_bind`](../../code/application/plan-bind.md), [`todoc.application.portfolio`](../../code/application/portfolio.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.registry`](../../code/application/registry.md), [`todoc.application.search`](../../code/application/search.md), [`todoc.application.skills`](../../code/application/skills.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md).
-- Тесты: `tests/cli/test_cli_coverage_gaps.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_demo_agent_roles.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_markdown.py`, `tests/unit/test_metadata_predicates.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_spans.py`, `tests/unit/test_staleness.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_write_usecases.py`.
+- Тесты: `tests/cli/test_cli_coverage_gaps.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_demo_agent_roles.py`, `tests/unit/test_demo_context_pack_flow.py`, `tests/unit/test_demo_context_packs.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_identity.py`, `tests/unit/test_markdown.py`, `tests/unit/test_metadata_predicates.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_spans.py`, `tests/unit/test_staleness.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_write_usecases.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-prefix-missing",
+  "entity_type": "diagnostic_code",
+  "title": "identity.prefix_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.prefix_missing",
+    "family": "identity",
+    "hint": "Имя файла без префикса типа (`bug-`, `adr-`, `design-q-` — см. identity.prefix в type.json). Переименуйте файл в `<префикс><слаг>.md` через `todoc docs move`; старый номер сохраните в поле legacy_id.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

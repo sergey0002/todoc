@@ -14,6 +14,7 @@
     "imports_internal": [],
     "test_files": [
       "tests/cli/test_archive_records_and_guidance.py",
+      "tests/cli/test_cli_identity.py",
       "tests/cli/test_folderize_cli.py",
       "tests/unit/test_action_log_config.py",
       "tests/unit/test_config_envelope.py",

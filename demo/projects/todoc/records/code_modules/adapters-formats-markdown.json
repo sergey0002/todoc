@@ -6,8 +6,8 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
-    "loc": 579,
-    "sha256": "sha256:b15db5c5bd9877ab5fc5a2fbb88c5f4fe00f4bc0555ef6f551d699a80d964dfc",
+    "loc": 608,
+    "sha256": "sha256:ad8f7f51f9e4874260e471893d605c8b50ce2f200c0987472bc154b14c55c252",
     "public_symbols": [
       "Heading",
       "Link",
@@ -33,6 +33,7 @@
       "tests/unit/test_demo_team_task_flow.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_formats_hardened.py",
+      "tests/unit/test_identity.py",
       "tests/unit/test_markdown.py",
       "tests/unit/test_metadata_predicates.py",
       "tests/unit/test_move_guards.py",

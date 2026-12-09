@@ -165,6 +165,7 @@ Create a document from its type's starter template (create-only, no-overwrite).
 | `--title` | text | да | — | — |
 | `--dir` | text |  | inbox | — |
 | `--path` | text |  | — | Явный относительный путь вместо --dir + slug. |
+| `--slug` | text |  | — | Имя файла без .md (латиница, цифры, дефисы). Обязателен для типа с identity: путь <dir>/<префикс><slug>.md, занятый идентификатор — ошибка identity.taken. |
 | `--doc-type` | text |  | — | Тип документа: шаблон и структура из папки типа. |
 | `--type` | text |  | — | Deprecated: use --doc-type. (DEPRECATED) |
 | `--template` | text |  | — | Тип документа или путь к файлу шаблона. |

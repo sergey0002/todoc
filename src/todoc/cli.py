@@ -113,6 +113,8 @@ from todoc.application.validator import (_basename_index, is_skill_source, _chec
 from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
                                     TagTarget, plan_tag_write, plan_tags, resolve_tag_target, tag_catalog)
 from todoc.application.sync import sync_files
+from todoc.application.identity import find_identifier
+from todoc.domain.identity import IdentitySpec, slug_problem
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
                                      create_record_plan, execute_metadata_patch,
                                      load_input_record, load_patch_file, plan_document_creation,
@@ -2179,6 +2181,9 @@ def docs(ctx: click.Context) -> None:
 @click.option("--title", required=True)
 @click.option("--dir", "dir_", default="inbox")
 @click.option("--path", "path_", default=None, help="Явный относительный путь вместо --dir + slug.")
+@click.option("--slug", "slug_", default=None,
+              help="Имя файла без .md (латиница, цифры, дефисы). Обязателен для типа с identity: "
+                   "путь <dir>/<префикс><slug>.md, занятый идентификатор — ошибка identity.taken.")
 @click.option("--doc-type", "doc_type", default=None, help="Тип документа: шаблон и структура из папки типа.")
 @click.option("--type", "doc_type_deprecated", default=None, deprecated=True, help="Deprecated: use --doc-type.")
 @click.option("--template", default=None, help="Тип документа или путь к файлу шаблона.")
@@ -2188,18 +2193,26 @@ def docs(ctx: click.Context) -> None:
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, dir_: str, path_: str | None,
-             doc_type: str | None, doc_type_deprecated: str | None, template: str | None, attributes_file: str | None,
-             preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+             slug_: str | None, doc_type: str | None, doc_type_deprecated: str | None, template: str | None,
+             attributes_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
+             if_plan_hash: str | None) -> None:
     """Create a document from its type's starter template (create-only, no-overwrite)."""
     doc_type = _type_precondition(doc_type, doc_type_deprecated)
     _check_action_flags(preview, apply_)
+    if slug_ is not None and path_ is not None:
+        raise click.UsageError("--slug and --path are mutually exclusive: the path already names the file.")
     ctx = _single_context(roots, "docs")
-    slug = slugify(title)
+    type_for_name = doc_type or (template if template in ctx.registry_types.doc_types else None)
+    spec = (IdentitySpec.from_descriptor(type_for_name, ctx.registry_types.doc_types[type_for_name])
+            if type_for_name in ctx.registry_types.doc_types else None)
+    slug = _new_document_slug(spec, slug_, title, has_path=path_ is not None)
     rel = path_ or f"{dir_.strip('/')}/{slug}.md"
     project_scope = _scope(ctx)
     if project_scope.layout == "projects":  # задача 13: путь относительно фокус-проекта
         rel = resolve_new_path(project_scope, PurePosixPath(rel).as_posix())
         check_write_paths([rel])  # и в превью: план, который нельзя применить, не выдаётся
+    if spec is not None:
+        slug = _check_identity_free(ctx, spec, rel)
 
     def content() -> tuple[str | None, str | None, Any, dict[str, Any], bool]:
         type_id, template_text, source = resolve_document_template(ctx.root, ctx.registry_types.doc_types, doc_type,
@@ -2210,6 +2223,38 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 
     _create_document(ctx, roots, output, rel=rel, title=title, slug=slug, content=content, apply_=apply_,
                      if_hash=_cas_precondition(if_hash, if_plan_hash))
+
+
+def _new_document_slug(spec: IdentitySpec | None, slug: str | None, title: str, *, has_path: bool) -> str:
+    """File stem of ``docs new``: ``--slug`` (with the type prefix under ``identity``), else the title slug."""
+    if slug is None:
+        if spec is not None and not has_path:
+            raise ValidationError(f"Type {spec.type_id} identifies documents by slug: pass --slug "
+                                  f"(file name {spec.prefixes[0]}<slug>.md, English gist, no number).",
+                                  "identity.slug_required")
+        return slugify(title)
+    name = spec.name_for(slug) if spec is not None else slug
+    problem = slug_problem(spec.split(name + ".md")[1] if spec is not None else name)
+    if problem is not None:
+        raise ValidationError(f"Invalid --slug {slug!r}: {problem}.", "identity.slug_invalid")
+    return name
+
+
+def _check_identity_free(ctx: DatasetContext, spec: IdentitySpec, rel: str) -> str:
+    """Refuse a malformed or taken identifier before any plan: an existing file is the likely duplicate."""
+    prefix, slug = spec.split(rel)
+    if prefix is None:
+        raise ValidationError(f"File name {PurePosixPath(rel).name!r} has no {spec.type_id} prefix "
+                              f"({', '.join(spec.prefixes)}).", "identity.prefix_missing")
+    problem = slug_problem(slug)
+    if problem is not None:
+        raise ValidationError(f"Invalid slug {slug!r}: {problem}.", "identity.slug_invalid")
+    documents = [(item["path"], item.get("doc_type") or "") for item in ctx.ensure_index()["documents"]]
+    taken = find_identifier({spec.type_id: spec}, documents, spec.type_id, spec.identifier(rel), rel)
+    if taken:
+        raise ConflictError(f"Identifier {spec.identifier(rel)!r} is taken: {', '.join(taken)}. "
+                            "Same issue? Extend that document instead of filing a new one.", "identity.taken")
+    return spec.identifier(rel)
 
 
 def _create_document(ctx: DatasetContext, roots: tuple[str, ...], output: str, *, rel: str, title: str, slug: str,

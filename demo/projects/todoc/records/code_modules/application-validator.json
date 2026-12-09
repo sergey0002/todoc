@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/validator.py",
-    "loc": 1211,
-    "sha256": "sha256:91f8cbe1e8515342716f7dad1646e7586771b17d569dbc0bf9da5474b92657cd",
+    "loc": 1229,
+    "sha256": "sha256:7335f3833717a7b8621bcea8eeb03510b9747942eb7dd329616a1c0880944ba3",
     "public_symbols": [
       "build_mentions",
       "entries_outside_projects",
@@ -28,6 +28,7 @@
       "code_module:todoc-adapters-formats-metadata",
       "code_module:todoc-application-agent-flows",
       "code_module:todoc-application-folder-config",
+      "code_module:todoc-application-identity",
       "code_module:todoc-application-init",
       "code_module:todoc-application-project-scope",
       "code_module:todoc-application-queue-model",

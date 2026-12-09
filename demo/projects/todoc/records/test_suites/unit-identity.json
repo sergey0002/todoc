@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-identity",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_identity.py",
+  "facts": {
+    "path": "tests/unit/test_identity.py",
+    "test_count": 13,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-identity",
+      "code_module:todoc-domain-identity",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "sha256": "sha256:472d10474e32593c417ad21452468599e8c794aa5c81cc811cf595ed1bf1faac"
+  },
+  "relations": []
+}

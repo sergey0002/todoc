@@ -15,6 +15,7 @@ from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
 from todoc.adapters.formats.markdown import (body_text, doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
+from todoc.application.identity import identity_issues, identity_specs
 from todoc.application.project_scope import scoped_link_candidates
 from todoc.domain.projects import project_relative
 from todoc.application.storage import ParseCache
@@ -810,12 +811,29 @@ def validate_dataset(
     records = _validate_records(dataset_id, root, scanned_files, doc_info, dataset, registry)
     diags.extend(_check_link_targets(dataset_id, scanned_files, parsed_docs, records[1], all_paths, overlay))
     diags.extend(_check_source_anchors(dataset_id, root, records[1], parsed_docs, all_paths, overlay))
+    diags.extend(_identity_diagnostics(dataset_id, doc_type_descriptors, doc_info, parsed_docs, by_basename))
     diags.extend(records[0])
     diags.extend(_agent_flow_diagnostics(dataset_id, root, dataset, registry, records[1], doc_info))
     diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_layout_diagnostics(dataset_id, root, dataset, ignore_matcher=ignore_matcher))
     return diags, doc_info
+
+
+def _identity_diagnostics(dataset_id: str, descriptors: dict[str, Any], doc_info: dict[str, dict[str, Any]],
+                          parsed_docs: dict[str, Any], by_basename: tuple[dict[str, list[str]], list[str]],
+                          ) -> list[Diagnostic]:
+    """``identity.*`` over the pass's own parse results (ADR adr-slug-identity): no file is read again."""
+    specs = identity_specs(descriptors)
+    if not specs:
+        return []
+    documents = {path: (info["doc_type"], info["front_matter"]) for path, info in doc_info.items()
+                 if info["doc_type"] in specs}
+    mentions = {path: doc.mentions for path, doc in parsed_docs.items() if doc.mentions}
+    stems = set(by_basename[0])  # names and stems of every scanned file
+    return [_diag(dataset_id, issue.path, issue.code, issue.message, severity=issue.severity,
+                  location=issue.location, evidence=issue.evidence)
+            for issue in identity_issues(specs, documents, mentions, stems)]
 
 
 #: Top-level entries that belong to the dataset itself, not to any project.

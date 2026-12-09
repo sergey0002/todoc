@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-taken",
+  "entity_type": "diagnostic_code",
+  "title": "identity.taken",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.taken",
+    "family": "identity",
+    "hint": "Идентификатор уже занят: в сообщении путь существующего документа. Скорее всего это тот же баг или решение — откройте его и дополните, вместо нового файла. Если суть другая — выберите другой слаг (`--slug`).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

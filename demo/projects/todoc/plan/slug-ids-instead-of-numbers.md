@@ -107,7 +107,9 @@ updated: 2026-12-09
 | Файл | Что | Задача |
 |---|---|---|
 | `src/todoc/typing_system/descriptors.py` | ключ `identity` в `KIND_FIELDS["doc_type"]`, проверка формы в `check-config` | 1 |
-| `src/todoc/application/identity.py` (новый) | слаг из пути, проверка формы, сбор по области, поиск упоминаний | 1, 2 |
+| `src/todoc/domain/identity.py` (новый) | объявление `identity`, форма слага, разбор имени файла, область | 1 |
+| `src/todoc/application/identity.py` (новый) | сбор по области, `duplicate_of`, поиск упоминаний | 1, 2 |
+| `src/todoc/adapters/formats/markdown.py` | голые упоминания прозы (`mentions`) в разборе и кэше | 2 |
 | `src/todoc/application/validator.py` | `identity.duplicate`, `identity.slug_invalid`, `identity.prefix_missing`, `identity.duplicate_of_*`, `identity.mention_unresolved` | 2 |
 | `src/todoc/cli.py` | `docs new --slug`; фаза 5 — `docs dedupe`, `docs merge-duplicate` | 3, 14, 15 |
 | `demo/.todoc/doc_types/{bug_report,adr}/type.json`, `schema.json` | объявление `identity`, поля `legacy_id` и `duplicate_of` | 4 |
@@ -125,12 +127,12 @@ updated: 2026-12-09
 
 #### Задача 1: ключ `identity` и модуль `identity.py`
 
-- [ ] Шаг 1: падающие тесты:
+- [x] Шаг 1: падающие тесты:
   - слаг из `bugs/archive/bug-docs-move-refuses-dot-folder.md` → `docs-move-refuses-dot-folder`;
   - форма: кириллица, `_`, двойной дефис, 61 знак → отказ;
   - область `dataset` и `project`.
-- [ ] Шаг 2: `check-config` отвергает `identity` без `prefix` и `scope` вне `project|dataset`.
-- [ ] Шаг 3: реализация, 100 % покрытия; коммит.
+- [x] Шаг 2: `check-config` отвергает `identity` без `prefix` и `scope` вне `project|dataset`.
+- [x] Шаг 3: реализация, 100 % покрытия; коммит.
 
 #### Задача 2: проверки `validate`
 
@@ -143,16 +145,16 @@ updated: 2026-12-09
 | `identity.duplicate_of_unresolved` | error | `duplicate_of` не называет существующий документ того же типа или указывает на себя |
 | `identity.mention_unresolved` | warning | в тексте Markdown вне кода есть `[[bug-…]]` или голое `bug-<слаг>`, а документа нет |
 
-- [ ] Шаг 1: тест на каждый код; `probe_bug_125` переписать на `identity.duplicate`.
-- [ ] Шаг 2: реализация по индексу документов, без повторного чтения файлов; guidance для кодов;
+- [x] Шаг 1: тест на каждый код; `probe_bug_125` переписать на `identity.duplicate`.
+- [x] Шаг 2: реализация по индексу документов, без повторного чтения файлов; guidance для кодов;
   коммит.
 
 #### Задача 3: `docs new --slug`
 
-- [ ] Шаг 1: для типа с `identity` `--slug` обязателен; путь — `<dir>/<prefix><slug>.md`. Занятый
+- [x] Шаг 1: для типа с `identity` `--slug` обязателен; путь — `<dir>/<prefix><slug>.md`. Занятый
   идентификатор — ошибка `identity.taken`, в ней путь существующего документа (это кандидат в
   дубль). Заголовок — без номера.
-- [ ] Шаг 2: тесты, перегенерация записи `cli_command`; коммит.
+- [x] Шаг 2: тесты, перегенерация записи `cli_command`; коммит.
 
 ### Фаза 2 — миграция старых номеров
 
@@ -362,3 +364,19 @@ updated: 2026-12-09
   - прочие — 15.
 - Отклонение от варианта «короткий max+1, уступает ветка» (обсуждался 2026-12-09): отвергнут
   владельцем — сталкивается почти на каждом слиянии.
+- 2026-12-09: фаза 1 (задачи 1–3) сделана.
+  - Модуль разделён на два: чистое объявление и форма слага — `domain/identity.py` (его читает
+    `check-config`, слой `typing_system` не тянет `application`); сбор и проверки прохода —
+    `application/identity.py`.
+  - Голые упоминания собирает разбор Markdown (поле `mentions`, кэш разбора версии 4): так
+    `validate` не перечитывает файлы. Упоминание — слово из трёх и более частей через дефис вне
+    кода, вики-ссылок, адресов ссылок и путей; `bug-fix` не считается. Упоминание, которое
+    называет любой файл датасета, разрешено. Вики-ссылки `[[bug-…]]` по-прежнему проверяет
+    обычная проверка ссылок (`markdown.link.target_missing`), второй код на них не выдаётся.
+  - `duplicate_of` принимает `bug-<слаг>` и `[[bug-<слаг>]]`.
+  - `docs new`: без `--slug` у типа с `identity` — `identity.slug_required`; `--slug` можно дать
+    с префиксом (`design-q-…`) или без (берётся первый префикс); `--slug` и `--path` взаимно
+    исключают друг друга; `--path` тоже проверяется (`identity.prefix_missing`,
+    `identity.slug_invalid`). Для типа без `identity` `--slug` просто задаёт имя файла.
+  - `probe_bug_125` копирует живой тип `bug_report` во временный датасет и ждёт двух ошибок
+    `identity.duplicate`; до задачи 4 проба честно `open`.

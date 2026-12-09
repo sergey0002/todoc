@@ -29,6 +29,7 @@
       "tests/cli/test_cli_final.py",
       "tests/cli/test_cli_folder_meta.py",
       "tests/cli/test_cli_history.py",
+      "tests/cli/test_cli_identity.py",
       "tests/cli/test_cli_interop.py",
       "tests/cli/test_cli_project.py",
       "tests/cli/test_cli_queues.py",

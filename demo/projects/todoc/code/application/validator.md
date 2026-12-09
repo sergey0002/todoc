@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:4de66a2cfe6ea096a127d01d70c79cb4fcfe8d80bbc5eec6568b5fb83077f19e"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:254bc4d203103b69bca43244d850e8e71367e20de38a382f2ecce96c3fe07ecb"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -40,6 +40,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Каждая находка получает детерминированный `stable_id`.
 - Проверяются все просканированные файлы; результат — диагностики и сведения о документах.
+- Коды `identity.*` (типы с `identity` в `type.json`) считаются после основного цикла по `doc_info` и разбору того же прохода — файлы не перечитываются; логика — в `todoc.application.identity`.
 - `doc_info[path]["body_chars"]` — длина текста без шапки — есть только у видов `BODY_CHARS_DOC_TYPES` (`task_context`, волна 18): кэш разбора текста не хранит, длина стоит чтения файла. Там же `doc_info[path]["placeholder_lines"]` — номера строк с `PLACEHOLDER_MARK` (`<!-- ЗАПОЛНИ`, волна 19, `context.placeholder`).
 
 ## Подводные камни
@@ -56,5 +57,5 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 - Запись: [`code_module:todoc-application-validator`](../../records/code_modules/application-validator.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
 - Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
-- Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
+- Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

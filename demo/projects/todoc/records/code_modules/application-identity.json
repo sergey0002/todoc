@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-identity",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/identity.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/identity.py",
+    "loc": 155,
+    "sha256": "sha256:c0aeb83fdc52931d3cc78d14a9896278149ad4e123ed65d654420d2e06e2ce73",
+    "public_symbols": [
+      "IdentityIssue",
+      "collect_identifiers",
+      "find_identifier",
+      "identifier_value",
+      "identity_issues",
+      "identity_specs"
+    ],
+    "imports_internal": [
+      "code_module:todoc-domain-identity"
+    ],
+    "test_files": [
+      "tests/unit/test_identity.py"
+    ],
+    "docstring": "Identity checks over one validate pass and identifier lookup (plan slug-ids-instead-of-numbers)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

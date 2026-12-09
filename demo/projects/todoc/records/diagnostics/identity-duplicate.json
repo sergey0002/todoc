@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-duplicate",
+  "entity_type": "diagnostic_code",
+  "title": "identity.duplicate",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.duplicate",
+    "family": "identity",
+    "hint": "Два документа одного типа и одной области носят одно имя файла (часто: копия в bugs/ и в bugs/archive/ или одинаковый слаг из двух веток). Идентификатор — имя файла, он должен быть уникальным: если это одно и то же — оставьте один файл; если разное — переименуйте один через `todoc docs move` с новым слагом. Дубль по сути склеивайте статусом duplicate и полем duplicate_of.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

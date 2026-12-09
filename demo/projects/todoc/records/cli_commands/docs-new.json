@@ -55,6 +55,18 @@
         "help": "Явный относительный путь вместо --dir + slug."
       },
       {
+        "name": "slug_",
+        "spellings": [
+          "--slug"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Имя файла без .md (латиница, цифры, дефисы). Обязателен для типа с identity: путь <dir>/<префикс><slug>.md, занятый идентификатор — ошибка identity.taken."
+      },
+      {
         "name": "doc_type",
         "spellings": [
           "--doc-type"
@@ -178,7 +190,7 @@
     ],
     "help": "Create a document from its type's starter template (create-only, no-overwrite).",
     "deprecated": false,
-    "sha256": "sha256:3857d0ca7ea1efd08b1da6b8791599930f2be9279344d395187e8ffe4dc5e042"
+    "sha256": "sha256:8a92131fcae9633549222dfb9d927e1d204a989fc672a9ec8231c156720b5227"
   },
   "purpose": "Создать документ из стартового шаблона его типа без риска перезаписи.",
   "examples": [],
