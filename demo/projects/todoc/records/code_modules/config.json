@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/config.py",
-    "loc": 377,
-    "sha256": "sha256:e94448153809caa8a2bf130e0ff9976607b302cc834f6e6e49f076d7ce476034",
+    "loc": 383,
+    "sha256": "sha256:9493761f2f3aa1ac7d31e56cb580d7d36a6737c223b3e582a5911b4f03f074cb",
     "public_symbols": [
       "build_type_scaffold",
       "default_dataset",

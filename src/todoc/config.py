@@ -76,6 +76,8 @@ def default_directory_rules() -> dict[str, Any]:
             {"id": "default-plan-folder", "match": {"kind": "directory", "main_doc_type": "plan"}, "assign": {"dir_type": "plan_folder"}, "priority": 100},
             {"id": "default-tasks", "match": {"kind": "directory", "basename": "tasks"}, "assign": {"dir_type": "tasks"}, "priority": 100},
             {"id": "default-agents", "match": {"kind": "directory", "glob": "**/harness/agents"}, "assign": {"dir_type": "agents"}, "priority": 100},
+            # Wave 19 (§4.20, AD-27): context packages outside plan folders.
+            {"id": "default-contexts", "match": {"kind": "directory", "basename": "contexts"}, "assign": {"dir_type": "contexts"}, "priority": 100},
             # Root-only: masks starting with the container are never project-relative.
             {"id": "reserved-projects", "match": {"kind": "directory", "glob": "projects"}, "assign": {"dir_type": "projects"}, "priority": 100},
             {"id": "projects-subdirs", "match": {"kind": "directory", "glob": "projects/*"}, "assign": {"dir_type": "project"}, "priority": 110},
@@ -103,6 +105,8 @@ DIR_TYPE_DESCRIPTIONS: dict[str, str] = {
     "tasks": "Tasks (tasks/ at any depth): task records, one JSON file per task; in a plan folder — the plan's tasks.",
     "agents": "Subagent roles (harness/agents/): one agent_role document per role; a project overrides a core role "
               "with a file of the same name.",
+    "contexts": "Context packages (contexts/): one task_context per goal and recipient, attached to a project, task, bug "
+                "or change by its subject field; a plan's own context is context.md in the plan folder.",
 }
 
 #: Layer restrictions written into fresh datasets (plan agent-friendly-product-spec §4.3, П1).
@@ -116,6 +120,7 @@ DEFAULT_ALLOWED_DOC_TYPES: dict[str, list[str]] = {
     "audit": ["audit_report"],
     "plan_folder": ["plan", "task_context", "research_report", "audit_report", "note"],
     "agents": ["agent_role"],
+    "contexts": ["task_context"],
 }
 
 
@@ -255,7 +260,8 @@ def init_dataset(root: Path, dataset_id: str | None = None, *,
     )
 
     for type_id in ("research", "plan", "architecture", "constitution", "harness", "glossary", "state", "archive",
-                    "projects", "project", "idea", "audit", "notes", "plan_folder", "tasks", "agents"):
+                    "projects", "project", "idea", "audit", "notes", "plan_folder", "tasks", "agents",
+                    "contexts"):
         d = todoc_dir / "dir_types" / type_id
         d.mkdir(parents=True, exist_ok=True)
         allowed = DEFAULT_ALLOWED_DOC_TYPES.get(type_id)

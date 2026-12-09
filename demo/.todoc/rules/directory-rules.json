@@ -200,6 +200,17 @@
       "priority": 100
     },
     {
+      "id": "demo-dir-contexts",
+      "match": {
+        "kind": "directory",
+        "basename": "contexts"
+      },
+      "assign": {
+        "dir_type": "contexts"
+      },
+      "priority": 100
+    },
+    {
       "id": "demo-dir-ideas",
       "match": {
         "kind": "directory",

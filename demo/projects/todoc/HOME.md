@@ -49,10 +49,10 @@ tags: [moc, содержимого, датасета]
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
-| Типы | 33 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
+| Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 97 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3352 |
+| Тесты (`pytest --collect-only`) | 3354 |
 <!-- counters:end -->
 
 ## Документация кода (generated)

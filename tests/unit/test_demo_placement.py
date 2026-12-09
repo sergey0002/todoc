@@ -99,3 +99,11 @@ def test_demo_agents_rule() -> None:
     assert rule["assign"] == {"dir_type": "agents"} and index > _rule_index("demo-dir-skill")
     descriptor = _descriptor("dir_types", "agents")
     assert descriptor["allowed_doc_types"] == ["agent_role"] and descriptor["description"].strip()
+
+
+def test_demo_contexts_rule() -> None:
+    index, rule = _rule("demo-dir-contexts")
+    assert rule["match"] == {"kind": "directory", "basename": "contexts"}
+    assert rule["assign"] == {"dir_type": "contexts"} and index > _rule_index("demo-dir-agents")
+    descriptor = _descriptor("dir_types", "contexts")
+    assert descriptor["allowed_doc_types"] == ["task_context"] and "subject" in descriptor["description"]

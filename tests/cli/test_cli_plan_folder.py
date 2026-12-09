@@ -123,6 +123,15 @@ def test_tasks_and_agents_folders_typed(root):
     assert agents["dir_type"] == "agents" and agents["allowed_doc_types"] == ["agent_role"]
 
 
+def test_contexts_folder_typed(root):
+    """Wave 19 (spec §4.20 item 3): projects/<P>/contexts/ holds context packages only."""
+    (root / "projects/p/contexts").mkdir(parents=True)
+    contexts = explain(root, "projects/p/contexts")
+    assert contexts["dir_type"] == "contexts" and contexts["allowed_doc_types"] == ["task_context"]
+    descriptor = json.loads((root / ".todoc/dir_types/contexts/type.json").read_text(encoding="utf-8"))
+    assert "task_context" in descriptor["description"] and descriptor["allowed_doc_types"] == ["task_context"]
+
+
 def test_archived_plan_folder_stays_archived(root):
     write(root, "archive/plan/p/p.md", PLAN)
     write(root, "archive/plan/p/research/r.md", RESEARCH)
