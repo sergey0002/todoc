@@ -1413,6 +1413,8 @@ def probe_registry() -> list[Probe]:
               manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
         Probe("BUG-135", "projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md", "any", probe_bug_135),
         Probe("BUG-136", "projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
+        Probe("BUG-137", "projects/todoc/bugs/bug-137-queue-finish-rechecks-consumed-input-refs.md", "any",
+              manual("docs intake 2026-12-09: done steps re-check consumed input_refs at queue finish; no automated probe yet")),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),

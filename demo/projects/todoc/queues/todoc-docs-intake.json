@@ -4,10 +4,10 @@
   "entity_type": "work_queue",
   "title": "Приём docs/: 61 источник по doc-intake-one",
   "goal": "Разобрать каждый оставшийся документ снимка docs/ по флоу agent_flow:doc-intake-one: сущности — в записи и документы своих типов, дословные копии в демо — удалить.",
-  "status": "in_progress",
-  "revision": 123,
+  "status": "done",
+  "revision": 126,
   "created": "2026-12-09T11:57:17Z",
-  "updated": "2026-12-09T17:40:50Z",
+  "updated": "2026-12-09T18:35:43Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator"
@@ -3109,8 +3109,36 @@
           "acceptance": "Все источники done или parked в журнале; гейты чисты."
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-6665444d20ba13b9",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T18:29:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T18:29:55Z",
+              "result": {
+                "summary": "Итог приёма docs/ (снимок 1a2d5bc): 64/64 источника разобраны по doc-intake-one, 168 утверждений C-001…C-168 с вердиктами и доказательствами; копии archive/refactoring-cli, archive/audits, archive/plan сняты со ссылками на снимок/ADR; остатки — идеи validate-report-grouping, python-sdk-gaps, заметки владельцу, BUG-134/136 открыты, BUG-135 исправлен; гейты: validate 0, linkcheck 0, gen/kilo check 0, stale 0, pytest 3412 / покрытие 100%.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/attachments/docs-inventory.csv"
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     ],
@@ -5388,6 +5416,51 @@
         "revision": 123,
         "queue_status": "in_progress"
       }
+    },
+    {
+      "request_id": "final-in_progress",
+      "request_digest": "sha256:3f2aacec2ab8f9490781442c0eb707f4f28badc4eab7b6755c549b409cce2f74",
+      "plan_hash": "6b8c4206949c23864ecbfb825b2f1354223d1e01317058658ef8f664af1f6eae",
+      "revision": 124,
+      "change_id": "queue:ec7b0ef5734217556732ceeca32aa588",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-6665444d20ba13b9",
+        "node_id": "final",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 124,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "final-done",
+      "request_digest": "sha256:8ebd83b9548583632c871fa167dc5968ff3ae55f1b7f4c61db2873ffa0a69168",
+      "plan_hash": "79b0207b4183c15cedbb6d70149054402528ba53e0ce31a09d95356cec0bc528",
+      "revision": 125,
+      "change_id": "queue:3bc6b922be2aedff73f0ca772b67498c",
+      "result": {
+        "operation": "step.status",
+        "node_id": "final",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 125,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "queue-finish",
+      "request_digest": "sha256:e6d6eee94ebd8b87bb08604375d9129b5ac47dfb1e42340fff625dccf840686c",
+      "plan_hash": "478e50c77724e5e099a7ce8bce36ed61c03371b95ee2ae3e3cb13f5b400c8ea5",
+      "revision": 126,
+      "change_id": "queue:4f60d1956926cb8c737717f677dbedcb",
+      "result": {
+        "operation": "status",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 126,
+        "queue_status": "done"
+      }
     }
   ],
   "incidents": [],
@@ -5397,5 +5470,12 @@
       "prompt": "Шаг разбора упал. Повторить, пропустить источник (parked) или остановить очередь?"
     },
     "rules": []
+  },
+  "confirmation": {
+    "actor": {
+      "kind": "human",
+      "id": "owner"
+    },
+    "reason": "Владелец подтвердил закрытие приёма docs/ 2026-12-09 (ответ в чате агента: «Да, закрыть»)"
   }
 }
