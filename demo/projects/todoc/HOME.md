@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1668 | 1167 |
+| проект `todoc` | 1670 | 1167 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2076** | **1410** |
+| **весь `demo/`** (`todoc status`) | **2078** | **1410** |
 
 | Показатель | Значение |
 |---|---|
@@ -120,6 +120,7 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI](plan/web-panel-php-js-over-cli.md) — **в работе** (`status: in_progress`, 2026-12-07; влит из master, перенесён из плоского `demo/plan/` в проект `todoc`).
 - [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [BUG-086](bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md), [BUG-087](bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md) — исправлены.
 - [Аудит плана против связанных и реализованных планов: `derived_from` в графе, коллизии и `todoc plan audit`](plan/plan-audit-implementation.md) — **в работе** (`status: active`, 2026-12-05): read-only команда собирает связанные планы и идеи по фазам, коллизии файлов с реализованными планами, дрейф якорей и битые ссылки; слияние JSON-зеркал с md, `derived_from` как ребро графа, `done_collisions` в `plan portfolio`. Покрывает идею [plan-audit-consistency](ideas/plan-audit-consistency.md).
+- [Слаг вместо номера: идентификаторы без столкновений](plan/slug-ids-instead-of-numbers.md) — **к исполнению** (`status: active`, 2026-12-09): по [багу про параллельные ветки](bugs/bug-125-parallel-branches-collide-bug-numbers.md) и [ADR про слаг](adr/adr-slug-identity.md). Идентификатор — слаг (`bug-<слаг>`, `adr-<слаг>`); миграция 137 баг-репортов и 19 ADR с таблицей `legacy_id`; внешние ссылки на пункты — по якорю; сгенерированное — `-merge` и пересборка после слияния; склейка дублей — фаза 5. 15 задач, 0 выполнено.
 - [Кроссплатформенный фикс остатка багов Windows: POSIX-пути, кодировка, line endings](plan/cross-platform-remaining-bugs-fix.md) — **в работе** (`status: active`, 2026-12-05): закрытие BUG-023/032/034 без изменения поведения на Linux — `as_posix`-пути в движке, posix-only тесты, `bootstrap.sh`/ps1-харнесс.
 - [Документирование софта: типовой профиль](archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md) — **исполнена волна 1** (задачи 1–7: dir_types flows/reports/specs/changes, entity flow/rule/incident/release/task-snapshot/change, doc_types flow-doc/spec-doc/task-report/release-note + промпты, relation belongs_to/affects/fixes/blocked_by, пилот «оформление заказа», 5 скилов документирования) **и волна 2** (задачи 8–10: api-endpoint/domain-event/bounded-context/slo/dependency + depends_on, api-contract/runbook/postmortem + contracts/ops, событийный срез пилота). Он же gate задач 6/8 [entity-catalog](archive/plan/entity-catalog-implementation.md) — gate закрыт (З6/З8 исполнены). fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
 - [Конфиг папок](archive/plan/folder-config-implementation.md) — **исполнен** (38/38): `folder.*`, `folder_meta`, `docs suggest`, буст search. fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
@@ -416,6 +417,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [ADR-0017: Тонкий CLI-транспорт, логика в слое приложения](adr/0017-thin-cli-transport.md)
 - [ADR-0018: Устаревшие формы CLI — канон и синоним с предупреждением](adr/0018-deprecated-synonyms.md)
 - [ADR-0019: Python SDK — аддитивная плоскость поверх тех же use-case](adr/0019-python-sdk-plane.md)
+- [ADR: идентификатор документа — слаг, а не порядковый номер](adr/adr-slug-identity.md) — первый ADR без номера
 
 ## Карточки конкурентов
 
