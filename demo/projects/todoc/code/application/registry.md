@@ -4,11 +4,11 @@ title: "Модуль todoc.application.registry"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-registry.json#/facts@sha256:ed2ec3a684f5e59f80f9558d79905bc82893c38b7c02f59bc5744de841a92185"]
+derived_from: ["projects/todoc/records/code_modules/application-registry.json#/facts@sha256:62c245654e202155cc3d48830bcbcc6de9a2b28427dcc74cd4c0927bc5f083c2"]
 ---
 
 # Модуль `todoc.application.registry`

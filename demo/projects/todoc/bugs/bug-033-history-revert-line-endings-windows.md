@@ -4,10 +4,10 @@ title: "BUG-033: History revert не сохраняет line endings (CRLF на 
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [bugs, bug-report, history, line-endings]
 bug_id: BUG-033
-status: open
+status: fixed
 severity: major
 agent_impact: friction
 tokens_extra_est: 1000
@@ -87,3 +87,15 @@ def atomic_write(path: Path, content: str) -> None:
 - Связан с BUG-028 (Windows runtime контракт).
 - Поиск перед созданием: `--type bug_report --query history` → BUG-012 (git status), BUG-026 (doctor), `--query revert` → 0, `--query line` → BUG-004/005/018.
 - `objects.py` уже работает с байтами корректно — проблема в `atomic_write` / текстовой записи.
+
+## Закрытие
+
+- 2026-12-05, аудит-проверка: **баг адресован неверно**, статус `fixed`.
+  Продакшен-путь байт-точен: на CRLF-файле `revert_plan` возвращает контент с
+  `\r\n` (без `\r\r\n`), `atomic_write` пишет байты как есть
+  (`src/todoc/adapters/filesystem/scanner.py:58-72`, `fsync`+`wb`) →
+  `prod_write_bytes_equal True`. Заявленное `\r\r\n` возникает только в самом
+  тесте `tests/unit/test_history.py:189`, который пишет через
+  `doc.write_text(...)` без `newline=""`; на Windows текстовый режим даёт
+  двойной CR. Это дефект теста/платформы, не engine. Остаточная Windows-хрупкость
+  тестов отслеживается в BUG-034. Закрыто на `1a2d5bc`.

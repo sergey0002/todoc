@@ -4,10 +4,10 @@ title: "BUG-030: UnicodeEncodeError на Windows при выводе JSON/table 
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [bugs, bug-report, windows, unicode]
 bug_id: BUG-030
-status: open
+status: fixed
 severity: major
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 1500
@@ -108,3 +108,14 @@ else:
 - Связан с BUG-023 (CLI недоступен из харнесса без venv/entrypoint) — фикс кодировки нужен для работы entrypoint.
 - Не затрагивает `--out` (файл пишется в UTF-8 корректно, см. `envelope.py:40-41`).
 - Поиск перед созданием: `--type bug_report --query unicode` → BUG-010 (unicode-escape в location), `--query stdout` → BUG-013/026/028, `--query charmap` → 0.
+
+## Закрытие
+
+- 2026-12-05, аудит-проверка: **симптом не воспроизводится**, статус `fixed`.
+  `cli.main()` вызывает `_configure_utf8_stdio()` (`src/todoc/cli.py:6671,6690`),
+  которая делает `reconfigure(encoding="utf-8", errors="replace")` для stdout/stderr.
+  Прогон с принудительным cp1251:
+  `PYTHONIOENCODING=cp1251 .venv/bin/python -m todoc docs list … --fields id,title`
+  → `exit=0`, корректный JSON с кириллицей. Указанных в репорте строк
+  `envelope.py:43/60` как мест падения уже нет. Фикс пришёл коммитом `bdd4562`
+  (2026-11-29), после даты репорта. Закрыто на `1a2d5bc`.

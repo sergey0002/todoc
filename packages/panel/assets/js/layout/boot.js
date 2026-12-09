@@ -7,6 +7,7 @@ import { TabRegistry } from '../engine/tabs.js';
 import { Accordion } from '../engine/accordion.js';
 import { Topbar } from './topbar.js';
 import { renderView } from '../views/fallback.js';
+import { mountResizers } from './split.js';
 
 const SLOT_LAYOUT = [
   ['top', 'topbar-slot'],
@@ -98,6 +99,8 @@ async function boot() {
     await renderCenter();
   });
   await renderCenter();
+  // W11: перетаскиваемые границы панелей (left/center/right, bottom) с сохранением
+  mountResizers(document.querySelector('main.ide'));
 }
 
 /** Слоты: left/bottom — аккордеоны, right — таб-контейнер (T7); плоский список. */
@@ -160,7 +163,9 @@ function renderTabSlot(registry, slots, slot, tabs, errors = []) {
   renderBody();
 }
 
-/** Левый/нижний слот — аккордеон секций (как в W3). */
+/** Левый слот: вкладки-контейнеры (kind=accordion) рисуются общим вертикальным
+ *  аккордеоном views/accordion.js (D9, T3.5) — инлайн-спойлеры, один открытым;
+ *  прочие вкладки — прежний плоский список детей. */
 function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
   const host = slots.get(slot);
   if (!host) return;
@@ -169,27 +174,32 @@ function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
     host.replaceChildren(errors.length > 0 ? errorBox(errors) : document.createTextNode(''));
     return;
   }
-    const sections = inSlot.map((tab) => ({
-      id: tab.id,
-      title: tab.title,
-      badge: tab.children?.length ? String(tab.children.length) : '',
+  host.replaceChildren();
+  for (const tab of inSlot) {
+    if (tab.kind === 'accordion') {
+      const title = document.createElement('div');
+      title.className = 'slot-title';
+      title.textContent = tab.title ?? tab.id;
+      host.append(title);
+      renderView(host, tab, registry).catch((cause) => {
+        const error = document.createElement('div');
+        error.className = 'view-error';
+        error.textContent = `Вкладка ${tab.id}: ${cause?.message ?? cause}`;
+        host.append(error);
+      });
+      continue;
+    }
+    const sections = inSlot.map((item) => ({
+      id: item.id,
+      title: item.title,
+      badge: item.children?.length ? String(item.children.length) : '',
       content: document.createDocumentFragment(),
     }));
-    const openIds = registry.openSections instanceof Set ? [...registry.openSections] : [inSlot[0]?.id].filter(Boolean);
-    registry.openSections = new Set(openIds);
-    new Accordion(host, sections, {
-      multiple: true,
-      open: openIds,
-      onToggle: (id, open) => {
-        if (open) registry.openSections.add(id);
-        else registry.openSections.delete(id);
-        if (registry.tabs.has(id)) registry.select(id);
-      },
-    });
-    for (const tab of inSlot) {
-      const childHost = host.querySelector(`[data-section="${tab.id}"] .accordion__body`);
+    new Accordion(host, sections, { multiple: false });
+    for (const item of inSlot) {
+      const childHost = host.querySelector(`[data-section="${item.id}"] .accordion__body`);
       if (!childHost) continue;
-      const children = tab.children ?? [];
+      const children = item.children ?? [];
       if (children.length === 0) continue;
       const list = document.createElement('div');
       list.className = 'tab-children';
@@ -203,6 +213,7 @@ function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
       }
       childHost.append(list);
     }
+  }
 }
 
 function errorBox(errors) {

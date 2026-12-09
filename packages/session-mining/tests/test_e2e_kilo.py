@@ -85,7 +85,7 @@ def test_export_file_matches_store(cli: Runner, workspace: Path, kilo_db: Path) 
 
 
 def test_store_untouched_and_parse_deterministic(cli: Runner, workspace: Path, kilo_db: Path) -> None:
-    """The store is read from a copy (same hash after the run); a second parse gives the same bytes."""
+    """The store stays untouched (opened read-only in place); a second parse gives the same bytes."""
     before = hashlib.sha256(kilo_db.read_bytes()).hexdigest()
     env = {"KILO_DB": str(kilo_db)}
     folder = workspace / "out" / KILO_SESSION

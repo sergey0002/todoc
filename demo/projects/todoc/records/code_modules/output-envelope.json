@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/output/envelope.py",
     "loc": 141,
-    "sha256": "sha256:92968ce7b29b0feb58d868da0987b304d5a0c2d67a5868a86f7067c437686434",
+    "sha256": "sha256:53036bcdb64d7bb54799e9de2d2567ae68260d7b2e09c18e516c3e22570e9bf1",
     "public_symbols": [
       "Envelope",
       "emit",

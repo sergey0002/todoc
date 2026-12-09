@@ -1,0 +1,133 @@
+/** Перетаскиваемые границы панелей (W11, запрос владельца): правая кромка левой
+ *  панели меняет ширину левой, левая кромка правой — ширину правой, верхняя
+ *  кромка нижнего ряда — высоту низа. Значения — инлайн grid-template у .ide
+ *  (CSS остаётся дефолтом), сохраняются в localStorage.
+ *
+ *  Хэндлы — role="separator" поверх зазора грида; позиция пересчитывается по
+ *  rect центрального слота (мы сами меняем грид — знаем, когда пересчитать).
+ */
+
+const KEY = 'panel.splits.v1';
+const MIN_LEFT = 160; // px
+const MIN_RIGHT = 180;
+const MIN_BOTTOM = 60;
+const MAX_BOTTOM_FRAC = 0.55;
+
+export function mountResizers(ide) {
+  if (!ide) return;
+  const restore = readSplits();
+  if (restore) applySplits(ide, restore, false);
+
+  const make = (axis) => {
+    const handle = document.createElement('div');
+    handle.className = `split-handle split-handle--${axis}`;
+    handle.setAttribute('role', 'separator');
+    handle.title = 'Потяните, чтобы изменить размер панелей';
+    ide.append(handle);
+    return handle;
+  };
+  const left = make('v');
+  const right = make('v');
+  const bottom = make('h');
+
+  const reposition = () => {
+    const center = ide.querySelector('[data-slot="center"]');
+    if (!center) return;
+    const c = center.getBoundingClientRect();
+    const box = ide.getBoundingClientRect();
+    left.style.left = `${c.left - box.left - 6}px`;
+    right.style.left = `${c.right - box.left - 1}px`;
+    bottom.style.top = `${c.bottom - box.top - 6}px`;
+  };
+
+  left.addEventListener('pointerdown', (e) => drag(e, 'v', (event) => {
+    const box = ide.getBoundingClientRect();
+    const width = Math.min(Math.max(event.clientX - box.left, MIN_LEFT), box.width - MIN_RIGHT - 320);
+    applySplits(ide, { ...readSplits(), left: width / box.width }, true);
+    reposition();
+  }));
+  right.addEventListener('pointerdown', (e) => drag(e, 'v', (event) => {
+    const box = ide.getBoundingClientRect();
+    const width = Math.min(Math.max(box.right - event.clientX, MIN_RIGHT), box.width - MIN_LEFT - 320);
+    applySplits(ide, { ...readSplits(), right: width / box.width }, true);
+    reposition();
+  }));
+  bottom.addEventListener('pointerdown', (e) => drag(e, 'h', (event) => {
+    const box = ide.getBoundingClientRect();
+    const center = ide.querySelector('[data-slot="center"]');
+    const rowsBottom = Math.min(Math.max(box.bottom - event.clientY, MIN_BOTTOM), box.height * MAX_BOTTOM_FRAC);
+    applySplits(ide, { ...readSplits(), bottom: rowsBottom }, true);
+    void center;
+    reposition();
+  }));
+
+  window.addEventListener('resize', reposition);
+  requestAnimationFrame(reposition);
+  return { reposition };
+}
+
+function drag(event, axis, onMove) {
+  event.preventDefault();
+  const handle = event.currentTarget;
+  try {
+    handle.setPointerCapture(event.pointerId);
+  } catch {
+    /* jsdom/старые браузеры — без capture drag работает в окне */
+  }
+  handle.classList.add('split-handle--active');
+  const move = (e) => onMove(e);
+  const up = () => {
+    handle.classList.remove('split-handle--active');
+    handle.removeEventListener('pointermove', move);
+    handle.removeEventListener('pointerup', up);
+    handle.removeEventListener('pointercancel', up);
+  };
+  handle.addEventListener('pointermove', move);
+  handle.addEventListener('pointerup', up);
+  handle.addEventListener('pointercancel', up);
+}
+
+/** Применяет доли к .ide: колонки left/center/right (в долях ширины) и
+ *  нижний ряд (в px). Обязательно 4 трека — areas-строки грида 4-колоночные
+ *  (инвариант css_gate), центр занимает средние два поровну. */
+/** Применение долей — экспорт для тестов (jsdom без layout). */
+export function applySplits(ide, splits, persist) {
+  const style = ide.style;
+  if (splits.left === undefined && splits.right === undefined && splits.bottom === undefined) return;
+  if (splits.left !== undefined && !Number.isFinite(splits.left)) return;
+  if (splits.right !== undefined && !Number.isFinite(splits.right)) return;
+  if (splits.bottom !== undefined && !Number.isFinite(splits.bottom)) return;
+  if (splits.left && splits.right) {
+    const left = Math.min(Math.max(splits.left, 0.1), 0.45);
+    const right = Math.min(Math.max(splits.right, 0.1), 0.45);
+    const center = Math.max(1 - left - right, 0.2);
+    style.gridTemplateColumns = `${(left * 100).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(right * 100).toFixed(2)}fr`;
+  } else if (splits.left) {
+    style.gridTemplateColumns = `${(splits.left * 100).toFixed(2)}fr 1fr 1fr`;
+  } else if (splits.right) {
+    style.gridTemplateColumns = `1fr 1fr ${(splits.right * 100).toFixed(2)}fr`;
+  }
+  if (splits.bottom) {
+    style.gridTemplateRows = `auto 1fr ${Math.round(splits.bottom)}px`;
+  }
+  if (persist) {
+    try {
+      const storage = globalThis.window?.localStorage ?? null;
+      storage?.setItem(KEY, JSON.stringify({ ...readSplits(), ...splits }));
+    } catch {
+      /* приватный режим — без сохранения */
+    }
+  }
+}
+
+function readSplits() {
+  try {
+    const storage = globalThis.window?.localStorage ?? null;
+    const raw = storage?.getItem(KEY) ?? null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}

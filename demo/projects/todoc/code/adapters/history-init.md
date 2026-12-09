@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.history.__init__"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-history-init.json#/facts@sha256:9a5d906d9d8a88d965447479d571cb1154751d75e22b615d7f2cf2b782ff06e1"]
+derived_from: ["projects/todoc/records/code_modules/adapters-history-init.json#/facts@sha256:6e728ebc05d504a5b7db60577318433f85feadd3df35346a0b3b09e61550bee3"]
 ---
 
 # Модуль `todoc.adapters.history.__init__`

@@ -205,6 +205,7 @@
       "tests/cli/test_archive_and_dir_type_docs.py",
       "tests/cli/test_archive_records_and_guidance.py",
       "tests/cli/test_bugfixes.py",
+      "tests/cli/test_change_paths_posix.py",
       "tests/cli/test_cli.py",
       "tests/cli/test_cli_action_log_intercept.py",
       "tests/cli/test_cli_changes.py",

@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/errors.json#/facts@sha256:29720a4b9898d6e651e41b79de1a0c1620bf89fe68f23f036a67bcec1b970825"]
+derived_from: ["projects/todoc/records/code_modules/errors.json#/facts@sha256:98fe2d27da03cf5c2ef920f5822ae087f58fa69f6ee338b6725b6ddf4802b714"]
 ---
 
 # Модуль `todoc.errors`

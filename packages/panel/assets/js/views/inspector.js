@@ -123,7 +123,8 @@ function nextActionsSection(actions, hostBox) {
     return box;
   }
   for (const action of actions) {
-    const label = String(action?.command ?? action?.label ?? JSON.stringify(action));
+    const argvText = Array.isArray(action?.argv) ? action.argv.filter((part) => part !== 'todoc').join(' ') : null;
+    const label = String(action?.command ?? action?.label ?? argvText ?? JSON.stringify(action));
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'next-action';

@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:eb5b0cc76412efcf95b73f365467b0ac9582c8545d4a46da79c74f6de90544b5"]
+derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:995be99232955e6d82bede088a3d4068c778f47d429bf0724561b6e4081c2ddc"]
 ---
 
 # Модуль `todoc.config`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:eb
 
 Загрузка конфигурации датасета и переносимый `init`: `dataset.json`, правила, каркасы типов.
 
-Файл `src/todoc/config.py` (строк кода: 377), слой `root`.
+Файл `src/todoc/config.py` (строк кода: 337), слой `root`.
 
 ## Устройство
 
@@ -37,9 +37,6 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:eb
 
 - `init` создаёт только `.todoc/` и не сканирует и не двигает данные.
 - `init` по умолчанию — предпросмотр.
-- `init` пишет в описатели зарезервированных видов папок `allowed_doc_types` из `DEFAULT_ALLOWED_DOC_TYPES`; вид без списка не ограничен.
-- Волна 18: `init` добавляет правила `default-plan-folder` (папка с одноимённым главным планом → `plan_folder`), `default-tasks` (`tasks/` → `tasks`, без списка) и `default-agents` (`**/harness/agents` → `agents`, только `agent_role`).
-- Волна 19 (AD-27): правило `default-contexts` (`contexts/` → `contexts`, только `task_context`) — контекст-пакеты вне папки плана.
 
 ## Подводные камни
 
@@ -54,5 +51,5 @@ derived_from: ["projects/todoc/records/code_modules/config.json#/facts@sha256:eb
 - Запись: [`code_module:todoc-config`](../../records/code_modules/config.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
 - Используется в: [`todoc.application.queues`](../../code/application/queues.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
-- Тесты: `tests/cli/test_cli.py`, `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_extra.py`, `tests/cli/test_cli_placement.py`, `tests/cli/test_cli_project.py`, `tests/cli/test_cli_queues.py`, `tests/cli/test_disabled_selection.py`, `tests/cli/test_flows_cli.py`, `tests/cli/test_folderize_cli.py`, `tests/cli/test_project_init_layout_switch.py`, `tests/cli/test_records_create_path.py`, `tests/cli/test_relations_search_cli.py`, `tests/cli/test_tree_cli.py`, `tests/cli/test_unified_failures.py`, `tests/cli/test_validate_skill_package.py`, `tests/integration/test_queue_lifecycle.py`, `tests/unit/test_action_log_config.py`, `tests/unit/test_action_log_metrics.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_demo_todocignore.py`, `tests/unit/test_folderize.py`, `tests/unit/test_migrate.py`, `tests/unit/test_move.py`, `tests/unit/test_project_rules.py`, `tests/unit/test_project_scope.py`, `tests/unit/test_queue_builder_skill.py`, `tests/unit/test_records_within.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_scope_next_actions.py`, `tests/unit/test_search_write.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`.
+- Тесты: `tests/cli/test_cli.py`, `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_extra.py`, `tests/cli/test_cli_project.py`, `tests/cli/test_cli_queues.py`, `tests/cli/test_disabled_selection.py`, `tests/cli/test_flows_cli.py`, `tests/cli/test_folderize_cli.py`, `tests/cli/test_project_init_layout_switch.py`, `tests/cli/test_records_create_path.py`, `tests/cli/test_relations_search_cli.py`, `tests/cli/test_tree_cli.py`, `tests/cli/test_unified_failures.py`, `tests/cli/test_validate_skill_package.py`, `tests/integration/test_queue_lifecycle.py`, `tests/unit/test_action_log_config.py`, `tests/unit/test_action_log_metrics.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_demo_todocignore.py`, `tests/unit/test_folderize.py`, `tests/unit/test_migrate.py`, `tests/unit/test_move.py`, `tests/unit/test_project_rules.py`, `tests/unit/test_project_scope.py`, `tests/unit/test_queue_builder_skill.py`, `tests/unit/test_records_within.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_scope_next_actions.py`, `tests/unit/test_search_write.py`, `tests/unit/test_skills_usecases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

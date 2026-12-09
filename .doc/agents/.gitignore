@@ -1,0 +1,10 @@
+# Reusable scripts/configs/docs are versioned; installed tools and data are not.
+node_modules/
+__pycache__/
+*.pyc
+
+# MCP: секреты, установленные venv/node_modules, локальные артефакты
+mcp/mcp.env
+mcp/venv/
+mcp/node_modules/
+mcp/artifacts/

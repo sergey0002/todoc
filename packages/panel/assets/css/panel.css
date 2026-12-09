@@ -66,7 +66,7 @@ body {
   grid-template:
     "top top top top" auto
     "left center center right" 1fr
-    ". bottom ." auto
+    "left bottom bottom right" auto
     / minmax(200px, 24%) 1fr minmax(220px, 22%) auto;
   gap: var(--sp-2);
   height: 100vh;
@@ -686,3 +686,52 @@ body {
 .guidance__next-label { font-size: 11px; color: var(--text-dim); }
 .guidance__next { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
 .guidance__next-item code { font-size: 11px; }
+
+/* --- T3.5: вертикальный аккордеон слотов (инлайн-спойлеры, ленивые секции) --- */
+.slot-title {
+  font-size: 12px;
+  color: var(--text-dim);
+  padding: var(--sp-1) var(--sp-2) 0;
+  letter-spacing: 0.02em;
+}
+.accordion-nested { display: grid; gap: var(--sp-1); }
+.accordion-nested .accordion__body { padding: 0 var(--sp-2) var(--sp-2) var(--sp-4); }
+.accordion__loading { font-size: 12px; padding: var(--sp-1) 0; }
+.accordion-nested .types-view__row { padding-left: var(--sp-2); }
+
+
+/* --- W11: перетаскиваемые границы панелей --- */
+.ide { position: relative; }
+.split-handle { position: absolute; z-index: 30; border-radius: 4px; touch-action: none; }
+.split-handle--v { width: 10px; top: 40px; bottom: 0; cursor: col-resize; }
+.split-handle--h { height: 10px; left: 0; right: 0; cursor: row-resize; }
+.split-handle:hover { background: rgb(127 156 255 / 0.25); }
+.split-handle--active { background: rgb(127 156 255 / 0.45); }
+
+/* --- W11: виды левых панелей --- */
+.skills-view__group { display: grid; gap: 2px; }
+.skills-view__body { padding: 0 var(--sp-2) var(--sp-2) var(--sp-4); }
+.skills-view__content {
+  margin: 0;
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-1);
+  background: var(--surface-2);
+  font-size: 11px;
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.flows-view__body { padding: 0 var(--sp-2) var(--sp-2) var(--sp-4); display: grid; gap: var(--sp-2); }
+.flows-view__step { display: grid; gap: 2px; font-size: 12px; }
+.queues-view__row, .tags-view__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: 3px var(--sp-2);
+  border-radius: var(--radius-1);
+  font-size: 13px;
+}
+.tags-view__row { border: none; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; width: 100%; }
+.tags-view__row:hover { background: var(--surface-2); }

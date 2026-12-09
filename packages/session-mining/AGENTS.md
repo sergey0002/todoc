@@ -11,7 +11,7 @@ Rules for agents working inside this package directory.
   files inside it.
 - Test fixtures are copies under `tests/fixtures/` (the Kilo DDL and rows were dumped from a real
   Kilo Code 7.8.40 store); tests never read files of the host repository or a real harness store.
-- The package never writes to a harness store: drivers copy the store to a temporary folder first.
+- The package never writes to a harness store: drivers open the store read-only in place (`file:...?mode=ro` + `PRAGMA query_only`) and fall back to a temporary copy only when read-only opening fails (a WAL store without a readable `-shm`).
 
 ## Local gates
 

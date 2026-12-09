@@ -29,6 +29,7 @@
       "code_module:todoc-typing-system-prompts"
     ],
     "test_files": [
+      "tests/cli/test_change_paths_posix.py",
       "tests/cli/test_cli.py",
       "tests/cli/test_cli_context_for.py",
       "tests/cli/test_cli_docs_move.py",

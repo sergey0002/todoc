@@ -16,6 +16,7 @@
       "tests/unit/test_context.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_history.py",
+      "tests/unit/test_journal_newline.py",
       "tests/unit/test_records_undo.py",
       "tests/unit/test_storage_contracts.py",
       "tests/unit/test_temporal.py"

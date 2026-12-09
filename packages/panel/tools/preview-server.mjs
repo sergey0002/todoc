@@ -57,6 +57,28 @@ let tokenSeq = 0;
 const pendingMutations = new Map();
 
 function expectedCommand(argv) {
+  // plan apply повторяет команду из сохранённого плана (D14): конверт несёт
+  // meta.command повторённой команды — сверяем с планом, а не с «plan apply».
+  if (argv[0] === 'plan' && argv[1] === 'apply') {
+    const idx = argv.indexOf('--plan-file');
+    const planFile = idx >= 0 ? argv[idx + 1] : null;
+    if (typeof planFile === 'string' && planFile !== '') {
+      try {
+        const plan = JSON.parse(readFileSync(planFile, 'utf8'));
+        const replay = Array.isArray(plan.argv) ? plan.argv : [];
+        const tokens = [];
+        for (const token of replay) {
+          if (typeof token !== 'string') break;
+          if (token.startsWith('-')) break;
+          tokens.push(token);
+        }
+        if (tokens.length > 0) return tokens.join(' ');
+        if (typeof plan.command === 'string' && plan.command !== '') return plan.command;
+      } catch {
+        /* план не читается — останется базовое имя, mismatch честно покажет */
+      }
+    }
+  }
   const tokens = [];
   for (const token of argv) {
     if (token.startsWith('-')) break;
@@ -137,6 +159,52 @@ function cliRun(argv, { window: useWindow = false } = {}) {
     envelope.panel = { ...(envelope.panel ?? {}), exit_code: result.status ?? null };
   }
   recordCall(full, useWindow, durationMs, null, envelope);
+  return envelope;
+}
+
+/* ── Кэш ответов чтений + fresh (план cli-freshness, зеркало PHP CliBridge/Cache) ── */
+
+const responseCache = new Map(); // key (digest+argv) → envelope, как PHP Cache
+const CACHE_CAP = 200;
+let freshMode = false; // fresh=1 в query текущего запроса — обход кэша чтений (B1)
+let lastCacheStatus = 'off'; // off | bypassed | miss | hit — уходит в panel.cache
+
+function cacheKey(full) {
+  const status = cliRun(['index', 'status'], { window: false });
+  const datasets = status?.data?.result?.datasets;
+  const digest = Array.isArray(datasets)
+    ? (datasets.find((entry) => entry?.current === true)?.corpus_digest ?? datasets[0]?.corpus_digest)
+    : null;
+  if (typeof digest !== 'string' || digest === '') return null;
+  return `${digest}\u0000${JSON.stringify(full)}`;
+}
+
+/** Мост-обёртка над cliRun: кэш чтений по (digest, argv) + статусы panel.cache. */
+function bridgeRun(argv, { window: useWindow = false, cache: useCache = true } = {}) {
+  const isMutation = argv.includes('--apply') || argv.includes('--preview');
+  if (freshMode) useCache = false; // query fresh=1 — обход кэша чтений (B1)
+  if (!useCache || isMutation) lastCacheStatus = 'bypassed';
+  else lastCacheStatus = 'miss';
+  const full = [CLI, ...argv, '--root', ROOT, '--output', 'json'];
+  if (useWindow && PROJECT) full.push('--project', PROJECT);
+  const key = lastCacheStatus === 'miss' ? cacheKey(full) : null;
+  if (key !== null) {
+    const hit = responseCache.get(key);
+    if (hit !== undefined) {
+      lastCacheStatus = 'hit';
+      return { ...hit, panel: { ...(hit.panel ?? {}), cache: 'hit' } };
+    }
+  }
+  const envelope = cliRun(argv, { window: useWindow });
+  envelope.panel = { ...(envelope.panel ?? {}), window: useWindow, cache: lastCacheStatus };
+  if (isMutation) {
+    responseCache.clear();
+  } else if (key !== null && envelope.ok === true) {
+    responseCache.set(key, envelope);
+    while (responseCache.size > CACHE_CAP) {
+      responseCache.delete(responseCache.keys().next().value);
+    }
+  }
   return envelope;
 }
 
@@ -249,6 +317,7 @@ const wrap = (result) => ({
   schema_version: 2,
   ok: true,
   data: { meta: { command: result.command }, result },
+  panel: { cache: lastCacheStatus },
   diagnostics: [],
   next_actions: [],
   guidance: { profile: 'ru', mode: 'compact', items: [] },
@@ -266,12 +335,12 @@ function listEnvelope(argv, query, useWindow, command) {
   const argvFull = [...argv, '--limit', /^\d+$/.test(query.get('limit') ?? '') ? String(parseInt(query.get('limit'), 10)) : '50'];
   const cursor = query.get('cursor');
   if (cursor) argvFull.push('--cursor', cursor);
-  const envelope = cliRun(argvFull, { window: useWindow });
+  const envelope = bridgeRun(argvFull, { window: useWindow });
   return wrap({ command, ...(envelope.data ?? {}) });
 }
 
 function metaEnvelope() {
-  const status = cliRun(['index', 'status'], { window: false });
+  const status = bridgeRun(['index', 'status'], { window: false });
   const datasets = status?.data?.result?.datasets;
   const digest = Array.isArray(datasets)
     ? (datasets.find((entry) => entry?.current === true)?.corpus_digest ?? datasets[0]?.corpus_digest)
@@ -284,6 +353,7 @@ function metaEnvelope() {
     readonly: READONLY,
     todoc_version: null,
     corpus_digest: typeof digest === 'string' ? digest : null,
+    cache: lastCacheStatus,
   });
 }
 
@@ -294,7 +364,7 @@ function typesEnvelope(query) {
   for (const kind of kinds) {
     const argv = ['types', 'list', '--kind', kind, '--limit', '1000'];
     if (cursor) argv.push('--cursor', cursor);
-    const envelope = cliRun(argv, { window: false });
+    const envelope = bridgeRun(argv, { window: false });
     const items = envelope?.data?.result?.items;
     lists[kind] = Array.isArray(items) ? items : [];
   }
@@ -306,7 +376,7 @@ function typesEnvelope(query) {
 }
 
 function countByType(argv, field) {
-  const envelope = cliRun([...argv, '--limit', '1000'], { window: true });
+  const envelope = bridgeRun([...argv, '--limit', '1000'], { window: true });
   const items = envelope?.data?.result?.items;
   if (!Array.isArray(items)) return {};
   const counts = {};
@@ -319,7 +389,7 @@ function countByType(argv, field) {
 }
 
 function projectsEnvelope() {
-  const envelope = cliRun(['project', 'list'], { window: false });
+  const envelope = bridgeRun(['project', 'list'], { window: false });
   const items = envelope?.data?.result?.items;
   return wrap({ command: 'panel.projects', items: Array.isArray(items) ? items : [] });
 }
@@ -336,7 +406,7 @@ function documentsEnvelope(query) {
 
 function documentEnvelope(query) {
   const id = requireParam(query, 'id');
-  const envelope = cliRun(['docs', 'read', '--id', id], { window: true });
+  const envelope = bridgeRun(['docs', 'read', '--id', id], { window: true });
   return wrap({ command: 'panel.document', ...(envelope.data ?? {}) });
 }
 
@@ -349,7 +419,7 @@ function recordsEnvelope(query) {
 
 function recordEnvelope(query) {
   const id = requireParam(query, 'id');
-  const envelope = cliRun(['records', 'read', '--id', id], { window: true });
+  const envelope = bridgeRun(['records', 'read', '--id', id], { window: true });
   return wrap({ command: 'panel.record', ...(envelope.data ?? {}) });
 }
 
@@ -373,7 +443,7 @@ function nodeKindFromId(id) {
 }
 
 function relationTypeUi() {
-  const envelope = cliRun(['types', 'list', '--kind', 'relation_type', '--limit', '1000'], { window: false });
+  const envelope = bridgeRun(['types', 'list', '--kind', 'relation_type', '--limit', '1000'], { window: false });
   const items = envelope?.data?.result?.items;
   if (!Array.isArray(items)) return {};
   const ui = {};
@@ -394,7 +464,7 @@ function relationsGraphEnvelope(query) {
   const from = requireParam(query, 'from');
   const depthRaw = query.get('depth');
   const depth = /^\d+$/.test(depthRaw ?? '') ? Math.max(1, Math.min(3, parseInt(depthRaw, 10))) : 2;
-  const envelope = cliRun(['relations', 'graph', '--from', from, '--depth', String(depth), '--limit', '1000'], { window: true });
+  const envelope = bridgeRun(['relations', 'graph', '--from', from, '--depth', String(depth), '--limit', '1000'], { window: true });
   const result = envelope?.data?.result ?? {};
   const rawNodes = Array.isArray(result.nodes) ? result.nodes : [];
   const rawEdges = Array.isArray(result.edges) ? result.edges : [];
@@ -474,7 +544,7 @@ function showEnvelope(query) {
   const argv = ['show'];
   if (rev) argv.push(rev);
   argv.push('--path', filePath);
-  const envelope = cliRun(argv, { window: false });
+  const envelope = bridgeRun(argv, { window: false });
   return wrap({ command: 'panel.show', ...(envelope.data ?? {}) });
 }
 
@@ -488,7 +558,7 @@ function diffEnvelope(query) {
     if (revB) argv.push(revB);
   }
   argv.push('--path', filePath);
-  const envelope = cliRun(argv, { window: false });
+  const envelope = bridgeRun(argv, { window: false });
   return wrap({ command: 'panel.diff', ...(envelope.data ?? {}) });
 }
 
@@ -496,10 +566,10 @@ function diffEnvelope(query) {
 
 function inspectorEnvelope(query) {
   const id = requireParam(query, 'id');
-  const meta = cliRun(['docs', 'read', '--id', id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'], { window: true });
+  const meta = bridgeRun(['docs', 'read', '--id', id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'], { window: true });
   const metaResult = meta?.data?.result ?? {};
   const entityPath = typeof metaResult.path === 'string' ? metaResult.path : '';
-  const graph = cliRun(['relations', 'graph', '--from', id, '--depth', '1', '--limit', '1000'], { window: true });
+  const graph = bridgeRun(['relations', 'graph', '--from', id, '--depth', '1', '--limit', '1000'], { window: true });
   const graphResult = graph?.data?.result ?? {};
   const mentions = [];
   const neighbors = [];
@@ -512,7 +582,7 @@ function inspectorEnvelope(query) {
   }
   let drifts = [];
   if (entityPath !== '') {
-    const stale = cliRun(['stale', '--path', entityPath, '--limit', '100'], { window: true });
+    const stale = bridgeRun(['stale', '--path', entityPath, '--limit', '100'], { window: true });
     const items = stale?.data?.result?.items;
     drifts = Array.isArray(items) ? items.filter((item) => item && typeof item === 'object') : [];
   }
@@ -540,8 +610,8 @@ function callsEnvelope() {
 }
 
 function diagnosticsEnvelope() {
-  const validate = cliRun(['validate', '--all'], { window: false });
-  const stale = cliRun(['stale', '--limit', '500'], { window: true });
+  const validate = bridgeRun(['validate', '--all'], { window: false });
+  const stale = bridgeRun(['stale', '--limit', '500'], { window: true });
   const manifest = scanTabs();
   return wrap({
     command: 'panel.diagnostics',
@@ -636,7 +706,7 @@ function execEnvelope(body) {
   // --project (генератор парсит help); без флага — окно не передаётся.
   const useWindow = descriptor.window === true && PROJECT !== '';
   const argv = buildOpArgv({ argv: descriptor.argv }, args);
-  return cliRun(argv, { window: useWindow });
+  return bridgeRun(argv, { window: useWindow });
 }
 
 /* ── rpc вкладок: read-операции + двухфазные мутации (D14) ── */
@@ -649,22 +719,29 @@ function writePatchFile(patch) {
 }
 
 function mutateEnvelope(op, params, token) {
+  const expectedHash = typeof params?.['--if-hash'] === 'string' && params['--if-hash'] !== '' ? params['--if-hash'] : null;
+  delete params?.['--if-hash'];
   if (typeof token === 'string' && token !== '') return mutateApply(token);
-  return mutatePreview(buildOpArgv(op, params));
+  return mutatePreview(buildOpArgv(op, params), expectedHash);
 }
 
-function mutatePreview(argv) {
+function mutatePreview(argv, expectedHash = null) {
   if (READONLY) throw new PanelError('panel.readonly', 'Панель в read-only режиме', 403);
+  // CAS (D14): CLI не принимает --if-hash вместе с --save-plan — сверяем на панели.
+  if (expectedHash !== null && !assertFreshHash(argv, expectedHash)) {
+    throw new PanelError('panel.hash_mismatch', 'Хэш сущности изменился — перечитайте документ и повторите правку', 409,
+      'Обзор/редактор покажут актуальный текст; создайте preview заново');
+  }
   const dir = mkdtempSync(path.join(tmpdir(), 'panel-plan-'));
   const planFile = path.join(dir, 'plan.json');
-  const envelope = cliRun([...argv, '--save-plan', planFile], { window: true });
+  const envelope = bridgeRun([...argv, '--save-plan', planFile], { window: true });
   if (envelope?.ok !== true) {
     try { unlinkSafe(planFile); } catch { /* tmp остаётся */ }
     return envelope;
   }
   tokenSeq += 1;
   const token = `mut-${tokenSeq}-${randomBytes(4).toString('hex')}`;
-  pendingMutations.set(token, { planFile });
+  pendingMutations.set(token, { planFile, argv, expectedHash, patchFile: argv.includes('--patch-file') ? argv[argv.indexOf('--patch-file') + 1] : null });
   envelope.panel = { ...(envelope.panel ?? {}), token };
   return envelope;
 }
@@ -674,10 +751,39 @@ function mutateApply(token) {
   const pending = pendingMutations.get(token);
   if (!pending) throw new PanelError('panel.token_unknown', 'Токен не найден или уже применён', 409,
     'Preview одноразовый — пересоздайте его');
-  const envelope = cliRun(['plan', 'apply', '--plan-file', pending.planFile], { window: true });
+  if (pending.expectedHash !== null && !assertFreshHash(pending.argv, pending.expectedHash)) {
+    unlinkSafe(pending.planFile);
+    pendingMutations.delete(token);
+    throw new PanelError('panel.hash_mismatch', 'Хэш сущности изменился между preview и apply — правка не применена', 409,
+      'Перечитайте документ, повторите правку и preview');
+  }
+  const envelope = bridgeRun(['plan', 'apply', '--plan-file', pending.planFile], { window: true });
+  if (pending.patchFile) unlinkSafe(pending.patchFile);
   unlinkSafe(pending.planFile);
   pendingMutations.delete(token);
   return envelope;
+}
+
+function assertFreshHash(argv, expectedHash) {
+  const current = currentEntityHash(argv);
+  return current === null || current === expectedHash;
+}
+
+function currentEntityHash(argv) {
+  const idIndex = argv.indexOf('--id');
+  const id = idIndex >= 0 ? argv[idIndex + 1] : null;
+  if (typeof id !== 'string' || id === '') return null;
+  const readArgv = argv[0] === 'records'
+    ? ['records', 'read', '--id', id]
+    : ['docs', 'read', '--id', id, '--fields', 'hash'];
+  let envelope;
+  try {
+    envelope = bridgeRun(readArgv, { window: true });
+  } catch {
+    return null;
+  }
+  const hash = envelope?.data?.result?.hash;
+  return typeof hash === 'string' && hash !== '' ? hash : null;
 }
 
 function unlinkSafe(file) {
@@ -711,15 +817,19 @@ function rpcEnvelope(body) {
       params['--patch-file'] = patchFile;
     }
     try {
-      return mutateEnvelope(op, params, token);
-    } finally {
+      const envelope = mutateEnvelope(op, params, token);
+      // Патч-файл НЕ удаляем после preview: сохранённый план повторяет argv с
+      // --patch-file, apply перечитывает его. Удалит mutateApply (аудит 2026-12-08).
+      return envelope;
+    } catch (error) {
       if (patchFile) {
         try { unlinkSafe(patchFile); } catch { /* temp */ }
       }
+      throw error;
     }
   }
   const argv = buildOpArgv(op, params);
-  return cliRun(argv, { window: op.window });
+  return bridgeRun(argv, { window: op.window });
 }
 
 /* ── HTTP-обвязка: статика с containment + маршруты ── */
@@ -761,6 +871,7 @@ function sendFile(res, filePath, status = 200) {
   res.writeHead(status, {
     'Content-Type': MIME[path.extname(filePath)] ?? 'application/octet-stream',
     'Content-Length': body.length,
+    'Cache-Control': 'no-cache, must-revalidate',
   });
   res.end(body);
 }
@@ -823,6 +934,7 @@ const GET_ROUTES = {
 async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
   console.log(`[preview] ${req.method} ${url.pathname}${url.search}`);
+  freshMode = ['1', 'true'].includes(url.searchParams.get('fresh'));
   if (!url.pathname.startsWith('/api/')) {
     serveStatic(res, url.pathname);
     return;

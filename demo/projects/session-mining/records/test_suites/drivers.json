@@ -5,7 +5,7 @@
   "title": "packages/session-mining/tests/test_drivers.py",
   "facts": {
     "path": "packages/session-mining/tests/test_drivers.py",
-    "test_count": 9,
+    "test_count": 10,
     "imports_internal": [
       "code_module:session-mining-config",
       "code_module:session-mining-drivers-file",
@@ -13,7 +13,7 @@
       "code_module:session-mining-drivers-kilo",
       "code_module:session-mining-errors"
     ],
-    "sha256": "sha256:dfcd6ea42473cd33ebc3bcafc7649c5e4825be64c7b11b3de2172cc462f5ddb4"
+    "sha256": "sha256:04817727182713d5072d4dce3d268074fd8a24e56f7d9812298d14a020fe0f72"
   },
   "relations": []
 }

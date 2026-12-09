@@ -133,6 +133,65 @@ test('CliBridge+Cache: повторное чтение из кэша, digest п�
     $t->ok(($third['data']['result']['n'] ?? 0) === 4, 'смена digest → пересборка (index status + docs read)');
 });
 
+test('CliBridge: панельный CAS — hash_mismatch на preview и на apply (D14, аудит 2026-12-08)', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::assertFreshHash', 'Panel\Api\CliBridge::currentEntityHash',
+        'Panel\Api\CliBridge::mutatePreview', 'Panel\Api\CliBridge::mutateApply');
+    $tmpRoot = tmpDir('panel-cas-root');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    file_put_contents($tmpRoot . '/.todoc/index/CURRENT.json', '{}');
+    putenv('STUB_MODE=cas');
+    putenv('STUB_HASH=sha256:current1');
+    $bridge = new CliBridge(stubCli(), $tmpRoot, 'todoc', false, 20);
+    // Совпадающий хэш: preview проходит, apply применяет.
+    $preview = $bridge->mutatePreview(['docs', 'edit', '--id', 'doc:home', '--patch-file', $tmpRoot . '/x.patch.json'], 'sha256:current1');
+    $token = $preview['panel']['token'] ?? '';
+    $t->ok($token !== '', 'preview при совпадающем хэше: токен выдан');
+    $applied = $bridge->mutateApply($token);
+    $t->ok(($applied['data']['result']['applied'] ?? false) === true, 'apply при совпадающем хэче применён');
+    // Стало несовпадающим на preview: честный 409.
+    putenv('STUB_HASH=sha256:changed2');
+    $t->throws(fn () => $bridge->mutatePreview(['docs', 'edit', '--id', 'doc:home', '--patch-file', $tmpRoot . '/x.patch.json'], 'sha256:stale'),
+        'panel.hash_mismatch', 'preview при расхождении хэша отклонён');
+    // Расхождение МЕЖДУ preview и apply: токен одноразовый, правка не применена.
+    putenv('STUB_HASH=sha256:current1');
+    $preview2 = $bridge->mutatePreview(['docs', 'edit', '--id', 'doc:home', '--patch-file', $tmpRoot . '/x.patch.json'], 'sha256:current1');
+    putenv('STUB_HASH=sha256:changed2');
+    $t->throws(fn () => $bridge->mutateApply($preview2['panel']['token'] ?? ''), 'panel.hash_mismatch', 'apply при дрейфе хэша отклонён');
+    // Без --id в argv CAS невозможен — честная деградация (проверка не блокирует).
+    putenv('STUB_HASH=sha256:whatever');
+    $preview3 = $bridge->mutatePreview(['docs', 'edit', '--patch-file', $tmpRoot . '/x.patch.json'], 'sha256:any');
+    $t->ok(($preview3['panel']['token'] ?? '') !== '', 'без --id: CAS деградирует честно');
+});
+
+test('CliBridge: статусы кэша panel.cache (off/bypassed/miss/hit) и cacheStatus()', function (T $t): void {
+    $t->covers('Panel\Api\CliBridge::cacheStatus');
+    $tmpRoot = tmpDir('panel-root3');
+    $cacheDir = tmpDir('panel-cache3');
+    @mkdir($tmpRoot . '/.todoc/index', 0777, true);
+    file_put_contents($tmpRoot . '/.todoc/index/CURRENT.json', '{"generation":1}');
+    $counterFile = tmpDir('panel-counter3') . '/counter';
+    putenv('STUB_MODE=counter');
+    putenv('STUB_COUNTER=' . $counterFile);
+    putenv('STUB_DIGEST=d1');
+    // Без Cache → off
+    $bare = new CliBridge(stubCli(), $tmpRoot, '', false, 20);
+    $bareRun = $bare->run(['docs', 'read']);
+    $t->ok(($bareRun['panel']['cache'] ?? '') === 'off', 'без Cache: panel.cache=off');
+    $t->ok($bare->cacheStatus() === 'off', 'cacheStatus()=off');
+    // С Cache: miss → hit → bypassed
+    $bridge = new CliBridge(stubCli(), $tmpRoot, '', false, 20, new Cache($tmpRoot, $cacheDir));
+    $first = $bridge->run(['docs', 'read']);
+    $t->ok(($first['panel']['cache'] ?? '') === 'miss', 'первый вызов: panel.cache=miss');
+    $second = $bridge->run(['docs', 'read']);
+    $t->ok(($second['panel']['cache'] ?? '') === 'hit', 'второй вызов: panel.cache=hit (переопределён в кэш-копии)');
+    $t->ok($bridge->cacheStatus() === 'hit', 'cacheStatus()=hit');
+    $t->ok(counterRead($counterFile) === 3, 'после miss+hit: 3 exec-а (status+read; digest мемоизён по mtime — hit без exec)');
+    $fresh = $bridge->run(['docs', 'read'], ['cache' => false]);
+    $t->ok(($fresh['panel']['cache'] ?? '') === 'bypassed', 'cache=false: panel.cache=bypassed');
+    $t->ok(counterRead($counterFile) === 4, 'bypass: без key-статуса, только read=4');
+    $t->ok($bridge->cacheStatus() === 'bypassed', 'cacheStatus()=bypassed');
+});
+
 test('CliBridge: мутация минует кэш и сбрасывает его', function (T $t): void {
     $tmpRoot = tmpDir('panel-root2');
     $cacheDir = tmpDir('panel-cache2');

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import sys
 
 import pytest
 
@@ -9,6 +10,10 @@ from todoc.adapters.history import journal, objects
 from todoc.adapters.history.backends import EmbeddedBackend, GitBackend, detect_backend, resolve_backend
 from todoc.adapters.history.store import FileHistoryStore
 from todoc.application import history as H
+
+# chmod не ограничивает чтение/удаление на Windows — такие сценарии только POSIX.
+posix_only = pytest.mark.skipif(sys.platform == "win32",
+                                reason="chmod не ограничивает доступ на Windows")
 
 
 @pytest.fixture()
@@ -186,7 +191,7 @@ def test_revert_plan_and_byte_exact_restore(root, doc):
     for index, event in enumerate(events):
         plan = H.revert_plan(root, event["rev"], "notes/a.md")
         assert plan["status"] == "ok"
-        doc.write_text(plan["content"], encoding="utf-8")
+        doc.write_bytes(plan["content"].encode("utf-8"))
         assert doc.read_bytes() == snapshots[index], f"расхождение на шаге {index}"
 
 
@@ -436,6 +441,7 @@ def git_repo(tmp_path):
         return _sp.run(("git", *args), cwd=str(repo), capture_output=True, text=True)
 
     git("init", "-q")
+    git("config", "core.autocrlf", "false")
     git("config", "user.email", "t@example.com")
     git("config", "user.name", "t")
     git("add", "-A")
@@ -515,6 +521,7 @@ def test_content_at_missing_file(root):
     assert data is None and status == "missing"
 
 
+@posix_only
 def test_content_at_unreadable_file(root):
     (root / "locked.md").write_text("секрет", encoding="utf-8")
     (root / "locked.md").chmod(0)
@@ -605,6 +612,7 @@ def test_section_bounds_on_missing_file(root):
     assert H._section_bounds(root, "нет.md", "## Решение") is None
 
 
+@posix_only
 def test_section_bounds_on_unreadable_file(root):
     target = root / "locked.md"
     target.write_text("## Решение\n", encoding="utf-8")
@@ -685,6 +693,7 @@ def test_git_helpers_survive_subprocess_failure(root, monkeypatch):
     assert backend.read_at("0" * 40, "a.md") is None
 
 
+@posix_only
 def test_truncated_last_line_survives_unreadable_journal(root):
     journal.append_event(root, {"kind": "doc.edit"})
     journal.journal_path(root).chmod(0)
@@ -694,6 +703,7 @@ def test_truncated_last_line_survives_unreadable_journal(root):
         journal.journal_path(root).chmod(0o644)
 
 
+@posix_only
 def test_remove_object_survives_locked_directory(root):
     digest = objects.write_snapshot(root, "данные".encode("utf-8"))
     parent = objects.object_path(root, digest).parent
@@ -705,6 +715,7 @@ def test_remove_object_survives_locked_directory(root):
         parent.chmod(0o755)
 
 
+@posix_only
 def test_trim_objects_survives_locked_directory(root, doc):
     _edit(doc, 9, "одна")
     _edit(doc, 10, "две")
@@ -828,6 +839,7 @@ def test_two_objects_share_prefix_directory(root):
     assert sibling.is_file()
 
 
+@posix_only
 def test_trim_objects_reports_locked_orphan(root, doc):
     _edit(doc, 9, "правка")
     orphan = objects.write_snapshot(root, "сирота".encode("utf-8"))

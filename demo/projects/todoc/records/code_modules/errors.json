@@ -19,6 +19,7 @@
     "test_files": [
       "tests/cli/test_archive_and_dir_type_docs.py",
       "tests/cli/test_bugfixes.py",
+      "tests/cli/test_change_paths_posix.py",
       "tests/cli/test_cli.py",
       "tests/cli/test_cli_changes.py",
       "tests/cli/test_cli_context_for.py",

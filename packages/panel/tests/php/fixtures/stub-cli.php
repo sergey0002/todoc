@@ -176,6 +176,50 @@ if ($mode === 'plan') {
     ]);
     exit(0);
 }
+if ($mode === 'cas') {
+    if (in_array('--save-plan', $tokens, true)) {
+        $idx = array_search('--save-plan', $tokens, true);
+        $path = $tokens[$idx + 1] ?? '';
+        if ($path !== '') {
+            // Как настоящий CLI: сохраняем argv без --save-plan и команду повторa.
+            $replay = [];
+            $skip = false;
+            foreach ($tokens as $token) {
+                if ($skip) { $skip = false; continue; }
+                if ($token === '--save-plan') { $skip = true; continue; }
+                $replay[] = $token;
+            }
+            file_put_contents($path, json_encode(['kind' => 'todoc.saved_plan', 'command' => $commandName, 'argv' => $replay]));
+        }
+        echo json_encode(['ok' => true, 'data' => ['meta' => ['command' => $commandName],
+            'result' => ['plan_hash' => 'abc123', 'saved_plan' => $path]]]);
+        exit(0);
+    }
+    if (in_array('--plan-file', $tokens, true)) {
+        $idx = array_search('--plan-file', $tokens, true);
+        $path = $tokens[$idx + 1] ?? '';
+        $exists = $path !== '' && is_file($path);
+        // Как настоящий CLI: конверт несёт meta.command повторённой команды.
+        $replayed = 'plan apply';
+        if ($exists) {
+            $plan = json_decode((string) file_get_contents($path), true);
+            if (is_string($plan['command'] ?? null) && $plan['command'] !== '') {
+                $replayed = $plan['command'];
+            }
+        }
+        echo json_encode(['ok' => $exists,
+            'data' => ['meta' => ['command' => $replayed], 'result' => ['applied' => $exists]]]);
+        exit(0);
+    }
+    if ($commandName === 'docs read') {
+        $hash = getenv('STUB_HASH') ?: 'sha256:ih1';
+        echo json_encode(['ok' => true, 'data' => ['meta' => ['command' => 'docs read'],
+            'result' => ['id' => 'doc:home', 'hash' => $hash]]]);
+        exit(0);
+    }
+    echo json_encode(['ok' => true, 'data' => ['meta' => ['command' => $commandName], 'result' => []]]);
+    exit(0);
+}
 if ($mode === 'planapply') {
     $idx = array_search('--plan-file', $tokens, true);
     $path = is_int($idx) ? ($tokens[$idx + 1] ?? '') : '';
