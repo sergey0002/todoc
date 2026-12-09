@@ -34,26 +34,8 @@ tags: [moc, содержимого, датасета]
 | [session-mining](../session-mining/HOME.md) | пакет `packages/session-mining/`: идея, план, задачи T1–T8, ресёрч, факты кода |
 | [shop-demo](../shop-demo/HOME.md) | пилот профиля документирования: флоу, правила, события |
 
-Счётчики собирает `tools/gen_code_docs.py counters` (не править руками):
-
-<!-- counters:begin (tools/gen_code_docs.py counters) -->
-| Срез | Документов | Записей |
-|---|---|---|
-| проект `core` | 151 | 4 |
-| проект `todoc` | 1687 | 1183 |
-| проект `skill-manager` | 147 | 140 |
-| проект `session-mining` | 92 | 85 |
-| проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2095** | **1426** |
-
-| Показатель | Значение |
-|---|---|
-| Исключено `.todocignore` | 74 |
-| Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 98 |
-| Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3473 |
-<!-- counters:end -->
+Числа демо по проектам, типы, баг-репорты, команды CLI и тесты — в [счётчиках](state/counters.generated.md):
+страницу целиком пишет `tools/gen_code_docs.py counters`, при слиянии её пересобирает `tools/after_merge.sh`.
 
 ## Документация кода (generated)
 
@@ -173,7 +155,7 @@ import`, оставлен на постоянку). Разделы описан�
 
 ### Баг-репорты (`bugs/`, doc_type `bug_report`)
 
-Общие счётчики документов и баг-репортов — в [блоке счётчиков](#раскладка-датасета-projects-slug) ([[bug-skill-manager-plan-stale-vs-cli-architecture]] — в
+Общие счётчики документов и баг-репортов — в [счётчиках](state/counters.generated.md) ([[bug-skill-manager-plan-stale-vs-cli-architecture]] — в
 [skill-manager](../skill-manager/HOME.md)).
 
 **Закрытые репорты живут в архиве** `bugs/archive/` (`dir_type: archive`): в `bugs/`

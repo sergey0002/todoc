@@ -277,9 +277,9 @@ updated: 2026-12-09
 
 #### Задача 12: счётчики — в один сгенерированный файл
 
-- [ ] Шаг 1: `counters` пишет `demo/projects/todoc/state/counters.generated.md`: документы и записи
+- [x] Шаг 1: `counters` пишет `demo/projects/todoc/state/counters.generated.md`: документы и записи
   по проектам, тесты, типы. В README и HOME — ссылка вместо чисел. Файл получает `-merge`.
-- [ ] Шаг 2: тесты генератора и `test_published_examples`; коммит.
+- [x] Шаг 2: тесты генератора и `test_published_examples`; коммит.
 
 #### Задача 13: процедура в точках входа агента
 
@@ -526,3 +526,13 @@ updated: 2026-12-09
     запись `domain-identity.json` слита драйвером без конфликта (факты A + `responsibility` B),
     конфликтной помечена только `references/diagnostics.md`, маркеров нет. `after_merge.sh` → страница
     содержит обе правки, `gen_code_docs.py all --check` 0, `validate --all` — 0 диагностик.
+
+- `2026-12-09` — **задача 12 исполнена.** `gen_code_docs.py counters` пишет целую страницу
+  `state/counters.generated.md` (`doc_type: state_doc`, `generated: true`, id `doc:todoc-counters`,
+  разделы шаблона `state_doc`): документы и записи по пяти проектам, исключённые, типы, баг-репорты,
+  команды CLI, тесты. Маркеры `counters:begin/end` из README и HOME убраны — там ссылка на страницу;
+  постоянные строки README (API, зависимости, гейт покрытия) остались текстом. Страница — `-merge`;
+  `after_merge.sh` считает её после `sync` и дважды (страница считает и себя). Ссылки «счётчики в
+  HOME» в `state/10`, `state/13`, `HOME` и `contributing` переведены на страницу. Тесты:
+  `test_counters_write_one_generated_page`, `test_counters_main_syncs_the_page`;
+  `test_published_examples` и `test_gen_code_docs` — 25 passed.

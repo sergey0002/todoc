@@ -14,6 +14,7 @@ demo/projects/*/references/cli.md -merge
 demo/projects/*/references/diagnostics.md -merge
 demo/projects/*/references/config.md -merge
 .kilo/agents/*.md -merge
+demo/projects/todoc/state/counters.generated.md -merge
 # Records with generated `facts` and human keys: key-wise merge (driver: `tools/after_merge.sh --install`).
 demo/projects/*/records/cli_commands/*.json merge=todoc-record
 demo/projects/*/records/code_modules/*.json merge=todoc-record

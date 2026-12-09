@@ -58,7 +58,7 @@ env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
 env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
   .venv/bin/python tools/gen_code_docs.py all        # факты + витрины references/
 env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
-  .venv/bin/python tools/gen_code_docs.py counters   # счётчики HOME/README
+  .venv/bin/python tools/gen_code_docs.py counters   # state/counters.generated.md
 tools/todoc stale --root demo --project todoc       # проза, устаревшая из-за кода
 ```
 

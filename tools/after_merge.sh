@@ -37,9 +37,11 @@ fi
 projects="$(cd demo/projects && ls -d */ | tr -d / | paste -sd '|' -)"
 
 "$PY" tools/gen_code_docs.py all --no-sync
-"$PY" tools/gen_code_docs.py counters --no-sync
 "$PY" tools/gen_kilo_agents.py
 "$PY" -m todoc --root demo sync --projects "$projects" --apply --output json > /dev/null
+# Counters read the index, so they go after `sync`; twice — the page counts itself.
+"$PY" tools/gen_code_docs.py counters > /dev/null
+"$PY" tools/gen_code_docs.py counters > /dev/null
 "$PY" tools/gen_code_docs.py all --check > /dev/null
 "$PY" tools/gen_kilo_agents.py --check > /dev/null
 
@@ -50,6 +52,6 @@ for kind in cli_commands code_modules diagnostics config_options test_suites; do
 done
 generated+=(':(glob)demo/projects/*/references/cli/**' ':(glob)demo/projects/*/references/cli.md'
   ':(glob)demo/projects/*/references/diagnostics.md' ':(glob)demo/projects/*/references/config.md'
-  ':(glob).kilo/agents/*.md' 'README.md' 'demo/projects/todoc/HOME.md')
+  ':(glob).kilo/agents/*.md' 'demo/projects/todoc/state/counters.generated.md')
 git add -A -- "${generated[@]}"
 echo "after_merge: generated paths rebuilt and staged; review \`git status\`, then commit"

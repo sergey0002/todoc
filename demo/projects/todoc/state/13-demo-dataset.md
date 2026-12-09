@@ -15,7 +15,7 @@ tags: [state, as-is, состояние, датасет]
 [HOME](../HOME.md) — карта проекта `todoc`. `demo/` — переносимый DATA_ROOT из пяти проектов
 (`demo/projects/<slug>/`, плоская раскладка переведена командой `todoc project migrate-flat`).
 Число документов, записей и типов реестра `demo/.todoc/` (типы папок, документов, записей,
-отношений) — в счётчиках [HOME](../HOME.md); их пишет `tools/gen_code_docs.py counters`.
+отношений) — в [счётчиках](counters.generated.md); страницу целиком пишет `tools/gen_code_docs.py counters`.
 Архивные папки (`dir_type: archive`) скрыты при `--scope active`. Тип живой очереди `work_queue`
 в демо установлен (`demo/.todoc/entity_types/work_queue/`; очереди — `projects/todoc/queues/`);
 другой существующий датасет получает его явной командой `todoc queues types install` (новый
