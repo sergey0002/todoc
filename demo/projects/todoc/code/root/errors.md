@@ -4,11 +4,11 @@ title: "Модуль todoc.errors"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/errors.json#/facts@sha256:da7f20449bcebf6ed9afee281fd2cb703aaa17c8c31515a894bf2d55c041e78d"]
+derived_from: ["projects/todoc/records/code_modules/errors.json#/facts@sha256:29720a4b9898d6e651e41b79de1a0c1620bf89fe68f23f036a67bcec1b970825"]
 ---
 
 # Модуль `todoc.errors`

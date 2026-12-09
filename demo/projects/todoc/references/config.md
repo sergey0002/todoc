@@ -4,7 +4,7 @@ title: "Справочник конфигурации todoc"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -64,7 +64,7 @@ tags: [reference, generated]
 | Имя | По умолчанию | Эффект | Читается в |
 |---|---|---|---|
 | `aliases` | — | — | `folder_config.py`, `folderize.py` |
-| `description` | — | — | `agent_flows.py`, `folder_config.py`, `folderize.py`, `project_admin.py` … |
+| `description` | — | — | `agent_flows.py`, `context_pack.py`, `folder_config.py`, `folderize.py` … |
 | `disabled_harness` | — | — | `folder_config.py` |
 | `icon` | — | — | `folder_config.py` |
 | `lang` | — | — | `folder_config.py`, `folderize.py`, `write.py`, `cli.py` |
@@ -72,4 +72,4 @@ tags: [reference, generated]
 | `related_projects` | — | — | `folder_config.py`, `project_admin.py`, `cli.py` |
 | `schema_version` | — | — | `action_log.py`, `agent_flows.py`, `changes.py`, `filters.py` … |
 | `tags` | — | — | `store.py`, `agent_flows.py`, `documents.py`, `folder_config.py` … |
-| `title` | — | — | `markdown.py`, `agent_flows.py`, `changes.py`, `documents.py` … |
+| `title` | — | — | `markdown.py`, `agent_flows.py`, `changes.py`, `context_pack.py` … |

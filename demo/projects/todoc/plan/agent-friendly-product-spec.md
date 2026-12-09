@@ -2027,7 +2027,7 @@ subject <id>` (совпадение с элементом списка пров�
 - [x] Папка `contexts` (`allowed_doc_types: [task_context]`), зарезервированное имя; `init` знает её.
 - [x] Проверки `context.subject_unresolved`, `context.placeholder`, `context.too_long`, `context.anchor_unhashed`
       с подсказками (AD-9), неблокирующие для писателей (AD-24, AD-26).
-- [ ] `todoc context --for <id> [--purpose] [--budget]` — черновик бланка из связей объекта с якорями;
+- [x] `todoc context --for <id> [--purpose] [--budget]` — черновик бланка из связей объекта с якорями;
       `--write --preview/--apply --if-hash`; тесты на план, задачу, баг, проект.
 - [ ] Флоу `context-pack`, скилы `context-gather`, `context-write` (из `task-context`), `context-verify` по
       `superpowers/writing-skills`; узел `context` флоу `team-task` → подфлоу; роль `context-manager`.

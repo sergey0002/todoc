@@ -30,6 +30,7 @@
     ],
     "test_files": [
       "tests/cli/test_cli.py",
+      "tests/cli/test_cli_context_for.py",
       "tests/cli/test_cli_docs_move.py",
       "tests/cli/test_cli_extra.py",
       "tests/cli/test_cli_placement.py",

@@ -597,6 +597,19 @@
       "priority": 150
     },
     {
+      "id": "flows-by-front-matter",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "entity_type": "agent_flow"
+        }
+      },
+      "assign": {
+        "doc_type": "record"
+      },
+      "priority": 150
+    },
+    {
       "id": "vault-skills-glob",
       "match": {
         "kind": "file",

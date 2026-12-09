@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: команды верхнего уров
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -63,9 +63,9 @@ Validate dataset configs before use.
 
 ## `todoc context`
 
-**Назначение:** Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета.
+**Назначение:** Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета; с --for — черновик контекст-пакета task_context к объекту (волна 19).
 
-Весь контекст задачи одним вызовом, в пределах бюджета в символах.
+Весь контекст задачи одним вызовом, в пределах бюджета в символах; --for — черновик контекст-пакета.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
 
@@ -73,8 +73,16 @@ Validate dataset configs before use.
 |---|---|---|---|---|
 | `--change` | text |  | — | — |
 | `--tag` | text |  | — | — |
+| `--for` | text |  | — | Черновик контекст-пакета к объекту: id документа, путь или id записи (волна 19). |
+| `--purpose` | choice |  | task | Зачем пакет (с --for). |
 | `--budget` | integer range |  | 8000 | — |
+| `--recipient` | text |  | — | С --for: роль получателя (prepared_for.role); по умолчанию agent задачи или роль по --purpose. |
 | `--with-diff` | boolean |  | — | — |
+| `--write` | boolean |  | — | С --for: создать документ task_context (как docs new). |
+| `--preview` | boolean |  | — | С --write: показать план записи. |
+| `--apply` | boolean |  | — | С --write: записать по плану. |
+| `--if-hash` | text |  | — | С --write --apply: plan_hash из предпросмотра. |
+| `--save-plan` | text |  | — | Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`. |
 
 Запись: `cli_command:todoc-context`.
 

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.__init__"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-init.json#/facts@sha256:c40270d5bcb9df31eea4b68e1a212f33844601ad61c7be77c7a0ed3507b597c4"]
+derived_from: ["projects/todoc/records/code_modules/application-init.json#/facts@sha256:25940c3a727dbe73db152ba6a9b077b11e07cd8d32936b5d4c1bc341dda4d14a"]
 ---
 
 # Модуль `todoc.application.__init__`

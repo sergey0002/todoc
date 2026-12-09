@@ -21,6 +21,7 @@
       "tests/cli/test_bugfixes.py",
       "tests/cli/test_cli.py",
       "tests/cli/test_cli_changes.py",
+      "tests/cli/test_cli_context_for.py",
       "tests/cli/test_cli_coverage_gaps.py",
       "tests/cli/test_cli_docs_suggest.py",
       "tests/cli/test_cli_extra.py",

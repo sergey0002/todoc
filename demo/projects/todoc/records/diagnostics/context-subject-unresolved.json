@@ -16,7 +16,9 @@
       "doc:state-validation"
     ],
     "emitted_in": [
-      "src/todoc/application/planning.py"
+      "src/todoc/application/context_pack.py",
+      "src/todoc/application/planning.py",
+      "src/todoc/cli.py"
     ],
     "in_catalogue": true
   },

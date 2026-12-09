@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-context-pack",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/context_pack.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/context_pack.py",
+    "loc": 336,
+    "sha256": "sha256:beb3fd7a445b5f94c69ffbecaef43f010105bf1d56018ed84ecd507621ae6044",
+    "public_symbols": [
+      "Draft",
+      "build_pack",
+      "first_paragraph",
+      "fit",
+      "inert",
+      "render",
+      "section_of_heading",
+      "subject_slug",
+      "target_path",
+      "template_hints"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-related-search",
+      "code_module:todoc-application-staleness",
+      "code_module:todoc-application-write",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_context_for.py",
+      "tests/unit/test_context_pack.py"
+    ],
+    "docstring": "``todoc context --for <id>``: a deterministic draft of a context package (wave 19, spec §4.20 item 4, AD-27)."
+  },
+  "responsibility": "`todoc context --for <id>`: детерминированный черновик контекст-пакета (`task_context` v2, AD-27) — соседи объекта в графе индекса и его собственные разделы разложены по одиннадцати разделам бланка ссылками, с хэшированными якорями в `derived_from` и обрезкой по бюджету.",
+  "invariants": [
+    "Только чтение: модуль строит пакет, запись делает CLI через тот же план, что `docs new` (create-only, `--if-hash`).",
+    "Строка пакета — ссылка (id, путь, раздел), не пересказ; цитата постановки не длиннее `QUOTE_MAX` символов.",
+    "Каждый источник строки даёт якорь `…@sha256:` в `derived_from`; у сгенерированных записей (`GENERATED_TYPES`) якорь — поле `/title`, а не весь файл.",
+    "Бюджет режется с хвоста по порядку разделов; число выпавших строк и команда, которая их покажет, — в «Не включено». Пустой раздел сохраняет подсказку бланка `<!-- ЗАПОЛНИ`."
+  ],
+  "gotchas": [
+    "Строки заголовков из `parse_markdown` — абсолютные номера строк файла с шапкой: сдвиг на front matter не нужен.",
+    "Литералы `{title}` и подобные в цитатах обезврежены (`inert`, U+2060): черновик идёт в шаблон `docs new`, иначе подстановка их заменит.",
+    "Пакет к плану ложится в `<папка плана>/context.md`; если он уже есть — `docs.target_exists`, обновление — `docs edit`."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-state-context"
+      }
+    }
+  ]
+}
