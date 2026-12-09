@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-context-pack.json#/facts@sha256:d79664ffbb89269da27c6ab5fb6eb214110bfb7250dca24a88d50f2f38ee2329"]
+derived_from: ["projects/todoc/records/code_modules/application-context-pack.json#/facts@sha256:c501bb44454805aa309bf48bea7dbb2d1df347fe782931f18b6a106ec3a4a9bc"]
 ---
 
 # Модуль `todoc.application.context_pack`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-context-pack.jso
 
 Черновик контекст-пакета для `todoc context --for <id>` (волна 19, §4.20 п. 4, AD-27): дешёвая модель не собирает контекст сама, а получает готовый бланк. Модуль обходит соседей объекта в графе индекса (глубина 1), раскладывает собственные разделы объекта по их заголовкам и всё найденное — по одиннадцати разделам бланка `task_context` v2. Каждая строка — ссылка на id или раздел, якорь каждого источника с хэшем уходит в `derived_from`, поэтому `todoc stale` отметит пакет, когда источник изменится.
 
-Файл `src/todoc/application/context_pack.py` (строк кода: 336), слой `application`.
+Файл `src/todoc/application/context_pack.py` (строк кода: 340), слой `application`.
 
 ## Устройство
 
@@ -33,7 +33,7 @@ derived_from: ["projects/todoc/records/code_modules/application-context-pack.jso
 - `inert` — обезвреживает `{title}` и другие подстановки шаблона в цитатах.
 - `template_hints` — строка `<!-- ЗАПОЛНИ … -->` каждого раздела шаблона.
 
-Константы: `PURPOSES` — пять назначений пакета; `RECIPIENT_BY_PURPOSE` — роль получателя по назначению, когда ни `--recipient`, ни `agent` задачи её не дают; `TYPE_SECTIONS` — раздел по виду соседа (решения, где смотреть, термины; прочее — факты); `FACT_ORDER` — порядок фактов (живые раньше архивных); `GENERATED_TYPES` — сгенерированные записи, у которых якорь — поле `/title`.
+Константы: `PURPOSES` — пять назначений пакета; `RECIPIENT_BY_PURPOSE` — роль получателя по назначению, когда ни `--recipient`, ни `agent` задачи её не дают; `TYPE_SECTIONS` — раздел по виду соседа (решения, где смотреть, термины; прочее — факты); `FACT_ORDER` — порядок фактов (живые раньше архивных); `GENERATED_TYPES` — сгенерированные записи, у которых якорь — поле `/record_id` (личность записи, а не файл, который меняет каждая регенерация). `HUB_TYPES` — карты содержимого (`moc`): соседом не берутся — упоминают всё, а их якорь устаревал бы при каждой регенерации ([пилот](../../audits/context-pack-pilot.md), Н1).
 
 Вызывается из CLI (`_context_for` в [`todoc.cli`](../../code/root/cli.md)): запись черновика идёт тем же планом, что `docs new`, — create-only, предпросмотр и `--apply --if-hash`.
 
@@ -51,6 +51,7 @@ derived_from: ["projects/todoc/records/code_modules/application-context-pack.jso
 
 - Номера строк заголовков из `parse_markdown` — абсолютные, с учётом шапки: сдвиг на front matter не нужен.
 - Пакет к плану ложится в `context.md` его папки; если файл уже есть — `docs.target_exists`, обновление — `docs edit`.
+- «Предложение по исправлению» баг-репорта идёт в «Открытые вопросы»: вариант исправления не решён (пилот, Н2).
 - Запись `task` без рёбер читается по полям (`title`, `plan`, `plan_section`, `files`, `steps[].verify`); соседи её не дополняют.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):

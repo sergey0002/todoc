@@ -262,6 +262,7 @@
       "tests/unit/test_capability_registry.py",
       "tests/unit/test_cli_helpers.py",
       "tests/unit/test_code_docs_profile.py",
+      "tests/unit/test_demo_context_packs.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_flow_render.py",
       "tests/unit/test_flow_runner_skill.py",

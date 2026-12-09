@@ -29,6 +29,7 @@
       "tests/unit/test_coverage_extra.py",
       "tests/unit/test_demo_agent_roles.py",
       "tests/unit/test_demo_context_pack_flow.py",
+      "tests/unit/test_demo_context_packs.py",
       "tests/unit/test_demo_team_task_flow.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_formats_hardened.py",

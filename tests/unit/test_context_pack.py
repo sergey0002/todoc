@@ -154,3 +154,19 @@ def test_neighbours_missing_file_and_suite_without_path(tmp_path):
     assert pack["sections"][cp.VERIFY] == []
     assert any("Gone" in line for line in pack["sections"][cp.FACTS])
     assert all("gone.md" not in anchor for anchor in pack["attributes"]["derived_from"])
+
+
+def test_hub_neighbours_skipped_and_fix_proposal_is_a_question(tmp_path):
+    """Pilot (audits/context-pack-pilot.md): a map of content is not a fact, and its anchor would make every
+    package stale on each regeneration; a bug's fix proposal is undecided — an open question."""
+    _put(tmp_path, "bug.md", "# B\n\n## Предложение по исправлению\n\n1. Так.\n")
+    _put(tmp_path, "HOME.md", "# Home\n\n[b](bug.md)\n")
+    docs = [_doc("bug.md", "B", "bug_report", [{"title": "B", "level": 1, "line": 1},
+                                               {"title": "Предложение по исправлению", "level": 2, "line": 3}]),
+            _doc("HOME.md", "Home", "moc", [{"title": "Home", "level": 1, "line": 1}])]
+    payload = _payload(docs, mentions=[{"source_file": "HOME.md", "target": "bug.md"}])
+    pack = cp.build_pack(tmp_path, payload, "bug.md")
+    assert pack["sections"][cp.FACTS] == [] and all("HOME" not in a for a in pack["attributes"]["derived_from"])
+    assert pack["sections"][cp.QUESTIONS] == ["- «Предложение по исправлению» — `bug.md#Предложение по исправлению`."]
+    home = cp.build_pack(tmp_path, payload, "HOME.md", purpose="onboarding")
+    assert any("bug.md" in line for line in home["sections"][cp.FACTS])

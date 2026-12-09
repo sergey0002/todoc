@@ -398,7 +398,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - **Чего в этой волне ТОЧНО НЕ делаем:** запуска моделей из todoc; нового вида документа для того же понятия (вопрос владельцу — с решением «обобщить» по умолчанию); доменов, процессов и опасных мест модулей в выдаче `context` — это волна 15; ребра `context_for` до волны 4 — до неё поиск по полю `subject`.
 
 **Технический паспорт волны (для агента и CLI):**
-- Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
+- Статус волны: `active` (план: `[[agent-friendly-product-spec]]`, задача 18 — шаги 1–6 исполнены; итог в Kilo — за владельцем)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 18 (§4.20, П26)
 - Зависит от волн: `Волна 18` (вид `task_context`, роль `context-manager`, флоу `team-task`, очередь как диспетчер)
 - Затрагиваемые контуры кода: `doc_types/task_context/` (схема v2, бланк, промпты), `dir_types/contexts/`, зарезервированное имя `contexts` в `src/todoc/typing_system/resolver.py`, `src/todoc/application/context.py` и `src/todoc/cli.py` (`context --for --purpose --write`), `src/todoc/application/validator.py` (`context.*`), `src/todoc/data/guidance/ru.json`, флоу и скилы `projects/core/harness/skills/process/context/`, флоу `team-task`
@@ -442,6 +442,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - 2026-12-08 — владелец закрыл волны 1 и 2 («Да, закрыть обе (рекомендую)»), планы в архиве; ворота плана волны 18 — PASS, волна 18 начата.
 
 - 2026-12-09 — владелец: вид документа «контекст» по практикам передачи контекста от дешёвой модели к дорогой, прикрепляемый к проекту, задаче и другим объектам, с бланком, скилами и флоу «собери контекст» — новая волна 19 «контекст-пакет» после волны 18 (П26, задача 18, AD-27). Сверка: `task_context`, скил `task-context` и `context --change` есть, но пакет прикрепляется только к плану, а `context` не собирает по объекту и не пишет файл; решение по умолчанию — обобщить `task_context` полем `subject`.
+- 2026-12-09 — волна 19 исполнена в коде (задача 18 спеки, шаги 1–6): вид `task_context` v2, папка `contexts`, проверки `context.*`, `todoc context --for … [--write]`, флоу `context-pack` со скилами `process/context/*`, узел `context` флоу `team-task` — подфлоу; Q28 — 1/1; пилот трёх пакетов — `audits/context-pack-pilot.md` (Н1–Н2 исправлены). Расход умной модели с пакетом и без измерит прогон в Kilo (владелец); статус `done` — по фразе владельца.
 
 ## 6. Связанные документы
 

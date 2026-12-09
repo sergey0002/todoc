@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:a139af4da66aebce46e42500eee9c15601b41a55fc66069e461fe1b812197e04"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:6b17e28cebb013bef0e18ce2ae1595f9cde5cf7b131b9ef8e39c4f7dcb5254c5"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`

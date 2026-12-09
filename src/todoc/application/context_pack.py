@@ -47,7 +47,7 @@ HEADING_SECTIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (VERIFY, ("проверк", "воспроизвед", "verify")),
     (FACTS, ("фактическ", "доказательств", "факты")),
     (AVOID, ("чего не делать", "риск", "пробовали")),
-    (QUESTIONS, ("вопрос",)),
+    (QUESTIONS, ("вопрос", "предложени")),
 )
 #: Neighbour type -> package section; any other type is a fact.
 TYPE_SECTIONS = {
@@ -60,6 +60,9 @@ TYPE_SECTIONS = {
 #: Facts first by kind of knowledge, then the rest by type name.
 FACT_ORDER = ("task_context", "research_report", "research_note", "state_doc", "spec_doc", "plan", "bug_report",
               "audit_report", "note")
+#: Hubs mention everything: as a neighbour a map of content is not a fact, and its anchor would mark the package
+#: stale on every regeneration of the map (pilot, audits/context-pack-pilot.md).
+HUB_TYPES = frozenset({"moc"})
 #: Generated records change on every regeneration: their anchor is the identity, not the file.
 GENERATED_TYPES = frozenset({"code_module", "test_suite", "diagnostic_code", "config_option", "cli_command"})
 QUOTE_MAX = 700
@@ -308,7 +311,8 @@ def build_pack(root: Path, payload: Mapping[str, Any], subject: str, *, purpose:
     elif node.get("format") == "markdown":
         _document_lines(root, draft, node)
     walk = traverse(graph, [node_id], depth=1)
-    neighbours = [graph.nodes[other] for other in walk.reached[1:] if graph.nodes[other]["kind"] != "missing"]
+    neighbours = [graph.nodes[other] for other in walk.reached[1:]
+                  if graph.nodes[other]["kind"] != "missing" and graph.nodes[other].get("type") not in HUB_TYPES]
     _neighbour_lines(root, draft, neighbours, record_data)
     role = recipient or (data.get("agent") if isinstance(data.get("agent"), str) else None) \
         or RECIPIENT_BY_PURPOSE[purpose]

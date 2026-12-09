@@ -2031,7 +2031,7 @@ subject <id>` (совпадение с элементом списка пров�
       `--write --preview/--apply --if-hash`; тесты на план, задачу, баг, проект.
 - [x] Флоу `context-pack`, скилы `context-gather`, `context-write` (из `task-context`), `context-verify` по
       `superpowers/writing-skills`; узел `context` флоу `team-task` → подфлоу; роль `context-manager`.
-- [ ] Q28 в бенчмарке; пилот трёх пакетов, отчёт `audits/context-pack-pilot.md`. Гейт, коммит.
+- [x] Q28 в бенчмарке; пилот трёх пакетов, отчёт `audits/context-pack-pilot.md`. Гейт, коммит.
 
 ## 6. Definition of Done
 
@@ -2238,3 +2238,15 @@ subject <id>` (совпадение с элементом списка пров�
   пакет прикрепляется только к плану, `context` не собирает по объекту и не пишет файл. Решение по умолчанию —
   обобщить `task_context` полем `subject`; вопрос «обобщить или новый вид `context`» — владельцу. Волна 19 в
   дорожной карте, после волны 18.
+- `2026-12-09` — **задача 18 (волна 19) исполнена**, шаги 1–6: `task_context` v2 и бланк из 11 разделов; папка
+  `contexts`; проверки `context.subject_unresolved`/`placeholder`/`too_long`/`anchor_unhashed`
+  (`planning.context_too_long` — синоним); `todoc context --for <id> [--purpose] [--budget] [--recipient]` с
+  `--write --preview/--apply --if-hash`; флоу `agent_flow:context-pack` в папке своих скилов
+  `process/context/` (`context-gather`, `context-write` — бывший `task-context`, `context-verify`); узел `context`
+  флоу `team-task` — подфлоу. Q28 — 1/1 (`tests/unit/test_demo_context_packs.py`). Пилот трёх пакетов (план,
+  задача, баг) — [context-pack-pilot](../audits/context-pack-pilot.md): пакет в 2,5–4,6 раза короче своих
+  источников, проверка вопросом 9/9; находки Н1 (карты `moc` — не соседи) и Н2 («Предложение по исправлению» →
+  «Открытые вопросы») исправлены. Отклонение от критерия 16: расход токенов и дочитывания умной модели с пакетом
+  и без него не измерены — нужен прогон в Kilo (владелец, вместе с пилотом задачи 9 волны 18). Попутно: правило
+  демо `flows-by-front-matter` — записи `agent_flow` в папках скилов (§4.16) видны как `record`, а не `unknown`
+  (падал `test_demo_todocignore` с волны разбора документации).
