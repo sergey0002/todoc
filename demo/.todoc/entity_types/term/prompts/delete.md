@@ -7,7 +7,7 @@
 
 ```bash
 todoc records read --root KB --id term:<slug> --output json   # hash + mentioned_in
-todoc records create --root KB --type term --input-file draft.json --preview
+todoc records create --root KB --entity-type term --input-file draft.json --preview
 ```
 
 Прямой команды `records delete` нет; удаление — review-first операция уровня

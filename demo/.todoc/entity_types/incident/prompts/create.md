@@ -24,12 +24,12 @@
 
 ## Как создавать
 
-1. Дедуп: `todoc records list --root KB --type incident --output json` — нет ли записи с тем же смыслом.
+1. Дедуп: `todoc records list --root KB --entity-type incident --output json` — нет ли записи с тем же смыслом.
 2. Review-first:
 
    ```bash
-   todoc records create --root KB --type incident --input-file draft.json --preview
-   todoc records create --root KB --type incident --input-file draft.json --apply
+   todoc records create --root KB --entity-type incident --input-file draft.json --preview
+   todoc records create --root KB --entity-type incident --input-file draft.json --apply
    todoc validate --root KB --all   # 0 диагностик
    ```
 

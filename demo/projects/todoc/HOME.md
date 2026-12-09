@@ -208,7 +208,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 Фильтрация: `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
 (фрикция) · `…/bugs-token-overrun.json` (перерасход токенов) ·
-`docs search --type bug_report --query "agent_impact friction"` (ранжирующе).
+`docs search --doc-type bug_report --query "agent_impact friction"` (ранжирующе).
 
 - [BUG-001: Явный doc_type без fm-правила резолвится в unknown](bugs/archive/bug-001--явный-doc_type-без-fm-правила-резолвится-в-unknown.md) — `major`, fixed, friction
 - [BUG-002: change open создаёт файлы с doc_type note без правила](bugs/archive/bug-002--change-open-создаёт-файлы-с-doc_type-note-без-правила---резолвится-в-unknown.md) — `major`, fixed, friction
@@ -407,6 +407,9 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [ADR-0014: Портабельность — отдельный критерий оценки](adr/0014-portability.md)
 - [ADR-0015: Основание терминального статуса — предупреждение, не блок](adr/0015-status-basis.md)
 - [ADR-0016: Сохранённый предпросмотр вместо второго ввода команды](adr/0016-save-plan.md)
+- [ADR-0017: Тонкий CLI-транспорт, логика в слое приложения](adr/0017-thin-cli-transport.md)
+- [ADR-0018: Устаревшие формы CLI — канон и синоним с предупреждением](adr/0018-deprecated-synonyms.md)
+- [ADR-0019: Python SDK — аддитивная плоскость поверх тех же use-case](adr/0019-python-sdk-plane.md)
 
 ## Карточки конкурентов
 

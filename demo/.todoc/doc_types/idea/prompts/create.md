@@ -15,7 +15,7 @@
 2. Создать документ (create-only):
 
    ```bash
-   todoc docs new --apply --root KB --type idea --title "<Название идеи>" --dir ideas
+   todoc docs new --apply --root KB --doc-type idea --title "<Название идеи>" --dir ideas
    ```
 
 3. Заполнить разделы (минимум обязательных три: «Суть», «Проблема», «Предложение»):

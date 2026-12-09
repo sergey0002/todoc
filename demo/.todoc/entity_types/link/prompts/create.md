@@ -6,7 +6,7 @@ Entity type link.
 
 1. Взять стартовый шаблон: `.todoc/entity_types/link/template.json`.
 2. Подготовить входной файл и создать запись (create-only):
-   `todoc records create --type link --input-file <file.json> --preview`,
+   `todoc records create --entity-type link --input-file <file.json> --preview`,
    затем то же с `--apply`.
 3. Путь файла определит тип: `records/link/{slug}.json`. Дальнейшие точечные правки созданного
    JSON-файла можно делать напрямую в файле с последующим `todoc sync --apply --root KB <путь>`.

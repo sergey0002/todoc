@@ -33,7 +33,7 @@
 |---|---|---|
 | `verified` | `evidence`: тест, вывод команды, строка кода | факт перенести в `state` проекта, затем заметку — в `archive/` |
 | `refuted` | `evidence`: чем опровергнуто | поправить источник (`source` / `found_in`), заметку — в `archive/` |
-| `promoted` | `promoted_to`: путь idea | `docs new --type idea` с `derived_from` на заметку, заметку — в `archive/` |
+| `promoted` | `promoted_to`: путь idea | `docs new --doc-type idea` с `derived_from` на заметку, заметку — в `archive/` |
 
 ## Чего не делать
 

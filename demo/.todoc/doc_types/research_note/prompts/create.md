@@ -6,7 +6,7 @@ Document type research_note.
 
 1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/research-note/template.md`.
 2. Создать документ одной командой (create-only, без перезаписи):
-   `todoc docs new --apply --type research_note --title "<Заголовок>" --dir <папка>`.
+   `todoc docs new --apply --doc-type research_note --title "<Заголовок>" --dir <папка>`.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.
 3. Заполнить разделы по назначению, убрать подсказки в `<!-- ... -->`.
 

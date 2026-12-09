@@ -37,4 +37,4 @@ Wikilink в стиле Obsidian резолвится по имени файла 
 1. `todoc validate --root demo --all` — ноль диагностик.
 2. `todoc docs search --root demo --query "портабельность"` — лексический поиск с фрагментами.
 3. `todoc docs read --root demo --id doc:constitution --section "Принципы"` — чтение раздела.
-4. `todoc records aggregate --root demo --type metric --metric value --group-by aspect` — агрегация с единицами.
+4. `todoc records aggregate --root demo --entity-type metric --metric value --group-by aspect` — агрегация с единицами.

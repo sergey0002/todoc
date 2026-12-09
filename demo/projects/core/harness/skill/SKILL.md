@@ -27,7 +27,7 @@ tags: [skill, agent, todoc]
 ## Search and read (bounded)
 
 For an inventory by document type or lifecycle status, start with metadata:
-`todoc docs list --root <PATH> --type idea --fields id,path,title,status --limit 100`.
+`todoc docs list --root <PATH> --doc-type idea --fields id,path,title,status --limit 100`.
 Read `data.result.items` and check `data.meta.complete` and `next_cursor`.
 Use one successful probe before repeating a command across many inputs.
 
@@ -51,14 +51,14 @@ Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_
 
 ## Records: query and aggregate
 
-1. List/query: `todoc --root <PATH> records list --type <entity_type> --output json`.
+1. List/query: `todoc --root <PATH> records list --entity-type <entity_type> --output json`.
 2. Aggregate: `todoc --root <PATH> records aggregate --metric <field> --group-by <field> --output json`. Report units/formula/provenance; abstain on unknown metric/unit.
 3. Relations: `todoc --root <PATH> relations graph --from <record_id> --depth 2 --output json`.
 
 ## Capture (review-first)
 
 1. Clarify only missing required fields/units/targets. Never invent them.
-2. Create new items via CLI templates: `todoc --root <PATH> docs new --apply --type <type> --title "..." --path <dir>/<slug>.md` or `todoc --root <PATH> records create --type <type> --input-file <draft.json> --preview` → `--apply` (create-only: an existing `record_id` or path is refused with `record.duplicate_id`, exit 5).
+2. Create new items via CLI templates: `todoc --root <PATH> docs new --apply --doc-type <type> --title "..." --path <dir>/<slug>.md` or `todoc --root <PATH> records create --entity-type <type> --input-file <draft.json> --preview` → `--apply` (create-only: an existing `record_id` or path is refused with `record.duplicate_id`, exit 5).
 3. **Edit existing `.md`, `.json`, and `.csv` files directly** with your native editor tool (never hand-edit `created`/`updated` or generated views with `"generated": true`), then **immediately run `todoc sync --apply --root <PATH> <file_path>`** (optionally `--if-hash <hash>`) to bump `updated`, record history ranges, refresh the index, and validate (`ok: true`, `diagnostics: []`).
 
 ## References
@@ -75,4 +75,4 @@ Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_
 
 ## Safe document moves
 
-Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-plan-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.
+Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

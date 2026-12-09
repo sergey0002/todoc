@@ -9,7 +9,7 @@
 2. Создать одной командой (create-only, явный путь для латинских имён):
 
    ```bash
-   todoc docs new --apply --root KB --type flow_doc --title "<Название>" --path <папка>/<имя>.md
+   todoc docs new --apply --root KB --doc-type flow_doc --title "<Название>" --path <папка>/<имя>.md
    todoc validate --root KB --all   # 0 диагностик
    ```
 

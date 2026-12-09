@@ -4,7 +4,7 @@ Entity type person.
 
 ## Что делать
 
-1. Найти запись: `todoc records list --type person --limit 20`.
+1. Найти запись: `todoc records list --entity-type person --limit 20`.
 2. Прочитать: `todoc records read --id <record_id> --view summary`
    (или `--view full`, когда нужны все поля).
 3. Посмотреть связи: `todoc relations graph --id <record_id>`.

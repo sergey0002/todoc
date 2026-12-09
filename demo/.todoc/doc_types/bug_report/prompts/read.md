@@ -17,11 +17,11 @@ todoc docs read --root KB --id doc:bugs/<файл> --section "Доказател
 
 ## Подсказки
 
-- Список открытых репортов: `todoc docs list --root KB --type bug_report --fields id,path,title,status --limit 1000`.
+- Список открытых репортов: `todoc docs list --root KB --doc-type bug_report --fields id,path,title,status --limit 1000`.
   Закрытые (`fixed | wontfix | duplicate`) лежат в `bugs/archive/` и скрыты по умолчанию —
   добавь `--scope archive` (только архив) или `--scope all` (все).
 - **Фильтр по влиянию на агента** (атрибут `agent_impact` во front matter):
-  - быстрый, ранжирующий: `docs search --type bug_report --query "agent_impact friction" --limit 20`
+  - быстрый, ранжирующий: `docs search --doc-type bug_report --query "agent_impact friction" --limit 20`
     (или `token_overrun`);
   - точный, по записям-документам: `todoc records query --root KB --query-file KB/.todoc/queries/bugs-agent-friction.json`
     (или `bugs-token-overrun.json`).

@@ -153,7 +153,8 @@ def test_published_examples_run(source, demo_copy):
             continue
         result = CliRunner().invoke(cli, _with_root(argv, demo_copy))
         output = result.output + (result.stderr or "")
-        if result.exit_code != 0 or "deprecated" in output.lower():
+        # Deprecation is a warning on stderr; stdout carries data that may mention the word.
+        if result.exit_code != 0 or "deprecat" in (result.stderr or "").lower():
             failures.append(f"exit {result.exit_code}: {line}\n    {output.strip()[:300]}")
         executed.append(line)
     report = "\n".join(f"  skipped ({why}): {line}" for line, why in skipped)

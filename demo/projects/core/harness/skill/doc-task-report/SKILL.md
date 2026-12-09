@@ -23,7 +23,7 @@ tags: [skill, documentation, agent]
 2. Проект: `todoc state get --root KB --key context.current_project` (план agent-state).
 3. Данные: задача (`task_snapshot:<KEY>` или постановка), `change:<slug>` → proposal.md
    («Зачем»), дифф файлов («Что изменилось»), команды и вывод («Как проверялось»).
-4. Черновик: `docs new --root KB --type task_report --title "<Название>" --path reports/<имя>.md`;
+4. Черновик: `docs new --root KB --doc-type task_report --title "<Название>" --path reports/<имя>.md`;
    секция «Риски и уроки» — только если есть фактические.
 5. Проверка: `validate --all` — 0 диагностик; каждый факт со ссылкой на источник.
 

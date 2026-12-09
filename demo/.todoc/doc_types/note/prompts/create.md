@@ -20,7 +20,7 @@
 
 1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/note/template.md`.
 2. Создать каркас документа одной командой (create-only, без перезаписи):
-   `todoc docs new --apply --type note --title "<Заголовок>" --path projects/<slug>/notes/<english-slug>.md --attributes-file note.json`,
+   `todoc docs new --apply --doc-type note --title "<Заголовок>" --path projects/<slug>/notes/<english-slug>.md --attributes-file note.json`,
    где `note.json` — `{"claim": "…", "source": "…", "verify_by": "…"}` (без этих полей `docs new`
    откажет с `document.schema_violation`). Статус `open` движок ставит сам.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.

@@ -24,12 +24,12 @@
 
 ## Как создавать
 
-1. Дедуп: `todoc records list --root KB --type slo --output json`.
+1. Дедуп: `todoc records list --root KB --entity-type slo --output json`.
 2. Review-first:
 
    ```bash
-   todoc records create --root KB --type slo --input-file draft.json --preview
-   todoc records create --root KB --type slo --input-file draft.json --apply
+   todoc records create --root KB --entity-type slo --input-file draft.json --preview
+   todoc records create --root KB --entity-type slo --input-file draft.json --apply
    todoc validate --root KB --all   # 0 диагностик
    ```
 

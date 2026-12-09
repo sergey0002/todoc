@@ -45,14 +45,14 @@ REST v3: `summary→title`, `status.name→status`, `duedate→due`, комме�
 
 ## Как создавать
 
-1. Дедуп: `todoc records list --root KB --type task --output json` — нет ли задачи
+1. Дедуп: `todoc records list --root KB --entity-type task --output json` — нет ли задачи
    с тем же заголовком/jira_key.
 2. Проект задачи — поле `origin.project` (строка); в пути сейчас не участвует: движок подставляет только `{record_id}`/`{slug}` — группировка по проектам через origin-поле и запросы до расширения path_template.
 3. Create-only, review-first:
 
    ```bash
-   todoc records create --root KB --type task --input-file draft.json --preview
-   todoc records create --root KB --type task --input-file draft.json --apply
+   todoc records create --root KB --entity-type task --input-file draft.json --preview
+   todoc records create --root KB --entity-type task --input-file draft.json --apply
    todoc validate --root KB --all   # 0 диагностик
    ```
 

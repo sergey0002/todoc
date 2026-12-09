@@ -105,7 +105,7 @@ tags: ["skill", "reference", "bmad", "architecture", "spine", "worked-example"]
 ### AD-3 — Перенос в архив только через `docs move` [ADOPTED]
 - **Binds:** auto-archive
 - **Prevents:** перенос мимо истории: ссылки ломаются, откат невозможен
-- **Rule:** архивирование готовит план `todoc docs move` и применяет его с `--if-plan-hash`; прямой записи файлов нет
+- **Rule:** архивирование готовит план `todoc docs move` и применяет его с `--if-hash`; прямой записи файлов нет
 
 ## Соглашения
 

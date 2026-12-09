@@ -7,7 +7,7 @@ created: 2026-11-26
 updated: 2026-12-06
 tags: [skill, agent-skill, capture, ideas]
 name: todoc-capture
-description: "Use when the user says «save this idea / put it as a todo / take a note» in chat. Routes the request to idea (docs new --type idea), task (records create --type task, minimal title+source:user), or note; checks duplicates via docs search first; always ends with validate --all = 0."
+description: "Use when the user says «save this idea / put it as a todo / take a note» in chat. Routes the request to idea (docs new --doc-type idea), task (records create --entity-type task, minimal title+source:user), or note; checks duplicates via docs search first; always ends with validate --all = 0."
 ---
 # Скил: захват идеи, TODO или заметки
 
@@ -20,9 +20,9 @@ description: "Use when the user says «save this idea / put it as a todo / take 
 
 ## Procedure
 
-2. Проверка дублей: `todoc docs search --root KB --query "<тема>" --type idea` — топ-3 выдачи; совпадение есть → уточнить у пользователя: новая запись или дополнить существующую (прямая правка + `todoc sync --apply --root KB <путь>`).
-3. Создание идеи: `todoc docs new --apply --root KB --type idea --title "<Название>" --path ideas/<slug>.md` → напрямую заполнить Суть/Проблема/Предложение по шаблону, вписать `status: captured` в front matter (не трогая `created`/`updated`) и выполнить `todoc sync --apply --root KB ideas/<slug>.md`.
-4. Создание TODO: минимальный payload — `title` + `source: user` + `status: open`, без выдуманных полей; `todoc records create --root KB --type task --input-file draft.json --preview` → `--apply`.
+2. Проверка дублей: `todoc docs search --root KB --query "<тема>" --doc-type idea` — топ-3 выдачи; совпадение есть → уточнить у пользователя: новая запись или дополнить существующую (прямая правка + `todoc sync --apply --root KB <путь>`).
+3. Создание идеи: `todoc docs new --apply --root KB --doc-type idea --title "<Название>" --path ideas/<slug>.md` → напрямую заполнить Суть/Проблема/Предложение по шаблону, вписать `status: captured` в front matter (не трогая `created`/`updated`) и выполнить `todoc sync --apply --root KB ideas/<slug>.md`.
+4. Создание TODO: минимальный payload — `title` + `source: user` + `status: open`, без выдуманных полей; `todoc records create --root KB --entity-type task --input-file draft.json --preview` → `--apply`.
 5. Финал: `todoc validate --root KB --all` — 0 диагностик; ответить пользователю id созданного (doc:… / task:…).
 
 ## Pitfalls

@@ -22,7 +22,7 @@ tags: [skill, reference, шпаргалка, чтение, обзор, стат�
 | Диапазон строк | `todoc docs read --root demo --id <id> --line-range 790-805` (дефис!) |
 | Каталог тегов | `todoc tags list --root demo --match sec` (`count` без JSON-зеркал, зеркала — в `mirrors`) |
 | Поставить тег | `todoc tags set --root demo --id doc:<путь> --tags a --tags b --mode add` → `--apply --if-hash <expected_hash>` |
-| Дерево по тегу | `todoc docs tree --root demo --tag-in security --max-depth 2` |
+| Дерево по тегу | `todoc docs tree --root demo --tag-in security --depth 2` |
 | Дерево по типам | `todoc tree --root demo --within skills --dir-type references --output markdown` (схлопывание, `skipped_dirs`) |
 | Цепочка предков | `todoc tree --root demo --lineage-for <папка> --keep-empty` |
 | Агентные флоу | `todoc flows tree --root demo --for-type idea`; шаг — `todoc flows step --root demo --id agent_flow:triz --save-cursor` |

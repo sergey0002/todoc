@@ -6,7 +6,7 @@ Entity type note.
 
 1. Взять стартовый шаблон: `.todoc/entity_types/note/template.json`.
 2. Подготовить входной файл и создать запись (create-only):
-   `todoc records create --type note --input-file <file.json> --preview`,
+   `todoc records create --entity-type note --input-file <file.json> --preview`,
    затем то же с `--apply`.
 3. Путь файла определит тип: `records/note/{slug}.json`. Дальнейшие точечные правки созданного
    JSON-файла можно делать напрямую в файле с последующим `todoc sync --apply --root KB <путь>`.

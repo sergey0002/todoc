@@ -9,7 +9,7 @@
    ops/postmortems/ для postmortem):
 
    ```bash
-   todoc docs new --apply --root KB --type runbook --title "<Название>" --path <путь>/<имя>.md
+   todoc docs new --apply --root KB --doc-type runbook --title "<Название>" --path <путь>/<имя>.md
    todoc validate --root KB --all   # 0 диагностик
    ```
 

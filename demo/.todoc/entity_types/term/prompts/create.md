@@ -5,13 +5,13 @@
 
 ## Как создавать
 
-1. Дедуп: `todoc records list --root KB --type term --output json` — нет ли термина
+1. Дедуп: `todoc records list --root KB --entity-type term --output json` — нет ли термина
    с тем же slug/алиасом.
 2. Черновик в `/tmp`, review-first:
 
    ```bash
-   todoc records create --root KB --type term --input-file draft.json --preview
-   todoc records create --root KB --type term --input-file draft.json --apply
+   todoc records create --root KB --entity-type term --input-file draft.json --preview
+   todoc records create --root KB --entity-type term --input-file draft.json --apply
    todoc validate --root KB --all   # 0 диагностик
    ```
 

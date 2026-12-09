@@ -22,8 +22,8 @@
 1. **Дедуп — поиск ПЕРЕД записью, всегда.** Два запроса:
 
    ```bash
-   todoc docs search --root KB --type bug_report --scope all --query "<симптом>" --limit 10
-   todoc docs search --root KB --type bug_report --scope all --query "<компонент>" --limit 10
+   todoc docs search --root KB --doc-type bug_report --scope all --query "<симптом>" --limit 10
+   todoc docs search --root KB --doc-type bug_report --scope all --query "<компонент>" --limit 10
    ```
 
    `--scope all` обязателен: закрытые репорты лежат в `bugs/archive/` (`dir_type: archive`)
@@ -37,15 +37,15 @@
    Если новый репорт уже создан до проверки — не удаляй (репорты не удаляются):
    поставь `status: duplicate` и в «Заметки» укажи основной репорт.
    Не создал — в «Заметки» нового репорта первой строкой зафиксируй поиск:
-   `Поиск перед созданием (YYYY-MM-DD): --type bug_report --query "…" — совпадений нет.`
+   `Поиск перед созданием (YYYY-MM-DD): --doc-type bug_report --query "…" — совпадений нет.`
 2. Номер: продолжи нумерацию папки `bugs/` **вместе с `bugs/archive/`** (BUG-001, BUG-002, …):
-   максимум — по `todoc docs list --root KB --type bug_report --scope all --fields path --limit 1000`.
+   максимум — по `todoc docs list --root KB --doc-type bug_report --scope all --fields path --limit 1000`.
    Номера не переиспользуются; при параллельной работе в ветках возможны столкновения
    номеров — см. BUG-125.
 3. Скелет:
 
    ```bash
-   todoc docs new --apply --root KB --type bug_report --title "BUG-NNN: <суть>" --dir bugs
+   todoc docs new --apply --root KB --doc-type bug_report --title "BUG-NNN: <суть>" --dir bugs
    ```
 
 4. Заполни все секции шаблона; `status` и `severity` — во front matter.
@@ -86,11 +86,11 @@
 
 ```bash
 # Вся фрикция агента
-todoc docs search --root KB --type bug_report --query "agent_impact friction" --limit 20
+todoc docs search --root KB --doc-type bug_report --query "agent_impact friction" --limit 20
 # Перерасход токенов
-todoc docs search --root KB --type bug_report --query "agent_impact token_overrun" --limit 20
+todoc docs search --root KB --doc-type bug_report --query "agent_impact token_overrun" --limit 20
 # Всё по компоненту
-todoc docs search --root KB --type bug_report --query "component engine" --limit 20
+todoc docs search --root KB --doc-type bug_report --query "component engine" --limit 20
 ```
 
 Поиск матчит полный текст файла, включая front matter, — значение атрибута
