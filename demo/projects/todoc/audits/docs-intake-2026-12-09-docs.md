@@ -71,26 +71,26 @@ tags: [audits, audit-report, docs-intake]
 | `docs/research/knowledge-base-comparative-audit.md` | `979709926bdc` | `todoc/.research/comparative-audit.md` | pending |
 | `docs/research/mcp-cli-agents.md` | `a72ad14148d3` | `todoc/.research/mcp-cli-agents-research.md` | pending |
 | `docs/research/programmatic-tool-calling-and-python-api.md` | `4abcc8159391` | `todoc/.research/programmatic-tool-calling-and-python-api.md` | pending |
-| `docs/state/01-overview.md` | `d23857084a0e` | `todoc/state/01-overview.md` | pending |
-| `docs/state/02-cli-architecture.md` | `0922decd24d8` | `todoc/state/02-cli-architecture.md` | pending |
-| `docs/state/03-cli-reference.md` | `b61ea126449c` | `todoc/state/03-cli-reference.md` | pending |
-| `docs/state/04-config-and-types.md` | `20b6c2061669` | `todoc/state/04-config-and-types.md` | pending |
-| `docs/state/05-formats.md` | `7528c9098fb6` | `todoc/state/05-formats.md` | pending |
+| `docs/state/01-overview.md` | `d23857084a0e` | `todoc/state/01-overview.md` | done |
+| `docs/state/02-cli-architecture.md` | `0922decd24d8` | `todoc/state/02-cli-architecture.md` | done |
+| `docs/state/03-cli-reference.md` | `b61ea126449c` | `todoc/state/03-cli-reference.md` | done |
+| `docs/state/04-config-and-types.md` | `20b6c2061669` | `todoc/state/04-config-and-types.md` | done |
+| `docs/state/05-formats.md` | `7528c9098fb6` | `todoc/state/05-formats.md` | done |
 | `docs/state/06-validation-and-diagnostics.md` | `87fae6570edc` | `todoc/state/06-validation-and-diagnostics.md` | done |
-| `docs/state/07-search-and-read.md` | `b26916ddef95` | `todoc/state/07-search-and-read.md` | pending |
-| `docs/state/08-records-and-relations.md` | `92fec592b1a1` | `todoc/state/08-records-and-relations.md` | pending |
-| `docs/state/09-storage-and-index.md` | `8db051d391ef` | `todoc/state/09-storage-and-index.md` | pending |
-| `docs/state/10-testing-and-quality.md` | `e054a2e26de2` | `todoc/state/10-testing-and-quality.md` | pending |
-| `docs/state/11-known-issues.md` | `63c9567796e6` | `todoc/state/11-known-issues.md` | pending |
-| `docs/state/12-agent-operations.md` | `0c83903e162b` | `todoc/state/12-agent-operations.md` | pending |
-| `docs/state/13-demo-dataset.md` | `ce68b633843c` | `todoc/state/13-demo-dataset.md` | pending |
+| `docs/state/07-search-and-read.md` | `b26916ddef95` | `todoc/state/07-search-and-read.md` | done |
+| `docs/state/08-records-and-relations.md` | `92fec592b1a1` | `todoc/state/08-records-and-relations.md` | done |
+| `docs/state/09-storage-and-index.md` | `8db051d391ef` | `todoc/state/09-storage-and-index.md` | done |
+| `docs/state/10-testing-and-quality.md` | `e054a2e26de2` | `todoc/state/10-testing-and-quality.md` | done |
+| `docs/state/11-known-issues.md` | `63c9567796e6` | `todoc/state/11-known-issues.md` | done |
+| `docs/state/12-agent-operations.md` | `0c83903e162b` | `todoc/state/12-agent-operations.md` | done |
+| `docs/state/13-demo-dataset.md` | `ce68b633843c` | `todoc/state/13-demo-dataset.md` | done |
 | `docs/state/14-glossary.md` | `b4e6c2fee60b` | `todoc/state/14-glossary.md` | done |
 | `docs/state/15-benchmark.md` | `6299323fbd8f` | `todoc/audits/benchmark.md` | pending |
-| `docs/state/16-leftovers-report.md` | `5ac256ad7276` | `todoc/state/16-leftovers-report.md` | pending |
-| `docs/state/17-skills-and-vault.md` | `1301cb6450e3` | `todoc/state/17-skills-and-vault.md` | pending |
-| `docs/state/18-agent-state-and-context.md` | `84e1e6671389` | `todoc/state/18-agent-state-and-context.md` | pending |
-| `docs/state/19-interop-exports.md` | `2b93ae869ec0` | `todoc/state/19-interop-exports.md` | pending |
-| `docs/state/README.md` | `77bd125938d4` | `todoc/state/README.md` | pending |
+| `docs/state/16-leftovers-report.md` | `5ac256ad7276` | `todoc/state/16-leftovers-report.md` | done |
+| `docs/state/17-skills-and-vault.md` | `1301cb6450e3` | `todoc/state/17-skills-and-vault.md` | done |
+| `docs/state/18-agent-state-and-context.md` | `84e1e6671389` | `todoc/state/18-agent-state-and-context.md` | done |
+| `docs/state/19-interop-exports.md` | `2b93ae869ec0` | `todoc/state/19-interop-exports.md` | done |
+| `docs/state/README.md` | `77bd125938d4` | `todoc/state/README.md` | done |
 | `docs/state/audit-implementation-2026-11-24.md` | `9ec81bd7464a` | `todoc/archive/audits/audit-implementation-2026-11-24.md` | pending |
 | `docs/state/cli.md` | `807ddd697ad0` | генерируемый справочник | pending |
 
@@ -103,6 +103,23 @@ tags: [audits, audit-report, docs-intake]
 | `state/14-glossary.md` | 53 | 51 (38 новых `term` + страниц, 13 — в существующие записи) | 2 (JSON Patch не используется; «u-graph» — не термин) | 5 (специфичность, вики-ссылка, производный документ, хранилище скилов, терминальный статус) + страницы `generation`, `envelope`, `diagnostic` | удалена, ссылки ведут на [глоссарий ядра](../../core/glossary/glossary.md) |
 | `state/06-validation-and-diagnostics.md` | 14 | 12 (остаются в `state/06`, 1 — в справочник диагностик) | 2 (расплывчатое; `data.meta.complete` — не про валидацию) | `state/06`: таблица кодов → ссылка на справочник, уточнены `fix` и неблокирующие коды | документ целевой, остаётся |
 | `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; Q14, Q15 — в ADR-0015, ADR-0016; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
+| `state/01-overview.md` | 6 | 6 (остаются в `state/01`) | 0 | `state/01`: `TODOC_ROOT` помечен устаревшим | остаётся (целевой `state_doc`) |
+| `state/02-cli-architecture.md` | 11 | 9 (остаются в `state/02`, решение — ADR-0017) | 0 | `state/02`: 7 слоёв вместо 6, таблица модулей дополнена 18 модулями и `saved_plan.py`, конверт с `guidance`, `ServiceBundle` в `composition.py`, `needs_snapshot()` и `IndexStatus`/`SnapshotQuery`/`IndexStore`, сняты числа строк и модулей, 8 опечаток | остаётся |
+| `state/03-cli-reference.md` | 9 | 9 | 0 | `state/03`: `--doc-type` вместо устаревшего `--type`, единый `--if-hash` (исключение `trace clear` — BUG-112), ссылка на BUG-130 | остаётся |
+| `state/04-config-and-types.md` | 8 | 8 | 0 | `state/04`: фазы и `status_basis` ещё у `roadmap`, `note`; вид папки `contexts` | остаётся |
+| `state/05-formats.md` | 6 | 6 | 0 | — | остаётся |
+| `state/07-search-and-read.md` | 5 | 5 | 0 | `--doc-type`; теги для поиска | остаётся |
+| `state/08-records-and-relations.md` | 3 | 3 | 0 | `--entity-type` | остаётся |
+| `state/09-storage-and-index.md` | 7 | 6 + 1 → BUG-130 | 0 | `state/09`: единый `--if-hash`; теги | остаётся |
+| `state/10-testing-and-quality.md` | 5 | 3 | 2 (срезы 1699/2369/2713 тестов — история; числа — генератор) | `state/10`: числа заменены ссылкой на счётчики HOME | остаётся |
+| `state/11-known-issues.md` | 104 строки реестра | 104 — в баг-репортах (`docs list`) | таблица снята: 18 строк «поле отсутствует», 43 репорта не внесены | `state/11`: реестр заменён командами `docs list`; фильтр `triaged` опровергнут | остаётся |
+| `state/12-agent-operations.md` | 6 | 6 | 0 | `--doc-type` | остаётся |
+| `state/13-demo-dataset.md` | 6 | 4 | 2 (счётчики на 2026-12-08 — генератор) | `state/13`: «`work_queue` в демо не установлен» опровергнуто | остаётся |
+| `state/16-leftovers-report.md` | 5 | 5 | 0 | профили подсказок → идея; строка SDK → ADR-0019 | остаётся |
+| `state/17-skills-and-vault.md` | 5 | 5 | 0 | теги | остаётся |
+| `state/18-agent-state-and-context.md` | 6 | 6 | 0 | `state/18`: `context --for`, `--if-hash` у `state set`, `trace clear` — BUG-112 | остаётся |
+| `state/19-interop-exports.md` | 6 | 6 | 0 | — | остаётся |
+| `state/README.md` | 4 | 4 | 0 | ссылки на удалённые копии переведены при закрытии | остаётся |
 
 Ограничение пилота: перепроверку делал тот же агент вторым проходом, а не свежий контекст.
 
@@ -226,6 +243,52 @@ tags: [audits, audit-report, docs-intake]
 Записи `requirement` по-прежнему ссылаются на спеки, а не на пункты конституции; связь теперь
 идёт через возможность в прослеживании.
 
+### Пакет `docs/state/` → целевые `state_doc` в `todoc/state/`
+
+Вид — `state_doc`: каждый документ сам целевой, остаётся в `state/` и правится по находкам.
+Кроме ручной проверки утверждений, обратные кавычки документов прошли механическую сверку
+(команда и её опции — против записей `cli_command`, символ — против `facts.public_symbols`
+записей `code_module` и исходников, путь — против дерева, код диагностики — против записей
+`diagnostic_code`). Остаток сверки после правок — ложные срабатывания (динамический
+`--attr-NAME`, виды событий `queue.*`, ключ `history.mode`, пути внутри хранилища скилов
+`.skill-manager/*`) и 11 кодов без записи — BUG-130.
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-068 | 01: датасет задаётся `--root` или `TODOC_ROOT` | `state/01#section:01. Обзор todoc` | как-работает | частично | code:todoc-service::todoc_root_is_used — `TODOC_ROOT` устарел, `doctor` предупреждает | агент, 2-й проход | `state/01` исправлен; решение — ADR-0018 |
+| C-069 | 01: команды обзора, чтения, записей, истории, trace, skills из таблицы существуют | `state/01#section:01. Обзор todoc` | как-работает | доказано | записи `cli_command` | агент, 2-й проход | остаётся |
+| C-070 | 01: прочие расширения — карточки `opaque` | `state/01` | как-работает | доказано | code:todoc-adapters-filesystem-scanner::scan_dataset | агент, 2-й проход | остаётся |
+| C-071 | 02: «6 слоёв», `cli.py` ~5.5k строк, 31 модуль `application/` | `state/02#section:Слои, модули и ответственность` | счётчик | опровергнуто | таблицы самого документа — 7 слоёв; `wc -l src/todoc/cli.py` → 6923; `ls src/todoc/application/*.py` → 51 модуль без `__init__` | агент, 2-й проход | числа сняты (записи `code_module`); 18 модулей добавлены в таблицу |
+| C-072 | 02: конверт `{schema_version, ok, data, diagnostics, next_actions}` | `state/02#section:Слой 2 — Вывод (output)` | как-работает | частично | code:todoc-output-envelope::Envelope — есть ещё `guidance` | агент, 2-й проход | `state/02` исправлен |
+| C-073 | 02: `ServiceBundle` в `service.py` | `state/02#section:Слой 3 — Композиция` | как-работает | опровергнуто | `src/todoc/composition.py:48` `class ServiceBundle`; в `service.py` — `DatasetContext`, `HistoryRecorder` | агент, 2-й проход | `state/02` исправлен |
+| C-074 | 02: поиск через порт `Retriever`/`LexicalRetriever`, ранжирование — реестр | `state/02#section:Путь чтения` | как-работает | доказано | code:todoc-application-read::LexicalRetriever; code:todoc-application-ranker::RankerRegistry | агент, 2-й проход | остаётся |
+| C-075 | 02: фильтры — flat `conditions` или дерево `expression` AND/OR/NOT | `state/02#section:Путь чтения` | как-работает | доказано | `src/todoc/application/filters.py` (AST `And`/`Or`/`Not`) | агент, 2-й проход | остаётся |
+| C-076 | 02: порт истории — `name`, `available()`, `head()`, `read_at()`; контракты хранилища — `IndexRead`, `IndexWrite`, `ParseCache`, `HistoryStore` | `state/02#section:Слой 5 — Порты (ports)` | как-работает | частично | `src/todoc/ports/history.py:32` `needs_snapshot`; `application/storage.py` — ещё `IndexStatus`, `SnapshotQuery`, `IndexStore` | агент, 2-й проход | `state/02` дополнен |
+| C-077 | 02: правила размещения нового кода | `state/02#section:Правила размещения нового кода (для модернизации)` | решение | действует | раскладка `src/todoc/` | агент, 2-й проход | [ADR-0017](../adr/0017-thin-cli-transport.md); правила остаются в `state/02` |
+| C-078 | 03, 07, 08, 11, 12: примеры `docs list --type …`, `records aggregate --type` | `state/03#section:Фильтры и выбор ответа` | как-работает | частично | cli:docs list --type adr → 0 + `DeprecationWarning: The option 'types_deprecated' is deprecated` | агент, 2-й проход | `--doc-type` / `--entity-type`; та же ошибка в бланках — [BUG-131](../bugs/bug-131-prompts-teach-deprecated-options.md) |
+| C-079 | 03, 09, 18: `--if-plan-hash` для плана, `--if-hash` для исходника | `state/03`, `state/09#section:Хеши` | как-работает | опровергнуто | cli:state set --help → «--if-hash … Canonical», «--if-plan-hash … (DEPRECATED)»; у `trace clear` только `--if-plan-hash` (BUG-112) | агент, 2-й проход | `state/03`, `state/09`, `state/18`; решение — [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-080 | 03: проверка графа флоу — предупреждения `quiz_options`, `skill_missing` | `state/03#section:Агентные флоу (todoc flows)` | как-работает | доказано | `src/todoc/application/agent_flows.py` (`_finding(...)`) | агент, 2-й проход | остаётся; 2 кода без записи — [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md) |
+| C-081 | 04: `RESERVED_DIR_TYPES` и списки `allowed_doc_types` | `state/04#section:Размещение документов по видам папок` | как-работает | частично | `src/todoc/config.py:80,123` — ещё вид `contexts` → `task_context` | агент, 2-й проход | `state/04`: строка `contexts` |
+| C-082 | 04: фазы и `status_basis` — у типов планов и идей | `state/04` | как-работает | частично | `demo/.todoc/doc_types/{idea,plan,after_plan,roadmap,note}/type.json` — `status_phases`, `status_basis: true` | агент, 2-й проход | `state/04` дополнен |
+| C-083 | 05: Markdown — markdown-it-py; JSON — дубли ключей, NaN/Infinity, глубина; CSV — `csv.Sniffer` | `state/05#section:05. Форматы источников` | как-работает | доказано | `src/todoc/adapters/formats/{markdown,jsonfmt,csvfmt}.py` | агент, 2-й проход | остаётся |
+| C-084 | 07: `plan portfolio` и `tags list` — ключи ответа | `state/07` | как-работает | доказано | cli:plan portfolio → 0; cli:tags list → 0 | агент, 2-й проход | остаётся |
+| C-085 | 08: `records query --as-of`, `relations search` | `state/08` | как-работает | доказано | cli:records query --help → «--as-of»; cli:relations search --help → 0 | агент, 2-й проход | остаётся |
+| C-086 | 09: переход очереди — событие `queue.<operation>` общего журнала | `state/09#section:События очередей` | как-работает | доказано | `src/todoc/application/queues.py` (`'queue.' + operation`) | агент, 2-й проход | остаётся |
+| C-087 | 09: коды `staleness.dependency_changed`/`dependency_missing` | `state/09#section:Устаревание зависимостей` | как-работает | доказано | `src/todoc/application/staleness.py`; записей `diagnostic_code` нет | агент, 2-й проход | остаётся; справочник — [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md) |
+| C-088 | 10: 2713 тестов, 14505 stmts / 5446 branches; срезы 1699, 2369 | `state/10#section:10. Тестирование и приёмка` | замер | устарело | счётчики HOME: 3406 тестов | агент, 2-й проход | числа сняты, ссылка на счётчики |
+| C-089 | 10: проверки перед коммитом — coverage 100 %, validate, `gen_code_docs --check`, linkcheck | `state/10#section:Проверки перед коммитом` | правило | доказано | гейт волны 19 (`2f2ae5a`) | агент, 2-й проход | остаётся |
+| C-090 | 11: реестр 104 строк со статусами | `state/11#section:11. Реестр известных дефектов` | справочник | опровергнуто | 18 строк «поле отсутствует»; 43 репорта (BUG-086…BUG-129) не внесены | агент, 2-й проход | таблица снята — реестр это `docs list --doc-type bug_report` (маршрут «справочник не переносится») |
+| C-091 | 11: фильтр `--status 'open|triaged|in_progress'` | `state/11` | как-работает | опровергнуто | cli:docs list --doc-type bug_report --status 'open|triaged|in_progress' → `docs.unknown_status` «triaged» | агент, 2-й проход | `state/11`: `--status open` и объяснение кода |
+| C-092 | 12: очереди — `queues next`, `meta.empty_reason` | `state/12` | правило | доказано | `src/todoc/application/queue_reads.py` | агент, 2-й проход | остаётся |
+| C-093 | 13: «`work_queue` в демо намеренно не установлен» | `state/13#section:13. Демо-датасет` | как-работает | опровергнуто | `demo/.todoc/entity_types/work_queue/`; `projects/todoc/queues/todoc-docs-intake.json` | агент, 2-й проход | `state/13` исправлен |
+| C-094 | 13: 1949 документов, 1347 записей, 33/43/33/21 типов | `state/13` | счётчик | устарело | счётчики HOME: 2076 / 1405 | агент, 2-й проход | числа сняты, ссылка на счётчики |
+| C-095 | 16: остаток «подсказки — переключение профилей и языки»; SDK — «документация гайд-калаба» | `state/16` | план | частично | идея `cli-guidance-profiles-en` (captured); гайд SDK описывает больше, чем реализовано | агент, 2-й проход | `state/16`: ссылки на идею и ADR-0019 |
+| C-096 | 17: `gen_kilo_agents.py --check`, профиль и `lock.json` хранилища скилов | `state/17` | как-работает | доказано | `tools/gen_kilo_agents.py`; записи `code_module` пакета `skill-manager` (`profile`, `lock`, `evals`) | агент, 2-й проход | остаётся |
+| C-097 | 18: ключи стейта v1 и путь `$XDG_STATE_HOME/todoc/state-<id>.json` | `state/18` | как-работает | доказано | `src/todoc/application/state.py` (`ALLOWED_KEYS_V1`) | агент, 2-й проход | остаётся |
+| C-098 | 18: `context` — только `--change`/`--tag`, бюджет 8000 | `state/18` | как-работает | частично | cli:context --help → ещё `--for`, `--purpose`, `--recipient`, `--write` (волна 19) | агент, 2-й проход | `state/18`: абзац о `context --for` |
+| C-099 | 19: ASL, DMN, Rasa; запись внутрь базы — `interop.write_inside_dataset` | `state/19` | как-работает | доказано | записи `diagnostic_code` `interop-write-inside-dataset`, `cli_command` `interop-export` | агент, 2-й проход | остаётся |
+| C-100 | README: разделы, источники, как обновлять | `state/README` | обзор | доказано | linkcheck → 0 битых | агент, 2-й проход | остаётся; ссылки на удалённые копии переведены при закрытии |
+
 ## Проверка вопросом
 
 ### `state/14-glossary.md`
@@ -267,6 +330,40 @@ tags: [audits, audit-report, docs-intake]
 | Что ядро делает с `trusted_workflows`? | ключ пишется `init`, движок не читает | `docs search --query trusted_workflows --doc-type glossary_entry` | да |
 
 Результат: 6 из 6 (один — после исправления страниц).
+
+### Пакет `docs/state/` (17 документов)
+
+Ответ засчитывается, если один из трёх первых результатов `docs search --project todoc`
+содержит ответ (проверка сценарием по путям выдачи). Переформулировка допускалась — записана
+итоговая.
+
+| Вопрос | Вызов `--query` | Найдено | Верно |
+|---|---|---|---|
+| Чем задаётся датасет без `--root`? | `TODOC_ROOT` | `records/config_options/env-todoc-root.json` | да |
+| Какие команды разбирают журнал вызовов? | `операционный журнал вызовов trace` | `user/howto/trace-journal.md` | да |
+| Где composition root? | `composition root` | `code/root/composition.md` | да |
+| Куда класть новый use-case? | `новая команда use-case слой архитектура` | `state/02-cli-architecture.md` | да |
+| Какой порт у поиска? | `LexicalRetriever` | `code/application/read.md` | да |
+| Как применить сохранённый предпросмотр? | `сохранённый предпросмотр save-plan` | `adr/0016-save-plan.md` | да |
+| Чем заменить `--if-plan-hash`? | `if-plan-hash` | `bugs/bug-112-…`, `bugs/bug-131-…` | да |
+| Какие виды разрешены в папке `state`? | `allowed_doc_types state` | `plan/agent-friendly-product-spec.md` | да |
+| Как записать основание терминального статуса? | `основание терминального статуса` | `adr/0015-status-basis.md` | да |
+| Как экранируется `/` в JSON Pointer? | `JSON Pointer экранирование` | `records/terms/todoc-json-pointer.json` | да |
+| Какие ключи отдаёт `plan portfolio`? | `обзор планов portfolio фаза` | `code/application/portfolio.md` | да |
+| Где журнал истории? | `журнал истории` | `adr/0004-append-only-history.md` | да |
+| Каким событием пишется переход очереди? | `события-очередей` (тег) | `state/09-storage-and-index.md` | да (со 2-й; «события очередей журнал» — мимо) |
+| Какие проверки перед коммитом? | `гейт перед коммитом coverage` | `state/10`, `user/howto/contributing.md` | да |
+| Как получить список открытых багов? | `реестр известных дефектов` | `state/11-known-issues.md` | да |
+| Как установить `work_queue` в датасет? | `queues types install` | `records/cli_commands/queues-types-install.json` | да |
+| Где профиль хранилища скилов? | `vault profile` (`--project skill-manager`) | `records/code_modules/profile.json` | да |
+| Какие ключи разрешены в стейте? | `ключи стейта` | `state/18-agent-state-and-context.md` | да |
+| Как собрать контекст-пакет к задаче? | `контекст-пакет` | `audits/context-pack-pilot.md`, `state/18` | да |
+| Куда можно писать выгрузку interop? | `interop export write` | `records/cli_commands/interop-export.json` | да |
+
+Результат: 20 из 20 (один — со второй формулировки). Промахи первых формулировок закрыты
+тегами `state/02`, `07`, `09`, `10`, `11`, `17`, `18` (точное совпадение тега весит ×8).
+Наблюдение: подстрочное совпадение термина («порт» ⊂ «репорт») поднимает баг-репорты над
+точным ответом — особенность `LexicalRanker`.
 
 ## Действия
 
