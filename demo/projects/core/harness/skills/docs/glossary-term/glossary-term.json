@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:glossary-term",
+  "entity_type": "agent_flow",
+  "title": "Термин в глоссарий",
+  "description": "Записать одно понятие в глоссарий: найти дубль, выбрать уровень (ядро или проект), сверить определение с кодом, создать запись term и страницу glossary_entry, связать с местами использования. Когда: в документе, процессе или коде встретилось понятие без записи; вложенный шаг doc-intake-one.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "поиск",
+    "определение",
+    "запись",
+    "связи"
+  ],
+  "outcomes": [
+    "у понятия одна запись term и одна страница глоссария"
+  ],
+  "tags": [
+    "docs",
+    "glossary",
+    "term",
+    "docs-intake"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "q-exists",
+        "type": "question",
+        "prompt": "Запись term с таким названием или синонимом уже есть (docs search --query <термин> --doc-type glossary_entry; records list --entity-type term)?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "alias",
+        "type": "action",
+        "prompt": "Добавь новое написание в aliases существующей записи и sync --apply.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/glossary-term/term-write"
+        }
+      },
+      {
+        "id": "q-level",
+        "type": "question",
+        "prompt": "Это понятие самой программы todoc или предметной области проекта?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "define",
+        "type": "action",
+        "prompt": "Определение в 1–2 предложениях по коду: что это и чем отличается от соседнего понятия; где в коде — символ из фактов модуля.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/glossary-term/term-write"
+        }
+      },
+      {
+        "id": "write",
+        "type": "action",
+        "prompt": "Создай запись term (records create --entity-type term, предпросмотр → --apply --if-hash) и страницу glossary_entry с разделом «Связи»; sync --apply.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/glossary-term/term-write"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Понятие в глоссарии: одна запись term, одна страница.",
+        "props": {
+          "check": "todoc validate --all"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "q-exists",
+        "to": "alias",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-exists",
+        "to": "q-level",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "alias",
+        "to": "done",
+        "priority": 1
+      },
+      {
+        "from": "q-level",
+        "to": "define",
+        "priority": 1,
+        "when": "программа todoc",
+        "hint": "страница в projects/core/glossary/, запись в projects/todoc/records/terms/"
+      },
+      {
+        "from": "q-level",
+        "to": "define",
+        "priority": 2,
+        "when": "предметная область проекта",
+        "hint": "projects/<P>/glossary/ и records/terms/"
+      },
+      {
+        "from": "define",
+        "to": "write",
+        "priority": 1
+      },
+      {
+        "from": "write",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

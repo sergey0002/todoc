@@ -4,7 +4,7 @@ title: "Архитектура todoc (arc42 + C4)"
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
@@ -344,7 +344,7 @@ DATA_ROOT — любая локальная папка; служебные да�
 | `derived_from` | Якоря зависимостей документа с хэшами источников |
 | guidance | Подсказки по кодам диагностик из каталога |
 
-Полный словарь — [14. Глоссарий](../state/14-glossary.md).
+Полный словарь — [глоссарий ядра](../../core/glossary/glossary.md).
 
 ## Связи
 

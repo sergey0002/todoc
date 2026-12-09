@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-query-spec",
+  "entity_type": "term",
+  "title": "QuerySpec",
+  "term_type": "concept",
+  "definition": "Декларативный запрос к записям в JSON-файле: entity_type, условия, limit, scope; выполняется records query --query-file.",
+  "aliases": [
+    "query spec",
+    "сохранённый запрос"
+  ],
+  "source_path": "projects/core/glossary/query-spec.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/query.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

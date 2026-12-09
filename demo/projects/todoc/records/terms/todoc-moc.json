@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-moc",
+  "entity_type": "term",
+  "title": "MOC",
+  "term_type": "concept",
+  "definition": "Map of Content — страница-оглавление раздела (тип moc).",
+  "aliases": [
+    "Map of Content",
+    "оглавление"
+  ],
+  "source_path": "projects/core/glossary/moc.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

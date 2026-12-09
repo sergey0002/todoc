@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-storage-port",
+  "entity_type": "term",
+  "title": "Порт хранения",
+  "term_type": "concept",
+  "definition": "Контракт хранилища (индекс, кэш, история) с подставляемым адаптером; например, HistoryBackend для журнала истории.",
+  "aliases": [
+    "port",
+    "HistoryBackend"
+  ],
+  "source_path": "projects/core/glossary/storage-port.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/ports/history.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

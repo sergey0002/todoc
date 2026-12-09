@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-vault",
+  "entity_type": "term",
+  "title": "Хранилище скилов",
+  "term_type": "concept",
+  "definition": "Папка harness/skills/ ядра или проекта: разделы — подпапки с .config.json, скил — папка с SKILL.md; скил отключается префиксом ! в имени папки.",
+  "aliases": [
+    "vault",
+    "harness/skills"
+  ],
+  "source_path": "projects/core/glossary/vault.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/skills.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

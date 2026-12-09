@@ -39,12 +39,12 @@ tags: [moc, содержимого, датасета]
 <!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Срез | Документов | Записей |
 |---|---|---|
-| проект `core` | 92 | 0 |
-| проект `todoc` | 1609 | 1110 |
+| проект `core` | 143 | 3 |
+| проект `todoc` | 1646 | 1147 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **1958** | **1349** |
+| **весь `demo/`** (`todoc status`) | **2046** | **1389** |
 
 | Показатель | Значение |
 |---|---|
@@ -363,7 +363,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Известные проблемы](state/11-known-issues.md)
 - [Работа агента](state/12-agent-operations.md)
 - [Демо-датасет](state/13-demo-dataset.md)
-- [Глоссарий](state/14-glossary.md)
+- [Глоссарий ядра](../core/glossary/glossary.md)
 - [Бенчмарк качества](audits/benchmark.md)
 - [Отчёт по остаткам](state/16-leftovers-report.md)
 - [Скилы и vault](state/17-skills-and-vault.md)

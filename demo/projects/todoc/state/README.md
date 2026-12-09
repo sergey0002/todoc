@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-08
+updated: 2026-12-09
 id: doc:state-readme
 title: "Состояние системы todoc: оглавление"
 doc_type: state_doc
@@ -39,7 +39,7 @@ tags: [state, as-is, оглавление, состояние]
 | [11-known-issues.md](11-known-issues.md) | Подтверждённые дефекты с воспроизведением | человек + агент |
 | [12-agent-operations.md](12-agent-operations.md) | Как агенту работать с системой безопасно | агент (основной) |
 | [13-demo-dataset.md](13-demo-dataset.md) | Демо-датасет: состав, планы, задачи, баги | человек + агент |
-| [14-glossary.md](14-glossary.md) | Термины | человек + агент |
+| [Глоссарий ядра](../../core/glossary/glossary.md) | Термины (записи `term`, страницы `core/glossary/`) | человек + агент |
 | [audits/benchmark.md](../audits/benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами (отчёт аудита, перенесён из `state/` в волне 2) | человек |
 | [16-leftovers-report.md](16-leftovers-report.md) | Отчёт по остаткам: что открыто и в каком порядке | человек |
 | [17-skills-and-vault.md](17-skills-and-vault.md) | Скилы: vault, Agent Skills, жизненный цикл | агент |

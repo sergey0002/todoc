@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-budget",
+  "entity_type": "term",
+  "title": "Бюджет ответа",
+  "term_type": "concept",
+  "definition": "Предел числа символов Unicode полезного текста в ответе чтения или поиска (--budget), а не байт JSON; при обрезке ответ сообщает truncated.",
+  "aliases": [
+    "budget",
+    "--budget"
+  ],
+  "source_path": "projects/core/glossary/budget.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/read.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

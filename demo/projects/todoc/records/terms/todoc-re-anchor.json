@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-re-anchor",
+  "entity_type": "term",
+  "title": "Перепривязка якоря",
+  "term_type": "concept",
+  "definition": "Обновление хэша в якоре derived_from на текущее содержимое источника после сверки текста: stale --reanchor <путь> (предпросмотр → --apply --if-hash).",
+  "aliases": [
+    "re-anchor",
+    "reanchor"
+  ],
+  "source_path": "projects/core/glossary/re-anchor.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/staleness.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

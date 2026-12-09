@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-front-matter",
+  "entity_type": "term",
+  "title": "Front matter",
+  "term_type": "concept",
+  "definition": "Блок метаданных между --- в начале Markdown: подмножество YAML (key: value, булевы, числа, инлайновые списки). Задаёт id, title, doc_type, status и поля типа.",
+  "aliases": [
+    "front matter",
+    "шапка",
+    "фронтматтер"
+  ],
+  "source_path": "projects/core/glossary/front-matter.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/adapters/formats/markdown.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

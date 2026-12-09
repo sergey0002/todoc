@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-entry-skill",
+  "entity_type": "term",
+  "title": "Входной скил",
+  "term_type": "concept",
+  "definition": "Скил todoc с путём к базе, который skills attach ставит в каталог скилов агентской платформы (например, .claude/skills/todoc/); остальные скилы агент находит через skills tree.",
+  "aliases": [
+    "диспетчер-скил",
+    "skills attach"
+  ],
+  "source_path": "projects/core/glossary/entry-skill.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/skills.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}
