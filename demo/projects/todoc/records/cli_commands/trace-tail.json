@@ -133,6 +133,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -174,7 +178,7 @@
     ],
     "help": "Bounded newest-first tail of operational CLI trace entries.",
     "deprecated": false,
-    "sha256": "sha256:7cec6c2b2bca9d9f7f03f4c79fb909f4c3199e37923bbb7849732d3aad8a5d14"
+    "sha256": "sha256:323ae6282935d8bc73fa0ff3bfecdc6ac562e4e2d9c95f8aeaccc2ffbb2d3df3"
   },
   "purpose": "Посмотреть последние записи операционного журнала вызовов CLI.",
   "examples": [],

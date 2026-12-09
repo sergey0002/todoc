@@ -49,6 +49,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -78,7 +82,7 @@
     ],
     "help": "События очереди: переходы (semantic) и прочие записи её файла (sync, move).",
     "deprecated": false,
-    "sha256": "sha256:6ec8651d1647ff138f7bd9f2cf6c31aa05556ef457065bf6d61a7e2e4cfa59df"
+    "sha256": "sha256:b88ea14b9c1e79bb83d5620483800c5db84d697b993db905d935c9c938e18713"
   },
   "purpose": "Просмотреть события очереди: семантические переходы и прочие записи её файла.",
   "examples": [],

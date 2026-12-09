@@ -18,7 +18,7 @@ tags: [references, reference, датасет, читать]
 
 ## Примеры ссылок, которые валидатор обрабатывает по-разному
 
-Обычная Markdown-ссылка проверяется: [план реализации](../archive/plan/implementation-plan.md).
+Обычная Markdown-ссылка проверяется: [ADR-0001](../adr/0001-files-are-truth.md).
 
 Wikilink в стиле Obsidian резолвится по имени файла в любом месте датасета: [[data-root]].
 

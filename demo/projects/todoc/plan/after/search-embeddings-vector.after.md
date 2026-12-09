@@ -6,15 +6,18 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/search-embeddings-vector.after.md"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [plan, after-plan, эмбеддинги, векторный]
 ---
 
 # Перспектива (НЕ сейчас): Embeddings, vector search, hybrid fusion, reranking
 
+> **Сверка 2026-12-09.** Не начато: в `src/todoc` нет эмбеддингов и векторного индекса; ранжирование —
+> лексическое с реестром ранкеров (`application/ranker.py`, [state/07](../../state/07-search-and-read.md)).
+
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** перспектива вставится в архитектуру MVP без переписывания ядра.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E4/E5), §4 Этап 5 (lexical backend); [`constitution.md`](../../constitution/constitution.md) §5.3, §6.6, FR-5.9, C11–C12; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, Basic Memory, Khoj), §6 C11–C12, §7 таблицы.
+**Связанные документы:** [`implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) §2 (порты E4/E5), §4 Этап 5 (lexical backend); [`constitution.md`](../../constitution/constitution.md) §5.3, §6.6, FR-5.9, C11–C12; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, Basic Memory, Khoj), §6 C11–C12, §7 таблицы.
 
 ---
 

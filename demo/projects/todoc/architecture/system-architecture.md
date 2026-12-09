@@ -39,4 +39,4 @@ tags: [architecture, architecture-doc, архитектура, адаптеры]
 
 - [Модель данных](data-model.md) — сущности и их поля.
 - [Конституция](../constitution/constitution.md) — нормативные принципы P1–P14.
-- [Реализация](../archive/plan/implementation-plan.md) — порты E1–E10 и этапы.
+- [Реализация](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) — порты E1–E10 и этапы.

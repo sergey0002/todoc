@@ -5,9 +5,9 @@
   "title": "Приём docs/: 61 источник по doc-intake-one",
   "goal": "Разобрать каждый оставшийся документ снимка docs/ по флоу agent_flow:doc-intake-one: сущности — в записи и документы своих типов, дословные копии в демо — удалить.",
   "status": "in_progress",
-  "revision": 35,
+  "revision": 123,
   "created": "2026-12-09T11:57:17Z",
-  "updated": "2026-12-09T17:18:11Z",
+  "updated": "2026-12-09T17:40:50Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator"
@@ -30,8 +30,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-6f87303da44b0236",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:27:15Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:27:28Z",
+              "result": {
+                "summary": "Источник (cliaudit) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0006-no-ci.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -50,8 +78,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-5574d860346d2809",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:31:48Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:32:01Z",
+              "result": {
+                "summary": "Источник (guides-cli-for-agents) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/core/guides/cli-for-agents.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -70,8 +126,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-81eb579603c1cb1a",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:32:14Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:32:26Z",
+              "result": {
+                "summary": "Источник (guides-markdown-knowledge-for-agents) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/core/guides/markdown-knowledge-base.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -90,8 +174,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-24a791082cc87bd2",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:32:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:32:52Z",
+              "result": {
+                "summary": "Источник (guides-mcp-for-agents) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/core/guides/mcp-for-agents.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -110,8 +222,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-98291f66e810b044",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:33:05Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:33:18Z",
+              "result": {
+                "summary": "Источник (guides-python-api-for-agents) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/ideas/python-sdk-gaps.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -130,8 +270,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-1f8b9dfd2b3b0c21",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:33:31Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:33:44Z",
+              "result": {
+                "summary": "Источник (installation) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/user/tutorials/installation.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -150,8 +318,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-5a7ea5cc72c58c5d",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:33:58Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:34:11Z",
+              "result": {
+                "summary": "Источник (plan-competitive-analysis) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/competitive-analysis.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -170,8 +366,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-734a8b74082c57c2",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:34:24Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:34:37Z",
+              "result": {
+                "summary": "Источник (plan-engineering-draft) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/engineering-plan.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -190,8 +414,40 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e456a99f66c8d955",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:34:50Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:35:03Z",
+              "result": {
+                "summary": "Источник (plan-history-and-changes) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/notes/require-change-multi-file-premise.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0004-append-only-history.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -210,8 +466,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-c26f300fb2ba395c",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:35:16Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:35:29Z",
+              "result": {
+                "summary": "Источник (plan-implementation-plan) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0006-no-ci.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -230,8 +514,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-0adbd7f105e49dcf",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:35:42Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:35:55Z",
+              "result": {
+                "summary": "Источник (plan-mcp-adapter-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/mcp-adapter.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -250,8 +562,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-55d5cddf5eb9e56d",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:36:08Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:36:21Z",
+              "result": {
+                "summary": "Источник (plan-memory-llm-wiki-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/memory-llm-wiki.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -270,8 +610,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-0ae963ba74ca1960",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:36:34Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:36:47Z",
+              "result": {
+                "summary": "Источник (plan-plugins-formats-import-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/plugins-formats-import.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -290,8 +658,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e245e9256652fab7",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:37:00Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:37:13Z",
+              "result": {
+                "summary": "Источник (plan-search-embeddings-vector-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/search-embeddings-vector.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -310,8 +706,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-9b66a3c65497d9be",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:37:27Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:37:40Z",
+              "result": {
+                "summary": "Источник (plan-sync-collab-export-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/sync-collab-export.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -330,8 +754,32 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-aa7a29fb63b063fe",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:37:53Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:38:07Z",
+              "result": {
+                "summary": "Источник (plan-todoc-master-refactoring-plan) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -350,8 +798,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-4529b5c562d21ef9",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:38:20Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:38:34Z",
+              "result": {
+                "summary": "Источник (plan-web-ui-after) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/after/web-ui.after.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -370,8 +846,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-b4c4f100d3a7853f",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:20:00Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:20:12Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-01-baseline-verification) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -390,8 +902,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-402d8befb1737974",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:20:25Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:20:38Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-02-utf8-transport-launcher) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -410,8 +958,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-94f84dbf3fd9f401",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:20:51Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:21:04Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-03-unified-path-policy) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -430,8 +1014,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-ca03530db8efcdad",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:21:17Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:21:30Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-04-contract-tests-golden) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -450,8 +1070,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-3e8dc04ed2f8f3c3",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:21:43Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:21:55Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-05-capability-registry) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -470,8 +1126,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-1157aabe6ce16e66",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:22:09Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:22:22Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-06-storage-seams) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -490,8 +1182,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-1632f5934fe17457",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:22:36Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:22:48Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-07-unified-output-and-exit-codes) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -510,8 +1238,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-585396c3b2fe9f0b",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:23:01Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:23:13Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-08-guidance-i18n-catalog) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -530,8 +1294,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-cf7f089c7290c63a",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:23:26Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:23:39Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-09-logic-out-of-cli-admin) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -550,8 +1350,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2205437c33b0a24f",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:28:40Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:28:53Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-10-logic-out-of-cli-read) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -570,8 +1406,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-d323be83ce90ed81",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:29:05Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:29:18Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-11-logic-out-of-cli-write) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -590,8 +1462,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2a46f0d48c45fbfe",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:24:11Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:24:23Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-12-logic-out-of-cli-history) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -610,8 +1518,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-fc1e62f069c62765",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:24:36Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:29:31Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-13-filters-search-ranking-modules) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -630,8 +1574,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-4942598bc5838c74",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:24:48Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:25:01Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-14-module-config-system) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -650,8 +1630,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-82b175548e0df226",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:25:13Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:25:27Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-15-final-gates-documentation) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -670,8 +1686,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-028f86f451173704",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:25:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:29:47Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-16-cruft-and-removal) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -690,8 +1742,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2d2e34679dc9a190",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:29:59Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:30:12Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-17-python-agent-api-ptc) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -710,8 +1798,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-ce21dadef9ca6fee",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:26:12Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:26:25Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-readme) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -730,8 +1854,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-0df812d79df6358f",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:30:25Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:30:38Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-baseline-results) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -750,8 +1910,44 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-eeedfe5ccc9bab95",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:26:49Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:27:02Z",
+              "result": {
+                "summary": "Источник (refactoring-cli-final-report) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -770,8 +1966,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-76389a428535b2b0",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:38:47Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:39:01Z",
+              "result": {
+                "summary": "Источник (research-cli-architecture-refactoring) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/cli-architecture-refactoring.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -790,8 +2014,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e893681e3180c367",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:39:15Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:39:29Z",
+              "result": {
+                "summary": "Источник (research-knowledge-base-comparative-audit) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/comparative-audit.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -810,8 +2062,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-10a9e9e7574bd407",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:39:42Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:39:56Z",
+              "result": {
+                "summary": "Источник (research-mcp-cli-agents) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/mcp-cli-agents-research.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -830,8 +2110,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-4e28403b29a11613",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:40:09Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:40:22Z",
+              "result": {
+                "summary": "Источник (research-programmatic-tool-calling-and-python-api) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/.research/programmatic-tool-calling-and-python-api.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1426,8 +2734,40 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-7e38be9f2bffb1ae",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:28:06Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:28:18Z",
+              "result": {
+                "summary": "Источник (state-15-benchmark) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/benchmark.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/bugs/bug-132-benchmark-ignores-projects-layout.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1686,8 +3026,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-a90b03affb6aa18c",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:27:40Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:27:53Z",
+              "result": {
+                "summary": "Источник (state-audit-implementation-2026-11-24) разобран: утверждения сверены, решения — в ADR, остатки разложены, копия удалена (кроме state/15 — целевой отчёт)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/ideas/validate-report-grouping.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1700,8 +3068,36 @@
           "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
         },
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-cbceadfb122bb05f",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:40:36Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:40:50Z",
+              "result": {
+                "summary": "Источник (state-cli) разобран: утверждения сверены с кодом и CLI, остатки разложены (журнал приёма)",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/references/cli/docs.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -2626,6 +4022,1370 @@
         "status": "done",
         "queue_id": "work_queue:todoc-docs-intake",
         "revision": 35,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-01-baseline-verification-in_progress",
+      "request_digest": "sha256:034028726c549f979c7e8b30f14d521ad6bf573c0a19c2734b5d67ce325bec85",
+      "plan_hash": "750891f542299202301fb1c23c1faf8a613a59f61174a3c7702027a12f5ad27c",
+      "revision": 36,
+      "change_id": "queue:28b2dfe88ed568943be4245ebc745a1c",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-b4c4f100d3a7853f",
+        "node_id": "refactoring-cli-01-baseline-verification",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 36,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-01-baseline-verification-done",
+      "request_digest": "sha256:f16e2a6abe9a2f73d6e327f39761a433d326b481bb4756c94c64b5d9d160e8cf",
+      "plan_hash": "9ae416421b75d22765bbb0843e714a84f3e8ba1524f395da25497749ebc49f57",
+      "revision": 37,
+      "change_id": "queue:ce2296d2fa391cdbb7796f10d5447787",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-01-baseline-verification",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 37,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-02-utf8-transport-launcher-in_progress",
+      "request_digest": "sha256:6f515f41923438db2230a5d619c4500fbeb2c8552d19255ae56d9a84e9034186",
+      "plan_hash": "c1a74aaa22de68748d74027ca0deb477d4601db1e4d0b5e38ae5cad2da03e8c2",
+      "revision": 38,
+      "change_id": "queue:462809d3ac0f6bffc8171118648cb5fc",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-402d8befb1737974",
+        "node_id": "refactoring-cli-02-utf8-transport-launcher",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 38,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-02-utf8-transport-launcher-done",
+      "request_digest": "sha256:60263a9812fcaaee19a67d8ad1a58ce7b8adc5e90038c2068af5da1ae57c387b",
+      "plan_hash": "8ee1588d4331cae3ed67e4371d59493c2e9122c9476f139c82f0358b06973c0e",
+      "revision": 39,
+      "change_id": "queue:7d76d58567f677dfaf02aed3c1bbfe1e",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-02-utf8-transport-launcher",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 39,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-03-unified-path-policy-in_progress",
+      "request_digest": "sha256:2690085074331b03a387a0753d32299067c935d480ec5173778ae8f5e63d9040",
+      "plan_hash": "7761a790639fcea330d7c8d3c5396ccf57131c920280fc6ca7de230aeb75c219",
+      "revision": 40,
+      "change_id": "queue:8097f77cab8d5678715e1c73af1d5cc7",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-94f84dbf3fd9f401",
+        "node_id": "refactoring-cli-03-unified-path-policy",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 40,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-03-unified-path-policy-done",
+      "request_digest": "sha256:fd7f9aa875e08bda52619718878f1afbf294d78c57a0fa6d5a47ade7caafab14",
+      "plan_hash": "48305c69ea96f2c6be0552a0dda7cd276bc15a3383498287234b1a5053db256f",
+      "revision": 41,
+      "change_id": "queue:75358c71feadb69dff7d1a1071a9fd02",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-03-unified-path-policy",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 41,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-04-contract-tests-golden-in_progress",
+      "request_digest": "sha256:5ec41eaf10d7b1fde5cbc0472f4b553f5124ea1afc3d046d8636266bcbd78272",
+      "plan_hash": "ae0779832dd407a81fd9ad9bc8d5a2dfd63f98c5c5d78fa540f57a7d0d5f8f78",
+      "revision": 42,
+      "change_id": "queue:866d6049b9fa1747ca66a1330b5e4f76",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-ca03530db8efcdad",
+        "node_id": "refactoring-cli-04-contract-tests-golden",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 42,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-04-contract-tests-golden-done",
+      "request_digest": "sha256:e995099a36b29c4c2329d573cb317fe306e570043c71756d6243ad0cfe2822d5",
+      "plan_hash": "d3d8bf48700087663860e6efe104daad767a9697275ad733f58505a690d5c49f",
+      "revision": 43,
+      "change_id": "queue:80f79700b0f4fadf891f546c3ef5d578",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-04-contract-tests-golden",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 43,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-05-capability-registry-in_progress",
+      "request_digest": "sha256:6caa815e4771451381a7dbcd9f57e80b43c48362e74c97166db6897c22457fb7",
+      "plan_hash": "a21320d21b1eaaf73e7a7de0a6c0e10734a2bf2fd17830777a3351158d344316",
+      "revision": 44,
+      "change_id": "queue:4ee4b59cec5794ecc9316d44a26271d1",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-3e8dc04ed2f8f3c3",
+        "node_id": "refactoring-cli-05-capability-registry",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 44,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-05-capability-registry-done",
+      "request_digest": "sha256:46d2ad90450c8b499cb6f619306e2b1e08ab3af1e370f3d181a49f757cfa8133",
+      "plan_hash": "4f80b8e0f88768243865caab64a60c83e38db526778497a92355249806a824dc",
+      "revision": 45,
+      "change_id": "queue:2cfc512cabcdefaeb20ff0765e7f257c",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-05-capability-registry",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 45,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-06-storage-seams-in_progress",
+      "request_digest": "sha256:6896b279cf0ac95a60759b0ee5b013c21a9a9a809ce959f3c92c69e530174c3d",
+      "plan_hash": "08d6358ca80adf8cc03ac581a642cbfcfcad4d39ae65f9c649ae1e9ff5fe7d59",
+      "revision": 46,
+      "change_id": "queue:d3a42df44f18e86366859f7804cd6e57",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-1157aabe6ce16e66",
+        "node_id": "refactoring-cli-06-storage-seams",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 46,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-06-storage-seams-done",
+      "request_digest": "sha256:a5d99c9bc552aeb3d5bc3783f556e2b61c265b3699aaaaaaf040466434f6d1c2",
+      "plan_hash": "986a719baffbb6c9149b8160b0c8a19d0437b103b76e14ceb869ad063d18a670",
+      "revision": 47,
+      "change_id": "queue:00b563e021ad3c7e4351542283e7bca5",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-06-storage-seams",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 47,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-07-unified-output-and-exit-codes-in_progress",
+      "request_digest": "sha256:44ed68e13720163f78d04dab8eee4f0a3ac32dc5e93e5b7f2cd3f3541f624ed2",
+      "plan_hash": "d82deb239f765337e329e8cbb58c4a95484ecc30367becf4e1134cc9cf8b80f8",
+      "revision": 48,
+      "change_id": "queue:f4f2917323c7a67aa6e59f53f2557bb6",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-1632f5934fe17457",
+        "node_id": "refactoring-cli-07-unified-output-and-exit-codes",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 48,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-07-unified-output-and-exit-codes-done",
+      "request_digest": "sha256:f5a6e8d11396176a3ff2633c5bc4f3a5ea47242fb4534aa03a2e052b559d4f46",
+      "plan_hash": "f894f3cbfbd62556a8ec291dcaecf582b8d64628801bef73e16ff449e6597d89",
+      "revision": 49,
+      "change_id": "queue:04f15040db49628d611f81aca853b26b",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-07-unified-output-and-exit-codes",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 49,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-08-guidance-i18n-catalog-in_progress",
+      "request_digest": "sha256:5015f9ec17e7c14d58fd33c1766e75097fff83f1b984dd7cb0377024e7b230ad",
+      "plan_hash": "9015cb5acee6decb465af052226d522659cc381c3ab0c76093364803482f8caf",
+      "revision": 50,
+      "change_id": "queue:bd9ecfbab623ddf2a78272ece5445305",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-585396c3b2fe9f0b",
+        "node_id": "refactoring-cli-08-guidance-i18n-catalog",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 50,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-08-guidance-i18n-catalog-done",
+      "request_digest": "sha256:1d51267e74c3779510fde3029685f2bae0ded91256839eb489df5bd519457d8f",
+      "plan_hash": "4eeb41cab59bbbba445abb72f786d92838cf8999245c5cda268ed97b2d8ee105",
+      "revision": 51,
+      "change_id": "queue:aebff777d177866b0e8f89000376467f",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-08-guidance-i18n-catalog",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 51,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-09-logic-out-of-cli-admin-in_progress",
+      "request_digest": "sha256:fdc69f7b61b07907ef12c9c89eea2e0244d7342f955ace59848f5bbfc6e4e247",
+      "plan_hash": "b161b03c877e7b16a1228cb85f802850367fbf94231b2ba3b10fe7a2cd5b7146",
+      "revision": 52,
+      "change_id": "queue:185a2f7c2fdbdf0ce485f588c21cfb52",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-cf7f089c7290c63a",
+        "node_id": "refactoring-cli-09-logic-out-of-cli-admin",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 52,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-09-logic-out-of-cli-admin-done",
+      "request_digest": "sha256:295c3af22a6f4118e307c29adc1d5c392c63c1c3c0c6134dfdc7ed6ec41cfdd3",
+      "plan_hash": "7bcaab8f188a4854792661724e04827d441f65b409df4c46c3c9beec4f7788f3",
+      "revision": 53,
+      "change_id": "queue:d512a70d92fb1b9e664e07b85f12cb76",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-09-logic-out-of-cli-admin",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 53,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-12-logic-out-of-cli-history-in_progress",
+      "request_digest": "sha256:e300788530b2433d94f87fcc686cbcdade36ab735bf73148e76bbaf6bda18881",
+      "plan_hash": "465c9df6eaa5c66c197e504bcfff9b240519addbf2fb26fcb732817f0f6a193a",
+      "revision": 54,
+      "change_id": "queue:61b4bb21eb3aed1447bcec92dba61697",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2a46f0d48c45fbfe",
+        "node_id": "refactoring-cli-12-logic-out-of-cli-history",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 54,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-12-logic-out-of-cli-history-done",
+      "request_digest": "sha256:6d3b48e41672d9c134da793f314b2cd13f2bda3d71911c51c33fa759f42cf2a5",
+      "plan_hash": "464c2c6dc1943babc8f228cd4929d2d6c078e266e83c93bad513f501bf02727b",
+      "revision": 55,
+      "change_id": "queue:8a09f41d7b62afc1ad361863b8b4868a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-12-logic-out-of-cli-history",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 55,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-13-filters-search-ranking-modules-in_progress",
+      "request_digest": "sha256:ac8470d9453f868017ca75070c2728fad7ff64f23d83b8fdc7f9c98170a92da5",
+      "plan_hash": "92cec813aa0bf2e0fdb6d8048b4a97011b2d7ceeeb19b86558292d16c74d3455",
+      "revision": 56,
+      "change_id": "queue:ebfe029b44037f749f903e2e8629fe09",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-fc1e62f069c62765",
+        "node_id": "refactoring-cli-13-filters-search-ranking-modules",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 56,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-14-module-config-system-in_progress",
+      "request_digest": "sha256:2c6a2002a9e367a7ea54a6d28c5513db2ca8059a46bfd89f2cd5c6328671b6f9",
+      "plan_hash": "d65e06dee4a18d489c680ae800388fe4d6c558613df631bbefb9caa9c8e7a341",
+      "revision": 57,
+      "change_id": "queue:b0afd4619bc90e074b1ee5d536b090d8",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-4942598bc5838c74",
+        "node_id": "refactoring-cli-14-module-config-system",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 57,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-14-module-config-system-done",
+      "request_digest": "sha256:f6473f78bdec0d39bda29d9c5a83062f7e4cb4a52b01edb9c07c020474950cd3",
+      "plan_hash": "cc003d06eabf9748b6c162225e6533748803544446535931206aac720adad9cc",
+      "revision": 58,
+      "change_id": "queue:1db81aeea744194bdc87fd9be8acd961",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-14-module-config-system",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 58,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-15-final-gates-documentation-in_progress",
+      "request_digest": "sha256:d6b540c5c54fbb42eec7bed5edf30373985a1191e316fd6f875e1a0ec6ae8ae2",
+      "plan_hash": "999fc681c491f58ae61cd8fe8cf96fae6b5ff7ceec8bd72b0044dc8ccea53c45",
+      "revision": 59,
+      "change_id": "queue:5ea25b1db94da781c0906b5bfa6e3d43",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-82b175548e0df226",
+        "node_id": "refactoring-cli-15-final-gates-documentation",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 59,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-15-final-gates-documentation-done",
+      "request_digest": "sha256:4ce51ce69134058b00e16a8abc3a17540ae39562d005b32d272e5febe7c8fbac",
+      "plan_hash": "40d256482b39491b6888d4f484917af1ee0dc3f878007866b85c5180f94bf9f0",
+      "revision": 60,
+      "change_id": "queue:c2ee9ffc9c0922f1d8777317a13248da",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-15-final-gates-documentation",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 60,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-16-cruft-and-removal-in_progress",
+      "request_digest": "sha256:7e38733839d9af42ee30024fec774b7169d630e003e1214ea94016b8b605af05",
+      "plan_hash": "10fbd48fb25f2af32a70f17911bf471c5300b8d5a62d6c5f53bfa3d01646ff34",
+      "revision": 61,
+      "change_id": "queue:f508a790dcceafa7150a0ee3ff51fa5d",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-028f86f451173704",
+        "node_id": "refactoring-cli-16-cruft-and-removal",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 61,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-readme-in_progress",
+      "request_digest": "sha256:fd3ca9a06f16ca147f7d4d50d18ce342ac8104a8b517deb041655f5704a12a3a",
+      "plan_hash": "e6d73601f6dcab5933b888be815a4e8c7029ac3fe5057ead737315e6d76d7aa6",
+      "revision": 62,
+      "change_id": "queue:8c2478cbc03ffe58a435a9a415aa6bba",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-ce21dadef9ca6fee",
+        "node_id": "refactoring-cli-readme",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 62,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-readme-done",
+      "request_digest": "sha256:97f3edf43f28fabd0121ece29687fb8d47f310b902e0627d0ad095ff5943e30f",
+      "plan_hash": "2c72f949a05b9082e112699a734e1d77b701acd74058b3204c32bbcba2355e7f",
+      "revision": 63,
+      "change_id": "queue:6d8e7c655d9565e396be05f389bf13ef",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-readme",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 63,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-final-report-in_progress",
+      "request_digest": "sha256:898e3d79cad8ddde0282b91c45431d4fa4c9abd0f621cdff7edcba10aaa64f63",
+      "plan_hash": "2bdcdccf97304fcb4ba3a9e13e62c0e10553af52c8b05e9fe40ce7ecae02d3bb",
+      "revision": 64,
+      "change_id": "queue:b6dd27e6d46e9ef63a3268a208078dc3",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-eeedfe5ccc9bab95",
+        "node_id": "refactoring-cli-final-report",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 64,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-final-report-done",
+      "request_digest": "sha256:58f9aed0c1875c34097d3d222fded99a2a1892970467b09b498dd3a12c93df3b",
+      "plan_hash": "3a4ab41fb7edd03287d710500061b8ec91fdfa963bb1b6f63126dd4a668ca9b0",
+      "revision": 65,
+      "change_id": "queue:fde9e3e797047956ecdad27909e8bac1",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-final-report",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 65,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "cliaudit-in_progress",
+      "request_digest": "sha256:641b9946c6bbe2ec1c8a3ecdbf7acf1e80ac1f288c35d019eaa17b7b35e4aa6c",
+      "plan_hash": "bd1fed5da044e7eeb643bc8cdca3331d4e70cb3f8b871d88180eb718423a3532",
+      "revision": 66,
+      "change_id": "queue:bbd711df8cd9734721aefb986b155862",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-6f87303da44b0236",
+        "node_id": "cliaudit",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 66,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "cliaudit-done",
+      "request_digest": "sha256:d48c329df27cef2ed8df236e914455ef5bf83d348e1bb649399f04e41b7af657",
+      "plan_hash": "3be85c4b15662d0d64921124f487073ae7f2f857f5f811c82aec327597503c4b",
+      "revision": 67,
+      "change_id": "queue:48de65d5b5ed295acb1b6ed20f3e040b",
+      "result": {
+        "operation": "step.status",
+        "node_id": "cliaudit",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 67,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-audit-implementation-2026-11-24-in_progress",
+      "request_digest": "sha256:056104e8d209ea3882de43a401d18c53b4eadd38802faecd4d27682956729631",
+      "plan_hash": "ee241e3613a09b1d14ef1422291f1de3161da92b82966113aba6e349ea092ccd",
+      "revision": 68,
+      "change_id": "queue:825df4b2e0325d1d0d991ceff0732ce5",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-a90b03affb6aa18c",
+        "node_id": "state-audit-implementation-2026-11-24",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 68,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-audit-implementation-2026-11-24-done",
+      "request_digest": "sha256:9413d47cd59b0b4655a3e88646d8a79caf636d2b7e3e6c0605a6992e47a7e753",
+      "plan_hash": "ecdad5f16bab6ace03163c033cb5b2f7943444982ad77f6a6c5ad52a8e23ab65",
+      "revision": 69,
+      "change_id": "queue:b1dc86cc946413dae589252ce1189dde",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-audit-implementation-2026-11-24",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 69,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-15-benchmark-in_progress",
+      "request_digest": "sha256:a1753ddb018d3102cdf7a7e8cbc20b4a46eb1b6870f37d38d9db8b680c9399bc",
+      "plan_hash": "fbf2461dcf5738f3d0548e91d9a439118120a6efe14a15d2f3970acf1537c8ca",
+      "revision": 70,
+      "change_id": "queue:3f7ce6dc857f300644c3e7e467835034",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-7e38be9f2bffb1ae",
+        "node_id": "state-15-benchmark",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 70,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-15-benchmark-done",
+      "request_digest": "sha256:1fdc66f4923c0ab45c0bd58cf80226f011c8b8cfb2bbda595984838bc4a607d7",
+      "plan_hash": "77bdcb3d1bfc3d6b8f6566cd4a55d36a366b9ade06750116d90d04dfe70151dd",
+      "revision": 71,
+      "change_id": "queue:953cebdd312fc049ad5631b1be353402",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-15-benchmark",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 71,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-10-logic-out-of-cli-read-in_progress",
+      "request_digest": "sha256:b3cd5e7b210447b4f67879cc3e5099501a04df1d00ce57ce83c2eac1be38b9f3",
+      "plan_hash": "352349ab365815d7fe21a522080c473b9d5c7dafcee53f01a3ff357a11c06255",
+      "revision": 72,
+      "change_id": "queue:9d474f5143f3fa4be305aedc614c03e6",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2205437c33b0a24f",
+        "node_id": "refactoring-cli-10-logic-out-of-cli-read",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 72,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-10-logic-out-of-cli-read-done",
+      "request_digest": "sha256:67dd82d5047b8d81ea3d4d0c8df88233b94f44db4d1bb4b3b7f4f1451683c004",
+      "plan_hash": "167bac1efb5a39f074cdc7dfa912c6a8a9acb4d2b5da21a2cc62864912f7512d",
+      "revision": 73,
+      "change_id": "queue:8b4eaba24ef530986c0c13ad5c9960b3",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-10-logic-out-of-cli-read",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 73,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-11-logic-out-of-cli-write-in_progress",
+      "request_digest": "sha256:55c1479e5dd35a943e5d90f0d0e1ac1cf8794b8df0c8d8649aec1d9db348e367",
+      "plan_hash": "93972e23d0553d398375ab83014e1e3b7bcb890c740073612ab9436999d2fc32",
+      "revision": 74,
+      "change_id": "queue:7f865c9ad7fea442d4a4499e7ebdd6c4",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-d323be83ce90ed81",
+        "node_id": "refactoring-cli-11-logic-out-of-cli-write",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 74,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-11-logic-out-of-cli-write-done",
+      "request_digest": "sha256:05ccc90d0a9d8b6bc71cf21eb8b179ce6adef6f1698cfc550a97ab3637285567",
+      "plan_hash": "7bbdf581d0b237900d15faaf1f26ac6b4b065cc94802735277b243838aae32ac",
+      "revision": 75,
+      "change_id": "queue:8ee2c966b8215bf481e80da18a64c1d8",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-11-logic-out-of-cli-write",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 75,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-13-filters-search-ranking-modules-done",
+      "request_digest": "sha256:43454a153eaecf2910b70f30d34f7b629a03a0c925e22db1c221990984fb28fd",
+      "plan_hash": "11af89c5f667db7cfc428c7f5d39315a040162e9dba725bf833f5e5b6f827f95",
+      "revision": 76,
+      "change_id": "queue:3adc72772c4f3e7d966ab88be4aa3bc1",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-13-filters-search-ranking-modules",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 76,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-16-cruft-and-removal-done",
+      "request_digest": "sha256:25e22e1ff0b68cad71fb0a6bf0f62d8a06c92aeb973f321c7b9373681f007554",
+      "plan_hash": "537dda5273109b17bd1c9e4846158345df6918441e9d1e575566caaf2e9d0624",
+      "revision": 77,
+      "change_id": "queue:cadd1da1666b8e6f76f872af8dba7c40",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-16-cruft-and-removal",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 77,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-17-python-agent-api-ptc-in_progress",
+      "request_digest": "sha256:144ce933e28d04972c16adc62841641702d21198525dcb105f578a04e17cf87d",
+      "plan_hash": "52a62fee180912f018082fa286e7f3c06394d24a7be3de4e3c083c3c86a3afbb",
+      "revision": 78,
+      "change_id": "queue:888309ab517241c853c48d1cebb16718",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2d2e34679dc9a190",
+        "node_id": "refactoring-cli-17-python-agent-api-ptc",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 78,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-17-python-agent-api-ptc-done",
+      "request_digest": "sha256:e92246b915f05cb3984bbac256560b890a912ea753da3459e1936e87c9fb6ad7",
+      "plan_hash": "e838f3657225929ba76047e0a9acf26b0b7a0d4fdea67d76c66c0b89f9951992",
+      "revision": 79,
+      "change_id": "queue:6df7536af30012f02805957ce8b20c8b",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-17-python-agent-api-ptc",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 79,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-baseline-results-in_progress",
+      "request_digest": "sha256:7536f59fcad53b19c4b85b5999552a0156569f5f5c539b0baf06fb732a48aa99",
+      "plan_hash": "e9250fbf207d51c6e1016fe363007a72ef068986d8a930da521d16b4e8554413",
+      "revision": 80,
+      "change_id": "queue:ad111da0af396fdec58981231bff5409",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-0df812d79df6358f",
+        "node_id": "refactoring-cli-baseline-results",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 80,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "refactoring-cli-baseline-results-done",
+      "request_digest": "sha256:bc4b8ff0603b046e2ad1e495daff411304f114f0479b1127c5bc7e493f870f5b",
+      "plan_hash": "cd78fe196e6b6dce57ad84778ee85dc6e7b9784366df750dc116c1637b512b1e",
+      "revision": 81,
+      "change_id": "queue:af2aa55a306130241fe00eb05a79db8c",
+      "result": {
+        "operation": "step.status",
+        "node_id": "refactoring-cli-baseline-results",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 81,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-cli-for-agents-in_progress",
+      "request_digest": "sha256:ea10af769a93bcab61eca9cf8062bf543008f8ab35505b9717f81dab4dfb647e",
+      "plan_hash": "421273a1d0e000b186fb95497e2e3ac820ebbaf8c6b9176925ccea548728a04d",
+      "revision": 82,
+      "change_id": "queue:73edae2934ea479cc719da9817b11dfd",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-5574d860346d2809",
+        "node_id": "guides-cli-for-agents",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 82,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-cli-for-agents-done",
+      "request_digest": "sha256:f0ac0d9f5265520495e1ec3741f2cc77d3f7a4819a8d51b04c9d672e633df643",
+      "plan_hash": "969d9a78582f5d318898e718537d823c02f1f72fb1fc83e58988189e82ba111c",
+      "revision": 83,
+      "change_id": "queue:ae496bd4f26f3ff541114c110e3e6c1e",
+      "result": {
+        "operation": "step.status",
+        "node_id": "guides-cli-for-agents",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 83,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-markdown-knowledge-for-agents-in_progress",
+      "request_digest": "sha256:b4a50162c3b1c47b3b7f02ab198c808c5c9ac50a93e3ac0cc4fe01f1e8bce08f",
+      "plan_hash": "ac7227896b747b59de3c53a0c56c216150bd4fa93dd16975a62f5380c1db8645",
+      "revision": 84,
+      "change_id": "queue:6cbd620c6f9002447c4acbb7f7c25da5",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-81eb579603c1cb1a",
+        "node_id": "guides-markdown-knowledge-for-agents",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 84,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-markdown-knowledge-for-agents-done",
+      "request_digest": "sha256:1d7683ef2f3c57a202ae68029e19c296693ecf2a0964febe015a0d6b4d1e3b2b",
+      "plan_hash": "47e0a2898409550cde5af5c4b98448f467a386c998fd5c9f3b26c4643c69ab57",
+      "revision": 85,
+      "change_id": "queue:96a25e1cf64c3caa7ef563d8e5032af5",
+      "result": {
+        "operation": "step.status",
+        "node_id": "guides-markdown-knowledge-for-agents",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 85,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-mcp-for-agents-in_progress",
+      "request_digest": "sha256:29e46392a5e5303a5cd8bae6327cb524393cd3925347ee67071958a732ae94b9",
+      "plan_hash": "d339452f5725581a33d2f00c6e74ae1a0c04beae647d6e7ad4060c23f0f7db0e",
+      "revision": 86,
+      "change_id": "queue:64c6bd1060d3e15a2c565840918f9973",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-24a791082cc87bd2",
+        "node_id": "guides-mcp-for-agents",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 86,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-mcp-for-agents-done",
+      "request_digest": "sha256:8f597e4d5e446fda5cfc6e7fda33b1fcaae610cf0008d416afd77b1a5e3692e8",
+      "plan_hash": "3db4d638309113fabeb388609b54cd18ae3d81a2b443cd03f288716a370a2ac3",
+      "revision": 87,
+      "change_id": "queue:cf706285d4c1be4230157349408b232f",
+      "result": {
+        "operation": "step.status",
+        "node_id": "guides-mcp-for-agents",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 87,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-python-api-for-agents-in_progress",
+      "request_digest": "sha256:8b657d4f34b3501735a50e437120cfe1dc2c3f836ef1891c793b6daba34efbdb",
+      "plan_hash": "ed9c490bb96abd07ef56f223094ccca94a63c2477a3702e98d0b7667d8f7d7a3",
+      "revision": 88,
+      "change_id": "queue:8f9d0230fcebb7c7b3aa416d0c259856",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-98291f66e810b044",
+        "node_id": "guides-python-api-for-agents",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 88,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "guides-python-api-for-agents-done",
+      "request_digest": "sha256:4690d06ca42439b416bfd268cf0df5f987641fc7ebdba2686f79ebadf3cfa120",
+      "plan_hash": "7e1a8b95ac4b5eb4b9975cb317c9a5a1a3454438d30689f5d395b886a10bb340",
+      "revision": 89,
+      "change_id": "queue:92ab00171d93ccf09e30fbd42a6c6429",
+      "result": {
+        "operation": "step.status",
+        "node_id": "guides-python-api-for-agents",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 89,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "installation-in_progress",
+      "request_digest": "sha256:526fed8b28180e2b2c6e7e65f6febcff5c08482a7517981010069e3e78a8c9bf",
+      "plan_hash": "8e6418e2b3758ee0b4520d0fe431f9f35eb61bce8c77ddb21e726609513f7dc2",
+      "revision": 90,
+      "change_id": "queue:47cbd4f47e8e3e7f16d71f85bb5bba0f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-1f8b9dfd2b3b0c21",
+        "node_id": "installation",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 90,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "installation-done",
+      "request_digest": "sha256:ed16d9b96fb714729373d51deddbe425f633febeaf7e006ce6f85847b045bae6",
+      "plan_hash": "e97798cc73cb1abc9c386a71ffc06db44cea15679d4b8bf4cb18a675cbd82b7d",
+      "revision": 91,
+      "change_id": "queue:5e727bff5b5d8c4a54c89e8ca66a8f77",
+      "result": {
+        "operation": "step.status",
+        "node_id": "installation",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 91,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-competitive-analysis-in_progress",
+      "request_digest": "sha256:9e968f68b9fa0ecb06da0016e9e80b4bc54ffef4b5cb829ce340908ea740031e",
+      "plan_hash": "dd3417e2f34d2e1406402f70d7644e4ff6feda0a59e9b0528efd8fa7bee89adf",
+      "revision": 92,
+      "change_id": "queue:17635d3d906828eac28112f196b49d48",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-5a7ea5cc72c58c5d",
+        "node_id": "plan-competitive-analysis",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 92,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-competitive-analysis-done",
+      "request_digest": "sha256:4a6173a57cfb1b0eb94ba9bfeb4f46e6a72c1aae82194e9df59e52efba271f0b",
+      "plan_hash": "f035707ad0ea9fe0b6d91d14e3b3bb7b2ddfcd63d6599ef91a0fed06a2201980",
+      "revision": 93,
+      "change_id": "queue:59b3bb2d06c032d6150c832219b0ae74",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-competitive-analysis",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 93,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-engineering-draft-in_progress",
+      "request_digest": "sha256:bc0c163402857e23ac6c2655feecaa02c51d045454eb4e3b3e0e9da7c116d915",
+      "plan_hash": "728c4e12bdd24a2a740422fae80babb53c9d3d0fe76a425ae255b72bc505b9c3",
+      "revision": 94,
+      "change_id": "queue:45c082f3bd627c7fc8f5d4d80f1f9c23",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-734a8b74082c57c2",
+        "node_id": "plan-engineering-draft",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 94,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-engineering-draft-done",
+      "request_digest": "sha256:7e0996de328cb026393b8d6d28b5c49e2713874cc9a2031713f1e256b312632f",
+      "plan_hash": "a65c0f4d9e9cb87dc8fb2e844591bfeed7cab6328d2340dfd02edbebc6c10f62",
+      "revision": 95,
+      "change_id": "queue:4e04a4bc89ff60545f7c54c1e981f437",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-engineering-draft",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 95,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-history-and-changes-in_progress",
+      "request_digest": "sha256:2b5ec81cddb65425eceed0cbe940896fe89db1ed12539cf58a82b587d6f25896",
+      "plan_hash": "474cc50561cdb9c8de287cbdad2a1777ac2a3038321f10fef9f76c5ea891e602",
+      "revision": 96,
+      "change_id": "queue:55dd2ef543f826426ad5d8d893d9c239",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e456a99f66c8d955",
+        "node_id": "plan-history-and-changes",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 96,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-history-and-changes-done",
+      "request_digest": "sha256:acd60bcfb4617d9f2600800cac98b6aa4e35328406278e8f913580981fe36eee",
+      "plan_hash": "07a324e0ec4e580ba721c3dbda38eeb76c0f00f4fc64972c44949bd839fbf591",
+      "revision": 97,
+      "change_id": "queue:6465fd8a2b0c095d32940a91e2bcfefc",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-history-and-changes",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 97,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-implementation-plan-in_progress",
+      "request_digest": "sha256:5cbfce66be771d15e2bb9514612614b5d39653405b97527053cac3413075ad23",
+      "plan_hash": "01019bcf54747df1fab253aa57e8e8856a4227e877a4461afad9e7e9d1175391",
+      "revision": 98,
+      "change_id": "queue:aa8c241760a7fd687090b744ffce8fb1",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-c26f300fb2ba395c",
+        "node_id": "plan-implementation-plan",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 98,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-implementation-plan-done",
+      "request_digest": "sha256:1ddcf854ce6ba91bddc1bc68439e95c3e141dedbafc7f915d83f7002fe076273",
+      "plan_hash": "e98232372c57242f51206ee21b3049d8d3028c5b9fc59ba900995f109e1866c7",
+      "revision": 99,
+      "change_id": "queue:33097cac82cf6939ef51785245eaf6f0",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-implementation-plan",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 99,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-mcp-adapter-after-in_progress",
+      "request_digest": "sha256:fb1eaa02a636474a0c6f4e93f5f8fbd5877bfcd41018624e7a8f8ae5d3fa57d6",
+      "plan_hash": "58571acdbcc13725273bd30285dec2ba40155b9f27ae06b09685c1b6411e6213",
+      "revision": 100,
+      "change_id": "queue:b6541015b427c6d590cf1fe11110881a",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-0adbd7f105e49dcf",
+        "node_id": "plan-mcp-adapter-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 100,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-mcp-adapter-after-done",
+      "request_digest": "sha256:1a9580fc26348b4d6daf50b6df42d4f7b29bfd0d04f934f9fd720f6438e42954",
+      "plan_hash": "59d4f9a793b991c50af1147c0a6131a73ddfcf8db21320433f97306291fb8cb6",
+      "revision": 101,
+      "change_id": "queue:96739e31ca8794bb94898eee4778534a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-mcp-adapter-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 101,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-memory-llm-wiki-after-in_progress",
+      "request_digest": "sha256:eb97c1b814cd2ed7023797750525515f684f42579b1fd65190fd0b9a3a5d6745",
+      "plan_hash": "aa8d50b46bd90d3e7a6ec563ae7ab4f786dd58ebd1217f0aa7235351f5a9a2f3",
+      "revision": 102,
+      "change_id": "queue:066ae00c0cbf2f3a5803f8f66b566aa3",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-55d5cddf5eb9e56d",
+        "node_id": "plan-memory-llm-wiki-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 102,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-memory-llm-wiki-after-done",
+      "request_digest": "sha256:7601b73ff0c1105b685590191c9ec216fa6b3cde2d2d32c60862ce22ed20ff4c",
+      "plan_hash": "1eeefbecd8a5041f5b51fbdeb341ba542959f61f1947cdd0e2547f2121eddd0b",
+      "revision": 103,
+      "change_id": "queue:a0611479c93061176166fde54f5de07a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-memory-llm-wiki-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 103,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-plugins-formats-import-after-in_progress",
+      "request_digest": "sha256:14ce2c7a5d78d9c4ab5e61fd11316668e0f432005d91a2151777f3348f58760f",
+      "plan_hash": "d2bcd4cbcda3ec2dd71a06413879808f75a53414d266d28fb88c1c3d47a4c3ec",
+      "revision": 104,
+      "change_id": "queue:8c19adbf1e4b095714dc1fbdf4e41236",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-0ae963ba74ca1960",
+        "node_id": "plan-plugins-formats-import-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 104,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-plugins-formats-import-after-done",
+      "request_digest": "sha256:b1b26fe45f1d08a80c85953f56a35c15f7d726ca9bd832c5632b080b0bd431b8",
+      "plan_hash": "1d028bb35c6687fb9e38b93d8b2d42e6f310114d9ac162a61f05ec8581cbc643",
+      "revision": 105,
+      "change_id": "queue:066d1f705512fcf27b490f3cd9ea3be8",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-plugins-formats-import-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 105,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-search-embeddings-vector-after-in_progress",
+      "request_digest": "sha256:91f4c91f66ceda33bec310b2044dc553e81ed42da7ba9a186000ea24bcc59851",
+      "plan_hash": "3dd4a076ffd4c1e388e172b2edd01bc75a3e2230471e85d8149d53344618c06e",
+      "revision": 106,
+      "change_id": "queue:fadc34c4bfffa637703538b48a2bddfc",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e245e9256652fab7",
+        "node_id": "plan-search-embeddings-vector-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 106,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-search-embeddings-vector-after-done",
+      "request_digest": "sha256:be1aff255c35f7cf456c1d2e3a0c456beb1f87f9035a8047f58c9e466f25ea87",
+      "plan_hash": "336b6a0f949401508d866d6360aefe71632ad64e3ee258fd37f9c9f7513a392b",
+      "revision": 107,
+      "change_id": "queue:c6d4e47e6c4e8d6d21db1fb7b7adc0d7",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-search-embeddings-vector-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 107,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-sync-collab-export-after-in_progress",
+      "request_digest": "sha256:da337900f1ffbc7ae7385c47ce94c5f95af4859bb2465ce2c064da0a9aa723f4",
+      "plan_hash": "e21b59b778d3b51bd46b6701990f1c7122270f6f1eb796814770c19e91ad8a17",
+      "revision": 108,
+      "change_id": "queue:c456756616f98eb9f5f77f86f171e64b",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-9b66a3c65497d9be",
+        "node_id": "plan-sync-collab-export-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 108,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-sync-collab-export-after-done",
+      "request_digest": "sha256:046560ba97542b5b6d81e69e84c50816934750b3150b11a119e5fe6d91d690e3",
+      "plan_hash": "a2b54755ac19579eb017d1bab4ac60efda581fb1a5064f4a252bc711e03b1d82",
+      "revision": 109,
+      "change_id": "queue:7ac670313fec1ee8ea01979c6710bcb2",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-sync-collab-export-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 109,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-todoc-master-refactoring-plan-in_progress",
+      "request_digest": "sha256:fb8ca05ac6871ad392aea0c40ce06a9c90828540fb39fbc8f7e0ddd4ac6e19b2",
+      "plan_hash": "a8dba49d781d8936ad684dc4aef7d6a75d7f3c64ed648668a582a307cd7c314a",
+      "revision": 110,
+      "change_id": "queue:6333aec08200e4c54cac1c9d91153590",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-aa7a29fb63b063fe",
+        "node_id": "plan-todoc-master-refactoring-plan",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 110,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-todoc-master-refactoring-plan-done",
+      "request_digest": "sha256:437ee0bc97231050810c3e950953faf5942a24b4879a2ec15106d901cf8d079e",
+      "plan_hash": "291649bfa64ebf37e205bbe58c0d542c1d90152d6758246985ce4432f2d5db53",
+      "revision": 111,
+      "change_id": "queue:106509b1c625d5a3efac72892c90a3fa",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-todoc-master-refactoring-plan",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 111,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-web-ui-after-in_progress",
+      "request_digest": "sha256:b1645b203e9bcb069fafb6478f3e6c78d01246b000635c5e5f710f589ca40909",
+      "plan_hash": "f60dbeb266e9d556433b2ae4331e22ea5d5e90aa142a64eca145d5175fcd8d56",
+      "revision": 112,
+      "change_id": "queue:0cf7ac5417e61611ca8acd64fb98d19d",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-4529b5c562d21ef9",
+        "node_id": "plan-web-ui-after",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 112,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "plan-web-ui-after-done",
+      "request_digest": "sha256:2e2b66d55f68c3f9bc816252aaa903b5b8aed8ca0e9fec71f9b00d7e770660ea",
+      "plan_hash": "bf4e8bd5eb5b8ee10faaa534bf44bd9fd8a153458b5514af3e10350fd16f9a3f",
+      "revision": 113,
+      "change_id": "queue:7f6c2ff54867f82ce1c887f2f55572a6",
+      "result": {
+        "operation": "step.status",
+        "node_id": "plan-web-ui-after",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 113,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-cli-architecture-refactoring-in_progress",
+      "request_digest": "sha256:4ac0670b2e17c90ecbfff01f7f509e980a644ceccdaaaa56d21c679de6decb5a",
+      "plan_hash": "c4e8a6cf2a0b44b4c50916fbe729c9a51a36250eba8d9ddad312e47c9da98f01",
+      "revision": 114,
+      "change_id": "queue:720b36d16d19accfce562be3329df18f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-76389a428535b2b0",
+        "node_id": "research-cli-architecture-refactoring",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 114,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-cli-architecture-refactoring-done",
+      "request_digest": "sha256:5887b17b08e31219d7fb477c311703cf7cf4430799c081e1d895b40174717686",
+      "plan_hash": "c385aab0716e36874ed74eea10f6f40b4ebebd068e685df2b35734cccb17643b",
+      "revision": 115,
+      "change_id": "queue:6ecd83753eaf10f82133d327a35327f9",
+      "result": {
+        "operation": "step.status",
+        "node_id": "research-cli-architecture-refactoring",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 115,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-knowledge-base-comparative-audit-in_progress",
+      "request_digest": "sha256:764d0b6223c126505d042cfc9d3d189d554368d01902af796901234839945c22",
+      "plan_hash": "ebc602f73aea76f7174341114d06e1a2e15efd204c6934af61c487af72a714f0",
+      "revision": 116,
+      "change_id": "queue:625d44f2fda0f502eedf20b44f91b8be",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e893681e3180c367",
+        "node_id": "research-knowledge-base-comparative-audit",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 116,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-knowledge-base-comparative-audit-done",
+      "request_digest": "sha256:3db4990195f9f2cd2687adde40ab81bee4360f0f72e12c7bc680d9b6118e4a9e",
+      "plan_hash": "8885b122a49c006b6a5aa11da9a91e6b0133b6467d6590d73de11683f8346867",
+      "revision": 117,
+      "change_id": "queue:05a0079ab4cc7e36313b8c65e12120c9",
+      "result": {
+        "operation": "step.status",
+        "node_id": "research-knowledge-base-comparative-audit",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 117,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-mcp-cli-agents-in_progress",
+      "request_digest": "sha256:9a656d6b6ad39aacbdf7f4833033cec010aaa093ae9de4a1ef085a120320b951",
+      "plan_hash": "04559ba121ccc7d1cc005b3e3884647761757d687c7b177b0554eaa8d7328610",
+      "revision": 118,
+      "change_id": "queue:3ead9df0c638df94828b6dacc8f7e3d8",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-10a9e9e7574bd407",
+        "node_id": "research-mcp-cli-agents",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 118,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-mcp-cli-agents-done",
+      "request_digest": "sha256:ecf1dbab382113783fee8b3de1105d093ab2a3cecb4b2c8647240920fdd3a8cf",
+      "plan_hash": "b2eba803354a71c9224aea8f5f62fcc98cc61504dbf3fd39434110b2e80ed8e5",
+      "revision": 119,
+      "change_id": "queue:91ad4d8c68dc019797c39ebd5245eb71",
+      "result": {
+        "operation": "step.status",
+        "node_id": "research-mcp-cli-agents",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 119,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-programmatic-tool-calling-and-python-api-in_progress",
+      "request_digest": "sha256:780cfb3fe4eb3ae0c8a2e243ed73e054e1aaae9f426da89d9966d70f0bc7ee4a",
+      "plan_hash": "dd47482b855eeafb8836333e805f91617a176d6e178b20e403e1d7cf41d0bca7",
+      "revision": 120,
+      "change_id": "queue:4aad25ef67681bd3bfccc79126fd0c7a",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-4e28403b29a11613",
+        "node_id": "research-programmatic-tool-calling-and-python-api",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 120,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "research-programmatic-tool-calling-and-python-api-done",
+      "request_digest": "sha256:669e9dcfa47ea173faca9ca91bc0fa90dcde575f2ce1a90c9edd20e83d13667a",
+      "plan_hash": "065f9fe2c381c6fb08b290ca2e1086eaa24d6448289f452effe8572df0bf4ce7",
+      "revision": 121,
+      "change_id": "queue:07800508f8921f095d89cc8b09e2eb29",
+      "result": {
+        "operation": "step.status",
+        "node_id": "research-programmatic-tool-calling-and-python-api",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 121,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-cli-in_progress",
+      "request_digest": "sha256:225beffac35cc2a82dc9eb365c7db27f40d746a8a3faeb54bf0717c430a8936b",
+      "plan_hash": "930643de5d59e9e5f4b6615ff1c7da8923ebe091056351365bcd546bd37dca52",
+      "revision": 122,
+      "change_id": "queue:9ae8c2ace2da022e38d8d61c9bfd3c4d",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-cbceadfb122bb05f",
+        "node_id": "state-cli",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 122,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-cli-done",
+      "request_digest": "sha256:58ea93e8889f9ef60681f474367c554cf788e93937559280976522fa8327dfc7",
+      "plan_hash": "bcc1ce7d69f7006ce4530289077055f58b430ddee4157f8e71311bf665495e84",
+      "revision": 123,
+      "change_id": "queue:e5b0cc8a8c5473fad3c0d6564f2d2a5a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-cli",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 123,
         "queue_status": "in_progress"
       }
     }

@@ -73,6 +73,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 200,
@@ -102,7 +106,7 @@
     ],
     "help": "Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).",
     "deprecated": false,
-    "sha256": "sha256:aad8617293f81a09ca31122b3f256f54ab5eefd3dadf5ef205ab5dd4f458528d"
+    "sha256": "sha256:2d9ae84c2229538847db206d15d5b1c9f2b8b9d7a484c5b9c21d568d89eb997a"
   },
   "purpose": "Увидеть сквозной статус планов и идей через общие фазы и расхождения покрытия.",
   "examples": [],

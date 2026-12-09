@@ -72,6 +72,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -113,7 +117,7 @@
     ],
     "help": "List changes to a file or one of its sections.",
     "deprecated": false,
-    "sha256": "sha256:b80c42e5b7e4e670d6584634c226ebf6bb78bf77c34fcc00bbf15eb6fb4918fb"
+    "sha256": "sha256:e3ac80bc5a5236b93bcabe64d94809dd4cfd313fe41eb7316cd4b4f67e3d0faf"
   },
   "purpose": "Узнать, какие события истории меняли файл или его раздел и когда — перед правкой чужого текста или при разборе регрессии.",
   "examples": [],

@@ -37,6 +37,10 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "doc_type",
+          "entity_type"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -49,6 +53,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "read",
+          "create",
+          "edit",
+          "delete"
+        ],
         "required": false,
         "multiple": false,
         "default": "create",
@@ -66,7 +76,7 @@
     ],
     "help": "Starter prompt of a type for one CRUD operation (read/create/edit/delete).",
     "deprecated": false,
-    "sha256": "sha256:0e018d2258353357ee7efed5ac55bc38ea71bbf841008e5cdf80c3dbcdbb465b"
+    "sha256": "sha256:830fb780aedeb5652c8bb8667c89703e90d11cd96787d0cdd47a9525cf6630b4"
   },
   "purpose": "Получить стартовую инструкцию типа для операции чтения, создания, правки или удаления.",
   "examples": [],

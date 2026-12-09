@@ -40,19 +40,19 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1668 | 1162 |
+| проект `todoc` | 1653 | 1162 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2076** | **1405** |
+| **весь `demo/`** (`todoc status`) | **2061** | **1405** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 97 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 33 / 97 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3406 |
+| Тесты (`pytest --collect-only`) | 3407 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -105,9 +105,9 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 
 - [Конституция](constitution/constitution.md) — что строить.
 - [Прослеживание конституции](constitution/traceability.md) — какой пункт где реализован.
-- [План реализации](archive/plan/implementation-plan.md) — как строить.
+- [План реализации](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) — как строить.
 - [Конкурентный анализ](.research/competitive-analysis.md) — ландшафт и C01–C60.
-- [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [снимок docs/](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md), [аудит CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md); разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md)).
+- Аудит реализации MVP (2026-11-24) — [снимок docs/](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md); разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
 - [Полное покрытие тестами](plan/test-coverage-comprehensive.md) — план контрактных, property-based, интеграционных и mutation-тестов (без статуса).
 
 ### Планы и выпуски
@@ -376,10 +376,10 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - Рефакторинг CLI — исполненный план из 17 этапов; решения — [ADR-0017](adr/0017-thin-cli-transport.md),
   [ADR-0018](adr/0018-deprecated-synonyms.md), [ADR-0019](adr/0019-python-sdk-plane.md); исходник — снимок
   [`docs/refactoring-cli/`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/README.md), разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
-- [Мастер-план рефакторинга](archive/plan/todoc-master-refactoring-plan.md) и
-  [хронология и дельты](archive/plan/history-and-changes.md) — `superseded`.
+- [Мастер-план рефакторинга](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md) и
+  [хронология и дельты](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md) — `superseded`.
 - Завершённые аудиты (снимок `docs/`): [реализация 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md),
-  [CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md), [аудит MVP](archive/plan/audit-implementation.md).
+  [CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md).
 - Исполненные планы, идеи и задачи — `archive/plan/`, `archive/ideas/`, `archive/tasks/` (списки — в «Планы и выпуски» и «Идеи»).
 - Закрытые баг-репорты — `bugs/archive/` (см. «Баг-репорты»).
 

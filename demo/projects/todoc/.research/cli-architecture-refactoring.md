@@ -4,13 +4,17 @@ title: "Архитектурное предложение: модульный CL
 doc_type: research_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 repo_source: "docs/research/cli-architecture-refactoring.md"
 status: "done"
 tags: ["imported", "research-report", "research"]
 ---
 
 # Архитектурное предложение: модульный CLI и единые границы данных todoc
+
+> **Срез.** Предложение исполнено планом рефакторинга CLI из 17 этапов (2026-11-28…29); принятые решения —
+> [ADR-0017](../adr/0017-thin-cli-transport.md), [ADR-0018](../adr/0018-deprecated-synonyms.md),
+> [ADR-0019](../adr/0019-python-sdk-plane.md); устройство — [state/02](../state/02-cli-architecture.md).
 
 **Статус:** предложение для обсуждения, не утверждённый план и не описание уже
 реализованной архитектуры. **Срез аудита:** рабочая ветка `arena/c379c82e-todoc`,
@@ -356,7 +360,7 @@ scope, права, план и повторно прочитанные пред�
 | AFTER `memory-llm-wiki` | Хранить provenance, confidence и различие данных/инструкций. | Автоматический синтез, LLM и перезапись знаний. |
 | AFTER `sync-collab-export` | Явные версии, конфликты, root-relative пути и реальные гарантии записи. | Синхронизация, ACL, сетевые backend и миграции. |
 
-В [истории и изменениях](../archive/plan/history-and-changes.md) отдельно важны разница
+В [истории и изменениях](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md) отдельно важны разница
 между file revision, change и временем знания, а также сохранность данных.
 Нормативные ограничения и исторические контракты необходимо сверить с
 [конституцией](../constitution/constitution.md), текущим кодом и планом CLI; при

@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 10000
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -78,7 +82,7 @@
     ],
     "help": "Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток и квитанций).",
     "deprecated": false,
-    "sha256": "sha256:a118e0dc496aa7935283567dcf451bbf4a217ed738654e8858e10f609f5d63be"
+    "sha256": "sha256:971fe74e303ca9a8edd76029356caeeea350241bd778b8fd5a3c9e26e40e3f61"
   },
   "purpose": "Прочитать сводку очереди: статус, прогресс, условия завершения.",
   "examples": [],

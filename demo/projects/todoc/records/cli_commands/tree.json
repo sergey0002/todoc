@@ -132,6 +132,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -144,6 +148,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 200,
@@ -156,6 +164,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -201,7 +214,7 @@
     ],
     "help": "Дерево по типам: только папки и файлы нужных типов, промежуточные папки схлопнуты.",
     "deprecated": false,
-    "sha256": "sha256:e9957b574a1d0b798ccf0810c4f38e2e266d77efc0148282ba62d826a46264ac"
+    "sha256": "sha256:d935e9889038d83546947151f7880739401f650aeb7801b5d2a300dd78ca9009"
   },
   "purpose": "Получить дерево только из папок и файлов нужных типов со схлопнутыми промежуточными папками.",
   "examples": [],

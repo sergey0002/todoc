@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: docs"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -47,7 +47,7 @@ Review-first patch edit (preview default, --apply to write).
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--id` | text | да | — | — |
-| `--section` | choice |  | — | Одна секция витрины вместо полного markdown. |
+| `--section` | choice: state\|steps\|table\|mermaid\|lineage\|terms |  | — | Одна секция витрины вместо полного markdown. |
 | `--write` | text |  | — | Материализовать витрину в файл (fm derived_from). |
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |
@@ -83,7 +83,7 @@ Audit broken local Markdown links with source coordinates.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--limit` | integer range |  | 20 | — |
+| `--limit` | integer range 1–1000 |  | 20 | — |
 | `--within` | text |  | . | — |
 | `--cursor` | text |  | — | — |
 | `--fields` | text |  | — | — |
@@ -104,24 +104,24 @@ List current document metadata. Filter with --attr-NAME 'value1|value2'.
 | `--doc-type` | text … |  | — | Effective document type; separate alternatives by \|. |
 | `--type` | text … |  | — | Deprecated: use --doc-type. (DEPRECATED) |
 | `--dir-type` | text … |  | — | Effective directory type; separate alternatives by \|. |
-| `--scope` | choice |  | — | Archive visibility scope (default: active). |
+| `--scope` | choice: active\|archive\|all |  | — | Archive visibility scope (default: active). |
 | `--within` | text |  | . | — |
 | `--tag` | text |  | — | — |
 | `--tag-in` | text … |  | — | Match at least one tag, separated by \|. |
 | `--tag-all` | text … |  | — | Match every tag, separated by \|. |
-| `--file-format` | choice |  | — | — |
+| `--file-format` | choice: markdown\|json\|csv\|opaque |  | — | — |
 | `--attribute` | <text text> … |  | — | — |
 | `--filter-file` | file |  | — | — |
 | `--filter-fields` | boolean |  | — | List declared and observed metadata fields in this scope. |
 | `--status` | text … |  | — | — |
 | `--status-missing` | boolean |  | — | — |
 | `--status-not` | text … |  | — | Exclude these statuses, separated by \|; documents without status stay. Not combinable with --status/--status-missing. |
-| `--origin` | choice |  | — | Authored documents or JSON mirrors under records/. |
+| `--origin` | choice: document\|record |  | — | Authored documents or JSON mirrors under records/. |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
 | `--fields-help` | boolean |  | — | — |
 | `--view` | text |  | flat | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 | `--include-disabled` | boolean |  | — | Also show disabled items, marked disabled: true with disabled_by. |
 | `--disabled-only` | boolean |  | — | Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field). |
@@ -193,9 +193,9 @@ Bounded projection read (section/pointer/columns).
 | `--line-range` | text |  | — | — |
 | `--pointer` | text |  | — | — |
 | `--columns` | text |  | — | — |
-| `--rows` | integer range |  | — | — |
+| `--rows` | integer range 1– |  | — | — |
 | `--where` | text |  | — | — |
-| `--budget` | integer range |  | — | Maximum Unicode characters of text (not JSON bytes). With an explicit budget, headings/tags/related require --fields; coordinates and lines are preserved. |
+| `--budget` | integer range 1– |  | — | Maximum Unicode characters of text (not JSON bytes). With an explicit budget, headings/tags/related require --fields; coordinates and lines are preserved. |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
 
@@ -214,16 +214,16 @@ Search document text or apply metadata filters with --attr-NAME 'value1|value2'.
 | `--doc-type` | text … |  | — | Effective document type; separate alternatives by \|. |
 | `--type` | text … |  | — | Deprecated: use --doc-type. (DEPRECATED) |
 | `--dir-type` | text … |  | — | Effective directory type; separate alternatives by \|. |
-| `--scope` | choice |  | — | Archive visibility scope (default: active). |
+| `--scope` | choice: active\|archive\|all |  | — | Archive visibility scope (default: active). |
 | `--query` | text |  | — | — |
-| `--budget` | integer range |  | — | Maximum UTF-8 bytes of the serialized result items (envelope excluded). |
-| `--limit` | integer range |  | 10 | — |
+| `--budget` | integer range 1– |  | — | Maximum UTF-8 bytes of the serialized result items (envelope excluded). |
+| `--limit` | integer range 1–1000 |  | 10 | — |
 | `--within` | text |  | . | — |
 | `--cursor` | text |  | — | — |
 | `--tag` | text |  | — | Match one exact tag. |
 | `--tag-in` | text … |  | — | Match at least one tag, separated by \|. |
 | `--tag-all` | text … |  | — | Match every tag, separated by \|. |
-| `--file-format` | choice |  | — | — |
+| `--file-format` | choice: markdown\|json\|csv\|opaque |  | — | — |
 | `--attribute` | <text text> … |  | — | — |
 | `--filter-file` | file |  | — | — |
 | `--fields` | text |  | — | — |
@@ -266,10 +266,10 @@ Rank folders using their declared titles, tags and aliases.
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--query` | text |  | — | Search for a place to file or find documents. |
-| `--limit` | integer range |  | 5 | — |
+| `--limit` | integer range 1–1000 |  | 5 | — |
 | `--within` | text |  | . | — |
 | `--dir-type` | text … |  | — | Effective directory type; separate alternatives by \|. |
-| `--scope` | choice |  | — | Archive visibility scope (default: active). |
+| `--scope` | choice: active\|archive\|all |  | — | Archive visibility scope (default: active). |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
 | `--cursor` | text |  | — | — |
@@ -288,9 +288,9 @@ Compact derived outline (folders + documents).
 |---|---|---|---|---|
 | `--within` | text |  | — | — |
 | `--dir-type` | text … |  | — | Effective directory type; separate alternatives by \|. |
-| `--scope` | choice |  | — | Archive visibility scope (default: active). |
-| `--depth`, `--max-depth` | integer range |  | 3 | — |
-| `--limit` | integer range |  | 50 | — |
+| `--scope` | choice: active\|archive\|all |  | — | Archive visibility scope (default: active). |
+| `--depth`, `--max-depth` | integer range 0– |  | 3 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | tree | — |
 | `--fields` | text |  | — | — |

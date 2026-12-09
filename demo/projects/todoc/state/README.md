@@ -56,7 +56,7 @@ tags: [state, as-is, оглавление, состояние]
 
 - Установка и первый запуск: [user/tutorials/installation.md](../user/tutorials/installation.md).
 - Карта всей документации: [`docs/README.md`](https://github.com/sergey0002/todoc/blob/master/docs/README.md) в корне репозитория; карта проекта — [HOME](../HOME.md).
-- Норматив: [конституция](../constitution/constitution.md), [план реализации](../archive/plan/implementation-plan.md).
+- Норматив: [конституция](../constitution/constitution.md), [план реализации](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md).
 - Завершённые аудиты — исторические снимки в `docs/` репозитория:
   [аудит реализации 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md) и
   [аудит CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md); их разбор — [журнал приёма](../audits/docs-intake-2026-12-09-docs.md); открытые на данный момент

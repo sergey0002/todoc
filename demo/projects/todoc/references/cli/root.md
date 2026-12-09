@@ -31,7 +31,7 @@ List changes to a file or one of its sections.
 | `--section` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | flat | — |
 
@@ -74,8 +74,8 @@ Validate dataset configs before use.
 | `--change` | text |  | — | — |
 | `--tag` | text |  | — | — |
 | `--for` | text |  | — | Черновик контекст-пакета к объекту: id документа, путь или id записи (волна 19). |
-| `--purpose` | choice |  | task | Зачем пакет (с --for). |
-| `--budget` | integer range |  | 8000 | — |
+| `--purpose` | choice: task\|review\|research\|onboarding\|handoff |  | task | Зачем пакет (с --for). |
+| `--budget` | integer range 1– |  | 8000 | — |
 | `--recipient` | text |  | — | С --for: роль получателя (prepared_for.role); по умолчанию agent задачи или роль по --purpose. |
 | `--with-diff` | boolean |  | — | — |
 | `--write` | boolean |  | — | С --for: создать документ task_context (как docs new). |
@@ -99,8 +99,8 @@ Validate dataset configs before use.
 | `rev_a` | text |  | — | — |
 | `rev_b` | text |  | — | — |
 | `--path` | text | да | — | — |
-| `--context` | integer range |  | 3 | — |
-| `--budget` | integer range |  | — | — |
+| `--context` | integer range 0– |  | 3 | — |
+| `--budget` | integer range 1– |  | — | — |
 
 Запись: `cli_command:todoc-diff`.
 
@@ -221,7 +221,7 @@ List matching history events in reverse journal order.
 | `--kind` | text |  | — | — |
 | `--since` | text |  | — | — |
 | `--until` | text |  | — | — |
-| `--limit` | integer range |  | 20 | — |
+| `--limit` | integer range 1–1000 |  | 20 | — |
 | `--cursor` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
@@ -272,7 +272,7 @@ Deterministic traversal without writing indexes.
 |---|---|---|---|---|
 | `rev` | text |  | — | — |
 | `--path` | text | да | — | — |
-| `--budget` | integer range |  | — | — |
+| `--budget` | integer range 1– |  | — | — |
 
 Запись: `cli_command:todoc-show`.
 
@@ -367,7 +367,7 @@ List journal events and fact intervals in chronological order.
 |---|---|---|---|---|
 | `--as-of` | text |  | — | Состояние на этот момент (ISO-8601). |
 | `--path` | text |  | — | Только события и факты этого файла. |
-| `--limit` | integer range |  | 200 | — |
+| `--limit` | integer range 0–1000 |  | 200 | — |
 | `--cursor` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
@@ -394,9 +394,9 @@ List journal events and fact intervals in chronological order.
 | `--tag-in` | text … |  | — | Хотя бы один тег из списка через \|. |
 | `--tag-all` | text … |  | — | Все теги из списка через \|. |
 | `--keep-empty` | boolean |  | — | Показывать подходящие папки без элементов. |
-| `--max-depth` | integer range |  | — | Глубина по сжатому дереву (корень — 0). |
-| `--limit` | integer range |  | 200 | Максимум строк: папки + элементы. |
-| `--scope` | choice |  | — | Архив: active (по умолчанию), archive, all. |
+| `--max-depth` | integer range 0– |  | — | Глубина по сжатому дереву (корень — 0). |
+| `--limit` | integer range 1–1000 |  | 200 | Максимум строк: папки + элементы. |
+| `--scope` | choice: active\|archive\|all |  | — | Архив: active (по умолчанию), archive, all. |
 | `--include-disabled` | boolean |  | — | Also show disabled items, marked disabled: true with disabled_by. |
 | `--disabled-only` | boolean |  | — | Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field). |
 

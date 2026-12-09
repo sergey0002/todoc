@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: history"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -64,7 +64,7 @@ Preview a backup manifest and export it into a new directory.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--keep-objects` | integer range |  | — | — |
+| `--keep-objects` | integer range 0– |  | — | — |
 | `--purge-before` | text |  | — | — |
 | `--dry-run`, `--preview` | boolean |  | — | Preview without modifying history. |
 | `--apply` | boolean |  | — | Apply history cleanup. |

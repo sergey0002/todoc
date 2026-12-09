@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: plan"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -68,7 +68,7 @@ Read-only overview of plans and ideas: comparable phases and plan/idea coverage 
 | `--phase` | text … |  | — | Keep items in these phases (open\|deferred\|done\|dropped\|unknown); coverage is not filtered. |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 200 | — |
+| `--limit` | integer range 1–1000 |  | 200 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-plan-portfolio`.

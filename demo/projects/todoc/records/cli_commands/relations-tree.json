@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 100
+        },
         "required": false,
         "multiple": false,
         "default": 1,
@@ -73,6 +77,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -102,7 +110,7 @@
     ],
     "help": "Return a page of relation traversal with ancestor context.",
     "deprecated": false,
-    "sha256": "sha256:8fd01be82e32b27c4264be09005981df840f9cf2b64576d5c9886128e1723b8f"
+    "sha256": "sha256:240ed8f56b87a783080a4ee5332d64ed480afbf3ff45cb833db0d15219881161"
   },
   "purpose": "Обойти связи страницами с контекстом предков.",
   "examples": [],

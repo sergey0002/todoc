@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: tags"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -30,8 +30,8 @@ Tag catalog: each tag with counts of documents, records, folders and JSON mirror
 | `--kind` | text … |  | — | Entity kinds, separated by \| (document\|record\|folder). |
 | `--within` | text |  | . | Only entities under this path. |
 | `--match` | text |  | — | Keep tags containing this substring (case-insensitive). |
-| `--sort` | choice |  | count | — |
-| `--limit` | integer range |  | 200 | — |
+| `--sort` | choice: count\|tag |  | count | — |
+| `--limit` | integer range 1–1000 |  | 200 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-tags-list`.
@@ -48,7 +48,7 @@ Set, add or remove tags of a document, record or folder (preview by default).
 |---|---|---|---|---|
 | `--id` | text | да | — | doc:<id or path> \| <record_id> \| folder:<path>. |
 | `--tags` | text … |  | — | Tags, separated by \|. |
-| `--mode` | choice |  | replace | — |
+| `--mode` | choice: replace\|add\|remove |  | replace | — |
 | `--preview` | boolean |  | — | Show the change without writing (default). |
 | `--apply` | boolean |  | — | — |
 | `--if-hash` | text |  | — | Canonical CAS precondition hash from the preview. |

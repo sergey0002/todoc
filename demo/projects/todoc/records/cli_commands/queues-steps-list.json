@@ -86,6 +86,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -115,7 +119,7 @@
     ],
     "help": "Этапы очереди: статус, активация, готовность, actor последней попытки.",
     "deprecated": false,
-    "sha256": "sha256:ba31af5469c4a863addef4c81f9f59ae249cc8ae5022ef4a14b376d91b3619ac"
+    "sha256": "sha256:9b74a582ae05fafa5a9037cdc337c17c272f528ef6453285d0e1c31727bff789"
   },
   "purpose": "Перечислить этапы очереди со статусом и готовностью.",
   "examples": [],

@@ -25,6 +25,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "dir_type",
+          "doc_type",
+          "entity_type",
+          "relation_type"
+        ],
         "required": true,
         "multiple": false,
         "default": null,
@@ -102,7 +108,7 @@
     ],
     "help": "Создать дескриптор нового типа (строго snake_case, preview по умолчанию).",
     "deprecated": false,
-    "sha256": "sha256:f7efa356ec26874096acb6065e9e80f537de4ca0c8120ef3a7293104e89d4315"
+    "sha256": "sha256:6073bb4de273313454119e9ad4ecb67537ded40c6939116c9bb4cc5b6d40324a"
   },
   "purpose": "Создать дескриптор нового типа документа, записи, папки или связи.",
   "examples": [],

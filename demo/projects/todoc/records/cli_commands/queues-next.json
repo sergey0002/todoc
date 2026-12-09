@@ -37,6 +37,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 20,
@@ -66,7 +70,7 @@
     ],
     "help": "Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.",
     "deprecated": false,
-    "sha256": "sha256:e9bb5aa6022c4f48c8b72485477e999e5cbba3a98e3b3a1a0df1cc663abd3281"
+    "sha256": "sha256:7300868d6749644915af9cdf799169807016803d924508806ffbd74d34d6a0f3"
   },
   "purpose": "Узнать, какие этапы очереди готовы к старту, или почему готовых нет.",
   "examples": [],

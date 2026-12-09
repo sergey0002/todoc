@@ -60,6 +60,13 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "task",
+          "review",
+          "research",
+          "onboarding",
+          "handoff"
+        ],
         "required": false,
         "multiple": false,
         "default": "task",
@@ -72,6 +79,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 8000,
@@ -177,7 +188,7 @@
     ],
     "help": "Весь контекст задачи одним вызовом, в пределах бюджета в символах; --for — черновик контекст-пакета.",
     "deprecated": false,
-    "sha256": "sha256:fca6e0b5b4b8b8a7a82774a72e878a69f83d2bae3f3d83ce3018c65817351ef3"
+    "sha256": "sha256:e5e709b78035a2d11e1b9d84c140bc851da38657f4bc7b327bbbce4212dfc1f2"
   },
   "purpose": "Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета; с --for — черновик контекст-пакета task_context к объекту (волна 19).",
   "examples": [],

@@ -37,6 +37,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "paused",
+          "in_progress",
+          "done",
+          "cancelled"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -130,7 +136,7 @@
     ],
     "help": "Без --set — только чтение статуса; с --set — превью/применение смены статуса очереди.",
     "deprecated": false,
-    "sha256": "sha256:8eb8bb45cd3c2e2bf27a30072c6487f4c5c0e46cd222888d3e1fc52c75438ef6"
+    "sha256": "sha256:0f17ae4a2f9b4b0cc2d49bb297b00f82463a5d4e76ec077ec057bfb34ea79219"
   },
   "purpose": "Прочитать или сменить статус очереди работ.",
   "examples": [],

@@ -458,7 +458,7 @@ CLI: `uv tool install specify-cli`; `specify init <dir> --integration <agent>`;
 ## Связанные документы
 
 - [Конституция](../../constitution/constitution.md) — принципы P6 (review-first) и P11 (CLI-контракт).
-- [План реализации](../plan/implementation-plan.md) — куда встаёт фаза 1 этого плана.
+- [План реализации](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) — куда встаёт фаза 1 этого плана.
 - [Конкурентный анализ](../../.research/competitive-analysis.md) — категория H (Spec Kit/OpenSpec) и §16.
 - [HOME](../../HOME.md) — карта датасета, раздел «Идеи».
 

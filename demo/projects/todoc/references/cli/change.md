@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: change"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -69,7 +69,7 @@ List active and archived changes, with filters applied before pagination.
 | `--view` | text |  | flat | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-change-list`.

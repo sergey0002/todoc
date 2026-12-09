@@ -61,6 +61,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -121,6 +126,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "markdown",
+          "json",
+          "csv",
+          "opaque"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -205,6 +216,10 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "document",
+          "record"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -265,6 +280,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -322,7 +341,7 @@
     ],
     "help": "List current document metadata. Filter with --attr-NAME 'value1|value2'.",
     "deprecated": false,
-    "sha256": "sha256:1245e9cabb61b8c7d8458ee55f644b92e6178d8405ae1fd8987090ae781a5570"
+    "sha256": "sha256:fb4c3ccf08890ebc84c19c4012faba5723abda3064251722c0e1d847194648b6"
   },
   "purpose": "Перечислить документы по типу, статусу, тегам и атрибутам — обзор «что есть и в каком состоянии».",
   "examples": [],

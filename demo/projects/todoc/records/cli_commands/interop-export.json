@@ -25,6 +25,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "dmn",
+          "asl",
+          "rasa"
+        ],
         "required": true,
         "multiple": false,
         "default": null,
@@ -126,7 +131,7 @@
     ],
     "help": "Запись-источник → артефакт внешнего формата (review-first).\n\n    Без --write артефакт печатается в ответ (`data.result.artifact`). С --write —\n    сырой артефакт в файл вне базы знаний (путь от текущего каталога): предпросмотр\n    с `plan_hash`, затем `--apply --if-hash`. Путь внутри любого корня базы\n    отклоняется `interop.write_inside_dataset`: выгрузки в базе не хранятся.\n    Записи датасета экспорт не меняет.",
     "deprecated": false,
-    "sha256": "sha256:6598fbbbe2cec73214309ce1b347caebff842b705392884569182a3ea7ddbef1"
+    "sha256": "sha256:d019b48ec9205471fbba1769701f3cf9da307e572952522838009c9607d1a3fd"
   },
   "purpose": "Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.",
   "examples": [],

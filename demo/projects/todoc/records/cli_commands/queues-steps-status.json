@@ -50,6 +50,14 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "in_progress",
+          "waiting",
+          "blocked",
+          "done",
+          "failed",
+          "cancelled"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -143,7 +151,7 @@
     ],
     "help": "Без --set — чтение этапа; с --set — старт, ожидание, завершение, ошибка или отмена этапа.",
     "deprecated": false,
-    "sha256": "sha256:c41a80150139d1f32a0e001ba45a5c916d8485fbe31f427cd13e0b11f843602a"
+    "sha256": "sha256:8709caa55ff5297a597339aaaad2e9b249b23386a05ff7dfe9aed6ac58be4784"
   },
   "purpose": "Прочитать этап или провести его по статусам: старт, ожидание, завершение, ошибка, отмена.",
   "examples": [],

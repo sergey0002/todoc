@@ -21,7 +21,7 @@ tags: ["imported", "research-report", "research"]
 205 записей и т.д.) — на корпусе `demo/` на тот срез и остаются
 актуальными для методики. Текущие гейтовые цифры — в
 [`docs/refactoring-cli/baseline-results.md`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/baseline-results.md).
-**Основание:** аудит исходного кода [`src/todoc/`](https://github.com/sergey0002/todoc/blob/master/src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../constitution/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/after/mcp-adapter.after.md).
+**Основание:** аудит исходного кода [`src/todoc/`](https://github.com/sergey0002/todoc/blob/master/src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../constitution/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/after/mcp-adapter.after.md).
 
 ---
 
@@ -132,7 +132,7 @@ tags: ["imported", "research-report", "research"]
 
 ## 3. Шесть архитектурных блокеров в текущем коде `src/todoc/`
 
-Перед тем как открывать агенту публичный пакет `todoc.sdk`, необходимо устранить шесть конкретных ограничений текущей реализации. Все шесть напрямую согласуются с этапами `З0-S`, `Э2`, `Э3`, `Э4` и `Э9` мастер-плана [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md):
+Перед тем как открывать агенту публичный пакет `todoc.sdk`, необходимо устранить шесть конкретных ограничений текущей реализации. Все шесть напрямую согласуются с этапами `З0-S`, `Э2`, `Э3`, `Э4` и `Э9` мастер-плана [`docs/plan/todoc-master-refactoring-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md):
 
 ### Блокер 1. Скрытая запись на диск внутри «читающего» `DatasetContext.ensure_index()`
 - **Где в коде:** [`src/todoc/service.py`](https://github.com/sergey0002/todoc/blob/master/src/todoc/service.py) (строки 194–206).
@@ -574,7 +574,7 @@ with open_session("demo", mode="readonly") as ds:
 
 ## 7. Поэтапная дорожная карта внедрения (синхронизация с мастер-планом рефакторинга)
 
-Чтобы не создавать параллельную ветку работ, внедрение `todoc.sdk` и стандарта PTC органично встраивается в уже утверждённую последовательность этапов [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md):
+Чтобы не создавать параллельную ветку работ, внедрение `todoc.sdk` и стандарта PTC органично встраивается в уже утверждённую последовательность этапов [`docs/plan/todoc-master-refactoring-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md):
 
 | Волна | Привязка к мастер-плану | Конкретные изменения в репозитории | Измеримый критерий готовности (Gate) |
 |---|---|---|---|

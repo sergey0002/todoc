@@ -61,6 +61,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -85,6 +90,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -97,6 +106,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 10,
@@ -169,6 +182,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "markdown",
+          "json",
+          "csv",
+          "opaque"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -274,7 +293,7 @@
     ],
     "help": "Search document text or apply metadata filters with --attr-NAME 'value1|value2'.",
     "deprecated": false,
-    "sha256": "sha256:daf64c823c9cee4885f428854cf55e45aa5f0b4e401b2984c99b3bb48779ff14"
+    "sha256": "sha256:93914adfbfa68e10ca120fce2ba781c007205ea87f9f38cb9261f5c114255994"
   },
   "purpose": "Найти документы по тексту и метаданным с детерминированным ранжированием.",
   "examples": [],

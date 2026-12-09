@@ -4,7 +4,7 @@ title: "Справочник CLI session-mining"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -44,7 +44,7 @@ Compact feed for an analysing model → out/<session>/feed.json.
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `session` | text | да | — | — |
-| `--budget` | integer range |  | — | Token budget (config feed.budget_tokens). |
+| `--budget` | integer range 500–200000 |  | — | Token budget (config feed.budget_tokens). |
 | `--text` | boolean |  | — | Human-readable output instead of JSON. |
 
 Запись: `cli_command:session-mining-feed`.
@@ -58,7 +58,7 @@ Sessions where NEEDLE occurs (title, text, tool input and output), newest first.
 | `needle` | text | да | — | — |
 | `--driver` | text |  | kilo | — |
 | `--cwd` | text |  | — | Only sessions started in this directory. |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--text` | boolean |  | — | Human-readable output instead of JSON. |
 
 Запись: `cli_command:session-mining-find`.
@@ -129,7 +129,7 @@ Normalize one session into out/<session>/: session.json, steps.jsonl, session.md
 | `--driver` | text |  | — | Harness driver, with --session. |
 | `--file` | file |  | — | — |
 | `--stdin` | boolean |  | — | — |
-| `--format` | choice |  | auto | — |
+| `--format` | choice: auto\|kilo-export\|jsonl\|md |  | auto | — |
 | `--cwd` | text |  | — | Working directory for transcripts that do not store it. |
 | `--with-children` | boolean |  | — | Nest sub-agent sessions (driver kilo). |
 | `--text` | boolean |  | — | Human-readable output instead of JSON. |

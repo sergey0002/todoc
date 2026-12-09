@@ -30,23 +30,23 @@ tags: [audits, audit-report, docs-intake]
 | Источник | Хэш | Копия в демо до разбора | Статус |
 |---|---|---|---|
 | `docs/cliaudit.md` | `c0315653e4bb` | `todoc/archive/audits/cliaudit.md` (удалена) | done |
-| `docs/guides/cli-for-agents.md` | `672c68029750` | `core/guides/cli-for-agents.md` | pending |
-| `docs/guides/markdown-knowledge-for-agents.md` | `e49be191122e` | `core/guides/markdown-knowledge-base.md` | pending |
-| `docs/guides/mcp-for-agents.md` | `75025d142905` | `core/guides/mcp-for-agents.md` | pending |
-| `docs/guides/python-api-for-agents.md` | `79ae908ba8d2` | `core/guides/python-api-for-agents.md` | pending |
-| `docs/installation.md` | `3b6d7546dccc` | `todoc/user/tutorials/installation.md` | pending |
-| `docs/plan/competitive-analysis.md` | `72901672d125` | `todoc/.research/competitive-analysis.md` | pending |
+| `docs/guides/cli-for-agents.md` | `672c68029750` | `core/guides/cli-for-agents.md` | done |
+| `docs/guides/markdown-knowledge-for-agents.md` | `e49be191122e` | `core/guides/markdown-knowledge-base.md` | done |
+| `docs/guides/mcp-for-agents.md` | `75025d142905` | `core/guides/mcp-for-agents.md` | done |
+| `docs/guides/python-api-for-agents.md` | `79ae908ba8d2` | `core/guides/python-api-for-agents.md` | done |
+| `docs/installation.md` | `3b6d7546dccc` | `todoc/user/tutorials/installation.md` | done |
+| `docs/plan/competitive-analysis.md` | `72901672d125` | `todoc/.research/competitive-analysis.md` | done |
 | `docs/plan/constitution.md` | `9b524423312d` | `todoc/constitution/constitution.md` | done |
-| `docs/plan/engineering-draft.md` | `d0f7aa685ddd` | `todoc/.research/engineering-plan.md` | pending |
-| `docs/plan/history-and-changes.md` | `623378ffe9e9` | `todoc/archive/plan/history-and-changes.md` | pending |
-| `docs/plan/implementation-plan.md` | `b32bc5b81f7a` | `todoc/archive/plan/implementation-plan.md` | pending |
-| `docs/plan/mcp-adapter.after.md` | `04ca7b940117` | `todoc/plan/after/mcp-adapter.after.md` | pending |
-| `docs/plan/memory-llm-wiki.after.md` | `078a056a3238` | `todoc/plan/after/memory-llm-wiki.after.md` | pending |
-| `docs/plan/plugins-formats-import.after.md` | `b16ceabf4f2b` | `todoc/plan/after/plugins-formats-import.after.md` | pending |
-| `docs/plan/search-embeddings-vector.after.md` | `39f73acd3736` | `todoc/plan/after/search-embeddings-vector.after.md` | pending |
-| `docs/plan/sync-collab-export.after.md` | `8657d3c7dc5e` | `todoc/plan/after/sync-collab-export.after.md` | pending |
-| `docs/plan/todoc-master-refactoring-plan.md` | `d29e358d243f` | `todoc/archive/plan/todoc-master-refactoring-plan.md` | pending |
-| `docs/plan/web-ui.after.md` | `76c7dc4e2114` | `todoc/plan/after/web-ui.after.md` | pending |
+| `docs/plan/engineering-draft.md` | `d0f7aa685ddd` | `todoc/.research/engineering-plan.md` | done |
+| `docs/plan/history-and-changes.md` | `623378ffe9e9` | `todoc/archive/plan/history-and-changes.md` (удалена) | done |
+| `docs/plan/implementation-plan.md` | `b32bc5b81f7a` | `todoc/archive/plan/implementation-plan.md` (удалена) | done |
+| `docs/plan/mcp-adapter.after.md` | `04ca7b940117` | `todoc/plan/after/mcp-adapter.after.md` | done |
+| `docs/plan/memory-llm-wiki.after.md` | `078a056a3238` | `todoc/plan/after/memory-llm-wiki.after.md` | done |
+| `docs/plan/plugins-formats-import.after.md` | `b16ceabf4f2b` | `todoc/plan/after/plugins-formats-import.after.md` | done |
+| `docs/plan/search-embeddings-vector.after.md` | `39f73acd3736` | `todoc/plan/after/search-embeddings-vector.after.md` | done |
+| `docs/plan/sync-collab-export.after.md` | `8657d3c7dc5e` | `todoc/plan/after/sync-collab-export.after.md` | done |
+| `docs/plan/todoc-master-refactoring-plan.md` | `d29e358d243f` | `todoc/archive/plan/todoc-master-refactoring-plan.md` (удалена) | done |
+| `docs/plan/web-ui.after.md` | `76c7dc4e2114` | `todoc/plan/after/web-ui.after.md` | done |
 | `docs/refactoring-cli/01-baseline-verification.md` | `890b3ba1311f` | `todoc/archive/refactoring-cli/01-baseline-verification.md` (удалена) | done |
 | `docs/refactoring-cli/02-utf8-transport-launcher.md` | `fe6683b3b034` | `todoc/archive/refactoring-cli/02-utf8-transport-launcher.md` (удалена) | done |
 | `docs/refactoring-cli/03-unified-path-policy.md` | `a178abd674ab` | `todoc/archive/refactoring-cli/03-unified-path-policy.md` (удалена) | done |
@@ -67,10 +67,10 @@ tags: [audits, audit-report, docs-intake]
 | `docs/refactoring-cli/README.md` | `93e58e5b76c7` | `todoc/archive/refactoring-cli/README.md` (удалена) | done |
 | `docs/refactoring-cli/baseline-results.md` | `29fc093fae5c` | `todoc/archive/refactoring-cli/baseline-results.md` (удалена) | done |
 | `docs/refactoring-cli/final-report.md` | `d815bef3f90a` | `todoc/archive/refactoring-cli/final-report.md` (удалена) | done |
-| `docs/research/cli-architecture-refactoring.md` | `7fcbffc747a7` | `todoc/.research/cli-architecture-refactoring.md` | pending |
-| `docs/research/knowledge-base-comparative-audit.md` | `979709926bdc` | `todoc/.research/comparative-audit.md` | pending |
-| `docs/research/mcp-cli-agents.md` | `a72ad14148d3` | `todoc/.research/mcp-cli-agents-research.md` | pending |
-| `docs/research/programmatic-tool-calling-and-python-api.md` | `4abcc8159391` | `todoc/.research/programmatic-tool-calling-and-python-api.md` | pending |
+| `docs/research/cli-architecture-refactoring.md` | `7fcbffc747a7` | `todoc/.research/cli-architecture-refactoring.md` | done |
+| `docs/research/knowledge-base-comparative-audit.md` | `979709926bdc` | `todoc/.research/comparative-audit.md` | done |
+| `docs/research/mcp-cli-agents.md` | `a72ad14148d3` | `todoc/.research/mcp-cli-agents-research.md` | done |
+| `docs/research/programmatic-tool-calling-and-python-api.md` | `4abcc8159391` | `todoc/.research/programmatic-tool-calling-and-python-api.md` | done |
 | `docs/state/01-overview.md` | `d23857084a0e` | `todoc/state/01-overview.md` | done |
 | `docs/state/02-cli-architecture.md` | `0922decd24d8` | `todoc/state/02-cli-architecture.md` | done |
 | `docs/state/03-cli-reference.md` | `b61ea126449c` | `todoc/state/03-cli-reference.md` | done |
@@ -92,7 +92,7 @@ tags: [audits, audit-report, docs-intake]
 | `docs/state/19-interop-exports.md` | `2b93ae869ec0` | `todoc/state/19-interop-exports.md` | done |
 | `docs/state/README.md` | `77bd125938d4` | `todoc/state/README.md` | done |
 | `docs/state/audit-implementation-2026-11-24.md` | `9ec81bd7464a` | `todoc/archive/audits/audit-implementation-2026-11-24.md` (удалена) | done |
-| `docs/state/cli.md` | `807ddd697ad0` | генерируемый справочник | pending |
+| `docs/state/cli.md` | `807ddd697ad0` | генерируемый справочник | done |
 
 ## Вердикт
 
@@ -124,6 +124,19 @@ tags: [audits, audit-report, docs-intake]
 | `cliaudit.md` | 25 (21 проблема + 4 открытых вопроса) | 21 (закрыты этапами рефакторинга — C-101…C-110; идеи `sqlite-storage-drivers`, `bitemporal-clocks`; открытые баги Windows) | 2 (№20 «бенчмарк в CI» — отклонено [ADR-0006](../adr/0006-no-ci.md); №21 stdin `-` — без потребности) | — | удалена (`archive/audits/cliaudit.md`) |
 | `state/audit-implementation-2026-11-24.md` | 14 открытых и частичных находок P1 | 12 (закрыты кодом позже или описаны в `state/*`; P1-11 → идея `validate-report-grouping`) | 2 (P1-15 «CI закрыт» опровергнуто — решение ADR-0006; P1-16 Obsidian-профиль — вне MVP) | идея [validate-report-grouping](../ideas/validate-report-grouping.md) | удалена (`archive/audits/audit-implementation-2026-11-24.md`) |
 | `state/15-benchmark.md` | 5 | 5 (срез выпуска, 2026-11-29) | 0 | `audits/benchmark.md`: повтор 18,6 из 30 → [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md); расхождение 29,9 / 29,5 не разрешено | остаётся (целевой `audit_report`) |
+| `guides/cli-for-agents.md` | 26 постулатов + чек-лист | 0 утверждений о `todoc` (документ о проектировании любых CLI) | 0 | — | остаётся (целевой `guide` проекта `core`: внешнее знание со списком источников, место — целиком) |
+| `guides/markdown-knowledge-for-agents.md` | разделы I–XIII | 0 утверждений о `todoc` | 0 | — | остаётся (целевой `guide` `core/guides/markdown-knowledge-base.md`) |
+| `guides/mcp-for-agents.md` | постулаты M1–M26 | 0 утверждений о `todoc` | 0 | — | остаётся (целевой `guide`) |
+| `guides/python-api-for-agents.md` | 26 постулатов, контракт `.pyi`, K31–K40, чек-лист | частично: сессия, режимы, план создания, CAS, блокировка, `plan apply` | шапка «спецификация реализована» опровергнута | шапка гайда исправлена; разница — идея [python-sdk-gaps](../ideas/python-sdk-gaps.md) | остаётся (целевой `guide`, шапка помечает цель и факт) |
+| `installation.md` | 14 | 9 (команды выполнены на чистом venv) | 5 (`init` и `index rebuild` без `--apply` — только план; `TODOC_ROOT` устарел; `setuptools>=68`; числа тестов и 79 файлов) | `user/tutorials/installation.md` исправлен | остаётся (целевой `tutorial`) |
+| `plan/competitive-analysis.md` | 68 строк C01–C68 + профили | внешнее знание; статусы C61–C68 совпадают с кодом | 0 | — | остаётся (`.research/competitive-analysis.md`) |
+| `plan/engineering-draft.md` | исследование до реализации | внешнее знание | статус «исходников нет» — срез 2026-11-24 | пометка «Срез» | остаётся (`.research/engineering-plan.md`) |
+| `plan/history-and-changes.md` | 5 фаз, 5 вопросов, §17–§20 | 5 фаз реализованы; решения — [ADR-0004](../adr/0004-append-only-history.md) | §17.4: основание отказа от флага устарело | заметка [require-change-multi-file-premise](../notes/require-change-multi-file-premise.md) | удалена (`archive/plan/history-and-changes.md`, ссылки — на снимок `docs/`) |
+| `plan/implementation-plan.md` | этапы 0–7.5, F1–F12, R1–R32 | этапы 0–6 реализованы (`state/*`, ADR-0001…0012) | этап 7.5 «CI появился» опровергнуто — [ADR-0006](../adr/0006-no-ci.md); счётчики 46/988 — история | остаток 7.5 (OKF, SARIF, fetch) и этап 7 (Obsidian, capture) уже в `plan/after/` | удалена (`archive/plan/implementation-plan.md`) |
+| `plan/todoc-master-refactoring-plan.md` | этапы Э0–Э12, реестр решений | Э2–Э3, Э5, Э6, Э8, Э9, Э11 исполнены; Э7, Э10 — идеи; Э12 — `plan/after/` | статус «реализация не начата» — срез | — | удалена (`archive/plan/todoc-master-refactoring-plan.md`) |
+| `plan/*.after.md` (6) | 6 планов `deferred` | «не реализовано» подтверждено по коду | 0 | у каждого «Сверка 2026-12-09»: что из плана уже закрыто ядром | остаются (целевой `after_plan`, действующий план) |
+| `research/*` (4) | исследования | внешнее знание | у `cli-architecture-refactoring` статус «предложение» — исполнено | пометка «Срез» со ссылками на ADR-0017…0019 | остаются (`.research/`, место — целиком) |
+| `state/cli.md` | справочник 108 команд | справочник не переносится — генерируется | находка Н1: в `references/cli/` терялись значения выбора и границы диапазонов (умолчания сохранялись) | генератор: `tools/gen_code_docs.py` пишет `choices`/`range` в `cli_command` и показывает их в столбце «Тип» | копии нет |
 
 Ограничение пилота: перепроверку делал тот же агент вторым проходом, а не свежий контекст.
 
@@ -362,6 +375,63 @@ tags: [audits, audit-report, docs-intake]
 | C-137 | Итог 29,9 из 30, все K1–K30 `pass` | `audits/benchmark#section:Вердикт` | замер | не перепроверено | `bench/results/benchmark.md` (2026-11-29) — 29,9; повтор 2026-12-09 — 18,6 из 30 из-за обвязки | агент, 2-й проход | `audits/benchmark.md` дополнен; [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md) |
 | C-138 | `metric:bench-score` 0,983 «29.5 из 30» | запись `metric:bench-score` | замер | расходится | отчёт — 29,9; источник 29,5 не найден | агент, 2-й проход | открыто — BUG-132 |
 
+### `docs/guides/` → `core/guides/` (целевые `guide`)
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-139 | cli-for-agents, markdown-knowledge, mcp-for-agents: постулаты проектирования CLI, корпуса Markdown и MCP для агентов со списком стандартов и источников | `core/guides/*` | внешнее | на месте | `grep -c todoc` по трём гайдам → 0: утверждений о продукте нет | агент, 2-й проход | остаются целиком (`guide` проекта `core`) |
+| C-140 | python-api: «спецификация реализована в этапе 17: пространства имён docs/records/relations/staleness/types» | `core/guides/python-api-for-agents#section:Python API для агентной работы в todoc` | как-работает | опровергнуто | `src/todoc/sdk/session.py:213–433` — плоские методы `docs_list`…`types_list` | агент, 2-й проход | шапка гайда исправлена |
+| C-141 | python-api: `open_session`, `readonly`/`readwrite`, `apply_plan` с CAS, `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | там же | как-работает | доказано | `session.py:451` `apply_plan`, `:91` `require_write`; cli:plan apply --help → 0 | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md) |
+| C-142 | python-api: `open_workspace`, `actual_anchor`, контекстный менеджер, `validate`/`links`, K31–K40, модули `snapshot`/`resolver`/`batch`/`sandbox` | `#section:II. Архитектурная организация`, `#section:IV. Оценка качества` | план | не реализовано | `grep` по `src/todoc/sdk` и `bench/run_benchmark.py` → пусто; `ls src/todoc/sdk` → `session.py`, `types.py` | агент, 2-й проход | идея [python-sdk-gaps](../ideas/python-sdk-gaps.md) |
+| C-143 | python-api: −93,8 % токенов CLI против SDK | шапка | замер | частично | повтор 2026-12-09 — −88,7 % (C-119) | агент, 2-й проход | шапка гайда, ADR-0019 |
+
+### `docs/installation.md` → `user/tutorials/installation.md` (целевой `tutorial`)
+
+Все команды прогнаны 2026-12-09 на чистом venv `/tmp/insttest` (pip install из клона).
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-144 | `pip install ./packages/skill-manager .`, `todoc --version`, `python3 -m todoc --version` → `todoc, version 0.1.0` | `installation#section:Проверка установки` | инструкция | доказано | вывод совпал | агент, 2-й проход | остаётся |
+| C-145 | `todoc init --root ./knowledge` создаёт `.todoc/` | `#section:Первый датасет` | инструкция | опровергнуто | без `--apply` → `"applied": false`, `.todoc/` не создан; с `--apply` → создан | агент, 2-й проход | туториал: `--apply` и пояснение |
+| C-146 | `init` создаёт 79 файлов: 6 типов папок, 4 типа документов, 7 записей, 4 отношения | там же | счётчик | устарело | `find knowledge/.todoc -type f` → 136; типов 17/8/10/5 | агент, 2-й проход | таблица заменена составом и командой `types list` |
+| C-147 | `todoc index rebuild` публикует индекс | `#section:Первый датасет` | инструкция | опровергнуто | без `--apply` → `applied: false`, `doctor` → `index: fail … missing`; с `--apply` → `valid` | агент, 2-й проход | туториал: `--apply` |
+| C-148 | `check-config`, `status`, `validate --all` на новом датасете | там же | инструкция | доказано | все `ok`, 0 диагностик | агент, 2-й проход | остаётся |
+| C-149 | `TODOC_ROOT` — равнозначный способ задать DATA_ROOT | `#section:Как задавать DATA_ROOT` | как-работает | частично | работает; `doctor` → `todoc_root: warn … (deprecated)` | агент, 2-й проход | туториал; [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-150 | без корня — `usage.missing_root` (exit 2); без `dataset.json` — `config.missing_dataset` | там же | как-работает | доказано | exit 2; `config.missing_dataset`, exit 3 | агент, 2-й проход | туториал: добавлен exit 3 |
+| C-151 | сборка требует `setuptools>=68` | `#section:Перед началом` | как-работает | опровергнуто | `pyproject.toml` `[build-system] requires = ["setuptools>=77"]` | агент, 2-й проход | туториал исправлен |
+| C-152 | `pytest` → 437 passed; `TOTAL 4570, 0, 1676, 0, 100%` | `#section:Проверка после установки` | замер | устарело | счётчики HOME: 3406 тестов | агент, 2-й проход | числа сняты, ссылка на HOME |
+
+### `docs/plan/` → ADR, заметка, `plan/after/`, `.research/`
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-153 | history-and-changes: фазы 0–4 реализованы — снимок индекса вместо поколений, журнал и откат, изменения и дельты, би-темпоральность, устаревание | `history-and-changes#section:9. Фазы и критерии приёмки` | как-работает | доказано | `application/registry.py:212` удаляет `generations/`; `adapters/history/`; `application/changes.py`; `application/query.py:45` `valid_from`; `application/staleness.py` | агент, 2-й проход | `state/08`, `state/09`; решение — [ADR-0004](../adr/0004-append-only-history.md) |
+| C-154 | history-and-changes: два бэкенда `embedded`/`git`, автоопределение, правило gap-filling | `#section:18. Два режима хранения` | решение | доказано | `adapters/history/backends.py:104` `detect_backend`, `:45` gap-filling | агент, 2-й проход | [ADR-0004](../adr/0004-append-only-history.md) (вариант 3) |
+| C-155 | history-and-changes: дельты — `doc_type: delta` по glob `**/changes/*/deltas/*.md`; `change.apply_order_ambiguous` | `#section:19`, `#section:17.5` | как-работает | доказано | `src/todoc/config.py:133`; `application/changes.py:471` | агент, 2-й проход | `state/08` |
+| C-156 | history-and-changes §17.4: флаг `require_change_for_multi_file` не нужен — многофайловой записи вне `change` нет | `#section:17.4 Церемония должна быть необязательной` | решение | основание устарело | cli:docs move --help → «automatic link rewrites»; флага в `src` нет | агент, 2-й проход | заметка [require-change-multi-file-premise](../notes/require-change-multi-file-premise.md) |
+| C-157 | implementation-plan: этапы 0–6 MVP реализованы | `implementation-plan#section:Статус реализации на 2026-11-25` | как-работает | доказано | `state/01`–`state/09`; ADR-0001…0012 | агент, 2-й проход | история; устройство — `state/` |
+| C-158 | implementation-plan: этап 7.5 — «CI + LICENSE + SPDX появились» | там же | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [ADR-0006](../adr/0006-no-ci.md) |
+| C-159 | implementation-plan: этап 7.5 — OKF-профиль, `validate --strict`, SARIF, fetch ссылок; этап 7 — Obsidian-профиль и capture | `#section:Этап 7.5`, `#section:Этап 7` | план | не реализовано | cli:validate --help → нет `--strict`; `grep -ri "okf\|sarif" src` → только комментарий `validator.py:104` | агент, 2-й проход | уже в `plan/after/sync-collab-export`, `plugins-formats-import`, `mcp-adapter` (`grep -il okf\|sarif\|obsidian`) |
+| C-160 | master-refactoring-plan: Э0–Э12 «реализация не начата» | `todoc-master-refactoring-plan#section:17. Журнал состояния` | план | исполнено позже | Э3 — `application/` + этапы `refactoring-cli` (C-101…C-118); Э6 — `todoc ignore check`; Э8 — `tags list`; Э9 — `docs move`, `folderize`; Э11 — `todoc trace` | агент, 2-й проход | история; Э7 → идея `bitemporal-clocks`, Э10 → идея `sqlite-storage-drivers`, Э12 → `plan/after/` |
+| C-161 | competitive-analysis: C61–C68 (журнал, изменения, дельты, якоря, `--as-of`, два бэкенда) | `.research/competitive-analysis#section:6. Мастер-список возможностей` | внешнее | совпадает с кодом | C-153…C-155 | агент, 2-й проход | остаётся (`competitive_analysis`) |
+| C-162 | after-планы: MCP, память/LLM Wiki, плагины и импорт, векторный поиск, синхронизация, веб — `FUTURE`, не реализовано | `plan/after/*#section:…` | план | доказано | `grep -ril mcp src/todoc` → только строки документации; эмбеддингов, entry points нет | агент, 2-й проход | остаются (`after_plan`, `deferred`) с «Сверкой 2026-12-09» |
+| C-163 | memory-llm-wiki шаг 5: bundle-транзакции для многофайловых записей | `plan/after/memory-llm-wiki#section:Шаг 5` | план | частично | `change apply`; `plan apply --plan-file` с CAS по путям | агент, 2-й проход | «Сверка» в after-плане |
+| C-164 | sync-collab-export: экспорт и бэкап | `plan/after/sync-collab-export` | план | частично | cli:history export --help → 0; cli:interop export --help → 0 | агент, 2-й проход | «Сверка» в after-плане |
+
+### `docs/research/` → `.research/` (целиком)
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-165 | cli-architecture-refactoring: «предложение, не утверждённый план» | `.research/cli-architecture-refactoring#section:Статус` | внешнее | исполнено | ADR-0017…0019; `state/02` | агент, 2-й проход | пометка «Срез» |
+| C-166 | mcp-cli-agents, comparative-audit, programmatic-tool-calling: исследования рынка и PTC | `.research/*` | внешнее | на месте | источники внешние, по коду не проверяются; замер PTC повторён (C-119) | агент, 2-й проход | остаются целиком |
+
+### `docs/state/cli.md` → генератор `references/cli/`
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-167 | справочник из дерева Click: 108 листовых команд, опции с типами, выбором и умолчаниями | `state/cli#section:Полный справочник CLI` | справочник | не переносится | генерирует `tools/gen_code_docs.py` → `references/cli/*.md`, записи `cli_command` | агент, 2-й проход | — |
+| C-168 | Н1: генерируемый справочник теряет выбор и умолчания | очередь, узел `state-cli` | справочник | частично | умолчания были (`--limit` 50, `--view` flat); выбор и границы терялись: `--scope` — «choice» без `active\|archive\|all`, `--limit` — без `1–1000` | агент, 2-й проход | исправлен генератор: `_type_facts`, `_type_label` (`tools/gen_code_docs.py`), тест `test_choice_values_and_range_bounds_reach_the_reference`; `references/cli/` перегенерирован |
+
 ## Проверка вопросом
 
 ### `state/14-glossary.md`
@@ -453,6 +523,19 @@ tags: [audits, audit-report, docs-intake]
 | Гоняется ли бенчмарк в CI? | `бенчмарк в CI` | `adr/0006-no-ci.md` | да (после тегов `ci`, `бенчмарк` у ADR-0006; до — мимо) |
 
 Результат: 9 из 9 (один — после добавления тегов).
+
+### `guides/`, `installation.md`, `plan/`, `research/`, `state/cli.md`
+
+| Вопрос | Вызов `--query` | Найдено | Верно |
+|---|---|---|---|
+| Как установить todoc и создать первый датасет? | `установка первый датасет` | `user/tutorials/installation.md` | да |
+| Что из гайда Python API не реализовано? | `python sdk пробелы гайд` | `ideas/python-sdk-gaps.md` | да |
+| Нужен ли change для многофайловой записи? | `многофайловая запись change` | `notes/require-change-multi-file-premise.md` | да |
+| Какие значения у `docs list --scope`? | `docs list scope` | `records/cli_commands/docs-list.json` (поле `choices`) | да |
+| Есть ли MCP-сервер? | `MCP адаптер` | `plan/after/mcp-adapter.after.md` | да |
+| Какие бэкенды истории бывают? | `бэкенд истории git embedded` | `adr/0004-append-only-history.md` (3-й) | да |
+
+Результат: 6 из 6.
 
 ## Действия
 

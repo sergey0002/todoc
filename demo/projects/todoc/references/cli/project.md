@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: project"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -86,7 +86,7 @@ tags: [reference, generated]
 |---|---|---|---|---|
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 100 | — |
+| `--limit` | integer range 0–1000 |  | 100 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-project-list`.

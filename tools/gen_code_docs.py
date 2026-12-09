@@ -258,6 +258,17 @@ def _default(value: Any) -> Any:
     return None  # click sentinels and callables are not facts
 
 
+def _type_facts(param_type: Any) -> dict[str, Any]:
+    """Значения выбора и границы диапазона — то, что `--help` показывает, а имя типа теряет."""
+    import click
+    facts: dict[str, Any] = {}
+    if isinstance(param_type, click.Choice):
+        facts["choices"] = [str(c) for c in param_type.choices]
+    if isinstance(param_type, (click.IntRange, click.FloatRange)):
+        facts["range"] = {"min": param_type.min, "max": param_type.max}
+    return facts
+
+
 def collect_commands(project: CodeProject) -> list[dict[str, Any]]:
     import click
     root = load_cli(project)
@@ -277,6 +288,7 @@ def collect_commands(project: CodeProject) -> list[dict[str, Any]]:
                 "spellings": sorted(getattr(param, "opts", []) + getattr(param, "secondary_opts", [])),
                 "kind": "argument" if isinstance(param, click.Argument) else "option",
                 "type": param.type.name,
+                **_type_facts(param.type),
                 "required": bool(param.required),
                 "multiple": bool(getattr(param, "multiple", False) or getattr(param, "nargs", 1) == -1),
                 "default": _default(None if getattr(param, "is_flag", False) and param.default is False else param.default),
@@ -470,6 +482,18 @@ def _cell(text: Any) -> str:
             .replace("\n", " "))
 
 
+def _type_label(param: dict[str, Any]) -> str:
+    """`choice: a|b`, `integer range 1–500` — значения, которые иначе видны только в `--help`."""
+    if param.get("choices"):
+        return f"{param['type']}: " + "|".join(param["choices"])
+    bounds = param.get("range")
+    if bounds and (bounds["min"] is not None or bounds["max"] is not None):
+        low = "" if bounds["min"] is None else bounds["min"]
+        high = "" if bounds["max"] is None else bounds["max"]
+        return f"{param['type']} {low}–{high}"
+    return param["type"]
+
+
 def _front_matter(doc_id: str, title: str, audience: list[str], existing: Path) -> str:
     keep = ""
     if existing.is_file():
@@ -513,7 +537,7 @@ def render_cli(project: CodeProject, commands: list[dict[str, Any]]) -> dict[str
                 lines += ["| Параметр | Тип | Обяз. | По умолчанию | Описание |", "|---|---|---|---|---|"]
                 for p in f["parameters"]:
                     name = ", ".join(f"`{s}`" for s in p["spellings"]) or f"`{p['name'].upper()}`"
-                    lines.append(f"| {name} | {_cell(p['type'])}{' …' if p['multiple'] else ''} | "
+                    lines.append(f"| {name} | {_cell(_type_label(p))}{' …' if p['multiple'] else ''} | "
                                  f"{'да' if p['required'] else ''} | {_cell(p['default'])} | {_cell(p.get('help'))} |")
                 lines.append("")
             for example in cmd.get("examples") or []:

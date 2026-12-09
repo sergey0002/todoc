@@ -49,6 +49,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": "active",
@@ -109,6 +114,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 200,
@@ -250,7 +259,7 @@
     ],
     "help": "List records with optional filters.",
     "deprecated": false,
-    "sha256": "sha256:1867616f6e380d9d18faa15ef860f154b1b14b3ecf54a42401b927a93f39e488"
+    "sha256": "sha256:c82b73adb4bc0dda810a73a834ae32a737b6142b0ffa67b17f2aa28571efa0e7"
   },
   "purpose": "Перечислить записи по типу и фильтрам.",
   "examples": [],

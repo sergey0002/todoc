@@ -4,19 +4,23 @@ title: "Python API для агентной работы в todoc: постула
 doc_type: guide
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 repo_source: "docs/guides/python-api-for-agents.md"
-tags: ["imported", "guide", "guides"]
+tags: ["guide", "guides", "sdk", "python-api", "ptc"]
 ---
 
 # Python API для агентной работы в `todoc`: постулаты, архитектура и спецификация контракта
 
-> **Состояние:** спецификация реализована в Этап 17 ([`todoc/archive/refactoring-cli/17-python-agent-api-ptc.md`](../../todoc/adr/0019-python-sdk-plane.md)).
-> Пакет `src/todoc/sdk/` существует: `open_session(root, mode)`, `DatasetSession` с
-> пространствами имён docs/records/relations/staleness/types, `resolve()`, `Page[T]`,
-> `BatchPlanBuilder` + `apply_plan()` с CAS/идемпотентностью/откатом, `.todoc/write.lock`,
-> CLI-команда `plan apply --plan-file`. Гейты: `mypy --strict src/todoc/sdk` = 0 ошибок,
-> покрытие 100 %, бенчмарк CLI-цепочка vs PTC-SDK −93.8 % токенов.
+> **Состояние (сверка 2026-12-09):** документ — целевой контракт; реализована его часть
+> (этап 17, решение — [ADR-0019](../../todoc/adr/0019-python-sdk-plane.md)). В `src/todoc/sdk/`
+> есть `open_session(root, mode)`, `DatasetSession` с **плоскими** методами чтения
+> (`docs_list`, `docs_search`, `docs_get`, `records_query`, `relations_list`, `staleness_list`,
+> `types_list`, `resolve`…), `Page`, `BatchPlanBuilder` только с операциями создания и
+> `apply_plan()` с CAS, `idempotency_key` и `.todoc/write.lock`, CLI `plan apply --plan-file`.
+> Пространств имён `ds.docs.*`, `open_workspace`, `actual_anchor`, `validate`/`links` в SDK,
+> критериев K31–K40 и модулей `snapshot`/`resolver`/`batch`/`sandbox` нет — список и план в
+> идее [python-sdk-gaps](../../todoc/ideas/python-sdk-gaps.md). Замер этапа 17: −93,8 % токенов;
+> повтор 2026-12-09 — −88,7 %. Примеры ниже с `ds.docs.…` описывают цель, а не нынешний API.
 
 ## Цель, задачи и принципы
 
@@ -1015,7 +1019,7 @@ def truncate_sandbox_output(stdout: str, max_chars: int = MAX_SANDBOX_STDOUT_CHA
 - [`core/guides/cli-for-agents.md`](cli-for-agents.md) и [`core/guides/mcp-for-agents.md`](mcp-for-agents.md) — парные руководства по проектированию CLI и MCP для агентов.
 - [`core/guides/markdown-knowledge-base.md`](markdown-knowledge-base.md) — правила организации Markdown-корпуса знаний для агентов.
 - [`todoc/.research/programmatic-tool-calling-and-python-api.md`](../../todoc/.research/programmatic-tool-calling-and-python-api.md) — эмпирические замеры на `demo/` и ревизия всех 64 команд CLI по уровням Tier A–D.
-- [`todoc/archive/plan/todoc-master-refactoring-plan.md`](../../todoc/archive/plan/todoc-master-refactoring-plan.md) и [`todoc/.research/cli-architecture-refactoring.md`](../../todoc/.research/cli-architecture-refactoring.md) — дорожная карта декомпозиции `cli.py` и выделения транспортно-нейтрального application-фасада (`З0-S`, `Э1`–`Э12`).
+- [`todoc/archive/plan/todoc-master-refactoring-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md) и [`todoc/.research/cli-architecture-refactoring.md`](../../todoc/.research/cli-architecture-refactoring.md) — дорожная карта декомпозиции `cli.py` и выделения транспортно-нейтрального application-фасада (`З0-S`, `Э1`–`Э12`).
 - [`todoc/plan/after/mcp-adapter.after.md`](../../todoc/plan/after/mcp-adapter.after.md) и [`todoc/plan/after/web-ui.after.md`](../../todoc/plan/after/web-ui.after.md) — целевые адаптеры, переиспользующие сессии `todoc.sdk`.
 - [`todoc/state/11-known-issues.md`](../../todoc/state/11-known-issues.md) и реестр `todoc/bugs/` (закрытые — `bugs/archive/`; [BUG-011](../../todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md), [BUG-012](../../todoc/bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md), [BUG-013](../../todoc/bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md), [BUG-015](../../todoc/bugs/archive/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md), [BUG-016](../../todoc/bugs/archive/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md), [DESIGN-Q01](../../todoc/bugs/archive/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md), [DESIGN-Q02](../../todoc/bugs/archive/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md)).
 

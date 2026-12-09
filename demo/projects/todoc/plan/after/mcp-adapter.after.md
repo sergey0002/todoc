@@ -6,16 +6,19 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/mcp-adapter.after.md"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [plan, after-plan, адаптер, after]
 ---
 
 # Перспектива (НЕ сейчас): MCP-адаптер (tools + resources + prompts)
 
+> **Сверка 2026-12-09.** Не начато: MCP-сервера в `src/todoc` нет; Python-плоскость реализована
+> отдельно ([ADR-0019](../../adr/0019-python-sdk-plane.md)).
+
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** MCP вставится поверх application-слоя без второго API с собственной семантикой, по лучшим традициям построения MCP.
 **Версия:** 0.2 (обогащено 24 ноября 2026 по корневому гайду MCP, research MCP/CLI, гайдам CLI/Markdown и аудиту Skills).
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E8/E10), §4 Этап 0.5/5–7, §6, §16 (традиции MCP и хранилища памяти); [`constitution.md`](../../constitution/constitution.md) §6.11, FR-10, S11, C21; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, mdkb, Basic Memory MCP), §5.2/5.3/5.6, §6 C21.
+**Связанные документы:** [`implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) §2 (порты E8/E10), §4 Этап 0.5/5–7, §6, §16 (традиции MCP и хранилища памяти); [`constitution.md`](../../constitution/constitution.md) §6.11, FR-10, S11, C21; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, mdkb, Basic Memory MCP), §5.2/5.3/5.6, §6 C21.
 **Источники традиций (корень репозитория):** `docs/guides/mcp-for-agents.md` (постулаты 1–26, часть II — вызов агентом, часть III — оценка + pre-release чек-лист; редакция MCP **2026-07-28**), `docs/research/mcp-cli-agents.md` (§1–§13), `docs/guides/cli-for-agents.md` (постулаты 23–26 — поиск, выбор поверхности, входы, выходные поля), `docs/guides/markdown-knowledge-for-agents.md` (§VII процедуры ingest/query/write/lint, §VIII ступени поиска, §X trust/authority/freshness/access, §XI протокол benchmark-а, §XIII Python CLI-каталог), `docs/research/knowledge-base-comparative-audit.md` (§5 coverage matrix, §6 рекомендации 1–9).
 
 > **Как читать.** Слова **MUST / SHOULD / MAY** — нормативные. **[STD]** — требование спецификации MCP 2026-07-28; **[GUIDE]** — рекомендация гайдов/OWASP/Anthropic/OpenAI; **[ЭВРИСТИКА]** — гипотеза для измерения на целевых клиентах/моделях. MCP — официальный протокол, но не RFC IETF; JSON-RPC 2.0 и JSON Schema 2020-12 — самостоятельные спецификации. Количество tools, форма `--json`-подобных wrappers, размер ответа и проценты экономии токенов — **не нормы MCP**.

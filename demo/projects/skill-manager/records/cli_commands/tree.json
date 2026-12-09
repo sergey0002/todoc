@@ -68,6 +68,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 6,
@@ -101,7 +105,7 @@
     "common_options": [],
     "help": "Show the vault as a tree of sections and skills.",
     "deprecated": false,
-    "sha256": "sha256:77ab1ac743721bd82632651f46cca88473e30fe59a06f0a51ed9644b104756bc"
+    "sha256": "sha256:673b2b5014120d2176ea3582e53dc4708315fc3e6d39c856c1c9f59295e493ba"
   },
   "purpose": null,
   "examples": [],

@@ -116,6 +116,13 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "info",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -149,7 +156,7 @@
     "common_options": [],
     "help": "Import skills into the vault (preview first).",
     "deprecated": false,
-    "sha256": "sha256:914cfd0c08fb7508a5dace81f4d279fc680eb435d73c7a16f239df309ad0852f"
+    "sha256": "sha256:26d0c870092742d588b1c3830f0ca49c486dfc1f64a4ffa18cb29c037f31dd17"
   },
   "purpose": null,
   "examples": [],

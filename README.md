@@ -10,9 +10,9 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3406 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3407 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2076 (+ 74 в `.todocignore`), записей — 1405; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2061 (+ 74 в `.todocignore`), записей — 1405; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -291,7 +291,7 @@ demo/                 демо-датасет (DATA_ROOT) и источник и
 | Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/audits/benchmark.md`](demo/projects/todoc/audits/benchmark.md) |
 | Отчёт по остаткам: что открыто и в каком порядке | [`demo/projects/todoc/state/16-leftovers-report.md`](demo/projects/todoc/state/16-leftovers-report.md) |
 | Норматив (что строить) | [`demo/projects/todoc/constitution/constitution.md`](demo/projects/todoc/constitution/constitution.md) |
-| План реализации (как строить, в архиве) | [`demo/projects/todoc/archive/plan/implementation-plan.md`](demo/projects/todoc/archive/plan/implementation-plan.md) |
+| План реализации (как строить, в архиве) | [`demo/projects/todoc/archive/plan/implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) |
 | Конкурентный анализ | [`demo/projects/todoc/.research/competitive-analysis.md`](demo/projects/todoc/.research/competitive-analysis.md) |
 | Аудит реализации (завершённый снимок) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md); разбор — [журнал приёма](demo/projects/todoc/audits/docs-intake-2026-12-09-docs.md) |
 | Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |

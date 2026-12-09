@@ -73,6 +73,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": "active",
@@ -121,6 +126,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -150,7 +159,7 @@
     ],
     "help": "Sum a numeric field with units and source records for each group.",
     "deprecated": false,
-    "sha256": "sha256:a5d9ed310845d980989b9efb026f9084e0a90ed7e1053742cb0ee89217b499f8"
+    "sha256": "sha256:29954d87c62a7c39836458cf148d51de0b2f4229128f590f3c0a92aae52f2ce4"
   },
   "purpose": "Посчитать сумму числового поля записей по группам с единицами и источниками.",
   "examples": [],

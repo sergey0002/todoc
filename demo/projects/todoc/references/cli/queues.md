@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: queues"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -68,7 +68,7 @@ tags: [reference, generated]
 |---|---|---|---|---|
 | `--id` | text | да | — | — |
 | `--step` | text |  | — | Only events of this step (node id). |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 0–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-queues-history`.
@@ -88,7 +88,7 @@ tags: [reference, generated]
 | `--within` | text |  | — | Folder relative to DATA_ROOT. |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 0–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-queues-list`.
@@ -104,7 +104,7 @@ tags: [reference, generated]
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--id` | text | да | — | — |
-| `--limit` | integer range |  | 20 | — |
+| `--limit` | integer range 0–1000 |  | 20 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-queues-next`.
@@ -122,7 +122,7 @@ tags: [reference, generated]
 | `--id` | text | да | — | — |
 | `--fields` | text |  | — | Extra: tree, on_error, based_on, conforms_to, incidents, receipts, steps. |
 | `--exclude-fields` | text |  | — | — |
-| `--budget` | integer range |  | — | Max newest items of incidents/receipts/steps. |
+| `--budget` | integer range 1–10000 |  | — | Max newest items of incidents/receipts/steps. |
 
 Запись: `cli_command:todoc-queues-read`.
 
@@ -137,7 +137,7 @@ tags: [reference, generated]
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--id` | text | да | — | — |
-| `--set` | choice |  | — | Change the queue status (needs --input-file). |
+| `--set` | choice: paused\|in_progress\|done\|cancelled |  | — | Change the queue status (needs --input-file). |
 | `--input-file` | text |  | — | JSON request: request_id, actor, expected_revision, payload. |
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |
@@ -183,7 +183,7 @@ tags: [reference, generated]
 | `--actor` | text |  | — | Actor id of the last attempt. |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 0–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-queues-steps-list`.
@@ -202,7 +202,7 @@ tags: [reference, generated]
 | `--id` | text | да | — | — |
 | `--fields` | text |  | — | Add 'attempts' for the full attempt history of this step. |
 | `--exclude-fields` | text |  | — | — |
-| `--budget` | integer range |  | — | Max newest attempts. |
+| `--budget` | integer range 1–10000 |  | — | Max newest attempts. |
 
 Запись: `cli_command:todoc-queues-steps-read`.
 
@@ -260,7 +260,7 @@ tags: [reference, generated]
 |---|---|---|---|---|
 | `--queue` | text | да | — | — |
 | `--id` | text | да | — | — |
-| `--set` | choice |  | — | Change the step status (needs --input-file). |
+| `--set` | choice: in_progress\|waiting\|blocked\|done\|failed\|cancelled |  | — | Change the step status (needs --input-file). |
 | `--input-file` | text |  | — | JSON request: request_id, actor, expected_revision, payload. |
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |

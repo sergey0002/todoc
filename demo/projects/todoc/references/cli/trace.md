@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: trace"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -50,7 +50,7 @@ Aggregate operational trace statistics (errors, truncation, duration, sessions).
 | `--session` | text … |  | — | Filter by session_id (repeatable or '\|'). |
 | `--since` | text |  | — | Lower ISO-8601 date/time bound. |
 | `--until` | text |  | — | Upper ISO-8601 date/time bound. |
-| `--top` | integer range |  | 10 | — |
+| `--top` | integer range 1–100 |  | 10 | — |
 
 Запись: `cli_command:todoc-trace-stats`.
 
@@ -73,7 +73,7 @@ Bounded newest-first tail of operational CLI trace entries.
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
 | `--fields-help` | boolean |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | flat | — |
 

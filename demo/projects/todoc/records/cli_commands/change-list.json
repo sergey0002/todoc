@@ -73,6 +73,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -102,7 +106,7 @@
     ],
     "help": "List active and archived changes, with filters applied before pagination.",
     "deprecated": false,
-    "sha256": "sha256:dca78a3e84af9120152305555c49caac620384b1e6ba669a9108aefe103cd36e"
+    "sha256": "sha256:3b8127b91bad1d3dc864996864867f3b619646c510dca529b7ded6d4d89adbdf"
   },
   "purpose": "Найти активные и архивные изменения по статусу и другим фильтрам.",
   "examples": [],

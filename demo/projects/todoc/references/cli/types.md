@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: types"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -27,7 +27,7 @@ tags: [reference, generated]
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--kind` | choice | да | — | — |
+| `--kind` | choice: dir_type\|doc_type\|entity_type\|relation_type | да | — | — |
 | `--id` | text | да | — | 1–2 слова в snake_case (<= 40 символов). |
 | `--description` | text |  | — | Краткое описание типа. |
 | `--preview` | boolean |  | — | — |
@@ -46,7 +46,7 @@ Generated type reference (stdout or --out).
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--format` | choice |  | markdown | — |
+| `--format` | choice: markdown\|json |  | markdown | — |
 | `--out` | text |  | — | — |
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |
@@ -66,10 +66,10 @@ List registered types with their kind and descriptor summary.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--kind` | choice |  | — | — |
+| `--kind` | choice: dir_type\|doc_type\|entity_type\|relation_type |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 100 | — |
+| `--limit` | integer range 1–1000 |  | 100 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | flat | — |
 
@@ -85,7 +85,7 @@ Preview adoption of the common document metadata schema.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-types-metadata`.
@@ -101,8 +101,8 @@ Starter prompt of a type for one CRUD operation (read/create/edit/delete).
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `type_id` | text | да | — | — |
-| `--kind` | choice |  | — | — |
-| `--op` | choice |  | create | — |
+| `--kind` | choice: doc_type\|entity_type |  | — | — |
+| `--op` | choice: read\|create\|edit\|delete |  | create | — |
 
 Запись: `cli_command:todoc-types-prompt`.
 
@@ -115,6 +115,6 @@ Starter prompt of a type for one CRUD operation (read/create/edit/delete).
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `type_id` | text | да | — | — |
-| `--kind` | choice |  | — | — |
+| `--kind` | choice: dir_type\|doc_type\|entity_type\|relation_type |  | — | — |
 
 Запись: `cli_command:todoc-types-show`.

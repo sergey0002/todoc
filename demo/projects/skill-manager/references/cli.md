@@ -4,7 +4,7 @@ title: "Справочник CLI skill-manager"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -51,10 +51,10 @@ Disable a skill, rule or role in the profile without touching its files (preview
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
-| `kind` | choice | да | — | — |
+| `kind` | choice: skill\|rule\|role | да | — | — |
 | `name` | text | да | — | — |
 | `--role` | text |  | — | Only for this role. |
-| `--target` | choice |  | — | Only for this target. |
+| `--target` | choice: claude\|kilo\|opencode |  | — | Only for this target. |
 | `--apply` | boolean |  | — | Write; without it only the plan is shown. |
 | `--if-hash` | text |  | — | Apply only if the plan still has this hash. |
 
@@ -67,10 +67,10 @@ Enable a skill, rule or role in the profile (preview first).
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
-| `kind` | choice | да | — | — |
+| `kind` | choice: skill\|rule\|role | да | — | — |
 | `name` | text | да | — | — |
 | `--role` | text |  | — | Only for this role. |
-| `--target` | choice |  | — | Only for this target. |
+| `--target` | choice: claude\|kilo\|opencode |  | — | Only for this target. |
 | `--apply` | boolean |  | — | Write; without it only the plan is shown. |
 | `--if-hash` | text |  | — | Apply only if the plan still has this hash. |
 
@@ -84,7 +84,7 @@ Write a runner workspace with the variants and the tests of a skill.
 |---|---|---|---|---|
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
 | `--skill` | text | да | — | — |
-| `--format` | choice | да | — | — |
+| `--format` | choice: agentskills\|skillgrade\|promptfoo | да | — | — |
 | `--variants` | text |  | main | Comma-separated labels; main is the vault folder. |
 | `--out` | directory | да | — | New or empty folder for the workspace. |
 | `--apply` | boolean |  | — | Write; without it only the plan is shown. |
@@ -125,7 +125,7 @@ Render a derived table of contents of the vault.
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
-| `--format` | choice |  | markdown | — |
+| `--format` | choice: markdown\|agents-md |  | markdown | — |
 | `--write` | file |  | — | File to write (agents-md: the marked block is spliced in). |
 | `--all` | boolean |  | — | Include muted skills. |
 | `--command` | text |  | skill-manager | CLI prefix of the tree/read hints in the AGENTS.md block. |
@@ -148,7 +148,7 @@ Import skills into the vault (preview first).
 | `--update` | boolean |  | — | Patch installed skills (three-way, local edits kept). |
 | `--prune` | boolean |  | — | With --update: delete files removed upstream. |
 | `--force-conflicts` | boolean |  | — | Apply the rest and leave conflicting files untouched. |
-| `--fail-on` | choice |  | — | With --apply: refuse when a configured scanner reports a finding at or above this severity. |
+| `--fail-on` | choice: info\|low\|medium\|high\|critical |  | — | With --apply: refuse when a configured scanner reports a finding at or above this severity. |
 | `--apply` | boolean |  | — | Write; without it only the plan is shown. |
 | `--if-hash` | text |  | — | Apply only if the plan still has this hash. |
 
@@ -184,7 +184,7 @@ Mount vault skills and role agents into harnesses by the profile (preview first)
 |---|---|---|---|---|
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
 | `--project-root` | directory |  | — | Folder the target directories and configs are relative to. |
-| `--target` | choice … | да | — | Harness to project into (repeatable). |
+| `--target` | choice: claude\|kilo\|opencode … | да | — | Harness to project into (repeatable). |
 | `--apply` | boolean |  | — | Write; without it only the plan is shown. |
 | `--if-hash` | text |  | — | Apply only if the plan still has this hash. |
 
@@ -199,7 +199,7 @@ Read the body of one skill with a bounded budget.
 | `--vault` | directory |  | — | Vault root (env SKILL_MANAGER_VAULT). |
 | `--path` | text | да | — | Skill folder (or its SKILL.md) relative to the vault. |
 | `--line-range` | text |  | — | N, N-M or N-. |
-| `--budget` | integer range |  | 4000 | — |
+| `--budget` | integer range 1– |  | 4000 | — |
 | `--role` | text |  | — | Only skills this role may use. |
 
 Запись: `cli_command:skill-manager-read`.
@@ -272,7 +272,7 @@ Show the vault as a tree of sections and skills.
 | `--within` | text |  | . | Section to slice. |
 | `--query` | text |  | — | Substring of names, descriptions, paths or section metadata. |
 | `--all` | boolean |  | — | Include muted skills. |
-| `--max-depth` | integer range |  | 6 | — |
+| `--max-depth` | integer range 1– |  | 6 | — |
 | `--text` | boolean |  | — | Print the ASCII tree instead of JSON. |
 | `--role` | text |  | — | Only skills this role may use. |
 
@@ -288,7 +288,7 @@ Validate the vault against the Agent Skills specification.
 | `--index` | file |  | — | Derived index to compare with the vault. |
 | `--strict` | boolean |  | — | Add specification checks beyond the host scanner. |
 | `--lint` | boolean |  | — | Add deterministic quality warnings (skills.lint_*). |
-| `--format` | choice |  | json | json: the skill-manager envelope; agnix: the agnix JSON report shape. |
+| `--format` | choice: json\|sarif\|agnix |  | json | json: the skill-manager envelope; agnix: the agnix JSON report shape. |
 | `--command` | text |  | skill-manager | CLI prefix expected in the AGENTS.md block hints. |
 
 Запись: `cli_command:skill-manager-validate`.

@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 4000,
@@ -73,6 +77,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "auto",
+          "compact",
+          "guided"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -94,7 +103,7 @@
     ],
     "help": "Read one bounded skill source and its metadata.",
     "deprecated": false,
-    "sha256": "sha256:3036451c085e048bd66de65ba8dbfc92da28271adfc4f40987a4aff15f19858e"
+    "sha256": "sha256:b2fcd67d376e8848524c8306b877e5e7d6f975580041a36e29ded9083b862fc2"
   },
   "purpose": "Прочитать исходник скила с метаданными в пределах бюджета.",
   "examples": [],

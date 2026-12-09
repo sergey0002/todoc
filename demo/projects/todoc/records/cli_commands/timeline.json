@@ -48,6 +48,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 200,
@@ -113,7 +117,7 @@
     ],
     "help": "List journal events and fact intervals in chronological order.",
     "deprecated": false,
-    "sha256": "sha256:df247f3f7bb958f7e63b7d53dc630e46cfd09921c84af1fb8808ea7800891342"
+    "sha256": "sha256:80baaa0c327feeabe9ce750535248d7d31b3cf03ba750d39e32247517737113b"
   },
   "purpose": "Просмотреть события журнала и интервалы фактов в хронологическом порядке.",
   "examples": [],

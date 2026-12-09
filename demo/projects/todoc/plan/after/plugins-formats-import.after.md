@@ -6,15 +6,18 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/plugins-formats-import.after.md"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [plan, after-plan, форматов, плагины]
 ---
 
 # Перспектива (НЕ сейчас): Плагины, форматы, импорт, watch, AI enrichment
 
+> **Сверка 2026-12-09.** Не начато: загрузки entry points и импорта PDF/DOCX/Obsidian нет;
+> форматы — три встроенных адаптера ([state/05](../../state/05-formats.md)).
+
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** расширения вставятся через малые контракты без монолитного parser и без исполнения кода из DATA_ROOT.
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../../archive/plan/implementation-plan.md) §2 (порты E1/E8), §4 Этап 4; [`constitution.md`](../../constitution/constitution.md) §6.3, FR-4.5, FR-12, C34–C35, C41, C43, C51; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD processors), §4.3 (OpenKB intake), §4.5 (AnythingLLM sync), §6 C34–C35, C41, C43, C51.
+**Связанные документы:** [`implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) §2 (порты E1/E8), §4 Этап 4; [`constitution.md`](../../constitution/constitution.md) §6.3, FR-4.5, FR-12, C34–C35, C41, C43, C51; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD processors), §4.3 (OpenKB intake), §4.5 (AnythingLLM sync), §6 C34–C35, C41, C43, C51.
 
 ---
 

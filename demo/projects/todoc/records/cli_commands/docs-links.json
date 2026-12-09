@@ -25,6 +25,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 20,
@@ -90,7 +94,7 @@
     ],
     "help": "Audit broken local Markdown links with source coordinates.",
     "deprecated": false,
-    "sha256": "sha256:3c7b5ef91b5d1ae4ca45ce70b1141ef41aa584c24c0d044b3a171d5d15cd11e3"
+    "sha256": "sha256:07de799d8e9062fc71d325e9327736ead9e68569e0fca532ec2de1bc126792d5"
   },
   "purpose": "Найти битые локальные ссылки Markdown с координатами источника.",
   "examples": [],
