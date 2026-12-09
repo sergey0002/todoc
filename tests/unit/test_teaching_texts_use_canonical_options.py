@@ -1,4 +1,4 @@
-"""BUG-131: blanks, skills and entry pages teach canonical options, not deprecated synonyms (ADR-0018)."""
+"""BUG-135: blanks, skills and entry pages teach canonical options, not deprecated synonyms (ADR-0018)."""
 import re
 from pathlib import Path
 

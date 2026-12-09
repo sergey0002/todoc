@@ -31,7 +31,7 @@
       "done": true
     },
     {
-      "text": "Проверка в демо и покрытие (отклонение: перенос agent-contract.md упирается в BUG-129 — строка ссылки после код-спана с переносом; проверка — на двойнике constitution)",
+      "text": "Проверка в демо и покрытие (отклонение: перенос agent-contract.md упирается в BUG-133 — строка ссылки после код-спана с переносом; проверка — на двойнике constitution)",
       "verify": "TODOC_PROJECT=todoc tools/todoc docs move --root demo --from projects/todoc/constitution/constitution.md --to projects/todoc/notes/constitution.md --preview; .venv/bin/coverage run --branch -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q && .venv/bin/coverage report -m --include=src/todoc/application/validator.py,src/todoc/application/move_rewrite.py",
       "expected": "ok: true (до исправления — move.wikilink_ambiguous); в Missing нет строк prefer_markdown и новых строк rewrite_links (100 % всего src/todoc — этап test)",
       "done": true

@@ -345,7 +345,7 @@
               },
               "finished_at": "2026-12-08T20:22:27Z",
               "result": {
-                "summary": "Шаги 1–3 задачи 1 выполнены: prefer_markdown + rewrite_links, текст отказа с файлом/ссылкой/кандидатами; красная фаза 3 failed, зелёная 42 passed; constitution-перенос ok:true (до — move.wikilink_ambiguous). Отклонение: agent-contract упирается в BUG-129 (вне скоупа), шаг 3 перенесён на constitution. Проверки: .venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q → 42 passed; coverage move_rewrite: новые строки не в Missing; docs move constitution --preview → ok:true",
+                "summary": "Шаги 1–3 задачи 1 выполнены: prefer_markdown + rewrite_links, текст отказа с файлом/ссылкой/кандидатами; красная фаза 3 failed, зелёная 42 passed; constitution-перенос ok:true (до — move.wikilink_ambiguous). Отклонение: agent-contract упирается в BUG-133 (вне скоупа), шаг 3 перенесён на constitution. Проверки: .venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q → 42 passed; coverage move_rewrite: новые строки не в Missing; docs move constitution --preview → ok:true",
                 "evidence_refs": [
                   {
                     "kind": "record",
@@ -353,7 +353,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md"
+                    "path": "projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md"
                   }
                 ]
               }
@@ -508,7 +508,7 @@
               },
               "finished_at": "2026-12-08T20:49:27Z",
               "result": {
-                "summary": "Приёмка: итоги этапов сверены с планом по evidence_refs. Критерии §1: 1 — test_record_twin_does_not_block_move зелёный; 2 — test_ambiguity_message_names_link и test_reference_and_ambiguity зелёные; 3 — перенос constitution --preview ok:true (до исправления move.wikilink_ambiguous), критерий исправлен на constitution, agent-contract упирается в отдельный BUG-129 (§8 плана). DoD: шаги отмечены, покрытие 100 %, ревью APPROVE, validate 0, stale 0, проба bug_acceptance BUG-127 fixed. Статус плана done ставит человек.",
+                "summary": "Приёмка: итоги этапов сверены с планом по evidence_refs. Критерии §1: 1 — test_record_twin_does_not_block_move зелёный; 2 — test_ambiguity_message_names_link и test_reference_and_ambiguity зелёные; 3 — перенос constitution --preview ok:true (до исправления move.wikilink_ambiguous), критерий исправлен на constitution, agent-contract упирается в отдельный BUG-133 (§8 плана). DoD: шаги отмечены, покрытие 100 %, ревью APPROVE, validate 0, stale 0, проба bug_acceptance BUG-127 fixed. Статус плана done ставит человек.",
                 "evidence_refs": [
                   {
                     "kind": "record",
@@ -520,7 +520,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md"
+                    "path": "projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md"
                   }
                 ]
               }

@@ -201,7 +201,7 @@ def _inline_code_spans(line_text: str) -> list[tuple[int, int]]:
 def _code_span_newlines(source: str) -> list[int]:
     """Newlines inside each backtick code span of an inline source, in order (CommonMark runs).
 
-    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (BUG-129).
+    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (BUG-133).
     """
     found: list[int] = []
     i, n = 0, len(source)

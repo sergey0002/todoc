@@ -47,14 +47,14 @@ PyYAML для K8 и coverage для K29.
 | Обзор 20 идей по четырём полям — 3654 байта UTF-8 и 1077 токенов `o200k_base` | доказано | `bench/run_benchmark.py`, замер обзора идей | нет |
 
 Повтор 2026-12-09 (приём `docs/`, `--quick`, 2076 документов) дал 18,6 из 30: обвязка бенчмарка
-не выбирает проект в раскладке `projects/` — [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md).
+не выбирает проект в раскладке `projects/` — [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md).
 Числа выше — срез выпуска (529 документов); на нынешнем демо они не перепроверены. Запись
 `metric:bench-score` (0,983, «29.5 из 30») расходится с этим отчётом (29,9) — источник 29,5 не
 установлен, разбор — в том же баг-репорте.
 
 ## Действия
 
-1. Исправить обвязку и перепрогнать — [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md);
+1. Исправить обвязку и перепрогнать — [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md);
    затем обновить вердикт и `metric:bench-score`.
 
 [Исторический отчёт](https://github.com/sergey0002/todoc/blob/master/bench/results/benchmark.md) · [Тестовый гейт](../state/10-testing-and-quality.md)

@@ -1,11 +1,11 @@
 ---
-id: doc:projects/todoc/bugs/bug-130-gen-code-docs-misses-wrapped-codes.md
-title: "BUG-130: gen_code_docs не видит коды диагностик из обёрток — 11 кодов без записи и подсказки"
+id: doc:projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md
+title: "BUG-134: gen_code_docs не видит коды диагностик из обёрток — 11 кодов без записи и подсказки"
 doc_type: bug_report
 lang: ru
 created: 2026-12-09
 updated: 2026-12-09
-bug_id: "BUG-130"
+bug_id: "BUG-134"
 severity: "minor"
 agent_impact: ["friction"]
 component: "tools"
@@ -14,7 +14,7 @@ status: "open"
 tags: ["bugs", "bug-report", "gen-code-docs", "diagnostics", "docs-intake"]
 ---
 
-# BUG-130: gen_code_docs не видит коды диагностик из обёрток — 11 кодов без записи и подсказки
+# BUG-134: gen_code_docs не видит коды диагностик из обёрток — 11 кодов без записи и подсказки
 
 > Один документ = один баг. Пиши для исполнителя без контекста сессии: каждый шаг
 > с точной командой, каждое утверждение с доказательством. Статус, критичность
@@ -35,7 +35,7 @@ tags: ["bugs", "bug-report", "gen-code-docs", "diagnostics", "docs-intake"]
 
 | Поле | Значение |
 |---|---|
-| Bug ID | BUG-130 |
+| Bug ID | BUG-134 |
 | Компонент | tools (`tools/gen_code_docs.py`, функция `code_literals`) |
 | Обнаружено | 2026-12-09 — приём `docs/state/03-cli-reference.md` и `09-storage-and-index.md`: коды из документов не нашлись в записях `diagnostic_code` |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena) |

@@ -103,7 +103,7 @@ def test_doc_from_payload_rejects_a_foreign_version():
 
 
 def test_link_line_after_code_span_broken_across_lines():
-    """BUG-129: a newline inside a code span still counts; links below keep their real line."""
+    """BUG-133: a newline inside a code span still counts; links below keep their real line."""
     from todoc.adapters.formats.markdown import editable_link_spans
     text = 'a `x\ny` b\n[c](d.md)\n'
     assert [l.line for l in parse_markdown(text).links] == [3]

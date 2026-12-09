@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
     "loc": 579,
-    "sha256": "sha256:156e30dc1f7aa09a2ddd02adfe26ff936ad07106ce4c999bdd21787cb410c601",
+    "sha256": "sha256:b15db5c5bd9877ab5fc5a2fbb88c5f4fe00f4bc0555ef6f551d699a80d964dfc",
     "public_symbols": [
       "Heading",
       "Link",

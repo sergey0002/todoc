@@ -1,10 +1,10 @@
 ---
-id: doc:projects/todoc/bugs/bug-128-docs-move-refuses-dot-folder.md
-title: "BUG-128: docs move отказывает move.path_invalid при переносе в зарезервированную папку .research/"
+id: doc:projects/todoc/bugs/bug-132-docs-move-refuses-dot-folder.md
+title: "BUG-132: docs move отказывает move.path_invalid при переносе в зарезервированную папку .research/"
 doc_type: bug_report
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 severity: "minor"
 agent_impact: "friction"
 tokens_extra_est: 2000
@@ -12,11 +12,11 @@ status: "open"
 tags: ["bugs", "bug-report", "move", "paths", "research"]
 ---
 
-# BUG-128: docs move отказывает move.path_invalid при переносе в зарезервированную папку .research/
+# BUG-132: docs move отказывает move.path_invalid при переносе в зарезервированную папку .research/
 
 | Поле | Значение |
 |---|---|
-| Bug ID | BUG-128 |
+| Bug ID | BUG-132 |
 | Компонент | engine |
 | Обнаружено | 2026-12-08 — волна 2 карты `roadmap-agent-code-orientation`, задача 5: перенос `plan/competitive-analysis.md` → `.research/competitive-analysis.md` |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena) |

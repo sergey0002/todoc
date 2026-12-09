@@ -1,11 +1,11 @@
 ---
-id: doc:projects/todoc/bugs/bug-132-benchmark-ignores-projects-layout.md
-title: "BUG-132: bench/run_benchmark.py не выбирает проект — на демо с проектами 18,6 из 30 вместо 29,9"
+id: doc:projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md
+title: "BUG-136: bench/run_benchmark.py не выбирает проект — на демо с проектами 18,6 из 30 вместо 29,9"
 doc_type: bug_report
 lang: ru
 created: 2026-12-09
 updated: 2026-12-09
-bug_id: "BUG-132"
+bug_id: "BUG-136"
 severity: "minor"
 agent_impact: ["none"]
 component: "tools"
@@ -14,11 +14,11 @@ status: "open"
 tags: ["bugs", "bug-report", "benchmark", "projects-layout", "docs-intake"]
 ---
 
-# BUG-132: bench/run_benchmark.py не выбирает проект — на демо с проектами 18,6 из 30 вместо 29,9
+# BUG-136: bench/run_benchmark.py не выбирает проект — на демо с проектами 18,6 из 30 вместо 29,9
 
 | Поле | Значение |
 |---|---|
-| Bug ID | BUG-132 |
+| Bug ID | BUG-136 |
 | Компонент | tools (`bench/run_benchmark.py`) |
 | Обнаружено | 2026-12-09 — приём `docs/state/15-benchmark.md`: повторный прогон, чтобы снять расхождение 29,9 (отчёт) и 29,5 (`metric:bench-score`) |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena) |
@@ -53,7 +53,7 @@ tags: ["bugs", "bug-report", "benchmark", "projects-layout", "docs-intake"]
 | K20, K21 | 0 | «в датасете нет JSON-записей», «строк: 0» |
 | K6 | 0,75 | FP=6 на засеянном корпусе |
 | K27 | 0,33 | `docs search` 3,7 с, `docs read` 3,9 с на 2076 документах |
-| K28 | 0 | 1 упавший тест — `test_published_examples` ловил слово «deprecated» в данных; исправлен в той же ветке (BUG-131) |
+| K28 | 0 | 1 упавший тест — `test_published_examples` ловил слово «deprecated» в данных; исправлен в той же ветке (BUG-135) |
 
 ## Доказательства
 

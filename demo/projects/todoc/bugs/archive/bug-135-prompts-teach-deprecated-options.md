@@ -1,11 +1,11 @@
 ---
-id: doc:projects/todoc/bugs/archive/bug-131-prompts-teach-deprecated-options.md
-title: "BUG-131: бланки типов и скилы учат устаревшим опциям --type и --if-plan-hash"
+id: doc:projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md
+title: "BUG-135: бланки типов и скилы учат устаревшим опциям --type и --if-plan-hash"
 doc_type: bug_report
 lang: ru
 created: 2026-12-09
 updated: 2026-12-09
-bug_id: "BUG-131"
+bug_id: "BUG-135"
 severity: "docs"
 agent_impact: ["friction"]
 component: "docs"
@@ -14,7 +14,7 @@ status: fixed
 tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 ---
 
-# BUG-131: бланки типов и скилы учат устаревшим опциям --type и --if-plan-hash
+# BUG-135: бланки типов и скилы учат устаревшим опциям --type и --if-plan-hash
 
 > Один документ = один баг. Пиши для исполнителя без контекста сессии: каждый шаг
 > с точной командой, каждое утверждение с доказательством. Статус, критичность
@@ -35,7 +35,7 @@ tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 
 | Поле | Значение |
 |---|---|
-| Bug ID | BUG-131 |
+| Bug ID | BUG-135 |
 | Компонент | docs (бланки реестра `demo/.todoc/`, скилы `core/harness/`, README, HOME) |
 | Обнаружено | 2026-12-09 — приём `docs/` (флоу `doc-intake-one`), узел `route`: `todoc types prompt idea --op create` выдал команду с `--type` и `--dir` |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena) |
@@ -94,7 +94,7 @@ $ todoc --root demo relations graph --help | grep -- --type
 копией в демо — падал `tests/unit/test_agent_entry_consistency.py`) и `README.md`, пакетный бланк
 `src/todoc/data/queue/prompts/create.md` и его копию в реестре демо, `src/todoc/data/agent-skill/todoc/SKILL.md`.
 Чтобы не повторилось — тест `tests/unit/test_teaching_texts_use_canonical_options.py` и проба
-`probe_bug_131` в `tools/bug_acceptance.py` (бланки реестра, скилы ядра, `src/todoc/data`,
+`probe_bug_135` в `tools/bug_acceptance.py` (бланки реестра, скилы ядра, `src/todoc/data`,
 `SKILL.md`, `AGENTS.md`, `README.md`; разрешён только `trace clear --if-plan-hash`).
 
 Попутно исправлен тест `tests/unit/test_published_examples.py`: он искал слово «deprecated» во
@@ -107,4 +107,4 @@ $ todoc --root demo relations graph --help | grep -- --type
   правка через владельца; там же `relations graph --type performed_by` теперь значит тип
   записи, а не тип связи), история (баг-репорты, архив, исследования, журнал приёма).
 - Исключение — `trace clear`: у команды только `--if-plan-hash` ([BUG-112](../bug-112-cas-token-differs-docs-status-tags-set.md)).
-- 2026-12-09 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-131) → `fixed` (deprecated spellings in teaching texts: 0 []); перенесён в `bugs/archive/` (`--close-fixed --apply`).
+- 2026-12-09 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-135) → `fixed` (deprecated spellings in teaching texts: 0 []); перенесён в `bugs/archive/` (`--close-fixed --apply`).

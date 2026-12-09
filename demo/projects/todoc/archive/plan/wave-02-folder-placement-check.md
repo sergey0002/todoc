@@ -4,7 +4,7 @@ title: "Волна 2: Каждая папка принимает только д
 doc_type: plan
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: done
 status_basis: "Да, закрыть обе (рекомендую)"
 wave: 2
@@ -348,7 +348,7 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   `plan/constitution`, `plan/implementation-plan`). Штатно `docs move` прошли `implementation-plan` и `15-benchmark`
   (у бенчмарка на предпросмотре — предупреждение размещения, вид сменён после переноса). Обходы: `constitution` —
   `move.wikilink_ambiguous` (BUG-127, воспроизведение дописано); `competitive-analysis` — `move.path_invalid` на папке
-  `.research/` (новый BUG-128: проверка переносимости снимает ведущую точку). Оба — `git mv`, относительные ссылки
+  `.research/` (новый BUG-132: проверка переносимости снимает ведущую точку). Оба — `git mv`, относительные ссылки
   переписаны скриптом (61 и 43 файла, включая `README.md` и `docs/README.md`), `source_path` двойников поправлен.
   Тип `explanation` получил `allowed_statuses` (`active`, `deprecated`) и ключ `prompts`; `validate --root demo --all` = 0.
 - `2026-12-08` — задача 6: факты перегенерированы (новые записи `application-placement`, `folder-doc-type-not-allowed` с `cause`/`fix`, наборы тестов), описания 10 модулей сверены и переякорены (`stale` = 0, новый `code/application/placement.md`), дельты `state/04`, `06`, `13`, `README`; полный `pytest` — 3250 passed, 7 skipped; гейт зелёный. Волна исполнена; `status: done` плана — по фразе владельца.

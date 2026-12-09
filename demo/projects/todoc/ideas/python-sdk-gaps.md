@@ -45,7 +45,7 @@ tags: ["idea", "sdk", "python-api", "ptc", "гайд"]
 2. Операции плана, кроме создания, — через те же use-case, что `docs edit`, `docs move`,
    `docs status set`.
 3. `validate` и `links` — первыми из недостающих чтений: их чаще всего зовут скрипты проверки.
-4. Критерии K31–K40 — в `bench/` после [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md).
+4. Критерии K31–K40 — в `bench/` после [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md).
 
 ## Открытые вопросы
 

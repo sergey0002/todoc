@@ -14,7 +14,7 @@ updated: 2026-12-09
 - Идентификатор: `doc:projects/todoc/audits/team-task-rehearsal.md`
 
 > **Репетиция без Kilo.** Все роли флоу `team-task` сыграл один агент в песочнице Arena; это не
-> пилот задачи 9 плана [волны 18](../plan/wave-18-team-task.md). Пилот (BUG-128, Kilo,
+> пилот задачи 9 плана [волны 18](../plan/wave-18-team-task.md). Пилот (BUG-132, Kilo,
 > настоящие субагенты и статистика умной модели) проводит владелец; его отчёт —
 > `audits/team-task-pilot.md`. Расход токенов и изоляция контекста субагентов здесь не измеряются.
 
@@ -50,7 +50,7 @@ updated: 2026-12-09
 | split | planner | done | запись задачи (`task` v0.2) |
 | audit | auditor | done, вердикт CONCERNS | 2 замечания: нет команды покрытия в шаге 3; двойник в тесте не той формы |
 | q-audit | orchestrator → `human:owner` | ветка `q-audit-implement` | оба замечания учтены planner'ом до исполнения |
-| implement | coder | done | красная фаза 3 failed → зелёная 42 passed; отклонение на шаге 3 (BUG-129) |
+| implement | coder | done | красная фаза 3 failed → зелёная 42 passed; отклонение на шаге 3 (BUG-133) |
 | review | reviewer | APPROVE | 2 замечания не по существу |
 | test | tester | done | полный pytest под coverage, 100 %; 1 падение исправлено |
 | accept | orchestrator | done | сверка §1 и DoD; `done` очереди — за человеком |
@@ -64,7 +64,7 @@ updated: 2026-12-09
 true`, BUG-127 исправлен и закрыт пробой. Движок сам держит два правила человека — ответ на вопрос и
 закрытие очереди требуют актора-человека. Главные расхождения — в скилах и данных (заявления
 `task-context` про хеши якорей, неполные ветки `q-audit`, промпт типа очереди), а перенос
-`agent-contract.md` упёрся в новый дефект парсера BUG-129.
+`agent-contract.md` упёрся в новый дефект парсера BUG-133.
 
 ## Находки
 
@@ -77,8 +77,8 @@ true`, BUG-127 исправлен и закрыт пробой. Движок с�
 | Узел `q-audit` очереди несёт все ветки флоу (implement / split / plan / stopped) | опровергнуто | в очереди репетиции 2 ветки (`q-audit-implement`, `q-audit-stopped`) — собрано вручную по образцу | при сборке очереди из флоу переносить все ветки (queue-builder) |
 | `evidence_refs` — строки путей | опровергнуто | строка → `queue.request_invalid`; нужны объекты `{kind: file, path}` / `{kind: record, record_id}` | отразить в `queue-builder/references/requests.md` |
 | Роль без права правки (reviewer) может сдать этап своими доказательствами | опровергнуто | `cli:queues steps status review --set done` без ссылок → `queue.evidence_missing`; сдан со ссылками на чужие артефакты (план, запись задачи) | решить: файл ревью от orchestrator или допуск сводки как доказательства |
-| Исправление BUG-127 снимает отказ переноса в демо | доказано частично | `cli:docs move constitution.md --preview` → `ok: true` (до исправления `move.wikilink_ambiguous`); `agent-contract.md` → `move.link_unsupported` | заведён [BUG-129](../bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md); критерий 3 плана перенесён на `constitution` |
-| После код-спана с переносом строки ссылка знает свою строку | опровергнуто | `code:todoc.adapters.formats.markdown::_token_links` — для абзаца из трёх строк (код-спан на строках 1–2, ссылка `[c](d.md)` на строке 3) `parse_markdown(...).links[0].line == 2` | BUG-129, проба `tools/bug_acceptance.py --only BUG-129` → open |
+| Исправление BUG-127 снимает отказ переноса в демо | доказано частично | `cli:docs move constitution.md --preview` → `ok: true` (до исправления `move.wikilink_ambiguous`); `agent-contract.md` → `move.link_unsupported` | заведён [BUG-133](../bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md); критерий 3 плана перенесён на `constitution` |
+| После код-спана с переносом строки ссылка знает свою строку | опровергнуто | `code:todoc.adapters.formats.markdown::_token_links` — для абзаца из трёх строк (код-спан на строках 1–2, ссылка `[c](d.md)` на строке 3) `parse_markdown(...).links[0].line == 2` | BUG-133, проба `tools/bug_acceptance.py --only BUG-133` → open |
 | `docs move` на демо укладывается в секунды | опровергнуто | cProfile предпросмотра на копии демо: `rewrite_links` пересчитывает `_basename_index` всего корпуса для каждого файла (1936 вызовов, ~135 из 235 с под профайлером); `tests/cli/test_cli_docs_move.py::test_demo_copy_move_apply_revert` — минуты под coverage | кандидат в задачу: считать индекс один раз в `rewrite_corpus` |
 | Промпты всех типов демо называют `todoc sync` | опровергнуто | `test:unit-demo-prompts-policy::test_all_56_demo_types_have_edit_prompt_without_mandatory_patch_file` упал на `work_queue/prompts/edit.md` («финализируй sync») | исправлено: пакетный и установленный `edit.md` → `todoc sync --apply`, счётчик типов 77 |
 | Сброс песочницы между ходами сохраняет незакоммиченную работу | опровергнуто | после сброса потеряны черновики этапов и `.venv`; восстановлено из сохранённых тел | коммит после каждого этапа очереди (в howto для Kilo) |
@@ -88,13 +88,13 @@ true`, BUG-127 исправлен и закрыт пробой. Движок с�
 
 - Исправлен и закрыт BUG-127 (`status: fixed`, `bugs/archive/`, проба `probe_bug_127` в
   `tools/bug_acceptance.py` — `fixed`, на коде до исправления — `open`).
-- Заведён [BUG-129](../bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md) с пробой `probe_bug_129` (open).
+- Заведён [BUG-133](../bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md) с пробой `probe_bug_133` (open).
 - План BUG-127: критерий 3 и шаг 3 перенесены на двойник `constitution`, отклонение записано в §8.
 - Тип очереди: `edit.md` (пакет и установленная копия) называет `todoc sync --apply`; тест числа типов — 77.
 - Документация модулей `validator` и `move-rewrite` обновлена (`prefer_markdown`, правило двойника, тесты).
 - 2026-12-08 — владелец ответил «да»: очередь закрыта (`done`, подтверждение `human:owner`), план BUG-127 — `done`;
-  в работу взяты BUG-129, правки скилов `task-context` и `queue-builder` по находкам и ускорение `rewrite_links`.
-- 2026-12-08 — по решению владельца сделано: BUG-129 исправлен и закрыт пробой (`bugs/archive/`), перенос
+  в работу взяты BUG-133, правки скилов `task-context` и `queue-builder` по находкам и ускорение `rewrite_links`.
+- 2026-12-08 — по решению владельца сделано: BUG-133 исправлен и закрыт пробой (`bugs/archive/`), перенос
   `agent-contract.md` в демо проходит; `docs move` на демо ускорен с 76 до 32 с (индексы вики-ссылок один раз
   на перенос, файлы без имени источника не разбираются; планы переноса до и после совпадают побайтно по хэшам);
   скилы `task-context`, `team-task`, `queue-builder` и промпт этапа `test` флоу поправлены по находкам

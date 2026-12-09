@@ -1085,7 +1085,7 @@ def probe_bug_127(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if code == 0 and not codes(body) else OPEN, f"docs move preview exit={code} codes={codes(body)}")
 
 
-def probe_bug_129(ctx: Ctx) -> tuple[str, str]:
+def probe_bug_133(ctx: Ctx) -> tuple[str, str]:
     """A link after a code span broken across lines keeps its real line and a proven edit span."""
     from todoc.adapters.formats.markdown import editable_link_spans
     spans = editable_link_spans("a `x\ny` b\n[c](d.md)\n")
@@ -1093,7 +1093,7 @@ def probe_bug_129(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if line == 3 and start is not None else OPEN, f"link line={line} (real 3) destination_start={start}")
 
 
-def probe_bug_131(ctx: Ctx) -> tuple[str, str]:
+def probe_bug_135(ctx: Ctx) -> tuple[str, str]:
     """Blanks, skills and entry pages teach canonical options (``trace clear`` keeps --if-plan-hash, BUG-112)."""
     deprecated = re.compile(r"--type [a-z_<\"]|--expected-hash|--if-plan-hash")
     roots = [ctx.live / ".todoc" / "doc_types", ctx.live / ".todoc" / "entity_types",
@@ -1105,7 +1105,7 @@ def probe_bug_131(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if not hits else OPEN, f"deprecated spellings in teaching texts: {len(hits)} {hits[:3]}")
 
 
-def probe_bug_132(ctx: Ctx) -> tuple[str, str]:
+def probe_bug_136(ctx: Ctx) -> tuple[str, str]:
     """bench/run_benchmark.py selects a project in the projects/ layout."""
     text = (REPO / "bench" / "run_benchmark.py").read_text(encoding="utf-8")
     selects = "--project" in text or "TODOC_PROJECT" in text
@@ -1373,12 +1373,12 @@ def probe_registry() -> list[Probe]:
               probe_bug_125),
         Probe("BUG-127", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
               probe_bug_127),
-        Probe("BUG-129", "projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md", "any",
-              probe_bug_129),
-        Probe("BUG-130", "projects/todoc/bugs/bug-130-gen-code-docs-misses-wrapped-codes.md", "any",
+        Probe("BUG-133", "projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md", "any",
+              probe_bug_133),
+        Probe("BUG-134", "projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md", "any",
               manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
-        Probe("BUG-131", "projects/todoc/bugs/archive/bug-131-prompts-teach-deprecated-options.md", "any", probe_bug_131),
-        Probe("BUG-132", "projects/todoc/bugs/bug-132-benchmark-ignores-projects-layout.md", "any", probe_bug_132),
+        Probe("BUG-135", "projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md", "any", probe_bug_135),
+        Probe("BUG-136", "projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),

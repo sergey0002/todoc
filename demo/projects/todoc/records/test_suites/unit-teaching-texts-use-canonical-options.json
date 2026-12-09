@@ -7,7 +7,7 @@
     "path": "tests/unit/test_teaching_texts_use_canonical_options.py",
     "test_count": 1,
     "imports_internal": [],
-    "sha256": "sha256:fe014ecec86b50dc6049c2b201e2ac19a39e0034c5e59ae3f69e3e130c99c6e2"
+    "sha256": "sha256:1bd6654992c1c457627dfe1adf2c3623e2b67ca5380abcdb64a5416e10e0ddfb"
   },
   "relations": []
 }
