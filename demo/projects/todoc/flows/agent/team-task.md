@@ -4,8 +4,8 @@ title: "Задача командой"
 doc_type: agentflow_doc
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
-derived_from: ["projects/todoc/records/agent_flows/team-task.json#/states@sha256:247fd167d8564d6f8600fb03bfbe10255a8346a2153bc537dbf94729fe4bb740", "projects/todoc/records/agent_flows/team-task.json#/outcomes@sha256:bdf7e45312c7c051e669916690962abcf76c836b049e038ab1b9594407477e0e", "projects/todoc/records/agent_flows/team-task.json#/tree@sha256:16e3139c0810ab53aebfc54cf9a8d7e5cf493f08ac72dc171e6bbc173e29aabd"]
+updated: 2026-12-09
+derived_from: ["projects/todoc/records/agent_flows/team-task.json#/states@sha256:247fd167d8564d6f8600fb03bfbe10255a8346a2153bc537dbf94729fe4bb740", "projects/todoc/records/agent_flows/team-task.json#/outcomes@sha256:bdf7e45312c7c051e669916690962abcf76c836b049e038ab1b9594407477e0e", "projects/todoc/records/agent_flows/team-task.json#/tree@sha256:63f5df900e2017ec8d8fd9b725dcc3a557d4b9ab8124ef73711d06cc4e25281c"]
 ---
 
 <!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id agent_flow:team-task --write projects/todoc/flows/agent/team-task.md`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; дрейф после правки записи ловит `todoc stale`. -->
@@ -42,7 +42,7 @@ stateDiagram-v2
 | `q-audit` | question | ask-user | Вердикт аудита плана и задач. Что делаем дальше? | — | — |
 | `implement` | subflow | auto | Исполнение задач по одной: очередь из записей tasks/, каждая задача — флоу task-exec. | — | `agent_flow:task-exec` |
 | `review` | action | auto | Ревью изменений задачи против плана и контекста: соответствие задаче, качество, тесты; замечания с путём и строкой. Замечания по существу — возврат coder повтором этапа очереди. | `coding/review/code-review` | — |
-| `test` | action | auto | Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в evidence_refs; красное — возврат coder. | `process/superpowers/verification-before-completion` | — |
+| `test` | action | auto | Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в summary, в evidence_refs — проверенные план и запись задачи; красное — возврат coder. | `process/superpowers/verification-before-completion` | — |
 | `accept` | action | auto | Приёмка: сверь итоги этапов очереди с планом по доказательствам (evidence_refs), покажи человеку итог с путями и выводом проверок. Статус done ставит только человек. | `process/team-task` | — |
 | `done` | terminal | auto | Задача пройдена командой и принята. | — | `todoc validate --root KB --all` |
 | `stopped` | terminal | auto | Задача остановлена решением человека на аудите. | — | — |
@@ -68,7 +68,7 @@ flowchart TD
     q-audit{{"Вердикт аудита плана и задач. Что делаем дальше?"}}
     implement[["Исполнение задач по одной: очередь из записей tasks/, каждая задача — флоу task-exec."]]
     review["Ревью изменений задачи против плана и контекста: соответствие задаче, качество, тесты; замечания с путём и строкой. Замечания по существу — возврат coder повтором этапа очереди."]
-    test["Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в evidence_refs; красное — возврат coder."]
+    test["Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в summary, в evidence_refs — проверенные план и запись задачи; красное — возврат coder."]
     accept["Приёмка: сверь итоги этапов очереди с планом по доказательствам (evidence_refs), покажи человеку итог с путями и выводом проверок. Статус done ставит только человек."]
     done(["Задача пройдена командой и принята."])
     stopped(["Задача остановлена решением человека на аудите."])

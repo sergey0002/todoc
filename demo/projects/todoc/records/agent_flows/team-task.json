@@ -108,7 +108,7 @@
       {
         "id": "test",
         "type": "action",
-        "prompt": "Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в evidence_refs; красное — возврат coder.",
+        "prompt": "Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в summary, в evidence_refs — проверенные план и запись задачи; красное — возврат coder.",
         "props": {
           "mode": "auto",
           "agent": "tester",

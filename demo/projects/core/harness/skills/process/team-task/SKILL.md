@@ -24,10 +24,10 @@ tags: ["skill", "agent-skill", "team-task"]
 1. Флоу и очередь. Шаги — `todoc flows step --root KB --id agent_flow:team-task --save-cursor`, дальше `--at <узел>`. Очередь работ для папки плана собери по `process/queue-builder` (`todoc skills read --root KB --path process/queue-builder`): этапы — узлы флоу; этап исполнения задачи — по одному на запись `tasks/NN-slug.json`, с `task_ref` на её id. Preview → `--apply --if-hash` только с разрешения человека.
 2. Поручение субагенту — четыре id, не текст: роль (`node.agent`), id контекста (`doc:…/context.md`), id задачи (`task:…`, если шаг про задачу), узел флоу (`agent_flow:team-task#<узел>`) и что сдать. Контекст не пересказывай: субагент читает его сам (`todoc docs read --root KB --id <контекст>`).
 3. Старт этапа — `todoc queues steps status --root KB --queue <Q> --id <этап> --set in_progress --input-file <f>` с `actor {"kind": "agent", "id": "<роль>", "session_id": "<сессия Kilo>"}` той роли, что делает шаг.
-4. Приём итога. Итог без доказательств не принимается: нужны пути документов или записей и `evidence_refs` — команды проверки с их выводом. Принял — `--set done` с `result {summary, evidence_refs}`; итог негодный — `--set failed` с `error`, затем повтор.
+4. Приём итога. Итог без доказательств не принимается: `evidence_refs` — объекты `{"kind": "file", "path": "<путь в KB>"}` и `{"kind": "record", "record_id": "<id>"}` (строка — `queue.request_invalid`, пусто — `queue.evidence_missing`); команды проверки с выводом — в `summary`. Роль без права правки (`reviewer`, `tester`) ссылается на проверенные артефакты: план, запись задачи, документы этапа. Принял — `--set done` с `result {summary, evidence_refs}`; итог негодный — `--set failed` с `error`, затем повтор. Id записей и очередей движок предваряет проектом (`task:<проект>-…`, `work_queue:<проект>-…`) — бери id из ответа `create`.
 5. Возврат на доработку — повтор этапа, а не новое поручение мимо очереди: неудачный этап — `todoc queues steps retry --root KB --queue <Q> --id <этап> --input-file <f>`; принятый, но отвергнутый ревью или тестером — новый узел `repeat_of` через `todoc queues edit` (`process/queue-builder`). Число возвратов видно в `todoc queues history`.
-6. Вопросы человеку — только твои и только на `q-audit` (вердикт аудита: исполнять, переразбить, переписать план, остановить; квиз по `process/flow-runner`) и при инциденте очереди (`queues steps decide`). Строку субагента «нужно решение: …» решай сам по плану и контексту; не можешь — это инцидент.
-7. Приёмка (`accept`): сверь итоги этапов с планом по `evidence_refs`, покажи человеку итог с путями и выводом проверок. Статус `done` задачам и плану ставит только человек.
+6. Вопросы человеку — только твои и только на `q-audit` (вердикт аудита: исполнять, переразбить, переписать план, остановить; квиз по `process/flow-runner`) и при инциденте очереди (`queues steps decide`). Ответ записывает человек: `--set done` на `q-audit` с актором `{"kind": "human", "id": "…"}` и `result {answer, selected_edge_id}` (агентом — `queue.human_required`). Строку субагента «нужно решение: …» решай сам по плану и контексту; не можешь — это инцидент.
+7. Приёмка (`accept`): сверь итоги этапов с планом по `evidence_refs`, покажи человеку итог с путями и выводом проверок. Статус `done` задачам и плану ставит только человек; закрытие очереди — `todoc queues status --set done` с `confirmation {actor: human, reason}` его словами (без подтверждения — `queue.confirmation_required`).
 
 ## Pitfalls
 
@@ -48,7 +48,7 @@ tags: ["skill", "agent-skill", "team-task"]
 
 ```json
 {"status": "done", "expected_status": "in_progress", "attempt_id": "<id>",
- "result": {"summary": "два исследования в research/", "evidence_refs": ["projects/todoc/plan/<slug>/research/<файл>.md"]}}
+ "result": {"summary": "два исследования в research/", "evidence_refs": [{"kind": "file", "path": "projects/todoc/plan/<slug>/research/<файл>.md"}]}}
 ```
 
 ## Verification

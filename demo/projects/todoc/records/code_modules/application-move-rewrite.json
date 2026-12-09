@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/move_rewrite.py",
-    "loc": 257,
-    "sha256": "sha256:8e47e8da2bfe5e6c5c0145a7dfc9ef4648cbac9b47e18bf83bd0657ca487680e",
+    "loc": 268,
+    "sha256": "sha256:8ddfed48a9426c17de986eb52df63e54615311385215705b3e70c6adb1bcd98f",
     "public_symbols": [
       "rewrite_attributes",
       "rewrite_corpus",
@@ -16,6 +16,7 @@
       "rewrite_links",
       "set_metadata",
       "warning",
+      "wikilink_indexes",
       "write_attributes"
     ],
     "imports_internal": [

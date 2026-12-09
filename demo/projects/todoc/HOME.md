@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [moc, содержимого, датасета]
 ---
 
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 33 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 96 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3345 |
+| Тесты (`pytest --collect-only`) | 3349 |
 <!-- counters:end -->
 
 ## Документация кода (generated)

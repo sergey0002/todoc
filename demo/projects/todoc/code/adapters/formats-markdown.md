@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.formats.markdown"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:a205e3cdee4ef6820708a02afb1ff00f2be51076306c6fa3097a57c42e379f03"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:e1d9eef31faf70f4474c64f7857e60292a9afa2d46e65e498edb52448e3ca7b3"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.
 
-Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 540), слой `adapters`.
+Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 579), слой `adapters`.
 
 ## Устройство
 
@@ -46,6 +46,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 ## Подводные камни
 
+- Строку ссылки считают по `softbreak`/`hardbreak`, а перевод строки внутри код-спана markdown-it превращает в пробел — `_code_span_newlines` досчитывает такие переводы по исходнику абзаца (BUG-129); при расхождении числа код-спанов с токенами поправка не угадывается. Смена правил разбора — новая `PARSER_VERSION`, иначе кэш разбора отдаст старые строки.
 - `section_bounds` возвращает 1-based включительные границы — легко ошибиться на единицу при правке строк.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
