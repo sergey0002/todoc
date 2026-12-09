@@ -150,3 +150,17 @@ def test_prefer_markdown():
     assert prefer_markdown('a',['x/a.md','y/a.md','r/a.json'])==['x/a.md','y/a.md','r/a.json']
     assert prefer_markdown('a.json',['x/a.md','r/a.json'])==['x/a.md','r/a.json']
     assert prefer_markdown('a',['r/a.json'])==['r/a.json']
+
+
+def test_rewrite_links_builds_wikilink_indexes_lazily():
+    """A direct call without precomputed indexes still resolves wikilinks (rewrite_corpus passes them once)."""
+    paths={'inbox/a.md','notes/hub.md'}
+    assert rewrite_links('[[a]] [[a.md]]','notes/hub.md','inbox/a.md','other/a.md',paths,set())==('[[a]] [[a.md]]',0)
+    assert rewrite_links('[[a.md]]','notes/hub.md','inbox/a.md','other/b.md',paths,set())==('[[b.md]]',1)
+
+
+def test_rewrite_links_prefilter_keeps_percent_encoded_links():
+    """Files without the source stem are skipped unparsed; an encoded spelling of the stem is still found."""
+    paths={'inbox/a b.md','notes/hub.md'}
+    assert rewrite_links('[x](../inbox/a%20b.md)','notes/hub.md','inbox/a b.md','other/c.md',paths,set())==('[x](../other/c.md)',1)
+    assert rewrite_links('[x](other.md)','notes/hub.md','inbox/a b.md','other/c.md',paths,set())==('[x](other.md)',0)

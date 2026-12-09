@@ -37,7 +37,7 @@ def rewrite_identity(text: str, doc: dict, target: str, keep_id: bool, pin_type:
 import copy
 import posixpath
 from pathlib import PurePosixPath
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from todoc.adapters.formats.markdown import editable_link_spans, resolve_link_target
 from todoc.adapters.formats.metadata import get_attributes
 from todoc.application.validator import _basename_index, _wikilink_candidates, prefer_markdown
@@ -51,16 +51,26 @@ def warning(code: str, path: str) -> dict:
             'location': {}, 'evidence': '', 'suggested_fixes': []}
 
 
-def rewrite_links(text: str, path: str, source: str, target: str, paths: set[str], records: set[str]) -> tuple[str, int]:
-    old_index = _basename_index(paths)[0]
-    new_index = _basename_index((paths - {source}) | {target})[0]
+def wikilink_indexes(paths: set[str], source: str, target: str) -> tuple[dict, dict]:
+    """Basename indexes of the corpus before and after the move: built once per move, not per file."""
+    return _basename_index(paths)[0], _basename_index((paths - {source}) | {target})[0]
+
+
+def rewrite_links(text: str, path: str, source: str, target: str, paths: set[str], records: set[str],
+                  *, indexes: tuple[dict, dict] | None = None) -> tuple[str, int]:
     new_path = target if path == source else path
+    stem = PurePosixPath(source).stem
+    if path != source and stem not in text and stem not in unquote(text):
+        return text, 0  # cannot point at the source: skip the Markdown parse (most of the corpus)
     edits = []
     for span in editable_link_spans(text):
         link = span.link
         if link.target in records:
             continue
         if link.is_wikilink:
+            if indexes is None:
+                indexes = wikilink_indexes(paths, source, target)
+            old_index, new_index = indexes
             candidates = prefer_markdown(link.target, _wikilink_candidates(link.target, old_index, source_path=path))
             if source not in candidates:
                 continue
@@ -92,7 +102,7 @@ def rewrite_links(text: str, path: str, source: str, target: str, paths: set[str
 
 
 def rewrite_attributes(attrs: dict, *, source: str, target: str, old_id: str, new_id: str,
-                       paths: set[str], record_ids: set[str]) -> dict:
+                       paths: set[str], record_ids: set[str], indexes: tuple[dict, dict] | None = None) -> dict:
     value = copy.deepcopy(attrs)
     for key in ('source_path', 'source', 'sources', 'artifacts'):
         field = value.get(key)
@@ -112,7 +122,7 @@ def rewrite_attributes(attrs: dict, *, source: str, target: str, old_id: str, ne
         result = []
         for item in value['related']:
             if isinstance(item, str):
-                item = rewrite_links(item, '.', source, target, paths, record_ids)[0]
+                item = rewrite_links(item, '.', source, target, paths, record_ids, indexes=indexes)[0]
             result.append(item)
         value['related'] = result
     return value
@@ -169,6 +179,7 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
     originals, texts, attrs, json_values = {}, {}, {}, {}
     counts = {'links': 0, 'records': 0, 'derived_from': 0}
     warnings = []
+    indexes = wikilink_indexes(paths, source, target)
     for doc in payload['documents']:
         path = doc['path']
         if doc['format'] not in ('markdown', 'json'):
@@ -177,12 +188,12 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
         originals[path] = raw
         if doc['format'] == 'markdown':
             text = initial.decode('utf-8') if path == source else raw.decode('utf-8')
-            text, count = rewrite_links(text, path, source, target, paths, record_ids)
+            text, count = rewrite_links(text, path, source, target, paths, record_ids, indexes=indexes)
             counts['links'] += count
             attributes = parse_markdown(text).front_matter
             attrs[path] = attributes
             new = rewrite_attributes(attributes, source=source, target=target, old_id=old_id,
-                                     new_id=new_id, paths=paths, record_ids=record_ids)
+                                     new_id=new_id, paths=paths, record_ids=record_ids, indexes=indexes)
             texts[path] = write_attributes(text, attributes, new)
         else:
             data = json.loads(raw)
@@ -192,7 +203,7 @@ def rewrite_corpus(ctx, payload: dict, source: str, target: str, old_id: str,
                 json_values[path] = data
                 continue
             new = rewrite_attributes(attributes, source=source, target=target, old_id=old_id,
-                                     new_id=new_id, paths=paths, record_ids=record_ids)
+                                     new_id=new_id, paths=paths, record_ids=record_ids, indexes=indexes)
             if isinstance(data, dict):
                 data = {**data, 'meta': new} if 'meta' in data and 'record_id' not in data else new
             json_values[path] = data
