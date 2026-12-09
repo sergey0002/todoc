@@ -18,13 +18,16 @@
     "test_files": [
       "tests/unit/test_changes.py",
       "tests/unit/test_context.py",
+      "tests/unit/test_context_pack.py",
       "tests/unit/test_coverage_extra.py",
       "tests/unit/test_flow_runner_skill.py",
       "tests/unit/test_folder_config.py",
       "tests/unit/test_folderize.py",
+      "tests/unit/test_guidance_planning_codes.py",
       "tests/unit/test_history.py",
       "tests/unit/test_ignore_integration.py",
       "tests/unit/test_migrate.py",
+      "tests/unit/test_planning.py",
       "tests/unit/test_queue_write.py",
       "tests/unit/test_temporal.py"
     ],

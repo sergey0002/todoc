@@ -5,7 +5,7 @@
 ## Как читать
 
 ```bash
-todoc records list --root KB --type dependency --output json
+todoc records list --root KB --entity-type dependency --output json
 todoc records read --root KB --id <record_id> --view summary --output json
 todoc records read --root KB --id <record_id> --output json
 ```

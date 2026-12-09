@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.no_question",
     "family": "interop",
-    "hint": null,
+    "hint": "У терминального узла с кодом правила нет входящего ребра от вопроса. Свяжите вопрос флоу с этим узлом.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "У узла нет входящего ребра-вопроса — нечем сформулировать условие.",
   "fix": "Добавьте во флоу ребро-вопрос, ведущее в этот узел.",

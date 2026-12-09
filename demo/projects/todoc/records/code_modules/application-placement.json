@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-placement",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/placement.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/placement.py",
+    "loc": 146,
+    "sha256": "sha256:b82968e215fcf087660cd376c4b116f4ea7ee53b253fffd5b4f7c5fcf23bb77e",
+    "public_symbols": [
+      "allowed_doc_types",
+      "blocking_errors",
+      "main_doc_types",
+      "placement_diagnostics",
+      "suggest_folder"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-planning",
+      "code_module:todoc-application-validator"
+    ],
+    "test_files": [
+      "tests/cli/test_cli_placement.py",
+      "tests/cli/test_cli_plan_folder.py",
+      "tests/unit/test_placement.py",
+      "tests/unit/test_planning.py"
+    ],
+    "docstring": "Folder placement check: a document's declared ``doc_type`` against its folder's ``allowed_doc_types``."
+  },
+  "responsibility": "Проверка размещения: объявленный в шапке `doc_type` документа против `allowed_doc_types` вида его папки (`folder.doc_type_not_allowed`).",
+  "invariants": [
+    "Это проверка, а не запрет (П1, AD-24): `sync`/`validate` дают ошибку, писатели считают только `blocking_errors`, предпросмотры `docs new`/`docs move` показывают то же предупреждением.",
+    "Проверяется только вид из шапки; вид, назначенный правилом папки, JSON-записи, архив и папки без `allowed_doc_types` не ограничены."
+  ],
+  "gotchas": [
+    "Подсказка переноса берёт ближайшую неархивную папку того же проекта; если такой нет — сообщение называет виды папок, которые разрешают вид документа.",
+    "Новый код, который отказывает по ошибкам датасета, должен звать `blocking_errors`, иначе ручная раскладка заблокирует запись."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
+}

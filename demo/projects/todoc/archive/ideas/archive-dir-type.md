@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, archive, dir-type, search, cli, lifecycle]
 related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[docs-move]]", "[[todocignore]]", "[[constitution.md]]", "[[agent-contract]]"]
 ---
@@ -147,5 +147,5 @@ related: ["[[todocignore-state-and-archive-taxonomy]]", "[[typed-tree-projection
 - [Идея: стандарт именования типов и тип папки `state`](type-naming-and-state-dir.md) — `--dir-type` в поиске и триада `idea → plan → state`.
 - [Идея: `todoc docs move` — транзакционный перенос документа](docs-move.md) — возможная механика переноса в архив.
 - [Идея: `.todocignore` — исключение посторонних файлов и папок](todocignore.md) — альтернативный механизм скрытия, но не семантический архив.
-- [Конституция `todoc`](../../plan/constitution.md) — типовая система и зарезервированные папки.
+- [Конституция `todoc`](../../constitution/constitution.md) — типовая система и зарезервированные папки.
 - [Контракт CLI](../../references/agent-contract.md) — правила именования и работы агента.

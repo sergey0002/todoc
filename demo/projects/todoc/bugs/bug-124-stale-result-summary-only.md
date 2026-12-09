@@ -4,7 +4,7 @@ title: "BUG-124: stale в result отдаёт только сводку {path: n
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 status: open
 severity: docs
 agent_impact: friction
@@ -40,6 +40,14 @@ tags: [bugs, bug-report, stale, output, staleness]
    → exit 0, result `{"path": null, "stale": 1}`;
    `diagnostics[0]`: `{code: "staleness.dependency_changed", severity: "warning",
    path: "exports/rasa-glossary.md", evidence: "records/terms/data-root.json#/definition@sha256:4431876e…"}`.
+
+2026-12-08: выгрузки удалены волной 1 плана `agent-friendly-product-spec` (`exports/rasa-glossary.md`
+больше нет). Воспроизведение на сгенерированном описании модуля (тоже `derived_from`), проверено
+на копии демо: правка `facts` в `records/code_modules/application-interop.json` + `sync --apply` →
+`todoc stale --project todoc` → result `{"path": null, "stale": 1}`, `diagnostics[0]`:
+`{code: "staleness.dependency_changed", severity: "warning", path:
+"projects/todoc/code/application/interop.md", evidence:
+"projects/todoc/records/code_modules/application-interop.json#/facts@sha256:6dd1bdd5…"}` — та же асимметрия.
 
 ## Ожидаемое поведение
 

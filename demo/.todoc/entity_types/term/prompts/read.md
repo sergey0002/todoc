@@ -3,7 +3,7 @@
 ## Как читать
 
 ```bash
-todoc records list --root KB --type term --output json              # весь глоссарий
+todoc records list --root KB --entity-type term --output json              # весь глоссарий
 todoc records read --root KB --id term:<slug> --view summary --output json
 todoc records read --root KB --id term:<slug> --output json         # целиком
 todoc docs read --root KB --path glossary/<slug>.md                 # витрина-страница

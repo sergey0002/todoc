@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: interop"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -21,15 +21,15 @@ tags: [reference, generated]
 
 **Назначение:** Выгрузить запись во внешний формат (ASL, DMN, Rasa) как производный артефакт.
 
-Запись-источник → артефакт внешнего формата (derived-артефакт, review-first).
+Запись-источник → артефакт внешнего формата (review-first).
 
 - эффект `write`; область `single-root`; форматы `json`, `table`, `markdown`
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
-| `--kind` | choice | да | — | — |
+| `--kind` | choice: dmn\|asl\|rasa | да | — | — |
 | `--id` | text |  | — | record_id источника (для rasa можно опустить — весь глоссарий). |
-| `--write` | text |  | — | Путь экспорта относительно корня (только exports/… или projects/<slug>/exports/…); без него артефакт печатается в stdout. |
+| `--write` | text |  | — | Файл вне базы знаний (путь от текущего каталога); без него артефакт печатается в ответ. |
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |
 | `--if-hash` | text |  | — | Canonical CAS precondition hash. |

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-placement",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_placement.py",
+  "facts": {
+    "path": "tests/cli/test_cli_placement.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:todoc-application-placement",
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:e9301c0d0ef87adbcc29cf0386377f7be942b9e6255c0d9afa45755574351247"
+  },
+  "relations": []
+}

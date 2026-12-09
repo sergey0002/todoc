@@ -118,3 +118,49 @@ def test_uri_encoding_roundtrip(kb,name):
     apply_move(ctx,p,if_plan_hash=p.plan_hash)
     mentions=DatasetContext(kb).read_index()['mentions']
     assert any(m['target']=='notes/'+name for m in mentions)
+
+
+def _twin(kb):
+    """A record twin shaped like the demo ones: records/documents/<stem>.json pointing at the document (BUG-127)."""
+    (kb/'records/documents').mkdir(parents=True, exist_ok=True)
+    (kb/'records/documents/a.json').write_text(json.dumps({'schema_version': 1, 'record_id': 'document:a', 'entity_type': 'document',
+                                                           'title': 'A', 'source_path': 'inbox/a.md'}))
+
+
+def test_record_twin_does_not_block_move(kb):
+    _twin(kb)
+    (kb/'notes/b.md').write_text('# B')
+    (kb/'notes/hub.md').write_text('# Hub\n\n[[a]] and [[a|alias]], not [[b]]\n')
+    p=plan_move(DatasetContext(kb),source='inbox/a.md',target='other/a.md')
+    assert 'notes/hub.md' not in {f.path for f in p.files}
+
+
+def test_ambiguity_message_names_link(kb):
+    _twin(kb)
+    (kb/'notes/hub.md').write_text('[[a]]');(kb/'notes/a.md').write_text('# Other A')
+    with pytest.raises(ValidationError) as err:
+        plan_move(DatasetContext(kb),source='inbox/a.md',target='other/a.md')
+    assert err.value.code=='move.wikilink_ambiguous'
+    assert all(s in err.value.message for s in ('notes/hub.md','[[a]]','inbox/a.md','notes/a.md'))
+
+
+def test_prefer_markdown():
+    from todoc.application.validator import prefer_markdown
+    assert prefer_markdown('a',['x/a.md','records/documents/a.json'])==['x/a.md']
+    assert prefer_markdown('a',['x/a.md','y/a.md','r/a.json'])==['x/a.md','y/a.md','r/a.json']
+    assert prefer_markdown('a.json',['x/a.md','r/a.json'])==['x/a.md','r/a.json']
+    assert prefer_markdown('a',['r/a.json'])==['r/a.json']
+
+
+def test_rewrite_links_builds_wikilink_indexes_lazily():
+    """A direct call without precomputed indexes still resolves wikilinks (rewrite_corpus passes them once)."""
+    paths={'inbox/a.md','notes/hub.md'}
+    assert rewrite_links('[[a]] [[a.md]]','notes/hub.md','inbox/a.md','other/a.md',paths,set())==('[[a]] [[a.md]]',0)
+    assert rewrite_links('[[a.md]]','notes/hub.md','inbox/a.md','other/b.md',paths,set())==('[[b.md]]',1)
+
+
+def test_rewrite_links_prefilter_keeps_percent_encoded_links():
+    """Files without the source stem are skipped unparsed; an encoded spelling of the stem is still found."""
+    paths={'inbox/a b.md','notes/hub.md'}
+    assert rewrite_links('[x](../inbox/a%20b.md)','notes/hub.md','inbox/a b.md','other/c.md',paths,set())==('[x](../other/c.md)',1)
+    assert rewrite_links('[x](other.md)','notes/hub.md','inbox/a b.md','other/c.md',paths,set())==('[x](other.md)',0)

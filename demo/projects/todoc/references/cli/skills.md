@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: skills"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -73,8 +73,8 @@ Read one bounded skill source and its metadata.
 | `--vault` | text |  | skills | — |
 | `--path` | text |  | — | Skill folder or relative path to SKILL.md. |
 | `--line-range` | text |  | — | Inclusive line range A-B. |
-| `--budget` | integer range |  | 4000 | Maximum Unicode characters of skill content. |
-| `--mode` | choice |  | — | guided appends references/worked-example.md; auto\|compact read SKILL.md only (default: state agent.guidance_mode, else auto). |
+| `--budget` | integer range 1– |  | 4000 | Maximum Unicode characters of skill content. |
+| `--mode` | choice: auto\|compact\|guided |  | — | guided appends references/worked-example.md; auto\|compact read SKILL.md only (default: state agent.guidance_mode, else auto). |
 
 Запись: `cli_command:todoc-skills-read`.
 
@@ -92,8 +92,8 @@ Read one bounded skill source and its metadata.
 | `--within` | text |  | — | Срез раздела: префикс пути секции (напр. coding/git). |
 | `--query` | text |  | — | Lowercase-подстрока по name+description+пути (кириллица работает). |
 | `--all` | boolean |  | — | Показать мьютнутые (!-папки) с пометкой [!]. |
-| `--limit` | integer range |  | 100 | Bounded output (P7). |
-| `--depth`, `--max-depth` | integer range |  | 6 | Глубина печатаемого дерева. |
+| `--limit` | integer range 1–1000 |  | 100 | Bounded output (P7). |
+| `--depth`, `--max-depth` | integer range 0– |  | 6 | Глубина печатаемого дерева. |
 | `--view` | text |  | tree | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |

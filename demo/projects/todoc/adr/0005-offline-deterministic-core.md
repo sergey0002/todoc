@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "offline", "search"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "offline", "search"]
 
 ## Контекст и проблема
 
-Подключать ли по умолчанию сеть и модели (эмбеддинги, LLM-ранжирование) к поиску и проверкам. Принципы P5 и P12 [конституция](../plan/constitution.md).
+Подключать ли по умолчанию сеть и модели (эмбеддинги, LLM-ранжирование) к поиску и проверкам. Принципы P5 и P12 [конституция](../constitution/constitution.md).
 
 ## Варианты
 

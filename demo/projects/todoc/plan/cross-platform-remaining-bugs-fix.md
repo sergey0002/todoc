@@ -8,7 +8,7 @@ status_basis: "План открыт пользователем 2026-12-05 дл�
 tags: [plan, bugs, cross-platform, windows, linux, paths, history, bootstrap]
 related: ["[[open-bug-backlog-closure]]", "[[bug-023-cli-not-reachable-from-harness]]", "[[bug-032-cli-returns-windows-paths-with-backslash]]", "[[bug-034-history-tests-windows-chmod-line-endings]]"]
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-09
 ---
 
 # Кроссплатформенный мягкий фикс остатка багов Windows: точка входа, POSIX-пути, тесты истории — план реализации

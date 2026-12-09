@@ -6,7 +6,7 @@
 
 1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/howto/template.md`.
 2. Создать каркас документа одной командой (create-only, без перезаписи):
-   `todoc docs new --apply --type howto --title "<Заголовок>" --path <папка>/<english-slug>.md`.
+   `todoc docs new --apply --doc-type howto --title "<Заголовок>" --path <папка>/<english-slug>.md`.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.
 3. Наполнить разделы напрямую штатным редактором файлов, убрать подсказки в `<!-- ... -->`
    (не редактируя поля `created` и `updated` во front matter).

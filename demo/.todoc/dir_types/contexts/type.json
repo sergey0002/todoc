@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "type_id": "contexts",
+  "version": "0.1",
+  "kind": "dir_type",
+  "description": "Контекст-пакеты (contexts/, волна 19, П26, AD-27): по одному task_context на цель и получателя; пакет прикреплён к проекту, задаче, багу, изменению или этапу очереди полем subject. Имя файла — <subject>-<purpose>.md (пишет todoc context --for <id> --write). Контекст самого плана — context.md в папке плана, не здесь. Найти пакеты объекта: todoc docs list --doc-type task_context --attribute subject <id>.",
+  "allowed_doc_types": [
+    "task_context"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "type_id": "work_queue",
+  "version": "1.0",
+  "kind": "entity_type",
+  "description": "Живая очередь работы: этапы, попытки, ошибки, решения и привязки к методикам. Изменения через queues, не generic records.",
+  "format": "json",
+  "required_fields": [
+    "schema_version",
+    "record_id",
+    "entity_type",
+    "title",
+    "goal",
+    "status",
+    "revision",
+    "created",
+    "updated",
+    "created_by",
+    "tree",
+    "receipts",
+    "incidents"
+  ],
+  "path_template": "queues/{slug}.json",
+  "views": {
+    "summary": [
+      "record_id",
+      "title",
+      "status",
+      "revision"
+    ],
+    "full": null
+  },
+  "template": "template.json",
+  "schema": "schema.json"
+}

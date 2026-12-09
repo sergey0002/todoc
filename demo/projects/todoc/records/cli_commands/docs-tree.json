@@ -49,6 +49,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -62,6 +67,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 3,
@@ -74,6 +83,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -215,7 +228,7 @@
     ],
     "help": "Compact derived outline (folders + documents).",
     "deprecated": false,
-    "sha256": "sha256:e444fb305c7997b45318c2ec1fd4395ba7073cf3f36c5752fc4b1f7e9a9868b3"
+    "sha256": "sha256:bf53c4fe4d5d93dd8d81eb9b448d51d4a155463cee2420ef6efa952c8e93a284"
   },
   "purpose": "Получить компактное дерево папок и документов с курсором.",
   "examples": [],

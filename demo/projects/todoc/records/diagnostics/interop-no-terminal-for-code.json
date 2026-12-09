@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.no_terminal_for_code",
     "family": "interop",
-    "hint": null,
+    "hint": "В дереве флоу нет терминального узла с props.error_code, равным коду правила. Добавьте такой узел во флоу или исправьте код в правиле.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Во флоу нет терминала с нужным `error_code`.",
   "fix": "Добавьте терминальный узел с этим `error_code` или исправьте код в утверждении.",

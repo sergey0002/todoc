@@ -73,6 +73,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -86,6 +90,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 6,
@@ -155,7 +163,7 @@
     ],
     "help": "Оглавление хранилища скилов на лету (live-scan, без индекса — P1).",
     "deprecated": false,
-    "sha256": "sha256:073cd390448196a81cb69152261a34634edeb9f6d550a44851fc646d5276da80"
+    "sha256": "sha256:5e25013259833471c9b8ed7b4a2cc7a44e5650342ecb8ff1fa5511e2171097db"
   },
   "purpose": "Выбрать скил по оглавлению хранилища, собранному на лету.",
   "examples": [],

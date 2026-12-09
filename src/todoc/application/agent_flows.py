@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import deque
 from copy import deepcopy
 from importlib.resources import files
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, Mapping
 
 AGENT_FLOW_TYPE = "agent_flow"
 AGENT_FLOW_ASSET_PATHS = (
@@ -161,6 +161,41 @@ def reference_findings(records: list[dict[str, Any]],
     return out
 
 
+def _flow_project(path: str) -> str:
+    parts = path.split("/")
+    return parts[1] if len(parts) >= 3 and parts[0] == "projects" else ""
+
+
+def agent_findings(records: list[dict[str, Any]],
+                   roles: Mapping[str, Mapping[str, str]]) -> list[tuple[str, dict[str, Any]]]:
+    """Roles of flow steps (wave 18, AD-25): ``agent_flow.agent_unknown`` and ``agent_flow.ask_user_subagent``.
+
+    ``roles`` maps a project slug (``""`` for a flat dataset) to ``role name -> mode``. A flow sees the
+    ``core`` roles and those of its own project; a project role overrides a core role of the same name.
+    A node without ``props.agent`` is not checked, so older flows keep working.
+    """
+    out: list[tuple[str, dict[str, Any]]] = []
+    for record in records:
+        if record.get("entity_type") != AGENT_FLOW_TYPE:
+            continue
+        visible = {**(roles.get("core") or {}), **(roles.get(_flow_project(str(record["path"]))) or {})}
+        for index, node in enumerate(_nodes(record.get("data") or {})):
+            agent = _props(node).get("agent")
+            if not isinstance(agent, str):
+                continue
+            pointer = f"/tree/nodes/{index}/props/agent"
+            if agent not in visible:
+                out.append((record["path"], _finding("agent_flow.agent_unknown",
+                                                     f"Step role is not an agent_role of core or the project: {agent}",
+                                                     pointer)))
+            elif node_mode(node) == "ask-user" and visible[agent] != "primary":
+                out.append((record["path"], _finding(
+                    "agent_flow.ask_user_subagent",
+                    f"An ask-user step belongs to a role with mode {visible[agent]!r}; only a primary role talks to "
+                    f"the human: {agent}", pointer)))
+    return out
+
+
 def declared_flows(descriptors: Iterable[tuple[str, str, dict[str, Any]]]) -> list[tuple[str, str, str, str]]:
     """``(kind, type_id, descriptor_path, flow_id)`` for every ``flows`` entry of ``(kind, path, descriptor)``."""
     out = []
@@ -258,7 +293,8 @@ def build_step(record: dict[str, Any], node: dict[str, Any], flows: dict[str, di
     return {
         "flow": {"id": record["record_id"], "title": value.get("title"), "path": record["path"]},
         "node": {"id": node.get("id"), "type": kind, "prompt": node.get("prompt"), "mode": node_mode(node),
-                 "skill": props.get("skill"), "check": props.get("check"), "flow_id": props.get("flow_id")},
+                 "skill": props.get("skill"), "check": props.get("check"), "flow_id": props.get("flow_id"),
+                 "agent": props.get("agent")},
         "options": options, "quiz": quiz, "terminal": kind == "terminal", "subflow": subflow,
     }
 

@@ -170,7 +170,7 @@ def test_actions_reject_conflicting_modes_before_opening_a_dataset(tmp_path):
         ("change", "revert", "change:review"),
         ("types", "guide", "--out", "guide.md"),
         ("docs", "flow", "render", "--id", "flow:review", "--write", "flow.md"),
-        ("interop", "export", "--kind", "rasa", "--write", "exports/glossary.md"),
+        ("interop", "export", "--kind", "rasa", "--write", str(tmp_path.parent / "glossary.yml")),
         ("fix", "--diagnostic", "diagnostic-review"),
         ("docs", "status", "--id", "doc:review.md", "--set", "active"),
         ("records", "status", "--id", "note:review", "--set", "active"),

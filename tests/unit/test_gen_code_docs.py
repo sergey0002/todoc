@@ -102,6 +102,17 @@ def test_cells_escape_pipes_and_link_syntax() -> None:
     assert gen._cell("см. [текст](путь)\nдальше") == "см. [текст]&#40;путь) дальше"
 
 
+def test_choice_values_and_range_bounds_reach_the_reference() -> None:
+    import click
+    assert gen._type_facts(click.Choice(["json", "table"])) == {"choices": ["json", "table"]}
+    assert gen._type_facts(click.IntRange(1, 500)) == {"range": {"min": 1, "max": 500}}
+    assert gen._type_facts(click.STRING) == {}
+    assert gen._type_label({"type": "choice", "choices": ["a", "b"]}) == "choice: a|b"
+    assert gen._type_label({"type": "integer range", "range": {"min": 1, "max": None}}) == "integer range 1–"
+    assert gen._type_label({"type": "integer range", "range": {"min": None, "max": None}}) == "integer range"
+    assert gen._type_label({"type": "text"}) == "text"
+
+
 def test_demo_records_and_views_are_up_to_date() -> None:
     """The committed demo facts match the code (gate of the plan's DoD)."""
     assert gen.main(["all", "--check", "--root", str(REPO / "demo")]) == 0

@@ -4,7 +4,7 @@ title: "Модуль todoc.adapters.history.journal"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]

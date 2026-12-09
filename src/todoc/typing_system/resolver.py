@@ -27,6 +27,9 @@ RESERVED_DIR_TYPES: dict[str, str] = {
     "plan": "plan",
     "state": "state",
     "archive": "archive",
+    "ideas": "idea",
+    "audits": "audit",
+    "notes": "notes",
 }
 
 # Алиасов здесь намеренно нет: зарезервированное имя совпадает только буквально.
@@ -108,11 +111,21 @@ def _glob_specificity(glob: str, path: str) -> int | None:
     return None
 
 
-def _match_one(rule: dict[str, Any], path: str, basename: str, front_matter: dict[str, Any] | None) -> int | None:
+#: Specificity of ``match.main_doc_type``: above an exact basename (100), below front matter (200).
+MAIN_DOC_TYPE_SPECIFICITY = 150
+
+
+def _match_one(rule: dict[str, Any], path: str, basename: str, front_matter: dict[str, Any] | None,
+               main_doc_type: str | None = None) -> int | None:
     """Return specificity if rule matches, else None."""
     match = rule.get("match") or {}
     kind = match.get("kind")
     if kind == "directory":
+        if "main_doc_type" in match:
+            wanted = match["main_doc_type"]
+            if isinstance(wanted, str) and main_doc_type is not None and wanted == main_doc_type:
+                return MAIN_DOC_TYPE_SPECIFICITY
+            return None
         if "basename" in match:
             return 100 if basename == match["basename"] else None
         if "glob" in match:
@@ -142,8 +155,14 @@ def resolve_type(
     assign_key: str,
     reserved: dict[str, str],
     default: str = "unknown",
+    *,
+    main_doc_type: str | None = None,
 ) -> tuple[str, str, list[str]]:
     """Resolve a type for path. Returns (type_id, rule_source, conflicts).
+
+    ``main_doc_type`` is the doc_type of a folder's same-named main file ``<folder>/<basename>.md``
+    (``None`` when there is none); directory rules with ``match.main_doc_type`` compare against it.
+    Document types never depend on folder types, so resolving documents first has no cycle.
 
     conflicts lists rule ids that tied on priority+specificity but assigned
     different types (ambiguous -> diagnostic, not silent winner).
@@ -158,7 +177,7 @@ def resolve_type(
             explicit = value.strip()
     matches: list[RuleMatch] = []
     for rule in rules:
-        spec = _match_one(rule, path, basename, front_matter)
+        spec = _match_one(rule, path, basename, front_matter, main_doc_type)
         if spec is not None:
             matches.append(RuleMatch(rule, spec))
     if explicit is not None and not any(

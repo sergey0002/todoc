@@ -32,6 +32,10 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "markdown",
+          "agents-md"
+        ],
         "required": false,
         "multiple": false,
         "default": "markdown",
@@ -101,7 +105,7 @@
     "common_options": [],
     "help": "Render a derived table of contents of the vault.",
     "deprecated": false,
-    "sha256": "sha256:f936ba396010b6f3c303fe9441a839886330fb48f840fb7983b4ccbb82c70545"
+    "sha256": "sha256:5e3ae20ea7b033bbe27e6c3a02d11a21b3b2fa71bd2cfb012e33e61a23272f3d"
   },
   "purpose": null,
   "examples": [],

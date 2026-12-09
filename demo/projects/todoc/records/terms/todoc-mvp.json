@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-mvp",
+  "entity_type": "term",
+  "title": "MVP",
+  "term_type": "concept",
+  "definition": "Минимальный жизнеспособный продукт todoc: валидатор, записи, поиск и чтение.",
+  "aliases": [
+    "минимальный продукт"
+  ],
+  "source_path": "projects/core/glossary/mvp.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

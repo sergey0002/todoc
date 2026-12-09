@@ -85,6 +85,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -114,7 +118,7 @@
     ],
     "help": "Очереди датасета: статус, ревизия, прогресс (без попыток и квитанций).",
     "deprecated": false,
-    "sha256": "sha256:f621a0649fac79a9abae6fd163fbaf632895e511cc16bb6a0d2627c79acc7eeb"
+    "sha256": "sha256:e9ac2438558894cadc7fdb6837aa0c067023e2ce8e7a454b0742e456316a081e"
   },
   "purpose": "Перечислить очереди работ со статусом, ревизией и прогрессом.",
   "examples": [],

@@ -32,6 +32,11 @@
         ],
         "kind": "argument",
         "type": "choice",
+        "choices": [
+          "skill",
+          "rule",
+          "role"
+        ],
         "required": true,
         "multiple": false,
         "default": null,
@@ -68,6 +73,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "claude",
+          "kilo",
+          "opencode"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -101,7 +111,7 @@
     "common_options": [],
     "help": "Disable a skill, rule or role in the profile without touching its files (preview first).",
     "deprecated": false,
-    "sha256": "sha256:0b3755d5ce9ef72934ca55f19467d4c898a42076b5d741300a3356a0aac0bf02"
+    "sha256": "sha256:7569dc2a8cd62ab85e1141d50eceaf17a15cb5441cc4dfff22dc8756c734561f"
   },
   "purpose": null,
   "examples": [],

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-ask-user-subagent",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.ask_user_subagent",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.ask_user_subagent",
+    "family": "agent_flow",
+    "hint": "Шаг ask-user — вопрос человеку — отдан роли, которая не главная (mode не primary). Субагенты Kilo не говорят с человеком: отдайте шаг роли orchestrator или другой роли с mode: primary.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Узел `ask-user` (вопрос человеку) отдан роли с `mode` не `primary`: субагенты Kilo неинтерактивны и с человеком не говорят (AD-25).",
+  "fix": "Отдать узел главной роли (`orchestrator` или другой с `mode: primary`) в `props.agent` либо сделать вопрос `auto`, если решение может принять сам субагент; затем `todoc sync --apply <флоу>`.",
+  "relations": []
+}

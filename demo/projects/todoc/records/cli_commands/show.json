@@ -48,6 +48,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -65,7 +69,7 @@
     ],
     "help": "Содержимое файла на ревизии (или текущее, если rev не задан).",
     "deprecated": false,
-    "sha256": "sha256:4a3b77fb40e66cbcba5e6678310c3413fc405325265d7306a12f2d1305d57e87"
+    "sha256": "sha256:7e7424371aca0d9e5b7b7f057b92a6c5ca377995e8f17bf8751a0aac81d86a8a"
   },
   "purpose": "Прочитать содержимое файла на ревизии истории.",
   "examples": [],

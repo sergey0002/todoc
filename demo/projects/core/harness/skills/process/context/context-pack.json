@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:context-pack",
+  "entity_type": "agent_flow",
+  "title": "Собрать контекст-пакет",
+  "description": "Дешёвая модель собирает контекст-пакет task_context к объекту (план, задача, баг, проект, изменение, этап очереди), дорогая получает его готовым: сбор черновика командой, дописывание разделов, проверка; дефекты проверки — повтор доработки. Когда: «собери контекст», перед передачей задачи умной модели, узел context флоу team-task.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "сбор",
+    "запись",
+    "проверка"
+  ],
+  "outcomes": [
+    "пакет готов"
+  ],
+  "tags": [
+    "context-pack",
+    "agent-role",
+    "task"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "gather",
+        "type": "action",
+        "prompt": "Выбери объект, назначение и бюджет; найди уже прикреплённый пакет (todoc docs list --root KB --doc-type task_context --attribute subject <id>) и собери черновик: todoc context --root KB --for <id> --purpose <назначение>. Сдай id объекта, путь пакета и «новый» или «обновить».",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager",
+          "skill": "process/context/context-gather"
+        }
+      },
+      {
+        "id": "q-exists",
+        "type": "question",
+        "prompt": "К объекту уже прикреплён пакет того же назначения?",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager"
+        }
+      },
+      {
+        "id": "write",
+        "type": "action",
+        "prompt": "Запиши пакет: todoc context --root KB --for <id> --write --preview, затем --apply --if-hash <plan_hash>; допиши разделы с подсказкой ЗАПОЛНИ строками-ссылками, новые источники — якорями с хэшем, текст в пределах budget.",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager",
+          "skill": "process/context/context-write"
+        }
+      },
+      {
+        "id": "refresh",
+        "type": "action",
+        "prompt": "Доработай существующий пакет: сверь строки с источниками по todoc stale --root KB --path <пакет> и дефектам проверки, поправь через todoc docs edit (--preview, затем --apply --if-hash), переякорь сверенное.",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager",
+          "skill": "process/context/context-write"
+        }
+      },
+      {
+        "id": "verify",
+        "type": "action",
+        "prompt": "Проверь пакет: todoc validate --root KB --all без context.* с его путём, todoc stale --root KB --path <пакет> пусто, три строки сверены с источниками. Вердикт PASS или FAIL со списком дефектов.",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager",
+          "skill": "process/context/context-verify"
+        }
+      },
+      {
+        "id": "q-pass",
+        "type": "question",
+        "prompt": "Вердикт проверки — PASS?",
+        "props": {
+          "mode": "auto",
+          "agent": "context-manager"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Пакет готов: путь и вердикт проверки сданы оркестратору.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "gather",
+        "to": "q-exists",
+        "priority": 1
+      },
+      {
+        "from": "q-exists",
+        "to": "write",
+        "priority": 1,
+        "when": "нет"
+      },
+      {
+        "from": "q-exists",
+        "to": "refresh",
+        "priority": 2,
+        "when": "да"
+      },
+      {
+        "from": "write",
+        "to": "verify",
+        "priority": 1
+      },
+      {
+        "from": "refresh",
+        "to": "verify",
+        "priority": 1
+      },
+      {
+        "from": "verify",
+        "to": "q-pass",
+        "priority": 1
+      },
+      {
+        "from": "q-pass",
+        "to": "done",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-pass",
+        "to": "refresh",
+        "priority": 2,
+        "when": "нет",
+        "hint": "дефекты проверки — доработка"
+      }
+    ]
+  }
+}

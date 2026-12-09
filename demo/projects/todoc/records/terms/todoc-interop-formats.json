@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-interop-formats",
+  "entity_type": "term",
+  "title": "Форматы интеропа",
+  "term_type": "concept",
+  "definition": "Внешние форматы interop export: ASL (машина состояний из флоу), DMN 1.3 (таблица решений из правила), Rasa NLU (интенты из глоссария); артефакт печатается в ответ или пишется вне базы.",
+  "aliases": [
+    "ASL",
+    "DMN 1.3",
+    "Rasa NLU"
+  ],
+  "source_path": "projects/core/glossary/interop-formats.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

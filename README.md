@@ -10,9 +10,9 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3227 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3420 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 1917 (+ 74 в `.todocignore`), записей — 1327; типы — 30 `dir_type`, 41 `doc_type`, 33 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2076 (+ 74 в `.todocignore`), записей — 1410; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -71,7 +71,7 @@ todoc validate --root demo --all                              # 0 диагнос
 
 Дефекты и недочёты, найденные при эксплуатации, фиксируются баг-репортами
 в `demo/projects/todoc/bugs/` (один документ = один баг, статус и критичность во front matter,
-репорты не удаляются): `todoc docs new --type bug_report --title "BUG-NNN: суть" --dir bugs`.
+репорты не удаляются): `todoc docs new --doc-type bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ### Скилы (открытый стандарт Agent Skills)
 
@@ -131,7 +131,7 @@ todoc skills import --apply --root demo --src <папка/репо> --into <ра
 | `docs flow walk --id flow:X [--at NODE] [--all-paths]` | проход дерева решений: ветви по приоритету, props развилок (`mode`/`default_branch`), все ациклические пути до терминалов |
 | `docs status --id ID [--set V]` | чтение/смена статуса md-документа: fm `status`, набор — `allowed_statuses` doc_type; set бампает `updated:` и пишет ревизию; документ без поля статуса не получает его молча |
 | `records status --id ID [--set V]` | чтение/смена поля `status` JSON-записи (набор — enum схемы entity_type); меняется только `status`, атомарно, с ревизией |
-| `interop export --kind dmn|asl|rasa --id ID [--write exports/…md]` | экспорт витрины во внешний формат: derived-артефакт с fm `derived_from` на записи-источники (дрейф ловит `stale`); перезапись только derived-целей; без `--write` — артефакт в stdout |
+| `interop export --kind dmn|asl|rasa --id ID [--write PATH]` | выгрузка записи во внешний формат: без `--write` — артефакт в ответе (`data.result.artifact`); `--write` — сырой артефакт в файл только вне базы знаний (путь от текущего каталога, предпросмотр → `--apply --if-hash`); путь внутри базы — `interop.write_inside_dataset` |
 
 #### Конфиги папок (`.config.json`)
 
@@ -166,7 +166,7 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | `records read --id ID [--view NAME]` | запись целиком или проекция; `mentioned_in{file,line,fragment}` — витрины и упоминания md |
 | `relations graph --from ID [--type T] [--depth N] [--limit N]` | обход типизированного графа; упоминания md — рёбра `via:mention` |
 | `relations tree --from ID [--type T] [--depth N] [--limit N]` | вложенное дерево: группировка по type_id, out/in, cycle-защита, mention помечен |
-| `records undo-relation --id ID --pointer /relations/N [--apply] [--expected-hash H]` | точечный откат ребра из ревизий журнала (preview по умолчанию) |
+| `records undo-relation --id ID --pointer /relations/N [--apply] [--if-hash H]` | точечный откат ребра из ревизий журнала (preview по умолчанию) |
 
 ### Типы и ремонт
 
@@ -226,15 +226,15 @@ todoc fix --root KB --diagnostic diag_0042 --apply
 
 # Документ из шаблона типа: промпт операции → создание → проверка структуры
 todoc types prompt --root KB guide --op create
-todoc docs new --root KB --type guide --title "Как читать конверт" --dir guides
+todoc docs new --root KB --doc-type guide --title "Как читать конверт" --dir guides
 todoc validate --root KB --all
 
 # Запись с предпросмотром
-todoc records create --root KB --type note --input-file note.json --preview
-todoc records create --root KB --type note --input-file note.json --apply
+todoc records create --root KB --entity-type note --input-file note.json --preview
+todoc records create --root KB --entity-type note --input-file note.json --apply
 
 # Агрегация с единицами измерения
-todoc records aggregate --root KB --type metric --metric value --group-by aspect
+todoc records aggregate --root KB --entity-type metric --metric value --group-by aspect
 
 # Сохранённый запрос
 todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.json
@@ -250,7 +250,7 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 todoc validate --root demo --all                       # 0 диагностик
 todoc types list --root demo
 todoc docs search --root demo --query "портабельность" --limit 3
-todoc records aggregate --root demo --type metric --metric value --group-by aspect
+todoc records aggregate --root demo --entity-type metric --metric value --group-by aspect
 todoc relations graph --root demo --from decision:no-lsp --depth 2
 ```
 
@@ -288,12 +288,12 @@ demo/                 демо-датасет (DATA_ROOT) и источник и
 | Справочник CLI для агента | [`demo/projects/todoc/state/03-cli-reference.md`](demo/projects/todoc/state/03-cli-reference.md) |
 | Как агенту работать безопасно | [`demo/projects/todoc/state/12-agent-operations.md`](demo/projects/todoc/state/12-agent-operations.md) |
 | Известные проблемы | [`demo/projects/todoc/state/11-known-issues.md`](demo/projects/todoc/state/11-known-issues.md) |
-| Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md) |
+| Бенчмарк качества и сравнение с конкурентами | [`demo/projects/todoc/audits/benchmark.md`](demo/projects/todoc/audits/benchmark.md) |
 | Отчёт по остаткам: что открыто и в каком порядке | [`demo/projects/todoc/state/16-leftovers-report.md`](demo/projects/todoc/state/16-leftovers-report.md) |
-| Норматив (что строить) | [`demo/projects/todoc/plan/constitution.md`](demo/projects/todoc/plan/constitution.md) |
-| План реализации (как строить) | [`demo/projects/todoc/plan/implementation-plan.md`](demo/projects/todoc/plan/implementation-plan.md) |
-| Конкурентный анализ | [`demo/projects/todoc/plan/competitive-analysis.md`](demo/projects/todoc/plan/competitive-analysis.md) |
-| Аудит реализации (завершённый снимок, в архиве) | [`demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) |
+| Норматив (что строить) | [`demo/projects/todoc/constitution/constitution.md`](demo/projects/todoc/constitution/constitution.md) |
+| План реализации (как строить, в архиве) | [`demo/projects/todoc/archive/plan/implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) |
+| Конкурентный анализ | [`demo/projects/todoc/.research/competitive-analysis.md`](demo/projects/todoc/.research/competitive-analysis.md) |
+| Аудит реализации (завершённый снимок) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md); разбор — [журнал приёма](demo/projects/todoc/audits/docs-intake-2026-12-09-docs.md) |
 | Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | [`cli-for-agents`](demo/projects/core/guides/cli-for-agents.md), [`mcp-for-agents`](demo/projects/core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](demo/projects/core/guides/markdown-knowledge-base.md), [`python-api-for-agents`](demo/projects/core/guides/python-api-for-agents.md) |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |
@@ -379,7 +379,7 @@ python3 bench/run_benchmark.py --venv /tmp/comp    # + конкуренты (obs
 Текущий результат: **30.0 из 30**, F1 детекции дефектов 1.00, MRR поиска 1.00,
 Число тестов — в таблице показателей вверху; покрытие строк и ветвей — 100%. Критерии — [`bench/criteria.md`](bench/criteria.md),
 результаты — [`bench/results/benchmark.md`](bench/results/benchmark.md),
-разбор и план улучшений — [`demo/projects/todoc/state/15-benchmark.md`](demo/projects/todoc/state/15-benchmark.md).
+разбор и план улучшений — [`demo/projects/todoc/audits/benchmark.md`](demo/projects/todoc/audits/benchmark.md).
 
 ## Ограничения MVP
 

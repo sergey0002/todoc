@@ -120,3 +120,84 @@ def test_resolve_unknown_kind_no_match():
     doc_type, source, _ = resolve_type(rules, "x.md", "x.md", None, "doc_type", {}, "unknown")
     assert doc_type == "unknown"
     assert source == "default"
+
+
+# --- wave 18: folder type by its same-named main document (match.main_doc_type) ---
+
+_PLAN_FOLDER_RULE = {"id": "plan-folder", "match": {"kind": "directory", "main_doc_type": "plan"},
+                     "assign": {"dir_type": "plan_folder"}, "priority": 100}
+_PLAN_GLOB_RULE = {"id": "reserved-plan", "match": {"kind": "directory", "glob": "**/plan"},
+                   "assign": {"dir_type": "plan"}, "priority": 100}
+_X_BASENAME_RULE = {"id": "x-name", "match": {"kind": "directory", "basename": "x"},
+                    "assign": {"dir_type": "other"}, "priority": 100}
+
+
+def test_main_doc_type_rule_matches():
+    assert resolve_type([_PLAN_FOLDER_RULE], "plan/x", "x", None, "dir_type", RESERVED_DIR_TYPES,
+                        main_doc_type="plan") == ("plan_folder", "rule:plan-folder", [])
+
+
+def test_main_doc_type_other_type_no_match():
+    assert resolve_type([_PLAN_FOLDER_RULE], "ideas/x", "x", None, "dir_type", {},
+                        main_doc_type="idea")[0] == "unknown"
+
+
+def test_main_doc_type_missing_main_no_match():
+    assert resolve_type([_PLAN_FOLDER_RULE], "plan/x", "x", None, "dir_type", {})[0] == "unknown"
+    assert resolve_type([_PLAN_FOLDER_RULE, _PLAN_GLOB_RULE], "plan", "plan", None, "dir_type", {},
+                        main_doc_type=None)[0] == "plan"
+
+
+def test_main_doc_type_beats_basename_same_priority():
+    assert resolve_type([_X_BASENAME_RULE, _PLAN_FOLDER_RULE], "plan/x", "x", None, "dir_type", {},
+                        main_doc_type="plan")[0] == "plan_folder"
+
+
+def test_main_doc_type_non_string_no_match():
+    rule = {**_PLAN_FOLDER_RULE, "match": {"kind": "directory", "main_doc_type": ["plan"]}}
+    assert resolve_type([rule], "plan/x", "x", None, "dir_type", {}, main_doc_type="plan")[0] == "unknown"
+
+
+# --- Wave 18: close the remaining branches of resolver.py (100% lines and branches) ---
+
+def _rule(match, value="x", rid="r"):
+    return {"id": rid, "match": match, "assign": {"dir_type": value}, "priority": 100}
+
+
+def test_glob_double_star_without_slash():
+    assert glob_match("a**", "a/b/c")
+    assert glob_match("**", "anything/at/all")
+
+
+def test_glob_project_relative_match():
+    rules = [_rule({"kind": "directory", "glob": "notes/deep"}, "deep")]
+    assert resolve_type(rules, "projects/p/notes/deep", "deep", None, "dir_type", {}, "u")[0] == "deep"
+
+
+def test_directory_rule_without_known_key_no_match():
+    rules = [_rule({"kind": "directory", "unknown": 1}, "nope")]
+    assert resolve_type(rules, "a", "a", None, "dir_type", {}, "u")[0] == "u"
+
+
+def test_file_front_matter_rule_edge_cases():
+    fm_rule = {"id": "f", "match": {"kind": "file", "front_matter": {"kind": "x"}},
+               "assign": {"doc_type": "y"}, "priority": 100}
+    bad_rule = {"id": "b", "match": {"kind": "file", "front_matter": "kind"},
+                "assign": {"doc_type": "z"}, "priority": 100}
+    assert resolve_type([fm_rule], "a.md", "a.md", None, "doc_type", {}, "u")[0] == "u"
+    assert resolve_type([bad_rule], "a.md", "a.md", {"kind": "x"}, "doc_type", {}, "u")[0] == "u"
+    assert resolve_type([fm_rule], "a.md", "a.md", {"kind": "x"}, "doc_type", {}, "u")[0] == "y"
+
+
+def test_front_matter_blank_assign_is_not_explicit():
+    rules = [_rule({"kind": "directory", "basename": "a"}, "ruled")]
+    assert resolve_type(rules, "a", "a", {"dir_type": "  "}, "dir_type", {}, "u")[0] == "ruled"
+    assert resolve_type(rules, "a", "a", {"dir_type": 5}, "dir_type", {}, "u")[0] == "ruled"
+
+
+def test_rules_that_never_match():
+    rules = [_rule({"kind": "directory", "glob": "nowhere/**"}, "g"),
+             {"id": "f", "match": {"kind": "file", "basename": "a.md"}, "assign": {"dir_type": "f"}, "priority": 100},
+             {"id": "k", "match": {"kind": "other"}, "assign": {"dir_type": "k"}, "priority": 100}]
+    assert resolve_type(rules, "projects/p/a", "a", None, "dir_type", {}, "u")[0] == "u"
+    assert resolve_type(rules, "a.md", "a.md", None, "dir_type", {}, "u")[0] == "u"

@@ -8,7 +8,7 @@
   "rationale": "Иначе продукт расползается в клон Obsidian и general RAG; узкий срез проверяем и переносим.",
   "sources": [
     "projects/todoc/plan/constitution.md",
-    "projects/todoc/plan/implementation-plan.md"
+    "projects/todoc/archive/plan/implementation-plan.md"
   ],
   "relations": [
     {

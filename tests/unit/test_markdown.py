@@ -100,3 +100,23 @@ def test_doc_from_payload_rejects_a_foreign_version():
     with pytest.raises(ValueError):
         doc_from_payload({"version": DOC_PAYLOAD_VERSION + 1, "title": "", "front_matter": {},
                           "headings": [], "links": [], "warnings": [], "errors": []})
+
+
+def test_link_line_after_code_span_broken_across_lines():
+    """BUG-133: a newline inside a code span still counts; links below keep their real line."""
+    from todoc.adapters.formats.markdown import editable_link_spans
+    text = 'a `x\ny` b\n[c](d.md)\n'
+    assert [l.line for l in parse_markdown(text).links] == [3]
+    assert [s.destination_start for s in editable_link_spans(text)] == [text.index('d.md')]
+    # Inside link text, in a quote, with a double-backtick span and an escaped backtick.
+    assert [l.line for l in parse_markdown('[`a\nb`](d.md) [e](f.md)\n').links] == [1, 2]
+    assert [l.line for l in parse_markdown('> q ``a `\n` b``\n> [c](d.md)\n').links] == [3]
+    assert [l.line for l in parse_markdown('a \\`x\n`y\nz` [c](d.md)\n').links] == [3]
+
+
+def test_link_line_code_span_count_mismatch_keeps_softbreak_lines():
+    """Backticks inside HTML are not code spans for markdown-it: no correction is guessed."""
+    text = '<b title="`">x</b><i title="`">y</i>\n[c](d.md)\n'
+    assert [l.line for l in parse_markdown(text).links] == [2]
+    # Unclosed runs and a run of another length are literal text, not code spans.
+    assert [l.line for l in parse_markdown('a `` b ` c\n[d](e.md)\n').links] == [2]

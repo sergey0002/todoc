@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:docs-intake",
+  "entity_type": "agent_flow",
+  "title": "Приём документации проекта",
+  "description": "Принять в todoc документацию проекта целиком (README, docs/, вики, ADR, планы): опись источников, журнал прогона, очередь work_queue по источнику на шаг, разбор каждого флоу doc-intake-one, итоговые проверки. Когда: проект впервые приходит в todoc или накопилась сторонняя документация.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "опись",
+    "журнал",
+    "очередь",
+    "разбор",
+    "проверки"
+  ],
+  "outcomes": [
+    "все источники закрыты (done или parked) в журнале",
+    "база проходит validate и linkcheck"
+  ],
+  "tags": [
+    "docs",
+    "docs-intake",
+    "work-queue"
+  ],
+  "relations": [
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "agent_flow:doc-intake-one"
+      }
+    }
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "inventory",
+        "type": "action",
+        "prompt": "Составь опись источников: путь, размер, вид; снимок вне базы — с коммитом. Исключи генерируемое и дубли.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-read"
+        }
+      },
+      {
+        "id": "journal",
+        "type": "action",
+        "prompt": "Создай журнал прогона audit_report audits/docs-intake-<дата>-<набор>.md (docs new --doc-type audit_report) с разделами «Источники», «Находки», «Проверка вопросом».",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-read"
+        }
+      },
+      {
+        "id": "q-pilot",
+        "type": "question",
+        "prompt": "Сначала пилот на 2–3 документах с замером (доля размещённых утверждений, расхождения перепроверки, проверка вопросом)?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "pilot"
+        }
+      },
+      {
+        "id": "pilot",
+        "type": "action",
+        "prompt": "Разбери 2–3 характерных документа по doc-intake-one и запиши замер в журнал; шероховатости поправь во флоу и скилах тем же коммитом.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-route"
+        }
+      },
+      {
+        "id": "queue",
+        "type": "action",
+        "prompt": "Создай очередь work_queue: шаг на источник (input_refs — путь источника, acceptance — «источник done в журнале»), queues create предпросмотр → --apply.",
+        "props": {
+          "mode": "auto",
+          "skill": "process/queue-builder"
+        }
+      },
+      {
+        "id": "q-next",
+        "type": "question",
+        "prompt": "В очереди есть готовый шаг (queues next)?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "one",
+        "type": "subflow",
+        "prompt": "Разбор источника шага — флоу doc-intake-one; затем шаг очереди done с результатом.",
+        "props": {
+          "flow_id": "agent_flow:doc-intake-one"
+        }
+      },
+      {
+        "id": "final",
+        "type": "action",
+        "prompt": "Итог: раздел «Вердикт» журнала (сколько утверждений куда легло), validate --all, linkcheck, gen_code_docs.py counters --check; очередь — done.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-close"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Документация принята: все источники закрыты, база чиста.",
+        "props": {
+          "check": "todoc validate --all"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "inventory",
+        "to": "journal",
+        "priority": 1
+      },
+      {
+        "from": "journal",
+        "to": "q-pilot",
+        "priority": 1
+      },
+      {
+        "from": "q-pilot",
+        "to": "pilot",
+        "priority": 1,
+        "when": "да",
+        "hint": "[Рекомендуется]"
+      },
+      {
+        "from": "q-pilot",
+        "to": "queue",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "pilot",
+        "to": "queue",
+        "priority": 1
+      },
+      {
+        "from": "queue",
+        "to": "q-next",
+        "priority": 1
+      },
+      {
+        "from": "q-next",
+        "to": "one",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-next",
+        "to": "final",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "one",
+        "to": "q-next",
+        "priority": 1
+      },
+      {
+        "from": "final",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

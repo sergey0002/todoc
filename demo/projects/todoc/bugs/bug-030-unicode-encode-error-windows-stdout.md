@@ -4,7 +4,7 @@ title: "BUG-030: UnicodeEncodeError на Windows при выводе JSON/table 
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [bugs, bug-report, windows, unicode]
 bug_id: BUG-030
 status: fixed

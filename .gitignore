@@ -33,6 +33,8 @@ tmp_pytest*.log
 # session-mining workspace: raw session analysis artefacts stay local
 session-mining/out/
 
+# Kilo: local model classes for tools/gen_kilo_agents.py (example: .kilo/model-classes.example.json)
+.kilo/model-classes.json
 # CodeGraph index (rebuildable locally)
 /.codegraph/
 

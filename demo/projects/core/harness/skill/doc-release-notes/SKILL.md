@@ -23,7 +23,7 @@ tags: [skill, documentation, agent]
 2. Данные: `records read --id release:<semver>` (version/date/summary; нет записи —
    создать по `todoc types prompt release --op create`), task_snapshot'и релиза,
    затронутые `flow:`/`rule:` (рёбра affects), `incident:` + fixes.
-3. Черновик: `docs new --root KB --type release_note --title "Релиз <semver>" --path reports/release-<semver>.md`
+3. Черновик: `docs new --root KB --doc-type release_note --title "Релиз <semver>" --path reports/release-<semver>.md`
    (fm `doc_type: release_note` ставится docs new автоматически); 4 секции заполняются
    проекцией записей, ничего руками не сочиняется.
 4. Рёбра: затронутые флоу/правила — `affects` от release; фиксы — `fixes` от release на incident.

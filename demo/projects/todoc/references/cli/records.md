@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: records"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -31,11 +31,11 @@ Sum a numeric field with units and source records for each group.
 | `--group-by` | text |  | — | — |
 | `--entity-type` | text |  | — | Entity type to aggregate. |
 | `--type` | text |  | — | Deprecated: use --entity-type. (DEPRECATED) |
-| `--scope` | choice |  | active | Archive visibility scope. |
+| `--scope` | choice: active\|archive\|all |  | active | Archive visibility scope. |
 | `--view` | text |  | flat | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-records-aggregate`.
@@ -93,12 +93,12 @@ List records with optional filters.
 |---|---|---|---|---|
 | `--entity-type` | text |  | — | — |
 | `--type` | text |  | — | Deprecated: use --entity-type. (DEPRECATED) |
-| `--scope` | choice |  | active | Archive visibility scope. |
+| `--scope` | choice: active\|archive\|all |  | active | Archive visibility scope. |
 | `--since` | text |  | — | — |
 | `--until` | text |  | — | — |
 | `--relation` | text |  | — | — |
 | `--within` | text |  | — | Only records under these folders, separated by \|. |
-| `--limit` | integer range |  | 200 | — |
+| `--limit` | integer range 1–1000 |  | 200 | — |
 | `--attribute` | <text text> … |  | — | — |
 | `--filter-file` | file |  | — | — |
 | `--tag-in` | text … |  | — | Match at least one tag, separated by \|. |
@@ -123,7 +123,7 @@ Run a saved QuerySpec and optional metadata conditions.
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
 |---|---|---|---|---|
 | `--query-file` | text |  | — | — |
-| `--scope` | choice |  | — | Archive visibility scope (overrides QuerySpec scope; default: active). |
+| `--scope` | choice: active\|archive\|all |  | — | Archive visibility scope (overrides QuerySpec scope; default: active). |
 | `--as-of` | text |  | — | Только записи, бывшие правдой на этот момент. |
 | `--within` | text |  | — | Only records under these folders, separated by \|. |
 | `--attribute` | <text text> … |  | — | — |

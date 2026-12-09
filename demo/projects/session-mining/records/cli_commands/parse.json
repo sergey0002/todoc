@@ -56,6 +56,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "auto",
+          "kilo-export",
+          "jsonl",
+          "md"
+        ],
         "required": false,
         "multiple": false,
         "default": "auto",
@@ -103,7 +109,7 @@
     ],
     "help": "Normalize one session into out/<session>/: session.json, steps.jsonl, session.md.",
     "deprecated": false,
-    "sha256": "sha256:3a0f73a3084c182c7a8ddeb44313c7a7da91b0886bf28ca035db509e5e99592c"
+    "sha256": "sha256:08710a01b15f8d1f6a61331dfee2ff7ab30bfe48e64f4a0b93f9cb523360c224"
   },
   "purpose": null,
   "examples": [],

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-context-pack-flow",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_context_pack_flow.py",
+  "facts": {
+    "path": "tests/unit/test_demo_context_pack_flow.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-agent-flows"
+    ],
+    "sha256": "sha256:0f36d7252ecb91ee4628109509a450ac30944195f2d825ffb00dc505fe049ab0"
+  },
+  "relations": []
+}

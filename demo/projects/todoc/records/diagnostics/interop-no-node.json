@@ -7,13 +7,13 @@
   "facts": {
     "code": "interop.no_node",
     "family": "interop",
-    "hint": null,
+    "hint": "Ребро флоу ссылается на узел, которого нет в дереве. Исправьте tree.edges или добавьте узел.",
     "skills": [],
     "docs": [],
     "emitted_in": [
       "src/todoc/application/interop.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
   "cause": "Узел, на который ссылается утверждение, отсутствует в дереве флоу.",
   "fix": "Сверьте id узла с `docs flow render` и исправьте ссылку.",

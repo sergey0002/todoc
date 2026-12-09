@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "type_id": "explanation",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Объяснение для пользователя (Diátaxis: explanation): зачем и почему устроена идея или часть системы — принцип, модель, компромиссы, связь с другими понятиями. Читается для понимания, а не для действия. Живёт в user/explanation/. НЕ применять: для пошаговой инструкции (guide, рецепт howto), для справки по командам и полям (reference), для описания текущей реализации со сверкой с кодом (state_doc), для решения с альтернативами (adr), для учебного пути (tutorial).",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Связанные тексты"
+  ],
+  "allowed_statuses": [
+    "active",
+    "deprecated"
+  ],
+  "prompts": {
+    "read": "prompts/read.md",
+    "create": "prompts/create.md",
+    "edit": "prompts/edit.md",
+    "delete": "prompts/delete.md"
+  }
+}

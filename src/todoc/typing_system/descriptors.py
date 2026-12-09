@@ -107,7 +107,8 @@ class TypeRegistry:
 #: ``check-config`` instead of being silently ignored: a configuration that
 #: quietly accepts a rule it never enforces is worse than one that refuses it.
 KIND_FIELDS: dict[str, set[str]] = {
-    "dir_type": {"schema_version", "type_id", "version", "kind", "description", "flows"},
+    "dir_type": {"schema_version", "type_id", "version", "kind", "description", "flows",
+                 "allowed_doc_types"},
     "doc_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                  "template", "prompts", "required_sections", "section_rules",
                  "any_of_sections", "schema", "allowed_statuses", "status_phases", "status_basis",
@@ -293,6 +294,14 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
             isinstance(item, str) and FLOW_REF_RE.fullmatch(item) for item in flows)):
         out.append({"code": "config.invalid_schema", "path": rel_config,
                     "message": "flows must be a list of agent_flow record ids (agent_flow:<slug>)."})
+    allowed_doc_types = descriptor.get("allowed_doc_types")
+    if allowed_doc_types is not None and (
+            not isinstance(allowed_doc_types, list)
+            or not all(isinstance(s, str) and s.strip() for s in allowed_doc_types)
+            or len(set(allowed_doc_types)) != len(allowed_doc_types)):
+        # A type not yet in the registry is fine: a fresh dataset names layer types the user creates later.
+        out.append({"code": "config.invalid_schema", "path": rel_config,
+                    "message": "allowed_doc_types must be a list of distinct non-empty doc_type ids."})
     allowed_statuses = descriptor.get("allowed_statuses")
     if allowed_statuses is not None:
         if (not isinstance(allowed_statuses, list) or not allowed_statuses

@@ -6,16 +6,19 @@ lang: ru
 status: deferred
 repo_source: "docs/plan/mcp-adapter.after.md"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [plan, after-plan, адаптер, after]
 ---
 
 # Перспектива (НЕ сейчас): MCP-адаптер (tools + resources + prompts)
 
+> **Сверка 2026-12-09.** Не начато: MCP-сервера в `src/todoc` нет; Python-плоскость реализована
+> отдельно ([ADR-0019](../../adr/0019-python-sdk-plane.md)).
+
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** MCP вставится поверх application-слоя без второго API с собственной семантикой, по лучшим традициям построения MCP.
 **Версия:** 0.2 (обогащено 24 ноября 2026 по корневому гайду MCP, research MCP/CLI, гайдам CLI/Markdown и аудиту Skills).
 **Дата:** 24 ноября 2026 года.
-**Связанные документы:** [`implementation-plan.md`](../implementation-plan.md) §2 (порты E8/E10), §4 Этап 0.5/5–7, §6, §16 (традиции MCP и хранилища памяти); [`constitution.md`](../constitution.md) §6.11, FR-10, S11, C21; [`competitive-analysis.md`](../competitive-analysis.md) §4.2 (QMD, mdkb, Basic Memory MCP), §5.2/5.3/5.6, §6 C21.
+**Связанные документы:** [`implementation-plan.md`](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) §2 (порты E8/E10), §4 Этап 0.5/5–7, §6, §16 (традиции MCP и хранилища памяти); [`constitution.md`](../../constitution/constitution.md) §6.11, FR-10, S11, C21; [`competitive-analysis.md`](../../.research/competitive-analysis.md) §4.2 (QMD, mdkb, Basic Memory MCP), §5.2/5.3/5.6, §6 C21.
 **Источники традиций (корень репозитория):** `docs/guides/mcp-for-agents.md` (постулаты 1–26, часть II — вызов агентом, часть III — оценка + pre-release чек-лист; редакция MCP **2026-07-28**), `docs/research/mcp-cli-agents.md` (§1–§13), `docs/guides/cli-for-agents.md` (постулаты 23–26 — поиск, выбор поверхности, входы, выходные поля), `docs/guides/markdown-knowledge-for-agents.md` (§VII процедуры ingest/query/write/lint, §VIII ступени поиска, §X trust/authority/freshness/access, §XI протокол benchmark-а, §XIII Python CLI-каталог), `docs/research/knowledge-base-comparative-audit.md` (§5 coverage matrix, §6 рекомендации 1–9).
 
 > **Как читать.** Слова **MUST / SHOULD / MAY** — нормативные. **[STD]** — требование спецификации MCP 2026-07-28; **[GUIDE]** — рекомендация гайдов/OWASP/Anthropic/OpenAI; **[ЭВРИСТИКА]** — гипотеза для измерения на целевых клиентах/моделях. MCP — официальный протокол, но не RFC IETF; JSON-RPC 2.0 и JSON Schema 2020-12 — самостоятельные спецификации. Количество tools, форма `--json`-подобных wrappers, размер ответа и проценты экономии токенов — **не нормы MCP**.
@@ -69,7 +72,7 @@ MCP tool — интерфейс к полезной операции, а не с
 3. **MCP 2026-07-28 stateless:** старые ожидания о `initialize`/сессиях нельзя переносить автоматически. Совместимость с прежними редакциями — явный выбор и тесты. Без этого — риск несовместимости с клиентами/SDK.
 4. **Нужен eval на слабейшей модели** (guide MCP III): ясные схемы снижают риск ошибок, но не дают гарантии безошибочности. MCP без eval — недоказанная поверхность.
 
-> **Последовательность по плоскостям (обновлено 2026-11-28).** Плоскости строятся снизу вверх по одному application-слою (`P11`): сначала стабильный CLI (рефакторинг, `docs/refactoring-cli/`), затем публичный Python Agent API `todoc.sdk` по стандарту PTC ([`docs/refactoring-cli/17-python-agent-api-ptc.md`](../../archive/refactoring-cli/17-python-agent-api-ptc.md), Этап 17), и только после этого — MCP Code Mode. При появлении `todoc.sdk` MCP Code Mode сводится к **3 компактных инструментам** (`todoc_api_stub` / `todoc_run_readonly` / `todoc_apply_batch_plan`) вместо десятков разрозненных схем.
+> **Последовательность по плоскостям (обновлено 2026-11-28).** Плоскости строятся снизу вверх по одному application-слою (`P11`): сначала стабильный CLI (рефакторинг, `docs/refactoring-cli/`), затем публичный Python Agent API `todoc.sdk` по стандарту PTC ([`docs/refactoring-cli/17-python-agent-api-ptc.md`](../../adr/0019-python-sdk-plane.md), Этап 17), и только после этого — MCP Code Mode. При появлении `todoc.sdk` MCP Code Mode сводится к **3 компактных инструментам** (`todoc_api_stub` / `todoc_run_readonly` / `todoc_apply_batch_plan`) вместо десятков разрозненных схем.
 
 ## 3. Лучшие традиции MCP: правила M1–M26 (нормативные для `todoc`)
 

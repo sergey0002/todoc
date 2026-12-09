@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-agent-impact",
+  "entity_type": "term",
+  "title": "agent_impact",
+  "term_type": "concept",
+  "definition": "Поле баг-репорта о влиянии дефекта на агента: none, friction (понадобились повторные вызовы или обходной путь), token_overrun (лишний расход токенов).",
+  "aliases": [
+    "friction",
+    "token_overrun"
+  ],
+  "source_path": "projects/core/glossary/agent-impact.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

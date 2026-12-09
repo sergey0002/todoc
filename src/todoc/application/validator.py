@@ -13,7 +13,7 @@ from todoc.adapters.filesystem.scanner import HARD_EXCLUDE_DIRS, ScannedFile, is
 from todoc.adapters.formats.csvfmt import parse_csv
 from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
-from todoc.adapters.formats.markdown import (doc_from_payload, doc_to_payload, parse_markdown,
+from todoc.adapters.formats.markdown import (body_text, doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
 from todoc.application.project_scope import scoped_link_candidates
 from todoc.domain.projects import project_relative
@@ -85,6 +85,18 @@ def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
             if path not in candidates:
                 candidates.append(path)
     return candidates if source_path is None else scoped_link_candidates(source_path, candidates)
+
+
+def prefer_markdown(target: str, candidates: list[str]) -> list[str]:
+    """A short link without an extension means its one Markdown candidate over record twins (BUG-127).
+
+    ``[[agent-contract]]`` with ``…/agent-contract.md`` and ``records/documents/agent-contract.json``
+    is the document; two Markdown candidates stay ambiguous, and ``[[x.json]]`` keeps its meaning.
+    """
+    if len(candidates) < 2 or PurePosixPath(target).suffix in (".md", ".json", ".csv"):
+        return candidates
+    markdown = [path for path in candidates if path.endswith(".md")]
+    return markdown if len(markdown) == 1 else candidates
 
 
 #: Flat skill package roots; their files may link into ignored scripts/references.
@@ -166,6 +178,14 @@ def _markdown_doc(cache: ParseCache, scanned: ScannedFile) -> Any:
         return doc_from_payload(cached)
     except (KeyError, IndexError, TypeError, ValueError):
         return None
+
+
+#: Markdown kinds whose body length goes to ``doc_info[path]["body_chars"]`` (``context.too_long``) and whose
+#: template hint lines go to ``doc_info[path]["placeholder_lines"]`` (``context.placeholder``).
+#: Only these: the parse cache keeps no text, so the length costs a file read.
+BODY_CHARS_DOC_TYPES = frozenset({"task_context"})
+#: Start of a template hint left in the text (``context.placeholder``); templates write ``<!-- ЗАПОЛНИ: … -->``.
+PLACEHOLDER_MARK = "<!-- ЗАПОЛНИ"
 
 
 def _read_validation_text(root: Path, scanned: ScannedFile, verify: bool,
@@ -779,13 +799,19 @@ def validate_dataset(
                 for heading in headings
             ],
         }
+        if fmt == "markdown" and doc_type in BODY_CHARS_DOC_TYPES:
+            # An unreadable file counts as empty: file.unreadable already reports it.
+            body_source = _read_validation_text(root, scanned, verify_sources, overlay) or ""
+            doc_info[scanned.rel_path]["body_chars"] = len(body_text(body_source).strip())
+            doc_info[scanned.rel_path]["placeholder_lines"] = [
+                number for number, line in enumerate(body_source.splitlines(), 1) if PLACEHOLDER_MARK in line]
 
     # Record validation: JSON files with record_id/entity_type.
     records = _validate_records(dataset_id, root, scanned_files, doc_info, dataset, registry)
     diags.extend(_check_link_targets(dataset_id, scanned_files, parsed_docs, records[1], all_paths, overlay))
     diags.extend(_check_source_anchors(dataset_id, root, records[1], parsed_docs, all_paths, overlay))
     diags.extend(records[0])
-    diags.extend(_agent_flow_diagnostics(dataset_id, root, dataset, registry, records[1]))
+    diags.extend(_agent_flow_diagnostics(dataset_id, root, dataset, registry, records[1], doc_info))
     diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_layout_diagnostics(dataset_id, root, dataset, ignore_matcher=ignore_matcher))
@@ -859,8 +885,30 @@ def _folder_configs_diagnostics(dataset_id: str, root: Path, *, ignore_matcher: 
     return out
 
 
+def flow_roles(doc_info: dict[str, dict[str, Any]]) -> dict[str, dict[str, str]]:
+    """``project -> role name -> mode`` of ``agent_role`` documents in ``harness/agents/`` (``""`` — a flat dataset)."""
+    roles: dict[str, dict[str, str]] = {}
+    for path, info in doc_info.items():
+        if info.get("doc_type") != "agent_role":
+            continue
+        rel = PurePosixPath(path)
+        parent = rel.parent.parts
+        if parent[-2:] != ("harness", "agents"):
+            continue
+        if len(parent) == 4 and parent[0] == "projects":
+            project = parent[1]
+        elif len(parent) == 2:
+            project = ""
+        else:
+            continue
+        mode = (info.get("front_matter") or {}).get("mode")
+        roles.setdefault(project, {})[rel.stem] = mode if isinstance(mode, str) else ""
+    return roles
+
+
 def _agent_flow_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any], registry: Any,
-                            records: list[dict[str, Any]]) -> list[Diagnostic]:
+                            records: list[dict[str, Any]],
+                            doc_info: dict[str, dict[str, Any]] | None = None) -> list[Diagnostic]:
     """Cross-record checks of agent flows (plan agent-flows §4.2).
 
     Subflow targets and step skills of every ``agent_flow`` record, and the
@@ -868,7 +916,7 @@ def _agent_flow_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any]
     Skills are looked up in ``skills/`` and, in a projects dataset, in every
     project vault.
     """
-    from todoc.application.agent_flows import AGENT_FLOW_TYPE, declared_flows, reference_findings
+    from todoc.application.agent_flows import AGENT_FLOW_TYPE, agent_findings, declared_flows, reference_findings
     from todoc.application.project_scope import dataset_layout, list_projects
     from todoc.application.skills import project_vault
     from todoc.typing_system.descriptors import type_kind_dir
@@ -886,7 +934,8 @@ def _agent_flow_diagnostics(dataset_id: str, root: Path, dataset: dict[str, Any]
 
     out = [_diag(dataset_id, path, finding["code"], finding["message"], severity=finding["severity"],
                  location={**finding["location"], "entity_type": AGENT_FLOW_TYPE})
-           for path, finding in reference_findings(records, skill_exists)]
+           for path, finding in [*reference_findings(records, skill_exists),
+                                 *agent_findings(records, flow_roles(doc_info or {}))]]
     flows = {r["record_id"] for r in records if r.get("entity_type") == AGENT_FLOW_TYPE}
     descriptors = []
     for kind, attr in (("dir_type", "dir_types"), ("doc_type", "doc_types"), ("entity_type", "entity_types")):

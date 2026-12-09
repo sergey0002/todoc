@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-containment",
+  "entity_type": "term",
+  "title": "Проверка области (containment)",
+  "term_type": "concept",
+  "definition": "Проверка, что путь файловой операции лежит внутри DATA_ROOT (или явно разрешённой внешней цели); выход за пределы отклоняется до записи.",
+  "aliases": [
+    "containment",
+    "within_root"
+  ],
+  "source_path": "projects/core/glossary/containment.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/application/policy.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

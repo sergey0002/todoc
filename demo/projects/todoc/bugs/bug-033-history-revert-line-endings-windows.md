@@ -4,7 +4,7 @@ title: "BUG-033: History revert не сохраняет line endings (CRLF на 
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [bugs, bug-report, history, line-endings]
 bug_id: BUG-033
 status: fixed

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.move"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts@sha256:f513b26e49a9f4385f0981a26c860923606df7eafc44bd120ea2d12786435e28"]
+derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts@sha256:906cfb2432cb6f63f7c0c0a1152c0a9121fbb4ea886f3f9e358da876e2481ac9"]
 ---
 
 # Модуль `todoc.application.move`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 
 Перенос одного документа по схеме review-first: проверка путей, план, предпросмотр, применение под блокировкой.
 
-Файл `src/todoc/application/move.py` (строк кода: 303), слой `application`.
+Файл `src/todoc/application/move.py` (строк кода: 307), слой `application`.
 
 ## Устройство
 
@@ -41,7 +41,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 - `commit_files` — Compatible move facade; caller owns move-lock, shared helper owns history.
 - `apply_move`
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.source_commit`](../../code/application/source-commit.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.service`](../../code/root/service.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.source_commit`](../../code/application/source-commit.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.service`](../../code/root/service.md).
 
 ## Инварианты
 
@@ -51,7 +51,8 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 
 ## Подводные камни
 
-- Любая ошибка `validate` в датасете (даже битая ссылка) блокирует перенос — `move.baseline_invalid`.
+- Любая ошибка `validate` в датасете (даже битая ссылка) блокирует перенос — `move.baseline_invalid`; исключение — `folder.doc_type_not_allowed` (`placement.blocking_errors`, AD-24): предпросмотр показывает её предупреждением с подсказкой.
+- Цель в папке с точкой в начале имени (`.research/`) отказывает `move.path_invalid` — [BUG-132](../../bugs/bug-132-docs-move-refuses-dot-folder.md).
 - Перенос только сменой регистра — `move.case_only_rename`; смена расширения — `move.extension_mismatch`.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
@@ -63,5 +64,5 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 - Запись: [`code_module:todoc-application-move`](../../records/code_modules/application-move.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-move-folderize`](../../records/capabilities/todoc-move-folderize.json), спека — [move-folderize](../../specs/move-folderize/spec.md).
 - Используется в: [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.cli`](../../code/root/cli.md).
-- Тесты: `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_interop.py`, `tests/cli/test_cli_queues.py`, `tests/unit/test_folderize.py`, `tests/unit/test_history_move.py`, `tests/unit/test_move.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_overlay.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_source_commit.py`.
+- Тесты: `tests/cli/test_cli_docs_move.py`, `tests/cli/test_cli_queues.py`, `tests/unit/test_folderize.py`, `tests/unit/test_history_move.py`, `tests/unit/test_move.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_overlay.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_source_commit.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

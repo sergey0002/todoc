@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, direct-edit, sync, rules, prompts, git, guidance]
 related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[sqlite-storage-drivers]]", "[[documentation-system]]", "[[action-logging]]", "[[docs-move]]", "[[constitution.md]]"]
 ---
@@ -128,7 +128,7 @@ todoc sync --root KB <path> --if-hash sha256:...
 
 ## Связанные документы
 
-- [Конституция `todoc` (`P1` файлы — истина, `P6` review-first, `P15` поле `guidance`, `FR-12.1` Git)](../../plan/constitution.md)
+- [Конституция `todoc` (`P1` файлы — истина, `P6` review-first, `P15` поле `guidance`, `FR-12.1` Git)](../../constitution/constitution.md)
 - [Контракт CLI для агента (`notes/agent-contract.md`)](../../references/agent-contract.md)
 - [Идея: система документирования кодовой базы через агента (git-дифы → черновики `todoc`)](documentation-system.md)
 - [Идея: самодокументируемое поле `guidance` для моделей и переключаемый каталог подсказок (`P15`)](cli-model-guidance-and-hint-catalog.md)

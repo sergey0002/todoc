@@ -4,7 +4,7 @@ title: "Экспорт во внешние форматы"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "interop", "exports"]
@@ -37,35 +37,35 @@ todoc interop export --root demo --kind rasa --output json
 # expect: nlu
 ```
 
-3. Сохраните экспорт документом. Путь — только внутри `exports/` или
-   `projects/<slug>/exports/`; документ получает `derived_from` на поля записи-источника,
-   поэтому `todoc stale` заметит, что запись изменилась:
+3. Нужен файл — укажите `--write` с путём **вне базы знаний** (относительный путь считается от
+   текущего каталога). Без `--apply` команда только показывает предпросмотр с `plan_hash`:
 
 ```bash doctest
-todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write projects/shop-demo/exports/dmn-no-funds-v1.md --output json
+todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write /tmp/todoc-dmn-no-funds-v1.dmn --output json
 # expect: "plan_hash"
 ```
 
-4. Примените с `plan_hash` предпросмотра. Перезаписать можно только сгенерированный
-   файл (с `derived_from`) — ручной документ команда не тронет:
+4. Примените с `plan_hash` предпросмотра. В файл ляжет сырой артефакт — тот же текст, что в
+   `data.result.artifact`; существующий файл перезаписывается, только если не менялся после
+   предпросмотра:
 
 ```bash doctest
-hash=$(todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write projects/shop-demo/exports/dmn-no-funds-v1.md --output json | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['result']['plan_hash'])")
-todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write projects/shop-demo/exports/dmn-no-funds-v1.md --apply --if-hash "$hash" --output json
-todoc stale --root demo --project shop-demo --output json
+hash=$(todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write /tmp/todoc-dmn-no-funds-v1.dmn --output json | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['result']['plan_hash'])")
+todoc interop export --root demo --kind dmn --id rule:no-funds-v1 --write /tmp/todoc-dmn-no-funds-v1.dmn --apply --if-hash "$hash" --output json
+head -c 60 /tmp/todoc-dmn-no-funds-v1.dmn
 # expect: "applied": true
-# expect: "stale": 0
+# expect: <\?xml
 ```
 
 ## Проверка
 
-`stale --project <slug>` — 0; в front matter экспорта `derived_from` указывает на
-`records/rules/…json#/…` с хэшами.
+Файл начинается с артефакта (`<?xml` у DMN, `{` у ASL, `version:` у Rasa), без front matter;
+в базе знаний новых документов нет — выгрузки в ней не хранятся.
 
 ## Подводные камни
 
-- `interop.write_outside_exports` — путь вне `exports/`; в раскладке projects
-  используйте `projects/<slug>/exports/` (до BUG-105 принимался только корневой).
-- `interop.target_not_derived` — по пути лежит ручной документ.
+- `interop.write_inside_dataset` — путь `--write` внутри базы знаний: уберите `--write`
+  (текст придёт в ответе) или укажите файл вне базы, например `/tmp/<имя>`.
+- `write.hash_mismatch` — файл изменился после предпросмотра: повторите предпросмотр.
 - `interop.wrong_entity_type` — `dmn` ждёт запись `rule`, `asl` — `flow`.
 - `interop export` флага `--project` не принимает: запись ищется по всему датасету.

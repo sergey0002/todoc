@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-config-types
 title: "Состояние: конфигурация и типовая система"
 doc_type: state_doc
@@ -25,11 +25,38 @@ tags: [state, as-is, конфигурация, состояние]
 
 `type.json` описывает `type_id`, разновидность, версию и параметры типа; новые типы создаются через `todoc types create --kind ... --id <snake_case>` с именами из 1–2 слов в `snake_case` (`^[a-z][a-z0-9]*(?:_[a-z0-9]+)?$`), а существующие двусловные дефисные идентификаторы продолжают работать с предупреждением `config.legacy_type_id`. В демо все 21 прежних дефисных типа переименованы в `snake_case` (`bug-report` → `bug_report`, `agent-skill` → `agent_skill` и т.д.; 2026-11-29), `check-config` — 0 предупреждений; значения тегов и `category` карточек конкурентов остались дефисными — это не идентификаторы типов. `plan portfolio` сопоставляет дефисное и `snake_case` написание типа (`after-plan` = `after_plan`). Имена `state` и `archive` входят в `RESERVED_DIR_TYPES` (`**/state` и `**/archive`), а для срезов фактического состояния зарегистрирован `doc_type: state_doc`. Дополнительные файлы могут задавать схему, шаблон и CRUD-промпты. Тип документа вычисляется по правилам и текущим данным. Явное поле `doc_type` участвует в маршрутизации при соответствующем правиле. `explain-path` показывает назначенный тип, источник решения и совпавшее правило `.todocignore` (`todoc ignore check` проверяет конкретные пути). `types list/show/prompt/guide/create` читают и пополняют реестр и ассеты. `types metadata` показывает нарушения общей схемы среди управляемых документов и пригоден для предпросмотра миграции.
 
-`allowed_statuses` в `type.json` документа задаёт закрытый набор статусов: `validate` отклоняет иное значение кодом `docs.status_not_allowed`, `docs status --set` и `docs new --attributes-file` — до записи. `docs status` принимает несколько `--id`: все документы и допустимость статуса проверяются до первой записи, а ответ получает список `items` (`id`, `status`, хэши) и общий `plan_hash`; с одним `--id` форма ответа прежняя. Необязательный `status_phases` отображает эти статусы на общие фазы `open`, `deferred`, `done`, `dropped`, чтобы типы с разными словами для статуса сравнивались одной выборкой (BUG-069). Ключи — подмножество `allowed_statuses`, без `allowed_statuses` ключ запрещён; нарушения дают `config.invalid_schema` в `check-config`. Неотображённый или отсутствующий статус имеет фазу `unknown`: тип не даёт сравнимого ответа, это не значит «не сделано». Функция чтения — `status_phase()` в `src/todoc/typing_system/descriptors.py`. В демо фазы заданы у `plan`, `idea` и `after_plan`; у `after_plan` статус по умолчанию `deferred`.
+`allowed_statuses` в `type.json` документа задаёт закрытый набор статусов: `validate` отклоняет иное значение кодом `docs.status_not_allowed`, `docs status --set` и `docs new --attributes-file` — до записи. `docs status` принимает несколько `--id`: все документы и допустимость статуса проверяются до первой записи, а ответ получает список `items` (`id`, `status`, хэши) и общий `plan_hash`; с одним `--id` форма ответа прежняя. Необязательный `status_phases` отображает эти статусы на общие фазы `open`, `deferred`, `done`, `dropped`, чтобы типы с разными словами для статуса сравнивались одной выборкой (BUG-069). В демо фазы и `status_basis: true` заданы у `idea`, `plan`, `after_plan`, `roadmap` и `note` (`demo/.todoc/doc_types/*/type.json`). Ключи — подмножество `allowed_statuses`, без `allowed_statuses` ключ запрещён; нарушения дают `config.invalid_schema` в `check-config`. Неотображённый или отсутствующий статус имеет фазу `unknown`: тип не даёт сравнимого ответа, это не значит «не сделано». Функция чтения — `status_phase()` в `src/todoc/typing_system/descriptors.py`. В демо фазы заданы у `plan`, `idea` и `after_plan`; у `after_plan` статус по умолчанию `deferred`.
 
 Необязательный `toggle_field` у `entity_type` называет булево поле записи, которое её выключает: запись с этим полем, равным `false`, скрыта в `records list|query` и `flows tree` без `--include-disabled`/`--disabled-only` (план toggleable-rules). Поле должно быть в схеме типа с `"type": "boolean"`, иначе `check-config` даёт `config.invalid_schema`; у `doc_type` ключа нет (`config.unknown_field`). В пакете и демо `agent_flow` объявляет `"toggle_field": "enabled"`.
 
 Необязательный `status_basis` (DESIGN-Q01, вариант «б») требует записанного основания у терминальных статусов: `true` — статусы, отображённые на фазы `done` и `dropped` (нужен `status_phases`), или явный список статусов (так у `entity_type`, где фаз нет). Основание — поле `status_basis` во front matter или в записи: одна строка, дословная фраза пользователя или ссылка на решение. `docs status` и `records status` пишут его через `--basis "<фраза>"`; смена статуса без `--basis` убирает прежнее основание, повтор того же статуса — сохраняет. Движок смену не блокирует (конституция G1, вопрос Q14): терминальный статус без основания проходит, но ответ команды и `validate` дают предупреждение `status.basis_missing`. Если схема записи закрыта (`additionalProperties: false`) и не объявляет поле, `records status --basis` отказывает `records.status_basis_unsupported`. Форму ключа проверяет `check-config` (`config.invalid_schema`). В демо `status_basis: true` у `plan`, `idea`, `after_plan`, `roadmap`, у `task` — `["done", "cancelled"]`; закрытым до 2026-12-03 документам и задачам основание проставлено одной служебной фразой.
+
+## Размещение документов по видам папок
+
+Необязательный `allowed_doc_types` в `type.json` вида папки (`dir_type`) — список видов документов, которые в такую папку кладут. `sync` и `validate` сверяют объявленный в шапке `doc_type` каждого Markdown-документа со списком вида его папки и дают ошибку `folder.doc_type_not_allowed` с командой переноса `docs move … --preview` в ближайшую подходящую папку того же проекта (`suggested_fixes`). Это проверка, а не запрет (решение владельца П1, AD-24): `docs new` и `docs move` показывают то же предупреждением в предпросмотре и не отказывают, писатели, которые отказывают по ошибкам датасета (`docs move`, `folderize`, `project migrate-flat`), эту ошибку не считают, а гейт требует 0. Не проверяются: вид, назначенный правилом папки (он меняется вместе с папкой), JSON-записи, архив и папки, у вида которых нет списка. Код — `src/todoc/application/placement.py`; `explain-path` отдаёт `allowed_doc_types` папки (`null` — без ограничений).
+
+`RESERVED_DIR_TYPES` (`src/todoc/typing_system/resolver.py`) назначает вид по имени папки на любой глубине: `.research` → `research`, `architecture`, `constitution`, `harness`, `glossary`, `plan`, `state`, `archive`, `ideas` → `idea`, `audits` → `audit`, `notes`, `contexts` (правило `default-contexts`, `src/todoc/config.py`). `init` пишет описатели и правила `reserved-*` для них, а в описатели `idea`, `plan`, `state`, `notes`, `research`, `audit` — `allowed_doc_types` из `DEFAULT_ALLOWED_DOC_TYPES` (`src/todoc/config.py`):
+
+| Вид папки | `allowed_doc_types` |
+|---|---|
+| `idea` | `idea` |
+| `plan` | `plan`, `after_plan`, `roadmap` |
+| `state` | `state_doc`, `spec_doc`, `architecture_doc` |
+| `notes` | `note` |
+| `research` | `research_report`, `research_note`, `competitive_analysis` |
+| `audit` | `audit_report` |
+| `contexts` | `task_context` |
+
+В демо те же списки заданы в `demo/.todoc/dir_types/*/type.json`; `audits/` назначается правилом `demo-dir-audits`.
+
+**Папка плана и роли (волна 18).** Правило папки может сопоставляться по виду её главного файла: `match: {"kind": "directory", "main_doc_type": "<вид>"}` срабатывает, когда в папке лежит одноимённый файл `<папка>/<имя папки>.md` этого вида (специфичность 150 — выше точного имени папки, ниже шапки; не строка или неизвестный вид — правило молча не срабатывает). `init` пишет три правила: `default-plan-folder` (главный файл — `plan` → вид `plan_folder`), `default-tasks` (папка `tasks` → `tasks`), `default-agents` (`**/harness/agents` → `agents`); вид снимается, если главный файл переименован или перестал быть планом. Разрешённые виды:
+
+| Вид папки | `allowed_doc_types` |
+|---|---|
+| `plan_folder` | `plan`, `task_context`, `research_report`, `audit_report`, `note` |
+| `agents` | `agent_role` |
+
+В демо добавлены виды документов `task_context` (контекст-пакет; с волны 19 — версия 0.2: прикрепляется полем `subject` — списком id документов и записей — или полем `plan` в папке плана, шапка `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`, бланк из одиннадцати разделов; проверки `context.subject_unresolved`, `context.placeholder`, `context.too_long` — длина текста до `budget`, по умолчанию 8000 символов, — и `context.anchor_unhashed`; вне папки плана пакеты лежат в `contexts/` — тип папки `contexts`) и `agent_role` (роль субагента; обязательны `description`, `mode` из `primary|subagent|all`, `model_class` из `smart|cheap|free`; необязательны `temperature`, `steps`, `permission_edit`, `permission_bash`, `permission_task`, `skills`, `flow_steps` вида `agent_flow:<id>#<узел>` — вложенный `permission` Kilo записывается тремя плоскими ключами, потому что шапка Markdown не держит словарей). Вид записи `task` поднят до 0.2 (поля — в [08](08-records-and-relations.md)).
 
 ## Изменяемый контракт документов
 

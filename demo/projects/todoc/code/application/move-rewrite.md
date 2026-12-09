@@ -4,11 +4,11 @@ title: "Модуль todoc.application.move_rewrite"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.json#/facts@sha256:4222a010221416d080f526b20bb42e277bfb594b5f695b7fd52a36b14d71c23a"]
+derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.json#/facts@sha256:be2961e968b6d2e44950c56ba9ee59aebc72be232ee724d418b723ff561b58ec"]
 ---
 
 # Модуль `todoc.application.move_rewrite`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 
 Чистые побайтовые преобразования при переносе: идентичность, ссылки, атрибуты и `derived_from` во всём корпусе.
 
-Файл `src/todoc/application/move_rewrite.py` (строк кода: 254), слой `application`.
+Файл `src/todoc/application/move_rewrite.py` (строк кода: 268), слой `application`.
 
 ## Устройство
 
@@ -26,6 +26,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 - `set_metadata` — Set one YAML-lite field; preserve body and every other line verbatim.
 - `rewrite_identity`
 - `warning`
+- `wikilink_indexes` — Basename indexes of the corpus before and after the move: built once per move, not per file.
 - `rewrite_links`
 - `rewrite_attributes`
 - `rewrite_dependencies`
@@ -38,10 +39,12 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 
 - Меняются только затронутые строки; остальной текст сохраняется дословно.
 - Неоднозначные wikilinks не переписываются молча — предупреждение `move.wikilink_ambiguous`.
+- Короткая вики-ссылка без расширения с одним Markdown-кандидатом и записью-двойником `records/documents/<stem>.json` ведёт на документ (`prefer_markdown`, BUG-127); отказ `move.wikilink_ambiguous` называет файл, ссылку и кандидатов.
 
 ## Подводные камни
 
 - Перенос может сбросить подтверждения устаревания — `move.ack_invalidated`.
+- Индексы имён для вики-ссылок строятся один раз на перенос (`wikilink_indexes` в `rewrite_corpus`); файл, где нет основы имени источника ни в тексте, ни после `unquote`, не разбирается. Пересчёт индекса на каждый файл делал перенос на демо минутным.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

@@ -3,7 +3,7 @@
   "record_id": "document:constitution",
   "entity_type": "document",
   "title": "Constitution: нормативная конституция todoc",
-  "source_path": "projects/todoc/plan/constitution.md",
+  "source_path": "projects/todoc/constitution/constitution.md",
   "doc_type": "constitution",
   "lang": "ru",
   "origin": "copied",

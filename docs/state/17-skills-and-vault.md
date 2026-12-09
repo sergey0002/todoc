@@ -1,0 +1,70 @@
+# 17. Скилы и хранилище
+
+По умолчанию движок сканирует `skills/` внутри DATA_ROOT. `--vault` указывает другое хранилище внутри корня. Скил определяется наличием `SKILL.md`. Front matter содержит `name` и `description`, рядом могут быть каталоги `references/`, `scripts/` и `assets/`. Разделы могут задавать заголовок, описание, порядок и алиасы в `.config.json`.
+
+| Команда | Контракт |
+|---|---|
+| `skills tree` | Живой обход без индекса. `--query`, `--within`, `--depth`, `--limit`, `--cursor` и проекции. Доступны `tree` и `flat`, неизвестный вид даёт fallback к дереву |
+| `skills read --path P` | Проверенное содержимое `data.result.content`. Поддерживает `--line-range`, Unicode-бюджет и `--mode auto\|compact\|guided`: `guided` доклеивает `references/worked-example.md` скила через `\n\n---\n\n` до применения бюджета (`guided_example_included: true`); у скила без образца, с `--line-range` и в `auto`/`compact` отдаётся только `SKILL.md`. Без `--mode` берётся ключ стейта `agent.guidance_mode`, иначе `auto` |
+| `skills attach --to DIR` | Предпросмотр установки диспетчера во внешнюю цель. `--apply` выполняет план, `--force` разрешает обновить существующую цель |
+| `skills import --src PATH --into SECTION` | Предпросмотр импорта. `--apply` копирует выбранный скил, `--adopt` управляет принятием существующего назначения согласно справке |
+
+**Каскад (`--depth`).** Срез (`--within`, мьют, `--query`) и глубина разделены: глубина ограничивает только строки скилов, а разделы глубже неё сворачиваются. Каждая папка дерева в JSON получает каскадный `count` (скилы среза на всех глубинах) и `collapsed`; свёрнут раздел на границе глубины, под которым есть скрытые скилы. В тексте он печатается как `имя/ — title: description (N) ▸`, а `next_actions` содержит до пяти команд `skills tree --within <раздел> --depth 1` в порядке `order`. Поэтому меню хранилища — `skills tree --depth 1` (только разделы), дальше `--within <раздел> --depth 1` до уровня скилов; диспетчер учит именно этой процедуре.
+
+Папка с префиксом `!` скрывает скил и потомков до передачи `--all`. Оглавление сохраняет структурные `id` и `path` при проекции. Для подключения агента устанавливается диспетчер, а навигация по хранилищу происходит через CLI.
+
+## Два хранилища в демо
+
+В демо два независимых хранилища: основное `skills/` и legacy `skill/`. Единого обзора нет; смотрите оба явно:
+
+```
+todoc --root demo skills tree --vault skills --limit 1000
+todoc --root demo skills tree --vault skill --limit 1000
+```
+
+`--vault` принимает ровно один путь внутри DATA_ROOT; `all` не является специальным значением. Legacy `skill/` содержит предупреждения `skills.bad_name`/`skills.empty_description` и сохраняется как историческая копия — новые скилы кладутся в `skills/`. Поле `vault` в ответе различает источники при совпадающих путях.
+
+## Агентные флоу
+
+Скил описывает один приём, а длинный ветвистый процесс (ТРИЗ, подготовка идеи, ресёрч) хранится записью `agent_flow` и проходится по одному шагу: `todoc flows step` отдаёт текущий узел и имя скила этого шага (`props.skill`), так что в контексте одновременно один скил. Единый протокол прохождения — скил `process/flow-runner`; корневые `SKILL.md` (диспетчер) содержат раздел «Agent Flows routing». Предупреждение `agent_flow.skill_missing` в `validate` значит, что скил шага не найден ни в `skills/`, ни в слоях проектов. В демо восемь флоу: `agent_flow:idea-prep` (с вложенным `agent_flow:triz`), `triz`, `brainstorm` (с вложенной подготовкой идеи), `deep-research`, `karpathy-wiki` и сквозной флоу разработки `agent_flow:dev-lifecycle` (идея → план → проверка свежести → задачи в папке плана → выполнение → сверка полноты → закрытие одной фразой пользователя) с подфлоу `agent_flow:plan-audit` и `agent_flow:task-exec`; витрины — `flows/agent/*.md` (`doc_type: agentflow_doc`). Тип `idea` предлагает подготовку идеи, штурм и сквозной флоу, `plan` — `plan-audit` и `task-exec`, `task` — `task-exec`, `research_report` — исследование и сборку вики. Контракт команд — [03. CLI](03-cli-reference.md#агентные-флоу-todoc-flows).
+
+## Реализация
+
+Механика скилов живёт в отделяемом пакете `skill-manager`
+(`packages/skill-manager/`, README там же; версия
+`0.1.0.dev0`, свой CLI `skill-manager`, без зависимости от todoc). todoc
+зависит от него по имени (`skill-manager>=0.1.0.dev0,<0.2` в `pyproject.toml`);
+до публикации в PyPI пакет ставится из клона, а `tools/todoc` добавляет
+`packages/skill-manager/src` в `PYTHONPATH` сам.
+
+`src/todoc/application/skills.py` — адаптер, единственный модуль todoc,
+который импортирует пакет (тест `tests/unit/test_skills_adapter.py`). Пакет
+выполняет сканирование и проверки стандарта, срез и каскад дерева, текстовое
+дерево, проверенное чтение, установку диспетчера и импорт. Адаптер добавляет
+то, что принадлежит todoc: слои проектов (`projects/<slug>/harness/skills`,
+затенение, `disabled_harness`), `.todocignore` и `.config.json` разделов, пути
+от DATA_ROOT, формулы `plan_hash`, форму диагностик с `dataset_id`/`id` и
+перевод ошибок пакета в ошибки todoc с тем же кодом и классом выхода
+(`to_todoc_error`). Front matter читает парсер todoc.
+
+Возможности пакета, которых нет в CLI todoc:
+
+| Возможность пакета | Почему не выставлена в todoc |
+|---|---|
+| lock-файл `.skill-manager/lock.json`, `install --update` (трёхстороннее обновление), `check` | Импорт todoc пишет только копию: служебная папка пакета не появляется в датасете, а обновление установленных скилов — отдельное решение (фаза D плана). |
+| `place` (кандидаты раздела для нового скила) | Размещение в todoc делает агент по `skills tree`; команда добавится вместе с ролями и наборами (фаза D). |
+| `index` (оглавление и блок AGENTS.md) | Оглавление хранилища в todoc — живой `skills tree`; производные файлы пишутся только по явному решению. |
+| `validate --strict`, SARIF, `--format agnix` | `todoc validate` вызывает `validate_vault` пакета (сканер, дубликаты, роли, правила, наборы оценок), `todoc validate --lint` добавляет предупреждения `skills.lint_*`; строгие проверки, SARIF и форма agnix доступны через `skill-manager validate`. |
+| `project` и профиль `.skill-manager/profile.json` (монтирование `copy`/`shim`/`dispatch` в Claude Code, OpenCode, Kilo; видимость `on`/`name-only`/`user-only`/`off`; отчёт о бюджете листинга) | Фаза D плана: пишет нативные файлы харнесов вне датасета; запускается как `skill-manager project --vault demo/skills --target claude`. Обёртка `shim` по умолчанию зовёт `skill-manager read`; для todoc в профиле задаётся `read_command`. |
+| Роли `roles/<name>/ROLE.md`, `role list\|show`, `tree\|router\|read --role`, файлы агентов (`.claude/agents`, `.opencode/agents`, `.kilo/agent`) | Фаза D плана: роли и их проекция — механика скилов; todoc получит `--role` через адаптер, когда понадобится в контракте агента. |
+| `enable\|disable`, `profile`, варианты `variant add\|list\|activate`, `metadata.version` и `source.rev` в `check` | Фаза D плана: состояние хранится в `.skill-manager/profile.json` хранилища; в todoc скил выключают мьютом `!` или `disabled_harness` проекта, а профиль пакета todoc пока не читает. |
+| Правила `rules/<name>/RULE.md`, `rule list\|read`, проекция правил в `project` (`.claude/rules/`, блок `AGENTS.md`, раздел «Rules» агентов) | Фаза D плана (решение 4): todoc читает правила через адаптер, когда понадобится; своего типа `doc_type: rules` не вводит (идея `ideas/toggleable-rules` переформулирована). |
+| `eval show\|export\|import` | Фаза D плана: команды только в CLI пакета; сами наборы `evals/evals.json` и `evals/triggers.json` проверяет и `todoc validate` (`skills.evals_*`), файлы `evals/` переносятся `install` вместе со скилом. |
+| Внешние сканеры из профиля (`scanners`, SARIF) в `install`/`check`, `install --fail-on`, `LockEntry.scans` | Фаза D плана: только в CLI пакета. `todoc skills install` вызывает `plan_install`/`apply_install` без сканеров. |
+
+Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
+`tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо
+(`skills` — 32 скила, 3 раздела, 1 мьют; `skill` — 6) и `validate --all`
+до и после перехода совпали байт в байт.
+
+[Полные опции](cli.md) · [Контракт агента](../../demo/notes/agent-contract.md)

@@ -13,7 +13,8 @@
     "emitted_in": [
       "src/todoc/cli.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": false,
+    "removed": true
   },
   "cause": "`--write` указывает за пределы `exports/` (или `projects/<slug>/exports/`).",
   "fix": "Пишите экспорт в `exports/…` или `projects/<slug>/exports/…`.",

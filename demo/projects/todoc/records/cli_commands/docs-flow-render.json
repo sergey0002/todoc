@@ -38,6 +38,14 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "state",
+          "steps",
+          "table",
+          "mermaid",
+          "lineage",
+          "terms"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -127,7 +135,7 @@
     ],
     "help": "Витрина флоу из записи: state machine, шаги (agent_flow), таблица решений, mermaid, lineage, термины.",
     "deprecated": false,
-    "sha256": "sha256:dc09f0f806735cc1a2e5a1c4d2641437fd459aadcc709c3c00d0e0c30b2efab4"
+    "sha256": "sha256:0b3417a189223358fba21fdac783b766cb1bf340ad3c7617c12d6cd759966085"
   },
   "purpose": "Собрать витрину флоу (state machine, шаги, таблица решений, Mermaid) из записи `flow`/`agent_flow`.",
   "examples": [],

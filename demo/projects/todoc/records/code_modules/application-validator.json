@@ -6,12 +6,14 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/validator.py",
-    "loc": 1162,
-    "sha256": "sha256:8e86ca42cd1b746afb05efd7606641fa8e8c8c73e8dcbb97c0d59adfa2f658d4",
+    "loc": 1211,
+    "sha256": "sha256:91f8cbe1e8515342716f7dad1646e7586771b17d569dbc0bf9da5474b92657cd",
     "public_symbols": [
       "build_mentions",
       "entries_outside_projects",
+      "flow_roles",
       "is_skill_source",
+      "prefer_markdown",
       "skills_lint_diagnostics",
       "stable_id",
       "validate_dataset",
@@ -41,6 +43,7 @@
       "code_module:todoc-typing-system-resolver"
     ],
     "test_files": [
+      "tests/unit/test_agent_flows.py",
       "tests/unit/test_bugfixes_unit.py",
       "tests/unit/test_cli_helpers.py",
       "tests/unit/test_coverage_extra.py",
@@ -48,6 +51,7 @@
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_formats_hardened.py",
       "tests/unit/test_move_guards.py",
+      "tests/unit/test_move_rewrite.py",
       "tests/unit/test_search_write.py",
       "tests/unit/test_status_validation.py",
       "tests/unit/test_tags_catalog.py",

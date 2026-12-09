@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-context-anchor-unhashed",
+  "entity_type": "diagnostic_code",
+  "title": "context.anchor_unhashed",
+  "program": "todoc",
+  "facts": {
+    "code": "context.anchor_unhashed",
+    "family": "context",
+    "hint": "Якорь derived_from контекст-пакета без @sha256:<хэш> (список — в location.anchors): stale не сможет сказать, что источник изменился. Возьмите якорь целиком командой todoc stale --anchor <путь>#<раздел> и замените строку в шапке.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Строка `derived_from` документа вида `task_context` не кончается на `@sha256:<hex>`: `stale` такие якоря молча пропускает, устаревание пакета не будет замечено. Список — `location.anchors`. Предупреждение.",
+  "fix": "Взять якорь командой `todoc stale --anchor <путь>#<раздел>` (или `#/указатель`) и заменить строку в шапке; `todoc context --for` пишет якоря с хэшем сам.",
+  "relations": []
+}

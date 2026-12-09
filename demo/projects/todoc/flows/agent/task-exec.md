@@ -1,14 +1,14 @@
 ---
-id: "doc:projects/todoc/flows/agent/task-exec.md"
+id: doc:projects/todoc/flows/agent/task-exec.md
 title: "Выполнение одной задачи"
 doc_type: agentflow_doc
 lang: ru
 created: 2026-12-03
-updated: 2026-12-06
-derived_from: ["projects/todoc/records/agent_flows/task-exec.json#/states@sha256:972d42230738ce5057f22990ee431bf18cd52533a9b943aab4251b0b56a5f721", "projects/todoc/records/agent_flows/task-exec.json#/outcomes@sha256:e505959b611049722a7151912710bb7d064328862a180424e0d9a16e3b5163d0", "projects/todoc/records/agent_flows/task-exec.json#/tree@sha256:67481f10f84091b96fbd9d79f34f585e5aa8d2829167bbd5ebc212576afc76bb"]
+updated: 2026-12-08
+derived_from: ["projects/todoc/records/agent_flows/task-exec.json#/states@sha256:972d42230738ce5057f22990ee431bf18cd52533a9b943aab4251b0b56a5f721", "projects/todoc/records/agent_flows/task-exec.json#/outcomes@sha256:e505959b611049722a7151912710bb7d064328862a180424e0d9a16e3b5163d0", "projects/todoc/records/agent_flows/task-exec.json#/tree@sha256:84f9315e78d9bad3268625f681c55b49eca9311f45fd4e771dc1eae2cd302b79"]
 ---
 
-<!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id agent_flow:task-exec --write flows/agent/task-exec.md`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; дрейф после правки записи ловит `todoc stale`. -->
+<!-- СГЕНЕРИРОВАНО: `todoc docs flow render --root . --id agent_flow:task-exec --write projects/todoc/flows/agent/task-exec.md`. НЕ ПРАВИТЬ РУКАМИ — правки затрёт следующий рендер; дрейф после правки записи ловит `todoc stale`. -->
 
 # Выполнение одной задачи
 

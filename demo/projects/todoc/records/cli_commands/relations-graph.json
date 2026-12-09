@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 100
+        },
         "required": false,
         "multiple": false,
         "default": 1,
@@ -73,6 +77,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -142,7 +150,7 @@
     ],
     "help": "Browse directed typed relations and source mentions.",
     "deprecated": false,
-    "sha256": "sha256:81f3817c1d42c0f023b4ab09ab1ae5955774ab8c3e96c361dc52506072ae10d5"
+    "sha256": "sha256:d20c87f0a2ff3b0b9decfb9ee8dbe3ed70eb2b6c3cf16d1a364812118de6caa9"
   },
   "purpose": "Просмотреть типизированные связи и упоминания вокруг сущности.",
   "examples": [],

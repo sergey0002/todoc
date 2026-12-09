@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, folderize, folder, config, move, domain, иерархия]
 related: ["[[doc:folder-config-idea]]", "[[docs-move]]", "[[doc:agent-state-idea]]", "[[skills-engine]]", "[[constitution.md]]"]
 ---
@@ -181,7 +181,7 @@ ideas/
 - [Идея: `todoc docs move` — транзакционный перенос документа с автоправкой ссылок и связей](docs-move.md)
 - [Идея: агентский стейт — `state.json` и скоуп текущего проекта](agent-state.md)
 - [Идея: хранилище-движок скилов на `todoc` (паттерн «скил = папка»)](skills-engine.md)
-- [Конституция `todoc` (прогрессивное раскрытие и правила типов)](../../plan/constitution.md)
+- [Конституция `todoc` (прогрессивное раскрытие и правила типов)](../../constitution/constitution.md)
 
 ## Связь с выпуском единого CLI
 

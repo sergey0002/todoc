@@ -12,6 +12,8 @@
       "src/todoc/application/documents.py",
       "src/todoc/application/folder_config.py",
       "src/todoc/application/history.py",
+      "src/todoc/application/placement.py",
+      "src/todoc/application/planning.py",
       "src/todoc/application/queues.py",
       "src/todoc/application/registry.py",
       "src/todoc/application/skills.py",

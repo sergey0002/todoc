@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: команды верхнего уров
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -31,7 +31,7 @@ List changes to a file or one of its sections.
 | `--section` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
-| `--limit` | integer range |  | 50 | — |
+| `--limit` | integer range 1–1000 |  | 50 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | flat | — |
 
@@ -63,9 +63,9 @@ Validate dataset configs before use.
 
 ## `todoc context`
 
-**Назначение:** Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета.
+**Назначение:** Собрать весь контекст задачи (изменение, дельты, файлы, история) одним вызовом в пределах бюджета; с --for — черновик контекст-пакета task_context к объекту (волна 19).
 
-Весь контекст задачи одним вызовом, в пределах бюджета в символах.
+Весь контекст задачи одним вызовом, в пределах бюджета в символах; --for — черновик контекст-пакета.
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
 
@@ -73,8 +73,16 @@ Validate dataset configs before use.
 |---|---|---|---|---|
 | `--change` | text |  | — | — |
 | `--tag` | text |  | — | — |
-| `--budget` | integer range |  | 8000 | — |
+| `--for` | text |  | — | Черновик контекст-пакета к объекту: id документа, путь или id записи (волна 19). |
+| `--purpose` | choice: task\|review\|research\|onboarding\|handoff |  | task | Зачем пакет (с --for). |
+| `--budget` | integer range 1– |  | 8000 | — |
+| `--recipient` | text |  | — | С --for: роль получателя (prepared_for.role); по умолчанию agent задачи или роль по --purpose. |
 | `--with-diff` | boolean |  | — | — |
+| `--write` | boolean |  | — | С --for: создать документ task_context (как docs new). |
+| `--preview` | boolean |  | — | С --write: показать план записи. |
+| `--apply` | boolean |  | — | С --write: записать по плану. |
+| `--if-hash` | text |  | — | С --write --apply: plan_hash из предпросмотра. |
+| `--save-plan` | text |  | — | Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`. |
 
 Запись: `cli_command:todoc-context`.
 
@@ -91,8 +99,8 @@ Validate dataset configs before use.
 | `rev_a` | text |  | — | — |
 | `rev_b` | text |  | — | — |
 | `--path` | text | да | — | — |
-| `--context` | integer range |  | 3 | — |
-| `--budget` | integer range |  | — | — |
+| `--context` | integer range 0– |  | 3 | — |
+| `--budget` | integer range 1– |  | — | — |
 
 Запись: `cli_command:todoc-diff`.
 
@@ -213,7 +221,7 @@ List matching history events in reverse journal order.
 | `--kind` | text |  | — | — |
 | `--since` | text |  | — | — |
 | `--until` | text |  | — | — |
-| `--limit` | integer range |  | 20 | — |
+| `--limit` | integer range 1–1000 |  | 20 | — |
 | `--cursor` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
@@ -264,7 +272,7 @@ Deterministic traversal without writing indexes.
 |---|---|---|---|---|
 | `rev` | text |  | — | — |
 | `--path` | text | да | — | — |
-| `--budget` | integer range |  | — | — |
+| `--budget` | integer range 1– |  | — | — |
 
 Запись: `cli_command:todoc-show`.
 
@@ -359,7 +367,7 @@ List journal events and fact intervals in chronological order.
 |---|---|---|---|---|
 | `--as-of` | text |  | — | Состояние на этот момент (ISO-8601). |
 | `--path` | text |  | — | Только события и факты этого файла. |
-| `--limit` | integer range |  | 200 | — |
+| `--limit` | integer range 0–1000 |  | 200 | — |
 | `--cursor` | text |  | — | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
@@ -386,9 +394,9 @@ List journal events and fact intervals in chronological order.
 | `--tag-in` | text … |  | — | Хотя бы один тег из списка через \|. |
 | `--tag-all` | text … |  | — | Все теги из списка через \|. |
 | `--keep-empty` | boolean |  | — | Показывать подходящие папки без элементов. |
-| `--max-depth` | integer range |  | — | Глубина по сжатому дереву (корень — 0). |
-| `--limit` | integer range |  | 200 | Максимум строк: папки + элементы. |
-| `--scope` | choice |  | — | Архив: active (по умолчанию), archive, all. |
+| `--max-depth` | integer range 0– |  | — | Глубина по сжатому дереву (корень — 0). |
+| `--limit` | integer range 1–1000 |  | 200 | Максимум строк: папки + элементы. |
+| `--scope` | choice: active\|archive\|all |  | — | Архив: active (по умолчанию), archive, all. |
 | `--include-disabled` | boolean |  | — | Also show disabled items, marked disabled: true with disabled_by. |
 | `--disabled-only` | boolean |  | — | Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field). |
 

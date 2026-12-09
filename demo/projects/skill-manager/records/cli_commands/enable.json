@@ -32,6 +32,11 @@
         ],
         "kind": "argument",
         "type": "choice",
+        "choices": [
+          "skill",
+          "rule",
+          "role"
+        ],
         "required": true,
         "multiple": false,
         "default": null,
@@ -68,6 +73,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "claude",
+          "kilo",
+          "opencode"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -101,7 +111,7 @@
     "common_options": [],
     "help": "Enable a skill, rule or role in the profile (preview first).",
     "deprecated": false,
-    "sha256": "sha256:8b0618a5762818958a6d8cbc1621acec63c573f0ccd7f50842996b134536d2a5"
+    "sha256": "sha256:3c7eee27cd966a91c83ebfe45f72025c134d9f82e312bdf8503766fbaa1961fc"
   },
   "purpose": null,
   "examples": [],

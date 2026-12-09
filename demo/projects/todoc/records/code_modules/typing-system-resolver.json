@@ -6,8 +6,8 @@
   "layer": "typing_system",
   "facts": {
     "path": "src/todoc/typing_system/resolver.py",
-    "loc": 177,
-    "sha256": "sha256:4d544b01f0ff13e2b9c907ec44718d91d3ada8595c7721ff52ec3bd067ecf6d9",
+    "loc": 196,
+    "sha256": "sha256:b80e40d9b386731e512497de5a9c5325dbd3bca576237723f8c8a775c29d2e56",
     "public_symbols": [
       "RuleMatch",
       "glob_match",

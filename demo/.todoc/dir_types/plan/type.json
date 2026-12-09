@@ -2,5 +2,11 @@
   "schema_version": 1,
   "type_id": "plan",
   "version": "0.1",
-  "description": "Folder type plan."
+  "kind": "dir_type",
+  "description": "Планы (plan/, ideas/<slug>/plan/): что утверждено к переходу. Сюда — только plan, after_plan и roadmap. Исследования — в .research/, аудиты — в audits/, конституция — в constitution/, выполненные планы — в archive/plan/.",
+  "allowed_doc_types": [
+    "plan",
+    "after_plan",
+    "roadmap"
+  ]
 }

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-planning-context-duplicate",
+  "entity_type": "diagnostic_code",
+  "title": "planning.context_duplicate",
+  "program": "todoc",
+  "facts": {
+    "code": "planning.context_duplicate",
+    "family": "planning",
+    "hint": "В папке плана больше одного контекста задачи. Контекст один: оставьте главный task_context, нужное из второго перенесите в него (кратко, ссылками на разделы исследований), остальное — в research/ или notes/. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/context/context-write",
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В одной папке вида `plan_folder` (вложенные папки тоже считаются) лежит больше одного документа вида `task_context`; ошибка ставится на каждый из них, в `location.others` — остальные.",
+  "fix": "Оставить один контекст: нужное из лишних перенести в главный кратко, ссылками на разделы исследований (`process/task-context`), остальное — в `research/` или `notes/` (`todoc docs move … --preview` → `--apply --if-hash`). Писателей не блокирует (AD-26), гейт требует 0.",
+  "relations": []
+}

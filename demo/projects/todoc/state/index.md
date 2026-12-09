@@ -1,6 +1,6 @@
 ---
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-index
 title: "Состояние: оглавление системы по доменам"
 doc_type: state_doc
@@ -32,7 +32,7 @@ tags: [state, as-is, оглавление, домены]
 | Понять, как устроен код | [02-cli-architecture.md](02-cli-architecture.md) → ``../../../../src/todoc/`` |
 | Найти тип документа/записи/связи | [Приложения A–D](#приложение-a-типы-папок-dir_type-27) |
 | Узнать, что сломано | [11-known-issues.md](11-known-issues.md) |
-| Понять замысел и норматив | [`../plan/constitution.md`](../plan/constitution.md) → [`../plan/implementation-plan.md`](../plan/implementation-plan.md) |
+| Понять замысел и норматив | [конституция](../constitution/constitution.md) → [план реализации (снимок)](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) |
 
 ## Содержание
 
@@ -182,7 +182,7 @@ OpenSpec-дельты), откат `revert`.
 `plan apply --plan-file` повторяет ровно показанный план.
 
 **Где.** [09-storage-and-index.md](09-storage-and-index.md) · [03-cli-reference.md](03-cli-reference.md) ·
-[`../archive/plan/history-and-changes.md`](../archive/plan/history-and-changes.md).
+[ADR-0004](../adr/0004-append-only-history.md) (исходник — [снимок](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md)).
 
 ---
 
@@ -325,8 +325,8 @@ harness/guides/glossary/constitution.
 **Как.** `tests/cli`, `tests/unit`, `tests/integration`; golden-тесты контракта; изолированные каталоги;
 in-memory фейки портов в `testing/fakes.py`; бенчмарк копирует демо перед прогоном.
 
-**Где.** [10-testing-and-quality.md](10-testing-and-quality.md) · [15-benchmark.md](15-benchmark.md) ·
-[`../archive/refactoring-cli/baseline-results.md`](../archive/refactoring-cli/baseline-results.md).
+**Где.** [10-testing-and-quality.md](10-testing-and-quality.md) · [бенчмарк](../audits/benchmark.md) ·
+[базовый результат рефакторинга](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/baseline-results.md).
 
 ---
 
@@ -399,13 +399,13 @@ in-memory фейки портов в `testing/fakes.py`; бенчмарк коп
 | [11-known-issues.md](11-known-issues.md) | Известные дефекты |
 | [12-agent-operations.md](12-agent-operations.md) | Работа агента |
 | [13-demo-dataset.md](13-demo-dataset.md) | Состав демо |
-| [14-glossary.md](14-glossary.md) | Термины |
-| [15-benchmark.md](15-benchmark.md) | Бенчмарк качества |
+| [глоссарий ядра](../../core/glossary/glossary.md) | Термины |
+| [бенчмарк](../audits/benchmark.md) | Бенчмарк качества |
 | [16-leftovers-report.md](16-leftovers-report.md) | Открытые остатки |
 | [17-skills-and-vault.md](17-skills-and-vault.md) | Скилы и хранилище |
 | [18-agent-state-and-context.md](18-agent-state-and-context.md) | Стейт и логи |
 | [19-interop-exports.md](19-interop-exports.md) | Интероп-экспорты |
-| [audit-implementation-2026-11-24.md](../archive/audits/audit-implementation-2026-11-24.md) | Снимок аудита реализации |
+| [audit-implementation-2026-11-24.md](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md) | Снимок аудита реализации |
 
 ---
 

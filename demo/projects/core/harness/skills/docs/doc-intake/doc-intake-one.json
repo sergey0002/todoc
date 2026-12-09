@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:doc-intake-one",
+  "entity_type": "agent_flow",
+  "title": "Разбор одного документа о проекте",
+  "description": "Разобрать один документ о проекте и его коде (README, docs/, вики, ADR, планы, отчёты): разделить на утверждения, доказать кодом, тестом или пробой CLI, разложить по типам базы (state, спеки, requirement, adr, term, metric, note, idea, bug_report, user/*), закрыть источник в журнале разбора. Когда: шаг очереди docs-intake или одиночный документ. Внешняя статья — флоу karpathy-wiki.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "источник",
+    "утверждения",
+    "проверка",
+    "раскладка",
+    "связи",
+    "закрыт"
+  ],
+  "outcomes": [
+    "каждое утверждение легло в своё место или отброшено с причиной",
+    "источник закрыт в журнале"
+  ],
+  "tags": [
+    "docs",
+    "docs-intake",
+    "evidence",
+    "routing",
+    "glossary"
+  ],
+  "relations": [
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "agent_flow:docs-intake"
+      }
+    }
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "read",
+        "type": "action",
+        "prompt": "Прочитай источник целиком. Запиши в раздел «Источники» журнала путь, хэш содержимого (в базе) или коммит (вне базы), дату и статус in_progress.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-read"
+        }
+      },
+      {
+        "id": "q-seen",
+        "type": "question",
+        "prompt": "Этот источник уже разбирали (поиск по пути в журналах audits/docs-intake-*)?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-kind",
+        "type": "question",
+        "prompt": "Какой вид у документа целиком? Исследование или карточка конкурента (утверждений о текущей работе нет); нечитаем или вне скоупа; всё прочее (state, план, отчёт, инструкция, гайд, конституция).",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "place-whole",
+        "type": "action",
+        "prompt": "Перенеси исследование или карточку целиком по бланку типа (types prompt <тип> --op create); дубль — дополни существующий.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-route"
+        }
+      },
+      {
+        "id": "claims",
+        "type": "action",
+        "prompt": "Раздели на утверждения: одна мысль — одна строка C-NNN с якорем места и видом. Понятия отметь [[term:…]]. Повторный разбор — только изменённые места.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-claims"
+        }
+      },
+      {
+        "id": "verify",
+        "type": "action",
+        "prompt": "Каждое утверждение о текущей работе, требование, выполненный пункт, «исправлено», «действует» и шаги воспроизведения докажи ссылкой code:, test: или cli:. Вердикт: доказано, частично, нет доказательств, опровергнуто.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-verify"
+        }
+      },
+      {
+        "id": "recheck",
+        "type": "action",
+        "prompt": "Отдай журнал проверяющему в свежем контексте: он перепроверяет все требования, все «опровергнуто» и 20 % «доказано» и пишет себя в колонку «проверил».",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-verify"
+        }
+      },
+      {
+        "id": "q-diverge",
+        "type": "question",
+        "prompt": "Проверяющий разошёлся с первым вердиктом хотя бы в одной строке?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-recheck",
+        "type": "question",
+        "prompt": "Проверяющий не согласен с первым вердиктом (таблица расхождений). Чей вердикт принять?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "q-conflict"
+        }
+      },
+      {
+        "id": "q-conflict",
+        "type": "question",
+        "prompt": "Есть опровергнутые нормативные утверждения (требование, SHALL, решение)? Описательные опровергнутые — сразу «устарело» в журнале и правка источника в базе.",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-resolve",
+        "type": "question",
+        "prompt": "Один вопрос на весь пакет опровергнутых нормативных утверждений (утверждение, доказательство, рекомендация). Как поступим с каждым?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "route"
+        }
+      },
+      {
+        "id": "route",
+        "type": "action",
+        "prompt": "Разложи утверждения по таблице маршрутизации: сначала дубль, новое — по бланку типа через CLI; в колонке «куда легло» путь или record_id либо причина отказа. Требование и решение сверь с ADR и конституцией.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-route"
+        }
+      },
+      {
+        "id": "q-has-contra",
+        "type": "question",
+        "prompt": "Новое требование или решение противоречит действующему ADR или конституции?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "q-contra",
+        "type": "question",
+        "prompt": "Новое требование или решение противоречит действующему ADR или конституции. Как поступим?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "q-terms"
+        }
+      },
+      {
+        "id": "q-terms",
+        "type": "question",
+        "prompt": "Осталось отмеченное понятие [[term:…]] без записи в глоссарии?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "terms",
+        "type": "subflow",
+        "prompt": "Одно понятие — через флоу glossary-term.",
+        "props": {
+          "flow_id": "agent_flow:glossary-term"
+        }
+      },
+      {
+        "id": "q-process",
+        "type": "question",
+        "prompt": "Остался неразобранный процесс (сценарий, последовательность, схема)?",
+        "props": {
+          "mode": "auto"
+        }
+      },
+      {
+        "id": "proc-note",
+        "type": "action",
+        "prompt": "Процесс запиши note «ждёт типа: system_process» (бизнес-процесс — «ждёт типа: flow»): схема из документа — подсказка, шаги потом берутся от кода.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-route"
+        }
+      },
+      {
+        "id": "link",
+        "type": "action",
+        "prompt": "Выведи якоря из доказательств (code: → derived_from на #/facts записи модуля, cli: → запись команды); созданному из источника в базе — derived_from на источник.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-close"
+        }
+      },
+      {
+        "id": "qcheck",
+        "type": "action",
+        "prompt": "Проверка вопросом: 5–10 вопросов, на которые отвечал источник; свежий агент отвечает только через CLI, нужно 100 %. Промах — дополни созданное.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-verify"
+        }
+      },
+      {
+        "id": "close",
+        "type": "action",
+        "prompt": "Закрой источник: статус done в журнале; дословную копию в базе, разложенную полностью, удали и переведи входящие ссылки; целевой документ (state_doc в state/) оставь. sync --apply по всем путям.",
+        "props": {
+          "mode": "auto",
+          "skill": "docs/doc-intake/intake-close"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Документ разобран: каждое утверждение легло на место или отброшено с причиной.",
+        "props": {
+          "check": "todoc validate --all && python tools/linkcheck.py"
+        }
+      },
+      {
+        "id": "parked",
+        "type": "terminal",
+        "prompt": "Источник отложен: нечитаем или вне скоупа; статус parked и причина — в журнале."
+      },
+      {
+        "id": "already",
+        "type": "terminal",
+        "prompt": "Источник не менялся с прошлого разбора; строка в журнале со ссылкой на прошлый журнал."
+      }
+    ],
+    "edges": [
+      {
+        "from": "read",
+        "to": "q-seen",
+        "priority": 1
+      },
+      {
+        "from": "q-seen",
+        "to": "already",
+        "priority": 1,
+        "when": "тот же хэш"
+      },
+      {
+        "from": "q-seen",
+        "to": "claims",
+        "priority": 2,
+        "when": "хэш другой",
+        "hint": "разобрать только изменённые места"
+      },
+      {
+        "from": "q-seen",
+        "to": "q-kind",
+        "priority": 3,
+        "when": "не разбирали"
+      },
+      {
+        "from": "q-kind",
+        "to": "place-whole",
+        "priority": 1,
+        "when": "исследование или карточка"
+      },
+      {
+        "from": "q-kind",
+        "to": "parked",
+        "priority": 2,
+        "when": "нечитаем или вне скоупа"
+      },
+      {
+        "from": "q-kind",
+        "to": "claims",
+        "priority": 3,
+        "when": "всё прочее"
+      },
+      {
+        "from": "place-whole",
+        "to": "link",
+        "priority": 1
+      },
+      {
+        "from": "claims",
+        "to": "verify",
+        "priority": 1
+      },
+      {
+        "from": "verify",
+        "to": "recheck",
+        "priority": 1
+      },
+      {
+        "from": "recheck",
+        "to": "q-diverge",
+        "priority": 1
+      },
+      {
+        "from": "q-diverge",
+        "to": "q-recheck",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-diverge",
+        "to": "q-conflict",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "q-recheck",
+        "to": "q-conflict",
+        "priority": 1,
+        "when": "у кого доказательство сильнее",
+        "hint": "проба или тест сильнее чтения кода [Рекомендуется]"
+      },
+      {
+        "from": "q-recheck",
+        "to": "q-conflict",
+        "priority": 2,
+        "when": "каждую строку решает человек"
+      },
+      {
+        "from": "q-conflict",
+        "to": "q-resolve",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-conflict",
+        "to": "route",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "q-resolve",
+        "to": "route",
+        "priority": 1,
+        "when": "ошибается документ: отбросить",
+        "hint": "строка в журнале [Рекомендуется]"
+      },
+      {
+        "from": "q-resolve",
+        "to": "route",
+        "priority": 2,
+        "when": "ошибается код: баг-репорт"
+      },
+      {
+        "from": "q-resolve",
+        "to": "route",
+        "priority": 3,
+        "when": "неясно: note"
+      },
+      {
+        "from": "route",
+        "to": "q-has-contra",
+        "priority": 1
+      },
+      {
+        "from": "q-has-contra",
+        "to": "q-contra",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-has-contra",
+        "to": "q-terms",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "q-contra",
+        "to": "q-terms",
+        "priority": 1,
+        "when": "не сохранять, вынести конфликт владельцу",
+        "hint": "[Рекомендуется]"
+      },
+      {
+        "from": "q-contra",
+        "to": "q-terms",
+        "priority": 2,
+        "when": "новое заменяет: ADR superseded"
+      },
+      {
+        "from": "q-terms",
+        "to": "terms",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-terms",
+        "to": "q-process",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "terms",
+        "to": "q-terms",
+        "priority": 1
+      },
+      {
+        "from": "q-process",
+        "to": "proc-note",
+        "priority": 1,
+        "when": "да"
+      },
+      {
+        "from": "q-process",
+        "to": "link",
+        "priority": 2,
+        "when": "нет"
+      },
+      {
+        "from": "proc-note",
+        "to": "q-process",
+        "priority": 1
+      },
+      {
+        "from": "link",
+        "to": "qcheck",
+        "priority": 1
+      },
+      {
+        "from": "qcheck",
+        "to": "close",
+        "priority": 1
+      },
+      {
+        "from": "close",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

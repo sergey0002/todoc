@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 id: doc:state-interop-exports
 title: "Состояние: интероп-экспорты DMN/ASL/Rasa"
 doc_type: state_doc
@@ -22,11 +22,10 @@ tags: [state, as-is, interop, exports]
 
 ## Принцип
 
-Запись — единственная истина; экспорт — **derived-артефакт**. Генераторы чистые
-(строки/структуры, без I/O), без новых зависимостей (генерация шаблонами, валидность
-форматов — структурные тесты). `fm derived_from` с якорями
-`путь#/json-поинтер@sha256:…` на фрагменты записей-источников: правка записи →
-`todoc stale` ловит дрейф (проверено на демо: правка flow → stale 4 → откат → 0).
+Запись — единственная истина; выгрузка — производный текст, в базе знаний не хранится.
+Генераторы чистые (строки/структуры, без I/O), без новых зависимостей (генерация шаблонами,
+валидность форматов — структурные тесты). Ответ несёт `anchors` — якоря
+`путь#/json-поинтер@sha256:…` на фрагменты записей-источников, из которых собран артефакт.
 
 ## Контракт маппинга (докстроки `interop.py`, тест-контракты `tests/unit/test_interop.py`)
 
@@ -38,25 +37,26 @@ tags: [state, as-is, interop, exports]
 
 ## Команда
 
-`todoc interop export --kind dmn|asl|rasa --id RECORD_ID [--write exports/…md]`
+`todoc interop export --kind dmn|asl|rasa --id RECORD_ID [--write PATH]`
 
-- без `--write`: артефакт печатается в stdout (`data.result.artifact`);
-- с `--write` без `--apply`: предпросмотр и `plan_hash`. С `--write` и `--apply`: Markdown-документ `doc_type: export` (fm `derived_from`, теги
-  `[export, interop, <kind>]`, артефакт в fenced-блоке) — путь **только внутри
-  `exports/`** (`interop.write_outside_exports`), контainment проверяется как везде
-  (`access.outside_data_root`);
-- перезапись поверх CAS разрешена **только для derived-целей**
-  (`interop.target_not_derived` для ручных файлов) — конвенция `docs flow render --write`;
+- без `--write`: артефакт печатается в ответ — `data.result` = `{kind, record_id, id, artifact, anchors}`;
+- с `--write`: сырой артефакт (без front matter) в файл **только вне базы знаний**. Относительный
+  путь считается от текущего каталога. Путь внутри любого корня базы (`--root`) —
+  `interop.write_inside_dataset` (выход 2), путь к каталогу — `usage.error`;
+- без `--apply` — предпросмотр `{path, plan: {target_path, expected_hash, new_hash}, plan_hash}`;
+  `--apply --if-hash <plan_hash>` пишет файл атомарно. Существующий файл перезаписывается
+  только при совпадении хэша (`write.hash_mismatch`, в том числе если файл изменился между
+  сверкой и записью). Файл вне базы не попадает в индекс, историю и `stale`;
 - ошибки: `records.not_found`, `interop.wrong_entity_type`, `interop.flow_missing`,
   `interop.no_error_code`, `interop.no_terminal_for_code`, `interop.no_terms`,
-  `interop.anchor_failed`, `usage.error` (без `--id` для asl/dmn).
+  `interop.anchor_failed`, `interop.write_inside_dataset`, `usage.error` (без `--id` для asl/dmn).
 
 ## Реестр типов и демо
 
-doc_type `export` (`demo/.todoc/doc_types/export/`) + правило `fm-export`
-(doc_types 30→31). Витрины демо в `demo/exports/`: `asl-order-placement.md`
-(машина из 8 состояний), `dmn-{no-funds,gateway-down,account-blocked}-v1.md`,
-`rasa-glossary.md` (10 интентов). Для перегенерации используйте тот же `--write` с новым preview и `--apply`. История ревизий доступна через `todoc log`.
+Отдельного вида документа для выгрузок нет, папок `exports/` в демо нет (волна 1 плана
+`agent-friendly-product-spec`, 2026-12-08). Выгрузки демо получаются командой: ASL-машина флоу
+`flow:order-placement` (8 состояний), DMN-таблицы правил `rule:{no-funds,gateway-down,account-blocked}-v1`
+проекта `shop-demo`, Rasa-глоссарий todoc (`--kind rasa` без `--id`).
 
 ## Связанные разделы
 

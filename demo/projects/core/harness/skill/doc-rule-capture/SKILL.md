@@ -21,7 +21,7 @@ tags: [skill, documentation, agent]
 ## Шаги
 
 1. Прочитать эталон: `todoc types prompt rule --op create --root KB`.
-2. Дедуп: `todoc records list --root KB --type rule --output json` — тот же смысл?
+2. Дедуп: `todoc records list --root KB --entity-type rule --output json` — тот же смысл?
    Активная версия существует и меняется → новая запись, не правка.
 3. Черновик: `statement` — проверяемая формулировка SHALL; `examples` — минимум один
    `{given, when, then}` (как будущие fixture-тесты); при отказе — код ошибки в `then`;

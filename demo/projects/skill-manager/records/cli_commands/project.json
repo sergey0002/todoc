@@ -44,6 +44,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "claude",
+          "kilo",
+          "opencode"
+        ],
         "required": true,
         "multiple": true,
         "default": null,
@@ -77,7 +82,7 @@
     "common_options": [],
     "help": "Mount vault skills and role agents into harnesses by the profile (preview first).",
     "deprecated": false,
-    "sha256": "sha256:e231a3ef6c53253f851d3685ae1cf5c5896535d4464015dac949bef7e22ca756"
+    "sha256": "sha256:f864dd0ed7233c3c0b5fe27fab676b9049fd498b046f050394e6a357f1ed4891"
   },
   "purpose": null,
   "examples": [],

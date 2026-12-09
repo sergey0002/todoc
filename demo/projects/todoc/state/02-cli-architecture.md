@@ -1,26 +1,27 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-architecture
 title: "Состояние: архитектура, слои и модули"
 doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/02-architecture.md"
-tags: [state, as-is, архитектура, состояние]
+tags: [state, as-is, архитектура, слои, use-case, порт, composition-root, новая-команда]
 ---
 
 # 02. Архитектура CLI: слои, модули, правила размещения кода
 
-Краткое содержание: [слои](#слои-модули-и-ответственность), [модульный карт](#модульный-карт-по-слоям),
+Краткое содержание: [слои](#слои-модули-и-ответственность), [карта модулей](#модульный-карт-по-слоям),
 [правила размещения](#правила-размещения-нового-кода-для-модернизации),
 [пути чтения и записи](#пути-чтения-и-записи), [composition root](#composition-root).
 
 ## Слои, модули и ответственность
 
-Система разбита на 6 слоёв с чёткой направленностью зависимости:
+Система разбита на 7 слоёв (таблицы ниже) с чёткой направленностью зависимости:
 `domain/` → `ports/` → `adapters/` → `application/` → `output/` → `cli.py`
-(composition root — `composition.py`, service-обёртка — `service.py`).
+(composition root — `composition.py`, контекст датасета — `service.py`). Решение о тонком
+транспорте — [ADR-0017](../adr/0017-thin-cli-transport.md).
 Зависимость направлена вниз: внешний слой знает внутренний, но не наоборот.
 `cli.py` не содержит бизнес-логики — только декораторы Click, варианты и разбор
 аргументов; вся логика в `application/`.
@@ -29,31 +30,33 @@ tags: [state, as-is, архитектура, состояние]
 
 | Файл | Ответственность |
 |---|---|
-| `cli.py` (~5.5k строк) | Дерево Click: 108 leaf-команд, группы, опции, seleекторы и виды вывода. **Только** парсинг argparse/Click и  delegaция в `application/` — без бизнес-логики. |
+| `cli.py` | Дерево Click: группы, листовые команды, опции, селекторы и виды вывода (число команд — записи `cli_command`, счётчики в [HOME](../HOME.md)). **Только** разбор Click и делегация в `application/` — без бизнес-логики. |
 | `__main__.py` | Входная точка: `python -m todoc`. |
-| `errors.py` | `TodocError` и типа исключений — единый способ упасть с диагностикой. |
+| `errors.py` | `TodocError` и типы исключений, коды выхода 0–6 (`EXIT_SUCCESS`…`EXIT_INCOMPLETE`) — единый способ упасть с диагностикой. |
 
 ### Слой 2 — Вывод (output)
 
 | Файл | Ответственность |
 |---|---|
-| `output/envelope.py` | Конверт v2: `{schema_version, ok, data, diagnostics, next_actions}`. Единый формат всех команд. |
+| `output/envelope.py` | Конверт v2: `{schema_version, ok, data, diagnostics, next_actions, guidance}`. Единый формат всех команд. |
+| `output/saved_plan.py` | Сохранённый предпросмотр `--save-plan` и `plan apply --plan-file` ([ADR-0016](../adr/0016-save-plan.md)). |
 | `output/views.py` | Shared projection rules: таблица, Markdown, Mermaid, витрины флоу. |
 | `output/guidance.py` | Progressive help: подсказки из bundled catalog (`guidance`). |
-| `output/capabilities.py` | Инвентар публичного Click-дерева и capability-registry (сравнение с контрактом). |
+| `output/capabilities.py` | Инвентарь публичного Click-дерева и capability-registry (сравнение с контрактом). |
 | `output/filter_options.py` | Привязка dynamic source-attribute-флагов к декларируемым Click-опциям. |
 
 ### Слой 3 — Композиция
 
 | Файл | Ответственность |
 |---|---|
-| `composition.py` | Composition root: `build_service(root, config) -> ServiceBundle`. Единственная функция, которая собирает bundle: индекс, parse-кэш, history-backend, effective-модули. |
-| `service.py` | `ServiceBundle`: контекст датасета (`DatasetContext`), подключение независимых адаптеров к конкретному корню, `HistoryRecorder`. |
+| `composition.py` | Composition root: `ServiceBundle` и `build_service(root, config) -> ServiceBundle`. Единственная функция, которая собирает bundle: индекс, parse-кэш, history-backend, effective-модули. |
+| `service.py` | `DatasetContext` (контекст датасета: корень, конфигурация, правила, типы, проекты) и `HistoryRecorder`; подключение адаптеров к конкретному корню. |
 
 ### Слой 4 — Приложение (application)
 
 Бизнес-логика. Не знает о Click и физических файлах — только через порты.
-31 модуль, организованный по подсистемам:
+Модули по подсистемам (полный список с публичными символами — записи `code_module`,
+страницы `code/application/`):
 
 | Подсистема | Файл | Ответственность |
 |---|---|---|
@@ -61,15 +64,22 @@ tags: [state, as-is, архитектура, состояние]
 | Поиск | `search.py`, `ranker.py` | Детерминированный лексический поиск; ранжирование (registry: lexical/tag_boost/folder_config). |
 | Фильтры | `filters.py` | Декларативные фильтры: flat `conditions` (implicit AND) либо operator-tree (AND/OR/NOT) через `expression` в `--filter-file`. |
 | Разбор | `query.py` | Защищённые декларируемые запросы и агрегации (E7): нет eval/SQL/shell. |
-| Пагинация | `paging.py` | Cursors привязанные к снимку для упорядоченных результатов. |
-| Документы | `documents.py`, `metadata_patch.py` | Стендартная страница метаданных документов из снимка; множественные изменения атрибутов без трогания источника. |
+| Пагинация | `paging.py` | Курсоры, привязанные к снимку, для упорядоченных результатов. |
+| Документы | `documents.py`, `metadata_patch.py` | Стандартная страница метаданных документов из снимка; множественные изменения атрибутов без трогания источника. |
 | Запись | `write.py` | Review-first writes: `WritePlan`, create record, fix, edit (E9). Подтверждённые операции + предусловия. |
-| История | `history.py`, `sync.py`, `changes.py`, `staleness.py`, `temporal.py` | Журнал событий, sync-финализация, дельты и жизненный цикл изменений, стерасть через `derived_from`, би-темпоральные факты. |
-| Хранилище | `registry.py`, `storage.py`, `fingerprint.py` | Portable registry (атомарный снимок индекса + parse-кэш), контракты хранилища,指纹 корпуса независимо от индекса. |
+| История | `history.py`, `sync.py`, `changes.py`, `staleness.py`, `temporal.py` | Журнал событий, sync-финализация, дельты и жизненный цикл изменений, устаревание через `derived_from`, би-темпоральные факты. |
+| Хранилище | `registry.py`, `storage.py`, `fingerprint.py` | Portable registry (атомарный снимок индекса + parse-кэш), контракты хранилища,отпечаток корпуса независимо от индекса. |
 | Валидация | `validator.py`, `policy.py` | Проверка источников (parse + schema + relations → диагностики); единая политика вложенности путей. |
 | Скилы | `skills.py` → `skill_manager` | Адаптер над внешним пакетом `skill-manager` (Agent Skills: папка с `SKILL.md` = навык): слои проектов, ignore, пути от DATA_ROOT, plan-hash и ошибки todoc; механика — в пакете. |
 | Перемещение | `move.py`, `move_rewrite.py` | Review-first перемещение документа; pure byte-preserving Markdown transformations. |
-| Queue | `queues.py`, `queue_model.py`, `queue_assets.py` | Orchestration очередей, инварианты work_queue и детерминированная готовность DAG, безопасный bundle. |
+| Очереди | `queues.py`, `queue_model.py`, `queue_assets.py`, `queue_execution.py`, `queue_bindings.py`, `queue_reads.py` | Оркестрация очередей, инварианты `work_queue` и готовность DAG, безопасный пакет; чистые переходы этапов; честные привязки; ограниченное чтение без побочных эффектов. |
+| Агентные флоу | `agent_flows.py` | Пакет типа `agent_flow`, проверки графа и навигатор шагов. |
+| Планы и волны | `planning.py`, `plan_bind.py`, `portfolio.py`, `placement.py` | Проверки папки плана (контекст задачи, ссылки), привязка идей к волне, обзор статусов `plan portfolio`, размещение `doc_type` по `allowed_doc_types` папки. |
+| Контекст-пакеты | `context_pack.py` | `todoc context --for <id>` — черновик контекст-пакета из связей объекта. |
+| Проекты | `project_scope.py`, `project_admin.py`, `migrate.py` | Раскладка `projects/` и окно проектов; команды `todoc project`; перенос плоского датасета в `projects/`. |
+| Дерево и связи | `tree_projection.py`, `related_search.py`, `folderize.py` | Типизированное дерево `todoc tree`; граф «всё связанное» для `relations search`; документ → одноимённая папка. |
+| Теги и видимость | `tags.py`, `visibility.py` | Каталог и запись тегов; отключённые элементы в выборках. |
+| Защита записи | `write_guard.py` | Единая проверка любой записи в источник. |
 | Состояние | `state.py`, `action_log.py`, `flow_view.py` | Агентский state.json, операционный лог действий, витрина дерева решений флоу. |
 | Конфигурация | `modules.py`, `folder_config.py`, `context.py`, `source_commit.py`, `interop.py` | Декларативный registry модулей, самоописание папок, контекст задачи, git-commit источника, interop-экспорты. |
 
@@ -77,8 +87,8 @@ tags: [state, as-is, архитектура, состояние]
 
 | Файл | Ответственность |
 |---|---|
-| `ports/history.py` | `HistoryBackend` Protocol: `name`, `available()`, `head()`, `read_at()`. Embedded + git (git optional — degrades, не ломает). |
-| `application/storage.py` | Контракты хранилища: `IndexRead`, `IndexWrite`, `ParseCache`, `HistoryStore`. |
+| `ports/history.py` | `HistoryBackend` Protocol: `name`, `available()`, `head()`, `read_at()`, `needs_snapshot()`. Embedded + git (git optional — degrades, не ломает). |
+| `application/storage.py` | Контракты хранилища: `IndexStatus`, `SnapshotQuery`, `IndexRead`, `IndexWrite`, `IndexStore`, `ParseCache`, `HistoryStore`. |
 
 ### Слой 6 — Адаптеры (adapters)
 
@@ -87,7 +97,7 @@ tags: [state, as-is, архитектура, состояние]
 
 | Файл | Ответственность |
 |---|---|
-| `adapters/filesystem/scanner.py` | Детерминированное рекуррентное сканирование с вложенностью и hard-excludes. |
+| `adapters/filesystem/scanner.py` | Детерминированное рекурсивное сканирование с вложенностью и hard-excludes. |
 | `adapters/filesystem/ignore.py` | Cascading `.todocignore` matcher (pathspec.GitIgnoreSpec). |
 | `adapters/filesystem/locks.py` | Атомарные стадийные записи (atomic directory rename). |
 | `adapters/formats/markdown.py` | Markdown-адаптер: заголовки/ссылки/front matter из токенов, без regex. |
@@ -104,7 +114,7 @@ tags: [state, as-is, архитектура, состояние]
 | Файл | Ответственность |
 |---|---|
 | `domain/models.py` | Domain dataclasses: стабильные контракты для CLI, MCP и web-адаптеров. |
-| `typing_system/descriptors.py` | Загрузка и валидация type-descriptorов (JSON, versioned). |
+| `typing_system/descriptors.py` | Загрузка и валидация дескрипторов типов (JSON, versioned). |
 | `typing_system/resolver.py` | Resolution profile: dir_type / doc_type с явными приоритетами. |
 | `typing_system/document_metadata.py` | Схема метаданных, общие для Markdown и JSON. |
 | `typing_system/prompts.py` | Начальные шаблоны и CRUD-промпты внутри type-фолдера. |
@@ -114,7 +124,7 @@ tags: [state, as-is, архитектура, состояние]
 
 | Файл | Ответственность |
 |---|---|
-| `sdk/session.py`, `sdk/types.py` | Объект сессии и типы публичного Python Agent API (PTC) — аддитивная плоскость, независимая от CLI-слоя. |
+| `sdk/session.py`, `sdk/types.py` | Объект сессии и типы публичного Python Agent API (PTC) — аддитивная плоскость поверх того же `application/`, независимая от CLI ([ADR-0019](../adr/0019-python-sdk-plane.md)). |
 
 ## Правила размещения нового кода (для модернизации)
 
@@ -152,7 +162,8 @@ tags: [state, as-is, архитектура, состояние]
 history-store/backend и effective-модули. Конфигурация модулей
 (`.todoc/config.json`, декларативный JSON) читается через
 `application/modules.py`; unknown-module и disabled-dependency — явные ошибки
-(`TodocError`), не silent skip. Объединённый composition root (storage +\nmodules) — именно здесь; подробности портов — в [09-storage-and-index.md](09-storage-and-index.md).
+(`TodocError`), не silent skip. Объединённый composition root (storage +
+modules) — именно здесь; подробности портов — в [09-storage-and-index.md](09-storage-and-index.md).
 
 ## Путь записи
 

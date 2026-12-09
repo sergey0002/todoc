@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-demo
 title: "Состояние: демо-датасет"
 doc_type: state_doc
@@ -14,11 +14,11 @@ tags: [state, as-is, состояние, датасет]
 
 [HOME](../HOME.md) — карта проекта `todoc`. `demo/` — переносимый DATA_ROOT из пяти проектов
 (`demo/projects/<slug>/`, плоская раскладка переведена командой `todoc project migrate-flat`).
-Индекс на 2026-12-07: 1900 документов (577 Markdown, 1 CSV, остальное — JSON-записи) и
-1321 типизированная запись; 117 документов лежат в архивных папках (`dir_type: archive`,
-скрыты при `--scope active`). Реестр `demo/.todoc/` содержит 30 типов папок, 39 типов документа,
-33 типа записей и 21 тип отношений. Тип живой очереди `work_queue` в демо намеренно не установлен:
-существующий датасет получает его только явной командой `todoc queues types install` (новый
+Число документов, записей и типов реестра `demo/.todoc/` (типы папок, документов, записей,
+отношений) — в счётчиках [HOME](../HOME.md); их пишет `tools/gen_code_docs.py counters`.
+Архивные папки (`dir_type: archive`) скрыты при `--scope active`. Тип живой очереди `work_queue`
+в демо установлен (`demo/.todoc/entity_types/work_queue/`; очереди — `projects/todoc/queues/`);
+другой существующий датасет получает его явной командой `todoc queues types install` (новый
 `init` ставит пакет сам). Перед использованием счётчиков перепроверьте их командами ниже.
 
 ```bash
@@ -44,12 +44,14 @@ todoc --root demo skills tree
 
 | Раздел | Что демонстрирует |
 |---|---|
-| Идеи (`ideas/`), планы (`plan/`) и [состояние](README.md) | Жизненный цикл `idea → plan → state` (`state_doc`), метаданные и выборки |
+| Идеи (`ideas/`), планы (`plan/`) и [состояние](README.md) | Жизненный цикл `idea → plan → state` (`state_doc`), метаданные и выборки; в `plan/` — только планы (`plan`, `after_plan`, `roadmap`) |
+| Конституция (`constitution/`), исследования (`.research/`), аудиты (`audits/`), заметки (`notes/`) | Папки со списком допустимых видов (`allowed_doc_types`): конституция продукта, исследования и конкурентный анализ, отчёты аудита (`audit_report`, в том числе [бенчмарк качества](../audits/benchmark.md)), заметки; нарушение — `folder.doc_type_not_allowed` |
+| Объяснения (`user/explanation/`) | Вид `explanation`: текст «почему так», обязательный раздел «Связанные тексты» |
 | Архив (`archive/`: `plan/`, `ideas/`, `tasks/`, `audits/`, `refactoring-cli/`) | Холодный архив отработанных артефактов (`dir_type: archive`, скрыт по умолчанию при `--scope active`) |
 | Баги (`bugs/`, закрытые — `bugs/archive/`) | Воспроизводимость, состояние дефекта и фиксы; закрытые отчёты переносятся в `bugs/archive/` автоматически (`tools/bug_acceptance.py --close-fixed`) |
 | Записи (`records/`) и изменения (`shop-demo/changes/`) | Типы сущностей, отношения, дельты и проверяемый apply |
 | Скилы (`core/harness/skills/`) | Вложенное хранилище, конфигурация разделов, mute и навигация |
-| [Экспорты](../exports/rasa-glossary.md) (`exports/`) | Производные артефакты и `derived_from` |
+| Роли субагентов (`core/harness/agents/`) | Восемь документов `agent_role` (вид папки `agents`): `orchestrator`, `researcher`, `context-manager`, `planner`, `auditor`, `coder`, `reviewer`, `tester`; из них `tools/gen_kilo_agents.py` собирает `.kilo/agents/*.md` |
 | [Справочник CLI](../references/cli/README.md) | Витрины `generated: true` из записей кода (`tools/gen_code_docs.py`) |
 | Профиль метаданных (`demo/.todoc/document-metadata.schema.json`) | Общие поля Markdown и JSON-документов |
 

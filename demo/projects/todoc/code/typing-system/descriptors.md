@@ -4,11 +4,11 @@ title: "Модуль todoc.typing_system.descriptors"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.json#/facts@sha256:bd59e13cf34d70bb14c2d329f392e36961a5716cd34111c9fee6416f9ed446f4"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.json#/facts@sha256:146a1a499546b605fcfabac697c2ae50ddeeb740777bb117839b3dd6a331e71c"]
 ---
 
 # Модуль `todoc.typing_system.descriptors`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.js
 
 Загрузка и проверка дескрипторов типов (dir/doc/entity/relation), реестр типов, фазы статусов.
 
-Файл `src/todoc/typing_system/descriptors.py` (строк кода: 473), слой `typing_system`.
+Файл `src/todoc/typing_system/descriptors.py` (строк кода: 482), слой `typing_system`.
 
 ## Устройство
 
@@ -59,5 +59,5 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.js
 - Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
 - Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
 - Используется в: [`todoc.application.portfolio`](../../code/application/portfolio.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md), [`todoc.service`](../../code/root/service.md), [`todoc.typing_system.document_metadata`](../../code/typing-system/document-metadata.md), [`todoc.typing_system.__init__`](../../code/typing-system/init.md), [`todoc.typing_system.prompts`](../../code/typing-system/prompts.md).
-- Тесты: `tests/cli/test_cli_status_basis.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_queue_assets.py`, `tests/unit/test_status_phases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync_foundations.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_type_naming.py`.
+- Тесты: `tests/cli/test_cli_status_basis.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_placement.py`, `tests/unit/test_queue_assets.py`, `tests/unit/test_status_phases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync_foundations.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_type_naming.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

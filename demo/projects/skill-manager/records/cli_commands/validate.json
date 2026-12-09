@@ -68,6 +68,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "json",
+          "sarif",
+          "agnix"
+        ],
         "required": false,
         "multiple": false,
         "default": "json",
@@ -89,7 +94,7 @@
     "common_options": [],
     "help": "Validate the vault against the Agent Skills specification.",
     "deprecated": false,
-    "sha256": "sha256:c3c79fc79d9136ee413b715727bd24f18bedcbe47de030dba9f8a4bfae7d1bba"
+    "sha256": "sha256:ef0f1b417f75420167bfaec2722af18fe4b7d8e55e5d28fe6d593946b4432295"
   },
   "purpose": null,
   "examples": [],

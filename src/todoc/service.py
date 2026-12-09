@@ -21,6 +21,8 @@ from todoc.application.storage import (
 )
 from todoc.application import temporal
 from todoc.application.project_scope import dataset_layout
+from todoc.application.placement import main_doc_types, placement_diagnostics
+from todoc.application.planning import planning_diagnostics
 from todoc.application.validator import build_mentions, stable_id, validate_dataset, validate_relations
 from todoc.composition import default_history_store, default_index, default_parse_cache
 from todoc.config import load_dataset, load_rules
@@ -119,10 +121,14 @@ class DatasetContext:
             })
 
         folders: list[dict[str, Any]] = []
+        # Folder type by its same-named main document (wave 18): documents are typed first, no cycle.
+        mains = main_doc_types((f.rel_path for f in scanned_folders),
+                               {path: str(info.get("doc_type", "unknown")) for path, info in doc_info.items()})
         for folder in scanned_folders:
             basename = Path(folder.rel_path).name if folder.rel_path != "." else self.root.name
             dir_type, source, conflicts = resolve_type(
-                self.dir_rules, folder.rel_path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown"
+                self.dir_rules, folder.rel_path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown",
+                main_doc_type=mains.get(folder.rel_path),
             )
             for conflict_id in conflicts:
                 diags.append({
@@ -163,6 +169,8 @@ class DatasetContext:
                 updated=updated if isinstance(updated, str) else None,
                 tags=[tag for tag in tags if isinstance(tag, str)] if isinstance(tags, list) else [],
             )
+        # Folder placement (П1, AD-24): an error for sync/validate, never a writer block.
+        diags.extend(placement_diagnostics(self.dataset_id, documents, folders, self.registry_types.dir_types))
         # Records + relations from JSON files.
         records: list[dict[str, Any]] = []
         relations: list[dict[str, Any]] = []
@@ -192,8 +200,57 @@ class DatasetContext:
         rel_diags = validate_relations(self.dataset_id, records, set(self.registry_types.relation_types),
                                        texts=record_texts)
         diags.extend(d.to_dict() for d in rel_diags)
+        # Plan folder and context package checks (AD-26, AD-27): errors for the gate, never a writer block.
+        diags.extend(planning_diagnostics(
+            self.dataset_id, documents, folders, records,
+            {path: int(info["body_chars"]) for path, info in doc_info.items() if "body_chars" in info},
+            {path: info["placeholder_lines"] for path, info in doc_info.items() if info.get("placeholder_lines")}))
         diag_dicts = [d.to_dict() if hasattr(d, "to_dict") else d for d in diags]
         return folders, documents, records, relations, diag_dicts
+
+    def main_doc_type(self, folder: str) -> str | None:
+        """doc_type of ``<folder>/<basename>.md`` resolved from its front matter, ``None`` without a main file."""
+        if folder in ("", "."):
+            return None
+        rel = f"{folder}/{PurePosixPath(folder).name}.md"
+        target = self.root / rel
+        if not target.is_file():
+            return None
+        try:
+            text = target.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return None
+        from todoc.adapters.formats.markdown import parse_markdown
+        front_matter = parse_markdown(text).front_matter
+        return resolve_type(self.doc_rules, rel, PurePosixPath(rel).name, front_matter or None, "doc_type", {},
+                            "unknown")[0]
+
+    def placement_preview(self, rel_path: str, doc_type: str | None, *, file_format: str = "markdown") -> list[dict[str, Any]]:
+        """Placement warning for a document about to be written at ``rel_path`` (``docs new`` preview).
+
+        Folder kinds come from the same rules as ``scan_and_validate``; folders the write would create are
+        resolved by path, so a warning is shown before the folder exists (П1: warn, never refuse).
+        """
+        if not doc_type:
+            return []
+        scanned_folders, _ = self.scan()
+        paths = {folder.rel_path for folder in scanned_folders}
+        cur = PurePosixPath(rel_path).parent
+        while str(cur) not in ("", "."):
+            paths.add(cur.as_posix())
+            cur = cur.parent
+        folders = []
+        for path in sorted(paths):
+            basename = Path(path).name if path != "." else self.root.name
+            dir_type = resolve_type(self.dir_rules, path, basename, None, "dir_type", RESERVED_DIR_TYPES, "unknown",
+                                    main_doc_type=self.main_doc_type(path))[0]
+            folders.append({"path": path, "dir_type": dir_type})
+        folder_types = {f["path"]: f["dir_type"] for f in folders}
+        document = {"path": rel_path, "format": file_format, "attributes": {"doc_type": doc_type},
+                    "dir_type": effective_dir_type(rel_path, folder_types),
+                    "archived": is_archived_path(rel_path, folder_types)}
+        return placement_diagnostics(self.dataset_id, [document], folders, self.registry_types.dir_types,
+                                     severity="warning")
 
     def build_mentions(self, scanned: tuple[Any, Any], records: list[dict[str, Any]],
                        folders: list[dict[str, Any]], documents: list[dict[str, Any]], *,

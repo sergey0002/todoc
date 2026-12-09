@@ -4,11 +4,11 @@ title: "Модуль todoc.application.migrate"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-migrate.json#/facts@sha256:91d95247f6e0d4ce9b8c242abaf2e4f19b78337c95a46b3f6483e52e23178b51"]
+derived_from: ["projects/todoc/records/code_modules/application-migrate.json#/facts@sha256:29de1e0b2c4e60c4b5b50af61045e4d6554a3cb91f32e21d9cdef63060e7a97f"]
 ---
 
 # Модуль `todoc.application.migrate`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-migrate.json#/fa
 
 `todoc project migrate-flat`: перенос плоского датасета в `projects/` одной транзакцией.
 
-Файл `src/todoc/application/migrate.py` (строк кода: 578), слой `application`.
+Файл `src/todoc/application/migrate.py` (строк кода: 579), слой `application`.
 
 ## Устройство
 
@@ -29,7 +29,7 @@ derived_from: ["projects/todoc/records/code_modules/application-migrate.json#/fa
 - `plan_migration` — Pure plan of the whole batch (no source writes); every conflict raises before apply.
 - `apply_migration` — Re-plan under the lock, compare hashes, commit once, publish once, drop emptied folders.
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.source_commit`](../../code/application/source-commit.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.application.write_guard`](../../code/application/write-guard.md), [`todoc.domain.projects`](../../code/domain/projects.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.service`](../../code/root/service.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.ignore`](../../code/adapters/filesystem-ignore.md), [`todoc.adapters.filesystem.locks`](../../code/adapters/filesystem-locks.md), [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.paging`](../../code/application/paging.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.source_commit`](../../code/application/source-commit.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.application.write_guard`](../../code/application/write-guard.md), [`todoc.domain.projects`](../../code/domain/projects.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.service`](../../code/root/service.md).
 
 ## Инварианты
 

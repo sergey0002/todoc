@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/folderize.py",
-    "loc": 360,
-    "sha256": "sha256:74ed61d832eb1a2cd537a837b51b771da2d4ccbe5155607420e8281c31aa0b03",
+    "loc": 361,
+    "sha256": "sha256:f90df054e7115ea998cf57d68bdfe89cc7a4a0003486ee61214ad2f66a7cc3ba",
     "public_symbols": [
       "FolderizePlan",
       "apply_folderize",
@@ -24,6 +24,7 @@
       "code_module:todoc-application-folder-config",
       "code_module:todoc-application-move",
       "code_module:todoc-application-paging",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-write-guard",
       "code_module:todoc-errors"
     ],

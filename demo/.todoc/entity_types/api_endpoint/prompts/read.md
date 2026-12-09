@@ -5,7 +5,7 @@
 ## Как читать
 
 ```bash
-todoc records list --root KB --type api_endpoint --output json
+todoc records list --root KB --entity-type api_endpoint --output json
 todoc records read --root KB --id <record_id> --view summary --output json
 todoc records read --root KB --id <record_id> --output json
 ```

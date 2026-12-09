@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-design-q",
+  "entity_type": "term",
+  "title": "DESIGN-Q",
+  "term_type": "concept",
+  "definition": "Дизайн-вопрос, а не дефект: решается на уровне конституции или ADR.",
+  "aliases": [
+    "дизайн-вопрос"
+  ],
+  "source_path": "projects/core/glossary/design-q.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

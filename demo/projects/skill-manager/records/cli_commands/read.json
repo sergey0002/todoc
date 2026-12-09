@@ -56,6 +56,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 4000,
@@ -77,7 +81,7 @@
     "common_options": [],
     "help": "Read the body of one skill with a bounded budget.",
     "deprecated": false,
-    "sha256": "sha256:6528d59a00599c6f353fd18ce82dae82a5f709b54cf1f20911156bbf0421a177"
+    "sha256": "sha256:c4103050f1491890087f00e9412bd6430694d9a6cbbf661a942c37f00a83c780"
   },
   "purpose": null,
   "examples": [],

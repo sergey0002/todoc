@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-gen-kilo-agents",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_gen_kilo_agents.py",
+  "facts": {
+    "path": "tests/unit/test_gen_kilo_agents.py",
+    "test_count": 12,
+    "imports_internal": [],
+    "sha256": "sha256:19af2a3d9251000685decd1fee08b9894f4cfd868f647afdb31a00b6427dcfc2"
+  },
+  "relations": []
+}

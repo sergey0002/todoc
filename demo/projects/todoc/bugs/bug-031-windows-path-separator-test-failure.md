@@ -4,7 +4,7 @@ title: "BUG-031: Тест test_open_reports_path_and_status падает на Wi
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [bugs, bug-report, windows, tests]
 bug_id: BUG-031
 status: fixed

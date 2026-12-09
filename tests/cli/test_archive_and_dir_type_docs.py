@@ -65,7 +65,8 @@ def test_archive_hidden_by_default_across_docs_search_list_tree_and_suggest(root
     assert l_arch["data"]["result"]["items"] == [{
         "id": "doc:old-idea",
         "path": "archive/ideas/old-idea.md",
-        "dir_type": "archive",
+        # `ideas` is a reserved folder kind (wave 2), like `plan`: the archived idea keeps dir_type idea.
+        "dir_type": "idea",
         "archived": True,
     }]
 

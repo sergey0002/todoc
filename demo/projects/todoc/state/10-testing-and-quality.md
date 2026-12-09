@@ -1,25 +1,23 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-testing
 title: "Состояние: тесты и качество"
 doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/10-testing-and-quality.md"
-tags: [state, as-is, состояние, качество]
+tags: [state, as-is, состояние, качество, тесты, гейт, coverage, перед-коммитом]
 ---
 
 # 10. Тестирование и приёмка
 
-**Текущее состояние (ветка очередей T1–T12, 2026-11-29):**
-**2713 тестов**, покрытие **100 %** строк и ветвей (14505 stmts / 5446 branches),
-`validate --root demo --all` — 0 диагностик, `linkcheck` — 1729 ссылок / 0 broken,
-`render_cli_reference --check` и `refresh_demo_state --check` — ok (оба инструмента удалены 2026-12-06 по Р2 плана документации кода; их место занял `gen_code_docs.py all --check`).
-Прежний срез (merge PR #102/#103: 2369 тестов, 12346 stmts / 4626 branches) — в
-[базовом результате рефакторинга](../archive/refactoring-cli/baseline-results.md).
-
-На объединённом дереве `2c0085a` прошли 1699 тестов. Покрытие составило 8724 строки и 3242 ветви без пропусков. Проверка выполнена в WSL на Python 3.14.4. Обзор команд и токенизация проверены отдельными сценариями. [Выпуск и приёмка](../reports/unified-cli-release.md)
+**Текущее состояние:** число тестов — в счётчиках [HOME](../HOME.md) (их пишет
+`tools/gen_code_docs.py counters`); гейт требует покрытия **100 %** строк и ветвей,
+`validate --root demo --all` — 0 диагностик, `linkcheck` — 0 битых ссылок,
+`gen_code_docs.py all --check` — без расхождений. Прежние срезы
+(1699, 2113, 2369, 2713 тестов) — история: [выпуск единого CLI](../reports/unified-cli-release.md),
+[базовый результат рефакторинга](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/baseline-results.md).
 
 Набор включает проверки read-only preview, полного read-set, URI-encoding, неподтверждённых span, метаданных, stale/ack, отказов записи/истории/индекса/rollback, безопасного whole-event revert и операционного JSONL-лога `action_log`/`trace`. Полевой сценарий на копии demo сравнивает byte-manifest до move и после revert.
 
@@ -49,4 +47,4 @@ git diff --check
 - `tests/cli/test_cli_queues.py`, `tests/unit/test_queue_*.py` — контракт команд `queues`, guard generic-записи, модель, переходы, привязки и fault matrix записи.
 - Сценарии используют изолированные каталоги. Бенчмарк копирует демо перед проверками.
 
-[Воспроизводимый бенчмарк](15-benchmark.md) · [Точный синтаксис команд](../references/cli/README.md)
+[Воспроизводимый бенчмарк](../audits/benchmark.md) · [Точный синтаксис команд](../references/cli/README.md)

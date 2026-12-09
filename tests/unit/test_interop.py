@@ -196,7 +196,6 @@ def test_yes_outcome_rejects_question_without_da_branch():
 
 from todoc.application.interop import (
     anchor_for,
-    build_export_doc,
     flow_to_asl,
     rule_to_dmn,
     terms_to_rasa,
@@ -317,20 +316,6 @@ def test_anchor_for_rejects_missing_pointer(tmp_path):
         anchor_for(tmp_path, "records/x.json", "/tree")
     assert exc.value.code == "interop.anchor_failed"
 
-
-def test_build_export_doc_front_matter_and_body():
-    doc = build_export_doc(
-        doc_id="doc:export-asl-checkout", title="Экспорт ASL: flow:checkout",
-        kind="asl", anchors=["records/flows/checkout.json#/tree@sha256:abc"],
-        artifact='{"StartAt": "start"}', lang="json", today="2026-11-26")
-    lines = doc.splitlines()
-    assert lines[0] == "---" and "id: doc:export-asl-checkout" in lines
-    assert "doc_type: export" in lines
-    assert 'derived_from: ["records/flows/checkout.json#/tree@sha256:abc"]' in lines
-    assert "tags: [export, interop, asl]" in lines
-    assert lines[-2] == "```" or lines[-1] == ""
-    assert "```json" in doc and '"StartAt": "start"' in doc
-    assert "todoc interop export" in doc and "todoc stale" in doc
 
 
 def test_terminal_for_code_accepts_action_with_error_code():

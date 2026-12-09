@@ -97,6 +97,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 100
+        },
         "required": false,
         "multiple": false,
         "default": 10,
@@ -114,7 +118,7 @@
     ],
     "help": "Aggregate operational trace statistics (errors, truncation, duration, sessions).",
     "deprecated": false,
-    "sha256": "sha256:d476e34b8d8ea8ca9807b5b018d8603c2e321c7f05d8ea1cc08952e8450e4415"
+    "sha256": "sha256:20d0a7f1cb1fddaa017673088c21129f63a5eaac89a759be1330f368bd8ee636"
   },
   "purpose": "Посчитать статистику вызовов CLI: ошибки, обрезки, длительность, сессии.",
   "examples": [],

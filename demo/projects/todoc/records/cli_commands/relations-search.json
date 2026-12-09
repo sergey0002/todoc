@@ -133,6 +133,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "minimal",
+          "brief",
+          "full"
+        ],
         "required": false,
         "multiple": false,
         "default": "brief",
@@ -145,6 +150,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 100
+        },
         "required": false,
         "multiple": false,
         "default": 1,
@@ -157,6 +166,10 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "graph",
+          "tree"
+        ],
         "required": false,
         "multiple": false,
         "default": "graph",
@@ -169,6 +182,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 200
+        },
         "required": false,
         "multiple": false,
         "default": 20,
@@ -193,6 +210,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -214,7 +236,7 @@
     ],
     "help": "Набор документов или записей и всё, что с ними связано (связи, упоминания, related, covers).",
     "deprecated": false,
-    "sha256": "sha256:e044b09cc6ab68e1617b4d9be597f201575d41bbc3d44ce86ba352912ebe36fa"
+    "sha256": "sha256:f7e48ec02892cbeea39bc85fbf207f78e7fb0853d4b30823c11407100e847c09"
   },
   "purpose": "Найти всё, что связано с набором документов или записей: связи, упоминания, `related`, `covers`.",
   "examples": [],

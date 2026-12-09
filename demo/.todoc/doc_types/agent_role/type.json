@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "type_id": "agent_role",
+  "version": "0.1",
+  "kind": "doc_type",
+  "description": "Роль субагента команды (волна 18, AD-25): кто он, что получает и отдаёт, какими скилами пользуется, чего не делает; шапка — настройки агента Kilo плоскими ключами (description, mode, model_class, temperature, steps, permission_edit, permission_bash, permission_task, skills, flow_steps). Лежит в harness/agents/ ядра или проекта, имя файла — имя роли; tools/gen_kilo_agents.py собирает из ролей .kilo/agents/*.md. Узел флоу ссылается на роль полем props.agent. НЕ применять: для скила — пошаговой методики (SKILL.md в harness/skills/), для флоу — порядка шагов (agent_flow), для описания человека или команды людей (note), для инструкции пользователю (howto).",
+  "format": "markdown",
+  "template": "template.md",
+  "required_sections": [
+    "## Роль",
+    "## Что получаешь",
+    "## Что отдаёшь",
+    "## Скилы",
+    "## Запреты"
+  ],
+  "allowed_statuses": [
+    "active",
+    "deprecated"
+  ],
+  "schema": "schema.json",
+  "prompts": {
+    "read": "prompts/read.md",
+    "create": "prompts/create.md",
+    "edit": "prompts/edit.md",
+    "delete": "prompts/delete.md"
+  }
+}

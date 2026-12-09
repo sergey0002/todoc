@@ -1032,5 +1032,121 @@
     "docs": [
       "doc:state-skills-vault"
     ]
+  },
+  "interop.write_inside_dataset": {"hint": "Выгрузка не хранится в базе знаний: уберите --write, чтобы получить текст в ответе, или укажите файл вне корня базы (например, /tmp/<имя>).", "skills": ["docs/todoc-docs"], "docs": ["doc:projects/todoc/user/howto/interop-export.md"]},
+  "interop.wrong_entity_type": "Вид выгрузки не подходит к записи: --kind asl принимает flow, dmn — rule, rasa — term. Проверьте тип записи: todoc records read --id <id>.",
+  "interop.no_terms": "В базе нет записей term — глоссарию нечего выгружать. Создайте термины (todoc records create --entity-type term, превью, затем --apply) или выберите другой --kind.",
+  "interop.flow_missing": "Правило не связано с флоу или флоу не найден: добавьте записи правила связь belongs_to на существующую запись flow и повторите выгрузку.",
+  "interop.no_error_code": "В утверждении правила нет кода ошибки в ВЕРХНЕМ_РЕГИСТРЕ — выгрузка DMN не знает, какой исход искать. Добавьте код в statement правила.",
+  "interop.no_terminal_for_code": "В дереве флоу нет терминального узла с props.error_code, равным коду правила. Добавьте такой узел во флоу или исправьте код в правиле.",
+  "interop.no_question": "У терминального узла с кодом правила нет входящего ребра от вопроса. Свяжите вопрос флоу с этим узлом.",
+  "interop.yes_branch_missing": "Ветка «да» вопроса не доходит до терминального узла. Проверьте рёбра флоу: у вопроса должна быть ветка when=«да», ведущая к терминалу.",
+  "interop.no_node": "Ребро флоу ссылается на узел, которого нет в дереве. Исправьте tree.edges или добавьте узел.",
+  "interop.anchor_failed": "Не удалось поставить якорь на фрагмент записи-источника (нет поля или запись не читается). Проверьте запись: todoc validate --root KB --all.",
+  "folder.doc_type_not_allowed": {
+    "hint": "Документ этого вида не кладут в эту папку. Перенесите его командой из suggested_fixes (предпросмотр → --apply --if-hash) или, если вид указан неверно, исправьте doc_type в шапке. Ручной перенос не блокируется, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config-types",
+      "doc:state-validation"
+    ]
+  },
+  "planning.context_duplicate": {
+    "hint": "В папке плана больше одного контекста задачи. Контекст один: оставьте главный task_context, нужное из второго перенесите в него (кратко, ссылками на разделы исследований), остальное — в research/ или notes/. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/team-task",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "planning.context_too_long": {
+    "hint": "Синоним context.too_long (волна 19): с тех пор длину контекст-пакета сообщает context.too_long, этот код больше не выдаётся. Контекст длиннее бюджета — сожмите: факты и решения одной строкой со ссылкой на раздел, пересказы уберите.",
+    "skills": [
+      "process/team-task",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "planning.task_ref_unresolved": {
+    "hint": "Ссылка задачи плана не находится (поле — в location.field): plan и context — id существующих документов, context — вида task_context, plan_section — заголовок главного файла плана дословно, agent — имя роли из harness/agents/ ядра или проекта. Исправьте поле записи задачи.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "planning.task_misplaced": {
+    "hint": "Задача плана лежит не в tasks/ папки своего плана. Перенесите файл командой из suggested_fixes (mv … && todoc sync --apply); если план ещё файл — сначала todoc folderize. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.subject_unresolved": {
+    "hint": "Id из поля subject (или plan) контекст-пакета не находится: нужен id документа (doc:<путь>, проект — doc:projects/<P>/HOME.md, раздел — doc:<путь>#<заголовок>) или записи (task:…, change:…, work_queue:…#<этап>); значение — в location.value. Исправьте id или пересоберите черновик: todoc context --for <id> --write --preview. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.placeholder": {
+    "hint": "В контекст-пакете остались подсказки бланка «<!-- ЗАПОЛНИ: … -->» (строки — в location.lines). Заполните раздел по подсказке или напишите «нет»/«ничего», затем удалите подсказку и выполните todoc sync --apply <путь>. Получатель не должен читать подсказки вместо фактов.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.too_long": {
+    "hint": "Контекст-пакет длиннее своего бюджета (поле budget, по умолчанию 8000 символов текста; цифры — в location). Получатель читает пакет целиком: оставьте факты и решения одной строкой со ссылкой на раздел или id, пересказы и подробности уберите в «Не включено» со ссылкой. Синоним прежнего кода — planning.context_too_long.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.anchor_unhashed": {
+    "hint": "Якорь derived_from контекст-пакета без @sha256:<хэш> (список — в location.anchors): stale не сможет сказать, что источник изменился. Возьмите якорь целиком командой todoc stale --anchor <путь>#<раздел> и замените строку в шапке.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "agent_flow.agent_unknown": {
+    "hint": "У шага флоу указана роль (props.agent), которой нет: роль — документ agent_role в harness/agents/ ядра или проекта флоу, имя файла — имя роли. Исправьте имя или заведите роль (todoc types prompt agent_role --op create).",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "agent_flow.ask_user_subagent": {
+    "hint": "Шаг ask-user — вопрос человеку — отдан роли, которая не главная (mode не primary). Субагенты Kilo не говорят с человеком: отдайте шаг роли orchestrator или другой роли с mode: primary.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
   }
 }

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.interop"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-interop.json#/facts@sha256:6dd1bdd547e9273922d8b4239515fa7b855022d0bb3ea53b69a0bf8d8a5e8548"]
+derived_from: ["projects/todoc/records/code_modules/application-interop.json#/facts@sha256:73f45f1faabd675bf977633642ec8578ce7c5de9609d41a44043a066cd5997f9"]
 ---
 
 # Модуль `todoc.application.interop`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-interop.json#/fa
 
 Экспорт записей во внешние форматы: AWS Step Functions (ASL), DMN 1.3 и Rasa NLU YAML.
 
-Файл `src/todoc/application/interop.py` (строк кода: 322), слой `application`.
+Файл `src/todoc/application/interop.py` (строк кода: 292), слой `application`.
 
 ## Устройство
 
@@ -36,7 +36,6 @@ derived_from: ["projects/todoc/records/code_modules/application-interop.json#/fa
 - `rule_to_dmn` — Правило + дерево флоу → DMN 1.3 XML: decision table «Ситуация/Условие/Режим» → «Исход».
 - `terms_to_rasa` — Термины глоссария → Rasa NLU YML (интенты по терминам, examples из определений).
 - `anchor_for` — Компактный якорь ``path#/pointer@sha256:…`` на фрагмент JSON-записи.
-- `build_export_doc` — Markdown-документ экспорта: fm (doc_type export, derived_from-якоря) + артефакт в fenced-блоке.
 
 Импортирует модули todoc: [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.errors`](../../code/root/errors.md).
 
@@ -48,7 +47,7 @@ derived_from: ["projects/todoc/records/code_modules/application-interop.json#/fa
 ## Подводные камни
 
 - Правило без кода отказа в тексте — `interop.no_error_code`; флоу без нужного терминала — `interop.no_terminal_for_code`.
-- Результат экспорта — производный файл с `derived_from`: правка записи делает его stale.
+- Модуль только строит артефакт в памяти; файлов не пишет. Запись `--write` (только вне базы знаний, иначе `interop.write_inside_dataset`) — в [`todoc.cli`](../root/cli.md).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

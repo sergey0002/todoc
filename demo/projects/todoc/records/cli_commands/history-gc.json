@@ -25,6 +25,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -115,7 +119,7 @@
     ],
     "help": "Удаляет события и снимки согласно плану очистки.",
     "deprecated": false,
-    "sha256": "sha256:8231f7e2d60801825faab6b5c846ccd590acf6d408c0e3afb4bee159d032538d"
+    "sha256": "sha256:ee26cb83cd6de2f63af61d6f104c2b73246990d4d790f4dd0e47afe8f74d013e"
   },
   "purpose": "Уплотнить историю: удалить события и снимки по плану очистки.",
   "examples": [],

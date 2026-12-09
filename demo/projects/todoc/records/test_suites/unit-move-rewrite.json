@@ -5,14 +5,15 @@
   "title": "tests/unit/test_move_rewrite.py",
   "facts": {
     "path": "tests/unit/test_move_rewrite.py",
-    "test_count": 10,
+    "test_count": 15,
     "imports_internal": [
       "code_module:todoc-application-move",
       "code_module:todoc-application-move-rewrite",
       "code_module:todoc-application-staleness",
+      "code_module:todoc-application-validator",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:600c0ce4f57d4728e2b2cf558d585b2f84e05fa748a8dced73a72cab15643db6"
+    "sha256": "sha256:454bdcd945b8cf2e0ba78c03dca01515f428ddae811a6104c5b78cc67f15614f"
   },
   "relations": [
     {

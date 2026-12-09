@@ -33,10 +33,10 @@ tools/todoc relations graph --root demo --project todoc --from capability:todoc-
 | Раздел | Где в демо | Тип документов |
 |---|---|---|
 | Состояние (`state/`) | [projects/todoc/state/](../demo/projects/todoc/state/README.md) | `state_doc` |
-| Аудиты (завершённые снимки, архив) | [projects/todoc/archive/audits/](../demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
-| Норматив и планы | [constitution](../demo/projects/todoc/plan/constitution.md), [implementation-plan](../demo/projects/todoc/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/plan/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
+| Аудиты | [projects/todoc/audits/](../demo/projects/todoc/audits/docs-intake-2026-12-09-docs.md) (журнал приёма `docs/`); завершённые аудиты — исходники здесь: [cliaudit.md](cliaudit.md), [state/audit-implementation-2026-11-24.md](state/audit-implementation-2026-11-24.md) | `audit_report`, `research_report` |
+| Норматив и планы | [constitution](../demo/projects/todoc/constitution/constitution.md), [implementation-plan](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md), [competitive-analysis](../demo/projects/todoc/.research/competitive-analysis.md), [plan/](../demo/projects/todoc/HOME.md#планы-и-выпуски) | `constitution`, `implementation_plan`, `plan` |
 | Пост-MVP направления | [plan/after/](../demo/projects/todoc/HOME.md#пост-mvp-направления-plan-after) | `after_plan` |
-| Архив планов и рефакторинга CLI | [archive/refactoring-cli/](../demo/projects/todoc/archive/refactoring-cli/README.md), [archive/plan/](../demo/projects/todoc/archive/plan/history-and-changes.md) | `plan`, `roadmap`, `research_report`, `audit_report` (`--scope archive`) |
+| Архив планов; рефакторинг CLI | решения — [ADR-0017…0019](../demo/projects/todoc/adr/0019-python-sdk-plane.md), исходник — [refactoring-cli/](refactoring-cli/README.md); [archive/plan/](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md) | `plan`, `roadmap`, `research_report`, `audit_report` (`--scope archive`) |
 | Исследования | [projects/todoc/.research/](../demo/projects/todoc/HOME.md#исследования-и-срезы-research) | `research_report` |
 | Гайды для агентов | [projects/core/guides/](../demo/projects/core/guides/cli-for-agents.md) | `guide` |
 | Пакет skill-manager | [projects/skill-manager/HOME.md](../demo/projects/skill-manager/HOME.md) | `moc` |
@@ -48,6 +48,16 @@ tools/todoc relations graph --root demo --project todoc --from capability:todoc-
 
 - `research/skills-audit/` — снимки сторонних репозиториев (материал аудита скилов); не
   документация проекта, в демо не импортируются, `linkcheck` их пропускает.
+- **Снимок `docs/` до переноса** (восстановлен 2026-12-08 из коммита `1a2d5bc`, состояние перед
+  переносом `adea4ea`) — материал для аудита переноса: 64 файла на прежних путях (`guides/`, `plan/`,
+  `refactoring-cli/`, `state/`, четыре файла в `research/`, `cliaudit.md`, `installation.md`) и прежняя
+  карта [README.before-migration.md](README.before-migration.md). Тексты не правятся и не ведутся:
+  ссылки в них ведут на прежнюю плоскую раскладку демо, поэтому файлы перечислены в
+  `docs/.todocignore` и `linkcheck` их пропускает. Действующие версии — в демо; связь — поле
+  `repo_source` импортированного документа (`grep -rl 'repo_source: "docs/<путь>"' demo/projects`).
+  Сверка 2026-12-08: у 62 из 64 файлов есть документ демо с таким `repo_source`; без пары —
+  `state/02-cli-architecture.md` и `state/cli.md`; два документа демо ссылаются на пути, которых в
+  снимке нет, — `docs/plan/audit-implementation.md` и `docs/state/02-architecture.md`.
 
 ## Правила ведения
 

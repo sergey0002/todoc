@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "type_id": "task",
-  "version": "0.1",
+  "version": "0.2",
   "kind": "entity_type",
-  "description": "Задача/дело: минимум — заголовок; опционально полный снимок Jira (комментарии, вложения ссылками) и локальные статусы этапов.",
+  "description": "Задача/дело: минимум — заголовок; опционально полный снимок Jira (комментарии, вложения ссылками) и локальные статусы этапов. Задача плана (v2, волна 18) — с полем plan: тогда обязательны context, plan_section, agent, files и steps[] {text, verify, expected}, а запись лежит в tasks/ папки плана.",
   "format": "json",
   "required_fields": [
     "record_id",
@@ -12,7 +12,15 @@
   ],
   "path_template": "tasks/{slug}.json",
   "views": {
-    "summary": ["record_id", "title", "status", "source", "jira_key"],
+    "summary": [
+      "record_id",
+      "title",
+      "status",
+      "source",
+      "jira_key",
+      "plan",
+      "agent"
+    ],
     "full": null
   },
   "template": "template.json",
@@ -20,5 +28,8 @@
     "agent_flow:task-exec"
   ],
   "schema": "schema.json",
-  "status_basis": ["done", "cancelled"]
+  "status_basis": [
+    "done",
+    "cancelled"
+  ]
 }

@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "cli", "envelope"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "cli", "envelope"]
 
 ## Контекст и проблема
 
-Какая поверхность — основная для агентов и людей: CLI, долгоживущий сервер (MCP/HTTP/LSP) или библиотека. Запись [`decision:cli-first`](../records/decisions/cli-first.json), принцип P11 [конституция](../plan/constitution.md).
+Какая поверхность — основная для агентов и людей: CLI, долгоживущий сервер (MCP/HTTP/LSP) или библиотека. Запись [`decision:cli-first`](../records/decisions/cli-first.json), принцип P11 [конституция](../constitution/constitution.md).
 
 ## Варианты
 

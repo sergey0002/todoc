@@ -33,6 +33,9 @@ tags: [skill, reference, queue, work-queue]
   у ссылки на скил `hash` обязателен и внутри `ref`.
 - Узел из flow: `origin: {"ref": {"kind": "file", "path": "<flow>"}, "hash": "<hash>", "node_id": "<узел>"}`.
 - Входы этапа: `input_refs: [{"kind": "file", "path": "..."}, {"kind": "record", "record_id": "..."}]`.
+- Доказательства `result.evidence_refs` — те же объекты, только `file`/`record`; строка — `queue.request_invalid`,
+  пустой список у `action` — `queue.evidence_missing`. Команды проверки с выводом — в `result.summary`.
+- `record_id` очереди движок предваряет проектом: `work_queue:<slug>` → `work_queue:<проект>-<slug>`; дальше — id из ответа.
 
 ## Create
 
@@ -51,7 +54,10 @@ tags: [skill, reference, queue, work-queue]
 ```
 
 - Корни — `entry: "normal"` (без входящих рёбер); обработчики ошибок — `entry: "on_error"`.
-- `type: "question"` + рёбра `kind: "branch"` — выбор ветки ответом пользователя.
+- `type: "question"` + рёбра `kind: "branch"` — выбор ветки ответом пользователя. Очередь по флоу переносит
+  все ветки узла-вопроса, а не только «исполнять/стоп». Ответ — `steps status --set done` с
+  `result {"answer": "...", "selected_edge_id": "<ребро>", "evidence_refs": []}`; у `mode: ask_user` — только
+  актором `human` (иначе `queue.human_required`).
 - `match`: любые из `source` (`cli|external|human`), `code`, `exit_code`, `effect_state`
   (`not_applied|applied|unknown`); `action`: `route` + `target`, `ask_user` + `prompt`,
   `retry`, `stop` + `reason`.

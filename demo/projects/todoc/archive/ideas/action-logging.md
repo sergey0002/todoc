@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, logging, trace, debug, cli, observability, отладка]
 related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[action-logging-implementation]]"]
 ---
@@ -122,7 +122,7 @@ related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-
 - [План реализации: настраиваемое логирование действий и вызовов CLI вне данных (`action_log` и `todoc trace`)](../plan/action-logging-implementation.md)
 - [Идея: агентский стейт — `state.json` вне данных (`~/.local/state/todoc/`)](agent-state.md)
 - [BUG-012: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
-- [Конституция `todoc` (§8: тонкий CLI, детерминированный конверт ответа и коды выхода)](../../plan/constitution.md)
+- [Конституция `todoc` (§8: тонкий CLI, детерминированный конверт ответа и коды выхода)](../../constitution/constitution.md)
 
 ## Связь с выпуском единого CLI
 

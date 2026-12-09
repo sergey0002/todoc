@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [references, reference, контракт, агента]
 ---
 
@@ -32,7 +32,7 @@ tags: [references, reference, контракт, агента]
    предпросмотр с `--save-plan /tmp/<имя>.json` (вне датасета), показать пользователю,
    затем `todoc plan apply --plan-file /tmp/<имя>.json` — применится ровно показанное
    или отказ, если данные изменились (DESIGN-Q02).
-5. **Три жёсткие границы прямой правки:** не редактировать руками поля `created`/`updated` во front matter; не редактировать вручную автособираемые витрины (`"generated": true`, например `exports/*` и рендеры `flow render --write` — `todoc sync` остановит такую правку с ошибкой `docs.derived_edited_directly` и подскажет оригинал в `guidance`); не переносить файлы простым `mv` в обход ссылочного контроля.
+5. **Три жёсткие границы прямой правки:** не редактировать руками поля `created`/`updated` во front matter; не редактировать вручную автособираемые витрины (`"generated": true`, например справочники `references/` и рендеры `docs flow render --write` — `todoc sync` остановит такую правку с ошибкой `docs.derived_edited_directly` и подскажет оригинал в `guidance`); не переносить файлы простым `mv` в обход ссылочного контроля.
 
 ## Что считать нестабильным
 
@@ -159,7 +159,7 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 
 Каждый раз, наткнувшись на дефект, агент СНАЧАЛА ищет его в базе и только если
 не находит — пишет новый репорт. Канон — шаг 1 create-промпта
-(`todoc types prompt bug_report --op create`): два поиска (`--type bug_report`
+(`todoc types prompt bug_report --op create`): два поиска (`--doc-type bug_report`
 по симптому и по компоненту, `--limit 10`); тот же дефект — не создавать,
 сослаться на `BUG-NNN` и дополнить существующий репорт уточнением с датой;
 созданный до проверки дубль — `status: duplicate` со ссылкой на основной
@@ -252,6 +252,31 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - **Веб-панель** (`packages/panel/`) — человеческая витрина датасета: агентам
   продолжать работать CLI (`tools/todoc`); панель — локальный клиент CLI
   (localhost-only), не API для агентов, внешних контрактов не вводит.
+
+## Скрипты на Python SDK (`todoc.sdk`)
+
+Многошаговую задачу (пачка записей, сбор по нескольким выборкам) агент может решить одним
+скриптом вместо цепочки команд — решение [ADR-0019](../adr/0019-python-sdk-plane.md). Правила:
+
+- **Сессия.** `from todoc.sdk import open_session`; `open_session(root, mode="readonly")` для
+  чтения — такая сессия не пишет ни байта, любая запись — `TodocSDKError` с кодом
+  `session.readonly`. Писать — только `mode="readwrite"`.
+- **Чтение — плоскими методами:** `docs_list`, `docs_search`, `docs_get`, `records_query`,
+  `records_get`, `relations_list`, `staleness_list`, `staleness_inspect`, `types_list`,
+  `resolve`. Списки — `Page` (`items`, `total`, `truncated`, `next_cursor`); `truncated` —
+  сигнал дочитать, а не «всё». Сбор всех страниц — `docs_collect_all(query, max_items=500)`.
+- **Запись — только планом:** `plan = ds.batch_plan().create_document(…).create_record(…).build()`,
+  показать `plan.digest` и операции, затем `ds.apply_plan(plan, expected_digest=plan.digest,
+  idempotency_key="<устойчивый ключ задачи>")`. Применение идёт под `.todoc/write.lock`, CAS
+  проверяется для каждого файла, сбой посреди пачки откатывает уже записанное.
+- **Повторный прогон скрипта** с тем же `idempotency_key` не пишет второй раз — возвращает итог
+  прошлого применения.
+- **Поддержаны только операции создания.** Правка, перенос, статусы — через CLI; другая
+  операция в плане — `plan.unsupported_op`.
+- **Ошибки** — `TodocSDKError` с `code`, `exit_code` (как у CLI), `path` и `fix_hint`; при
+  `plan.digest_mismatch` — пересобрать план и показать заново.
+- **Деструктивное и инфраструктурное** (`revert`, `change apply`, `history gc`, `init`) в SDK нет —
+  только CLI с предпросмотром.
 
 ## Связи
 

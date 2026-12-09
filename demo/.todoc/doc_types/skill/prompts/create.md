@@ -6,7 +6,7 @@ SKILL.md: точка входа Agent Skill.
 
 1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/skill/template.md`.
 2. Создать документ одной командой (create-only, без перезаписи):
-   `todoc docs new --apply --type skill --title "<Заголовок>" --dir <папка>`.
+   `todoc docs new --apply --doc-type skill --title "<Заголовок>" --dir <папка>`.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.
 3. Заполнить разделы по назначению, убрать подсказки в `<!-- ... -->`.
 

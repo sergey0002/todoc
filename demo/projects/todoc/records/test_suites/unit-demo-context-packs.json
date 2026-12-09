@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-context-packs",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_context_packs.py",
+  "facts": {
+    "path": "tests/unit/test_demo_context_packs.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-cli"
+    ],
+    "sha256": "sha256:7cb9c7371b4cf18337cb0e25ebfa801f20e054de26b51ac9f5ed05a19fa95061"
+  },
+  "relations": []
+}

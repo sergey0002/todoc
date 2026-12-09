@@ -4,7 +4,7 @@
 
 ## Порядок действий
 
-1. Найти запись: `todoc records list --type requirement`.
+1. Найти запись: `todoc records list --entity-type requirement`.
 2. Оценить последствия: `todoc relations graph --id <record_id>`.
 3. Если на запись кто-то ссылается — сначала убрать или перевести ссылки,
    и только потом удалять файл.

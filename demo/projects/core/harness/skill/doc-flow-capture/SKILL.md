@@ -24,7 +24,7 @@ tags: [skill, documentation, agent]
 2. Собрать факты: запись `flow:<slug>` (актор/состояния/исходы), затронутые
    `rule:<имя>-v<N>` (examples = строки таблицы решений), `change:<slug>` (зачем).
    Нет записи флоу — создать её сначала: `todoc types prompt flow --op create`.
-3. Черновик: `todoc docs new --root KB --type flow_doc --title "<Название>" --path flows/<имя>.md`
+3. Черновик: `todoc docs new --root KB --doc-type flow_doc --title "<Название>" --path flows/<имя>.md`
    (явный латинский путь), наполнить 4 секции: Жизненный цикл (stateDiagram из states),
    Таблица решений (строки из examples правил; колонка «Режим»: auto | ask-user | пусто),
    Диаграмма исходов (flowchart = визуализация таблицы), Lineage (поле/откуда/ответственный).

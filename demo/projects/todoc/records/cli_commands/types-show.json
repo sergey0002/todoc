@@ -37,6 +37,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "dir_type",
+          "doc_type",
+          "entity_type",
+          "relation_type"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -54,7 +60,7 @@
     ],
     "help": null,
     "deprecated": false,
-    "sha256": "sha256:bb6cef5bf55574fd55ca7c58ee20c132460a1fc104ce45ee0723a6ae79328e41"
+    "sha256": "sha256:a188eabf35b537d511fd1b24b7f0b284e21eb471ffe27ba5c6fe3f93ee68508f"
   },
   "purpose": "Прочитать дескриптор одного типа.",
   "examples": [],

@@ -4,7 +4,7 @@ title: "Архитектура todoc: слои и адаптеры"
 doc_type: architecture_doc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [architecture, architecture-doc, архитектура, адаптеры]
 ---
 
@@ -38,5 +38,5 @@ tags: [architecture, architecture-doc, архитектура, адаптеры]
 ## Связи
 
 - [Модель данных](data-model.md) — сущности и их поля.
-- [Конституция](../plan/constitution.md) — нормативные принципы P1–P14.
-- [Реализация](../plan/implementation-plan.md) — порты E1–E10 и этапы.
+- [Конституция](../constitution/constitution.md) — нормативные принципы P1–P14.
+- [Реализация](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) — порты E1–E10 и этапы.

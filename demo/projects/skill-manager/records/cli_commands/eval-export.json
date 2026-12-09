@@ -45,6 +45,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "agentskills",
+          "skillgrade",
+          "promptfoo"
+        ],
         "required": true,
         "multiple": false,
         "default": null,
@@ -102,7 +107,7 @@
     "common_options": [],
     "help": "Write a runner workspace with the variants and the tests of a skill.",
     "deprecated": false,
-    "sha256": "sha256:723a3f914a476f17b8fd64c3802fafff1673716f8730d8762a6f247ae1ec4483"
+    "sha256": "sha256:11138abb23d2790e4c6c77a1b81da4aff4bcfd134cdc3d19c988e2f70c363565"
   },
   "purpose": null,
   "examples": [],

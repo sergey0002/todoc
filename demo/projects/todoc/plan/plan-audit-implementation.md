@@ -4,7 +4,7 @@ title: "Аудит плана против связанных и реализо�
 doc_type: plan
 lang: ru
 created: 2026-12-05
-updated: 2026-12-07
+updated: 2026-12-09
 status: active
 tags: [plan, audit, relations, graph, derived-from, collisions, cli]
 related: ["[[related-search-implementation]]", "[[bmad-wave-planning-skills]]", "[[overview-tags-reanchor]]", "[[agent-contract]]"]

@@ -1,13 +1,13 @@
 ---
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-skills-vault
 title: "Состояние: скилы — vault и жизненный цикл"
 doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/17-skills-and-vault.md"
-tags: [state, as-is, скилы, vault]
+tags: [state, as-is, скилы, vault, skill-manager, профиль, lock]
 ---
 
 # 17. Скилы и хранилище
@@ -39,6 +39,10 @@ todoc --root demo skills tree --vault skill --limit 1000
 ## Агентные флоу
 
 Скил описывает один приём, а длинный ветвистый процесс (ТРИЗ, подготовка идеи, ресёрч) хранится записью `agent_flow` и проходится по одному шагу: `todoc flows step` отдаёт текущий узел и имя скила этого шага (`props.skill`), так что в контексте одновременно один скил. Единый протокол прохождения — скил `process/flow-runner`; корневые `SKILL.md` (диспетчер) содержат раздел «Agent Flows routing». Предупреждение `agent_flow.skill_missing` в `validate` значит, что скил шага не найден ни в `skills/`, ни в слоях проектов. В демо восемь флоу: `agent_flow:idea-prep` (с вложенным `agent_flow:triz`), `triz`, `brainstorm` (с вложенной подготовкой идеи), `deep-research`, `karpathy-wiki` и сквозной флоу разработки `agent_flow:dev-lifecycle` (идея → план → проверка свежести → задачи в папке плана → выполнение → сверка полноты → закрытие одной фразой пользователя) с подфлоу `agent_flow:plan-audit` и `agent_flow:task-exec`; витрины — `flows/agent/*.md` (`doc_type: agentflow_doc`). Тип `idea` предлагает подготовку идеи, штурм и сквозной флоу, `plan` — `plan-audit` и `task-exec`, `task` — `task-exec`, `research_report` — исследование и сборку вики. Контракт команд — [03. CLI](03-cli-reference.md#агентные-флоу-todoc-flows).
+
+**Флоу команды и роли.** Флоу `agent_flow:team-task` (`projects/todoc/records/agent_flows/team-task.json`) — работа команды субагентов: у каждого рабочего узла роль `props.agent`, `todoc flows step` возвращает её в `node.agent`; шаги `task-exec` тоже получили роли (`coder`, `planner`, `orchestrator`). Скилы ролей — `process/team-task` (оркестратор), `process/task-audit` (аудитор) в `core/harness/skills/`; остальные роли используют существующие скилы. Узел `context` — подфлоу `agent_flow:context-pack` (волна 19): запись флоу лежит в папке своих скилов `process/context/` рядом с `context-gather`, `context-write` и `context-verify` (контекст-менеджер).
+
+**Конфиг Kilo из ролей.** `tools/gen_kilo_agents.py --root demo --project todoc --out .kilo/agents [--models .kilo/model-classes.json] [--check]` собирает по файлу агента Kilo на роль: шапка `description`, `mode`, `model` (по `model_class` роли из локального `.kilo/model-classes.json`, пример — `.kilo/model-classes.example.json`; без файла ключа нет и Kilo наследует модель главного агента), `temperature`, `steps`, `permission {edit, bash, task}`; тело — пометка генератора, разделы роли и общий хвост «как работать в базе». Генератор пишет и удаляет только файлы со своей пометкой, `--check` ничего не пишет и даёт 1 при расхождении (тест `test_kilo_agents_up_to_date`). Править роль — в базе, не в `.kilo/agents/`.
 
 ## Реализация
 

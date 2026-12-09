@@ -23,12 +23,12 @@
 
 ## Как создавать
 
-1. Дедуп: `todoc records list --root KB --type flow --output json` — нет ли записи с тем же смыслом.
+1. Дедуп: `todoc records list --root KB --entity-type flow --output json` — нет ли записи с тем же смыслом.
 2. Review-first:
 
    ```bash
-   todoc records create --root KB --type flow --input-file draft.json --preview
-   todoc records create --root KB --type flow --input-file draft.json --apply
+   todoc records create --root KB --entity-type flow --input-file draft.json --preview
+   todoc records create --root KB --entity-type flow --input-file draft.json --apply
    todoc validate --root KB --all   # 0 диагностик
    ```
 

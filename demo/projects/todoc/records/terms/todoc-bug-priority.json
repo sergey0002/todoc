@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-bug-priority",
+  "entity_type": "term",
+  "title": "Приоритет дефекта P0–P2",
+  "term_type": "concept",
+  "definition": "Приоритет баг-репорта: P0 — критичный, P1 — важный, P2 — незначительный.",
+  "aliases": [
+    "P0",
+    "P1",
+    "P2"
+  ],
+  "source_path": "projects/core/glossary/bug-priority.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

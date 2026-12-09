@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-planning-task-misplaced",
+  "entity_type": "diagnostic_code",
+  "title": "planning.task_misplaced",
+  "program": "todoc",
+  "facts": {
+    "code": "planning.task_misplaced",
+    "family": "planning",
+    "hint": "Задача плана лежит не в tasks/ папки своего плана. Перенесите файл командой из suggested_fixes (mv … && todoc sync --apply); если план ещё файл — сначала todoc folderize. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Запись `task` с полем `plan` лежит не в `tasks/` папки своего плана: ожидаемая папка — `<папка плана>/tasks` (если план — главный файл папки) или `<папка рядом>/<имя плана>/tasks` (если план ещё файл).",
+  "fix": "Перенести файл командой из `suggested_fixes` (`mv … && todoc sync --apply`); если план ещё файл — сначала `todoc folderize --path <план> --preview` → `--apply --if-hash`. Писателей не блокирует (AD-26), гейт требует 0.",
+  "relations": []
+}

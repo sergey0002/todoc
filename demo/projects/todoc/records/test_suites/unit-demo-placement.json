@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-demo-placement",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_demo_placement.py",
+  "facts": {
+    "path": "tests/unit/test_demo_placement.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:todoc-service"
+    ],
+    "sha256": "sha256:66f99f02a31f38b33e74cdad7c9ed26e6b53d44f5a47aacb3dcc89ebce223fba"
+  },
+  "relations": []
+}

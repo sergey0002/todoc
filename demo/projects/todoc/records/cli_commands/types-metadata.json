@@ -25,6 +25,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 50,
@@ -53,7 +57,7 @@
     ],
     "help": "Preview adoption of the common document metadata schema.",
     "deprecated": false,
-    "sha256": "sha256:13527a0c1b0c165a3745b84b50325b0e5675e34b06ee38e66ec6897f7301d8dd"
+    "sha256": "sha256:7ae510c6b8d88551476546ac093130f4515098a26048ead98e8eae122b7f7cca"
   },
   "purpose": "Предпросмотреть подключение общей схемы метаданных документов.",
   "examples": [],

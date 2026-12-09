@@ -12,7 +12,7 @@
 2. Создать одной командой (create-only):
 
    ```bash
-   todoc docs new --apply --type plan --title "<Название>" --dir plan
+   todoc docs new --apply --doc-type plan --title "<Название>" --dir plan
    todoc validate --root KB --all   # 0 диагностик
    ```
 

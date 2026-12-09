@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-context-subject-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "context.subject_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "context.subject_unresolved",
+    "family": "context",
+    "hint": "Id из поля subject (или plan) контекст-пакета не находится: нужен id документа (doc:<путь>, проект — doc:projects/<P>/HOME.md, раздел — doc:<путь>#<заголовок>) или записи (task:…, change:…, work_queue:…#<этап>); значение — в location.value. Исправьте id или пересоберите черновик: todoc context --for <id> --write --preview. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/context_pack.py",
+      "src/todoc/application/planning.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Значение поля `subject` (или `plan`) документа вида `task_context` — не `document_id` и не `record_id` датасета; для `id#фрагмент` у документа нет такого заголовка. Одна ошибка на значение: `location.field`, `location.value`.",
+  "fix": "Исправить id в шапке пакета (документ — `doc:<путь>`, проект — `doc:projects/<P>/HOME.md`, запись — `task:…`, `change:…`, `work_queue:…#<этап>`) или пересобрать черновик `todoc context --for <id> --write --preview` (`process/context/context-verify`). Писателей не блокирует (AD-24, AD-27), гейт требует 0.",
+  "relations": []
+}

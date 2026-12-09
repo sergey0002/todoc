@@ -144,6 +144,45 @@
       "priority": 200
     },
     {
+      "id": "fm-explanation",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "explanation"
+        }
+      },
+      "assign": {
+        "doc_type": "explanation"
+      },
+      "priority": 200
+    },
+    {
+      "id": "fm-task-context",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "task_context"
+        }
+      },
+      "assign": {
+        "doc_type": "task_context"
+      },
+      "priority": 200
+    },
+    {
+      "id": "fm-agent-role",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "doc_type": "agent_role"
+        }
+      },
+      "assign": {
+        "doc_type": "agent_role"
+      },
+      "priority": 200
+    },
+    {
       "id": "fm-competitive-analysis",
       "match": {
         "kind": "file",
@@ -192,19 +231,6 @@
       },
       "assign": {
         "doc_type": "demo_readme"
-      },
-      "priority": 200
-    },
-    {
-      "id": "fm-export",
-      "match": {
-        "kind": "file",
-        "front_matter": {
-          "doc_type": "export"
-        }
-      },
-      "assign": {
-        "doc_type": "export"
       },
       "priority": 200
     },
@@ -563,6 +589,19 @@
         "kind": "file",
         "front_matter": {
           "entity_type": "task"
+        }
+      },
+      "assign": {
+        "doc_type": "record"
+      },
+      "priority": 150
+    },
+    {
+      "id": "flows-by-front-matter",
+      "match": {
+        "kind": "file",
+        "front_matter": {
+          "entity_type": "agent_flow"
         }
       },
       "assign": {

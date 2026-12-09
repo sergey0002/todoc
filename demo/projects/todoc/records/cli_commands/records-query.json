@@ -37,6 +37,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -202,7 +207,7 @@
     ],
     "help": "Run a saved QuerySpec and optional metadata conditions.",
     "deprecated": false,
-    "sha256": "sha256:f12d1af29828e753a2d35f2512c3d18c4aa611523bb06c21c5a0ebfee1cdec90"
+    "sha256": "sha256:286515309ab6699fff2b7f13168e82f03ca5d8c8ed0ca2a68e360b1c485429d2"
   },
   "purpose": "Выполнить сохранённый запрос по записям с дополнительными условиями.",
   "examples": [],

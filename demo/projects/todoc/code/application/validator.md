@@ -4,11 +4,11 @@ title: "Модуль todoc.application.validator"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:5b12b0bf14eb6f7ee82349bb48549c398a5e066efbe939bab5c206c15e671855"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:4de66a2cfe6ea096a127d01d70c79cb4fcfe8d80bbc5eec6568b5fb83077f19e"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -17,13 +17,14 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.
 
-Файл `src/todoc/application/validator.py` (строк кода: 1162), слой `application`.
+Файл `src/todoc/application/validator.py` (строк кода: 1206), слой `application`.
 
 ## Устройство
 
 Публичные символы (первая строка докстроки):
 
 - `stable_id` — Deterministic id for a finding.
+- `prefer_markdown` — A short link without an extension means its one Markdown candidate over record twins (BUG-127).
 - `build_mentions` — Плоский индекс упоминаний md → цели (план entity-catalog З2, T8).
 - `is_skill_source` — A file of a skill package: flat ``skills/``/``skill/`` or a project ``harness/`` vault (task 15).
 - `validate_tag_list` — One rule for a tag set: front matter validation and ``tags set`` call it alike.
@@ -31,6 +32,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 - `entries_outside_projects` — Top-level data entries that do not belong to ``projects/`` (sorted by name).
 - `skills_lint_diagnostics` — Quality warnings ``skills.lint_*`` of every skills vault, as diagnostic dicts (``validate --lint``).
 - `validate_relations` — Check relations: declared type_id must exist, target must exist.
+- `flow_roles` — ``project -> role name -> mode`` of ``agent_role`` documents in ``harness/agents/`` (``""`` — a flat dataset).
 
 Импортирует модули todoc: [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.csvfmt`](../../code/adapters/formats-csvfmt.md), [`todoc.adapters.formats.jsonfmt`](../../code/adapters/formats-jsonfmt.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.adapters.formats.metadata`](../../code/adapters/formats-metadata.md), [`todoc.application.agent_flows`](../../code/application/agent-flows.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.application.queue_model`](../../code/application/queue-model.md), [`todoc.application.skills`](../../code/application/skills.md), [`todoc.application.storage`](../../code/application/storage.md), [`todoc.application.temporal`](../../code/application/temporal.md), [`todoc.composition`](../../code/root/composition.md), [`todoc.domain.models`](../../code/domain/models.md), [`todoc.domain.projects`](../../code/domain/projects.md), [`todoc.errors`](../../code/root/errors.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md), [`todoc.typing_system.document_metadata`](../../code/typing-system/document-metadata.md), [`todoc.typing_system.resolver`](../../code/typing-system/resolver.md).
 
@@ -38,6 +40,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Каждая находка получает детерминированный `stable_id`.
 - Проверяются все просканированные файлы; результат — диагностики и сведения о документах.
+- `doc_info[path]["body_chars"]` — длина текста без шапки — есть только у видов `BODY_CHARS_DOC_TYPES` (`task_context`, волна 18): кэш разбора текста не хранит, длина стоит чтения файла. Там же `doc_info[path]["placeholder_lines"]` — номера строк с `PLACEHOLDER_MARK` (`<!-- ЗАПОЛНИ`, волна 19, `context.placeholder`).
 
 ## Подводные камни
 
@@ -52,6 +55,6 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Запись: [`code_module:todoc-application-validator`](../../records/code_modules/application-validator.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
-- Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
-- Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
+- Используется в: [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.__init__`](../../code/application/init.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
+- Тесты: `tests/unit/test_bugfixes_unit.py`, `tests/unit/test_cli_helpers.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_rewrite.py`, `tests/unit/test_search_write.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_tags_catalog.py`, `tests/unit/test_temporal.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_validator.py`, `tests/unit/test_validator_folder_config.py`, `tests/unit/test_validator_skills.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

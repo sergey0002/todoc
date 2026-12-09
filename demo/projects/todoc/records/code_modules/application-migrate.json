@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/migrate.py",
-    "loc": 578,
-    "sha256": "sha256:314f8e1d80ff0d2c7bdb6d8aea656c110138e1f7f2f8842838987a68d7d1c21c",
+    "loc": 579,
+    "sha256": "sha256:5e72963a22544e5104f1ef6fb2fb2e68dda3a911e38b524f62bcb87f63860901",
     "public_symbols": [
       "MigrationPlan",
       "apply_migration",
@@ -23,6 +23,7 @@
       "code_module:todoc-application-changes",
       "code_module:todoc-application-move-rewrite",
       "code_module:todoc-application-paging",
+      "code_module:todoc-application-placement",
       "code_module:todoc-application-project-admin",
       "code_module:todoc-application-project-scope",
       "code_module:todoc-application-source-commit",

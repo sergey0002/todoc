@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: relations"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -30,8 +30,8 @@ Browse directed typed relations and source mentions.
 | `--from` | text | да | — | — |
 | `--entity-type` | text |  | — | — |
 | `--type` | text |  | — | Deprecated: use --entity-type. (DEPRECATED) |
-| `--depth` | integer range |  | 1 | — |
-| `--limit` | integer range |  | 100 | — |
+| `--depth` | integer range 0–100 |  | 1 | — |
+| `--limit` | integer range 1–1000 |  | 100 | — |
 | `--cursor` | text |  | — | — |
 | `--view` | text |  | graph | — |
 | `--fields` | text |  | — | — |
@@ -58,12 +58,12 @@ Browse directed typed relations and source mentions.
 | `--query` | text |  | — | Набор: все слова есть в заголовке, пути или тегах. |
 | `--relation-type` | text … |  | — | Типы связей (mention, related, covers и типы датасета); через \|. Не указано — все. |
 | `--related-type` | text … |  | — | Тип связанной сущности (тип документа или записи); через \|. Не указано — все. |
-| `--detail` | choice |  | brief | — |
-| `--depth` | integer range |  | 1 | — |
-| `--view` | choice |  | graph | — |
-| `--limit` | integer range |  | 20 | Вершин набора на страницу. |
+| `--detail` | choice: minimal\|brief\|full |  | brief | — |
+| `--depth` | integer range 0–100 |  | 1 | — |
+| `--view` | choice: graph\|tree |  | graph | — |
+| `--limit` | integer range 1–200 |  | 20 | Вершин набора на страницу. |
 | `--cursor` | text |  | — | — |
-| `--scope` | choice |  | — | Архив: active (по умолчанию), archive, all. |
+| `--scope` | choice: active\|archive\|all |  | — | Архив: active (по умолчанию), archive, all. |
 
 Запись: `cli_command:todoc-relations-search`.
 
@@ -80,8 +80,8 @@ Return a page of relation traversal with ancestor context.
 | `--from` | text | да | — | — |
 | `--entity-type` | text |  | — | — |
 | `--type` | text |  | — | Deprecated: use --entity-type. (DEPRECATED) |
-| `--depth` | integer range |  | 1 | — |
-| `--limit` | integer range |  | 100 | — |
+| `--depth` | integer range 0–100 |  | 1 | — |
+| `--limit` | integer range 1–1000 |  | 100 | — |
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-relations-tree`.

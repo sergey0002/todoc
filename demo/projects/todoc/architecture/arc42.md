@@ -4,7 +4,7 @@ title: "Архитектура todoc (arc42 + C4)"
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
@@ -38,7 +38,7 @@ tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
 (DATA_ROOT) в типизированную, проверяемую базу знаний для людей и ИИ-агентов: типы
 документов и записей, связи, валидация, ограниченный поиск и чтение, review-first запись,
 история, очереди работ и флоу. Цели и границы продукта — в
-[конституции](../plan/constitution.md).
+[конституции](../constitution/constitution.md).
 
 Цели качества по приоритету:
 
@@ -301,6 +301,11 @@ DATA_ROOT — любая локальная папка; служебные да�
 | [0012](../adr/0012-mvp-scope.md) | Узкий MVP |
 | [0013](../adr/0013-demo-dataset.md) | Демо-датасет как живой пример |
 | [0014](../adr/0014-portability.md) | Портабельность — отдельный критерий |
+| [0015](../adr/0015-status-basis.md) | Основание терминального статуса — предупреждение |
+| [0016](../adr/0016-save-plan.md) | Сохранённый предпросмотр для применения |
+| [0017](../adr/0017-thin-cli-transport.md) | Тонкий CLI-транспорт, логика в `application/` |
+| [0018](../adr/0018-deprecated-synonyms.md) | Устаревшие формы CLI — канон и синоним с предупреждением |
+| [0019](../adr/0019-python-sdk-plane.md) | Python SDK — аддитивная плоскость |
 
 ## Сценарии качества
 
@@ -344,12 +349,12 @@ DATA_ROOT — любая локальная папка; служебные да�
 | `derived_from` | Якоря зависимостей документа с хэшами источников |
 | guidance | Подсказки по кодам диагностик из каталога |
 
-Полный словарь — [14. Глоссарий](../state/14-glossary.md).
+Полный словарь — [глоссарий ядра](../../core/glossary/glossary.md).
 
 ## Связи
 
 - [Архитектура: слои и адаптеры](system-architecture.md), [модель данных](data-model.md)
 - [02. Архитектура CLI](../state/02-cli-architecture.md), [09. Хранилище](../state/09-storage-and-index.md)
-- [Конституция](../plan/constitution.md), [ADR](../adr/0001-files-are-truth.md)
+- [Конституция](../constitution/constitution.md), [ADR](../adr/0001-files-are-truth.md)
 - [План документации кода](../plan/code-documentation-sdd.md)
 - [Справочник CLI](../references/cli/docs.md) (по группе на файл), [справочник диагностик](../references/diagnostics.md)

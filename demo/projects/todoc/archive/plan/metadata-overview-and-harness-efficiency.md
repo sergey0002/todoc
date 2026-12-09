@@ -4,7 +4,7 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-08
 status: superseded
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 derived_from: ["projects/todoc/bugs/archive/bug-022-no-type-overview-query.md@sha256:44200deb01d45ee6c397f40bf211dd5a03f35e8d902fc0ae11fef943f6c2dd4f"]
@@ -102,7 +102,7 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 | [Типизированное дерево](../ideas/typed-tree-projection.md), «Суть» | Иерархическая проекция — самостоятельное развитие | docs list остаётся flat; дерево не требуется для списка статусов |
 | [SQLite](../../ideas/sqlite-storage-drivers.md), «Суть» | Хранение должно быть заменяемым | Чистый фильтр получает dict-снимок, не открывает JSON/SQLite |
 | [Логирование](../ideas/action-logging.md), «Суть» | Измерения нужны, но логи вне знаний | Стенд с явным --report; runtime trace не внедрять |
-| [Конституция](../../plan/constitution.md), P12/P13/P15 | Offline, объяснимость, прогрессивная опора | Без web/LLM в read; guidance и ссылки на источники |
+| [Конституция](../../constitution/constitution.md), P12/P13/P15 | Offline, объяснимость, прогрессивная опора | Без web/LLM в read; guidance и ссылки на источники |
 | [Контракт агента](../../references/agent-contract.md), «Что агент может считать стабильным» | Стабильные коды, argv-массивы | Проверки реального subprocess, не только CliRunner |
 
 Проверенный код на 2026-11-28:

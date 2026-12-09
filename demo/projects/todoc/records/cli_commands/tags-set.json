@@ -49,6 +49,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "replace",
+          "add",
+          "remove"
+        ],
         "required": false,
         "multiple": false,
         "default": "replace",
@@ -118,7 +123,7 @@
     ],
     "help": "Set, add or remove tags of a document, record or folder (preview by default).",
     "deprecated": false,
-    "sha256": "sha256:e079b2bb0e247a3624a274bed06e35e3626b36122f7ae52e32997337b3e36fe7"
+    "sha256": "sha256:c013152dab1104df7adfa70939691343f436bb7b993256663af6843ae1b13bcb"
   },
   "purpose": "Задать, добавить или убрать теги документа, записи или папки.",
   "examples": [],

@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-updated: 2026-12-07
+updated: 2026-12-08
 related: ["[[plan-skills-vault]]"]
 created: 2026-11-26
 tags: [ideas, idea, оглавление, хранилище]
@@ -318,7 +318,7 @@ skills/  (12 skills, 3 sections, 1 muted)
 - [Идея документирования кодовой базы](documentation-system.md) — collector и
   task_report; скилы `jira-fetch`/`release-flow` из этого плана — её исполнители.
 - [SKILL.md](../../../core/harness/skill/SKILL.md) — сам todoc как скил (тот же формат).
-- [Конституция](../../plan/constitution.md) — P1 (файлы — истина), P7 (bounded context).
+- [Конституция](../../constitution/constitution.md) — P1 (файлы — истина), P7 (bounded context).
 
 ## Ссылки (внешние)
 

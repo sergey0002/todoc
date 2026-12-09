@@ -4,11 +4,11 @@ title: "Модуль todoc.application.agent_flows"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:7b6b5867802cf0f6086ffcee2665425e7dd2e2f9a13c7408766b210d620f78c7"]
+derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:c40f747b9cad3df961cdc7fcd61421b8f03ca744a49a102b25cb6347b7510544"]
 ---
 
 # Модуль `todoc.application.agent_flows`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 
 Агентские флоу (`agent_flow`): пакет типа, проверки графа, навигатор шагов с квизом, стек курсоров подфлоу, оглавление и клонирование.
 
-Файл `src/todoc/application/agent_flows.py` (строк кода: 297), слой `application`.
+Файл `src/todoc/application/agent_flows.py` (строк кода: 333), слой `application`.
 
 ## Устройство
 
@@ -28,6 +28,7 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 - `outgoing` — Edges leaving ``node_id`` in priority order (then target id), as the business flow walks them.
 - `graph_findings` — Structural findings of one agent flow (§4.2); cross-record checks are separate.
 - `reference_findings` — Cross-record findings: subflow targets and step skills.
+- `agent_findings` — Roles of flow steps (wave 18, AD-25): ``agent_flow.agent_unknown`` and ``agent_flow.ask_user_subagent``.
 - `declared_flows` — ``(kind, type_id, descriptor_path, flow_id)`` for every ``flows`` entry of ``(kind, path, descriptor)``.
 - `start_node` — The first node of ``tree.nodes`` is the start, as in ``flow``.
 - `find_node`
@@ -47,6 +48,7 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 - Всё чистое: CLI читает индекс и стейт сессии, модуль только вычисляет.
 - Граф совместим с бизнес-`flow`; добавлены узлы `subflow` и режимы `auto | ask-user`.
 - Стартовый узел — первый в `tree.nodes`; рёбра обходятся по `priority`, затем по id цели.
+- Роль шага — `props.agent` (волна 18): флоу видит роли `core` и своего проекта, роль проекта перекрывает роль ядра с тем же именем; узел `ask-user` — только у роли с `mode: primary`; узел без `agent` не проверяется. `build_step` отдаёт роль в `node.agent`.
 
 ## Подводные камни
 
@@ -55,12 +57,12 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 
-[`agent_flow.dead_end`](../../records/diagnostics/agent-flow-dead-end.json), [`agent_flow.default_branch_invalid`](../../records/diagnostics/agent-flow-default-branch-invalid.json), [`agent_flow.edge_dangling`](../../records/diagnostics/agent-flow-edge-dangling.json), [`agent_flow.no_terminal`](../../records/diagnostics/agent-flow-no-terminal.json), [`agent_flow.node_duplicate`](../../records/diagnostics/agent-flow-node-duplicate.json), [`agent_flow.subflow_target`](../../records/diagnostics/agent-flow-subflow-target.json).
+[`agent_flow.agent_unknown`](../../records/diagnostics/agent-flow-agent-unknown.json), [`agent_flow.ask_user_subagent`](../../records/diagnostics/agent-flow-ask-user-subagent.json), [`agent_flow.dead_end`](../../records/diagnostics/agent-flow-dead-end.json), [`agent_flow.default_branch_invalid`](../../records/diagnostics/agent-flow-default-branch-invalid.json), [`agent_flow.edge_dangling`](../../records/diagnostics/agent-flow-edge-dangling.json), [`agent_flow.no_terminal`](../../records/diagnostics/agent-flow-no-terminal.json), [`agent_flow.node_duplicate`](../../records/diagnostics/agent-flow-node-duplicate.json), [`agent_flow.subflow_target`](../../records/diagnostics/agent-flow-subflow-target.json).
 
 ## Связи
 
 - Запись: [`code_module:todoc-application-agent-flows`](../../records/code_modules/application-agent-flows.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md).
 - Используется в: [`todoc.application.queues`](../../code/application/queues.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md).
-- Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_flow_runner_skill.py`.
+- Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_flow_runner_skill.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

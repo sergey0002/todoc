@@ -5,11 +5,11 @@
   "title": "tests/unit/test_markdown.py",
   "facts": {
     "path": "tests/unit/test_markdown.py",
-    "test_count": 12,
+    "test_count": 14,
     "imports_internal": [
       "code_module:todoc-adapters-formats-markdown"
     ],
-    "sha256": "sha256:5175efd14e1b0103af91edb0e727c51c990157b7bf8749d1828a838686ffff2e"
+    "sha256": "sha256:947b7f5e923ee11f8f0f637f67c5c06087924c5f4a5929d3792395025b74e1fe"
   },
   "relations": [
     {

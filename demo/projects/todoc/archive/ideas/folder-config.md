@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-updated: 2026-12-07
+updated: 2026-12-08
 related: ["[[folder-config-implementation]]", "[[теги-документов-как-aliases-поиска--tags-updated-related-в-front-matter]]"]
 created: 2026-11-26
 tags: [ideas, idea, самоописание, заголовок]
@@ -341,7 +341,7 @@ CLI (`state set/get/list/unset`), fallback-цепочка скоупа (явны
 
 - [Хранилище-движок скилов](skills-engine.md) — главный потребитель конфигов.
 - [Система документирования кодовой базы](documentation-system.md) — общий контур.
-- [Конституция](../../plan/constitution.md) — P3 (декларативность), P10 (не исполняется).
+- [Конституция](../../constitution/constitution.md) — P3 (декларативность), P10 (не исполняется).
 
 ## Ссылки (внешние)
 

@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, temporal, bitemporal, records, query, timeline, валидация]
 related: ["[[constitution.md]]", "[[entity-catalog]]", "[[documentation-system]]"]
 ---
@@ -130,7 +130,7 @@ def visible_at(
 
 ## Связанные документы
 
-- [Конституция `todoc` (би-темпоральные связи и детерминизм P5)](../plan/constitution.md)
+- [Конституция `todoc` (би-темпоральные связи и детерминизм P5)](../constitution/constitution.md)
 - [Идея: справочник сущностей системы и граф связей](../archive/ideas/entity-catalog.md)
 - [Идея: система документирования кодовой базы (версионирование правил через `supersedes`)](../archive/ideas/documentation-system.md)
 

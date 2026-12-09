@@ -4,7 +4,7 @@ title: "BUG-128: docs tree — форма data.result зависит от исх
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 status: open
 severity: docs
 agent_impact: friction

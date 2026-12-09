@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-context-for",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_context_for.py",
+  "facts": {
+    "path": "tests/cli/test_cli_context_for.py",
+    "test_count": 12,
+    "imports_internal": [
+      "code_module:todoc-application-context-pack",
+      "code_module:todoc-cli",
+      "code_module:todoc-config",
+      "code_module:todoc-errors"
+    ],
+    "sha256": "sha256:df9a782b387f804895d22a5edec7337f0600551df1715f9265642bd4c2fd0c8c"
+  },
+  "relations": []
+}

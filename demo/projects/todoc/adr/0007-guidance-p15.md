@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "architecture", "guidance", "diagnostics"]
@@ -18,7 +18,7 @@ tags: ["adr", "architecture", "guidance", "diagnostics"]
 
 ## Контекст и проблема
 
-Как помочь модели, упавшей на проверке, не раздувая контекст сильной модели на успехе. Принцип P15 [конституция](../plan/constitution.md).
+Как помочь модели, упавшей на проверке, не раздувая контекст сильной модели на успехе. Принцип P15 [конституция](../constitution/constitution.md).
 
 ## Варианты
 

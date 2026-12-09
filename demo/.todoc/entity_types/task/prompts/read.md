@@ -6,7 +6,7 @@
 ## Как читать
 
 ```bash
-todoc records list --root KB --type task --output json            # список дел
+todoc records list --root KB --entity-type task --output json            # список дел
 todoc records query --root KB --query-file KB/.todoc/queries/tasks-by-project.json
 todoc records read --root KB --id task:<slug> --view summary --output json
 todoc records read --root KB --id task:<slug> --output json        # целиком

@@ -85,6 +85,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -142,7 +146,7 @@
     ],
     "help": "Оглавление агентных флоу: что делает каждый и когда применять (по пути).",
     "deprecated": false,
-    "sha256": "sha256:9bf5b839d553ea2b1e0effba559f2893e2be246cb3aa9f43f97fb1399d8c4d05"
+    "sha256": "sha256:078e8b32179d695387cb45fca6aac441cd46118e3ba81cf78b670006260d1e70"
   },
   "purpose": "Выбрать агентный флоу: что делает каждый и когда его применять.",
   "examples": [],

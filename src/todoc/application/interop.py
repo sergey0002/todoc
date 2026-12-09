@@ -163,7 +163,7 @@ def definition_examples(term: dict[str, Any]) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# Задача 2: генераторы артефактов (чистые, без I/O) и сборка export-документа.
+# Задача 2: генераторы артефактов (чистые, без I/O) и якоря на записи-источники.
 # ---------------------------------------------------------------------------
 
 from pathlib import Path  # noqa: E402  (используется anchor_for)
@@ -290,33 +290,3 @@ def anchor_for(root: Path, rel_path: str, pointer: str) -> str:
         raise ValidationError(f"Cannot anchor {rel_path}#{pointer}: {status}", "interop.anchor_failed")
     dep["hash"] = value
     return format_anchor(dep)
-
-
-def build_export_doc(*, doc_id: str, title: str, kind: str, anchors: list[str],
-                     artifact: str, lang: str, today: str) -> str:
-    """Markdown-документ экспорта: fm (doc_type export, derived_from-якоря) + артефакт в fenced-блоке."""
-    anchor_list = ", ".join(f'"{a}"' for a in anchors)
-    return "\n".join([
-        "---",
-        f"id: {doc_id}",
-        f'title: "{title}"',
-        "doc_type: export",
-        "lang: ru",
-        f"created: {today}",
-        f"updated: {today}",
-        f"derived_from: [{anchor_list}]",
-        f"tags: [export, interop, {kind}]",
-        "---",
-        "",
-        f"# {title}",
-        "",
-        f"Derived-артефакт: сгенерирован `todoc interop export --kind {kind}` из записи-источника",
-        "(см. `derived_from`). Правка записи-источника сделает этот файл stale (`todoc stale`).",
-        "Перегенерация: та же команда с тем же `--write` — цель перезаписывается поверх CAS-хэша,",
-        "ручные файлы (без `derived_from`) не трогаются. Записи датасета экспорт не меняет.",
-        "",
-        f"```{lang}",
-        artifact.rstrip("\n"),
-        "```",
-        "",
-    ]) + "\n"

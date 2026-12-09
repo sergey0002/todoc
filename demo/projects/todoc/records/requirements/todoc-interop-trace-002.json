@@ -2,16 +2,16 @@
   "schema_version": 1,
   "record_id": "requirement:todoc-interop-trace-002",
   "entity_type": "requirement",
-  "title": "req-002: запись экспорта только в exports/",
+  "title": "req-002: запись выгрузки только вне базы",
   "capability": "capability:todoc-interop-trace",
   "kind": "functional",
   "priority": "P1",
   "status": "proposed",
   "source_path": "projects/todoc/specs/interop-trace/spec.md",
-  "source_anchor": "requirement-req-002-запись-экспорта-только-в-exports",
-  "statement": "`--write` SHALL писать документ `doc_type: export` только внутри `exports/` (`interop.write_outside_exports`) и перезаписывать только derived-цели (`interop.target_not_derived`).",
+  "source_anchor": "requirement-req-002-запись-выгрузки-только-вне-базы",
+  "statement": "`--write` SHALL писать сырой артефакт (без front matter) только в файл вне корня базы знаний, после предпросмотра с `plan_hash` и `--apply --if-hash`; путь внутри базы SHALL отклоняться кодом `interop.write_inside_dataset`.",
   "acceptance": [
-    "test_build_export_doc_front_matter_and_body, test_asl_export_to_stdout, test_dmn_export_to_stdout, test_rasa_glossary_export_without_id, test_rasa_single_term_export"
+    "test_write_inside_dataset_refused, test_write_outside_dataset_preview_then_apply, test_write_outside_relative_to_cwd, test_write_outside_overwrites_with_cas, test_write_preview_stale_hash_rejected, test_write_target_changed_between_preview_and_apply, test_write_to_directory_refused"
   ],
   "relations": [
     {

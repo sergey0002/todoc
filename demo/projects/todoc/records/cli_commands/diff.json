@@ -60,6 +60,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": 3,
@@ -72,6 +76,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -89,7 +97,7 @@
     ],
     "help": "Разница между двумя ревизиями файла; без rev_b — против текущего состояния.",
     "deprecated": false,
-    "sha256": "sha256:18e85b62e95b28a2b077649a9cb9c29c3ce86ddc5423c73574df06e4a2dacd43"
+    "sha256": "sha256:c86c1045d741e8376a642e0eb57ca6e27e4d6995444e00b8f4b2b8183ee762fa"
   },
   "purpose": "Сравнить две ревизии файла или ревизию с текущим состоянием.",
   "examples": [],

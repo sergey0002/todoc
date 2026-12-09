@@ -74,6 +74,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 10000
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -91,7 +95,7 @@
     ],
     "help": "Этап: определение, вычисленный статус, блокеры, последняя попытка, инциденты.",
     "deprecated": false,
-    "sha256": "sha256:ba048299364d00eb2f2749dd3d3fdd41b11e26a444c08dc194b6bf3f54be3c04"
+    "sha256": "sha256:ba34283e37ec4cbf8bf55a28cdec9d0353b7ff2890384e8702ee5b609f778fe8"
   },
   "purpose": "Прочитать этап: определение, вычисленный статус, блокеры, попытки, инциденты.",
   "examples": [],

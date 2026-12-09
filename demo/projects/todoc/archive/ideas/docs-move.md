@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, move, refactor, links, relations, cli, перенос]
 related: ["[[entity-catalog]]", "[[doc:folder-config-idea]]", "[[doc:agent-state-idea]]", "[[todocignore]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[docs-move-implementation]]", "[[constitution.md]]"]
 ---
@@ -217,7 +217,7 @@ todoc docs move --root KB --from inbox/draft.md --to notes/caching-strategy.md \
 ## Связанные документы
 
 - [План реализации `todoc docs move`](../plan/docs-move-implementation.md)
-- [Конституция `todoc` (FR-1, FR-5.4–5.5)](../../plan/constitution.md)
+- [Конституция `todoc` (FR-1, FR-5.4–5.5)](../../constitution/constitution.md)
 - [Идея: справочник сущностей системы и единый граф ссылок `u-graph`](entity-catalog.md)
 - [Идея: `.config.json` — самоописание папок](folder-config.md)
 - [Идея: `.todocignore` — исключение посторонних файлов и папок из индексации](todocignore.md)

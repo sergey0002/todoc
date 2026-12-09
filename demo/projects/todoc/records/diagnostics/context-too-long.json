@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-context-too-long",
+  "entity_type": "diagnostic_code",
+  "title": "context.too_long",
+  "program": "todoc",
+  "facts": {
+    "code": "context.too_long",
+    "family": "context",
+    "hint": "Контекст-пакет длиннее своего бюджета (поле budget, по умолчанию 8000 символов текста; цифры — в location). Получатель читает пакет целиком: оставьте факты и решения одной строкой со ссылкой на раздел или id, пересказы и подробности уберите в «Не включено» со ссылкой. Синоним прежнего кода — planning.context_too_long.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Текст `task_context` (тело без шапки) длиннее бюджета пакета — поле `budget`, без него `CONTEXT_MAX_CHARS` = 8000 символов. Заменил `planning.context_too_long` волны 18 (синоним). Предупреждение.",
+  "fix": "Сжать пакет по скилу `process/context/context-write`: факты и решения — одной строкой со ссылкой на раздел или id, подробности — в «Не включено» ссылкой; затем `todoc sync --apply <путь>`. Если бюджет мал для задачи — поднять `budget` осознанно.",
+  "relations": []
+}

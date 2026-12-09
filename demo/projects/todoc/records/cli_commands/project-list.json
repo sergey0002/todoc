@@ -49,6 +49,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -78,7 +82,7 @@
     ],
     "help": "Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.",
     "deprecated": false,
-    "sha256": "sha256:53842d0e6b9ccb0d6df30db1a41760c6cea6107e84e346752603ff1194ce9865"
+    "sha256": "sha256:15237ea1edb6db3e9b7b43dda17f566cabbd597ad815e1b6d3a1f21d62453dc7"
   },
   "purpose": "Перечислить проекты датасета с паспортом и маркерами окна.",
   "examples": [],

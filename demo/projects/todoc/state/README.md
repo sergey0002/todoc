@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-readme
 title: "Состояние системы todoc: оглавление"
 doc_type: state_doc
@@ -39,8 +39,8 @@ tags: [state, as-is, оглавление, состояние]
 | [11-known-issues.md](11-known-issues.md) | Подтверждённые дефекты с воспроизведением | человек + агент |
 | [12-agent-operations.md](12-agent-operations.md) | Как агенту работать с системой безопасно | агент (основной) |
 | [13-demo-dataset.md](13-demo-dataset.md) | Демо-датасет: состав, планы, задачи, баги | человек + агент |
-| [14-glossary.md](14-glossary.md) | Термины | человек + агент |
-| [15-benchmark.md](15-benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами | человек |
+| [Глоссарий ядра](../../core/glossary/glossary.md) | Термины (записи `term`, страницы `core/glossary/`) | человек + агент |
+| [audits/benchmark.md](../audits/benchmark.md) | Бенчмарк качества: 30 критериев, сравнение с конкурентами (отчёт аудита, перенесён из `state/` в волне 2) | человек |
 | [16-leftovers-report.md](16-leftovers-report.md) | Отчёт по остаткам: что открыто и в каком порядке | человек |
 | [17-skills-and-vault.md](17-skills-and-vault.md) | Скилы: vault, Agent Skills, жизненный цикл | агент |
 | [18-agent-state-and-context.md](18-agent-state-and-context.md) | state.json, операционный лог trace, context, би-темпоральность | агент |
@@ -56,10 +56,10 @@ tags: [state, as-is, оглавление, состояние]
 
 - Установка и первый запуск: [user/tutorials/installation.md](../user/tutorials/installation.md).
 - Карта всей документации: [`docs/README.md`](https://github.com/sergey0002/todoc/blob/master/docs/README.md) в корне репозитория; карта проекта — [HOME](../HOME.md).
-- Норматив: [конституция](../plan/constitution.md), [план реализации](../plan/implementation-plan.md).
-- Завершённые аудиты — исторические снимки, поэтому лежат в архиве (`archive/audits/`), а не в `state/`:
-  [аудит реализации 2026-11-24](../archive/audits/audit-implementation-2026-11-24.md) и
-  [аудит CLI](../archive/audits/cliaudit.md); открытые на данный момент
+- Норматив: [конституция](../constitution/constitution.md), [план реализации](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md).
+- Завершённые аудиты — исторические снимки в `docs/` репозитория:
+  [аудит реализации 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md) и
+  [аудит CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md); их разбор — [журнал приёма](../audits/docs-intake-2026-12-09-docs.md); открытые на данный момент
   дефекты — в [11-known-issues.md](11-known-issues.md).
 - Живой пример: [`demo/`](../README.md) — полноценный DATA_ROOT из пяти проектов, проверяемый тем же CLI ([состав](13-demo-dataset.md)).
 - Точка входа навыка: [SKILL.md](../../core/harness/skill/SKILL.md) и [`references/`](../../core/harness/skill/references/workflow.md).

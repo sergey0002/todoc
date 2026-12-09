@@ -4,7 +4,7 @@ title: "Аудит плана против связанных и реализо�
 doc_type: idea
 lang: ru
 created: 2026-12-05
-updated: 2026-12-07
+updated: 2026-12-09
 status: planned
 tags: [ideas, plan, audit, relations, graph, staleness, cli]
 related: ["[[related-search-implementation]]", "[[bmad-wave-planning-skills]]", "[[overview-tags-reanchor]]", "[[agent-contract]]"]

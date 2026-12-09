@@ -6,7 +6,7 @@ lang: ru
 category: mcp-server
 portability: mostly-portable
 created: 2026-11-26
-updated: 2026-11-30
+updated: 2026-12-08
 tags: [competitors, competitor-card, memory, basic]
 ---
 
@@ -36,5 +36,5 @@ tags: [competitors, competitor-card, memory, basic]
 
 ## Связи
 
-- [Конкурентный анализ](../plan/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
+- [Конкурентный анализ](../.research/competitive-analysis.md) — полный мастер-список C01–C60 и таблицы.
 - [Сравнительный аудит Agent Skills](../.research/comparative-audit.md) — coverage matrix по снимкам.

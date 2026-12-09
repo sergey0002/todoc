@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [moc, содержимого, датасета]
 ---
 
@@ -39,20 +39,20 @@ tags: [moc, содержимого, датасета]
 <!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Срез | Документов | Записей |
 |---|---|---|
-| проект `core` | 81 | 0 |
-| проект `todoc` | 1575 | 1088 |
+| проект `core` | 151 | 4 |
+| проект `todoc` | 1668 | 1167 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
-| проект `shop-demo` | 22 | 14 |
-| **весь `demo/`** (`todoc status`) | **1917** | **1327** |
+| проект `shop-demo` | 18 | 14 |
+| **весь `demo/`** (`todoc status`) | **2076** | **1410** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
-| Типы | 30 `dir_type`, 41 `doc_type`, 33 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 95 |
+| Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 98 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3227 |
+| Тесты (`pytest --collect-only`) | 3420 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -103,10 +103,11 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 
 ## Нормативный слой
 
-- [Конституция](plan/constitution.md) — что строить.
-- [План реализации](plan/implementation-plan.md) — как строить.
-- [Конкурентный анализ](plan/competitive-analysis.md) — ландшафт и C01–C60.
-- [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [archive/audits](archive/audits/audit-implementation-2026-11-24.md), [аудит CLI](archive/audits/cliaudit.md)).
+- [Конституция](constitution/constitution.md) — что строить.
+- [Прослеживание конституции](constitution/traceability.md) — какой пункт где реализован.
+- [План реализации](https://github.com/sergey0002/todoc/blob/master/docs/plan/implementation-plan.md) — как строить.
+- [Конкурентный анализ](.research/competitive-analysis.md) — ландшафт и C01–C60.
+- Аудит реализации MVP (2026-11-24) — [снимок docs/](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md); разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
 - [Полное покрытие тестами](plan/test-coverage-comprehensive.md) — план контрактных, property-based, интеграционных и mutation-тестов (без статуса).
 
 ### Планы и выпуски
@@ -114,6 +115,8 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 Исполненные (`done`) и вытесненные (`superseded`) планы с 2026-12-07 лежат в `archive/plan/`, исполненные идеи — в `archive/ideas/`, закрытые задачи — в `archive/tasks/` (перенос по фразе владельца «ДА»; `--scope archive|all` показывает их в выборках). Ссылки ниже ведут туда.
 
 - [Агентно-дружественная спецификация продукта](plan/agent-friendly-product-spec.md) — **на согласовании** (2026-12-07): слои знаний «один факт — один дом», формат спеки v3 (OpenSpec + id + ревизия), реестр связей v2 с обратными рёбрами, профиль покрытия, `INDEX.md` для агентов; удаление `exports/` решено владельцем. Основание — [ресёрч форматов](.research/agent-friendly-product-spec-formats.md).
+- [Волна 1: выгрузки печатаются прямо в ответ](archive/plan/wave-01-exports-to-stdout.md) — **готов к исполнению** (2026-12-08, ворота PASS): `interop export --write` только вне базы, удаление `exports/` и типа `export`; детализирует задачу 0 плана выше.
+- [Аудит флоу разбора документа и скилов документирования](audits/doc-intake-flow-and-doc-skills.md) — 2026-12-08: процесс пока **не** гарантирует документацию лучше OpenSpec и Spec Kit — 5 P0 (самоотчёт вместо доказательства, обход сверки, нет якорей на код, форма требований не проверяется, скил `adr` даёт невалидный ADR), 9 P1, 9 P2; после 15 действий — лучше по всем 8 свойствам.
 - [Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI](plan/web-panel-php-js-over-cli.md) — **в работе** (`status: in_progress`, 2026-12-07; влит из master, перенесён из плоского `demo/plan/` в проект `todoc`).
 - [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [BUG-086](bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md), [BUG-087](bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md) — исправлены.
 - [Аудит плана против связанных и реализованных планов: `derived_from` в графе, коллизии и `todoc plan audit`](plan/plan-audit-implementation.md) — **в работе** (`status: active`, 2026-12-05): read-only команда собирает связанные планы и идеи по фазам, коллизии файлов с реализованными планами, дрейф якорей и битые ссылки; слияние JSON-зеркал с md, `derived_from` как ребро графа, `done_collisions` в `plan portfolio`. Покрывает идею [plan-audit-consistency](ideas/plan-audit-consistency.md).
@@ -207,7 +210,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 Фильтрация: `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json`
 (фрикция) · `…/bugs-token-overrun.json` (перерасход токенов) ·
-`docs search --type bug_report --query "agent_impact friction"` (ранжирующе).
+`docs search --doc-type bug_report --query "agent_impact friction"` (ранжирующе).
 
 - [BUG-001: Явный doc_type без fm-правила резолвится в unknown](bugs/archive/bug-001--явный-doc_type-без-fm-правила-резолвится-в-unknown.md) — `major`, fixed, friction
 - [BUG-002: change open создаёт файлы с doc_type note без правила](bugs/archive/bug-002--change-open-создаёт-файлы-с-doc_type-note-без-правила---резолвится-в-unknown.md) — `major`, fixed, friction
@@ -267,6 +270,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize` (от идеи до петли аудита полноты)](archive/ideas/dev-lifecycle-flow.md) — модульный граф `agent_flow:dev-lifecycle` с превращением идеи и плана в изолированные папки-домены (`todoc folderize` + `--within`), двойным аудитом свежести против мира, четырёхтактным циклом задачи (`task-exec`) и обязательной обратной петлёй аудита полноты перед `done`. **Зафиксирована** (fm captured, 2026-11-27).
 - [Живая флоу-очередь: маршрут конкретного выполнения со статусами этапов](archive/ideas/agent-flow-queue.md) — изменяемые рабочие данные отдельно от методики agent_flow; граф этапов, результаты и продолжение между сессиями. **Реализована** (fm done, 2026-11-29; [план из 12 задач](archive/plan/agent-flow-queue-implementation.md) исполнен): формат `work_queue`, переходы и error policy, CLI `todoc queues`, скил `queue-builder`, сквозные тесты и финальный аудит.
 - [Независимая маркировка контекста и майнинг сессий (`#session-…#`/`#skill-…#`/`#rules-…#`)](../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — переносимое правило-указатель в рулесах харнеса + документ скила, обязательный к чтению; парсер транскриптов с драйверами Kilo/Cursor/OpenCode/Claude, древовидный `session.json`, подсчёт токенов, `feed.json` под бюджет и детекторы тупиковых шагов. **Зафиксирована** (fm captured, 2026-11-28).
+- [Группировка и пагинация выдачи `validate`](ideas/validate-report-grouping.md) — сводка по кодам и файлам, `total`/`truncated` (находка P1-11 аудита MVP).
+- [Довести `todoc.sdk` до контракта гайда Python API](ideas/python-sdk-gaps.md) — пространства имён, операции плана кроме создания, `validate`/`links`, K31–K40.
 
 ## Пользовательская документация (`user/`, Diátaxis)
 
@@ -364,8 +369,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Известные проблемы](state/11-known-issues.md)
 - [Работа агента](state/12-agent-operations.md)
 - [Демо-датасет](state/13-demo-dataset.md)
-- [Глоссарий](state/14-glossary.md)
-- [Бенчмарк качества](state/15-benchmark.md)
+- [Глоссарий ядра](../core/glossary/glossary.md)
+- [Бенчмарк качества](audits/benchmark.md)
 - [Отчёт по остаткам](state/16-leftovers-report.md)
 - [Скилы и vault](state/17-skills-and-vault.md)
 - [Агентский стейт и контекст](state/18-agent-state-and-context.md)
@@ -373,12 +378,13 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Архив (`archive/`, скрыт при `--scope active`)
 
-- [Рефакторинг CLI](archive/refactoring-cli/README.md) — исполненный пошаговый план (16 шагов,
-  [итоговый отчёт](archive/refactoring-cli/final-report.md), [базовый результат](archive/refactoring-cli/baseline-results.md)).
-- [Мастер-план рефакторинга](archive/plan/todoc-master-refactoring-plan.md) и
-  [хронология и дельты](archive/plan/history-and-changes.md) — `superseded`.
-- Завершённые аудиты: [реализация 2026-11-24](archive/audits/audit-implementation-2026-11-24.md),
-  [CLI](archive/audits/cliaudit.md), [аудит MVP](archive/plan/audit-implementation.md).
+- Рефакторинг CLI — исполненный план из 17 этапов; решения — [ADR-0017](adr/0017-thin-cli-transport.md),
+  [ADR-0018](adr/0018-deprecated-synonyms.md), [ADR-0019](adr/0019-python-sdk-plane.md); исходник — снимок
+  [`docs/refactoring-cli/`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/README.md), разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
+- [Мастер-план рефакторинга](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md) и
+  [хронология и дельты](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md) — `superseded`.
+- Завершённые аудиты (снимок `docs/`): [реализация 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md),
+  [CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md).
 - Исполненные планы, идеи и задачи — `archive/plan/`, `archive/ideas/`, `archive/tasks/` (списки — в «Планы и выпуски» и «Идеи»).
 - Закрытые баг-репорты — `bugs/archive/` (см. «Баг-репорты»).
 
@@ -405,10 +411,15 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [ADR-0012: Узкий MVP: валидатор, записи, ограниченный поиск](adr/0012-mvp-scope.md)
 - [ADR-0013: Демо-датасет в репозитории как живой пример](adr/0013-demo-dataset.md)
 - [ADR-0014: Портабельность — отдельный критерий оценки](adr/0014-portability.md)
+- [ADR-0015: Основание терминального статуса — предупреждение, не блок](adr/0015-status-basis.md)
+- [ADR-0016: Сохранённый предпросмотр вместо второго ввода команды](adr/0016-save-plan.md)
+- [ADR-0017: Тонкий CLI-транспорт, логика в слое приложения](adr/0017-thin-cli-transport.md)
+- [ADR-0018: Устаревшие формы CLI — канон и синоним с предупреждением](adr/0018-deprecated-synonyms.md)
+- [ADR-0019: Python SDK — аддитивная плоскость поверх тех же use-case](adr/0019-python-sdk-plane.md)
 
 ## Карточки конкурентов
 
-Сводка — в [конкурентном анализе](plan/competitive-analysis.md); карточки (`competitors/`, 30):
+Сводка — в [конкурентном анализе](.research/competitive-analysis.md); карточки (`competitors/`, 30):
 [AnythingLLM](competitors/anythingllm.md), [Astro-Han/karpathy-llm-wiki](competitors/astro-han-llm-wiki.md),
 [Basic Memory](competitors/basic-memory.md), [bholmesdev/llm-knowledge-base-skills](competitors/bholmesdev-skills.md),
 [Capacities](competitors/capacities.md), [claude-obsidian](competitors/claude-obsidian.md),
@@ -451,7 +462,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [BUG-122: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-122-revert-range-conflict-reports-applied.md) — `minor`, open.
 - [BUG-123: types list без --limit усекает до 100](bugs/bug-123-types-list-default-limit-truncates.md) — `docs`, open.
 - [BUG-124: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-124-stale-result-summary-only.md) — `docs`, open.
-- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, open.
+- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, fixed.
 
 Открыты также Windows/harness-репорты ранних аудитов: BUG-023, BUG-028, BUG-030–034 (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
 
@@ -474,11 +485,14 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
   [term:generation](records/terms/generation.json), [term:reserved-basename](records/terms/reserved-basename.json),
   [term:write-plan](records/terms/write-plan.json). `records read --id term:<slug>` —
   запись с `mentioned_in`; `relations tree --from term:<slug>` — витрина и `part_of`.
-- CSV-инвентарь: [docs-inventory.csv](attachments/docs-inventory.csv).
-- Экспорт: [Rasa-глоссарий](exports/rasa-glossary.md) (`interop export`); входящие: [очередь разборки](inbox/triage-queue.md).
+- CSV-инвентарь: [docs-inventory.csv](attachments/docs-inventory.csv) (пути сверены после приёма 2026-12-09: 95 строк; пути от `projects/todoc/`, скилы ядра — `../core/…`; копии, удалённые приёмом, сняты).
+- Выгрузка глоссария в Rasa: `todoc interop export --kind rasa` (артефакт в ответе, в базе не хранится); входящие: [очередь разборки](inbox/triage-queue.md).
 - Справочники: [как читать демо](references/how-to-read-this-demo.md), [token economy](references/token-economy.md), [контракт CLI](references/agent-contract.md).
 - Заметки (`notes/`, тип `note` — одно непроверенное утверждение, исход verified / refuted / promoted):
-  [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open.
+  [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open;
+  [окно миграции синонимов не определено](notes/deprecation-window-open.md) — open;
+  [чек-лист чистого кода разошёлся с кодом](notes/clean-code-checklist-drift.md) — open;
+  [основание отказа от `require_change_for_multi_file` устарело](notes/require-change-multi-file-premise.md) — open.
 
 ## Веб-панель
 

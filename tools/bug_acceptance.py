@@ -1107,6 +1107,45 @@ def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
 
 
+def probe_bug_127(ctx: Ctx) -> tuple[str, str]:
+    """``docs move`` of a document with a record twin ``records/documents/<stem>.json`` and a ``[[<stem>]]`` link."""
+    root = ctx.fresh("bug127")
+    _md(root / "a" / "x.md", '---\nid: doc:a/x.md\ntitle: "X"\n---\n\n# X\n')
+    _md(root / "b" / "hub.md", '---\nid: doc:b/hub.md\ntitle: "Hub"\n---\n\n# Hub\n\n[[x]]\n')
+    _md(root / "records" / "documents" / "x.json", json.dumps(
+        {"schema_version": 1, "record_id": "document:x", "entity_type": "document", "title": "X", "source_path": "a/x.md"}))
+    call(root, "sync", "--apply")
+    code, body, _ = call(root, "docs", "move", "--from", "a/x.md", "--to", "b/x.md")
+    return (FIXED if code == 0 and not codes(body) else OPEN, f"docs move preview exit={code} codes={codes(body)}")
+
+
+def probe_bug_133(ctx: Ctx) -> tuple[str, str]:
+    """A link after a code span broken across lines keeps its real line and a proven edit span."""
+    from todoc.adapters.formats.markdown import editable_link_spans
+    spans = editable_link_spans("a `x\ny` b\n[c](d.md)\n")
+    line, start = (spans[0].link.line, spans[0].destination_start) if spans else (None, None)
+    return (FIXED if line == 3 and start is not None else OPEN, f"link line={line} (real 3) destination_start={start}")
+
+
+def probe_bug_135(ctx: Ctx) -> tuple[str, str]:
+    """Blanks, skills and entry pages teach canonical options (``trace clear`` keeps --if-plan-hash, BUG-112)."""
+    deprecated = re.compile(r"--type [a-z_<\"]|--expected-hash|--if-plan-hash")
+    roots = [ctx.live / ".todoc" / "doc_types", ctx.live / ".todoc" / "entity_types",
+             ctx.live / "projects" / "core" / "harness", REPO / "src" / "todoc" / "data",
+             REPO / "SKILL.md", REPO / "AGENTS.md", REPO / "README.md"]
+    files = [f for r in roots for f in ([r] if r.is_file() else sorted(r.rglob("*.md")) + sorted(r.rglob("*.json")))]
+    hits = [f"{f.name}:{n}" for f in files for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+            if deprecated.search(line) and "trace clear" not in line]
+    return (FIXED if not hits else OPEN, f"deprecated spellings in teaching texts: {len(hits)} {hits[:3]}")
+
+
+def probe_bug_136(ctx: Ctx) -> tuple[str, str]:
+    """bench/run_benchmark.py selects a project in the projects/ layout."""
+    text = (REPO / "bench" / "run_benchmark.py").read_text(encoding="utf-8")
+    selects = "--project" in text or "TODOC_PROJECT" in text
+    return (FIXED if selects else OPEN, f"project selection in run_benchmark.py: {selects}")
+
+
 def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
     """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
     root = ctx.base / "bug113"
@@ -1366,8 +1405,16 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
         Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
-        Probe("BUG-127", "projects/todoc/bugs/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
-              manual("found 2026-12-07 moving notes/agent-contract.md; no automated probe yet")),
+        Probe("BUG-127", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
+              probe_bug_127),
+        Probe("BUG-133", "projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md", "any",
+              probe_bug_133),
+        Probe("BUG-134", "projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md", "any",
+              manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
+        Probe("BUG-135", "projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md", "any", probe_bug_135),
+        Probe("BUG-136", "projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
+        Probe("BUG-137", "projects/todoc/bugs/bug-137-queue-finish-rechecks-consumed-input-refs.md", "any",
+              manual("docs intake 2026-12-09: done steps re-check consumed input_refs at queue finish; no automated probe yet")),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),

@@ -38,7 +38,7 @@ def _init_git_kb(tmp_path: Path) -> tuple[Path, Path]:
         encoding="utf-8",
     )
     (kb / "plan" / "p1.md").write_text(
-        '---\nid: doc:plan/p1.md\ntitle: План\ndoc_type: note\nderived_from: ["notes/hello.md@sha256:111"]\ncreated: 2026-01-01\nupdated: 2026-01-01\n---\n\n# План\n\n## Суть\n\nШаг 1\n',
+        '---\nid: doc:plan/p1.md\ntitle: План\nderived_from: ["notes/hello.md@sha256:111"]\ncreated: 2026-01-01\nupdated: 2026-01-01\n---\n\n# План\n\n## Суть\n\nШаг 1\n',
         encoding="utf-8",
     )
     ctx = DatasetContext(kb)

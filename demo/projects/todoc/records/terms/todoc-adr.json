@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-adr",
+  "entity_type": "term",
+  "title": "ADR",
+  "term_type": "concept",
+  "definition": "Запись архитектурного решения (тип adr, формат MADR) в папке adr/ проекта — единственное место решения и его причин.",
+  "aliases": [
+    "architecture decision record",
+    "решение"
+  ],
+  "source_path": "projects/core/glossary/adr.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

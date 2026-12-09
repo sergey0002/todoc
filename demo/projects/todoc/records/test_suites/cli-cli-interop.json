@@ -7,12 +7,11 @@
     "path": "tests/cli/test_cli_interop.py",
     "test_count": 19,
     "imports_internal": [
-      "code_module:todoc-application-move",
       "code_module:todoc-cli",
       "code_module:todoc-errors",
-      "code_module:todoc-service"
+      "code_module:todoc-init"
     ],
-    "sha256": "sha256:826411e344b9033ab71a8f8ab714e7d81c708a51f0c7250008ce79be372c1dbf"
+    "sha256": "sha256:d9601d688009c9ba74bd7288e26118201d9407ca943e99486c28110523d8e4a7"
   },
   "relations": [
     {

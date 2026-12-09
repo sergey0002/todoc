@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-doc-type-not-allowed",
+  "entity_type": "diagnostic_code",
+  "title": "folder.doc_type_not_allowed",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.doc_type_not_allowed",
+    "family": "folder",
+    "hint": "Документ этого вида не кладут в эту папку. Перенесите его командой из suggested_fixes (предпросмотр → --apply --if-hash) или, если вид указан неверно, исправьте doc_type в шапке. Ручной перенос не блокируется, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-config-types",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/placement.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`doc_type` из шапки документа не входит в `allowed_doc_types` вида его папки (`dir_type`).",
+  "fix": "Перенести командой из `suggested_fixes` (`todoc docs move --from … --to … --preview` → `--apply --if-hash`) или исправить `doc_type` в шапке; вид, назначенный правилом папки, JSON-записи и архив не проверяются. Писателей ошибка не блокирует (AD-24), гейт требует 0.",
+  "relations": []
+}

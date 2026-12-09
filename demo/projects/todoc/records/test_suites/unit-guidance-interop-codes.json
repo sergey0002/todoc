@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-guidance-interop-codes",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_guidance_interop_codes.py",
+  "facts": {
+    "path": "tests/unit/test_guidance_interop_codes.py",
+    "test_count": 2,
+    "imports_internal": [
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:69375641618dc0f382a4ba73efe5066d26010afb072722acd117418466df0afd"
+  },
+  "relations": []
+}

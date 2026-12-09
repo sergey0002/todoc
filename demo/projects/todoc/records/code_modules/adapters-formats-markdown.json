@@ -6,13 +6,14 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
-    "loc": 535,
-    "sha256": "sha256:ffdb04159bb4ec5443799911c876726379454bf54e5491f55f06cdc6dddb2b2f",
+    "loc": 579,
+    "sha256": "sha256:b15db5c5bd9877ab5fc5a2fbb88c5f4fe00f4bc0555ef6f551d699a80d964dfc",
     "public_symbols": [
       "Heading",
       "Link",
       "LinkEditSpan",
       "MarkdownDoc",
+      "body_text",
       "build_backlink_index",
       "doc_from_payload",
       "doc_to_payload",
@@ -26,6 +27,10 @@
     "test_files": [
       "tests/cli/test_cli_coverage_gaps.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_demo_agent_roles.py",
+      "tests/unit/test_demo_context_pack_flow.py",
+      "tests/unit/test_demo_context_packs.py",
+      "tests/unit/test_demo_team_task_flow.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_formats_hardened.py",
       "tests/unit/test_markdown.py",

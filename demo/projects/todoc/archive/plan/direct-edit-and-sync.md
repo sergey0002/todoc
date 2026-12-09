@@ -4,7 +4,7 @@ title: "Прямое редактирование файлов, команда �
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-08
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 covers: ["doc:projects/todoc/archive/ideas/direct-edit-and-git-sync.md"]
@@ -26,7 +26,7 @@ related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** реализовать ядро `todoc.application.sync` и CLI-команду `todoc sync`, исключить служебный каталог локальной истории `**/.todoc/history/` из трекинга Git и дайджеста конфигурации (`BUG-012`), защитить автособираемые файлы-витрины от случайной ручной правки с понятной подсказкой `guidance` (`P15`) и перевести все правила (`AGENTS.md`, `SKILL.md`, `agent-contract.md`), скилы и стартовые промпты всех 56 типов (`31 doc_types + 25 entity_types`) с обязательного `docs edit --patch-file` на связку «прямая правка + `todoc sync <path>`».
-**Спека:** [Идея: прямое редактирование файлов и короткая команда финализации `todoc sync <path>`](../ideas/direct-edit-and-git-sync.md) (`doc:ideas/direct-edit-and-git-sync.md`), [Конституция `todoc` (`P1`, `P11`, `P15`)](../../plan/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:agent-contract`), [`BUG-012`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
+**Спека:** [Идея: прямое редактирование файлов и короткая команда финализации `todoc sync <path>`](../ideas/direct-edit-and-git-sync.md) (`doc:ideas/direct-edit-and-git-sync.md`), [Конституция `todoc` (`P1`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:agent-contract`), [`BUG-012`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
 **Стек:** Python 3.11+ (`click`, `jsonschema`, `markdown-it-py` — без новых runtime-зависимостей; `pytest` + `coverage` со `100%` branch coverage на новых и изменённых модулях `src/todoc/`).
 
 ## 1. Критерии успеха

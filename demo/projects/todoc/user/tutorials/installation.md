@@ -4,15 +4,16 @@ title: "Установка todoc"
 doc_type: tutorial
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 repo_source: "docs/installation.md"
-tags: ["imported", "tutorial", "docs"]
+tags: ["tutorial", "установка", "install", "init", "первый-датасет"]
 ---
 
 # Установка `todoc`
 
-Каждая команда в этом руководстве выполнена и проверена на снимке от 2026-11-25
-(`todoc 0.1.0`, Python 3.11.2, Debian). Ожидаемый вывод указан под командой.
+Каждая команда в этом руководстве выполнена и проверена 2026-12-09 на чистом venv
+(`todoc 0.1.0`, Python 3.11.2, Debian; первая проверка — 2026-11-25). Ожидаемый вывод указан
+под командой.
 
 ## Что получится
 
@@ -25,7 +26,7 @@ tags: ["imported", "tutorial", "docs"]
 | Python | **3.11 или новее** (`requires-python = ">=3.11"` в [`pyproject.toml`](https://github.com/sergey0002/todoc/blob/master/pyproject.toml)) |
 | Зависимости | `click>=8.1`, `jsonschema>=4.18`, `markdown-it-py>=3.0`, `pathspec>=1.0` — ставятся автоматически; `skill-manager` — пакет механики скилов из [`packages/skill-manager/`](https://github.com/sergey0002/todoc/blob/master/packages/skill-manager/README.md), до публикации в PyPI ставится из клона (см. ниже) |
 | ОС | Любая с POSIX-семантикой файлов; проверка выполнения — Linux |
-| Сборка | `setuptools>=68` (подтягивается самим pip) |
+| Сборка | `setuptools>=77` (`[build-system]` в `pyproject.toml`; подтягивается самим pip) |
 
 Внешних сервисов, базы данных и фонового процесса нет: `todoc` — это CLI, который читает
 и пишет обычные файлы в выбранном каталоге (DATA_ROOT).
@@ -117,56 +118,51 @@ PYTHONPATH=src:packages/skill-manager/src python3 -m pytest tests
 ```
 
 Второй вариант проверяет, что окружение пригодно для работы: ожидаемый результат —
-`437 passed`.
+все тесты `passed` (текущее число — в счётчиках [HOME](../../HOME.md)).
 
 ### Первый датасет
 
 После установки создайте DATA_ROOT. `init` создаёт **только** служебный каталог
-`.todoc/` и не трогает, не перемещает и не переименовывает ваши файлы.
+`.todoc/` и не трогает, не перемещает и не переименовывает ваши файлы. Как и любая
+команда записи, без `--apply` он только показывает план (`"applied": false`).
 
 ```bash
-todoc init --root ./knowledge
+todoc init --root ./knowledge --apply
 ```
 
 ```json
-{"ok": true, "data": {"dataset_id": "dataset-6b418a91",
-                      "root": "/.../knowledge", "created": ".todoc/"}}
+{"ok": true, "data": {"result": {"dataset_id": "dataset-6b418a91",
+  "root": "/.../knowledge", "path": ".todoc/", "created": ".todoc/", "applied": true}}}
 ```
 
-Создаётся 79 файлов:
-
-| Что | Типов | Файлов | Состав одного типа |
-|---|---|---|---|
-| `dataset.json` | — | 1 | конфигурация датасета |
-| `dir_types/` | 6 | 6 | `type.json` |
-| `doc_types/` | 4 | 24 | `type.json`, `template.md`, 4 CRUD-промпта |
-| `entity_types/` | 7 | 42 | `type.json`, `template.json`, 4 CRUD-промпта |
-| `relation_types/` | 4 | 4 | `type.json` |
-| `rules/` | — | 2 | `directory-rules.json`, `document-rules.json` |
-| `queries/` | — | 0 | каталог для сохранённых запросов (пустой) |
+Создаются `dataset.json`, реестр типов (`dir_types/`, `doc_types/`, `entity_types/`,
+`relation_types/` — у типа `type.json`, шаблон, схема и CRUD-промпты), `rules/` с правилами
+папок и документов и пустой `queries/`. Набор стартовых типов зависит от версии; посмотреть
+его — `todoc types list --root ./knowledge`.
 
 Дальше — обычная последовательность:
 
 ```bash
 todoc check-config  --root ./knowledge    # конфигурация и реестр типов читаются
-todoc index rebuild --root ./knowledge    # опубликовать поколение индекса
+todoc index rebuild --root ./knowledge --apply   # опубликовать снимок индекса (без --apply — план)
 todoc status        --root ./knowledge    # снимок: документы и записи
 todoc validate      --root ./knowledge --all
 ```
 
 ### Как задавать DATA_ROOT
 
-Три равнозначных способа; явный флаг имеет приоритет.
+Явный флаг — основной способ; переменная `TODOC_ROOT` ещё читается, но устарела
+([ADR-0018](../../adr/0018-deprecated-synonyms.md)): `todoc doctor` предупреждает проверкой
+`todoc_root`.
 
 ```bash
 todoc --root ./knowledge status           # 1. явный флаг
-export TODOC_ROOT=./knowledge             # 2. переменная окружения
-todoc status
-todoc --root ./a --root ./b check         # 3. несколько датасетов за один вызов
+todoc --root ./a --root ./b check         # 2. несколько датасетов за один вызов
+TODOC_ROOT=./knowledge todoc status       # устаревший способ — doctor: todoc_root warn
 ```
 
 Без `--root` и без `TODOC_ROOT` команда завершится с `usage.missing_root` (exit 2),
-а на каталоге без `.todoc/dataset.json` — с `config.missing_dataset`.
+а на каталоге без `.todoc/dataset.json` — с `config.missing_dataset` (exit 3).
 
 ### Обновление и удаление
 
@@ -188,27 +184,28 @@ pip uninstall todoc skill-manager                        # удаление
 | `ModuleNotFoundError: todoc` при запуске тестов | Пакет не установлен; запустите с `PYTHONPATH=src:packages/skill-manager/src`. |
 | `ModuleNotFoundError: skill_manager` | Не установлен пакет механики скилов: `pip install -e packages/skill-manager` или добавьте `packages/skill-manager/src` в `PYTHONPATH`. |
 | `No matching distribution found for skill-manager` | pip ищет `skill-manager` в PyPI, где его ещё нет: ставьте вместе с ним `./packages/skill-manager` (см. «Установка из исходников»). |
-| Установка падает на сборке | Нужен `setuptools>=68`; обновите pip: `pip install -U pip setuptools`. |
+| Установка падает на сборке | Нужен `setuptools>=77`; обновите pip: `pip install -U pip setuptools`. |
 
 ### Проверка после установки
 
 Полный набор проверок, который проходит на чистом окружении:
 
 ```bash
-python3 -m pytest                                     # 437 passed
-python3 -m coverage run -m pytest tests               # тесты под coverage
-python3 -m coverage report                            # в строке TOTAL: 4570, 0, 1676, 0, 100%
+python3 -m pytest -q                                  # все passed
+python3 -m coverage run -m pytest -q                  # тесты под coverage
+python3 -m coverage report --fail-under=100           # TOTAL … 100%
 todoc --root demo validate --all                      # ok, 0 диагностик
 ```
 
-Строка `TOTAL` — это инструкции, пропуски, ветки, пропуски веток, покрытие.
+Строка `TOTAL` — это инструкции, пропуски, ветки, пропуски веток, покрытие; текущие
+числа — в счётчиках [HOME](../../HOME.md).
 
 ### Что не входит в поставку
 
 MVP намеренно не содержит MCP-сервера, векторного поиска, веб-интерфейса, импорта
 PDF/DOCX, синхронизации и LSP. Каждое из этих направлений описано отдельным планом
-в `plan/` и `plan/after/` проекта (до 2026-12-06 — `docs/plan/`; список — в [HOME](../../HOME.md), раздел «Пост-MVP направления»). Полный список подтверждённых дефектов —
-в [известных проблемах](../../state/11-known-issues.md).
+в `plan/` и `plan/after/` проекта (до 2026-12-06 — `docs/plan/`; список — в [HOME](../../HOME.md), раздел «Пост-MVP направления»). Как получить список открытых
+дефектов — в [известных проблемах](../../state/11-known-issues.md).
 
 ## Что дальше
 

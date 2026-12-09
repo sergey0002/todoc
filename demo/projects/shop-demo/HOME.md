@@ -4,7 +4,7 @@ title: "Пилот: оформление заказа"
 doc_type: moc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [moc, shop-demo, пилот, профиль-софта]
 ---
 
@@ -16,9 +16,8 @@ tags: [moc, shop-demo, пилот, профиль-софта]
 - [Флоу «Оформление заказа»](flows/order-placement.md) — витрина флоу (`docs flow render`).
 - Изменение [пилот профиля документирования](changes/pilot-profil-dokumentirovaniya-softa/proposal.md)
   и его [задачи](changes/pilot-profil-dokumentirovaniya-softa/tasks.md) (запись `change.json`).
-- Экспорты (`interop export`, `doc_type: export`): [ASL-машина флоу](exports/asl-order-placement.md),
-  DMN-таблицы правил [account-blocked](exports/dmn-account-blocked-v1.md),
-  [gateway-down](exports/dmn-gateway-down-v1.md), [no-funds](exports/dmn-no-funds-v1.md).
+- Выгрузки во внешние форматы в базе не хранятся: `todoc interop export --kind asl --id flow:order-placement`
+  (ASL-машина флоу) или `--kind dmn --id rule:no-funds-v1` (DMN-таблица правила) печатает артефакт в ответ.
 - Записи: `records/flows/` (1), `records/rules/` (3), `records/events/` (2),
   `records/contexts/` (1), `records/dependencies/` (3), задачи `tasks/shop-0001..0002`.
 

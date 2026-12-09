@@ -23,7 +23,7 @@ tags: [skill, documentation, agent]
 1. Эталон: `todoc types prompt spec_doc --op create --root KB`.
 2. Гейт до сохранения: сверка с конституцией — `todoc docs read --root KB --id doc:constitution`
    (принципы P1-…); требование противоречит конституции — остановись и доложи.
-3. Черновик: `docs new --root KB --type spec_doc --title "<Название>" --path specs/<имя>.md`;
+3. Черновик: `docs new --root KB --doc-type spec_doc --title "<Название>" --path specs/<имя>.md`;
    Requirement: «Система SHALL <проверяемое>» + «Проверка: <тест/команда>»;
    сценарии `#### Scenario: N` с `- **WHEN** / - **THEN**`.
 4. Дельта в изменение: SHALL-строки → `requirements_delta` записи `change:<slug>`

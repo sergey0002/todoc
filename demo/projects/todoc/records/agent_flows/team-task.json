@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "record_id": "agent_flow:team-task",
+  "entity_type": "agent_flow",
+  "title": "Задача командой",
+  "description": "Одна задача силами команды субагентов Kilo: исследование, контекст, план, разбиение на задачи, аудит, исполнение, ревью, проверка и приёмка; у каждого шага своя роль, с человеком говорит только оркестратор. Когда: задача крупнее одной правки и стоит разделить умную и дешёвую модели.",
+  "actor": "agent",
+  "enabled": true,
+  "states": [
+    "исследование",
+    "контекст",
+    "план",
+    "аудит",
+    "исполнение",
+    "проверка",
+    "приёмка"
+  ],
+  "outcomes": [
+    "задача принята",
+    "остановлено"
+  ],
+  "tags": [
+    "team-task",
+    "agent-role",
+    "kilo",
+    "task"
+  ],
+  "tree": {
+    "nodes": [
+      {
+        "id": "research",
+        "type": "subflow",
+        "prompt": "Исследование задачи: что уже есть в базе и коде, какие варианты и ограничения. Итог — исследования в research/ папки плана; путь каждого сдай оркестратору.",
+        "props": {
+          "flow_id": "agent_flow:deep-research",
+          "agent": "researcher"
+        }
+      },
+      {
+        "id": "context",
+        "type": "subflow",
+        "prompt": "Контекст-пакет задачи context.md в папке плана — флоу context-pack: черновик todoc context --root KB --for <id плана> --write (--preview, затем --apply --if-hash), разделы дописаны ссылками с якорями, проверка без context.* и planning.* с путём папки плана. Id пакета сдай оркестратору.",
+        "props": {
+          "flow_id": "agent_flow:context-pack",
+          "agent": "context-manager"
+        }
+      },
+      {
+        "id": "plan",
+        "type": "action",
+        "prompt": "Напиши план <slug>.md в папке плана по контексту: цель, границы, задачи с файлами, шагами, проверкой и ожидаемым результатом. Контекст не пересказывай — ссылайся на его id.",
+        "props": {
+          "mode": "auto",
+          "agent": "planner",
+          "skill": "process/bmad/bmad-wave-plan"
+        }
+      },
+      {
+        "id": "split",
+        "type": "action",
+        "prompt": "Разложи план на записи task v2 в tasks/ папки плана (tasks/NN-slug.json): ссылки на план, контекст, раздел плана (task_ref) и роль исполнителя; шаги {text, verify, expected}. todoc validate --root KB --all — без диагностик planning.* с путём папки плана.",
+        "props": {
+          "mode": "auto",
+          "agent": "planner",
+          "skill": "process/todoc-plan"
+        }
+      },
+      {
+        "id": "audit",
+        "type": "action",
+        "prompt": "Проверь каждую задачу: соответствие разделу плана, самодостаточность (файлы, шаги с проверкой и ожидаемым), сначала машинные planning.* (todoc validate --root KB --all). Вердикт PASS / CONCERNS / FAIL — в audit_report папки audits/.",
+        "props": {
+          "mode": "auto",
+          "agent": "auditor",
+          "skill": "process/task-audit"
+        }
+      },
+      {
+        "id": "q-audit",
+        "type": "question",
+        "prompt": "Вердикт аудита плана и задач. Что делаем дальше?",
+        "props": {
+          "mode": "ask-user",
+          "default_branch": "implement",
+          "agent": "orchestrator"
+        }
+      },
+      {
+        "id": "implement",
+        "type": "subflow",
+        "prompt": "Исполнение задач по одной: очередь из записей tasks/, каждая задача — флоу task-exec.",
+        "props": {
+          "flow_id": "agent_flow:task-exec",
+          "agent": "coder"
+        }
+      },
+      {
+        "id": "review",
+        "type": "action",
+        "prompt": "Ревью изменений задачи против плана и контекста: соответствие задаче, качество, тесты; замечания с путём и строкой. Замечания по существу — возврат coder повтором этапа очереди.",
+        "props": {
+          "mode": "auto",
+          "agent": "reviewer",
+          "skill": "coding/review/code-review"
+        }
+      },
+      {
+        "id": "test",
+        "type": "action",
+        "prompt": "Прогони гейты проекта из AGENTS.md и прочитай вывод: тесты с покрытием, todoc validate --root KB --all, ссылки, todoc stale --root KB. Итог — команды и их вывод в summary, в evidence_refs — проверенные план и запись задачи; красное — возврат coder.",
+        "props": {
+          "mode": "auto",
+          "agent": "tester",
+          "skill": "process/superpowers/verification-before-completion"
+        }
+      },
+      {
+        "id": "accept",
+        "type": "action",
+        "prompt": "Приёмка: сверь итоги этапов очереди с планом по доказательствам (evidence_refs), покажи человеку итог с путями и выводом проверок. Статус done ставит только человек.",
+        "props": {
+          "mode": "auto",
+          "agent": "orchestrator",
+          "skill": "process/team-task"
+        }
+      },
+      {
+        "id": "done",
+        "type": "terminal",
+        "prompt": "Задача пройдена командой и принята.",
+        "props": {
+          "check": "todoc validate --root KB --all"
+        }
+      },
+      {
+        "id": "stopped",
+        "type": "terminal",
+        "prompt": "Задача остановлена решением человека на аудите."
+      }
+    ],
+    "edges": [
+      {
+        "from": "research",
+        "to": "context",
+        "priority": 1
+      },
+      {
+        "from": "context",
+        "to": "plan",
+        "priority": 1
+      },
+      {
+        "from": "plan",
+        "to": "split",
+        "priority": 1
+      },
+      {
+        "from": "split",
+        "to": "audit",
+        "priority": 1
+      },
+      {
+        "from": "audit",
+        "to": "q-audit",
+        "priority": 1
+      },
+      {
+        "from": "q-audit",
+        "to": "implement",
+        "priority": 1,
+        "when": "исполнять",
+        "hint": "вердикт PASS или CONCERNS приняты"
+      },
+      {
+        "from": "q-audit",
+        "to": "split",
+        "priority": 2,
+        "when": "переразбить задачи",
+        "hint": "FAIL: план верен, задачи несамодостаточны"
+      },
+      {
+        "from": "q-audit",
+        "to": "plan",
+        "priority": 3,
+        "when": "переписать план",
+        "hint": "FAIL: план не покрывает задачу"
+      },
+      {
+        "from": "q-audit",
+        "to": "stopped",
+        "priority": 4,
+        "when": "остановить",
+        "hint": "задача больше не нужна"
+      },
+      {
+        "from": "implement",
+        "to": "review",
+        "priority": 1
+      },
+      {
+        "from": "review",
+        "to": "test",
+        "priority": 1
+      },
+      {
+        "from": "test",
+        "to": "accept",
+        "priority": 1
+      },
+      {
+        "from": "accept",
+        "to": "done",
+        "priority": 1
+      }
+    ]
+  }
+}

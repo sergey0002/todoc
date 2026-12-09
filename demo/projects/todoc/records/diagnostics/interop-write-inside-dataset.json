@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-interop-write-inside-dataset",
+  "entity_type": "diagnostic_code",
+  "title": "interop.write_inside_dataset",
+  "program": "todoc",
+  "facts": {
+    "code": "interop.write_inside_dataset",
+    "family": "interop",
+    "hint": "Выгрузка не хранится в базе знаний: уберите --write, чтобы получить текст в ответе, или укажите файл вне корня базы (например, /tmp/<имя>).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/user/howto/interop-export.md"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`--write` указывает внутрь корня базы знаний (любого из корней `--root`): выгрузки в базе не хранятся, текст артефакта отдаётся в ответе команды.",
+  "fix": "Уберите `--write` — артефакт придёт в `data.result.artifact`; или укажите файл вне базы (путь считается от текущего каталога), например `/tmp/<имя>`, и запишите через предпросмотр → `--apply --if-hash`.",
+  "relations": []
+}

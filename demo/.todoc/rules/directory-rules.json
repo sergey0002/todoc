@@ -24,6 +24,17 @@
       "priority": 100
     },
     {
+      "id": "demo-plan-folder",
+      "match": {
+        "kind": "directory",
+        "main_doc_type": "plan"
+      },
+      "assign": {
+        "dir_type": "plan_folder"
+      },
+      "priority": 100
+    },
+    {
       "id": "reserved-architecture",
       "match": {
         "kind": "directory",
@@ -123,6 +134,17 @@
       "priority": 100
     },
     {
+      "id": "demo-dir-audits",
+      "match": {
+        "kind": "directory",
+        "basename": "audits"
+      },
+      "assign": {
+        "dir_type": "audit"
+      },
+      "priority": 100
+    },
+    {
       "id": "demo-dir-records",
       "match": {
         "kind": "directory",
@@ -163,6 +185,28 @@
       },
       "assign": {
         "dir_type": "skill"
+      },
+      "priority": 100
+    },
+    {
+      "id": "demo-dir-agents",
+      "match": {
+        "kind": "directory",
+        "glob": "**/harness/agents"
+      },
+      "assign": {
+        "dir_type": "agents"
+      },
+      "priority": 100
+    },
+    {
+      "id": "demo-dir-contexts",
+      "match": {
+        "kind": "directory",
+        "basename": "contexts"
+      },
+      "assign": {
+        "dir_type": "contexts"
       },
       "priority": 100
     },

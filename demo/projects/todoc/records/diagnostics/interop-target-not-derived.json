@@ -13,7 +13,8 @@
     "emitted_in": [
       "src/todoc/cli.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": false,
+    "removed": true
   },
   "cause": "По пути `--write` лежит ручной файл без `derived_from`.",
   "fix": "Выберите другой путь в `exports/`; ручные файлы экспорт не перезаписывает.",

@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "да закрывай"
 created: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [ideas, idea, agent-flow, folderize, lifecycle, plan, audit, tasks]
 related: ["[[projects/todoc/archive/ideas/agent-flows]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[type-naming-and-state-dir]]", "[[wave-planning-cli-helpers]]", "[[cli-model-guidance-and-hint-catalog]]", "[[constitution.md]]"]
 ---
@@ -129,7 +129,7 @@ flowchart TD
 - [Идея: стандарт именования типов и папка `state/` как реальная картина мира (`AS-IS`)](type-naming-and-state-dir.md)
 - [Идея: CLI-команды волнового планирования (`todoc stale anchor/reanchor` и `todoc plan portfolio`)](wave-planning-cli-helpers.md)
 - [Идея: самодокументируемое поле `guidance` для моделей (`P15`)](cli-model-guidance-and-hint-catalog.md)
-- [Конституция `todoc`](../../plan/constitution.md)
+- [Конституция `todoc`](../../constitution/constitution.md)
 
 ## Связь с выпущенным CLI
 

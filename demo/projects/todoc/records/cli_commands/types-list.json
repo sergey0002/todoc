@@ -25,6 +25,12 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "dir_type",
+          "doc_type",
+          "entity_type",
+          "relation_type"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -61,6 +67,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -102,7 +112,7 @@
     ],
     "help": "List registered types with their kind and descriptor summary.",
     "deprecated": false,
-    "sha256": "sha256:6ddbc327f9d0db7110c2807eba870d99e21d3affbf61804f472b9421c9bae289"
+    "sha256": "sha256:611e8541008681c9677d583ed412ce0fc5e4c96c525c90bf61c72e80fe9c867b"
   },
   "purpose": "Перечислить зарегистрированные типы с видом и описанием.",
   "examples": [],

@@ -312,3 +312,15 @@ def test_dev_lifecycle_walks_through_subflows_and_returns(lifecycle_root):
     assert [o["to"] for o in close["quiz"]["options"]] == ["close", "add-tasks"]
     end = body(run(root, "flows", "step", "--id", dev, "--at", "implemented"))["data"]["result"]
     assert end["terminal"] and end["return_to"] is None
+
+
+def test_flows_step_agent_field(root):
+    """Wave 18, task 5: a step names its role (``props.agent``) and ``flows step`` passes it on."""
+    write(root, "harness/agents/coder.md",
+          "---\ntitle: Coder\ndoc_type: agent_role\nmode: subagent\n---\n# Coder\n\nПишет код.\n")
+    write(root, "harness/team.json", flow("agent_flow:team", [node("impl", agent="coder"), node("end", "terminal")],
+                                         [{"from": "impl", "to": "end"}]))
+    step = body(run(root, "flows", "step", "--id", "agent_flow:team"))["data"]["result"]
+    assert step["node"]["agent"] == "coder"
+    validated = json.loads(run(root, "validate", "--all").stdout)
+    assert not [d for d in validated["diagnostics"] if d["code"].startswith("agent_flow.agent")]

@@ -4,7 +4,7 @@ title: README демо-датасета todoc
 doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [demo-readme, датасета, readme]
 ---
 
@@ -47,7 +47,6 @@ tags: [demo-readme, датасета, readme]
 | `harness/` | `harness` | Скилы проекта (сопровождение документации кода) |
 | `inbox/` | `inbox` | Неотсортированные материалы |
 | `attachments/` | `attachments` | CSV-инвентарь документов |
-| `exports/` | — | Производные артефакты экспорта (`doc_type: export`) |
 
 ## Быстрая проверка
 
@@ -60,23 +59,23 @@ todoc validate --root demo --all          # ожидается 0 диагнос�
 todoc check --root demo                    # сводка по датасету
 todoc types list --root demo --limit 200   # 30 dir_types, 39 doc_types, 33 entity_types, 21 relation_types (`--limit 200`: по умолчанию выдача усечена до 100 — BUG-123)
 todoc project list --root demo             # пять проектов
-todoc docs tree --root demo --project todoc --max-depth 2
+todoc docs tree --root demo --project todoc --depth 2
 todoc docs search --root demo --project todoc --query "портабельность" --limit 3
 todoc docs read --root demo --project todoc --id "doc:constitution#2. Принципы (конституционные, MUST)"   # fragment в id = --section
-todoc records list --root demo --project todoc --type term --limit 12      # 10 терминов глоссария
+todoc records list --root demo --project todoc --entity-type term --limit 12      # 10 терминов глоссария
 todoc records read --root demo --project todoc --id term:envelope          # + mentioned_in: витрина и упоминания
-todoc records list --root demo --project todoc --type decision --limit 5
+todoc records list --root demo --project todoc --entity-type decision --limit 5
 todoc records query --root demo --project todoc --query-file demo/.todoc/queries/decisions-accepted.json
 todoc relations graph --root demo --project todoc --from decision:no-lsp --depth 2
 TODOC_PROJECT=todoc todoc records aggregate --root demo --entity-type metric --metric value --group-by aspect
 TODOC_PROJECT=todoc todoc relations tree --root demo --from term:dir-type --output markdown
 ```
 
-<!-- витрина софтового профиля: проект shop-demo (records/, changes/, flows/, exports/) -->
+<!-- витрина софтового профиля: проект shop-demo (records/, changes/, flows/) -->
 ```bash
-todoc records list --root demo --project shop-demo --type dependency --limit 5  # dep:billing/pricing/payment-gateway
+todoc records list --root demo --project shop-demo --entity-type dependency --limit 5  # dep:billing/pricing/payment-gateway
 todoc relations graph --root demo --project shop-demo --from event:order-placed-v1 --depth 2
-todoc records list --root demo --project shop-demo --type rule --limit 5      # правила пилота с belongs_to
+todoc records list --root demo --project shop-demo --entity-type rule --limit 5      # правила пилота с belongs_to
 TODOC_PROJECT=shop-demo todoc change show --root demo change:pilot-profil-dokumentirovaniya-softa
 ```
 
@@ -89,7 +88,7 @@ TODOC_PROJECT=shop-demo todoc change show --root demo change:pilot-profil-dokume
    `core/glossary/<slug>.md`; упоминания записи в md видны в `records read` → `mentioned_in` и рёбрами
    `via:mention` в `relations graph`/`relations tree`; иерархия — `part_of` (reserved-basename → dir-type).
 4. **Откат ребра из журнала**: `records undo-relation --id … --pointer /relations/N [--apply]` —
-   план из ревизий (режим restore/remove), apply — сплайс JSON с CAS по `--expected-hash`.
+   план из ревизий (режим restore/remove), apply — сплайс JSON с CAS по `--if-hash`.
 5. **Валидация по JSON Schema**: `.todoc/entity_types/<entity_type>/schema.json` применяются к записям;
    нарушение даёт `record.schema_violation` с JSON Pointer.
 6. **Отношения**: `documents`, `references`, `analyzes`, `describes`, `supersedes` — цель обязана существовать.

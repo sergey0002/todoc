@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 100,
@@ -102,7 +106,7 @@
     ],
     "help": "List dataset-scoped session variables.",
     "deprecated": false,
-    "sha256": "sha256:581291538b73304dc69684479ea9a5ab31bda33e34d8fd6dbb93ca76d840c479"
+    "sha256": "sha256:0b262f14a0792f08604e3c59fc70fefef0e37ce2fb14f58240f845411c67b000"
   },
   "purpose": "Перечислить переменные агентского стейта датасета.",
   "examples": [],

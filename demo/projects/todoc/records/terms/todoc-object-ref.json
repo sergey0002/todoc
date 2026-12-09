@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-object-ref",
+  "entity_type": "term",
+  "title": "Ссылка на объект",
+  "term_type": "concept",
+  "definition": "Устойчивая ссылка вида {kind, id} — например, {\"kind\": \"record\", \"id\": \"capability:todoc-formats\"}. Её пишут в поле relations записи вместо пути к файлу; индекс разворачивает её в связь source_id → target_id.",
+  "aliases": [
+    "ObjectRef",
+    "target"
+  ],
+  "source_path": "projects/core/glossary/object-ref.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/domain/models.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

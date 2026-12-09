@@ -97,6 +97,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -121,6 +125,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": null
+        },
         "required": false,
         "multiple": false,
         "default": null,
@@ -166,7 +174,7 @@
     ],
     "help": "Bounded projection read (section/pointer/columns).",
     "deprecated": false,
-    "sha256": "sha256:6d25b6e5381ce38348b1246cc3517f35738c090e38e645a5871436fc43faf90a"
+    "sha256": "sha256:1ba41ca256544923b0e8809fcb2921a5d705d44eba41a1aacfa99441d505c4f2"
   },
   "purpose": "Прочитать фрагмент документа (раздел, указатель, строки, колонки) в пределах бюджета.",
   "examples": [],

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.read"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-read.json#/facts@sha256:924c0caa0f6f39cca988861857f951bc23affc0b6c82fb8d1690be1baaab29b1"]
+derived_from: ["projects/todoc/records/code_modules/application-read.json#/facts@sha256:74725e256ad73fa4c09a51d61a8bb1e73bc3ab9ff41aa10edee1718553543dd1"]
 ---
 
 # Модуль `todoc.application.read`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-read.json#/facts
 
 Use-case чтения: построение дерева документов, порт `Retriever` и лексический поиск по умолчанию, описание типа пути.
 
-Файл `src/todoc/application/read.py` (строк кода: 239), слой `application`.
+Файл `src/todoc/application/read.py` (строк кода: 244), слой `application`.
 
 ## Устройство
 
@@ -35,7 +35,7 @@ Use-case чтения: построение дерева документов, �
 - `trim_first_search_item` — Largest snippet prefix whose item still fits ``budget``; ``None`` if even metadata does not.
 - `fit_search_items` — Keep the highest-ranked hits that fit; trim only the first one when it alone overflows.
 
-Импортирует модули todoc: [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.documents`](../../code/application/documents.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.search`](../../code/application/search.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.domain.models`](../../code/domain/models.md).
+Импортирует модули todoc: [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.documents`](../../code/application/documents.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.placement`](../../code/application/placement.md), [`todoc.application.search`](../../code/application/search.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.domain.models`](../../code/domain/models.md).
 
 ## Инварианты
 

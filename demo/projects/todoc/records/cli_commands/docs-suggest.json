@@ -37,6 +37,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 5,
@@ -73,6 +77,11 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
         "required": false,
         "multiple": false,
         "default": null,
@@ -126,7 +135,7 @@
     ],
     "help": "Rank folders using their declared titles, tags and aliases.",
     "deprecated": false,
-    "sha256": "sha256:bc2490758c9e8f7005de479d75e42e128406b05140b993e8e38239f555a47670"
+    "sha256": "sha256:a5168a58ee19a9af1148846f83cb194964220e1f2d5b1437a9e0c52bcdd8fe3e"
   },
   "purpose": "Подобрать папку для нового документа по заголовкам, тегам и псевдонимам папок.",
   "examples": [],

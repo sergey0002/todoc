@@ -61,6 +61,10 @@
         ],
         "kind": "option",
         "type": "choice",
+        "choices": [
+          "count",
+          "tag"
+        ],
         "required": false,
         "multiple": false,
         "default": "count",
@@ -73,6 +77,10 @@
         ],
         "kind": "option",
         "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
         "required": false,
         "multiple": false,
         "default": 200,
@@ -102,7 +110,7 @@
     ],
     "help": "Tag catalog: each tag with counts of documents, records, folders and JSON mirrors (read-only).",
     "deprecated": false,
-    "sha256": "sha256:d58c9e607884acc748c5db47c4c5e8044da2d9324c84ba6b967f77b1fcb5a901"
+    "sha256": "sha256:86cd6efaa949a540f2c35a54cfd587d2bbb7abf2df8ab52a53beed2d92d2b750"
   },
   "purpose": "Увидеть каталог тегов с числом документов, записей, папок и зеркал.",
   "examples": [],
