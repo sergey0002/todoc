@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, relevance-method]
 
 Где в коде: `search_documents` в `src/todoc/application/search.py` (`code:todoc-application-search::search_documents`).
 
+Другие названия: `relevance`.
+
 ## Связи
 
 - [07. Поиск и чтение](../../todoc/state/07-search-and-read.md)

@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, front-matter]
 
 Где в коде: `parse_markdown` в `src/todoc/adapters/formats/markdown.py` (`code:todoc-adapters-formats-markdown::parse_markdown`).
 
+Другие названия: `front matter`, `шапка`, `фронтматтер`.
+
 ## Связи
 
 - [05. Форматы источников](../../todoc/state/05-formats.md)

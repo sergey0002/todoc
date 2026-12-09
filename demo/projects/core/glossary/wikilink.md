@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, wikilink]
 
 Где в коде: `resolve_wikilink` в `src/todoc/application/related_search.py` (`code:todoc-application-related-search::resolve_wikilink`).
 
+Другие названия: `wikilink`, `[[…]]`.
+
 ## Связи
 
 - [05. Форматы источников](../../todoc/state/05-formats.md)

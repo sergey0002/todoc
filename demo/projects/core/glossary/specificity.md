@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, specificity]
 
 Где в коде: `literal_segments` в `src/todoc/typing_system/resolver.py` (`code:todoc-typing-system-resolver::literal_segments`).
 
+Другие названия: `specificity`, `специфичность`.
+
 ## Связи
 
 - [04. Конфигурация и типы](../../todoc/state/04-config-and-types.md)

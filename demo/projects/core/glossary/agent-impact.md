@@ -14,6 +14,8 @@ tags: [glossary, glossary-entry, agent-impact]
 
 Поле баг-репорта о влиянии дефекта на агента: `none`, `friction` (понадобились повторные вызовы или обходной путь), `token_overrun` (лишний расход токенов).
 
+Другие названия: `friction`, `token_overrun`.
+
 ## Связи
 
 - [11. Известные проблемы](../../todoc/state/11-known-issues.md)

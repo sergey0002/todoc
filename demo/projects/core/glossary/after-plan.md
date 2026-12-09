@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, after-plan]
 
 Где в коде: `resolve_type` в `src/todoc/typing_system/resolver.py` (`code:todoc-typing-system-resolver::resolve_type`).
 
+Другие названия: `after_plan`, `*.after.md`.
+
 ## Связи
 
 - [AFTER-план MCP](../../todoc/plan/after/mcp-adapter.after.md)

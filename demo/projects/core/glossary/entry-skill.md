@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, entry-skill]
 
 Где в коде: `plan_attach` в `src/todoc/application/skills.py` (`code:todoc-application-skills::plan_attach`).
 
+Другие названия: `диспетчер-скил`, `skills attach`.
+
 ## Связи
 
 - [17. Скилы и хранилище](../../todoc/state/17-skills-and-vault.md)

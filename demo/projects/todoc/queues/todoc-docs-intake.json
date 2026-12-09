@@ -1,0 +1,1638 @@
+{
+  "schema_version": 1,
+  "record_id": "work_queue:todoc-docs-intake",
+  "entity_type": "work_queue",
+  "title": "Приём docs/: 61 источник по doc-intake-one",
+  "goal": "Разобрать каждый оставшийся документ снимка docs/ по флоу agent_flow:doc-intake-one: сущности — в записи и документы своих типов, дословные копии в демо — удалить.",
+  "status": "open",
+  "revision": 1,
+  "created": "2026-12-09T11:57:17Z",
+  "updated": "2026-12-09T11:57:17Z",
+  "created_by": {
+    "kind": "agent",
+    "id": "orchestrator"
+  },
+  "tree": {
+    "nodes": [
+      {
+        "id": "cliaudit",
+        "type": "action",
+        "prompt": "Разбери docs/cliaudit.md@c0315653e4bb (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/audits/cliaudit.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/audits/cliaudit.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "guides-cli-for-agents",
+        "type": "action",
+        "prompt": "Разбери docs/guides/cli-for-agents.md@672c68029750 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/core/guides/cli-for-agents.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/core/guides/cli-for-agents.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "guides-markdown-knowledge-for-agents",
+        "type": "action",
+        "prompt": "Разбери docs/guides/markdown-knowledge-for-agents.md@e49be191122e (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/core/guides/markdown-knowledge-base.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/core/guides/markdown-knowledge-base.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "guides-mcp-for-agents",
+        "type": "action",
+        "prompt": "Разбери docs/guides/mcp-for-agents.md@75025d142905 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/core/guides/mcp-for-agents.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/core/guides/mcp-for-agents.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "guides-python-api-for-agents",
+        "type": "action",
+        "prompt": "Разбери docs/guides/python-api-for-agents.md@79ae908ba8d2 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/core/guides/python-api-for-agents.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/core/guides/python-api-for-agents.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "installation",
+        "type": "action",
+        "prompt": "Разбери docs/installation.md@3b6d7546dccc (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/user/tutorials/installation.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/user/tutorials/installation.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-competitive-analysis",
+        "type": "action",
+        "prompt": "Разбери docs/plan/competitive-analysis.md@72901672d125 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/competitive-analysis.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/competitive-analysis.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-engineering-draft",
+        "type": "action",
+        "prompt": "Разбери docs/plan/engineering-draft.md@d0f7aa685ddd (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/engineering-plan.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/engineering-plan.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-history-and-changes",
+        "type": "action",
+        "prompt": "Разбери docs/plan/history-and-changes.md@623378ffe9e9 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/plan/history-and-changes.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/plan/history-and-changes.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-implementation-plan",
+        "type": "action",
+        "prompt": "Разбери docs/plan/implementation-plan.md@b32bc5b81f7a (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/plan/implementation-plan.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/plan/implementation-plan.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-mcp-adapter-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/mcp-adapter.after.md@04ca7b940117 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/mcp-adapter.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/mcp-adapter.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-memory-llm-wiki-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/memory-llm-wiki.after.md@078a056a3238 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/memory-llm-wiki.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/memory-llm-wiki.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-plugins-formats-import-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/plugins-formats-import.after.md@b16ceabf4f2b (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/plugins-formats-import.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/plugins-formats-import.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-search-embeddings-vector-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/search-embeddings-vector.after.md@39f73acd3736 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/search-embeddings-vector.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/search-embeddings-vector.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-sync-collab-export-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/sync-collab-export.after.md@8657d3c7dc5e (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/sync-collab-export.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/sync-collab-export.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-todoc-master-refactoring-plan",
+        "type": "action",
+        "prompt": "Разбери docs/plan/todoc-master-refactoring-plan.md@d29e358d243f (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/plan/todoc-master-refactoring-plan.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/plan/todoc-master-refactoring-plan.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "plan-web-ui-after",
+        "type": "action",
+        "prompt": "Разбери docs/plan/web-ui.after.md@76c7dc4e2114 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/plan/after/web-ui.after.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/after/web-ui.after.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-01-baseline-verification",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/01-baseline-verification.md@890b3ba1311f (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/01-baseline-verification.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/01-baseline-verification.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-02-utf8-transport-launcher",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/02-utf8-transport-launcher.md@fe6683b3b034 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/02-utf8-transport-launcher.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/02-utf8-transport-launcher.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-03-unified-path-policy",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/03-unified-path-policy.md@a178abd674ab (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/03-unified-path-policy.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/03-unified-path-policy.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-04-contract-tests-golden",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/04-contract-tests-golden.md@6f9e194c507a (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/04-contract-tests-golden.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/04-contract-tests-golden.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-05-capability-registry",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/05-capability-registry.md@143c5f03833e (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/05-capability-registry.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/05-capability-registry.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-06-storage-seams",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/06-storage-seams.md@d1ae9049685b (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/06-storage-seams.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/06-storage-seams.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-07-unified-output-and-exit-codes",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/07-unified-output-and-exit-codes.md@f377d3cc390c (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/07-unified-output-and-exit-codes.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/07-unified-output-and-exit-codes.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-08-guidance-i18n-catalog",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/08-guidance-i18n-catalog.md@ea555acbdc1a (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/08-guidance-i18n-catalog.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/08-guidance-i18n-catalog.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-09-logic-out-of-cli-admin",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/09-logic-out-of-cli-admin.md@aac434e157fe (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/09-logic-out-of-cli-admin.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/09-logic-out-of-cli-admin.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-10-logic-out-of-cli-read",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/10-logic-out-of-cli-read.md@5e7de9a7455c (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/10-logic-out-of-cli-read.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/10-logic-out-of-cli-read.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-11-logic-out-of-cli-write",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/11-logic-out-of-cli-write.md@d17af19cb305 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/11-logic-out-of-cli-write.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/11-logic-out-of-cli-write.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-12-logic-out-of-cli-history",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/12-logic-out-of-cli-history.md@bab8ef4fdd27 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/12-logic-out-of-cli-history.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/12-logic-out-of-cli-history.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-13-filters-search-ranking-modules",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/13-filters-search-ranking-modules.md@bcc901ec8764 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/13-filters-search-ranking-modules.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/13-filters-search-ranking-modules.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-14-module-config-system",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/14-module-config-system.md@677a7c2ccabf (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/14-module-config-system.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/14-module-config-system.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-15-final-gates-documentation",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/15-final-gates-documentation.md@7fb6d448b631 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/15-final-gates-documentation.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/15-final-gates-documentation.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-16-cruft-and-removal",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/16-cruft-and-removal.md@671358fff203 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/16-cruft-and-removal.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/16-cruft-and-removal.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-17-python-agent-api-ptc",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/17-python-agent-api-ptc.md@4740c988dce3 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/17-python-agent-api-ptc.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/17-python-agent-api-ptc.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-readme",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/README.md@93e58e5b76c7 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/README.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/README.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-baseline-results",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/baseline-results.md@29fc093fae5c (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/baseline-results.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/baseline-results.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "refactoring-cli-final-report",
+        "type": "action",
+        "prompt": "Разбери docs/refactoring-cli/final-report.md@d815bef3f90a (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/refactoring-cli/final-report.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/refactoring-cli/final-report.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "research-cli-architecture-refactoring",
+        "type": "action",
+        "prompt": "Разбери docs/research/cli-architecture-refactoring.md@7fcbffc747a7 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/cli-architecture-refactoring.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/cli-architecture-refactoring.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "research-knowledge-base-comparative-audit",
+        "type": "action",
+        "prompt": "Разбери docs/research/knowledge-base-comparative-audit.md@979709926bdc (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/comparative-audit.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/comparative-audit.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "research-mcp-cli-agents",
+        "type": "action",
+        "prompt": "Разбери docs/research/mcp-cli-agents.md@a72ad14148d3 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/mcp-cli-agents-research.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/mcp-cli-agents-research.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "research-programmatic-tool-calling-and-python-api",
+        "type": "action",
+        "prompt": "Разбери docs/research/programmatic-tool-calling-and-python-api.md@4abcc8159391 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/.research/programmatic-tool-calling-and-python-api.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/.research/programmatic-tool-calling-and-python-api.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-01-overview",
+        "type": "action",
+        "prompt": "Разбери docs/state/01-overview.md@d23857084a0e (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/01-overview.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/01-overview.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-02-cli-architecture",
+        "type": "action",
+        "prompt": "Разбери docs/state/02-cli-architecture.md@0922decd24d8 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/02-cli-architecture.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/02-cli-architecture.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-03-cli-reference",
+        "type": "action",
+        "prompt": "Разбери docs/state/03-cli-reference.md@b61ea126449c (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/03-cli-reference.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/03-cli-reference.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-04-config-and-types",
+        "type": "action",
+        "prompt": "Разбери docs/state/04-config-and-types.md@20b6c2061669 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/04-config-and-types.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/04-config-and-types.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-05-formats",
+        "type": "action",
+        "prompt": "Разбери docs/state/05-formats.md@7528c9098fb6 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/05-formats.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/05-formats.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-07-search-and-read",
+        "type": "action",
+        "prompt": "Разбери docs/state/07-search-and-read.md@b26916ddef95 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/07-search-and-read.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/07-search-and-read.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-08-records-and-relations",
+        "type": "action",
+        "prompt": "Разбери docs/state/08-records-and-relations.md@92fec592b1a1 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/08-records-and-relations.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/08-records-and-relations.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-09-storage-and-index",
+        "type": "action",
+        "prompt": "Разбери docs/state/09-storage-and-index.md@8db051d391ef (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/09-storage-and-index.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/09-storage-and-index.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-10-testing-and-quality",
+        "type": "action",
+        "prompt": "Разбери docs/state/10-testing-and-quality.md@e054a2e26de2 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/10-testing-and-quality.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/10-testing-and-quality.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-11-known-issues",
+        "type": "action",
+        "prompt": "Разбери docs/state/11-known-issues.md@63c9567796e6 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/11-known-issues.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/11-known-issues.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-12-agent-operations",
+        "type": "action",
+        "prompt": "Разбери docs/state/12-agent-operations.md@0c83903e162b (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/12-agent-operations.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/12-agent-operations.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-13-demo-dataset",
+        "type": "action",
+        "prompt": "Разбери docs/state/13-demo-dataset.md@ce68b633843c (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/13-demo-dataset.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/13-demo-dataset.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-15-benchmark",
+        "type": "action",
+        "prompt": "Разбери docs/state/15-benchmark.md@6299323fbd8f (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/audits/benchmark.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/audits/benchmark.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-16-leftovers-report",
+        "type": "action",
+        "prompt": "Разбери docs/state/16-leftovers-report.md@5ac256ad7276 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/16-leftovers-report.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/16-leftovers-report.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-17-skills-and-vault",
+        "type": "action",
+        "prompt": "Разбери docs/state/17-skills-and-vault.md@1301cb6450e3 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/17-skills-and-vault.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/17-skills-and-vault.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-18-agent-state-and-context",
+        "type": "action",
+        "prompt": "Разбери docs/state/18-agent-state-and-context.md@84e1e6671389 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/18-agent-state-and-context.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/18-agent-state-and-context.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-19-interop-exports",
+        "type": "action",
+        "prompt": "Разбери docs/state/19-interop-exports.md@2b93ae869ec0 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/19-interop-exports.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/19-interop-exports.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-readme",
+        "type": "action",
+        "prompt": "Разбери docs/state/README.md@77bd125938d4 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/state/README.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/state/README.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-audit-implementation-2026-11-24",
+        "type": "action",
+        "prompt": "Разбери docs/state/audit-implementation-2026-11-24.md@9ec81bd7464a (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Дословная копия в демо: projects/todoc/archive/audits/audit-implementation-2026-11-24.md; после раскладки удали её на узле close, если документ не целевой.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/archive/audits/audit-implementation-2026-11-24.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "state-cli",
+        "type": "action",
+        "prompt": "Разбери docs/state/cli.md@807ddd697ad0 (снимок docs/ в корне репозитория) по флоу agent_flow:doc-intake-one. Копии нет: сверь с генерируемым references/cli (находка Н1 — потеря choices и defaults); недостающее — в генератор или bug_report.",
+        "entry": "normal",
+        "props": {
+          "required": true,
+          "acceptance": "Источник done в журнале audits/docs-intake-2026-12-09-docs.md: утверждения в «Находках» с «куда легло», проверка вопросом, строка «Вердикт»; копия удалена или оставлена как целевой документ; validate --all и linkcheck чисты."
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "final",
+        "type": "action",
+        "prompt": "Итог прогона: раздел «Вердикт» журнала, ни одной копии из docs/ в демо, validate --all, linkcheck, gen_code_docs.py all --check, тесты docs; отчёт владельцу.",
+        "props": {
+          "required": true,
+          "acceptance": "Все источники done или parked в журнале; гейты чисты."
+        },
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "cliaudit-final",
+        "from": "cliaudit",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "guides-cli-for-agents-final",
+        "from": "guides-cli-for-agents",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "guides-markdown-knowledge-for-agents-final",
+        "from": "guides-markdown-knowledge-for-agents",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "guides-mcp-for-agents-final",
+        "from": "guides-mcp-for-agents",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "guides-python-api-for-agents-final",
+        "from": "guides-python-api-for-agents",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "installation-final",
+        "from": "installation",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-competitive-analysis-final",
+        "from": "plan-competitive-analysis",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-engineering-draft-final",
+        "from": "plan-engineering-draft",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-history-and-changes-final",
+        "from": "plan-history-and-changes",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-implementation-plan-final",
+        "from": "plan-implementation-plan",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-mcp-adapter-after-final",
+        "from": "plan-mcp-adapter-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-memory-llm-wiki-after-final",
+        "from": "plan-memory-llm-wiki-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-plugins-formats-import-after-final",
+        "from": "plan-plugins-formats-import-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-search-embeddings-vector-after-final",
+        "from": "plan-search-embeddings-vector-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-sync-collab-export-after-final",
+        "from": "plan-sync-collab-export-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-todoc-master-refactoring-plan-final",
+        "from": "plan-todoc-master-refactoring-plan",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "plan-web-ui-after-final",
+        "from": "plan-web-ui-after",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-01-baseline-verification-final",
+        "from": "refactoring-cli-01-baseline-verification",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-02-utf8-transport-launcher-final",
+        "from": "refactoring-cli-02-utf8-transport-launcher",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-03-unified-path-policy-final",
+        "from": "refactoring-cli-03-unified-path-policy",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-04-contract-tests-golden-final",
+        "from": "refactoring-cli-04-contract-tests-golden",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-05-capability-registry-final",
+        "from": "refactoring-cli-05-capability-registry",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-06-storage-seams-final",
+        "from": "refactoring-cli-06-storage-seams",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-07-unified-output-and-exit-codes-final",
+        "from": "refactoring-cli-07-unified-output-and-exit-codes",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-08-guidance-i18n-catalog-final",
+        "from": "refactoring-cli-08-guidance-i18n-catalog",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-09-logic-out-of-cli-admin-final",
+        "from": "refactoring-cli-09-logic-out-of-cli-admin",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-10-logic-out-of-cli-read-final",
+        "from": "refactoring-cli-10-logic-out-of-cli-read",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-11-logic-out-of-cli-write-final",
+        "from": "refactoring-cli-11-logic-out-of-cli-write",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-12-logic-out-of-cli-history-final",
+        "from": "refactoring-cli-12-logic-out-of-cli-history",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-13-filters-search-ranking-modules-final",
+        "from": "refactoring-cli-13-filters-search-ranking-modules",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-14-module-config-system-final",
+        "from": "refactoring-cli-14-module-config-system",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-15-final-gates-documentation-final",
+        "from": "refactoring-cli-15-final-gates-documentation",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-16-cruft-and-removal-final",
+        "from": "refactoring-cli-16-cruft-and-removal",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-17-python-agent-api-ptc-final",
+        "from": "refactoring-cli-17-python-agent-api-ptc",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-readme-final",
+        "from": "refactoring-cli-readme",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-baseline-results-final",
+        "from": "refactoring-cli-baseline-results",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "refactoring-cli-final-report-final",
+        "from": "refactoring-cli-final-report",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "research-cli-architecture-refactoring-final",
+        "from": "research-cli-architecture-refactoring",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "research-knowledge-base-comparative-audit-final",
+        "from": "research-knowledge-base-comparative-audit",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "research-mcp-cli-agents-final",
+        "from": "research-mcp-cli-agents",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "research-programmatic-tool-calling-and-python-api-final",
+        "from": "research-programmatic-tool-calling-and-python-api",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-01-overview-final",
+        "from": "state-01-overview",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-02-cli-architecture-final",
+        "from": "state-02-cli-architecture",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-03-cli-reference-final",
+        "from": "state-03-cli-reference",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-04-config-and-types-final",
+        "from": "state-04-config-and-types",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-05-formats-final",
+        "from": "state-05-formats",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-07-search-and-read-final",
+        "from": "state-07-search-and-read",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-08-records-and-relations-final",
+        "from": "state-08-records-and-relations",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-09-storage-and-index-final",
+        "from": "state-09-storage-and-index",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-10-testing-and-quality-final",
+        "from": "state-10-testing-and-quality",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-11-known-issues-final",
+        "from": "state-11-known-issues",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-12-agent-operations-final",
+        "from": "state-12-agent-operations",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-13-demo-dataset-final",
+        "from": "state-13-demo-dataset",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-15-benchmark-final",
+        "from": "state-15-benchmark",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-16-leftovers-report-final",
+        "from": "state-16-leftovers-report",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-17-skills-and-vault-final",
+        "from": "state-17-skills-and-vault",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-18-agent-state-and-context-final",
+        "from": "state-18-agent-state-and-context",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-19-interop-exports-final",
+        "from": "state-19-interop-exports",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-readme-final",
+        "from": "state-readme",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-audit-implementation-2026-11-24-final",
+        "from": "state-audit-implementation-2026-11-24",
+        "to": "final",
+        "kind": "requires"
+      },
+      {
+        "id": "state-cli-final",
+        "from": "state-cli",
+        "to": "final",
+        "kind": "requires"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "request_id": "create-docs-intake-1",
+      "request_digest": "sha256:1902dd6b093fb86e62f2471a51b3a04eba12c84d965626995251a2f865c6b62d",
+      "plan_hash": "3b253ce2cf1bdf89de478bface04b17628305524cd6f591c354589e396d0afdf",
+      "revision": 1,
+      "change_id": "queue:1edc9ded79df529a857235ff49f0d36f",
+      "result": {
+        "operation": "create",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "status": "open",
+        "revision": 1,
+        "queue_status": "open"
+      }
+    }
+  ],
+  "incidents": [],
+  "on_error": {
+    "default": {
+      "kind": "ask_user",
+      "prompt": "Шаг разбора упал. Повторить, пропустить источник (parked) или остановить очередь?"
+    },
+    "rules": []
+  }
+}

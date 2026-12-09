@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, terminal-status]
 
 Где в коде: `terminal_statuses` в `src/todoc/typing_system/descriptors.py` (`code:todoc-typing-system-descriptors::terminal_statuses`).
 
+Другие названия: `done`, `терминальный`.
+
 ## Связи
 
 - [12. Работа агента](../../todoc/state/12-agent-operations.md)

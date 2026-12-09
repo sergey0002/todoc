@@ -14,6 +14,8 @@ tags: [glossary, glossary-entry, adr]
 
 Запись архитектурного решения (тип `adr`, формат MADR) в папке `adr/` проекта — единственное место решения и его причин.
 
+Другие названия: `architecture decision record`, `решение`.
+
 ## Связи
 
 - [Глоссарий ядра](glossary.md)

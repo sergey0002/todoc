@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, query-spec]
 
 Где в коде: `query_records` в `src/todoc/application/query.py` (`code:todoc-application-query::query_records`).
 
+Другие названия: `query spec`, `сохранённый запрос`.
+
 ## Связи
 
 - [08. Записи и связи](../../todoc/state/08-records-and-relations.md)

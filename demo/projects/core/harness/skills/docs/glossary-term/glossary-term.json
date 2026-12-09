@@ -60,7 +60,7 @@
       {
         "id": "write",
         "type": "action",
-        "prompt": "Создай запись term (records create --entity-type term, предпросмотр → --apply --if-hash) и страницу glossary_entry с разделом «Связи»; sync --apply.",
+        "prompt": "Создай запись term (records create --entity-type term, предпросмотр → --apply --if-hash) и страницу glossary_entry со строкой «Другие названия:» (aliases) и разделом «Связи»; sync --apply.",
         "props": {
           "mode": "auto",
           "skill": "docs/glossary-term/term-write"

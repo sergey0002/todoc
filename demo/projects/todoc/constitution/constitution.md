@@ -5,7 +5,7 @@ doc_type: constitution
 lang: ru
 repo_source: "docs/plan/constitution.md"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [plan, constitution, конституция, нормативная]
 ---
 
@@ -16,6 +16,8 @@ tags: [plan, constitution, конституция, нормативная]
 **Связанные документы:** [`engineering-plan`](../.research/engineering-plan.md) — инженерный план; [`competitive-analysis.md`](../.research/competitive-analysis.md) — конкурентный анализ, CLI-вход/выход, мастер-список возможностей и сравнительные таблицы; [`comparative-audit`](../.research/comparative-audit.md) — статический аудит Agent Skills; гайды [`cli-for-agents`](../../core/guides/cli-for-agents.md), [`mcp-for-agents`](../../core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](../../core/guides/markdown-knowledge-base.md) (проект `core`), [`mcp-cli-agents-research`](../.research/mcp-cli-agents-research.md) — принципы CLI/MCP/Markdown для агентов.
 
 > **Как читать.** Слова **MUST / SHOULD / MAY** — нормативные: MUST — обязательно для соответствия конституции, SHOULD — рекомендуется, отклонение требует обоснования, MAY — опционально. Идентификаторы требований: **FR** (функциональные), **NFR** (нефункциональные), **P** (принципы), **S** (сценарии). Все пути в примерах — POSIX-style relative от `DATA_ROOT`, если не сказано иначе.
+
+> **Где что реализовано.** Сверка каждого пункта P, FR, NFR и Q с кодом, ADR и возможностями продукта — [прослеживание конституции](traceability.md) (2026-12-09).
 
 ---
 

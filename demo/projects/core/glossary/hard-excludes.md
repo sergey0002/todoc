@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, hard-excludes]
 
 Где в коде: `scan_dataset` в `src/todoc/adapters/filesystem/scanner.py` (`code:todoc-adapters-filesystem-scanner::scan_dataset`).
 
+Другие названия: `hard-excludes`, `HARD_EXCLUDE_DIRS`.
+
 ## Связи
 
 - [02. Архитектура CLI](../../todoc/state/02-cli-architecture.md)

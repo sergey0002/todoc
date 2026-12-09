@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, json-pointer]
 
 Где в коде: `resolve_pointer` в `src/todoc/adapters/formats/jsonfmt.py` (`code:todoc-adapters-formats-jsonfmt::resolve_pointer`).
 
+Другие названия: `RFC 6901`, `pointer`.
+
 ## Связи
 
 - [05. Форматы источников](../../todoc/state/05-formats.md)

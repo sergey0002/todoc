@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-format",
+  "entity_type": "term",
+  "title": "Формат файла",
+  "term_type": "concept",
+  "definition": "Физический синтаксис файла: markdown, csv или json. Формат выбирает парсер и никогда не определяет смысл документа — смысл задаёт doc_type.",
+  "aliases": [
+    "format",
+    "формат"
+  ],
+  "source_path": "projects/core/glossary/format.md",
+  "source_anchor": "связи",
+  "artifacts": [
+    {
+      "path": "src/todoc/domain/models.py",
+      "role": "code"
+    }
+  ],
+  "relations": []
+}

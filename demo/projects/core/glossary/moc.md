@@ -14,6 +14,8 @@ tags: [glossary, glossary-entry, moc]
 
 Map of Content — страница-оглавление раздела (тип `moc`).
 
+Другие названия: `Map of Content`, `оглавление`.
+
 ## Связи
 
 - [Глоссарий ядра](glossary.md)

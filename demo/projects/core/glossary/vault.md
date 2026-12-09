@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, vault]
 
 Где в коде: `build_skills_tree` в `src/todoc/application/skills.py` (`code:todoc-application-skills::build_skills_tree`).
 
+Другие названия: `vault`, `harness/skills`.
+
 ## Связи
 
 - [17. Скилы и хранилище](../../todoc/state/17-skills-and-vault.md)

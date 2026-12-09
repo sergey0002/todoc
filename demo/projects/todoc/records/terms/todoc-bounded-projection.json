@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "term:todoc-bounded-projection",
+  "entity_type": "term",
+  "title": "Ограниченная проекция",
+  "term_type": "concept",
+  "definition": "Выдача части документа вместо целого: раздел --section, якорь --anchor, строки --line-range, JSON Pointer --pointer, колонки и строки CSV --columns/--rows/--where, с лимитом --budget. Ответ сообщает truncated и курсор.",
+  "aliases": [
+    "bounded projection",
+    "проекция"
+  ],
+  "source_path": "projects/core/glossary/bounded-projection.md",
+  "source_anchor": "связи",
+  "artifacts": [],
+  "relations": []
+}

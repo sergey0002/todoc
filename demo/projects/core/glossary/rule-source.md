@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, rule-source]
 
 Где в коде: `resolve_type` в `src/todoc/typing_system/resolver.py` (`code:todoc-typing-system-resolver::resolve_type`).
 
+Другие названия: `rule_source`.
+
 ## Связи
 
 - [04. Конфигурация и типы](../../todoc/state/04-config-and-types.md)

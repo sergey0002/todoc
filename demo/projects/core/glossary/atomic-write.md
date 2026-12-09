@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, atomic-write]
 
 Где в коде: `atomic_write` в `src/todoc/adapters/filesystem/scanner.py` (`code:todoc-adapters-filesystem-scanner::atomic_write`).
 
+Другие названия: `атомарная запись`.
+
 ## Связи
 
 - [09. Хранение и индекс](../../todoc/state/09-storage-and-index.md)

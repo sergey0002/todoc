@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, containment]
 
 Где в коде: `assert_within_root` в `src/todoc/application/policy.py` (`code:todoc-application-policy::assert_within_root`).
 
+Другие названия: `containment`, `within_root`.
+
 ## Связи
 
 - [11. Известные проблемы](../../todoc/state/11-known-issues.md)

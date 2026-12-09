@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, budget]
 
 Где в коде: `fit_search_items` в `src/todoc/application/read.py` (`code:todoc-application-read::fit_search_items`).
 
+Другие названия: `budget`, `--budget`.
+
 ## Связи
 
 - [07. Поиск и чтение](../../todoc/state/07-search-and-read.md)

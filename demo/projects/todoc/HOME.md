@@ -39,12 +39,12 @@ tags: [moc, содержимого, датасета]
 <!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Срез | Документов | Записей |
 |---|---|---|
-| проект `core` | 143 | 3 |
-| проект `todoc` | 1646 | 1147 |
+| проект `core` | 148 | 3 |
+| проект `todoc` | 1655 | 1153 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2046** | **1389** |
+| **весь `demo/`** (`todoc status`) | **2060** | **1395** |
 
 | Показатель | Значение |
 |---|---|
@@ -104,6 +104,7 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 ## Нормативный слой
 
 - [Конституция](constitution/constitution.md) — что строить.
+- [Прослеживание конституции](constitution/traceability.md) — какой пункт где реализован.
 - [План реализации](archive/plan/implementation-plan.md) — как строить.
 - [Конкурентный анализ](.research/competitive-analysis.md) — ландшафт и C01–C60.
 - [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [archive/audits](archive/audits/audit-implementation-2026-11-24.md), [аудит CLI](archive/audits/cliaudit.md)).
@@ -404,6 +405,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [ADR-0012: Узкий MVP: валидатор, записи, ограниченный поиск](adr/0012-mvp-scope.md)
 - [ADR-0013: Демо-датасет в репозитории как живой пример](adr/0013-demo-dataset.md)
 - [ADR-0014: Портабельность — отдельный критерий оценки](adr/0014-portability.md)
+- [ADR-0015: Основание терминального статуса — предупреждение, не блок](adr/0015-status-basis.md)
+- [ADR-0016: Сохранённый предпросмотр вместо второго ввода команды](adr/0016-save-plan.md)
 
 ## Карточки конкурентов
 

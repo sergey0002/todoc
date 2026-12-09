@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, cas]
 
 Где в коде: `WritePlan` в `src/todoc/domain/models.py` (`code:todoc-domain-models::WritePlan`).
 
+Другие названия: `CAS`, `--if-hash`, `expected_hash`.
+
 ## Связи
 
 - [12. Работа агента](../../todoc/state/12-agent-operations.md)

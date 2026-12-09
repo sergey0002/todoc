@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, re-anchor]
 
 Где в коде: `plan_reanchor` в `src/todoc/application/staleness.py` (`code:todoc-application-staleness::plan_reanchor`).
 
+Другие названия: `re-anchor`, `reanchor`.
+
 ## Связи
 
 - [09. Хранение и индекс](../../todoc/state/09-storage-and-index.md)

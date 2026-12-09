@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, storage-port]
 
 Где в коде: `HistoryBackend` в `src/todoc/ports/history.py` (`code:todoc-ports-history::HistoryBackend`).
 
+Другие названия: `port`, `HistoryBackend`.
+
 ## Связи
 
 - [09. Хранение и индекс](../../todoc/state/09-storage-and-index.md)

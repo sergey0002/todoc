@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, allowed-statuses]
 
 Где в коде: `status_phase` в `src/todoc/typing_system/descriptors.py` (`code:todoc-typing-system-descriptors::status_phase`).
 
+Другие названия: `allowed_statuses`.
+
 ## Связи
 
 - [04. Конфигурация и типы](../../todoc/state/04-config-and-types.md)

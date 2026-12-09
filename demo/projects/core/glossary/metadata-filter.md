@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, metadata-filter]
 
 Где в коде: `matches_conditions` в `src/todoc/application/filters.py` (`code:todoc-application-filters::matches_conditions`).
 
+Другие названия: `--attr-*`, `filter`.
+
 ## Связи
 
 - [07. Поиск и чтение](../../todoc/state/07-search-and-read.md)

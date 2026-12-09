@@ -36,7 +36,7 @@ tags: [audits, audit-report, docs-intake]
 | `docs/guides/python-api-for-agents.md` | `79ae908ba8d2` | `core/guides/python-api-for-agents.md` | pending |
 | `docs/installation.md` | `3b6d7546dccc` | `todoc/user/tutorials/installation.md` | pending |
 | `docs/plan/competitive-analysis.md` | `72901672d125` | `todoc/.research/competitive-analysis.md` | pending |
-| `docs/plan/constitution.md` | `9b524423312d` | `todoc/constitution/constitution.md` | pending |
+| `docs/plan/constitution.md` | `9b524423312d` | `todoc/constitution/constitution.md` | done |
 | `docs/plan/engineering-draft.md` | `d0f7aa685ddd` | `todoc/.research/engineering-plan.md` | pending |
 | `docs/plan/history-and-changes.md` | `623378ffe9e9` | `todoc/archive/plan/history-and-changes.md` | pending |
 | `docs/plan/implementation-plan.md` | `b32bc5b81f7a` | `todoc/archive/plan/implementation-plan.md` | pending |
@@ -102,6 +102,7 @@ tags: [audits, audit-report, docs-intake]
 |---|---|---|---|---|---|
 | `state/14-glossary.md` | 53 | 51 (38 новых `term` + страниц, 13 — в существующие записи) | 2 (JSON Patch не используется; «u-graph» — не термин) | 5 (специфичность, вики-ссылка, производный документ, хранилище скилов, терминальный статус) + страницы `generation`, `envelope`, `diagnostic` | удалена, ссылки ведут на [глоссарий ядра](../../core/glossary/glossary.md) |
 | `state/06-validation-and-diagnostics.md` | 14 | 12 (остаются в `state/06`, 1 — в справочник диагностик) | 2 (расплывчатое; `data.meta.complete` — не про валидацию) | `state/06`: таблица кодов → ссылка на справочник, уточнены `fix` и неблокирующие коды | документ целевой, остаётся |
+| `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; Q14, Q15 — в ADR-0015, ADR-0016; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
 
 Ограничение пилота: перепроверку делал тот же агент вторым проходом, а не свежий контекст.
 
@@ -189,7 +190,41 @@ tags: [audits, audit-report, docs-intake]
 | C-064 | `markdown.front_matter.duplicate_key`: действует последнее значение (BUG-084) | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-adapters-formats-markdown::parse_markdown («last wins») | агент, 2-й проход | справочник диагностик (подсказка кода); BUG-084 — история |
 | C-065 | Неблокирующие коды `NON_BLOCKING_CODES` и отказ писателей только по `blocking_errors` | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-application-placement::blocking_errors | агент, 2-й проход | остаётся; дополнено из строки таблицы (`suggested_fixes` с `docs move`) |
 | C-066 | `guidance`: каталог ru.json, `compact` в обычном ответе, `on_error` с подсказками по кодам; неизвестный код — общая подсказка | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-output-guidance::guidance_for (`catalog.get(code, catalog["usage.error"])`) | агент, 2-й проход | остаётся |
-| C-067 | `fix --diagnostic` использует предложенный фикс; повтор доказательства в строке делает фикс неоднозначным | `#section:06. Валидация и диагностики` | как-работает | доказано | cli:fix → 2 «fix.cannot_apply» при двух одинаковых доказательствах в строке; одно — `cli:fix --apply → 0` (проба на `/tmp/kbfix`) | агент, 2-й проход | остаётся; формулировка уточнена кодом отказа |
+| C-067 | `fix --diagnostic` использует предложенный фикс; повтор доказательства в строке делает фикс неоднозначным | `#section:06. Валидация и диагностики` | как-работает | доказано | cli:fix --preview → «fix.cannot_apply» (Link evidence is missing or ambiguous), когда в строке два одинаковых `[b](sub/b.md)`; с одним — `plan_hash`, затем `--apply --if-hash` → ok (проба на временной базе); код: `lines[line-1].count(evidence) != 1` в `src/todoc/cli.py` | агент, 2-й проход | остаётся; формулировка уточнена кодом отказа |
+
+### `docs/plan/constitution.md` → `todoc/constitution/constitution.md`
+
+Вид — `constitution`. Документ целевой: нормативный, остаётся на месте. Приём закрывает находку Н3
+[аудита переноса](docs-migration-audit.md): из 85 идентификаторов прослеживались 2.
+
+Что сделано:
+
+- 77 пунктов P, FR, NFR сверены с кодом пробами CLI и чтением кода; итог — новый документ
+  [прослеживание конституции](../constitution/traceability.md) (тип `inventory`): есть 53,
+  частично 11, иначе 6, нет 7 (все 7 — SHOULD/MAY или этапы после MVP);
+- пробы на временных базах: два `--root` у `check`/`validate`/`scan`/`status` дают
+  `result.datasets[]` по `dataset_id`, у `docs search` — отказ `docs.multiple_roots` (FR-1.5);
+- решения Q14 и Q15 жили только в таблице конституции и в баг-репортах DESIGN-Q01/Q02 —
+  оформлены [ADR-0015](../adr/0015-status-basis.md) и [ADR-0016](../adr/0016-save-plan.md);
+- глоссарий §15: 9 терминов уже были страницами, 5 добавлены (`format`, `record`, `object-ref`,
+  `bounded-projection`, `trusted-workflow`), OKF отброшен — в коде его нет;
+- ссылки на ADR добавлены в `HOME.md` и `arc42.md`.
+
+Расхождения текста с кодом (в конституции не правились, решение владельца):
+
+| # | Пункт | Текст | Код |
+|---|---|---|---|
+| Р1 | §6.4 и §6.5 | FR-5.3, FR-5.4 встречаются дважды | — (дубль идентификаторов) |
+| Р2 | Q1, NFR-6 | Python `>=3.12` | `requires-python = ">=3.11"` |
+| Р3 | FR-3.8, Q2 | конфиг папки `.todoc.json` | `.config.json`, прежнее имя принимается |
+| Р4 | FR-4.4 | диалект CSV не угадывается | `_detect_dialect` угадывает без диагностики |
+| Р5 | NFR-5 | CI | ADR-0006: гейты локально |
+| Р6 | FR-3.6 | `ui`, `agent_instructions` | `prompts/` на каждую CRUD-операцию; `ui` нет |
+
+Ещё три пункта сделаны иначе, но это развитие, а не ошибка: FR-1.6 (вместо режимов вложенности —
+проекты), FR-3.5 (список зарезервированных имён шире), FR-12.2 (экспорт — ASL, DMN, Rasa).
+Записи `requirement` по-прежнему ссылаются на спеки, а не на пункты конституции; связь теперь
+идёт через возможность в прослеживании.
 
 ## Проверка вопросом
 
@@ -220,9 +255,22 @@ tags: [audits, audit-report, docs-intake]
 
 Результат: 5 из 5.
 
+### `plan/constitution.md`
+
+| Вопрос | Ответ через CLI | Вызов | Верно |
+|---|---|---|---|
+| Что такое ObjectRef? | ссылка `{kind, id}` в поле `relations` | `docs search --query ObjectRef --doc-type glossary_entry` → `object-ref.md` | да, после правки: сначала 0 найдено — псевдонимы были только в записи; на страницы добавлена строка «Другие названия» |
+| Почему закрытие без фразы не блокируется? | вариант «предупреждение», G1 | `docs search --query "основание терминального статуса" --doc-type adr` → ADR-0015 | да |
+| Как не вводить команду дважды при записи? | `--save-plan` + `plan apply --plan-file` | `docs search --query "сохранённый предпросмотр" --doc-type adr` → ADR-0016 | да |
+| Где реализован FR-5.8? | `docs read` с `--section`…`--budget` | `docs search --query FR-5.8 --doc-type inventory` → прослеживание | да; без `--doc-type` — 961 совпадение, номер режется на токены |
+| Какой минимальный Python? | `>=3.11`, конституция советует 3.12 | `docs search --query "минимальный Python" --doc-type inventory` | да |
+| Что ядро делает с `trusted_workflows`? | ключ пишется `init`, движок не читает | `docs search --query trusted_workflows --doc-type glossary_entry` | да |
+
+Результат: 6 из 6 (один — после исправления страниц).
+
 ## Действия
 
-1. Продолжить очередь: пилот — `plan/constitution.md`;
-   затем остальные 61 источник.
-2. Страница [глоссарий ядра](../../core/glossary/glossary.md) пока собрана скриптом из записей;
+1. Остальные 61 источник — очередь `work_queue:todoc-docs-intake` (по флоу `doc-intake-one`).
+2. Владельцу — расхождения Р1–Р6 конституции.
+3. Страница [глоссарий ядра](../../core/glossary/glossary.md) пока собрана скриптом из записей;
    генератор `gen_code_docs.py glossary` — задача волны 6.

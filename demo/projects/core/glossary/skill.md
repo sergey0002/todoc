@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, skill]
 
 Где в коде: `scan_skills` в `src/todoc/application/skills.py` (`code:todoc-application-skills::scan_skills`).
 
+Другие названия: `Skill`, `SKILL.md`, `навык`.
+
 ## Связи
 
 - [17. Скилы и хранилище](../../todoc/state/17-skills-and-vault.md)

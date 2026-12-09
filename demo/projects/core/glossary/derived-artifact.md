@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, derived-artifact]
 
 Где в коде: `check_owner` в `src/todoc/application/staleness.py` (`code:todoc-application-staleness::check_owner`).
 
+Другие названия: `derived-артефакт`, `derived_from`.
+
 ## Связи
 
 - [09. Хранение и индекс](../../todoc/state/09-storage-and-index.md)

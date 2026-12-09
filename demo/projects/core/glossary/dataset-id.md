@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, dataset-id]
 
 Где в коде: `init_dataset` в `src/todoc/config.py` (`code:todoc-config::init_dataset`).
 
+Другие названия: `dataset_id`.
+
 ## Связи
 
 - [04. Конфигурация и типы](../../todoc/state/04-config-and-types.md)

@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, glob-mask]
 
 Где в коде: `glob_match` в `src/todoc/typing_system/resolver.py` (`code:todoc-typing-system-resolver::glob_match`).
 
+Другие названия: `glob`, `маска`.
+
 ## Связи
 
 - [04. Конфигурация и типы](../../todoc/state/04-config-and-types.md)

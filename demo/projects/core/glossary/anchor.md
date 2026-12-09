@@ -16,6 +16,8 @@ Slug заголовка для `docs read --section` и ссылок `#…`; п�
 
 Где в коде: `section_bounds` в `src/todoc/adapters/formats/markdown.py` (`code:todoc-adapters-formats-markdown::section_bounds`).
 
+Другие названия: `anchor`, `якорь`.
+
 ## Связи
 
 - [05. Форматы источников](../../todoc/state/05-formats.md)

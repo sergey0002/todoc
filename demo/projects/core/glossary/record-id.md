@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, record-id]
 
 Где в коде: `create_record_plan` в `src/todoc/application/write.py` (`code:todoc-application-write::create_record_plan`).
 
+Другие названия: `record_id`, `id записи`.
+
 ## Связи
 
 - [08. Записи и связи](../../todoc/state/08-records-and-relations.md)

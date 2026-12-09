@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, document-id]
 
 Где в коде: `create_document_plan` в `src/todoc/application/write.py` (`code:todoc-application-write::create_document_plan`).
 
+Другие названия: `document_id`, `id документа`.
+
 ## Связи
 
 - [07. Поиск и чтение](../../todoc/state/07-search-and-read.md)

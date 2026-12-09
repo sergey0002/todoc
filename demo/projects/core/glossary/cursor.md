@@ -16,6 +16,8 @@ tags: [glossary, glossary-entry, cursor]
 
 Где в коде: `next_page_cursor` в `src/todoc/application/paging.py` (`code:todoc-application-paging::next_page_cursor`).
 
+Другие названия: `cursor`, `next_cursor`.
+
 ## Связи
 
 - [07. Поиск и чтение](../../todoc/state/07-search-and-read.md)
