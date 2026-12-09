@@ -21,7 +21,7 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 
 # Shared projection/cache version; bump when parsing semantics change.
-PARSER_VERSION = "todoc-0.2.0-fm-duplicate-key"
+PARSER_VERSION = "todoc-0.2.1-code-span-lines"
 
 _MD = MarkdownIt("commonmark")  # shared parser instance (parse is stateless per call)
 _MD_OUTLINE = MarkdownIt("commonmark").disable("inline")
@@ -198,6 +198,39 @@ def _inline_code_spans(line_text: str) -> list[tuple[int, int]]:
     return spans
 
 
+def _code_span_newlines(source: str) -> list[int]:
+    """Newlines inside each backtick code span of an inline source, in order (CommonMark runs).
+
+    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (BUG-129).
+    """
+    found: list[int] = []
+    i, n = 0, len(source)
+    while i < n:
+        if source[i] == "\\":
+            i += 2
+            continue
+        if source[i] != "`":
+            i += 1
+            continue
+        j = i
+        while j < n and source[j] == "`":
+            j += 1
+        ticks, k = j - i, j
+        while k < n:
+            if source[k] != "`":
+                k += 1
+                continue
+            end = k
+            while end < n and source[end] == "`":
+                end += 1
+            if end - k == ticks:
+                found.append(source.count("\n", j, k))
+                break
+            k = end
+        i = end if k < n else j
+    return found
+
+
 def _token_links(tokens: list[Any], body_start: int) -> list[tuple[str, str, int]]:
     """Authoritative (text, href, line_1based) links/images from inline tokens."""
     found: list[tuple[str, str, int]] = []
@@ -208,7 +241,13 @@ def _token_links(tokens: list[Any], body_start: int) -> list[tuple[str, str, int
         current_href: str | None = None
         current_text: list[str] = []
         current_line = line
+        spans = _code_span_newlines(tok.content or "")
+        if len(spans) != sum(child.type == "code_inline" for child in tok.children):
+            spans = []  # backticks inside HTML/autolinks: no guessed correction
+        spans.reverse()
         for child in tok.children:
+            if child.type == "code_inline" and spans:
+                line += spans.pop()
             if child.type in ("softbreak", "hardbreak"):
                 line += 1
                 if current_href is not None:
