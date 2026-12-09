@@ -263,16 +263,16 @@ updated: 2026-12-09
 
 #### Задача 11: `.gitattributes` и `tools/after_merge.sh`
 
-- [ ] Шаг 1: для полностью сгенерированных путей — атрибут `-merge`. git оставляет версию ветки
+- [x] Шаг 1: для полностью сгенерированных путей — атрибут `-merge`. git оставляет версию ветки
   целиком, без маркеров, и помечает файл конфликтным.
-- [ ] Шаг 2: `tools/after_merge.sh`:
+- [x] Шаг 2: `tools/after_merge.sh`:
   - `gen_code_docs.py all`, затем `counters`;
   - `todoc sync` всех проектов;
   - `gen_code_docs.py all --check`;
   - `git add` пересобранных путей.
 
   Смешанные файлы: авторская часть сливается обычно, блоки после пересборки перезаписываются.
-- [ ] Шаг 3: e2e: две ветки меняют разные функции `src/` и перегенерируют записи → `git merge` (только
+- [x] Шаг 3: e2e: две ветки меняют разные функции `src/` и перегенерируют записи → `git merge` (только
   отмеченные файлы, без маркеров) → `after_merge.sh` → `--check` 0, `validate` 0; коммит.
 
 #### Задача 12: счётчики — в один сгенерированный файл
@@ -504,3 +504,25 @@ updated: 2026-12-09
 
   Модульные доки `code/**.md` — авторский текст с якорями свежести к записям, генератор их не пишет
   (только проверка `stale`); сливаются обычно.
+
+- `2026-12-09` — **задача 11 исполнена.**
+  - `.gitattributes`: `-merge` у 27 файлов `generated: true` (`references/cli/**`,
+    `references/{cli,diagnostics,config}.md`) и у `.kilo/agents/*.md`.
+  - Отклонение от шага 1 по описи задачи 10: записи пяти генерируемых типов — не `-merge`, а драйвер
+    `merge=todoc-record` (`tools/merge_record.py`): `facts` берётся из текущей ветки, прочие ключи
+    сливаются трёхсторонне по ключу; оба изменили один ключ по-разному — выход 1, значение ветки,
+    сообщение с именем ключа. Не JSON-объект — откат на `git merge-file`. Регистрация —
+    `tools/after_merge.sh --install`; без неё git сливает текстом.
+  - `tools/after_merge.sh`: стоп, если в неслитых файлах остались маркеры; `gen_code_docs.py all` и
+    `counters` → `gen_kilo_agents.py` → `todoc sync` всех проектов → `all --check` и
+    `gen_kilo_agents.py --check` → `git add` пересобранных путей (`:(glob)` — шаблон с `/` на конце
+    git не сопоставляет).
+  - Тесты: `tests/unit/test_merge_record.py` — 11, в том числе настоящий `git merge` во временном
+    репозитории с `.gitattributes` репозитория: страница остаётся копией ветки без маркеров и одна
+    помечена конфликтной, запись слита по ключам.
+  - e2e на клоне репозитория: ветка A добавила функцию в `domain/identity.py` и правку `cause` кода
+    `identity.taken`, ветка B — функцию в `application/planning.py`, `responsibility` модуля
+    `domain/identity` и `cause` кода `identity.duplicate`; каждая перегенерировала записи. `git merge`:
+    запись `domain-identity.json` слита драйвером без конфликта (факты A + `responsibility` B),
+    конфликтной помечена только `references/diagnostics.md`, маркеров нет. `after_merge.sh` → страница
+    содержит обе правки, `gen_code_docs.py all --check` 0, `validate --all` — 0 диагностик.
