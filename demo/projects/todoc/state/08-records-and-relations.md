@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-08
+updated: 2026-12-09
 id: doc:state-records
 title: "Состояние: записи, отношения, запросы"
 doc_type: state_doc
@@ -21,7 +21,7 @@ JSON-запись содержит `record_id` и `entity_type`. Тип сущн
 | Правка | `records edit` использует JSON-патч метаданных и проверяет схему. `records status` меняет статус записи по описателю |
 | Выборка | `records list` фильтрует по типу, датам, отношению `TYPE=ID`, тегам, атрибутам и папке (`--within A\|B` — только записи из этих поддеревьев) перед пагинацией |
 | QuerySpec | `records query --query-file FILE` использует `entity_type`, `filters` и `limit`. Фильтры записи поддерживают `$in`, `$gte` и `$lte`. Дополнительно применяются общие фильтры метаданных и `--within` |
-| Метрики | `records aggregate --type T --metric FIELD` суммирует числовое поле, поддерживает группировку и проверяет совместимость единиц в каждой группе |
+| Метрики | `records aggregate --entity-type T --metric FIELD` суммирует числовое поле, поддерживает группировку и проверяет совместимость единиц в каждой группе |
 
 `--within` у `records list` и `records query` ведёт себя как у `docs search`: папка внутри архива требует явного `--scope archive|all` (иначе `usage.scope_conflict`), в датасете с проектами путь без `projects/` раскрывается для каждого активного проекта, чужой проект — `project.out_of_scope`; ответ показывает папки в `meta.scope.within`. `records list` и `records query` проверяют `entity_type` до чтения индекса: известный тип без записей даёт пустой успех, неизвестный — `query.unknown_type`, тип из другого пространства имён — `query.namespace_mismatch`. QuerySpec принимает `schema_version: 1`, `name`, `entity_type`, `filters`, `limit` и `sort_hint`; неизвестные ключи, операторы и версия дают `query.invalid_file`.
 

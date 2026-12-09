@@ -1,13 +1,13 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-storage
 title: "Состояние: индекс, поколения, кэш"
 doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/09-storage-and-index.md"
-tags: [state, as-is, поколения, состояние]
+tags: [state, as-is, поколения, состояние, индекс, хеши, события-очередей, устаревание]
 ---
 
 # 09. Хранилище: индекс, снимок, кэш
@@ -161,7 +161,7 @@ derived_from: ["bench/results/benchmark.json#/meta/date@sha256:661df7…"]
 не помечает документ устаревшим. Без якоря (`путь@sha256:…`) хеш берётся от всего файла.
 
 `todoc stale` сравнивает заявленные хеши с фактическими и выдаёт
-`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`).
+`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`). Этих кодов пока нет в справочнике диагностик — [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md).
 Если указатель или заголовок перестал разрешаться, это тоже `dependency_changed`, но с сообщением
 «якорь не разрешается» — средство другое: переименованный якорь, а не изменившиеся данные.
 Путь зависимости вне DATA_ROOT (включая `..`, абсолютный путь и симлинк наружу) — ошибка
@@ -235,7 +235,7 @@ DATA_ROOT. Изменённый путь, который является markdo
 файла возвращается через `write.history_failed`.
 
 `history adopt`, `history gc`, `history export` и `tag` имеют режим предпросмотра.
-При наличии `--if-plan-hash` хеш берётся из preview. Очистка проверяет журнал,
+При наличии `--if-hash` хеш берётся из preview. Очистка проверяет журнал,
 ссылки и образы перед изменениями. Экспорт создаётся внутри DATA_ROOT, за
 пределами каталога истории. Сборка индекса и запись истории используют
 блокировки для взаимодействующих процессов. При `write.busy` дождитесь
@@ -244,7 +244,7 @@ DATA_ROOT. Изменённый путь, который является markdo
 ## Хеши
 
 - `sha256:<hex>` идентифицирует содержимое файла и образ истории.
-- `--if-hash` связывает применение с исходником, `--if-plan-hash` — с планом.
+- `--if-hash` связывает применение с тем, что вернул предпросмотр: хэшем исходника или плана; `--if-plan-hash` и `--expected-hash` — устаревшие синонимы ([ADR-0018](../adr/0018-deprecated-synonyms.md)).
 - Повторный `record_id` и занятая цель отклоняются при создании. Параллельное занятие пути может вернуть `write.target_exists`.
 
 [Архитектура](02-cli-architecture.md) · [Контекст](18-agent-state-and-context.md) · Точные опции: [history](../references/cli/history.md), [index](../references/cli/index.md), [trace](../references/cli/trace.md)

@@ -1,13 +1,13 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-search-read
 title: "Состояние: поиск и чтение"
 doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/07-search-and-read.md"
-tags: [state, as-is, состояние, чтение]
+tags: [state, as-is, состояние, чтение, поиск, ранжирование, portfolio, теги]
 ---
 
 # 07. Обзор, поиск и чтение
@@ -32,7 +32,7 @@ tags: [state, as-is, состояние, чтение]
 ## Фильтры метаданных и область архива (`--scope`)
 
 - По умолчанию `docs list`, `docs search`, `docs tree`, `todoc tree`, `docs suggest`, `records list`, `records query` и `records aggregate` выполняются со `--scope active` и полностью скрывают любые папки, документы и записи внутри `dir_type: archive` (на любой глубине, включая `changes/archive/` и `records/*/archive/`). Для чтения архива передайте `--scope archive` или `--scope all`; прямое чтение `docs read --id` и `records read --id` работает всегда.
-- `--type 'idea|plan'` отбирает вычисленный `doc_type`, `--dir-type 'state|plan'` — эффективный `dir_type` папки-предка (`--dir-type archive` без явного `--scope` автоматически переключает выборку на архив, а `--within archive` без `--scope` возвращает `usage.scope_conflict`). `--within 'state|plan'` и `--tag 'auth|cli'` также поддерживают альтернативы через `|`. `--file-format` отбирает формат.
+- `--doc-type 'idea|plan'` отбирает вычисленный `doc_type`, `--dir-type 'state|plan'` — эффективный `dir_type` папки-предка (`--dir-type archive` без явного `--scope` автоматически переключает выборку на архив, а `--within archive` без `--scope` возвращает `usage.scope_conflict`). `--within 'state|plan'` и `--tag 'auth|cli'` также поддерживают альтернативы через `|`. `--file-format` отбирает формат.
 - `--tag`, `--tag-in` и `--tag-all` задают совпадение тега, хотя бы одного или всех тегов (регистр не важен). В `records list/query` доступны `--tag-in` и `--tag-all`. В `docs tree` те же три флага сначала отбирают документы, затем оставляют только папки над совпадениями (на любой глубине, включая свёрнутые `--depth`) и корень области; собственные теги папок и наследование в фильтре не участвуют. `--limit` считает уже отфильтрованные узлы, теги входят в ключ курсора; без флагов ответ прежний.
 - `--attr-status 'captured|planned'` и `--attr-<имя>` отбирают по полям. Внутри одного поля альтернативы объединяются. Условия по разным полям пересекаются. Неизвестный атрибут или неподходящий тип даёт `filter.invalid`.
 - `--filter-file` поддерживает JSON с `schema_version: 1` и массивом `conditions`. Условие содержит `field`, `op` и `value`. Для пути подходят точечная запись и JSON Pointer. Операторы: `eq`, `in`, `has_any`, `has_all`, `exists`, `gte`, `lte`.

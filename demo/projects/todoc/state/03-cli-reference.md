@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-07
+updated: 2026-12-09
 id: doc:state-cli
 title: "Состояние: справочник CLI, 27 команд"
 doc_type: state_doc
@@ -33,10 +33,10 @@ JSON-ответы команд используют `schema_version: 2`, `ok`, `
 ## Фильтры и выбор ответа
 
 ```bash
-todoc --root demo docs list --type 'idea|plan|bug_report' --attr-lang ru --fields id,path,title,status
-todoc --root demo docs list --type idea --status 'captured|planned' --status-missing
-todoc --root demo docs list --type bug_report --status open --origin document
-todoc --root demo docs list --type idea --filter-fields
+todoc --root demo docs list --doc-type 'idea|plan|bug_report' --attr-lang ru --fields id,path,title,status
+todoc --root demo docs list --doc-type idea --status 'captured|planned' --status-missing
+todoc --root demo docs list --doc-type bug_report --status open --origin document
+todoc --root demo docs list --doc-type idea --filter-fields
 todoc --root demo docs list --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document
 todoc --root demo plan portfolio --phase 'open|deferred'
 todoc --root demo plan bind --plan doc:plan/wave-01.md --idea doc:ideas/a.md --section Предложение --set-status planned
@@ -70,7 +70,7 @@ todoc --root demo docs status --id doc:ideas/a.md --set planned --save-plan /tmp
 todoc plan apply --plan-file /tmp/plan.json
 ```
 
-Для команд с `--if-plan-hash` используйте полученный при preview `plan_hash`. Для структурированной правки метаданных `--if-hash` обязателен при применении. `docs edit --preview` возвращает `numbered` — итоговые строки с номерами после всех операций, `result_lines` и diff; `op` с полем `expect` отклоняет замену при несовпадении строки (`edit.expect_mismatch`, файл не меняется). Кроме строковых `op` (замена, `insert_after`, `delete`) патч `{"ops": [...]}` принимает секционные: `{"op": "replace_section", "heading": "## Заголовок", "text": [...]}` заменяет тело раздела (заголовок остаётся, подразделы входят в тело), `{"op": "append_section", ...}` дописывает строки в конец раздела перед хвостом пустых строк. Раздел ищется как в `docs read --section` (уровень и текст или только текст) и заканчивается перед следующим заголовком того же или более высокого уровня; не найден — `edit.section_not_found`. `--budget` текстовых проекций считает символы Unicode полезного содержимого. У `docs read` явный бюджет включает компактное умолчание: `headings`, `tags`, `related` выдаются только по явному `--fields`, координаты и ограниченные `lines` сохраняются. `data.meta.budget` содержит `limit`, `unit: unicode_characters`, `text_used`, `text_truncated`, `omitted_fields`; при автоматическом пропуске метаданных `guidance` и `next_actions` подсказывают их явную проекцию. Без явного бюджета прежние поля не меняются. Общий JSON может превышать N байт: конверт, координаты и явно запрошенные метаданные не ограничены текстовым бюджетом. У `docs search --budget N` единица другая — UTF-8 байты сериализованных элементов `data.result.items` без конверта; `data.meta.budget` содержит `limit`, `used_bytes` и `exhausted`.
+Хэш предпросмотра (`plan_hash` или `expected_hash`) передаётся в единый `--if-hash`; прежние `--if-plan-hash` и `--expected-hash` принимаются с пометкой `DEPRECATED` ([ADR-0018](../adr/0018-deprecated-synonyms.md)). Исключение — `trace clear`: принимает только `--if-plan-hash` ([BUG-112](../bugs/bug-112-cas-token-differs-docs-status-tags-set.md)). Для структурированной правки метаданных `--if-hash` обязателен при применении. `docs edit --preview` возвращает `numbered` — итоговые строки с номерами после всех операций, `result_lines` и diff; `op` с полем `expect` отклоняет замену при несовпадении строки (`edit.expect_mismatch`, файл не меняется). Кроме строковых `op` (замена, `insert_after`, `delete`) патч `{"ops": [...]}` принимает секционные: `{"op": "replace_section", "heading": "## Заголовок", "text": [...]}` заменяет тело раздела (заголовок остаётся, подразделы входят в тело), `{"op": "append_section", ...}` дописывает строки в конец раздела перед хвостом пустых строк. Раздел ищется как в `docs read --section` (уровень и текст или только текст) и заканчивается перед следующим заголовком того же или более высокого уровня; не найден — `edit.section_not_found`. `--budget` текстовых проекций считает символы Unicode полезного содержимого. У `docs read` явный бюджет включает компактное умолчание: `headings`, `tags`, `related` выдаются только по явному `--fields`, координаты и ограниченные `lines` сохраняются. `data.meta.budget` содержит `limit`, `unit: unicode_characters`, `text_used`, `text_truncated`, `omitted_fields`; при автоматическом пропуске метаданных `guidance` и `next_actions` подсказывают их явную проекцию. Без явного бюджета прежние поля не меняются. Общий JSON может превышать N байт: конверт, координаты и явно запрошенные метаданные не ограничены текстовым бюджетом. У `docs search --budget N` единица другая — UTF-8 байты сериализованных элементов `data.result.items` без конверта; `data.meta.budget` содержит `limit`, `used_bytes` и `exhausted`.
 
 Перепривязка зависимостей (`derived_from`) без ручного sha256: `todoc stale --anchor <путь[#фрагмент]>` печатает текущий якорь (только чтение), `todoc stale --reanchor <владелец.md>` показывает `changes` и `expected_hash`, а `--apply --if-hash <expected_hash>` переписывает дрейфнувшие якоря. После `docs status --apply` и `docs edit --apply` результат перечисляет дрейфующих владельцев в `dependents_drifted`, а `next_actions` предлагает `stale --reanchor` для каждого (до 5). `todoc stale --git-range <база>..HEAD [--path state]` находит документы, которые называют изменённые в диапазоне файлы кода, а сами не менялись (`staleness.code_changed`). Подробности — [09. Хранилище и индекс](09-storage-and-index.md#устаревание-зависимостей).
 
@@ -124,7 +124,7 @@ todoc --root demo docs flow render --id agent_flow:triz --write flows/agent/triz
 - **Витрина.** `docs flow render` для агентного флоу добавляет раздел «Шаги» (тип, режим, скил, проверка, вложенный флоу) и таблицу всех развилок с пометкой «[Рекомендуется]»; `--section steps` отдаёт только шаги. `--write` пишет полную шапку (`id`, `title`, `lang`, `created` — сохраняется при пересборке, `updated`, `derived_from`), а витрине агентного флоу — ещё `doc_type: agentflow_doc`, если такой тип есть в датасете; бизнес-витрины остаются `flow_doc`. Подписи Mermaid экранируются, узел `end` переименовывается в `end_`.
 
 - **Привязка к типам.** Поле `flows` в `type.json` (`doc_type`, `entity_type`, `dir_type`) перечисляет флоу типа. `docs read`, `records read` и `types prompt <тип> --op read` добавляют в `guidance` элемент `flows.available` со списком включённых флоу (`id`, `title`, `description`) и `next_actions` `flows step --id …`; несуществующий флоу в поле — ошибка `agent_flow.type_flow_unknown` в `validate`.
-- **Проверка графа** в `validate`: ошибки `agent_flow.node_duplicate`, `edge_dangling`, `dead_end`, `no_terminal`, `default_branch_invalid`, `subflow_target`; предупреждения `agent_flow.quiz_options`, `skill_missing`.
+- **Проверка графа** в `validate`: ошибки `agent_flow.node_duplicate`, `edge_dangling`, `dead_end`, `no_terminal`, `default_branch_invalid`, `subflow_target`; предупреждения `agent_flow.quiz_options`, `skill_missing`. Коды `agent_flow.quiz_options` и `agent_flow.skill_missing` пока не попадают в справочник диагностик — [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md).
 - **Очереди.** Ссылка `kind: agent_flow` в очереди (`procedure`, `based_on`, `conforms_to`, `origin`) разрешается как запись `agent_flow` с проверкой хеша (`resolved | changed | missing`).
 - **Отказы:** `flows.not_found`, `flows.node_not_found`, `flows.disabled`, `flows.no_cursor`, `flows.plan_stale` (exit 5), `flows.bundle_conflict`, `project.out_of_scope`.
 

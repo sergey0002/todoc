@@ -7,7 +7,7 @@ doc_type: state_doc
 status: active
 lang: ru
 repo_source: "docs/state/17-skills-and-vault.md"
-tags: [state, as-is, скилы, vault]
+tags: [state, as-is, скилы, vault, skill-manager, профиль, lock]
 ---
 
 # 17. Скилы и хранилище
