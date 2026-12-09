@@ -55,6 +55,10 @@ FILES = {
     "bugs/bug-dup.md": _bug("bugs/bug-dup.md", status="duplicate"),
     "bugs/bug-dup-ok.md": _bug("bugs/bug-dup-ok.md", status="duplicate",
                                extra='duplicate_of: "[[bug-same-thing]]"\n'),
+    # a record twin of a report (records/documents/<id>.json, doc_type of the report) is not a second name
+    "records/documents/bug-dup-ok.json": json.dumps(
+        {"schema_version": 1, "record_id": "document:bug-dup-ok", "entity_type": "document", "title": "Баг",
+         "doc_type": "bug", "source_path": "bugs/bug-dup-ok.md"}),
 }
 
 

@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:254bc4d203103b69bca43244d850e8e71367e20de38a382f2ecce96c3fe07ecb"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:736476bd78e9c8ea9b736d88a4ce61417e1f369a203fbc8fa3e710e419b507dd"]
 ---
 
 # Модуль `todoc.application.validator`

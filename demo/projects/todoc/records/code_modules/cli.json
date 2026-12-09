@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/cli.py",
-    "loc": 6968,
-    "sha256": "sha256:dc9f01afff825744cecd5277f158a0c2ee8cf590b1af462b8785d4efad296f55",
+    "loc": 6969,
+    "sha256": "sha256:ce267aaad394523c8cf7cfcd8362d034bfd4d99c56ab818b22f31d2631d52e47",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",

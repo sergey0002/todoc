@@ -43,6 +43,9 @@ class IdentitySpec:
     legacy_field: str | None = None
     duplicate_status: str | None = None
     enforce: bool = True
+    #: Format of the type's own files; a record twin in another format (``records/documents/<id>.json``)
+    #: describes the document and is not a second name.
+    format: str = "markdown"
 
     @classmethod
     def from_descriptor(cls, type_id: str, descriptor: dict[str, Any]) -> IdentitySpec | None:
@@ -54,7 +57,8 @@ class IdentitySpec:
         prefixes = (prefix,) if isinstance(prefix, str) else tuple(prefix)
         return cls(type_id=type_id, prefixes=prefixes,
                    scope=value.get("scope", "project"), legacy_field=value.get("legacy_field"),
-                   duplicate_status=value.get("duplicate_status"), enforce=value.get("enforce", True))
+                   duplicate_status=value.get("duplicate_status"), enforce=value.get("enforce", True),
+                   format=descriptor.get("format") or "markdown")
 
     def identifier(self, rel_path: str) -> str:
         """File stem: the identifier of the document at ``rel_path``."""

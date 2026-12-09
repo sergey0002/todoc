@@ -828,7 +828,7 @@ def _identity_diagnostics(dataset_id: str, descriptors: dict[str, Any], doc_info
     if not specs:
         return []
     documents = {path: (info["doc_type"], info["front_matter"]) for path, info in doc_info.items()
-                 if info["doc_type"] in specs}
+                 if info["doc_type"] in specs and info["format"] == specs[info["doc_type"]].format}
     mentions = {path: doc.mentions for path, doc in parsed_docs.items() if doc.mentions}
     stems = set(by_basename[0])  # names and stems of every scanned file
     return [_diag(dataset_id, issue.path, issue.code, issue.message, severity=issue.severity,

@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/validator.py",
     "loc": 1229,
-    "sha256": "sha256:7335f3833717a7b8621bcea8eeb03510b9747942eb7dd329616a1c0880944ba3",
+    "sha256": "sha256:9ffcb9565c28bf73277395792b04f5afc6ff3034457ef7b31f831a290f35d9a7",
     "public_symbols": [
       "build_mentions",
       "entries_outside_projects",

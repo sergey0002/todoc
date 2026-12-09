@@ -67,6 +67,8 @@ def test_defaults_and_malformed_declaration():
     plain = spec({"prefix": "adr-"})
     assert (plain.scope, plain.legacy_field, plain.duplicate_status, plain.enforce) == ("project", None, None, True)
     assert spec({"prefix": "adr-", "enforce": False}).enforce is False
+    assert plain.format == "markdown"
+    assert IdentitySpec.from_descriptor("x", {"identity": {"prefix": "adr-"}, "format": "json"}).format == "json"
     assert spec({"scope": "dataset"}) is None
     assert IdentitySpec.from_descriptor("x", {}) is None
     assert identity_specs({"bug_report": {"identity": BUG}, "note": {}, "bad": "x", "broken": {"identity": 1}}) == {

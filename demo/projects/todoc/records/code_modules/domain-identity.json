@@ -6,8 +6,8 @@
   "layer": "domain",
   "facts": {
     "path": "src/todoc/domain/identity.py",
-    "loc": 115,
-    "sha256": "sha256:609814f1da63d56a62cb14469f632481d5939555bcd1d07b4c7b1371a9231bf8",
+    "loc": 119,
+    "sha256": "sha256:5a69ee005074c08ab91cff5d7b432c3ef1a9e0b8dff96bd7d7ad4df08a0ece0f",
     "public_symbols": [
       "IdentitySpec",
       "identity_config_problems",

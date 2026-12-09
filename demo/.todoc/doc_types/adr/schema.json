@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "adr metadata",
+  "type": "object",
+  "properties": {
+    "legacy_id": {
+      "type": "string",
+      "pattern": "^ADR-\\d{4}$",
+      "description": "Номер до перехода на слаги (ADR-NNNN); таблица — attachments/id-migration.csv."
+    }
+  }
+}

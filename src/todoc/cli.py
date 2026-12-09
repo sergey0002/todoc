@@ -2249,7 +2249,8 @@ def _check_identity_free(ctx: DatasetContext, spec: IdentitySpec, rel: str) -> s
     problem = slug_problem(slug)
     if problem is not None:
         raise ValidationError(f"Invalid slug {slug!r}: {problem}.", "identity.slug_invalid")
-    documents = [(item["path"], item.get("doc_type") or "") for item in ctx.ensure_index()["documents"]]
+    documents = [(item["path"], item.get("doc_type") or "") for item in ctx.ensure_index()["documents"]
+                 if item.get("format") == spec.format]
     taken = find_identifier({spec.type_id: spec}, documents, spec.type_id, spec.identifier(rel), rel)
     if taken:
         raise ConflictError(f"Identifier {spec.identifier(rel)!r} is taken: {', '.join(taken)}. "

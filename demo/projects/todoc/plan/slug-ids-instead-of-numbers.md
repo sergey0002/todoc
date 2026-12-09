@@ -160,10 +160,10 @@ updated: 2026-12-09
 
 #### Задача 4: объявления в демо
 
-- [ ] Шаг 1: `identity` в `bug_report` и `adr`; в схеме `bug_report` — `legacy_id` (строка) и
+- [x] Шаг 1: `identity` в `bug_report` и `adr`; в схеме `bug_report` — `legacy_id` (строка) и
   `duplicate_of` (строка `bug-…`). Вопросы дизайна живут в `bugs/archive/` как `bug_report`:
   префикс `design-q-` разрешить вторым значением (`"prefix": ["bug-", "design-q-"]`).
-- [ ] Шаг 2: `validate` до миграции показывает ожидаемое — `identity.prefix_missing` на ADR,
+- [x] Шаг 2: `validate` до миграции показывает ожидаемое — `identity.prefix_missing` на ADR,
   `identity.slug_invalid` на ≈15 кириллических и транслитерированных слагах. Числа записать в §8.
   Временно перевести эти коды в warning флагом объявления `"enforce": false`; коммит.
 
@@ -380,3 +380,19 @@ updated: 2026-12-09
     `identity.slug_invalid`). Для типа без `identity` `--slug` просто задаёт имя файла.
   - `probe_bug_125` копирует живой тип `bug_report` во временный датасет и ждёт двух ошибок
     `identity.duplicate`; до задачи 4 проба честно `open`.
+- 2026-12-09: задача 4 сделана.
+  - `bug_report` 1.2: `identity` с `scope: dataset`, `legacy_field: legacy_id`,
+    `duplicate_status: duplicate`, `enforce: false`; в схеме — `legacy_id` (`BUG-NNN`/`DESIGN-Qnn`)
+    и `duplicate_of` (`bug-…`/`design-q-…`). `adr` 0.3: `identity` с `scope: project`, новая
+    `schema.json` с `legacy_id` (`ADR-NNNN`).
+  - `validate` до миграции (все предупреждения, ошибок 0):
+    - `identity.prefix_missing` — 21: 19 ADR `00NN-…` и 2 вопроса дизайна `design-q01-…`,
+      `design-q02-…` (без дефиса после `q`);
+    - `identity.slug_invalid` — 15: `bug-001`…`bug-013`, `bug-015` (кириллица, двойной дефис),
+      `bug-104` (транслит длиннее 60);
+    - `identity.duplicate_of_missing` — 2: `bug-035-skills-…` и `bug-107-…` (дубли без поля; поле
+      проставит миграция по заголовку «DUPLICATE of …»).
+  - Отклонение: близнецы-записи `records/documents/<id>.json` несут `doc_type: bug_report` и после
+    миграции получили бы то же имя, что отчёт, — `identity.duplicate` на каждом. Проверка
+    учитывает только файлы в формате типа (`format` из `type.json`, по умолчанию `markdown`); то же
+    в `docs new --slug`. Тест — близнец в `tests/cli/test_cli_identity.py`.
