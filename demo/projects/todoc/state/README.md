@@ -57,9 +57,9 @@ tags: [state, as-is, оглавление, состояние]
 - Установка и первый запуск: [user/tutorials/installation.md](../user/tutorials/installation.md).
 - Карта всей документации: [`docs/README.md`](https://github.com/sergey0002/todoc/blob/master/docs/README.md) в корне репозитория; карта проекта — [HOME](../HOME.md).
 - Норматив: [конституция](../constitution/constitution.md), [план реализации](../archive/plan/implementation-plan.md).
-- Завершённые аудиты — исторические снимки, поэтому лежат в архиве (`archive/audits/`), а не в `state/`:
-  [аудит реализации 2026-11-24](../archive/audits/audit-implementation-2026-11-24.md) и
-  [аудит CLI](../archive/audits/cliaudit.md); открытые на данный момент
+- Завершённые аудиты — исторические снимки в `docs/` репозитория:
+  [аудит реализации 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md) и
+  [аудит CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md); их разбор — [журнал приёма](../audits/docs-intake-2026-12-09-docs.md); открытые на данный момент
   дефекты — в [11-known-issues.md](11-known-issues.md).
 - Живой пример: [`demo/`](../README.md) — полноценный DATA_ROOT из пяти проектов, проверяемый тем же CLI ([состав](13-demo-dataset.md)).
 - Точка входа навыка: [SKILL.md](../../core/harness/skill/SKILL.md) и [`references/`](../../core/harness/skill/references/workflow.md).

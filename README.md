@@ -293,7 +293,7 @@ demo/                 демо-датасет (DATA_ROOT) и источник и
 | Норматив (что строить) | [`demo/projects/todoc/constitution/constitution.md`](demo/projects/todoc/constitution/constitution.md) |
 | План реализации (как строить, в архиве) | [`demo/projects/todoc/archive/plan/implementation-plan.md`](demo/projects/todoc/archive/plan/implementation-plan.md) |
 | Конкурентный анализ | [`demo/projects/todoc/.research/competitive-analysis.md`](demo/projects/todoc/.research/competitive-analysis.md) |
-| Аудит реализации (завершённый снимок, в архиве) | [`demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md`](demo/projects/todoc/archive/audits/audit-implementation-2026-11-24.md) |
+| Аудит реализации (завершённый снимок) | [`docs/state/audit-implementation-2026-11-24.md`](docs/state/audit-implementation-2026-11-24.md); разбор — [журнал приёма](demo/projects/todoc/audits/docs-intake-2026-12-09-docs.md) |
 | Пост-MVP направления | `demo/projects/todoc/plan/after/*.after.md` (MCP, память, векторный поиск, веб, импорт, синхронизация) |
 | Гайды для агентов | [`cli-for-agents`](demo/projects/core/guides/cli-for-agents.md), [`mcp-for-agents`](demo/projects/core/guides/mcp-for-agents.md), [`markdown-knowledge-base`](demo/projects/core/guides/markdown-knowledge-base.md), [`python-api-for-agents`](demo/projects/core/guides/python-api-for-agents.md) |
 | Справка Skill | [`SKILL.md`](SKILL.md) и [`references/`](references/) |

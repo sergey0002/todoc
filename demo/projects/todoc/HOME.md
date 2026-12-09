@@ -107,7 +107,7 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Прослеживание конституции](constitution/traceability.md) — какой пункт где реализован.
 - [План реализации](archive/plan/implementation-plan.md) — как строить.
 - [Конкурентный анализ](.research/competitive-analysis.md) — ландшафт и C01–C60.
-- [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [archive/audits](archive/audits/audit-implementation-2026-11-24.md), [аудит CLI](archive/audits/cliaudit.md)).
+- [Аудит реализации](archive/plan/audit-implementation.md) — что найдено в коде MVP (снимок в архиве; полная версия со статусами находок — [снимок docs/](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md), [аудит CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md); разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md)).
 - [Полное покрытие тестами](plan/test-coverage-comprehensive.md) — план контрактных, property-based, интеграционных и mutation-тестов (без статуса).
 
 ### Планы и выпуски
@@ -373,12 +373,13 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Архив (`archive/`, скрыт при `--scope active`)
 
-- [Рефакторинг CLI](archive/refactoring-cli/README.md) — исполненный пошаговый план (16 шагов,
-  [итоговый отчёт](archive/refactoring-cli/final-report.md), [базовый результат](archive/refactoring-cli/baseline-results.md)).
+- Рефакторинг CLI — исполненный план из 17 этапов; решения — [ADR-0017](adr/0017-thin-cli-transport.md),
+  [ADR-0018](adr/0018-deprecated-synonyms.md), [ADR-0019](adr/0019-python-sdk-plane.md); исходник — снимок
+  [`docs/refactoring-cli/`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/README.md), разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
 - [Мастер-план рефакторинга](archive/plan/todoc-master-refactoring-plan.md) и
   [хронология и дельты](archive/plan/history-and-changes.md) — `superseded`.
-- Завершённые аудиты: [реализация 2026-11-24](archive/audits/audit-implementation-2026-11-24.md),
-  [CLI](archive/audits/cliaudit.md), [аудит MVP](archive/plan/audit-implementation.md).
+- Завершённые аудиты (снимок `docs/`): [реализация 2026-11-24](https://github.com/sergey0002/todoc/blob/master/docs/state/audit-implementation-2026-11-24.md),
+  [CLI](https://github.com/sergey0002/todoc/blob/master/docs/cliaudit.md), [аудит MVP](archive/plan/audit-implementation.md).
 - Исполненные планы, идеи и задачи — `archive/plan/`, `archive/ideas/`, `archive/tasks/` (списки — в «Планы и выпуски» и «Идеи»).
 - Закрытые баг-репорты — `bugs/archive/` (см. «Баг-репорты»).
 

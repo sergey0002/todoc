@@ -11,7 +11,7 @@ tags: ["imported", "guide", "guides"]
 
 # Python API для агентной работы в `todoc`: постулаты, архитектура и спецификация контракта
 
-> **Состояние:** спецификация реализована в Этап 17 ([`todoc/archive/refactoring-cli/17-python-agent-api-ptc.md`](../../todoc/archive/refactoring-cli/17-python-agent-api-ptc.md)).
+> **Состояние:** спецификация реализована в Этап 17 ([`todoc/archive/refactoring-cli/17-python-agent-api-ptc.md`](../../todoc/adr/0019-python-sdk-plane.md)).
 > Пакет `src/todoc/sdk/` существует: `open_session(root, mode)`, `DatasetSession` с
 > пространствами имён docs/records/relations/staleness/types, `resolve()`, `Page[T]`,
 > `BatchPlanBuilder` + `apply_plan()` с CAS/идемпотентностью/откатом, `.todoc/write.lock`,

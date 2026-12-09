@@ -4,10 +4,10 @@
   "entity_type": "work_queue",
   "title": "Приём docs/: 61 источник по doc-intake-one",
   "goal": "Разобрать каждый оставшийся документ снимка docs/ по флоу agent_flow:doc-intake-one: сущности — в записи и документы своих типов, дословные копии в демо — удалить.",
-  "status": "open",
-  "revision": 1,
+  "status": "in_progress",
+  "revision": 35,
   "created": "2026-12-09T11:57:17Z",
-  "updated": "2026-12-09T11:57:17Z",
+  "updated": "2026-12-09T17:18:11Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator"
@@ -850,8 +850,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-780f6b53aea9b38b",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:10:58Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:11:11Z",
+              "result": {
+                "summary": "docs/state разобран (state-01-overview): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/01-overview.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -870,8 +898,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-7f33fe9b2a2f20c7",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:11:23Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:11:36Z",
+              "result": {
+                "summary": "docs/state разобран (state-02-cli-architecture): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/02-cli-architecture.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -890,8 +946,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e7d69c1db65a0ac8",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:17:46Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:17:58Z",
+              "result": {
+                "summary": "docs/state разобран (state-03-cli-reference): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/03-cli-reference.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -910,8 +994,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2cd2bab4d3ad0255",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:11:59Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:12:11Z",
+              "result": {
+                "summary": "docs/state разобран (state-04-config-and-types): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/04-config-and-types.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -930,8 +1042,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-ff41eaab77aa1538",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:12:24Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:12:36Z",
+              "result": {
+                "summary": "docs/state разобран (state-05-formats): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/05-formats.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -950,8 +1090,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-d5dfcbf4d200e6bf",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:12:48Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:13:01Z",
+              "result": {
+                "summary": "docs/state разобран (state-07-search-and-read): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/07-search-and-read.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -970,8 +1138,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-c188c218c9b916f3",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:13:13Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:13:27Z",
+              "result": {
+                "summary": "docs/state разобран (state-08-records-and-relations): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/08-records-and-relations.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -990,8 +1186,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-5fb0c3baf6f3d865",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:13:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:18:11Z",
+              "result": {
+                "summary": "docs/state разобран (state-09-storage-and-index): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/09-storage-and-index.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1010,8 +1234,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-7bd1ad1b9dedd561",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:13:51Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:14:04Z",
+              "result": {
+                "summary": "docs/state разобран (state-10-testing-and-quality): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/10-testing-and-quality.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1030,8 +1282,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-8ceb12b1977128b5",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:14:17Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:14:29Z",
+              "result": {
+                "summary": "docs/state разобран (state-11-known-issues): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/11-known-issues.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1050,8 +1330,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-f84653d7b8225daa",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:14:42Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:14:54Z",
+              "result": {
+                "summary": "docs/state разобран (state-12-agent-operations): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/12-agent-operations.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1070,8 +1378,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-9e169b23874c8b0f",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:15:07Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:15:19Z",
+              "result": {
+                "summary": "docs/state разобран (state-13-demo-dataset): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/13-demo-dataset.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1110,8 +1446,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-1fef6ee0e64cdbac",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:15:31Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:15:44Z",
+              "result": {
+                "summary": "docs/state разобран (state-16-leftovers-report): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/16-leftovers-report.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1130,8 +1494,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-d1452b7a4b84f8fb",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:15:56Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:16:08Z",
+              "result": {
+                "summary": "docs/state разобран (state-17-skills-and-vault): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/17-skills-and-vault.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1150,8 +1542,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e75a3cbc224f99ba",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:16:21Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:16:34Z",
+              "result": {
+                "summary": "docs/state разобран (state-18-agent-state-and-context): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/18-agent-state-and-context.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1170,8 +1590,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-f7a5aba1a670b6c1",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:16:46Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:16:59Z",
+              "result": {
+                "summary": "docs/state разобран (state-19-interop-exports): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/19-interop-exports.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1190,8 +1638,36 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2c8ee6b1e5f642a7",
+              "actor": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "started_at": "2026-12-09T17:17:11Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "doc-intake"
+              },
+              "finished_at": "2026-12-09T17:17:24Z",
+              "result": {
+                "summary": "docs/state разобран (state-readme): утверждения сверены с кодом и CLI, state_doc поправлен, проверка вопросом пройдена",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/audits/docs-intake-2026-12-09-docs.md"
+                  },
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/state/README.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1624,6 +2100,533 @@
         "status": "open",
         "revision": 1,
         "queue_status": "open"
+      }
+    },
+    {
+      "request_id": "state-01-overview-in_progress",
+      "request_digest": "sha256:6adf2fda3e39383eb50c8c0895806067a3f5bd5c8767aeeb89a01db1b49ae13c",
+      "plan_hash": "c0022fe1d8efdde0dd07249eb47c8bccfb8001d7bb9dbae5c99d3a2cb4318b95",
+      "revision": 2,
+      "change_id": "queue:3eaff225bb23f5538a9dee599a72a002",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-780f6b53aea9b38b",
+        "node_id": "state-01-overview",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 2,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-01-overview-done",
+      "request_digest": "sha256:18fd33d2ea0211a844c8c6cd1b7603d8be6edfb93644b99430f6c1e3ad3f2ac7",
+      "plan_hash": "36972c1d41acff9ffea47128efa233634c27290fb6ffdd85284c643525a5dc7c",
+      "revision": 3,
+      "change_id": "queue:854eb5ab99029a6697974f0e31565b3b",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-01-overview",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 3,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-02-cli-architecture-in_progress",
+      "request_digest": "sha256:0e64d9ba41cfbc623c7512c519c2f7b40b9017bb1aa4ce8a4f26be84a826b790",
+      "plan_hash": "67edeb24e6e75dd35fd636bc13149f59cae3c17acba75bbb38759864f11cfe44",
+      "revision": 4,
+      "change_id": "queue:7290940c33022bbbe2d61f55c5a7678d",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-7f33fe9b2a2f20c7",
+        "node_id": "state-02-cli-architecture",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 4,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-02-cli-architecture-done",
+      "request_digest": "sha256:8467e632bdef4cde1a50db6034875e1db761a8e5b4c542001070eda1c623f21b",
+      "plan_hash": "36526010bcdf586a006d354874213fb4674b9a1c8941d718073cfd2860a5e286",
+      "revision": 5,
+      "change_id": "queue:fdf7024fc72264d60eb9ade2456ba043",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-02-cli-architecture",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 5,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-04-config-and-types-in_progress",
+      "request_digest": "sha256:7363bc30fa479be79c06214333db487154f0775b1ac66945b3472e22749ed1af",
+      "plan_hash": "f52d34d28b1245ef350bcae744f6cea270d09f88e28cca7120aa3a29a6075643",
+      "revision": 6,
+      "change_id": "queue:084f5232a05b9a103c580d00f68ff30f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2cd2bab4d3ad0255",
+        "node_id": "state-04-config-and-types",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 6,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-04-config-and-types-done",
+      "request_digest": "sha256:1ea9a8e9a2bbdd6c1e6b653ab31d62947a1861ebfe69ff104639dcfd7d9d482f",
+      "plan_hash": "4e21e67beb30413086757e7b118b304552664f926420625c9f4425a5746cce69",
+      "revision": 7,
+      "change_id": "queue:ff7951eb35595bf5ffbe87a45b1aa876",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-04-config-and-types",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 7,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-05-formats-in_progress",
+      "request_digest": "sha256:06ccef8fd91ede755b438f44f7d48abe5c976141aace15bf4c06147c13b721e1",
+      "plan_hash": "838c61bd56af582c59472209824dec8504cd3fee8cc64a9457cb10c5bc82766b",
+      "revision": 8,
+      "change_id": "queue:83bc1200dd40b25bb652cbd13f07466b",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-ff41eaab77aa1538",
+        "node_id": "state-05-formats",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 8,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-05-formats-done",
+      "request_digest": "sha256:30eab80c3ca221e1c11c1a1a4c4ebd1b42dad91ba4282b384f2100f86ceaf7b0",
+      "plan_hash": "8c22480f2a4adcd295adbeab60471bc2fd5fb752bb2ff1a4c781bbe11553aabe",
+      "revision": 9,
+      "change_id": "queue:2ae0b5d0837a0a5b41f516cdd840566c",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-05-formats",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 9,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-07-search-and-read-in_progress",
+      "request_digest": "sha256:f2308e13a87c57f3573b4d749262f3fb2b7915666495a13f586e1959ebdcedca",
+      "plan_hash": "53dcb77b7bfdac5f7414e2b120e55eb19dc7f1fcc855f81abca5d1b3c35d285c",
+      "revision": 10,
+      "change_id": "queue:070b10d7689057e569b7ffba9ddc01de",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-d5dfcbf4d200e6bf",
+        "node_id": "state-07-search-and-read",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 10,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-07-search-and-read-done",
+      "request_digest": "sha256:8a8f5f4b7d6c238bc825a7239461e1cb0f63deb05060ccebe86bf7b1de45a0e7",
+      "plan_hash": "5e09940c650ba5fed6b295c6ec0596fb27e199f23b450b1f322ce8df46989c36",
+      "revision": 11,
+      "change_id": "queue:518c628dfb12e298b64e20a76db29ab1",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-07-search-and-read",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 11,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-08-records-and-relations-in_progress",
+      "request_digest": "sha256:a85ce69a60eb7dd69fdc172d6bf691454f4e47c4309e57a2996fa1f393f8c428",
+      "plan_hash": "e0f551043eac891a0bb7eec10feabf1bc479303ef1ee7fb6ff593c44a73ce5d3",
+      "revision": 12,
+      "change_id": "queue:c2be9d0dde131cd9da282db18a74dd77",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-c188c218c9b916f3",
+        "node_id": "state-08-records-and-relations",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 12,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-08-records-and-relations-done",
+      "request_digest": "sha256:dec7d07978507a5bf382f538683dbef83dc3f79133454bce44df9f213bb180a0",
+      "plan_hash": "1932ae0a7616d42b17790d1e07b02d70f3c535ed8b9b073bf8c67bd17e15a6de",
+      "revision": 13,
+      "change_id": "queue:6782c0222004859995c9498c89b38cdb",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-08-records-and-relations",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 13,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-09-storage-and-index-in_progress",
+      "request_digest": "sha256:571089e3e3de6a055e8b71c674195048449acca58b57cdbaf56d13df799a70cc",
+      "plan_hash": "20433cd6252c06179aed2dd34f8f63422c5aca9d521632c07002ea0f0ff755bb",
+      "revision": 14,
+      "change_id": "queue:1acbad36bf75c891df0e8cbaa93f37ba",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-5fb0c3baf6f3d865",
+        "node_id": "state-09-storage-and-index",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 14,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-10-testing-and-quality-in_progress",
+      "request_digest": "sha256:f8ad08cf3726b6ab67cd931b68fe966bb77370ea8fd06152bd04b326f2bed55d",
+      "plan_hash": "2300977325fd2c54f7db80c1b6082dfa69f082994c2e3a2c0b254359d7d9cac4",
+      "revision": 15,
+      "change_id": "queue:9b0dd72345e07e66d84eaf62a5ba5b5f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-7bd1ad1b9dedd561",
+        "node_id": "state-10-testing-and-quality",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 15,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-10-testing-and-quality-done",
+      "request_digest": "sha256:015643ce87786d831eecb5b48df8941d054f2bdd61756ca381baa3189fefbc03",
+      "plan_hash": "9f1bfab7477311e97641be3fe6c5836a7f14ad6a4e2f348145ca18eadaa8f291",
+      "revision": 16,
+      "change_id": "queue:8724d6437e10e10eae5df36148714618",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-10-testing-and-quality",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 16,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-11-known-issues-in_progress",
+      "request_digest": "sha256:5c8d77481ea5d3c9af07ec06e8ef8c49dbe02cdb820aae6ace118b3bf102f9aa",
+      "plan_hash": "bc43ac8ca707603685cf3cd2a4551f03bee2d54bdd418ed9cbeeb39fc2e48934",
+      "revision": 17,
+      "change_id": "queue:b8ffed2bac178eae69a6b783085ea245",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-8ceb12b1977128b5",
+        "node_id": "state-11-known-issues",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 17,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-11-known-issues-done",
+      "request_digest": "sha256:42a38b0bf1ca0d7b7ab68e350ded613986d94bd8297dc696332aa5df89173656",
+      "plan_hash": "8728bb50b6e070b0ed8c151703108720b77313501a72761e8cfe6c1b630b6a5f",
+      "revision": 18,
+      "change_id": "queue:9f494941dbbc89c1a77f7d5c850c1743",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-11-known-issues",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 18,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-12-agent-operations-in_progress",
+      "request_digest": "sha256:b6a5da76c8ab0eb4b5a357850154b9fadcd962c2a0f95f7478738472f409c3c5",
+      "plan_hash": "3f23f57e64c45ec15a227473d61924afe9a4b0f6a07594694be24f073401e76e",
+      "revision": 19,
+      "change_id": "queue:2166220b93921b79cef442d0a715a8cd",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-f84653d7b8225daa",
+        "node_id": "state-12-agent-operations",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 19,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-12-agent-operations-done",
+      "request_digest": "sha256:bf1dc4993655bfcad33b2af72142fcd160f6269138d487e287a5279e7954226e",
+      "plan_hash": "9e5cbdbc1c436682d3a8fbddc4a6ebde0c8483f0b893a5aad51d89d5935e66cd",
+      "revision": 20,
+      "change_id": "queue:abc589fdc4b550b512250f1b55a4349b",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-12-agent-operations",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 20,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-13-demo-dataset-in_progress",
+      "request_digest": "sha256:39e383865a426f6e1238621f41de0f7b45f94c43512b989239f50b2c69ab6d28",
+      "plan_hash": "bd10eed983a388cc8b60ef9dc7e67a5050cc074bf49d589103db79d4a02a6a7f",
+      "revision": 21,
+      "change_id": "queue:92a4e8cecd89829b59da59db33801261",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-9e169b23874c8b0f",
+        "node_id": "state-13-demo-dataset",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 21,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-13-demo-dataset-done",
+      "request_digest": "sha256:a09fb3dc2a5b3f2cc9ceb2483dda91bfc626087eae9612f0771d958e700f38e7",
+      "plan_hash": "bca298b4913917a093ea93dce3f13b0881a5ebd8436f15bc47a36839e72736b0",
+      "revision": 22,
+      "change_id": "queue:2d62854ecf792a83ee353b248a6f793a",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-13-demo-dataset",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 22,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-16-leftovers-report-in_progress",
+      "request_digest": "sha256:0b37f5777dc64f005ae9da827bb6b1fae4b2a73e3691c8446f54ecfe3e0987ec",
+      "plan_hash": "b88b97d33accc45b6da0ad23f7fb52fcee740a4d2c5a35abe0c9fe6f8644d3b1",
+      "revision": 23,
+      "change_id": "queue:fabd8ecef4a2eaec9a131ea40f7275af",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-1fef6ee0e64cdbac",
+        "node_id": "state-16-leftovers-report",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 23,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-16-leftovers-report-done",
+      "request_digest": "sha256:55a57c782ca4e9d00de0119d75e5fef35ffb275184bcd89cdb3129c2ead217ad",
+      "plan_hash": "03a9898075b5a385e17eeb45a3c85e74456cd5277db24162cee6ea58411db4ed",
+      "revision": 24,
+      "change_id": "queue:6dbed35e0e3ddd36dd8663809bcd70cb",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-16-leftovers-report",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 24,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-17-skills-and-vault-in_progress",
+      "request_digest": "sha256:ef530bbecc5de5342589d76fa59ee797e0182662597699f0ade69a5d2faa3c11",
+      "plan_hash": "54b83e7cdb7ee479ffa997effe16892af645c912b65bf33a641c410eaff0c6df",
+      "revision": 25,
+      "change_id": "queue:8cdff3a8e6d3649caa6b0d46a2b5fd24",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-d1452b7a4b84f8fb",
+        "node_id": "state-17-skills-and-vault",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 25,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-17-skills-and-vault-done",
+      "request_digest": "sha256:4a4abf7f12697ae91b984cf898b9091f33f0e6926ff8374cd1e29589998e5847",
+      "plan_hash": "b8431019882c60003d10d8502f099340eeb78782c0955446cf13794d96042680",
+      "revision": 26,
+      "change_id": "queue:d0693037d48e5b1a24ffb08212cbe8c7",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-17-skills-and-vault",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 26,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-18-agent-state-and-context-in_progress",
+      "request_digest": "sha256:9ea330fe2a9bc1d31850e33c297209ae3e4e64e70c1100ff6bdd892e8b7db8a2",
+      "plan_hash": "fa0250d09152c7672ee5ced9fa8d2b078de343bc90f3bf2f00f59980bcf2acba",
+      "revision": 27,
+      "change_id": "queue:f58210c9ff9eb1fecf059db1ae49e4f1",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e75a3cbc224f99ba",
+        "node_id": "state-18-agent-state-and-context",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 27,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-18-agent-state-and-context-done",
+      "request_digest": "sha256:c3e98450df62dea5dfbfbc0f7757550b61272384b898a0c7100b3ba672872204",
+      "plan_hash": "2d5db02c4b003fa7e0c50ddfebe209805a9dbe46d83b6ecf75612738f4d8d65c",
+      "revision": 28,
+      "change_id": "queue:f40dc58a49d29daf04e5c6d14eb55b54",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-18-agent-state-and-context",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 28,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-19-interop-exports-in_progress",
+      "request_digest": "sha256:9d1b480c3dd3001991640dbbcdb008efe6f0af0768d4e4f7ad9f548371cd3cb5",
+      "plan_hash": "1adfb670371856bebec8378e01abdf98aa0ace63116cddb372599dbe60f9fd2a",
+      "revision": 29,
+      "change_id": "queue:ee1962c4cdea1b43e7a7028d10828eaf",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-f7a5aba1a670b6c1",
+        "node_id": "state-19-interop-exports",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 29,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-19-interop-exports-done",
+      "request_digest": "sha256:ff1af4bfc2aba9fd6050af1f253b13688501cac21b0e455902c636d1a847dd89",
+      "plan_hash": "7a0a8e7e0e11843fb6a0e90912dfcfcba440159460e09a864596c4f23554de0e",
+      "revision": 30,
+      "change_id": "queue:7b92e4187fcfba6798125e5a406e6fb9",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-19-interop-exports",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 30,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-readme-in_progress",
+      "request_digest": "sha256:ad5ae54292e0c77b478de5536a48ceaf0608a42ac3ab379ec785c7738f48548d",
+      "plan_hash": "1312f04aa4faa8e911f8d769c59462d134c1da817dd4bead4674927b2236bad0",
+      "revision": 31,
+      "change_id": "queue:7918cafbcfc390babfc51242acee2c2f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2c8ee6b1e5f642a7",
+        "node_id": "state-readme",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 31,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-readme-done",
+      "request_digest": "sha256:5ac920eca9b87a480d68a476617530dde2a754f3a3835281041154e43dbcfd74",
+      "plan_hash": "2851750735dc243b6d71339b9f7437dca9a903ec1c83ac320cd12262bc393735",
+      "revision": 32,
+      "change_id": "queue:6ed25058e321e3d02be73a7c92e86845",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-readme",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 32,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-03-cli-reference-in_progress",
+      "request_digest": "sha256:662aad63557bbd79c39185bb98c7ba8fa741e48c8d5a58bcc6873df83a6297fc",
+      "plan_hash": "1608d0a40babd6c09e3918ce71cbbe146be8af3e7ea15f355bf516d544ff909b",
+      "revision": 33,
+      "change_id": "queue:392b025473dab33f3343bdfb417297f2",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e7d69c1db65a0ac8",
+        "node_id": "state-03-cli-reference",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 33,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-03-cli-reference-done",
+      "request_digest": "sha256:4d3ab88926115b182edf86f2dbb31e0ebe2c5fad9d30d4c15a2e7c134419e0f1",
+      "plan_hash": "d1d8d6a76976e0a4ae2c43b68b6f2733285bb323c225a50839a4e52a8b9d6509",
+      "revision": 34,
+      "change_id": "queue:f42e8db7d742d0d8d2852f45c2aba1c2",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-03-cli-reference",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 34,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "state-09-storage-and-index-done",
+      "request_digest": "sha256:ca3b61e9290962d8a11787b9f3efffc4184eac6b25385b3caa72f2535f363384",
+      "plan_hash": "e950a39785ceb7ba608662e34d5eece04aa0eb32bb4edf878063a3981022ca37",
+      "revision": 35,
+      "change_id": "queue:94df28ff73275d2a184ce3fa5544d336",
+      "result": {
+        "operation": "step.status",
+        "node_id": "state-09-storage-and-index",
+        "status": "done",
+        "queue_id": "work_queue:todoc-docs-intake",
+        "revision": 35,
+        "queue_status": "in_progress"
       }
     }
   ],

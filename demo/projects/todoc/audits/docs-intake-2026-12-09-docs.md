@@ -29,7 +29,7 @@ tags: [audits, audit-report, docs-intake]
 
 | Источник | Хэш | Копия в демо до разбора | Статус |
 |---|---|---|---|
-| `docs/cliaudit.md` | `c0315653e4bb` | `todoc/archive/audits/cliaudit.md` | pending |
+| `docs/cliaudit.md` | `c0315653e4bb` | `todoc/archive/audits/cliaudit.md` (удалена) | done |
 | `docs/guides/cli-for-agents.md` | `672c68029750` | `core/guides/cli-for-agents.md` | pending |
 | `docs/guides/markdown-knowledge-for-agents.md` | `e49be191122e` | `core/guides/markdown-knowledge-base.md` | pending |
 | `docs/guides/mcp-for-agents.md` | `75025d142905` | `core/guides/mcp-for-agents.md` | pending |
@@ -47,26 +47,26 @@ tags: [audits, audit-report, docs-intake]
 | `docs/plan/sync-collab-export.after.md` | `8657d3c7dc5e` | `todoc/plan/after/sync-collab-export.after.md` | pending |
 | `docs/plan/todoc-master-refactoring-plan.md` | `d29e358d243f` | `todoc/archive/plan/todoc-master-refactoring-plan.md` | pending |
 | `docs/plan/web-ui.after.md` | `76c7dc4e2114` | `todoc/plan/after/web-ui.after.md` | pending |
-| `docs/refactoring-cli/01-baseline-verification.md` | `890b3ba1311f` | `todoc/archive/refactoring-cli/01-baseline-verification.md` | pending |
-| `docs/refactoring-cli/02-utf8-transport-launcher.md` | `fe6683b3b034` | `todoc/archive/refactoring-cli/02-utf8-transport-launcher.md` | pending |
-| `docs/refactoring-cli/03-unified-path-policy.md` | `a178abd674ab` | `todoc/archive/refactoring-cli/03-unified-path-policy.md` | pending |
-| `docs/refactoring-cli/04-contract-tests-golden.md` | `6f9e194c507a` | `todoc/archive/refactoring-cli/04-contract-tests-golden.md` | pending |
-| `docs/refactoring-cli/05-capability-registry.md` | `143c5f03833e` | `todoc/archive/refactoring-cli/05-capability-registry.md` | pending |
-| `docs/refactoring-cli/06-storage-seams.md` | `d1ae9049685b` | `todoc/archive/refactoring-cli/06-storage-seams.md` | pending |
-| `docs/refactoring-cli/07-unified-output-and-exit-codes.md` | `f377d3cc390c` | `todoc/archive/refactoring-cli/07-unified-output-and-exit-codes.md` | pending |
-| `docs/refactoring-cli/08-guidance-i18n-catalog.md` | `ea555acbdc1a` | `todoc/archive/refactoring-cli/08-guidance-i18n-catalog.md` | pending |
-| `docs/refactoring-cli/09-logic-out-of-cli-admin.md` | `aac434e157fe` | `todoc/archive/refactoring-cli/09-logic-out-of-cli-admin.md` | pending |
-| `docs/refactoring-cli/10-logic-out-of-cli-read.md` | `5e7de9a7455c` | `todoc/archive/refactoring-cli/10-logic-out-of-cli-read.md` | pending |
-| `docs/refactoring-cli/11-logic-out-of-cli-write.md` | `d17af19cb305` | `todoc/archive/refactoring-cli/11-logic-out-of-cli-write.md` | pending |
-| `docs/refactoring-cli/12-logic-out-of-cli-history.md` | `bab8ef4fdd27` | `todoc/archive/refactoring-cli/12-logic-out-of-cli-history.md` | pending |
-| `docs/refactoring-cli/13-filters-search-ranking-modules.md` | `bcc901ec8764` | `todoc/archive/refactoring-cli/13-filters-search-ranking-modules.md` | pending |
-| `docs/refactoring-cli/14-module-config-system.md` | `677a7c2ccabf` | `todoc/archive/refactoring-cli/14-module-config-system.md` | pending |
-| `docs/refactoring-cli/15-final-gates-documentation.md` | `7fb6d448b631` | `todoc/archive/refactoring-cli/15-final-gates-documentation.md` | pending |
-| `docs/refactoring-cli/16-cruft-and-removal.md` | `671358fff203` | `todoc/archive/refactoring-cli/16-cruft-and-removal.md` | pending |
-| `docs/refactoring-cli/17-python-agent-api-ptc.md` | `4740c988dce3` | `todoc/archive/refactoring-cli/17-python-agent-api-ptc.md` | pending |
-| `docs/refactoring-cli/README.md` | `93e58e5b76c7` | `todoc/archive/refactoring-cli/README.md` | pending |
-| `docs/refactoring-cli/baseline-results.md` | `29fc093fae5c` | `todoc/archive/refactoring-cli/baseline-results.md` | pending |
-| `docs/refactoring-cli/final-report.md` | `d815bef3f90a` | `todoc/archive/refactoring-cli/final-report.md` | pending |
+| `docs/refactoring-cli/01-baseline-verification.md` | `890b3ba1311f` | `todoc/archive/refactoring-cli/01-baseline-verification.md` (удалена) | done |
+| `docs/refactoring-cli/02-utf8-transport-launcher.md` | `fe6683b3b034` | `todoc/archive/refactoring-cli/02-utf8-transport-launcher.md` (удалена) | done |
+| `docs/refactoring-cli/03-unified-path-policy.md` | `a178abd674ab` | `todoc/archive/refactoring-cli/03-unified-path-policy.md` (удалена) | done |
+| `docs/refactoring-cli/04-contract-tests-golden.md` | `6f9e194c507a` | `todoc/archive/refactoring-cli/04-contract-tests-golden.md` (удалена) | done |
+| `docs/refactoring-cli/05-capability-registry.md` | `143c5f03833e` | `todoc/archive/refactoring-cli/05-capability-registry.md` (удалена) | done |
+| `docs/refactoring-cli/06-storage-seams.md` | `d1ae9049685b` | `todoc/archive/refactoring-cli/06-storage-seams.md` (удалена) | done |
+| `docs/refactoring-cli/07-unified-output-and-exit-codes.md` | `f377d3cc390c` | `todoc/archive/refactoring-cli/07-unified-output-and-exit-codes.md` (удалена) | done |
+| `docs/refactoring-cli/08-guidance-i18n-catalog.md` | `ea555acbdc1a` | `todoc/archive/refactoring-cli/08-guidance-i18n-catalog.md` (удалена) | done |
+| `docs/refactoring-cli/09-logic-out-of-cli-admin.md` | `aac434e157fe` | `todoc/archive/refactoring-cli/09-logic-out-of-cli-admin.md` (удалена) | done |
+| `docs/refactoring-cli/10-logic-out-of-cli-read.md` | `5e7de9a7455c` | `todoc/archive/refactoring-cli/10-logic-out-of-cli-read.md` (удалена) | done |
+| `docs/refactoring-cli/11-logic-out-of-cli-write.md` | `d17af19cb305` | `todoc/archive/refactoring-cli/11-logic-out-of-cli-write.md` (удалена) | done |
+| `docs/refactoring-cli/12-logic-out-of-cli-history.md` | `bab8ef4fdd27` | `todoc/archive/refactoring-cli/12-logic-out-of-cli-history.md` (удалена) | done |
+| `docs/refactoring-cli/13-filters-search-ranking-modules.md` | `bcc901ec8764` | `todoc/archive/refactoring-cli/13-filters-search-ranking-modules.md` (удалена) | done |
+| `docs/refactoring-cli/14-module-config-system.md` | `677a7c2ccabf` | `todoc/archive/refactoring-cli/14-module-config-system.md` (удалена) | done |
+| `docs/refactoring-cli/15-final-gates-documentation.md` | `7fb6d448b631` | `todoc/archive/refactoring-cli/15-final-gates-documentation.md` (удалена) | done |
+| `docs/refactoring-cli/16-cruft-and-removal.md` | `671358fff203` | `todoc/archive/refactoring-cli/16-cruft-and-removal.md` (удалена) | done |
+| `docs/refactoring-cli/17-python-agent-api-ptc.md` | `4740c988dce3` | `todoc/archive/refactoring-cli/17-python-agent-api-ptc.md` (удалена) | done |
+| `docs/refactoring-cli/README.md` | `93e58e5b76c7` | `todoc/archive/refactoring-cli/README.md` (удалена) | done |
+| `docs/refactoring-cli/baseline-results.md` | `29fc093fae5c` | `todoc/archive/refactoring-cli/baseline-results.md` (удалена) | done |
+| `docs/refactoring-cli/final-report.md` | `d815bef3f90a` | `todoc/archive/refactoring-cli/final-report.md` (удалена) | done |
 | `docs/research/cli-architecture-refactoring.md` | `7fcbffc747a7` | `todoc/.research/cli-architecture-refactoring.md` | pending |
 | `docs/research/knowledge-base-comparative-audit.md` | `979709926bdc` | `todoc/.research/comparative-audit.md` | pending |
 | `docs/research/mcp-cli-agents.md` | `a72ad14148d3` | `todoc/.research/mcp-cli-agents-research.md` | pending |
@@ -85,13 +85,13 @@ tags: [audits, audit-report, docs-intake]
 | `docs/state/12-agent-operations.md` | `0c83903e162b` | `todoc/state/12-agent-operations.md` | done |
 | `docs/state/13-demo-dataset.md` | `ce68b633843c` | `todoc/state/13-demo-dataset.md` | done |
 | `docs/state/14-glossary.md` | `b4e6c2fee60b` | `todoc/state/14-glossary.md` | done |
-| `docs/state/15-benchmark.md` | `6299323fbd8f` | `todoc/audits/benchmark.md` | pending |
+| `docs/state/15-benchmark.md` | `6299323fbd8f` | `todoc/audits/benchmark.md` | done |
 | `docs/state/16-leftovers-report.md` | `5ac256ad7276` | `todoc/state/16-leftovers-report.md` | done |
 | `docs/state/17-skills-and-vault.md` | `1301cb6450e3` | `todoc/state/17-skills-and-vault.md` | done |
 | `docs/state/18-agent-state-and-context.md` | `84e1e6671389` | `todoc/state/18-agent-state-and-context.md` | done |
 | `docs/state/19-interop-exports.md` | `2b93ae869ec0` | `todoc/state/19-interop-exports.md` | done |
 | `docs/state/README.md` | `77bd125938d4` | `todoc/state/README.md` | done |
-| `docs/state/audit-implementation-2026-11-24.md` | `9ec81bd7464a` | `todoc/archive/audits/audit-implementation-2026-11-24.md` | pending |
+| `docs/state/audit-implementation-2026-11-24.md` | `9ec81bd7464a` | `todoc/archive/audits/audit-implementation-2026-11-24.md` (удалена) | done |
 | `docs/state/cli.md` | `807ddd697ad0` | генерируемый справочник | pending |
 
 ## Вердикт
@@ -120,6 +120,10 @@ tags: [audits, audit-report, docs-intake]
 | `state/18-agent-state-and-context.md` | 6 | 6 | 0 | `state/18`: `context --for`, `--if-hash` у `state set`, `trace clear` — BUG-112 | остаётся |
 | `state/19-interop-exports.md` | 6 | 6 | 0 | — | остаётся |
 | `state/README.md` | 4 | 4 | 0 | ссылки на удалённые копии переведены при закрытии | остаётся |
+| `refactoring-cli/` — 19 файлов (README, этапы 01–17, `baseline-results`, `final-report`) | 23 | 17 (реализация — в `state/02`, `state/10`, записях `code_module`; решения — ADR-0017, ADR-0018, ADR-0019; правила скриптов SDK — `references/agent-contract`) | 3 (числа строк и тестов, базовая проверка — история) | 2 заметки (окно устаревания, чек-лист чистого кода); остаток SDK против гайда — при разборе `guides/python-api-for-agents.md` | удалена (`archive/refactoring-cli/`, ссылки — на снимок `docs/` в GitHub) |
+| `cliaudit.md` | 25 (21 проблема + 4 открытых вопроса) | 21 (закрыты этапами рефакторинга — C-101…C-110; идеи `sqlite-storage-drivers`, `bitemporal-clocks`; открытые баги Windows) | 2 (№20 «бенчмарк в CI» — отклонено [ADR-0006](../adr/0006-no-ci.md); №21 stdin `-` — без потребности) | — | удалена (`archive/audits/cliaudit.md`) |
+| `state/audit-implementation-2026-11-24.md` | 14 открытых и частичных находок P1 | 12 (закрыты кодом позже или описаны в `state/*`; P1-11 → идея `validate-report-grouping`) | 2 (P1-15 «CI закрыт» опровергнуто — решение ADR-0006; P1-16 Obsidian-профиль — вне MVP) | идея [validate-report-grouping](../ideas/validate-report-grouping.md) | удалена (`archive/audits/audit-implementation-2026-11-24.md`) |
+| `state/15-benchmark.md` | 5 | 5 (срез выпуска, 2026-11-29) | 0 | `audits/benchmark.md`: повтор 18,6 из 30 → [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md); расхождение 29,9 / 29,5 не разрешено | остаётся (целевой `audit_report`) |
 
 Ограничение пилота: перепроверку делал тот же агент вторым проходом, а не свежий контекст.
 
@@ -289,6 +293,75 @@ tags: [audits, audit-report, docs-intake]
 | C-099 | 19: ASL, DMN, Rasa; запись внутрь базы — `interop.write_inside_dataset` | `state/19` | как-работает | доказано | записи `diagnostic_code` `interop-write-inside-dataset`, `cli_command` `interop-export` | агент, 2-й проход | остаётся |
 | C-100 | README: разделы, источники, как обновлять | `state/README` | обзор | доказано | linkcheck → 0 битых | агент, 2-й проход | остаётся; ссылки на удалённые копии переведены при закрытии |
 
+### `docs/refactoring-cli/` → ADR-0017…0019, `state/02`, `state/10`, заметки
+
+План из 17 этапов, у каждого «Состояние: реализовано» (у этапа 9 — «частица», остаток перенесён
+на 10–12). Утверждения о реализации сверены с кодом; решения выделены в ADR; исполнительские
+чек-листы и числа — отчёт исполнения, не переносятся.
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-101 | 02: UTF-8-транспорт и лаунчер — stdout/stderr в UTF-8 при любой локали | `02-utf8-transport-launcher#section:Состояние` | как-работает | доказано по коду | `src/todoc/cli.py:6874` `_configure_utf8_stdio`; BUG-030 (Windows, `UnicodeEncodeError`) при этом `open` — закрытие требует прогона на Windows | агент, 2-й проход | `state/02` (слой 1); BUG-030 остаётся открытым |
+| C-102 | 03: единая политика путей — `application/policy.py` | `03-unified-path-policy` | как-работает | доказано | `src/todoc/application/policy.py`; запись `code_module` `application-policy` | агент, 2-й проход | `state/02` |
+| C-103 | 04: контрактные и golden-тесты | `04-contract-tests-golden` | как-работает | доказано | `tests/cli/test_cli_contract.py`, `tests/cli/test_unified_{docs,e2e,failures,lists,relations}.py`, `tests/cli/golden/*.json` | агент, 2-й проход | `state/10` |
+| C-104 | 05: реестр возможностей — метаданные команды (effect, scope, formats, guidance) и launch-ключи | `05-capability-registry#section:Состояние` | как-работает | доказано | `src/todoc/output/capabilities.py` (docstring: «single source of truth for command metadata») | агент, 2-й проход | `state/02`; справочник — `references/cli` (генерируется) |
+| C-105 | 06: порты хранения и истории, composition root, fake-адаптеры | `06-storage-seams` | как-работает | доказано | code:todoc-ports-history::HistoryBackend; `application/storage.py`; `src/todoc/composition.py:48` `ServiceBundle`; `src/todoc/testing/fakes.py` | агент, 2-й проход | `state/02` |
+| C-106 | 07: один конструктор конверта и коды выхода 0–6 | `07-unified-output-and-exit-codes` | как-работает | доказано | code:todoc-output-envelope::Envelope; `src/todoc/errors.py` `EXIT_SUCCESS…EXIT_INCOMPLETE` = 0…6 | агент, 2-й проход | `state/02`; [ADR-0017](../adr/0017-thin-cli-transport.md) |
+| C-107 | 08: каталог подсказок `data/guidance/ru.json`, `guidance_for()` | `08-guidance-i18n-catalog` | как-работает | доказано | `src/todoc/output/guidance.py:15` `def guidance_for`; каталог только `ru.json` | агент, 2-й проход | `state/02`; другие языки — идея `cli-guidance-profiles-en` |
+| C-108 | 09–12: логика администрирования, чтения, записи и истории вынесена из `cli.py` в `application/` | `09…12-logic-out-of-cli-*` | как-работает | доказано | `application/{project_admin,read,documents,write,write_guard,history,changes}.py` | агент, 2-й проход | `state/02`, [ADR-0017](../adr/0017-thin-cli-transport.md) |
+| C-109 | 13: фильтры, поиск и ранжирование — модули с реестром | `13-filters-search-ranking-modules` | как-работает | доказано | code:todoc-application-ranker::RankerRegistry; `application/filters.py`, `application/search.py` | агент, 2-й проход | `state/02`, `state/07` |
+| C-110 | 14: общий контейнер конфигурации и реестр модулей | `14-module-config-system` | как-работает | доказано | `src/todoc/application/modules.py:31` `class ModuleRegistry` | агент, 2-й проход | `state/02`, `state/04` |
+| C-111 | 15: финальные гейты — тесты, покрытие 100 %, validate, linkcheck, бенчмарк | `15-final-gates-documentation` | правило | доказано (гейты); бенчмарк — нет | гейт волны 19 (`2f2ae5a`); бенчмарк — 18,6 из 30 на нынешнем демо | агент, 2-й проход | `state/10`; [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md) |
+| C-112 | 16: устаревшие формы — канон + синоним с предупреждением; `docs mv` удалён; `TODOC_ROOT` — предупреждение в `doctor` | `16-cruft-and-removal#section:Состояние` | решение | доказано | cli:docs move --help → «--if-plan-hash … (DEPRECATED)»; cli:docs mv --help → 2; code:todoc-service::todoc_root_is_used | агент, 2-й проход | [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-113 | 16 §7: чек-лист «чистый код» выполнен | `16-cruft-and-removal#section:7` | правило | опровергнуто | 9 мест в `src/todoc` | агент, 2-й проход | [заметка](../notes/clean-code-checklist-drift.md) |
+| C-114 | 16 §8: длина окна миграции синонимов | `16-cruft-and-removal#section:8. Вопросы` | вопрос | открыт | в коде и ADR срока нет | агент, 2-й проход | [заметка](../notes/deprecation-window-open.md) |
+| C-115 | README: у устаревшего элемента метаданные `deprecated, since, removal` в реестре возможностей | `README#section:Политика удаления legacy-остатков` | правило | опровергнуто | в `output/capabilities.py` нет полей `since`, `removal` | агент, 2-й проход | [заметка](../notes/deprecation-window-open.md) |
+| C-116 | README: алиасы `--depth/--max-depth`, `--preview/--dry-run`, `--tag/--history-tag` — контракт | `README#section:Что останется после рефакторинга` | как-работает | доказано | `src/todoc/cli.py` `@click.option("--max-depth", "--depth", …)`, без предупреждения | агент, 2-й проход | [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-117 | README: три плоскости — файлы + `sync`, CLI, `todoc.sdk` поверх одного слоя приложения | `README#section:Что останется после рефакторинга` | решение | доказано | `src/todoc/sdk/session.py` зовёт `application/*` | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md); выбор плоскости — `core/harness/skill/SKILL.md` |
+| C-118 | 17: SDK — `open_session`, `readonly`, план с CAS и `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | `17-python-agent-api-ptc` | как-работает | доказано | `src/todoc/sdk/session.py:451` `apply_plan`; cli:plan apply --help → 0 | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md), `references/agent-contract` §«Скрипты на Python SDK» |
+| C-119 | 17: SDK дешевле CLI-цепочки на 93,8 % токенов | `17-python-agent-api-ptc` | замер | частично | повтор: `bench/bench_cli_vs_sdk.py --repeats 1` → 88,7 % токенов, −90,1 % времени, гейт ≥ 70 % | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md) (оба замера) |
+| C-120 | final-report: `cli.py` 4014 строк, 2189 тестов, 69 листовых команд | `final-report` | счётчик | устарело | `wc -l src/todoc/cli.py` → 6923; HOME: 3406 тестов, 108 листовых команд | агент, 2-й проход | отброшено — история |
+| C-121 | final-report: UTF-8 stdio, лаунчеры, fakes, предупреждение `TODOC_ROOT` в `doctor` | `final-report` | как-работает | доказано | C-101, C-105, C-112 | агент, 2-й проход | `state/02`, ADR-0018 |
+| C-122 | baseline-results: стартовые числа рефакторинга | `baseline-results` | замер | история | срез 2026-11-28 | агент, 2-й проход | отброшено — история; ссылки `state/10`, HOME, исследования PTC переведены на снимок в GitHub |
+| C-123 | 01: базовая проверка до рефакторинга | `01-baseline-verification` | отчёт | история | — | агент, 2-й проход | отброшено — история |
+
+### `docs/cliaudit.md` → этапы рефакторинга, ADR-0006
+
+Аудит 2026-11-28 (1935 тестов, `cli.py` 4237 строк) — 21 проблема P0–P3 и план из шести этапов.
+Его «Примечание о реализации» само сопоставляет проблемы с этапами `refactoring-cli`; проверка —
+по строкам C-101…C-119.
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-124 | P0–P2 (№1–18): UTF-8, политика путей, порты, конверт, вынос логики, реестры | `cliaudit#section:5. Проблемы и рекомендации` | план | реализовано | C-101…C-110 | агент, 2-й проход | `state/02`; план исполнен |
+| C-125 | P3 №19: повторный разбор в поиске; SQLite — после замеров | `cliaudit#section:P3 — Производительность и масштаб` | план | частично | кэш разбора `.todoc/cache/parse/` есть; K27 2026-12-09: `docs search` 3,7 с на 2076 документах | агент, 2-й проход | идея [sqlite-storage-drivers](../ideas/sqlite-storage-drivers.md); замер — BUG-132 |
+| C-126 | P3 №20: бенчмарк в CI | `cliaudit#section:P3 — Производительность и масштаб` | план | отклонено | [ADR-0006](../adr/0006-no-ci.md) «гейты локально, без CI» | агент, 2-й проход | отброшено — противоречит ADR-0006 |
+| C-127 | P3 №21: stdin `-` для патчей и записей | `cliaudit#section:P3 — Производительность и масштаб` | план | не реализовано | cli:records create --help → `--input-file TEXT [required]`, без `-` | агент, 2-й проход | отброшено — сам аудит: «только при подтверждённой потребности» |
+| C-128 | §7: Windows — поддерживаемая платформа? | `cliaudit#section:7. Что нужно для принятия решения` | вопрос | открыт | BUG-028, BUG-030…BUG-034 (Windows/WSL) — `open` | агент, 2-й проход | открытые баг-репорты (`docs list --doc-type bug_report --status open --tag windows`) |
+| C-129 | §7: гибрид human-форматов, владелец би-темпоральности | `cliaudit#section:7. Что нужно для принятия решения` | вопрос | частично | `--output [json\|table\|markdown]` у команд; идея [bitemporal-clocks](../ideas/bitemporal-clocks.md) | агент, 2-й проход | идея `bitemporal-clocks` |
+
+### `docs/state/audit-implementation-2026-11-24.md` → код, ADR-0006, идея
+
+Аудит реализации MVP: таблица находок P0–P2 со статусами на 2026-11-24. Перепроверены
+открытые и частичные P1.
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-130 | P1-15 «закрыто: `.github/workflows/tests.yml` + MIT» | `audit-implementation#section:P1-15` | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [ADR-0006](../adr/0006-no-ci.md) |
+| C-131 | P1-11: `validate` без группировки и `total/shown/truncated` | `audit-implementation#section:P1-11` | как-работает | доказано (открыто) | cli:validate → `data.result.datasets[]` с `documents`, `diagnostic_count` | агент, 2-й проход | идея [validate-report-grouping](../ideas/validate-report-grouping.md) |
+| C-132 | P1-12: `records aggregate` — одно поле `--group-by` | `audit-implementation#section:P1-12` | как-работает | доказано | cli:records aggregate --help → `--metric TEXT [required]`, `--group-by TEXT` | агент, 2-й проход | `state/08` (как есть) |
+| C-133 | P1-14: порты E1–E10 — в `ports/` только `history.py` | `audit-implementation#section:P1-14` | как-работает | частично | `ports/history.py`; порты индекса — `application/storage.py` (`IndexStore`) | агент, 2-й проход | `state/02` |
+| C-134 | P1-16: Obsidian-профиль скила | `audit-implementation#section:P1-16` | план | открыто | `.obsidian` только в исключениях сканера (`adapters/filesystem/scanner.py:17`) | агент, 2-й проход | отброшено — вне MVP ([ADR-0012](../adr/0012-mvp-scope.md)) |
+| C-135 | P1-18: блокировка датасета | `audit-implementation#section:P1-18` | как-работает | частично | `.todoc/write.lock` в `sdk/session.py` и `adapters/history/store.py` | агент, 2-й проход | `state/09` |
+| C-136 | P1-4, P1-5, P1-10 — папочный конфиг, front matter важнее маски, `--fields` | `audit-implementation` | как-работает | закрыто позже | `application/folder_config.py` (`.config.json`); K9 `pass` в отчёте 2026-11-29; cli:docs list --help → `--fields` | агент, 2-й проход | `state/04`, `state/07` |
+
+### `docs/state/15-benchmark.md` → `audits/benchmark.md` (целевой)
+
+| № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
+|---|---|---|---|---|---|---|---|
+| C-137 | Итог 29,9 из 30, все K1–K30 `pass` | `audits/benchmark#section:Вердикт` | замер | не перепроверено | `bench/results/benchmark.md` (2026-11-29) — 29,9; повтор 2026-12-09 — 18,6 из 30 из-за обвязки | агент, 2-й проход | `audits/benchmark.md` дополнен; [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md) |
+| C-138 | `metric:bench-score` 0,983 «29.5 из 30» | запись `metric:bench-score` | замер | расходится | отчёт — 29,9; источник 29,5 не найден | агент, 2-й проход | открыто — BUG-132 |
+
 ## Проверка вопросом
 
 ### `state/14-glossary.md`
@@ -364,6 +437,22 @@ tags: [audits, audit-report, docs-intake]
 тегами `state/02`, `07`, `09`, `10`, `11`, `17`, `18` (точное совпадение тега весит ×8).
 Наблюдение: подстрочное совпадение термина («порт» ⊂ «репорт») поднимает баг-репорты над
 точным ответом — особенность `LexicalRanker`.
+
+### `refactoring-cli/`, `cliaudit.md`, аудит реализации, `state/15`
+
+| Вопрос | Вызов `--query` | Найдено | Верно |
+|---|---|---|---|
+| Почему в `cli.py` нет логики? | `тонкий транспорт CLI` | `adr/0017-thin-cli-transport.md` | да |
+| Что будет с устаревшей опцией? | `устаревший синоним опции` | `adr/0018-deprecated-synonyms.md` | да |
+| Когда брать Python SDK, а не CLI? | `Python SDK плоскость` | `adr/0019-python-sdk-plane.md` | да |
+| Когда удалят синонимы? | `окно устаревания синонимов` | `notes/deprecation-window-open.md` | да |
+| Выполнен ли чек-лист чистого кода? | `чистый код чек-лист` | `notes/clean-code-checklist-drift.md` | да |
+| Группирует ли `validate` диагностики? | `группировка выдачи validate` | `ideas/validate-report-grouping.md` | да |
+| Почему бенчмарк дал 18,6? | `бенчмарк проект` | `bugs/bug-132-…` | да |
+| Работает ли UTF-8 вывод на Windows? | `UTF-8 stdout Windows` | `bugs/bug-030-…` (open) | да |
+| Гоняется ли бенчмарк в CI? | `бенчмарк в CI` | `adr/0006-no-ci.md` | да (после тегов `ci`, `бенчмарк` у ADR-0006; до — мимо) |
+
+Результат: 9 из 9 (один — после добавления тегов).
 
 ## Действия
 

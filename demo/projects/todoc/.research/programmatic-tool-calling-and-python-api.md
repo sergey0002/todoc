@@ -20,7 +20,7 @@ tags: ["imported", "research-report", "research"]
 добавлен `plan apply`); физические величины замера (465 документов,
 205 записей и т.д.) — на корпусе `demo/` на тот срез и остаются
 актуальными для методики. Текущие гейтовые цифры — в
-[`docs/refactoring-cli/baseline-results.md`](../archive/refactoring-cli/baseline-results.md).
+[`docs/refactoring-cli/baseline-results.md`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/baseline-results.md).
 **Основание:** аудит исходного кода [`src/todoc/`](https://github.com/sergey0002/todoc/blob/master/src/todoc), живые замеры на датасете `demo/`, реестр эксплуатационных фрикций в `demo/bugs/`, конституция [`docs/plan/constitution.md`](../constitution/constitution.md), мастер-план рефакторинга [`docs/plan/todoc-master-refactoring-plan.md`](../archive/plan/todoc-master-refactoring-plan.md) и план MCP-адаптера [`docs/plan/mcp-adapter.after.md`](../plan/after/mcp-adapter.after.md).
 
 ---
