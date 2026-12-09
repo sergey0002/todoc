@@ -4,10 +4,10 @@
   "entity_type": "work_queue",
   "title": "Репетиция team-task: BUG-127",
   "goal": "Провести исправление BUG-127 по флоу agent_flow:team-task за все роли (репетиция без Kilo) и собрать находки для пилота.",
-  "status": "in_progress",
-  "revision": 22,
+  "status": "done",
+  "revision": 23,
   "created": "2026-12-08T20:00:43Z",
-  "updated": "2026-12-08T20:49:27Z",
+  "updated": "2026-12-09T01:18:25Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -946,6 +946,20 @@
         "revision": 22,
         "queue_status": "in_progress"
       }
+    },
+    {
+      "request_id": "finish-team-task-bug-127",
+      "request_digest": "sha256:23e4a4f9c549542db2af6b3933730da529cb4faf712520cd3b4eeaebbc65a1a4",
+      "plan_hash": "f2879eeaf61f36aaf200305d316d096147a5ea9f210441a5f317bc34ae032249",
+      "revision": 23,
+      "change_id": "queue:37066e95c2e50ec70c84434f23aa6c21",
+      "result": {
+        "operation": "status",
+        "status": "done",
+        "queue_id": "work_queue:todoc-team-task-bug-127",
+        "revision": 23,
+        "queue_status": "done"
+      }
     }
   ],
   "incidents": [],
@@ -955,5 +969,12 @@
       "kind": "ask_user",
       "prompt": "Этап упал: повторить, переразбить или остановить?"
     }
+  },
+  "confirmation": {
+    "actor": {
+      "kind": "human",
+      "id": "owner"
+    },
+    "reason": "Владелец в чате 2026-12-08: «да» на вопрос «Закрыть очередь work_queue:todoc-team-task-bug-127 и поставить плану BUG-127 статус done?» — репетиция team-task принята."
   }
 }
