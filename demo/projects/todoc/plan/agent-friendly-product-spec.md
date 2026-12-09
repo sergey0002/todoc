@@ -2029,7 +2029,7 @@ subject <id>` (совпадение с элементом списка пров�
       с подсказками (AD-9), неблокирующие для писателей (AD-24, AD-26).
 - [x] `todoc context --for <id> [--purpose] [--budget]` — черновик бланка из связей объекта с якорями;
       `--write --preview/--apply --if-hash`; тесты на план, задачу, баг, проект.
-- [ ] Флоу `context-pack`, скилы `context-gather`, `context-write` (из `task-context`), `context-verify` по
+- [x] Флоу `context-pack`, скилы `context-gather`, `context-write` (из `task-context`), `context-verify` по
       `superpowers/writing-skills`; узел `context` флоу `team-task` → подфлоу; роль `context-manager`.
 - [ ] Q28 в бенчмарке; пилот трёх пакетов, отчёт `audits/context-pack-pilot.md`. Гейт, коммит.
 

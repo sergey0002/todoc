@@ -39,12 +39,12 @@ tags: [moc, содержимого, датасета]
 <!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Срез | Документов | Записей |
 |---|---|---|
-| проект `core` | 148 | 3 |
-| проект `todoc` | 1663 | 1160 |
+| проект `core` | 151 | 4 |
+| проект `todoc` | 1664 | 1161 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2068** | **1402** |
+| **весь `demo/`** (`todoc status`) | **2072** | **1404** |
 
 | Показатель | Значение |
 |---|---|
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 97 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3397 |
+| Тесты (`pytest --collect-only`) | 3401 |
 <!-- counters:end -->
 
 ## Документация кода (generated)

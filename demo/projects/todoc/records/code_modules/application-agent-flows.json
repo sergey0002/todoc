@@ -30,6 +30,7 @@
     "imports_internal": [],
     "test_files": [
       "tests/unit/test_agent_flows.py",
+      "tests/unit/test_demo_context_pack_flow.py",
       "tests/unit/test_demo_team_task_flow.py",
       "tests/unit/test_flow_runner_skill.py"
     ],

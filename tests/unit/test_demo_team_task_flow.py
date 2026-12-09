@@ -10,6 +10,8 @@ from todoc.application.agent_flows import graph_findings
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FLOWS = REPO_ROOT / "demo/projects/todoc/records/agent_flows"
 AGENTS = REPO_ROOT / "demo/projects/core/harness/agents"
+#: A flow used by one package of skills lives in the package folder (spec §4.16): context-pack, doc-intake.
+SKILL_FLOWS = REPO_ROOT / "demo/projects/core/harness/skills"
 TEAM_NODES = {"research": "researcher", "context": "context-manager", "plan": "planner", "split": "planner",
               "audit": "auditor", "q-audit": "orchestrator", "implement": "coder", "review": "reviewer",
               "test": "tester", "accept": "orchestrator"}
@@ -18,7 +20,10 @@ TASK_EXEC_ROLES = {"entry-audit": "coder", "implement": "coder", "verify": "code
 
 
 def flow(name: str) -> dict:
-    return json.loads((FLOWS / f"{name}.json").read_text(encoding="utf-8"))
+    path = FLOWS / f"{name}.json"
+    if not path.is_file():
+        path = next(SKILL_FLOWS.glob(f"**/{name}.json"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def nodes(value: dict) -> dict[str, dict]:
@@ -34,7 +39,7 @@ def test_team_task_nodes_and_roles():
     assert {node_id for node_id, node in found.items() if node["type"] == "terminal"} == {"done", "stopped"}
     assert found["research"]["props"]["flow_id"] == "agent_flow:deep-research"
     assert found["implement"]["props"]["flow_id"] == "agent_flow:task-exec"
-    assert found["context"]["props"]["skill"] == "process/task-context"
+    assert found["context"]["props"]["flow_id"] == "agent_flow:context-pack"
     assert found["audit"]["props"]["skill"] == "process/task-audit"
 
 

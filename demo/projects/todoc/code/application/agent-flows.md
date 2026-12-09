@@ -4,11 +4,11 @@ title: "Модуль todoc.application.agent_flows"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:9dca0a632d8592b755865a48d6e8455dcfdaf33f35536f93a50f5e26fd3c2435"]
+derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json#/facts@sha256:c40f747b9cad3df961cdc7fcd61421b8f03ca744a49a102b25cb6347b7510544"]
 ---
 
 # Модуль `todoc.application.agent_flows`

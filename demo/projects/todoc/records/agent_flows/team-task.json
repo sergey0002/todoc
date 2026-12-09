@@ -38,12 +38,11 @@
       },
       {
         "id": "context",
-        "type": "action",
-        "prompt": "Собери контекст задачи context.md в папке плана: семь разделов бланка, derived_from на разделы исследований (#section:), не больше 8000 символов текста. todoc docs new / docs edit с --preview, затем --apply --if-hash; todoc validate --root KB --all — без диагностик planning.* с путём папки плана.",
+        "type": "subflow",
+        "prompt": "Контекст-пакет задачи context.md в папке плана — флоу context-pack: черновик todoc context --root KB --for <id плана> --write (--preview, затем --apply --if-hash), разделы дописаны ссылками с якорями, проверка без context.* и planning.* с путём папки плана. Id пакета сдай оркестратору.",
         "props": {
-          "mode": "auto",
-          "agent": "context-manager",
-          "skill": "process/task-context"
+          "flow_id": "agent_flow:context-pack",
+          "agent": "context-manager"
         }
       },
       {

@@ -9,7 +9,7 @@
     "family": "planning",
     "hint": "Синоним context.too_long (волна 19): с тех пор длину контекст-пакета сообщает context.too_long, этот код больше не выдаётся. Контекст длиннее бюджета — сожмите: факты и решения одной строкой со ссылкой на раздел, пересказы уберите.",
     "skills": [
-      "process/task-context",
+      "process/context/context-write",
       "process/team-task"
     ],
     "docs": [
