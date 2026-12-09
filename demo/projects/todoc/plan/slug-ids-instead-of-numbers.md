@@ -283,7 +283,7 @@ updated: 2026-12-09
 
 #### Задача 13: процедура в точках входа агента
 
-- [ ] Шаг 1: в `AGENTS.md` и `SKILL.md` (тело синхронно с копией в `core/harness/skill/`) раздел
+- [x] Шаг 1: в `AGENTS.md` и `SKILL.md` (тело синхронно с копией в `core/harness/skill/`) раздел
   «Слияние с master»:
 
   ```bash
@@ -293,7 +293,7 @@ updated: 2026-12-09
   tools/after_merge.sh
   ```
 
-- [ ] Шаг 2: бланк `bug_report`: шаг «Номер» заменить на «Слаг». В нём — правило формы, проверка
+- [x] Шаг 2: бланк `bug_report`: шаг «Номер» заменить на «Слаг». В нём — правило формы, проверка
   `identity.taken` как сигнал дубля, ссылка на ADR. То же для `adr`. Коммит.
 
 ### Фаза 5 — склейка дублей по сути
@@ -536,3 +536,13 @@ updated: 2026-12-09
   HOME» в `state/10`, `state/13`, `HOME` и `contributing` переведены на страницу. Тесты:
   `test_counters_write_one_generated_page`, `test_counters_main_syncs_the_page`;
   `test_published_examples` и `test_gen_code_docs` — 25 passed.
+
+- `2026-12-09` — **задача 13 исполнена.** Раздел «Слияние с master» — в `AGENTS.md` и в `SKILL.md`
+  (тело одинаково с копией `core/harness/skill/SKILL.md`, тест `test_demo_skill_copy_matches_root_skill`):
+  регистрация драйвера `after_merge.sh --install`, `git fetch` → догон миграции по таблице из
+  `origin/master` (`git show … > /tmp/id-map.csv`, `--catch-up --mapping … --apply`) → `git merge` →
+  `tools/after_merge.sh`. Отклонение от текста шага: таблица берётся из `origin/master`, а не из ветки —
+  у ветки до миграции её нет. Бланк `bug_report`: шаг «Номер» заменён шагом «Слаг» (форма, `--dir bugs
+  --slug`, `identity.taken` как сигнал дубля, поиск по `legacy_id`), заголовок без номера, ссылка на
+  дубль — `[[bug-<слаг>]]`. Бланк `adr`: `--dir adr --slug`, `identity.taken` → дополнить или
+  `supersedes`. В `state/12` абзац о баг-репортах переписан на слаги (ещё в задаче 11).

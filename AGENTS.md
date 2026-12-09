@@ -197,6 +197,29 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    подсказки и ссылки хранятся в переключаемом `i18n`-каталоге и покрываются
    контрактными тестами CLI.
 
+## Слияние с master
+
+Сгенерированное руками не сливают ([[slug-ids-instead-of-numbers]], задачи 11–13). Один раз на клон —
+`tools/after_merge.sh --install` (драйвер слияния записей `todoc-record`). Затем:
+
+```bash
+git fetch origin master
+git show origin/master:demo/projects/todoc/attachments/id-migration.csv > /tmp/id-map.csv
+python3 tools/migrate_numbered_ids.py --catch-up --mapping /tmp/id-map.csv --apply   # пока живы ветки до миграции
+git merge origin/master
+tools/after_merge.sh
+```
+
+- Сначала разберите конфликты авторских файлов; `after_merge.sh` откажет, пока в неслитых файлах есть
+  маркеры.
+- Страницы-выводы генераторов (`-merge` в `.gitattributes`) остаются копией ветки без маркеров;
+  записи пяти генерируемых типов сливаются по ключам (`facts` пересоберётся).
+- `after_merge.sh` пересобирает записи, страницы, [счётчики](demo/projects/todoc/state/counters.generated.md)
+  и агентов Kilo, делает `sync`, проверяет `--check` и добавляет пересобранное в индекс; остаётся
+  `git status` и коммит.
+- Номеров у багов и ADR нет — id это имя файла (`bug-<слаг>`, `adr-<слаг>`), поэтому параллельные
+  ветки больше не сталкиваются номерами.
+
 ## Именование: русский заголовок — в метаданных, файл — на английском
 
 Канон — в системе: `demo/projects/todoc/references/agent-contract.md` → «Именование документов»
