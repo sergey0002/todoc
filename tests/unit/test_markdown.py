@@ -55,6 +55,27 @@ def test_duplicate_headings_anchors():
     assert anchors[2] == "same-1"
 
 
+def test_explicit_heading_anchor():
+    """Plan slug-ids-instead-of-numbers, задача 9: ``{#id}`` at the end of a heading names its anchor."""
+    doc = parse_markdown("# Spec\n\n### AD-28. Тонкий транспорт {#ad-thin-transport}\n\n## Same {#same}\n\n## Same\n\n"
+                         "## Code `{#not-an-anchor}`\n\n## Bad {#Не-якорь}\n")
+    assert [(h.title, h.anchor) for h in doc.headings] == [
+        ("Spec", "spec"),
+        ("AD-28. Тонкий транспорт", "ad-thin-transport"),
+        ("Same", "same"),
+        ("Same", "same-1"),  # a generated anchor never takes an explicit one
+        ("Code {#not-an-anchor}", "code-not-an-anchor"),  # inside a code span: text, not an attribute
+        ("Bad {#Не-якорь}", "bad-не-якорь"),  # not lowercase ASCII words: stays text
+    ]
+
+
+def test_wikilink_alias_escaped_in_table():
+    """A wikilink in a table cell escapes its alias bar as ``\\|``; target and fragment stay clean."""
+    doc = parse_markdown("| Пункт | Суть |\n|---|---|\n| [[spec#p-one\\|П1]] | x |\n\n[[plain#frag|alias]]\n")
+    wikis = [(link.target, link.fragment) for link in doc.links if link.is_wikilink]
+    assert wikis == [("spec", "p-one"), ("plain", "frag")]
+
+
 def test_empty_document():
     doc = parse_markdown("")
     assert doc.title == ""

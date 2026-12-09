@@ -124,19 +124,19 @@ updated: 2026-12-09
 
 | Вопрос | Статус | Чем решён |
 |---|---|---|
-| Q1 Минимальный Python | решён кодом | `>=3.11` (`pyproject.toml`) |
-| Q2 Где хранить метаданные набора | решён кодом | `.todoc/`; конфиг папки — `.config.json` |
-| Q3 Generated type guide | решён кодом | `cli:types guide` печатает в stdout, `--out` пишет |
-| Q4 Запись и исправления | решён [[adr-review-first-cas]] | review-first с CAS |
-| Q5 Идентичность | решён [[adr-files-are-truth]], [[adr-portability]] | `dataset_id` + `document_id`/`record_id` |
-| Q5a Связи и граф | решён кодом | типизированные `relations` в записи + производный граф; междатасетных связей нет |
-| Q6 `harnes`/`harness` | решён кодом | только `harness`, алиаса нет (`resolver.py`) |
-| Q7 Несколько корней | решён кодом | см. FR-1.5 |
-| Q14 Терминальный статус без фразы | решён [[adr-status-basis]] | `status_basis` и предупреждение |
-| Q15 Цена «предпросмотр → применение» | решён [[adr-save-plan]] | `--save-plan` + `plan apply --plan-file` |
-| Q8, Q9, Q10, Q11, Q12, Q13 | открыт | продуктовые вопросы: персона, объём Obsidian, способ добавления знаний, поисковый движок, пороги go/no-go, главная цель |
+| [[constitution#q-min-python\|Q1]] Минимальный Python | решён кодом | `>=3.11` (`pyproject.toml`) |
+| [[constitution#q-dataset-metadata-location\|Q2]] Где хранить метаданные набора | решён кодом | `.todoc/`; конфиг папки — `.config.json` |
+| [[constitution#q-generated-type-guide\|Q3]] Generated type guide | решён кодом | `cli:types guide` печатает в stdout, `--out` пишет |
+| [[constitution#q-writes-and-fixes\|Q4]] Запись и исправления | решён [[adr-review-first-cas]] | review-first с CAS |
+| [[constitution#q-identity-granularity\|Q5]] Идентичность | решён [[adr-files-are-truth]], [[adr-portability]] | `dataset_id` + `document_id`/`record_id` |
+| [[constitution#q-identity-granularity\|Q5]]a Связи и граф | решён кодом | типизированные `relations` в записи + производный граф; междатасетных связей нет |
+| [[constitution#q-harness-name\|Q6]] `harnes`/`harness` | решён кодом | только `harness`, алиаса нет (`resolver.py`) |
+| [[constitution#q-multiple-roots\|Q7]] Несколько корней | решён кодом | см. FR-1.5 |
+| [[constitution#q-terminal-status\|Q14]] Терминальный статус без фразы | решён [[adr-status-basis]] | `status_basis` и предупреждение |
+| [[constitution#q-review-first-cost\|Q15]] Цена «предпросмотр → применение» | решён [[adr-save-plan]] | `--save-plan` + `plan apply --plan-file` |
+| [[constitution#q-persona-problem\|Q8]], [[constitution#q-obsidian-compat\|Q9]], [[constitution#q-adding-knowledge\|Q10]], [[constitution#q-search-views\|Q11]], [[constitution#q-go-no-go\|Q12]], [[constitution#q-main-goal\|Q13]] | открыт | продуктовые вопросы: персона, объём Obsidian, способ добавления знаний, поисковый движок, пороги go/no-go, главная цель |
 
-Вопрос Q9 частично закрыт: вики-ссылки на `record_id` проверяются (`markdown.record_not_found`).
+Вопрос [[constitution#q-obsidian-compat|Q9]] частично закрыт: вики-ссылки на `record_id` проверяются (`markdown.record_not_found`).
 
 ## Глоссарий конституции
 
@@ -163,8 +163,8 @@ updated: 2026-12-09
 Решение за владельцем; текст конституции не правился.
 
 1. Идентификаторы FR-5.3 и FR-5.4 встречаются дважды: в §6.4 (кэш, outline) и в §6.5 (валидация, issue). Предложение: перенумеровать пункты §6.5 в FR-5.10 и FR-5.11.
-2. Q1 и NFR-6 советуют Python `>=3.12`, а пакет требует `>=3.11`.
-3. FR-3.8 и Q2 называют конфиг папки `.todoc.json`; рабочее имя — `.config.json`.
+2. [[constitution#q-min-python|Q1]] и NFR-6 советуют Python `>=3.12`, а пакет требует `>=3.11`.
+3. FR-3.8 и [[constitution#q-dataset-metadata-location|Q2]] называют конфиг папки `.todoc.json`; рабочее имя — `.config.json`.
 4. FR-4.4 запрещает угадывать диалект CSV, а адаптер его угадывает. Выбор: диагностика при угадывании или правка пункта.
 5. NFR-5 требует CI; [[adr-no-ci]] его отменил.
 6. §0 (аудит `plan.md`) — история; при следующей редакции его можно вынести в архив.

@@ -92,8 +92,8 @@ tags: [skill, reference, bmad, retro, acceptance, worked-example]
 
 После ответа «да»:
 
-1. `todoc docs status --root KB --id doc:plan/wave-01-stale-digest.md --id doc:ideas/stale-digest.md --set done --preview`,
+1. `todoc docs status --root KB --id doc:plan/stale-digest-in-sync.md --id doc:ideas/stale-digest.md --set done --preview`,
    затем `--apply --if-hash <plan_hash>`.
-2. В карте: паспорт волны 1 — `Статус волны: done (план: [[wave-01-stale-digest]])`;
+2. В карте: паспорт волны 1 — `Статус волны: done (план: [[stale-digest-in-sync]])`;
    строка `2026-12-03 — волна 1 закрыта` в «5. Прогресс волн»; `todoc sync`.
 3. `todoc validate --root KB --all` — 0; `done_plan_open_ideas` пусто.

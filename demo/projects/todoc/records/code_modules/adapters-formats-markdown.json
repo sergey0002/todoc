@@ -6,8 +6,8 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
-    "loc": 608,
-    "sha256": "sha256:74a5b3343b61bb2d8aa7ca5b75f2dbdd87c06236fd45aafbd3a7eae9f9911d71",
+    "loc": 627,
+    "sha256": "sha256:25e420bae7a71463b02ad96ae044dbde02ce88f644d068c0aedcdeeb4291c1de",
     "public_symbols": [
       "Heading",
       "Link",

@@ -1,5 +1,5 @@
 ---
-id: doc:projects/todoc/plan/wave-18-team-task.md
+id: "doc:projects/todoc/plan/subagent-team-task.md"
 title: "Волна 18: Задачу решает команда субагентов, и дешёвые модели не сбиваются"
 doc_type: plan
 lang: ru
@@ -10,7 +10,7 @@ wave: 18
 roadmap: doc:projects/todoc/plan/roadmap-agent-code-orientation.md
 depends_on_waves: [2]
 tags: ["plan", "wave", "subagents", "kilo", "planning"]
-related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]", "[[wave-02-folder-placement-check]]"]
+related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]", "[[folder-placement-check]]"]
 covers: ["doc:projects/todoc/ideas/agent-code-orientation.md"]
 derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Предложение@sha256:747587ce9e694cbed57f7eeee9e8032ba7c6184018e57a13eaada6aeb9928385"]
 ---
@@ -28,7 +28,7 @@ derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Пред�
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** папка с главным файлом `<имя папки>.md` вида `plan` получает вид `plan_folder` (новое совпадение правила папки `main_doc_type`); в ней один документ `task_context` (контекст задачи, ≤ 8000 символов текста); задачи — записи `task` v2 в `tasks/` со ссылками на план, контекст, раздел плана и роль; роли субагентов — документы `agent_role` в `projects/core/harness/agents/`; `tools/gen_kilo_agents.py` собирает из них `.kilo/agents/*.md`; узел флоу знает роль (`props.agent`); флоу `team-task` описывает работу команды; проверки `planning.*` и `agent_flow.agent_unknown` ловят формальные пропуски до умной модели.
-**Спека:** задача 17 плана [agent-friendly-product-spec](agent-friendly-product-spec.md) (§4.19, решение П25; §4.17.1 — `plan_folder`, `task` v2; критерий успеха 15); карточка волны 18 карты [roadmap-agent-code-orientation](roadmap-agent-code-orientation.md); хребет [architecture-spine](../architecture/architecture-spine.md) — AD-8, AD-9, AD-10, AD-24, AD-25, AD-26.
+**Спека:** задача 17 плана [agent-friendly-product-spec](agent-friendly-product-spec.md) (§4.19, решение [[agent-friendly-product-spec#p-team-task|П25]]; §4.17.1 — `plan_folder`, `task` v2; критерий успеха 15); карточка волны 18 карты [roadmap-agent-code-orientation](roadmap-agent-code-orientation.md); хребет [architecture-spine](../architecture/architecture-spine.md) — [[architecture-spine#ad-folder-layer-dir-type|AD-8]], [[architecture-spine#ad-diagnostic-families|AD-9]], [[architecture-spine#ad-cli-additive|AD-10]], [[architecture-spine#ad-placement-not-blocking|AD-24]], [[architecture-spine#ad-subagent-role-document|AD-25]], [[architecture-spine#ad-task-context-document|AD-26]].
 **Стек:** Python 3.11, `click`, `jsonschema` (Draft 2020-12), `pytest`; без новых зависимостей.
 
 ## 1. Критерии успеха
@@ -77,15 +77,15 @@ derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Пред�
 | §4.19 п. 8 | пилот | Задача 9 | покрыт |
 | §4.17.1 | правило папки по типу главного файла; тип главного файла — из шапки и правил документов, без учёта вида папки (круга нет); вид следует за содержимым | Задача 1 | покрыт |
 | §4.17.1 | `tasks/` получает вид `tasks` по имени; в базовые правила новой базы — добавить | Задача 1 (`default-tasks` в `init`) | покрыт |
-| §4.17.1 против §4.19 п. 7 | форма шага: `{title, done}` (§4.17.1, пример) против `{text, verify, expected}` (§4.19, позднее решение П25) | Задача 4: `{text, verify, expected}` обязательны, `done` — необязательный (отметка шага `records edit`); подтверждено владельцем 2026-12-08 | покрыт |
+| §4.17.1 против §4.19 п. 7 | форма шага: `{title, done}` (§4.17.1, пример) против `{text, verify, expected}` (§4.19, позднее решение [[agent-friendly-product-spec#p-team-task\|П25]]) | Задача 4: `{text, verify, expected}` обязательны, `done` — необязательный (отметка шага `records edit`); подтверждено владельцем 2026-12-08 | покрыт |
 | §4.17.1 | `records create --plan`, ребро `part_of`, `records list --group-by plan`, перенос JSON-записи, `planning.plan_not_folder`, `planning.task_unlinked_plan`, `short_name`, перенос папки плана в архив целиком | — | отложен: волна 16 (по карте; волна 18 берёт только `plan_folder`, `task` v2 и `task_misplaced` — запись спеки §8 от 2026-12-08) |
-| AD-8 | слой папки объявляет только `allowed_doc_types` вида папки: `plan_folder` и `agents` — списками, `tasks` — без списка | Задачи 1, 2 | покрыт |
-| AD-9 | каждый новый код — подсказка в `ru.json` и тест в том же коммите | Задачи 3, 5 | покрыт |
-| AD-10 | командная строка и ответы — только добавлением | Задачи 1, 5 (`node.agent`) | покрыт |
-| AD-24 | новые коды не останавливают писателей (`NON_BLOCKING_CODES`) | Задача 3 (`planning.*` — тоже неблокирующие; дописано в AD-26 коммитом плана) | покрыт |
-| AD-25 | источник — `agent_role`; `.kilo/agents` только генерируется; `model_class`; `ask-user` только у оркестратора; `agent_flow.agent_unknown` | Задачи 4–8 | покрыт |
-| AD-26 | один контекст; `derived_from` на разделы исследований; ≤ 8000; поручение несёт id; ссылки задачи разрешаются; папка = поле `plan` | Задачи 3, 4, 8 | покрыт |
-| Решение владельца П25 | «тип документа агент и доп скриптик для генерации конфигов кило»; папка задачи = папка плана; контекст — документ со своим бланком на якорях | Задачи 4, 6, 7 | покрыт |
+| [[architecture-spine#ad-folder-layer-dir-type\|AD-8]] | слой папки объявляет только `allowed_doc_types` вида папки: `plan_folder` и `agents` — списками, `tasks` — без списка | Задачи 1, 2 | покрыт |
+| [[architecture-spine#ad-diagnostic-families\|AD-9]] | каждый новый код — подсказка в `ru.json` и тест в том же коммите | Задачи 3, 5 | покрыт |
+| [[architecture-spine#ad-cli-additive\|AD-10]] | командная строка и ответы — только добавлением | Задачи 1, 5 (`node.agent`) | покрыт |
+| [[architecture-spine#ad-placement-not-blocking\|AD-24]] | новые коды не останавливают писателей (`NON_BLOCKING_CODES`) | Задача 3 (`planning.*` — тоже неблокирующие; дописано в [[architecture-spine#ad-task-context-document\|AD-26]] коммитом плана) | покрыт |
+| [[architecture-spine#ad-subagent-role-document\|AD-25]] | источник — `agent_role`; `.kilo/agents` только генерируется; `model_class`; `ask-user` только у оркестратора; `agent_flow.agent_unknown` | Задачи 4–8 | покрыт |
+| [[architecture-spine#ad-task-context-document\|AD-26]] | один контекст; `derived_from` на разделы исследований; ≤ 8000; поручение несёт id; ссылки задачи разрешаются; папка = поле `plan` | Задачи 3, 4, 8 | покрыт |
+| Решение владельца [[agent-friendly-product-spec#p-team-task\|П25]] | «тип документа агент и доп скриптик для генерации конфигов кило»; папка задачи = папка плана; контекст — документ со своим бланком на якорях | Задачи 4, 6, 7 | покрыт |
 | Найдено при сборе | шапка Markdown — YAML-lite: вложенных словарей нет (`permission: {…}` читается строкой) | Задача 4: `permission_edit`, `permission_bash`, `permission_task`; генератор собирает из них вложенный `permission` Kilo | покрыт |
 | Найдено при сборе | вид папки вычисляется в двух местах `service.py` (полный обход и предпросмотр размещения) без знания документов | Задача 1: общая функция `main_doc_types` и параметр `main_doc_type` у `resolve_type` | покрыт |
 | Найдено при сборе | `task_context` вне папки плана волна 2 не ловит: у обычных папок нет списка | Задача 3: `planning.context_outside_plan` (warning) не вводится — вид папки `plan` (список без `task_context`) и `folder.doc_type_not_allowed` закрывают основной случай; остальное — §7 | покрыт с уточнением |
@@ -96,16 +96,16 @@ derived_from: ["projects/todoc/ideas/agent-code-orientation.md#section:Пред�
 
 - Запуск моделей и субагентов из todoc — запускает Kilo; todoc даёт роли, флоу, очередь и проверки.
 - Конкретные имена моделей в базе — только `model_class`; сопоставление — локальный `.kilo/model-classes.json` (в `.gitignore`).
-- `records create --plan`, ребро `part_of` и поле `plan` по ребру, `records list --group-by plan`, перенос JSON-записи командой, `planning.plan_not_folder`, `planning.task_unlinked_plan`, `short_name`, перенос папки плана в архив целиком (`tools/archive_terminal.py`), перевод задач старых планов и проверки плана до и после реализации (`clarify.open`, `artifact.requires_missing`) — волна 16 (П20); ребро `part_of` — волна 4 (П21).
+- `records create --plan`, ребро `part_of` и поле `plan` по ребру, `records list --group-by plan`, перенос JSON-записи командой, `planning.plan_not_folder`, `planning.task_unlinked_plan`, `short_name`, перенос папки плана в архив целиком (`tools/archive_terminal.py`), перевод задач старых планов и проверки плана до и после реализации (`clarify.open`, `artifact.requires_missing`) — волна 16 ([[agent-friendly-product-spec#p-plans-fit-architecture|П20]]); ребро `part_of` — волна 4 ([[agent-friendly-product-spec#p-universal-relations|П21]]).
 - Изменение схемы `work_queue` — не меняется (§4.19 п. 6).
 - Доставка ролей и видов `task_context`/`agent_role` в новую базу через `todoc init` — волна 9 «две книги» (встроенный раздел `core`); в этой волне `init` получает только виды папок `plan_folder`, `agents`, `tasks` и их правила.
-- Перенос флоу в `core` (флоу документирования, П16) — волны 5 и 10; `team-task` живёт рядом с `task-exec` в `projects/todoc/records/agent_flows/`.
+- Перенос флоу в `core` (флоу документирования, [[agent-friendly-product-spec#p-agent-flows|П16]]) — волны 5 и 10; `team-task` живёт рядом с `task-exec` в `projects/todoc/records/agent_flows/`.
 - Исправление [[bug-docs-move-wikilink-ambiguous-record-twin]] и [[bug-docs-move-refuses-dot-folder]] — только если владелец выберет их задачей пилота (задача 9).
 
 ## 3. Глобальные ограничения
 
-- Командная строка меняется только добавлением; ключи конверта прежние (AD-10, [[adr-cli-first]]). Новое: совпадение правила `match.main_doc_type`, поле `node.agent` в ответе `flows step`, необязательное `props.agent` у узла `agent_flow`.
-- Каждый новый код (`planning.context_duplicate`, `planning.context_too_long`, `planning.task_ref_unresolved`, `planning.task_misplaced`, `agent_flow.agent_unknown`, `agent_flow.ask_user_subagent`) — запись в `src/todoc/data/guidance/ru.json`, тест «у кода есть подсказка» (по образцу `tests/unit/test_guidance_project_codes.py`) и запись `diagnostic_code` с ручными `cause`/`fix` в задаче 10 (AD-9).
+- Командная строка меняется только добавлением; ключи конверта прежние ([[architecture-spine#ad-cli-additive|AD-10]], [[adr-cli-first]]). Новое: совпадение правила `match.main_doc_type`, поле `node.agent` в ответе `flows step`, необязательное `props.agent` у узла `agent_flow`.
+- Каждый новый код (`planning.context_duplicate`, `planning.context_too_long`, `planning.task_ref_unresolved`, `planning.task_misplaced`, `agent_flow.agent_unknown`, `agent_flow.ask_user_subagent`) — запись в `src/todoc/data/guidance/ru.json`, тест «у кода есть подсказка» (по образцу `tests/unit/test_guidance_project_codes.py`) и запись `diagnostic_code` с ручными `cause`/`fix` в задаче 10 ([[architecture-spine#ad-diagnostic-families|AD-9]]).
 - Схема `agent_flow` живёт в двух одинаковых копиях — `src/todoc/data/agent_flow/schema.json` и `demo/.todoc/entity_types/agent_flow/schema.json`; правятся вместе.
 - Запись в базу — предпросмотр → `--apply --if-hash`; `types create` — `--apply --if-plan-hash`; писатели не запускать параллельно; `ru.json` — дописыванием, без пересериализации.
 - Новые виды — строго по `projects/todoc/user/howto/create-type.md` (`types create` → `type.json`/`schema.json`/`template.md` → `check-config` → промпты create/read/edit/delete → проба `docs new`); в `type.json` после `types create` ключ `prompts` дописать руками.
@@ -146,9 +146,9 @@ def planning_diagnostics(dataset_id: str, documents: list[dict[str, Any]], folde
 - `planning.context_too_long` (warning) — `body_chars[path] > 8000`; `body_chars` — длина текста без шапки, считается в цикле документов `validator.py` и кладётся в `doc_info[path]["body_chars"]` только для Markdown.
 - `planning.task_ref_unresolved` (error) — для записи `task` с полем `plan`: нет документа с id `plan`; нет документа с id `context` или его вид не `task_context`; `plan_section` не совпадает ни с одним заголовком главного файла (`headings[].title`, точное совпадение после снятия `#` и пробелов); `agent` не входит в `role_names` проекта записи. Одна диагностика на поле, `location.field`, `location.value`.
 - `planning.task_misplaced` (error) — у записи `task` с полем `plan` папка записи ≠ `<папка главного файла плана>/tasks`; `suggested_fixes[0]` — `mv <путь> <папка плана>/tasks/<имя> && todoc sync --apply …` (перенос JSON-записи командой — волна 16), `autofixable: false`.
-- Решение по AD-24: коды `planning.*` — ошибки `validate`/гейта, но не останавливают писателей: `NON_BLOCKING_CODES` в `placement.py` расширяется кодами `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced` (иначе недописанная задача заблокирует `docs move` и `folderize` всей базы — тот же довод, что в AD-24). Записано в Rule AD-26 коммитом этого плана.
+- Решение по [[architecture-spine#ad-placement-not-blocking|AD-24]]: коды `planning.*` — ошибки `validate`/гейта, но не останавливают писателей: `NON_BLOCKING_CODES` в `placement.py` расширяется кодами `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced` (иначе недописанная задача заблокирует `docs move` и `folderize` всей базы — тот же довод, что в [[architecture-spine#ad-placement-not-blocking|AD-24]]). Записано в Rule [[architecture-spine#ad-task-context-document|AD-26]] коммитом этого плана.
 
-**Роль у шага флоу.** `props.agent` — строка `^[a-z][a-z0-9-]*$` в обеих копиях схемы `agent_flow`. Проверки — в `_agent_flow_diagnostics` (`validator.py:862`): роли берутся из `doc_info` (вид `agent_role`, имя = основа файла, проект — по пути `projects/<p>/harness/agents/`, плюс `core`), флоу проекта видит роли `core` и своего проекта. `agent_flow.agent_unknown` (error) — роли нет; `agent_flow.ask_user_subagent` (error) — узел `ask-user` (`props.mode`) с ролью, у которой `mode` не `primary` (AD-25 «узлы `ask-user` — только у роли `orchestrator`»: общий признак — `primary`). Узел без `agent` не проверяется — старые флоу работают. `build_step` (`agent_flows.py:240`) добавляет `node.agent`.
+**Роль у шага флоу.** `props.agent` — строка `^[a-z][a-z0-9-]*$` в обеих копиях схемы `agent_flow`. Проверки — в `_agent_flow_diagnostics` (`validator.py:862`): роли берутся из `doc_info` (вид `agent_role`, имя = основа файла, проект — по пути `projects/<p>/harness/agents/`, плюс `core`), флоу проекта видит роли `core` и своего проекта. `agent_flow.agent_unknown` (error) — роли нет; `agent_flow.ask_user_subagent` (error) — узел `ask-user` (`props.mode`) с ролью, у которой `mode` не `primary` ([[architecture-spine#ad-subagent-role-document|AD-25]] «узлы `ask-user` — только у роли `orchestrator`»: общий признак — `primary`). Узел без `agent` не проверяется — старые флоу работают. `build_step` (`agent_flows.py:240`) добавляет `node.agent`.
 
 **Роль — документ `agent_role`** (`projects/core/harness/agents/<имя>.md`, вид папки `agents` по правилу `**/harness/agents`, список `["agent_role"]`). Шапка (YAML-lite — плоские ключи, схема `doc_types/agent_role/schema.json` нормализует числа):
 
@@ -209,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
 - **Волна 16 (У4–У8):** `task` v2 и `plan_folder` — общий формат; `records create --plan` положит запись в `<папка плана>/tasks/` по тем же `plan_folder_of`/`main_doc_types`; `planning.plan_not_folder` и `planning.task_unlinked_plan` встают в тот же модуль `planning.py`.
 - **Волна 17 (У9):** задачи Spec Kit (`tasks.md`) импортируются в `task` v2 — поля `files`, `steps[]` уже совпадают по смыслу.
 - **Волна 9 (две книги):** роли, `task_context`, `agent_role`, флоу и скилы ролей лежат в `core` или переносятся туда — встроенный раздел `core` доставит их в любую базу без копирования.
-- **AD-25:** `model_class` — единственная связь базы с моделями; новый класс — новое значение enum и строка в локальном файле.
+- **[[architecture-spine#ad-subagent-role-document|AD-25]]:** `model_class` — единственная связь базы с моделями; новый класс — новое значение enum и строка в локальном файле.
 
 ### Дельты живых документов
 
@@ -407,9 +407,9 @@ def main(argv: list[str] | None = None) -> int:
 
 ## 8. Прогресс и отклонения
 
-- `2026-12-08` — план создан скилом `bmad-wave-plan` по карточке волны 18, задаче 17 и §4.19 плана `agent-friendly-product-spec`, AD-25 и AD-26. При сборе найдено: шапка Markdown не держит вложенных словарей — `permission` роли записывается тремя плоскими ключами; вид папки вычисляется в двух местах `service.py` — общая функция `main_doc_types`; `planning.*` сделаны неблокирующими для писателей по доводу AD-24, узел `ask-user` проверяется по `mode: primary` роли (`agent_flow.ask_user_subagent`) — оба уточнения дописаны в Rule AD-26 и AD-25 тем же коммитом; форма шага задачи — `{text, verify, expected, done?}` (§4.19 поверх примера §4.17.1).
+- `2026-12-08` — план создан скилом `bmad-wave-plan` по карточке волны 18, задаче 17 и §4.19 плана `agent-friendly-product-spec`, [[architecture-spine#ad-subagent-role-document|AD-25]] и [[architecture-spine#ad-task-context-document|AD-26]]. При сборе найдено: шапка Markdown не держит вложенных словарей — `permission` роли записывается тремя плоскими ключами; вид папки вычисляется в двух местах `service.py` — общая функция `main_doc_types`; `planning.*` сделаны неблокирующими для писателей по доводу [[architecture-spine#ad-placement-not-blocking|AD-24]], узел `ask-user` проверяется по `mode: primary` роли (`agent_flow.ask_user_subagent`) — оба уточнения дописаны в Rule [[architecture-spine#ad-task-context-document|AD-26]] и [[architecture-spine#ad-subagent-role-document|AD-25]] тем же коммитом; форма шага задачи — `{text, verify, expected, done?}` (§4.19 поверх примера §4.17.1).
 - `2026-12-08` — ворота готовности: **CONCERNS**. Трассировка полна (таблица §1; отложено только то, что карта отдаёт волнам 4, 9 и 16);
-  архитектурные опоры — AD-8, AD-9, AD-10, AD-24, AD-25, AD-26 (два уточнения дописаны в хребет); запретных слов нет; у каждой задачи —
+  архитектурные опоры — [[architecture-spine#ad-folder-layer-dir-type|AD-8]], [[architecture-spine#ad-diagnostic-families|AD-9]], [[architecture-spine#ad-cli-additive|AD-10]], [[architecture-spine#ad-placement-not-blocking|AD-24]], [[architecture-spine#ad-subagent-role-document|AD-25]], [[architecture-spine#ad-task-context-document|AD-26]] (два уточнения дописаны в хребет); запретных слов нет; у каждой задачи —
   пути, интерфейсы, шаги с командой и ожидаемым результатом; `wave_cards_lint` чист. Пробелы для владельца:
   1. `file_collisions` с планами волн 1 и 2 (`document-rules.json`, `test_demo_placement.py`): обе волны исполнены, но остаются
      `active` — закрыть их `done` можно только фразой владельца; после этого пересечений нет;

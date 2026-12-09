@@ -115,7 +115,7 @@ tags: [audits, audit-report, docs-intake]
 |---|---|---|---|---|---|
 | `state/14-glossary.md` | 53 | 51 (38 новых `term` + страниц, 13 — в существующие записи) | 2 (JSON Patch не используется; «u-graph» — не термин) | 5 (специфичность, вики-ссылка, производный документ, хранилище скилов, терминальный статус) + страницы `generation`, `envelope`, `diagnostic` | удалена, ссылки ведут на [глоссарий ядра](../../core/glossary/glossary.md) |
 | `state/06-validation-and-diagnostics.md` | 14 | 12 (остаются в `state/06`, 1 — в справочник диагностик) | 2 (расплывчатое; `data.meta.complete` — не про валидацию) | `state/06`: таблица кодов → ссылка на справочник, уточнены `fix` и неблокирующие коды | документ целевой, остаётся |
-| `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; Q14, Q15 — в [[adr-status-basis]], [[adr-save-plan]]; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
+| `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; [[constitution#q-terminal-status\|Q14]], [[constitution#q-review-first-cost\|Q15]] — в [[adr-status-basis]], [[adr-save-plan]]; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
 | `state/01-overview.md` | 6 | 6 (остаются в `state/01`) | 0 | `state/01`: `TODOC_ROOT` помечен устаревшим | остаётся (целевой `state_doc`) |
 | `state/02-cli-architecture.md` | 11 | 9 (остаются в `state/02`, решение — [[adr-thin-cli-transport]]) | 0 | `state/02`: 7 слоёв вместо 6, таблица модулей дополнена 18 модулями и `saved_plan.py`, конверт с `guidance`, `ServiceBundle` в `composition.py`, `needs_snapshot()` и `IndexStatus`/`SnapshotQuery`/`IndexStore`, сняты числа строк и модулей, 8 опечаток | остаётся |
 | `state/03-cli-reference.md` | 9 | 9 | 0 | `state/03`: `--doc-type` вместо устаревшего `--type`, единый `--if-hash` (исключение `trace clear` — [[bug-cas-token-differs-docs-status-tags-set]]), ссылка на [[bug-gen-code-docs-misses-wrapped-codes]] | остаётся |
@@ -251,7 +251,7 @@ tags: [audits, audit-report, docs-intake]
   частично 11, иначе 6, нет 7 (все 7 — SHOULD/MAY или этапы после MVP);
 - пробы на временных базах: два `--root` у `check`/`validate`/`scan`/`status` дают
   `result.datasets[]` по `dataset_id`, у `docs search` — отказ `docs.multiple_roots` (FR-1.5);
-- решения Q14 и Q15 жили только в таблице конституции и в баг-репортах [[design-q-terminal-status-guard]], [[design-q-review-first-cost]] —
+- решения [[constitution#q-terminal-status|Q14]] и [[constitution#q-review-first-cost|Q15]] жили только в таблице конституции и в баг-репортах [[design-q-terminal-status-guard]], [[design-q-review-first-cost]] —
   оформлены [adr-status-basis](../adr/adr-status-basis.md) и [adr-save-plan](../adr/adr-save-plan.md);
 - глоссарий §15: 9 терминов уже были страницами, 5 добавлены (`format`, `record`, `object-ref`,
   `bounded-projection`, `trusted-workflow`), OKF отброшен — в коде его нет;
@@ -262,8 +262,8 @@ tags: [audits, audit-report, docs-intake]
 | # | Пункт | Текст | Код |
 |---|---|---|---|
 | Р1 | §6.4 и §6.5 | FR-5.3, FR-5.4 встречаются дважды | — (дубль идентификаторов) |
-| Р2 | Q1, NFR-6 | Python `>=3.12` | `requires-python = ">=3.11"` |
-| Р3 | FR-3.8, Q2 | конфиг папки `.todoc.json` | `.config.json`, прежнее имя принимается |
+| Р2 | [[constitution#q-min-python\|Q1]], NFR-6 | Python `>=3.12` | `requires-python = ">=3.11"` |
+| Р3 | FR-3.8, [[constitution#q-dataset-metadata-location\|Q2]] | конфиг папки `.todoc.json` | `.config.json`, прежнее имя принимается |
 | Р4 | FR-4.4 | диалект CSV не угадывается | `_detect_dialect` угадывает без диагностики |
 | Р5 | NFR-5 | CI | [[adr-no-ci]]: гейты локально |
 | Р6 | FR-3.6 | `ui`, `agent_instructions` | `prompts/` на каждую CRUD-операцию; `ui` нет |

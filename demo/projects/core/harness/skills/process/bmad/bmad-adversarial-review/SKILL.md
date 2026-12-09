@@ -23,7 +23,7 @@ tags: ["skill", "agent-skill", "bmad", "review", "waves"]
 ## When to Use
 
 - Использовать для: явной просьбы пользователя «сделай ревью / стресс-тест»
-  плана волны (`plan/wave-NN-*.md`), дорожной карты (`plan/roadmap-*.md`) или
+  плана волны (`plan/<slug>.md` с атрибутом `wave`), дорожной карты (`plan/roadmap-*.md`) или
   хребта (`architecture/architecture-spine.md`) до начала исполнения.
 - Использовать для: вызова из другого скила, который прямо просит ревью
   (например, после вердикта `CONCERNS` ворот `bmad-wave-plan`).

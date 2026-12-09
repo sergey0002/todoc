@@ -24,7 +24,7 @@ tags: ["skill", "reference", "bmad", "review", "waves", "worked-example"]
 
 ## Подготовка
 
-1. Объект: `todoc docs read --root KB --id doc:plan/wave-01-stale-digest.md --budget 12000` — прочитан целиком, без обрезки.
+1. Объект: `todoc docs read --root KB --id doc:plan/stale-digest-in-sync.md --budget 12000` — прочитан целиком, без обрезки.
 2. Контекст: `todoc plan portfolio --root KB --doc-type 'plan|idea|after_plan|roadmap'` — карта `plan/roadmap-attention.md`, волны 2 и 3 тонкие, хребта нет; идея `ideas/stale-digest.md` из `covers`.
 3. Механика: `wave_cards_lint` у плана — `missing` и `jargon` пусты.
 4. Показания автора, которые нужно проверить, а не принять: «образец фильтра уже есть в `list_documents`», «документы без `updated` покрыты тестом задачи 1».
@@ -65,7 +65,7 @@ tags: ["skill", "reference", "bmad", "review", "waves", "worked-example"]
 ## Запись итога
 
 Строка в «8. Прогресс и отклонения» плана (прямая правка, затем
-`todoc sync --root KB --apply plan/wave-01-stale-digest.md`):
+`todoc sync --root KB --apply plan/stale-digest-in-sync.md`):
 
 `2026-12-02 — стресс-ревью: 1 BLOCKER, 2 WARNING, 1 NOTE; вердикт — вернуть в bmad-wave-plan (пустая дата в интерфейсе расчёта давности).`
 

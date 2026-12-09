@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1685 | 1181 |
+| проект `todoc` | 1686 | 1182 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2093** | **1424** |
+| **весь `demo/`** (`todoc status`) | **2094** | **1425** |
 
 | Показатель | Значение |
 |---|---|
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 98 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3459 |
+| Тесты (`pytest --collect-only`) | 3462 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -115,7 +115,7 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 Исполненные (`done`) и вытесненные (`superseded`) планы с 2026-12-07 лежат в `archive/plan/`, исполненные идеи — в `archive/ideas/`, закрытые задачи — в `archive/tasks/` (перенос по фразе владельца «ДА»; `--scope archive|all` показывает их в выборках). Ссылки ниже ведут туда.
 
 - [Агентно-дружественная спецификация продукта](plan/agent-friendly-product-spec.md) — **на согласовании** (2026-12-07): слои знаний «один факт — один дом», формат спеки v3 (OpenSpec + id + ревизия), реестр связей v2 с обратными рёбрами, профиль покрытия, `INDEX.md` для агентов; удаление `exports/` решено владельцем. Основание — [ресёрч форматов](.research/agent-friendly-product-spec-formats.md).
-- [Волна 1: выгрузки печатаются прямо в ответ](archive/plan/wave-01-exports-to-stdout.md) — **готов к исполнению** (2026-12-08, ворота PASS): `interop export --write` только вне базы, удаление `exports/` и типа `export`; детализирует задачу 0 плана выше.
+- [Волна 1: выгрузки печатаются прямо в ответ](archive/plan/exports-to-stdout.md) — **готов к исполнению** (2026-12-08, ворота PASS): `interop export --write` только вне базы, удаление `exports/` и типа `export`; детализирует задачу 0 плана выше.
 - [Аудит флоу разбора документа и скилов документирования](audits/doc-intake-flow-and-doc-skills.md) — 2026-12-08: процесс пока **не** гарантирует документацию лучше OpenSpec и Spec Kit — 5 P0 (самоотчёт вместо доказательства, обход сверки, нет якорей на код, форма требований не проверяется, скил `adr` даёт невалидный ADR), 9 P1, 9 P2; после 15 действий — лучше по всем 8 свойствам.
 - [Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI](plan/web-panel-php-js-over-cli.md) — **в работе** (`status: in_progress`, 2026-12-07; влит из master, перенесён из плоского `demo/plan/` в проект `todoc`).
 - [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [bug-migrate-flat-term-schema-glossary-path](bugs/archive/bug-migrate-flat-term-schema-glossary-path.md), [bug-project-init-flat-layout-hides-corpus](bugs/archive/bug-project-init-flat-layout-hides-corpus.md) — исправлены.

@@ -21,14 +21,15 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 
 # Shared projection/cache version; bump when parsing semantics change.
-PARSER_VERSION = "todoc-0.2.2-mentions"
+PARSER_VERSION = "todoc-0.2.3-explicit-anchors"
 
 _MD = MarkdownIt("commonmark")  # shared parser instance (parse is stateless per call)
 _MD_OUTLINE = MarkdownIt("commonmark").disable("inline")
 
 # Only for column location of token-confirmed inline links, never for discovery.
 _INLINE_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-_WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#([^\]|]*))?(?:\|[^\]]*)?\]\]")
+#: ``[[target#fragment|alias]]``; in a table cell the alias bar is escaped as ``\|`` (Obsidian).
+_WIKILINK_RE = re.compile(r"\[\[([^\]|#\\]+)(?:#([^\]|\\]*))?(?:\\?\|[^\]]*)?\]\]")
 _EXTERNAL_PREFIXES = ("http://", "https://", "mailto:")
 #: Bare identifier-like word of prose: three or more lowercase ASCII words joined by hyphens, not part of
 #: a path, an anchor, a file name or a longer word (plan slug-ids-instead-of-numbers, задача 2).
@@ -69,6 +70,23 @@ class MarkdownDoc:
     warnings: list[tuple[int, str, str]] = field(default_factory=list)  # (строка, текст, код)
     #: Bare identifier-like words of prose ``(word, line, column)``: input of ``identity.mention_unresolved``.
     mentions: list[tuple[str, int, int]] = field(default_factory=list)
+
+
+#: Explicit anchor at the end of a heading: ``### AD-28. Тонкий транспорт {#ad-thin-transport}``
+#: (plan slug-ids-instead-of-numbers, задача 9). A reference to an item of another document goes by
+#: this anchor, so the number inside the document can change.
+_EXPLICIT_ANCHOR_RE = re.compile(r"\s*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}\s*$")
+
+
+def _heading_anchor(title: str, raw: str) -> tuple[str, str | None]:
+    """``(title without the attribute, explicit anchor)``; ``None`` when the heading carries none.
+
+    ``raw`` is the heading source: an attribute inside a code span is text, not an anchor.
+    """
+    match = _EXPLICIT_ANCHOR_RE.search(title)
+    if match is None or _EXPLICIT_ANCHOR_RE.search(raw) is None:
+        return title, None
+    return title[:match.start()].rstrip(), match.group(1)
 
 
 def _slugify(title: str) -> str:
@@ -387,8 +405,9 @@ def parse_markdown(text: str, *, include_links: bool = True) -> MarkdownDoc:
                 children = _MD.parseInline(inline.content, env)[0].children
             else:
                 children = inline.children if inline is not None else None
-            title = _inline_text(children or []).strip()
-            base = _slugify(title)
+            title, explicit = _heading_anchor(_inline_text(children or []).strip(),
+                                              inline.content if inline is not None else "")
+            base = explicit or _slugify(title)
             count = seen_anchors.get(base, 0)
             anchor = base if count == 0 else f"{base}-{count}"
             seen_anchors[base] = count + 1

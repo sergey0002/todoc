@@ -14,7 +14,7 @@ updated: 2026-12-09
 - Идентификатор: `doc:projects/todoc/audits/team-task-rehearsal.md`
 
 > **Репетиция без Kilo.** Все роли флоу `team-task` сыграл один агент в песочнице Arena; это не
-> пилот задачи 9 плана [волны 18](../plan/wave-18-team-task.md). Пилот ([[bug-docs-move-refuses-dot-folder]], Kilo,
+> пилот задачи 9 плана [волны 18](../plan/subagent-team-task.md). Пилот ([[bug-docs-move-refuses-dot-folder]], Kilo,
 > настоящие субагенты и статистика умной модели) проводит владелец; его отчёт —
 > `audits/team-task-pilot.md`. Расход токенов и изоляция контекста субагентов здесь не измеряются.
 

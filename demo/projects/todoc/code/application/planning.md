@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-planning.json#/facts@sha256:3235c55fe115354c7a8eacc16881bb95a3c082fbf24599c07ed007c3aa4ad412"]
+derived_from: ["projects/todoc/records/code_modules/application-planning.json#/facts@sha256:e43030ad1ee3e95a22498e6002486570c8520d99feded47e1d3c80b9c35682ef"]
 ---
 
 # Модуль `todoc.application.planning`
@@ -40,6 +40,8 @@ derived_from: ["projects/todoc/records/code_modules/application-planning.json#/f
 - Роль видна проекту, если её документ `agent_role` лежит в `projects/core/harness/agents/` или в `harness/agents/` самого проекта; роль чужого проекта не видна.
 - `subject` — список или одна строка; `id#фрагмент` находит запись по id, документ — по id и заголовку; значения не-строки пропускаются.
 - Ошибки `planning.*` и `context.*` видят `validate` и гейт, но писатели (`docs move`, `folderize`, `migrate`) по ним не отказывают (AD-24, AD-26).
+
+- Номер волны — атрибут `wave` плана, имя файла — слаг: два плана одной дорожной карты (`roadmap`) с одним `wave` дают предупреждение `planning.wave_duplicate` у каждого; план без `roadmap` в серию волн не входит ([[slug-ids-instead-of-numbers]], задача 9).
 
 ## Подводные камни
 

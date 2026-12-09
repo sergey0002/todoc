@@ -81,7 +81,7 @@ $ sed -n '23,28p' demo/skills/process/todoc-execute/SKILL.md   # guard здес�
   `status_basis`; смена статуса без `--basis` убирает прежнее основание;
 - терминальный статус без основания проходит, но ответ команды и `validate`
   дают предупреждение `status.basis_missing`; движок ничего не блокирует;
-- допуск к G1 записан в конституции (§14, Q14); скилы `todoc-execute`,
+- допуск к G1 записан в конституции (§14, [[constitution#q-terminal-status|Q14]]); скилы `todoc-execute`,
   `todoc-transitions`, `bmad-wave-retro` и `bmad-forge-idea` передают фразу в
   `--basis`;
 - 45 документов и 12 задач, закрытых раньше, получили служебное основание.

@@ -1,5 +1,5 @@
 ---
-id: doc:projects/todoc/archive/plan/wave-02-folder-placement-check.md
+id: "doc:projects/todoc/archive/plan/folder-placement-check.md"
 title: "Волна 2: Каждая папка принимает только документы своего вида"
 doc_type: plan
 lang: ru
@@ -11,7 +11,7 @@ wave: 2
 roadmap: doc:projects/todoc/plan/roadmap-agent-code-orientation.md
 depends_on_waves: [1]
 tags: ["plan", "wave", "folders", "validation", "dir-types"]
-related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]", "[[wave-01-exports-to-stdout]]"]
+related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]", "[[exports-to-stdout]]"]
 ---
 
 # Волна 2: Каждая папка принимает только документы своего вида — план реализации
@@ -27,7 +27,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** описатель вида папки (`dir_type`) получает ключ `allowed_doc_types`; документ, чей вид задан в шапке и не входит в список своей папки, даёт ошибку `folder.doc_type_not_allowed` в `sync`/`validate` с подсказкой папки и командой `docs move`; `docs new`/`docs move` выдают то же как предупреждение уже на предпросмотре и не отказывают; ошибка размещения не блокирует другие команды записи; движок резервирует папки `ideas`, `audits`, `notes`; демо объявляет списки по §4.3 плана и очищено от нарушителей.
-**Спека:** задача 1 плана [agent-friendly-product-spec](../../plan/agent-friendly-product-spec.md) (§4.3, §4.3.1, решения П1, В2, В3; критерий успеха 5); карточка волны 2 карты [roadmap-agent-code-orientation](../../plan/roadmap-agent-code-orientation.md); решение владельца 2026-12-07 «ошибка в проверке + предупреждение у команд агента»; AD-8 хребта [architecture-spine](../../architecture/architecture-spine.md).
+**Спека:** задача 1 плана [agent-friendly-product-spec](../../plan/agent-friendly-product-spec.md) (§4.3, §4.3.1, решения [[agent-friendly-product-spec#p-folder-layers|П1]], В2, В3; критерий успеха 5); карточка волны 2 карты [roadmap-agent-code-orientation](../../plan/roadmap-agent-code-orientation.md); решение владельца 2026-12-07 «ошибка в проверке + предупреждение у команд агента»; [[architecture-spine#ad-folder-layer-dir-type|AD-8]] хребта [architecture-spine](../../architecture/architecture-spine.md).
 **Стек:** Python 3.11, `click`, `pytest`; без новых зависимостей.
 
 ## 1. Критерии успеха
@@ -48,7 +48,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 | Карточка волны 2 | папки аудитов и заметок узнаются на любой глубине | Задача 3, критерий 4 | покрыт |
 | Карточка волны 2 | все нарушители в демо перенесены, проверка чистая | Задачи 4, 5, критерий 6 | покрыт |
 | Карточка волны 2 | не делаем запрет ручного переноса; не ограничиваем записи | Задачи 1, 2 (тесты на отсутствие отказа и на JSON-записи) | покрыт |
-| Карточка волны 2, шов | ключ `allowed_doc_types` у `dir_type` (AD-8) | Задача 1 | покрыт |
+| Карточка волны 2, шов | ключ `allowed_doc_types` у `dir_type` ([[architecture-spine#ad-folder-layer-dir-type\|AD-8]]) | Задача 1 | покрыт |
 | Карточка волны 2, шов | код `folder.doc_type_not_allowed` | Задача 1 | покрыт |
 | Карточка волны 2, шов | зарезервированные `audits`/`notes` и тип `audit_report` для волны 7 | Задачи 3, 4 | покрыт |
 | Задача 1 плана | тест-контракт: `explain-path …/audits` → `audit` на любой глубине | Задача 3 | покрыт |
@@ -67,15 +67,15 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 | §4.3 | вид из шапки; вид, назначенный правилом папки, меняется с папкой — нарушения нет | Задача 1 (тест) | покрыт |
 | §4.3 | подсказка — ближайшая разрешённая папка в том же проекте | Задача 1 | покрыт |
 | §4.3 | контракт `audit_report`: «Охват и метод», «Вердикт», «Находки», «Действия»; старый P0/P1/P2 допустим через `any_of_sections` | Задача 4 | покрыт с уточнением: движок знает одну группу «хотя бы одна из», поэтому обязательны «Вердикт» и одна из «Находки» / «P0 — …»; «Охват и метод» и «Действия» требуют бланк и промпт создания — см. §4 |
-| §4.3, таблица | `plan_folder`, `tasks` | — | отложен: волна 16 (П20, папки планов с задачами) — по карте |
+| §4.3, таблица | `plan_folder`, `tasks` | — | отложен: волна 16 ([[agent-friendly-product-spec#p-plans-fit-architecture\|П20]], папки планов с задачами) — по карте |
 | §4.3.1 | в `notes/` только `note` — движок, задача 1 | Задачи 3, 4 | покрыт |
-| П1 | гейт требует 0 | Задача 6 (гейт), критерий 6 | покрыт |
-| П1 | `docs move --apply` не отказывает | Задача 2 + общее правило «ошибка размещения не блокирует запись» (Задача 1) | покрыт |
+| [[agent-friendly-product-spec#p-folder-layers\|П1]] | гейт требует 0 | Задача 6 (гейт), критерий 6 | покрыт |
+| [[agent-friendly-product-spec#p-folder-layers\|П1]] | `docs move --apply` не отказывает | Задача 2 + общее правило «ошибка размещения не блокирует запись» (Задача 1) | покрыт |
 | В2 | `competitive-analysis` → `.research/`; `constitution` → `constitution/`; `implementation-plan` → `archive/plan/` | Задача 5 | покрыт |
-| AD-8 | схема описателя расширяется ключом, неизвестные ключи остаются ошибкой `check-config` | Задача 1 | покрыт |
-| AD-9 | новый код с подсказкой в каталоге и тестом в том же коммите | Задача 1 | покрыт |
-| AD-24 | ошибка размещения не блокирует писателей; гейт и `validate` видят `error` | Задача 1 | покрыт |
-| AD-10 | командная строка и ответы — только добавлением | Задачи 2, 3 (`allowed_doc_types` в `explain-path` — новое поле) | покрыт |
+| [[architecture-spine#ad-folder-layer-dir-type\|AD-8]] | схема описателя расширяется ключом, неизвестные ключи остаются ошибкой `check-config` | Задача 1 | покрыт |
+| [[architecture-spine#ad-diagnostic-families\|AD-9]] | новый код с подсказкой в каталоге и тестом в том же коммите | Задача 1 | покрыт |
+| [[architecture-spine#ad-placement-not-blocking\|AD-24]] | ошибка размещения не блокирует писателей; гейт и `validate` видят `error` | Задача 1 | покрыт |
+| [[architecture-spine#ad-cli-additive\|AD-10]] | командная строка и ответы — только добавлением | Задачи 2, 3 (`allowed_doc_types` в `explain-path` — новое поле) | покрыт |
 | Найдено при сборе | писатели (`docs move`, `folderize`, `revert` переноса, `project migrate-flat`) отказывают при любой ошибке базы — с новой ошибкой они заблокировали бы и исправляющий перенос | Задача 1: общий фильтр блокирующих ошибок | покрыт |
 | Найдено при сборе | у переносимых `constitution`, `competitive-analysis`, `implementation-plan`, `15-benchmark` есть записи-двойники `records/documents/*.json` (`source_path`); `docs move` может отказать `move.wikilink_ambiguous` ([[bug-docs-move-wikilink-ambiguous-record-twin]]) | Задача 5: обход и правка `source_path` | покрыт |
 | Найдено при сборе | папка навыка `harness/skills/coding/review/adr/` получает вид папки `adr` по имени | §2: у `adr` списка нет — не ограничивается; заметка в рисках | покрыт |
@@ -83,15 +83,15 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 ## 2. Вне скоупа
 
 - Перенос спецификаций `specs/<cap>/spec.md` → `state/<cap>/spec.md` (В1) и контракт `state` (`verified`, якоря, `state.anchor_missing`) — волна 7.
-- Виды папок `plan_folder` и `tasks` с их списками — волна 16 (П20).
+- Виды папок `plan_folder` и `tasks` с их списками — волна 16 ([[agent-friendly-product-spec#p-plans-fit-architecture|П20]]).
 - Списки `allowed_doc_types` для остальных видов папок (`user`, `references`, `adr`, `bugs`, `code`, `harness` и др.): по §4.3 ограничения есть только у слоёв; остальные папки не ограничиваются. Разнесение книги использования — волна 9.
 - Перекройка содержимого документов (кроме превращения бенчмарка в отчёт аудита — задача 5) и ограничения для JSON-записей.
 - Проверка журнала разбора (`intake.*`) — волна 5.
 
 ## 3. Глобальные ограничения
 
-- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние (AD-10, [[adr-cli-first]]). Новое: поле `allowed_doc_types` в ответе `explain-path` про папку, предупреждения в `diagnostics`/`guidance` предпросмотров.
-- Новый код `folder.doc_type_not_allowed` — запись в `src/todoc/data/guidance/ru.json` (подсказка, скил `docs/todoc-docs`), тест и запись `diagnostic_code` (генератор + ручные `cause`/`fix`) — в той же волне (AD-9, [[adr-guidance-p15]]).
+- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние ([[architecture-spine#ad-cli-additive|AD-10]], [[adr-cli-first]]). Новое: поле `allowed_doc_types` в ответе `explain-path` про папку, предупреждения в `diagnostics`/`guidance` предпросмотров.
+- Новый код `folder.doc_type_not_allowed` — запись в `src/todoc/data/guidance/ru.json` (подсказка, скил `docs/todoc-docs`), тест и запись `diagnostic_code` (генератор + ручные `cause`/`fix`) — в той же волне ([[architecture-spine#ad-diagnostic-families|AD-9]], [[adr-guidance-p15]]).
 - Запись в базу — предпросмотр → `--apply --if-hash`; писатели не запускать параллельно; правки `ru.json` — дописыванием к исходному тексту, без пересериализации файла.
 - Полный `pytest` зелёный (через фоновый процесс с логом, ~10–15 мин); покрытие строк и ветвей `src/todoc` — 100% (гейт CI); `validate --root demo --all` = 0; `tools/linkcheck.py` — 0; `gen_code_docs all --check` и `counters --check` = 0; `stale --root demo --project todoc` = 0 (смотреть `data.result.stale`); `git diff --check` чист.
 - Тексты документов — по-русски; в коде — английские docstring по образцу соседей.
@@ -128,7 +128,7 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
   basis: "dir_type.allowed_doc_types", autofixable: false}]`.
 - `scan_and_validate` дописывает эти диагностики к `diags` после сборки `documents`; так их
   получают `sync`, `validate`, `check` и виртуальная проверка `docs move`.
-- **Ошибка размещения не блокирует запись** (П1: «проверка, не запрет»; AD-24 хребта): все места, где писатель
+- **Ошибка размещения не блокирует запись** ([[agent-friendly-product-spec#p-folder-layers|П1]]: «проверка, не запрет»; [[architecture-spine#ad-placement-not-blocking|AD-24]] хребта): все места, где писатель
   отказывает при любой ошибке базы, считают только `blocking_errors(...)` —
   `move.py:135` (`move.baseline_invalid`), `move.py:214` (`move.validation_failed`),
   `move.py:292`, `folderize.py:244`, `history.py:799` (через `validate_files`), `migrate.py:249` и
@@ -326,9 +326,9 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 
 ## 8. Прогресс и отклонения
 
-- `2026-12-08` — план создан скилом `bmad-wave-plan` по карточке волны 2 и задаче 1 плана `agent-friendly-product-spec`; ворота готовности — см. ниже. При сборе найдено: писатели отказывают при любой ошибке базы — правило «ошибка размещения не блокирует писателей» выведено из П1 и записано в хребет как AD-24 тем же коммитом; реализация — задача 1. Код `config.unknown_doc_type` не вводится: вид из списка, которого ещё нет в реестре, допустим.
+- `2026-12-08` — план создан скилом `bmad-wave-plan` по карточке волны 2 и задаче 1 плана `agent-friendly-product-spec`; ворота готовности — см. ниже. При сборе найдено: писатели отказывают при любой ошибке базы — правило «ошибка размещения не блокирует писателей» выведено из [[agent-friendly-product-spec#p-folder-layers|П1]] и записано в хребет как [[architecture-spine#ad-placement-not-blocking|AD-24]] тем же коммитом; реализация — задача 1. Код `config.unknown_doc_type` не вводится: вид из списка, которого ещё нет в реестре, допустим.
 - `2026-12-08` — ворота готовности: **PASS** — готов к исполнению. Трассировка полна (таблица §1, отложены только
-  `plan_folder`/`tasks` — волна 16 по карте); архитектурные опоры — AD-8, AD-9, AD-10, AD-24; запретных слов нет;
+  `plan_folder`/`tasks` — волна 16 по карте); архитектурные опоры — [[architecture-spine#ad-folder-layer-dir-type|AD-8]], [[architecture-spine#ad-diagnostic-families|AD-9]], [[architecture-spine#ad-cli-additive|AD-10]], [[architecture-spine#ad-placement-not-blocking|AD-24]]; запретных слов нет;
   у задач пути, интерфейсы и команды проверки; волна 1 закрыта; `plan portfolio` — у плана нет `missing`, `jargon`,
   коллизий файлов. Идея `[[agent-code-orientation]]` остаётся в `covers` плана `agent-friendly-product-spec` (как у
   волны 1) — `plan bind` не нужен, чтобы не было двойного назначения.

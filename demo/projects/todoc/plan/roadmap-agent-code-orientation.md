@@ -32,17 +32,17 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 | Контур | Волны | Шов прямой совместимости |
 |---|---|---|
-| Проверка данных (`src/todoc/application/validator.py`, новые коды диагностик) | Волны 2, 18, 19, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16 | каждая волна добавляет свои коды в своём семействе (`folder.*`, `relation.*`, `map.*`, `architecture.*`, `glossary.*`, `intake.*`, `state.*`, `requirement.*`, `spec.*`, `planning.*`, `context.*`, `process.*`) с подсказкой в том же коммите (AD-9); правило включается `error` только при 0 нарушений (П9, AD-12); волны идут цепочкой, параллельных правок валидатора нет |
-| Главный модуль команд (`src/todoc/cli.py`) | Волны 1, 4, 15, 16, 17, 19; план `toggleable-rules-implementation` (задача 5) | только новые опции (AD-10); волна 1 трогает лишь выгрузку, волна 4 — `relations` и `records read`; волна 19 добавляет `context --for/--purpose/--write`, волна 15 потом дописывает разделы в ту же выдачу; волна 4 стартует после задачи 5 плана скрытия выключенного и сохраняет пометки `disabled`/`disabled_by` у вершин графа |
-| Генератор фактов (`tools/gen_code_docs.py`) и сгенерированные справочники | Волны 1, 3, 6, 9, 12 | волна 3 вводит факты v2 и граф вызовов одним форматом (AD-1, AD-14); волна 6 добавляет подкоманду `glossary` в `all` с `--check`; волна 12 только читает граф; волна 1 лишь перегенерирует справочник выгрузки |
-| Реестр связей и индекс рёбер | Волны 4, 6, 8, 12 | волна 4 расширяет описатель ключом `endpoints` (AD-4) и строит рёбра из фактов в индексе (AD-5) с проверкой концов через границу проектов; волна 6 — `uses_term` к терминам `core`, волна 8 — `rev` на ребре `verifies` (AD-6), волна 12 — `uses_process` |
-| Схемы записей смыслового слоя | Волны 5, 6, 7, 12 | общий блок `verified` (AD-7) вводит волна 5 вместе с `capability` v2 и форматом `layers.json`; волна 6 — `term.code_names`; волна 7 — `requirement` v2, `spec_doc` v3, `state_doc`; волна 12 — тип `system_process` |
-| Слои папок и правила маршрутизации демо | Волны 1, 2, 7, 9 | волна 1 удаляет тип и правило `export`; волна 2 вводит `allowed_doc_types` (AD-8) и зарезервированные `audits`/`notes`, куда волна 7 кладёт аудит сверки и заметки |
+| Проверка данных (`src/todoc/application/validator.py`, новые коды диагностик) | Волны 2, 18, 19, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16 | каждая волна добавляет свои коды в своём семействе (`folder.*`, `relation.*`, `map.*`, `architecture.*`, `glossary.*`, `intake.*`, `state.*`, `requirement.*`, `spec.*`, `planning.*`, `context.*`, `process.*`) с подсказкой в том же коммите ([[architecture-spine#ad-diagnostic-families\|AD-9]]); правило включается `error` только при 0 нарушений ([[agent-friendly-product-spec#p-rules-only-with-code-map\|П9]], [[architecture-spine#ad-rules-with-code-map\|AD-12]]); волны идут цепочкой, параллельных правок валидатора нет |
+| Главный модуль команд (`src/todoc/cli.py`) | Волны 1, 4, 15, 16, 17, 19; план `toggleable-rules-implementation` (задача 5) | только новые опции ([[architecture-spine#ad-cli-additive\|AD-10]]); волна 1 трогает лишь выгрузку, волна 4 — `relations` и `records read`; волна 19 добавляет `context --for/--purpose/--write`, волна 15 потом дописывает разделы в ту же выдачу; волна 4 стартует после задачи 5 плана скрытия выключенного и сохраняет пометки `disabled`/`disabled_by` у вершин графа |
+| Генератор фактов (`tools/gen_code_docs.py`) и сгенерированные справочники | Волны 1, 3, 6, 9, 12 | волна 3 вводит факты v2 и граф вызовов одним форматом ([[architecture-spine#ad-generator-writes-facts\|AD-1]], [[architecture-spine#ad-static-call-graph\|AD-14]]); волна 6 добавляет подкоманду `glossary` в `all` с `--check`; волна 12 только читает граф; волна 1 лишь перегенерирует справочник выгрузки |
+| Реестр связей и индекс рёбер | Волны 4, 6, 8, 12 | волна 4 расширяет описатель ключом `endpoints` ([[architecture-spine#ad-endpoints-extension\|AD-4]]) и строит рёбра из фактов в индексе ([[architecture-spine#ad-fact-edges-in-index\|AD-5]]) с проверкой концов через границу проектов; волна 6 — `uses_term` к терминам `core`, волна 8 — `rev` на ребре `verifies` ([[architecture-spine#ad-rev-in-requirement\|AD-6]]), волна 12 — `uses_process` |
+| Схемы записей смыслового слоя | Волны 5, 6, 7, 12 | общий блок `verified` ([[architecture-spine#ad-one-verified-mark\|AD-7]]) вводит волна 5 вместе с `capability` v2 и форматом `layers.json`; волна 6 — `term.code_names`; волна 7 — `requirement` v2, `spec_doc` v3, `state_doc`; волна 12 — тип `system_process` |
+| Слои папок и правила маршрутизации демо | Волны 1, 2, 7, 9 | волна 1 удаляет тип и правило `export`; волна 2 вводит `allowed_doc_types` ([[architecture-spine#ad-folder-layer-dir-type\|AD-8]]) и зарезервированные `audits`/`notes`, куда волна 7 кладёт аудит сверки и заметки |
 | Документы `state` todoc | Волны 1, 2, 6, 7 | волна 1 правит `state/13` и `state/19`, волна 2 переносит `state/15` в `audits/`, волна 6 переносит таблицу `state/14` в архив; полную сверку и раскладку делает волна 7 |
-| Глоссарии `core` и `todoc` | Волны 6, 7, 12 | папка `glossary/` с `glossary.md` и `terms/`, id `term:<проект>-<slug>` (AD-16) — волна 6; волны 7 и 12 добавляют термины только записями и ссылаются на них |
-| Скилы документирования кода в `core` | Волны 5, 10, 11, 12 | общий скил `code-docs-describe` создаёт волна 5, волны 7 и 10 работают строго по нему; волна 11 переносит `code-docs-maintainer` и создаёт `todoc-navigate`; волна 12 создаёт `code-docs-processes` и дописывает в `todoc-navigate` вопросы Q17–Q19 |
-| Флоу разбора `doc-intake-one` и его таблица маршрутизации | Волны 5, 6, 7, 9, 11, 12 | волна 5 пишет флоу редакции 2 (П24) только со строками, чьи типы уже есть, прочее — `note` «ждёт типа»; волна 6 дописывает строку `term`, волна 7 — `requirement`/`spec_doc`/`state_doc` и `state.anchor_missing`, волна 9 — `usage-page`, волна 12 — процессы; каждая волна разбирает свои заметки «ждёт типа»; волна 11 зовёт флоу из `docs-intake` после закрытия [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]] |
-| Книга использования (`projects/core/{user,references}/`, встроенный слой из пакета) | Волны 9, 10, 11, 17 | путь книги, правило «без внутренностей кода» и флоу `usage-page` вводит волна 9 (AD-21, AD-22); страницы книги в волнах 10, 11 и 17 пишутся только через `usage-page`; волна 10 кладёт рецепты разработчика только в `projects/todoc/dev/howto/`, волна 11 делит правила для агента на часть использования и часть разработки, волна 17 добавляет рецепты импорта и экспорта в книгу использования |
+| Глоссарии `core` и `todoc` | Волны 6, 7, 12 | папка `glossary/` с `glossary.md` и `terms/`, id `term:<проект>-<slug>` ([[architecture-spine#ad-one-glossary\|AD-16]]) — волна 6; волны 7 и 12 добавляют термины только записями и ссылаются на них |
+| Скилы документирования кода в `core` | Волны 5, 10, 11, 12 | общий скил `code-docs-describe` создаёт волна 5, волны 7 и 10 работают строго по нему; волна 11 переносит `code-docs-maintainer` и создаёт `todoc-navigate`; волна 12 создаёт `code-docs-processes` и дописывает в `todoc-navigate` вопросы [[agent-friendly-product-spec#q-command-steps\|Q17]]–[[agent-friendly-product-spec#q-term-meaning\|Q19]] |
+| Флоу разбора `doc-intake-one` и его таблица маршрутизации | Волны 5, 6, 7, 9, 11, 12 | волна 5 пишет флоу редакции 2 ([[agent-friendly-product-spec#p-intake-audit-fixes\|П24]]) только со строками, чьи типы уже есть, прочее — `note` «ждёт типа»; волна 6 дописывает строку `term`, волна 7 — `requirement`/`spec_doc`/`state_doc` и `state.anchor_missing`, волна 9 — `usage-page`, волна 12 — процессы; каждая волна разбирает свои заметки «ждёт типа»; волна 11 зовёт флоу из `docs-intake` после закрытия [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]] |
+| Книга использования (`projects/core/{user,references}/`, встроенный слой из пакета) | Волны 9, 10, 11, 17 | путь книги, правило «без внутренностей кода» и флоу `usage-page` вводит волна 9 ([[architecture-spine#ad-two-books\|AD-21]], [[architecture-spine#ad-usage-book-flow\|AD-22]]); страницы книги в волнах 10, 11 и 17 пишутся только через `usage-page`; волна 10 кладёт рецепты разработчика только в `projects/todoc/dev/howto/`, волна 11 делит правила для агента на часть использования и часть разработки, волна 17 добавляет рецепты импорта и экспорта в книгу использования |
 | Тесты todoc и сбор тестов | Волны 3, 8 | волна 3 выдаёт факты `tests[].reqs` и `tests[].commands`; маркер `req` и проверку при сборе вводит волна 8 |
 | Веб-панель (`packages/panel/`, план `web-panel-php-js-over-cli.md`) | все волны | панель читает JSON команд; все новые поля только добавляются, старые не меняют смысл |
 
@@ -59,11 +59,11 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - **Чего в этой волне ТОЧНО НЕ делаем:** новые форматы выгрузки и перестройку папок — порядок в папках наводит волна 2.
 
 **Технический паспорт волны (для агента и CLI):**
-- Статус волны: `done` (план: `[[wave-01-exports-to-stdout]]`)
+- Статус волны: `done` (план: `[[exports-to-stdout]]`)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 0
 - Зависит от волн: `нет`
 - Затрагиваемые контуры кода: `src/todoc/cli.py` (`interop export`), `demo/.todoc/doc_types/export/`, `demo/.todoc/rules/document-rules.json`, `projects/*/exports/`, справочник `references/cli/interop.md`
-- Швы прямой совместимости под будущие волны: ответ выгрузки — `data.result.artifact` (ключ уже есть, форма ответа не меняется — AD-10); ошибка `interop.write_inside_dataset` в семействе `interop.*` с подсказкой
+- Швы прямой совместимости под будущие волны: ответ выгрузки — `data.result.artifact` (ключ уже есть, форма ответа не меняется — [[architecture-spine#ad-cli-additive|AD-10]]); ошибка `interop.write_inside_dataset` в семействе `interop.*` с подсказкой
 
 ### Волна 2: Каждая папка принимает только документы своего вида
 
@@ -77,11 +77,11 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - **Чего в этой волне ТОЧНО НЕ делаем:** запрет ручного переноса — файл не блокируется и не откатывается; ограничения для записей данных и перекройку содержимого документов.
 
 **Технический паспорт волны (для агента и CLI):**
-- Статус волны: `done` (план: `[[wave-02-folder-placement-check]]`)
+- Статус волны: `done` (план: `[[folder-placement-check]]`)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 1
 - Зависит от волн: `Волна 1` (общие правила маршрутизации демо: волна 1 удаляет правило `export`)
 - Затрагиваемые контуры кода: `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `src/todoc/application/validator.py`, `demo/.todoc/dir_types/*`, `demo/.todoc/rules/*`, переносы в `projects/todoc/`
-- Швы прямой совместимости под будущие волны: ключ `allowed_doc_types` у `dir_type` (AD-8); код `folder.doc_type_not_allowed`; зарезервированные `audits`/`notes` и тип `audit_report` для волны 7
+- Швы прямой совместимости под будущие волны: ключ `allowed_doc_types` у `dir_type` ([[architecture-spine#ad-folder-layer-dir-type|AD-8]]); код `folder.doc_type_not_allowed`; зарезервированные `audits`/`notes` и тип `audit_report` для волны 7
 
 ### Волна 3: Карта кода показывает, кто кого вызывает и что проверяет тест
 
@@ -99,7 +99,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 2
 - Зависит от волн: `Волна 1` (общий сгенерированный справочник команд)
 - Затрагиваемые контуры кода: `tools/gen_code_docs.py`, схемы записей фактов в `demo/.todoc/entity_types/`, `projects/todoc/code/`, `projects/todoc/records/{code_modules,cli_commands,diagnostics,config_options,test_suites}/`
-- Швы прямой совместимости под будущие волны: генератор владеет только объектом `facts` (AD-1); имена вместо строк (AD-2); `symbols[].calls`, `emits`, `effects`, `entry_points` (AD-14) для волны 12; `imported_by`/`imports_external` для `layers.json` волны 5; `tests[].reqs`/`tests[].commands` для волны 8
+- Швы прямой совместимости под будущие волны: генератор владеет только объектом `facts` ([[architecture-spine#ad-generator-writes-facts|AD-1]]); имена вместо строк ([[architecture-spine#ad-qualified-code-names|AD-2]]); `symbols[].calls`, `emits`, `effects`, `entry_points` ([[architecture-spine#ad-static-call-graph|AD-14]]) для волны 12; `imported_by`/`imports_external` для `layers.json` волны 5; `tests[].reqs`/`tests[].commands` для волны 8
 
 ### Волна 4: Агент проходит по связям от любой записи одним вызовом
 
@@ -118,7 +118,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 3
 - Зависит от волн: `Волна 3` (рёбра из фактов), `Волна 2` (общая проверка данных), `Волна 1` (главный модуль команд); план `[[toggleable-rules-implementation]]`, задача 5 (пометки выключенного в графе)
 - Затрагиваемые контуры кода: `demo/.todoc/relation_types/*`, `src/todoc/typing_system/descriptors.py`, индексатор, `src/todoc/application/related_search.py`, `src/todoc/cli.py` (`relations tree|graph|search`, `records read --fields`), `src/todoc/application/validator.py`, `src/todoc/service.py` (рёбра из шапок документов), `src/todoc/application/write.py` (цель-документ), `src/todoc/application/move.py` (перепись целей `doc:`), записи `records/documents/*.json` (сворачиваются)
-- Швы прямой совместимости под будущие волны: ключ `endpoints` (AD-4) с проверкой концов через границу проектов; ребро хранится у источника, обратное считает индекс (AD-3, AD-5); атрибут `rev` на ребре (AD-6); `covers:` планов — рёбра; баг про `--project` у `status` и `relations tree` закрыт
+- Швы прямой совместимости под будущие волны: ключ `endpoints` ([[architecture-spine#ad-endpoints-extension|AD-4]]) с проверкой концов через границу проектов; ребро хранится у источника, обратное считает индекс ([[architecture-spine#ad-edge-stored-once|AD-3]], [[architecture-spine#ad-fact-edges-in-index|AD-5]]); атрибут `rev` на ребре ([[architecture-spine#ad-rev-in-requirement|AD-6]]); `covers:` планов — рёбра; баг про `--project` у `status` и `relations tree` закрыт
 
 ### Волна 5: У каждого модуля и каждой команды todoc есть один хозяин
 
@@ -138,8 +138,8 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 5 и из задачи 4 — `capability` v2, блок `verified`, формат `layers.json`, `architecture.layer_violation`, `map.code_name_missing`
 - Зависит от волн: `Волна 3` (импорты и символы из фактов), `Волна 4` (связи `targets` и общая проверка данных)
 - Затрагиваемые контуры кода: `demo/.todoc/entity_types/capability/`, `projects/todoc/records/capabilities/`, `projects/todoc/state/architecture/layers.json`, `src/todoc/application/validator.py`, `projects/core/harness/skills/docs/code-docs-describe/`
-- Флоу документирования: пишет `doc-intake-one` редакции 2 вместе со скилом описания и `intake-verify` (AD-17, AD-23); проверки журнала `intake.*`; гайд `core/guides/writing-docs.md`; описание `karpathy-wiki` разведено по виду источника; пилот на одном документе с замером
-- Швы прямой совместимости под будущие волны: блок `verified` (AD-7) один для всех слоёв; `layers.json` → `dynamic_calls` для волны 12; правила M1, M2, M11 включены `error` только там, где есть карта (AD-12); скил принимает проект параметром (AD-15)
+- Флоу документирования: пишет `doc-intake-one` редакции 2 вместе со скилом описания и `intake-verify` ([[architecture-spine#ad-agent-flows-in-core|AD-17]], [[architecture-spine#ad-evidence-machine-link|AD-23]]); проверки журнала `intake.*`; гайд `core/guides/writing-docs.md`; описание `karpathy-wiki` разведено по виду источника; пилот на одном документе с замером
+- Швы прямой совместимости под будущие волны: блок `verified` ([[architecture-spine#ad-one-verified-mark|AD-7]]) один для всех слоёв; `layers.json` → `dynamic_calls` для волны 12; правила [[agent-friendly-product-spec#m-file-owned|M1]], [[agent-friendly-product-spec#m-command-owned|M2]], [[agent-friendly-product-spec#m-imports-follow-layers|M11]] включены `error` только там, где есть карта ([[architecture-spine#ad-rules-with-code-map|AD-12]]); скил принимает проект параметром ([[architecture-spine#ad-code-doc-skills-in-core|AD-15]])
 
 ### Волна 6: Каждый термин живёт в одном глоссарии своего проекта
 
@@ -157,8 +157,8 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, глоссарий из задачи 8 и из задачи 4 — `term.code_names`, `glossary.*`, `map.term_unused`, межпроектные ссылки на термины `core`
 - Зависит от волн: `Волна 5` (проверка имён кода и общая проверка данных), `Волна 4` (концы связей через границу проектов), `Волна 3` (генератор)
 - Затрагиваемые контуры кода: `projects/{core,todoc}/glossary/{glossary.md,terms/}`, `projects/todoc/records/terms/` (переезд в `core` с id `term:core-*`), `tools/gen_code_docs.py glossary`, `demo/.todoc/entity_types/term/`, `src/todoc/application/validator.py`, `state/14-glossary.md` и `core/glossary/*.md` → архив
-- Флоу документирования: пишет `glossary-term`, привязка к типу `term` (AD-17); дописывает строку `term` в таблицу маршрутизации `doc-intake-one` и разбирает заметки «ждёт типа: term»
-- Швы прямой совместимости под будущие волны: папка `glossary/` и id `term:<проект>-<slug>` (AD-16); правило уровня `core`/проект; M19 включается `error` после того, как у каждого термина есть потребитель
+- Флоу документирования: пишет `glossary-term`, привязка к типу `term` ([[architecture-spine#ad-agent-flows-in-core|AD-17]]); дописывает строку `term` в таблицу маршрутизации `doc-intake-one` и разбирает заметки «ждёт типа: term»
+- Швы прямой совместимости под будущие волны: папка `glossary/` и id `term:<проект>-<slug>` ([[architecture-spine#ad-one-glossary|AD-16]]); правило уровня `core`/проект; [[agent-friendly-product-spec#m-term-has-consumer|M19]] включается `error` после того, как у каждого термина есть потребитель
 
 ### Волна 7: Описание работы todoc сверено с кодом и помечено проверенным
 
@@ -178,8 +178,8 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 6 и из задачи 4 — `requirement` v2, `spec_doc` v3, `state_doc`, `state.*`, `requirement.*`; поглощённая очередь 14 спек плана `[[code-documentation-sdd]]`
 - Зависит от волн: `Волна 5` (хозяева и скил описания), `Волна 6` (термины для ссылок), `Волна 2` (папки аудитов и заметок), `Волна 1` (документ о выгрузке после удаления папок)
 - Затрагиваемые контуры кода: `projects/todoc/state/**`, `projects/todoc/specs/**` → `state/<cap>/spec.md`, `projects/todoc/records/requirements/`, `projects/todoc/audits/`, `projects/todoc/notes/`, схемы `requirement`/`spec_doc`/`state_doc`, `src/todoc/application/validator.py`
-- Флоу документирования: дописывает строки `requirement`/`spec_doc`/`state_doc` в таблицу маршрутизации и включает `state.anchor_missing` и проверки формы требований (`requirement.not_normative`, `scenario_missing`, `multi_behavior`, `failure_scenario_missing`, `spec.placeholder`, `spec.no_requirements`); каждый документ проходит `doc-intake-one` по очереди разбора (AD-17); вторая очередь — 46 выполненных планов архива (П18); записи `decision` → архив, ссылки на ADR (AD-19)
-- Швы прямой совместимости под будущие волны: `rev` в требовании (AD-6) для маркеров волны 8; в `state` только доказанное (AD-11); якоря `derived_from` у всего под `state`, M10 включён
+- Флоу документирования: дописывает строки `requirement`/`spec_doc`/`state_doc` в таблицу маршрутизации и включает `state.anchor_missing` и проверки формы требований (`requirement.not_normative`, `scenario_missing`, `multi_behavior`, `failure_scenario_missing`, `spec.placeholder`, `spec.no_requirements`); каждый документ проходит `doc-intake-one` по очереди разбора ([[architecture-spine#ad-agent-flows-in-core|AD-17]]); вторая очередь — 46 выполненных планов архива ([[agent-friendly-product-spec#p-lossless-intake|П18]]); записи `decision` → архив, ссылки на ADR ([[architecture-spine#ad-one-place-per-knowledge|AD-19]])
+- Швы прямой совместимости под будущие волны: `rev` в требовании ([[architecture-spine#ad-rev-in-requirement|AD-6]]) для маркеров волны 8; в `state` только доказанное ([[architecture-spine#ad-state-proven-only|AD-11]]); якоря `derived_from` у всего под `state`, [[agent-friendly-product-spec#m-state-verified|M10]] включён
 
 ### Волна 8: Каждый тест todoc называет требование, которое он доказывает
 
@@ -196,7 +196,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 7
 - Зависит от волн: `Волна 7` (сверенные требования с `rev`), `Волна 3` (факты `tests[].reqs`), `Волна 4` (атрибут `rev` на ребре)
 - Затрагиваемые контуры кода: `tests/conftest.py`, `tests/**`, `projects/todoc/records/test_suites/`, `src/todoc/application/validator.py`
-- Швы прямой совместимости под будущие волны: маркер `req` с `rev`; M5 и M8 включены
+- Швы прямой совместимости под будущие волны: маркер `req` с `rev`; [[agent-friendly-product-spec#m-requirement-implemented-verified|M5]] и [[agent-friendly-product-spec#m-test-marked|M8]] включены
 
 ### Волна 9: Инструкции по работе с todoc видны из любого проекта и приходят вместе с программой
 
@@ -214,10 +214,10 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 16 (П22)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 16 ([[agent-friendly-product-spec#p-two-books|П22]])
 - Зависит от волн: `Волна 2` (разделы `core` и виды документов папок), `Волна 6` (глоссарий `core` на своём месте), `Волна 1` (рецепт выгрузки без папок), `Волна 4` (связь записи с документом — `documented_in`), `Волна 5` (`code-docs-describe` дописывает недостающие факты)
 - Затрагиваемые контуры кода: `projects/todoc/user/**` и `projects/todoc/references/**` → `projects/core/{user,references}/`, новый `projects/todoc/dev/howto/`, встроенный слой книги (индекс и чтение `core` из пакета, `src/todoc/data/book/`), `pyproject.toml` (поставка), `tools/gen_code_docs.py` (витрины справочника → `core/references/`), сборщик книги и входного скила с `--check`, `src/todoc/application/validator.py` (`book.*`), пакет флоу `projects/core/harness/skills/docs/usage-book/`, тип связи `documented_in`, покрытие в `tools/gen_code_docs.py`, `tests/docs/test_doc_examples.py`
-- Флоу документирования: пишет и обкатывает `usage-book-sync` / `usage-page` со скилами `usage-write` и `usage-verify` первым шагом волны (AD-15, AD-22); `doc-sync` и `doc-intake-one` дальше зовут `usage-page`
+- Флоу документирования: пишет и обкатывает `usage-book-sync` / `usage-page` со скилами `usage-write` и `usage-verify` первым шагом волны ([[architecture-spine#ad-code-doc-skills-in-core|AD-15]], [[architecture-spine#ad-usage-book-flow|AD-22]]); `doc-sync` и `doc-intake-one` дальше зовут `usage-page`
 - Швы прямой совместимости под будущие волны: путь книги `projects/core/{user,references}/` и правило «книга использования без внутренностей кода» неизменны для волн 10, 11 и 17; версия книги — версия пакета; английский профиль ляжет рядом тем же слоем
 
 ### Волна 10: Смысл каждой настройки, модуля и команды todoc описан и проверен
@@ -234,8 +234,8 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 8 без глоссария
 - Зависит от волн: `Волна 9` (книга разработки и папка рецептов разработчика), `Волна 8` (тесты-доказательства и общая проверка данных), `Волна 7` (требования у модулей)
-- Затрагиваемые контуры кода: `projects/todoc/records/{config_options,code_modules,cli_commands}/` (ручные поля), `projects/todoc/dev/howto/` (рецепты разработчика, П22), doctest-харнесс, `src/todoc/application/validator.py`
-- Швы прямой совместимости под будущие волны: рецепты Q14 для `todoc-navigate` волны 11; M3, M4, M6, M7, M9, M12 включены
+- Затрагиваемые контуры кода: `projects/todoc/records/{config_options,code_modules,cli_commands}/` (ручные поля), `projects/todoc/dev/howto/` (рецепты разработчика, [[agent-friendly-product-spec#p-two-books|П22]]), doctest-харнесс, `src/todoc/application/validator.py`
+- Швы прямой совместимости под будущие волны: рецепты [[agent-friendly-product-spec#q-how-to-add|Q14]] для `todoc-navigate` волны 11; [[agent-friendly-product-spec#m-module-responsibility|M3]], [[agent-friendly-product-spec#m-command-purpose-tested|M4]], [[agent-friendly-product-spec#m-diagnostic-documented|M6]], [[agent-friendly-product-spec#m-config-effect|M7]], [[agent-friendly-product-spec#m-module-implements-requirement|M9]], [[agent-friendly-product-spec#m-code-names-exist|M12]] включены
 
 ### Волна 11: Агент проводит изменение по новому пути от идеи до описания
 
@@ -252,9 +252,9 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 10
 - Зависит от волн: `Волна 10` (рецепты и общая проверка данных), `Волна 7` (контракт описания и изменения), `Волна 4` (опции навигации); до пилота `docs-intake` закрыты [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]]
-- Затрагиваемые контуры кода: `projects/todoc/flows/agent/{dev-lifecycle,doc-sync}`, `projects/core/harness/skills/**` (`todoc-plan`, `todoc-transitions`, `todoc-capture`, `todoc-navigate`, `code-docs-maintainer`, `doc-spec-write`), `projects/core/references/agent-contract.md` (часть использования) и правила разработки в книге разработки (П22), `src/todoc/application/validator.py` (`planning.state_not_updated`)
-- Флоу документирования: пишет `docs-intake` (приём документации проекта), пилот — разбор одной сторонней документации (AD-17)
-- Швы прямой совместимости под будущие волны: навигатор с рецептами Q1–Q16 и Q20, место под Q17–Q19; `doc-sync` ссылается на `code-docs-processes` после волны 12
+- Затрагиваемые контуры кода: `projects/todoc/flows/agent/{dev-lifecycle,doc-sync}`, `projects/core/harness/skills/**` (`todoc-plan`, `todoc-transitions`, `todoc-capture`, `todoc-navigate`, `code-docs-maintainer`, `doc-spec-write`), `projects/core/references/agent-contract.md` (часть использования) и правила разработки в книге разработки ([[agent-friendly-product-spec#p-two-books|П22]]), `src/todoc/application/validator.py` (`planning.state_not_updated`)
+- Флоу документирования: пишет `docs-intake` (приём документации проекта), пилот — разбор одной сторонней документации ([[architecture-spine#ad-agent-flows-in-core|AD-17]])
+- Швы прямой совместимости под будущие волны: навигатор с рецептами [[agent-friendly-product-spec#q-product-domains|Q1]]–[[agent-friendly-product-spec#q-known-broken|Q16]] и [[agent-friendly-product-spec#q-docs-intake|Q20]], место под [[agent-friendly-product-spec#q-command-steps|Q17]]–[[agent-friendly-product-spec#q-term-meaning|Q19]]; `doc-sync` ссылается на `code-docs-processes` после волны 12
 
 ### Волна 12: Каждый процесс todoc описан по шагам с привязкой к коду
 
@@ -272,8 +272,8 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 12 и из задачи 4 — тип `system_process`, `process.*`, `map.function_unreachable`
 - Зависит от волн: `Волна 11` (навигатор и общая проверка данных), `Волна 6` (термины), `Волна 5` (`dynamic_calls`), `Волна 3` (граф вызовов)
 - Затрагиваемые контуры кода: `demo/.todoc/entity_types/system_process/`, `projects/todoc/records/processes/`, `projects/core/harness/skills/docs/code-docs-processes/`, `src/todoc/application/validator.py`, `demo/.todoc/relation_types/uses_process/`
-- Флоу документирования: пишет `process-code` и `process-business`, привязка к типам процесса; бизнес-флоу обкатывается на «оформлении заказа» учебного магазина (AD-17); дописывает строку процессов в таблицу маршрутизации `doc-intake-one` и разбирает заметки «ждёт типа: system_process»; `doc-flow-capture` — `docs flow render --write`
-- Швы прямой совместимости под будущие волны: id `process:<проект>-<slug>` (AD-13); полнота по графу вызовов (AD-14); M13–M18 включены
+- Флоу документирования: пишет `process-code` и `process-business`, привязка к типам процесса; бизнес-флоу обкатывается на «оформлении заказа» учебного магазина ([[architecture-spine#ad-agent-flows-in-core|AD-17]]); дописывает строку процессов в таблицу маршрутизации `doc-intake-one` и разбирает заметки «ждёт типа: system_process»; `doc-flow-capture` — `docs flow render --write`
+- Швы прямой совместимости под будущие волны: id `process:<проект>-<slug>` ([[architecture-spine#ad-system-process-record|AD-13]]); полнота по графу вызовов ([[architecture-spine#ad-static-call-graph|AD-14]]); [[agent-friendly-product-spec#m-entry-point-process|M13]]–[[agent-friendly-product-spec#m-step-cites-term|M18]] включены
 
 ### Волна 13: Агент отвечает на 20 вопросов о коде за три вызова
 
@@ -289,9 +289,9 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
 - Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 11 (пункты 1–3)
-- Зависит от волн: `Волна 12` (все правила и вопросы Q17–Q19)
-- Затрагиваемые контуры кода: `src/todoc/application/validator.py` (уровень `error` для M1–M19), `projects/todoc/audits/benchmark.md`, `projects/core/harness/skills/**/todoc-navigate/`
-- Швы прямой совместимости под будущие волны: правила действуют только при `state/architecture/layers.json` (AD-12) — пакеты включатся сами, заведя карту
+- Зависит от волн: `Волна 12` (все правила и вопросы [[agent-friendly-product-spec#q-command-steps|Q17]]–[[agent-friendly-product-spec#q-term-meaning|Q19]])
+- Затрагиваемые контуры кода: `src/todoc/application/validator.py` (уровень `error` для [[agent-friendly-product-spec#m-file-owned|M1]]–[[agent-friendly-product-spec#m-term-has-consumer|M19]]), `projects/todoc/audits/benchmark.md`, `projects/core/harness/skills/**/todoc-navigate/`
+- Швы прямой совместимости под будущие волны: правила действуют только при `state/architecture/layers.json` ([[architecture-spine#ad-rules-with-code-map|AD-12]]) — пакеты включатся сами, заведя карту
 
 ### Волна 14: Реальная задача todoc проходит весь новый путь без обходов
 
@@ -304,7 +304,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 11 (пункт 4, П10); поглощённая «проба на реальном PR» плана `[[code-documentation-sdd]]`
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 11 (пункт 4, [[agent-friendly-product-spec#p-live-edit-check|П10]]); поглощённая «проба на реальном PR» плана `[[code-documentation-sdd]]`
 - Зависит от волн: `Волна 13`
 - Затрагиваемые контуры кода: определит задача; итог — `projects/todoc/audits/benchmark.md`
 - Швы прямой совместимости под будущие волны: нет
@@ -322,10 +322,10 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 13 (§4.17 У1–У3, П19)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 13 (§4.17 У1–У3, [[agent-friendly-product-spec#p-plans-beyond-openspec|П19]])
 - Зависит от волн: `Волна 14` (живая проверка пути), `Волна 4` (связи в обе стороны), `Волна 5` (домены), `Волна 7` (сверенные требования)
 - Затрагиваемые контуры кода: `src/todoc/cli.py` (`status`, `context`), `src/todoc/application/context.py`, `src/todoc/application/portfolio.py`, `src/todoc/typing_system/descriptors.py` (ключ `artifacts`), `doc_types/{idea,plan,roadmap}/type.json`
-- Швы прямой совместимости под будущие волны: поля сводки только добавляются (панель); прогресс задач читает разбор задач волны 16 — до неё считаются чекбоксы; ключ `artifacts` расширяемый (AD-20)
+- Швы прямой совместимости под будущие волны: поля сводки только добавляются (панель); прогресс задач читает разбор задач волны 16 — до неё считаются чекбоксы; ключ `artifacts` расширяемый ([[architecture-spine#ad-planning-from-graph|AD-20]])
 
 ### Волна 16: План проверяется до реализации и доводится после неё
 
@@ -342,7 +342,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 14 (§4.17 У4–У8, П19)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 14 (§4.17 У4–У8, [[agent-friendly-product-spec#p-plans-beyond-openspec|П19]])
 - Зависит от волн: `Волна 15` (сводка и цепочка), `Волна 8` (маркеры тестов для доводки), `Волна 11` (флоу пути изменения), `Волна 18` (папка плана, `task` v2)
 - Затрагиваемые контуры кода: `src/todoc/application/validator.py` (`planning.*`, `clarify.open`), `src/todoc/application/changes.py` (`change verify`), тип записи `task` (использует v2 волны 18), `src/todoc/application/write.py` (место задачи), `src/todoc/application/folderize.py` (без изменений, используется), `src/todoc/typing_system/descriptors.py` (`flows.on`, `flows.mode`), скилы `todoc-plan`, `bmad-wave-plan`, флоу `dev-lifecycle`
 - Швы прямой совместимости под будущие волны: запись задачи несёт id, порядок и ссылки, из которых волна 17 строит задачи Spec Kit; вердикт доводки — поле ответа `change verify`, старые поля не меняются
@@ -360,7 +360,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `planned` (план: `тонкая волна — детальный план создаётся перед стартом`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 15 (§4.17 У9, П19); выпавший пункт идеи `documentation-system` (импорт и экспорт OpenSpec)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 15 (§4.17 У9, [[agent-friendly-product-spec#p-plans-beyond-openspec|П19]]); выпавший пункт идеи `documentation-system` (импорт и экспорт OpenSpec)
 - Зависит от волн: `Волна 16` (формат задач), `Волна 7` (формат спек), `Волна 1` (выгрузка только в ответ)
 - Затрагиваемые контуры кода: `src/todoc/cli.py` (`interop export`, новая `interop import`), `src/todoc/application/interop.py`, фикстуры `tests/fixtures/`, `bench/`, `projects/todoc/audits/benchmark.md`
 - Швы прямой совместимости под будущие волны: нет
@@ -379,11 +379,11 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - **Чего в этой волне ТОЧНО НЕ делаем:** запуска моделей из todoc — запускает Kilo; конкретных имён моделей в базе — только класс, сопоставление — локальный файл вне базы; перевода задач старых планов в записи и проверок плана до и после реализации — это волна 16; изменения схемы очереди.
 
 **Технический паспорт волны (для агента и CLI):**
-- Статус волны: `active` (план: `[[wave-18-team-task]]`)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 17 (§4.19, П25)
+- Статус волны: `active` (план: `[[subagent-team-task]]`)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 17 (§4.19, [[agent-friendly-product-spec#p-team-task|П25]])
 - Зависит от волн: `Волна 2` (`allowed_doc_types` у папки и проверка размещения)
 - Затрагиваемые контуры кода: тип папки `plan_folder` и правило по главному файлу, тип папки `agents`, виды документов `task_context` и `agent_role`, тип записи `task` v2, `src/todoc/data/agent_flow/` (поле узла `props.agent`), `src/todoc/application/validator.py` (`planning.context_*`, `planning.task_ref_unresolved`, `planning.task_misplaced`, `agent_flow.agent_unknown`), новый `tools/gen_kilo_agents.py`, `.kilo/agents/`, `projects/core/harness/agents/`, флоу `team-task` и `task-exec`
-- Швы прямой совместимости под будущие волны: поле `plan` задачи переводит в ребро `part_of` волна 4 (П21); `task` v2 и `plan_folder` — общий формат, на котором волна 16 строит проверки до и после реализации и перевод старых планов, а волна 17 — задачи Spec Kit; `model_class` вместо имени модели (AD-25)
+- Швы прямой совместимости под будущие волны: поле `plan` задачи переводит в ребро `part_of` волна 4 ([[agent-friendly-product-spec#p-universal-relations|П21]]); `task` v2 и `plan_folder` — общий формат, на котором волна 16 строит проверки до и после реализации и перевод старых планов, а волна 17 — задачи Spec Kit; `model_class` вместо имени модели ([[architecture-spine#ad-subagent-role-document|AD-25]])
 
 ### Волна 19: Дешёвая модель собирает контекст по бланку и прикрепляет его к любой работе
 
@@ -399,55 +399,55 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 **Технический паспорт волны (для агента и CLI):**
 - Статус волны: `active` (план: `[[agent-friendly-product-spec]]`, задача 18 — шаги 1–6 исполнены; итог в Kilo — за владельцем)
-- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 18 (§4.20, П26)
+- Покрываемые идеи: `[[agent-code-orientation]]` через план `[[agent-friendly-product-spec]]`, задача 18 (§4.20, [[agent-friendly-product-spec#p-context-pack|П26]])
 - Зависит от волн: `Волна 18` (вид `task_context`, роль `context-manager`, флоу `team-task`, очередь как диспетчер)
 - Затрагиваемые контуры кода: `doc_types/task_context/` (схема v2, бланк, промпты), `dir_types/contexts/`, зарезервированное имя `contexts` в `src/todoc/typing_system/resolver.py`, `src/todoc/application/context.py` и `src/todoc/cli.py` (`context --for --purpose --write`), `src/todoc/application/validator.py` (`context.*`), `src/todoc/data/guidance/ru.json`, флоу и скилы `projects/core/harness/skills/process/context/`, флоу `team-task`
-- Швы прямой совместимости под будущие волны: поле `subject` переводит в ребро `context_for` волна 4 (П21); волна 15 добавляет разделы в выдачу `context --for`, форма ответа только расширяется; переименование вида в `context` — позже алиасом без переноса данных (AD-27)
+- Швы прямой совместимости под будущие волны: поле `subject` переводит в ребро `context_for` волна 4 ([[agent-friendly-product-spec#p-universal-relations|П21]]); волна 15 добавляет разделы в выдачу `context --for`, форма ответа только расширяется; переименование вида в `context` — позже алиасом без переноса данных ([[architecture-spine#ad-context-pack|AD-27]])
 
 ## 4. Отложено и вне скоупа
 
 - `[[bitemporal-clocks]]`, `[[sqlite-storage-drivers]]` — открытые идеи другой темы (хранение и время), к ориентации агента не относятся; своим маршрутом после этой серии или по решению владельца.
-- `[[cli-guidance-profiles-en]]` — английский профиль подсказок; отдельная идея. Шов: каждая волна добавляет подсказку к новому коду в том же коммите (AD-9), английский профиль позже переводит их без перестройки.
+- `[[cli-guidance-profiles-en]]` — английский профиль подсказок; отдельная идея. Шов: каждая волна добавляет подсказку к новому коду в том же коммите ([[architecture-spine#ad-diagnostic-families|AD-9]]), английский профиль позже переводит их без перестройки.
 - `[[toggleable-rules]]` — покрыта своим планом `[[toggleable-rules-implementation]]` (идёт); здесь только зависимость волны 4 от его задачи 5.
 - Веб-панель — свой план `[[web-panel-php-js-over-cli]]`; новые поля только добавляются.
 - План `[[code-documentation-sdd]]` — его открытые пункты поглощены: очередь 14 спек → волна 7, «проба на реальном PR» → волна 14; закрыть его можно только по фразе владельца.
-- Карта кода пакетов `skill-manager` и `session-mining` — отдельные проекты, своими планами после todoc (П8).
+- Карта кода пакетов `skill-manager` и `session-mining` — отдельные проекты, своими планами после todoc ([[agent-friendly-product-spec#p-separate-projects|П8]]).
 - Описание каждой внутренней функции отдельным шагом процесса — покрыта публичной функцией-владельцем (вне скоупа плана, §2).
 - Эмбеддинги, трассировка вызовов во время работы, генерация требований, `INDEX.md` — вне скоупа плана (§2).
 
 ## 5. Прогресс волн
 
-- 2026-12-07 — карта создана: 13 волн по задачам утверждённого плана `[[agent-friendly-product-spec]]` (редакция 5) с соблюдением AD-1…AD-16. Идея `[[agent-code-orientation]]` остаётся в `covers` плана, карта её не дублирует.
+- 2026-12-07 — карта создана: 13 волн по задачам утверждённого плана `[[agent-friendly-product-spec]]` (редакция 5) с соблюдением [[architecture-spine#ad-generator-writes-facts|AD-1]]…[[architecture-spine#ad-one-glossary|AD-16]]. Идея `[[agent-code-orientation]]` остаётся в `covers` плана, карта её не дублирует.
 - 2026-12-07 — задача 4 плана (схемы и проверки) разложена по волнам по правилу «общую подготовку делает самая ранняя волна, которой она нужна»: схемы хозяев и `layers.json` → волна 5, термины → волна 6, требования и `state` → волна 7, процессы → волна 11. Отклонён вариант «задача 4 отдельной волной»: у неё нет видимого результата, это этап работы.
 - 2026-12-07 — задача 8 разделена на глоссарий (волна 6) и смысловой слой (волна 9) по тесту «и»; задача 11 — на бенчмарк (волна 12) и живую проверку (волна 13). Отклонены варианты «сверка и маркеры одной волной» (два независимых результата) и «глоссарий в конце» (на термины ссылаются требования волны 7).
 - 2026-12-07 — владелец уточнил строгость волны 2: проверка, а не запрет — ошибка в проверке и гейте, предупреждение у команд агента на предпросмотре; ручная раскладка не блокируется.
-- 2026-12-07 — владелец: документирование — по агентным флоу «по назначению» (П16). Новой волны нет: каждый флоу пишется первым шагом волны, которая им пользуется (5, 6, 7, 10, 11), вместе со скилом.
-- 2026-12-08 — план волны 1 создан (`[[wave-01-exports-to-stdout]]`, ворота PASS); шов ответа исправлен на существующий ключ `data.result.artifact` (AD-10).
+- 2026-12-07 — владелец: документирование — по агентным флоу «по назначению» ([[agent-friendly-product-spec#p-agent-flows|П16]]). Новой волны нет: каждый флоу пишется первым шагом волны, которая им пользуется (5, 6, 7, 10, 11), вместе со скилом.
+- 2026-12-08 — план волны 1 создан (`[[exports-to-stdout]]`, ворота PASS); шов ответа исправлен на существующий ключ `data.result.artifact` ([[architecture-spine#ad-cli-additive|AD-10]]).
 - 2026-12-08 — владелец: связи универсальны (любая запись или документ с любой записью или документом), записи-двойники документов свернуть — волна 4; задача принадлежит плану и папкой, и связью — волна 15.
 - 2026-12-08 — владелец: план с задачами — папка; тип папки по главному файлу, задачи в подпапке, списка в тексте плана нет, разворот при первой задаче; затрагивает волну 15.
-- 2026-12-08 — владелец согласовал реализацию: задачи плана — отдельные записи, неясности — пометкой в тексте, готовность плана — проверка, не запрет (П20); затрагивает волну 15.
-- 2026-12-08 — владелец: работа с планами лучше OpenSpec и Spec Kit — девять улучшений в эту карту новыми волнами 14–16 (П19); волны идут после живой проверки 13, цепочкой.
-- 2026-12-07 — владелец: выполненные планы архива — полный разбор, решение — только документ-решение (П18); делает волна 7, новой волны нет.
-- 2026-12-07 — владелец: домен программы = возможность с признаком «функция / подсистема», поддоменами и связью с бизнес-контекстом (П17); делает волна 5, новой волны нет.
+- 2026-12-08 — владелец согласовал реализацию: задачи плана — отдельные записи, неясности — пометкой в тексте, готовность плана — проверка, не запрет ([[agent-friendly-product-spec#p-plans-fit-architecture|П20]]); затрагивает волну 15.
+- 2026-12-08 — владелец: работа с планами лучше OpenSpec и Spec Kit — девять улучшений в эту карту новыми волнами 14–16 ([[agent-friendly-product-spec#p-plans-beyond-openspec|П19]]); волны идут после живой проверки 13, цепочкой.
+- 2026-12-07 — владелец: выполненные планы архива — полный разбор, решение — только документ-решение ([[agent-friendly-product-spec#p-lossless-intake|П18]]); делает волна 7, новой волны нет.
+- 2026-12-07 — владелец: домен программы = возможность с признаком «функция / подсистема», поддоменами и связью с бизнес-контекстом ([[agent-friendly-product-spec#p-domain-is-capability|П17]]); делает волна 5, новой волны нет.
 - 2026-12-07 — волны идут цепочкой: почти все добавляют проверки в один и тот же модуль проверки данных; параллельно могут идти только волны 2 и 3. Волна 4 ждёт задачу 5 плана скрытия выключенного (общий код графа связей).
 
-- 2026-12-08 — владелец: документация делится на две книги — использование (общий раздел `core`, встроен в программу и читается без копирования) и разработка (проект todoc) (П22, AD-21). Новая волна 9 до рецептов и правил для агента; прежние волны 9–16 стали 10–17 (записи журнала выше — в старой нумерации).
-- 2026-12-08 — владелец спросил, нужен ли писателю книги использования свой флоу и свои скилы. Решение (П23, AD-22): свой флоу `usage-book` и скилы `usage-write`, `usage-verify`; факты — общие с книгой разработки; покрытие — связью от записи к странице. Новой волны нет: делает волна 9, у неё добавились зависимости от волн 4 и 5.
-- 2026-12-08 — в карту внесены 15 действий аудита разбора документации (П24, AD-23): волна 5 пишет флоу разбора редакции 2 с проверяемыми доказательствами, повторной проверкой, проверкой журнала, гайдом письма и пилотом; волны 6, 7, 9, 12 дописывают свои строки маршрутизации; волна 7 включает проверки формы требований и якорей; волна 11 ждёт закрытия трёх багов `docs move`/`docs read`; волна 13 берёт вопросы проверки. Новых волн нет.
+- 2026-12-08 — владелец: документация делится на две книги — использование (общий раздел `core`, встроен в программу и читается без копирования) и разработка (проект todoc) ([[agent-friendly-product-spec#p-two-books|П22]], [[architecture-spine#ad-two-books|AD-21]]). Новая волна 9 до рецептов и правил для агента; прежние волны 9–16 стали 10–17 (записи журнала выше — в старой нумерации).
+- 2026-12-08 — владелец спросил, нужен ли писателю книги использования свой флоу и свои скилы. Решение ([[agent-friendly-product-spec#p-usage-book-flow|П23]], [[architecture-spine#ad-usage-book-flow|AD-22]]): свой флоу `usage-book` и скилы `usage-write`, `usage-verify`; факты — общие с книгой разработки; покрытие — связью от записи к странице. Новой волны нет: делает волна 9, у неё добавились зависимости от волн 4 и 5.
+- 2026-12-08 — в карту внесены 15 действий аудита разбора документации ([[agent-friendly-product-spec#p-intake-audit-fixes|П24]], [[architecture-spine#ad-evidence-machine-link|AD-23]]): волна 5 пишет флоу разбора редакции 2 с проверяемыми доказательствами, повторной проверкой, проверкой журнала, гайдом письма и пилотом; волны 6, 7, 9, 12 дописывают свои строки маршрутизации; волна 7 включает проверки формы требований и якорей; волна 11 ждёт закрытия трёх багов `docs move`/`docs read`; волна 13 берёт вопросы проверки. Новых волн нет.
 - 2026-12-08 — волна 1 исполнена: выгрузки печатаются в ответ, `--write` — только вне базы (`interop.write_inside_dataset`); папок `exports/` и типа `export` нет; полный `pytest` и гейт зелёные. Следующая — волна 2 (проверка размещения), её детальный план создаётся следом.
-- 2026-12-08 — план волны 2 создан (`[[wave-02-folder-placement-check]]`, 6 задач); добавлено AD-24: ошибка размещения остаётся ошибкой проверки и гейта, но не останавливает переносы и другие команды записи.
-- 2026-12-08 — владелец: задача командой в Kilo Code — новая волна 18 «задача командой» (П25, задача 17, AD-25, AD-26), выполняется сразу после волны 2; волны 3–17 не перенумерованы. Из волны 16 в волну 18 переехали папка плана с правилом по главному файлу и формат задачи `task` v2; волна 16 теперь зависит от волны 18.
-- 2026-12-08 — волна 2 исполнена: папка принимает только документы своего вида — проверка `folder.doc_type_not_allowed` в `sync`/`validate` и гейте, предупреждение с подсказкой в предпросмотрах `docs new`/`docs move`, писатели не блокируются (AD-24); зарезервированы `ideas`/`audits`/`notes`; слои демо по §4.3, типы `audit_report` и `explanation`; нарушители перенесены (обходы — [[bug-docs-move-wikilink-ambiguous-record-twin]], [[bug-docs-move-refuses-dot-folder]]). Следующая — волна 18 «задача командой».
-- 2026-12-08 — план волны 18 создан (`[[wave-18-team-task]]`, 10 задач, ворота CONCERNS: закрыть волны 1 и 2, выбрать задачу пилота, форма шага задачи); в хребет дописаны уточнения AD-25 (`ask-user` — по признаку роли `primary`) и AD-26 (`planning.*` не останавливают писателей).
+- 2026-12-08 — план волны 2 создан (`[[folder-placement-check]]`, 6 задач); добавлено [[architecture-spine#ad-placement-not-blocking|AD-24]]: ошибка размещения остаётся ошибкой проверки и гейта, но не останавливает переносы и другие команды записи.
+- 2026-12-08 — владелец: задача командой в Kilo Code — новая волна 18 «задача командой» ([[agent-friendly-product-spec#p-team-task|П25]], задача 17, [[architecture-spine#ad-subagent-role-document|AD-25]], [[architecture-spine#ad-task-context-document|AD-26]]), выполняется сразу после волны 2; волны 3–17 не перенумерованы. Из волны 16 в волну 18 переехали папка плана с правилом по главному файлу и формат задачи `task` v2; волна 16 теперь зависит от волны 18.
+- 2026-12-08 — волна 2 исполнена: папка принимает только документы своего вида — проверка `folder.doc_type_not_allowed` в `sync`/`validate` и гейте, предупреждение с подсказкой в предпросмотрах `docs new`/`docs move`, писатели не блокируются ([[architecture-spine#ad-placement-not-blocking|AD-24]]); зарезервированы `ideas`/`audits`/`notes`; слои демо по §4.3, типы `audit_report` и `explanation`; нарушители перенесены (обходы — [[bug-docs-move-wikilink-ambiguous-record-twin]], [[bug-docs-move-refuses-dot-folder]]). Следующая — волна 18 «задача командой».
+- 2026-12-08 — план волны 18 создан (`[[subagent-team-task]]`, 10 задач, ворота CONCERNS: закрыть волны 1 и 2, выбрать задачу пилота, форма шага задачи); в хребет дописаны уточнения [[architecture-spine#ad-subagent-role-document|AD-25]] (`ask-user` — по признаку роли `primary`) и [[architecture-spine#ad-task-context-document|AD-26]] (`planning.*` не останавливают писателей).
 - 2026-12-08 — владелец закрыл волны 1 и 2 («Да, закрыть обе (рекомендую)»), планы в архиве; ворота плана волны 18 — PASS, волна 18 начата.
 
-- 2026-12-09 — владелец: вид документа «контекст» по практикам передачи контекста от дешёвой модели к дорогой, прикрепляемый к проекту, задаче и другим объектам, с бланком, скилами и флоу «собери контекст» — новая волна 19 «контекст-пакет» после волны 18 (П26, задача 18, AD-27). Сверка: `task_context`, скил `task-context` и `context --change` есть, но пакет прикрепляется только к плану, а `context` не собирает по объекту и не пишет файл; решение по умолчанию — обобщить `task_context` полем `subject`.
-- 2026-12-09 — волна 19 исполнена в коде (задача 18 спеки, шаги 1–6): вид `task_context` v2, папка `contexts`, проверки `context.*`, `todoc context --for … [--write]`, флоу `context-pack` со скилами `process/context/*`, узел `context` флоу `team-task` — подфлоу; Q28 — 1/1; пилот трёх пакетов — `audits/context-pack-pilot.md` (Н1–Н2 исправлены). Расход умной модели с пакетом и без измерит прогон в Kilo (владелец); статус `done` — по фразе владельца.
+- 2026-12-09 — владелец: вид документа «контекст» по практикам передачи контекста от дешёвой модели к дорогой, прикрепляемый к проекту, задаче и другим объектам, с бланком, скилами и флоу «собери контекст» — новая волна 19 «контекст-пакет» после волны 18 ([[agent-friendly-product-spec#p-context-pack|П26]], задача 18, [[architecture-spine#ad-context-pack|AD-27]]). Сверка: `task_context`, скил `task-context` и `context --change` есть, но пакет прикрепляется только к плану, а `context` не собирает по объекту и не пишет файл; решение по умолчанию — обобщить `task_context` полем `subject`.
+- 2026-12-09 — волна 19 исполнена в коде (задача 18 спеки, шаги 1–6): вид `task_context` v2, папка `contexts`, проверки `context.*`, `todoc context --for … [--write]`, флоу `context-pack` со скилами `process/context/*`, узел `context` флоу `team-task` — подфлоу; [[agent-friendly-product-spec#q-task-context-fresh|Q28]] — 1/1; пилот трёх пакетов — `audits/context-pack-pilot.md` (Н1–Н2 исправлены). Расход умной модели с пакетом и без измерит прогон в Kilo (владелец); статус `done` — по фразе владельца.
 
 ## 6. Связанные документы
 
 - Идея: [[agent-code-orientation]].
-- План: [[agent-friendly-product-spec]] (задачи 0–17, критерии успеха, решения П1–П25).
-- Хребет: [[architecture-spine]] (AD-1…AD-26).
+- План: [[agent-friendly-product-spec]] (задачи 0–17, критерии успеха, решения [[agent-friendly-product-spec#p-folder-layers|П1]]–[[agent-friendly-product-spec#p-team-task|П25]]).
+- Хребет: [[architecture-spine]] ([[architecture-spine#ad-generator-writes-facts|AD-1]]…[[architecture-spine#ad-task-context-document|AD-26]]).
 - Соседние планы: [[toggleable-rules-implementation]], [[web-panel-php-js-over-cli]], [[code-documentation-sdd]].
 - Отложенные идеи: [[bitemporal-clocks]], [[sqlite-storage-drivers]], [[cli-guidance-profiles-en]].

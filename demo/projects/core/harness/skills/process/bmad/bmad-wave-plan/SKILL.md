@@ -6,7 +6,7 @@ lang: ru
 created: 2026-12-02
 updated: 2026-12-07
 name: "bmad-wave-plan"
-description: "Use when one wave must get a detailed implementation plan: the next ready wave of a roadmap, or two to four clear related ideas on the Standard route of todoc-plan. Writes plan/wave-NN-<slug>.md (doc_type plan) with a plain-language title and a four-thesis summary for a busy person right under it, a multi-source coverage audit, Forward Seams, ADDED / MODIFIED / REMOVED deltas for living docs, and tasks free in decomposition but never silently cut in scope; runs a PASS / CONCERNS / FAIL readiness gate and binds ideas with todoc plan bind. Not for cutting many ideas into waves (bmad-slice-roadmap) or a single simple idea (todoc-plan)."
+description: "Use when one wave must get a detailed implementation plan: the next ready wave of a roadmap, or two to four clear related ideas on the Standard route of todoc-plan. Writes plan/<slug>.md (doc_type plan) with a plain-language title and a four-thesis summary for a busy person right under it, a multi-source coverage audit, Forward Seams, ADDED / MODIFIED / REMOVED deltas for living docs, and tasks free in decomposition but never silently cut in scope; runs a PASS / CONCERNS / FAIL readiness gate and binds ideas with todoc plan bind. Not for cutting many ideas into waves (bmad-slice-roadmap) or a single simple idea (todoc-plan)."
 tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
 ---
 
@@ -14,7 +14,10 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
 
 План волны — самодостаточный документ, по которому исполнитель (в том числе
 быстрая модель через `todoc-execute`) строит волну, не придумывая решений,
-которых нигде нет. Итог — `plan/wave-NN-<slug>.md` (`doc_type: plan`).
+которых нигде нет. Итог — `plan/<slug>.md` (`doc_type: plan`): имя файла — смысловой слаг результата
+(`plan/subagent-team-task.md`), номер волны — только атрибут `wave: <N>` во front matter. Номер в
+имени файла параллельные ветки берут одинаковым; два плана одной карты с одним `wave` —
+предупреждение `planning.wave_duplicate`.
 
 Источник: `bmad-spec`, `bmad-create-epics-and-stories` и `readiness-gate.md`
 из [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) v6.12.4 (MIT), запрет урезания скоупа и аудит покрытия
@@ -60,11 +63,11 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
    Разделить или отложить можно только по трём причинам: задача не влезает в
    половину контекста исполнителя; нет нужных сведений ни в одном источнике;
    конфликт зависимостей. Тогда — предложить пользователю разделение волны
-   (`wave-NNa`/`wave-NNb`), а не резать молча.
+   (волны `<N>a`/`<N>b` — два плана со своими слагами), а не резать молча.
 
 **Документ (Medium Freedom — каркас фиксирован, слова ваши):**
 
-6. `todoc docs new --root KB --doc-type plan --title "Волна <N>: <результат понятными словами>" --path plan/wave-NN-<slug>.md --preview`,
+6. `todoc docs new --root KB --doc-type plan --title "Волна <N>: <результат понятными словами>" --path plan/<slug>.md --preview`,
    затем `--apply`. Заголовок H1 получится `# Волна <N>: … — план реализации`.
 7. **Сразу под H1** — блок резюме, тезисы те же, что в карточке волны карты
    (на маршруте `Standard` — написать заново по тому же стандарту):
@@ -81,7 +84,7 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
 8. Front matter (прямая правка, не трогая `created`/`updated`): `status: active`,
    `wave: <N>`, `roadmap: doc:plan/roadmap-<slug>.md` (если есть карта),
    `depends_on_waves: [<M>]` (номера волн той же карты или id планов).
-   Затем `todoc sync --root KB --apply plan/wave-NN-<slug>.md`.
+   Затем `todoc sync --root KB --apply plan/<slug>.md`.
 9. Восемь разделов шаблона заполнить, добавив подразделы:
    - в «1. Критерии успеха» — `### Аудит покрытия источников`: таблица
      `| Источник | Пункт | Где покрыт | Статус |`; источники — карточка волны,
@@ -98,7 +101,7 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
     `todoc docs read --root KB --id doc:projects/core/harness/skills/process/bmad/bmad-wave-plan/references/readiness-gate.md --budget 8000`
     и вынести вердикт `PASS / CONCERNS / FAIL` (что делать при каждом — там же).
 11. После `PASS` (или `CONCERNS`, принятых пользователем) привязать идеи:
-    `todoc plan bind --root KB --plan doc:plan/wave-NN-<slug>.md --idea <id> [--idea <id> ...] --section "Предложение" --preview`,
+    `todoc plan bind --root KB --plan doc:plan/<slug>.md --idea <id> [--idea <id> ...] --section "Предложение" --preview`,
     затем `--apply --if-hash <plan_hash>`. Статус идей (`--set-status planned`)
     — только по явной фразе пользователя. Если идеи держал `covers` карты —
     убрать их оттуда прямой правкой + `todoc sync`, а в паспорте волны карты
@@ -158,7 +161,7 @@ tags: ["skill", "agent-skill", "bmad", "plan", "waves"]
 
 ## Verification
 
-- `todoc docs read --root KB --id doc:plan/wave-NN-<slug>.md --fields headings` —
+- `todoc docs read --root KB --id doc:plan/<slug>.md --fields headings` —
   H1 `Волна <N>: …`, восемь разделов шаблона и три подраздела (аудит, швы, дельты).
 - `todoc plan portfolio --root KB --doc-type 'plan|idea|after_plan|roadmap'` —
   карточка плана чиста, двойных назначений и коллизий файлов нет.

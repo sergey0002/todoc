@@ -141,10 +141,10 @@ depends_on_waves: []
 1. Чек-лист ворот пройден: трассировка полная, урезаний нет, «вечные» типы
    отложены с подтверждением пользователя — вердикт **PASS**.
 2. Привязка идеи:
-   `todoc plan bind --root KB --plan doc:plan/wave-01-stale-digest.md --idea doc:ideas/stale-digest.md --section "Предложение" --preview`,
+   `todoc plan bind --root KB --plan doc:plan/stale-digest-in-sync.md --idea doc:ideas/stale-digest.md --section "Предложение" --preview`,
    затем `--apply --if-hash <plan_hash>`.
 3. Идея убрана из `covers` карты прямой правкой + `todoc sync`; в паспорте
-   волны 1 карты: `Статус волны: active (план: [[wave-01-stale-digest]])`.
+   волны 1 карты: `Статус волны: active (план: [[stale-digest-in-sync]])`.
 4. `todoc plan portfolio --root KB --doc-type 'plan|idea|after_plan|roadmap'` —
    у плана `wave_cards_lint` без `missing` и `jargon`; `duplicate_assignments`
    и `file_collisions` пусты; `validate --all` = 0.

@@ -209,8 +209,27 @@ def test_role_names_project_override():
 
 
 def test_planning_codes_non_blocking():
-    assert set(planning.CODES) - planning.NON_BLOCKING == {"context.too_long", "context.anchor_unhashed"}  # warnings
+    assert set(planning.CODES) - planning.NON_BLOCKING == {"context.too_long", "context.anchor_unhashed",
+                                                      "planning.wave_duplicate"}  # warnings
     assert {"context.subject_unresolved", "context.placeholder"} <= planning.NON_BLOCKING
     diags = [{"code": code, "severity": "error"} for code in sorted(planning.NON_BLOCKING)]
     diags.append({"code": "other", "severity": "error"})
     assert [d["code"] for d in blocking_errors(diags)] == ["other"]
+
+
+def test_wave_duplicate_warns_each_plan_of_one_roadmap():
+    """Plan slug-ids-instead-of-numbers, задача 9: the wave number is an attribute, two plans with one wave warn."""
+    docs = [doc("projects/p/plan/x.md", "plan", wave=18, roadmap="doc:projects/p/plan/r.md"),
+            doc("projects/p/archive/plan/y.md", "plan", wave="18", roadmap="doc:projects/p/plan/r.md"),
+            doc("projects/p/plan/z.md", "plan", wave=18, roadmap="doc:projects/p/plan/other.md"),
+            doc("projects/q/plan/w.md", "plan", wave=18),
+            doc("projects/q/plan/v.md", "plan", wave=18),  # no roadmap: not a wave series
+            doc("projects/p/plan/n.md", "plan", wave="не число"),
+            doc("projects/p/plan/t.md", "plan", wave=True),
+            doc("projects/p/ideas/i.md", "idea", wave=18, roadmap="doc:projects/p/plan/r.md")]
+    found = [d for d in planning.planning_diagnostics(DS, docs, FOLDERS, [], {}) if d["code"] == planning.WAVE_DUPLICATE]
+    assert [(d["path"], d["severity"], d["location"]["others"]) for d in found] == [
+        ("projects/p/archive/plan/y.md", "warning", ["projects/p/plan/x.md"]),
+        ("projects/p/plan/x.md", "warning", ["projects/p/archive/plan/y.md"]),
+    ]
+    assert planning.WAVE_DUPLICATE in planning.CODES

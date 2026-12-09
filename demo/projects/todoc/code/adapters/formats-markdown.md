@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:9892f041d0e46354a57eea41b5e4d1ff51d4597f4b7d55f9c3881a8531ca2e18"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:a0915c835ee3818a8c2da1f63980dd1bb8e785b4b8651a6b988f3a9ff7615fbe"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -43,6 +43,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 - Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода ([[adr-token-links]]).
 - Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой.
+- Якорь заголовка — явный `{#слаг}` в конце заголовка (латиница, цифры, дефисы; вне код-спана), иначе слаг текста; атрибут в `title` не входит. Повтор якоря получает суффикс `-1`, `-2`. Ссылки на пункт другого документа идут по явному якорю ([[adr-slug-identity]]).
 - `MarkdownDoc.mentions` — голые слова прозы из трёх и более частей через дефис вне кода, вики-ссылок, адресов ссылок и путей; хранятся в кэше разбора (версия 4), чтобы `identity.mention_unresolved` не перечитывал файлы ([ADR: слаг вместо номера](../../adr/adr-slug-identity.md)).
 
 ## Подводные камни
