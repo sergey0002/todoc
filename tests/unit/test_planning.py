@@ -19,9 +19,9 @@ FOLDERS = [
 ]
 
 
-def doc(path, doc_type, doc_id=None, headings=()):
+def doc(path, doc_type, doc_id=None, headings=(), **attributes):
     return {"document_id": doc_id or f"doc:{path}", "path": path, "doc_type": doc_type, "format": "markdown",
-            "headings": [{"title": title, "level": 2} for title in headings]}
+            "headings": [{"title": title, "level": 2} for title in headings], "attributes": attributes}
 
 
 def base_docs():
@@ -44,9 +44,9 @@ def task(path="projects/p/plan/a/tasks/01-x.json", **overrides):
     return {"record_id": data["record_id"], "entity_type": "task", "path": path, "data": data}
 
 
-def run(documents=None, records=(), body_chars=None):
+def run(documents=None, records=(), body_chars=None, placeholders=None):
     return planning.planning_diagnostics(DS, base_docs() if documents is None else documents, FOLDERS,
-                                         list(records), body_chars or {})
+                                         list(records), body_chars or {}, placeholders or {})
 
 
 def codes(diags):
@@ -75,8 +75,70 @@ def test_context_too_long_warning():
     path = "projects/p/plan/a/context.md"
     assert run(body_chars={path: planning.CONTEXT_MAX_CHARS}) == []
     diags = run(body_chars={path: planning.CONTEXT_MAX_CHARS + 1})
-    assert codes(diags) == ["planning.context_too_long"] and diags[0]["severity"] == "warning"
-    assert diags[0]["location"] == {"chars": 8001, "max": 8000}
+    assert codes(diags) == ["context.too_long"] and diags[0]["severity"] == "warning"
+    assert diags[0]["location"] == {"chars": 8001, "max": 8000, "synonym": "planning.context_too_long"}
+    assert planning.SYNONYMS == {"planning.context_too_long": "context.too_long"}
+
+
+@pytest.mark.parametrize("budget, limit", [("6000", 6000), (6000, 6000), ("много", 8000), (None, 8000), (True, 8000)])
+def test_context_budget_sets_limit(budget, limit):
+    path = "projects/p/contexts/c.md"
+    docs = base_docs() + [doc(path, "task_context", budget=budget)]
+    assert run(docs, body_chars={path: limit}) == []
+    diags = run(docs, body_chars={path: limit + 1})
+    assert codes(diags) == ["context.too_long"] and diags[0]["location"]["max"] == limit
+
+
+def _subject_docs(*subject, plan=None):
+    attrs = {"subject": list(subject)} if subject else {}
+    if plan is not None:
+        attrs["plan"] = plan
+    return base_docs() + [doc("projects/p/contexts/c.md", "task_context", **attrs)]
+
+
+QUEUE = {"record_id": "work_queue:q", "entity_type": "work_queue", "path": "projects/p/queues/q.json", "data": {}}
+
+
+def test_context_subject_resolves():
+    docs = _subject_docs("doc:projects/p/plan/a/a.md", "task:1", "work_queue:q#implement", "doc:projects/p/plan/a/a.md#Цель",
+                         "doc:projects/p/plan/a/a.md#Задача 1: старт", plan="doc:projects/p/plan/a/a.md")
+    assert run(docs, records=[task(), QUEUE]) == []
+
+
+def test_context_subject_unresolved_each():
+    missing = ["doc:projects/p/nope.md", "task:nope", "doc:projects/p/plan/a/a.md#Нет такого", "  "]
+    docs = _subject_docs("task:1", *missing, plan="doc:projects/p/plan/zzz/zzz.md")
+    diags = run(docs, records=[task()])
+    assert codes(diags) == ["context.subject_unresolved"] * 5 and {d["severity"] for d in diags} == {"error"}
+    assert [d["location"] for d in diags] == [{"field": "plan", "value": "doc:projects/p/plan/zzz/zzz.md"}] + [
+        {"field": "subject", "value": value} for value in missing]
+    assert "doc:" in diags[1]["message"] and len({d["id"] for d in diags}) == 5
+
+
+def test_context_subject_string_and_junk():
+    docs = base_docs() + [doc("projects/p/contexts/c.md", "task_context", subject="task:nope"),
+                          doc("projects/p/contexts/d.md", "task_context", subject=5, plan=["x"])]
+    diags = run(docs, records=[task()])
+    assert [(d["path"], d["location"]["value"]) for d in diags] == [("projects/p/contexts/c.md", "task:nope")]
+
+
+def test_context_placeholder_error():
+    path = "projects/p/contexts/c.md"
+    docs = base_docs() + [doc(path, "task_context")]
+    assert run(docs, placeholders={path: []}) == []
+    diags = run(docs, placeholders={path: [12, 16]})
+    assert codes(diags) == ["context.placeholder"] and diags[0]["severity"] == "error"
+    assert diags[0]["location"] == {"lines": [12, 16]} and "12" in diags[0]["message"]
+
+
+def test_context_anchor_unhashed_warning():
+    path = "projects/p/contexts/c.md"
+    anchors = ["r.md#section:X", "r.md#section:Y@sha256:abc", "c.md@sha256:", 5, "r.md#/meta@md5:1"]
+    diags = run(base_docs() + [doc(path, "task_context", derived_from=anchors)])
+    assert codes(diags) == ["context.anchor_unhashed"] and diags[0]["severity"] == "warning"
+    assert diags[0]["location"] == {"anchors": ["r.md#section:X", "c.md@sha256:", "r.md#/meta@md5:1"]}
+    assert run(base_docs() + [doc(path, "task_context", derived_from="r.md#section:X")])[0]["location"] == {
+        "anchors": ["r.md#section:X"]}
 
 
 def test_task_without_plan_not_checked():
@@ -147,7 +209,8 @@ def test_role_names_project_override():
 
 
 def test_planning_codes_non_blocking():
-    assert set(planning.CODES) - planning.NON_BLOCKING == {"planning.context_too_long"}  # a warning anyway
+    assert set(planning.CODES) - planning.NON_BLOCKING == {"context.too_long", "context.anchor_unhashed"}  # warnings
+    assert {"context.subject_unresolved", "context.placeholder"} <= planning.NON_BLOCKING
     diags = [{"code": code, "severity": "error"} for code in sorted(planning.NON_BLOCKING)]
     diags.append({"code": "other", "severity": "error"})
     assert [d["code"] for d in blocking_errors(diags)] == ["other"]

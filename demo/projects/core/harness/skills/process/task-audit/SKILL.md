@@ -21,7 +21,7 @@ tags: ["skill", "agent-skill", "team-task"]
 
 ## Procedure
 
-1. Машинные проверки первыми: `todoc validate --root KB --all`, из ответа — диагностики с путём папки плана. Коды `planning.context_duplicate`, `planning.context_too_long`, `planning.task_ref_unresolved`, `planning.task_misplaced` — находки уровня FAIL, читать дальше их не нужно.
+1. Машинные проверки первыми: `todoc validate --root KB --all`, из ответа — диагностики с путём папки плана. Коды `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced`, `context.subject_unresolved`, `context.placeholder`, `context.too_long` — находки уровня FAIL, читать дальше их не нужно.
 2. Каждая запись `tasks/NN-slug.json` (`todoc records read --root KB --id <задача>`) против своего раздела плана (`plan_section`; `todoc docs read --root KB --id <план> --section <раздел>`): задача делает то, что сказано в разделе, не больше и не меньше.
 3. Самодостаточность задачи: `files` названы; у каждого шага `steps` есть `text`, `verify` (команда проверки) и `expected` (что она покажет); `agent` — существующая роль; нужные факты есть в контексте или по ссылке из него.
 4. Вердикт: PASS — исполнять; CONCERNS — исполнять можно, но есть риск, решает человек на `q-audit`; FAIL — задачу или план надо переделать (укажи, что именно: разбиение или план).

@@ -11,16 +11,29 @@ These checks catch formal gaps before a smart model reads the plan:
 - ``planning.task_misplaced`` (error) — a task does not lie in ``tasks/`` of its plan's folder.
 
 Only ``task`` records with a ``plan`` field are checked: tracker snapshots and old tasks keep working.
-The three errors are in ``placement.NON_BLOCKING_CODES``: the gate and ``validate`` see them, writers
+
+Context packages anywhere (wave 19, spec §4.20 item 5, AD-27) — every ``task_context``:
+
+- ``context.subject_unresolved`` (error) — an id in ``subject`` (or the ``plan`` field) is neither a
+  document id nor a record id; ``id#fragment`` resolves the id, for a document also the heading;
+- ``context.placeholder`` (error) — template hints ``<!-- ЗАПОЛНИ`` are left in the text;
+- ``context.too_long`` (warning) — the body is longer than the package's ``budget`` (default
+  :data:`CONTEXT_MAX_CHARS`); ``planning.context_too_long`` of wave 18 is its synonym (:data:`SYNONYMS`):
+  the same finding, reported once under the new code;
+- ``context.anchor_unhashed`` (warning) — a ``derived_from`` anchor without ``@sha256:<hex>``: ``stale``
+  cannot check it.
+
+The errors are in ``placement.NON_BLOCKING_CODES``: the gate and ``validate`` see them, writers
 do not refuse because of them (AD-24, AD-26).
 """
 from __future__ import annotations
 
-from collections.abc import Mapping
+import re
+from collections.abc import Mapping, Sequence
 from pathlib import PurePosixPath
 from typing import Any
 
-from todoc.application.validator import stable_id
+from todoc.application.validator import PLACEHOLDER_MARK, stable_id
 
 CONTEXT_DOC_TYPE = "task_context"
 PLAN_FOLDER = "plan_folder"
@@ -29,13 +42,20 @@ ROLE_DOC_TYPE = "agent_role"
 CONTEXT_MAX_CHARS = 8000
 
 CONTEXT_DUPLICATE = "planning.context_duplicate"
-CONTEXT_TOO_LONG = "planning.context_too_long"
 TASK_REF_UNRESOLVED = "planning.task_ref_unresolved"
 TASK_MISPLACED = "planning.task_misplaced"
-CODES = (CONTEXT_DUPLICATE, CONTEXT_TOO_LONG, TASK_REF_UNRESOLVED, TASK_MISPLACED)
+SUBJECT_UNRESOLVED = "context.subject_unresolved"
+PLACEHOLDER = "context.placeholder"
+CONTEXT_TOO_LONG = "context.too_long"
+ANCHOR_UNHASHED = "context.anchor_unhashed"
+CODES = (CONTEXT_DUPLICATE, TASK_REF_UNRESOLVED, TASK_MISPLACED, SUBJECT_UNRESOLVED, PLACEHOLDER, CONTEXT_TOO_LONG,
+         ANCHOR_UNHASHED)
+#: Old code -> the code that reports the same finding now (wave 19 renamed the length check).
+SYNONYMS = {"planning.context_too_long": CONTEXT_TOO_LONG}
 
 #: Errors of this module that writers do not treat as blocking (AD-24, AD-26).
-NON_BLOCKING = frozenset({CONTEXT_DUPLICATE, TASK_REF_UNRESOLVED, TASK_MISPLACED})
+NON_BLOCKING = frozenset({CONTEXT_DUPLICATE, TASK_REF_UNRESOLVED, TASK_MISPLACED, SUBJECT_UNRESOLVED, PLACEHOLDER})
+_HASHED_ANCHOR = re.compile(r"@sha256:[0-9a-f]+$")
 
 _AGENTS_SUFFIX = ("harness", "agents")
 
@@ -74,8 +94,8 @@ def _diag(dataset_id: str, path: str, code: str, message: str, location: dict[st
             "suggested_fixes": fixes or []}
 
 
-def _context_diagnostics(dataset_id: str, documents: list[dict[str, Any]], folder_types: Mapping[str, str],
-                         body_chars: Mapping[str, int]) -> list[dict[str, Any]]:
+def _context_diagnostics(dataset_id: str, documents: list[dict[str, Any]],
+                         folder_types: Mapping[str, str]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     by_folder: dict[str, list[str]] = {}
     contexts = sorted(str(d["path"]) for d in documents if d.get("doc_type") == CONTEXT_DOC_TYPE)
@@ -92,13 +112,69 @@ def _context_diagnostics(dataset_id: str, documents: list[dict[str, Any]], folde
                              f"В папке плана {folder} больше одного контекста задачи: {', '.join(others)}. "
                              "Оставьте один task_context, остальное слейте в него или перенесите в research/.",
                              {"folder": folder, "others": others}, key=folder))
-    for path in contexts:
-        chars = int(body_chars.get(path, 0))
-        if chars > CONTEXT_MAX_CHARS:
-            out.append(_diag(dataset_id, path, CONTEXT_TOO_LONG,
-                             f"Контекст задачи — {chars} символов текста, предел {CONTEXT_MAX_CHARS}. "
-                             "Сожмите: факты — ссылками на разделы исследований, не пересказом.",
-                             {"chars": chars, "max": CONTEXT_MAX_CHARS}, severity="warning"))
+    return out
+
+
+def _budget(value: Any) -> int:
+    """``budget`` of a package: a positive integer (front matter gives strings), else :data:`CONTEXT_MAX_CHARS`."""
+    if isinstance(value, bool):
+        return CONTEXT_MAX_CHARS
+    try:
+        budget = int(value)
+    except (TypeError, ValueError):
+        return CONTEXT_MAX_CHARS
+    return budget if budget > 0 else CONTEXT_MAX_CHARS
+
+
+def _ids(value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    return [item for item in value if isinstance(item, str)] if isinstance(value, list) else []
+
+
+def _resolves(value: str, docs_by_id: Mapping[str, dict[str, Any]], record_ids: set[str]) -> bool:
+    base, _, fragment = value.strip().partition("#")
+    if base in record_ids:
+        return True
+    target = docs_by_id.get(base)
+    if target is None:
+        return False
+    return not fragment or _section(fragment) in {_section(str(h.get("title", ""))) for h in target.get("headings") or []}
+
+
+def _package_diagnostics(dataset_id: str, document: dict[str, Any], docs_by_id: Mapping[str, dict[str, Any]],
+                         record_ids: set[str], body_chars: Mapping[str, int],
+                         placeholders: Mapping[str, Sequence[int]]) -> list[dict[str, Any]]:
+    """``context.*`` findings of one ``task_context`` (§4.20 item 5)."""
+    path = str(document["path"])
+    attrs = document.get("attributes") or {}
+    out: list[dict[str, Any]] = []
+    refs = [("plan", value) for value in ([attrs["plan"]] if isinstance(attrs.get("plan"), str) else [])]
+    refs += [("subject", value) for value in _ids(attrs.get("subject"))]
+    for index, (field, value) in enumerate(refs):
+        if not _resolves(value, docs_by_id, record_ids):
+            out.append(_diag(dataset_id, path, SUBJECT_UNRESOLVED,
+                             f"Поле {field} контекст-пакета: «{value}» не находится. Нужен id документа (doc:<путь>, "
+                             "doc:<путь>#<заголовок>) или записи (task:…, change:…, work_queue:…#<этап>).",
+                             {"field": field, "value": value}, key=f"{field}:{index}:{value}"))
+    lines = list(placeholders.get(path) or ())
+    if lines:
+        out.append(_diag(dataset_id, path, PLACEHOLDER,
+                         f"В контекст-пакете остались подсказки бланка «{PLACEHOLDER_MARK} …», строки "
+                         f"{', '.join(map(str, lines))}. Заполните разделы и удалите подсказки.",
+                         {"lines": lines}))
+    chars, budget = int(body_chars.get(path, 0)), _budget(attrs.get("budget"))
+    if chars > budget:
+        out.append(_diag(dataset_id, path, CONTEXT_TOO_LONG,
+                         f"Контекст-пакет — {chars} символов текста, бюджет {budget}. "
+                         "Сожмите: факты — ссылками на разделы и id, не пересказом.",
+                         {"chars": chars, "max": budget, "synonym": "planning.context_too_long"}, severity="warning"))
+    unhashed = [anchor for anchor in _ids(attrs.get("derived_from")) if not _HASHED_ANCHOR.search(anchor)]
+    if unhashed:
+        out.append(_diag(dataset_id, path, ANCHOR_UNHASHED,
+                         f"Якоря derived_from без хэша: {', '.join(unhashed)}. stale их не проверит — возьмите якорь "
+                         "командой todoc stale --anchor <путь>#<раздел>.",
+                         {"anchors": unhashed}, severity="warning"))
     return out
 
 
@@ -155,11 +231,17 @@ def _task_diagnostics(dataset_id: str, record: dict[str, Any], docs_by_id: Mappi
 
 
 def planning_diagnostics(dataset_id: str, documents: list[dict[str, Any]], folders: list[dict[str, Any]],
-                         records: list[dict[str, Any]], body_chars: Mapping[str, int]) -> list[dict[str, Any]]:
-    """``planning.*`` findings of plan folders, task contexts and v2 tasks (AD-26)."""
+                         records: list[dict[str, Any]], body_chars: Mapping[str, int],
+                         placeholders: Mapping[str, Sequence[int]] | None = None) -> list[dict[str, Any]]:
+    """``planning.*`` and ``context.*`` findings of plan folders, context packages and v2 tasks (AD-26, AD-27)."""
     folder_types = {str(f["path"]): str(f.get("dir_type", "unknown")) for f in folders}
-    out = _context_diagnostics(dataset_id, documents, folder_types, body_chars)
+    out = _context_diagnostics(dataset_id, documents, folder_types)
     docs_by_id = {str(d["document_id"]): d for d in documents}
+    record_ids = {str(r["record_id"]) for r in records}
+    for document in sorted(documents, key=lambda d: str(d["path"])):
+        if document.get("doc_type") == CONTEXT_DOC_TYPE:
+            out.extend(_package_diagnostics(dataset_id, document, docs_by_id, record_ids, body_chars,
+                                            placeholders or {}))
     for record in records:
         data = record.get("data") or {}
         plan = data.get("plan") if record.get("entity_type") == TASK_ENTITY else None

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-context-placeholder",
+  "entity_type": "diagnostic_code",
+  "title": "context.placeholder",
+  "program": "todoc",
+  "facts": {
+    "code": "context.placeholder",
+    "family": "context",
+    "hint": "В контекст-пакете остались подсказки бланка «<!-- ЗАПОЛНИ: … -->» (строки — в location.lines). Заполните раздел по подсказке или напишите «нет»/«ничего», затем удалите подсказку и выполните todoc sync --apply <путь>. Получатель не должен читать подсказки вместо фактов.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/planning.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В тексте `task_context` остались подсказки бланка — строки с `<!-- ЗАПОЛНИ`; строки считает валидатор при `sync` (`placeholder_lines`), номера — в `location.lines`.",
+  "fix": "Заполнить раздел по подсказке (нечего сказать — «нет» или «ничего») и удалить комментарий, затем `todoc sync --apply <путь>` (`process/context/context-write`). Писателей не блокирует, гейт требует 0.",
+  "relations": []
+}

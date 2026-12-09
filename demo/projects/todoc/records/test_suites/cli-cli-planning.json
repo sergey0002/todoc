@@ -5,12 +5,12 @@
   "title": "tests/cli/test_cli_planning.py",
   "facts": {
     "path": "tests/cli/test_cli_planning.py",
-    "test_count": 6,
+    "test_count": 7,
     "imports_internal": [
       "code_module:todoc-cli",
       "code_module:todoc-config"
     ],
-    "sha256": "sha256:846383f7f787e932c664263abfd2b97dd188e0db42fbd0bbcb29e1b03dd11855"
+    "sha256": "sha256:a05954c7212cccb69cfb3118fdbccc7104ac374460a459d790177542a91434ec"
   },
   "relations": []
 }

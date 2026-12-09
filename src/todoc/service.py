@@ -200,10 +200,11 @@ class DatasetContext:
         rel_diags = validate_relations(self.dataset_id, records, set(self.registry_types.relation_types),
                                        texts=record_texts)
         diags.extend(d.to_dict() for d in rel_diags)
-        # Plan folder checks (AD-26): errors for the gate, never a writer block.
+        # Plan folder and context package checks (AD-26, AD-27): errors for the gate, never a writer block.
         diags.extend(planning_diagnostics(
             self.dataset_id, documents, folders, records,
-            {path: int(info["body_chars"]) for path, info in doc_info.items() if "body_chars" in info}))
+            {path: int(info["body_chars"]) for path, info in doc_info.items() if "body_chars" in info},
+            {path: info["placeholder_lines"] for path, info in doc_info.items() if info.get("placeholder_lines")}))
         diag_dicts = [d.to_dict() if hasattr(d, "to_dict") else d for d in diags]
         return folders, documents, records, relations, diag_dicts
 

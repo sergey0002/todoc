@@ -61,5 +61,5 @@ python tools/gen_kilo_agents.py --root demo --project todoc --out .kilo/agents -
 
 - Правка роли без перегенерации: `--check` даёт код 1 и список `changed` — запустите генератор без `--check` и закоммитьте `.kilo/agents/`.
 - `agent_flow.agent_unknown` — у шага флоу роль, которой нет; `agent_flow.ask_user_subagent` — вопрос человеку отдан субагенту: такие шаги — только у `mode: primary`.
-- `planning.context_duplicate`, `planning.context_too_long`, `planning.task_ref_unresolved`, `planning.task_misplaced` — папка плана собрана с пропусками; записи не блокируются, но гейт требует 0 (подсказки — скилы `process/team-task`, `process/task-context`).
+- `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced`, `context.subject_unresolved`, `context.placeholder`, `context.too_long` — папка плана или контекст-пакет собраны с пропусками; записи не блокируются, но гейт требует 0 (подсказки — скилы `process/team-task`, `process/task-context`).
 - Субагент спросил человека напрямую — это нарушение роли: в «Запретах» каждого субагента и в хвосте конфига сказано отдавать неясное оркестратору строкой «нужно решение: …».

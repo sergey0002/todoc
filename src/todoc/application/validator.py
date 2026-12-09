@@ -180,9 +180,12 @@ def _markdown_doc(cache: ParseCache, scanned: ScannedFile) -> Any:
         return None
 
 
-#: Markdown kinds whose body length goes to ``doc_info[path]["body_chars"]`` (``planning.context_too_long``).
+#: Markdown kinds whose body length goes to ``doc_info[path]["body_chars"]`` (``context.too_long``) and whose
+#: template hint lines go to ``doc_info[path]["placeholder_lines"]`` (``context.placeholder``).
 #: Only these: the parse cache keeps no text, so the length costs a file read.
 BODY_CHARS_DOC_TYPES = frozenset({"task_context"})
+#: Start of a template hint left in the text (``context.placeholder``); templates write ``<!-- ЗАПОЛНИ: … -->``.
+PLACEHOLDER_MARK = "<!-- ЗАПОЛНИ"
 
 
 def _read_validation_text(root: Path, scanned: ScannedFile, verify: bool,
@@ -800,6 +803,8 @@ def validate_dataset(
             # An unreadable file counts as empty: file.unreadable already reports it.
             body_source = _read_validation_text(root, scanned, verify_sources, overlay) or ""
             doc_info[scanned.rel_path]["body_chars"] = len(body_text(body_source).strip())
+            doc_info[scanned.rel_path]["placeholder_lines"] = [
+                number for number, line in enumerate(body_source.splitlines(), 1) if PLACEHOLDER_MARK in line]
 
     # Record validation: JSON files with record_id/entity_type.
     records = _validate_records(dataset_id, root, scanned_files, doc_info, dataset, registry)

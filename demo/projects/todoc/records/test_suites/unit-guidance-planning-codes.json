@@ -5,13 +5,13 @@
   "title": "tests/unit/test_guidance_planning_codes.py",
   "facts": {
     "path": "tests/unit/test_guidance_planning_codes.py",
-    "test_count": 2,
+    "test_count": 3,
     "imports_internal": [
       "code_module:todoc-application-init",
       "code_module:todoc-application-planning",
       "code_module:todoc-output-guidance"
     ],
-    "sha256": "sha256:5b4e78fae203717835bd052dfa7bca7a6b393024d5fdbd065f9cb66d8f62d6cb"
+    "sha256": "sha256:55e8d9de68a5b91d7dffc90b092b762e974ff8aa0462c2b729f5c5752fef2160"
   },
   "relations": []
 }

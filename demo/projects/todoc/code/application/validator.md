@@ -4,11 +4,11 @@ title: "Модуль todoc.application.validator"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:5c4261bf835521d0797b5e129b4ebecab36fc9fa86ee798b3fc704fd8091a928"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:4de66a2cfe6ea096a127d01d70c79cb4fcfe8d80bbc5eec6568b5fb83077f19e"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -40,7 +40,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 - Каждая находка получает детерминированный `stable_id`.
 - Проверяются все просканированные файлы; результат — диагностики и сведения о документах.
-- `doc_info[path]["body_chars"]` — длина текста без шапки — есть только у видов `BODY_CHARS_DOC_TYPES` (`task_context`, волна 18): кэш разбора текста не хранит, длина стоит чтения файла.
+- `doc_info[path]["body_chars"]` — длина текста без шапки — есть только у видов `BODY_CHARS_DOC_TYPES` (`task_context`, волна 18): кэш разбора текста не хранит, длина стоит чтения файла. Там же `doc_info[path]["placeholder_lines"]` — номера строк с `PLACEHOLDER_MARK` (`<!-- ЗАПОЛНИ`, волна 19, `context.placeholder`).
 
 ## Подводные камни
 

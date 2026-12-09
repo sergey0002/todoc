@@ -121,5 +121,22 @@ def test_sync_reports_context_duplicate(root):
 def test_sync_warns_long_context(root):
     (root / "plan/w/context.md").write_text(CONTEXT + "я" * 8001 + "\n", encoding="utf-8")
     synced = json.loads(run(root, "sync", "--apply").stdout)
-    long = [d for d in synced["diagnostics"] if d["code"] == "planning.context_too_long"]
+    long = [d for d in synced["diagnostics"] if d["code"] == "context.too_long"]
     assert len(long) == 1 and long[0]["severity"] == "warning" and long[0]["location"]["chars"] > 8000
+
+
+def test_context_checks_end_to_end(root):
+    """Wave 19 (§4.20 item 5): context.* in validate, never a writer block (AD-24)."""
+    (root / "contexts").mkdir()
+    (root / "contexts/c.md").write_text(
+        '---\ntitle: C2\ndoc_type: task_context\nsubject: ["doc:plan/w/w.md", "task:ghost"]\n'
+        'derived_from: ["plan/w/w.md#section:Задача 1: старт"]\n---\n# C2\n\n## Цель\n\n'
+        '<!-- ЗАПОЛНИ: цель -->\n', encoding="utf-8")
+    run(root, "sync", "--apply")
+    validated = json.loads(run(root, "validate", "--all").stdout)
+    found = {d["code"]: d for d in validated["diagnostics"]}
+    assert set(found) == {"context.subject_unresolved", "context.placeholder", "context.anchor_unhashed"}
+    assert found["context.subject_unresolved"]["location"]["value"] == "task:ghost"
+    assert found["context.placeholder"]["location"] == {"lines": [11]}
+    moved = body(run(root, "docs", "move", "--from", "notes/n.md", "--to", "notes/m.md"))
+    assert moved["ok"] is True

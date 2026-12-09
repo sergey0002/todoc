@@ -4,11 +4,11 @@ title: "Модуль todoc.service"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:117b06616145c09b0db06a9470ebbf130ae1f0b3bf672e9b3d89688bd615617a"]
+derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:d0304e20294759706a41564d4ad0563d10a8a0e438659fff24852a3de1eb375d"]
 ---
 
 # Модуль `todoc.service`
@@ -37,7 +37,7 @@ derived_from: ["projects/todoc/records/code_modules/service.json#/facts@sha256:1
 - Индекс публикуется из живых файлов; изменение файла во время чтения — `read.changed`.
 - Эффективный `dir_type` — ближайший предок с известным типом.
 - Вид папки по главному файлу (волна 18): полный обход берёт вид одноимённого `<папка>/<имя>.md` из уже разобранных документов (`placement.main_doc_types`), а `placement_preview` и `DatasetContext.main_doc_type` читают шапку главного файла с диска; нечитаемый файл — вида нет.
-- Проверки папки плана (`planning_diagnostics`, AD-26) идут после записей и связей; длины текста контекстов берутся из `doc_info[path]["body_chars"]`.
+- Проверки папки плана и контекст-пакетов (`planning_diagnostics`, AD-26, AD-27) идут после записей и связей; длины текста и строки подсказок пакетов берутся из `doc_info[path]["body_chars"]` и `["placeholder_lines"]`.
 
 ## Подводные камни
 

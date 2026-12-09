@@ -1064,7 +1064,7 @@
     ]
   },
   "planning.context_too_long": {
-    "hint": "Контекст задачи длиннее 8000 символов текста. Субагент читает его целиком — сожмите: факты и решения оставьте одной строкой со ссылкой на раздел исследования, пересказы уберите.",
+    "hint": "Синоним context.too_long (волна 19): с тех пор длину контекст-пакета сообщает context.too_long, этот код больше не выдаётся. Контекст длиннее бюджета — сожмите: факты и решения одной строкой со ссылкой на раздел, пересказы уберите.",
     "skills": [
       "process/team-task",
       "process/task-context"
@@ -1086,6 +1086,46 @@
     "hint": "Задача плана лежит не в tasks/ папки своего плана. Перенесите файл командой из suggested_fixes (mv … && todoc sync --apply); если план ещё файл — сначала todoc folderize. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
       "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.subject_unresolved": {
+    "hint": "Id из поля subject (или plan) контекст-пакета не находится: нужен id документа (doc:<путь>, проект — doc:projects/<P>/HOME.md, раздел — doc:<путь>#<заголовок>) или записи (task:…, change:…, work_queue:…#<этап>); значение — в location.value. Исправьте id или пересоберите черновик: todoc context --for <id> --write --preview. Писатели не блокируются, но гейт требует 0 таких ошибок.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.placeholder": {
+    "hint": "В контекст-пакете остались подсказки бланка «<!-- ЗАПОЛНИ: … -->» (строки — в location.lines). Заполните раздел по подсказке или напишите «нет»/«ничего», затем удалите подсказку и выполните todoc sync --apply <путь>. Получатель не должен читать подсказки вместо фактов.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.too_long": {
+    "hint": "Контекст-пакет длиннее своего бюджета (поле budget, по умолчанию 8000 символов текста; цифры — в location). Получатель читает пакет целиком: оставьте факты и решения одной строкой со ссылкой на раздел или id, пересказы и подробности уберите в «Не включено» со ссылкой. Синоним прежнего кода — planning.context_too_long.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
+  "context.anchor_unhashed": {
+    "hint": "Якорь derived_from контекст-пакета без @sha256:<хэш> (список — в location.anchors): stale не сможет сказать, что источник изменился. Возьмите якорь целиком командой todoc stale --anchor <путь>#<раздел> и замените строку в шапке.",
+    "skills": [
+      "process/context/context-verify",
+      "process/context/context-write"
     ],
     "docs": [
       "doc:state-validation"
