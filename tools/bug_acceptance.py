@@ -1354,7 +1354,7 @@ def probe_registry() -> list[Probe]:
               probe_bug_125),
         Probe("BUG-127", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
               probe_bug_127),
-        Probe("BUG-129", "projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md", "any",
+        Probe("BUG-129", "projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md", "any",
               probe_bug_129),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),

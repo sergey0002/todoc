@@ -1,14 +1,14 @@
 ---
-id: doc:projects/todoc/bugs/bug-129-link-line-drift-after-multiline-code-span.md
+id: doc:projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md
 title: "BUG-129: строка ссылки отстаёт после код-спана с переносом строки — docs move отказывает move.link_unsupported"
 doc_type: bug_report
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 severity: "minor"
 agent_impact: "friction"
 tokens_extra_est: 2000
-status: "open"
+status: fixed
 tags: ["bugs", "bug-report", "move", "markdown", "links"]
 ---
 
@@ -35,7 +35,7 @@ tags: ["bugs", "bug-report", "move", "markdown", "links"]
    ```
    a `x
    y` b
-   [c](d.md)
+   [c](../d.md)
    ```
    `parse_markdown(text).links[0].line == 2` (на деле строка 3); `editable_link_spans(text)[0].destination_start is None`.
 2. В демо (после исправления BUG-127):
@@ -57,7 +57,7 @@ tags: ["bugs", "bug-report", "move", "markdown", "links"]
 ## Доказательства
 
 ```
-$ python -c "from todoc.adapters.formats.markdown import parse_markdown; print(parse_markdown('a \`x\ny\` b\n[c](d.md)\n').links[0].line)"
+$ python -c "from todoc.adapters.formats.markdown import parse_markdown; print(parse_markdown('a \`x\ny\` b\n[c](../d.md)\n').links[0].line)"
 2
 ```
 
@@ -81,3 +81,5 @@ $ python -c "from todoc.adapters.formats.markdown import parse_markdown; print(p
 Найдено репетицией флоу `team-task` на BUG-127: исправление BUG-127 сняло отказ
 `move.wikilink_ambiguous`, и за ним открылся этот отказ. Перенос `constitution.md` (другой
 двойник) после исправления BUG-127 проходит предпросмотр.
+- 2026-12-09 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-129) → `fixed` (link line=3 (real 3) destination_start=14); перенесён в `bugs/archive/` (`--close-fixed --apply`).
+- 2026-12-08 — исправлено (коммит `50da4ae`): `_code_span_newlines` (`src/todoc/adapters/formats/markdown.py`) считает переводы строки внутри код-спанов по исходнику абзаца, `_token_links` прибавляет их к строке; при расхождении числа код-спанов с токенами markdown-it поправка не угадывается. `PARSER_VERSION` → `todoc-0.2.1-code-span-lines` (кэш разбора пересобирается). Перенос `agent-contract.md` в демо проходит предпросмотр (`ok: true`, 20 файлов).

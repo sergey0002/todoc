@@ -24,7 +24,7 @@ tags: ["plan", "bug-fix", "team-task", "pilot"]
 
 1. Перенос документа `a.md` с двойником `a.json` и вики-ссылкой `[[a]]` проходит; ссылка не меняется (тест).
 2. Два Markdown-файла `a.md` — по-прежнему `move.wikilink_ambiguous`; текст ошибки называет файл со ссылкой, ссылку и кандидатов (тест).
-3. В демо `TODOC_PROJECT=todoc todoc docs move --root demo --from projects/todoc/constitution/constitution.md --to projects/todoc/notes/constitution.md --preview` → `ok: true` (до исправления — `move.wikilink_ambiguous`). Перенос `agent-contract.md` упирается в отдельный [BUG-129](../../bugs/bug-129-link-line-drift-after-multiline-code-span.md) — см. §8.
+3. В демо `TODOC_PROJECT=todoc todoc docs move --root demo --from projects/todoc/constitution/constitution.md --to projects/todoc/notes/constitution.md --preview` → `ok: true` (до исправления — `move.wikilink_ambiguous`). Перенос `agent-contract.md` упирается в отдельный [BUG-129](../../bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md) — см. §8.
 
 ## 2. Вне скоупа
 
@@ -84,5 +84,5 @@ tags: ["plan", "bug-fix", "team-task", "pilot"]
 
 - `2026-12-08` — план написан ролью `planner` в репетиции `team-task` (волна 18, задача 9).
 - `2026-12-08` — аудит: CONCERNS ([отчёт](audits/2026-12-08-audit.md)); человек на `q-audit`: «Исполнять [Рекомендуется]». Planner учёл оба замечания: двойник в тесте — формы `document:<stem>`, в шаге 3 — команда покрытия (план и запись задачи).
-- `2026-12-08` — `implement` (coder): шаги 1–3 выполнены (красная фаза: 3 failed; зелёная: 42 passed). Отклонение на шаге 3: предпросмотр переноса `agent-contract.md` после исправления дал `move.link_unsupported` — в `HOME.md:168` ссылка стоит после код-спана с переносом строки, парсер занижает её строку на 1. Это отдельный дефект, заведён [BUG-129](../../bugs/bug-129-link-line-drift-after-multiline-code-span.md), вне скоупа; проверка шага 3 и критерий 3 перенесены на двойник `constitution` (`ok: true`, до исправления — `move.wikilink_ambiguous`). В тест двойника добавлена посторонняя `[[b]]` — покрывает пропуск чужой вики-ссылки в `rewrite_links`.
+- `2026-12-08` — `implement` (coder): шаги 1–3 выполнены (красная фаза: 3 failed; зелёная: 42 passed). Отклонение на шаге 3: предпросмотр переноса `agent-contract.md` после исправления дал `move.link_unsupported` — в `HOME.md:168` ссылка стоит после код-спана с переносом строки, парсер занижает её строку на 1. Это отдельный дефект, заведён [BUG-129](../../bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md), вне скоупа; проверка шага 3 и критерий 3 перенесены на двойник `constitution` (`ok: true`, до исправления — `move.wikilink_ambiguous`). В тест двойника добавлена посторонняя `[[b]]` — покрывает пропуск чужой вики-ссылки в `rewrite_links`.
 - `2026-12-08` — приёмка: владелец ответил «да» — очередь `work_queue:todoc-team-task-bug-127` закрыта (`done`, подтверждение `human:owner`), статус плана `done`. BUG-127 закрыт пробой `tools/bug_acceptance.py` и перенесён в `bugs/archive/`.
