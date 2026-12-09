@@ -2022,7 +2022,7 @@ subject <id>` (совпадение с элементом списка пров�
 
 ### Задача 18. Контекст-пакет: дешёвая модель собирает, дорогая получает (П26, волна 19)
 
-- [ ] Схема `task_context` v2: `subject`, `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`; `plan`
+- [x] Схема `task_context` v2: `subject`, `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`; `plan`
       остаётся; бланк v2 (§4.20 п. 2), промпты CRUD; перевод `plan/bug-127-wikilink-twin/context.md`.
 - [ ] Папка `contexts` (`allowed_doc_types: [task_context]`), зарезервированное имя; `init` знает её.
 - [ ] Проверки `context.subject_unresolved`, `context.placeholder`, `context.too_long`, `context.anchor_unhashed`

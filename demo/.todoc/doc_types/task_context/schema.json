@@ -1,15 +1,102 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "task_context metadata",
+  "title": "task_context metadata (v2)",
   "type": "object",
-  "required": [
-    "plan"
+  "anyOf": [
+    {
+      "required": [
+        "plan"
+      ]
+    },
+    {
+      "required": [
+        "subject"
+      ]
+    }
   ],
   "properties": {
     "plan": {
       "type": "string",
       "pattern": "^doc:",
-      "description": "Id главного файла плана, к которому относится контекст (doc:<путь>)."
+      "description": "Id главного файла плана для пакета в папке плана (doc:<путь>); совместимость с волной 18."
+    },
+    "subject": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "К чему прикреплён пакет: id документов (doc:…, проект — doc:projects/<P>/HOME.md) или записей (task:…, change:…, work_queue:…#<этап>). Каждый id должен находиться (context.subject_unresolved)."
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "task",
+        "review",
+        "research",
+        "onboarding",
+        "handoff"
+      ],
+      "description": "Зачем собран пакет; одна цель — один пакет."
+    },
+    "prepared_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Имя роли из harness/agents/ (agent_role) или human."
+        },
+        "model_class": {
+          "type": "string",
+          "enum": [
+            "smart",
+            "cheap",
+            "free"
+          ],
+          "description": "Класс модели, как в agent_role."
+        }
+      },
+      "description": "Кто собрал: роль и класс модели (обычно context-manager, cheap)."
+    },
+    "prepared_for": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Имя роли из harness/agents/ (agent_role) или human."
+        },
+        "model_class": {
+          "type": "string",
+          "enum": [
+            "smart",
+            "cheap",
+            "free"
+          ],
+          "description": "Класс модели, как в agent_role."
+        }
+      },
+      "description": "Для кого: роль и класс модели получателя."
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 500,
+      "description": "Бюджет текста в символах; по умолчанию 8000 (context.too_long)."
+    },
+    "as_of": {
+      "type": "string",
+      "minLength": 1,
+      "description": "generation_id индекса на момент сборки (todoc context --for пишет сам)."
     },
     "derived_from": {
       "type": "array",
@@ -17,7 +104,7 @@
         "type": "string",
         "minLength": 1
       },
-      "description": "Якоря на разделы исследований (<путь>#<раздел>@sha256:…): изменился раздел — stale помечает контекст."
+      "description": "Якоря источников (<путь>#section:<раздел>@sha256:… или <путь>#/указатель@sha256:…): изменился источник — stale помечает пакет; якорь без @sha256: — context.anchor_unhashed."
     }
   }
 }

@@ -26,20 +26,55 @@ def _template_sections(type_id: str) -> list[str]:
     return re.findall(r"^## .+$", text, re.M)
 
 
+#: Template v2 of ``task_context`` (spec §4.20 item 2): eleven sections, most important first.
+CONTEXT_SECTIONS = ["## Цель и критерий готовности", "## Постановка", "## Ограничения", "## Принятые решения",
+                    "## Факты и ссылки", "## Где смотреть", "## Как проверить", "## Термины",
+                    "## Что пробовали и чего не делать", "## Не включено", "## Открытые вопросы"]
+CONTEXT_REQUIRED = ["## Цель и критерий готовности", "## Постановка", "## Ограничения", "## Принятые решения",
+                    "## Факты и ссылки", "## Где смотреть", "## Как проверить", "## Термины",
+                    "## Что пробовали и чего не делать", "## Открытые вопросы"]
+
+
 def test_task_context_type() -> None:
     descriptor = _json("doc_types/task_context/type.json")
-    sections = ["## Цель", "## Ограничения", "## Принятые решения", "## Факты и ссылки", "## Термины",
-                "## Чего не делать", "## Открытые вопросы"]
-    assert descriptor["required_sections"] == sections and _template_sections("task_context") == sections
+    assert descriptor["required_sections"] == CONTEXT_REQUIRED and _template_sections("task_context") == CONTEXT_SECTIONS
+    assert descriptor["version"] == "0.2"
     assert descriptor["allowed_statuses"] == ["active", "superseded"] and "НЕ применять" in descriptor["description"]
     assert set(descriptor["prompts"]) == PROMPT_OPS
-    schema = _json("doc_types/task_context/schema.json")
-    validator = Draft202012Validator(schema)
-    assert validator.is_valid({"plan": "doc:projects/p/plan/a/a.md", "derived_from": ["r.md#x@sha256:1"]})
-    assert not validator.is_valid({"derived_from": []})
-    assert not validator.is_valid({"plan": "plan/a/a.md"})
     rule = _doc_rule("task_context")
     assert rule["id"] == "fm-task-context" and rule["priority"] == 200
+
+
+def test_task_context_schema_v2() -> None:
+    validator = Draft202012Validator(_json("doc_types/task_context/schema.json"))
+    plan_pack = {"plan": "doc:projects/p/plan/a/a.md", "derived_from": ["r.md#x@sha256:1"]}
+    assert validator.is_valid(plan_pack)  # wave-18 package stays valid
+    full = {"subject": ["task:p-1", "doc:projects/p/HOME.md"], "purpose": "task",
+            "prepared_by": {"role": "context-manager", "model_class": "cheap"},
+            "prepared_for": {"role": "coder", "model_class": "smart"}, "budget": 6000, "as_of": "g-1",
+            "derived_from": []}
+    assert validator.is_valid(full)
+    for bad in ({"derived_from": []},  # attached to nothing
+                {"plan": "plan/a/a.md"}, {"subject": []}, {"subject": ["x"], "purpose": "chat"},
+                {**full, "prepared_by": {"role": "context-manager", "model_class": "huge"}},
+                {**full, "prepared_for": {"model_class": "smart"}}, {**full, "budget": 10}):
+        assert not validator.is_valid(bad), bad
+
+
+def test_task_context_prompts_v2() -> None:
+    for op in PROMPT_OPS:
+        text = (TODOC / "doc_types" / "task_context" / "prompts" / f"{op}.md").read_text(encoding="utf-8")
+        assert "subject" in text, op
+    create = (TODOC / "doc_types" / "task_context" / "prompts" / "create.md").read_text(encoding="utf-8")
+    assert "todoc context --for" in create and "contexts/" in create
+
+
+def test_bug_127_context_is_v2() -> None:
+    path = REPO_ROOT / "demo" / "projects" / "todoc" / "plan" / "bug-127-wikilink-twin" / "context.md"
+    text = path.read_text(encoding="utf-8")
+    assert re.findall(r"^## .+$", text, re.M) == CONTEXT_SECTIONS
+    assert 'subject: ["doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"]' in text
+    assert 'purpose: "task"' in text and "<!--" not in text
 
 
 def test_agent_role_type() -> None:

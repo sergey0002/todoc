@@ -4,19 +4,30 @@ title: "BUG-127: контекст задачи"
 doc_type: task_context
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 plan: "doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"
+subject: ["doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"]
+purpose: "task"
+prepared_by: {"role": "context-manager", "model_class": "cheap"}
+prepared_for: {"role": "coder", "model_class": "cheap"}
+budget: 8000
 derived_from: ["projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Выводы@sha256:8b7dd3ce024b87a8c8a7836bf4ddcbf28731d5133b0443bc4d0b9eaf6c020c50", "projects/todoc/plan/bug-127-wikilink-twin/research/wikilink-resolution.md#section:Код@sha256:f5561f42c65d29ded9b209a35708797935bb4863bbf184488d03ba05f522f64e", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md#section:Ожидаемое поведение@sha256:a4b8831d1419de0352401a4bcde3f34b199e83bd3b8a8bface708b54e612ef4b"]
 status: "active"
 ---
 
 # BUG-127: контекст задачи
 
-Контекст плана [bug-127-wikilink-twin](bug-127-wikilink-twin.md) для ролей команды `team-task`.
+Контекст плана [bug-127-wikilink-twin](bug-127-wikilink-twin.md) для ролей команды `team-task`: планировщик, аудитор, кодер, ревьюер, тестировщик.
 
-## Цель
+## Цель и критерий готовности
 
 `docs move` переносит документ, у которого есть одноимённая запись-двойник `records/documents/<stem>.json`, когда на документ ведут вики-ссылки по имени; ссылки не меняются (имя файла то же). Готово: `docs move --preview` для `references/agent-contract.md` → `ok: true`.
+
+## Постановка
+
+> `docs move` разрешает вики-ссылку так же, как валидатор: markdown-документ важнее одноимённой JSON-записи (или записи-двойники `records/documents/*.json` не считаются кандидатами для вики-ссылки без расширения). Перенос проходит; ссылки по имени не меняются, потому что имя файла не меняется.
+
+— bugs/archive/bug-127…md, «Ожидаемое поведение».
 
 ## Ограничения
 
@@ -33,18 +44,33 @@ status: "active"
 
 - Отказ: `move_rewrite.rewrite_links`, `len(candidates) != 1` и проверка нового индекса `!= [target]` — research/wikilink-resolution.md, «Код».
 - Валидатор неоднозначность не флагует, только наличие кандидата — там же.
-- Ожидаемое поведение из бага: Markdown важнее записи-двойника, ссылки по имени не меняются — bugs/bug-127…md, «Ожидаемое поведение».
 - Пары в демо: `agent-contract` (17 вики-ссылок), `constitution` (7), `implementation-plan` (1) — research/wikilink-resolution.md, «Воспроизведение».
+
+## Где смотреть
+
+- `src/todoc/application/validator.py` — `_wikilink_candidates`.
+- `src/todoc/application/move_rewrite.py` — `rewrite_links`.
+- `tests/unit/test_move_rewrite.py`, `tests/unit/test_move.py` — `test_reference_and_ambiguity`.
+- Задача плана — `tasks/01-markdown-over-twin.json`.
+
+## Как проверить
+
+- `.venv/bin/python -m pytest tests/unit/test_move_rewrite.py tests/unit/test_move.py -q` → все passed.
+- `TODOC_PROJECT=todoc tools/todoc docs move --root demo --from projects/todoc/constitution/constitution.md --to projects/todoc/notes/constitution.md --preview` → `ok: true`.
 
 ## Термины
 
 - Запись-двойник — JSON-запись `records/documents/<stem>.json` с тем же именем файла, что у документа.
 - Вики-ссылка по имени — `[[stem]]` без расширения и пути.
 
-## Чего не делать
+## Что пробовали и чего не делать
 
 - Не убирать `.json` из кандидатов вообще: вики-ссылка `[[x.json]]` и ссылка на запись без Markdown-пары должны работать как раньше.
 - Не менять разрешение ссылок в `validate`, `docs links`, `migrate` — вне задачи.
+
+## Не включено
+
+- История находки (перенос `agent-contract.md`, редакция 5 спеки) — в баг-репорте, «Обнаружено».
 
 ## Открытые вопросы
 
