@@ -157,8 +157,8 @@ def test_catch_up_uses_the_table_and_converts_new_reports(tmp_path, capsys):
     assert (root / f"{BUGS}/bug-alpha-renamed.md").exists()
     assert (root / f"{BUGS}/bug-beta-thing.md").exists()
     assert "[[bug-alpha-renamed]]" in _read(root, "demo/projects/todoc/plan/p.md")
-    rows = {r["legacy_id"]: r["new_id"] for r in csv.DictReader((root / mig.MAPPING).open(encoding="utf-8"))}
-    assert rows["BUG-128"] == "bug-alpha-renamed" and rows["BUG-132"] == "bug-beta-thing"
+    assert "legacy_id: BUG-132" in _read(root, f"{BUGS}/bug-beta-thing.md")
+    assert not (root / mig.MAPPING).exists()
 
 
 def test_catch_up_needs_a_mapping(tmp_path, capsys):
@@ -178,3 +178,41 @@ def test_groups_stop_at_another_kind_and_at_a_year():
         "Решения [[design-q-a]], [[design-q-b]], [[bug-x]], [[bug-y]] и [[adr-c]], [[adr-d]].")
     assert rewriter.rewrite("x.md", "см. BUG-023, 2026-12-09") == "см. [[bug-x]], 2026-12-09"
     assert rewriter.rewrite("x.py", "BUG-023…BUG-024") == "bug-x, bug-y"
+
+
+def _git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args], cwd=root,
+                          check=True, capture_output=True, text=True).stdout
+
+
+def test_catch_up_then_merge_without_rename_conflicts(tmp_path):
+    """Задача 6, шаг 2: a branch forked before the migration catches up, then merges master cleanly."""
+    root = _tree(tmp_path)
+    _git(root, "branch", "-M", "master")
+    _git(root, "checkout", "-q", "-b", "feature")
+    new_report = f"{BUGS}/bug-150-delta-thing.md"
+    (root / new_report).write_text(_bug("150", "delta-thing", body="Похож на BUG-128."), encoding="utf-8")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "feature: a numbered report")
+
+    _git(root, "checkout", "-q", "master")
+    assert mig.main(["--repo", str(root), "--apply"]) == 0
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "migration")
+    table = tmp_path / "id-migration.csv"
+    table.write_text(_git(root, "show", f"master:{mig.MAPPING}"), encoding="utf-8")
+
+    _git(root, "checkout", "-q", "feature")
+    assert mig.main(["--repo", str(root), "--catch-up", "--mapping", str(table), "--apply"]) == 0
+    assert not (root / mig.MAPPING).exists()  # the table arrives with the merge, a second copy would conflict
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "catch-up")
+    merge = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "merge", "-q",
+                            "--no-edit", "master"], cwd=root, capture_output=True, text=True)
+    assert merge.returncode == 0, merge.stdout + merge.stderr
+
+    names = sorted(p.name for p in (root / BUGS).rglob("*.md"))
+    assert names == ["bug-alpha-thing.md", "bug-beta-thing.md", "bug-delta-thing.md", "bug-gamma.md"]
+    delta = _read(root, f"{BUGS}/bug-delta-thing.md")
+    assert "legacy_id: BUG-150" in delta and "Похож на [[bug-alpha-thing]]." in delta
+    assert "<<<<<<<" not in _read(root, "demo/projects/todoc/plan/p.md")

@@ -10,7 +10,7 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3458 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3459 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
 | Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2093 (+ 74 в `.todocignore`), записей — 1424; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->

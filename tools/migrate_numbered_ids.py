@@ -26,7 +26,9 @@ Usage::
 
 ``--catch-up`` is for a branch that forked before the migration — run it BEFORE ``git merge
 origin/master``: reports from the table get the table's ids (both sides rename the same way, the merge
-sees no rename conflict); the branch's own new numbered reports drop their number the same way.
+sees no rename conflict); the branch's own new numbered reports drop their number the same way (the
+number stays in ``legacy_id``). The table itself is not written on the branch: master's copy arrives
+with the merge. Take it with ``git show origin/master:demo/projects/todoc/attachments/id-migration.csv``.
 """
 from __future__ import annotations
 
@@ -509,11 +511,9 @@ def plan(repo: Path, *, table: dict[str, str] | None = None, catch_up: bool = Fa
     return Migration(entries, moves_for(files, stems), changed, rewriter)
 
 
-def mapping_csv(entries: list[Entry], previous: str = "") -> str:
-    """The table; in catch-up the rows of the earlier migration stay and the branch's new rows follow."""
+def mapping_csv(entries: list[Entry]) -> str:
+    """The table ``legacy id → new id`` of one migration."""
     rows = {}
-    if previous:
-        rows = {row["legacy_id"]: row for row in csv.DictReader(io.StringIO(previous))}
     for e in entries:
         rows.setdefault(e.key, {"legacy_id": e.key, "new_id": e.new_id, "path": e.new_path.removeprefix(f"{DATA}/"),
                                 "project": e.project, "status": e.status,
@@ -525,16 +525,21 @@ def mapping_csv(entries: list[Entry], previous: str = "") -> str:
     return buffer.getvalue()
 
 
-def apply(repo: Path, migration: Migration, *, mapping: Path | None = None) -> None:
+def apply(repo: Path, migration: Migration, *, write_table: bool = True) -> None:
+    """Write the rewritten texts, ``git mv`` the renamed paths, write the table (not in catch-up).
+
+    In catch-up the table is master's: it arrives with the merge, and a second copy written on the
+    branch would be an add/add conflict. The branch's own new reports keep their number in ``legacy_id``.
+    """
     for rel, text in migration.changed.items():
         (repo / rel).write_text(text, encoding="utf-8")
     for old, new in sorted(migration.moves.items()):
         (repo / new).parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "mv", old, new], cwd=repo, check=True)
-    target = repo / MAPPING
-    previous = mapping.read_text(encoding="utf-8") if mapping is not None and mapping.exists() else ""
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(mapping_csv(migration.entries, previous), encoding="utf-8")
+    if write_table:
+        target = repo / MAPPING
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(mapping_csv(migration.entries), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -567,7 +572,7 @@ def main(argv: list[str] | None = None) -> int:
         print("refusing to apply: resolve the doubled numbers first (RESOLVE / FILE_DEFAULTS)", file=sys.stderr)
         return 1
     if args.apply:
-        apply(repo, migration, mapping=mapping if args.catch_up else None)
+        apply(repo, migration, write_table=not args.catch_up)
     return 0
 
 
