@@ -7,8 +7,8 @@ status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
-updated: 2026-12-07
-related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[doc:folder-config-idea]]", "[[agent-flow-queue]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[bug-080-skills-error-codes-missing-guidance]]", "[[bug-081-skills-handlers-not-extracted-from-cli]]", "[[bug-082-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
+updated: 2026-12-09
+related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[doc:folder-config-idea]]", "[[agent-flow-queue]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[bug-skills-error-codes-missing-guidance]]", "[[bug-skills-handlers-not-extracted-from-cli]]", "[[bug-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
 ---
 
 # План: скил-менеджер (общий модуль управления скилами) — план реализации
@@ -20,11 +20,11 @@ related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[
 > **Ревизия 2 (2026-11-29).** План сверен с CLI-архитектурой после рефакторинга
 > (Этапы 1–17, `docs/refactoring-cli/final-report.md` в корне репозитория).
 > Редакция 1 не исполнялась (0 из 41 шага), поэтому задачи переписаны целиком.
-> Что изменилось и почему — раздел 8; дефекты, найденные аудитом, — BUG-080,
-> BUG-081, BUG-082.
+> Что изменилось и почему — раздел 8; дефекты, найденные аудитом, — [[bug-skills-error-codes-missing-guidance]],
+> [[bug-skills-handlers-not-extracted-from-cli]], [[bug-skill-manager-plan-stale-vs-cli-architecture]].
 
 > **Ревизия 3 (2026-11-30).** Добавлена Задача 0 — каскадная выдача
-> `skills tree` (BUG-083) **до** эталонов Задачи 1, иначе эталоны заморозили
+> `skills tree` ([[bug-skills-tree-depth-hides-sections]]) **до** эталонов Задачи 1, иначе эталоны заморозили
 > бы дефект. Задача 8: `--update` переведён на трёхстороннее сравнение с
 > lock-файлом (прежний вариант молча затирал локальные правки). Добавлена
 > фаза D — эскиз развития после 0.1.0: режимы монтирования в харнесы
@@ -68,7 +68,7 @@ CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --stri
 
 | Фаза | Где | Задачи | Результат |
 |---|---|---|---|
-| A. Шов в todoc | этот репозиторий | 0–3 | Каскадная выдача `skills tree` исправлена (BUG-083); контракт `skills *` заморожен тестами; логика вынесена из `cli.py` в `application/skills.py`; guidance для кодов `skills.*` |
+| A. Шов в todoc | этот репозиторий | 0–3 | Каскадная выдача `skills tree` исправлена ([[bug-skills-tree-depth-hides-sections]]); контракт `skills *` заморожен тестами; логика вынесена из `cli.py` в `application/skills.py`; guidance для кодов `skills.*` |
 | B. Пакет | этот репозиторий, `packages/skill-manager/` (выделяемый, §4.5) | 4–11 | Пакет 0.1.0: API + standalone CLI, паритет с todoc на эталонах фазы A; копия каталога пакета проходит гейты вне репозитория |
 | C. Миграция todoc | этот репозиторий | 12–13 | todoc зависит от пакета по имени дистрибутива; `application/skills.py` — адаптер; одна копия логики |
 | D. Развитие (эскиз) | `packages/skill-manager/`; генераторы — в пакете | 14–19 | Монтирование в харнесы, роли, правила, профили включения, версии и варианты, слой evals. Детализируется отдельной ревизией после 0.1.0 |
@@ -85,7 +85,7 @@ CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --stri
   `skills tree/read/attach/import`, envelope v2, коды выхода 0–6, коды
   диагностик. Характеризационные тесты Задачи 1 проходят после Задач 3 и 12
   **без перегенерации эталонов**. Единственное намеренное изменение
-  поведения — исправление BUG-083 в Задаче 0 (смысл существующей опции
+  поведения — исправление [[bug-skills-tree-depth-hides-sections]] в Задаче 0 (смысл существующей опции
   `--depth`, новых опций нет); эталоны снимаются после него.
 - Каскад работает (Задача 0): `skills tree --depth 1` на `demo` возвращает 3
   раздела верхнего уровня с полными счётчиками (`process` 22, `docs` 2,
@@ -102,7 +102,7 @@ CLI-оболочка пакета); pytest, coverage (100 % branch), mypy --stri
 - `plan_hash` для `skills import` и `skills attach` побайтно прежний на том же
   входе: CAS-клиенты (`--if-hash`) не ломаются.
 - Каждый код `skills.*` и `attach.*`, который испускает todoc, имеет собственную
-  запись в `src/todoc/data/guidance/ru.json` (закрывает BUG-080).
+  запись в `src/todoc/data/guidance/ru.json` (закрывает [[bug-skills-error-codes-missing-guidance]]).
 - Детерминизм: tree, router, place и index — чистые функции от файлов; `place`
   возвращает ранжированных кандидатов и флаг неоднозначности, а выбор делает
   агент.
@@ -352,7 +352,7 @@ IgnorePredicate = Callable[[str], bool]              # аргумент — пу
 
 **Фаза A — шов в todoc (этот репозиторий).**
 
-### Задача 0: каскадная выдача `skills tree` — глубина сворачивает разделы (BUG-083)
+### Задача 0: каскадная выдача `skills tree` — глубина сворачивает разделы (bug-skills-tree-depth-hides-sections)
 
 > Идёт **до** Задачи 1: эталоны снимаются с исправленного поведения. Это
 > единственное намеренное изменение поведения в плане; новых опций нет.
@@ -415,9 +415,9 @@ def test_tree_depth_collapses_sections(tmp_path):
   (`process` 22, `docs` 2, `coding` 6), ни одного скила, вывод < 1 КБ;
   `--depth 2` показывает `coding/` со свёрнутыми `env/ git/ review/` и `process/superpowers/ (15) ▸`.
 - [x] **Шаг 6:** полный pytest + покрытие 100 % (`coverage report --fail-under=100`),
-  `tools/render_cli_reference.py --check`; BUG-083 → `status: fixed` с датой и коммитом,
-  `todoc sync --root demo demo/bugs/bug-083-skills-tree-depth-hides-sections.md`;
-  коммит `fix(skills): tree --depth collapses sections, cascade dispatcher (BUG-083)`.
+  `tools/render_cli_reference.py --check`; [[bug-skills-tree-depth-hides-sections]] → `status: fixed` с датой и коммитом,
+  `todoc sync --root demo demo/bugs/bug-skills-tree-depth-hides-sections.md`;
+  коммит `fix(skills): tree --depth collapses sections, cascade dispatcher (bug-skills-tree-depth-hides-sections)`.
 
 ### Задача 1: характеризационные тесты контракта `skills *`
 
@@ -529,7 +529,7 @@ def test_attach_plan_hash_formula(tmp_path):
 - [x] **Шаг 4:** полный прогон: `env PYTHONPATH=src python3 -m pytest -q` —
   0 failed; коммит `test(skills): characterization goldens for skills tree/read/attach/import`.
 
-### Задача 2: guidance для кодов `skills.*` и `attach.exists` (BUG-080)
+### Задача 2: guidance для кодов `skills.*` и `attach.exists` (bug-skills-error-codes-missing-guidance)
 
 **Файлы:**
 - Modify: `src/todoc/data/guidance/ru.json` — 10 новых ключей.
@@ -582,11 +582,11 @@ def test_every_skills_code_has_own_guidance():
   - `skills.duplicate_name` — «Имя скила должно быть уникальным во всём vault. Переименуйте один из скилов из диагностики.»
   - `attach.exists` — «Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview.»
 - [x] **Шаг 4:** тест проходит (`1 passed`); `python3 -m pytest tests/cli -q -k guidance` — 0 failed.
-- [x] **Шаг 5:** BUG-080: `status: fixed`, в «Заметках» `fixed <дата>, commit <hash>`;
-  `todoc sync --root demo demo/bugs/bug-080-skills-error-codes-missing-guidance.md`;
-  коммит `fix(guidance): catalog entries for skills.* and attach.exists (BUG-080)`.
+- [x] **Шаг 5:** [[bug-skills-error-codes-missing-guidance]]: `status: fixed`, в «Заметках» `fixed <дата>, commit <hash>`;
+  `todoc sync --root demo demo/bugs/bug-skills-error-codes-missing-guidance.md`;
+  коммит `fix(guidance): catalog entries for skills.* and attach.exists (bug-skills-error-codes-missing-guidance)`.
 
-### Задача 3: вынос use-cases `skills *` из `cli.py` в `application/skills.py` (BUG-081)
+### Задача 3: вынос use-cases `skills *` из `cli.py` в `application/skills.py` (bug-skills-handlers-not-extracted-from-cli)
 
 **Файлы:**
 - Modify: `src/todoc/application/skills.py` — добавить use-cases ниже.
@@ -689,8 +689,8 @@ def test_build_skills_tree_counts_whole_vault(tmp_path):
   → 0 failed, **эталоны не перегенерированы** (`git status tests/cli/golden` чистый).
 - [x] **Шаг 5:** полный pytest и покрытие: `env PYTHONPATH=src .venv/bin/python -m coverage run --branch --source=src/todoc -m pytest -q && .venv/bin/python -m coverage report --fail-under=100`
   → `TOTAL … 100%`; `env PYTHONPATH=src python3 tools/render_cli_reference.py --check` → exit 0.
-- [x] **Шаг 6:** BUG-081 → `status: fixed` + `todoc sync`; коммит
-  `refactor(skills): move skills use-cases out of cli.py (BUG-081)`.
+- [x] **Шаг 6:** [[bug-skills-handlers-not-extracted-from-cli]] → `status: fixed` + `todoc sync`; коммит
+  `refactor(skills): move skills use-cases out of cli.py (bug-skills-handlers-not-extracted-from-cli)`.
 
 **Фаза B — пакет `skill-manager` (`packages/skill-manager/` этого репозитория, выделяемый по §4.5).**
 
@@ -937,7 +937,7 @@ def render_tree_text(rows: Sequence[Mapping[str, Any]], counts: Mapping[str, int
 `query` входит в `title + description + "|".join(aliases) + " ".join(tags)`.
 `router(parent)` возвращает прямых детей узла: разделы
 `{"kind": "section", "path", "title", "description", "count"}` (`count`
-каскадный, BUG-008) и скилы `{"kind": "skill", "path", "name", "description", "muted"}`,
+каскадный, [[bug-skills-tree-section-count-own-only]]) и скилы `{"kind": "skill", "path", "name", "description", "muted"}`,
 без тел. Сортировка: разделы по `(order or 10**9, path)`, затем скилы по пути
 без `!`. `router(parent)` и `fold_sections(..., max_depth=1)` для одного узла
 дают одинаковые разделы — это один каскад в двух формах (API и CLI-дерево).
@@ -1711,7 +1711,7 @@ category?, applies_to_tool?}], summary{errors, warnings, info}}`).
   2026-12-01, см. §8); README содержит API,
   политику разделения, semver и строгие проверки (`--strict`).
 - Одна копия механики: тест `test_single_copy_of_skill_logic` зелёный.
-- BUG-080, BUG-081 и BUG-083 — `status: fixed` с датой и коммитом.
+- [[bug-skills-error-codes-missing-guidance]], [[bug-skills-handlers-not-extracted-from-cli]] и [[bug-skills-tree-depth-hides-sections]] — `status: fixed` с датой и коммитом.
 - Каскад на демо: `skills tree --root demo --depth 1` — 3 раздела с полными счётчиками,
   блок дерева < 1 КБ (Задача 0; полный ответ ужимается решением 5 ревизии 4 — см. §8, «Исполнение»).
 - Демо: дерево обоих vault и `validate` побайтно совпадают «до» и «после» (Задача 13).
@@ -1750,7 +1750,7 @@ category?, applies_to_tool?}], summary{errors, warnings, info}}`).
 ### Исполнение
 
 **Задача 0 — выполнена (2026-11-30).** Каскад `skills tree --depth`
-(BUG-083) — `src/todoc/cli.py`: срез (`--within`, мьют, `--query`) отделён от
+([[bug-skills-tree-depth-hides-sections]]) — `src/todoc/cli.py`: срез (`--within`, мьют, `--query`) отделён от
 глубины; `_skills_fold` считает каскадные `count` и свёрнутые разделы на
 границе глубины, `_annotate_folds` добавляет `count`/`collapsed` всем папкам
 дерева, `next_actions` — до пяти «Развернуть раздел» в порядке `order`;
@@ -1785,7 +1785,7 @@ markdown-ответ `--depth 1` — 1625 байт, JSON — 3603 байта (б�
   `{"error": {"code", "message"}}` из исключения плюс `exit`. Полный
   конверт ошибки эталонами не закреплён: общий контракт конверта проверяет
   подпроцессом `tests/cli/test_cli_contract.py`, guidance для `skills.*` и
-  `attach.exists` с тестами — Задача 2 (BUG-080).
+  `attach.exists` с тестами — Задача 2 ([[bug-skills-error-codes-missing-guidance]]).
 - **Текстовые тела.** `scrub` работает только по JSON-ключам; в выводе
   `--output table` `dataset_id` печатается строкой и делал `tree_table`
   нестабильным. Для текста добавлена замена `dataset-[0-9a-f]{8}` → `<V>`.
@@ -1796,9 +1796,9 @@ markdown-ответ `--depth 1` — 1625 байт, JSON — 3603 байта (б�
 добавлено 10 записей (`hint` дословно по шагу 3, `skills: []`,
 `docs: ["doc:state-skills-vault"]`). Тест `tests/unit/test_guidance_skills_codes.py`
 сначала упал на первом коде без записи, после правки — 1 passed. Тесты
-guidance — 9 passed. Проба `bug_acceptance.py` для BUG-080 из `manual` стала
+guidance — 9 passed. Проба `bug_acceptance.py` для [[bug-skills-error-codes-missing-guidance]] из `manual` стала
 настоящей: каталог покрывает все коды из исходников, а `skills read --path <нет>`
-отдаёт свой hint → `fixed`. BUG-080 → `fixed`.
+отдаёт свой hint → `fixed`. [[bug-skills-error-codes-missing-guidance]] → `fixed`.
 Отклонение: эталон `tests/cli/golden/skills/tree_lost_source.json` перегенерирован.
 Изменился только блок guidance: запасной hint заменён записью
 `skills.missing_front_matter`. Это и есть предмет задачи, а не регрессия.
@@ -1815,7 +1815,7 @@ use-cases `build_skills_tree`, `render_tree_text`, `read_skill`,
 envelope. `_skills_diagnostics` в validator — обёртка над `vault_diagnostics`.
 Шаг 2: 2 failed (`ImportError`, толстые обработчики). Шаг 4: 161 passed,
 `git status tests/cli/golden` чист. Шаг 5: полный pytest — 2717 passed,
-покрытие 100 % branch, `render_cli_reference.py --check` = 0. Проба BUG-081
+покрытие 100 % branch, `render_cli_reference.py --check` = 0. Проба [[bug-skills-handlers-not-extracted-from-cli]]
 стала настоящей (обработчики тонкие, use-cases есть, `skills tree` exit 0) →
 `fixed`.
 Отклонения:
@@ -2326,17 +2326,17 @@ preview, `--apply --fail-on high` → exit 5 `skills.scan_blocked`, без фл�
 
 Основание: запрос пользователя «мы слегка переделали CLI-архитектуру после
 написания плана». Редакция 1 не исполнялась (0/41 шагов), поэтому шаги
-переписаны целиком, а не дополнены. Дефект плана — BUG-082.
+переписаны целиком, а не дополнены. Дефект плана — [[bug-skill-manager-plan-stale-vs-cli-architecture]].
 
 | # | Находка в редакции 1 | Факт в коде (2026-11-29) | Что сделано в ревизии 2 |
 |---|---|---|---|
-| 1 | Нет фазы выноса: «todoc-скил-команды — тонкие обёртки» | Логика `skills *` — в `cli.py:534–935`; Этап 10 заявлял `skills_tree`, но не вынес (BUG-081) | Фаза A: Задачи 1 (эталоны) и 3 (use-cases) до появления пакета |
+| 1 | Нет фазы выноса: «todoc-скил-команды — тонкие обёртки» | Логика `skills *` — в `cli.py:534–935`; Этап 10 заявлял `skills_tree`, но не вынес ([[bug-skills-handlers-not-extracted-from-cli]]) | Фаза A: Задачи 1 (эталоны) и 3 (use-cases) до появления пакета |
 | 2 | Контракт CLI не упомянут | 69 листовых команд, envelope v2, exit 0–6, aliases, `--if-hash`/`--if-plan-hash` | §1 и §3: контракт неизменен; эталоны без перегенерации |
 | 3 | Имя — «lower-snake_case» | Стандарт и `NAME_RE` — kebab-case, ≤ 64 | §3 дословно по стандарту |
 | 4 | `attach(skill, to)` копирует любой скил | `skills attach` ставит только диспетчер из `data/agent-skill/todoc`; витрина не монтируется | Задача 9: `attach` ставит переданный потребителем пакет |
 | 5 | `install` без связи с `skills import` | `import`: `--src/--skill/--into/--vault/--preview/--adopt/--apply/--if-hash`, no-overwrite | Задача 8: семантика import дословно + аддитивный `update`; в CLI todoc не выставляется |
 | 6 | Нет plan/apply и CAS | `plan_hash = selection_key(...)` в import/attach/doctor | Задачи 1 и 12: формулы остаются в todoc, тесты формул |
-| 7 | P15 не учтён | 10 кодов `skills.*`/`attach.exists` без записи в каталоге (BUG-080) | Задача 2 |
+| 7 | P15 не учтён | 10 кодов `skills.*`/`attach.exists` без записи в каталоге ([[bug-skills-error-codes-missing-guidance]]) | Задача 2 |
 | 8 | Пакет «самодостаточен», но чем заменить зависимости — не сказано | Сканер использует `parse_markdown` (YAML-lite), `.todocignore`, `.config.json` | §4.3: порты `FrontMatterParser`, `IgnorePredicate`, `SectionMeta` |
 | 9 | `index`/`reindex` — постоянное оглавление | P1: живой скан, без индекса скилов | `render_index` — по запросу, только в standalone; в todoc не подключается |
 | 10 | Задача 8 охватывала todoc и session-mining | Правило типа plan: «один план = одна подсистема» | session-mining — во «Вне скоупа», отдельный план |
@@ -2353,7 +2353,7 @@ preview, `--apply --fail-on high` → exit 5 `skills.scan_blocked`, без фл�
 
 | # | Находка | Факт (2026-11-30) | Что сделано в ревизии 3 |
 |---|---|---|---|
-| 1 | Каскад «разделы → подраздел → скил» не работает | `--depth 1` пуст, `--depth 2` теряет `coding/` и `superpowers/`, счётчики неполные; диспетчер каскаду не учит; полный `tree` на демо — 41 400 байт JSON (BUG-083) | Задача 0 до эталонов; эталон `tree_sections` в Задаче 1; `TreeResult.folders` в Задаче 3; `fold_sections` в Задаче 6 |
+| 1 | Каскад «разделы → подраздел → скил» не работает | `--depth 1` пуст, `--depth 2` теряет `coding/` и `superpowers/`, счётчики неполные; диспетчер каскаду не учит; полный `tree` на демо — 41 400 байт JSON ([[bug-skills-tree-depth-hides-sections]]) | Задача 0 до эталонов; эталон `tree_sections` в Задаче 1; `TreeResult.folders` в Задаче 3; `fold_sections` в Задаче 6 |
 | 2 | `install --update` молча затирал локальные правки | `expected_hash` = хеш цели защищает только от гонки между plan и apply, а правку от обновления источника не отличает | Задача 8: `lock.json` и трёхстороннее сравнение `base/local/upstream`, `conflicts`, `skills.update_conflict` |
 | 3 | Ценность для Claude Code | Диспетчер отключает нативные возможности (повторное прикрепление после сжатия, `/имя`, `paths`, `context: fork`, `skills:` у субагентов, `/skill-doctor`). Нативный листинг 31 скила — около 5,2 тыс. символов описаний, дешевле нынешнего `tree` | Фаза D, Задача 14: режимы `copy/shim/dispatch`, `skillOverrides`, отчёт о бюджете листинга |
 | 4 | Роли и наборы скилов | Связь везде описана со стороны роли: Claude `skills:`, OpenCode `permission.skill` (deny скрывает скил), Copilot `agents`/`handoffs`; Kilo на новой платформе отказался от папок `skills-{mode}` | Задачи 15 (роли), 16 (правила), 17 (включение и выключение, версии, варианты) |
@@ -2464,7 +2464,7 @@ todoc не защитило бы автономный режим.
   `skills attach/import` в списке write-команд.
 - [ideas/toggleable-rules.md](../../../todoc/ideas/toggleable-rules.md) (captured) — отключаемые правила
   харнеса; переформулировать под решение 4 ревизии 4 (формат — в skill-manager) до Задачи 16.
-- [bugs/bug-083-skills-tree-depth-hides-sections.md](../../../todoc/bugs/archive/bug-083-skills-tree-depth-hides-sections.md) —
+- [bugs/bug-skills-tree-depth-hides-sections.md](../../../todoc/bugs/archive/bug-skills-tree-depth-hides-sections.md) —
   каскад `skills tree`, исправляется Задачей 0.
 - [.research/skill-management-validation-testing-landscape.md](../../.research/skill-management-validation-testing-landscape.md) —
   ресёрч конкурентов: что взять и что улучшить (основание ревизии 4).

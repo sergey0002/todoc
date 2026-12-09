@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/output/saved_plan.py",
     "loc": 133,
-    "sha256": "sha256:7e7a68c740595609a9bfcb0f0ecbda6068144e1b087a95be27c7c198e02cee35",
+    "sha256": "sha256:19b1a002d3957c6a5401cae6c52a5df6fa161e8d383f51bbd5a0f9f3159e5413",
     "public_symbols": [
       "on_emit",
       "replay_argv",
@@ -19,7 +19,7 @@
     "test_files": [
       "tests/cli/test_saved_plan.py"
     ],
-    "docstring": "Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (DESIGN-Q02, option b)."
+    "docstring": "Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (design-q-review-first-cost, option b)."
   },
   "responsibility": "Сохранённые предпросмотры: `--save-plan FILE` и последующий `todoc plan apply --plan-file FILE`.",
   "invariants": [

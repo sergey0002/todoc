@@ -4,7 +4,7 @@ title: README демо-датасета todoc
 doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [demo-readme, датасета, readme]
 ---
 
@@ -57,7 +57,7 @@ tags: [demo-readme, датасета, readme]
 ```bash
 todoc validate --root demo --all          # ожидается 0 диагностик
 todoc check --root demo                    # сводка по датасету
-todoc types list --root demo --limit 200   # 30 dir_types, 39 doc_types, 33 entity_types, 21 relation_types (`--limit 200`: по умолчанию выдача усечена до 100 — BUG-123)
+todoc types list --root demo --limit 200   # 30 dir_types, 39 doc_types, 33 entity_types, 21 relation_types (`--limit 200`: по умолчанию выдача усечена до 100 — bug-types-list-default-limit-truncates)
 todoc project list --root demo             # пять проектов
 todoc docs tree --root demo --project todoc --depth 2
 todoc docs search --root demo --project todoc --query "портабельность" --limit 3

@@ -5,7 +5,7 @@ doc_type: explanation
 status: active
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["user", "agent", "developer"]
 tags: ["explanation", "docs", "user-docs", "projects", "scope"]
@@ -61,7 +61,7 @@ tags: ["explanation", "docs", "user-docs", "projects", "scope"]
 
 Известное ограничение: не у всех команд чтения есть флаги окна (`tags list`,
 `docs links`, `docs suggest` и др.) — они работают по всему датасету или сужаются через
-`--within` (BUG-097).
+`--within` ([[bug-scope-flags-inconsistent]]).
 
 ## Связанные тексты
 

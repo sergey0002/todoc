@@ -4,9 +4,9 @@ title: "Ресёрч: системы управления, валидации и
 doc_type: research_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [research, skills, skill-manager, validation, evals, security, harness]
-related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-083-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]"]
+related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]"]
 ---
 
 # Ресёрч: системы управления, валидации и тестирования скилов агентов — стандартные механизмы сред и сторонние инструменты, что взять и что улучшить в skill-manager
@@ -44,7 +44,7 @@ Tessl, skills-ref, agnix, сканеры безопасности, раннер�
    скилах побеждает «сначала поиск, потом загрузка» (SkillPort, OpenSkills,
    наш диспетчер). OpenCode допускает группирующие папки, но листинг
    остаётся плоским; меню-каскада с описаниями разделов нет ни у кого —
-   после исправления BUG-083 это наше отличие.
+   после исправления [[bug-skills-tree-depth-hides-sections]] это наше отличие.
 5. **Валидация — три уровня:** соответствие спецификации (skills-ref,
    `claude plugin validate`), линт качества (agnix — сотни правил под многие
    харнесы, Tessl review — LLM-судья), безопасность (Cisco skill-scanner,
@@ -206,7 +206,7 @@ AST03 избыточные права, AST04 небезопасные метад
 | Версии | нет | `metadata.version` + lock (фаза D) | Claude plugins, Tessl (semver, `--bump`) |
 | Видимость / включение | `!`-мьют (переименование) | профиль (фаза D) | `skillOverrides`, Gemini enable/disable, OpenCode permission |
 | Доставка | диспетчер + `tree/read` | + режимы `copy/shim/dispatch` | SkillPort MCP, OpenSkills read |
-| Иерархическая навигация | разделы и `.config.json`, каскад сломан (BUG-083) | Задача 0 | группирующие папки OpenCode (листинг плоский), категории SkillPort |
+| Иерархическая навигация | разделы и `.config.json`, каскад сломан ([[bug-skills-tree-depth-hides-sections]]) | Задача 0 | группирующие папки OpenCode (листинг плоский), категории SkillPort |
 | Размещение нового скила | нет | `place` (Задача 10) | аналогов не найдено |
 | Тестирование | нет | слой evals без раннера (Задача 18) | skill-creator, promptfoo, skillgrade |
 | Связь с базой знаний и анализом сессий | todoc | session-mining | аналогов не найдено |
@@ -280,7 +280,7 @@ AST03 избыточные права, AST04 небезопасные метад
 **Слабые места относительно аналогов (честно):** нет поиска по внешним
 источникам (`find`), нет git-источников в `install`, нет MCP-режима, нет
 оценки качества, нет evals, YAML-lite не читает многострочные поля (скилы
-Claude Code с `description: >`), каскад сломан (BUG-083), проверено только
+Claude Code с `description: >`), каскад сломан ([[bug-skills-tree-depth-hides-sections]]), проверено только
 в Kilo.
 
 ## 10. Рекомендации к плану skill-manager (предложение, не применено)
@@ -340,7 +340,7 @@ Claude Code с `description: >`), каскад сломан (BUG-083), пров�
 ## Связанные документы
 
 - [План skill-manager](../archive/plan/skill-manager.md) — ревизия 3, фазы A–D.
-- [BUG-083](../../todoc/bugs/archive/bug-083-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
+- [bug-skills-tree-depth-hides-sections](../../todoc/bugs/archive/bug-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
 - [Идея session-mining](../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
 - [Идея toggleable-rules](../../todoc/ideas/toggleable-rules.md) — отключаемые правила харнеса.
 - [Ресёрч: самоулучшение агентов](../../session-mining/.research/self-improving-agents-and-session-mining.md) — метрики использования скилов.

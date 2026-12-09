@@ -19,11 +19,11 @@ from todoc.cli import cli
 DEMO = Path(__file__).resolve().parents[2] / "demo"
 #: Pilot subject -> its package (audits/context-pack-pilot.md).
 PILOT = {
-    "doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md":
-        "projects/todoc/plan/bug-127-wikilink-twin/context.md",
-    "task:todoc-bug-127-01-markdown-over-twin": "projects/todoc/contexts/todoc-bug-127-01-markdown-over-twin-task.md",
-    "doc:projects/todoc/bugs/bug-124-stale-result-summary-only.md":
-        "projects/todoc/contexts/bug-124-stale-result-summary-only-task.md",
+    "doc:projects/todoc/plan/wikilink-record-twin/wikilink-record-twin.md":
+        "projects/todoc/plan/wikilink-record-twin/context.md",
+    "task:todoc-wikilink-record-twin-01-markdown-over-twin": "projects/todoc/contexts/todoc-wikilink-record-twin-01-markdown-over-twin-task.md",
+    "doc:projects/todoc/bugs/bug-stale-result-summary-only.md":
+        "projects/todoc/contexts/stale-result-summary-only-task.md",
 }
 
 

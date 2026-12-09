@@ -52,7 +52,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move.json#/facts
 ## Подводные камни
 
 - Любая ошибка `validate` в датасете (даже битая ссылка) блокирует перенос — `move.baseline_invalid`; исключение — `folder.doc_type_not_allowed` (`placement.blocking_errors`, AD-24): предпросмотр показывает её предупреждением с подсказкой.
-- Цель в папке с точкой в начале имени (`.research/`) отказывает `move.path_invalid` — [BUG-132](../../bugs/bug-132-docs-move-refuses-dot-folder.md).
+- Цель в папке с точкой в начале имени (`.research/`) отказывает `move.path_invalid` — [bug-docs-move-refuses-dot-folder](../../bugs/bug-docs-move-refuses-dot-folder.md).
 - Перенос только сменой регистра — `move.case_only_rename`; смена расширения — `move.extension_mismatch`.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):

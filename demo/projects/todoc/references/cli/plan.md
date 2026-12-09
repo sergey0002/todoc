@@ -58,7 +58,7 @@ Bind ideas to a plan: covers, derived_from anchors and optional idea status (pre
 
 **Назначение:** Увидеть сквозной статус планов и идей через общие фазы и расхождения покрытия.
 
-Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).
+Read-only overview of plans and ideas: comparable phases and plan/idea coverage (bug-no-plans-ideas-implementation-overview).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
 

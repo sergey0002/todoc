@@ -167,7 +167,7 @@ def resolve_type(
     conflicts lists rule ids that tied on priority+specificity but assigned
     different types (ambiguous -> diagnostic, not silent winner).
     """
-    # BUG-001: явное объявление assign_key во front matter — высший приоритет
+    # bug-fm-doc-type-unknown: явное объявление assign_key во front matter — высший приоритет
     # (конституция P1-14): значение берётся из объявления, если ни одно правило
     # не назначает то же значение.
     explicit = None

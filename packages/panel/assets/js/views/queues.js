@@ -1,5 +1,5 @@
 /** Вид «Очереди» (W11, замена плейсхолдера): `queues list` (без окна — эмпирика
- *  BUG-097: у команды нет --project), пусто → честная заметка. Очередь правится
+ *  bug-scope-flags-inconsistent: у команды нет --project), пусто → честная заметка. Очередь правится
  *  только через очереди (semantic_write_required) — read-only показ. */
 
 import { execCommand, resultOf } from '../api.js';

@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [ideas, idea, move, refactor, links, relations, cli, перенос]
 related: ["[[entity-catalog]]", "[[doc:folder-config-idea]]", "[[doc:agent-state-idea]]", "[[todocignore]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[docs-move-implementation]]", "[[constitution.md]]"]
 ---
@@ -18,7 +18,7 @@ related: ["[[entity-catalog]]", "[[doc:folder-config-idea]]", "[[doc:agent-state
 - Идентификатор: `doc:projects/todoc/archive/ideas/docs-move.md`
 - Статус: `done` (v1 принята и закрыта по явной команде пользователя 2026-11-28; план: [docs-move-implementation](../plan/docs-move-implementation.md))
 - Аудит кода до реализации: 2026-11-28 — команды и модуля реализации тогда не было; ниже идея сверена с фактическим состоянием `src/todoc/`.
-- Аудит готовности плана: 2026-11-28 — [план пересмотрен перед исполнением](../plan/docs-move-implementation.md), найдены BUG-070–074. После аудита пользователь разрешил исполнение: v1 реализована на рабочей ветке, финальные проверки — в §8 плана. Закрытие v1 подтверждено пользователем 2026-11-28; не весь первоначальный замысел входит в v1.
+- Аудит готовности плана: 2026-11-28 — [план пересмотрен перед исполнением](../plan/docs-move-implementation.md), найдены [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]]. После аудита пользователь разрешил исполнение: v1 реализована на рабочей ветке, финальные проверки — в §8 плана. Закрытие v1 подтверждено пользователем 2026-11-28; не весь первоначальный замысел входит в v1.
 
 > **Реализованный контракт v1 после аудита:** один Markdown в существующую папку; error-free baseline (допуск старых ошибок отложен до semantic diagnostic-diff); затронутые reference/autolink/недоказуемые span — отказ, а не warning с надеждой на валидатор. Hash связывает весь корпус и конфигурацию. Re-anchor допустим только для ранее совпадавшей опоры, не подтверждает старый drift. Revert требует отдельный preview/hash и проверяет последующие изменения. Точка коммита — событие истории: сбой индекса после неё сообщает `applied: true`, exit 6, а не обещает полный откат. Multi-file rollback при исключениях не равен crash-atomic записи при kill -9. Активные затрагиваемые change-дельты и перенос SKILL.md пока отклоняются. Подробные ограничения и будущие расширения — §2/§4/§8 плана; исходное предложение ниже сохраняется как полный замысел, а не безусловная спецификация всех гарантий v1.
 
@@ -57,7 +57,7 @@ related: ["[[entity-catalog]]", "[[doc:folder-config-idea]]", "[[doc:agent-state
 | История даёт откат всей операции | `record_write` пишет событие с одним `paths[]`-элементом (`src/todoc/application/history.py:79`); `todoc revert` откатывает один путь (`src/todoc/cli.py:1141`); `change revert` — только change-сущность (`src/todoc/cli.py:1534`). | **Не реализовано:** для атомарного move нужен multi-path event и multi-path revert. |
 | Конверт `schema_version: 1` и `data.applied` | `Envelope.result` отдаёт `schema_version: 2` и `data = {meta, result}` (`src/todoc/output/envelope.py:14`, `:35`); `guidance` включается всегда. | **Уточнить формат ответа.** |
 | Код конфликта — `4` | `EXIT_ACCESS = 4`, `EXIT_CONFLICT = 5` (`src/todoc/errors.py:19`). | **Неверно:** конфликт — `5`; `4` — доступ/выход за `DATA_ROOT`. |
-| BUG-006 и BUG-007 ещё открыты | BUG-006 `fixed` (слаг транслитерируется, `src/todoc/cli.py:1670`); BUG-007 `fixed` (`docs links`, `src/todoc/cli.py:2390`). BUG-011 `open`. | **Обновить ссылки и статусы.** |
+| [[bug-cyrillic-slug-docs-new]] и [[bug-linkcheck-command-missing]] ещё открыты | [[bug-cyrillic-slug-docs-new]] `fixed` (слаг транслитерируется, `src/todoc/cli.py:1670`); [[bug-linkcheck-command-missing]] `fixed` (`docs links`, `src/todoc/cli.py:2390`). [[bug-derived-from-drift-reanchoring]] `open`. | **Обновить ссылки и статусы.** |
 
 ## Принципы
 
@@ -223,9 +223,9 @@ todoc docs move --root KB --from inbox/draft.md --to notes/caching-strategy.md \
 - [Идея: `.todocignore` — исключение посторонних файлов и папок из индексации](todocignore.md)
 - [Идея: `todoc folderize` — преобразование сущности в папку-домен](entity-to-folder.md)
 - [Идея: прямая правка и финализация `todoc sync`](direct-edit-and-git-sync.md)
-- [BUG-006: `docs new` создаёт кириллические имена файлов](../../bugs/archive/bug-006--docs-new-создаёт-кириллические-имена-файлов-из-кириллического-заголовка.md) — `fixed`
-- [BUG-007: `docs links` — инвентаризация локальных ссылок](../../bugs/archive/bug-007--linkcheck-command-missing.md) — `fixed`
-- [BUG-011: дрейф `derived_from` требует ручного ре-анкоринга](../../bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) — `open`
+- [bug-cyrillic-slug-docs-new: `docs new` создаёт кириллические имена файлов](../../bugs/archive/bug-cyrillic-slug-docs-new.md) — `fixed`
+- [bug-linkcheck-command-missing: `docs links` — инвентаризация локальных ссылок](../../bugs/archive/bug-linkcheck-command-missing.md) — `fixed`
+- [bug-derived-from-drift-reanchoring: дрейф `derived_from` требует ручного ре-анкоринга](../../bugs/archive/bug-derived-from-drift-reanchoring.md) — `open`
 
 ## Связь с выпуском единого CLI
 

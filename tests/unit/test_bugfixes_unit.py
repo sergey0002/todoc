@@ -1,4 +1,4 @@
-# tests/unit/test_bugfixes.py — регресс-тесты исправлений BUG-009/BUG-010 (unit-уровень)
+# tests/unit/test_bugfixes.py — регресс-тесты исправлений bug-suggest-score-normalized-to-max, bug-config-location-unicode-escape (unit-уровень)
 import pytest
 
 from todoc.application.folder_config import load_folder_configs, score_folder_configs
@@ -8,7 +8,7 @@ from todoc.application.write import apply_edit_ops
 from todoc.errors import ValidationError
 
 
-# --- BUG-009: score_raw в выдаче score_folder_configs --------------------------------
+# --- bug-suggest-score-normalized-to-max: score_raw в выдаче score_folder_configs --------------------------------
 
 def test_score_raw_exposes_pre_normalization_value(tmp_path):
     """Слабый сигнал при единственном кандидате: score нормирован (1.0), score_raw честен (0.3)."""
@@ -37,7 +37,7 @@ def test_score_raw_on_exact_alias_and_discarded(tmp_path):
     assert discarded and all("score_raw" in x for x in discarded)
 
 
-# --- BUG-010: локация ключа, записанного unicode-escape ------------------------------
+# --- bug-config-location-unicode-escape: локация ключа, записанного unicode-escape ------------------------------
 
 def test_key_line_finds_unicode_escaped_key():
     assert _key_line('{"\\u006frder": true}', "order") == 1
@@ -66,7 +66,7 @@ def test_folder_config_bad_order_escaped_key_has_location(tmp_path):
     assert diags[0]["location"] == {"line": 1}
 
 
-# --- BUG-004: apply_edit_ops — вставка/удаление строк --------------------------------
+# --- bug-docs-edit-line-ops: apply_edit_ops — вставка/удаление строк --------------------------------
 
 def _w(tmp_path, body="a\nb\nc\n"):
     (tmp_path / "doc.md").write_text(body, encoding="utf-8")

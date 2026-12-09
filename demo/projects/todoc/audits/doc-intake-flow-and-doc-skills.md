@@ -4,7 +4,7 @@ title: "Аудит флоу разбора документа и скилов д
 doc_type: audit_report
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [audit, docs-intake, agent-flow, skills, quality, openspec, spec-kit]
 related: ["[[agent-friendly-product-spec]]", "[[roadmap-agent-code-orientation]]"]
 ---
@@ -334,9 +334,9 @@ nobody trusts»).
 - **P2-8.** Проба команды (узел 5) не ограничена чтением. Пишущие пробы нужно делать только на копии.
   У OpenSpec то же правило: изменяющие команды — только во временной папке.
 - **P2-9.** Открытые баги бьют по флоу на объёме:
-  - BUG-096 — `docs move` около 45 секунд на файл и без пакета (узел 15);
-  - BUG-095 — `docs move` отказывает в `.research/` (строка «внешнее знание»);
-  - BUG-111 — `docs read --section` не находит заголовки с кодом (узел 5).
+  - [[bug-docs-move-slow-no-batch]] — `docs move` около 45 секунд на файл и без пакета (узел 15);
+  - [[bug-move-rejects-dot-directories]] — `docs move` отказывает в `.research/` (строка «внешнее знание»);
+  - [[bug-docs-read-section-inline-code-headings]] — `docs read --section` не находит заголовки с кодом (узел 5).
 
   Их стоит закрыть до приёма документации целиком (волна 11).
 
@@ -374,7 +374,7 @@ nobody trusts»).
 | 12 | Гайд письма, чек-лист ревью, проверка вопросом | §4.16, новый `core/guides/writing-docs.md` | 5 (гайд), 13 (вопросы в бенчмарк) |
 | 13 | Сверка с ADR и конституцией в `route` | §4.16.1 узел 8 | 5 |
 | 14 | P2-1…P2-8 | скилы, бланки, §4.16.1 | вместе с переделкой своего скила |
-| 15 | BUG-095, BUG-096, BUG-111 до приёма документации целиком | — | до 11 |
+| 15 | [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]] до приёма документации целиком | — | до 11 |
 
 2026-12-08 — действия 1–4 и 6–15 внесены в план `[[agent-friendly-product-spec]]` (П24, §4.16.1
 редакция 2, §4.3, §4.5.1, §4.7, §4.14, §4.16, задачи 4, 5, 10, 11, критерий 14) и в дорожную карту

@@ -4,7 +4,7 @@ title: "Модуль todoc.adapters.formats.jsonfmt"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
@@ -34,7 +34,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-jsonfmt.jso
 ## Инварианты
 
 - `parse_json` возвращает `(value, errors)`, ошибки — строки `код: сообщение`.
-- Глубина считается итеративно, без рекурсии (ADR-0010).
+- Глубина считается итеративно, без рекурсии ([[adr-strict-json]]).
 
 ## Подводные камни
 

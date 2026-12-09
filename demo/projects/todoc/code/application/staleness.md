@@ -4,11 +4,11 @@ title: "Модуль todoc.application.staleness"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-staleness.json#/facts@sha256:c40b35b2947218d2e3c814f28f0e4f6d6c1356ae75d99053e2670a6deafc8d3d"]
+derived_from: ["projects/todoc/records/code_modules/application-staleness.json#/facts@sha256:466a304b422a973774dc063e958f378bb46d67646e744c9a25c6c8830c6daf3f"]
 ---
 
 # Модуль `todoc.application.staleness`
@@ -33,7 +33,7 @@ derived_from: ["projects/todoc/records/code_modules/application-staleness.json#/
 - `check_all` — Every staleness diagnostic in the dataset, or for one owner path.
 - `current_hashes` — Hashes of the owner's dependencies as they are right now — what an ack records.
 - `plan_ack` — Return the new text of a markdown document with an acknowledgement recorded.
-- `anchors_for` — Anchor ``path[#fragment]@sha256:…`` of the fragment as it is now (BUG-011, D9).
+- `anchors_for` — Anchor ``path[#fragment]@sha256:…`` of the fragment as it is now ([[bug-derived-from-drift-reanchoring]], D9).
 - `plan_reanchor` — Rewrite drifted, resolvable anchors of a markdown owner to their current hashes.
 - `drifted_dependents` — Owner paths whose anchors on ``changed_path`` drift now (D10), sorted.
 - `code_drift` — ``stale --git-range``: documents that name files changed in the range but were not touched.

@@ -4,7 +4,7 @@ title: "Найти и прочитать раздел"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "search", "read"]
@@ -67,4 +67,4 @@ todoc docs read --root demo --project todoc --id doc:state-readme --fields text 
 - `edit.section_not_found` / пустой раздел — заголовок не совпал; сначала запросите
   `--fields headings`.
 - Неизвестный `--doc-type` в `docs search` даёт пустой результат с предупреждением,
-  а не ошибку (BUG-055) — сверяйтесь с `todoc types list`.
+  а не ошибку ([[bug-unknown-search-filter-silent-empty]]) — сверяйтесь с `todoc types list`.

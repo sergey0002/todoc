@@ -102,7 +102,7 @@ class ProjectInitPlan:
     files: tuple[SourceChange, ...]
     dirs: tuple[str, ...]
     plan_hash: str
-    #: BUG-087: the first project of an undeclared flat dataset switches the layout to
+    #: bug-project-init-flat-layout-hides-corpus: the first project of an undeclared flat dataset switches the layout to
     #: ``projects`` and hides everything outside ``projects/`` from the default window.
     layout_switch: dict[str, Any] | None = None
 
@@ -160,7 +160,7 @@ def apply_project_init(ctx: DatasetContext, plan: ProjectInitPlan, *, if_hash: s
                        allow_layout_switch: bool = False) -> dict[str, Any]:
     """Write the scaffold under the projects lock: one history event, then index publication.
 
-    A layout switch (BUG-087) needs explicit consent: without ``allow_layout_switch``
+    A layout switch (bug-project-init-flat-layout-hides-corpus) needs explicit consent: without ``allow_layout_switch``
     nothing is written and ``project.layout_switch`` points to ``migrate-flat``.
     """
     with directory_lock(ctx.root / ".todoc" / "locks" / "projects.lock"):

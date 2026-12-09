@@ -4,7 +4,7 @@ title: "Волна 1: Выгрузки печатаются прямо в отв
 doc_type: plan
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 status: done
 status_basis: "Да, закрыть обе (рекомендую)"
 wave: 1
@@ -58,7 +58,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 | AD-9 | новый код с подсказкой в том же коммите и тестом | Задача 1 | покрыт |
 | AD-10 | командная строка — только добавлением; форма ответов не меняется | Задача 1: опции не добавляются и не удаляются, ключи ответа прежние; меняется только допустимое место `--write` (решение владельца) | покрыт |
 | Решение владельца (запрос 9, П9c) | `--write` — только вне базы или по явному пути | Задача 1 | покрыт |
-| Найдено при сборе | открытый BUG-124 воспроизводится на `exports/rasa-glossary.md` | Задача 2: в баг-репорт — пометка и новое воспроизведение на сгенерированном описании модуля (`code/*.md`, тоже с `derived_from`) | покрыт |
+| Найдено при сборе | открытый [[bug-stale-result-summary-only]] воспроизводится на `exports/rasa-glossary.md` | Задача 2: в баг-репорт — пометка и новое воспроизведение на сгенерированном описании модуля (`code/*.md`, тоже с `derived_from`) | покрыт |
 | Найдено при сборе | руководство `core/guides/python-api-for-agents.md` обещает `derived_from` у выгрузок | Задача 2 | покрыт |
 | Найдено при сборе | требование `requirement:todoc-interop-trace-002` и сценарий дрейфа выгрузки в спеке | Задача 2 | покрыт |
 
@@ -72,8 +72,8 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 
 ## 3. Глобальные ограничения
 
-- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние (AD-10, ADR-0002).
-- Новый код диагностики — в семействе `interop.*`, запись в `src/todoc/data/guidance/ru.json` и тест в том же коммите (AD-9, ADR-0007).
+- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние (AD-10, [[adr-cli-first]]).
+- Новый код диагностики — в семействе `interop.*`, запись в `src/todoc/data/guidance/ru.json` и тест в том же коммите (AD-9, [[adr-guidance-p15]]).
 - Запись в базу — только через предпросмотр → `--apply` (`--if-hash`); писатели не запускать параллельно.
 - Покрытие ветвей изменённых модулей не ниже текущего; полный `pytest` зелёный; `validate --root demo --all` = 0; `tools/linkcheck.py` — 0 битых; `gen_code_docs all --check` и `counters --check` = 0; `stale --root demo --project todoc` = 0; `git diff --check` чист.
 - Ответ пользователю и тексты документов — по-русски; в коде — английские docstring по образцу соседей.
@@ -159,7 +159,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 - Modify: `demo/projects/todoc/user/howto/interop-export.md:10,40-45`
 - Modify: `demo/projects/core/guides/python-api-for-agents.md:196-198`
 - Modify: `demo/projects/todoc/plan/web-panel-php-js-over-cli.md:532,600,911,978`
-- Modify: `demo/projects/todoc/bugs/bug-124-stale-result-summary-only.md` (пометка + новое воспроизведение)
+- Modify: `demo/projects/todoc/bugs/bug-stale-result-summary-only.md` (пометка + новое воспроизведение)
 - Test: `tests/unit/test_demo_exports_removed.py` (новый)
 
 **Интерфейсы:**
@@ -169,7 +169,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 - [x] **Шаг 1: падающий тест** `tests/unit/test_demo_exports_removed.py`: в `demo/` нет каталогов `exports`; нет `demo/.todoc/doc_types/export`; в `document-rules.json` нет правила с `assign.doc_type == "export"`; ни один `*.md` вне `archive/` и `bugs/archive/` в `demo/projects` не содержит `doc_type: export` в front matter.
 - [x] **Шаг 2: тест падает** — `.venv/bin/python -m pytest tests/unit/test_demo_exports_removed.py -q` → FAIL.
 - [x] **Шаг 3: удалить файлы** (`git rm`), правило `fm-export` и тип; затем `TODOC_PROJECT=todoc tools/todoc sync --apply --root demo --project todoc <удалённые пути> --output json` (и `--project shop-demo` для своих путей) — `ok: true`.
-- [x] **Шаг 4: переписать тексты** по таблице «Дельты живых документов» (§4): ссылки на удалённые файлы убрать; фразы о `exports/`, `doc_type: export`, `derived_from` выгрузок — заменить описанием задачи 1. В BUG-124 добавить абзац «2026-12-08: выгрузки удалены волной 1; воспроизведение — на `code/application/interop.md` (тоже `derived_from`)» и проверить, что `stale` по нему даёт ту же асимметрию; исходные строки бага не переписывать. Строки журналов прошлых планов не трогать. После правок — `sync --apply` по списку файлов.
+- [x] **Шаг 4: переписать тексты** по таблице «Дельты живых документов» (§4): ссылки на удалённые файлы убрать; фразы о `exports/`, `doc_type: export`, `derived_from` выгрузок — заменить описанием задачи 1. В [[bug-stale-result-summary-only]] добавить абзац «2026-12-08: выгрузки удалены волной 1; воспроизведение — на `code/application/interop.md` (тоже `derived_from`)» и проверить, что `stale` по нему даёт ту же асимметрию; исходные строки бага не переписывать. Строки журналов прошлых планов не трогать. После правок — `sync --apply` по списку файлов.
 - [x] **Шаг 5: проверки**
   Run: `.venv/bin/python -m pytest tests/unit/test_demo_exports_removed.py -q`; `tools/todoc validate --root demo --all --output json`; `.venv/bin/python tools/linkcheck.py`; `rg -n "exports/" demo/projects --glob '!**/archive/**' --glob '!**/.todoc/**'`
   Expected: PASS; 0 диагностик; 0 битых; `rg` находит только строки журналов прошлых планов и исследование `.research/agent-friendly-product-spec-formats.md` (там `exports` — внешние форматы, не папка базы).
@@ -207,7 +207,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 |---|---|---|---|
 | Внешние сценарии пишут `--write exports/…` относительно корня | С×С | понятный отказ `interop.write_inside_dataset` с подсказкой; howto и справочник обновлены в той же волне | исполнитель задачи 1 |
 | Относительный путь `--write` теперь считается от текущего каталога, а не от корня | С×Н | тест с `cwd` внутри базы → отказ; help и howto говорят «путь от текущего каталога» | исполнитель задачи 1 |
-| BUG-124 теряет пример воспроизведения | Н×С | новое воспроизведение на `code/*.md` в задаче 2 | исполнитель задачи 2 |
+| [[bug-stale-result-summary-only]] теряет пример воспроизведения | Н×С | новое воспроизведение на `code/*.md` в задаче 2 | исполнитель задачи 2 |
 | Удаление типа ломает документ, который где-то ещё объявляет `doc_type: export` | Н×С | тест задачи 2 и `validate --all` = 0 | исполнитель задачи 2 |
 | Перегенерация задевает чужие справочники | Н×Н | `--check` до и после; дифф только в interop и счётчиках | исполнитель задачи 3 |
 
@@ -220,7 +220,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
   правки — заменено на справочники `references/` и `docs flow render --write`; (3) сценарий спеки «дрейф
   экспорта» заменён двумя сценариями (отказ внутри базы и запись вне базы), а не просто удалён — у
   требования с кодом ошибки должен быть сценарий отказа (П24); (4) путь `--write`, указывающий на каталог,
-  отклоняется `usage.error`. BUG-124 воспроизведён на `code/application/interop.md`.
+  отклоняется `usage.error`. [[bug-stale-result-summary-only]] воспроизведён на `code/application/interop.md`.
 - `2026-12-08` — задача 3 исполнена, волна 1 закрыта (статус плана — по фразе владельца). Отклонения: (1) генератор фактов
   append-only — записи `diagnostic_code` двух убранных кодов не удаляются, а получают `facts.removed: true` и
   выпадают из справочника `references/diagnostics.md`; (2) факты шести модулей изменились (`loc`, тесты), их описания

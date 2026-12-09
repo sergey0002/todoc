@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/typing_system/resolver.py",
     "loc": 196,
-    "sha256": "sha256:b80e40d9b386731e512497de5a9c5325dbd3bca576237723f8c8a775c29d2e56",
+    "sha256": "sha256:126eb28d212093b75de9be735011a7396b91f54c445a97cbe01f39df212de2ba",
     "public_symbols": [
       "RuleMatch",
       "glob_match",

@@ -34,7 +34,7 @@ todoc --root demo docs search --project todoc --doc-type bug_report --scope all 
   репорт не в `triaged`.
 - Закрытый репорт переносится в `bugs/archive/`; автозакрытие по пробе —
   `tools/bug_acceptance.py --close-fixed --apply` ([контракт агента](../references/agent-contract.md)).
-- Дизайн-вопросы (`DESIGN-Q01`, `DESIGN-Q02`) — тоже репорты в `bugs/archive/`; решения по ним —
+- Дизайн-вопросы (`design-q-terminal-status-guard`, `design-q-review-first-cost`) — тоже репорты в `bugs/archive/`; решения по ним —
   в ADR.
 - Число открытых и закрытых — в счётчиках [HOME](../HOME.md).
 

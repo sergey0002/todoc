@@ -32,9 +32,9 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 Унаследованные правила (выше хребта):
 - `AGENTS.md` и конституция `doc:constitution` (`projects/todoc/constitution/constitution.md`);
-- ADR-0001 (файлы — истина, индекс — производная), ADR-0002 (CLI-first), ADR-0003 (review-first
-  и CAS), ADR-0005 (офлайн и детерминизм), ADR-0007 (подсказки `guidance`), ADR-0008 (без LSP:
-  факты — стандартный `ast`), ADR-0009 (схемы записей), ADR-0011 (ссылки из токенов парсера);
+- [[adr-files-are-truth]] (файлы — истина, индекс — производная), [[adr-cli-first]] (CLI-first), [[adr-review-first-cas]] (review-first
+  и CAS), [[adr-offline-deterministic-core]] (офлайн и детерминизм), [[adr-guidance-p15]] (подсказки `guidance`), [[adr-no-lsp]] (без LSP:
+  факты — стандартный `ast`), [[adr-record-schemas]] (схемы записей), [[adr-token-links]] (ссылки из токенов парсера);
 - решения владельца П1–П15, В1–В4 плана и «гейт всегда зелёный, без профилей».
 
 Живые соглашения кода, которые хребет ратифицирует (проверено 2026-12-07):
@@ -103,7 +103,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - **Binds:** задачи 2, 3; идея драйверов хранилища; идея битемпоральных часов
 - **Prevents:** граф кода в отдельном файле или таблице одного драйвера; рёбра из фактов, вписанные в `relations` записи и устаревающие при каждой генерации
 - **Rule:** ребро с `fact_source` материализуется только в пересобираемом индексе — сейчас в общем коде сборки (`src/todoc/application/registry.py`), после идеи драйверов — за её портом индекса, а не в одном драйвере; `index rebuild` воспроизводит его байт в байт; в `relations` записи — только ручные рёбра
-- **Why:** ADR-0001 и принцип «без новых хранилищ» (§4.1 п. 8)
+- **Why:** [[adr-files-are-truth]] и принцип «без новых хранилищ» (§4.1 п. 8)
 
 ### AD-6 — `rev` живёт в требовании, ссылки на требование несут `rev`
 - **Binds:** задачи 3, 4, 7, 8
@@ -125,15 +125,15 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 
 ### AD-9 — Новые коды диагностик — в своих семействах и с подсказкой в том же коммите
 - **Binds:** задачи 1, 4, 5, 11; идея английского профиля подсказок
-- **Prevents:** две волны заводят `map.module_no_owner` и `code.module_unowned` для одного нарушения; код без `guidance` проваливает ADR-0007
+- **Prevents:** две волны заводят `map.module_no_owner` и `code.module_unowned` для одного нарушения; код без `guidance` проваливает [[adr-guidance-p15]]
 - **Rule:** семейства — `map.*` (полнота карты), `process.*` (полнота процессов), `glossary.*`, `state.*`, `requirement.*`, `architecture.*`, `planning.*`, `folder.*`, `agent_flow.*` (AD-25); каждый новый код получает запись в `src/todoc/data/guidance/ru.json` в том же коммите и тест «у каждого кода семейства есть подсказка» (по образцу `tests/unit/test_guidance_project_codes.py`); уровень правил M1–M19 — `error`, включение — только при 0 нарушений во всех проектах с картой кода (AD-12)
-- **Why:** ADR-0007; решение П5 «одно правило для всех, без профилей»
+- **Why:** [[adr-guidance-p15]]; решение П5 «одно правило для всех, без профилей»
 
 ### AD-10 — Командная строка меняется только добавлением опций
 - **Binds:** задача 3; веб-панель; скил `todoc-navigate`
 - **Prevents:** новая команда или новый ключ конверта ломает панель и рецепты Q1–Q16
 - **Rule:** новых команд нет; добавляются опции `--edge-type`, `--direction`, `--from-path`, `--project`, вложенные `--fields`; ключи конверта (`data.meta`, `data.result`, `diagnostics`, `next_actions`, `guidance`) и форма существующих ответов не меняются; без новых опций ответ байт в байт прежний
-- **Why:** ADR-0002, решение П6 «навигация — CLI»
+- **Why:** [[adr-cli-first]], решение П6 «навигация — CLI»
 
 ### AD-11 — В `state` попадает только доказанное; недоказанное — в `notes/`
 - **Binds:** задачи 6, 8, 10; движок `change`; тип `note`
@@ -242,10 +242,10 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 | Тема | Соглашение |
 |---|---|
 | Имена полей и типов | нижний `snake_case`, поле объявляется в схеме типа [ADOPTED] |
-| Запись | предпросмотр → `--apply --if-hash` или прямая правка + `todoc sync` (ADR-0003) |
+| Запись | предпросмотр → `--apply --if-hash` или прямая правка + `todoc sync` ([[adr-review-first-cas]]) |
 | Мультипроект | правила и рецепты одинаковы в `core`, `todoc`, пакетах и `shop-demo`; без кода правила выполняются тривиально |
 | Совместимость | старые записи читаются без миграции; поле `acceptance` требования уходит только вместе с появлением маркеров теста (задача 7) |
-| Зависимости | новых нет; факты — стандартный `ast` (ADR-0005, ADR-0008) |
+| Зависимости | новых нет; факты — стандартный `ast` ([[adr-offline-deterministic-core]], [[adr-no-lsp]]) |
 
 ## Иерархия авторитета
 
@@ -289,5 +289,5 @@ AD-4 (§4.5.1 и §4.6: `implemented_by` у требования, `source_types`
 - План: [agent-friendly-product-spec](../plan/agent-friendly-product-spec.md); поглощённый план — [code-documentation-sdd](../plan/code-documentation-sdd.md).
 - Исследование форматов: [agent-friendly-product-spec-formats](../.research/agent-friendly-product-spec-formats.md).
 - Соседние работы: [отключаемые правила](../plan/toggleable-rules-implementation.md), [веб-панель](../plan/web-panel-php-js-over-cli.md), [драйверы хранилища](../ideas/sqlite-storage-drivers.md), [битемпоральные часы](../ideas/bitemporal-clocks.md), [английский профиль подсказок](../ideas/cli-guidance-profiles-en.md).
-- Архитектура: [arc42](arc42.md), [ADR-0001](../adr/0001-files-are-truth.md), [ADR-0007](../adr/0007-guidance-p15.md), [ADR-0008](../adr/0008-no-lsp.md).
+- Архитектура: [arc42](arc42.md), [adr-files-are-truth](../adr/adr-files-are-truth.md), [adr-guidance-p15](../adr/adr-guidance-p15.md), [adr-no-lsp](../adr/adr-no-lsp.md).
 - Следующий шаг: скил `bmad-slice-roadmap` — нарезка волн из задач 0–11.

@@ -4,11 +4,11 @@ title: "Модуль todoc.typing_system.resolver"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:37b4e4c0916668499ec33e97471bde9b8581862f8b4e2af7e88cef811e3d902f"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#/facts@sha256:0a74b421086864fc78eec9b3b21f306a4e635e8586c002875f50ffae58926011"]
 ---
 
 # Модуль `todoc.typing_system.resolver`

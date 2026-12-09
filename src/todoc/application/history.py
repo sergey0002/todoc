@@ -175,7 +175,7 @@ def content_at(root: Path, rev: str | None, rel_path: str, backend: Any | None =
 
     Хранится только образ «до», поэтому содержимое на ревизии R — это образ «до» первого
     изменения после R, либо текущий файл, если изменений после R не было. Если R записала
-    хэш ``after``, ответ сверяется с ним (BUG-104): снимок с этим хэшем берётся сразу, а
+    хэш ``after``, ответ сверяется с ним (bug-show-diff-wrong-version-for-sync-revisions): снимок с этим хэшем берётся сразу, а
     несовпадающая версия даёт ``not_recorded`` — после прямой правки и ``sync`` образа
     «до» нет, и подставлять соседнюю версию нельзя.
     """
@@ -191,7 +191,7 @@ def content_at(root: Path, rev: str | None, rel_path: str, backend: Any | None =
                      if isinstance(item, dict) and item.get("path") == rel_path), None)
 
     def checked(data: bytes) -> tuple[bytes | None, str]:
-        # BUG-104: the content found must be the state the revision recorded; another
+        # bug-show-diff-wrong-version-for-sync-revisions: the content found must be the state the revision recorded; another
         # version under the asked revision is worse than an honest «not recorded».
         if expected and _content_hash(data) != expected:
             return None, "not_recorded"
@@ -482,7 +482,7 @@ def revert_plan(root: Path, rev: str | None, rel_path: str, backend: Any | None 
     after, after_status = content_at(root, rev, rel_path, backend, store=store)
     at_rev = _content_hash(after) if after is not None else ""
     # not_recorded: the file changed after `rev` by edits the journal could not image
-    # (BUG-104) — later edits exist, so the revert overwrites them.
+    # (bug-show-diff-wrong-version-for-sync-revisions) — later edits exist, so the revert overwrites them.
     conflict = (bool(at_rev) and current != at_rev) or after_status == "not_recorded"
     return {"path": rel_path, "rev": rev, "status": "ok", "content": text,
             "current_hash": current, "new_hash": _content_hash(text.encode("utf-8")),

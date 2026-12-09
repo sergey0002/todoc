@@ -163,13 +163,13 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 ## 3. Глобальные ограничения
 
-- Файлы — истина, индекс — производная (ADR-0001). Факты пишет только `gen_code_docs.py`, смысл —
+- Файлы — истина, индекс — производная ([[adr-files-are-truth]]). Факты пишет только `gen_code_docs.py`, смысл —
   только агент или человек. Генератор не трогает ручные поля и наоборот.
 - Запись — review-first (предпросмотр → `--apply --if-hash`) или прямая правка + `sync`.
 - **Гейт всегда зелёный, без временных профилей.** Каждая проверка входит одним коммитом с
   контентом, уже приведённым к ней. Правила полноты M1–M19 включаются по одному, когда нарушений
   0 во всех проектах с картой кода (П9).
-- Новых зависимостей нет (AST — стандартный `ast`); офлайн и детерминизм (ADR-0005).
+- Новых зависимостей нет (AST — стандартный `ast`); офлайн и детерминизм ([[adr-offline-deterministic-core]]).
 - Архивация и терминальные статусы — только по фразе владельца.
 - Документ в `state` правится только по факту кода: из аудита или применённой дельты `change`.
 
@@ -354,9 +354,9 @@ found_in: "doc:projects/todoc/audits/state-verification-2026-12.md"
 
 Перенос шёл через `docs move` (ссылки переписаны); `agent-contract.md` перенесён вручную с
 переписыванием относительных ссылок — `docs move` отказал `move.wikilink_ambiguous` из-за
-одноимённой записи `records/documents/agent-contract.json` (BUG-127). Тип `note` раньше носили и
+одноимённой записи `records/documents/agent-contract.json` ([[bug-docs-move-wikilink-ambiguous-record-twin]]). Тип `note` раньше носили и
 файлы `change open`: теперь у них свои типы `change_proposal` / `change_tasks` (движок и демо),
-заодно закрыт BUG-113 (полные метаданные `id`/`lang`/`created`/`updated`).
+заодно закрыт [[bug-change-open-archive-schema-violating-files]] (полные метаданные `id`/`lang`/`created`/`updated`).
 
 ADR остаются в `adr/`: решения — история с `supersedes`, а не факт AS-IS. Пользовательские
 документы `user/` описывают использование; их примеры проверяет doctest-харнесс.
@@ -664,7 +664,7 @@ relations:
 |---|---|---|
 | `--edge-type a\|b`, `--direction in\|out\|both` | `relations tree`, `relations graph` | Q2, Q7, Q8: только нужные рёбра и сторона |
 | `--from-path <файл кода>` | `relations tree` | Q8–Q9: вход по пути `src/…` → запись `code_module` |
-| `--project` | `status`, `relations tree` (сейчас только `TODOC_PROJECT`) | единообразие окна — баг-репорт BUG-126 |
+| `--project` | `status`, `relations tree` (сейчас только `TODOC_PROJECT`) | единообразие окна — баг-репорт про `--project` (номер 126 так и не был заведён; заводится по слагу) |
 | `--fields` с вложенными путями (`facts.symbols`) | `records read` (сейчас опции нет) | Q3–Q5 без полной записи |
 | `next_actions` с argv `pytest …` | `relations tree --entity-type test_suite` | Q9 |
 
@@ -1012,8 +1012,8 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
 - Каждое требование и решение `route` сверяет с действующими ADR и конституцией; противоречие —
   вопрос шага 12, молча ничего не сохраняется (у Spec Kit противоречие конституции — всегда CRITICAL).
 - Пишущая проба — только на копии базы; в самой базе разбор только читает до шага `route`.
-- До приёма документации целиком (волна 11) закрыты BUG-095 (`docs move` в `.research/`), BUG-096
-  (`docs move` ~45 с на файл) и BUG-111 (`docs read --section` с кодом в заголовке).
+- До приёма документации целиком (волна 11) закрыты [[bug-move-rejects-dot-directories]] (`docs move` в `.research/`), [[bug-docs-move-slow-no-batch]]
+  (`docs move` ~45 с на файл) и [[bug-docs-read-section-inline-code-headings]] (`docs read --section` с кодом в заголовке).
 
 **Вопрос агента:**
 
@@ -1597,7 +1597,7 @@ test}`, `steps[] {text, verify, expected}`. Наличие полей — схе
 `## Где смотреть` (файлы, символы `code:`, записи), `## Как проверить` (команды), `## Термины`,
 `## Что пробовали и чего не делать`, `## Не включено`, `## Открытые вопросы`. Обязательные — семь
 прежних (разделы «Цель» и «Чего не делать» переименованы) и «Постановка», «Где смотреть», «Как
-проверить»; единственный существующий пакет (`plan/bug-127-wikilink-twin/context.md`) переводится
+проверить»; единственный существующий пакет (`plan/wikilink-record-twin/context.md`) переводится
 в том же коммите.
 
 **3. Место.** В папке плана — `context.md`, как сейчас. Остальное — `projects/<P>/contexts/<slug>.md`:
@@ -1750,8 +1750,8 @@ subject <id>` (совпадение с элементом списка пров�
   - `relation.endpoint_invalid`, `relation.condition_failed`;
   - `relations tree --edge-type --direction --from-path` и `--project`;
   - вложенные `--fields` у `records read`.
-- [ ] Реестр связей v2 (§4.6); индексатор; опции CLI (§4.10); BUG-126 на `--project` и его
-      закрытие.
+- [ ] Реестр связей v2 (§4.6); индексатор; опции CLI (§4.10); баг-репорт про `--project` у `status` и `relations tree`
+      (номер 126 не был заведён) и его закрытие.
 - [ ] `covers:` планов и изменений — рёбра; дописать `covers` там, где его нет.
 - [ ] Универсальные связи (§4.6.1, П21): цель записи — запись или документ, блок `relations:` в шапке
       документа, известные id = записи ∪ документы, концы `doc:<тип>` в `endpoints`, перепись целей
@@ -1897,7 +1897,7 @@ subject <id>` (совпадение с элементом списка пров�
     `change`, правила формы §4.5.1 и сценарий отказа (§4.14);
   - мелкие дефекты скилов и бланков (§4.14, P2 аудита): `todoc-capture`, `todoc-docs`;
   - флоу `docs-intake` (§4.16) и привязка к типу папки `project`; пилот задачи — разбор одной сторонней
-    документации по нему; до пилота закрыты BUG-095, BUG-096, BUG-111;
+    документации по нему; до пилота закрыты [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]];
   - новый `todoc-navigate` — рецепты Q1–Q20 с пояснениями: зачем вопрос, команда, как читать ответ, что делать при промахе (В4);
   - `todoc-capture` — маршрут «заметка» ведёт в `notes/` с `claim`/`source`/`verify_by`;
   - `todoc-transitions` — переходы заметки (§4.3.1).
@@ -2023,7 +2023,7 @@ subject <id>` (совпадение с элементом списка пров�
 ### Задача 18. Контекст-пакет: дешёвая модель собирает, дорогая получает (П26, волна 19)
 
 - [x] Схема `task_context` v2: `subject`, `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`; `plan`
-      остаётся; бланк v2 (§4.20 п. 2), промпты CRUD; перевод `plan/bug-127-wikilink-twin/context.md`.
+      остаётся; бланк v2 (§4.20 п. 2), промпты CRUD; перевод `plan/wikilink-record-twin/context.md`.
 - [x] Папка `contexts` (`allowed_doc_types: [task_context]`), зарезервированное имя; `init` знает её.
 - [x] Проверки `context.subject_unresolved`, `context.placeholder`, `context.too_long`, `context.anchor_unhashed`
       с подсказками (AD-9), неблокирующие для писателей (AD-24, AD-26).
@@ -2096,9 +2096,9 @@ subject <id>` (совпадение с элементом списка пров�
   - Тип `note` сделан по `user/howto/create-type.md` (`types create` → `type.json`/`schema.json`/
     `template.md` → `check-config` → промпты → проба `docs new` с отказом без полей) — §4.3.1.
   - Коллизии типа `note` сняты: `changes/*/proposal.md` и `tasks.md` получили типы
-    `change_proposal` / `change_tasks` (движок `changes.py` + `config.py`, демо, тест; BUG-113),
+    `change_proposal` / `change_tasks` (движок `changes.py` + `config.py`, демо, тест; [[bug-change-open-archive-schema-violating-files]]),
     `inbox/triage-queue.md` — `guide`, прежние `notes/*` перенесены (§4.3.1).
-  - Заведён BUG-127: `docs move` и одноимённая запись `records/documents/<stem>.json`.
+  - Заведён [[bug-docs-move-wikilink-ambiguous-record-twin]]: `docs move` и одноимённая запись `records/documents/<stem>.json`.
 - `2026-12-07` — **утверждён**: владелец — «да да» (план утверждён, идея `agent-code-orientation` →
   `planned`; ветку — в master).
   - Хребет `bmad-architecture-spine` создан: [architecture-spine](../architecture/architecture-spine.md),
@@ -2210,7 +2210,7 @@ subject <id>` (совпадение с элементом списка пров�
   пакетный вопрос, сверка с ADR и конституцией, циклы, якоря из доказательств, проверка вопросом, жизнь
   источника), журнал разбора и `intake.*` (§4.3), `state.anchor_missing` (§4.3, M10), форма требований
   (§4.5.1), строки маршрутизации по волнам и пилот в волне 5, разведение с `karpathy-wiki`, гайд письма и
-  чек-лист (§4.16), P2 по скилам (§4.14), BUG-095/096/111 до волны 11; критерий 14, задачи 4, 5, 10,
+  чек-лист (§4.16), P2 по скилам (§4.14), [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-docs-read-section-inline-code-headings]] до волны 11; критерий 14, задачи 4, 5, 10,
   11, AD-23, карточки волн 5, 6, 7, 11, 12, 13. Действие 5 (скил `adr`) выполнено отдельным коммитом.
 - `2026-12-08` — задача 0 исполнена волной 1 (`[[wave-01-exports-to-stdout]]`): `interop export` без `--write`
   печатает артефакт в `data.result.artifact`, `--write` пишет сырой артефакт только вне базы (иначе
@@ -2231,7 +2231,7 @@ subject <id>` (совпадение с элементом списка пров�
   `allowed_doc_types` в `init` и `explain-path`, слои демо по §4.3, типы `audit_report` (редакция 2) и `explanation`.
   Нарушители перенесены: конституция — в `constitution/`, конкурентный анализ — в `.research/`, план реализации —
   в `archive/plan/`, бенчмарк — `audits/benchmark.md` (`audit_report`), шесть объяснений — `explanation`.
-  Отклонения: два переноса сделаны в обход `docs move` (BUG-127 — повтор; новый BUG-132 — цель в `.research/`).
+  Отклонения: два переноса сделаны в обход `docs move` ([[bug-docs-move-wikilink-ambiguous-record-twin]] — повтор; новый [[bug-docs-move-refuses-dot-folder]] — цель в `.research/`).
 - `2026-12-09` — владелец: вид документа «контекст» по практикам передачи контекста от дешёвой модели к дорогой,
   прикрепляемый к проекту, задаче и другим объектам, с бланком, скилами и флоу «собери контекст» (П26, §4.20,
   задача 18, критерий 16, Q28, AD-27). Сверка: `task_context`, скил `task-context` и `context --change` уже есть, но

@@ -89,7 +89,7 @@ def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
 
 
 def prefer_markdown(target: str, candidates: list[str]) -> list[str]:
-    """A short link without an extension means its one Markdown candidate over record twins (BUG-127).
+    """A short link without an extension means its one Markdown candidate over record twins (bug-docs-move-wikilink-ambiguous-record-twin).
 
     ``[[agent-contract]]`` with ``…/agent-contract.md`` and ``records/documents/agent-contract.json``
     is the document; two Markdown candidates stay ambiguous, and ``[[x.json]]`` keeps its meaning.
@@ -553,7 +553,7 @@ def _check_status_set(dataset_id: str, rel_path: str, front_matter: dict[str, An
 
 def _check_status_basis(dataset_id: str, rel_path: str, values: dict[str, Any],
                         descriptor: dict[str, Any], location: dict[str, Any] | None = None) -> list[Diagnostic]:
-    """Terminal status without a recorded basis → warning (DESIGN-Q01, option b).
+    """Terminal status without a recorded basis → warning (design-q-terminal-status-guard, option b).
 
     The engine does not block the change (constitution G1: the decision belongs to the
     skills and the user); it only makes a closure without the user's phrase visible.
@@ -844,7 +844,7 @@ def entries_outside_projects(root: Path, *, ignore_matcher: Any = None) -> list[
     """Top-level data entries that do not belong to ``projects/`` (sorted by name).
 
     Shared by ``layout.outside_projects`` and the ``project init`` layout-switch
-    check (BUG-087): dataset control files, hard-excluded and ignored entries are
+    check (bug-project-init-flat-layout-hides-corpus): dataset control files, hard-excluded and ignored entries are
     not data.
     """
     names: list[str] = []
@@ -1089,7 +1089,7 @@ def _key_location(text: str, key: str) -> dict[str, Any]:
     for lineno, line in enumerate(text.splitlines(), start=1):
         if needle in line:
             return {"line": lineno, "column": line.index(needle) + 1}
-    # BUG-010: ключ может быть записан unicode-escape ("\u006frder") — литерала в тексте нет
+    # bug-config-location-unicode-escape: ключ может быть записан unicode-escape ("\u006frder") — литерала в тексте нет
     pattern = re.compile('"' + "".join(f"(?:{re.escape(ch)}|\\\\u{ord(ch):04x})" for ch in key) + '"',
                          re.IGNORECASE)
     for lineno, line in enumerate(text.splitlines(), start=1):

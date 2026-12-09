@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-fm-doc-type-unknown",
+  "entity_type": "document",
+  "title": "bug-fm-doc-type-unknown: Явный doc_type без fm-правила резолвится в unknown",
+  "source_path": "projects/todoc/bugs/archive/bug-fm-doc-type-unknown.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-25"
+  ],
+  "relations": [
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-softdoc-profile"
+      }
+    }
+  ],
+  "agent_impact": [
+    "friction"
+  ]
+}

@@ -97,12 +97,12 @@ tags: [audits, audit-report, docs-intake]
 ## Вердикт
 
 **Итог (2026-12-09).** Разобраны все 64 источника снимка; 168 утверждений (C-001…C-168) с
-вердиктом и доказательством. Что легло в базу: 38 новых терминов, ADR-0017…0019, 77 пунктов
+вердиктом и доказательством. Что легло в базу: 38 новых терминов, [[adr-thin-cli-transport]], [[adr-deprecated-synonyms]], [[adr-python-sdk-plane]], 77 пунктов
 конституции в прослеживании, 17 `state_doc` поправлены по коду, туториал установки сверен на
 чистом venv, after-планы и исследования помечены сверкой. Остатки: идеи `validate-report-grouping`,
 `python-sdk-gaps`; заметки `deprecation-window-open`, `clean-code-checklist-drift`,
-`require-change-multi-file-premise`; баги BUG-134 (открыт), BUG-135 (исправлен, в архиве),
-BUG-136 (открыт); генератор справочника CLI теперь пишет значения выбора и границы диапазонов.
+`require-change-multi-file-premise`; баги [[bug-gen-code-docs-misses-wrapped-codes]] (открыт), [[bug-prompts-teach-deprecated-options]] (исправлен, в архиве),
+[[bug-benchmark-ignores-projects-layout]] (открыт); генератор справочника CLI теперь пишет значения выбора и границы диапазонов.
 Удалены дословные копии, которые не были целевыми: `archive/refactoring-cli/` (20),
 `archive/audits/` (2), `archive/plan/` (3 + устаревший снимок `audit-implementation.md`);
 ссылки на них переведены на снимок `docs/` в GitHub или на ADR. Остались целевыми (тип и место
@@ -115,28 +115,28 @@ BUG-136 (открыт); генератор справочника CLI тепер
 |---|---|---|---|---|---|
 | `state/14-glossary.md` | 53 | 51 (38 новых `term` + страниц, 13 — в существующие записи) | 2 (JSON Patch не используется; «u-graph» — не термин) | 5 (специфичность, вики-ссылка, производный документ, хранилище скилов, терминальный статус) + страницы `generation`, `envelope`, `diagnostic` | удалена, ссылки ведут на [глоссарий ядра](../../core/glossary/glossary.md) |
 | `state/06-validation-and-diagnostics.md` | 14 | 12 (остаются в `state/06`, 1 — в справочник диагностик) | 2 (расплывчатое; `data.meta.complete` — не про валидацию) | `state/06`: таблица кодов → ссылка на справочник, уточнены `fix` и неблокирующие коды | документ целевой, остаётся |
-| `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; Q14, Q15 — в ADR-0015, ADR-0016; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
+| `plan/constitution.md` | 93 пункта (77 P/FR/NFR, 16 Q) + 15 терминов | 77 пунктов — в [прослеживание](../constitution/traceability.md) со ссылкой на возможность или ADR; Q14, Q15 — в [[adr-status-basis]], [[adr-save-plan]]; 14 терминов — в глоссарий (5 новых `term` + страниц) | 1 (OKF — в коде нет) | 6 замечаний к тексту — владельцу; в конституцию добавлена ссылка на прослеживание | документ целевой, остаётся |
 | `state/01-overview.md` | 6 | 6 (остаются в `state/01`) | 0 | `state/01`: `TODOC_ROOT` помечен устаревшим | остаётся (целевой `state_doc`) |
-| `state/02-cli-architecture.md` | 11 | 9 (остаются в `state/02`, решение — ADR-0017) | 0 | `state/02`: 7 слоёв вместо 6, таблица модулей дополнена 18 модулями и `saved_plan.py`, конверт с `guidance`, `ServiceBundle` в `composition.py`, `needs_snapshot()` и `IndexStatus`/`SnapshotQuery`/`IndexStore`, сняты числа строк и модулей, 8 опечаток | остаётся |
-| `state/03-cli-reference.md` | 9 | 9 | 0 | `state/03`: `--doc-type` вместо устаревшего `--type`, единый `--if-hash` (исключение `trace clear` — BUG-112), ссылка на BUG-134 | остаётся |
+| `state/02-cli-architecture.md` | 11 | 9 (остаются в `state/02`, решение — [[adr-thin-cli-transport]]) | 0 | `state/02`: 7 слоёв вместо 6, таблица модулей дополнена 18 модулями и `saved_plan.py`, конверт с `guidance`, `ServiceBundle` в `composition.py`, `needs_snapshot()` и `IndexStatus`/`SnapshotQuery`/`IndexStore`, сняты числа строк и модулей, 8 опечаток | остаётся |
+| `state/03-cli-reference.md` | 9 | 9 | 0 | `state/03`: `--doc-type` вместо устаревшего `--type`, единый `--if-hash` (исключение `trace clear` — [[bug-cas-token-differs-docs-status-tags-set]]), ссылка на [[bug-gen-code-docs-misses-wrapped-codes]] | остаётся |
 | `state/04-config-and-types.md` | 8 | 8 | 0 | `state/04`: фазы и `status_basis` ещё у `roadmap`, `note`; вид папки `contexts` | остаётся |
 | `state/05-formats.md` | 6 | 6 | 0 | — | остаётся |
 | `state/07-search-and-read.md` | 5 | 5 | 0 | `--doc-type`; теги для поиска | остаётся |
 | `state/08-records-and-relations.md` | 3 | 3 | 0 | `--entity-type` | остаётся |
-| `state/09-storage-and-index.md` | 7 | 6 + 1 → BUG-134 | 0 | `state/09`: единый `--if-hash`; теги | остаётся |
+| `state/09-storage-and-index.md` | 7 | 6 + 1 → [[bug-gen-code-docs-misses-wrapped-codes]] | 0 | `state/09`: единый `--if-hash`; теги | остаётся |
 | `state/10-testing-and-quality.md` | 5 | 3 | 2 (срезы 1699/2369/2713 тестов — история; числа — генератор) | `state/10`: числа заменены ссылкой на счётчики HOME | остаётся |
 | `state/11-known-issues.md` | 104 строки реестра | 104 — в баг-репортах (`docs list`) | таблица снята: 18 строк «поле отсутствует», 43 репорта не внесены | `state/11`: реестр заменён командами `docs list`; фильтр `triaged` опровергнут | остаётся |
 | `state/12-agent-operations.md` | 6 | 6 | 0 | `--doc-type` | остаётся |
 | `state/13-demo-dataset.md` | 6 | 4 | 2 (счётчики на 2026-12-08 — генератор) | `state/13`: «`work_queue` в демо не установлен» опровергнуто | остаётся |
-| `state/16-leftovers-report.md` | 5 | 5 | 0 | профили подсказок → идея; строка SDK → ADR-0019 | остаётся |
+| `state/16-leftovers-report.md` | 5 | 5 | 0 | профили подсказок → идея; строка SDK → [[adr-python-sdk-plane]] | остаётся |
 | `state/17-skills-and-vault.md` | 5 | 5 | 0 | теги | остаётся |
-| `state/18-agent-state-and-context.md` | 6 | 6 | 0 | `state/18`: `context --for`, `--if-hash` у `state set`, `trace clear` — BUG-112 | остаётся |
+| `state/18-agent-state-and-context.md` | 6 | 6 | 0 | `state/18`: `context --for`, `--if-hash` у `state set`, `trace clear` — [[bug-cas-token-differs-docs-status-tags-set]] | остаётся |
 | `state/19-interop-exports.md` | 6 | 6 | 0 | — | остаётся |
 | `state/README.md` | 4 | 4 | 0 | ссылки на удалённые копии переведены при закрытии | остаётся |
-| `refactoring-cli/` — 19 файлов (README, этапы 01–17, `baseline-results`, `final-report`) | 23 | 17 (реализация — в `state/02`, `state/10`, записях `code_module`; решения — ADR-0017, ADR-0018, ADR-0019; правила скриптов SDK — `references/agent-contract`) | 3 (числа строк и тестов, базовая проверка — история) | 2 заметки (окно устаревания, чек-лист чистого кода); остаток SDK против гайда — при разборе `guides/python-api-for-agents.md` | удалена (`archive/refactoring-cli/`, ссылки — на снимок `docs/` в GitHub) |
-| `cliaudit.md` | 25 (21 проблема + 4 открытых вопроса) | 21 (закрыты этапами рефакторинга — C-101…C-110; идеи `sqlite-storage-drivers`, `bitemporal-clocks`; открытые баги Windows) | 2 (№20 «бенчмарк в CI» — отклонено [ADR-0006](../adr/0006-no-ci.md); №21 stdin `-` — без потребности) | — | удалена (`archive/audits/cliaudit.md`) |
-| `state/audit-implementation-2026-11-24.md` | 14 открытых и частичных находок P1 | 12 (закрыты кодом позже или описаны в `state/*`; P1-11 → идея `validate-report-grouping`) | 2 (P1-15 «CI закрыт» опровергнуто — решение ADR-0006; P1-16 Obsidian-профиль — вне MVP) | идея [validate-report-grouping](../ideas/validate-report-grouping.md) | удалена (`archive/audits/audit-implementation-2026-11-24.md`) |
-| `state/15-benchmark.md` | 5 | 5 (срез выпуска, 2026-11-29) | 0 | `audits/benchmark.md`: повтор 18,6 из 30 → [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md); расхождение 29,9 / 29,5 не разрешено | остаётся (целевой `audit_report`) |
+| `refactoring-cli/` — 19 файлов (README, этапы 01–17, `baseline-results`, `final-report`) | 23 | 17 (реализация — в `state/02`, `state/10`, записях `code_module`; решения — [[adr-thin-cli-transport]], [[adr-deprecated-synonyms]], [[adr-python-sdk-plane]]; правила скриптов SDK — `references/agent-contract`) | 3 (числа строк и тестов, базовая проверка — история) | 2 заметки (окно устаревания, чек-лист чистого кода); остаток SDK против гайда — при разборе `guides/python-api-for-agents.md` | удалена (`archive/refactoring-cli/`, ссылки — на снимок `docs/` в GitHub) |
+| `cliaudit.md` | 25 (21 проблема + 4 открытых вопроса) | 21 (закрыты этапами рефакторинга — C-101…C-110; идеи `sqlite-storage-drivers`, `bitemporal-clocks`; открытые баги Windows) | 2 (№20 «бенчмарк в CI» — отклонено [adr-no-ci](../adr/adr-no-ci.md); №21 stdin `-` — без потребности) | — | удалена (`archive/audits/cliaudit.md`) |
+| `state/audit-implementation-2026-11-24.md` | 14 открытых и частичных находок P1 | 12 (закрыты кодом позже или описаны в `state/*`; P1-11 → идея `validate-report-grouping`) | 2 (P1-15 «CI закрыт» опровергнуто — решение [[adr-no-ci]]; P1-16 Obsidian-профиль — вне MVP) | идея [validate-report-grouping](../ideas/validate-report-grouping.md) | удалена (`archive/audits/audit-implementation-2026-11-24.md`) |
+| `state/15-benchmark.md` | 5 | 5 (срез выпуска, 2026-11-29) | 0 | `audits/benchmark.md`: повтор 18,6 из 30 → [bug-benchmark-ignores-projects-layout](../bugs/bug-benchmark-ignores-projects-layout.md); расхождение 29,9 / 29,5 не разрешено | остаётся (целевой `audit_report`) |
 | `guides/cli-for-agents.md` | 26 постулатов + чек-лист | 0 утверждений о `todoc` (документ о проектировании любых CLI) | 0 | — | остаётся (целевой `guide` проекта `core`: внешнее знание со списком источников, место — целиком) |
 | `guides/markdown-knowledge-for-agents.md` | разделы I–XIII | 0 утверждений о `todoc` | 0 | — | остаётся (целевой `guide` `core/guides/markdown-knowledge-base.md`) |
 | `guides/mcp-for-agents.md` | постулаты M1–M26 | 0 утверждений о `todoc` | 0 | — | остаётся (целевой `guide`) |
@@ -144,11 +144,11 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | `installation.md` | 14 | 9 (команды выполнены на чистом venv) | 5 (`init` и `index rebuild` без `--apply` — только план; `TODOC_ROOT` устарел; `setuptools>=68`; числа тестов и 79 файлов) | `user/tutorials/installation.md` исправлен | остаётся (целевой `tutorial`) |
 | `plan/competitive-analysis.md` | 68 строк C01–C68 + профили | внешнее знание; статусы C61–C68 совпадают с кодом | 0 | — | остаётся (`.research/competitive-analysis.md`) |
 | `plan/engineering-draft.md` | исследование до реализации | внешнее знание | статус «исходников нет» — срез 2026-11-24 | пометка «Срез» | остаётся (`.research/engineering-plan.md`) |
-| `plan/history-and-changes.md` | 5 фаз, 5 вопросов, §17–§20 | 5 фаз реализованы; решения — [ADR-0004](../adr/0004-append-only-history.md) | §17.4: основание отказа от флага устарело | заметка [require-change-multi-file-premise](../notes/require-change-multi-file-premise.md) | удалена (`archive/plan/history-and-changes.md`, ссылки — на снимок `docs/`) |
-| `plan/implementation-plan.md` | этапы 0–7.5, F1–F12, R1–R32 | этапы 0–6 реализованы (`state/*`, ADR-0001…0012) | этап 7.5 «CI появился» опровергнуто — [ADR-0006](../adr/0006-no-ci.md); счётчики 46/988 — история | остаток 7.5 (OKF, SARIF, fetch) и этап 7 (Obsidian, capture) уже в `plan/after/` | удалена (`archive/plan/implementation-plan.md`) |
+| `plan/history-and-changes.md` | 5 фаз, 5 вопросов, §17–§20 | 5 фаз реализованы; решения — [adr-append-only-history](../adr/adr-append-only-history.md) | §17.4: основание отказа от флага устарело | заметка [require-change-multi-file-premise](../notes/require-change-multi-file-premise.md) | удалена (`archive/plan/history-and-changes.md`, ссылки — на снимок `docs/`) |
+| `plan/implementation-plan.md` | этапы 0–7.5, F1–F12, R1–R32 | этапы 0–6 реализованы (`state/*`, [[adr-files-are-truth]], [[adr-cli-first]], [[adr-review-first-cas]], [[adr-append-only-history]], [[adr-offline-deterministic-core]], [[adr-no-ci]], [[adr-guidance-p15]], [[adr-no-lsp]], [[adr-record-schemas]], [[adr-strict-json]], [[adr-token-links]], [[adr-mvp-scope]]) | этап 7.5 «CI появился» опровергнуто — [adr-no-ci](../adr/adr-no-ci.md); счётчики 46/988 — история | остаток 7.5 (OKF, SARIF, fetch) и этап 7 (Obsidian, capture) уже в `plan/after/` | удалена (`archive/plan/implementation-plan.md`) |
 | `plan/todoc-master-refactoring-plan.md` | этапы Э0–Э12, реестр решений | Э2–Э3, Э5, Э6, Э8, Э9, Э11 исполнены; Э7, Э10 — идеи; Э12 — `plan/after/` | статус «реализация не начата» — срез | — | удалена (`archive/plan/todoc-master-refactoring-plan.md`) |
 | `plan/*.after.md` (6) | 6 планов `deferred` | «не реализовано» подтверждено по коду | 0 | у каждого «Сверка 2026-12-09»: что из плана уже закрыто ядром | остаются (целевой `after_plan`, действующий план) |
-| `research/*` (4) | исследования | внешнее знание | у `cli-architecture-refactoring` статус «предложение» — исполнено | пометка «Срез» со ссылками на ADR-0017…0019 | остаются (`.research/`, место — целиком) |
+| `research/*` (4) | исследования | внешнее знание | у `cli-architecture-refactoring` статус «предложение» — исполнено | пометка «Срез» со ссылками на [[adr-thin-cli-transport]], [[adr-deprecated-synonyms]], [[adr-python-sdk-plane]] | остаются (`.research/`, место — целиком) |
 | `state/cli.md` | справочник 108 команд | справочник не переносится — генерируется | находка Н1: в `references/cli/` терялись значения выбора и границы диапазонов (умолчания сохранялись) | генератор: `tools/gen_code_docs.py` пишет `choices`/`range` в `cli_command` и показывает их в столбце «Тип» | копии нет |
 
 Ограничение пилота: перепроверку делал тот же агент вторым проходом, а не свежий контекст.
@@ -206,7 +206,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | C-041 | allowed_statuses — закрытый набор статусов doc_type | `#section:Сокращения` | понятие | доказано | code:todoc-typing-system-descriptors::status_phase | агент, 2-й проход | `term:todoc-allowed-statuses` |
 | C-042 | status_phases — open/deferred/done/dropped, иначе unknown | `#section:Сокращения` | понятие | доказано | code:todoc-typing-system-descriptors::status_phase | агент, 2-й проход | `term:todoc-status-phases` |
 | C-043 | derived-артефакт — файл с derived_from (flow render --write, interop export) | `#section:Сокращения` | понятие | опровергнуто частично | `interop export` больше не пишет в базу: `cli:interop export --help → 0 «выгрузки в базе не хранятся»` | агент, 2-й проход | `term:todoc-derived-artifact` без interop export (описательное — исправлено) |
-| C-044 | re-anchor — перепривязка якоря derived_from (BUG-011) | `#section:Сокращения` | понятие | доказано | code:todoc-application-staleness::plan_reanchor | агент, 2-й проход | `term:todoc-re-anchor`; ссылка на BUG-011 — история, отброшена |
+| C-044 | re-anchor — перепривязка якоря derived_from ([[bug-derived-from-drift-reanchoring]]) | `#section:Сокращения` | понятие | доказано | code:todoc-application-staleness::plan_reanchor | агент, 2-й проход | `term:todoc-re-anchor`; ссылка на [[bug-derived-from-drift-reanchoring]] — история, отброшена |
 | C-045 | friction — класс влияния бага (agent_impact) | `#section:Сокращения` | понятие | доказано | бланк `bug_report` (`template.md`, `agent_impact`) | агент, 2-й проход | `term:todoc-agent-impact` |
 | C-046 | DESIGN-Q — дизайн-вопрос, не дефект | `#section:Сокращения` | понятие | — | понятие | агент, 2-й проход | `term:todoc-design-q` |
 | C-047 | vault — хранилище skills/; секции — префиксы путей; мьют — !-префикс | `#section:Сокращения` | понятие | частично | code:todoc-application-skills::build_skills_tree — хранилище теперь `harness/skills/`, разделы — подпапки с `.config.json`; `!` подтверждён (`skill_manager/scan.py`) | агент, 2-й проход | `term:todoc-vault` |
@@ -234,7 +234,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | C-061 | Коллекции могут выдавать более компактные сообщения | `#section:06. Валидация и диагностики` | как-работает | нет доказательств | неясно, о каких коллекциях речь; формы сообщения у индекса и валидатора одинаковые | агент, 2-й проход | отброшено: расплывчато, проверить нельзя |
 | C-062 | `data.meta.complete` указывает, завершён ли обход | `#section:06. Валидация и диагностики` | как-работает | частично | у `validate` поля нет (`data.meta` = command, scope); есть у списков: `cli:docs list → 0 «complete»` | агент, 2-й проход | убрано из `state/06`: то же сказано в `state/07` для выборок |
 | C-063 | Таблица 20 кодов с причинами (config.*, markdown.*, folder.*, planning.*, agent_flow.*, write.*, index.*, history.*) | `#section:06. Валидация и диагностики` | справочник | доказано | все коды есть среди записей `diagnostic` (сверка аудита переноса, Н8) | агент, 2-й проход | не переносится: таблица в `state/06` заменена ссылкой на [справочник диагностик](../references/diagnostics.md) |
-| C-064 | `markdown.front_matter.duplicate_key`: действует последнее значение (BUG-084) | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-adapters-formats-markdown::parse_markdown («last wins») | агент, 2-й проход | справочник диагностик (подсказка кода); BUG-084 — история |
+| C-064 | `markdown.front_matter.duplicate_key`: действует последнее значение ([[bug-duplicate-front-matter-key-silent]]) | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-adapters-formats-markdown::parse_markdown («last wins») | агент, 2-й проход | справочник диагностик (подсказка кода); [[bug-duplicate-front-matter-key-silent]] — история |
 | C-065 | Неблокирующие коды `NON_BLOCKING_CODES` и отказ писателей только по `blocking_errors` | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-application-placement::blocking_errors | агент, 2-й проход | остаётся; дополнено из строки таблицы (`suggested_fixes` с `docs move`) |
 | C-066 | `guidance`: каталог ru.json, `compact` в обычном ответе, `on_error` с подсказками по кодам; неизвестный код — общая подсказка | `#section:06. Валидация и диагностики` | как-работает | доказано | code:todoc-output-guidance::guidance_for (`catalog.get(code, catalog["usage.error"])`) | агент, 2-й проход | остаётся |
 | C-067 | `fix --diagnostic` использует предложенный фикс; повтор доказательства в строке делает фикс неоднозначным | `#section:06. Валидация и диагностики` | как-работает | доказано | cli:fix --preview → «fix.cannot_apply» (Link evidence is missing or ambiguous), когда в строке два одинаковых `[b](sub/b.md)`; с одним — `plan_hash`, затем `--apply --if-hash` → ok (проба на временной базе); код: `lines[line-1].count(evidence) != 1` в `src/todoc/cli.py` | агент, 2-й проход | остаётся; формулировка уточнена кодом отказа |
@@ -251,8 +251,8 @@ BUG-136 (открыт); генератор справочника CLI тепер
   частично 11, иначе 6, нет 7 (все 7 — SHOULD/MAY или этапы после MVP);
 - пробы на временных базах: два `--root` у `check`/`validate`/`scan`/`status` дают
   `result.datasets[]` по `dataset_id`, у `docs search` — отказ `docs.multiple_roots` (FR-1.5);
-- решения Q14 и Q15 жили только в таблице конституции и в баг-репортах DESIGN-Q01/Q02 —
-  оформлены [ADR-0015](../adr/0015-status-basis.md) и [ADR-0016](../adr/0016-save-plan.md);
+- решения Q14 и Q15 жили только в таблице конституции и в баг-репортах [[design-q-terminal-status-guard]], [[design-q-review-first-cost]] —
+  оформлены [adr-status-basis](../adr/adr-status-basis.md) и [adr-save-plan](../adr/adr-save-plan.md);
 - глоссарий §15: 9 терминов уже были страницами, 5 добавлены (`format`, `record`, `object-ref`,
   `bounded-projection`, `trusted-workflow`), OKF отброшен — в коде его нет;
 - ссылки на ADR добавлены в `HOME.md` и `arc42.md`.
@@ -265,7 +265,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | Р2 | Q1, NFR-6 | Python `>=3.12` | `requires-python = ">=3.11"` |
 | Р3 | FR-3.8, Q2 | конфиг папки `.todoc.json` | `.config.json`, прежнее имя принимается |
 | Р4 | FR-4.4 | диалект CSV не угадывается | `_detect_dialect` угадывает без диагностики |
-| Р5 | NFR-5 | CI | ADR-0006: гейты локально |
+| Р5 | NFR-5 | CI | [[adr-no-ci]]: гейты локально |
 | Р6 | FR-3.6 | `ui`, `agent_instructions` | `prompts/` на каждую CRUD-операцию; `ui` нет |
 
 Ещё три пункта сделаны иначе, но это развитие, а не ошибка: FR-1.6 (вместо режимов вложенности —
@@ -281,11 +281,11 @@ BUG-136 (открыт); генератор справочника CLI тепер
 записей `code_module` и исходников, путь — против дерева, код диагностики — против записей
 `diagnostic_code`). Остаток сверки после правок — ложные срабатывания (динамический
 `--attr-NAME`, виды событий `queue.*`, ключ `history.mode`, пути внутри хранилища скилов
-`.skill-manager/*`) и 11 кодов без записи — BUG-134.
+`.skill-manager/*`) и 11 кодов без записи — [[bug-gen-code-docs-misses-wrapped-codes]].
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-068 | 01: датасет задаётся `--root` или `TODOC_ROOT` | `state/01#section:01. Обзор todoc` | как-работает | частично | code:todoc-service::todoc_root_is_used — `TODOC_ROOT` устарел, `doctor` предупреждает | агент, 2-й проход | `state/01` исправлен; решение — ADR-0018 |
+| C-068 | 01: датасет задаётся `--root` или `TODOC_ROOT` | `state/01#section:01. Обзор todoc` | как-работает | частично | code:todoc-service::todoc_root_is_used — `TODOC_ROOT` устарел, `doctor` предупреждает | агент, 2-й проход | `state/01` исправлен; решение — [[adr-deprecated-synonyms]] |
 | C-069 | 01: команды обзора, чтения, записей, истории, trace, skills из таблицы существуют | `state/01#section:01. Обзор todoc` | как-работает | доказано | записи `cli_command` | агент, 2-й проход | остаётся |
 | C-070 | 01: прочие расширения — карточки `opaque` | `state/01` | как-работает | доказано | code:todoc-adapters-filesystem-scanner::scan_dataset | агент, 2-й проход | остаётся |
 | C-071 | 02: «6 слоёв», `cli.py` ~5.5k строк, 31 модуль `application/` | `state/02#section:Слои, модули и ответственность` | счётчик | опровергнуто | таблицы самого документа — 7 слоёв; `wc -l src/todoc/cli.py` → 6923; `ls src/todoc/application/*.py` → 51 модуль без `__init__` | агент, 2-й проход | числа сняты (записи `code_module`); 18 модулей добавлены в таблицу |
@@ -294,32 +294,32 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | C-074 | 02: поиск через порт `Retriever`/`LexicalRetriever`, ранжирование — реестр | `state/02#section:Путь чтения` | как-работает | доказано | code:todoc-application-read::LexicalRetriever; code:todoc-application-ranker::RankerRegistry | агент, 2-й проход | остаётся |
 | C-075 | 02: фильтры — flat `conditions` или дерево `expression` AND/OR/NOT | `state/02#section:Путь чтения` | как-работает | доказано | `src/todoc/application/filters.py` (AST `And`/`Or`/`Not`) | агент, 2-й проход | остаётся |
 | C-076 | 02: порт истории — `name`, `available()`, `head()`, `read_at()`; контракты хранилища — `IndexRead`, `IndexWrite`, `ParseCache`, `HistoryStore` | `state/02#section:Слой 5 — Порты (ports)` | как-работает | частично | `src/todoc/ports/history.py:32` `needs_snapshot`; `application/storage.py` — ещё `IndexStatus`, `SnapshotQuery`, `IndexStore` | агент, 2-й проход | `state/02` дополнен |
-| C-077 | 02: правила размещения нового кода | `state/02#section:Правила размещения нового кода (для модернизации)` | решение | действует | раскладка `src/todoc/` | агент, 2-й проход | [ADR-0017](../adr/0017-thin-cli-transport.md); правила остаются в `state/02` |
-| C-078 | 03, 07, 08, 11, 12: примеры `docs list --type …`, `records aggregate --type` | `state/03#section:Фильтры и выбор ответа` | как-работает | частично | cli:docs list --type adr → 0 + `DeprecationWarning: The option 'types_deprecated' is deprecated` | агент, 2-й проход | `--doc-type` / `--entity-type`; та же ошибка в бланках — [BUG-135](../bugs/archive/bug-135-prompts-teach-deprecated-options.md) |
-| C-079 | 03, 09, 18: `--if-plan-hash` для плана, `--if-hash` для исходника | `state/03`, `state/09#section:Хеши` | как-работает | опровергнуто | cli:state set --help → «--if-hash … Canonical», «--if-plan-hash … (DEPRECATED)»; у `trace clear` только `--if-plan-hash` (BUG-112) | агент, 2-й проход | `state/03`, `state/09`, `state/18`; решение — [ADR-0018](../adr/0018-deprecated-synonyms.md) |
-| C-080 | 03: проверка графа флоу — предупреждения `quiz_options`, `skill_missing` | `state/03#section:Агентные флоу (todoc flows)` | как-работает | доказано | `src/todoc/application/agent_flows.py` (`_finding(...)`) | агент, 2-й проход | остаётся; 2 кода без записи — [BUG-134](../bugs/bug-134-gen-code-docs-misses-wrapped-codes.md) |
+| C-077 | 02: правила размещения нового кода | `state/02#section:Правила размещения нового кода (для модернизации)` | решение | действует | раскладка `src/todoc/` | агент, 2-й проход | [adr-thin-cli-transport](../adr/adr-thin-cli-transport.md); правила остаются в `state/02` |
+| C-078 | 03, 07, 08, 11, 12: примеры `docs list --type …`, `records aggregate --type` | `state/03#section:Фильтры и выбор ответа` | как-работает | частично | cli:docs list --type adr → 0 + `DeprecationWarning: The option 'types_deprecated' is deprecated` | агент, 2-й проход | `--doc-type` / `--entity-type`; та же ошибка в бланках — [bug-prompts-teach-deprecated-options](../bugs/archive/bug-prompts-teach-deprecated-options.md) |
+| C-079 | 03, 09, 18: `--if-plan-hash` для плана, `--if-hash` для исходника | `state/03`, `state/09#section:Хеши` | как-работает | опровергнуто | cli:state set --help → «--if-hash … Canonical», «--if-plan-hash … (DEPRECATED)»; у `trace clear` только `--if-plan-hash` ([[bug-cas-token-differs-docs-status-tags-set]]) | агент, 2-й проход | `state/03`, `state/09`, `state/18`; решение — [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md) |
+| C-080 | 03: проверка графа флоу — предупреждения `quiz_options`, `skill_missing` | `state/03#section:Агентные флоу (todoc flows)` | как-работает | доказано | `src/todoc/application/agent_flows.py` (`_finding(...)`) | агент, 2-й проход | остаётся; 2 кода без записи — [bug-gen-code-docs-misses-wrapped-codes](../bugs/bug-gen-code-docs-misses-wrapped-codes.md) |
 | C-081 | 04: `RESERVED_DIR_TYPES` и списки `allowed_doc_types` | `state/04#section:Размещение документов по видам папок` | как-работает | частично | `src/todoc/config.py:80,123` — ещё вид `contexts` → `task_context` | агент, 2-й проход | `state/04`: строка `contexts` |
 | C-082 | 04: фазы и `status_basis` — у типов планов и идей | `state/04` | как-работает | частично | `demo/.todoc/doc_types/{idea,plan,after_plan,roadmap,note}/type.json` — `status_phases`, `status_basis: true` | агент, 2-й проход | `state/04` дополнен |
 | C-083 | 05: Markdown — markdown-it-py; JSON — дубли ключей, NaN/Infinity, глубина; CSV — `csv.Sniffer` | `state/05#section:05. Форматы источников` | как-работает | доказано | `src/todoc/adapters/formats/{markdown,jsonfmt,csvfmt}.py` | агент, 2-й проход | остаётся |
 | C-084 | 07: `plan portfolio` и `tags list` — ключи ответа | `state/07` | как-работает | доказано | cli:plan portfolio → 0; cli:tags list → 0 | агент, 2-й проход | остаётся |
 | C-085 | 08: `records query --as-of`, `relations search` | `state/08` | как-работает | доказано | cli:records query --help → «--as-of»; cli:relations search --help → 0 | агент, 2-й проход | остаётся |
 | C-086 | 09: переход очереди — событие `queue.<operation>` общего журнала | `state/09#section:События очередей` | как-работает | доказано | `src/todoc/application/queues.py` (`'queue.' + operation`) | агент, 2-й проход | остаётся |
-| C-087 | 09: коды `staleness.dependency_changed`/`dependency_missing` | `state/09#section:Устаревание зависимостей` | как-работает | доказано | `src/todoc/application/staleness.py`; записей `diagnostic_code` нет | агент, 2-й проход | остаётся; справочник — [BUG-134](../bugs/bug-134-gen-code-docs-misses-wrapped-codes.md) |
+| C-087 | 09: коды `staleness.dependency_changed`/`dependency_missing` | `state/09#section:Устаревание зависимостей` | как-работает | доказано | `src/todoc/application/staleness.py`; записей `diagnostic_code` нет | агент, 2-й проход | остаётся; справочник — [bug-gen-code-docs-misses-wrapped-codes](../bugs/bug-gen-code-docs-misses-wrapped-codes.md) |
 | C-088 | 10: 2713 тестов, 14505 stmts / 5446 branches; срезы 1699, 2369 | `state/10#section:10. Тестирование и приёмка` | замер | устарело | счётчики HOME: 3406 тестов | агент, 2-й проход | числа сняты, ссылка на счётчики |
 | C-089 | 10: проверки перед коммитом — coverage 100 %, validate, `gen_code_docs --check`, linkcheck | `state/10#section:Проверки перед коммитом` | правило | доказано | гейт волны 19 (`2f2ae5a`) | агент, 2-й проход | остаётся |
-| C-090 | 11: реестр 104 строк со статусами | `state/11#section:11. Реестр известных дефектов` | справочник | опровергнуто | 18 строк «поле отсутствует»; 43 репорта (BUG-086…BUG-133) не внесены | агент, 2-й проход | таблица снята — реестр это `docs list --doc-type bug_report` (маршрут «справочник не переносится») |
+| C-090 | 11: реестр 104 строк со статусами | `state/11#section:11. Реестр известных дефектов` | справочник | опровергнуто | 18 строк «поле отсутствует»; 43 репорта ([[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]], [[bug-sync-preview-default-agents-md]], [[bug-template-h1-placeholder]], [[bug-skills-tree-project-layers-depth]], [[bug-pytest-addopts-q-hides-summary]], [[bug-demo-skill-copy-drift]], [[bug-move-rewrites-source-provenance]], [[bug-move-preview-ignores-write-scope]], [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-scope-flags-inconsistent]], [[bug-docs-new-integer-attribute-rejected]], [[bug-record-mirrors-in-projects-counted-as-documents]], [[bug-next-actions-drop-project-scope]], [[bug-docs-tree-depth-counts-from-dataset-root]], [[bug-records-create-skips-relation-targets]], [[bug-docs-new-omits-initial-status]], [[bug-show-diff-wrong-version-for-sync-revisions]], [[bug-interop-export-write-ignores-project-exports]], [[bug-skills-import-default-vault-ignores-projects]], [[bug-if-hash-token-differs-per-command]], [[bug-incomplete-command-call-returns-descriptor]], [[bug-blame-silent-empty-for-missing-path]], [[bug-change-open-preview-id-unresolvable]], [[bug-docs-read-section-inline-code-headings]], [[bug-cas-token-differs-docs-status-tags-set]], [[bug-change-open-archive-schema-violating-files]], [[bug-change-revert-empty-change-revision-unknown]], [[bug-sync-outside-git-empty-before-revert-impossible]], [[bug-plan-apply-saved-preview-no-apply-flag]], [[bug-saved-plan-pinned-to-argv-root]], [[bug-validate-diagnostics-in-envelope-only]], [[bug-records-query-as-of-truth-time-only]], [[bug-sdk-idempotent-replay-missing-generation-id]], [[bug-docs-tree-view-fallback-info-only]], [[bug-revert-range-conflict-reports-applied]], [[bug-types-list-default-limit-truncates]], [[bug-stale-result-summary-only]], [[bug-parallel-branches-collide-bug-numbers]], [[bug-docs-move-wikilink-ambiguous-record-twin]], [[bug-docs-tree-error-result-shape-items-empty]], [[bug-skills-tree-counts-not-filtered]], [[bug-docs-tree-dir-type-unknown-intermediate-folders]], [[bug-fields-vocabulary-list-vs-read]], [[bug-docs-move-refuses-dot-folder]], [[bug-link-line-drift-after-multiline-code-span]]) не внесены | агент, 2-й проход | таблица снята — реестр это `docs list --doc-type bug_report` (маршрут «справочник не переносится») |
 | C-091 | 11: фильтр `--status 'open|triaged|in_progress'` | `state/11` | как-работает | опровергнуто | cli:docs list --doc-type bug_report --status 'open|triaged|in_progress' → `docs.unknown_status` «triaged» | агент, 2-й проход | `state/11`: `--status open` и объяснение кода |
 | C-092 | 12: очереди — `queues next`, `meta.empty_reason` | `state/12` | правило | доказано | `src/todoc/application/queue_reads.py` | агент, 2-й проход | остаётся |
 | C-093 | 13: «`work_queue` в демо намеренно не установлен» | `state/13#section:13. Демо-датасет` | как-работает | опровергнуто | `demo/.todoc/entity_types/work_queue/`; `projects/todoc/queues/todoc-docs-intake.json` | агент, 2-й проход | `state/13` исправлен |
 | C-094 | 13: 1949 документов, 1347 записей, 33/43/33/21 типов | `state/13` | счётчик | устарело | счётчики HOME: 2076 / 1405 | агент, 2-й проход | числа сняты, ссылка на счётчики |
-| C-095 | 16: остаток «подсказки — переключение профилей и языки»; SDK — «документация гайд-калаба» | `state/16` | план | частично | идея `cli-guidance-profiles-en` (captured); гайд SDK описывает больше, чем реализовано | агент, 2-й проход | `state/16`: ссылки на идею и ADR-0019 |
+| C-095 | 16: остаток «подсказки — переключение профилей и языки»; SDK — «документация гайд-калаба» | `state/16` | план | частично | идея `cli-guidance-profiles-en` (captured); гайд SDK описывает больше, чем реализовано | агент, 2-й проход | `state/16`: ссылки на идею и [[adr-python-sdk-plane]] |
 | C-096 | 17: `gen_kilo_agents.py --check`, профиль и `lock.json` хранилища скилов | `state/17` | как-работает | доказано | `tools/gen_kilo_agents.py`; записи `code_module` пакета `skill-manager` (`profile`, `lock`, `evals`) | агент, 2-й проход | остаётся |
 | C-097 | 18: ключи стейта v1 и путь `$XDG_STATE_HOME/todoc/state-<id>.json` | `state/18` | как-работает | доказано | `src/todoc/application/state.py` (`ALLOWED_KEYS_V1`) | агент, 2-й проход | остаётся |
 | C-098 | 18: `context` — только `--change`/`--tag`, бюджет 8000 | `state/18` | как-работает | частично | cli:context --help → ещё `--for`, `--purpose`, `--recipient`, `--write` (волна 19) | агент, 2-й проход | `state/18`: абзац о `context --for` |
 | C-099 | 19: ASL, DMN, Rasa; запись внутрь базы — `interop.write_inside_dataset` | `state/19` | как-работает | доказано | записи `diagnostic_code` `interop-write-inside-dataset`, `cli_command` `interop-export` | агент, 2-й проход | остаётся |
 | C-100 | README: разделы, источники, как обновлять | `state/README` | обзор | доказано | linkcheck → 0 битых | агент, 2-й проход | остаётся; ссылки на удалённые копии переведены при закрытии |
 
-### `docs/refactoring-cli/` → ADR-0017…0019, `state/02`, `state/10`, заметки
+### `docs/refactoring-cli/` → adr-thin-cli-transport, adr-deprecated-synonyms, adr-python-sdk-plane, `state/02`, `state/10`, заметки
 
 План из 17 этапов, у каждого «Состояние: реализовано» (у этапа 9 — «частица», остаток перенесён
 на 10–12). Утверждения о реализации сверены с кодом; решения выделены в ADR; исполнительские
@@ -327,31 +327,31 @@ BUG-136 (открыт); генератор справочника CLI тепер
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-101 | 02: UTF-8-транспорт и лаунчер — stdout/stderr в UTF-8 при любой локали | `02-utf8-transport-launcher#section:Состояние` | как-работает | доказано по коду | `src/todoc/cli.py:6874` `_configure_utf8_stdio`; BUG-030 (Windows, `UnicodeEncodeError`) при этом `open` — закрытие требует прогона на Windows | агент, 2-й проход | `state/02` (слой 1); BUG-030 остаётся открытым |
+| C-101 | 02: UTF-8-транспорт и лаунчер — stdout/stderr в UTF-8 при любой локали | `02-utf8-transport-launcher#section:Состояние` | как-работает | доказано по коду | `src/todoc/cli.py:6874` `_configure_utf8_stdio`; [[bug-unicode-encode-error-windows-stdout]] (Windows, `UnicodeEncodeError`) при этом `open` — закрытие требует прогона на Windows | агент, 2-й проход | `state/02` (слой 1); [[bug-unicode-encode-error-windows-stdout]] остаётся открытым |
 | C-102 | 03: единая политика путей — `application/policy.py` | `03-unified-path-policy` | как-работает | доказано | `src/todoc/application/policy.py`; запись `code_module` `application-policy` | агент, 2-й проход | `state/02` |
 | C-103 | 04: контрактные и golden-тесты | `04-contract-tests-golden` | как-работает | доказано | `tests/cli/test_cli_contract.py`, `tests/cli/test_unified_{docs,e2e,failures,lists,relations}.py`, `tests/cli/golden/*.json` | агент, 2-й проход | `state/10` |
 | C-104 | 05: реестр возможностей — метаданные команды (effect, scope, formats, guidance) и launch-ключи | `05-capability-registry#section:Состояние` | как-работает | доказано | `src/todoc/output/capabilities.py` (docstring: «single source of truth for command metadata») | агент, 2-й проход | `state/02`; справочник — `references/cli` (генерируется) |
 | C-105 | 06: порты хранения и истории, composition root, fake-адаптеры | `06-storage-seams` | как-работает | доказано | code:todoc-ports-history::HistoryBackend; `application/storage.py`; `src/todoc/composition.py:48` `ServiceBundle`; `src/todoc/testing/fakes.py` | агент, 2-й проход | `state/02` |
-| C-106 | 07: один конструктор конверта и коды выхода 0–6 | `07-unified-output-and-exit-codes` | как-работает | доказано | code:todoc-output-envelope::Envelope; `src/todoc/errors.py` `EXIT_SUCCESS…EXIT_INCOMPLETE` = 0…6 | агент, 2-й проход | `state/02`; [ADR-0017](../adr/0017-thin-cli-transport.md) |
+| C-106 | 07: один конструктор конверта и коды выхода 0–6 | `07-unified-output-and-exit-codes` | как-работает | доказано | code:todoc-output-envelope::Envelope; `src/todoc/errors.py` `EXIT_SUCCESS…EXIT_INCOMPLETE` = 0…6 | агент, 2-й проход | `state/02`; [adr-thin-cli-transport](../adr/adr-thin-cli-transport.md) |
 | C-107 | 08: каталог подсказок `data/guidance/ru.json`, `guidance_for()` | `08-guidance-i18n-catalog` | как-работает | доказано | `src/todoc/output/guidance.py:15` `def guidance_for`; каталог только `ru.json` | агент, 2-й проход | `state/02`; другие языки — идея `cli-guidance-profiles-en` |
-| C-108 | 09–12: логика администрирования, чтения, записи и истории вынесена из `cli.py` в `application/` | `09…12-logic-out-of-cli-*` | как-работает | доказано | `application/{project_admin,read,documents,write,write_guard,history,changes}.py` | агент, 2-й проход | `state/02`, [ADR-0017](../adr/0017-thin-cli-transport.md) |
+| C-108 | 09–12: логика администрирования, чтения, записи и истории вынесена из `cli.py` в `application/` | `09…12-logic-out-of-cli-*` | как-работает | доказано | `application/{project_admin,read,documents,write,write_guard,history,changes}.py` | агент, 2-й проход | `state/02`, [adr-thin-cli-transport](../adr/adr-thin-cli-transport.md) |
 | C-109 | 13: фильтры, поиск и ранжирование — модули с реестром | `13-filters-search-ranking-modules` | как-работает | доказано | code:todoc-application-ranker::RankerRegistry; `application/filters.py`, `application/search.py` | агент, 2-й проход | `state/02`, `state/07` |
 | C-110 | 14: общий контейнер конфигурации и реестр модулей | `14-module-config-system` | как-работает | доказано | `src/todoc/application/modules.py:31` `class ModuleRegistry` | агент, 2-й проход | `state/02`, `state/04` |
-| C-111 | 15: финальные гейты — тесты, покрытие 100 %, validate, linkcheck, бенчмарк | `15-final-gates-documentation` | правило | доказано (гейты); бенчмарк — нет | гейт волны 19 (`2f2ae5a`); бенчмарк — 18,6 из 30 на нынешнем демо | агент, 2-й проход | `state/10`; [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md) |
-| C-112 | 16: устаревшие формы — канон + синоним с предупреждением; `docs mv` удалён; `TODOC_ROOT` — предупреждение в `doctor` | `16-cruft-and-removal#section:Состояние` | решение | доказано | cli:docs move --help → «--if-plan-hash … (DEPRECATED)»; cli:docs mv --help → 2; code:todoc-service::todoc_root_is_used | агент, 2-й проход | [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-111 | 15: финальные гейты — тесты, покрытие 100 %, validate, linkcheck, бенчмарк | `15-final-gates-documentation` | правило | доказано (гейты); бенчмарк — нет | гейт волны 19 (`2f2ae5a`); бенчмарк — 18,6 из 30 на нынешнем демо | агент, 2-й проход | `state/10`; [bug-benchmark-ignores-projects-layout](../bugs/bug-benchmark-ignores-projects-layout.md) |
+| C-112 | 16: устаревшие формы — канон + синоним с предупреждением; `docs mv` удалён; `TODOC_ROOT` — предупреждение в `doctor` | `16-cruft-and-removal#section:Состояние` | решение | доказано | cli:docs move --help → «--if-plan-hash … (DEPRECATED)»; cli:docs mv --help → 2; code:todoc-service::todoc_root_is_used | агент, 2-й проход | [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md) |
 | C-113 | 16 §7: чек-лист «чистый код» выполнен | `16-cruft-and-removal#section:7` | правило | опровергнуто | 9 мест в `src/todoc` | агент, 2-й проход | [заметка](../notes/clean-code-checklist-drift.md) |
 | C-114 | 16 §8: длина окна миграции синонимов | `16-cruft-and-removal#section:8. Вопросы` | вопрос | открыт | в коде и ADR срока нет | агент, 2-й проход | [заметка](../notes/deprecation-window-open.md) |
 | C-115 | README: у устаревшего элемента метаданные `deprecated, since, removal` в реестре возможностей | `README#section:Политика удаления legacy-остатков` | правило | опровергнуто | в `output/capabilities.py` нет полей `since`, `removal` | агент, 2-й проход | [заметка](../notes/deprecation-window-open.md) |
-| C-116 | README: алиасы `--depth/--max-depth`, `--preview/--dry-run`, `--tag/--history-tag` — контракт | `README#section:Что останется после рефакторинга` | как-работает | доказано | `src/todoc/cli.py` `@click.option("--max-depth", "--depth", …)`, без предупреждения | агент, 2-й проход | [ADR-0018](../adr/0018-deprecated-synonyms.md) |
-| C-117 | README: три плоскости — файлы + `sync`, CLI, `todoc.sdk` поверх одного слоя приложения | `README#section:Что останется после рефакторинга` | решение | доказано | `src/todoc/sdk/session.py` зовёт `application/*` | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md); выбор плоскости — `core/harness/skill/SKILL.md` |
-| C-118 | 17: SDK — `open_session`, `readonly`, план с CAS и `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | `17-python-agent-api-ptc` | как-работает | доказано | `src/todoc/sdk/session.py:451` `apply_plan`; cli:plan apply --help → 0 | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md), `references/agent-contract` §«Скрипты на Python SDK» |
-| C-119 | 17: SDK дешевле CLI-цепочки на 93,8 % токенов | `17-python-agent-api-ptc` | замер | частично | повтор: `bench/bench_cli_vs_sdk.py --repeats 1` → 88,7 % токенов, −90,1 % времени, гейт ≥ 70 % | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md) (оба замера) |
+| C-116 | README: алиасы `--depth/--max-depth`, `--preview/--dry-run`, `--tag/--history-tag` — контракт | `README#section:Что останется после рефакторинга` | как-работает | доказано | `src/todoc/cli.py` `@click.option("--max-depth", "--depth", …)`, без предупреждения | агент, 2-й проход | [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md) |
+| C-117 | README: три плоскости — файлы + `sync`, CLI, `todoc.sdk` поверх одного слоя приложения | `README#section:Что останется после рефакторинга` | решение | доказано | `src/todoc/sdk/session.py` зовёт `application/*` | агент, 2-й проход | [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md); выбор плоскости — `core/harness/skill/SKILL.md` |
+| C-118 | 17: SDK — `open_session`, `readonly`, план с CAS и `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | `17-python-agent-api-ptc` | как-работает | доказано | `src/todoc/sdk/session.py:451` `apply_plan`; cli:plan apply --help → 0 | агент, 2-й проход | [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md), `references/agent-contract` §«Скрипты на Python SDK» |
+| C-119 | 17: SDK дешевле CLI-цепочки на 93,8 % токенов | `17-python-agent-api-ptc` | замер | частично | повтор: `bench/bench_cli_vs_sdk.py --repeats 1` → 88,7 % токенов, −90,1 % времени, гейт ≥ 70 % | агент, 2-й проход | [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md) (оба замера) |
 | C-120 | final-report: `cli.py` 4014 строк, 2189 тестов, 69 листовых команд | `final-report` | счётчик | устарело | `wc -l src/todoc/cli.py` → 6923; HOME: 3406 тестов, 108 листовых команд | агент, 2-й проход | отброшено — история |
-| C-121 | final-report: UTF-8 stdio, лаунчеры, fakes, предупреждение `TODOC_ROOT` в `doctor` | `final-report` | как-работает | доказано | C-101, C-105, C-112 | агент, 2-й проход | `state/02`, ADR-0018 |
+| C-121 | final-report: UTF-8 stdio, лаунчеры, fakes, предупреждение `TODOC_ROOT` в `doctor` | `final-report` | как-работает | доказано | C-101, C-105, C-112 | агент, 2-й проход | `state/02`, [[adr-deprecated-synonyms]] |
 | C-122 | baseline-results: стартовые числа рефакторинга | `baseline-results` | замер | история | срез 2026-11-28 | агент, 2-й проход | отброшено — история; ссылки `state/10`, HOME, исследования PTC переведены на снимок в GitHub |
 | C-123 | 01: базовая проверка до рефакторинга | `01-baseline-verification` | отчёт | история | — | агент, 2-й проход | отброшено — история |
 
-### `docs/cliaudit.md` → этапы рефакторинга, ADR-0006
+### `docs/cliaudit.md` → этапы рефакторинга, adr-no-ci
 
 Аудит 2026-11-28 (1935 тестов, `cli.py` 4237 строк) — 21 проблема P0–P3 и план из шести этапов.
 Его «Примечание о реализации» само сопоставляет проблемы с этапами `refactoring-cli`; проверка —
@@ -360,24 +360,24 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
 | C-124 | P0–P2 (№1–18): UTF-8, политика путей, порты, конверт, вынос логики, реестры | `cliaudit#section:5. Проблемы и рекомендации` | план | реализовано | C-101…C-110 | агент, 2-й проход | `state/02`; план исполнен |
-| C-125 | P3 №19: повторный разбор в поиске; SQLite — после замеров | `cliaudit#section:P3 — Производительность и масштаб` | план | частично | кэш разбора `.todoc/cache/parse/` есть; K27 2026-12-09: `docs search` 3,7 с на 2076 документах | агент, 2-й проход | идея [sqlite-storage-drivers](../ideas/sqlite-storage-drivers.md); замер — BUG-136 |
-| C-126 | P3 №20: бенчмарк в CI | `cliaudit#section:P3 — Производительность и масштаб` | план | отклонено | [ADR-0006](../adr/0006-no-ci.md) «гейты локально, без CI» | агент, 2-й проход | отброшено — противоречит ADR-0006 |
+| C-125 | P3 №19: повторный разбор в поиске; SQLite — после замеров | `cliaudit#section:P3 — Производительность и масштаб` | план | частично | кэш разбора `.todoc/cache/parse/` есть; K27 2026-12-09: `docs search` 3,7 с на 2076 документах | агент, 2-й проход | идея [sqlite-storage-drivers](../ideas/sqlite-storage-drivers.md); замер — [[bug-benchmark-ignores-projects-layout]] |
+| C-126 | P3 №20: бенчмарк в CI | `cliaudit#section:P3 — Производительность и масштаб` | план | отклонено | [adr-no-ci](../adr/adr-no-ci.md) «гейты локально, без CI» | агент, 2-й проход | отброшено — противоречит [[adr-no-ci]] |
 | C-127 | P3 №21: stdin `-` для патчей и записей | `cliaudit#section:P3 — Производительность и масштаб` | план | не реализовано | cli:records create --help → `--input-file TEXT [required]`, без `-` | агент, 2-й проход | отброшено — сам аудит: «только при подтверждённой потребности» |
-| C-128 | §7: Windows — поддерживаемая платформа? | `cliaudit#section:7. Что нужно для принятия решения` | вопрос | открыт | BUG-028, BUG-030…BUG-034 (Windows/WSL) — `open` | агент, 2-й проход | открытые баг-репорты (`docs list --doc-type bug_report --status open --tag windows`) |
+| C-128 | §7: Windows — поддерживаемая платформа? | `cliaudit#section:7. Что нужно для принятия решения` | вопрос | открыт | [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-history-tests-windows-chmod-line-endings]] (Windows/WSL) — `open` | агент, 2-й проход | открытые баг-репорты (`docs list --doc-type bug_report --status open --tag windows`) |
 | C-129 | §7: гибрид human-форматов, владелец би-темпоральности | `cliaudit#section:7. Что нужно для принятия решения` | вопрос | частично | `--output [json\|table\|markdown]` у команд; идея [bitemporal-clocks](../ideas/bitemporal-clocks.md) | агент, 2-й проход | идея `bitemporal-clocks` |
 
-### `docs/state/audit-implementation-2026-11-24.md` → код, ADR-0006, идея
+### `docs/state/audit-implementation-2026-11-24.md` → код, adr-no-ci, идея
 
 Аудит реализации MVP: таблица находок P0–P2 со статусами на 2026-11-24. Перепроверены
 открытые и частичные P1.
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-130 | P1-15 «закрыто: `.github/workflows/tests.yml` + MIT» | `audit-implementation#section:P1-15` | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [ADR-0006](../adr/0006-no-ci.md) |
+| C-130 | P1-15 «закрыто: `.github/workflows/tests.yml` + MIT» | `audit-implementation#section:P1-15` | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [adr-no-ci](../adr/adr-no-ci.md) |
 | C-131 | P1-11: `validate` без группировки и `total/shown/truncated` | `audit-implementation#section:P1-11` | как-работает | доказано (открыто) | cli:validate → `data.result.datasets[]` с `documents`, `diagnostic_count` | агент, 2-й проход | идея [validate-report-grouping](../ideas/validate-report-grouping.md) |
 | C-132 | P1-12: `records aggregate` — одно поле `--group-by` | `audit-implementation#section:P1-12` | как-работает | доказано | cli:records aggregate --help → `--metric TEXT [required]`, `--group-by TEXT` | агент, 2-й проход | `state/08` (как есть) |
 | C-133 | P1-14: порты E1–E10 — в `ports/` только `history.py` | `audit-implementation#section:P1-14` | как-работает | частично | `ports/history.py`; порты индекса — `application/storage.py` (`IndexStore`) | агент, 2-й проход | `state/02` |
-| C-134 | P1-16: Obsidian-профиль скила | `audit-implementation#section:P1-16` | план | открыто | `.obsidian` только в исключениях сканера (`adapters/filesystem/scanner.py:17`) | агент, 2-й проход | отброшено — вне MVP ([ADR-0012](../adr/0012-mvp-scope.md)) |
+| C-134 | P1-16: Obsidian-профиль скила | `audit-implementation#section:P1-16` | план | открыто | `.obsidian` только в исключениях сканера (`adapters/filesystem/scanner.py:17`) | агент, 2-й проход | отброшено — вне MVP ([adr-mvp-scope](../adr/adr-mvp-scope.md)) |
 | C-135 | P1-18: блокировка датасета | `audit-implementation#section:P1-18` | как-работает | частично | `.todoc/write.lock` в `sdk/session.py` и `adapters/history/store.py` | агент, 2-й проход | `state/09` |
 | C-136 | P1-4, P1-5, P1-10 — папочный конфиг, front matter важнее маски, `--fields` | `audit-implementation` | как-работает | закрыто позже | `application/folder_config.py` (`.config.json`); K9 `pass` в отчёте 2026-11-29; cli:docs list --help → `--fields` | агент, 2-й проход | `state/04`, `state/07` |
 
@@ -385,8 +385,8 @@ BUG-136 (открыт); генератор справочника CLI тепер
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-137 | Итог 29,9 из 30, все K1–K30 `pass` | `audits/benchmark#section:Вердикт` | замер | не перепроверено | `bench/results/benchmark.md` (2026-11-29) — 29,9; повтор 2026-12-09 — 18,6 из 30 из-за обвязки | агент, 2-й проход | `audits/benchmark.md` дополнен; [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md) |
-| C-138 | `metric:bench-score` 0,983 «29.5 из 30» | запись `metric:bench-score` | замер | расходится | отчёт — 29,9; источник 29,5 не найден | агент, 2-й проход | открыто — BUG-136 |
+| C-137 | Итог 29,9 из 30, все K1–K30 `pass` | `audits/benchmark#section:Вердикт` | замер | не перепроверено | `bench/results/benchmark.md` (2026-11-29) — 29,9; повтор 2026-12-09 — 18,6 из 30 из-за обвязки | агент, 2-й проход | `audits/benchmark.md` дополнен; [bug-benchmark-ignores-projects-layout](../bugs/bug-benchmark-ignores-projects-layout.md) |
+| C-138 | `metric:bench-score` 0,983 «29.5 из 30» | запись `metric:bench-score` | замер | расходится | отчёт — 29,9; источник 29,5 не найден | агент, 2-й проход | открыто — [[bug-benchmark-ignores-projects-layout]] |
 
 ### `docs/guides/` → `core/guides/` (целевые `guide`)
 
@@ -394,9 +394,9 @@ BUG-136 (открыт); генератор справочника CLI тепер
 |---|---|---|---|---|---|---|---|
 | C-139 | cli-for-agents, markdown-knowledge, mcp-for-agents: постулаты проектирования CLI, корпуса Markdown и MCP для агентов со списком стандартов и источников | `core/guides/*` | внешнее | на месте | `grep -c todoc` по трём гайдам → 0: утверждений о продукте нет | агент, 2-й проход | остаются целиком (`guide` проекта `core`) |
 | C-140 | python-api: «спецификация реализована в этапе 17: пространства имён docs/records/relations/staleness/types» | `core/guides/python-api-for-agents#section:Python API для агентной работы в todoc` | как-работает | опровергнуто | `src/todoc/sdk/session.py:213–433` — плоские методы `docs_list`…`types_list` | агент, 2-й проход | шапка гайда исправлена |
-| C-141 | python-api: `open_session`, `readonly`/`readwrite`, `apply_plan` с CAS, `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | там же | как-работает | доказано | `session.py:451` `apply_plan`, `:91` `require_write`; cli:plan apply --help → 0 | агент, 2-й проход | [ADR-0019](../adr/0019-python-sdk-plane.md) |
+| C-141 | python-api: `open_session`, `readonly`/`readwrite`, `apply_plan` с CAS, `idempotency_key`, `.todoc/write.lock`, `plan apply --plan-file` | там же | как-работает | доказано | `session.py:451` `apply_plan`, `:91` `require_write`; cli:plan apply --help → 0 | агент, 2-й проход | [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md) |
 | C-142 | python-api: `open_workspace`, `actual_anchor`, контекстный менеджер, `validate`/`links`, K31–K40, модули `snapshot`/`resolver`/`batch`/`sandbox` | `#section:II. Архитектурная организация`, `#section:IV. Оценка качества` | план | не реализовано | `grep` по `src/todoc/sdk` и `bench/run_benchmark.py` → пусто; `ls src/todoc/sdk` → `session.py`, `types.py` | агент, 2-й проход | идея [python-sdk-gaps](../ideas/python-sdk-gaps.md) |
-| C-143 | python-api: −93,8 % токенов CLI против SDK | шапка | замер | частично | повтор 2026-12-09 — −88,7 % (C-119) | агент, 2-й проход | шапка гайда, ADR-0019 |
+| C-143 | python-api: −93,8 % токенов CLI против SDK | шапка | замер | частично | повтор 2026-12-09 — −88,7 % (C-119) | агент, 2-й проход | шапка гайда, [[adr-python-sdk-plane]] |
 
 ### `docs/installation.md` → `user/tutorials/installation.md` (целевой `tutorial`)
 
@@ -409,7 +409,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | C-146 | `init` создаёт 79 файлов: 6 типов папок, 4 типа документов, 7 записей, 4 отношения | там же | счётчик | устарело | `find knowledge/.todoc -type f` → 136; типов 17/8/10/5 | агент, 2-й проход | таблица заменена составом и командой `types list` |
 | C-147 | `todoc index rebuild` публикует индекс | `#section:Первый датасет` | инструкция | опровергнуто | без `--apply` → `applied: false`, `doctor` → `index: fail … missing`; с `--apply` → `valid` | агент, 2-й проход | туториал: `--apply` |
 | C-148 | `check-config`, `status`, `validate --all` на новом датасете | там же | инструкция | доказано | все `ok`, 0 диагностик | агент, 2-й проход | остаётся |
-| C-149 | `TODOC_ROOT` — равнозначный способ задать DATA_ROOT | `#section:Как задавать DATA_ROOT` | как-работает | частично | работает; `doctor` → `todoc_root: warn … (deprecated)` | агент, 2-й проход | туториал; [ADR-0018](../adr/0018-deprecated-synonyms.md) |
+| C-149 | `TODOC_ROOT` — равнозначный способ задать DATA_ROOT | `#section:Как задавать DATA_ROOT` | как-работает | частично | работает; `doctor` → `todoc_root: warn … (deprecated)` | агент, 2-й проход | туториал; [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md) |
 | C-150 | без корня — `usage.missing_root` (exit 2); без `dataset.json` — `config.missing_dataset` | там же | как-работает | доказано | exit 2; `config.missing_dataset`, exit 3 | агент, 2-й проход | туториал: добавлен exit 3 |
 | C-151 | сборка требует `setuptools>=68` | `#section:Перед началом` | как-работает | опровергнуто | `pyproject.toml` `[build-system] requires = ["setuptools>=77"]` | агент, 2-й проход | туториал исправлен |
 | C-152 | `pytest` → 437 passed; `TOTAL 4570, 0, 1676, 0, 100%` | `#section:Проверка после установки` | замер | устарело | счётчики HOME: 3406 тестов | агент, 2-й проход | числа сняты, ссылка на HOME |
@@ -418,12 +418,12 @@ BUG-136 (открыт); генератор справочника CLI тепер
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-153 | history-and-changes: фазы 0–4 реализованы — снимок индекса вместо поколений, журнал и откат, изменения и дельты, би-темпоральность, устаревание | `history-and-changes#section:9. Фазы и критерии приёмки` | как-работает | доказано | `application/registry.py:212` удаляет `generations/`; `adapters/history/`; `application/changes.py`; `application/query.py:45` `valid_from`; `application/staleness.py` | агент, 2-й проход | `state/08`, `state/09`; решение — [ADR-0004](../adr/0004-append-only-history.md) |
-| C-154 | history-and-changes: два бэкенда `embedded`/`git`, автоопределение, правило gap-filling | `#section:18. Два режима хранения` | решение | доказано | `adapters/history/backends.py:104` `detect_backend`, `:45` gap-filling | агент, 2-й проход | [ADR-0004](../adr/0004-append-only-history.md) (вариант 3) |
+| C-153 | history-and-changes: фазы 0–4 реализованы — снимок индекса вместо поколений, журнал и откат, изменения и дельты, би-темпоральность, устаревание | `history-and-changes#section:9. Фазы и критерии приёмки` | как-работает | доказано | `application/registry.py:212` удаляет `generations/`; `adapters/history/`; `application/changes.py`; `application/query.py:45` `valid_from`; `application/staleness.py` | агент, 2-й проход | `state/08`, `state/09`; решение — [adr-append-only-history](../adr/adr-append-only-history.md) |
+| C-154 | history-and-changes: два бэкенда `embedded`/`git`, автоопределение, правило gap-filling | `#section:18. Два режима хранения` | решение | доказано | `adapters/history/backends.py:104` `detect_backend`, `:45` gap-filling | агент, 2-й проход | [adr-append-only-history](../adr/adr-append-only-history.md) (вариант 3) |
 | C-155 | history-and-changes: дельты — `doc_type: delta` по glob `**/changes/*/deltas/*.md`; `change.apply_order_ambiguous` | `#section:19`, `#section:17.5` | как-работает | доказано | `src/todoc/config.py:133`; `application/changes.py:471` | агент, 2-й проход | `state/08` |
 | C-156 | history-and-changes §17.4: флаг `require_change_for_multi_file` не нужен — многофайловой записи вне `change` нет | `#section:17.4 Церемония должна быть необязательной` | решение | основание устарело | cli:docs move --help → «automatic link rewrites»; флага в `src` нет | агент, 2-й проход | заметка [require-change-multi-file-premise](../notes/require-change-multi-file-premise.md) |
-| C-157 | implementation-plan: этапы 0–6 MVP реализованы | `implementation-plan#section:Статус реализации на 2026-11-25` | как-работает | доказано | `state/01`–`state/09`; ADR-0001…0012 | агент, 2-й проход | история; устройство — `state/` |
-| C-158 | implementation-plan: этап 7.5 — «CI + LICENSE + SPDX появились» | там же | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [ADR-0006](../adr/0006-no-ci.md) |
+| C-157 | implementation-plan: этапы 0–6 MVP реализованы | `implementation-plan#section:Статус реализации на 2026-11-25` | как-работает | доказано | `state/01`–`state/09`; [[adr-files-are-truth]], [[adr-cli-first]], [[adr-review-first-cas]], [[adr-append-only-history]], [[adr-offline-deterministic-core]], [[adr-no-ci]], [[adr-guidance-p15]], [[adr-no-lsp]], [[adr-record-schemas]], [[adr-strict-json]], [[adr-token-links]], [[adr-mvp-scope]] | агент, 2-й проход | история; устройство — `state/` |
+| C-158 | implementation-plan: этап 7.5 — «CI + LICENSE + SPDX появились» | там же | как-работает | частично | `LICENSE` есть; `.github/` нет | агент, 2-й проход | решение — [adr-no-ci](../adr/adr-no-ci.md) |
 | C-159 | implementation-plan: этап 7.5 — OKF-профиль, `validate --strict`, SARIF, fetch ссылок; этап 7 — Obsidian-профиль и capture | `#section:Этап 7.5`, `#section:Этап 7` | план | не реализовано | cli:validate --help → нет `--strict`; `grep -ri "okf\|sarif" src` → только комментарий `validator.py:104` | агент, 2-й проход | уже в `plan/after/sync-collab-export`, `plugins-formats-import`, `mcp-adapter` (`grep -il okf\|sarif\|obsidian`) |
 | C-160 | master-refactoring-plan: Э0–Э12 «реализация не начата» | `todoc-master-refactoring-plan#section:17. Журнал состояния` | план | исполнено позже | Э3 — `application/` + этапы `refactoring-cli` (C-101…C-118); Э6 — `todoc ignore check`; Э8 — `tags list`; Э9 — `docs move`, `folderize`; Э11 — `todoc trace` | агент, 2-й проход | история; Э7 → идея `bitemporal-clocks`, Э10 → идея `sqlite-storage-drivers`, Э12 → `plan/after/` |
 | C-161 | competitive-analysis: C61–C68 (журнал, изменения, дельты, якоря, `--as-of`, два бэкенда) | `.research/competitive-analysis#section:6. Мастер-список возможностей` | внешнее | совпадает с кодом | C-153…C-155 | агент, 2-й проход | остаётся (`competitive_analysis`) |
@@ -435,7 +435,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 
 | № | Утверждение | Якорь | Вид | Вердикт | Доказательство | Проверил | Куда легло |
 |---|---|---|---|---|---|---|---|
-| C-165 | cli-architecture-refactoring: «предложение, не утверждённый план» | `.research/cli-architecture-refactoring#section:Статус` | внешнее | исполнено | ADR-0017…0019; `state/02` | агент, 2-й проход | пометка «Срез» |
+| C-165 | cli-architecture-refactoring: «предложение, не утверждённый план» | `.research/cli-architecture-refactoring#section:Статус` | внешнее | исполнено | [[adr-thin-cli-transport]], [[adr-deprecated-synonyms]], [[adr-python-sdk-plane]]; `state/02` | агент, 2-й проход | пометка «Срез» |
 | C-166 | mcp-cli-agents, comparative-audit, programmatic-tool-calling: исследования рынка и PTC | `.research/*` | внешнее | на месте | источники внешние, по коду не проверяются; замер PTC повторён (C-119) | агент, 2-й проход | остаются целиком |
 
 ### `docs/state/cli.md` → генератор `references/cli/`
@@ -479,8 +479,8 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | Вопрос | Ответ через CLI | Вызов | Верно |
 |---|---|---|---|
 | Что такое ObjectRef? | ссылка `{kind, id}` в поле `relations` | `docs search --query ObjectRef --doc-type glossary_entry` → `object-ref.md` | да, после правки: сначала 0 найдено — псевдонимы были только в записи; на страницы добавлена строка «Другие названия» |
-| Почему закрытие без фразы не блокируется? | вариант «предупреждение», G1 | `docs search --query "основание терминального статуса" --doc-type adr` → ADR-0015 | да |
-| Как не вводить команду дважды при записи? | `--save-plan` + `plan apply --plan-file` | `docs search --query "сохранённый предпросмотр" --doc-type adr` → ADR-0016 | да |
+| Почему закрытие без фразы не блокируется? | вариант «предупреждение», G1 | `docs search --query "основание терминального статуса" --doc-type adr` → [[adr-status-basis]] | да |
+| Как не вводить команду дважды при записи? | `--save-plan` + `plan apply --plan-file` | `docs search --query "сохранённый предпросмотр" --doc-type adr` → [[adr-save-plan]] | да |
 | Где реализован FR-5.8? | `docs read` с `--section`…`--budget` | `docs search --query FR-5.8 --doc-type inventory` → прослеживание | да; без `--doc-type` — 961 совпадение, номер режется на токены |
 | Какой минимальный Python? | `>=3.11`, конституция советует 3.12 | `docs search --query "минимальный Python" --doc-type inventory` | да |
 | Что ядро делает с `trusted_workflows`? | ключ пишется `init`, движок не читает | `docs search --query trusted_workflows --doc-type glossary_entry` | да |
@@ -500,13 +500,13 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | Где composition root? | `composition root` | `code/root/composition.md` | да |
 | Куда класть новый use-case? | `новая команда use-case слой архитектура` | `state/02-cli-architecture.md` | да |
 | Какой порт у поиска? | `LexicalRetriever` | `code/application/read.md` | да |
-| Как применить сохранённый предпросмотр? | `сохранённый предпросмотр save-plan` | `adr/0016-save-plan.md` | да |
+| Как применить сохранённый предпросмотр? | `сохранённый предпросмотр save-plan` | `adr/adr-save-plan.md` | да |
 | Чем заменить `--if-plan-hash`? | `if-plan-hash` | `bugs/bug-112-…`, `bugs/bug-135-…` | да |
 | Какие виды разрешены в папке `state`? | `allowed_doc_types state` | `plan/agent-friendly-product-spec.md` | да |
-| Как записать основание терминального статуса? | `основание терминального статуса` | `adr/0015-status-basis.md` | да |
+| Как записать основание терминального статуса? | `основание терминального статуса` | `adr/adr-status-basis.md` | да |
 | Как экранируется `/` в JSON Pointer? | `JSON Pointer экранирование` | `records/terms/todoc-json-pointer.json` | да |
 | Какие ключи отдаёт `plan portfolio`? | `обзор планов portfolio фаза` | `code/application/portfolio.md` | да |
-| Где журнал истории? | `журнал истории` | `adr/0004-append-only-history.md` | да |
+| Где журнал истории? | `журнал истории` | `adr/adr-append-only-history.md` | да |
 | Каким событием пишется переход очереди? | `события-очередей` (тег) | `state/09-storage-and-index.md` | да (со 2-й; «события очередей журнал» — мимо) |
 | Какие проверки перед коммитом? | `гейт перед коммитом coverage` | `state/10`, `user/howto/contributing.md` | да |
 | Как получить список открытых багов? | `реестр известных дефектов` | `state/11-known-issues.md` | да |
@@ -525,15 +525,15 @@ BUG-136 (открыт); генератор справочника CLI тепер
 
 | Вопрос | Вызов `--query` | Найдено | Верно |
 |---|---|---|---|
-| Почему в `cli.py` нет логики? | `тонкий транспорт CLI` | `adr/0017-thin-cli-transport.md` | да |
-| Что будет с устаревшей опцией? | `устаревший синоним опции` | `adr/0018-deprecated-synonyms.md` | да |
-| Когда брать Python SDK, а не CLI? | `Python SDK плоскость` | `adr/0019-python-sdk-plane.md` | да |
+| Почему в `cli.py` нет логики? | `тонкий транспорт CLI` | `adr/adr-thin-cli-transport.md` | да |
+| Что будет с устаревшей опцией? | `устаревший синоним опции` | `adr/adr-deprecated-synonyms.md` | да |
+| Когда брать Python SDK, а не CLI? | `Python SDK плоскость` | `adr/adr-python-sdk-plane.md` | да |
 | Когда удалят синонимы? | `окно устаревания синонимов` | `notes/deprecation-window-open.md` | да |
 | Выполнен ли чек-лист чистого кода? | `чистый код чек-лист` | `notes/clean-code-checklist-drift.md` | да |
 | Группирует ли `validate` диагностики? | `группировка выдачи validate` | `ideas/validate-report-grouping.md` | да |
 | Почему бенчмарк дал 18,6? | `бенчмарк проект` | `bugs/bug-136-…` | да |
 | Работает ли UTF-8 вывод на Windows? | `UTF-8 stdout Windows` | `bugs/bug-030-…` (open) | да |
-| Гоняется ли бенчмарк в CI? | `бенчмарк в CI` | `adr/0006-no-ci.md` | да (после тегов `ci`, `бенчмарк` у ADR-0006; до — мимо) |
+| Гоняется ли бенчмарк в CI? | `бенчмарк в CI` | `adr/adr-no-ci.md` | да (после тегов `ci`, `бенчмарк` у [[adr-no-ci]]; до — мимо) |
 
 Результат: 9 из 9 (один — после добавления тегов).
 
@@ -546,7 +546,7 @@ BUG-136 (открыт); генератор справочника CLI тепер
 | Нужен ли change для многофайловой записи? | `многофайловая запись change` | `notes/require-change-multi-file-premise.md` | да |
 | Какие значения у `docs list --scope`? | `docs list scope` | `records/cli_commands/docs-list.json` (поле `choices`) | да |
 | Есть ли MCP-сервер? | `MCP адаптер` | `plan/after/mcp-adapter.after.md` | да |
-| Какие бэкенды истории бывают? | `бэкенд истории git embedded` | `adr/0004-append-only-history.md` (3-й) | да |
+| Какие бэкенды истории бывают? | `бэкенд истории git embedded` | `adr/adr-append-only-history.md` (3-й) | да |
 
 Результат: 6 из 6.
 
@@ -555,14 +555,14 @@ BUG-136 (открыт); генератор справочника CLI тепер
 1. Владельцу — решения: окно миграции синонимов (заметка `deprecation-window-open`); флаг
    `require_change_for_multi_file` (заметка `require-change-multi-file-premise`); расхождения Р1–Р6
    конституции и её примеры с устаревшим `--type` (нормативный текст агент не правит).
-2. [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md): поправить обвязку бенчмарка,
+2. [bug-benchmark-ignores-projects-layout](../bugs/bug-benchmark-ignores-projects-layout.md): поправить обвязку бенчмарка,
    перепрогнать, обновить `metric:bench-score` и `audits/benchmark.md`.
-3. [BUG-134](../bugs/bug-134-gen-code-docs-misses-wrapped-codes.md): научить `gen_code_docs.py`
+3. [bug-gen-code-docs-misses-wrapped-codes](../bugs/bug-gen-code-docs-misses-wrapped-codes.md): научить `gen_code_docs.py`
    кодам из `_finding(...)`, условных выражений и констант модуля.
 4. Идеи `validate-report-grouping` и `python-sdk-gaps` — в планирование волн по приоритету владельца.
 5. Страница [глоссарий ядра](../../core/glossary/glossary.md) пока собрана скриптом из записей;
    генератор `gen_code_docs.py glossary` — задача волны 6.
-6. Сделано после закрытия источников: BUG-135 дочищен (корневые `SKILL.md`, `README.md`, пакетный
+6. Сделано после закрытия источников: [[bug-prompts-teach-deprecated-options]] дочищен (корневые `SKILL.md`, `README.md`, пакетный
    бланк очереди, проба и тест на устаревшие опции) и закрыт; инвентарь
    [docs-inventory.csv](../attachments/docs-inventory.csv) сверен — 20 путей переведены на нынешнее
    место, 3 строки удалённых копий (`audit-implementation`, `implementation-plan`, `14-glossary`) сняты;
@@ -570,5 +570,5 @@ BUG-136 (открыт); генератор справочника CLI тепер
    пришедшая из master страница `state/index.md` (вне снимка приёма) получила ссылки на нынешние места.
 7. Очередь `work_queue:todoc-docs-intake` закрыта (`done`, 62/62, ревизия 126) с подтверждением
    владельца. Финиш блокировали 25 done-этапов, чьи входные копии удалены по замыслу, —
-   [BUG-137](../bugs/bug-137-queue-finish-rechecks-consumed-input-refs.md); обход: копии временно
+   [bug-queue-finish-rechecks-consumed-input-refs](../bugs/bug-queue-finish-rechecks-consumed-input-refs.md); обход: копии временно
    возвращены из истории git на время закрытия и удалены снова.

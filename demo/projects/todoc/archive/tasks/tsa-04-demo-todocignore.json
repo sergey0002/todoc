@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_id": "task:tsa-04-demo-todocignore",
   "entity_type": "task",
-  "title": "Задача 4: Генерация .todocignore в todoc init и устранение шума скилов в demo/ (BUG-024)",
+  "title": "Задача 4: Генерация .todocignore в todoc init и устранение шума скилов в demo/ (bug-skills-noise-no-todocignore)",
   "source": "user",
   "status": "done",
   "stage": "phase-1",

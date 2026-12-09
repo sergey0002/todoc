@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
     "loc": 608,
-    "sha256": "sha256:ad8f7f51f9e4874260e471893d605c8b50ce2f200c0987472bc154b14c55c252",
+    "sha256": "sha256:74a5b3343b61bb2d8aa7ca5b75f2dbdd87c06236fd45aafbd3a7eae9f9911d71",
     "public_symbols": [
       "Heading",
       "Link",
@@ -46,7 +46,7 @@
   },
   "responsibility": "Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.",
   "invariants": [
-    "Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (ADR-0011).",
+    "Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (adr-token-links).",
     "Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой."
   ],
   "gotchas": [

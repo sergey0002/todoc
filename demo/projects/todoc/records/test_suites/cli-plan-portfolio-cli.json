@@ -9,7 +9,7 @@
     "imports_internal": [
       "code_module:todoc-cli"
     ],
-    "sha256": "sha256:9242becf32abee6fd8a6c2b221a523bd0a7e4a87c8459ee322154247c9f08b49"
+    "sha256": "sha256:420086fad50273d17731110bda94511e10f75e2f9b06952a7f398bfae4ca8f81"
   },
   "relations": [
     {

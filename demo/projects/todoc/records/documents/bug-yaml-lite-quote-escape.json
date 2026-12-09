@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-yaml-lite-quote-escape",
+  "entity_type": "document",
+  "title": "bug-yaml-lite-quote-escape: YAML-lite front matter не обрабатывает backslash-escape кавычек",
+  "source_path": "projects/todoc/bugs/archive/bug-yaml-lite-quote-escape.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-26"
+  ],
+  "relations": [],
+  "agent_impact": [
+    "friction"
+  ],
+  "tokens_extra_est": 600
+}

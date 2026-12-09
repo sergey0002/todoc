@@ -4,7 +4,7 @@ title: "Идея: CLI-команды волнового планирования
 doc_type: idea
 lang: ru
 created: 2026-11-27
-updated: 2026-12-07
+updated: 2026-12-09
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [idea, cli, planning, roadmap, staleness, skills, планирование]
@@ -25,7 +25,7 @@ related: ["[[skills-engine]]", "[[doc:plan-lifecycle-skills]]", "[[entity-to-fol
 ## Проблема
 
 По принципу `AGENTS.md` (*«Механика — в CLI, семантика — в скилах»*) и практике эталонных SDD-систем (`BMAD v6/v7` `sprint_plan.py` / `lint_spine.py`, `gsd-build/get-shit-done` `gsd-tools`, `Beads` `bd ready`), агент расходует лишний контекст и ошибается там, где скил заставляет LLM глазами обходить десятки файлов и вручную считать инварианты:
-1. **Нет CLI-команды вычисления якорей `derived_from` (`BUG-011`):** `src/todoc/application/staleness.py` проверяет якоря `path#section:<H>@sha256:...`, а `src/todoc/cli.py:622` умеет делать только проверку и `--ack` — для первичной генерации якоря на `1..K` идей в front matter нового плана волны агенту приходится писать одноразовый Python-скрипт с вызовом `fragment_hash`.
+1. **Нет CLI-команды вычисления якорей `derived_from` (`bug-derived-from-drift-reanchoring`):** `src/todoc/application/staleness.py` проверяет якоря `path#section:<H>@sha256:...`, а `src/todoc/cli.py:622` умеет делать только проверку и `--ack` — для первичной генерации якоря на `1..K` идей в front matter нового плана волны агенту приходится писать одноразовый Python-скрипт с вызовом `fragment_hash`.
 2. **Слепой `O(N)` обход пула идей и планов перед нарезкой волн:** при запуске `bmad-slice-roadmap`, `bmad-wave-plan` и `bmad-adversarial-review` агенту нужно знать: (а) какие идеи в статусе `captured` остались сиротами вне волн (`100% coverage` из `GSD`), (б) не попала ли одна идея сразу в два активных плана, (в) не пересекаются ли `files_touched` у параллельных планов (`Collisions` из `BMAD slice.md`), и (г) какие волны разблокированы по `depends_on_waves` (`bd ready` из `Beads`).
 3. **Пакетные переходы волны требуют серии вызовов:** когда план волны покрывает `3–5` идей, агенту приходится отдельно редактировать `derived_from`/`covers` и вызывать `todoc docs status` по одному `--id` на каждую идею.
 4. **Построчные номера в `todoc docs edit` при секционных правках:** скилы `bmad-forge-idea`, `bmad-wave-plan` и `spec-kit converge` чаще всего перезаписывают или дописывают конкретную секцию (`## Предложение`, `## 5. Задачи`), где ручной подсчёт номеров строк хрупок.

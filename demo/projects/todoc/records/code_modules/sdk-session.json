@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/sdk/session.py",
     "loc": 675,
-    "sha256": "sha256:d3c9a971ec2b4652dd7496188d0bdba02ddc0acc37113068ecfb94d997781ed0",
+    "sha256": "sha256:3a8125fe14873d15737ac80faabe5774f1d66e5e5b4dad81e8057d1bcffa2121",
     "public_symbols": [
       "BatchPlanBuilder",
       "DatasetSession",

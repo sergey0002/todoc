@@ -117,7 +117,7 @@ class DatasetSession:
         offset: int = ...,
         fields: tuple[str, ...] | None = ...,
     ) -> Page[dict[str, Any]]: ...
-    # BUG-016 FilterOps contract for `filters` (record data fields):
+    # bug-query-filters-undocumented FilterOps contract for `filters` (record data fields):
     #   {"field": value}                 equality
     #   {"field": {"$in": [a, b]}}        membership
     #   {"field": {"$gte": x, "$lt": y}} comparison operators ($eq, $ne, $gt,

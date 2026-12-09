@@ -4,7 +4,7 @@ title: "Документ или запись «не найдены»"
 doc_type: troubleshooting
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["troubleshooting", "docs", "user-docs", "projects", "search"]
@@ -82,4 +82,4 @@ todoc docs read --root demo --project todoc --id doc:projects/todoc/user/howto/t
 4. Дубли id покажет `todoc validate --all`; оставьте id у одного файла.
 5. После правок мимо CLI выполните `todoc sync --apply` или `todoc index rebuild --apply`.
 6. Команды без флагов окна (`docs links`, `docs suggest`) сужайте через
-   `--within projects/<slug>` — см. BUG-097.
+   `--within projects/<slug>` — см. [[bug-scope-flags-inconsistent]].

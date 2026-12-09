@@ -231,7 +231,7 @@ _HELP_ARGV_FLAGS = frozenset({"--help", "--fields-help"})
 
 
 def _scope_argv(flags: dict[str, Any]) -> list[str]:
-    """Scope flags of the current call as argv (BUG-100: next_actions keep the window)."""
+    """Scope flags of the current call as argv (bug-next-actions-drop-project-scope: next_actions keep the window)."""
     argv: list[str] = []
     if flags.get("scope_project"):
         argv += ["--project", flags["scope_project"]]
@@ -1040,7 +1040,7 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
     _check_action_flags(dry_run or adopt, apply_)
     ctx = _single_context(roots, "skills")
     if vault is None:
-        # BUG-106: in the projects layout `skills tree` reads projects/<slug>/harness/skills —
+        # bug-skills-import-default-vault-ignores-projects: in the projects layout `skills tree` reads projects/<slug>/harness/skills —
         # a root `skills/` vault would hide the imported skill.
         vault = project_vault(CORE_PROJECT) if dataset_layout(ctx.root) == "projects" else "skills"
     plan = plan_import(ctx, src_dir=src_dir, skill_filter=skill_filter, section=section,
@@ -1102,7 +1102,7 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
     if res["guidance"] is not None:
         envelope.guidance["items"].append(res["guidance"])
     elif not apply_ and any(item["status"] in ("synced", "deleted") for item in res["synced"]):
-        # BUG-088: a preview that would write must say so and offer the --apply command.
+        # bug-sync-preview-default-agents-md: a preview that would write must say so and offer the --apply command.
         envelope.guidance = guidance_for(res["diagnostics"], codes=("sync.preview_only",))
         argv = _root_argv(roots) + ["sync", "--apply"]
         argv += ["--dirty"] if dirty else []
@@ -1144,7 +1144,7 @@ def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None,
           if_hash: str | None, expected_hash: str | None, anchor_targets: tuple[str, ...],
           section: str | None, reanchor_path: str | None, only_dep: str | None,
           git_range: str | None) -> None:
-    """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011)."""
+    """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (bug-derived-from-drift-reanchoring)."""
     _check_action_flags(preview, apply_ack)
     if sum(map(bool, (ack_path, anchor_targets, reanchor_path, git_range))) > 1:
         raise TodocError("--ack, --anchor, --reanchor and --git-range are mutually exclusive.",
@@ -3153,7 +3153,7 @@ def _tree_items(
     projects_layout = project_scope is not None and project_scope.layout == "projects"
 
     def in_depth(path: str, scope: str) -> bool:
-        # BUG-101: in a projects dataset the depth of the whole tree counts from each project folder.
+        # bug-docs-tree-depth-counts-from-dataset-root: in a projects dataset the depth of the whole tree counts from each project folder.
         inner = project_relative(path) if projects_layout and scope == "." else None
         return within_depth(inner, ".", depth) if inner is not None else within_depth(path, scope, depth)
 
@@ -3366,7 +3366,7 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     Документ без поля status не получает его молча — set отказ (docs.no_status_field).
     Несколько `--id` (план bmad, задача 3): validate-all-before-write — все документы и
     допустимость статуса проверяются до первой записи; ответ получает список `items`.
-    `--basis` (DESIGN-Q01) пишет основание в `status_basis`; смена статуса без него убирает
+    `--basis` (design-q-terminal-status-guard) пишет основание в `status_basis`; смена статуса без него убирает
     прежнее основание. Терминальный статус без основания у типа со `status_basis` проходит,
     но с предупреждением `status.basis_missing`.
     """
@@ -3438,7 +3438,7 @@ def _current_status(ctx: DatasetContext, doc: dict[str, Any]) -> Any:
 
 
 def _status_basis_value(basis: str | None) -> str | None:
-    """Normalized ``--basis``: one non-empty line (DESIGN-Q01)."""
+    """Normalized ``--basis``: one non-empty line (design-q-terminal-status-guard)."""
     if basis is None:
         return None
     value = basis.strip()
@@ -3453,7 +3453,7 @@ def _basis_field(basis: str | None) -> dict[str, str]:
 
 def _basis_missing(ctx: DatasetContext, path: str, value: str,
                    descriptor: dict[str, Any]) -> dict[str, Any] | None:
-    """Warning for a terminal status set without ``--basis`` (DESIGN-Q01: warn, never block)."""
+    """Warning for a terminal status set without ``--basis`` (design-q-terminal-status-guard: warn, never block)."""
     if value not in terminal_statuses(descriptor):
         return None
     return {"dataset_id": ctx.dataset_id, "id": stable_id(path, "status.basis_missing", value),
@@ -3796,7 +3796,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 
     План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса
     из схемы entity_type (до записи — records.status_not_allowed, файл не трогается);
-    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет
+    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (design-q-terminal-status-guard) пишет
     `status_basis`; смена статуса без него убирает прежнее основание; терминальный статус
     без основания — предупреждение `status.basis_missing`, не отказ.
     """
@@ -5274,7 +5274,7 @@ def project_show(roots: tuple[str, ...], output: str, no_input: bool) -> None:
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--allow-layout-switch", is_flag=True,
-              help="Allow the first project of a flat dataset to switch the layout to projects (BUG-087).")
+              help="Allow the first project of a flat dataset to switch the layout to projects (bug-project-init-flat-layout-hides-corpus).")
 def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str, title: str | None,
                  description: str | None, preview: bool, apply_: bool, if_hash: str | None,
                  allow_layout_switch: bool) -> None:
@@ -6549,7 +6549,7 @@ def _click_error_output(ctx: click.Context | None) -> str:
 @cli.group()
 @click.pass_context
 def plan(ctx: click.Context) -> None:
-    """Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17)."""
+    """Plan-first mutations from a saved batch plan (design-q-review-first-cost, Stage 17)."""
 
 
 @plan.command("apply", cls=UnifiedCommand)
@@ -6565,7 +6565,7 @@ def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: s
                expected_digest: str | None, idempotency_key: str | None) -> None:
     """Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
 
-    A saved preview (DESIGN-Q02, option b) replays its command line with
+    A saved preview (design-q-review-first-cost, option b) replays its command line with
     ``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``
     (exit 5) when the data changed since the preview.
     """
@@ -6650,7 +6650,7 @@ def _replay_saved_plan(roots: tuple[str, ...], data: dict[str, Any]) -> None:
 def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
                    phases: tuple[str, ...], include: str | None, exclude: str | None,
                    limit: int, cursor: str | None) -> None:
-    """Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069)."""
+    """Read-only overview of plans and ideas: comparable phases and plan/idea coverage (bug-no-plans-ideas-implementation-overview)."""
     meta = _collection_meta("plan portfolio")
     try:
         doc_types = split_values(types) or PORTFOLIO_TYPES
@@ -6784,7 +6784,7 @@ def _read_texts(root: Path, documents: list[dict[str, Any]]) -> dict[str, str]:
 @cli.group()
 @click.pass_context
 def tags(ctx: click.Context) -> None:
-    """Tag catalog and tag writes for documents, records and folders (BUG-056)."""
+    """Tag catalog and tag writes for documents, records and folders (bug-no-tag-listing-or-record-filter)."""
 
 
 @tags.command("list", cls=UnifiedCommand)

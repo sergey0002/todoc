@@ -4,11 +4,11 @@ title: "Модуль todoc.application.history"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-history.json#/facts@sha256:dd7124e9034551c581e2f59c81d00ddc553a6d1fe1f2bf652bfc16ab652d91e4"]
+derived_from: ["projects/todoc/records/code_modules/application-history.json#/facts@sha256:fb31452bc3e0dc362b93373d90518a4d3ed242bdddbf9f6b279866196098468c"]
 ---
 
 # Модуль `todoc.application.history`

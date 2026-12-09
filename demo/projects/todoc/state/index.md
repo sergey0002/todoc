@@ -182,7 +182,7 @@ OpenSpec-дельты), откат `revert`.
 `plan apply --plan-file` повторяет ровно показанный план.
 
 **Где.** [09-storage-and-index.md](09-storage-and-index.md) · [03-cli-reference.md](03-cli-reference.md) ·
-[ADR-0004](../adr/0004-append-only-history.md) (исходник — [снимок](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md)).
+[adr-append-only-history](../adr/adr-append-only-history.md) (исходник — [снимок](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md)).
 
 ---
 

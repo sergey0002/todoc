@@ -30,9 +30,9 @@ updated: 2026-12-09
 
 | Объект | Назначение | Пакет | Как получен |
 |---|---|---|---|
-| план [BUG-127](../plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md) | task | [context.md](../plan/bug-127-wikilink-twin/context.md) | написан руками на шаге 1 (бланк v2); черновик `context --for` снят для сравнения, `--write` отказывает `docs.target_exists` |
-| запись `task:todoc-bug-127-01-markdown-over-twin` | task | [todoc-bug-127-01-markdown-over-twin-task.md](../contexts/todoc-bug-127-01-markdown-over-twin-task.md) | `context --for … --write --preview` → `--apply --if-hash`, затем доработка |
-| баг [BUG-124](../bugs/bug-124-stale-result-summary-only.md) | task | [bug-124-stale-result-summary-only-task.md](../contexts/bug-124-stale-result-summary-only-task.md) | так же; черновик пересобран после исправления Н1 |
+| план [bug-docs-move-wikilink-ambiguous-record-twin](../plan/wikilink-record-twin/wikilink-record-twin.md) | task | [context.md](../plan/wikilink-record-twin/context.md) | написан руками на шаге 1 (бланк v2); черновик `context --for` снят для сравнения, `--write` отказывает `docs.target_exists` |
+| запись `task:todoc-wikilink-record-twin-01-markdown-over-twin` | task | [todoc-wikilink-record-twin-01-markdown-over-twin-task.md](../contexts/todoc-wikilink-record-twin-01-markdown-over-twin-task.md) | `context --for … --write --preview` → `--apply --if-hash`, затем доработка |
+| баг [bug-stale-result-summary-only](../bugs/bug-stale-result-summary-only.md) | task | [stale-result-summary-only-task.md](../contexts/stale-result-summary-only-task.md) | так же; черновик пересобран после исправления Н1 |
 
 - Измерения: `chars` черновика (`data.result.chars`), число подсказок `<!-- ЗАПОЛНИ`, строки пакета
   (`- …` и цитаты `> …`), якоря `derived_from`. «Источники» — символы файлов, на которые указывают
@@ -75,9 +75,9 @@ updated: 2026-12-09
 
 | Утверждение | Вердикт | Доказательство | Действие |
 |---|---|---|---|
-| Соседи объекта в графе — факты для пакета | опровергнуто частично | черновик BUG-124: `doc:home` (moc) в «Факты и ссылки» и якорь на `HOME.md`, который меняется при каждом `gen_code_docs counters` — пакет устаревал бы без причины | **Н1 исправлено:** `HUB_TYPES = {moc}` — карты содержимого не берутся в соседи (пакет к самой карте собирается); тест `test_hub_neighbours_skipped_and_fix_proposal_is_a_question` |
+| Соседи объекта в графе — факты для пакета | опровергнуто частично | черновик [[bug-stale-result-summary-only]]: `doc:home` (moc) в «Факты и ссылки» и якорь на `HOME.md`, который меняется при каждом `gen_code_docs counters` — пакет устаревал бы без причины | **Н1 исправлено:** `HUB_TYPES = {moc}` — карты содержимого не берутся в соседи (пакет к самой карте собирается); тест `test_hub_neighbours_skipped_and_fix_proposal_is_a_question` |
 | Разделы баг-репорта раскладываются по бланку | опровергнуто частично | «Предложение по исправлению» не попадало ни в один раздел | **Н2 исправлено:** ключ `предложени` → «Открытые вопросы» (вариант исправления не решён) |
-| Входящие упоминания — связи по сути | опровергнуто частично | BUG-125 упоминает BUG-124 только в таблице номеров, но попал в «Факты» | строка убрана при доработке; кандидат: не брать входящие упоминания из таблиц-указателей |
+| Входящие упоминания — связи по сути | опровергнуто частично | [[bug-parallel-branches-collide-bug-numbers]] упоминает [[bug-stale-result-summary-only]] только в таблице номеров, но попал в «Факты» | строка убрана при доработке; кандидат: не брать входящие упоминания из таблиц-указателей |
 | Черновик к записи задачи заполняет ограничения и решения | опровергнуто | 6 подсказок, и все закрыты ссылками на разделы `context.md` плана | кандидат: у записи с полем `context` раскладывать разделы этого пакета ссылками, как у документа |
 | Цитата постановки задачи — прозаический абзац | доказано частично | раздел задачи в плане открывается метками `**Файлы:**` и `**Интерфейсы:**`; цитируется «Интерфейсы» — для кодера это полезно | нет |
 | Пакет находится по объекту (Q28) | доказано | `docs list --doc-type task_context --attribute subject <id>` → ровно один путь на каждый из трёх объектов; `stale --path` → 0 | тест `tests/unit/test_demo_context_packs.py` |
@@ -90,5 +90,5 @@ updated: 2026-12-09
   модуля [context-pack](../code/application/context-pack.md).
 - Пакеты записаны: два в `projects/todoc/contexts/`, план — `context.md` его папки.
 - Q28 — тест на копии демо (`tests/unit/test_demo_context_packs.py`), 1/1 на каждом из трёх объектов.
-- Осталось владельцу: прогон в Kilo — умная модель решает задачу BUG-124 с пакетом и без него.
+- Осталось владельцу: прогон в Kilo — умная модель решает задачу [[bug-stale-result-summary-only]] с пакетом и без него.
   Записать токены, дочитывания сверх пакета и возвраты в этот отчёт, раздел «Вердикт».

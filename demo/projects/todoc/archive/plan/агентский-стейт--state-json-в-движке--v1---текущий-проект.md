@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [plan, агентский, текущий]
 related: ["[[doc:agent-state-idea]]"]
 ---
@@ -29,7 +29,7 @@ related: ["[[doc:agent-state-idea]]"]
 2. Файл создаётся вне репозитория: `~/.local/state/todoc/state-<dataset_id>.json`
    (уважает `XDG_STATE_HOME`); `git status` демо чист после set/get.
 3. `todoc state set --root demo foo.bar x` → ошибка `state.unknown_key`, код возврата ≠ 0.
-4. `pytest` зелёный (1084 + ~10–15 новых), покрытие нового кода 100%; `validate --root demo --all` — 0 диагностик; метрики README согласованы по факту (урок BUG-003).
+4. `pytest` зелёный (1084 + ~10–15 новых), покрытие нового кода 100%; `validate --root demo --all` — 0 диагностик; метрики README согласованы по факту (урок [[bug-readme-counters-stale]]).
 
 ## 2. Вне скоупа
 
@@ -283,7 +283,7 @@ git commit -m "docs: счётчики CLI после добавления гру
   скоупа). Отклонение Задачи 3, шаг 1: план ожидал 26→30 (+4 подкоманды как
   отдельные строки счётчика), фактически счётчик «Команд CLI» — верхний уровень
   `--help` (группы и одиночные команды) — 26→27; подкоманды видны в `state --help`
-  и внесены отдельной секцией справочника. Урок BUG-003 применён: числа README от
+  и внесены отдельной секцией справочника. Урок [[bug-readme-counters-stale]] применён: числа README от
   замера (тесты 1084→1117, покрытие 5186→5300 инструкций / 1920→1932 веток, 99%).
   Приёмы file_unavailable: «каталог»-файл (NotADirectoryError ⊂ OSError — работает
   и под root) для load/mkstemp + chmod 0o500 для ветки _save (uid 1001). Демо-данные

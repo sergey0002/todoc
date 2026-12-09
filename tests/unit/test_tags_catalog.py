@@ -1,5 +1,5 @@
 # tests/unit/test_tags_catalog.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задачи 5–6 (BUG-056): каталог тегов и план записи.
+# перепривязка якорей», Задачи 5–6 (bug-no-tag-listing-or-record-filter): каталог тегов и план записи.
 from types import SimpleNamespace
 
 import pytest

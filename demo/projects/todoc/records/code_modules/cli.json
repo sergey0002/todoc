@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/cli.py",
     "loc": 6969,
-    "sha256": "sha256:ce267aaad394523c8cf7cfcd8362d034bfd4d99c56ab818b22f31d2631d52e47",
+    "sha256": "sha256:b950ee233d04e9dddf769685fb994ac7230ca5afc7bbd9cde321969470f61d12",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",
@@ -300,7 +300,7 @@
   "responsibility": "Слой Click: определение всех команд, сквозные опции, сбор конверта, коды выхода; делегирует application-слою.",
   "invariants": [
     "Команда — декоратор Click и делегирование, логика — в `application/`.",
-    "Каждый ответ — конверт `schema_version/ok/data/diagnostics/next_actions` (ADR-0002).",
+    "Каждый ответ — конверт `schema_version/ok/data/diagnostics/next_actions` (adr-cli-first).",
     "Следующие действия наследуют окно проектов текущего вызова."
   ],
   "gotchas": [

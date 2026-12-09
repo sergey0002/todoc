@@ -121,7 +121,7 @@ def test_uri_encoding_roundtrip(kb,name):
 
 
 def _twin(kb):
-    """A record twin shaped like the demo ones: records/documents/<stem>.json pointing at the document (BUG-127)."""
+    """A record twin shaped like the demo ones: records/documents/<stem>.json pointing at the document (bug-docs-move-wikilink-ambiguous-record-twin)."""
     (kb/'records/documents').mkdir(parents=True, exist_ok=True)
     (kb/'records/documents/a.json').write_text(json.dumps({'schema_version': 1, 'record_id': 'document:a', 'entity_type': 'document',
                                                            'title': 'A', 'source_path': 'inbox/a.md'}))

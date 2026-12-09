@@ -4,7 +4,7 @@ title: "Живая очередь работ: формат, попытки вы�
 doc_type: plan
 lang: ru
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-09
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 derived_from: ["projects/todoc/archive/ideas/agent-flow-queue.md@sha256:8ebdcbf491f97dd337f34315d5679723de159980c17bc73894218e74c2e1d274"]
@@ -628,7 +628,7 @@ bytes bundle — новая `version` и отдельная миграция, и
 
 ### T12. Финальный аудит, гейты и передача
 
-- [x] Сверить матрицу §1, все контракты §4 и BUG-075–079 с тестами. Исправление текста этих репортов не закрывает runtime-обязательства.
+- [x] Сверить матрицу §1, все контракты §4 и [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] с тестами. Исправление текста этих репортов не закрывает runtime-обязательства.
 - [x] Полный гейт покрытия §6 без исключения новых ветвей; при failure остановиться, исправить, повторить.
 - [x] Validate/config/links/stale/diff checks §6; сравнить состав старых stale, не ACK ради нуля. Записать фактические команды/результаты в §8.
 - [x] Нет scratch/build/cache/fixture-secrets в Git, не удалена история. Plan/idea ещё active/planned до явного подтверждения закрытия. Commit/push/merge только по отдельному поручению, на текущей ветке.
@@ -685,11 +685,11 @@ git diff --check
 
 Открытые репорты, созданные при аудите (дефекты **предыдущего плана**, не заявления о runtime-баге ещё не реализованной очереди):
 
-- [BUG-075](../../bugs/archive/bug-075-queue-error-policy.md): error policy и error branch/ask-user — §4.4, T5/T9.
-- [BUG-076](../../bugs/archive/bug-076-queue-state-and-branches.md): state machine/joins/typed decision evidence — §4.1–4.3, T4/T5.
-- [BUG-077](../../bugs/archive/bug-077-queue-preview-replay.md): preview slots/original hash/replay — §4.7, T7/T8.
-- [BUG-078](../../bugs/archive/bug-078-queue-install-and-generic-bypass.md): ordering install/shared commit/configured dir/generic bypass — §4.8/4.10, T2/T3/T9.
-- [BUG-079](../../bugs/archive/bug-079-queue-history-and-commit-contract.md): metadata exact writer/shared commit/move compatibility — §4.8, T2/T8.
+- [bug-queue-error-policy](../../bugs/archive/bug-queue-error-policy.md): error policy и error branch/ask-user — §4.4, T5/T9.
+- [bug-queue-state-and-branches](../../bugs/archive/bug-queue-state-and-branches.md): state machine/joins/typed decision evidence — §4.1–4.3, T4/T5.
+- [bug-queue-preview-replay](../../bugs/archive/bug-queue-preview-replay.md): preview slots/original hash/replay — §4.7, T7/T8.
+- [bug-queue-install-and-generic-bypass](../../bugs/archive/bug-queue-install-and-generic-bypass.md): ordering install/shared commit/configured dir/generic bypass — §4.8/4.10, T2/T3/T9.
+- [bug-queue-history-and-commit-contract](../../bugs/archive/bug-queue-history-and-commit-contract.md): metadata exact writer/shared commit/move compatibility — §4.8, T2/T8.
 
 Предлагаемые семейства diagnostics: queue.schema_invalid, graph_cycle/graph_dangling/graph_component_invalid, transition_invalid, precondition_failed, evidence_missing, effect_unknown, reference_missing/reference_changed/reference_unsupported, conformance_unverified, request_conflict, plan_stale, semantic_write_required, task_readonly, replan_required, handler_unavailable, write_failed/history_failed/rollback_failed/index_failed. Общие usage/access/cursor/size codes переиспользовать; не создавать дубликат с новым именем ради префикса. Для реально испускаемых кодов — i18n/guidance/exit/CLI regression.
 
@@ -698,8 +698,8 @@ git diff --check
 - 2026-11-28: исходный план создан по идее; runtime не менялся, реализация не начиналась.
 - 2026-11-28: аудит по новому поручению. Полностью прочитаны AGENTS/план/идея; проверены entrypoints §4.0, общий commit move, history writer/lock, overlay validator, sync, paging/fingerprint, config/type assets, skills resolver и тестовые seams.
 - Пользователь разрешил read-through-only task, честную unverified conformance без checker, error-specific policy; дополнительным ответом выбрал append новых этапов при возврате к успешной работе. Общий approval-gate старой T1 снят: теперь T1 — baseline, не повторное проектирование.
-- Исправлены пять групп дефектов, заведены открытые BUG-075–079 после поиска дублей; текст исправлен, runtime/test obligations не закрыты. Последовательность изменена: общий commit T2 **до** installer T3; правила branches/policy/replay/generic guards заданы явно.
-- Baseline аудита: validate 531 documents / diagnostic_count=0; check-config issues=0; stale=2 (plan/interop-exports-dmn-asl-rasa.md ← ideas/interop-exports.md; plan/metadata-overview-and-harness-efficiency.md ← bugs/bug-022-no-type-overview-query.md). Не ACK. После добавления пяти репортов счётчики снимаются заново.
+- Исправлены пять групп дефектов, заведены открытые [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] после поиска дублей; текст исправлен, runtime/test obligations не закрыты. Последовательность изменена: общий commit T2 **до** installer T3; правила branches/policy/replay/generic guards заданы явно.
+- Baseline аудита: validate 531 documents / diagnostic_count=0; check-config issues=0; stale=2 (plan/interop-exports-dmn-asl-rasa.md ← ideas/interop-exports.md; plan/metadata-overview-and-harness-efficiency.md ← bugs/bug-no-type-overview-query.md). Не ACK. После добавления пяти репортов счётчики снимаются заново.
 - Текущая ветка `arena/618c7963-todoc`, base `8b5d281581bbfdda22c745d12a945754faea4716`. Commit/push/merge не выполнялись. Scratch evidence в ignored tmp_kb_skills_audit/queue-plan-audit, не часть поставки.
 - Проверки аудита: validate — 536 документов, 0 диагностик; check-config — 0 issues/warnings; docs links — 0 unresolved, complete=true/truncated=false (949 total links на момент проверки); linkcheck demo — 936 ссылок / 0 broken, repository — 1523 / 0 broken; inventory багов — 80, complete=true/truncated=false; git diff --check — чисто. Состав и evidence обоих baseline stale полностью совпали, новый план fresh. После исправления названий обязательных секций template план повторно sync/read/validate без диагностик.
 - Runtime pytest/coverage сознательно не заявляются пройденными этим аудитом: src/tests не изменялись. Все будущие гейты перечислены в T12/§6. Терминальные статусы не менялись; реализационные чекбоксы не отмечены.
@@ -716,9 +716,9 @@ git diff --check
 - History exact writer принимает optional JSON-native metadata; legacy events не меняются, actor=cli. Metadata валидируется до публикации source. Общий HistoryStore порт не расширялся: append_event(dict) уже достаточен.
 - T3: единый пакет work_queue (descriptor/schema/template/4 CRUD prompts), fresh init, явный application installer с preview/hash. Existing roots не изменяются автоматически. Exact match — no-op; partial/modified/extra bundle — conflict; configured entity_types dir и symlinks проверяются; после commit новый context перед publish. CLI types install появится в T9, сейчас это только application API.
 - Ruling: ресурсный reader вынесен в queue_assets.py и импортируется в queues.py — это исключает цикл config → queues/service → config при init; пакетный источник остаётся один. build tooling setuptools>=77/wheel>=0.45 добавлен только в dev extra ради offline wheel regression, runtime dependencies не меняются.
-- Исправлен дефект спецификации exit-кодов (см. BUG-079): validation3/access4/conflict5 по действующему errors.py. Прогресс идеи перечитан; derived_from обновлён осознанно после review только описания начала исполнения, требования не изменились.
+- Исправлен дефект спецификации exit-кодов (см. [[bug-queue-history-and-commit-contract]]): validation3/access4/conflict5 по действующему errors.py. Прогресс идеи перечитан; derived_from обновлён осознанно после review только описания начала исполнения, требования не изменились.
 - Целевой набор T2/T3 + type/config/history/move regression PASS; 67 новых проверок относительно baseline, включая отдельные regression для модифицированной schema и alias type_id в пользовательской папке. Полный финальный набор и coverage повторяются после этой фиксации; итог ниже. Прежние move-тесты не ослаблены.
-- Оставшиеся T4–T12 не реализованы/не отмечены: validation/readiness/execution/error policies/bindings/planner/queue apply/CLI/скил/E2E. BUG-075–079 остаются open до проверки всей поставки и отдельного решения о закрытии.
+- Оставшиеся T4–T12 не реализованы/не отмечены: validation/readiness/execution/error policies/bindings/planner/queue apply/CLI/скил/E2E. [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] остаются open до проверки всей поставки и отдельного решения о закрытии.
 
 - Итог T1–T3: полный pytest PASS, 1990 тестов (67 новых), coverage TOTAL 9806 statements / 3708 branches / 100%, ноль missing/partial branches. Оба новых unit modules и прежние history/move/config/type tests зелёные. Offline wheel собран и содержит все 7 assets. CLI reference --check — exit0 (CLI не менялся). Data gates: validate/config 0 ошибок; docs links 0 unresolved; linkcheck demo 936 / 0 broken, repository 1524 / 0 broken; две baseline stale без изменений, queue plan fresh; git diff --check чисто. Commit/push/merge/terminal status не выполнялись.
 
@@ -727,7 +727,7 @@ git diff --check
 - Реализован pure queue_model: строгая packaged schema + semantic invariants, DAG/components, all-success joins с inactive/unresolved ветвями, required finish gates, task read-through, честная mandatory unverified conformance. Нет disk reads внутри API, нет запуска procedure/политик.
 - Shared validator использует тот же validate_queue на parsed_record, включая overlay. Regression проверяет оба направления: невалидный disk + валидный candidate и наоборот. Unknown fields/ids/refs/time/result/attempt/incident/receipt errors содержат JSON Pointer.
 - Добавлены adversarial fixtures: diamond, вложенные ветки, active join с unresolved входом, failed dependencies, dormant/activated handlers, reused handlers, late reports, pending без разрешения incident, terminal snapshot с незакрытой работой, missing task/evidence и unsafe refs.
-- Ruling: добавлен finished_by в attempt — actor старта и автор решения различаются (агент начал, человек ответил). Стоимость, если контракт позже изменится: пересмотр schema и T5 writer; existing installer не перезаписывает пользовательские/старые bundles автоматически. Обоснование и регрессии в BUG-076; сам репорт не закрыт.
+- Ruling: добавлен finished_by в attempt — actor старта и автор решения различаются (агент начал, человек ответил). Стоимость, если контракт позже изменится: пересмотр schema и T5 writer; existing installer не перезаписывает пользовательские/старые bundles автоматически. Обоснование и регрессии в [[bug-queue-state-and-branches]]; сам репорт не закрыт.
 - Проверка календаря UTC не зависит от optional rfc3339 extras jsonschema. Opaque props.extensions и receipt.result не интерпретируются как управляющие поля или refs. Все новые коды текущей модели имеют отдельные i18n hints.
 - Целевые тесты PASS; полный pytest — **2034 tests PASS** (44 новых на T4). Coverage — **10172 statements / 3948 branches, TOTAL100%**, missing=0/partial=0. queue_model — 360 statements / 236 branches, 100%. Ни старые tests, ни coverage scope не ослаблены.
 - T5–T12 ещё не реализованы. CLI queues по-прежнему отсутствует, готовность feature не объявляется. Commit/push/merge и терминальные статусы не выполнялись. Старые изменения этой ветки сохранены; .venv восстановлена как локальное окружение, не часть Git.
@@ -746,7 +746,7 @@ git diff --check
   формат времени и сериализации ради проверки размера на preview, отображение кодов
   `source.*` → `queue.*`, недостающие подсказки installer.
 - §4.0 помечен как снимок до T2. Новые bug-репорты не заводились: найденные места —
-  уточнения спецификации в рамках открытых BUG-075–077, не дефекты кода.
+  уточнения спецификации в рамках открытых [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], не дефекты кода.
 - Baseline stale изменился не ради нуля: по отдельному решению пользователя (R6 сводного
   плана `overview-tags-reanchor.md`) один исторический дрейф перепривязан, второй
   подтверждён `stale --ack`; `stale` = 0. T12 сравнивает с этим составом.
@@ -754,7 +754,7 @@ git diff --check
 ### Реализация T5–T8 (2026-11-30)
 
 - Поручение пользователя: «делай п 1» — T5 → T6 → T7 → T8 по §4.12. CLI (T9) не
-  добавлялся; готовность feature не объявляется. BUG-075–079 остаются открытыми.
+  добавлялся; готовность feature не объявляется. [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] остаются открытыми.
 - T5: `application/queue_execution.py` — чистая `transition_queue(value, request, *,
   context, now)` без диска/часов/uuid; slots (JSON Pointers) для apply-time полей,
   производные `attempt_id`/`incident_id`, `policy_hash` и `matched_rule_id` (§4.12 D–E),
@@ -902,9 +902,9 @@ git diff --check
     тестом: `test_partial_bundle_refused` + `test_modified_user_schema_never_overwritten` →
     `test_modified_or_partial_bundle_refused`; `test_overlay_queue_validation_uses_candidate` +
     `test_common_validate_matches_queue_validate` → `test_common_validate_matches_queue_validate_and_overlay`.
-  - BUG-075…079: все 22 теста из «Предложений» (с переименованиями из заметок репортов)
+  - [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]]: все 22 теста из «Предложений» (с переименованиями из заметок репортов)
     существуют; прогон тестов матрицы и репортов — 34 passed; `tools/bug_acceptance.py --only
-    BUG-075,…,BUG-079` → `fixed` 5/5. В репорты добавлены заметки с доказательствами, статусы
+    [[bug-queue-error-policy]],…,[[bug-queue-history-and-commit-contract]]` → `fixed` 5/5. В репорты добавлены заметки с доказательствами, статусы
     `open` не менялись. Таблица D12 сводного плана обновлена (шаг 2 Задачи 11 не отмечен —
     условие «после слияния»).
   - §4.12: bundle `src/todoc/data/queue/` не менялся с `4009017` (T1–T4), `version` 1.0
@@ -921,6 +921,6 @@ git diff --check
     `render_cli_reference --check` ok; `refresh_demo_state --check` 20/20 up to date;
     `bug_acceptance --gate` ok; `git diff --check` чисто.
   - Git: в индексе нет `__pycache__`, `.pyc`, `.coverage`, build/dist, scratch и секретов;
-    история не переписывалась. План `active`, идея `planned`, BUG-075…079 `open` — до явного
+    история не переписывалась. План `active`, идея `planned`, [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] `open` — до явного
     подтверждения пользователя. Слияния в `master` не было (коммиты T5–T12 на ветке).
-- 2026-11-29 — закрытие по явному подтверждению пользователя («Да, закрыть всё»): после слияния PR #119/#120 (`master` `2877fc1`) пробы BUG-075…079 → `fixed` 5/5. Статусы: BUG-075…079 → `fixed`, этот план → `done`, идея `ideas/agent-flow-queue.md` → `done` (`docs status --apply`). Смена статуса идеи сдвинула якорь `derived_from` плана — перепривязан `stale --reanchor --apply` как часть того же закрытия.
+- 2026-11-29 — закрытие по явному подтверждению пользователя («Да, закрыть всё»): после слияния PR #119/#120 (`master` `2877fc1`) пробы [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] → `fixed` 5/5. Статусы: [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] → `fixed`, этот план → `done`, идея `ideas/agent-flow-queue.md` → `done` (`docs status --apply`). Смена статуса идеи сдвинула якорь `derived_from` плана — перепривязан `stale --reanchor --apply` как часть того же закрытия.

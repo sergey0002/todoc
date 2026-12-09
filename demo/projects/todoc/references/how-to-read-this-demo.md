@@ -4,7 +4,7 @@ title: Как читать этот демо-датасет
 doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [references, reference, датасет, читать]
 ---
 
@@ -18,7 +18,7 @@ tags: [references, reference, датасет, читать]
 
 ## Примеры ссылок, которые валидатор обрабатывает по-разному
 
-Обычная Markdown-ссылка проверяется: [ADR-0001](../adr/0001-files-are-truth.md).
+Обычная Markdown-ссылка проверяется: [adr-files-are-truth](../adr/adr-files-are-truth.md).
 
 Wikilink в стиле Obsidian резолвится по имени файла в любом месте датасета: [[data-root]].
 

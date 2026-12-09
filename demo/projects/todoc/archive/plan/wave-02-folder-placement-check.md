@@ -77,7 +77,7 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 | AD-24 | ошибка размещения не блокирует писателей; гейт и `validate` видят `error` | Задача 1 | покрыт |
 | AD-10 | командная строка и ответы — только добавлением | Задачи 2, 3 (`allowed_doc_types` в `explain-path` — новое поле) | покрыт |
 | Найдено при сборе | писатели (`docs move`, `folderize`, `revert` переноса, `project migrate-flat`) отказывают при любой ошибке базы — с новой ошибкой они заблокировали бы и исправляющий перенос | Задача 1: общий фильтр блокирующих ошибок | покрыт |
-| Найдено при сборе | у переносимых `constitution`, `competitive-analysis`, `implementation-plan`, `15-benchmark` есть записи-двойники `records/documents/*.json` (`source_path`); `docs move` может отказать `move.wikilink_ambiguous` (BUG-127) | Задача 5: обход и правка `source_path` | покрыт |
+| Найдено при сборе | у переносимых `constitution`, `competitive-analysis`, `implementation-plan`, `15-benchmark` есть записи-двойники `records/documents/*.json` (`source_path`); `docs move` может отказать `move.wikilink_ambiguous` ([[bug-docs-move-wikilink-ambiguous-record-twin]]) | Задача 5: обход и правка `source_path` | покрыт |
 | Найдено при сборе | папка навыка `harness/skills/coding/review/adr/` получает вид папки `adr` по имени | §2: у `adr` списка нет — не ограничивается; заметка в рисках | покрыт |
 
 ## 2. Вне скоупа
@@ -90,8 +90,8 @@ related: ["[[roadmap-agent-code-orientation]]", "[[agent-friendly-product-spec]]
 
 ## 3. Глобальные ограничения
 
-- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние (AD-10, ADR-0002). Новое: поле `allowed_doc_types` в ответе `explain-path` про папку, предупреждения в `diagnostics`/`guidance` предпросмотров.
-- Новый код `folder.doc_type_not_allowed` — запись в `src/todoc/data/guidance/ru.json` (подсказка, скил `docs/todoc-docs`), тест и запись `diagnostic_code` (генератор + ручные `cause`/`fix`) — в той же волне (AD-9, ADR-0007).
+- Командная строка меняется только добавлением; ключи конверта и форма ответов прежние (AD-10, [[adr-cli-first]]). Новое: поле `allowed_doc_types` в ответе `explain-path` про папку, предупреждения в `diagnostics`/`guidance` предпросмотров.
+- Новый код `folder.doc_type_not_allowed` — запись в `src/todoc/data/guidance/ru.json` (подсказка, скил `docs/todoc-docs`), тест и запись `diagnostic_code` (генератор + ручные `cause`/`fix`) — в той же волне (AD-9, [[adr-guidance-p15]]).
 - Запись в базу — предпросмотр → `--apply --if-hash`; писатели не запускать параллельно; правки `ru.json` — дописыванием к исходному тексту, без пересериализации файла.
 - Полный `pytest` зелёный (через фоновый процесс с логом, ~10–15 мин); покрытие строк и ветвей `src/todoc` — 100% (гейт CI); `validate --root demo --all` = 0; `tools/linkcheck.py` — 0; `gen_code_docs all --check` и `counters --check` = 0; `stale --root demo --project todoc` = 0 (смотреть `data.result.stale`); `git diff --check` чист.
 - Тексты документов — по-русски; в коде — английские docstring по образцу соседей.
@@ -283,11 +283,11 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 
 **Файлы:**
 - Delete/Create (перенос): `demo/projects/todoc/plan/competitive-analysis.md` → `demo/projects/todoc/.research/competitive-analysis.md`; `demo/projects/todoc/plan/constitution.md` → `demo/projects/todoc/constitution/constitution.md`; `demo/projects/todoc/plan/implementation-plan.md` → `demo/projects/todoc/archive/plan/implementation-plan.md`; `demo/projects/todoc/state/15-benchmark.md` → `demo/projects/todoc/audits/benchmark.md`
-- Modify: `demo/projects/todoc/user/explanation/*.md` (6), `demo/projects/todoc/records/documents/{competitive-analysis,constitution,implementation-plan,15-benchmark}.json` (`source_path`), `demo/projects/todoc/records/metrics/bench-*.json` (ссылки на бенчмарк, если путь в них), ссылки в `demo/projects/**` (переписывает `docs move`; остаток — вручную), `demo/projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md` (если воспроизведётся)
+- Modify: `demo/projects/todoc/user/explanation/*.md` (6), `demo/projects/todoc/records/documents/{competitive-analysis,constitution,implementation-plan,15-benchmark}.json` (`source_path`), `demo/projects/todoc/records/metrics/bench-*.json` (ссылки на бенчмарк, если путь в них), ссылки в `demo/projects/**` (переписывает `docs move`; остаток — вручную), `demo/projects/todoc/bugs/archive/bug-docs-move-wikilink-ambiguous-record-twin.md` (если воспроизведётся)
 - Test: `tests/unit/test_demo_placement.py`
 
 - [x] **Шаг 1: падающий тест** в `tests/unit/test_demo_placement.py`: `validate` демо (через `DatasetService` или CLI) — 0 `folder.doc_type_not_allowed`; `demo/projects/todoc/audits/benchmark.md` есть, `state/15-benchmark.md` нет; у шести `user/explanation/*.md` `doc_type: explanation`. Run → FAIL.
-- [x] **Шаг 2: переносы** — по одному, каждый: `TODOC_PROJECT=todoc todoc docs move --root demo --from <из> --to <в> --preview` → `--apply --if-hash <plan_hash>`. При `move.wikilink_ambiguous` (BUG-127, двойник `records/documents/<stem>.json`) — перенос `git mv`, относительные ссылки и вики-ссылки переписать по `rg -n "<stem>" demo/projects`, `sync --apply` по списку изменённых файлов; в BUG-127 — новое воспроизведение. После каждого: `rg -n "<старый путь>" demo/projects --glob '!**/archive/**'` — только строки журналов; `source_path` двойника — новый путь (`records edit --patch-file` или прямая правка + `sync`).
+- [x] **Шаг 2: переносы** — по одному, каждый: `TODOC_PROJECT=todoc todoc docs move --root demo --from <из> --to <в> --preview` → `--apply --if-hash <plan_hash>`. При `move.wikilink_ambiguous` ([[bug-docs-move-wikilink-ambiguous-record-twin]], двойник `records/documents/<stem>.json`) — перенос `git mv`, относительные ссылки и вики-ссылки переписать по `rg -n "<stem>" demo/projects`, `sync --apply` по списку изменённых файлов; в [[bug-docs-move-wikilink-ambiguous-record-twin]] — новое воспроизведение. После каждого: `rg -n "<старый путь>" demo/projects --glob '!**/archive/**'` — только строки журналов; `source_path` двойника — новый путь (`records edit --patch-file` или прямая правка + `sync`).
 - [x] **Шаг 3: бенчмарк → отчёт аудита.** В `audits/benchmark.md`: `doc_type: audit_report`, `status: active`; разделы «Охват и метод» (команда воспроизведения и что измеряется — из прежнего «Воспроизведение»), «Вердикт» (итог K1–K30 и измерения K22/K27 — прежний вводный текст), «Находки» (таблица «утверждение | вердикт | доказательство | действие» по K19, K22, K27, обзор идей — только то, что было в документе), «Действия» («нет» или ссылки, если были). Факты не добавлять и не терять: `diff` смысловых чисел до/после (29,9; 500; 0,89; 0,86; 0,96; 12; 3654; 1077).
 - [x] **Шаг 4: объяснения** — шесть файлов: `doc_type: state_doc` → `explanation` прямой правкой шапки, `sync --apply`; `validate` — 0 `markdown.section.missing` (если есть — привести разделы к типу, не меняя смысла).
 - [x] **Шаг 5:** Run: `tests/unit/test_demo_placement.py -q` → PASS; `validate --root demo --all` = 0; `tools/linkcheck.py` — 0. Коммит задач 4–5: `chore(demo): layer allowed_doc_types, audit/explanation types, move misplaced docs (wave 2, tasks 4-5)`.
@@ -319,7 +319,7 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 |---|---|---|---|
 | Новые правила `reserved-*` в `init` меняют снимки конфигурации и тесты, которые кладут в `notes/`/`audits/`/`ideas/` документы других видов | С×С | задача 3, шаг 2: каждое падение разобрать — ожидаемое ли это новое правило; поведение тестов не подгонять | исполнитель |
 | Ошибка размещения блокирует писателей (move/folderize/migrate/revert отказывают при любой ошибке) | В×В | `blocking_errors` в шести местах + сквозные тесты задачи 1 | исполнитель |
-| `docs move` отказывает `move.wikilink_ambiguous` у документов с двойниками (BUG-127) | В×С | обход `git mv` + ручная правка ссылок и `source_path`, воспроизведение в баг | исполнитель |
+| `docs move` отказывает `move.wikilink_ambiguous` у документов с двойниками ([[bug-docs-move-wikilink-ambiguous-record-twin]]) | В×С | обход `git mv` + ручная правка ссылок и `source_path`, воспроизведение в баг | исполнитель |
 | Превращение бенчмарка в отчёт аудита теряет числа | С×С | шаг 3 задачи 5: сверка чисел до/после | исполнитель |
 | Папка навыка с именем `adr` (`harness/skills/coding/review/adr/`) получает вид папки `adr`; если в будущем `adr` получит список — навык станет нарушителем | Н×С | в этой волне у `adr` списка нет; при введении — правило по пути, а не по имени | волна, вводящая список |
 | `docs new` в ещё несуществующую папку: вид папки неизвестен до создания | С×Н | вид разрешается правилами `resolve_type` по будущему пути (тест `test_docs_new_new_folder_type_resolved`) | исполнитель |
@@ -347,8 +347,8 @@ def blocking_errors(diagnostics: Iterable[dict]) -> list[dict]: ...
 - `2026-12-08` — задачи 4–5 исполнены. Снимок нарушителей на копии демо — ровно три ожидаемых (`plan/competitive-analysis`,
   `plan/constitution`, `plan/implementation-plan`). Штатно `docs move` прошли `implementation-plan` и `15-benchmark`
   (у бенчмарка на предпросмотре — предупреждение размещения, вид сменён после переноса). Обходы: `constitution` —
-  `move.wikilink_ambiguous` (BUG-127, воспроизведение дописано); `competitive-analysis` — `move.path_invalid` на папке
-  `.research/` (новый BUG-132: проверка переносимости снимает ведущую точку). Оба — `git mv`, относительные ссылки
+  `move.wikilink_ambiguous` ([[bug-docs-move-wikilink-ambiguous-record-twin]], воспроизведение дописано); `competitive-analysis` — `move.path_invalid` на папке
+  `.research/` (новый [[bug-docs-move-refuses-dot-folder]]: проверка переносимости снимает ведущую точку). Оба — `git mv`, относительные ссылки
   переписаны скриптом (61 и 43 файла, включая `README.md` и `docs/README.md`), `source_path` двойников поправлен.
   Тип `explanation` получил `allowed_statuses` (`active`, `deprecated`) и ключ `prompts`; `validate --root demo --all` = 0.
 - `2026-12-08` — задача 6: факты перегенерированы (новые записи `application-placement`, `folder-doc-type-not-allowed` с `cause`/`fix`, наборы тестов), описания 10 модулей сверены и переякорены (`stale` = 0, новый `code/application/placement.md`), дельты `state/04`, `06`, `13`, `README`; полный `pytest` — 3250 passed, 7 skipped; гейт зелёный. Волна исполнена; `status: done` плана — по фразе владельца.

@@ -16,7 +16,7 @@
       "code_module:todoc-domain-models",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:8518352e96140f20335bd44f63f8b9831a9da98db4a5dec2456b266f37e406e0"
+    "sha256": "sha256:4726010d1a92a35e8bd2a073b54df5fdd46747c2b66985db8cccf16b27af825d"
   },
   "relations": [
     {

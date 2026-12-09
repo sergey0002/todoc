@@ -4,7 +4,7 @@ title: "Перенести документ и превратить его в п
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "move", "folderize"]
@@ -19,7 +19,7 @@ tags: ["howto", "docs", "user-docs", "move", "folderize"]
 
 ## Рецепт
 
-Пример идёт на учебном датасете — на большом датасете перенос медленный (BUG-096).
+Пример идёт на учебном датасете — на большом датасете перенос медленный ([[bug-docs-move-slow-no-batch]]).
 
 1. Подготовьте датасет с двумя связанными заметками:
 
@@ -84,9 +84,9 @@ todoc docs read --root kb --id doc:notes/ishodnaya.md --output json
 
 ## Подводные камни
 
-- Перенос по одному документу; пакетного режима нет (BUG-096).
+- Перенос по одному документу; пакетного режима нет ([[bug-docs-move-slow-no-batch]]).
 - Предпросмотр переноса не проверяет окно записи — скоуп проверяется на `--apply`
-  (BUG-094).
-- Папки `.research` перенос отвергает (BUG-095).
-- Поле `source:` в front matter перенос переписывает как ссылку (BUG-093) — для пути к
+  ([[bug-move-preview-ignores-write-scope]]).
+- Папки `.research` перенос отвергает ([[bug-move-rejects-dot-directories]]).
+- Поле `source:` в front matter перенос переписывает как ссылку ([[bug-move-rewrites-source-provenance]]) — для пути к
   исходнику в репозитории используйте `repo_source:`.

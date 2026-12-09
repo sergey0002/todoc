@@ -1,4 +1,4 @@
-"""BUG-088: a sync preview that would write says so and offers the --apply command."""
+"""bug-sync-preview-default-agents-md: a sync preview that would write says so and offers the --apply command."""
 import json
 from pathlib import Path
 

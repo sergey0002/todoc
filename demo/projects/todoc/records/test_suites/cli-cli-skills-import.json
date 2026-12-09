@@ -10,7 +10,7 @@
       "code_module:todoc-cli",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:53b482d947e4db3b4a264555c2606f3e3ecee42fc978b2e24f516d750b437809"
+    "sha256": "sha256:ee61bb15d755dc53ff0f677972505bfb2e1e0e5e289b79b37d880ec0d5c75252"
   },
   "relations": [
     {

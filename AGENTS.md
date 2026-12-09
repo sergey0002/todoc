@@ -43,11 +43,11 @@
 - Новый документ: `docs new --project <slug> --path <раздел>/<slug>.md` — путь
   от корня проекта; ID записей проекта получают префикс `<project>-`.
 - `validate --all`, `types`, `check-config`, `status`, `tags list`, `plan portfolio`
-  работают по всему датасету (флагов окна у них нет, BUG-097); `sync` и другие записи
+  работают по всему датасету (флагов окна у них нет, [[bug-scope-flags-inconsistent]]); `sync` и другие записи
   проверяют окно: файлы `core` финализируются с `--project core`.
 - Перенос между проектами — `docs move --projects '<цель>|<источник>'` (оба открыты на запись;
-  предпросмотр окно не проверяет, BUG-094); папки с точкой (`.research/`) `docs move` не
-  переносит (BUG-095).
+  предпросмотр окно не проверяет, [[bug-move-preview-ignores-write-scope]]); папки с точкой (`.research/`) `docs move` не
+  переносит ([[bug-move-rejects-dot-directories]]).
 
 ## Запуск CLI
 
@@ -107,7 +107,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
    а также создание новых каркасов по шаблонам (`docs new`, `records create`) выполняй
    через CLI `todoc`. **Существующие файлы датасета (`.md`, `.json`, `.csv`) редактируй
    напрямую штатным инструментом редактора, сразу после чего обязательно запускай короткую
-   команду финализации `todoc sync --apply --root demo <path>`** (без `--apply` это только предпросмотр — BUG-088; она обновит `updated:`, историю,
+   команду финализации `todoc sync --apply --root demo <path>`** (без `--apply` это только предпросмотр — [[bug-sync-preview-default-agents-md]]; она обновит `updated:`, историю,
    кэш индекса и проверит валидность). Не правь руками даты `created`/`updated` и
    автособираемые витрины (`export`, рендеры `flow render --write`).
 
@@ -164,7 +164,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
 
 5. **Счётчики — от факта.** Источник истины — `todoc types list --root demo`
    и фактический вывод команд, не числа в README. Обнаружил расхождение —
-   обнови документ и/или заведи баг-репорт (см. BUG-003 как пример).
+   обнови документ и/или заведи баг-репорт (см. [[bug-readme-counters-stale]] как пример).
 
 6. **Гейты перед коммитом.** Изменения данных: `validate --root demo --all`
    = 0 диагностик (флага `--project` у `validate` нет — проверяется весь датасет)
@@ -207,7 +207,7 @@ Python 3.11+. Запуск из Windows-Python тоже возможен
   поле `name` для заголовка не вводится — `title` уже стандарт.
 - **Файл — на английском** (латиница, kebab-case); при кириллическом заголовке —
   явный путь: `todoc docs new --path <dir>/<english-slug>.md` (слаг наследует
-  кириллицу — BUG-006).
+  кириллицу — [[bug-cyrillic-slug-docs-new]]).
 - Существующие кириллические имена (`plan/`, `bugs/`) — legacy, не размножать.
 
 ## Скилы: подключение движка к агенту
@@ -236,7 +236,7 @@ PowerShell его подставят — экранируй обратным а�
 
 **Не используй внешние одинарные кавычки** (`wsl … -- bash -lc '…'` с
 внутренними двойными): такой argv молча теряет хвост — всё после первого
-значения с пробелом, а `\n` съедается (BUG-028). Ошибки не будет, результат
+значения с пробелом, а `\n` съедается ([[bug-no-runtime-contract-for-windows-wsl-harness]]). Ошибки не будет, результат
 выглядит правдоподобно. Перед мутирующей командой проверь обёртку:
 
 ```bash
@@ -258,7 +258,7 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs search --root demo --project todoc --query 'лимит' --limit 5"
 
 # прочитать секцию: --section — точный текст заголовка без '#'
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs read --root demo --project todoc --id 'doc:bug-001-fm-doc-type-unknown' --section 'Сводка'"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs read --root demo --project todoc --id 'doc:bug-fm-doc-type-unknown' --section 'Сводка'"
 
 # карта папок; по умолчанию отдаёт 50 узлов — смотри truncated/next_cursor
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc docs tree --root demo --project todoc --max-depth 2 --limit 200"
@@ -279,7 +279,7 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types prompt bug_report --op create --root demo"
 
 # финализация прямой правки файла: updated, история, индекс, валидация
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --apply --root demo projects/todoc/bugs/bug-023-cli-not-reachable-from-harness.md"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --apply --root demo projects/todoc/bugs/bug-cli-not-reachable-from-harness.md"
 
 # гейт данных: 0 диагностик
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc validate --root demo --all"
@@ -296,28 +296,28 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
   виновата потеря кавычек в обёртке, а не CLI: перейди на форму с внешними
   двойными кавычками (см. выше).
 - Без `--budget` секция ограничена 40 строками; ответ даёт честные
-  `section_total_lines` и `truncated` (BUG-005 исправлен) — дочитывай
+  `section_total_lines` и `truncated` ([[bug-section-ignores-budget]] исправлен) — дочитывай
   `--line-range` или задавай `--budget`.
 - `docs tree` усекает вывод (default `--limit 50`), но честно сообщает
   `truncated`/`next_cursor`; сужай `--within` или поднимай `--limit` (≤1000).
 - `records …` работает только с `entity_type`; для документов — `docs …`.
   `records list --entity-type bug_report` теперь даёт `query.namespace_mismatch`
-  (BUG-020 исправлен), а неизвестное имя — `query.unknown_type`. Для обзора
+  ([[bug-records-list-wrong-namespace]] исправлен), а неизвестное имя — `query.unknown_type`. Для обзора
   документов используй
   `docs list --doc-type bug_report --status open --fields id,path,title,status`.
-- `docs search` отдаёт `status` и `doc_type` в проекции (BUG-022/057 исправлены),
+- `docs search` отдаёт `status` и `doc_type` в проекции ([[bug-no-type-overview-query]], [[bug-open-bugs-list-not-discoverable]] исправлены),
   но `docs search --doc-type <t>` дополнительно считает JSON-зеркала из
   `records/documents/`, поэтому `total` больше числа md-файлов. Для обзора
   бери `docs list --doc-type <t> --status <s> --origin document`; отсутствие
   статуса проверяй через `--status-missing` (это и есть зеркала без fm `status`).
 - Неизвестные `--doc-type`/`--status` в `docs list` теперь дают диагностику
-  `docs.unknown_type`/`docs.unknown_status` с guidance (BUG-055 закрыт для list);
+  `docs.unknown_type`/`docs.unknown_status` с guidance ([[bug-unknown-search-filter-silent-empty]] закрыт для list);
   `docs search` по-прежнему отвечает пустым результатом — сверяй имя типа с
   `todoc types list --root demo`.
 - После прямой правки любого файла датасета обязательно `sync` — иначе
   индекс/`validate` разойдутся с файлом.
 - Явный `doc_type` во front matter резолвится в себя
-  (`rule_source: front-matter`), `unknown` больше не появляется (BUG-001
+  (`rule_source: front-matter`), `unknown` больше не появляется ([[bug-fm-doc-type-unknown]]
   исправлен). Чтобы тип получил правила и шаблоны, объяви его в `.todoc/`.
 - По умолчанию `--output json`; для человека — `--output table` или
   `--output markdown`.

@@ -1,5 +1,5 @@
 # tests/unit/test_status_phases.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задача 1 (BUG-069): ключ дескриптора `status_phases`
+# перепривязка якорей», Задача 1 (bug-no-plans-ideas-implementation-overview): ключ дескриптора `status_phases`
 # отображает статусы типа на сравнимые фазы open|deferred|done|dropped.
 import json
 from pathlib import Path

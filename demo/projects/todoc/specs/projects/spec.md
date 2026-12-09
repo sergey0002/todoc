@@ -4,7 +4,7 @@ title: "Спека: мульти-проектное пространство (pr
 doc_type: spec_doc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-09
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -80,7 +80,7 @@ tags: ["specs", "spec-doc", "projects", "capability"]
 `plan_hash`, а применять только с `--apply --if-hash <plan_hash>`; `project init` в плоском
 датасете, который сменил бы раскладку, отказывает `project.layout_switch`.
 
-- **Проверка:** `tests/integration/test_demo_migrate_flat.py`, проба BUG-087 в `tools/bug_acceptance.py`.
+- **Проверка:** `tests/integration/test_demo_migrate_flat.py`, проба [[bug-project-init-flat-layout-hides-corpus]] в `tools/bug_acceptance.py`.
 
 ### Requirement: req-008 — подсказки сохраняют окно
 
@@ -88,15 +88,15 @@ tags: ["specs", "spec-doc", "projects", "capability"]
 `--no-core`) в каждую подсказку `next_actions` с командой `todoc …`, которая принимает эти флаги
 и не задаёт своих; справочные argv (`--help`, `--fields-help`) не меняются.
 
-- **Проверка:** `tests/unit/test_scope_next_actions.py` (BUG-100).
+- **Проверка:** `tests/unit/test_scope_next_actions.py` ([[bug-next-actions-drop-project-scope]]).
 
 ### Requirement: req-009 — проектная геометрия в производных представлениях
 
 Система SHALL считать глубину `docs tree` целого дерева от папки проекта и относить JSON-файлы
 `projects/<slug>/records/` к зеркалам записей, а не к авторским документам.
 
-- **Проверка:** `test_docs_tree_depth_counts_from_the_project_folder` (BUG-101),
-  `test_document_origin_sees_record_mirrors_inside_projects` (BUG-099).
+- **Проверка:** `test_docs_tree_depth_counts_from_the_project_folder` ([[bug-docs-tree-depth-counts-from-dataset-root]]),
+  `test_document_origin_sees_record_mirrors_inside_projects` ([[bug-record-mirrors-in-projects-counted-as-documents]]).
 
 ## Сценарии
 
@@ -120,11 +120,11 @@ tags: ["specs", "spec-doc", "projects", "capability"]
 
 - Все требования req-001…req-009 имеют записи `requirement` с ребром `verifies` от
   `test_suite` (волна 3, задача 14).
-- `tools/bug_acceptance.py` по BUG-087, 099, 100, 101 — `fixed`.
+- `tools/bug_acceptance.py` по [[bug-project-init-flat-layout-hides-corpus]], [[bug-record-mirrors-in-projects-counted-as-documents]], [[bug-next-actions-drop-project-scope]], [[bug-docs-tree-depth-counts-from-dataset-root]] — `fixed`.
 
 ## Открытые вопросы
 
 - Флаги окна есть не у всех команд чтения (`status`, `tags list`, `plan portfolio`) —
-  [BUG-097](../../bugs/bug-097-scope-flags-inconsistent.md); требование появится после решения.
+  [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md); требование появится после решения.
 - Предпросмотр `docs move` не проверяет окно записи —
-  [BUG-094](../../bugs/bug-094-move-preview-ignores-write-scope.md).
+  [bug-move-preview-ignores-write-scope](../../bugs/bug-move-preview-ignores-write-scope.md).

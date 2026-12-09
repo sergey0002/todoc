@@ -11,7 +11,7 @@
   "source_anchor": "requirement-req-009-проектная-геометрия-в-производных-представлениях",
   "statement": "Система SHALL считать глубину `docs tree` целого дерева от папки проекта и относить JSON-файлы `projects/<slug>/records/` к зеркалам записей, а не к авторским документам.",
   "acceptance": [
-    "`test_docs_tree_depth_counts_from_the_project_folder` (BUG-101), `test_document_origin_sees_record_mirrors_inside_projects` (BUG-099)."
+    "`test_docs_tree_depth_counts_from_the_project_folder` (bug-docs-tree-depth-counts-from-dataset-root), `test_document_origin_sees_record_mirrors_inside_projects` (bug-record-mirrors-in-projects-counted-as-documents)."
   ],
   "relations": [
     {

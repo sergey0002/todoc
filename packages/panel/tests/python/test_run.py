@@ -661,7 +661,7 @@ class TestSelfcheck(Base):
         self.assertEqual(code, 0)
         self.assertIn("root: не задан", out)
         self.assertIn("занят", out)
-        # stdout теста — StringIO без encoding → предупреждение BUG-030
+        # stdout теста — StringIO без encoding → предупреждение bug-unicode-encode-error-windows-stdout
         self.assertIn("не UTF-8", out)
 
 

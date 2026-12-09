@@ -152,7 +152,7 @@ todoc validate      --root ./knowledge --all
 ### Как задавать DATA_ROOT
 
 Явный флаг — основной способ; переменная `TODOC_ROOT` ещё читается, но устарела
-([ADR-0018](../../adr/0018-deprecated-synonyms.md)): `todoc doctor` предупреждает проверкой
+([adr-deprecated-synonyms](../../adr/adr-deprecated-synonyms.md)): `todoc doctor` предупреждает проверкой
 `todoc_root`.
 
 ```bash

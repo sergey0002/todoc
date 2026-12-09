@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:55577d8bbd83da1847290a4892d3a1bbef9b3ffac262c10531b2a599f3ef3721"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:9892f041d0e46354a57eea41b5e4d1ff51d4597f4b7d55f9c3881a8531ca2e18"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -41,13 +41,13 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 ## Инварианты
 
-- Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (ADR-0011).
+- Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода ([[adr-token-links]]).
 - Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой.
 - `MarkdownDoc.mentions` — голые слова прозы из трёх и более частей через дефис вне кода, вики-ссылок, адресов ссылок и путей; хранятся в кэше разбора (версия 4), чтобы `identity.mention_unresolved` не перечитывал файлы ([ADR: слаг вместо номера](../../adr/adr-slug-identity.md)).
 
 ## Подводные камни
 
-- Строку ссылки считают по `softbreak`/`hardbreak`, а перевод строки внутри код-спана markdown-it превращает в пробел — `_code_span_newlines` досчитывает такие переводы по исходнику абзаца (BUG-133); при расхождении числа код-спанов с токенами поправка не угадывается. Смена правил разбора — новая `PARSER_VERSION`, иначе кэш разбора отдаст старые строки.
+- Строку ссылки считают по `softbreak`/`hardbreak`, а перевод строки внутри код-спана markdown-it превращает в пробел — `_code_span_newlines` досчитывает такие переводы по исходнику абзаца ([[bug-link-line-drift-after-multiline-code-span]]); при расхождении числа код-спанов с токенами поправка не угадывается. Смена правил разбора — новая `PARSER_VERSION`, иначе кэш разбора отдаст старые строки.
 - `section_bounds` возвращает 1-based включительные границы — легко ошибиться на единицу при правке строк.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):

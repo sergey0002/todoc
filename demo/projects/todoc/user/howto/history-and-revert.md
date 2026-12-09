@@ -4,7 +4,7 @@ title: "История изменений и откат"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "history", "revert"]
@@ -116,7 +116,7 @@ todoc history adopt --root kb --output json
 
 - Журнал хранит только образы «до». Правка файла в редакторе с последующим `sync`
   образа «до» не оставляет: `show`/`revert` такой ревизии отвечают
-  `history.revision_unknown` вместо чужой версии (BUG-104). Правьте через `docs edit`,
+  `history.revision_unknown` вместо чужой версии ([[bug-show-diff-wrong-version-for-sync-revisions]]). Правьте через `docs edit`,
   если важна история.
 - Неизвестная ревизия — `history.revision_unknown`, а не текущий файл.
 - Журнал растёт; старые снимки чистит `todoc history gc` (сначала предпросмотр).

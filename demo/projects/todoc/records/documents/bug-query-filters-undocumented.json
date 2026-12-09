@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-query-filters-undocumented",
+  "entity_type": "document",
+  "title": "bug-query-filters-undocumented: фильтры records query не документированы в справках",
+  "source_path": "projects/todoc/bugs/archive/bug-query-filters-undocumented.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-26"
+  ],
+  "relations": [],
+  "agent_impact": [
+    "friction"
+  ]
+}

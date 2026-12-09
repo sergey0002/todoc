@@ -38,7 +38,7 @@ tags: ["skill", "agent-skill", "context-pack"]
 ## Example
 
 ```text
-FAIL docs:projects/todoc/contexts/todoc-bug-127-01-markdown-over-twin-task.md
+FAIL docs:projects/todoc/contexts/todoc-wikilink-record-twin-01-markdown-over-twin-task.md
 - Как проверить — пусто — добавить команду теста из tasks/01-….json, steps[].verify.
 - Факты и ссылки — «research/…md, Выводы» говорит обратное — исправить строку и переякорить.
 ```

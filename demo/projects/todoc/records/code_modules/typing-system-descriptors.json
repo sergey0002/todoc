@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/typing_system/descriptors.py",
     "loc": 498,
-    "sha256": "sha256:f53083d125399dfb2292e63b324a177dfc566b6e747e19ba3145487a7f530aa9",
+    "sha256": "sha256:d29d4e9726f69aa9f6d22fbb8f9e7fae3ada55cb49085294b472120400868aa1",
     "public_symbols": [
       "TypeRegistry",
       "descriptor_diagnostics",

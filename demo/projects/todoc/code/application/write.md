@@ -4,11 +4,11 @@ title: "Модуль todoc.application.write"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-write.json#/facts@sha256:9a3727a66abf461c8b016898bcc663d5cbe2623d8f9134b3f0fb695675183343"]
+derived_from: ["projects/todoc/records/code_modules/application-write.json#/facts@sha256:686d2648d3105cbce936a520f4e281a6e40b4a3e0b348648d3a529b9c1e7fcd3"]
 ---
 
 # Модуль `todoc.application.write`
@@ -23,7 +23,7 @@ derived_from: ["projects/todoc/records/code_modules/application-write.json#/fact
 
 Публичные символы (первая строка докстроки):
 
-- `slugify` — File slug from a title (BUG-006): Cyrillic translit, [a-z0-9-], latin.
+- `slugify` — File slug from a title ([[bug-cyrillic-slug-docs-new]]): Cyrillic translit, [a-z0-9-], latin.
 - `utc_date` — UTC calendar date for the ``{date}`` template placeholder (per day).
 - `rel_todoc` — Path as the user sees it: ``.todoc/...`` when inside DATA_ROOT, else absolute.
 - `load_patch_file` — Load a patch JSON object from ``path`` (validation happens in the plan).
@@ -35,7 +35,7 @@ derived_from: ["projects/todoc/records/code_modules/application-write.json#/fact
 - `apply_write_plan` — Apply a WritePlan atomically.
 - `apply_fix` — Replace one link target in a Markdown file (review-first fix).
 - `bump_front_matter_updated` — Bump ``updated: YYYY-MM-DD`` inside closed YAML front matter when older than ``today``.
-- `plan_edit_ops` — Plan line-based edit ops (BUG-004: не только замена).
+- `plan_edit_ops` — Plan line-based edit ops ([[bug-docs-edit-line-ops]]: не только замена).
 - `apply_edit_ops`
 - `plan_undo_relation` — План точечного отката ребра /relations/N из ревизий журнала (план entity-catalog З4, T3).
 - `apply_undo_relation` — Применить откат ребра: сплайс элемента, atomic_write, событие журнала, CAS.
@@ -53,7 +53,7 @@ derived_from: ["projects/todoc/records/code_modules/application-write.json#/fact
 ## Подводные камни
 
 - Существующая цель — `docs.target_exists` (exit 5); небезопасный путь — `docs.unsafe_path`.
-- Поле CAS-хэша называется по-разному в разных командах (BUG-107).
+- Поле CAS-хэша называется по-разному в разных командах ([[bug-if-hash-token-differs-per-command]]).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

@@ -1,4 +1,4 @@
-# tests/cli/test_saved_plan.py — DESIGN-Q02, вариант «б»: предпросмотр сохраняется в файл
+# tests/cli/test_saved_plan.py — design-q-review-first-cost, вариант «б»: предпросмотр сохраняется в файл
 # (`--save-plan FILE`), а `todoc plan apply --plan-file FILE` применяет ровно его.
 import json
 from pathlib import Path

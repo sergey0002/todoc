@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:736476bd78e9c8ea9b736d88a4ce61417e1f369a203fbc8fa3e710e419b507dd"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:6133ab99fb9bdae0e2125bcb39173573ba9714bdfb526b2b5a93b818169851a8"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -24,7 +24,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 Публичные символы (первая строка докстроки):
 
 - `stable_id` — Deterministic id for a finding.
-- `prefer_markdown` — A short link without an extension means its one Markdown candidate over record twins (BUG-127).
+- `prefer_markdown` — A short link without an extension means its one Markdown candidate over record twins ([[bug-docs-move-wikilink-ambiguous-record-twin]]).
 - `build_mentions` — Плоский индекс упоминаний md → цели (план entity-catalog З2, T8).
 - `is_skill_source` — A file of a skill package: flat ``skills/``/``skill/`` or a project ``harness/`` vault (task 15).
 - `validate_tag_list` — One rule for a tag set: front matter validation and ``tags set`` call it alike.

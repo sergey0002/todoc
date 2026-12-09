@@ -9,7 +9,7 @@
     "imports_internal": [
       "code_module:todoc-adapters-formats-markdown"
     ],
-    "sha256": "sha256:947b7f5e923ee11f8f0f637f67c5c06087924c5f4a5929d3792395025b74e1fe"
+    "sha256": "sha256:f3acc5befe367407d5da9717a36d63ed48f7cc5697c1c681d6dfc905bd4be35a"
   },
   "relations": [
     {

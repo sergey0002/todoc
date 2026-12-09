@@ -1,4 +1,4 @@
-# tests/cli/test_cli_status_basis.py — DESIGN-Q01, вариант «б»: терминальный статус без
+# tests/cli/test_cli_status_basis.py — design-q-terminal-status-guard, вариант «б»: терминальный статус без
 # основания проходит, но validate и сам ответ status предупреждают `status.basis_missing`.
 import json
 

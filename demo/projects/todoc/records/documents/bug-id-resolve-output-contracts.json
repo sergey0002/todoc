@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-id-resolve-output-contracts",
+  "entity_type": "document",
+  "title": "bug-id-resolve-output-contracts: неоднородные id и output-контракты — резолв идентификатора требует ручного grep",
+  "source_path": "projects/todoc/bugs/archive/bug-id-resolve-output-contracts.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-26"
+  ],
+  "relations": [],
+  "agent_impact": [
+    "friction",
+    "token_overrun"
+  ],
+  "tokens_extra_est": 1500
+}

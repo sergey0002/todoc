@@ -4,11 +4,11 @@ title: "Модуль todoc.sdk.session"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "sdk"]
-derived_from: ["projects/todoc/records/code_modules/sdk-session.json#/facts@sha256:e824c8cf92eed4feb41614e72b4ac042b6cd67ef24fa35fc54a898edee41b605"]
+derived_from: ["projects/todoc/records/code_modules/sdk-session.json#/facts@sha256:3941859fc16d787de453469d18bff959869c4b4657566225281b501c88d78627"]
 ---
 
 # Модуль `todoc.sdk.session`

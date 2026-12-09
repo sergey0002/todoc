@@ -4,7 +4,7 @@ title: "Проверить здоровье датасета"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "doctor", "diagnostics", "index"]
@@ -84,6 +84,6 @@ todoc docs suggest --root demo --within projects/todoc --query "баг-репо�
 - `doctor --fix` чинит только производный индекс; ошибки в файлах исправляются правкой
   файлов и `sync`.
 - `docs links` и `docs suggest` флага `--project` не принимают — сужайте их через
-  `--within projects/<slug>` (BUG-097).
+  `--within projects/<slug>` ([[bug-scope-flags-inconsistent]]).
 - `scan` ничего не пишет, но и не обновляет индекс — для поиска после массовых правок
   нужен `sync` или `index rebuild --apply`.

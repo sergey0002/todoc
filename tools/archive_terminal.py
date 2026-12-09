@@ -7,7 +7,7 @@ from ``--scope active``) **only after an explicit phrase of the owner** — pass
 ``--basis "<phrase>"``; it is written to the run report and must be quoted in the commit / plan log.
 Bug reports have their own automatic path (``tools/bug_acceptance.py --close-fixed``).
 
-``todoc docs move`` is the single-file review-first path (~40 s per file, no batch mode — BUG-096),
+``todoc docs move`` is the single-file review-first path (~40 s per file, no batch mode — bug-docs-move-slow-no-batch),
 so this tool applies the same rules in one pass, reusing the batch mover of ``bug_acceptance``:
 
 * targets: ``archive/<top folder>/<file>`` of the same project (``ideas/x.md`` →

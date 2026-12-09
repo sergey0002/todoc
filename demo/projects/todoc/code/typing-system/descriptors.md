@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
-derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.json#/facts@sha256:9cd7123286c02a70fc07a6dd71a89ed23a5f4745a1f1fef903782b29bc1a5924"]
+derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.json#/facts@sha256:903d926f67cc87c98ef724e74bb986b31ba00ce6e0374776769b5d2607d79531"]
 ---
 
 # Модуль `todoc.typing_system.descriptors`
@@ -28,7 +28,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.js
 - `require_schema_version`
 - `TypeRegistry` (класс) — In-memory registry of dir/doc/entity/relation type descriptors.
 - `status_phase` — Phase of ``status`` under the descriptor's ``status_phases``; ``unknown`` otherwise.
-- `terminal_statuses` — Statuses that need a recorded basis under the type's ``status_basis`` (DESIGN-Q01).
+- `terminal_statuses` — Statuses that need a recorded basis under the type's ``status_basis`` ([[design-q-terminal-status-guard]]).
 - `type_kind_dir` — Dataset-configured directory name for a kind (falls back to defaults).
 - `type_dir`
 - `template_file` — Resolve the starter template of a type, or None when it declares none.

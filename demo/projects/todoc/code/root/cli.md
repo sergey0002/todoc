@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:b429c9a981f52050a9be2354e61dab5c8b75a424dc16fa2335514ab6aa36b539"]
+derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:65900cc68a732a7485c1077f5698cd2f93e590f3bb7e8ed7a3ca983c924d6f50"]
 ---
 
 # Модуль `todoc.cli`
@@ -35,7 +35,7 @@ derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:b429c
 ## Инварианты
 
 - Команда — декоратор Click и делегирование, логика — в `application/`.
-- Каждый ответ — конверт `schema_version/ok/data/diagnostics/next_actions` (ADR-0002).
+- Каждый ответ — конверт `schema_version/ok/data/diagnostics/next_actions` ([[adr-cli-first]]).
 - Следующие действия наследуют окно проектов текущего вызова.
 
 ## Подводные камни

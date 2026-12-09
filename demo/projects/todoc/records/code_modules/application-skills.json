@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/skills.py",
     "loc": 451,
-    "sha256": "sha256:4e534b4f7f10530d03c50db2ca34c31105dccadba319b4e5d7f04fc2bb6a13bf",
+    "sha256": "sha256:fa2683180809552e03d0356bb15798888b4842e543dc8601d6f30a9bb28c6ef2",
     "public_symbols": [
       "AttachPlan",
       "ImportPlan",

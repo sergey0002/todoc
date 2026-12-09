@@ -399,7 +399,7 @@ def test_scoped_link_candidates_prefers_own_project_then_core():
 
 
 def test_document_origin_sees_record_mirrors_inside_projects():
-    """BUG-099: JSON mirrors under projects/<slug>/records/ are records, not authored documents."""
+    """bug-record-mirrors-in-projects-counted-as-documents: JSON mirrors under projects/<slug>/records/ are records, not authored documents."""
     from todoc.application.documents import document_origin
 
     assert document_origin({"format": "json", "path": "records/documents/a.json"}) == "record"

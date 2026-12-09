@@ -134,7 +134,7 @@ METRIC_FIELD_KEYS: set[str] = {"unit", "prompt"}
 
 #: Comparable lifecycle phases a doc_type maps its own statuses onto
 #: (``status_phases``): one vocabulary for "open / deferred / done / dropped"
-#: across types whose status words differ (BUG-069).
+#: across types whose status words differ (bug-no-plans-ideas-implementation-overview).
 PHASES: tuple[str, ...] = ("open", "deferred", "done", "dropped")
 
 #: Phase reported for a missing status or a status the type does not map.
@@ -153,7 +153,7 @@ def status_phase(descriptor: dict[str, Any], status: str | None) -> str:
     return phase if phase in PHASES else UNKNOWN_PHASE
 
 
-#: Front-matter / record field holding the basis of the last status change (DESIGN-Q01).
+#: Front-matter / record field holding the basis of the last status change (design-q-terminal-status-guard).
 STATUS_BASIS_FIELD = "status_basis"
 
 #: Phases whose statuses are terminal for ``status_basis: true``.
@@ -161,7 +161,7 @@ TERMINAL_PHASES: tuple[str, ...] = ("done", "dropped")
 
 
 def terminal_statuses(descriptor: dict[str, Any]) -> frozenset[str]:
-    """Statuses that need a recorded basis under the type's ``status_basis`` (DESIGN-Q01).
+    """Statuses that need a recorded basis under the type's ``status_basis`` (design-q-terminal-status-guard).
 
     ``true`` takes the statuses whose ``status_phases`` phase is done or dropped; a list
     names them explicitly (entity types have no phases). Anything else switches it off:

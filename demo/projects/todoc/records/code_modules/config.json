@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/config.py",
     "loc": 383,
-    "sha256": "sha256:9493761f2f3aa1ac7d31e56cb580d7d36a6737c223b3e582a5911b4f03f074cb",
+    "sha256": "sha256:81845ea192887e2b5a48354aa1b21b4a8cdb63700ba495df674a6fd18b1aa6e7",
     "public_symbols": [
       "build_type_scaffold",
       "default_dataset",

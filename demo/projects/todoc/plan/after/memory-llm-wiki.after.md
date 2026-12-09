@@ -14,7 +14,7 @@ tags: [plan, after-plan, профиль, память]
 
 > **Сверка 2026-12-09.** Не начато: memory-профиля и LLM Wiki нет. Шаг 5 частично закрыт ядром:
 > многофайловое изменение идёт через `change apply`, пакет записей — через `plan apply --plan-file`
-> с CAS по каждому пути ([ADR-0016](../../adr/0016-save-plan.md), [ADR-0019](../../adr/0019-python-sdk-plane.md)).
+> с CAS по каждому пути ([adr-save-plan](../../adr/adr-save-plan.md), [adr-python-sdk-plane](../../adr/adr-python-sdk-plane.md)).
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** memory-профиль вставится поверх generic record-операций MVP без превращения `doc_type` в task manager.
 **Дата:** 24 ноября 2026 года.

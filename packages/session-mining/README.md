@@ -26,7 +26,7 @@ session-mining init session-mining --apply --if-hash <plan_hash>
 
 ```bash
 session-mining drivers                                   # which stores are readable
-session-mining find "BUG-031" --driver kilo              # sessions mentioning a text
+session-mining find "bug-windows-path-separator-test-failure" --driver kilo              # sessions mentioning a text
 session-mining parse --driver kilo --session ses_…       # → out/<key>/ (key printed)
 session-mining stats <key>                               # metrics: session, turns, skills
 session-mining findings <key>                            # dead ends → findings.json

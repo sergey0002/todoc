@@ -21,7 +21,7 @@ tags: [state, as-is, архитектура, слои, use-case, порт, compo
 Система разбита на 7 слоёв (таблицы ниже) с чёткой направленностью зависимости:
 `domain/` → `ports/` → `adapters/` → `application/` → `output/` → `cli.py`
 (composition root — `composition.py`, контекст датасета — `service.py`). Решение о тонком
-транспорте — [ADR-0017](../adr/0017-thin-cli-transport.md).
+транспорте — [adr-thin-cli-transport](../adr/adr-thin-cli-transport.md).
 Зависимость направлена вниз: внешний слой знает внутренний, но не наоборот.
 `cli.py` не содержит бизнес-логики — только декораторы Click, варианты и разбор
 аргументов; вся логика в `application/`.
@@ -39,7 +39,7 @@ tags: [state, as-is, архитектура, слои, use-case, порт, compo
 | Файл | Ответственность |
 |---|---|
 | `output/envelope.py` | Конверт v2: `{schema_version, ok, data, diagnostics, next_actions, guidance}`. Единый формат всех команд. |
-| `output/saved_plan.py` | Сохранённый предпросмотр `--save-plan` и `plan apply --plan-file` ([ADR-0016](../adr/0016-save-plan.md)). |
+| `output/saved_plan.py` | Сохранённый предпросмотр `--save-plan` и `plan apply --plan-file` ([adr-save-plan](../adr/adr-save-plan.md)). |
 | `output/views.py` | Shared projection rules: таблица, Markdown, Mermaid, витрины флоу. |
 | `output/guidance.py` | Progressive help: подсказки из bundled catalog (`guidance`). |
 | `output/capabilities.py` | Инвентарь публичного Click-дерева и capability-registry (сравнение с контрактом). |
@@ -124,7 +124,7 @@ tags: [state, as-is, архитектура, слои, use-case, порт, compo
 
 | Файл | Ответственность |
 |---|---|
-| `sdk/session.py`, `sdk/types.py` | Объект сессии и типы публичного Python Agent API (PTC) — аддитивная плоскость поверх того же `application/`, независимая от CLI ([ADR-0019](../adr/0019-python-sdk-plane.md)). |
+| `sdk/session.py`, `sdk/types.py` | Объект сессии и типы публичного Python Agent API (PTC) — аддитивная плоскость поверх того же `application/`, независимая от CLI ([adr-python-sdk-plane](../adr/adr-python-sdk-plane.md)). |
 
 ## Правила размещения нового кода (для модернизации)
 

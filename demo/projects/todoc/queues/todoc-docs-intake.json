@@ -54,7 +54,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0006-no-ci.md"
+                    "path": "projects/todoc/adr/adr-no-ci.md"
                   }
                 ]
               }
@@ -442,7 +442,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0004-append-only-history.md"
+                    "path": "projects/todoc/adr/adr-append-only-history.md"
                   }
                 ]
               }
@@ -490,7 +490,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0006-no-ci.md"
+                    "path": "projects/todoc/adr/adr-no-ci.md"
                   }
                 ]
               }
@@ -870,15 +870,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -926,15 +926,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -982,15 +982,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1038,15 +1038,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1094,15 +1094,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1150,15 +1150,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1206,15 +1206,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1262,15 +1262,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1318,15 +1318,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1374,15 +1374,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1430,15 +1430,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1486,15 +1486,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1542,15 +1542,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1598,15 +1598,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1654,15 +1654,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1710,15 +1710,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1766,15 +1766,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1822,15 +1822,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1878,15 +1878,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -1934,15 +1934,15 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0017-thin-cli-transport.md"
+                    "path": "projects/todoc/adr/adr-thin-cli-transport.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0018-deprecated-synonyms.md"
+                    "path": "projects/todoc/adr/adr-deprecated-synonyms.md"
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/adr/0019-python-sdk-plane.md"
+                    "path": "projects/todoc/adr/adr-python-sdk-plane.md"
                   }
                 ]
               }
@@ -2762,7 +2762,7 @@
                   },
                   {
                     "kind": "file",
-                    "path": "projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md"
+                    "path": "projects/todoc/bugs/bug-benchmark-ignores-projects-layout.md"
                   }
                 ]
               }
@@ -3125,7 +3125,7 @@
               },
               "finished_at": "2026-12-09T18:29:55Z",
               "result": {
-                "summary": "Итог приёма docs/ (снимок 1a2d5bc): 64/64 источника разобраны по doc-intake-one, 168 утверждений C-001…C-168 с вердиктами и доказательствами; копии archive/refactoring-cli, archive/audits, archive/plan сняты со ссылками на снимок/ADR; остатки — идеи validate-report-grouping, python-sdk-gaps, заметки владельцу, BUG-134/136 открыты, BUG-135 исправлен; гейты: validate 0, linkcheck 0, gen/kilo check 0, stale 0, pytest 3412 / покрытие 100%.",
+                "summary": "Итог приёма docs/ (снимок 1a2d5bc): 64/64 источника разобраны по doc-intake-one, 168 утверждений C-001…C-168 с вердиктами и доказательствами; копии archive/refactoring-cli, archive/audits, archive/plan сняты со ссылками на снимок/ADR; остатки — идеи validate-report-grouping, python-sdk-gaps, заметки владельцу, bug-gen-code-docs-misses-wrapped-codes, bug-benchmark-ignores-projects-layout открыты, bug-prompts-teach-deprecated-options исправлен; гейты: validate 0, linkcheck 0, gen/kilo check 0, stale 0, pytest 3412 / покрытие 100%.",
                 "evidence_refs": [
                   {
                     "kind": "file",

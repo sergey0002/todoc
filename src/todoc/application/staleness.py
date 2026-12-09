@@ -325,7 +325,7 @@ def _target_dep(target: str, section: str | None) -> dict[str, Any]:
 
 
 def anchors_for(root: Path, target: str, section: str | None = None) -> str:
-    """Anchor ``path[#fragment]@sha256:…`` of the fragment as it is now (BUG-011, D9).
+    """Anchor ``path[#fragment]@sha256:…`` of the fragment as it is now (bug-derived-from-drift-reanchoring, D9).
 
     Same hashing as ``stale`` itself, so the agent never computes sha256 by hand.
     """

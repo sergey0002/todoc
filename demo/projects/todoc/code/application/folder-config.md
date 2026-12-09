@@ -4,11 +4,11 @@ title: "Модуль todoc.application.folder_config"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-folder-config.json#/facts@sha256:7098ccfad6859c77cfde53969a72083934b67f6e0a396222850d00001a4a8a29"]
+derived_from: ["projects/todoc/records/code_modules/application-folder-config.json#/facts@sha256:749a67b353a8f18e6262a3dc180bbb227a4526114bcfcf76b006acabdba5761f"]
 ---
 
 # Модуль `todoc.application.folder_config`

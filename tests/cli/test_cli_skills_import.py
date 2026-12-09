@@ -129,7 +129,7 @@ def test_import_refuses_into_outside_root(tmp_path):
 
 
 def test_import_default_vault_follows_projects_layout(tmp_path):
-    """BUG-106: in the projects layout the default vault is projects/core/harness/skills,
+    """bug-skills-import-default-vault-ignores-projects: in the projects layout the default vault is projects/core/harness/skills,
     the one `skills tree` reads; the flat layout keeps `skills/`."""
     runner = CliRunner()
     demo = _demo(tmp_path / "kb")
@@ -147,7 +147,7 @@ def test_import_default_vault_follows_projects_layout(tmp_path):
 
 
 def test_import_explicit_vault_overrides_layout_default(tmp_path):
-    """BUG-106: an explicit --vault wins over the projects-layout default."""
+    """bug-skills-import-default-vault-ignores-projects: an explicit --vault wins over the projects-layout default."""
     runner = CliRunner()
     demo = _demo(tmp_path / "kb")
     assert _run(runner, ["project", "init", "core", "--apply", "--root", str(demo)]).exit_code == 0

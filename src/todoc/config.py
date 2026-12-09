@@ -154,7 +154,7 @@ DEFAULT_DOC_TYPES: dict[str, list[str]] = {
     "glossary_entry": ["## Определение", "## Пример"],
     "research_note": ["## Вопрос", "## Источники", "## Вывод"],
     "note": ["## Суть"],
-    # BUG-113: proposal.md / tasks.md папки изменения (`change open`) — свои типы, не `note`.
+    # bug-change-open-archive-schema-violating-files: proposal.md / tasks.md папки изменения (`change open`) — свои типы, не `note`.
     "change_proposal": ["## Суть"],
     "change_tasks": ["## Суть"],
 }

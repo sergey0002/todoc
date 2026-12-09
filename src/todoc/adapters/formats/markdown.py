@@ -103,7 +103,7 @@ def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple
     YAML-lite subset: ``key: value`` pairs, ``true``/``false`` booleans and
     inline ``[a, b]`` lists and inline JSON objects. Bare numbers stay strings
     for compatibility. Multiline YAML blocks remain unsupported.
-    Duplicate keys: last wins, with a ``duplicate_key`` warning (BUG-084). Warnings
+    Duplicate keys: last wins, with a ``duplicate_key`` warning (bug-duplicate-front-matter-key-silent). Warnings
     carry (1-based line, message, code) for input a real YAML parser would reject.
     """
     lines = text.splitlines()
@@ -208,7 +208,7 @@ def _inline_code_spans(line_text: str) -> list[tuple[int, int]]:
 def _code_span_newlines(source: str) -> list[int]:
     """Newlines inside each backtick code span of an inline source, in order (CommonMark runs).
 
-    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (BUG-133).
+    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (bug-link-line-drift-after-multiline-code-span).
     """
     found: list[int] = []
     i, n = 0, len(source)
@@ -502,7 +502,7 @@ def section_bounds(text: str, selector: str) -> tuple[int, int] | None:
 #: Версия формы кэша. Любое изменение состава полей обязано её поднять: кэш
 #: производный и пересобираемый, а молча прочитанная запись старой формы дала бы
 #: диагностику не по тому разбору.
-DOC_PAYLOAD_VERSION = 4  # 2: Link.fragment (план entity-catalog З1); 3: код предупреждения (BUG-084); 4: mentions
+DOC_PAYLOAD_VERSION = 4  # 2: Link.fragment (план entity-catalog З1); 3: код предупреждения (bug-duplicate-front-matter-key-silent); 4: mentions
 
 
 def doc_to_payload(doc: MarkdownDoc) -> dict[str, Any]:

@@ -1,5 +1,5 @@
 # tests/unit/test_reanchor.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задачи 8–9 (BUG-011): anchors_for, plan_reanchor, drifted_dependents.
+# перепривязка якорей», Задачи 8–9 (bug-derived-from-drift-reanchoring): anchors_for, plan_reanchor, drifted_dependents.
 import json
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Cross-platform guards for the history test suite (BUG-034).
+"""Cross-platform guards for the history test suite (bug-history-tests-windows-chmod-line-endings).
 
 Windows cannot run chmod-based access checks, and text-mode writes translate
 ``\\n`` to ``\\r\\n``. These structural assertions keep the history tests and the

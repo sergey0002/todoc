@@ -69,7 +69,7 @@ tags: [reference, generated]
 | `--preview` | boolean |  | — | — |
 | `--apply` | boolean |  | — | — |
 | `--if-hash` | text |  | — | Canonical CAS precondition hash. |
-| `--allow-layout-switch` | boolean |  | — | Allow the first project of a flat dataset to switch the layout to projects (BUG-087). |
+| `--allow-layout-switch` | boolean |  | — | Allow the first project of a flat dataset to switch the layout to projects (bug-project-init-flat-layout-hides-corpus). |
 | `--save-plan` | text |  | — | Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`. |
 
 Запись: `cli_command:todoc-project-init`.

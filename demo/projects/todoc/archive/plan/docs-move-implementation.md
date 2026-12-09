@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-08
+updated: 2026-12-09
 covers: ["doc:projects/todoc/archive/ideas/docs-move.md"]
 tags: [plan, move, rename, links, wikilinks, history, revert, cli]
 related: ["[[docs-move]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[todocignore]]", "[[agent-contract]]", "[[constitution.md]]"]
@@ -18,7 +18,7 @@ related: ["[[docs-move]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]
 > **Исполнителю:** реализация v1 выполнена 2026-11-28; результаты приёмки и ограничения — в §8. План закрыт по явной команде пользователя 2026-11-28.
 > Работать по задачам 1–10; перед каждым изменением проверять актуальный код.
 > Не отмечать задачу до её тестов; завершение идеи/плана — только по подтверждению пользователя.
-> Редакция заменяет исходные алгоритмы и примеры целиком; доказательства исходных дефектов — в §8 и BUG-070–074.
+> Редакция заменяет исходные алгоритмы и примеры целиком; доказательства исходных дефектов — в §8 и [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]].
 
 **Суть простыми словами:** переносить или переименовывать одну Markdown-страницу вместе с её проверяемыми связями, предварительно показывая изменения. Не терять исходник и не затирать более поздние правки при откате.
 **Зачем сейчас:** ручной перенос опасен; будущим папкам-доменам и миграции проектов нужно одно ядро переписывания ссылок, а не несколько несовместимых реализаций.
@@ -141,7 +141,7 @@ apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
 
 Каждая задача: написать перечисленные тесты → подтвердить осмысленный FAIL → минимальная реализация → PASS целевой группы → проверить diff. Это не разрешение оставлять общий набор красным до задачи 10. Коммиты по текущим правилам сессии; файловая карта выше обязательна. Новые unit fixtures держать в `tests/unit/conftest.py` или локальном модуле, а не импортировать `_kb` из соседнего тестового файла.
 
-### Задача 1: доказанные span и сохранение байтов (BUG-070)
+### Задача 1: доказанные span и сохранение байтов (bug-move-link-spans)
 
 **Consumes:** `parse_markdown`, markdown-it tokens, существующий Link. **Produces:** `LinkEditSpan`/`editable_link_spans`, byte-preserving metadata-update helper из §3/§4.2.
 
@@ -149,7 +149,7 @@ apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
 - [x] Добавить `test_updated_preserves_bom_crlf_and_final_newline` для LF/CRLF/no-final-newline и существующих `docs edit/status/sync` callers. Неповреждаемые участки равны byte-for-byte.
 - [x] Запустить `.venv/bin/python -m pytest tests/unit/test_markdown.py tests/unit/test_search_write.py -q`; подтвердить FAIL только новых assertions, затем реализовать helper и получить PASS старых и новых тестов. При изменении parse-cache payload поднять его версию и проверить инвалидирование старого payload.
 
-### Задача 2: read-only planner, пути и идентичность (BUG-073)
+### Задача 2: read-only planner, пути и идентичность (bug-move-review-readset)
 
 **Consumes:** T1, `DatasetContext.read_index`, `source_fingerprint`, scanner helpers, `selection_key`. **Produces:** MoveFile/MovePlan, resolve_source/target, plan_move из §4.1; пока без apply.
 
@@ -159,7 +159,7 @@ apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
 - [x] Реализовать planner по полному проверенному корпусу и live-конфигурации, UTF-8/read failures явные. Комбинации одинаковый путь/занятый target проверять в указанном порядке; expected code важнее текста исключения.
 - [x] `.venv/bin/python -m pytest tests/unit/test_move.py -q` — PASS, включая общий cold-index путь.
 
-### Задача 3: rewrite связей, записей, опор (BUG-072)
+### Задача 3: rewrite связей, записей, опор (bug-move-provenance-reanchoring)
 
 **Consumes:** T1/T2, текущий metadata adapter/resolver/record_ids. **Produces:** helpers в move_rewrite, `fragment_hash_text`, полные `MovePlan.files` с before/after.
 
@@ -181,7 +181,7 @@ apply_move(ctx: DatasetContext, plan: MovePlan, *, if_plan_hash: str,
 - [x] v1: если baseline имеет error — `move.baseline_invalid`; никаких множеств `(code,path)` и допущений «старый такой код уже был». После overlay любой error — `move.validation_failed`. Включить реальные диагностики и короткое guidance.
 - [x] `.venv/bin/python -m pytest tests/unit/test_move.py tests/unit/test_validator.py tests/unit/test_staleness.py -q` — PASS.
 
-### Задача 5: история с удалением и атомарным event (BUG-071)
+### Задача 5: история с удалением и атомарным event (bug-move-history-transaction-contract)
 
 **Consumes:** HistoryStore/record_write/legacy readers. **Produces:**
 
@@ -258,7 +258,7 @@ todoc revert --change ID [--preview|--apply] [--if-plan-hash H]
 - [x] Покрыть json/table/markdown успех/ошибку/partial, inheritance global output/no-input, multi-root refusal, missing selector/hash, обе preview/apply, diagnostics/guidance, прогон той же argv-цепочки next_actions. Failures из приложения не теряют applied/committed flags в generic error boundary.
 - [x] Guidance для всех кодов §7, включая `move.rollback_failed`; существующие общие usage/access/conflict коды переиспользовать только по смыслу. `.venv/bin/python -m pytest tests/cli/test_cli_docs_move.py tests/cli/test_unified_e2e.py -q` — PASS, затем весь существующий output-contract набор.
 
-### Задача 9: документация и полевой сценарий (BUG-074)
+### Задача 9: документация и полевой сценарий (bug-move-plan-execution-fixtures)
 
 - [x] Обновить README/SKILL и пакетный dispatcher `src/todoc/data/agent-skill/todoc/SKILL.md`, agent-contract, справку CLI и фактические state-документы. Копии `demo/references/state/*` синхронизировать штатным генератором, не править derived-витрины вручную. Счётчики от command_inventory/types/docs list, не фиксированное «+1 команда» с alias.
 - [x] Исправления других идей не выдавать за их реализацию. У `docs-move` оставить planned до разрешения закрыть; у смежных планов — статусы без изменений. Держать явный gate T17 multi-project (см. §9).
@@ -332,23 +332,23 @@ todoc revert --change ID [--preview|--apply] [--if-plan-hash H]
 
 - Задачи 1–9 выполнены последовательно, после реализации каждой запускались её тесты. По прямой инструкции пользователя RED-прогоны до реализации задач не выполнялись (приоритет над прежними чекбоксами TDD); исправления после целевого прогона перепроверялись. Задача 10: полный финальный набор **1923 теста PASS**, `coverage run --branch --source=src/todoc -m pytest -q` + `coverage report -m --fail-under=100`: **9627 statements, 3654 branches, 0 misses, 0 partial, TOTAL 100%**.
 - Фактический inventory: **69 листовых spellings (68 публичных + hidden `docs mv`)**; типы: 25 dir / 31 doc / 25 entity / 18 relation. Демо: 529 документов / 205 записей. Validate: 0 диагностик; check-config: 0 issues/warnings. `docs links`: 926 ссылок, total=0, complete=true, truncated=false, cursor=null; linkcheck: 913 относительных, broken=0.
-- Stale сравнивается по owner+dependency+expected, не по счётчику: сохранены те же две опоры (interop plan → ideas/interop-exports; superseded metadata-overview plan → BUG-022). ACK не добавлялись. Отдельная регрессия `test_secondary_stale_reported_not_acked` доказывает, что новый stale не скрывается за прежним stale другого dependency у того же владельца.
+- Stale сравнивается по owner+dependency+expected, не по счётчику: сохранены те же две опоры (interop plan → ideas/interop-exports; superseded metadata-overview plan → [[bug-no-type-overview-query]]). ACK не добавлялись. Отдельная регрессия `test_secondary_stale_reported_not_acked` доказывает, что новый stale не скрывается за прежним stale другого dependency у того же владельца.
 - Именованные доказательства: `test_verified_spans`, `test_uri_encoding_roundtrip`, `test_plan_hash_binds_full_corpus_rules_and_date`, `test_preview_publishes_nothing_with_index_variants`, `test_active_delta_target_blocks_affected_move`, `test_failure_matrix`, `test_transaction_recovery_guards`, `test_move_revert_exact_bytes_and_no_overwrite`, `test_revert_event_history_guards`, `test_demo_copy_move_apply_revert`, `test_generated_view_move_preserves_regenerated_payload`. Проверены byte-manifest round trip на копии demo, legacy кириллица → латиница, зеркало и wikilinks, output/alias/next_actions и committed failure envelopes.
 - На финальном review устранены: code+owner-only сравнение stale (теряло второй dependency), target-mapping дельт через `parse_delta`/`contained_delta_target` (нормализуется `..`), разделение URI fragment до unquote (`#` в имени), проверка digest снимка перед revert. Версия parser/cache поднята; fingerprint включает версию, чтобы старые mentions не переживали смену decoder. Общий storage-port architecture gate сохранён.
 - Отклонения именования диагностик: лексические пути вне root отклоняются общим `move.path_invalid`; symlink любой цепочки — `move.target_symlink`, в том числе при чтении источника. Отдельные неиспользуемые `target_outside_root`/`source_symlink`/`target_not_file` не вводились; цель-каталог раскрывается по имени источника. Блокируются как активные, так и исторические затронутые дельты — консервативнее минимального запрета active.
 - Ограничения v1 сохранены: один Markdown, существующий parent, error-free baseline, отказ затронутых неподтверждённых span/SKILL.md/дельт; без batch/folderize/нового resolver/SQLite/ignore. Возможен rollback при обрабатываемой ошибке, но **не crash-atomic** и не защита от произвольного внешнего редактора. Orphan snapshots до публикации допустимы. Сбой индекса после commit означает сохранённые источники; `recovery_required` требует ручной проверки перечисленных путей.
 - На момент технической приёмки коммитов/пушей/смены ветки не было; затем пользователь явно поручил commit/push/merge. Рабочая ветка `arena/618c7963-todoc`. Подробные локальные логи — `tmp_kb_skills_audit/move-execution/` (игнорируются Git); счётчики и результаты также записаны здесь для постоянного контекста.
-- На момент технической передачи идея planned, план active, BUG-070–074 open были оставлены до отдельного подтверждения. **Подтверждение получено 2026-11-28:** пользователь поручил закрыть план, закоммитить, отправить и слить в основную ветку. План и идея → done, BUG-070–074 → fixed. T17 multi-project остаётся gated отдельной batch-транзакцией, одиночный apply не выдан за пакетную миграцию.
+- На момент технической передачи идея planned, план active, [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]] open были оставлены до отдельного подтверждения. **Подтверждение получено 2026-11-28:** пользователь поручил закрыть план, закоммитить, отправить и слить в основную ветку. План и идея → done, [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]] → fixed. T17 multi-project остаётся gated отдельной batch-транзакцией, одиночный apply не выдан за пакетную миграцию.
 
 ### Хронология аудита до исполнения
 
 - 2026-11-28: исходный план создан; код не начинался. Идея уже planned, HOME уже содержит план. Эти статусы не доказывают реализацию.
 - 2026-11-28, аудит перед исполнением на базе `8b5d281581bbfdda22c745d12a945754faea4716`, ветка `arena/618c7963-todoc`: модуль move и CLI-команда отсутствуют. Исходный план **не был готов** для буквального исполнения. Пересмотрена спецификация/порядок задач; implementation-checkboxes оставлены пустыми.
-- [BUG-070](../../bugs/archive/bug-070-move-link-spans.md): воспроизведены off-by-one и попадание display-span в inline-code. Для `` `[example](../../plan/old.md)` [real](../../plan/old.md) `` текущий Link(real) имеет column=2; срез исходного алгоритма возвращает `[example](old.md`.
-- [BUG-071](../../bugs/archive/bug-071-move-history-transaction-contract.md): before=None в Git-history не означает creation; after=b"" не означает deletion; исходный revert не имел CAS. Зафиксированы exists/tombstone, exact snapshots, commit point и safe revert. История исключена из перечня удаляемых кэшей.
-- [BUG-072](../../bugs/archive/bug-072-move-provenance-reanchoring.md): `fragment_hash(root, dep)` читает диск, не новый текст; безусловный reanchor маскирует preexisting drift. Введён text-helper и консервативная ack-политика; исторические baseline hashes сохраняются.
-- [BUG-073](../../bugs/archive/bug-073-move-review-readset.md): исходный hash не связывал полный корпус/правила; `(code,path)` теряет identity и кратность ошибок. **Изменение скоупа:** безопасный v1 требует error-free baseline; допуск предсуществующих errors отложен до отдельного semantic diagnostic-diff. Это явное ограничение, а не уже выполненное требование исходной идеи.
-- [BUG-074](../../bugs/archive/bug-074-move-plan-execution-fixtures.md): исправлены неверная collision-fixture (`new` вместо `new2`), несуществующий `#суть`, ссылка `../inbox` из корневого HOME, shell-placeholder hash и отсутствие hash-guard revert. В смежном T17 поставлен gate пакетной миграции.
+- [bug-move-link-spans](../../bugs/archive/bug-move-link-spans.md): воспроизведены off-by-one и попадание display-span в inline-code. Для `` `[example](../../plan/old.md)` [real](../../plan/old.md) `` текущий Link(real) имеет column=2; срез исходного алгоритма возвращает `[example](old.md`.
+- [bug-move-history-transaction-contract](../../bugs/archive/bug-move-history-transaction-contract.md): before=None в Git-history не означает creation; after=b"" не означает deletion; исходный revert не имел CAS. Зафиксированы exists/tombstone, exact snapshots, commit point и safe revert. История исключена из перечня удаляемых кэшей.
+- [bug-move-provenance-reanchoring](../../bugs/archive/bug-move-provenance-reanchoring.md): `fragment_hash(root, dep)` читает диск, не новый текст; безусловный reanchor маскирует preexisting drift. Введён text-helper и консервативная ack-политика; исторические baseline hashes сохраняются.
+- [bug-move-review-readset](../../bugs/archive/bug-move-review-readset.md): исходный hash не связывал полный корпус/правила; `(code,path)` теряет identity и кратность ошибок. **Изменение скоупа:** безопасный v1 требует error-free baseline; допуск предсуществующих errors отложен до отдельного semantic diagnostic-diff. Это явное ограничение, а не уже выполненное требование исходной идеи.
+- [bug-move-plan-execution-fixtures](../../bugs/archive/bug-move-plan-execution-fixtures.md): исправлены неверная collision-fixture (`new` вместо `new2`), несуществующий `#суть`, ссылка `../inbox` из корневого HOME, shell-placeholder hash и отсутствие hash-guard revert. В смежном T17 поставлен gate пакетной миграции.
 - Полнота обзора: `docs list --type 'idea|plan' --origin document --limit 1000` вернул **39** документов (25 идей, 14 планов), complete=true, truncated=false, next_cursor=null. Проведён сквозной обзор скоупов/швов; это не означает аудит каждой строки будущего кода всех идей. Релевантные спеки и код move/history/validator/parser/staleness/storage/changes проверены углублённо.
 - Baseline до документных правок: полный `.venv/bin/python -m pytest -q` — exit 0; validate — 0 диагностик; docs links — total=0, total_links=868, без усечения; tools/linkcheck demo — 0 битых; `stale=2` (interop-exports plan и superseded metadata-overview plan). Покрытие при этом аудите не измерялось: `src/` не менялся, полный coverage обязателен при реализации.
 - Финальная проверка аудита 2026-11-28: полный `.venv/bin/python -m pytest -q` — exit 0; validate — 529 документов, 0 диагностик; check-config — 0 issues/warnings; docs links — total=0, complete=true, truncated=false; tools/linkcheck demo — 913 проверенных относительных ссылок, broken=0; stale=2, состав прежний; `git diff --check` — PASS. Это проверки текущего кода/документов, не тесты ещё не реализованной команды move.
@@ -394,7 +394,7 @@ todoc revert --change ID [--preview|--apply] [--if-plan-hash H]
 |---|---|
 | [multi-project-workspace](multi-project-workspace.md), active | фазы проекта 1–3 независимы; T17 только после move и отдельного batch-контракта; пересчитать ссылки общим состоянием, не набором независимых preview |
 | [bmad-wave-planning-skills](bmad-wave-planning-skills.md), active | общие write-hotspots: cli.py, staleness.py, guidance, metadata/covers, SKILL; последовательно интегрировать контракт, не одновременно править одинаковые функции |
-| [open-bug-backlog-closure](open-bug-backlog-closure.md), active | BUG-011/028/030–034 остаются актуальными границами. Fixed containment/create-only/read contracts не ослаблять. Новые BUG-070–074 — отдельные дефекты move-плана |
+| [open-bug-backlog-closure](open-bug-backlog-closure.md), active | [[bug-derived-from-drift-reanchoring]], [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-change-apply-target-outside-root]], [[bug-history-tests-windows-chmod-line-endings]] остаются актуальными границами. Fixed containment/create-only/read contracts не ослаблять. Новые [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]] — отдельные дефекты move-плана |
 | [direct-edit-and-sync](direct-edit-and-sync.md), done | переиспользовать финализацию/даты, не вводить обязательный docs edit для подготовки данных |
 | [entity-catalog-implementation](entity-catalog-implementation.md), done | mentions, record targets и source_anchor — regression suite |
 | [folder-config-implementation](folder-config-implementation.md), done | parent configs в source_fingerprint, не новый schema/validator |

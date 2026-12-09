@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/portfolio.py",
     "loc": 298,
-    "sha256": "sha256:e88362822ad32af2009869342001748493fc8c8d2012a3deb1fd6151322d3b15",
+    "sha256": "sha256:03b619263ba105c54c12d65bdc4003fa1d4ca7cc067880cbada787f993ceab40",
     "public_symbols": [
       "build_portfolio",
       "coverage_is_empty",
@@ -25,7 +25,7 @@
       "tests/unit/test_roadmap_doc_type.py",
       "tests/unit/test_wave_cli_helpers.py"
     ],
-    "docstring": "Cross-type status overview of plans and ideas (``todoc plan portfolio``, BUG-069)."
+    "docstring": "Cross-type status overview of plans and ideas (``todoc plan portfolio``, bug-no-plans-ideas-implementation-overview)."
   },
   "responsibility": "`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн.",
   "invariants": [

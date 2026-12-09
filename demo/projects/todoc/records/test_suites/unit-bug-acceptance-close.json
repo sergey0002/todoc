@@ -7,7 +7,7 @@
     "path": "tests/unit/test_bug_acceptance_close.py",
     "test_count": 3,
     "imports_internal": [],
-    "sha256": "sha256:a715d3c14ce2b0de8620ffef3e46ef44c61a825727070e70fce7801c2dbb5a72"
+    "sha256": "sha256:9869059fc822111f6cbd608d8782e0e6891484a18b294345146851510204b018"
   },
   "relations": []
 }

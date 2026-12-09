@@ -1,4 +1,4 @@
-"""Structural checks for the cross-platform ``todoc`` launchers (BUG-023).
+"""Structural checks for the cross-platform ``todoc`` launchers (bug-cli-not-reachable-from-harness).
 
 They assert the provisioning contract without executing a network install:
 ``bootstrap.sh`` / ``bootstrap.ps1`` must create a venv and install the project

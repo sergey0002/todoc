@@ -4,7 +4,7 @@ title: "Завести баг-репорт"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "bugs"]
@@ -26,17 +26,19 @@ todoc docs search --root demo --project todoc --doc-type bug_report --query "doc
 # expect: "ok": true
 ```
 
-2. Создайте репорт из шаблона в папке `bugs/` проекта. Номер `BUG-NNN` — следующий
-   свободный (последние видны в `docs list --doc-type bug_report`); поля шапки —
-   номер, статус, критичность, влияние на агента, компонент — передаются файлом
-   `--attributes-file`, их допустимые значения задаёт схема типа (`types show bug_report`):
+2. Создайте репорт из шаблона в папке `bugs/` проекта. Номера нет: идентификатор — имя
+   файла `bug-<слаг>.md`, слаг — короткая суть по-английски (латиница, цифры, дефисы,
+   до 60 знаков). Занятое имя `docs new` отвергает с `identity.taken` и называет файл —
+   скорее всего, это тот же баг, дополните его. Поля шапки — статус, критичность, влияние
+   на агента, компонент — передаются файлом `--attributes-file`, их допустимые значения
+   задаёт схема типа (`types show bug_report`):
 
 ```bash doctest
 cat > attrs.json <<'JSON'
-{"bug_id": "BUG-999", "status": "open", "severity": "minor", "agent_impact": ["friction"], "component": "engine", "found": "2026-12-07"}
+{"status": "open", "severity": "minor", "agent_impact": ["friction"], "component": "engine", "found": "2026-12-07"}
 JSON
-todoc docs new --root demo --project todoc --doc-type bug_report --title "BUG-999: пример репорта" --path projects/todoc/bugs/bug-999-example.md --attributes-file attrs.json --apply --output json
-grep -E '^## ' demo/projects/todoc/bugs/bug-999-example.md
+todoc docs new --root demo --project todoc --doc-type bug_report --title "пример репорта" --path projects/todoc/bugs/bug-example-report.md --attributes-file attrs.json --apply --output json
+grep -E '^## ' demo/projects/todoc/bugs/bug-example-report.md
 # expect: "applied": true
 # expect: ^## Шаги воспроизведения$
 ```
@@ -48,7 +50,7 @@ grep -E '^## ' demo/projects/todoc/bugs/bug-999-example.md
 ## Проверка
 
 ```bash doctest
-todoc docs status --root demo --project todoc --id doc:projects/todoc/bugs/bug-999-example.md --output json
+todoc docs status --root demo --project todoc --id doc:projects/todoc/bugs/bug-example-report.md --output json
 todoc validate --root demo --all --output json
 # expect: "status": "open"
 # expect: "diagnostic_count": 0
@@ -58,5 +60,7 @@ todoc validate --root demo --all --output json
 
 - Статус `fixed` ставит не автор исправления, а владелец после проверки; до этого
   репорт остаётся `open`, даже если проба `tools/bug_acceptance.py` уже даёт `fixed`.
+- Ссылайтесь на репорт по идентификатору: `[[bug-<слаг>]]` в тексте, голый `bug-<слаг>`
+  в коде. Старый номер (`BUG-NNN`) ищется по полю `legacy_id`.
 - Пишите в «Доказательства» код диагностики (`docs.not_found`, `write.hash_mismatch`…) —
   по нему репорт находится поиском.

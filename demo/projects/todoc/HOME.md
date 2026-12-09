@@ -30,7 +30,7 @@ tags: [moc, содержимого, датасета]
 |---|---|
 | [core](../core/HOME.md) | скил `todoc` и справочники, vault скилов, глоссарий, гайды |
 | **todoc** (этот) | документация движка todoc: планы, идеи, баги, state, архитектура, спеки, факты кода |
-| [skill-manager](../skill-manager/HOME.md) | пакет `packages/skill-manager/`: план, BUG-082, ресёрч, факты кода |
+| [skill-manager](../skill-manager/HOME.md) | пакет `packages/skill-manager/`: план, [[bug-skill-manager-plan-stale-vs-cli-architecture]], ресёрч, факты кода |
 | [session-mining](../session-mining/HOME.md) | пакет `packages/session-mining/`: идея, план, задачи T1–T8, ресёрч, факты кода |
 | [shop-demo](../shop-demo/HOME.md) | пилот профиля документирования: флоу, правила, события |
 
@@ -40,11 +40,11 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1682 | 1179 |
+| проект `todoc` | 1685 | 1181 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2090** | **1422** |
+| **весь `demo/`** (`todoc status`) | **2093** | **1424** |
 
 | Показатель | Значение |
 |---|---|
@@ -52,7 +52,7 @@ tags: [moc, содержимого, датасета]
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 98 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3448 |
+| Тесты (`pytest --collect-only`) | 3458 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -118,10 +118,10 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Волна 1: выгрузки печатаются прямо в ответ](archive/plan/wave-01-exports-to-stdout.md) — **готов к исполнению** (2026-12-08, ворота PASS): `interop export --write` только вне базы, удаление `exports/` и типа `export`; детализирует задачу 0 плана выше.
 - [Аудит флоу разбора документа и скилов документирования](audits/doc-intake-flow-and-doc-skills.md) — 2026-12-08: процесс пока **не** гарантирует документацию лучше OpenSpec и Spec Kit — 5 P0 (самоотчёт вместо доказательства, обход сверки, нет якорей на код, форма требований не проверяется, скил `adr` даёт невалидный ADR), 9 P1, 9 P2; после 15 действий — лучше по всем 8 свойствам.
 - [Веб-панель todoc: отдельный проект `panel/` на PHP 8.5 + JS поверх CLI](plan/web-panel-php-js-over-cli.md) — **в работе** (`status: in_progress`, 2026-12-07; влит из master, перенесён из плоского `demo/plan/` в проект `todoc`).
-- [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [BUG-086](bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md), [BUG-087](bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md) — исправлены.
+- [Документация кода и продукта todoc внутри todoc: SDD-профиль](plan/code-documentation-sdd.md) — **в работе** (`status: active`, 2026-12-06): решения Р1–Р6 приняты; волна 0 исполнена — демо перенесено в `projects/` (`core` + `todoc`), пакеты [skill-manager](../skill-manager/HOME.md) и [session-mining](../session-mining/HOME.md) и пилот [shop-demo](../shop-demo/HOME.md) выделены в свои проекты. Волны 1–2 исполнены: 7 entity-типов кода (`code_module`, `cli_command`, `diagnostic_code`, `config_option`, `requirement`, `test_suite`, `capability`), Diátaxis-типы (`tutorial`, `howto`, `troubleshooting`, `design_doc`, `module_doc`), генератор фактов `tools/gen_code_docs.py` и витрины справочника (см. «Документация кода»). Волна 3 исполнена: шаблоны v2 `spec_doc`/`adr`/`architecture_doc`, 14 capability-спек с 71 требованием и трассировкой до тестов и модулей (см. «Спеки способностей»). Далее — импорт `docs/` (волна 4). Блокеры волны 0 — [bug-migrate-flat-term-schema-glossary-path](bugs/archive/bug-migrate-flat-term-schema-glossary-path.md), [bug-project-init-flat-layout-hides-corpus](bugs/archive/bug-project-init-flat-layout-hides-corpus.md) — исправлены.
 - [Аудит плана против связанных и реализованных планов: `derived_from` в графе, коллизии и `todoc plan audit`](plan/plan-audit-implementation.md) — **в работе** (`status: active`, 2026-12-05): read-only команда собирает связанные планы и идеи по фазам, коллизии файлов с реализованными планами, дрейф якорей и битые ссылки; слияние JSON-зеркал с md, `derived_from` как ребро графа, `done_collisions` в `plan portfolio`. Покрывает идею [plan-audit-consistency](ideas/plan-audit-consistency.md).
-- [Слаг вместо номера: идентификаторы без столкновений](plan/slug-ids-instead-of-numbers.md) — **к исполнению** (`status: active`, 2026-12-09): по [багу про параллельные ветки](bugs/bug-125-parallel-branches-collide-bug-numbers.md) и [ADR про слаг](adr/adr-slug-identity.md). Идентификатор — слаг (`bug-<слаг>`, `adr-<слаг>`); миграция 137 баг-репортов и 19 ADR с таблицей `legacy_id`; внешние ссылки на пункты — по якорю; сгенерированное — `-merge` и пересборка после слияния; склейка дублей — фаза 5. 15 задач, 0 выполнено.
-- [Кроссплатформенный фикс остатка багов Windows: POSIX-пути, кодировка, line endings](plan/cross-platform-remaining-bugs-fix.md) — **в работе** (`status: active`, 2026-12-05): закрытие BUG-023/032/034 без изменения поведения на Linux — `as_posix`-пути в движке, posix-only тесты, `bootstrap.sh`/ps1-харнесс.
+- [Слаг вместо номера: идентификаторы без столкновений](plan/slug-ids-instead-of-numbers.md) — **к исполнению** (`status: active`, 2026-12-09): по [багу про параллельные ветки](bugs/bug-parallel-branches-collide-bug-numbers.md) и [ADR про слаг](adr/adr-slug-identity.md). Идентификатор — слаг (`bug-<слаг>`, `adr-<слаг>`); миграция 137 баг-репортов и 19 ADR с таблицей `legacy_id`; внешние ссылки на пункты — по якорю; сгенерированное — `-merge` и пересборка после слияния; склейка дублей — фаза 5. 15 задач, 0 выполнено.
+- [Кроссплатформенный фикс остатка багов Windows: POSIX-пути, кодировка, line endings](plan/cross-platform-remaining-bugs-fix.md) — **в работе** (`status: active`, 2026-12-05): закрытие [[bug-cli-not-reachable-from-harness]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-tests-windows-chmod-line-endings]] без изменения поведения на Linux — `as_posix`-пути в движке, posix-only тесты, `bootstrap.sh`/ps1-харнесс.
 - [Документирование софта: типовой профиль](archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md) — **исполнена волна 1** (задачи 1–7: dir_types flows/reports/specs/changes, entity flow/rule/incident/release/task-snapshot/change, doc_types flow-doc/spec-doc/task-report/release-note + промпты, relation belongs_to/affects/fixes/blocked_by, пилот «оформление заказа», 5 скилов документирования) **и волна 2** (задачи 8–10: api-endpoint/domain-event/bounded-context/slo/dependency + depends_on, api-contract/runbook/postmortem + contracts/ops, событийный срез пилота). Он же gate задач 6/8 [entity-catalog](archive/plan/entity-catalog-implementation.md) — gate закрыт (З6/З8 исполнены). fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
 - [Конфиг папок](archive/plan/folder-config-implementation.md) — **исполнен** (38/38): `folder.*`, `folder_meta`, `docs suggest`, буст search. fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
 - [Агентский стейт](archive/plan/агентский-стейт--state-json-в-движке--v1---текущий-проект.md) — **исполнен** (20/20): `todoc state set/get/list/unset`, файл вне данных. fm **done** (закрыт по явной фразе пользователя, 2026-11-26).
@@ -135,14 +135,14 @@ capability:todoc-search-read --depth 2`. Все спеки в `status: draft` д
 - [Поиск связанных документов одной командой `todoc relations search`](archive/plan/related-search-implementation.md) — **исполнен и закрыт** (`status: done`, 3/3 задач, PR #158–#160; явное подтверждение пользователя 2026-12-02; аудит идеи 2026-12-02: связь «идея ↔ план» идёт в основном через `covers`, упоминания хранятся по путям, `relations graph --from doc:<id>` даёт пусто): набор документов или записей и все связанные сущности за один вызов, с подробностью и глубиной.
 - [Агентные флоу `agent_flow`: тип, пошаговый раннер `todoc flows` и скил `flow-runner`](archive/plan/agent-flows-implementation.md) — **исполнен и закрыт** (`status: done`, 4/4 задач, PR #161–#165; явное подтверждение пользователя 2026-12-02; аудит идеи 2026-12-02: `flow` — тип только демо без проверки графа, очереди знают ссылку `agent_flow`, но всегда отвечают «не поддерживается», витрину уже рисует `docs flow render`): тип в пакете движка, проверка графа, `flows tree|step|clone`, квиз из рёбер, курсор в стейте, привязка к типам, скил `flow-runner` и два пилота.
 - [Пакет скилов волнового планирования без переделок (`BMAD v6/v7` + `GSD` + `Spec Kit` + `OpenSpec`) и CLI-механика волн](archive/plan/bmad-wave-planning-skills.md) — **исполнен и закрыт** (`status: done`, 9/9 задач; явное подтверждение пользователя 2026-12-02): `doc_type: roadmap`, CLI-команды `todoc stale anchor/reanchor`, `todoc plan portfolio/bind`, секционный `docs edit` и 6 скилов `process/bmad/*` (идея → каркас → дорожная карта → план волны → ревью → приёмка) со связкой из `todoc-plan`. Известный остаток: профиль `en` каталога подсказок (идея `cli-guidance-profiles-en`); образцы `worked-example.md` есть у всех шести скилов (у `bmad-architecture-spine` и `bmad-adversarial-review` добавлены 2026-12-03).
-- [Закрытие открытого бэклога багов: волны 0–4](archive/plan/open-bug-backlog-closure.md) — **выполнен** (`status: done`, закрыт сверкой 2026-12-01): 75 репортов `fixed`, 1 `duplicate`; открытыми вне плана остаются Windows-блок BUG-023/028/030–034 и решения DESIGN-Q01/Q02.
-- [Транзакционный перенос документов `todoc docs move`](archive/plan/docs-move-implementation.md) — **исполнен и закрыт** (`status: done`, 10/10 задач; явное подтверждение пользователя 2026-11-28). Безопасные edit-spans, полный read-set, overlay, история удаления, CAS-revert; границы v1 и матрица всех 25 идей/14 планов — внутри. BUG-070–074 исправлены, проверены и закрыты (`fixed`). Пакетная миграция проектов требует отдельного gate.
-- [Живая очередь работ: формат, попытки, привязки, скил и CLI](archive/plan/agent-flow-queue-implementation.md) — **исполнен и закрыт** (`status: done`, 12/12 задач; явное подтверждение пользователя 2026-11-29, слит PR #119): пакет `work_queue`, переходы и error policy, привязки, CAS/replay/recovery, CLI `todoc queues` (15 команд) с защитой от generic-записи, скил `process/queue-builder`, сквозные тесты жизненного цикла, документация и финальный аудит (все тесты матрицы и BUG-075–079 есть и проходят, покрытие 100%). Error policy: ветка исправления/вопрос/явный retry; успешные шаги повторяются добавлением новых. Очередь не требует agent_flow; task_ref только read-through, mandatory unverified conformance блокирует done.
-- [Границы индексации `.todocignore`, таксономия `snake_case` с папкой `state` и семантика архива `archive`](archive/plan/todocignore-state-and-archive-taxonomy.md) — **исполнен** (Задачи 1–10, Фазы 1–3, DoD 5/5; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-28): каскадный `.todocignore` (`pathspec>=1.0`, `74` вспомогательных файла скилов исключены из индекса `demo/`, `BUG-024` → `fixed`), `todoc ignore check` и `warning` на ссылки вне `skills/`, стандарт `1–2` слова `snake_case` (мягкий `warning` для старых типов, `error` для новых, `todoc types create`) + `dir_type: state` / `doc_type: state_doc` с переносом `demo/state/`, зарезервированный `dir_type: archive` с дефолтным скрытием архива `--scope active` в `docs` и `records` и OR-фильтром `--dir-type`.
+- [Закрытие открытого бэклога багов: волны 0–4](archive/plan/open-bug-backlog-closure.md) — **выполнен** (`status: done`, закрыт сверкой 2026-12-01): 75 репортов `fixed`, 1 `duplicate`; открытыми вне плана остаются Windows-блок [[bug-cli-not-reachable-from-harness]], [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-history-tests-windows-chmod-line-endings]] и решения [[design-q-terminal-status-guard]], [[design-q-review-first-cost]].
+- [Транзакционный перенос документов `todoc docs move`](archive/plan/docs-move-implementation.md) — **исполнен и закрыт** (`status: done`, 10/10 задач; явное подтверждение пользователя 2026-11-28). Безопасные edit-spans, полный read-set, overlay, история удаления, CAS-revert; границы v1 и матрица всех 25 идей/14 планов — внутри. [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]] исправлены, проверены и закрыты (`fixed`). Пакетная миграция проектов требует отдельного gate.
+- [Живая очередь работ: формат, попытки, привязки, скил и CLI](archive/plan/agent-flow-queue-implementation.md) — **исполнен и закрыт** (`status: done`, 12/12 задач; явное подтверждение пользователя 2026-11-29, слит PR #119): пакет `work_queue`, переходы и error policy, привязки, CAS/replay/recovery, CLI `todoc queues` (15 команд) с защитой от generic-записи, скил `process/queue-builder`, сквозные тесты жизненного цикла, документация и финальный аудит (все тесты матрицы и [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] есть и проходят, покрытие 100%). Error policy: ветка исправления/вопрос/явный retry; успешные шаги повторяются добавлением новых. Очередь не требует agent_flow; task_ref только read-through, mandatory unverified conformance блокирует done.
+- [Границы индексации `.todocignore`, таксономия `snake_case` с папкой `state` и семантика архива `archive`](archive/plan/todocignore-state-and-archive-taxonomy.md) — **исполнен** (Задачи 1–10, Фазы 1–3, DoD 5/5; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-28): каскадный `.todocignore` (`pathspec>=1.0`, `74` вспомогательных файла скилов исключены из индекса `demo/`, `bug-skills-noise-no-todocignore` → `fixed`), `todoc ignore check` и `warning` на ссылки вне `skills/`, стандарт `1–2` слова `snake_case` (мягкий `warning` для старых типов, `error` для новых, `todoc types create`) + `dir_type: state` / `doc_type: state_doc` с переносом `demo/state/`, зарезервированный `dir_type: archive` с дефолтным скрытием архива `--scope active` в `docs` и `records` и OR-фильтром `--dir-type`.
 - [Настраиваемое логирование действий и вызовов CLI вне данных: `action_log` и `todoc trace`](archive/plan/action-logging-implementation.md) — **исполнен** (Задачи 1–6, DoD 8/8; fm **done**, закрыт по команде пользователя, 2026-11-28): уровни `off/error/warning/notice/all` (дефолт `notice` в `main()`), корреляция `TODOC_SESSION_ID`/`--session-id`, JSONL с ротацией в `~/.local/state/todoc/logs/` (`fail-open`) и CLI-группа `todoc trace tail/stats/clear`.
 - [Единый CLI: выпуск и приёмка](reports/unified-cli-release.md) — метаданные, фильтры, виды вывода и порты хранения.
 - [Исследование BUG‑022](archive/plan/metadata-overview-and-harness-efficiency.md) — исторический материал со статусом superseded. [Результаты приёмки](reports/unified-cli-release.md).
-- [Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах](archive/plan/direct-edit-and-sync.md) — **исполнен** (Задачи 1–5, DoD 7/7; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-26): ядро `sync_files` и команда `todoc sync`, защита автособираемых витрин (`"generated": true` + `guidance` `P15`), скрытие `.todoc/history/` из Git (`BUG-012` → `fixed`) и перевод всех правил, скилов и 56 типов на прямую правку + `todoc sync`.
+- [Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах](archive/plan/direct-edit-and-sync.md) — **исполнен** (Задачи 1–5, DoD 7/7; fm **done**, закрыт по явному подтверждению пользователя, 2026-11-26): ядро `sync_files` и команда `todoc sync`, защита автособираемых витрин (`"generated": true` + `guidance` `P15`), скрытие `.todoc/history/` из Git (`bug-history-journal-git-pollution` → `fixed`) и перевод всех правил, скилов и 56 типов на прямую правку + `todoc sync`.
 
 ### Хранилище скилов (`skills/`)
 
@@ -173,7 +173,7 @@ import`, оставлен на постоянку). Разделы описан�
 
 ### Баг-репорты (`bugs/`, doc_type `bug_report`)
 
-Общие счётчики документов и баг-репортов — в [блоке счётчиков](#раскладка-датасета-projects-slug) (BUG-082 — в
+Общие счётчики документов и баг-репортов — в [блоке счётчиков](#раскладка-датасета-projects-slug) ([[bug-skill-manager-plan-stale-vs-cli-architecture]] — в
 [skill-manager](../skill-manager/HOME.md)).
 
 **Закрытые репорты живут в архиве** `bugs/archive/` (`dir_type: archive`): в `bugs/`
@@ -182,18 +182,18 @@ import`, оставлен на постоянку). Разделы описан�
 `tools/bug_acceptance.py --root demo --close-fixed` (предпросмотр) → `--close-fixed --apply`
 (статус `fixed`, строка-основание, перенос в архив, ссылки, `sync`). Архив скрыт из дефолтных
 выборок: `docs list --doc-type bug_report --scope archive|all`. Первый прогон 2026-12-07: закрыто
-16 репортов (BUG-086–092, BUG-098–106), в архив перенесено 95 (вместе с закрытыми ранее).
+16 репортов ([[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]], [[bug-sync-preview-default-agents-md]], [[bug-template-h1-placeholder]], [[bug-skills-tree-project-layers-depth]], [[bug-pytest-addopts-q-hides-summary]], [[bug-demo-skill-copy-drift]], [[bug-docs-new-integer-attribute-rejected]], [[bug-record-mirrors-in-projects-counted-as-documents]], [[bug-next-actions-drop-project-scope]], [[bug-docs-tree-depth-counts-from-dataset-root]], [[bug-records-create-skips-relation-targets]], [[bug-docs-new-omits-initial-status]], [[bug-show-diff-wrong-version-for-sync-revisions]], [[bug-interop-export-write-ignores-project-exports]], [[bug-skills-import-default-vault-ignores-projects]]), в архив перенесено 95 (вместе с закрытыми ранее).
 Правила — [контракт CLI → «Баг-репорты: автозакрытие и архив»](references/agent-contract.md#баг-репорты-автозакрытие-и-архив).
-Аудит плана очередей: [BUG-075–079](archive/plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — обязательства реализации исполнены: пробы `bug_acceptance.py` дают `fixed` для всех пяти на `master`, репорты закрыты как `fixed` по подтверждению пользователя (2026-11-29).
-Сессия SDD-плана (2026-12-06): BUG-086–092 исправлены (коммит `54fedac`), пробы `bug_acceptance.py` → `fixed`; 2026-12-07 закрыты автоматически и перенесены в `bugs/archive/`. Перенос в `projects/` дал BUG-093–101: исправлены в коде и тестах (пробы → `fixed`, закрыты и в архиве) — [BUG-099](bugs/archive/bug-099-record-mirrors-in-projects-counted-as-documents.md) (JSON-зеркала в проектах считались документами), [BUG-100](bugs/archive/bug-100-next-actions-drop-project-scope.md) (`next_actions` теряли `--project`), [BUG-101](bugs/archive/bug-101-docs-tree-depth-counts-from-dataset-root.md) (глубина `docs tree` от корня датасета); открыты без исправления — [BUG-093](bugs/bug-093-move-rewrites-source-provenance.md) (перенос переписывает `source:`), [BUG-094](bugs/bug-094-move-preview-ignores-write-scope.md) (предпросмотр `docs move` без проверки окна), [BUG-095](bugs/bug-095-move-rejects-dot-directories.md) (`docs move` отказывает на `.research/`), [BUG-096](bugs/bug-096-docs-move-slow-no-batch.md) (~45 с на перенос, нет пакета), [BUG-097](bugs/bug-097-scope-flags-inconsistent.md) (флаги окна не у всех команд), [BUG-098](bugs/archive/bug-098-docs-new-integer-attribute-rejected.md) (`docs new` отказывает на числовом атрибуте).
+Аудит плана очередей: [bug-queue-error-policy, bug-queue-state-and-branches, bug-queue-preview-replay, bug-queue-install-and-generic-bypass, bug-queue-history-and-commit-contract](archive/plan/agent-flow-queue-implementation.md#7-риски-и-митигации) — обязательства реализации исполнены: пробы `bug_acceptance.py` дают `fixed` для всех пяти на `master`, репорты закрыты как `fixed` по подтверждению пользователя (2026-11-29).
+Сессия SDD-плана (2026-12-06): [[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]], [[bug-sync-preview-default-agents-md]], [[bug-template-h1-placeholder]], [[bug-skills-tree-project-layers-depth]], [[bug-pytest-addopts-q-hides-summary]], [[bug-demo-skill-copy-drift]] исправлены (коммит `54fedac`), пробы `bug_acceptance.py` → `fixed`; 2026-12-07 закрыты автоматически и перенесены в `bugs/archive/`. Перенос в `projects/` дал [[bug-move-rewrites-source-provenance]], [[bug-move-preview-ignores-write-scope]], [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-scope-flags-inconsistent]], [[bug-docs-new-integer-attribute-rejected]], [[bug-record-mirrors-in-projects-counted-as-documents]], [[bug-next-actions-drop-project-scope]], [[bug-docs-tree-depth-counts-from-dataset-root]]: исправлены в коде и тестах (пробы → `fixed`, закрыты и в архиве) — [bug-record-mirrors-in-projects-counted-as-documents](bugs/archive/bug-record-mirrors-in-projects-counted-as-documents.md) (JSON-зеркала в проектах считались документами), [bug-next-actions-drop-project-scope](bugs/archive/bug-next-actions-drop-project-scope.md) (`next_actions` теряли `--project`), [bug-docs-tree-depth-counts-from-dataset-root](bugs/archive/bug-docs-tree-depth-counts-from-dataset-root.md) (глубина `docs tree` от корня датасета); открыты без исправления — [bug-move-rewrites-source-provenance](bugs/bug-move-rewrites-source-provenance.md) (перенос переписывает `source:`), [bug-move-preview-ignores-write-scope](bugs/bug-move-preview-ignores-write-scope.md) (предпросмотр `docs move` без проверки окна), [bug-move-rejects-dot-directories](bugs/bug-move-rejects-dot-directories.md) (`docs move` отказывает на `.research/`), [bug-docs-move-slow-no-batch](bugs/bug-docs-move-slow-no-batch.md) (~45 с на перенос, нет пакета), [bug-scope-flags-inconsistent](bugs/bug-scope-flags-inconsistent.md) (флаги окна не у всех команд), [bug-docs-new-integer-attribute-rejected](bugs/archive/bug-docs-new-integer-attribute-rejected.md) (`docs new` отказывает на числовом атрибуте).
 
-Отчёты аудита move (v1 проверена, BUG-070–074 закрыты как fixed по подтверждению пользователя):
+Отчёты аудита move (v1 проверена, [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]] закрыты как fixed по подтверждению пользователя):
 
-- [BUG-070: недоказанные координаты ссылок](bugs/archive/bug-070-move-link-spans.md).
-- [BUG-071: история удаления и безопасность отката](bugs/archive/bug-071-move-history-transaction-contract.md).
-- [BUG-072: автоматический reanchor скрывает старый дрейф](bugs/archive/bug-072-move-provenance-reanchoring.md).
-- [BUG-073: preview не связывал весь read-set](bugs/archive/bug-073-move-review-readset.md).
-- [BUG-074: неверные фикстуры и миграционный шов](bugs/archive/bug-074-move-plan-execution-fixtures.md).
+- [bug-move-link-spans: недоказанные координаты ссылок](bugs/archive/bug-move-link-spans.md).
+- [bug-move-history-transaction-contract: история удаления и безопасность отката](bugs/archive/bug-move-history-transaction-contract.md).
+- [bug-move-provenance-reanchoring: автоматический reanchor скрывает старый дрейф](bugs/archive/bug-move-provenance-reanchoring.md).
+- [bug-move-review-readset: preview не связывал весь read-set](bugs/archive/bug-move-review-readset.md).
+- [bug-move-plan-execution-fixtures: неверные фикстуры и миграционный шов](bugs/archive/bug-move-plan-execution-fixtures.md).
 
 Дефекты и недочёты, найденные при эксплуатации системы, **включая фрикцию
 агента**: всё, что потребовало повторных вызовов, обходных путей или перерасхода
@@ -213,12 +213,12 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 (фрикция) · `…/bugs-token-overrun.json` (перерасход токенов) ·
 `docs search --doc-type bug_report --query "agent_impact friction"` (ранжирующе).
 
-- [BUG-001: Явный doc_type без fm-правила резолвится в unknown](bugs/archive/bug-001--явный-doc_type-без-fm-правила-резолвится-в-unknown.md) — `major`, fixed, friction
-- [BUG-002: change open создаёт файлы с doc_type note без правила](bugs/archive/bug-002--change-open-создаёт-файлы-с-doc_type-note-без-правила---резолвится-в-unknown.md) — `major`, fixed, friction
-- [BUG-003: Счётчики демо в README разошлись с фактом](bugs/archive/bug-003--счётчики-демо-в-readme-разошлись-с-фактом.md) — `major`, fixed, friction
-- [BUG-004: docs edit не умеет вставку и удаление строк](bugs/archive/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md) — `major`, fixed, friction + token_overrun
-- [BUG-005: docs read --section игнорирует --budget](bugs/archive/bug-005--docs-read---section-игнорирует---budget.md) — `minor`, fixed, friction + token_overrun
-- [BUG-006: docs new создаёт кириллические имена файлов](bugs/archive/bug-006--docs-new-создаёт-кириллические-имена-файлов-из-кириллического-заголовка.md) — `minor`, fixed, friction + token_overrun
+- [bug-fm-doc-type-unknown: Явный doc_type без fm-правила резолвится в unknown](bugs/archive/bug-fm-doc-type-unknown.md) — `major`, fixed, friction
+- [bug-change-open-note-unknown: change open создаёт файлы с doc_type note без правила](bugs/archive/bug-change-open-note-unknown.md) — `major`, fixed, friction
+- [bug-readme-counters-stale: Счётчики демо в README разошлись с фактом](bugs/archive/bug-readme-counters-stale.md) — `major`, fixed, friction
+- [bug-docs-edit-line-ops: docs edit не умеет вставку и удаление строк](bugs/archive/bug-docs-edit-line-ops.md) — `major`, fixed, friction + token_overrun
+- [bug-section-ignores-budget: docs read --section игнорирует --budget](bugs/archive/bug-section-ignores-budget.md) — `minor`, fixed, friction + token_overrun
+- [bug-cyrillic-slug-docs-new: docs new создаёт кириллические имена файлов](bugs/archive/bug-cyrillic-slug-docs-new.md) — `minor`, fixed, friction + token_overrun
 
 ## Пост-MVP направления (`plan/after/`)
 
@@ -379,8 +379,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ## Архив (`archive/`, скрыт при `--scope active`)
 
-- Рефакторинг CLI — исполненный план из 17 этапов; решения — [ADR-0017](adr/0017-thin-cli-transport.md),
-  [ADR-0018](adr/0018-deprecated-synonyms.md), [ADR-0019](adr/0019-python-sdk-plane.md); исходник — снимок
+- Рефакторинг CLI — исполненный план из 17 этапов; решения — [adr-thin-cli-transport](adr/adr-thin-cli-transport.md),
+  [adr-deprecated-synonyms](adr/adr-deprecated-synonyms.md), [adr-python-sdk-plane](adr/adr-python-sdk-plane.md); исходник — снимок
   [`docs/refactoring-cli/`](https://github.com/sergey0002/todoc/blob/master/docs/refactoring-cli/README.md), разбор — [журнал приёма](audits/docs-intake-2026-12-09-docs.md).
 - [Мастер-план рефакторинга](https://github.com/sergey0002/todoc/blob/master/docs/plan/todoc-master-refactoring-plan.md) и
   [хронология и дельты](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md) — `superseded`.
@@ -398,25 +398,25 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ### Архитектурные решения (`adr/`, MADR)
 
-- [ADR-0001: Файлы — истина, индекс производный](adr/0001-files-are-truth.md)
-- [ADR-0002: CLI-first контракт без демона](adr/0002-cli-first.md)
-- [ADR-0003: Review-first запись с CAS](adr/0003-review-first-cas.md)
-- [ADR-0004: Append-only журнал истории со снимками «до»](adr/0004-append-only-history.md)
-- [ADR-0005: Офлайн и детерминированное ядро](adr/0005-offline-deterministic-core.md)
-- [ADR-0006: Гейты локально, без CI](adr/0006-no-ci.md)
-- [ADR-0007: Самодокументируемые ошибки: guidance по стабильным кодам](adr/0007-guidance-p15.md)
-- [ADR-0008: Не подключать LSP-сервер](adr/0008-no-lsp.md)
-- [ADR-0009: Валидация записей по JSON Schema 2020-12](adr/0009-record-schemas.md)
-- [ADR-0010: Строгий JSON](adr/0010-strict-json.md)
-- [ADR-0011: Ссылки и заголовки — из токенов парсера](adr/0011-token-links.md)
-- [ADR-0012: Узкий MVP: валидатор, записи, ограниченный поиск](adr/0012-mvp-scope.md)
-- [ADR-0013: Демо-датасет в репозитории как живой пример](adr/0013-demo-dataset.md)
-- [ADR-0014: Портабельность — отдельный критерий оценки](adr/0014-portability.md)
-- [ADR-0015: Основание терминального статуса — предупреждение, не блок](adr/0015-status-basis.md)
-- [ADR-0016: Сохранённый предпросмотр вместо второго ввода команды](adr/0016-save-plan.md)
-- [ADR-0017: Тонкий CLI-транспорт, логика в слое приложения](adr/0017-thin-cli-transport.md)
-- [ADR-0018: Устаревшие формы CLI — канон и синоним с предупреждением](adr/0018-deprecated-synonyms.md)
-- [ADR-0019: Python SDK — аддитивная плоскость поверх тех же use-case](adr/0019-python-sdk-plane.md)
+- [adr-files-are-truth: Файлы — истина, индекс производный](adr/adr-files-are-truth.md)
+- [adr-cli-first: CLI-first контракт без демона](adr/adr-cli-first.md)
+- [adr-review-first-cas: Review-first запись с CAS](adr/adr-review-first-cas.md)
+- [adr-append-only-history: Append-only журнал истории со снимками «до»](adr/adr-append-only-history.md)
+- [adr-offline-deterministic-core: Офлайн и детерминированное ядро](adr/adr-offline-deterministic-core.md)
+- [adr-no-ci: Гейты локально, без CI](adr/adr-no-ci.md)
+- [adr-guidance-p15: Самодокументируемые ошибки: guidance по стабильным кодам](adr/adr-guidance-p15.md)
+- [adr-no-lsp: Не подключать LSP-сервер](adr/adr-no-lsp.md)
+- [adr-record-schemas: Валидация записей по JSON Schema 2020-12](adr/adr-record-schemas.md)
+- [adr-strict-json: Строгий JSON](adr/adr-strict-json.md)
+- [adr-token-links: Ссылки и заголовки — из токенов парсера](adr/adr-token-links.md)
+- [adr-mvp-scope: Узкий MVP: валидатор, записи, ограниченный поиск](adr/adr-mvp-scope.md)
+- [adr-demo-dataset: Демо-датасет в репозитории как живой пример](adr/adr-demo-dataset.md)
+- [adr-portability: Портабельность — отдельный критерий оценки](adr/adr-portability.md)
+- [adr-status-basis: Основание терминального статуса — предупреждение, не блок](adr/adr-status-basis.md)
+- [adr-save-plan: Сохранённый предпросмотр вместо второго ввода команды](adr/adr-save-plan.md)
+- [adr-thin-cli-transport: Тонкий CLI-транспорт, логика в слое приложения](adr/adr-thin-cli-transport.md)
+- [adr-deprecated-synonyms: Устаревшие формы CLI — канон и синоним с предупреждением](adr/adr-deprecated-synonyms.md)
+- [adr-python-sdk-plane: Python SDK — аддитивная плоскость поверх тех же use-case](adr/adr-python-sdk-plane.md)
 - [ADR: идентификатор документа — слаг, а не порядковый номер](adr/adr-slug-identity.md) — первый ADR без номера
 
 ## Карточки конкурентов
@@ -444,29 +444,29 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 > Аудит шёл в параллельной ветке и пришёл в `master` под номерами BUG-086…102, уже занятыми
 > репортами ветки SDD-плана. При слиянии 2026-12-07 отчёты аудита перенумерованы в
 > BUG-108…124 (таблица соответствий и предложение, как исключить такие столкновения, —
-> [BUG-125](bugs/bug-125-parallel-branches-collide-bug-numbers.md)); BUG-107 склеен с
-> BUG-112 как дубликат.
+> [bug-parallel-branches-collide-bug-numbers](bugs/bug-parallel-branches-collide-bug-numbers.md)); [[bug-if-hash-token-differs-per-command]] склеен с
+> [[bug-cas-token-differs-docs-status-tags-set]] как дубликат.
 
-- [BUG-108: неполный вызов команды отдаёт дескриптор с ok:true/exit 0 (capabilities.py:281-294)](bugs/bug-108-incomplete-command-call-returns-descriptor.md) — `major`, open.
-- [BUG-109: blame молча пуст для несуществующего пути/секции](bugs/bug-109-blame-silent-empty-for-missing-path.md) — `minor`, open.
-- [BUG-110: превью change open возвращает не резолвящийся change_id](bugs/bug-110-change-open-preview-id-unresolvable.md) — `minor`, open.
-- [BUG-111: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-111-docs-read-section-inline-code-headings.md) — `minor`, open.
-- [BUG-112: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-112-cas-token-differs-docs-status-tags-set.md) — `minor`, open.
-- [BUG-113: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/archive/bug-113-change-open-archive-schema-violating-files.md) — `major`, fixed.
-- [BUG-114: change revert пустого изменения → history.revision_unknown](bugs/bug-114-change-revert-empty-change-revision-unknown.md) — `minor`, open.
-- [BUG-115: sync вне git-бэкенда пишет событие с пустым before — revert невозможен](bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md) — `major`, open.
-- [BUG-116: plan apply сохранённого превью применяет сразу, флага --apply нет](bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md) — `minor`, open.
-- [BUG-117: сохранённый план прибит к root из argv — --root молча игнорируется](bugs/bug-117-saved-plan-pinned-to-argv-root.md) — `minor`, open.
-- [BUG-118: validate: диагностики в конверте, result — только сводка](bugs/bug-118-validate-diagnostics-in-envelope-only.md) — `minor`, open.
-- [BUG-119: records query --as-of — фильтр времени правды, не прошлое содержимое](bugs/bug-119-records-query-as-of-truth-time-only.md) — `docs`, open.
-- [BUG-120: SDK idempotency-replay: prior-итог с null generation_id/corpus_digest](bugs/bug-120-sdk-idempotent-replay-missing-generation-id.md) — `docs`, open.
-- [BUG-121: docs tree --view fallback: сигнал только info-диагностикой](bugs/bug-121-docs-tree-view-fallback-info-only.md) — `docs`, open.
-- [BUG-122: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-122-revert-range-conflict-reports-applied.md) — `minor`, open.
-- [BUG-123: types list без --limit усекает до 100](bugs/bug-123-types-list-default-limit-truncates.md) — `docs`, open.
-- [BUG-124: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-124-stale-result-summary-only.md) — `docs`, open.
-- [BUG-127: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, fixed.
+- [bug-incomplete-command-call-returns-descriptor: неполный вызов команды отдаёт дескриптор с ok:true/exit 0 (capabilities.py:281-294)](bugs/bug-incomplete-command-call-returns-descriptor.md) — `major`, open.
+- [bug-blame-silent-empty-for-missing-path: blame молча пуст для несуществующего пути/секции](bugs/bug-blame-silent-empty-for-missing-path.md) — `minor`, open.
+- [bug-change-open-preview-id-unresolvable: превью change open возвращает не резолвящийся change_id](bugs/bug-change-open-preview-id-unresolvable.md) — `minor`, open.
+- [bug-docs-read-section-inline-code-headings: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-docs-read-section-inline-code-headings.md) — `minor`, open.
+- [bug-cas-token-differs-docs-status-tags-set: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-cas-token-differs-docs-status-tags-set.md) — `minor`, open.
+- [bug-change-open-archive-schema-violating-files: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/archive/bug-change-open-archive-schema-violating-files.md) — `major`, fixed.
+- [bug-change-revert-empty-change-revision-unknown: change revert пустого изменения → history.revision_unknown](bugs/bug-change-revert-empty-change-revision-unknown.md) — `minor`, open.
+- [bug-sync-outside-git-empty-before-revert-impossible: sync вне git-бэкенда пишет событие с пустым before — revert невозможен](bugs/bug-sync-outside-git-empty-before-revert-impossible.md) — `major`, open.
+- [bug-plan-apply-saved-preview-no-apply-flag: plan apply сохранённого превью применяет сразу, флага --apply нет](bugs/bug-plan-apply-saved-preview-no-apply-flag.md) — `minor`, open.
+- [bug-saved-plan-pinned-to-argv-root: сохранённый план прибит к root из argv — --root молча игнорируется](bugs/bug-saved-plan-pinned-to-argv-root.md) — `minor`, open.
+- [bug-validate-diagnostics-in-envelope-only: validate: диагностики в конверте, result — только сводка](bugs/bug-validate-diagnostics-in-envelope-only.md) — `minor`, open.
+- [bug-records-query-as-of-truth-time-only: records query --as-of — фильтр времени правды, не прошлое содержимое](bugs/bug-records-query-as-of-truth-time-only.md) — `docs`, open.
+- [bug-sdk-idempotent-replay-missing-generation-id: SDK idempotency-replay: prior-итог с null generation_id/corpus_digest](bugs/bug-sdk-idempotent-replay-missing-generation-id.md) — `docs`, open.
+- [bug-docs-tree-view-fallback-info-only: docs tree --view fallback: сигнал только info-диагностикой](bugs/bug-docs-tree-view-fallback-info-only.md) — `docs`, open.
+- [bug-revert-range-conflict-reports-applied: revert при range_conflict: ok:true+applied:true с одним warning](bugs/bug-revert-range-conflict-reports-applied.md) — `minor`, open.
+- [bug-types-list-default-limit-truncates: types list без --limit усекает до 100](bugs/bug-types-list-default-limit-truncates.md) — `docs`, open.
+- [bug-stale-result-summary-only: stale: result {path: null, stale: N}, детали в diagnostics](bugs/bug-stale-result-summary-only.md) — `docs`, open.
+- [bug-docs-move-wikilink-ambiguous-record-twin: docs move — move.wikilink_ambiguous при одноимённой записи records/documents](bugs/archive/bug-docs-move-wikilink-ambiguous-record-twin.md) — `minor`, fixed.
 
-Открыты также Windows/harness-репорты ранних аудитов: BUG-023, BUG-028, BUG-030–034 (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
+Открыты также Windows/harness-репорты ранних аудитов: [[bug-cli-not-reachable-from-harness]], [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-history-tests-windows-chmod-line-endings]] (проверка требует Windows-харнесса). Итого по корпусу: 101 репорт, open: 24, fixed: 76, duplicate: 1.
 
 ## Глоссарий
 
@@ -506,17 +506,17 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 ## Аудит Codex — 2026-11-28
 
 Новые отчёты комплексного аудита; статус каждого — в его front matter.
-- [BUG-047: Неверная форма target отношения обрушает валидацию](bugs/archive/bug-047-malformed-relation-target.md) — `major`, fixed.
-- [BUG-048: Поиск падает на файле с невалидным UTF-8](bugs/archive/bug-048-invalid-utf8-search-crash.md) — `major`, fixed.
-- [BUG-049: Preview правки одобряет неисполнимый патч](bugs/archive/bug-049-edit-preview-invalid-ops.md) — `major`, fixed.
-- [BUG-050: Нулевой limit зацикливает курсор поиска](bugs/archive/bug-050-zero-limit-search-cursor.md) — `minor`, fixed.
-- [BUG-051: Конкурентное создание нарушает гарантию create-only](bugs/archive/bug-051-create-only-concurrent-overwrite.md) — `critical`, fixed.
-- [BUG-052: Сбой rename при публикации уничтожает предыдущий снимок индекса](bugs/archive/bug-052-index-publish-loses-snapshot.md) — `major`, fixed.
-- [BUG-053: Контрактные тесты пропускают вложенные команды flow](bugs/archive/bug-053-contract-tests-missing-nested-leaves.md) — `minor`, fixed.
-- [BUG-054: Актуальная справка описывает отменённое поведение поиска и CSV](bugs/archive/bug-054-current-docs-search-csv-drift.md) — `docs`, fixed.
-- [BUG-055: Неизвестный --type/--within в docs search даёт тихий пустой результат](bugs/archive/bug-055-unknown-search-filter-silent-empty.md) — `major`, fixed, friction.
-- [BUG-056: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)](bugs/archive/bug-056-no-tag-listing-or-record-filter.md) — `major`, fixed, friction.
-- [BUG-057: Обзор открытых баг-репортов не получается одной командой](bugs/archive/bug-057-open-bugs-list-not-discoverable.md) — `minor`, fixed, friction + token_overrun.
-- [BUG-058: Инструкции и маршрутизация скилов не выводят на обзор статусов](bugs/archive/bug-058-routing-docs-gap.md) — `minor`, fixed, friction + token_overrun.
-- [BUG-059: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](bugs/archive/bug-059-refresh-demo-state-broken.md) — `minor`, fixed, friction + token_overrun.
-- [BUG-060: docs list --status не принимает альтернативы через pipe](bugs/archive/bug-060-status-filter-pipe-rejected.md) — `minor`, fixed, friction + token_overrun.
+- [bug-malformed-relation-target: Неверная форма target отношения обрушает валидацию](bugs/archive/bug-malformed-relation-target.md) — `major`, fixed.
+- [bug-invalid-utf8-search-crash: Поиск падает на файле с невалидным UTF-8](bugs/archive/bug-invalid-utf8-search-crash.md) — `major`, fixed.
+- [bug-edit-preview-invalid-ops: Preview правки одобряет неисполнимый патч](bugs/archive/bug-edit-preview-invalid-ops.md) — `major`, fixed.
+- [bug-zero-limit-search-cursor: Нулевой limit зацикливает курсор поиска](bugs/archive/bug-zero-limit-search-cursor.md) — `minor`, fixed.
+- [bug-create-only-concurrent-overwrite: Конкурентное создание нарушает гарантию create-only](bugs/archive/bug-create-only-concurrent-overwrite.md) — `critical`, fixed.
+- [bug-index-publish-loses-snapshot: Сбой rename при публикации уничтожает предыдущий снимок индекса](bugs/archive/bug-index-publish-loses-snapshot.md) — `major`, fixed.
+- [bug-contract-tests-missing-nested-leaves: Контрактные тесты пропускают вложенные команды flow](bugs/archive/bug-contract-tests-missing-nested-leaves.md) — `minor`, fixed.
+- [bug-current-docs-search-csv-drift: Актуальная справка описывает отменённое поведение поиска и CSV](bugs/archive/bug-current-docs-search-csv-drift.md) — `docs`, fixed.
+- [bug-unknown-search-filter-silent-empty: Неизвестный --type/--within в docs search даёт тихий пустой результат](bugs/archive/bug-unknown-search-filter-silent-empty.md) — `major`, fixed, friction.
+- [bug-no-tag-listing-or-record-filter: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)](bugs/archive/bug-no-tag-listing-or-record-filter.md) — `major`, fixed, friction.
+- [bug-open-bugs-list-not-discoverable: Обзор открытых баг-репортов не получается одной командой](bugs/archive/bug-open-bugs-list-not-discoverable.md) — `minor`, fixed, friction + token_overrun.
+- [bug-routing-docs-gap: Инструкции и маршрутизация скилов не выводят на обзор статусов](bugs/archive/bug-routing-docs-gap.md) — `minor`, fixed, friction + token_overrun.
+- [bug-refresh-demo-state-broken: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](bugs/archive/bug-refresh-demo-state-broken.md) — `minor`, fixed, friction + token_overrun.
+- [bug-status-filter-pipe-rejected: docs list --status не принимает альтернативы через pipe](bugs/archive/bug-status-filter-pipe-rejected.md) — `minor`, fixed, friction + token_overrun.
