@@ -40,19 +40,19 @@ tags: [moc, содержимого, датасета]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1653 | 1162 |
+| проект `todoc` | 1654 | 1163 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2061** | **1405** |
+| **весь `demo/`** (`todoc status`) | **2062** | **1406** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 33 / 97 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 32 / 98 |
 | Команды CLI (листовые / верхнего уровня) | 108 / 38 |
-| Тесты (`pytest --collect-only`) | 3407 |
+| Тесты (`pytest --collect-only`) | 3408 |
 <!-- counters:end -->
 
 ## Документация кода (generated)
@@ -267,6 +267,8 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [Сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize` (от идеи до петли аудита полноты)](archive/ideas/dev-lifecycle-flow.md) — модульный граф `agent_flow:dev-lifecycle` с превращением идеи и плана в изолированные папки-домены (`todoc folderize` + `--within`), двойным аудитом свежести против мира, четырёхтактным циклом задачи (`task-exec`) и обязательной обратной петлёй аудита полноты перед `done`. **Зафиксирована** (fm captured, 2026-11-27).
 - [Живая флоу-очередь: маршрут конкретного выполнения со статусами этапов](archive/ideas/agent-flow-queue.md) — изменяемые рабочие данные отдельно от методики agent_flow; граф этапов, результаты и продолжение между сессиями. **Реализована** (fm done, 2026-11-29; [план из 12 задач](archive/plan/agent-flow-queue-implementation.md) исполнен): формат `work_queue`, переходы и error policy, CLI `todoc queues`, скил `queue-builder`, сквозные тесты и финальный аудит.
 - [Независимая маркировка контекста и майнинг сессий (`#session-…#`/`#skill-…#`/`#rules-…#`)](../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — переносимое правило-указатель в рулесах харнеса + документ скила, обязательный к чтению; парсер транскриптов с драйверами Kilo/Cursor/OpenCode/Claude, древовидный `session.json`, подсчёт токенов, `feed.json` под бюджет и детекторы тупиковых шагов. **Зафиксирована** (fm captured, 2026-11-28).
+- [Группировка и пагинация выдачи `validate`](ideas/validate-report-grouping.md) — сводка по кодам и файлам, `total`/`truncated` (находка P1-11 аудита MVP).
+- [Довести `todoc.sdk` до контракта гайда Python API](ideas/python-sdk-gaps.md) — пространства имён, операции плана кроме создания, `validate`/`links`, K31–K40.
 
 ## Пользовательская документация (`user/`, Diátaxis)
 
@@ -484,7 +486,10 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - Выгрузка глоссария в Rasa: `todoc interop export --kind rasa` (артефакт в ответе, в базе не хранится); входящие: [очередь разборки](inbox/triage-queue.md).
 - Справочники: [как читать демо](references/how-to-read-this-demo.md), [token economy](references/token-economy.md), [контракт CLI](references/agent-contract.md).
 - Заметки (`notes/`, тип `note` — одно непроверенное утверждение, исход verified / refuted / promoted):
-  [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open.
+  [для маленького корпуса одно чтение дешевле циклов поиска](notes/small-corpus-read-vs-search.md) — open;
+  [окно миграции синонимов не определено](notes/deprecation-window-open.md) — open;
+  [чек-лист чистого кода разошёлся с кодом](notes/clean-code-checklist-drift.md) — open;
+  [основание отказа от `require_change_for_multi_file` устарело](notes/require-change-multi-file-premise.md) — open.
 
 ## Веб-панель
 

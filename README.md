@@ -10,9 +10,9 @@
 |---|---|
 | Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3407 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тестов | 3408 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2061 (+ 74 в `.todocignore`), записей — 1405; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2062 (+ 74 в `.todocignore`), записей — 1406; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 <!-- counters:end -->
 
 ## Установка
@@ -71,7 +71,7 @@ todoc validate --root demo --all                              # 0 диагнос
 
 Дефекты и недочёты, найденные при эксплуатации, фиксируются баг-репортами
 в `demo/projects/todoc/bugs/` (один документ = один баг, статус и критичность во front matter,
-репорты не удаляются): `todoc docs new --type bug_report --title "BUG-NNN: суть" --dir bugs`.
+репорты не удаляются): `todoc docs new --doc-type bug_report --title "BUG-NNN: суть" --dir bugs`.
 
 ### Скилы (открытый стандарт Agent Skills)
 
@@ -166,7 +166,7 @@ todoc explain-path --root demo plan                        # папка: dir_typ
 | `records read --id ID [--view NAME]` | запись целиком или проекция; `mentioned_in{file,line,fragment}` — витрины и упоминания md |
 | `relations graph --from ID [--type T] [--depth N] [--limit N]` | обход типизированного графа; упоминания md — рёбра `via:mention` |
 | `relations tree --from ID [--type T] [--depth N] [--limit N]` | вложенное дерево: группировка по type_id, out/in, cycle-защита, mention помечен |
-| `records undo-relation --id ID --pointer /relations/N [--apply] [--expected-hash H]` | точечный откат ребра из ревизий журнала (preview по умолчанию) |
+| `records undo-relation --id ID --pointer /relations/N [--apply] [--if-hash H]` | точечный откат ребра из ревизий журнала (preview по умолчанию) |
 
 ### Типы и ремонт
 
@@ -226,15 +226,15 @@ todoc fix --root KB --diagnostic diag_0042 --apply
 
 # Документ из шаблона типа: промпт операции → создание → проверка структуры
 todoc types prompt --root KB guide --op create
-todoc docs new --root KB --type guide --title "Как читать конверт" --dir guides
+todoc docs new --root KB --doc-type guide --title "Как читать конверт" --dir guides
 todoc validate --root KB --all
 
 # Запись с предпросмотром
-todoc records create --root KB --type note --input-file note.json --preview
-todoc records create --root KB --type note --input-file note.json --apply
+todoc records create --root KB --entity-type note --input-file note.json --preview
+todoc records create --root KB --entity-type note --input-file note.json --apply
 
 # Агрегация с единицами измерения
-todoc records aggregate --root KB --type metric --metric value --group-by aspect
+todoc records aggregate --root KB --entity-type metric --metric value --group-by aspect
 
 # Сохранённый запрос
 todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.json
@@ -250,7 +250,7 @@ todoc records query --root KB --query-file KB/.todoc/queries/decisions-accepted.
 todoc validate --root demo --all                       # 0 диагностик
 todoc types list --root demo
 todoc docs search --root demo --query "портабельность" --limit 3
-todoc records aggregate --root demo --type metric --metric value --group-by aspect
+todoc records aggregate --root demo --entity-type metric --metric value --group-by aspect
 todoc relations graph --root demo --from decision:no-lsp --depth 2
 ```
 

@@ -14,7 +14,7 @@ tags: [skill, agent, todoc]
 
 ## Choose the data root
 
-1. Use an explicit `--root <DATA_ROOT>` (repeatable) or `TODOC_ROOT`. Never guess the root from CWD.
+1. Use an explicit `--root <DATA_ROOT>` (repeatable). `TODOC_ROOT` still works but is deprecated (`todoc doctor` warns). Never guess the root from CWD.
 2. If the folder has no `.todoc/dataset.json`, run `todoc init --apply --root <PATH>` first (creates control files only, never scans/moves user data).
 3. Read only the bounded projection/fragment you selected. Respect `truncated`/cursor; never treat top-N as a full result.
 

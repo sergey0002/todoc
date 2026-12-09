@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-teaching-texts-use-canonical-options",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_teaching_texts_use_canonical_options.py",
+  "facts": {
+    "path": "tests/unit/test_teaching_texts_use_canonical_options.py",
+    "test_count": 1,
+    "imports_internal": [],
+    "sha256": "sha256:fe014ecec86b50dc6049c2b201e2ac19a39e0034c5e59ae3f69e3e130c99c6e2"
+  },
+  "relations": []
+}

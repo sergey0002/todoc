@@ -1,5 +1,5 @@
 ---
-id: doc:projects/todoc/bugs/bug-131-prompts-teach-deprecated-options.md
+id: doc:projects/todoc/bugs/archive/bug-131-prompts-teach-deprecated-options.md
 title: "BUG-131: бланки типов и скилы учат устаревшим опциям --type и --if-plan-hash"
 doc_type: bug_report
 lang: ru
@@ -10,7 +10,7 @@ severity: "docs"
 agent_impact: ["friction"]
 component: "docs"
 found: "2026-12-09"
-status: "open"
+status: fixed
 tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 ---
 
@@ -46,7 +46,7 @@ tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 показывают команды с устаревшими опциями: `--type` вместо `--doc-type` / `--entity-type`,
 `--if-plan-hash` и `--expected-hash` вместо `--if-hash`. Команды работают, но каждый вызов
 печатает `DeprecationWarning`, а агент, следуя бланку, закрепляет форму, которую
-[ADR-0018](../adr/0018-deprecated-synonyms.md) обещает снять.
+[ADR-0018](../../adr/0018-deprecated-synonyms.md) обещает снять.
 
 ## Шаги воспроизведения
 
@@ -57,7 +57,7 @@ tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 ## Ожидаемое поведение
 
 Учебные тексты показывают канонические опции из справки команды (`--help`) — так требует
-[ADR-0018](../adr/0018-deprecated-synonyms.md): синоним живёт ради старых скриптов, новых
+[ADR-0018](../../adr/0018-deprecated-synonyms.md): синоним живёт ради старых скриптов, новых
 вызовов с ним быть не должно.
 
 ## Фактическое поведение
@@ -68,7 +68,7 @@ tags: ["bugs", "bug-report", "deprecated-options", "prompts", "docs-intake"]
 - Ещё три места — `--if-plan-hash` (`skill/SKILL.md`, `bmad-architecture-spine` worked example) и
   `--expected-hash` (`README.md`). Попутно `--max-depth` заменён на `--depth` в `README.md` и
   `todoc-docs/references/query-cheatsheet.md` — это равноправный алиас без предупреждения
-  ([ADR-0018](../adr/0018-deprecated-synonyms.md)), замена только ради единообразия.
+  ([ADR-0018](../../adr/0018-deprecated-synonyms.md)), замена только ради единообразия.
 
 ## Доказательства
 
@@ -90,7 +90,12 @@ $ todoc --root demo relations graph --help | grep -- --type
 Исправлено в той же ветке: строки переписаны сценарием, который для каждой команды берёт
 каноническую опцию из её `--help` (`Deprecated: use --doc-type` / `--entity-type`), остальные
 места — вручную. Проверка: `grep -rnE -- "--type [a-z_<]" demo/.todoc demo/projects/core/harness`
-→ пусто. Чтобы не повторилось — тест на бланки реестра (сверка опций по записям `cli_command`).
+→ пусто. Второй проход (2026-12-09) нашёл пропущенное: корневые `SKILL.md` (тело расходилось с
+копией в демо — падал `tests/unit/test_agent_entry_consistency.py`) и `README.md`, пакетный бланк
+`src/todoc/data/queue/prompts/create.md` и его копию в реестре демо, `src/todoc/data/agent-skill/todoc/SKILL.md`.
+Чтобы не повторилось — тест `tests/unit/test_teaching_texts_use_canonical_options.py` и проба
+`probe_bug_131` в `tools/bug_acceptance.py` (бланки реестра, скилы ядра, `src/todoc/data`,
+`SKILL.md`, `AGENTS.md`, `README.md`; разрешён только `trace clear --if-plan-hash`).
 
 Попутно исправлен тест `tests/unit/test_published_examples.py`: он искал слово «deprecated» во
 всём выводе команды, и данные (имя файла ADR-0018) давали ложное падение; теперь проверяется
@@ -101,4 +106,5 @@ $ todoc --root demo relations graph --help | grep -- --type
 - Не правились: конституция (`constitution/constitution.md` §примеры — нормативный документ,
   правка через владельца; там же `relations graph --type performed_by` теперь значит тип
   записи, а не тип связи), история (баг-репорты, архив, исследования, журнал приёма).
-- Исключение — `trace clear`: у команды только `--if-plan-hash` ([BUG-112](bug-112-cas-token-differs-docs-status-tags-set.md)).
+- Исключение — `trace clear`: у команды только `--if-plan-hash` ([BUG-112](../bug-112-cas-token-differs-docs-status-tags-set.md)).
+- 2026-12-09 — закрыт автоматически: проба `tools/bug_acceptance.py` (BUG-131) → `fixed` (deprecated spellings in teaching texts: 0 []); перенесён в `bugs/archive/` (`--close-fixed --apply`).

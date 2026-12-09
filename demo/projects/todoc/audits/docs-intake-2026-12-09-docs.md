@@ -96,7 +96,20 @@ tags: [audits, audit-report, docs-intake]
 
 ## Вердикт
 
-Прогон идёт; закрытые источники и итог по каждому:
+**Итог (2026-12-09).** Разобраны все 64 источника снимка; 168 утверждений (C-001…C-168) с
+вердиктом и доказательством. Что легло в базу: 38 новых терминов, ADR-0017…0019, 77 пунктов
+конституции в прослеживании, 17 `state_doc` поправлены по коду, туториал установки сверен на
+чистом venv, after-планы и исследования помечены сверкой. Остатки: идеи `validate-report-grouping`,
+`python-sdk-gaps`; заметки `deprecation-window-open`, `clean-code-checklist-drift`,
+`require-change-multi-file-premise`; баги BUG-130 (открыт), BUG-131 (исправлен, в архиве),
+BUG-132 (открыт); генератор справочника CLI теперь пишет значения выбора и границы диапазонов.
+Удалены дословные копии, которые не были целевыми: `archive/refactoring-cli/` (20),
+`archive/audits/` (2), `archive/plan/` (3 + устаревший снимок `audit-implementation.md`);
+ссылки на них переведены на снимок `docs/` в GitHub или на ADR. Остались целевыми (тип и место
+законны, текст правился по находкам или проверен): `state/` (18), `audits/benchmark.md`,
+`.research/` (6), `plan/after/` (6), `user/tutorials/installation.md`, `core/guides/` (4).
+
+Итог по каждому источнику:
 
 | Источник | Утверждений | Легло | Отброшено | Исправлено в базе | Копия |
 |---|---|---|---|---|---|
@@ -282,7 +295,7 @@ tags: [audits, audit-report, docs-intake]
 | C-075 | 02: фильтры — flat `conditions` или дерево `expression` AND/OR/NOT | `state/02#section:Путь чтения` | как-работает | доказано | `src/todoc/application/filters.py` (AST `And`/`Or`/`Not`) | агент, 2-й проход | остаётся |
 | C-076 | 02: порт истории — `name`, `available()`, `head()`, `read_at()`; контракты хранилища — `IndexRead`, `IndexWrite`, `ParseCache`, `HistoryStore` | `state/02#section:Слой 5 — Порты (ports)` | как-работает | частично | `src/todoc/ports/history.py:32` `needs_snapshot`; `application/storage.py` — ещё `IndexStatus`, `SnapshotQuery`, `IndexStore` | агент, 2-й проход | `state/02` дополнен |
 | C-077 | 02: правила размещения нового кода | `state/02#section:Правила размещения нового кода (для модернизации)` | решение | действует | раскладка `src/todoc/` | агент, 2-й проход | [ADR-0017](../adr/0017-thin-cli-transport.md); правила остаются в `state/02` |
-| C-078 | 03, 07, 08, 11, 12: примеры `docs list --type …`, `records aggregate --type` | `state/03#section:Фильтры и выбор ответа` | как-работает | частично | cli:docs list --type adr → 0 + `DeprecationWarning: The option 'types_deprecated' is deprecated` | агент, 2-й проход | `--doc-type` / `--entity-type`; та же ошибка в бланках — [BUG-131](../bugs/bug-131-prompts-teach-deprecated-options.md) |
+| C-078 | 03, 07, 08, 11, 12: примеры `docs list --type …`, `records aggregate --type` | `state/03#section:Фильтры и выбор ответа` | как-работает | частично | cli:docs list --type adr → 0 + `DeprecationWarning: The option 'types_deprecated' is deprecated` | агент, 2-й проход | `--doc-type` / `--entity-type`; та же ошибка в бланках — [BUG-131](../bugs/archive/bug-131-prompts-teach-deprecated-options.md) |
 | C-079 | 03, 09, 18: `--if-plan-hash` для плана, `--if-hash` для исходника | `state/03`, `state/09#section:Хеши` | как-работает | опровергнуто | cli:state set --help → «--if-hash … Canonical», «--if-plan-hash … (DEPRECATED)»; у `trace clear` только `--if-plan-hash` (BUG-112) | агент, 2-й проход | `state/03`, `state/09`, `state/18`; решение — [ADR-0018](../adr/0018-deprecated-synonyms.md) |
 | C-080 | 03: проверка графа флоу — предупреждения `quiz_options`, `skill_missing` | `state/03#section:Агентные флоу (todoc flows)` | как-работает | доказано | `src/todoc/application/agent_flows.py` (`_finding(...)`) | агент, 2-й проход | остаётся; 2 кода без записи — [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md) |
 | C-081 | 04: `RESERVED_DIR_TYPES` и списки `allowed_doc_types` | `state/04#section:Размещение документов по видам папок` | как-работает | частично | `src/todoc/config.py:80,123` — ещё вид `contexts` → `task_context` | агент, 2-й проход | `state/04`: строка `contexts` |
@@ -539,7 +552,13 @@ tags: [audits, audit-report, docs-intake]
 
 ## Действия
 
-1. Остальные 61 источник — очередь `work_queue:todoc-docs-intake` (по флоу `doc-intake-one`).
-2. Владельцу — расхождения Р1–Р6 конституции.
-3. Страница [глоссарий ядра](../../core/glossary/glossary.md) пока собрана скриптом из записей;
+1. Владельцу — решения: окно миграции синонимов (заметка `deprecation-window-open`); флаг
+   `require_change_for_multi_file` (заметка `require-change-multi-file-premise`); расхождения Р1–Р6
+   конституции и её примеры с устаревшим `--type` (нормативный текст агент не правит).
+2. [BUG-132](../bugs/bug-132-benchmark-ignores-projects-layout.md): поправить обвязку бенчмарка,
+   перепрогнать, обновить `metric:bench-score` и `audits/benchmark.md`.
+3. [BUG-130](../bugs/bug-130-gen-code-docs-misses-wrapped-codes.md): научить `gen_code_docs.py`
+   кодам из `_finding(...)`, условных выражений и констант модуля.
+4. Идеи `validate-report-grouping` и `python-sdk-gaps` — в планирование волн по приоритету владельца.
+5. Страница [глоссарий ядра](../../core/glossary/glossary.md) пока собрана скриптом из записей;
    генератор `gen_code_docs.py glossary` — задача волны 6.

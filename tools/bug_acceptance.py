@@ -1093,6 +1093,25 @@ def probe_bug_129(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if line == 3 and start is not None else OPEN, f"link line={line} (real 3) destination_start={start}")
 
 
+def probe_bug_131(ctx: Ctx) -> tuple[str, str]:
+    """Blanks, skills and entry pages teach canonical options (``trace clear`` keeps --if-plan-hash, BUG-112)."""
+    deprecated = re.compile(r"--type [a-z_<\"]|--expected-hash|--if-plan-hash")
+    roots = [ctx.live / ".todoc" / "doc_types", ctx.live / ".todoc" / "entity_types",
+             ctx.live / "projects" / "core" / "harness", REPO / "src" / "todoc" / "data",
+             REPO / "SKILL.md", REPO / "AGENTS.md", REPO / "README.md"]
+    files = [f for r in roots for f in ([r] if r.is_file() else sorted(r.rglob("*.md")) + sorted(r.rglob("*.json")))]
+    hits = [f"{f.name}:{n}" for f in files for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+            if deprecated.search(line) and "trace clear" not in line]
+    return (FIXED if not hits else OPEN, f"deprecated spellings in teaching texts: {len(hits)} {hits[:3]}")
+
+
+def probe_bug_132(ctx: Ctx) -> tuple[str, str]:
+    """bench/run_benchmark.py selects a project in the projects/ layout."""
+    text = (REPO / "bench" / "run_benchmark.py").read_text(encoding="utf-8")
+    selects = "--project" in text or "TODOC_PROJECT" in text
+    return (FIXED if selects else OPEN, f"project selection in run_benchmark.py: {selects}")
+
+
 def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
     """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
     root = ctx.base / "bug113"
@@ -1356,6 +1375,10 @@ def probe_registry() -> list[Probe]:
               probe_bug_127),
         Probe("BUG-129", "projects/todoc/bugs/archive/bug-129-link-line-drift-after-multiline-code-span.md", "any",
               probe_bug_129),
+        Probe("BUG-130", "projects/todoc/bugs/bug-130-gen-code-docs-misses-wrapped-codes.md", "any",
+              manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
+        Probe("BUG-131", "projects/todoc/bugs/archive/bug-131-prompts-teach-deprecated-options.md", "any", probe_bug_131),
+        Probe("BUG-132", "projects/todoc/bugs/bug-132-benchmark-ignores-projects-layout.md", "any", probe_bug_132),
         Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
         Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
         Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
