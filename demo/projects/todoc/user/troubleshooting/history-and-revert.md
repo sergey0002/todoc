@@ -4,7 +4,7 @@ title: "История: ревизия недоступна, откат конф
 doc_type: troubleshooting
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["troubleshooting", "docs", "user-docs", "history", "revert"]
@@ -16,7 +16,8 @@ tags: ["troubleshooting", "docs", "user-docs", "history", "revert"]
 
 `todoc show <rev>`, `todoc diff` или `todoc revert <rev>` отвечают exit 6 «содержимое на этой
 ревизии недоступно»; откат предупреждает, что сотрёт более поздние правки; `history gc` или
-`history export` сообщают о неполной операции.
+`history export` сообщают о неполной операции; `blame` или `log --path` отдают пустой список с
+предупреждением.
 
 ## Коды диагностик
 
@@ -25,6 +26,8 @@ tags: ["troubleshooting", "docs", "user-docs", "history", "revert"]
 | `history.revision_unknown` | ревизия неизвестна или журнал не хранит состояние файла на ней (exit 6) |
 | `history.object_missing`, `history.object_corrupt` | снимок содержимого утрачен (после `history gc`) или повреждён |
 | `history.range_conflict` | после откатываемой ревизии файл менялся (warning) |
+| `history.path_not_found` | `blame`/`log --path`: пути нет ни в датасете, ни в журнале — опечатка или путь от cwd (warning) |
+| `history.section_not_found` | `blame`/`log --section`: раздела нет в текущем файле (warning) |
 | `history.revision_missing` | `records undo-relation`: ребро было в записи с создания |
 | `history.journal_invalid`, `history.journal_truncated_line`, `history.journal_unreadable` | журнал повреждён или обрезан |
 | `history.tagged_revision` | очистка задела ревизии с метками |
@@ -67,6 +70,16 @@ todoc log --root demo --path projects/todoc/HOME.md --output json
    --apply` (папка внутри DATA_ROOT, путь относительный) или копируйте `.todoc/history/`.
 6. После `write.history_failed` файл уже записан — прочитайте его, сверьте хэш и проверьте
    права на `.todoc/history/` перед следующей записью.
+7. `history.path_not_found` или `history.section_not_found` при пустом `blame`/`log`: путь
+   истории — от DATA_ROOT (`projects/todoc/HOME.md`, не `demo/projects/todoc/HOME.md`;
+   сообщение подсказывает такой путь), заголовок раздела возьмите из
+   `docs read --fields headings`:
+
+```bash doctest
+todoc log --root demo --path demo/projects/todoc/HOME.md --output json
+# expect: "history.path_not_found"
+# expect: 'projects/todoc/HOME\.md'
+```
 
 См. также: [история и откат](../howto/history-and-revert.md),
 [история и поколения индекса](../explanation/history-and-index.md).

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-path-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "history.path_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "history.path_not_found",
+    "family": "history",
+    "hint": "Пути нет ни в датасете, ни в журнале — скорее всего опечатка или путь от cwd. Пути истории — от DATA_ROOT (`HOME.md`, не `demo/HOME.md`); найдите файл через `docs list --within <папка>` или `docs tree` и повторите запрос.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`blame` или `log --path` получили путь, которого нет в датасете и о котором нет событий в журнале: опечатка или путь от cwd (`demo/HOME.md` вместо `HOME.md`). Ответ остаётся `ok: true` с пустым списком, это warning.",
+  "fix": "Укажите путь от DATA_ROOT — подсказка в сообщении называет его, если путь без первого сегмента существует; найти файл: `docs list --within <папка>` или `docs tree`.",
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-history-005",
+  "entity_type": "requirement",
+  "title": "req-005: пустой ответ отличим от опечатки",
+  "capability": "capability:todoc-history",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/history/spec.md",
+  "source_anchor": "requirement-req-005-пустой-ответ-отличим-от-опечатки",
+  "statement": "`blame` и `log --path` SHALL сопровождать пустой ответ предупреждением `history.path_not_found` (пути нет ни в датасете, ни в журнале) или `history.section_not_found` (раздела нет в текущем файле); ответ остаётся `ok: true`, удалённый файл с событиями — без предупреждения.",
+  "acceptance": [
+    "test_scope_diagnostics_missing_path_without_history, test_scope_diagnostics_suggests_path_without_root_prefix, test_scope_diagnostics_deleted_file_with_history, test_scope_diagnostics_existing_file, test_blame_missing_path_warns, test_blame_missing_section_warns, test_blame_with_history_has_no_warning, test_log_cwd_style_path_warns_with_suggestion, test_log_existing_path_has_no_warning"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history"
+      }
+    }
+  ]
+}

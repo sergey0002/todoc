@@ -5,7 +5,7 @@
   "title": "tests/unit/test_history.py",
   "facts": {
     "path": "tests/unit/test_history.py",
-    "test_count": 119,
+    "test_count": 123,
     "imports_internal": [
       "code_module:todoc-adapters-history-backends",
       "code_module:todoc-adapters-history-init",
@@ -15,7 +15,7 @@
       "code_module:todoc-application-history",
       "code_module:todoc-application-init"
     ],
-    "sha256": "sha256:d1ec5c0165e14bf55efcf3f1990085e6176711bcec18a64d5540ecc7c9b75a7e"
+    "sha256": "sha256:a832459492f1e7b8c67add030813e5b9ce4367bd90522712571c950ed8824931"
   },
   "relations": [
     {
@@ -37,6 +37,13 @@
       "target": {
         "kind": "record",
         "id": "requirement:todoc-history-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-history-005"
       }
     }
   ]
