@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-004-применение-одной-транзакцией",
   "statement": "`change apply ID` SHALL без `--apply` возвращать план и ничего не писать; с `--apply` — записывать все цели или ни одной, писать событие журнала и переводить изменение в `applied`; `--if-hash PATH=sha256:…` отказывает `write.hash_mismatch`, если файл ушёл; повторное применение — `change.already_applied`.",

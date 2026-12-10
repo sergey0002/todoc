@@ -6,7 +6,7 @@
   "capability": "capability:todoc-project-admin",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/project-admin/spec.md",
   "source_anchor": "requirement-req-003-команды-окна",
   "statement": "`project use|add|remove|focus SLUG…` SHALL без `--apply` показывать новое окно с `plan_hash` и не писать стейт, а с `--apply --if-hash` записывать `context.current_project`/`context.projects` одной атомарной записью файла стейта вне DATA_ROOT; устаревший хеш — `write.hash_mismatch`; неизвестный проект — `project.not_found`; `remove core` — `project.core_protected`; удаление фокуса переносит фокус на следующий активный проект; `use --with-related` подключает `related_projects` первого проекта.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-002-список-показ-и-форма-идентификатора",
   "statement": "`change list [--status S]` SHALL фильтровать активные и архивные изменения до пагинации и привязывать курсор к полному снимку; `change show ID` — запись и разобранные дельты; неизвестное изменение — `change.not_found`, идентификатор, который не может назвать папку (`..`, `/`), отклоняется `usage.invalid_id` до обращения к файлам.",

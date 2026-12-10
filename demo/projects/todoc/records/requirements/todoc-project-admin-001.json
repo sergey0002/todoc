@@ -6,7 +6,7 @@
   "capability": "capability:todoc-project-admin",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/project-admin/spec.md",
   "source_anchor": "requirement-req-001-инвентарь-и-сводка-окна",
   "statement": "`project list` SHALL отдавать строку на каждый существующий проект с паспортом (`title`, `description`, `related_projects`), отметками `focus`/`active`/`core` и числом документов; `project show` — раскладку, фокус, активные проекты, источник окна (`scope_source`: `env`, `state`, `default`) и связанные проекты, которых окно ещё не видит; `TODOC_PROJECT` перекрывает стейт.",

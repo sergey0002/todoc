@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-005-поиск-дублей-репортов",
   "statement": "`docs dedupe [--doc-type T] [--id DOC] [--min-score X] [--scope active|archive|all]` SHALL только читать и отдавать пары с оценкой не ниже порога (по умолчанию 0.3), лучшие первыми: взвешенное среднее мер Жаккара по командам и флагам шагов, кодам диагностик, компоненту и словам; общие флаги (`--root`, `--apply` …) не учитываются, пары, уже связанные `duplicate_of`, не предлагаются; порядок детерминирован; `next_actions` предлагает сравнить шаги первой пары.",

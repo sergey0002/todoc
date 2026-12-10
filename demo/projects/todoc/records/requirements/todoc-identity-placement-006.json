@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-006-склейка-пары-дублей",
   "statement": "`docs merge-duplicate --keep A --duplicate B` SHALL предпросмотром с `plan_hash` показывать изменения, а с `--apply --if-hash` ставить дублю статус `duplicate_status` и `duplicate_of: <идентификатор A>`, переносить в «Заметки» канонического репорта только новые блоки шагов и доказательств, переписывать ссылки и перенаправлять дубли дубля; пара из одного документа, разных типов или типа без `identity` — `docs.merge_duplicate_invalid` (exit 3), статус, который тип не разрешает, — `docs.status_not_allowed`; канонический новее дубля — предупреждение `docs.merge_duplicate_keep_newer`.",

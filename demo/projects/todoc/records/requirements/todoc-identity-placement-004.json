@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-004-размещение-проверка-а-не-запрет",
   "statement": "Документ, чей `doc_type` из шапки не входит в `allowed_doc_types` вида его папки, SHALL давать ошибку `folder.doc_type_not_allowed` в `validate` и `sync` с подсказкой ближайшей подходящей неархивной папки проекта (или перечнем видов папок, которые разрешают тип); `sync --apply` файл принимает; `docs move`, `folderize`, `revert` переноса и `project migrate-flat` этой ошибкой не блокируются; предпросмотры `docs new`/`docs move` показывают её предупреждением; JSON-записи, архив, вид от правила папки и папки без `allowed_doc_types` не проверяются.",

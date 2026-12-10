@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-006-откат-и-архив",
   "statement": "`change revert ID` SHALL работать только для `applied` и возвращать файлы к базовой линии открытия (без `--apply` — план), статус — `reverted`; `change archive ID [--tag T]` переводит изменение в `archived`, переносит папку в `changes/archive/<дата>-<id>/`, где `change show` её находит, и с `--tag` ставит метку на последнее событие журнала.",

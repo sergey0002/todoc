@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-005-детерминированная-проверка-результата",
   "statement": "`change verify ID` SHALL без модели и воспроизводимо отдавать находки трёх измерений: `completeness` — незакрытые задачи `tasks.md` (error) и артефакт, не менявшийся с открытия (warning); `correctness` — после применения цель и якоря совпадают с дельтами; `coherence` — новые диагностики относительно базовой линии; `clean: true`, когда находок нет.",
