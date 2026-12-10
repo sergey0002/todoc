@@ -324,7 +324,7 @@ updated: 2026-12-10
 ## 6. Definition of Done
 
 - [x] Задачи 1–15 отмечены, каждый шаг закоммичен.
-- [ ] `.venv/bin/coverage run -m pytest -q -p no:cacheprovider` — 0 failed;
+- [x] `.venv/bin/coverage run -m pytest -q -p no:cacheprovider` — 0 failed;
       `.venv/bin/coverage report --fail-under=100 --skip-covered` — 100 %.
 - [x] `todoc --root demo validate --all` — 0 диагностик; `python3 tools/linkcheck.py` — 0 битых.
 - [x] `tools/gen_code_docs.py all --check`, `tools/gen_kilo_agents.py --check` — без изменений.
@@ -617,3 +617,7 @@ updated: 2026-12-10
   - Открыт пункт «первое реальное слияние после фазы 4»: `master` с базы ветки (`34736e7`) не ушёл
     вперёд, слить нечего — пункт проверит первая ветка, которая будет догонять `master` по процедуре
     из AGENTS.md («Слияние с master»).
+- `2026-12-10` — **повторный полный прогон** после исправлений: 3 497 тестов, 0 упавших, 8 пропущено
+  (JUnit-отчёт прогона); `coverage report --fail-under=100 --skip-covered` — 100 % (18 653 строки,
+  7 030 ветвей). Пункт готовности о прогоне отмечен; открытым остаётся только «первое реальное
+  слияние после фазы 4».
