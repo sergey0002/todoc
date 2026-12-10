@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/cli.py",
-    "loc": 6969,
-    "sha256": "sha256:b950ee233d04e9dddf769685fb994ac7230ca5afc7bbd9cde321969470f61d12",
+    "loc": 7035,
+    "sha256": "sha256:48b48f3f870464cfd9b71ee1af481b4b72c1998ca86f673b3af2b8a7a8205628",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",
@@ -27,6 +27,7 @@
       "diff_cmd",
       "disabled_options",
       "docs",
+      "docs_dedupe",
       "docs_edit",
       "docs_flow",
       "docs_flow_render",
@@ -152,6 +153,7 @@
       "code_module:todoc-application-changes",
       "code_module:todoc-application-context",
       "code_module:todoc-application-context-pack",
+      "code_module:todoc-application-dedupe",
       "code_module:todoc-application-documents",
       "code_module:todoc-application-filters",
       "code_module:todoc-application-flow-view",

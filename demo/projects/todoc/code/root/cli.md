@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:65900cc68a732a7485c1077f5698cd2f93e590f3bb7e8ed7a3ca983c924d6f50"]
+derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:26bbf39e57346bdd52bc8041988835d0c6907ce9040270961a7a4d4c83194b34"]
 ---
 
 # Модуль `todoc.cli`
@@ -17,11 +17,11 @@ derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:65900
 
 Слой Click: определение всех команд, сквозные опции, сбор конверта, коды выхода; делегирует application-слою.
 
-Файл `src/todoc/cli.py` (строк кода: 6827), слой `root`.
+Файл `src/todoc/cli.py` (строк кода: 7035), слой `root`.
 
 ## Устройство
 
-Публичных символов: 132; почти все — функции-обработчики команд Click, по одной на команду. Параметры, эффекты и форматы команд — в [справочнике CLI](../../references/cli/docs.md) (по файлу на группу), собранном из записей `cli_command`. Сквозной каркас:
+Публичных символов: 133; почти все — функции-обработчики команд Click, по одной на команду. Параметры, эффекты и форматы команд — в [справочнике CLI](../../references/cli/docs.md) (по файлу на группу), собранном из записей `cli_command`. Сквозной каркас:
 
 - `emit` — Emit an envelope; next actions inherit the project window of this call.
 - `scope_options` — Сквозные флаги скоупа проектов (план multi-project, задача 9; §4.1 E).

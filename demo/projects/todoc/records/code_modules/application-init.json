@@ -20,6 +20,7 @@
       "tests/unit/test_context.py",
       "tests/unit/test_context_pack.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_dedupe.py",
       "tests/unit/test_flow_runner_skill.py",
       "tests/unit/test_folder_config.py",
       "tests/unit/test_folderize.py",

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-dedupe",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/dedupe.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/dedupe.py",
+    "loc": 173,
+    "sha256": "sha256:1129db9cb9aa82c678864b8627c611fc11712d32c912e904e2a969c9a9969ae9",
+    "public_symbols": [
+      "Fingerprint",
+      "candidates",
+      "codes_of",
+      "commands_of",
+      "fingerprint",
+      "score",
+      "words"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown"
+    ],
+    "test_files": [
+      "tests/unit/test_dedupe.py"
+    ],
+    "docstring": "Duplicate candidates among reports of one type (plan slug-ids-instead-of-numbers, задача 14)."
+  },
+  "responsibility": "Кандидаты в дубли среди репортов одного типа: отпечаток репорта (команды и флаги шагов, коды диагностик, компонент, слова слага и заголовка) и взвешенная оценка пар; только чтение.",
+  "invariants": [
+    "Оценка — взвешенное среднее мер Жаккара по признакам, которые есть хотя бы у одной стороны; веса — `WEIGHTS` (шаги и коды весят больше слов).",
+    "Пара, уже связанная `duplicate_of` (по id-слагу или id документа), не кандидат.",
+    "Детерминированно: пары упорядочены по оценке, затем по путям."
+  ],
+  "gotchas": [
+    "Флаги, которые есть у любой команды (`--root`, `--apply`, `--output` …), в отпечаток не входят — иначе любые два репорта похожи.",
+    "Точечные пути Python (`todoc.application.move`, `inspect.signature`) и имена файлов — не коды диагностик."
+  ],
+  "relations": []
+}

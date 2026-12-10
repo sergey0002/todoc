@@ -27,6 +27,7 @@
     "test_files": [
       "tests/cli/test_cli_coverage_gaps.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_dedupe.py",
       "tests/unit/test_demo_agent_roles.py",
       "tests/unit/test_demo_context_pack_flow.py",
       "tests/unit/test_demo_context_packs.py",

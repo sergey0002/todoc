@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-dedupe",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_dedupe.py",
+  "facts": {
+    "path": "tests/unit/test_dedupe.py",
+    "test_count": 6,
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-dedupe",
+      "code_module:todoc-application-init"
+    ],
+    "sha256": "sha256:7c183faee15d1d9cf1e5225b6a956782e07d4066898a7e4b71fc39e7caefda34"
+  },
+  "relations": []
+}

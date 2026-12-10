@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Кодов: 406 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
+Кодов: 407 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
 
 ## access
 
@@ -105,6 +105,7 @@ tags: [reference, generated]
 |---|---|---|---|
 | `docs.ambiguous_id` | — | Несколько документов объявляют один и тот же `id`. | Сделайте `id` уникальными (`todoc validate --all` покажет оба файла) или обращайтесь по пути. |
 | `docs.budget_not_applicable` | — | `--budget` ограничивает текст, а запрошена структурная проекция JSON/CSV. | Для JSON используйте `--pointer`, для CSV — `--rows`/`--columns`. |
+| `docs.dedupe_focus_unknown` | `--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`. | `--id` у `docs dedupe` не называет документ выбранного типа (`--doc-type`) в выбранной области (`--within`, `--scope`). | Проверьте id (`todoc docs list --doc-type bug_report --scope all --fields path`), тип и `--scope`: закрытые репорты видны только с `--scope all` или `archive`. |
 | `docs.derived_edited_directly` | — | Автособираемую витрину (с `derived_from`) правили руками. | Правьте исходную запись и пересоберите витрину (`docs flow render --write`, `interop export --write`); ручная правка будет потеряна. |
 | `docs.empty_title` | — | Передан пустой `--title`. | Задайте непустой заголовок документа. |
 | `docs.flow_not_found` | — | Запись флоу с таким id не найдена. | Список флоу — `todoc flows tree` или `records list --entity-type flow`. |

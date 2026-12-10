@@ -47,6 +47,16 @@ grep -E '^## ' demo/projects/todoc/bugs/bug-example-report.md
    поведение», «Доказательства» (точные команды и коды диагностик), затем
    `todoc sync --root demo --project todoc <путь> --apply`.
 
+4. Сверьте заполненный репорт с похожими: `docs dedupe` сравнивает команды из «Шагов
+   воспроизведения», коды диагностик, компонент и слова заголовка и показывает пары с оценкой
+   от `--min-score` (по умолчанию 0.3). Пара с высокой оценкой — повод прочитать второй репорт:
+   тот же дефект — отметьте дубль (`status: duplicate`, `duplicate_of`).
+
+```bash doctest
+todoc docs dedupe --root demo --project todoc --id doc:projects/todoc/bugs/bug-example-report.md --output json
+# expect: "ok": true
+```
+
 ## Проверка
 
 ```bash doctest

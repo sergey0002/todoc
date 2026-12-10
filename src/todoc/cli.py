@@ -113,7 +113,9 @@ from todoc.application.validator import (_basename_index, is_skill_source, _chec
 from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
                                     TagTarget, plan_tag_write, plan_tags, resolve_tag_target, tag_catalog)
 from todoc.application.sync import sync_files
-from todoc.application.identity import find_identifier
+from todoc.application.identity import DUPLICATE_OF_FIELD, find_identifier, identifier_value, identity_specs
+from todoc.application.dedupe import (DEFAULT_LIMIT as DEDUPE_LIMIT, DEFAULT_MIN_SCORE as DEDUPE_MIN_SCORE,
+                                      candidates as dedupe_candidates, fingerprint as dedupe_fingerprint)
 from todoc.domain.identity import IdentitySpec, slug_problem
 from todoc.application.write import (apply_undo_relation, apply_write_plan,
                                      create_record_plan, execute_metadata_patch,
@@ -3033,6 +3035,70 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
     meta.update(complete=True, total=len(broken), total_links=total_links, returned=len(selected),
                 truncated=next_cursor is not None, next_cursor=next_cursor)
     emit(Envelope.collection(meta, [project_fields(item, fields) for item in selected]), output)
+
+
+@docs.command("dedupe", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
+@click.option("--no-input", is_flag=True)
+@click.option("--doc-type", "doc_type", default="bug_report", show_default=True,
+              help="Type of the documents to compare.")
+@click.option("--id", "focus_id", help="Only pairs with this document (e.g. a report just filed).")
+@click.option("--min-score", type=click.FloatRange(0.0, 1.0), default=DEDUPE_MIN_SCORE, show_default=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=DEDUPE_LIMIT, show_default=True)
+@click.option("--within", default=".")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="all", show_default=True,
+              help="Archive visibility scope: duplicates are often already archived.")
+@click.option("--cursor")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+def docs_dedupe(roots: tuple[str, ...], output: str, no_input: bool, doc_type: str, focus_id: str | None,
+                min_score: float, limit: int, within: str, archive_scope: str, cursor: str | None,
+                include: str | None, exclude: str | None) -> None:
+    """Rank likely duplicate pairs by steps, codes, component and wording (read-only)."""
+    meta = _collection_meta("docs dedupe")
+    try:
+        ctx = _single_context(roots, "docs")
+        scope = normalize_scope(within)
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope, "doc_type": doc_type,
+                         "archive_scope": archive_scope}
+        fields = selected_fields(("score", "a", "b", "a_path", "b_path", "a_title", "b_title", "shared"),
+                                 include, exclude, structural=("a", "b"))
+        payload = ctx.read_index(sections=("folders",))
+        if failures := document_read_failures(payload, scope):
+            emit(Envelope.collection(meta, [], diagnostics=failures), output)
+            raise click.exceptions.Exit(EXIT_INCOMPLETE)
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        spec = identity_specs(ctx.registry_types.doc_types).get(doc_type)
+        prints = []
+        for doc in matching_documents(payload["documents"], scope, (doc_type,), "markdown"):
+            if not matches_scope(is_archived_path(doc["path"], folder_types), archive_scope):
+                continue
+            attrs = {**(doc.get("attributes") or {}), "title": doc.get("title") or ""}
+            text = read_verified_text(ctx.root, doc["path"], doc["hash"])
+            prints.append(dedupe_fingerprint(doc["document_id"], doc["path"], text, attrs,
+                                             identifier=spec.identifier(doc["path"]) if spec else "",
+                                             duplicate_of=identifier_value(attrs.get(DUPLICATE_OF_FIELD))))
+        if focus_id is not None and focus_id not in {p.doc_id for p in prints}:
+            raise ValidationError(f"Document {focus_id!r} is not a {doc_type} in the selected scope.",
+                                  "docs.dedupe_focus_unknown")
+        pairs = dedupe_candidates(prints, focus=focus_id, min_score=min_score)
+        selected, next_cursor = page(pairs, [2, "docs dedupe", ctx.dataset_id, payload["corpus_digest"], scope,
+                                             doc_type, focus_id, min_score, archive_scope], limit, cursor)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(pairs), compared=len(prints), returned=len(selected),
+                truncated=next_cursor is not None, next_cursor=next_cursor, min_score=min_score)
+    response = Envelope.collection(meta, [project_fields(item, fields) for item in selected])
+    if selected:
+        top = selected[0]
+        response.next_actions = [
+            {"argv": _root_argv(roots) + ["docs", "read", "--id", top["a"], "--section", "## Шаги воспроизведения"],
+             "purpose": "Сравнить шаги воспроизведения первой пары"},
+        ]
+    emit(response, output)
 
 
 @docs.command("tree", cls=UnifiedCommand)

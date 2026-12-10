@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:a0915c835ee3818a8c2da1f63980dd1bb8e785b4b8651a6b988f3a9ff7615fbe"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.json#/facts@sha256:32fed5600355109b1397361683c2f60402eb8fe21abd31e699624ddd508f3cd3"]
 ---
 
 # Модуль `todoc.adapters.formats.markdown`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 
 Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.
 
-Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 579), слой `adapters`.
+Файл `src/todoc/adapters/formats/markdown.py` (строк кода: 627), слой `adapters`.
 
 ## Устройство
 
@@ -60,5 +60,5 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-markdown.js
 - Запись: [`code_module:todoc-adapters-formats-markdown`](../../records/code_modules/adapters-formats-markdown.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
 - Возможность: [`capability:todoc-formats`](../../records/capabilities/todoc-formats.json), спека — [formats](../../specs/formats/spec.md).
 - Используется в: [`todoc.adapters.formats.__init__`](../../code/adapters/formats-init.md), [`todoc.application.changes`](../../code/application/changes.md), [`todoc.application.documents`](../../code/application/documents.md), [`todoc.application.fingerprint`](../../code/application/fingerprint.md), [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.history`](../../code/application/history.md), [`todoc.application.metadata_patch`](../../code/application/metadata-patch.md), [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.plan_bind`](../../code/application/plan-bind.md), [`todoc.application.portfolio`](../../code/application/portfolio.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.application.registry`](../../code/application/registry.md), [`todoc.application.search`](../../code/application/search.md), [`todoc.application.skills`](../../code/application/skills.md), [`todoc.application.staleness`](../../code/application/staleness.md), [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md).
-- Тесты: `tests/cli/test_cli_coverage_gaps.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_demo_agent_roles.py`, `tests/unit/test_demo_context_pack_flow.py`, `tests/unit/test_demo_context_packs.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_identity.py`, `tests/unit/test_markdown.py`, `tests/unit/test_metadata_predicates.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_spans.py`, `tests/unit/test_staleness.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_write_usecases.py`.
+- Тесты: `tests/cli/test_cli_coverage_gaps.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_dedupe.py`, `tests/unit/test_demo_agent_roles.py`, `tests/unit/test_demo_context_pack_flow.py`, `tests/unit/test_demo_context_packs.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_formats_hardened.py`, `tests/unit/test_identity.py`, `tests/unit/test_markdown.py`, `tests/unit/test_metadata_predicates.py`, `tests/unit/test_move_guards.py`, `tests/unit/test_move_spans.py`, `tests/unit/test_staleness.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_write_usecases.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

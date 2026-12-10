@@ -15,7 +15,29 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 12. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+Команд: 13. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+
+## `todoc docs dedupe`
+
+**Назначение:** Найти вероятные пары дублей среди репортов одного типа по шагам воспроизведения, кодам диагностик, компоненту и словам заголовка (только чтение).
+
+Rank likely duplicate pairs by steps, codes, component and wording (read-only).
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--doc-type` | text |  | bug_report | Type of the documents to compare. |
+| `--id` | text |  | — | Only pairs with this document (e.g. a report just filed). |
+| `--min-score` | float range 0.0–1.0 |  | 0.3 | — |
+| `--limit` | integer range 1–1000 |  | 10 | — |
+| `--within` | text |  | . | — |
+| `--scope` | choice: active\|archive\|all |  | all | Archive visibility scope: duplicates are often already archived. |
+| `--cursor` | text |  | — | — |
+| `--fields` | text |  | — | — |
+| `--exclude-fields` | text |  | — | — |
+
+Запись: `cli_command:todoc-docs-dedupe`.
 
 ## `todoc docs edit`
 
