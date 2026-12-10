@@ -150,6 +150,42 @@ def test_blame_by_section(root, kb):
     assert outside["items"] == []
 
 
+
+def _diagnostic_codes(result):
+    return [item["code"] for item in _json(result)["diagnostics"]]
+
+
+def test_blame_missing_path_warns(root, kb):
+    result = _run(CliRunner(), ["--root", str(root), "blame", "--path", "notes/nope.md"])
+    assert result.exit_code == 0
+    assert _json(result)["data"]["result"]["items"] == []
+    assert _diagnostic_codes(result) == ["history.path_not_found"]
+
+
+def test_blame_missing_section_warns(root, kb):
+    result = _run(CliRunner(), ["--root", str(root), "blame", "--path", "notes/a.md", "--section", "## Нет"])
+    assert result.exit_code == 0
+    assert _diagnostic_codes(result) == ["history.section_not_found"]
+
+
+def test_blame_with_history_has_no_warning(root, kb):
+    result = _run(CliRunner(), ["--root", str(root), "blame", "--path", "notes/a.md"])
+    assert _diagnostic_codes(result) == []
+
+
+def test_log_cwd_style_path_warns_with_suggestion(root, kb):
+    result = _run(CliRunner(), ["--root", str(root), "log", "--path", f"{root.name}/notes/a.md"])
+    assert result.exit_code == 0
+    payload = _json(result)
+    assert payload["data"]["result"]["items"] == []
+    assert [d["code"] for d in payload["diagnostics"]] == ["history.path_not_found"]
+    assert "'notes/a.md'" in payload["diagnostics"][0]["message"]
+
+
+def test_log_existing_path_has_no_warning(root, kb):
+    result = _run(CliRunner(), ["--root", str(root), "log", "--path", "notes/a.md"])
+    assert _diagnostic_codes(result) == []
+
 # --- revert ------------------------------------------------------------------
 
 

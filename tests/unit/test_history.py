@@ -628,6 +628,37 @@ def test_blame_unknown_section_returns_empty(root, doc):
     assert H.blame(root, "notes/a.md", section="## Нет") == []
 
 
+
+# --- пустой ответ отличим от опечатки (bug-blame-silent-empty-for-missing-path) --
+
+
+def _codes(found):
+    return [item["code"] for item in found]
+
+
+def test_scope_diagnostics_missing_path_without_history(root):
+    found = H.scope_diagnostics(root, "нет.md", None, [])
+    assert _codes(found) == ["history.path_not_found"]
+    assert found[0]["severity"] == "warning" and "имелся в виду" not in found[0]["message"]
+
+
+def test_scope_diagnostics_suggests_path_without_root_prefix(root, doc):
+    found = H.scope_diagnostics(root, f"{root.name}/notes/a.md", None, [])
+    assert _codes(found) == ["history.path_not_found"]
+    assert "'notes/a.md'" in found[0]["message"]
+
+
+def test_scope_diagnostics_deleted_file_with_history(root):
+    events = [{"rev": "r1", "paths": ["мусор", {"path": "gone.md", "ranges": []}]}]
+    assert H.scope_diagnostics(root, "gone.md", None, events) == []
+    assert _codes(H.scope_diagnostics(root, "gone.md", "## Решение", events)) == ["history.section_not_found"]
+
+
+def test_scope_diagnostics_existing_file(root, doc):
+    assert H.scope_diagnostics(root, "notes/a.md", None, []) == []
+    assert H.scope_diagnostics(root, "notes/a.md", "# Заметка", []) == []
+    assert _codes(H.scope_diagnostics(root, "notes/a.md", "## Нет", [])) == ["history.section_not_found"]
+
 # --- сборка мусора и экспорт: крайние случаи ---------------------------------
 
 

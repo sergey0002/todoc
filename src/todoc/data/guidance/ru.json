@@ -126,6 +126,20 @@
       "doc:state-cli"
     ]
   },
+  "history.path_not_found": {
+    "hint": "Пути нет ни в датасете, ни в журнале — скорее всего опечатка или путь от cwd. Пути истории — от DATA_ROOT (`HOME.md`, не `demo/HOME.md`); найдите файл через `docs list --within <папка>` или `docs tree` и повторите запрос.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
+  "history.section_not_found": {
+    "hint": "Раздела с таким заголовком в текущем файле нет, поэтому история раздела пуста. Возьмите заголовок из `docs read --fields headings`; историю всего файла даёт тот же вызов без `--section`.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ]
+  },
   "read.changed": {
     "hint": "Повтори исходную команду с первой страницы, чтобы использовать актуальный снимок датасета.",
     "skills": [
