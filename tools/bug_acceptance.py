@@ -1267,14 +1267,60 @@ def probe_bug_096(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_097(ctx: Ctx) -> tuple[str, str]:
-    """Every read command over project content should accept the project window flags."""
+    """Every command accepts the project window flags (owner 2026-12-10: «во все команды»).
+
+    Dataset-wide commands keep their scope but narrow the output to the project's paths; the probe
+    checks the Click tree, then the live behaviour of the commands from the original report.
+    """
+    import click
+
+    from todoc.cli import cli
+
+    missing: list[str] = []
+
+    def walk(cmd: click.Command, path: list[str]) -> None:
+        if isinstance(cmd, click.Group):
+            for name, sub in sorted(cmd.commands.items()):
+                walk(sub, [*path, name])
+        elif "--project" not in {opt for param in cmd.params for opt in getattr(param, "opts", [])}:
+            missing.append(" ".join(path))
+
+    walk(cli, [])
     rejected = []
     for args in (["tags", "list"], ["plan", "portfolio"], ["status"], ["docs", "links"],
                  ["docs", "flow", "walk", "--id", "agent_flow:dev-lifecycle"]):
         code, body, _ = call_args([*args, "--root", str(ctx.live), "--project", LIVE_PROJECT])
         if code == 2 or "usage.error" in codes(body):
             rejected.append(" ".join(a for a in args if not a.startswith(("--", "agent_flow:"))))
-    return (OPEN if rejected else FIXED, f"--project rejected by: {rejected}")
+    return (OPEN if missing or rejected else FIXED,
+            f"commands without --project: {len(missing)} ({', '.join(missing[:8])}…); live rejected: {rejected}")
+
+
+def probe_context_for_shared_path(ctx: Ctx) -> tuple[str, str]:
+    """A taken ``context --for`` target is refused with a specific hint and a working alternative.
+
+    Owner 2026-12-10: the path rule stays (two ``spec.md`` share ``contexts/spec-task.md``); the
+    refusal must stop being the generic usage fallback and offer another ``--purpose``.
+    """
+    from todoc.output.guidance import _catalog
+
+    root = ctx.fresh("context-shared-path")
+    shutil.copytree(ctx.live / ".todoc" / "doc_types" / "task_context", root / ".todoc" / "doc_types" / "task_context")
+    for name in ("a", "b"):
+        _md(root / "notes" / name / "spec.md", f"# Спека {name}\n\n## Требования\n\nТекст {name}.\n")
+    call(root, "sync", "--apply")
+    _code, body, _ = call(root, "context", "--for", "notes/a/spec.md", "--write")
+    plan_hash = (((body or {}).get("data") or {}).get("result") or {}).get("plan_hash")
+    code, body, _ = call(root, "context", "--for", "notes/a/spec.md", "--write", "--apply", "--if-hash", str(plan_hash))
+    if code != 0:
+        return STALE, f"first write failed: exit={code} {codes(body)}"
+    code, body, _ = call(root, "context", "--for", "notes/b/spec.md", "--write")
+    if code == 0:
+        return FIXED, "second spec.md got its own target"
+    hint = (((body or {}).get("guidance") or {}).get("items") or [{}])[0].get("hint")
+    purposes = [a.get("argv") for a in (body or {}).get("next_actions") or [] if "--purpose" in (a.get("argv") or [])]
+    ok = codes(body) == ["docs.target_exists"] and hint not in (None, _catalog()["usage.error"]) and bool(purposes)
+    return (FIXED if ok else OPEN, f"exit={code} codes={codes(body)} hint={str(hint)[:60]!r} purpose_actions={len(purposes)}")
 
 
 def probe_bug_080(ctx: Ctx) -> tuple[str, str]:
@@ -1461,6 +1507,7 @@ def probe_registry() -> list[Probe]:
         Probe("bug-queue-preview-replay", "projects/todoc/bugs/archive/bug-queue-preview-replay.md", "any", queue_report_probe("bug-queue-preview-replay")),
         Probe("bug-queue-install-and-generic-bypass", "projects/todoc/bugs/archive/bug-queue-install-and-generic-bypass.md", "any", queue_report_probe("bug-queue-install-and-generic-bypass")),
         Probe("bug-queue-history-and-commit-contract", "projects/todoc/bugs/archive/bug-queue-history-and-commit-contract.md", "any", queue_report_probe("bug-queue-history-and-commit-contract")),
+        Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
         Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
         Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),
     ]

@@ -4,9 +4,9 @@ title: "флаги окна проектов есть не у всех кома�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 legacy_id: "BUG-097"
-status: "open"
+status: "triaged"
 severity: "minor"
 agent_impact: ["friction"]
 component: "engine"
@@ -71,3 +71,28 @@ tags: ["bugs", "bug-report", "projects", "scope", "cli"]
   `docs suggest` (сужение — только `--within`). Список команд для теста по дереву Click из
   «Предложения» дополняется этими четырьмя.
 - 2026-12-07 — добавлена проба `probe_bug_097` в `tools/bug_acceptance.py` (живой демо-датасет, только чтение): статус `open` — `--project` отклоняют `tags list`, `plan portfolio`, `status`, `docs links`, `docs flow walk`.
+- 2026-12-10 — при написании спек на команды без спеки (PR #222) сверено по дереву Click: флага
+  `--project` нет у **66** листовых команд — `blame`, `change list|show|validate|verify`, `check`,
+  `check-config`, `diff`, `docs flow render|walk`, `docs links`, `docs suggest`, `doctor`,
+  `explain-path`, `flows types install`, `history adopt|export|gc`, `ignore check`,
+  `index rebuild|status`, `init`, `interop export`, `log`, `plan bind`, `plan portfolio`,
+  `project add|focus|init|list|migrate-flat|remove|show|use`, `queues history|list|next|read|validate`,
+  `queues steps list|read`, `queues types install`, `records aggregate`, `relations tree`, `scan`,
+  `show`, `skills attach|import`, `state get|list|set|unset`, `status`, `tag`, `tags list`,
+  `timeline`, `trace clear|stats|tail`, `types create|guide|list|metadata|prompt|show`, `validate`.
+  Разнобой внутри одной группы: пишущие `queues create|edit|status`, `queues steps status|report|retry|decide`
+  флаг принимают, читающие — нет. Открытые вопросы спек [work-queues](../specs/work-queues/spec.md),
+  [history-ops](../specs/history-ops/spec.md), [dataset-health](../specs/dataset-health/spec.md),
+  [paths-navigation](../specs/paths-navigation/spec.md), [type-guidance](../specs/type-guidance/spec.md),
+  [flows-authoring](../specs/flows-authoring/spec.md), [records-ops](../specs/records-ops/spec.md),
+  [context-planning](../specs/context-planning/spec.md) ссылаются на этот разрыв.
+- 2026-12-10 — **решение владельца** (вопрос с вариантами «только проектные команды / во все
+  команды / оставить и задокументировать»): **во все команды** — единый набор
+  `--project/--projects/--all-projects/--no-core` у каждой команды; у команд, работающих по всему
+  датасету (`state *`, `types *`, история, `init`/`check`/`scan`/`doctor`, `index *`), флаг не
+  меняет область работы, а сужает вывод путями проекта (`show`/`diff`/`timeline` — по пути,
+  `check` — по документам проекта). Для `project *`, где проект уже задан аргументом, исполнителю
+  согласовать флаг с аргументом (совпадает — принимается, расходится — `usage.error`).
+  Исправление — отдельной командой после репорта. `status: triaged`.
+- 2026-12-10 — проба `probe_bug_097` расширена: кроме живых вызовов из исходного репорта, проверяет
+  дерево Click (каждая листовая команда принимает `--project`); сейчас `open` — 66 команд без флага.

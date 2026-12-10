@@ -78,4 +78,4 @@ tags: ["specs", "spec-doc", "capability", "history-ops"]
 
 ## Открытые вопросы
 
-- `show`, `diff`, `tag`, `timeline` и `history gc` не принимают `--project`: журнал общий на датасет (проверено вживую); нужен ли срез по проекту — не решено.
+- `show`, `diff`, `tag`, `timeline` и `history gc` не принимают `--project`: журнал общий на датасет (проверено вживую); нужен ли срез по проекту — не решено. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

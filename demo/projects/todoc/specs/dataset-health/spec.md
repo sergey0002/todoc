@@ -72,4 +72,4 @@ tags: ["specs", "spec-doc", "capability", "dataset-health"]
 
 ## Открытые вопросы
 
-- `init`, `check`, `scan`, `index status` и `doctor` работают на весь датасет и не принимают `--project`; сводка здоровья по одному проекту не предусмотрена.
+- `init`, `check`, `scan`, `index status` и `doctor` работают на весь датасет и не принимают `--project`; сводка здоровья по одному проекту не предусмотрена. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

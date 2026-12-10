@@ -90,4 +90,4 @@ tags: ["specs", "spec-doc", "capability", "work-queues"]
 
 ## Открытые вопросы
 
-- Пишущие команды (`queues create|edit|status`, `steps status|report|retry|decide`) принимают `--project`, а читающие (`queues list|read|next|history|validate`, `steps list|read`) и `queues types install` — нет, фокус для них задаётся `TODOC_PROJECT` или стейтом (проверено по справке команд); единообразие не решено.
+- Пишущие команды (`queues create|edit|status`, `steps status|report|retry|decide`) принимают `--project`, а читающие (`queues list|read|next|history|validate`, `steps list|read`) и `queues types install` — нет, фокус для них задаётся `TODOC_PROJECT` или стейтом (проверено по справке команд); единообразие не решено. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).
