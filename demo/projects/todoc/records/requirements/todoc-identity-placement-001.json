@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-001",
+  "entity_type": "requirement",
+  "title": "req-001: идентификатор — основа имени файла",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-001-идентификатор-основа-имени-файла",
+  "statement": "Для типа с объявлением `identity` в `type.json` (`prefix`, `scope: project|dataset`, `legacy_field`, `duplicate_status`, `enforce`) идентификатор SHALL быть основой имени файла `<префикс><слаг>` (слаг — `[a-z0-9]+(-[a-z0-9]+)*`, до 60 знаков), не меняющейся при переносе в архив; `validate` сообщает `identity.duplicate` (одинаковый идентификатор в области уникальности), `identity.prefix_missing`, `identity.slug_invalid`; при `enforce: false` эти находки — warning; форму самого объявления проверяет `check-config`.",
+  "acceptance": [
+    "test_bad_slug_forms_refused, test_good_slug_and_length_limit, test_scope_dataset_and_project, test_identity_issues_each_code, test_enforce_false_downgrades_to_warning"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

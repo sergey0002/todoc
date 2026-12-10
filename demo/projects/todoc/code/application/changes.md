@@ -4,7 +4,7 @@ title: "Модуль todoc.application.changes"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -68,6 +68,7 @@ derived_from: ["projects/todoc/records/code_modules/application-changes.json#/fa
 ## Связи
 
 - Запись: [`code_module:todoc-application-changes`](../../records/code_modules/application-changes.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-changes`](../../records/capabilities/todoc-changes.json), спека — [changes](../../specs/changes/spec.md).
 - Используется в: [`todoc.application.context`](../../code/application/context.md), [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.application.move_rewrite`](../../code/application/move-rewrite.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_changes.py`, `tests/unit/test_context.py`, `tests/unit/test_release_contracts.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

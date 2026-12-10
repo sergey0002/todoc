@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-changes-002",
+  "entity_type": "requirement",
+  "title": "req-002: список, показ и форма идентификатора",
+  "capability": "capability:todoc-changes",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/changes/spec.md",
+  "source_anchor": "requirement-req-002-список-показ-и-форма-идентификатора",
+  "statement": "`change list [--status S]` SHALL фильтровать активные и архивные изменения до пагинации и привязывать курсор к полному снимку; `change show ID` — запись и разобранные дельты; неизвестное изменение — `change.not_found`, идентификатор, который не может назвать папку (`..`, `/`), отклоняется `usage.invalid_id` до обращения к файлам.",
+  "acceptance": [
+    "test_list_and_filter, test_list_does_not_leak_baseline, test_show_returns_record_and_deltas, test_show_unknown_change, test_change_commands_reject_malformed_ids"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-changes"
+      }
+    }
+  ]
+}

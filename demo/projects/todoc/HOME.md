@@ -59,15 +59,19 @@ tags: [moc, содержимого, датасета]
 `requirement` (`records/requirements/`), способность = `capability` (`records/capabilities/`),
 проверка = ребро `verifies` от `test_suite`, реализация = `implements` от `code_module`.
 Граф одной способности: `todoc relations graph --root demo --project todoc --from
-capability:todoc-search-read --depth 2`. Все спеки в `status: draft` до ревью владельцем.
+capability:todoc-search-read --depth 2`. 14 спек — `status: active` после ревью владельцем (2026-12-10); `changes`, `project-admin` и
+`identity-placement` — `status: draft` до ревью.
 
 | Спека | Способность | Требований |
 |---|---|---|
+| [изменения и дельты](specs/changes/spec.md) (draft) | `capability:todoc-changes` | 6 |
 | [агентные флоу и очереди работ](specs/flows-queues/spec.md) | `capability:todoc-flows-queues` | 5 |
 | [форматы источников](specs/formats/spec.md) | `capability:todoc-formats` | 3 |
-| [история изменений](specs/history/spec.md) | `capability:todoc-history` | 4 |
+| [история изменений](specs/history/spec.md) | `capability:todoc-history` | 5 |
+| [идентичность документов, размещение и дубли](specs/identity-placement/spec.md) (draft) | `capability:todoc-identity-placement` | 6 |
 | [интероп-экспорты и операционный лог](specs/interop-trace/spec.md) | `capability:todoc-interop-trace` | 3 |
 | [перенос документов и folderize](specs/move-folderize/spec.md) | `capability:todoc-move-folderize` | 4 |
+| [управление проектами и окном](specs/project-admin/spec.md) (draft) | `capability:todoc-project-admin` | 3 |
 | [мульти-проектное пространство (projects)](specs/projects/spec.md) | `capability:todoc-projects` | 9 |
 | [записи, отношения и время](specs/records-relations/spec.md) | `capability:todoc-records-relations` | 7 |
 | [обзор, поиск и чтение](specs/search-read/spec.md) | `capability:todoc-search-read` | 7 |

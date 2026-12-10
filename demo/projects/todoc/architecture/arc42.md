@@ -4,7 +4,7 @@ title: "Архитектура todoc (arc42 + C4)"
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
@@ -15,7 +15,7 @@ tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
 Сводное архитектурное описание движка и CLI `todoc` (`src/todoc`) по шаблону arc42 с
 диаграммами C4. Подробности по слоям — в [02. Архитектура CLI](../state/02-cli-architecture.md),
 хранилище — в [09. Хранилище](../state/09-storage-and-index.md), решения — в
-[ADR](../adr/adr-files-are-truth.md), поведение подсистем — в 14 спеках `specs/`.
+[ADR](../adr/adr-files-are-truth.md), поведение подсистем — в 17 спеках `specs/` (3 из них — черновики).
 
 | arc42 | Раздел этого документа |
 |---|---|

@@ -66,5 +66,13 @@
     "Повторное применение — `change.already_applied`; неразрешённые `blocked_by` — `change.blocked_by_unresolved`.",
     "Неоднозначный порядок дельт к одному файлу — `change.apply_order_ambiguous`."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-changes"
+      }
+    }
+  ]
 }

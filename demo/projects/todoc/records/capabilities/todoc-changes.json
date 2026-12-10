@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-changes",
+  "entity_type": "capability",
+  "title": "изменения и дельты",
+  "spec_path": "projects/todoc/specs/changes/spec.md",
+  "summary": "change open/list/show/validate/verify/apply/revert/archive: запись change, дельты по якорям, применение одной транзакцией, откат к базовой линии, архив.",
+  "relations": []
+}

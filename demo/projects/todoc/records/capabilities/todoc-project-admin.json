@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-project-admin",
+  "entity_type": "capability",
+  "title": "управление проектами и окном",
+  "spec_path": "projects/todoc/specs/project-admin/spec.md",
+  "summary": "project list/show/init/use/add/remove/focus: инвентарь проектов, сводка окна, создание проекта, окно чтения/записи в стейте.",
+  "relations": []
+}

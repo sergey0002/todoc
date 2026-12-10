@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-004",
+  "entity_type": "requirement",
+  "title": "req-004: размещение — проверка, а не запрет",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-004-размещение-проверка-а-не-запрет",
+  "statement": "Документ, чей `doc_type` из шапки не входит в `allowed_doc_types` вида его папки, SHALL давать ошибку `folder.doc_type_not_allowed` в `validate` и `sync` с подсказкой ближайшей подходящей неархивной папки проекта (или перечнем видов папок, которые разрешают тип); `sync --apply` файл принимает; `docs move`, `folderize`, `revert` переноса и `project migrate-flat` этой ошибкой не блокируются; предпросмотры `docs new`/`docs move` показывают её предупреждением; JSON-записи, архив, вид от правила папки и папки без `allowed_doc_types` не проверяются.",
+  "acceptance": [
+    "test_foreign_type_reported_with_move_fix, test_rule_assigned_type_not_checked, test_no_allowed_list_no_restriction, test_archived_skipped, test_record_skipped"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

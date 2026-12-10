@@ -4,7 +4,7 @@ title: "Модуль todoc.application.project_admin"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -48,7 +48,7 @@ Use-case группы `todoc project`: инвентарь проектов, св
 ## Связи
 
 - Запись: [`code_module:todoc-application-project-admin`](../../records/code_modules/application-project-admin.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-projects`](../../records/capabilities/todoc-projects.json), спека — [projects](../../specs/projects/spec.md).
+- Возможность: [`capability:todoc-projects`](../../records/capabilities/todoc-projects.json), спека — [projects](../../specs/projects/spec.md); [`capability:todoc-project-admin`](../../records/capabilities/todoc-project-admin.json), спека — [project-admin](../../specs/project-admin/spec.md).
 - Используется в: [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.cli`](../../code/root/cli.md).
 - Тесты: прямых тестовых файлов генератор не нашёл; модуль покрыт через вызывающих.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).
