@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/history.py",
-    "loc": 835,
-    "sha256": "sha256:84588e21bf0c657bef0307f525eea857f74ccb290bd7446ac6b0b449d1c3da89",
+    "loc": 864,
+    "sha256": "sha256:444cad9f68b5e0c4d7d39c33a77cfd4ecb2c746563c58adcfb7cadbc0f76b5ab",
     "public_symbols": [
       "add_tag",
       "adopt",
@@ -36,6 +36,7 @@
       "revert_event",
       "revert_plan",
       "revert_warnings",
+      "scope_diagnostics",
       "set_head",
       "show",
       "write_refs"

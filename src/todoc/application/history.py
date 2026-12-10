@@ -462,6 +462,35 @@ def blame(root: Path, rel_path: str, section: str | None = None, *,
     return entries
 
 
+def scope_diagnostics(root: Path, rel_path: str, section: str | None,
+                      events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Warnings for a ``blame``/``log`` path or section that cannot match anything.
+
+    An empty answer must tell «no history» apart from a typo (bug-blame-silent-empty-for-missing-path):
+    a path that neither exists nor occurs in the journal is ``history.path_not_found``; a section
+    the current file lacks is ``history.section_not_found``. A deleted file whose events are in the
+    journal is a legitimate answer, not a warning.
+    """
+    if not (root / rel_path).exists():
+        if not any(isinstance(item, dict) and item.get("path") == rel_path
+                   for event in events for item in event.get("paths") or []):
+            _head, _, rest = rel_path.partition("/")
+            hint = (f" Пути журнала — от DATA_ROOT: возможно, имелся в виду {rest!r}."
+                    if rest and (root / rest).exists() else "")
+            return [{"code": "history.path_not_found", "severity": "warning", "path": rel_path,
+                     "message": f"Пути {rel_path!r} нет в датасете, и в журнале о нём нет событий.{hint}"}]
+        if section:
+            return [{"code": "history.section_not_found", "severity": "warning", "path": rel_path,
+                     "message": f"Файла {rel_path!r} нет в текущем дереве: раздел {section!r} не найти, "
+                                "история раздела не отдаётся."}]
+        return []
+    if section and _section_bounds(root, rel_path, section) is None:
+        return [{"code": "history.section_not_found", "severity": "warning", "path": rel_path,
+                 "message": f"Раздела {section!r} в {rel_path} нет: возьмите заголовок из "
+                            "`docs read --fields headings`."}]
+    return []
+
+
 def revert_plan(root: Path, rev: str | None, rel_path: str, backend: Any | None = None, *,
                 store: HistoryStore | None = None) -> dict[str, Any]:
     """План отката события ``rev``: вернуть файлу образ «до» этого события."""

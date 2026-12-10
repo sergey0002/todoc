@@ -425,7 +425,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 > [[bug-cas-token-differs-docs-status-tags-set]] как дубликат.
 
 - [bug-incomplete-command-call-returns-descriptor: неполный вызов команды отдаёт дескриптор с ok:true/exit 0 (capabilities.py:281-294)](bugs/bug-incomplete-command-call-returns-descriptor.md) — `major`, open.
-- [bug-blame-silent-empty-for-missing-path: blame молча пуст для несуществующего пути/секции](bugs/bug-blame-silent-empty-for-missing-path.md) — `minor`, open.
+- [bug-blame-silent-empty-for-missing-path: blame молча пуст для несуществующего пути/секции](bugs/archive/bug-blame-silent-empty-for-missing-path.md) — `minor`, fixed.
 - [bug-change-open-preview-id-unresolvable: превью change open возвращает не резолвящийся change_id](bugs/bug-change-open-preview-id-unresolvable.md) — `minor`, open.
 - [bug-docs-read-section-inline-code-headings: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-docs-read-section-inline-code-headings.md) — `minor`, open.
 - [bug-cas-token-differs-docs-status-tags-set: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-cas-token-differs-docs-status-tags-set.md) — `minor`, open.

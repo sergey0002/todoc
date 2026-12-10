@@ -184,6 +184,20 @@ def probe_bug_059(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"refresh tool={tool} docs/state copies={len(copies)} demo state docs={own}")
 
 
+def probe_blame_silent_empty(ctx: Ctx) -> tuple[str, str]:
+    # An empty blame/log answer names the cause: a typo in the path or section is a warning, not silence.
+    _, missing, _ = call(ctx.live, "blame", "--path", "net-takogo-fayla.md")
+    _, section, _ = call(ctx.live, "blame", "--path", "projects/todoc/HOME.md", "--section", "Нет такой секции")
+    _, cwd_style, _ = call(ctx.live, "log", "--path", "demo/projects/todoc/HOME.md")
+    _, present, _ = call(ctx.live, "blame", "--path", "projects/todoc/HOME.md")
+    ok = (codes(missing) == ["history.path_not_found"] and codes(section) == ["history.section_not_found"]
+          and codes(cwd_style) == ["history.path_not_found"] and not codes(present)
+          and bool(result(present).get("items")))
+    return (FIXED if ok else OPEN,
+            f"blame missing={codes(missing)} section={codes(section)} log cwd-path={codes(cwd_style)} "
+            f"blame HOME={len(result(present).get('items') or [])} events {codes(present)}")
+
+
 def probe_bug_017(ctx: Ctx) -> tuple[str, str]:
     code, body, _ = call(ctx.live, "docs", "tree", "--limit", "5")
     m = meta(body)
@@ -1398,8 +1412,8 @@ def probe_registry() -> list[Probe]:
               probe_bug_112),
         Probe("bug-incomplete-command-call-returns-descriptor", "projects/todoc/bugs/bug-incomplete-command-call-returns-descriptor.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-086); no automated probe yet")),
-        Probe("bug-blame-silent-empty-for-missing-path", "projects/todoc/bugs/bug-blame-silent-empty-for-missing-path.md", "any",
-              manual("CLI audit 2026-12-06/07 (merged from master as BUG-087); no automated probe yet")),
+        Probe("bug-blame-silent-empty-for-missing-path", "projects/todoc/bugs/archive/bug-blame-silent-empty-for-missing-path.md", "any",
+              probe_blame_silent_empty),
         Probe("bug-change-open-preview-id-unresolvable", "projects/todoc/bugs/bug-change-open-preview-id-unresolvable.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
         Probe("bug-docs-read-section-inline-code-headings", "projects/todoc/bugs/bug-docs-read-section-inline-code-headings.md", "any",

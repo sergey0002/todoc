@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-section-not-found",
+  "entity_type": "diagnostic_code",
+  "title": "history.section_not_found",
+  "program": "todoc",
+  "facts": {
+    "code": "history.section_not_found",
+    "family": "history",
+    "hint": "Раздела с таким заголовком в текущем файле нет, поэтому история раздела пуста. Возьмите заголовок из `docs read --fields headings`; историю всего файла даёт тот же вызов без `--section`.",
+    "skills": [],
+    "docs": [
+      "doc:state-cli"
+    ],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`blame --section` или `log --section`: в текущем файле нет раздела с таким заголовком (или файла уже нет в дереве), поэтому история раздела пуста. Warning, ответ `ok: true`.",
+  "fix": "Возьмите заголовок из `docs read --fields headings`; историю всего файла даёт тот же вызов без `--section`.",
+  "relations": []
+}

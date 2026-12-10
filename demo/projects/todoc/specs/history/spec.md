@@ -4,7 +4,7 @@ title: "Спека: история изменений"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -47,6 +47,12 @@ tags: ["specs", "spec-doc", "capability", "history"]
 
 - **Проверка:** `test_event_exact_exists_and_legacy_reads`, `test_journal_failed_atomic_publish_keeps_prefix`, `test_move_revert_exact_bytes_and_no_overwrite` и ещё 4 (`tests/unit/test_history_move.py`).
 
+### Requirement: req-005 — пустой ответ отличим от опечатки
+
+`blame` и `log --path` SHALL сопровождать пустой ответ предупреждением, когда фильтр не может ничего найти: путь, которого нет ни в датасете, ни в журнале, — `history.path_not_found` (с подсказкой пути от DATA_ROOT, если путь без первого сегмента существует), раздел, которого нет в текущем файле, — `history.section_not_found`; ответ остаётся `ok: true`. Удалённый файл с событиями в журнале — законный ответ без предупреждения.
+
+- **Проверка:** `test_scope_diagnostics_missing_path_without_history`, `test_scope_diagnostics_deleted_file_with_history`, `test_blame_missing_path_warns` и ещё 6 (`tests/unit/test_history.py`, `tests/cli/test_cli_history.py`).
+
 ## Сценарии
 
 #### Scenario: откат
@@ -54,9 +60,14 @@ tags: ["specs", "spec-doc", "capability", "history"]
 - **WHEN** `revert REV --path P` после правки
 - **THEN** предпросмотр показывает дифф, `--apply` с хешем возвращает прежний текст и пишет событие.
 
+#### Scenario: опечатка в пути
+
+- **WHEN** `log --path demo/HOME.md` (путь от cwd) при корне `demo`
+- **THEN** `items: []`, предупреждение `history.path_not_found` называет путь `HOME.md`.
+
 ## Критерии успеха
 
-- Каждое требование req-001…req-004 — запись `requirement` с ребром `verifies` от `test_suite`; `gen_code_docs.py coverage` не показывает требований без проверки.
+- Каждое требование req-001…req-005 — запись `requirement` с ребром `verifies` от `test_suite`; `gen_code_docs.py coverage` не показывает требований без проверки.
 
 ## Открытые вопросы
 

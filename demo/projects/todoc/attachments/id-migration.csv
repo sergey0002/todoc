@@ -125,7 +125,7 @@ BUG-105,bug-interop-export-write-ignores-project-exports,projects/todoc/bugs/arc
 BUG-106,bug-skills-import-default-vault-ignores-projects,projects/todoc/bugs/archive/bug-skills-import-default-vault-ignores-projects.md,todoc,fixed,projects/todoc/bugs/archive/bug-106-skills-import-default-vault-ignores-projects.md
 BUG-107,bug-if-hash-token-differs-per-command,projects/todoc/bugs/archive/bug-if-hash-token-differs-per-command.md,todoc,duplicate,projects/todoc/bugs/archive/bug-107-if-hash-token-differs-per-command.md
 BUG-108,bug-incomplete-command-call-returns-descriptor,projects/todoc/bugs/bug-incomplete-command-call-returns-descriptor.md,todoc,open,projects/todoc/bugs/bug-108-incomplete-command-call-returns-descriptor.md
-BUG-109,bug-blame-silent-empty-for-missing-path,projects/todoc/bugs/bug-blame-silent-empty-for-missing-path.md,todoc,open,projects/todoc/bugs/bug-109-blame-silent-empty-for-missing-path.md
+BUG-109,bug-blame-silent-empty-for-missing-path,projects/todoc/bugs/archive/bug-blame-silent-empty-for-missing-path.md,todoc,open,projects/todoc/bugs/bug-109-blame-silent-empty-for-missing-path.md
 BUG-110,bug-change-open-preview-id-unresolvable,projects/todoc/bugs/bug-change-open-preview-id-unresolvable.md,todoc,open,projects/todoc/bugs/bug-110-change-open-preview-id-unresolvable.md
 BUG-111,bug-docs-read-section-inline-code-headings,projects/todoc/bugs/bug-docs-read-section-inline-code-headings.md,todoc,open,projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md
 BUG-112,bug-cas-token-differs-docs-status-tags-set,projects/todoc/bugs/bug-cas-token-differs-docs-status-tags-set.md,todoc,open,projects/todoc/bugs/bug-112-cas-token-differs-docs-status-tags-set.md

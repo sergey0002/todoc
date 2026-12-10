@@ -1,11 +1,11 @@
 ---
-id: "doc:projects/todoc/bugs/bug-blame-silent-empty-for-missing-path.md"
+id: "doc:projects/todoc/bugs/archive/bug-blame-silent-empty-for-missing-path.md"
 title: "blame молча отдаёт пустой результат для несуществующего пути или секции"
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
-status: open
+updated: 2026-12-10
+status: fixed
 severity: minor
 agent_impact: friction
 tags: [bugs, bug-report, history, blame, diagnostics]
@@ -95,3 +95,11 @@ True 0 []
 журнала — root-relative, но команда не проверяет ни существование файла, ни
 форму пути. Агент, читающий команды из документации с cwd-путями, делает
 ложный вывод «событий нет».
+- 2026-12-10 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-blame-silent-empty-for-missing-path) → `fixed` (blame missing=['history.path_not_found'] section=['history.section_not_found'] log cwd-path=['history.path_not_found'] blame HOME=4 events []); перенесён в `bugs/archive/` (`--close-fixed --apply`).
+
+**Исправлено 2026-12-10:** `blame` и `log --path` при пустом ответе отдают warning
+`history.path_not_found` (пути нет ни в датасете, ни в журнале; подсказка называет путь от
+DATA_ROOT, если путь без первого сегмента существует) или `history.section_not_found`
+(раздела нет в текущем файле); ответ остаётся `ok: true`. Удалённый файл с событиями в журнале
+по-прежнему отдаёт историю без предупреждения. Код — `scope_diagnostics` в
+`application/history.py`; требование `req-005` спеки истории; проба в `tools/bug_acceptance.py`.

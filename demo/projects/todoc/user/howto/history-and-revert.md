@@ -4,7 +4,7 @@ title: "История изменений и откат"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "history", "revert"]
@@ -67,6 +67,17 @@ todoc blame --root kb --path notes/zhurnal.md --section "## Суть" --output j
 todoc timeline --root kb --path notes/zhurnal.md --output json
 # expect: "ranges"
 # expect: "entry": "event"
+```
+
+   Пустой ответ с предупреждением значит опечатку, а не отсутствие истории: путь, которого
+   нет ни в датасете, ни в журнале, даёт `history.path_not_found`, несуществующий раздел —
+   `history.section_not_found`:
+
+```bash doctest
+todoc blame --root kb --path notes/zhurnal-opechatka.md --output json
+todoc blame --root kb --path notes/zhurnal.md --section "## Нет такого" --output json
+# expect: "history.path_not_found"
+# expect: "history.section_not_found"
 ```
 
 5. Пометьте состояние именем (`tag`, по умолчанию — последнее событие) — имя потом

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.history"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-history.json#/facts@sha256:fb31452bc3e0dc362b93373d90518a4d3ed242bdddbf9f6b279866196098468c"]
+derived_from: ["projects/todoc/records/code_modules/application-history.json#/facts@sha256:6853b90b1d9737d0503bc8a0e1fd5539b3d1a5aa8620bf7512f7b28ea9806a9a"]
 ---
 
 # Модуль `todoc.application.history`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-history.json#/fa
 
 История: события записи, снимки «до», журнал, `log`/`blame`/`show`, откат ревизии и файла, уплотнение и сборка мусора.
 
-Файл `src/todoc/application/history.py` (строк кода: 835), слой `application`.
+Файл `src/todoc/application/history.py` (строк кода: 864), слой `application`.
 
 ## Устройство
 
@@ -42,6 +42,7 @@ derived_from: ["projects/todoc/records/code_modules/application-history.json#/fa
 - `show`
 - `diff_texts`
 - `blame` — Кто и когда менял файл (или раздел) — по одному событию на диапазон.
+- `scope_diagnostics` — Warnings for a ``blame``/``log`` path or section that cannot match anything.
 - `revert_plan` — План отката события ``rev``: вернуть файлу образ «до» этого события.
 - `history_unavailable_error` — Read-history error: text says what happened, code from the plan (§8).
 - `revert_warnings` — Warnings for a revert plan: a range conflict is surfaced, not decided.
@@ -61,6 +62,7 @@ derived_from: ["projects/todoc/records/code_modules/application-history.json#/fa
 - Единица истории — событие записи, а не запуск команды; хук стоит в трёх функциях `application/write.py`.
 - Журнал только дописывается; откат — новое событие.
 - Связи с изменением (`change_id`) и релизом (`tag`) хранятся рядом с хронологией, не смешиваясь с ней.
+- Пустой ответ `blame` и `log --path` отличим от опечатки: путь, которого нет ни в датасете, ни в журнале, — warning `history.path_not_found` (с подсказкой пути от DATA_ROOT), раздел, которого нет в текущем файле, — `history.section_not_found`; удалённый файл с событиями в журнале — законный ответ без предупреждения ([[bug-blame-silent-empty-for-missing-path]]).
 
 ## Подводные камни
 
@@ -69,7 +71,7 @@ derived_from: ["projects/todoc/records/code_modules/application-history.json#/fa
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 
-[`access.outside_data_root`](../../records/diagnostics/access-outside-data-root.json), [`history.adopt_refs_failed`](../../records/diagnostics/history-adopt-refs-failed.json), [`history.cleanup_incomplete`](../../records/diagnostics/history-cleanup-incomplete.json), [`history.journal_truncated_line`](../../records/diagnostics/history-journal-truncated-line.json), [`history.journal_unreadable`](../../records/diagnostics/history-journal-unreadable.json), [`history.metadata_invalid`](../../records/diagnostics/history-metadata-invalid.json), [`history.object_missing`](../../records/diagnostics/history-object-missing.json), [`history.range_conflict`](../../records/diagnostics/history-range-conflict.json), [`history.revision_unknown`](../../records/diagnostics/history-revision-unknown.json), [`history.tagged_revision`](../../records/diagnostics/history-tagged-revision.json), [`move.plan_stale`](../../records/diagnostics/move-plan-stale.json), [`move.revert_ambiguous`](../../records/diagnostics/move-revert-ambiguous.json), [`move.revert_conflict`](../../records/diagnostics/move-revert-conflict.json), [`move.revert_not_found`](../../records/diagnostics/move-revert-not-found.json), [`move.revert_unsupported`](../../records/diagnostics/move-revert-unsupported.json), [`usage.error`](../../records/diagnostics/usage-error.json), [`write.hash_mismatch`](../../records/diagnostics/write-hash-mismatch.json).
+[`access.outside_data_root`](../../records/diagnostics/access-outside-data-root.json), [`history.adopt_refs_failed`](../../records/diagnostics/history-adopt-refs-failed.json), [`history.cleanup_incomplete`](../../records/diagnostics/history-cleanup-incomplete.json), [`history.journal_truncated_line`](../../records/diagnostics/history-journal-truncated-line.json), [`history.journal_unreadable`](../../records/diagnostics/history-journal-unreadable.json), [`history.metadata_invalid`](../../records/diagnostics/history-metadata-invalid.json), [`history.object_missing`](../../records/diagnostics/history-object-missing.json), [`history.path_not_found`](../../records/diagnostics/history-path-not-found.json), [`history.range_conflict`](../../records/diagnostics/history-range-conflict.json), [`history.revision_unknown`](../../records/diagnostics/history-revision-unknown.json), [`history.section_not_found`](../../records/diagnostics/history-section-not-found.json), [`history.tagged_revision`](../../records/diagnostics/history-tagged-revision.json), [`move.plan_stale`](../../records/diagnostics/move-plan-stale.json), [`move.revert_ambiguous`](../../records/diagnostics/move-revert-ambiguous.json), [`move.revert_conflict`](../../records/diagnostics/move-revert-conflict.json), [`move.revert_not_found`](../../records/diagnostics/move-revert-not-found.json), [`move.revert_unsupported`](../../records/diagnostics/move-revert-unsupported.json), [`usage.error`](../../records/diagnostics/usage-error.json), [`write.hash_mismatch`](../../records/diagnostics/write-hash-mismatch.json).
 
 ## Связи
 

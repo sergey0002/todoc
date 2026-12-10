@@ -29,7 +29,7 @@ from todoc.adapters.formats.jsonfmt import parse_json
 from todoc.adapters.formats.markdown import parse_markdown, resolve_link_target
 from todoc.composition import open_git
 from todoc.application.history import (add_tag, blame as history_blame, diff_texts,
-                                       history_unavailable_error,
+                                       history_unavailable_error, scope_diagnostics as history_scope_diagnostics,
                                        gc as history_gc_run,
                                        adopt as history_adopt_run,
                                        revert_warnings,
@@ -1349,13 +1349,14 @@ def log_cmd(roots: tuple[str, ...], output: str, no_input: bool, path: str | Non
         cursor_args = [2, "log", ctx.dataset_id, entries, refs, path, section,
                        change_id, tag, kind, since, until, text_hash]
         selected, next_cursor = page(events, cursor_args, limit, cursor)
+        warnings = history_scope_diagnostics(ctx.root, path, section, entries) if path and not total else []
     except TodocError as exc:
         _emit_collection_error(meta, exc.code, exc.message, output)
         raise click.exceptions.Exit(exc.exit_code) from exc
     meta.update(complete=True, total=total, returned=len(selected),
                 truncated=next_cursor is not None, next_cursor=next_cursor)
     emit(Envelope.collection(meta, [project_fields(event, fields) for event in selected],
-                            diagnostics=_view_diagnostics(meta)), output)
+                            diagnostics=[*warnings, *_view_diagnostics(meta)]), output)
 
 
 def _check_action_flags(preview: bool, apply_: bool) -> None:
@@ -1460,12 +1461,15 @@ def blame_cmd(roots: tuple[str, ...], output: str, no_input: bool, path: str, se
     path = normalize_scope(path)
     resolve_output_within(ctx.root, path)
     entries = history_blame(ctx.root, path, section, store=ctx.history_store)
+    warnings = ([] if entries else
+                history_scope_diagnostics(ctx.root, path, section, ctx.history_store.read_events(strict=True)))
     fields = selected_fields(("rev", "at", "kind", "actor", "change_id", "ranges"), include, exclude,
                              structural=("rev",))
     meta = _collection_meta("blame")
     scope = {"dataset_id": ctx.dataset_id, "path": path, "section": section}
     meta.update(scope=scope, requested_view=view)
-    _emit_flat_page(meta, entries, [2, "blame", scope, entries], fields, limit, cursor, output)
+    _emit_flat_page(meta, entries, [2, "blame", scope, entries], fields, limit, cursor, output,
+                    diagnostics=warnings)
 
 
 @cli.command("timeline", cls=UnifiedCommand)
@@ -2527,7 +2531,8 @@ def _collection_meta(command: str = "docs list", view: str = "flat") -> dict[str
 
 
 def _emit_flat_page(meta: dict[str, Any], items: list[dict[str, Any]], selection: list[Any],
-                    fields: tuple[str, ...], limit: int, cursor: str | None, output: str) -> None:
+                    fields: tuple[str, ...], limit: int, cursor: str | None, output: str, *,
+                    diagnostics: list[dict[str, Any]] | None = None) -> None:
     if limit == 0:
         if cursor is not None:
             raise TodocError("A count-only request does not accept a cursor.", EXIT_USAGE, "cursor.invalid")
@@ -2537,7 +2542,7 @@ def _emit_flat_page(meta: dict[str, Any], items: list[dict[str, Any]], selection
     meta.update(complete=True, total=len(items), returned=len(rows),
                 truncated=next_cursor is not None or (limit == 0 and bool(items)), next_cursor=next_cursor)
     emit(Envelope.collection(meta, [project_fields(row, fields) for row in rows],
-                            diagnostics=_view_diagnostics(meta)), output)
+                            diagnostics=[*(diagnostics or []), *_view_diagnostics(meta)]), output)
 
 
 def _view_diagnostics(meta: dict[str, Any]) -> list[dict[str, Any]]:
