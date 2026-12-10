@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/tags.py",
     "loc": 188,
-    "sha256": "sha256:93464deadd0b43aa012a690aca1f35fc8215394af5d35ee2d94d0c548c281b09",
+    "sha256": "sha256:c578cff40d581feea601aea6c72ea1cc798899bf37104f4c6d91fdd042be2627",
     "public_symbols": [
       "MirrorRecordError",
       "TagTarget",
@@ -28,7 +28,7 @@
     "test_files": [
       "tests/unit/test_tags_catalog.py"
     ],
-    "docstring": "Tag catalog and tag writes (``todoc tags list`` / ``tags set``, BUG-056)."
+    "docstring": "Tag catalog and tag writes (``todoc tags list`` / ``tags set``, bug-no-tag-listing-or-record-filter)."
   },
   "responsibility": "Каталог тегов и запись тегов (`todoc tags list` / `tags set`).",
   "invariants": [

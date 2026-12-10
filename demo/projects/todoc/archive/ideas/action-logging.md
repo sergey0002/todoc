@@ -6,9 +6,9 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [ideas, idea, logging, trace, debug, cli, observability, отладка]
-related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[action-logging-implementation]]"]
+related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-history-journal-git-pollution]]", "[[action-logging-implementation]]"]
 ---
 
 # Идея: настраиваемое логирование всех действий и вызовов CLI (`error` / `warning` / `notice` / `all`)
@@ -25,7 +25,7 @@ related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-
 ## Проблема
 
 1. **Слепая зона при отладке агентских сессий.** Сейчас `history/journal.jsonl` фиксирует только успешные записи файлов на диск. Когда агент в сессии делает 30 вызовов `docs search` / `docs read`, натыкается на `usage.error` или `docs.not_found`, теряет контекст на `truncated: true`, гоняет холостую пересборку индекса или делает `--preview` без `--apply` — следов этих вызовов нигде не остаётся. Разобрать постфактум «что именно вызывал агент, с какими флагами, сколько мс и байт ушло и на чём он споткнулся» невозможно.
-2. **Нельзя писать операционные логи внутрь `DATA_ROOT`.** Любая попытка логировать вызовы чтения внутрь `<DATA_ROOT>/.todoc/` приведёт к постоянному загрязнению `git status` (см. [BUG-012](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)) и лишним срабатываниям обходчиков.
+2. **Нельзя писать операционные логи внутрь `DATA_ROOT`.** Любая попытка логировать вызовы чтения внутрь `<DATA_ROOT>/.todoc/` приведёт к постоянному загрязнению `git status` (см. [bug-history-journal-git-pollution](../../bugs/archive/bug-history-journal-git-pollution.md)) и лишним срабатываниям обходчиков.
 3. **Нельзя смешивать отладочный лог со стандартным выводом `stdout`.** Контракт CLI `todoc` требует, чтобы в `stdout` всегда шёл чистый машиночитаемый JSON-конверт (`schema_version: 1`). Произвольные текстовые `print`/лог-строки в `stdout` сломают парсинг у агентов.
 
 ## Принципы
@@ -121,7 +121,7 @@ related: ["[[doc:agent-state-idea]]", "[[constitution.md]]", "[[bug-012-history-
 
 - [План реализации: настраиваемое логирование действий и вызовов CLI вне данных (`action_log` и `todoc trace`)](../plan/action-logging-implementation.md)
 - [Идея: агентский стейт — `state.json` вне данных (`~/.local/state/todoc/`)](agent-state.md)
-- [BUG-012: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
+- [bug-history-journal-git-pollution: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../../bugs/archive/bug-history-journal-git-pollution.md)
 - [Конституция `todoc` (§8: тонкий CLI, детерминированный конверт ответа и коды выхода)](../../constitution/constitution.md)
 
 ## Связь с выпуском единого CLI

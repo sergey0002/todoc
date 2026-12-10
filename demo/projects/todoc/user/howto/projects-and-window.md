@@ -4,7 +4,7 @@ title: "Проекты и окно чтения"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "projects", "scope"]
@@ -78,6 +78,6 @@ todoc project init demo-notes --root demo --apply --output json
 - `--all-projects` открывает весь датасет только на чтение; записи требуют фокуса.
 - Синхронизация файлов `core` требует `--project core`.
 - Часть команд флага `--project` не принимает (`tags list`, `log`, `interop export`,
-  `docs flow walk` и др.) и работает по всему датасету (BUG-097).
+  `docs flow walk` и др.) и работает по всему датасету ([[bug-scope-flags-inconsistent]]).
 - Плоский датасет переводится в раскладку проектов одной командой
   `todoc project migrate-flat --into <slug>` (сначала предпросмотр).

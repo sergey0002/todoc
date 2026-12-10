@@ -13,7 +13,7 @@ tags: [plan, after-plan, адаптер, after]
 # Перспектива (НЕ сейчас): MCP-адаптер (tools + resources + prompts)
 
 > **Сверка 2026-12-09.** Не начато: MCP-сервера в `src/todoc` нет; Python-плоскость реализована
-> отдельно ([ADR-0019](../../adr/0019-python-sdk-plane.md)).
+> отдельно ([adr-python-sdk-plane](../../adr/adr-python-sdk-plane.md)).
 
 **Статус:** FUTURE — не реализуется в MVP. Этот файл описывает, **как** MCP вставится поверх application-слоя без второго API с собственной семантикой, по лучшим традициям построения MCP.
 **Версия:** 0.2 (обогащено 24 ноября 2026 по корневому гайду MCP, research MCP/CLI, гайдам CLI/Markdown и аудиту Skills).
@@ -72,7 +72,7 @@ MCP tool — интерфейс к полезной операции, а не с
 3. **MCP 2026-07-28 stateless:** старые ожидания о `initialize`/сессиях нельзя переносить автоматически. Совместимость с прежними редакциями — явный выбор и тесты. Без этого — риск несовместимости с клиентами/SDK.
 4. **Нужен eval на слабейшей модели** (guide MCP III): ясные схемы снижают риск ошибок, но не дают гарантии безошибочности. MCP без eval — недоказанная поверхность.
 
-> **Последовательность по плоскостям (обновлено 2026-11-28).** Плоскости строятся снизу вверх по одному application-слою (`P11`): сначала стабильный CLI (рефакторинг, `docs/refactoring-cli/`), затем публичный Python Agent API `todoc.sdk` по стандарту PTC ([`docs/refactoring-cli/17-python-agent-api-ptc.md`](../../adr/0019-python-sdk-plane.md), Этап 17), и только после этого — MCP Code Mode. При появлении `todoc.sdk` MCP Code Mode сводится к **3 компактных инструментам** (`todoc_api_stub` / `todoc_run_readonly` / `todoc_apply_batch_plan`) вместо десятков разрозненных схем.
+> **Последовательность по плоскостям (обновлено 2026-11-28).** Плоскости строятся снизу вверх по одному application-слою (`P11`): сначала стабильный CLI (рефакторинг, `docs/refactoring-cli/`), затем публичный Python Agent API `todoc.sdk` по стандарту PTC ([`docs/refactoring-cli/17-python-agent-api-ptc.md`](../../adr/adr-python-sdk-plane.md), Этап 17), и только после этого — MCP Code Mode. При появлении `todoc.sdk` MCP Code Mode сводится к **3 компактных инструментам** (`todoc_api_stub` / `todoc_run_readonly` / `todoc_apply_batch_plan`) вместо десятков разрозненных схем.
 
 ## 3. Лучшие традиции MCP: правила M1–M26 (нормативные для `todoc`)
 

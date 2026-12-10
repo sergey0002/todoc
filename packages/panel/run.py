@@ -65,7 +65,7 @@ class LauncherError(Exception):
 
 
 def utf8_stdio() -> None:
-    """Явный UTF-8 для stdout/stderr (класс BUG-030/032; §4.2)."""
+    """Явный UTF-8 для stdout/stderr (класс bug-unicode-encode-error-windows-stdout, bug-cli-returns-windows-paths-with-backslash; §4.2)."""
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8", errors="replace")
@@ -444,7 +444,7 @@ def selfcheck(cfg: dict) -> int:
     if encoding_ok(enc):
         lines.append(f"stdout encoding: {enc}")
     else:
-        lines.append(f"stdout encoding: {enc} — предупреждение: не UTF-8 (класс BUG-030)")
+        lines.append(f"stdout encoding: {enc} — предупреждение: не UTF-8 (класс bug-unicode-encode-error-windows-stdout)")
     print("\n".join(lines), flush=True)
     return 0 if ok else 1
 

@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: docs"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,29 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 12. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+Команд: 14. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+
+## `todoc docs dedupe`
+
+**Назначение:** Найти вероятные пары дублей среди репортов одного типа по шагам воспроизведения, кодам диагностик, компоненту и словам заголовка (только чтение).
+
+Rank likely duplicate pairs by steps, codes, component and wording (read-only).
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--doc-type` | text |  | bug_report | Type of the documents to compare. |
+| `--id` | text |  | — | Only pairs with this document (e.g. a report just filed). |
+| `--min-score` | float range 0.0–1.0 |  | 0.3 | — |
+| `--limit` | integer range 1–1000 |  | 10 | — |
+| `--within` | text |  | . | — |
+| `--scope` | choice: active\|archive\|all |  | all | Archive visibility scope: duplicates are often already archived. |
+| `--cursor` | text |  | — | — |
+| `--fields` | text |  | — | — |
+| `--exclude-fields` | text |  | — | — |
+
+Запись: `cli_command:todoc-docs-dedupe`.
 
 ## `todoc docs edit`
 
@@ -128,6 +150,26 @@ List current document metadata. Filter with --attr-NAME 'value1|value2'.
 
 Запись: `cli_command:todoc-docs-list`.
 
+## `todoc docs merge-duplicate`
+
+**Назначение:** Склеить дубль с каноническим репортом: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического — ссылка и недостающие шаги и доказательства, живые ссылки на дубль — на канонический (превью → `--apply --if-hash`).
+
+Склеить дубль: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического —
+    ссылка на дубль и его шаги и доказательства, которых там нет; живые ссылки на дубль — на канонический.
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--keep` | text | да | — | Canonical report (document id); usually the earlier `found`. |
+| `--duplicate` | text | да | — | Report that repeats it (document id). |
+| `--preview` | boolean |  | — | — |
+| `--apply` | boolean |  | — | — |
+| `--if-hash` | text |  | — | Canonical CAS precondition hash. |
+| `--save-plan` | text |  | — | Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`. |
+
+Запись: `cli_command:todoc-docs-merge-duplicate`.
+
 ## `todoc docs move`
 
 **Назначение:** Перенести или переименовать документ с автоматической правкой входящих ссылок.
@@ -165,6 +207,7 @@ Create a document from its type's starter template (create-only, no-overwrite).
 | `--title` | text | да | — | — |
 | `--dir` | text |  | inbox | — |
 | `--path` | text |  | — | Явный относительный путь вместо --dir + slug. |
+| `--slug` | text |  | — | Имя файла без .md (латиница, цифры, дефисы). Обязателен для типа с identity: путь <dir>/<префикс><slug>.md, занятый идентификатор — ошибка identity.taken. |
 | `--doc-type` | text |  | — | Тип документа: шаблон и структура из папки типа. |
 | `--type` | text |  | — | Deprecated: use --doc-type. (DEPRECATED) |
 | `--template` | text |  | — | Тип документа или путь к файлу шаблона. |

@@ -4,9 +4,9 @@ title: "Кроссплатформенный мягкий фикс остатк�
 doc_type: plan
 lang: ru
 status: active
-status_basis: "План открыт пользователем 2026-12-05 для закрытия BUG-023, BUG-032, BUG-034 без изменения поведения на Linux"
+status_basis: "План открыт пользователем 2026-12-05 для закрытия bug-cli-not-reachable-from-harness, bug-cli-returns-windows-paths-with-backslash, bug-history-tests-windows-chmod-line-endings без изменения поведения на Linux"
 tags: [plan, bugs, cross-platform, windows, linux, paths, history, bootstrap]
-related: ["[[open-bug-backlog-closure]]", "[[bug-023-cli-not-reachable-from-harness]]", "[[bug-032-cli-returns-windows-paths-with-backslash]]", "[[bug-034-history-tests-windows-chmod-line-endings]]"]
+related: ["[[open-bug-backlog-closure]]", "[[bug-cli-not-reachable-from-harness]]", "[[bug-cli-returns-windows-paths-with-backslash]]", "[[bug-history-tests-windows-chmod-line-endings]]"]
 created: 2026-12-05
 updated: 2026-12-09
 ---
@@ -17,19 +17,19 @@ updated: 2026-12-09
 > Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
-**Цель:** закрыть BUG-023, BUG-032 и BUG-034 так, чтобы результат одинаково
+**Цель:** закрыть [[bug-cli-not-reachable-from-harness]], [[bug-cli-returns-windows-paths-with-backslash]] и [[bug-history-tests-windows-chmod-line-endings]] так, чтобы результат одинаково
 корректно работал на Linux и на Windows, не меняя существующего поведения CLI
 на Linux.
-**Спека:** `demo/bugs/bug-023-cli-not-reachable-from-harness.md`,
-`demo/bugs/bug-032-cli-returns-windows-paths-with-backslash.md`,
-`demo/bugs/bug-034-history-tests-windows-chmod-line-endings.md`;
+**Спека:** `demo/bugs/bug-cli-not-reachable-from-harness.md`,
+`demo/bugs/bug-cli-returns-windows-paths-with-backslash.md`,
+`demo/bugs/bug-history-tests-windows-chmod-line-endings.md`;
 аудит-вердикты — в «Заметках»/«Закрытие» соответствующих репортов (2026-12-05).
 **Стек:** Python 3.11+, Click, pytest, bash + PowerShell launchers, git. Без новых
 runtime-зависимостей.
 
-> **Контекст аудита (2026-12-05):** BUG-028/030/031/033 уже закрыты как
-> `fixed` — их трогать не нужно. Остались три: BUG-023 (чистый клон падает на
-> `pathspec`), BUG-032 (остаток native-путей в `changes.py`), BUG-034
+> **Контекст аудита (2026-12-05):** [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-history-revert-line-endings-windows]] уже закрыты как
+> `fixed` — их трогать не нужно. Остались три: [[bug-cli-not-reachable-from-harness]] (чистый клон падает на
+> `pathspec`), [[bug-cli-returns-windows-paths-with-backslash]] (остаток native-путей в `changes.py`), [[bug-history-tests-windows-chmod-line-endings]]
 > (Windows-хрупкость тестов истории: chmod и CRLF). Все три — не про Linux-баги,
 > а про отсутствие явного кроссплатформенного контракта.
 
@@ -50,12 +50,12 @@ runtime-зависимостей.
 5. Гейты: полный `pytest` зелёный, `coverage report --fail-under=100`,
    `validate --root demo --all` = 0 диагностик, `linkcheck` = 0 битых,
    `tools/bug_acceptance.py --gate` проходит с обновлёнными пробами.
-6. BUG-023, BUG-032, BUG-034-windows переведены в `fixed` с записью коммита и
+6. [[bug-cli-not-reachable-from-harness]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-tests-windows-chmod-line-endings]] переведены в `fixed` с записью коммита и
    результата проверки в «Заметках» (после подтверждения пользователем).
 
 ## 2. Вне скоупа
 
-- Не трогать BUG-028/030/031/033 — они уже `fixed`; их код (`_configure_utf8_stdio`,
+- Не трогать [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-history-revert-line-endings-windows]] — они уже `fixed`; их код (`_configure_utf8_stdio`,
   `.as_posix()` в `change open`, байт-точный revert) считается эталоном.
 - Не добавлять CI/GitHub Actions (`.github/workflows/` в репо нет и не
   добавляется — правило 6 AGENTS.md).
@@ -63,7 +63,7 @@ runtime-зависимостей.
   кодировки новой строки, набор полей и коды диагностик неизменны.
 - Не делать `pip install` в системный Python и не переписывать существующий
   `.venv` в рабочем чекауте; провижининг только в `.venv` проекта или temp-клоне.
-- Не закрывать `DESIGN-Q01/Q02` и не переоткрывать закрытые баги.
+- Не закрывать `design-q-terminal-status-guard, design-q-review-first-cost` и не переоткрывать закрытые баги.
 - Не автоматизировать сетевую установку в юнит-тестах: тесты проверяют
   структуру скриптов, реальный прогон — ручная приёмка на чистом клоне.
 
@@ -72,11 +72,11 @@ runtime-зависимостей.
 - Python 3.11+; новые зависимости не добавляются (`pyproject.toml` не меняется
   по `dependencies`).
 - Файлы — источник истины; после прямой правки — `todoc sync --root demo --apply <путь>`.
-- Пути в API/JSON — всегда POSIX (`as_posix()`), это уже контракт (BUG-032).
+- Пути в API/JSON — всегда POSIX (`as_posix()`), это уже контракт ([[bug-cli-returns-windows-paths-with-backslash]]).
 - Переносы строк в служебных файлах датасета и журнала — LF (`\n`) на любой ОС.
 - Тесты не должны зависеть от `core.autocrlf` и семантики `chmod` ОС.
 - `tools/bootstrap.sh` и `tools/todoc` передают аргументы через `"$@"`, без
-  пересборки строки (BUG-023/028).
+  пересборки строки ([[bug-cli-not-reachable-from-harness]], [[bug-no-runtime-contract-for-windows-wsl-harness]]).
 - Гейт покрытия 100% (`src/todoc/`) — падение блокирует сдачу кода.
 - Коммиты и смену статусов репортов делать только по явному разрешению
   пользователя; шаги плана — не исключение.
@@ -111,7 +111,7 @@ runtime-зависимостей.
 
 ## 5. Задачи
 
-### Задача 1: провижининг точки входа (BUG-023)
+### Задача 1: провижининг точки входа (bug-cli-not-reachable-from-harness)
 
 **Файлы:**
 - Modify: `tools/bootstrap.sh:1-33`
@@ -290,10 +290,10 @@ tools/bootstrap.sh --setup && echo SETUP_OK
 
 ```bash
 git add tools/bootstrap.sh tools/bootstrap.ps1 tools/todoc.ps1 tests/test_bootstrap.py
-git commit -m "fix(bootstrap): provision .venv and deps for a clean clone (BUG-023)"
+git commit -m "fix(bootstrap): provision .venv and deps for a clean clone (bug-cli-not-reachable-from-harness)"
 ```
 
-### Задача 2: POSIX-нормализация путей в change-командах (BUG-032)
+### Задача 2: POSIX-нормализация путей в change-командах (bug-cli-returns-windows-paths-with-backslash)
 
 **Файлы:**
 - Modify: `src/todoc/application/changes.py:219,245,253,259,426,438,449,726,729`
@@ -389,10 +389,10 @@ Expected: PASS, все зелёные.
 
 ```bash
 git add src/todoc/application/changes.py tests/cli/test_change_paths_posix.py
-git commit -m "fix(changes): emit POSIX paths in JSON and diagnostics (BUG-032)"
+git commit -m "fix(changes): emit POSIX paths in JSON and diagnostics (bug-cli-returns-windows-paths-with-backslash)"
 ```
 
-### Задача 3: LF-журнал и детерминированные текстовые записи (BUG-034, production-часть)
+### Задача 3: LF-журнал и детерминированные текстовые записи (bug-history-tests-windows-chmod-line-endings, production-часть)
 
 **Файлы:**
 - Modify: `src/todoc/adapters/history/journal.py:38-48`
@@ -463,7 +463,7 @@ Expected: на Linux оба PASS (LF уже). Для доказательств�
 меняется (LF и так), на Windows — стабильный LF.
 
 > **Отклонение (аудит):** `src/todoc/config.py` не трогаем. Это init-скаффолдинг
-> датасета (`.todoc/` типы/правила/шаблоны), он не входит в симптом BUG-034
+> датасета (`.todoc/` типы/правила/шаблоны), он не входит в симптом [[bug-history-tests-windows-chmod-line-endings]]
 > (журнал, revert, git), а правка всех `write_text` даст шумный дифф без
 > функционального эффекта для бага. На Windows он тоже создаст LF через
 > `atomic_write`/новый `env`-путь, но раз данные `.todoc/` читаются через
@@ -478,10 +478,10 @@ Expected: PASS, весь `test_history.py` зелёный.
 
 ```bash
 git add src/todoc/adapters/history/journal.py src/todoc/output/envelope.py src/todoc/output/saved_plan.py src/todoc/application/registry.py tests/unit/test_journal_newline.py
-git commit -m "fix(history): write journal and text outputs with LF on every OS (BUG-034)"
+git commit -m "fix(history): write journal and text outputs with LF on every OS (bug-history-tests-windows-chmod-line-endings)"
 ```
 
-### Задача 4: Windows-безопасный набор тестов истории (BUG-034, test-часть)
+### Задача 4: Windows-безопасный набор тестов истории (bug-history-tests-windows-chmod-line-endings, test-часть)
 
 **Файлы:**
 - Modify: `tests/unit/test_history.py:14-32,178-190,424-445,518-525,603-610,683-689,692-712,826-835,931-936`
@@ -579,7 +579,7 @@ tools\bootstrap.ps1 --version
 
 ```bash
 git add tests/unit/test_history.py tests/unit/test_cross_platform_guards.py
-git commit -m "test(history): mark POSIX-only chmod cases and write bytes for cross-OS runs (BUG-034)"
+git commit -m "test(history): mark POSIX-only chmod cases and write bytes for cross-OS runs (bug-history-tests-windows-chmod-line-endings)"
 ```
 
 ### Задача 5: кроссплатформенный гейт, `.gitattributes`, пробы приёмки
@@ -605,9 +605,9 @@ git commit -m "test(history): mark POSIX-only chmod cases and write bytes for cr
 *.pdf binary
 ```
 
-- [ ] **Шаг 2: обновить пробы BUG-032/034 в `tools/bug_acceptance.py`**
+- [ ] **Шаг 2: обновить пробы [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-tests-windows-chmod-line-endings]] в `tools/bug_acceptance.py`**
 
-Заменить `windows_only(...)` для BUG-032 и BUG-034 на исполнимые пробы:
+Заменить `windows_only(...)` для [[bug-cli-returns-windows-paths-with-backslash]] и [[bug-history-tests-windows-chmod-line-endings]] на исполнимые пробы:
 
 ```python
 def probe_bug_032(ctx: Ctx) -> tuple[str, str]:
@@ -633,18 +633,18 @@ def probe_bug_034_windows(ctx: Ctx) -> tuple[str, str]:
 `re` и `result` уже импортированы/определены в `tools/bug_acceptance.py`
 (`import re`, `def result(body)`); убедиться перед правкой.
 
-Зарегистрировать: `Probe("BUG-032", ..., "any", probe_bug_032)` и
-`Probe("BUG-034-windows", ..., "any", probe_bug_034_windows)`.
+Зарегистрировать: `Probe("bug-cli-returns-windows-paths-with-backslash", ..., "any", probe_bug_032)` и
+`Probe("bug-history-tests-windows-chmod-line-endings", ..., "any", probe_bug_034_windows)`.
 
 - [ ] **Шаг 3: убедиться, что пробы зелёные**
 
-Run: `env PYTHONPATH=src:packages/skill-manager/src python3 tools/bug_acceptance.py --root demo --only BUG-032,BUG-034-windows`
+Run: `env PYTHONPATH=src:packages/skill-manager/src python3 tools/bug_acceptance.py --root demo --only bug-cli-returns-windows-paths-with-backslash, bug-history-tests-windows-chmod-line-endings`
 Expected: обе строки `fixed` с evidence.
 
 - [ ] **Шаг 4: полный гейт приёмки**
 
 Run: `env PYTHONPATH=src:packages/skill-manager/src python3 tools/bug_acceptance.py --root demo --gate`
-Expected: exit 0, `GATE` без проблем (BUG-023-проба увидит `pip install`/`-m venv`).
+Expected: exit 0, `GATE` без проблем ([[bug-cli-not-reachable-from-harness]]-проба увидит `pip install`/`-m venv`).
 
 - [ ] **Шаг 5: коммит**
 
@@ -665,7 +665,7 @@ git commit -m "chore: cross-platform acceptance probes and LF gitattributes"
 - [ ] Чистый клон: `tools/bootstrap.sh --version` → `todoc, version 0.1.0`.
 - [ ] Ручной Windows-прогон (чек-лист задачи 4, шаг 7) записан в §8.
 - [ ] `docs/state/11-known-issues.md` и `demo/state/11-known-issues.md` синхронизированы.
-- [ ] BUG-023, BUG-032, BUG-034-windows переведены в `fixed` (после разрешения
+- [ ] [[bug-cli-not-reachable-from-harness]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-tests-windows-chmod-line-endings]] переведены в `fixed` (после разрешения
       пользователя) с датой и коммитом в «Заметках».
 
 ## 7. Риски и митигации
@@ -678,12 +678,12 @@ git commit -m "chore: cross-platform acceptance probes and LF gitattributes"
 | skip chmod-тестов на Windows снижает покрытие | С | Н | скрываются только POSIX-only сценарии; прод-код тот же, ветви покрыты на Linux | исполнитель |
 | Изменение `append_event` на бинарный ломает существующий журнал | Н | В | формат строки не меняется (`line + "\n"`); `iter_events` совместим; регрессия `test_journal_newline` | исполнитель |
 | POSIX-замена в текстах ошибок меняет сообщения | Н | Н | меняется только разделитель в `path`; коды и формулировки сохраняются | исполнитель |
-| Нет Windows-раннера → BUG-034 не подтвердить автоматически | В | С | структурные пробы + чек-лист ручной приёмки; без Windows-прогона не ставить `fixed` | пользователь/исполнитель |
+| Нет Windows-раннера → [[bug-history-tests-windows-chmod-line-endings]] не подтвердить автоматически | В | С | структурные пробы + чек-лист ручной приёмки; без Windows-прогона не ставить `fixed` | пользователь/исполнитель |
 
 ## 8. Прогресс и отклонения
 
-- 2026-12-05: план создан. Исходное состояние: BUG-023/032/034 = `open`,
-  BUG-028/030/031/033 = `fixed` (закрыты аудитом). Аудит-выводы и доказательства —
+- 2026-12-05: план создан. Исходное состояние: [[bug-cli-not-reachable-from-harness]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-tests-windows-chmod-line-endings]] = `open`,
+  [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-history-revert-line-endings-windows]] = `fixed` (закрыты аудитом). Аудит-выводы и доказательства —
   в «Закрытие»/«Заметки» соответствующих репортов.
 - 2026-12-05, аудит плана перед реализацией (проверено по коду):
   1. `python3 -m venv` на этой Ubuntu **падает** (нет ensurepip) и создаёт venv
@@ -696,5 +696,5 @@ git commit -m "chore: cross-platform acceptance probes and LF gitattributes"
      (проверено `grep -nE 'str\(.*relative_to'`); тексты 245/253/259 — f-string
      с `.relative_to(root)`, тоже нормализуются.
   4. `journal.append_event` — текстовая запись (`open("a")`), ключевая точка
-     BUG-034; `--out`/saved_plan/registry — тоже текстовые записи.
+     [[bug-history-tests-windows-chmod-line-endings]]; `--out`/saved_plan/registry — тоже текстовые записи.
 - Реализация начата; шаги отмечаются по мере выполнения.

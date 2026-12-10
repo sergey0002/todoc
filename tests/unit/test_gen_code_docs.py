@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -118,27 +119,37 @@ def test_demo_records_and_views_are_up_to_date() -> None:
     assert gen.main(["all", "--check", "--root", str(REPO / "demo")]) == 0
 
 
-def test_counter_blocks_replace_only_the_marked_region(tmp_path: Path, monkeypatch) -> None:
+def test_counters_write_one_generated_page(tmp_path: Path, monkeypatch) -> None:
+    """Plan slug-ids-instead-of-numbers, задача 12: counters live in one whole generated page."""
     measured = {"documents": 10, "records": 4, "ignored": 2, "bugs": 3, "bugs_archived": 5, "commands": 7, "top_level": 5, "tests": 99,
                 "types": {"dir_type": 1, "doc_type": 2, "entity_type": 3, "relation_type": 4},
                 "per_project": {slug: {"documents": 2, "records": 1} for slug in gen.COUNTER_PROJECTS}}
-    blocks = gen.counter_blocks(measured)
-    assert set(blocks) == {"demo/projects/todoc/HOME.md", "README.md"}
-    assert "| **весь `demo/`** (`todoc status`) | **10** | **4** |" in blocks["demo/projects/todoc/HOME.md"]
-    assert "| Тестов | 99 " in blocks["README.md"] and "7 листовых (5 " in blocks["README.md"]
-    assert "закрытые в `bugs/archive/` | 3 / 5 |" in blocks["demo/projects/todoc/HOME.md"]
+    page = gen.counter_page(measured)
+    assert page.startswith("# Счётчики демо и репозитория\n")
+    assert "| **весь `demo/`** (`todoc status`) | **10** | **4** |" in page
+    assert "| Тесты (`pytest --collect-only`) | 99 |" in page and "| 7 / 5 |" in page
+    assert "закрытые в `bugs/archive/` | 3 / 5 |" in page
 
-    text = f"head\n{gen.COUNTER_BEGIN}\nstale 46\n{gen.COUNTER_END}\ntail\n"
-    assert gen.replace_block(text, "fresh") == f"head\n{gen.COUNTER_BEGIN}\nfresh\n{gen.COUNTER_END}\ntail\n"
-    with pytest.raises(SystemExit):
-        gen.replace_block("no markers", "fresh")
-
-    monkeypatch.setattr(gen, "REPO", tmp_path)
     monkeypatch.setattr(gen, "measure", lambda root: measured)
-    for rel_path in blocks:
-        (tmp_path / rel_path).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / rel_path).write_text(text, encoding="utf-8")
-    assert sorted(gen.counters(tmp_path, check=True)) == sorted(blocks)
-    assert (tmp_path / "README.md").read_text(encoding="utf-8") == text  # --check writes nothing
-    assert sorted(gen.counters(tmp_path, check=False)) == sorted(blocks)
+    target = tmp_path / gen.COUNTERS_PAGE
+    assert gen.counters(tmp_path, check=True) == [gen.COUNTERS_PAGE]
+    assert not target.exists()  # --check writes nothing
+    assert gen.counters(tmp_path, check=False) == [gen.COUNTERS_PAGE]
+    text = target.read_text(encoding="utf-8")
+    assert "doc_type: state_doc\n" in text and "generated: true\n" in text and "status: active\n" in text
+    assert f"id: {gen.COUNTERS_DOC_ID}\n" in text
     assert gen.counters(tmp_path, check=False) == []  # idempotent
+    target.write_text(re.sub(r"^created: .*$", "created: 1999-01-01", text, count=1, flags=re.M), encoding="utf-8")
+    assert gen.counters(tmp_path, check=True) == []  # dates do not count
+    measured["tests"] = 100
+    assert gen.counters(tmp_path, check=False) == [gen.COUNTERS_PAGE]
+    assert "| 100 |" in target.read_text(encoding="utf-8") and "1999-01-01" in target.read_text(encoding="utf-8")
+
+
+def test_counters_main_syncs_the_page(tmp_path: Path, monkeypatch, capsys) -> None:
+    calls = []
+    monkeypatch.setattr(gen, "counters", lambda root, check: [gen.COUNTERS_PAGE])
+    monkeypatch.setattr(gen, "sync", lambda root, project, paths: calls.append((project, paths)))
+    assert gen.main(["counters", "--root", str(tmp_path)]) == 0
+    assert calls == [("todoc", [gen.COUNTERS_PAGE])]
+    assert gen.main(["counters", "--check", "--root", str(tmp_path)]) == 1

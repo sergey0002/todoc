@@ -1,5 +1,5 @@
 /** Вид «История» (W6): лента log по пути (или глобальная), show ревизии,
- *  diff A/B, revert с BUG-100 (range_conflict — крупное предупреждение и
+ *  diff A/B, revert с bug-next-actions-drop-project-scope (range_conflict — крупное предупреждение и
  *  подтверждение). После apply — перечитывание вкладок сущности (D8). */
 
 import { rpc, get } from '../api.js';
@@ -183,7 +183,7 @@ async function renderDetail(detail, item, path) {
     }
     token = previewEnvelope?.panel?.token ?? null;
     const preview = previewEnvelope?.data?.result ?? {};
-    // BUG-100: range_conflict — крупное предупреждение и подтверждение.
+    // bug-next-actions-drop-project-scope: range_conflict — крупное предупреждение и подтверждение.
     const conflict = String(preview.warning ?? previewEnvelope?.diagnostics?.[0]?.code ?? '')
       .includes('range_conflict');
     if (conflict) {

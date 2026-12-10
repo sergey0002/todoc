@@ -46,7 +46,7 @@ ext-json, ext-mbstring, ext-iconv — всё штатное); лаунчер `pa
 справа инспектор контекста, снизу вывод CLI и диагностики. Панель ничего не знает о
 файлах датасета — она вызывает CLI todoc и рисует его JSON-конверты.
 
-**Зачем сейчас:** CLI-аудит завершён (130/130 команд проверены, BUG-086…102 зафиксированы),
+**Зачем сейчас:** CLI-аудит завершён (130/130 команд проверены, [[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]], [[bug-sync-preview-default-agents-md]], [[bug-template-h1-placeholder]], [[bug-skills-tree-project-layers-depth]], [[bug-pytest-addopts-q-hides-summary]], [[bug-demo-skill-copy-drift]], [[bug-move-rewrites-source-provenance]], [[bug-move-preview-ignores-write-scope]], [[bug-move-rejects-dot-directories]], [[bug-docs-move-slow-no-batch]], [[bug-scope-flags-inconsistent]], [[bug-docs-new-integer-attribute-rejected]], [[bug-record-mirrors-in-projects-counted-as-documents]], [[bug-next-actions-drop-project-scope]], [[bug-docs-tree-depth-counts-from-dataset-root]], [[bug-records-create-skips-relation-targets]] зафиксированы),
 поверхность стабильна и документирована — самое время строить потребителя этой поверхности.
 Панель = «вторая витрина» датасета для человека, CLI остаётся витриной агента.
 
@@ -114,7 +114,7 @@ SQLite/БД.
   офлайн-путь: положить файл руками). Это делает панель самодостаточной на чистой
   машине без установки PHP — скачал/скопировал папку panel + запустил.
 
-**Windows/кодировки (класс BUG-030/BUG-032):**
+**Windows/кодировки (класс [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]]):**
 - Современный PHP на Windows по умолчанию внутренняя кодировка UTF-8 (default_charset
   65001); для I/O с не-UTF-8 путями задавать ini явно; `sapi_windows_cp_*` для ручного
   контроля; предпочтительный способ — php.ini: [php.net Windows support](https://www.php.net/manual/en/migration71.windows-support.php).
@@ -122,7 +122,7 @@ SQLite/БД.
   `open/read_text/write_text` и `text=True` subprocess; `sys.stdout.reconfigure
   (encoding="utf-8", errors="replace")` в точках входа; тест при `PYTHONUTF8=0` и
   cp1252-локали; иначе — UnicodeEncodeError, mojibake, битые не-ASCII пути
-  [реальный кейс](https://github.com/cobeo2004/sstack/issues/48) — ровно наш BUG-030.
+  [реальный кейс](https://github.com/cobeo2004/sstack/issues/48) — ровно наш [[bug-unicode-encode-error-windows-stdout]].
   → Правило панели: UTF-8 задан явно везде; selfcheck проверяет кодовую страницу
   консоли и предупреждает; lаунчер передаёт потомку `PYTHONIOENCODING=utf-8` и
   `PHP_CLI_SERVER_WORKERS`.
@@ -172,7 +172,7 @@ SQLite/БД.
 - Переписывание журнала/истории мимо `log`/`show`/`revert`; пакетные мутации (SDK batch
   plan) в v1 — отдельное расширение после v1.
 - Windows-харнесс в v1: панель должна **запускаться** на Windows/WSL, но full-приёмка
-  Windows отложена до закрытия BUG-030/BUG-032 (UnicodeEncodeError, backslash-пути) —
+  Windows отложена до закрытия [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] (UnicodeEncodeError, backslash-пути) —
   см. риски.
 
 ## 3. Глобальные ограничения
@@ -321,7 +321,7 @@ packages/panel/
   fetch-runtime.py). Пути — `pathlib`/`os.path`, никаких `/`-предположений; все I/O
   и subprocess — `encoding="utf-8"`; stdout/stderr reconfigure UTF-8; CRLF/LF не
   трогаем (файлы датасета как есть). Тест-профиль: `PYTHONUTF8=0` + cp1252-локаль
-  в selfcheck --strict (Windows-фаза после BUG-030/032).
+  в selfcheck --strict (Windows-фаза после [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]]).
 
 
 ### 4.3. Тестирование (D11: 100% покрытия кода панели)
@@ -443,7 +443,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 - [x] **Шаг 1:** `run()` собирает `['tools/todoc', ...argv, '--root', root, '--output', 'json']`,
   `proc_open` без shell, таймаут из конфига, парсинг JSON, при не-JSON stdout —
-  PanelException `cli.unparseable` с фрагментом вывода (защита от BUG-086-подобных
+  PanelException `cli.unparseable` с фрагментом вывода (защита от [[bug-migrate-flat-term-schema-glossary-path]]-подобных
   дескрипторов: `meta.command` в ответе обязано соответствовать запрошенному —
   иначе трактуем как ошибку моста).
 - [x] **Шаг 2:** readonly: если `config.readonly` — любой argv мутатора (`--apply`) отвергается
@@ -454,7 +454,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   `docs read|list|search|tree`, `records list|query|read`, `relations graph`, `skills tree`,
   `stale`, `flows step`, `queues read`, `sync`/мутаторы; БЕЗ флага — `log`, `show`, `diff`,
   `docs flow render`, `relations tree`, `queues list`, `types list`, `validate --all`,
-  `tags list`, `plan portfolio`, `index status` (BUG-097); `--root`/`--output` — корневые,
+  `tags list`, `plan portfolio`, `index status` ([[bug-scope-flags-inconsistent]]); `--root`/`--output` — корневые,
   ставятся в конец argv; режим «все проекты» — `--all-projects` + мост блокирует запись.
   Каждый spawn получает `TODOC_SESSION_ID=panel` (вызовы различимы в `trace`). Exit-коды
   маппятся на отказ конверта моста с подсказкой поведения: 2 — ошибка вызова, 3 — данные,
@@ -487,7 +487,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [x] **Шаг 4:** `ajax.js`: единая очередь `/api/rpc`, общий прогресс-бар topbar
   (pending/total, отмена), `allow_parallel` из flags вкладки, per-tab/per-slot история
   (кольцевой буфер 200); при `ok:false` рендерится `guidance.items` с кликабельными
-  ссылками на скилы/доки (P15, ADR-0007) и `next_actions` как подсказки без
+  ссылками на скилы/доки (P15, [[adr-guidance-p15]]) и `next_actions` как подсказки без
   auto-execution (D16).
 - [x] **Шаг 5:** левый аккордеон `tab.entities` (kind=accordion): секции Документы по типам,
   Записи по типам, Типы папок, Типы связей, Команды (T10), Флоу, Очереди, Скилы, Журнал,
@@ -524,7 +524,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   read); «Сохранить» = дифф textarea → patch-ops для `docs edit --patch-file` (замены строк
   с `expect`, `insert_after`; крупные переписывания — `replace_section` по заголовкам) →
   preview c `--save-plan` (вне датасета) → показать конверт (plan_hash, план) и diff →
-  кнопка «Apply» = `plan apply --plan-file` (CAS бесплатно, DESIGN-Q02); при
+  кнопка «Apply» = `plan apply --plan-file` (CAS бесплатно, [[design-q-review-first-cost]]); при
   `write.hash_mismatch`/`plan.dataset_mismatch` — предложение пересоздать preview. Теги —
   отдельной формой (`tags set` preview/apply).
 - [x] **Шаг 4:** записи (entity_type): «Обзор» показывает JSON записи, «Редактор» — патч-режим
@@ -573,11 +573,11 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 - [x] **Шаг 1:** лента событий по пути (kind/actor/at/rev), выбор ревизии → show контент;
   diff между двумя ревизиями (A/B селекторы).
-- [x] **Шаг 2:** revert: кнопка «Откатить к этой ревизии» — превью плана (кто knows BUG-100:
+- [x] **Шаг 2:** revert: кнопка «Откатить к этой ревизии» — превью плана (кто knows [[bug-next-actions-drop-project-scope]]:
   при range_conflict предупреждение показывается крупно и требует подтверждения),
   apply с CAS; после revert — перезагрузка вкладок сущности и кэша.
 - [ ] **Шаг 3:** приёмка: откат правки из Задачи 4 через панель возвращает байты файла
-  (проверка sha256 через CLI `show`); известные ограничения BUG-092/093 видны в UI
+  (проверка sha256 через CLI `show`); известные ограничения [[bug-demo-skill-copy-drift]], [[bug-move-rewrites-source-provenance]] видны в UI
   как подсказки «для файлов вне git-бэкенда откат может быть недоступен».
 
 ### Задача 7: Правая панель (на всю высоту) — табы; таб «Инспектор» (D1 ✅)
@@ -631,7 +631,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 - [x] **Шаг 1:** run.py: пути через `pathlib`/`os.path` без POSIX-предположений; UTF-8
   задан явно везде (`encoding="utf-8"` на всех I/O и subprocess, reconfigure
-  stdout/stderr, `PYTHONIOENCODING=utf-8` потомку — класс BUG-030/032 из §0); поиск
+  stdout/stderr, `PYTHONIOENCODING=utf-8` потомку — класс [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] из §0); поиск
   CLI: `tools/todoc` в репо либо `python3 -m todoc` fallback.
 - [x] **Шаг 1b:** `packages/panel/tools/fetch-runtime.py` — опциональный скачачик portable PHP
   (StaticPHP pre-built, ~3–9 МБ) в `packages/panel/runtime/<os>-<arch>/php*` для самодостаточного
@@ -710,7 +710,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - [ ] Рендер (D15/D16): граф и аккордеон берут цвет/иконку из `ui`-метаданных, при
   отсутствии — палитру; `next_actions` нигде не исполняются сами; `guidance` ошибок
   кликабелен; длинные чтения по умолчанию bounded с кнопкой «показать целиком».
-- [x] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; BUG-030/032 упомянуты
+- [x] packages/panel/README.md полный; в demo/projects/todoc/HOME.md есть раздел панели; [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] упомянуты
   как блокеры Windows-приёмки.
 - [ ] Командный пульт: форма из дескриптора → «Выполнить» → терминал; read-only даёт pretty
   JSON; MD-команда рендерится с подсветкой; мутатору прямой exec запрещён (только
@@ -727,9 +727,9 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 
 | Риск | В×В | Митигация |
 |---|---|---|
-| BUG-030/BUG-032 (Windows Unicode/backslash) ломают панель на Windows | С×В | v1: Linux/macOS/WSL-приёмка; на Windows — честное предупреждение selfcheck; фиксы репортов — предусловие Windows-фазы |
-| BUG-086 (неполный вызов → ok:true дескриптор) маскирует ошибки моста | С×В | Мост сверяет `meta.command` конверта с запрошенным; несоответствие → `cli.unparseable` |
-| BUG-093/BUG-100 (revert-ловушки) через GUI | С×С | История: крупное подтверждение, показ range_conflict, подсказки об ограничениях; рекомендация git-бэкенда |
+| [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] (Windows Unicode/backslash) ломают панель на Windows | С×В | v1: Linux/macOS/WSL-приёмка; на Windows — честное предупреждение selfcheck; фиксы репортов — предусловие Windows-фазы |
+| [[bug-migrate-flat-term-schema-glossary-path]] (неполный вызов → ok:true дескриптор) маскирует ошибки моста | С×В | Мост сверяет `meta.command` конверта с запрошенным; несоответствие → `cli.unparseable` |
+| [[bug-move-rewrites-source-provenance]], [[bug-next-actions-drop-project-scope]] (revert-ловушки) через GUI | С×С | История: крупное подтверждение, показ range_conflict, подсказки об ограничениях; рекомендация git-бэкенда |
 | Производительность чтений на 566+ доков (validate/scan) | С×С | Кэш по corpus_digest; тяжёлые агрегаты — по кнопке «обновить», не на каждый рендер |
 | Кириллические slug-пути (сложные URL) | В×Н | Клиент/сервер обмениваются `doc:<path>` id; URL — base64url/hash-часть |
 | Дрейф CLI-контракта сломает панель | Н×В | Панель зависит только от документированной поверхности (справочник + конверт); smoke-скрипт `packages/panel/tools/smoke.sh` по критичным маршрутам после обновления todoc |
@@ -738,7 +738,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 | Кривой conf.json вкладки валит сборку панели | С×В | TabManifest изолирует ошибки: сбойный таб скрыт, ошибка в manifest.errors → «Диагностики»; панель продолжает работать |
 | Встроенный `php -S` однопоточен — SSE/долгие запросы блокируют остальные | С×В | Лаунчер всегда ставит `PHP_CLI_SERVER_WORKERS=4`; SSE только в v1.5 и с воркерами; тяжёлое — через AJAX-очередь |
 | На машине нет PHP ≥ 8.5 | С×С | Цепочка PANEL_PHP → системный → bundled StaticPHP runtime (~3–9 МБ, fetch-runtime.py); selfcheck печатает инструкцию |
-| Windows-консоль не UTF-8 (cp1252) → UnicodeEncodeError/кракозябры | В×С | Явный UTF-8 во всех I/O/subprocess; reconfigure stdout; предупреждение selfcheck; Windows-приёмка после BUG-030/032 |
+| Windows-консоль не UTF-8 (cp1252) → UnicodeEncodeError/кракозябры | В×С | Явный UTF-8 во всех I/O/subprocess; reconfigure stdout; предупреждение selfcheck; Windows-приёмка после [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] |
 
 ## 8. Прогресс и отклонения
 
@@ -770,7 +770,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   на задачи.
 - 2026-12-07, ресёрч по системе (CLI): разобраны AFTER-план web-ui.after.md (инварианты
   adapter — внесены в §1; ui-метаданные FR-3.6; bounded read; next_actions без auto-exec;
-  публикация вне скоупа), SHALL-правила окна specs/projects, ADR-0007 (guidance); факты:
+  публикация вне скоупа), SHALL-правила окна specs/projects, [[adr-guidance-p15]] (guidance); факты:
   в демо 0/39 типов с `ui` (fallback-палитра), листовых команд 108 по Click-дереву
   (пересчитано), открытые идеи UI не касаются. Внесены D13–D16, счётчики дескрипторов
   исправлены (108, не хардкодится), редактор переведён на patch-ops+save-plan (D14).
@@ -855,7 +855,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   Cache-замыкание читали null; (3) countByType без --limit ловил дефолт 50 —
   счётчики типов считали по первым 50. Дескрипторы получили флаг window
   (команда принимает --project — детект по help, 41/108): пульт exec
-  передаёт окно per-command (BUG-097), PHP execEnvelope так же. Drop-in
+  передаёт окно per-command ([[bug-scope-flags-inconsistent]]), PHP execEnvelope так же. Drop-in
   верифицирован на живом сервере: копия conf.json → вкладка появилась;
   сбойный conf → скрыта, ошибка в manifest.errors, панель жива; удаление →
   исчезла (DoD 720 conf-часть; view.js из папки вкладки — остаётся хвостом,
@@ -872,7 +872,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   и PHP License в README); README: разделы Портативный PHP (лицензии:
   PHP License + vis-network Apache-2.0/MIT), Безопасность (localhost-only,
   без авторизации, не выставлять наружу; .cache вне датасета/git), Windows
-  (BUG-030/032 — блокеры приёмки, готовность лаунчера); датасет: секция
+  ([[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] — блокеры приёмки, готовность лаунчера); датасет: секция
   «Веб-панель» в HOME (ссылка на README панели — code-span, валидатор
   ограничен датасетом), абзац в references/agent-contract.md (панель —
   человеческая витрина, агентам CLI). Selfcheck: cli/port/UTF-8 OK,
@@ -937,15 +937,15 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   статический гейт 67/0; jsdom-smoke W7-сценарий зелёный. Отмечены шаги 1–3
   задачи 7 (приёмка шага 4 — машина владельца).
 - 2026-12-07, реализация W6 (задача 6, шаги 1–2): маршруты /api/log (—path/—kind/
-  limit/cursor, БЕЗ —project по BUG-097), /api/show?path&rev (REV позиционный,
+  limit/cursor, БЕЗ —project по [[bug-scope-flags-inconsistent]]), /api/show?path&rev (REV позиционный,
   без rev — текущее), /api/diff?path&rev_a[&rev_b] (без rev_b — с текущим) —
-  все три без окна (эмпирика BUG-097); revert — op вкладки center.history через
+  все три без окна (эмпирика [[bug-scope-flags-inconsistent]]); revert — op вкладки center.history через
   /api/rpc (мутатор С окном — у revert есть --project). Позиционные аргументы
   rpc: params {'_': [rev]} → buildOpArgv append verbatim в конец argv (Click
   заполняет слот [REV] независимо от позиции). history.js: лента log
   (rev/kind/actor/at/basis, раскрытие события → show контент ревизии в pre +
   diff с текущим + revert-bar), A/B селекторы ревизий → diff (пустое B — с
-  текущим), revert: preview с --if-hash из selection.hash (CAS), BUG-100 —
+  текущим), revert: preview с --if-hash из selection.hash (CAS), [[bug-next-actions-drop-project-scope]] —
   range_conflict в warning → КРУПНОЕ предупреждение с рамкой + кнопка Apply с
   danger-классом (явное подтверждение), apply = plan apply (токен), после
   apply — setSelection того же id → перечитывание вкладок (шаг 2 T6). Лента
@@ -1126,14 +1126,14 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
   селектор топбара (по умолчанию из config.project/TODOC_PROJECT); режим «все проекты» —
   только чтение (мост блокирует запись). CliBridge добавляет флаги окна только командам,
   у которых они есть (перечень в T2/2b; у `validate --all`, `types list`, `tags list`,
-  `plan portfolio` флагов нет — BUG-097); выдачи с `result.groups` рендерятся по проектам;
+  `plan portfolio` флагов нет — [[bug-scope-flags-inconsistent]]); выдачи с `result.groups` рендерятся по проектам;
   закрытые проекты не читаются (`project.out_of_scope`); `core` — только с явным фокусом.
 - **D14 Сохранение редактора.** ✅ Решено (ресёрч, 2026-12-07): полного «записать контент»
   у CLI нет (и не нужно — P6/P11): save = дифф → patch-ops `docs edit --patch-file`
   (строки с `expect`, `insert_after`, `replace_section`); записи — metadata-патч
   `records edit`; создание — `docs new`/`records create`. Двухфазность — через
   `--save-plan` (вне датасета) → `plan apply --plan-file` (применяется ровно показанное,
-  CAS бесплатно, DESIGN-Q02/вариант «б»); токен панели = путь к сохранённому плану.
+  CAS бесплатно, [[design-q-review-first-cost]]/вариант «б»); токен панели = путь к сохранённому плану.
 - **D15 `ui`-метаданные типов.** ✅ Решено (ресёрч 2026-12-07: AFTER web-ui FR-3.6;
   в демо 0/39 типов с `ui`): `/api/types` прокидывает `ui` (цвет/иконка/вид) из
   дескрипторов, когда поле задано; builtins (граф, аккордеон, бейджи) используют их,
@@ -1142,7 +1142,7 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 - **D16 Рендер-политика (P15/AFTER).** ✅ Решено (ресёрч 2026-12-07): `next_actions` —
   только кликабельные подсказки (заполняют форму/терминал пульта), без auto-execution;
   чтения по умолчанию bounded (`--budget`), полное чтение — явно; `guidance.items` при
-  ошибках рендерится с кликабельными ссылками (ADR-0007); exit-коды CLI маппятся на
+  ошибках рендерится с кликабельными ссылками ([[adr-guidance-p15]]); exit-коды CLI маппятся на
   поведение UI (2 — ошибка вызова, 3 — данные, 4 — сменить окно, 5 — пересоздать preview,
   6 — предложить `index rebuild --apply`).
 
@@ -1175,8 +1175,8 @@ document.save/record.save/revert нет — это ops вкладок editor/rec
 `docs read --id --fields` · `relations graph --from --depth` · `log --path` · `show --path` ·
 `diff --path` · `docs flow render --id` · `types list --kind` · `queues read --id` (честный
 `queue.not_found` на отсутствующем) · `skills tree` · `stale` · `validate --all` ·
-`index status` (corpus_digest для кэша). Гвард BUG-086 (сверка `meta.command`) подтверждён
-аудитом CLI; CAS-механика preview→apply подтверждена (BUG-090 карта, GT-батарея).
+`index status` (corpus_digest для кэша). Гвард [[bug-migrate-flat-term-schema-glossary-path]] (сверка `meta.command`) подтверждён
+аудитом CLI; CAS-механика preview→apply подтверждена ([[bug-skills-tree-project-layers-depth]] карта, GT-батарея).
 
 ### 10.3. Матрица среды реализации (эта песочница)
 
@@ -1221,7 +1221,7 @@ CLI, DESIGN-вопросов не осталось (D1–D7 решены/при�
 | W3 | T3 | TabManifest, Controller (manifest/rpc/meta/types), engine (manifest/slots/ajax/builtins), topbar (селектор проекта D13, прогресс), accordion (D9), `tabs/` стартовые папки, `tab.header` (D10) | drop-in приёмка шага 6 T3; «все doc_type из types list»; layout по D1/D2 |
 | W4 | T4 | overview.js, editor.js (D14: patch-ops + `--save-plan`→`plan apply`), bounded read (D16), readonly-виды | сквозной сценарий §1.3 в браузере; CAS-конфликт честен |
 | W5 | T5 | vendor vis-network (npm-тарбол), graph.js, `/api/relations/graph`, цвета из `ui`/палитры (D15), лимит ≤300 | приёмка шага 4 T5; 60fps на 300 узлах |
-| W6 | T6 | history.js (log/show/diff/revert через rpc-ops), предупреждения BUG-093/100 | откат возвращает байты (sha256 через `show`) |
+| W6 | T6 | history.js (log/show/diff/revert через rpc-ops), предупреждения [[bug-move-rewrites-source-provenance]], [[bug-next-actions-drop-project-scope]] | откат возвращает байты (sha256 через `show`) |
 | W7 | T7 | inspector.js + `tab.inspector`, агрегат `/api/inspector`, drop-in демо второй правой вкладки | GT-сценарий `term:data-root`; next_actions не исполняются сами |
 | W8 | T8 | output.js/diagnostics.js/terminal.js, кольцевой журнал `panel.calls`, manifest.errors в «Диагностиках» | CAS-конфликт виден во «Выводе»; нижняя панель между левой и правой |
 | W9 | T10 | gen-descriptors.py + 108 дескрипторов (курирование описаний), command.js, `/api/exec` (только read), секция «Команды» аккордеона, терминал с подсветкой и историей | приёмка шага 6 T10; `panel.mutator_forbidden` на мутаторе |
@@ -1242,7 +1242,7 @@ python-тесты панели зелёные; pytest/coverage репозито�
 | A3 | W3 вкладки/аккордеон (T3) | done | да | 23 вкладки, top/left/center/right/bottom; T3.4 ajax — реально (прогресс/история/отмена); T3.5 аккордеон — в #206 отмечен преждевременно, доделан в #212 (поправка честная) |
 | A4 | W4 обзор/редактор (T4) | done | **нет — 3 бага** | apply мутаций против живого CLI падал: (а) CLI не принимает `--if-hash` с `--save-plan` → CAS на панель (`panel.hash_mismatch`); (б) мост требовал meta.command «plan apply», а план возвращает повторённую команду → panel.mismatch 502 — **редактор не мог сохранить**; (в) патч-файл умирал до apply. Починено, полный цикл живьём (сохранение + delete-ops + откат) |
 | A5 | W5 граф (T5) | done | **нет — вендор** | `vendor/vis-network.min.js` не существовал — import 404, вечный fallback. Вендорен vis-network@10.1.5 ESM; rpc живьём 89 узлов/100 рёбер; фильтры/глубина работают |
-| A6 | W6 история (T6) | done | да | лента/show/diff/revert; BUG-100 предупреждение; выбор сущности фильтрует |
+| A6 | W6 история (T6) | done | да | лента/show/diff/revert; [[bug-next-actions-drop-project-scope]] предупреждение; выбор сущности фильтрует |
 | A7 | W7 инспектор (T7) | done | да | next_actions честные (emit, без авто-исполнения — D16); argv-форма теперь читаемая |
 | A8 | W8 вывод/диагностики/терминал (T8) | done | да | кольцевой журнал panel.calls, manifest.errors, fresh-статусы (PR #211) |
 | A9 | W9 дескрипторы/команды (T10) | done | да | 108 дескрипторов, форма в аккордеоне, терминал с историей |

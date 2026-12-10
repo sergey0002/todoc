@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/write.py",
     "loc": 798,
-    "sha256": "sha256:ecbfb100d2e1f3151a118a458265e0ba86d98f217f36739ee1e3fc8dabc34995",
+    "sha256": "sha256:9ae0a236fcf288d6d14bd72749f85d7ac5d358003a428a9b461a11d52e56d73b",
     "public_symbols": [
       "apply_edit_ops",
       "apply_fix",
@@ -73,7 +73,7 @@
   ],
   "gotchas": [
     "Существующая цель — `docs.target_exists` (exit 5); небезопасный путь — `docs.unsafe_path`.",
-    "Поле CAS-хэша называется по-разному в разных командах (BUG-107)."
+    "Поле CAS-хэша называется по-разному в разных командах (bug-if-hash-token-differs-per-command)."
   ],
   "relations": [
     {

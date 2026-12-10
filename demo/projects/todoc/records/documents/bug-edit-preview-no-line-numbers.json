@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-edit-preview-no-line-numbers",
+  "entity_type": "document",
+  "title": "bug-edit-preview-no-line-numbers: docs edit --preview не показывает нумерацию результата",
+  "source_path": "projects/todoc/bugs/archive/bug-edit-preview-no-line-numbers.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-26"
+  ],
+  "relations": [],
+  "agent_impact": [
+    "friction"
+  ],
+  "tokens_extra_est": 800
+}

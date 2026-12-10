@@ -5,15 +5,14 @@
 
 Файлы — источник истины. Индекс и кэш — производные и пересобираемые.
 
-<!-- counters:begin (tools/gen_code_docs.py counters) -->
 | Показатель | Значение |
 |---|---|
-| Команд CLI | 108 листовых (38 команд и групп верхнего уровня); справочник — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
+| CLI | справочник команд — [`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |
 | Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |
-| Тестов | 3420 (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |
+| Тесты | гейт CI: покрытие строк и ветвей `src/todoc` — 100% |
 | Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |
-| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — 2076 (+ 74 в `.todocignore`), записей — 1410; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-<!-- counters:end -->
+| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md) |
+| Числа (команды, тесты, документы, записи, типы) | [`counters.generated.md`](demo/projects/todoc/state/counters.generated.md) — пишет `tools/gen_code_docs.py counters` |
 
 ## Установка
 

@@ -15,7 +15,7 @@ tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
 Сводное архитектурное описание движка и CLI `todoc` (`src/todoc`) по шаблону arc42 с
 диаграммами C4. Подробности по слоям — в [02. Архитектура CLI](../state/02-cli-architecture.md),
 хранилище — в [09. Хранилище](../state/09-storage-and-index.md), решения — в
-[ADR](../adr/0001-files-are-truth.md), поведение подсистем — в 14 спеках `specs/`.
+[ADR](../adr/adr-files-are-truth.md), поведение подсистем — в 14 спеках `specs/`.
 
 | arc42 | Раздел этого документа |
 |---|---|
@@ -55,10 +55,10 @@ tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
 - Python ≥ 3.11, локальная установка (`pip install -e .`), без сервера и демона.
 - Зависимости ядра: `click`, `jsonschema`, `markdown-it-py`, `pathspec` и пакет
   `skill-manager` (из `packages/skill-manager` до первого релиза).
-- Офлайн по умолчанию: ни сканирование, ни поиск, ни валидация не ходят в сеть (ADR-0005).
+- Офлайн по умолчанию: ни сканирование, ни поиск, ни валидация не ходят в сеть ([[adr-offline-deterministic-core]]).
 - Исполняемый код — только из установленного пакета; DATA_ROOT — недоверенные данные
   (типы и запросы — JSON, P3, P10).
-- Гейты качества локальные, CI нет (ADR-0006): `validate`, `linkcheck`, полный pytest,
+- Гейты качества локальные, CI нет ([[adr-no-ci]]): `validate`, `linkcheck`, полный pytest,
   покрытие 100 % строк и ветвей `src/todoc`.
 - Совместимость с Obsidian: `.md` + YAML front matter + относительные ссылки (P14).
 
@@ -96,14 +96,14 @@ C4Context
 
 ## Стратегия решения
 
-- **Source-native** вместо базы данных: индекс, кэш и граф выводятся из файлов (ADR-0001).
+- **Source-native** вместо базы данных: индекс, кэш и граф выводятся из файлов ([[adr-files-are-truth]]).
 - **CLI-first**: один контракт для всех транспортов; SDK и будущие адаптеры — тонкие слои
-  над теми же use-case функциями (ADR-0002).
-- **Review-first + CAS** для каждой записи (ADR-0003); многофайловые операции —
+  над теми же use-case функциями ([[adr-cli-first]]).
+- **Review-first + CAS** для каждой записи ([[adr-review-first-cas]]); многофайловые операции —
   транзакции с откатом.
-- **Append-only журнал** со снимками «до» для отката без git (ADR-0004).
+- **Append-only журнал** со снимками «до» для отката без git ([[adr-append-only-history]]).
 - **Декларативные типы**: правила, схемы, шаблоны и промпты — данные в `.todoc/`.
-- **Стабильные коды + каталог подсказок** вместо текстов в коде (ADR-0007).
+- **Стабильные коды + каталог подсказок** вместо текстов в коде ([[adr-guidance-p15]]).
 - **Порты для хранилища** (индекс, кэш, история) и composition root — замена реализаций
   без изменения use-case.
 
@@ -116,7 +116,7 @@ C4Container
   title todoc — контейнеры
   Person(agent, "Агент или пользователь")
   System_Boundary(b, "todoc") {
-    Container(cli, "CLI", "Python, Click", "cli.py: 108 листовых команд, разбор флагов, коды выхода")
+    Container(cli, "CLI", "Python, Click", "cli.py: листовые команды, разбор флагов, коды выхода")
     Container(sdk, "Python SDK", "todoc.sdk", "Сессии readonly/readwrite, пакетные планы")
     Container(engine, "Движок", "application/ + domain/ + typing_system/", "Use-case: чтение, поиск, запись, история, очереди, проекты")
     Container(output, "Вывод", "output/", "Конверт v2, представления, guidance")
@@ -287,25 +287,25 @@ DATA_ROOT — любая локальная папка; служебные да�
 
 | ADR | Решение |
 |---|---|
-| [0001](../adr/0001-files-are-truth.md) | Файлы — истина, индекс производный |
-| [0002](../adr/0002-cli-first.md) | CLI-first контракт без демона |
-| [0003](../adr/0003-review-first-cas.md) | Review-first запись с CAS |
-| [0004](../adr/0004-append-only-history.md) | Append-only журнал истории со снимками «до» |
-| [0005](../adr/0005-offline-deterministic-core.md) | Офлайн и детерминированное ядро |
-| [0006](../adr/0006-no-ci.md) | Гейты локально, без CI |
-| [0007](../adr/0007-guidance-p15.md) | Самодокументируемые ошибки: guidance по стабильным кодам |
-| [0008](../adr/0008-no-lsp.md) | Не подключать LSP-сервер |
-| [0009](../adr/0009-record-schemas.md) | Валидация записей по JSON Schema 2020-12 |
-| [0010](../adr/0010-strict-json.md) | Строгий JSON |
-| [0011](../adr/0011-token-links.md) | Ссылки и заголовки — из токенов парсера |
-| [0012](../adr/0012-mvp-scope.md) | Узкий MVP |
-| [0013](../adr/0013-demo-dataset.md) | Демо-датасет как живой пример |
-| [0014](../adr/0014-portability.md) | Портабельность — отдельный критерий |
-| [0015](../adr/0015-status-basis.md) | Основание терминального статуса — предупреждение |
-| [0016](../adr/0016-save-plan.md) | Сохранённый предпросмотр для применения |
-| [0017](../adr/0017-thin-cli-transport.md) | Тонкий CLI-транспорт, логика в `application/` |
-| [0018](../adr/0018-deprecated-synonyms.md) | Устаревшие формы CLI — канон и синоним с предупреждением |
-| [0019](../adr/0019-python-sdk-plane.md) | Python SDK — аддитивная плоскость |
+| [0001](../adr/adr-files-are-truth.md) | Файлы — истина, индекс производный |
+| [0002](../adr/adr-cli-first.md) | CLI-first контракт без демона |
+| [0003](../adr/adr-review-first-cas.md) | Review-first запись с CAS |
+| [0004](../adr/adr-append-only-history.md) | Append-only журнал истории со снимками «до» |
+| [0005](../adr/adr-offline-deterministic-core.md) | Офлайн и детерминированное ядро |
+| [0006](../adr/adr-no-ci.md) | Гейты локально, без CI |
+| [0007](../adr/adr-guidance-p15.md) | Самодокументируемые ошибки: guidance по стабильным кодам |
+| [0008](../adr/adr-no-lsp.md) | Не подключать LSP-сервер |
+| [0009](../adr/adr-record-schemas.md) | Валидация записей по JSON Schema 2020-12 |
+| [0010](../adr/adr-strict-json.md) | Строгий JSON |
+| [0011](../adr/adr-token-links.md) | Ссылки и заголовки — из токенов парсера |
+| [0012](../adr/adr-mvp-scope.md) | Узкий MVP |
+| [0013](../adr/adr-demo-dataset.md) | Демо-датасет как живой пример |
+| [0014](../adr/adr-portability.md) | Портабельность — отдельный критерий |
+| [0015](../adr/adr-status-basis.md) | Основание терминального статуса — предупреждение |
+| [0016](../adr/adr-save-plan.md) | Сохранённый предпросмотр для применения |
+| [0017](../adr/adr-thin-cli-transport.md) | Тонкий CLI-транспорт, логика в `application/` |
+| [0018](../adr/adr-deprecated-synonyms.md) | Устаревшие формы CLI — канон и синоним с предупреждением |
+| [0019](../adr/adr-python-sdk-plane.md) | Python SDK — аддитивная плоскость |
 
 ## Сценарии качества
 
@@ -331,8 +331,8 @@ DATA_ROOT — любая локальная папка; служебные да�
   [02](../state/02-cli-architecture.md) — целевая, тест закрепляет только границу хранилища.
 - **Размер `cli.py`** (~6800 строк) — правило «только Click и делегирование» держит
   логику в `application/`, но файл трудно читать.
-- **Флаги окна проектов** есть не у всех команд чтения — BUG-097.
-- **Разные имена поля хэша** у пишущих команд — BUG-107.
+- **Флаги окна проектов** есть не у всех команд чтения — [[bug-scope-flags-inconsistent]].
+- **Разные имена поля хэша** у пишущих команд — [[bug-if-hash-token-differs-per-command]].
 - Открытые баг-репорты перечислены в [HOME проекта](../HOME.md); известные проблемы —
   [11. Известные проблемы](../state/11-known-issues.md).
 
@@ -355,6 +355,6 @@ DATA_ROOT — любая локальная папка; служебные да�
 
 - [Архитектура: слои и адаптеры](system-architecture.md), [модель данных](data-model.md)
 - [02. Архитектура CLI](../state/02-cli-architecture.md), [09. Хранилище](../state/09-storage-and-index.md)
-- [Конституция](../constitution/constitution.md), [ADR](../adr/0001-files-are-truth.md)
+- [Конституция](../constitution/constitution.md), [ADR](../adr/adr-files-are-truth.md)
 - [План документации кода](../plan/code-documentation-sdd.md)
 - [Справочник CLI](../references/cli/docs.md) (по группе на файл), [справочник диагностик](../references/diagnostics.md)

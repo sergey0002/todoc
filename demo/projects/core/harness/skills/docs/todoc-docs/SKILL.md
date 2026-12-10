@@ -3,7 +3,7 @@ id: doc:skill-todoc-docs
 title: "Скил: поиск и чтение KB датасета через CLI"
 doc_type: agent_skill
 lang: ru
-updated: 2026-12-07
+updated: 2026-12-09
 name: todoc-docs
 description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB, listing documents by type/status, or turning a growing document into its own folder (todoc folderize)."
 created: 2026-11-26
@@ -47,7 +47,7 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 - Не читай файлы напрямую, если есть CLI-проекция: CLI даёт bounded + метаданные; прямой cat — только когда CLI-пути нет.
 - `docs search` отдаёт `status`/`doc_type` в проекции; для полного обзора по
   статусу всё равно используй `docs list` (пагинация, `--status`, `--origin`).
-- `records list --entity-type <doc_type>` даёт `query.namespace_mismatch` (BUG-020 исправлен), а не пустой `ok`; для документов используй `docs list`.
+- `records list --entity-type <doc_type>` даёт `query.namespace_mismatch` ([[bug-records-list-wrong-namespace]] исправлен), а не пустой `ok`; для документов используй `docs list`.
 - `docs list` без `--origin` смешивает md-документы и JSON-зеркала `records/documents/`:
   `--origin document` оставляет md, `--status-missing` показывает вторые; в ответе
   всегда указывай, что считал.
@@ -65,4 +65,4 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
 - Уже загруженный подходящий скил повторно не выбирай. Полноту чтения проверяй по области, источникам и truncated/cursor; обратное чтение нужно после записи. Соблюдай действующие правила сессии; не создавай рекурсивную цепочку проверок read через read.
 - Для списка статусов не считай технический status=ok признаком завершения; отсутствующий fm status показывай отдельно. По возможности бери метаданные одним обзором, тела — только для недостающего содержания.
 - Обзор и фильтры описаны в [сводке выпуска](../../../../../todoc/reports/unified-cli-release.md) и [справочнике CLI](../../../../../todoc/state/03-cli-reference.md).
-- При ограничении BUG-022 ссылайся на существующий отчёт и план; не создавай дублирующий баг или параллельный план. Число вызовов, байты и приблизительную оценку токенов различай.
+- При ограничении [[bug-no-type-overview-query]] ссылайся на существующий отчёт и план; не создавай дублирующий баг или параллельный план. Число вызовов, байты и приблизительную оценку токенов различай.

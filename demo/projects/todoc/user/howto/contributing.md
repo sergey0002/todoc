@@ -4,7 +4,7 @@ title: "Внести изменение в todoc: гейты, тесты, баг
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["developer", "agent"]
 tags: ["howto", "docs", "user-docs", "contributing", "testing", "quality"]
@@ -15,7 +15,7 @@ tags: ["howto", "docs", "user-docs", "contributing", "testing", "quality"]
 ## Задача
 
 Изменить код `src/todoc` или данные демо так, чтобы изменение прошло локальные гейты
-проекта (CI нет — [ADR-0006](../../adr/0006-no-ci.md)), не сломало контракт CLI и оставило
+проекта (CI нет — [adr-no-ci](../../adr/adr-no-ci.md)), не сломало контракт CLI и оставило
 документацию кода в согласии с фактами.
 
 ## Рецепт
@@ -35,7 +35,7 @@ python3 -m venv .venv
    адаптер, подключение только в `composition.py`. Application-слой не импортирует адаптеры
    хранилища — это проверяет архитектурный тест в `tests/unit/test_storage_contracts.py`.
    Новая ситуация отказа — новый стабильный `code` и подсказка в
-   `src/todoc/data/guidance/ru.json`, а не текст в коде ([ADR-0007](../../adr/0007-guidance-p15.md)).
+   `src/todoc/data/guidance/ru.json`, а не текст в коде ([adr-guidance-p15](../../adr/adr-guidance-p15.md)).
 
 3. **Тест первым.** Падающий тест рядом с подсистемой: `tests/unit/` (use-case),
    `tests/cli/` (конверт и коды выхода), `tests/integration/` (демо, многошаговые сценарии).
@@ -58,7 +58,7 @@ env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
 env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
   .venv/bin/python tools/gen_code_docs.py all        # факты + витрины references/
 env PYTHONPATH=src:packages/skill-manager/src:packages/session-mining/src \
-  .venv/bin/python tools/gen_code_docs.py counters   # счётчики HOME/README
+  .venv/bin/python tools/gen_code_docs.py counters   # state/counters.generated.md
 tools/todoc stale --root demo --project todoc       # проза, устаревшая из-за кода
 ```
 
@@ -78,7 +78,7 @@ tools/todoc stale --root demo --project todoc       # проза, устарев
 
 8. **Именование.** Заголовок — на русском в `title`; файл — латиница, kebab-case
    (`docs new --path <папка>/<english-slug>.md`); id новых типов — `snake_case` из 1–2 слов.
-   Коммиты — Conventional Commits (`fix(project): … (BUG-087)`, `docs(todoc): …`).
+   Коммиты — Conventional Commits (`fix(project): … (bug-project-init-flat-layout-hides-corpus)`, `docs(todoc): …`).
 
 ## Проверка
 

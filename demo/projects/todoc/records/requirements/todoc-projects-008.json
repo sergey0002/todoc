@@ -11,7 +11,7 @@
   "source_anchor": "requirement-req-008-подсказки-сохраняют-окно",
   "statement": "Система SHALL дописывать флаги окна вызова (`--project`, `--projects`, `--all-projects`, `--no-core`) в каждую подсказку `next_actions` с командой `todoc …`, которая принимает эти флаги и не задаёт своих; справочные argv (`--help`, `--fields-help`) не меняются.",
   "acceptance": [
-    "`tests/unit/test_scope_next_actions.py` (BUG-100)."
+    "`tests/unit/test_scope_next_actions.py` (bug-next-actions-drop-project-scope)."
   ],
   "relations": [
     {

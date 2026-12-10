@@ -39,7 +39,7 @@ derived_from: ["projects/todoc/records/code_modules/application-move-rewrite.jso
 
 - Меняются только затронутые строки; остальной текст сохраняется дословно.
 - Неоднозначные wikilinks не переписываются молча — предупреждение `move.wikilink_ambiguous`.
-- Короткая вики-ссылка без расширения с одним Markdown-кандидатом и записью-двойником `records/documents/<stem>.json` ведёт на документ (`prefer_markdown`, BUG-127); отказ `move.wikilink_ambiguous` называет файл, ссылку и кандидатов.
+- Короткая вики-ссылка без расширения с одним Markdown-кандидатом и записью-двойником `records/documents/<stem>.json` ведёт на документ (`prefer_markdown`, [[bug-docs-move-wikilink-ambiguous-record-twin]]); отказ `move.wikilink_ambiguous` называет файл, ссылку и кандидатов.
 
 ## Подводные камни
 

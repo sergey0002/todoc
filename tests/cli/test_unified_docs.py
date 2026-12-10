@@ -87,7 +87,7 @@ def test_tree_depth_and_scope(root, sample_md):
 
 
 def test_tree_tag_filters_keep_matches_and_their_folders(root):
-    # Сводный план «обзор статусов, каталог тегов, перепривязка якорей», Задача 7 (BUG-056, D8).
+    # Сводный план «обзор статусов, каталог тегов, перепривязка якорей», Задача 7 (bug-no-tag-listing-or-record-filter, D8).
     def doc(path: str, tags: list[str]) -> None:
         file = root / path
         file.parent.mkdir(parents=True, exist_ok=True)
@@ -774,7 +774,7 @@ def test_docs_list_status_accepts_pipe_and_repeated_flags(root):
 
 
 def test_docs_list_status_not_keeps_missing_and_filters_before_limit(root):
-    # Сводный план, Задача 2 (BUG-069): ∉ набора, документы без статуса входят;
+    # Сводный план, Задача 2 (bug-no-plans-ideas-implementation-overview): ∉ набора, документы без статуса входят;
     # фильтр до среза, курсор продолжает ту же выборку.
     _fixture(root)
     code, first = _list(root, "--status-not", "done", "--fields", "id,status", "--limit", "1")

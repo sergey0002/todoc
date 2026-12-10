@@ -113,7 +113,13 @@ from todoc.application.validator import (_basename_index, is_skill_source, _chec
 from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, MirrorRecordError,
                                     TagTarget, plan_tag_write, plan_tags, resolve_tag_target, tag_catalog)
 from todoc.application.sync import sync_files
-from todoc.application.write import (apply_undo_relation, apply_write_plan,
+from todoc.application.identity import DUPLICATE_OF_FIELD, find_identifier, identifier_value, identity_specs
+from todoc.application.dedupe import (DEFAULT_LIMIT as DEDUPE_LIMIT, DEFAULT_MIN_SCORE as DEDUPE_MIN_SCORE,
+                                      candidates as dedupe_candidates, fingerprint as dedupe_fingerprint,
+                                      merge_note as dedupe_merge_note)
+from todoc.application.move_rewrite import rewrite_links, set_metadata, wikilink_indexes
+from todoc.domain.identity import IdentitySpec, slug_problem
+from todoc.application.write import (apply_undo_relation, apply_write_plan, bump_front_matter_updated,
                                      create_record_plan, execute_metadata_patch,
                                      load_input_record, load_patch_file, plan_document_creation,
                                      plan_edit_ops, plan_undo_relation, rel_todoc,
@@ -229,7 +235,7 @@ _HELP_ARGV_FLAGS = frozenset({"--help", "--fields-help"})
 
 
 def _scope_argv(flags: dict[str, Any]) -> list[str]:
-    """Scope flags of the current call as argv (BUG-100: next_actions keep the window)."""
+    """Scope flags of the current call as argv (bug-next-actions-drop-project-scope: next_actions keep the window)."""
     argv: list[str] = []
     if flags.get("scope_project"):
         argv += ["--project", flags["scope_project"]]
@@ -1038,7 +1044,7 @@ def skills_import(roots: tuple[str, ...], src_dir: str, skill_filter: str | None
     _check_action_flags(dry_run or adopt, apply_)
     ctx = _single_context(roots, "skills")
     if vault is None:
-        # BUG-106: in the projects layout `skills tree` reads projects/<slug>/harness/skills —
+        # bug-skills-import-default-vault-ignores-projects: in the projects layout `skills tree` reads projects/<slug>/harness/skills —
         # a root `skills/` vault would hide the imported skill.
         vault = project_vault(CORE_PROJECT) if dataset_layout(ctx.root) == "projects" else "skills"
     plan = plan_import(ctx, src_dir=src_dir, skill_filter=skill_filter, section=section,
@@ -1100,7 +1106,7 @@ def sync_cmd(roots: tuple[str, ...], output: str, out_file: str | None, no_input
     if res["guidance"] is not None:
         envelope.guidance["items"].append(res["guidance"])
     elif not apply_ and any(item["status"] in ("synced", "deleted") for item in res["synced"]):
-        # BUG-088: a preview that would write must say so and offer the --apply command.
+        # bug-sync-preview-default-agents-md: a preview that would write must say so and offer the --apply command.
         envelope.guidance = guidance_for(res["diagnostics"], codes=("sync.preview_only",))
         argv = _root_argv(roots) + ["sync", "--apply"]
         argv += ["--dirty"] if dirty else []
@@ -1142,7 +1148,7 @@ def stale(roots: tuple[str, ...], output: str, no_input: bool, path: str | None,
           if_hash: str | None, expected_hash: str | None, anchor_targets: tuple[str, ...],
           section: str | None, reanchor_path: str | None, only_dep: str | None,
           git_range: str | None) -> None:
-    """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011)."""
+    """Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (bug-derived-from-drift-reanchoring)."""
     _check_action_flags(preview, apply_ack)
     if sum(map(bool, (ack_path, anchor_targets, reanchor_path, git_range))) > 1:
         raise TodocError("--ack, --anchor, --reanchor and --git-range are mutually exclusive.",
@@ -2179,6 +2185,9 @@ def docs(ctx: click.Context) -> None:
 @click.option("--title", required=True)
 @click.option("--dir", "dir_", default="inbox")
 @click.option("--path", "path_", default=None, help="Явный относительный путь вместо --dir + slug.")
+@click.option("--slug", "slug_", default=None,
+              help="Имя файла без .md (латиница, цифры, дефисы). Обязателен для типа с identity: "
+                   "путь <dir>/<префикс><slug>.md, занятый идентификатор — ошибка identity.taken.")
 @click.option("--doc-type", "doc_type", default=None, help="Тип документа: шаблон и структура из папки типа.")
 @click.option("--type", "doc_type_deprecated", default=None, deprecated=True, help="Deprecated: use --doc-type.")
 @click.option("--template", default=None, help="Тип документа или путь к файлу шаблона.")
@@ -2188,18 +2197,26 @@ def docs(ctx: click.Context) -> None:
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--if-plan-hash", deprecated=True, help="Deprecated: use --if-hash.")
 def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, dir_: str, path_: str | None,
-             doc_type: str | None, doc_type_deprecated: str | None, template: str | None, attributes_file: str | None,
-             preview: bool, apply_: bool, if_hash: str | None, if_plan_hash: str | None) -> None:
+             slug_: str | None, doc_type: str | None, doc_type_deprecated: str | None, template: str | None,
+             attributes_file: str | None, preview: bool, apply_: bool, if_hash: str | None,
+             if_plan_hash: str | None) -> None:
     """Create a document from its type's starter template (create-only, no-overwrite)."""
     doc_type = _type_precondition(doc_type, doc_type_deprecated)
     _check_action_flags(preview, apply_)
+    if slug_ is not None and path_ is not None:
+        raise click.UsageError("--slug and --path are mutually exclusive: the path already names the file.")
     ctx = _single_context(roots, "docs")
-    slug = slugify(title)
+    type_for_name = doc_type or (template if template in ctx.registry_types.doc_types else None)
+    spec = (IdentitySpec.from_descriptor(type_for_name, ctx.registry_types.doc_types[type_for_name])
+            if type_for_name in ctx.registry_types.doc_types else None)
+    slug = _new_document_slug(spec, slug_, title, has_path=path_ is not None)
     rel = path_ or f"{dir_.strip('/')}/{slug}.md"
     project_scope = _scope(ctx)
     if project_scope.layout == "projects":  # задача 13: путь относительно фокус-проекта
         rel = resolve_new_path(project_scope, PurePosixPath(rel).as_posix())
         check_write_paths([rel])  # и в превью: план, который нельзя применить, не выдаётся
+    if spec is not None:
+        slug = _check_identity_free(ctx, spec, rel)
 
     def content() -> tuple[str | None, str | None, Any, dict[str, Any], bool]:
         type_id, template_text, source = resolve_document_template(ctx.root, ctx.registry_types.doc_types, doc_type,
@@ -2210,6 +2227,39 @@ def docs_new(roots: tuple[str, ...], output: str, no_input: bool, title: str, di
 
     _create_document(ctx, roots, output, rel=rel, title=title, slug=slug, content=content, apply_=apply_,
                      if_hash=_cas_precondition(if_hash, if_plan_hash))
+
+
+def _new_document_slug(spec: IdentitySpec | None, slug: str | None, title: str, *, has_path: bool) -> str:
+    """File stem of ``docs new``: ``--slug`` (with the type prefix under ``identity``), else the title slug."""
+    if slug is None:
+        if spec is not None and not has_path:
+            raise ValidationError(f"Type {spec.type_id} identifies documents by slug: pass --slug "
+                                  f"(file name {spec.prefixes[0]}<slug>.md, English gist, no number).",
+                                  "identity.slug_required")
+        return slugify(title)
+    name = spec.name_for(slug) if spec is not None else slug
+    problem = slug_problem(spec.split(name + ".md")[1] if spec is not None else name)
+    if problem is not None:
+        raise ValidationError(f"Invalid --slug {slug!r}: {problem}.", "identity.slug_invalid")
+    return name
+
+
+def _check_identity_free(ctx: DatasetContext, spec: IdentitySpec, rel: str) -> str:
+    """Refuse a malformed or taken identifier before any plan: an existing file is the likely duplicate."""
+    prefix, slug = spec.split(rel)
+    if prefix is None:
+        raise ValidationError(f"File name {PurePosixPath(rel).name!r} has no {spec.type_id} prefix "
+                              f"({', '.join(spec.prefixes)}).", "identity.prefix_missing")
+    problem = slug_problem(slug)
+    if problem is not None:
+        raise ValidationError(f"Invalid slug {slug!r}: {problem}.", "identity.slug_invalid")
+    documents = [(item["path"], item.get("doc_type") or "") for item in ctx.ensure_index()["documents"]
+                 if item.get("format") == spec.format]
+    taken = find_identifier({spec.type_id: spec}, documents, spec.type_id, spec.identifier(rel), rel)
+    if taken:
+        raise ConflictError(f"Identifier {spec.identifier(rel)!r} is taken: {', '.join(taken)}. "
+                            "Same issue? Extend that document instead of filing a new one.", "identity.taken")
+    return spec.identifier(rel)
 
 
 def _create_document(ctx: DatasetContext, roots: tuple[str, ...], output: str, *, rel: str, title: str, slug: str,
@@ -2989,6 +3039,177 @@ def docs_links(roots: tuple[str, ...], output: str, no_input: bool, limit: int, 
     emit(Envelope.collection(meta, [project_fields(item, fields) for item in selected]), output)
 
 
+@docs.command("dedupe", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json")
+@click.option("--no-input", is_flag=True)
+@click.option("--doc-type", "doc_type", default="bug_report", show_default=True,
+              help="Type of the documents to compare.")
+@click.option("--id", "focus_id", help="Only pairs with this document (e.g. a report just filed).")
+@click.option("--min-score", type=click.FloatRange(0.0, 1.0), default=DEDUPE_MIN_SCORE, show_default=True)
+@click.option("--limit", type=click.IntRange(1, 1000), default=DEDUPE_LIMIT, show_default=True)
+@click.option("--within", default=".")
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="all", show_default=True,
+              help="Archive visibility scope: duplicates are often already archived.")
+@click.option("--cursor")
+@click.option("--fields", "include")
+@click.option("--exclude-fields", "exclude")
+def docs_dedupe(roots: tuple[str, ...], output: str, no_input: bool, doc_type: str, focus_id: str | None,
+                min_score: float, limit: int, within: str, archive_scope: str, cursor: str | None,
+                include: str | None, exclude: str | None) -> None:
+    """Rank likely duplicate pairs by steps, codes, component and wording (read-only)."""
+    meta = _collection_meta("docs dedupe")
+    try:
+        ctx = _single_context(roots, "docs")
+        scope = normalize_scope(within)
+        meta["scope"] = {"dataset_id": ctx.dataset_id, "within": scope, "doc_type": doc_type,
+                         "archive_scope": archive_scope}
+        fields = selected_fields(("score", "a", "b", "a_path", "b_path", "a_title", "b_title", "shared"),
+                                 include, exclude, structural=("a", "b"))
+        payload = ctx.read_index(sections=("folders",))
+        if failures := document_read_failures(payload, scope):
+            emit(Envelope.collection(meta, [], diagnostics=failures), output)
+            raise click.exceptions.Exit(EXIT_INCOMPLETE)
+        folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+        spec = identity_specs(ctx.registry_types.doc_types).get(doc_type)
+        prints = []
+        for doc in matching_documents(payload["documents"], scope, (doc_type,), "markdown"):
+            if not matches_scope(is_archived_path(doc["path"], folder_types), archive_scope):
+                continue
+            attrs = {**(doc.get("attributes") or {}), "title": doc.get("title") or ""}
+            text = read_verified_text(ctx.root, doc["path"], doc["hash"])
+            prints.append(dedupe_fingerprint(doc["document_id"], doc["path"], text, attrs,
+                                             identifier=spec.identifier(doc["path"]) if spec else "",
+                                             duplicate_of=identifier_value(attrs.get(DUPLICATE_OF_FIELD))))
+        if focus_id is not None and focus_id not in {p.doc_id for p in prints}:
+            raise ValidationError(f"Document {focus_id!r} is not a {doc_type} in the selected scope.",
+                                  "docs.dedupe_focus_unknown")
+        pairs = dedupe_candidates(prints, focus=focus_id, min_score=min_score)
+        selected, next_cursor = page(pairs, [2, "docs dedupe", ctx.dataset_id, payload["corpus_digest"], scope,
+                                             doc_type, focus_id, min_score, archive_scope], limit, cursor)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(pairs), compared=len(prints), returned=len(selected),
+                truncated=next_cursor is not None, next_cursor=next_cursor, min_score=min_score)
+    response = Envelope.collection(meta, [project_fields(item, fields) for item in selected])
+    if selected:
+        top = selected[0]
+        response.next_actions = [
+            {"argv": _root_argv(roots) + ["docs", "read", "--id", top["a"], "--section", "## Шаги воспроизведения"],
+             "purpose": "Сравнить шаги воспроизведения первой пары"},
+        ]
+    emit(response, output)
+
+
+@docs.command("merge-duplicate", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--keep", "keep_id", required=True, help="Canonical report (document id); usually the earlier `found`.")
+@click.option("--duplicate", "duplicate_id", required=True, help="Report that repeats it (document id).")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def docs_merge_duplicate(roots: tuple[str, ...], output: str, no_input: bool, keep_id: str, duplicate_id: str,
+                         preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Склеить дубль: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического —
+    ссылка на дубль и его шаги и доказательства, которых там нет; живые ссылки на дубль — на канонический.
+
+    План slug-ids-instead-of-numbers, задача 15. Без --apply — превью с `plan_hash`; запись —
+    `--apply --if-hash <plan_hash>`. Архивные документы и сгенерированные витрины не правятся;
+    `duplicate_of` других дублей дубля переводится на канонический (без цепочек).
+    """
+    del no_input
+    _check_action_flags(preview, apply_)
+    ctx = _single_context(roots, "docs")
+    payload = ctx.read_index(sections=("folders", "records"))
+    keep, dup = _status_document(payload, keep_id), _status_document(payload, duplicate_id)
+    spec = identity_specs(ctx.registry_types.doc_types).get(dup["doc_type"])
+    problem = ("--keep и --duplicate называют один документ" if keep_id == duplicate_id
+               else "оба документа должны быть одного вида" if keep["doc_type"] != dup["doc_type"]
+               else f"у вида {dup['doc_type']!r} нет identity.duplicate_status"
+               if spec is None or not spec.duplicate_status else None)
+    if problem is not None:
+        raise ValidationError(f"docs merge-duplicate: {problem}.", "docs.merge_duplicate_invalid")
+    keep_ref, dup_ref = spec.identifier(keep["path"]), spec.identifier(dup["path"])
+    dup_attrs = dup.get("attributes") or {}
+    if identifier_value(dup_attrs.get(DUPLICATE_OF_FIELD)) in (keep_ref, keep_id):
+        raise ValidationError(f"{duplicate_id} уже дубль {keep_ref}.", "docs.merge_duplicate_invalid")
+    descriptor = ctx.registry_types.doc_types.get(dup["doc_type"]) or {}
+    allowed = descriptor.get("allowed_statuses")
+    if isinstance(allowed, list) and allowed and spec.duplicate_status not in allowed:
+        raise ValidationError(f"Статус {spec.duplicate_status!r} не входит в allowed_statuses типа "
+                              f"{dup['doc_type']!r}", "docs.status_not_allowed")
+    texts = {doc["path"]: read_verified_text(ctx.root, doc["path"], doc["hash"]) for doc in (keep, dup)}
+    today = utc_date()
+    changed: dict[str, tuple[str, str]] = {}
+    dup_text = set_metadata(set_metadata(texts[dup["path"]], "status", spec.duplicate_status),
+                            DUPLICATE_OF_FIELD, keep_ref)
+    changed[dup["path"]] = (texts[dup["path"]], bump_front_matter_updated(dup_text, today)[0])
+    keep_text, carried = dedupe_merge_note(texts[keep["path"]], texts[dup["path"]], PurePosixPath(dup["path"]).stem,
+                                           today)
+    changed[keep["path"]] = (texts[keep["path"]], bump_front_matter_updated(keep_text, today)[0])
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    paths = {d["path"] for d in payload["documents"]}
+    records = {r["record_id"] for r in payload.get("records", [])}
+    indexes = wikilink_indexes(paths, dup["path"], keep["path"])
+    links = retargeted = 0
+    for doc in payload["documents"]:
+        path, attrs = doc["path"], doc.get("attributes") or {}
+        if path in changed or doc["format"] != "markdown" or attrs.get("generated") is True:
+            continue
+        chain = (doc["doc_type"] == dup["doc_type"]
+                 and identifier_value(attrs.get(DUPLICATE_OF_FIELD)) in (dup_ref, duplicate_id))
+        archived = is_archived_path(path, folder_types)
+        if archived and not chain:
+            continue
+        before = read_verified_text(ctx.root, path, doc["hash"])
+        after, count = (before, 0) if archived else rewrite_links(before, path, dup["path"], keep["path"], paths,
+                                                                 records, indexes=indexes)
+        if count:  # a link labelled with the old identifier keeps no stale label
+            after = after.replace(f"[{dup_ref}](", f"[{keep_ref}](")
+        if chain:
+            after = set_metadata(after, DUPLICATE_OF_FIELD, keep_ref)
+            retargeted += 1
+        if after != before:
+            links += count
+            changed[path] = (before, bump_front_matter_updated(after, today)[0])
+    plans = [WritePlan(dataset_id=ctx.dataset_id, target_path=path, new_content=after,
+                       expected_hash="sha256:" + hashlib.sha256(before.encode("utf-8")).hexdigest(),
+                       new_hash="sha256:" + hashlib.sha256(after.encode("utf-8")).hexdigest(),
+                       basis=f"docs merge-duplicate --keep {keep_id} --duplicate {duplicate_id}")
+             for path, (before, after) in changed.items()]
+    plan_hash = selection_key([ctx.dataset_id, [plan.to_dict() for plan in plans]])
+    if if_hash is not None and if_hash != plan_hash:
+        raise ConflictError("The merge-duplicate plan is stale.", "write.hash_mismatch")
+    warnings = []
+    keep_found, dup_found = str((keep.get("attributes") or {}).get("found") or ""), str(dup_attrs.get("found") or "")
+    if keep_found and dup_found and keep_found > dup_found:
+        warnings.append({"dataset_id": ctx.dataset_id, "id": stable_id(keep["path"], "docs.merge_duplicate_keep_newer"),
+                         "code": "docs.merge_duplicate_keep_newer", "severity": "warning", "path": keep["path"],
+                         "message": f"Канонический обычно — более ранний по found: {keep_ref} найден {keep_found}, "
+                                    f"{dup_ref} — {dup_found}. Поменяйте --keep и --duplicate, если это не намеренно."})
+    result = {"keep": keep_id, "duplicate": duplicate_id, "duplicate_of": keep_ref,
+              "status": spec.duplicate_status, "carried": carried, "links_rewritten": links,
+              "duplicates_retargeted": retargeted, "files": [plan.target_path for plan in plans],
+              "plan_hash": plan_hash, "applied": False}
+    if not apply_:
+        _emit_command_result(ctx, result, output, warnings or None, next_actions=[
+            {"argv": _root_argv(roots) + ["docs", "merge-duplicate", "--keep", keep_id, "--duplicate", duplicate_id,
+                                          "--apply", "--if-hash", plan_hash],
+             "purpose": "Записать склейку по этому превью"}])
+        return
+    for plan in plans:
+        apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
+    ctx.ensure_index()
+    _emit_command_result(ctx, {**result, "applied": True}, output, warnings or None, next_actions=[
+        {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
+         "purpose": "Проверить набор после склейки"}])
+
+
 @docs.command("tree", cls=UnifiedCommand)
 @disabled_options
 @click.option("--root", "roots", multiple=True)
@@ -3107,7 +3328,7 @@ def _tree_items(
     projects_layout = project_scope is not None and project_scope.layout == "projects"
 
     def in_depth(path: str, scope: str) -> bool:
-        # BUG-101: in a projects dataset the depth of the whole tree counts from each project folder.
+        # bug-docs-tree-depth-counts-from-dataset-root: in a projects dataset the depth of the whole tree counts from each project folder.
         inner = project_relative(path) if projects_layout and scope == "." else None
         return within_depth(inner, ".", depth) if inner is not None else within_depth(path, scope, depth)
 
@@ -3320,7 +3541,7 @@ def docs_status(roots: tuple[str, ...], output: str, no_input: bool, doc_ids: tu
     Документ без поля status не получает его молча — set отказ (docs.no_status_field).
     Несколько `--id` (план bmad, задача 3): validate-all-before-write — все документы и
     допустимость статуса проверяются до первой записи; ответ получает список `items`.
-    `--basis` (DESIGN-Q01) пишет основание в `status_basis`; смена статуса без него убирает
+    `--basis` (design-q-terminal-status-guard) пишет основание в `status_basis`; смена статуса без него убирает
     прежнее основание. Терминальный статус без основания у типа со `status_basis` проходит,
     но с предупреждением `status.basis_missing`.
     """
@@ -3392,7 +3613,7 @@ def _current_status(ctx: DatasetContext, doc: dict[str, Any]) -> Any:
 
 
 def _status_basis_value(basis: str | None) -> str | None:
-    """Normalized ``--basis``: one non-empty line (DESIGN-Q01)."""
+    """Normalized ``--basis``: one non-empty line (design-q-terminal-status-guard)."""
     if basis is None:
         return None
     value = basis.strip()
@@ -3407,7 +3628,7 @@ def _basis_field(basis: str | None) -> dict[str, str]:
 
 def _basis_missing(ctx: DatasetContext, path: str, value: str,
                    descriptor: dict[str, Any]) -> dict[str, Any] | None:
-    """Warning for a terminal status set without ``--basis`` (DESIGN-Q01: warn, never block)."""
+    """Warning for a terminal status set without ``--basis`` (design-q-terminal-status-guard: warn, never block)."""
     if value not in terminal_statuses(descriptor):
         return None
     return {"dataset_id": ctx.dataset_id, "id": stable_id(path, "status.basis_missing", value),
@@ -3750,7 +3971,7 @@ def records_status(roots: tuple[str, ...], output: str, no_input: bool, record_i
 
     План «скилы-взаимодействия» З2: записи иначе create-only; набор — enum статуса
     из схемы entity_type (до записи — records.status_not_allowed, файл не трогается);
-    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (DESIGN-Q01) пишет
+    атомарная запись поверх CAS-хэша, history-ревизия. `--basis` (design-q-terminal-status-guard) пишет
     `status_basis`; смена статуса без него убирает прежнее основание; терминальный статус
     без основания — предупреждение `status.basis_missing`, не отказ.
     """
@@ -5228,7 +5449,7 @@ def project_show(roots: tuple[str, ...], output: str, no_input: bool) -> None:
 @click.option("--apply", "apply_", is_flag=True)
 @click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
 @click.option("--allow-layout-switch", is_flag=True,
-              help="Allow the first project of a flat dataset to switch the layout to projects (BUG-087).")
+              help="Allow the first project of a flat dataset to switch the layout to projects (bug-project-init-flat-layout-hides-corpus).")
 def project_init(roots: tuple[str, ...], output: str, no_input: bool, slug: str, title: str | None,
                  description: str | None, preview: bool, apply_: bool, if_hash: str | None,
                  allow_layout_switch: bool) -> None:
@@ -6503,7 +6724,7 @@ def _click_error_output(ctx: click.Context | None) -> str:
 @cli.group()
 @click.pass_context
 def plan(ctx: click.Context) -> None:
-    """Plan-first mutations from a saved batch plan (DESIGN-Q02, Stage 17)."""
+    """Plan-first mutations from a saved batch plan (design-q-review-first-cost, Stage 17)."""
 
 
 @plan.command("apply", cls=UnifiedCommand)
@@ -6519,7 +6740,7 @@ def plan_apply(roots: tuple[str, ...], output: str, no_input: bool, plan_file: s
                expected_digest: str | None, idempotency_key: str | None) -> None:
     """Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
 
-    A saved preview (DESIGN-Q02, option b) replays its command line with
+    A saved preview (design-q-review-first-cost, option b) replays its command line with
     ``--apply --if-hash <hash>``: exactly the previewed change, or ``write.hash_mismatch``
     (exit 5) when the data changed since the preview.
     """
@@ -6604,7 +6825,7 @@ def _replay_saved_plan(roots: tuple[str, ...], data: dict[str, Any]) -> None:
 def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
                    phases: tuple[str, ...], include: str | None, exclude: str | None,
                    limit: int, cursor: str | None) -> None:
-    """Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069)."""
+    """Read-only overview of plans and ideas: comparable phases and plan/idea coverage (bug-no-plans-ideas-implementation-overview)."""
     meta = _collection_meta("plan portfolio")
     try:
         doc_types = split_values(types) or PORTFOLIO_TYPES
@@ -6738,7 +6959,7 @@ def _read_texts(root: Path, documents: list[dict[str, Any]]) -> dict[str, str]:
 @cli.group()
 @click.pass_context
 def tags(ctx: click.Context) -> None:
-    """Tag catalog and tag writes for documents, records and folders (BUG-056)."""
+    """Tag catalog and tag writes for documents, records and folders (bug-no-tag-listing-or-record-filter)."""
 
 
 @tags.command("list", cls=UnifiedCommand)

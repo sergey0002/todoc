@@ -4,7 +4,7 @@ title: "Скил: обзор бэклога репортов и идей"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-28
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [skill, agent-skill, backlog, reports]
 name: todoc-backlog
 description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio. Builds the list in one docs list call with --status/--fields, separates md documents from records/documents JSON mirrors, and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter."
@@ -63,13 +63,13 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 ## Pitfalls
 
 - `records list --entity-type bug_report` даёт `query.namespace_mismatch`
-  (BUG-020 исправлен), а не пустой `ok`: для документов используй `docs list`.
+  ([[bug-records-list-wrong-namespace]] исправлен), а не пустой `ok`: для документов используй `docs list`.
 - `docs search` отдаёт `status`/`doc_type`, но для обзора по статусу используй
   `docs list` (пагинация и `--origin`).
 - Не считай технический `status: ok` из `docs tree` жизненным статусом
   документа.
 - Не агрегируй статусы shell-циклом через обёртку Windows→WSL: argv молча
-  теряется (BUG-028). Один `docs list` дешевле и безопаснее.
+  теряется ([[bug-no-runtime-contract-for-windows-wsl-harness]]). Один `docs list` дешевле и безопаснее.
 - Один и тот же вопрос не перепроверяй повторным обходом: для read-only
   достаточно `complete`/`truncated`/`next_cursor`.
 

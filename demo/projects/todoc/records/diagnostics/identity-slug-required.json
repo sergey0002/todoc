@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-slug-required",
+  "entity_type": "diagnostic_code",
+  "title": "identity.slug_required",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.slug_required",
+    "family": "identity",
+    "hint": "Тип идентифицирует документы слагом (identity в type.json): передайте `--slug <суть-по-английски>` — файл получит имя `<префикс><слаг>.md`, без номера. Перед созданием поищите похожий документ: занятый слаг вернёт identity.taken.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

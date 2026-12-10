@@ -4,7 +4,7 @@ import { get, execCommand } from '../api.js';
 import { setSelection } from '../selection.js';
 
 /** Диагностики; при переданном конверте — guidance.items (кликабельные скилы/
- *  доки) и next_actions как подсказки без auto-execution (P15, ADR-0007, D16). */
+ *  доки) и next_actions как подсказки без auto-execution (P15, adr-guidance-p15, D16). */
 export function renderDiagnostics(host, diagnostics, envelope = null) {
   host.replaceChildren();
   const box = document.createElement('div');

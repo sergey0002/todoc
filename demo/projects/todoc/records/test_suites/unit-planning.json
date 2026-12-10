@@ -5,13 +5,13 @@
   "title": "tests/unit/test_planning.py",
   "facts": {
     "path": "tests/unit/test_planning.py",
-    "test_count": 20,
+    "test_count": 21,
     "imports_internal": [
       "code_module:todoc-application-init",
       "code_module:todoc-application-placement",
       "code_module:todoc-application-planning"
     ],
-    "sha256": "sha256:dcdc9ff630abe8df96fac0ac4f0c169b45ba0ba0a6acefc74b45eb14b77f093a"
+    "sha256": "sha256:9733bf2e78cbdfb105ebb8da67c28ec99b7adb16142ec7193ed3d5627f0222d9"
   },
   "relations": []
 }

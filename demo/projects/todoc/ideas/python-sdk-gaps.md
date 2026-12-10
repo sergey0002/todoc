@@ -18,7 +18,7 @@ tags: ["idea", "sdk", "python-api", "ptc", "гайд"]
 ## Суть
 
 [Гайд Python API](../../core/guides/python-api-for-agents.md) описывает контракт шире, чем
-реализовано на этапе 17 ([ADR-0019](../adr/0019-python-sdk-plane.md)). Разница собрана здесь,
+реализовано на этапе 17 ([adr-python-sdk-plane](../adr/adr-python-sdk-plane.md)). Разница собрана здесь,
 чтобы гайд не выдавал план за факт, а план не потерялся.
 
 ## Проблема
@@ -41,11 +41,11 @@ tags: ["idea", "sdk", "python-api", "ptc", "гайд"]
 ## Предложение
 
 1. Пространства имён как тонкие обёртки над нынешними методами (плоские оставить синонимами —
-   [ADR-0018](../adr/0018-deprecated-synonyms.md)).
+   [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md)).
 2. Операции плана, кроме создания, — через те же use-case, что `docs edit`, `docs move`,
    `docs status set`.
 3. `validate` и `links` — первыми из недостающих чтений: их чаще всего зовут скрипты проверки.
-4. Критерии K31–K40 — в `bench/` после [BUG-136](../bugs/bug-136-benchmark-ignores-projects-layout.md).
+4. Критерии K31–K40 — в `bench/` после [bug-benchmark-ignores-projects-layout](../bugs/bug-benchmark-ignores-projects-layout.md).
 
 ## Открытые вопросы
 
@@ -54,5 +54,5 @@ tags: ["idea", "sdk", "python-api", "ptc", "гайд"]
 
 ## Связанные документы
 
-- [ADR-0019](../adr/0019-python-sdk-plane.md) — что принято и реализовано.
+- [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md) — что принято и реализовано.
 - [Исследование PTC и Python API](../.research/programmatic-tool-calling-and-python-api.md).

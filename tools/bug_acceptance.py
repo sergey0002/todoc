@@ -4,7 +4,7 @@
 Run from the repository root:
 
     env PYTHONPATH=src python3 tools/bug_acceptance.py --root demo
-    env PYTHONPATH=src python3 tools/bug_acceptance.py --root demo --only BUG-034-change
+    env PYTHONPATH=src python3 tools/bug_acceptance.py --root demo --only bug-change-apply-target-outside-root
     env PYTHONPATH=src python3 tools/bug_acceptance.py --root demo --gate
 
 Every mutating probe runs in a throwaway ``tempfile.TemporaryDirectory``; the
@@ -385,7 +385,7 @@ def probe_bug_056(ctx: Ctx) -> tuple[str, str]:
     rows = result(body).get("items") or []
     catalog = code == 0 and bool(rows) and all({"count", "mirrors"} <= set(row) for row in rows)
     mirrors = sum(row.get("mirrors", 0) for row in rows)
-    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:projects/todoc/bugs/archive/bug-056-no-tag-listing-or-record-filter.md",
+    code2, body2, _ = call(ctx.live, "tags", "set", "--id", "doc:projects/todoc/bugs/archive/bug-no-tag-listing-or-record-filter.md",
                            "--tags", "tags", "--mode", "add")
     preview = code2 == 0 and result(body2).get("preview") is True and result(body2).get("applied") is False
     code3, body3, _ = call(ctx.live, "docs", "tree", "--tag-in", "tags", "--view", "flat", "--fields", "id,path,kind")
@@ -550,7 +550,7 @@ def probe_bug_035_history(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_035_skills(ctx: Ctx) -> tuple[str, str]:
-    return (DUPLICATE, "duplicate of bugs/bug-027-skills-tree-crash-on-root-skill-md.md")
+    return (DUPLICATE, "duplicate of bugs/bug-skills-tree-crash-on-root-skill-md.md")
 
 
 def probe_bug_036(ctx: Ctx) -> tuple[str, str]:
@@ -710,16 +710,16 @@ def probe_bug_053(ctx: Ctx) -> tuple[str, str]:
 
 #: Queue plan reports (D12 of demo/projects/todoc/archive/plan/overview-tags-reanchor.md): test names per report.
 QUEUE_REPORT_TESTS: dict[str, tuple[str, ...]] = {
-    "BUG-075": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
+    "bug-queue-error-policy": ("test_cli_error_routes_to_recovery", "test_error_falls_back_to_user",
                 "test_used_handler_falls_back_without_losing_error", "test_invalid_queue_mutation_does_not_route"),
-    "BUG-076": ("test_unresolved_branch_is_not_inactive", "test_selected_branch_join",
+    "bug-queue-state-and-branches": ("test_unresolved_branch_is_not_inactive", "test_selected_branch_join",
                 "test_repair_does_not_complete_required_source", "test_human_answer_needs_no_fake_file"),
-    "BUG-077": ("test_replay_uses_original_hash", "test_changed_payload_conflicts_before_replay",
+    "bug-queue-preview-replay": ("test_replay_uses_original_hash", "test_changed_payload_conflicts_before_replay",
                 "test_apply_clock_only_allowed_pointers", "test_history_gc_does_not_repeat_operation"),
-    "BUG-078": ("test_custom_entity_type_directory_install", "test_modified_or_partial_bundle_refused",
+    "bug-queue-install-and-generic-bypass": ("test_custom_entity_type_directory_install", "test_modified_or_partial_bundle_refused",
                 "test_docs_json_edit_cannot_bypass", "test_entity_type_change_cannot_bypass",
                 "test_sync_reports_invalid_external_state"),
-    "BUG-079": ("test_queue_metadata_roundtrip", "test_move_error_contract_unchanged", "test_commit_lock_order",
+    "bug-queue-history-and-commit-contract": ("test_queue_metadata_roundtrip", "test_move_error_contract_unchanged", "test_commit_lock_order",
                 "test_control_install_reloads_context", "test_queue_postcommit_failure_and_replay"),
 }
 
@@ -736,7 +736,7 @@ def _test_node_ids(names: tuple[str, ...]) -> tuple[list[str], list[str]]:
 
 
 def queue_report_probe(bug_id: str) -> Callable[[Ctx], tuple[str, str]]:
-    """BUG-075…079: fixed when every D12 test exists and passes; else open with the missing names."""
+    """bug-queue-error-policy, bug-queue-state-and-branches, bug-queue-preview-replay, bug-queue-install-and-generic-bypass, bug-queue-history-and-commit-contract: fixed when every D12 test exists and passes; else open with the missing names."""
     def probe(ctx: Ctx) -> tuple[str, str]:
         del ctx
         node_ids, missing = _test_node_ids(QUEUE_REPORT_TESTS[bug_id])
@@ -865,7 +865,7 @@ def probe_bug_084(ctx: Ctx) -> tuple[str, str]:
     root = ctx.fresh("duplicate-key")
     target = root / "notes" / "bug-084-probe.md"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text('---\ntitle: "BUG-084"\ntags: [a1, b1]\ntags: [c1]\n---\n\n# BUG-084\n', encoding="utf-8")
+    target.write_text('---\ntitle: "bug-duplicate-front-matter-key-silent"\ntags: [a1, b1]\ntags: [c1]\n---\n\n# bug-duplicate-front-matter-key-silent\n', encoding="utf-8")
     code, body, _ = call(root, "validate", "--all")
     hits = [d for d in (body or {}).get("diagnostics") or []
             if d.get("code") == "markdown.front_matter.duplicate_key" and d.get("path", "").endswith("bug-084-probe.md")]
@@ -1000,7 +1000,7 @@ def probe_bug_098(ctx: Ctx) -> tuple[str, str]:
         attrs = Path(tmp) / "attrs.json"
         attrs.write_text(json.dumps({"tokens_extra_est": 6000}), encoding="utf-8")
         code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "bug_report", "--title", "probe",
-                             "--path", "bugs/zz-probe-098.md", "--attributes-file", str(attrs))
+                             "--path", "bugs/bug-zz-probe-098.md", "--attributes-file", str(attrs))
     ok = code == 0 and (result(body).get("attributes") or {}).get("tokens_extra_est") == 6000
     return (FIXED if ok else OPEN, f"docs new preview tokens_extra_est=6000 exit={code} codes={codes(body)}")
 
@@ -1078,7 +1078,7 @@ def probe_bug_106(ctx: Ctx) -> tuple[str, str]:
 def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
     """Every review-first preview should name its --if-hash token the same way (plan_hash).
 
-    Absorbed the probe of BUG-107 (duplicate of BUG-112, glued on the 2026-12-07 merge).
+    Absorbed the probe of bug-if-hash-token-differs-per-command (duplicate of bug-cas-token-differs-docs-status-tags-set, glued on the 2026-12-07 merge).
     """
     previews = {
         "tags set": ["tags", "set", "--id", "doc:projects/todoc/HOME.md", "--tags", "probe-107", "--mode", "add"],
@@ -1094,17 +1094,42 @@ def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
-    """``validate`` must flag two bug reports that claim the same ``bug_id``."""
+    """One slug id in two folders is an ``identity.duplicate`` error, and a duplicate by substance is glued.
+
+    Ids are file names (ADR adr-slug-identity): two branches that file the same slug meet as a git
+    add/add conflict, or — in different folders — as this error. The second half of the report — the
+    same defect filed twice under different slugs — needs ``docs dedupe`` to rank the pair first and
+    ``docs merge-duplicate --apply --if-hash`` to set ``status: duplicate`` + ``duplicate_of`` and
+    carry the steps (plan slug-ids-instead-of-numbers, задачи 14–15).
+    """
     root = ctx.fresh("bug125")
-    fm = ('---\nid: doc:bugs/{name}\ntitle: "BUG-001: {title}"\ndoc_type: bug_report\nbug_id: BUG-001\n'
-          'status: open\nseverity: minor\n---\n\n# BUG-001: {title}\n')
-    _md(root / "bugs" / "bug-001-a.md", fm.format(name="bug-001-a.md", title="A"))
-    _md(root / "bugs" / "bug-001-b.md", fm.format(name="bug-001-b.md", title="B"))
+    shutil.copytree(ctx.live / ".todoc" / "doc_types" / "bug_report", root / ".todoc" / "doc_types" / "bug_report")
+    fm = ('---\nid: doc:{path}\ntitle: "Same slug"\ndoc_type: bug_report\nstatus: open\n---\n\n# Same slug\n')
+    for path in ("bugs/bug-same-slug.md", "bugs/archive/bug-same-slug.md"):
+        _md(root / path, fm.format(path=path))
     call(root, "sync", "--apply")
     code, body, _ = call(root, "validate", "--all")
     hits = [d for d in (body or {}).get("diagnostics", [])
-            if "bug_id" in str(d.get("code", "")) or "BUG-001" in str(d.get("message", ""))]
-    return (FIXED if hits else OPEN, f"validate exit={code} duplicate bug_id diagnostics={len(hits)}")
+            if d.get("code") == "identity.duplicate" and d.get("severity") == "error"]
+    if len(hits) != 2:
+        return OPEN, f"validate exit={code} identity.duplicate errors={len(hits)} (expected 2)"
+    fixtures = REPO / "tests" / "fixtures" / "dedupe"
+    for name in ("bug-cas-token-differs-docs-status-tags-set.md", "bug-if-hash-token-differs-per-command.md"):
+        _md(root / "dup" / name, (fixtures / name).read_text(encoding="utf-8").replace("doc:projects/p/bugs/", "doc:dup/"))
+    call(root, "sync", "--apply")
+    keep, dup = "doc:dup/bug-cas-token-differs-docs-status-tags-set.md", "doc:dup/bug-if-hash-token-differs-per-command.md"
+    _code, body, _ = call(root, "docs", "dedupe", "--within", "dup")
+    items = (((body or {}).get("data") or {}).get("result") or {}).get("items") or []
+    if not items or {items[0].get("a"), items[0].get("b")} != {keep, dup}:
+        return OPEN, f"docs dedupe does not rank the duplicate pair first: {items[:1]}"
+    _code, body, _ = call(root, "docs", "merge-duplicate", "--keep", keep, "--duplicate", dup)
+    plan_hash = (((body or {}).get("data") or {}).get("result") or {}).get("plan_hash")
+    code, body, _ = call(root, "docs", "merge-duplicate", "--keep", keep, "--duplicate", dup,
+                         "--apply", "--if-hash", str(plan_hash))
+    text = (root / "dup" / "bug-if-hash-token-differs-per-command.md").read_text(encoding="utf-8")
+    glued = code == 0 and 'status: "duplicate"' in text and "duplicate_of: \"bug-cas-token-differs-docs-status-tags-set\"" in text
+    return (FIXED if glued else OPEN,
+            f"identity.duplicate errors=2; dedupe ranks the pair first; merge-duplicate --apply exit={code} glued={glued}")
 
 
 def probe_bug_127(ctx: Ctx) -> tuple[str, str]:
@@ -1128,7 +1153,7 @@ def probe_bug_133(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_135(ctx: Ctx) -> tuple[str, str]:
-    """Blanks, skills and entry pages teach canonical options (``trace clear`` keeps --if-plan-hash, BUG-112)."""
+    """Blanks, skills and entry pages teach canonical options (``trace clear`` keeps --if-plan-hash, bug-cas-token-differs-docs-status-tags-set)."""
     deprecated = re.compile(r"--type [a-z_<\"]|--expected-hash|--if-plan-hash")
     roots = [ctx.live / ".todoc" / "doc_types", ctx.live / ".todoc" / "entity_types",
              ctx.live / "projects" / "core" / "harness", REPO / "src" / "todoc" / "data",
@@ -1285,145 +1310,145 @@ def windows_only(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
 
 def probe_registry() -> list[Probe]:
     return [
-        Probe("BUG-011", "projects/todoc/bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md", "any", probe_bug_011),
-        Probe("BUG-013", "projects/todoc/bugs/archive/bug-013-neodnorodnye-id-i-output-kontrakty-rezolv-identifikatora-trebuet-ruchnogo-grep.md", "any", probe_bug_013),
-        Probe("BUG-014", "projects/todoc/bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md", "any", probe_bug_014),
-        Probe("BUG-015", "projects/todoc/bugs/archive/bug-015-yaml-lite-front-matter-ne-obrabatyvaet-backslash-escape-kavychek.md", "any", probe_bug_015),
-        Probe("BUG-016", "projects/todoc/bugs/archive/bug-016-filtry-records-query-ne-dokumentirovany-v-spravkah.md", "any", probe_bug_016),
-        Probe("BUG-017", "projects/todoc/bugs/archive/bug-017-docs-tree-silent-truncation.md", "any", probe_bug_017),
-        Probe("BUG-018", "projects/todoc/bugs/archive/bug-018-docs-read-full-ignores-budget.md", "any", probe_bug_018),
-        Probe("BUG-019", "projects/todoc/bugs/archive/bug-019-docs-search-empty-query.md", "any", probe_bug_019),
-        Probe("BUG-020", "projects/todoc/bugs/archive/bug-020-records-list-wrong-namespace.md", "any", probe_bug_020),
-        Probe("BUG-021", "projects/todoc/bugs/archive/bug-021-usage-errors-without-guidance.md", "any", probe_bug_021),
-        Probe("BUG-023", "projects/todoc/bugs/bug-023-cli-not-reachable-from-harness.md", "any", probe_bug_023),
-        Probe("BUG-024", "projects/todoc/bugs/archive/bug-024-skills-noise-no-todocignore.md", "any", probe_bug_024),
-        Probe("BUG-025", "projects/todoc/bugs/archive/bug-025-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
-        Probe("BUG-026", "projects/todoc/bugs/archive/bug-026-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
-        Probe("BUG-027", "projects/todoc/bugs/archive/bug-027-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
-        Probe("BUG-028", "projects/todoc/bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
-        Probe("BUG-029", "projects/todoc/bugs/archive/bug-029-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
-        Probe("BUG-030", "projects/todoc/bugs/bug-030-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-031", "projects/todoc/bugs/bug-031-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-032", "projects/todoc/bugs/bug-032-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-033", "projects/todoc/bugs/bug-033-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-034-change", "projects/todoc/bugs/archive/bug-034-change-apply-target-outside-root.md", "any", probe_bug_034_change),
-        Probe("BUG-034-windows", "projects/todoc/bugs/bug-034-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("BUG-035-history", "projects/todoc/bugs/archive/bug-035-history-path-outside-root.md", "any", probe_bug_035_history),
-        Probe("BUG-035-skills", "projects/todoc/bugs/archive/bug-035-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
-        Probe("BUG-036", "projects/todoc/bugs/archive/bug-036-skills-import-outside-root.md", "any", probe_bug_036),
-        Probe("BUG-037", "projects/todoc/bugs/archive/bug-037-global-output-ignored.md", "any", probe_bug_037),
-        Probe("BUG-038", "projects/todoc/bugs/archive/bug-038-records-read-unknown-view.md", "any", probe_bug_038),
-        Probe("BUG-039", "projects/todoc/bugs/archive/bug-039-records-aggregate-hidden-default.md", "any", probe_bug_039),
-        Probe("BUG-040", "projects/todoc/bugs/archive/bug-040-skills-read-invalid-range.md", "any", probe_bug_040),
-        Probe("BUG-041", "projects/todoc/bugs/archive/bug-041-records-list-post-limit-filters.md", "any", probe_bug_041),
-        Probe("BUG-042", "projects/todoc/bugs/archive/bug-042-records-query-invalid-spec.md", "any", probe_bug_042),
-        Probe("BUG-043", "projects/todoc/bugs/archive/bug-043-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
-        Probe("BUG-044", "projects/todoc/bugs/archive/bug-044-status-next-actions-contract.md", "any", probe_bug_044),
-        Probe("BUG-045", "projects/todoc/bugs/archive/bug-045-docs-search-budget-not-honest.md", "any", probe_bug_045),
-        Probe("BUG-046", "projects/todoc/bugs/archive/bug-046-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
-        Probe("BUG-047", "projects/todoc/bugs/archive/bug-047-malformed-relation-target.md", "any", probe_bug_047),
-        Probe("BUG-048", "projects/todoc/bugs/archive/bug-048-invalid-utf8-search-crash.md", "any", probe_bug_048),
-        Probe("BUG-049", "projects/todoc/bugs/archive/bug-049-edit-preview-invalid-ops.md", "any", probe_bug_049),
-        Probe("BUG-050", "projects/todoc/bugs/archive/bug-050-zero-limit-search-cursor.md", "any", probe_bug_050),
-        Probe("BUG-051", "projects/todoc/bugs/archive/bug-051-create-only-concurrent-overwrite.md", "any", probe_bug_051),
-        Probe("BUG-052", "projects/todoc/bugs/archive/bug-052-index-publish-loses-snapshot.md", "any", probe_bug_052),
-        Probe("BUG-053", "projects/todoc/bugs/archive/bug-053-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
-        Probe("BUG-054", "projects/todoc/bugs/archive/bug-054-current-docs-search-csv-drift.md", "any", probe_bug_054),
-        Probe("BUG-055", "projects/todoc/bugs/archive/bug-055-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
-        Probe("BUG-056", "projects/todoc/bugs/archive/bug-056-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
-        Probe("BUG-057", "projects/todoc/bugs/archive/bug-057-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
-        Probe("BUG-058", "projects/todoc/bugs/archive/bug-058-routing-docs-gap.md", "any", probe_bug_058),
-        Probe("BUG-059", "projects/todoc/bugs/archive/bug-059-refresh-demo-state-broken.md", "any", probe_bug_059),
-        Probe("BUG-060", "projects/todoc/bugs/archive/bug-060-status-filter-pipe-rejected.md", "any", probe_bug_060),
-        Probe("BUG-068", "projects/todoc/bugs/archive/bug-068-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
-        Probe("BUG-069", "projects/todoc/bugs/archive/bug-069-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
-        Probe("BUG-084", "projects/todoc/bugs/archive/bug-084-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
-        Probe("BUG-085", "projects/todoc/bugs/archive/bug-085-template-front-matter-duplicated.md", "any", probe_bug_085),
-        Probe("BUG-086", "projects/todoc/bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md", "any", probe_bug_086),
-        Probe("BUG-087", "projects/todoc/bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md", "any", probe_bug_087),
-        Probe("BUG-088", "projects/todoc/bugs/archive/bug-088-sync-preview-default-agents-md.md", "any", probe_bug_088),
-        Probe("BUG-089", "projects/todoc/bugs/archive/bug-089-bug-report-template-h1-placeholder.md", "any", probe_bug_089),
-        Probe("BUG-090", "projects/todoc/bugs/archive/bug-090-skills-tree-project-layers-depth.md", "any", probe_bug_090),
-        Probe("BUG-091", "projects/todoc/bugs/archive/bug-091-pytest-addopts-q-hides-summary.md", "any", probe_bug_091),
-        Probe("BUG-092", "projects/todoc/bugs/archive/bug-092-demo-skill-copy-drift.md", "any", probe_bug_092),
-        Probe("BUG-099", "projects/todoc/bugs/archive/bug-099-record-mirrors-in-projects-counted-as-documents.md", "any",
+        Probe("bug-derived-from-drift-reanchoring", "projects/todoc/bugs/archive/bug-derived-from-drift-reanchoring.md", "any", probe_bug_011),
+        Probe("bug-id-resolve-output-contracts", "projects/todoc/bugs/archive/bug-id-resolve-output-contracts.md", "any", probe_bug_013),
+        Probe("bug-edit-preview-no-line-numbers", "projects/todoc/bugs/archive/bug-edit-preview-no-line-numbers.md", "any", probe_bug_014),
+        Probe("bug-yaml-lite-quote-escape", "projects/todoc/bugs/archive/bug-yaml-lite-quote-escape.md", "any", probe_bug_015),
+        Probe("bug-query-filters-undocumented", "projects/todoc/bugs/archive/bug-query-filters-undocumented.md", "any", probe_bug_016),
+        Probe("bug-docs-tree-silent-truncation", "projects/todoc/bugs/archive/bug-docs-tree-silent-truncation.md", "any", probe_bug_017),
+        Probe("bug-docs-read-full-ignores-budget", "projects/todoc/bugs/archive/bug-docs-read-full-ignores-budget.md", "any", probe_bug_018),
+        Probe("bug-docs-search-empty-query", "projects/todoc/bugs/archive/bug-docs-search-empty-query.md", "any", probe_bug_019),
+        Probe("bug-records-list-wrong-namespace", "projects/todoc/bugs/archive/bug-records-list-wrong-namespace.md", "any", probe_bug_020),
+        Probe("bug-usage-errors-without-guidance", "projects/todoc/bugs/archive/bug-usage-errors-without-guidance.md", "any", probe_bug_021),
+        Probe("bug-cli-not-reachable-from-harness", "projects/todoc/bugs/archive/bug-cli-not-reachable-from-harness.md", "any", probe_bug_023),
+        Probe("bug-skills-noise-no-todocignore", "projects/todoc/bugs/archive/bug-skills-noise-no-todocignore.md", "any", probe_bug_024),
+        Probe("bug-idea-plan-deferral-unlinked", "projects/todoc/bugs/archive/bug-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
+        Probe("bug-doctor-environment-checks-hardcoded-pass", "projects/todoc/bugs/archive/bug-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
+        Probe("bug-skills-tree-crash-on-root-skill-md", "projects/todoc/bugs/archive/bug-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
+        Probe("bug-no-runtime-contract-for-windows-wsl-harness", "projects/todoc/bugs/archive/bug-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
+        Probe("bug-two-skill-stores-no-unified-listing", "projects/todoc/bugs/archive/bug-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
+        Probe("bug-unicode-encode-error-windows-stdout", "projects/todoc/bugs/archive/bug-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-windows-path-separator-test-failure", "projects/todoc/bugs/archive/bug-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-cli-returns-windows-paths-with-backslash", "projects/todoc/bugs/bug-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-history-revert-line-endings-windows", "projects/todoc/bugs/archive/bug-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-change-apply-target-outside-root", "projects/todoc/bugs/archive/bug-change-apply-target-outside-root.md", "any", probe_bug_034_change),
+        Probe("bug-history-tests-windows-chmod-line-endings", "projects/todoc/bugs/bug-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-history-path-outside-root", "projects/todoc/bugs/archive/bug-history-path-outside-root.md", "any", probe_bug_035_history),
+        Probe("bug-skills-tree-crash-root-skill-md", "projects/todoc/bugs/archive/bug-skills-tree-crash-root-skill-md.md", "any", probe_bug_035_skills),
+        Probe("bug-skills-import-outside-root", "projects/todoc/bugs/archive/bug-skills-import-outside-root.md", "any", probe_bug_036),
+        Probe("bug-global-output-ignored", "projects/todoc/bugs/archive/bug-global-output-ignored.md", "any", probe_bug_037),
+        Probe("bug-records-read-unknown-view", "projects/todoc/bugs/archive/bug-records-read-unknown-view.md", "any", probe_bug_038),
+        Probe("bug-records-aggregate-hidden-default", "projects/todoc/bugs/archive/bug-records-aggregate-hidden-default.md", "any", probe_bug_039),
+        Probe("bug-skills-read-invalid-range", "projects/todoc/bugs/archive/bug-skills-read-invalid-range.md", "any", probe_bug_040),
+        Probe("bug-records-list-post-limit-filters", "projects/todoc/bugs/archive/bug-records-list-post-limit-filters.md", "any", probe_bug_041),
+        Probe("bug-records-query-invalid-spec", "projects/todoc/bugs/archive/bug-records-query-invalid-spec.md", "any", probe_bug_042),
+        Probe("bug-docs-read-line-range-out-of-bounds", "projects/todoc/bugs/archive/bug-docs-read-line-range-out-of-bounds.md", "any", probe_bug_043),
+        Probe("bug-status-next-actions-contract", "projects/todoc/bugs/archive/bug-status-next-actions-contract.md", "any", probe_bug_044),
+        Probe("bug-docs-search-budget-not-honest", "projects/todoc/bugs/archive/bug-docs-search-budget-not-honest.md", "any", probe_bug_045),
+        Probe("bug-fix-applies-wrong-occurrence", "projects/todoc/bugs/archive/bug-fix-applies-wrong-occurrence.md", "any", probe_bug_046),
+        Probe("bug-malformed-relation-target", "projects/todoc/bugs/archive/bug-malformed-relation-target.md", "any", probe_bug_047),
+        Probe("bug-invalid-utf8-search-crash", "projects/todoc/bugs/archive/bug-invalid-utf8-search-crash.md", "any", probe_bug_048),
+        Probe("bug-edit-preview-invalid-ops", "projects/todoc/bugs/archive/bug-edit-preview-invalid-ops.md", "any", probe_bug_049),
+        Probe("bug-zero-limit-search-cursor", "projects/todoc/bugs/archive/bug-zero-limit-search-cursor.md", "any", probe_bug_050),
+        Probe("bug-create-only-concurrent-overwrite", "projects/todoc/bugs/archive/bug-create-only-concurrent-overwrite.md", "any", probe_bug_051),
+        Probe("bug-index-publish-loses-snapshot", "projects/todoc/bugs/archive/bug-index-publish-loses-snapshot.md", "any", probe_bug_052),
+        Probe("bug-contract-tests-missing-nested-leaves", "projects/todoc/bugs/archive/bug-contract-tests-missing-nested-leaves.md", "any", probe_bug_053),
+        Probe("bug-current-docs-search-csv-drift", "projects/todoc/bugs/archive/bug-current-docs-search-csv-drift.md", "any", probe_bug_054),
+        Probe("bug-unknown-search-filter-silent-empty", "projects/todoc/bugs/archive/bug-unknown-search-filter-silent-empty.md", "any", probe_bug_055),
+        Probe("bug-no-tag-listing-or-record-filter", "projects/todoc/bugs/archive/bug-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
+        Probe("bug-open-bugs-list-not-discoverable", "projects/todoc/bugs/archive/bug-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
+        Probe("bug-routing-docs-gap", "projects/todoc/bugs/archive/bug-routing-docs-gap.md", "any", probe_bug_058),
+        Probe("bug-refresh-demo-state-broken", "projects/todoc/bugs/archive/bug-refresh-demo-state-broken.md", "any", probe_bug_059),
+        Probe("bug-status-filter-pipe-rejected", "projects/todoc/bugs/archive/bug-status-filter-pipe-rejected.md", "any", probe_bug_060),
+        Probe("bug-docs-read-headings-bypass-budget", "projects/todoc/bugs/archive/bug-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
+        Probe("bug-no-plans-ideas-implementation-overview", "projects/todoc/bugs/archive/bug-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
+        Probe("bug-duplicate-front-matter-key-silent", "projects/todoc/bugs/archive/bug-duplicate-front-matter-key-silent.md", "any", probe_bug_084),
+        Probe("bug-template-front-matter-duplicated", "projects/todoc/bugs/archive/bug-template-front-matter-duplicated.md", "any", probe_bug_085),
+        Probe("bug-migrate-flat-term-schema-glossary-path", "projects/todoc/bugs/archive/bug-migrate-flat-term-schema-glossary-path.md", "any", probe_bug_086),
+        Probe("bug-project-init-flat-layout-hides-corpus", "projects/todoc/bugs/archive/bug-project-init-flat-layout-hides-corpus.md", "any", probe_bug_087),
+        Probe("bug-sync-preview-default-agents-md", "projects/todoc/bugs/archive/bug-sync-preview-default-agents-md.md", "any", probe_bug_088),
+        Probe("bug-template-h1-placeholder", "projects/todoc/bugs/archive/bug-template-h1-placeholder.md", "any", probe_bug_089),
+        Probe("bug-skills-tree-project-layers-depth", "projects/todoc/bugs/archive/bug-skills-tree-project-layers-depth.md", "any", probe_bug_090),
+        Probe("bug-pytest-addopts-q-hides-summary", "projects/todoc/bugs/archive/bug-pytest-addopts-q-hides-summary.md", "any", probe_bug_091),
+        Probe("bug-demo-skill-copy-drift", "projects/todoc/bugs/archive/bug-demo-skill-copy-drift.md", "any", probe_bug_092),
+        Probe("bug-record-mirrors-in-projects-counted-as-documents", "projects/todoc/bugs/archive/bug-record-mirrors-in-projects-counted-as-documents.md", "any",
               probe_bug_099),
-        Probe("BUG-100", "projects/todoc/bugs/archive/bug-100-next-actions-drop-project-scope.md", "any", probe_bug_100),
-        Probe("BUG-101", "projects/todoc/bugs/archive/bug-101-docs-tree-depth-counts-from-dataset-root.md", "any",
+        Probe("bug-next-actions-drop-project-scope", "projects/todoc/bugs/archive/bug-next-actions-drop-project-scope.md", "any", probe_bug_100),
+        Probe("bug-docs-tree-depth-counts-from-dataset-root", "projects/todoc/bugs/archive/bug-docs-tree-depth-counts-from-dataset-root.md", "any",
               probe_bug_101),
-        Probe("BUG-093", "projects/todoc/bugs/bug-093-move-rewrites-source-provenance.md", "any", probe_bug_093),
-        Probe("BUG-094", "projects/todoc/bugs/bug-094-move-preview-ignores-write-scope.md", "any", probe_bug_094),
-        Probe("BUG-095", "projects/todoc/bugs/bug-095-move-rejects-dot-directories.md", "any", probe_bug_095),
-        Probe("BUG-096", "projects/todoc/bugs/bug-096-docs-move-slow-no-batch.md", "any", probe_bug_096),
-        Probe("BUG-097", "projects/todoc/bugs/bug-097-scope-flags-inconsistent.md", "any", probe_bug_097),
-        Probe("BUG-098", "projects/todoc/bugs/archive/bug-098-docs-new-integer-attribute-rejected.md", "any", probe_bug_098),
-        Probe("BUG-102", "projects/todoc/bugs/archive/bug-102-records-create-skips-relation-targets.md", "any",
+        Probe("bug-move-rewrites-source-provenance", "projects/todoc/bugs/bug-move-rewrites-source-provenance.md", "any", probe_bug_093),
+        Probe("bug-move-preview-ignores-write-scope", "projects/todoc/bugs/bug-move-preview-ignores-write-scope.md", "any", probe_bug_094),
+        Probe("bug-move-rejects-dot-directories", "projects/todoc/bugs/bug-move-rejects-dot-directories.md", "any", probe_bug_095),
+        Probe("bug-docs-move-slow-no-batch", "projects/todoc/bugs/bug-docs-move-slow-no-batch.md", "any", probe_bug_096),
+        Probe("bug-scope-flags-inconsistent", "projects/todoc/bugs/bug-scope-flags-inconsistent.md", "any", probe_bug_097),
+        Probe("bug-docs-new-integer-attribute-rejected", "projects/todoc/bugs/archive/bug-docs-new-integer-attribute-rejected.md", "any", probe_bug_098),
+        Probe("bug-records-create-skips-relation-targets", "projects/todoc/bugs/archive/bug-records-create-skips-relation-targets.md", "any",
               probe_bug_102),
-        Probe("BUG-103", "projects/todoc/bugs/archive/bug-103-docs-new-omits-initial-status.md", "any",
+        Probe("bug-docs-new-omits-initial-status", "projects/todoc/bugs/archive/bug-docs-new-omits-initial-status.md", "any",
               probe_bug_103),
-        Probe("BUG-104", "projects/todoc/bugs/archive/bug-104-show-diff-vozvraschayut-chuzhuyu-versiyu-dlya-reviziy-sync.md", "any",
+        Probe("bug-show-diff-wrong-version-for-sync-revisions", "projects/todoc/bugs/archive/bug-show-diff-wrong-version-for-sync-revisions.md", "any",
               probe_bug_104),
-        Probe("BUG-105", "projects/todoc/bugs/archive/bug-105-interop-export-write-ignores-project-exports.md", "any",
+        Probe("bug-interop-export-write-ignores-project-exports", "projects/todoc/bugs/archive/bug-interop-export-write-ignores-project-exports.md", "any",
               probe_bug_105),
-        Probe("BUG-106", "projects/todoc/bugs/archive/bug-106-skills-import-default-vault-ignores-projects.md", "any",
+        Probe("bug-skills-import-default-vault-ignores-projects", "projects/todoc/bugs/archive/bug-skills-import-default-vault-ignores-projects.md", "any",
               probe_bug_106),
-        Probe("BUG-107", "projects/todoc/bugs/archive/bug-107-if-hash-token-differs-per-command.md", "any",
-              lambda ctx: (DUPLICATE, "duplicate of bugs/bug-112-cas-token-differs-docs-status-tags-set.md")),
-        Probe("BUG-112", "projects/todoc/bugs/bug-112-cas-token-differs-docs-status-tags-set.md", "any",
+        Probe("bug-if-hash-token-differs-per-command", "projects/todoc/bugs/archive/bug-if-hash-token-differs-per-command.md", "any",
+              lambda ctx: (DUPLICATE, "duplicate of bugs/bug-cas-token-differs-docs-status-tags-set.md")),
+        Probe("bug-cas-token-differs-docs-status-tags-set", "projects/todoc/bugs/bug-cas-token-differs-docs-status-tags-set.md", "any",
               probe_bug_112),
-        Probe("BUG-108", "projects/todoc/bugs/bug-108-incomplete-command-call-returns-descriptor.md", "any",
+        Probe("bug-incomplete-command-call-returns-descriptor", "projects/todoc/bugs/bug-incomplete-command-call-returns-descriptor.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-086); no automated probe yet")),
-        Probe("BUG-109", "projects/todoc/bugs/bug-109-blame-silent-empty-for-missing-path.md", "any",
+        Probe("bug-blame-silent-empty-for-missing-path", "projects/todoc/bugs/bug-blame-silent-empty-for-missing-path.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-087); no automated probe yet")),
-        Probe("BUG-110", "projects/todoc/bugs/bug-110-change-open-preview-id-unresolvable.md", "any",
+        Probe("bug-change-open-preview-id-unresolvable", "projects/todoc/bugs/bug-change-open-preview-id-unresolvable.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
-        Probe("BUG-111", "projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md", "any",
+        Probe("bug-docs-read-section-inline-code-headings", "projects/todoc/bugs/bug-docs-read-section-inline-code-headings.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
-        Probe("BUG-113", "projects/todoc/bugs/archive/bug-113-change-open-archive-schema-violating-files.md", "any",
+        Probe("bug-change-open-archive-schema-violating-files", "projects/todoc/bugs/archive/bug-change-open-archive-schema-violating-files.md", "any",
               probe_bug_113),
-        Probe("BUG-114", "projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md", "any",
+        Probe("bug-change-revert-empty-change-revision-unknown", "projects/todoc/bugs/bug-change-revert-empty-change-revision-unknown.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-092); no automated probe yet")),
-        Probe("BUG-115", "projects/todoc/bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md", "any",
+        Probe("bug-sync-outside-git-empty-before-revert-impossible", "projects/todoc/bugs/bug-sync-outside-git-empty-before-revert-impossible.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-093); no automated probe yet")),
-        Probe("BUG-116", "projects/todoc/bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md", "any",
+        Probe("bug-plan-apply-saved-preview-no-apply-flag", "projects/todoc/bugs/bug-plan-apply-saved-preview-no-apply-flag.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-094); no automated probe yet")),
-        Probe("BUG-117", "projects/todoc/bugs/bug-117-saved-plan-pinned-to-argv-root.md", "any",
+        Probe("bug-saved-plan-pinned-to-argv-root", "projects/todoc/bugs/bug-saved-plan-pinned-to-argv-root.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-095); no automated probe yet")),
-        Probe("BUG-118", "projects/todoc/bugs/bug-118-validate-diagnostics-in-envelope-only.md", "any",
+        Probe("bug-validate-diagnostics-in-envelope-only", "projects/todoc/bugs/bug-validate-diagnostics-in-envelope-only.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-096); no automated probe yet")),
-        Probe("BUG-119", "projects/todoc/bugs/bug-119-records-query-as-of-truth-time-only.md", "any",
+        Probe("bug-records-query-as-of-truth-time-only", "projects/todoc/bugs/bug-records-query-as-of-truth-time-only.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-097); no automated probe yet")),
-        Probe("BUG-120", "projects/todoc/bugs/bug-120-sdk-idempotent-replay-missing-generation-id.md", "any",
+        Probe("bug-sdk-idempotent-replay-missing-generation-id", "projects/todoc/bugs/bug-sdk-idempotent-replay-missing-generation-id.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-098); no automated probe yet")),
-        Probe("BUG-121", "projects/todoc/bugs/bug-121-docs-tree-view-fallback-info-only.md", "any",
+        Probe("bug-docs-tree-view-fallback-info-only", "projects/todoc/bugs/bug-docs-tree-view-fallback-info-only.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-099); no automated probe yet")),
-        Probe("BUG-122", "projects/todoc/bugs/bug-122-revert-range-conflict-reports-applied.md", "any",
+        Probe("bug-revert-range-conflict-reports-applied", "projects/todoc/bugs/bug-revert-range-conflict-reports-applied.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-100); no automated probe yet")),
-        Probe("BUG-123", "projects/todoc/bugs/bug-123-types-list-default-limit-truncates.md", "any",
+        Probe("bug-types-list-default-limit-truncates", "projects/todoc/bugs/bug-types-list-default-limit-truncates.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-101); no automated probe yet")),
-        Probe("BUG-124", "projects/todoc/bugs/bug-124-stale-result-summary-only.md", "any",
+        Probe("bug-stale-result-summary-only", "projects/todoc/bugs/bug-stale-result-summary-only.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
-        Probe("BUG-125", "projects/todoc/bugs/bug-125-parallel-branches-collide-bug-numbers.md", "any",
+        Probe("bug-parallel-branches-collide-bug-numbers", "projects/todoc/bugs/archive/bug-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
-        Probe("BUG-127", "projects/todoc/bugs/archive/bug-127-docs-move-wikilink-ambiguous-record-twin.md", "any",
+        Probe("bug-docs-move-wikilink-ambiguous-record-twin", "projects/todoc/bugs/archive/bug-docs-move-wikilink-ambiguous-record-twin.md", "any",
               probe_bug_127),
-        Probe("BUG-133", "projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md", "any",
+        Probe("bug-link-line-drift-after-multiline-code-span", "projects/todoc/bugs/archive/bug-link-line-drift-after-multiline-code-span.md", "any",
               probe_bug_133),
-        Probe("BUG-134", "projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md", "any",
+        Probe("bug-gen-code-docs-misses-wrapped-codes", "projects/todoc/bugs/bug-gen-code-docs-misses-wrapped-codes.md", "any",
               manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
-        Probe("BUG-135", "projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md", "any", probe_bug_135),
-        Probe("BUG-136", "projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
-        Probe("BUG-137", "projects/todoc/bugs/bug-137-queue-finish-rechecks-consumed-input-refs.md", "any",
+        Probe("bug-prompts-teach-deprecated-options", "projects/todoc/bugs/archive/bug-prompts-teach-deprecated-options.md", "any", probe_bug_135),
+        Probe("bug-benchmark-ignores-projects-layout", "projects/todoc/bugs/bug-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
+        Probe("bug-queue-finish-rechecks-consumed-input-refs", "projects/todoc/bugs/bug-queue-finish-rechecks-consumed-input-refs.md", "any",
               manual("docs intake 2026-12-09: done steps re-check consumed input_refs at queue finish; no automated probe yet")),
-        Probe("BUG-080", "projects/todoc/bugs/archive/bug-080-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
-        Probe("BUG-081", "projects/todoc/bugs/archive/bug-081-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
-        Probe("BUG-075", "projects/todoc/bugs/archive/bug-075-queue-error-policy.md", "any", queue_report_probe("BUG-075")),
-        Probe("BUG-076", "projects/todoc/bugs/archive/bug-076-queue-state-and-branches.md", "any", queue_report_probe("BUG-076")),
-        Probe("BUG-077", "projects/todoc/bugs/archive/bug-077-queue-preview-replay.md", "any", queue_report_probe("BUG-077")),
-        Probe("BUG-078", "projects/todoc/bugs/archive/bug-078-queue-install-and-generic-bypass.md", "any", queue_report_probe("BUG-078")),
-        Probe("BUG-079", "projects/todoc/bugs/archive/bug-079-queue-history-and-commit-contract.md", "any", queue_report_probe("BUG-079")),
-        Probe("DESIGN-Q01", "projects/todoc/bugs/archive/design-q01-terminalnyy-status-zapisi-guard-procedurnyy-dvizhok-molchit.md", "any", manual("decision required: records status transition policy")),
-        Probe("DESIGN-Q02", "projects/todoc/bugs/archive/design-q02-review-first-dvoynoy-vyzov-stoimost-dlya-agenta-protiv-kontrolya.md", "any", manual("decision required: review-first cost vs control")),
+        Probe("bug-skills-error-codes-missing-guidance", "projects/todoc/bugs/archive/bug-skills-error-codes-missing-guidance.md", "any", probe_bug_080),
+        Probe("bug-skills-handlers-not-extracted-from-cli", "projects/todoc/bugs/archive/bug-skills-handlers-not-extracted-from-cli.md", "any", probe_bug_081),
+        Probe("bug-queue-error-policy", "projects/todoc/bugs/archive/bug-queue-error-policy.md", "any", queue_report_probe("bug-queue-error-policy")),
+        Probe("bug-queue-state-and-branches", "projects/todoc/bugs/archive/bug-queue-state-and-branches.md", "any", queue_report_probe("bug-queue-state-and-branches")),
+        Probe("bug-queue-preview-replay", "projects/todoc/bugs/archive/bug-queue-preview-replay.md", "any", queue_report_probe("bug-queue-preview-replay")),
+        Probe("bug-queue-install-and-generic-bypass", "projects/todoc/bugs/archive/bug-queue-install-and-generic-bypass.md", "any", queue_report_probe("bug-queue-install-and-generic-bypass")),
+        Probe("bug-queue-history-and-commit-contract", "projects/todoc/bugs/archive/bug-queue-history-and-commit-contract.md", "any", queue_report_probe("bug-queue-history-and-commit-contract")),
+        Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
+        Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),
     ]
 
 
@@ -1469,7 +1494,7 @@ def select_probes(probes: list[Probe], only: str) -> list[Probe]:
 
 def inventory(live: Path) -> dict[str, str]:
     # Every project of the live demo files reports (todoc, skill-manager, …): read all of them, so a
-    # closed report of another project is archived too (skill-manager BUG-082 was missed before).
+    # closed report of another project is archived too (skill-manager bug-skill-manager-plan-stale-vs-cli-architecture was missed before).
     window = ["--all-projects"] if live.resolve() == LIVE_DEMO else []
     code, body, err = call_args(["docs", "list", "--doc-type", "bug_report", "--origin", "document",
                                  "--file-format", "markdown", "--fields", "path,status",
@@ -1577,7 +1602,7 @@ def apply_close(live: Path, close: list[dict], moves: list[tuple[str, str]], tod
     """Edit statuses, move reports into ``bugs/archive/`` and rewrite every reference.
 
     ``docs move`` is the single-file review-first path; it takes ~35 s per report and has no
-    batch mode (BUG-096), so the batch is done here with the same rules: relative links are
+    batch mode (bug-docs-move-slow-no-batch), so the batch is done here with the same rules: relative links are
     recomputed from each file's own directory, path-based ids/strings are rewritten, and
     ``todoc sync --apply`` re-indexes the dataset afterwards (``validate`` + linkcheck gate).
     """
@@ -1657,7 +1682,7 @@ def sync_changed(live: Path, changed: list[str]) -> dict[str, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Acceptance matrix for demo/bugs.")
     parser.add_argument("--root", default="demo", help="live dataset root (read-only)")
-    parser.add_argument("--only", default="", help="comma-separated keys, e.g. BUG-020 or BUG-034-change")
+    parser.add_argument("--only", default="", help="comma-separated keys, e.g. bug-records-list-wrong-namespace or bug-change-apply-target-outside-root")
     parser.add_argument("--gate", action="store_true", help="fail on inventory gaps and unconfirmed fixed rows")
     parser.add_argument("--json", action="store_true", help="emit the matrix as JSON")
     parser.add_argument("--close-fixed", action="store_true",

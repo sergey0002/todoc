@@ -34,7 +34,7 @@ tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
 
 **Доказательства (Low Freedom — команды буквально, вывод сохранить):**
 
-1. План волны: `todoc docs read --root KB --id doc:plan/wave-NN-<slug>.md --budget 12000` —
+1. План волны: `todoc docs read --root KB --id doc:plan/<slug>.md --budget 12000` —
    задачи, «Аудит покрытия источников», «Дельты живых документов»,
    «Definition of Done».
 2. Гейты проекта (из `AGENTS.md`; для todoc):
@@ -75,7 +75,7 @@ tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
    доводки), править критерии успеха и аудит задним числом. Если доводить
    нечего — план не меняется ни на байт.
 10. Датированная строка в «8. Прогресс и отклонения»: вердикт, число находок,
-    уроки. Прямая правка + `todoc sync --root KB --apply plan/wave-NN-<slug>.md`.
+    уроки. Прямая правка + `todoc sync --root KB --apply plan/<slug>.md`.
     Затем исполнение доводки (`todoc-execute`) и повторная приёмка этим скилом.
 
 **Отчёт и закрытие (Medium Freedom):**
@@ -86,7 +86,7 @@ tags: ["skill", "agent-skill", "bmad", "retro", "acceptance", "waves"]
     (её зависимости закрыты?).
 12. Закрытие — **только после явной фразы пользователя** («закрывай», «да»):
     одним вызовом перевести план и его идеи
-    `todoc docs status --root KB --id doc:plan/wave-NN-<slug>.md --id <идея> [--id <идея> ...] --set done --basis "<фраза пользователя>" --preview`,
+    `todoc docs status --root KB --id doc:plan/<slug>.md --id <идея> [--id <идея> ...] --set done --basis "<фраза пользователя>" --preview`,
     затем `--apply --if-hash <plan_hash>` (все документы проверяются до первой
     записи). У идей и плана разные наборы статусов — если какой-то документ
     не принимает `done`, вызов откажет целиком; тогда разделить вызовы по

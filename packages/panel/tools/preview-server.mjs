@@ -527,7 +527,7 @@ function relationsGraphEnvelope(query) {
   return wrap(out);
 }
 
-/* ── История (log/show/diff) — БЕЗ окна (BUG-097) ── */
+/* ── История (log/show/diff) — БЕЗ окна (bug-scope-flags-inconsistent) ── */
 
 function logEnvelope(query) {
   const argv = ['log'];
@@ -702,7 +702,7 @@ function execEnvelope(body) {
       `${id} — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)`, 403,
       'Формы мутаторов — в редакторе/истории; пульт исполняет только чтения.');
   }
-  // Окно per-command (BUG-097 эмпирика): дескриптор знает, есть ли у команды
+  // Окно per-command (bug-scope-flags-inconsistent эмпирика): дескриптор знает, есть ли у команды
   // --project (генератор парсит help); без флага — окно не передаётся.
   const useWindow = descriptor.window === true && PROJECT !== '';
   const argv = buildOpArgv({ argv: descriptor.argv }, args);

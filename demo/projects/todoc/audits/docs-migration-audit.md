@@ -57,7 +57,7 @@ tags: [audits, audit-report, docs-migration]
 | `guides/python-api-for-agents.md` | `core/guides/python-api-for-agents.md` | 87896 → 89656 | обновлён | обновлён: пути после переезда в `core`; уточнено, что `check_drift()` охватывает только витрины `flow_doc` |
 | `installation.md` | `todoc/user/tutorials/installation.md` | 6805 → 7214 | переложен | переложен по Diátaxis (tutorial: «Что получится / Перед началом / Шаги / Что дальше»), содержание сохранено |
 | `plan/competitive-analysis.md` | `todoc/.research/competitive-analysis.md` | 74599 → 74625 | дословно | изменились только адреса ссылок и шапка |
-| `plan/constitution.md` | `todoc/constitution/constitution.md` | 90053 → 90774 | обновлён | обновлены ссылки и дерево репозитория (`docs/` — только карта); добавлены Q14/Q15 (`status_basis`, `--save-plan`/`plan apply`) |
+| `plan/constitution.md` | `todoc/constitution/constitution.md` | 90053 → 90774 | обновлён | обновлены ссылки и дерево репозитория (`docs/` — только карта); добавлены [[constitution#q-terminal-status\|Q14]]/[[constitution#q-review-first-cost\|Q15]] (`status_basis`, `--save-plan`/`plan apply`) |
 | `plan/engineering-draft.md` | `todoc/.research/engineering-plan.md` | 156792 → 156714 | дословно | изменились только адреса ссылок и шапка |
 | `plan/history-and-changes.md` | `todoc/archive/plan/history-and-changes.md` | 59765 → 59953 | дословно | изменились только адреса ссылок и шапка |
 | `plan/implementation-plan.md` | `todoc/archive/plan/implementation-plan.md` | 103714 → 103874 | обновлён | один путь: `notes/token-economy.md` → `references/token-economy.md` |

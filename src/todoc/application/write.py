@@ -29,7 +29,7 @@ from todoc.typing_system.document_metadata import metadata_errors, normalize_mar
 
 
 def slugify(title: str) -> str:
-    """File slug from a title (BUG-006): Cyrillic translit, [a-z0-9-], latin."""
+    """File slug from a title (bug-cyrillic-slug-docs-new): Cyrillic translit, [a-z0-9-], latin."""
     lowered = title.strip().lower()
     translit = "".join(TRANSLIT.get(ch, ch) for ch in lowered)
     slug = re.sub(r"[^a-z0-9]+", "-", translit).strip("-")
@@ -162,7 +162,7 @@ def plan_document_creation(
     """
     statuses = registry_types.get(type_id, {}).get("allowed_statuses") or []
     if statuses and "status" not in extra:
-        # BUG-103: a type with a status set starts its documents in the first allowed
+        # bug-docs-new-omits-initial-status: a type with a status set starts its documents in the first allowed
         # status; without the field `docs status --set` and `plan bind --set-status`
         # refused the fresh document (`docs.no_status_field`).
         extra = {**extra, "status": statuses[0]}
@@ -195,7 +195,7 @@ def plan_document_creation(
             content = rewrite_markdown_attributes(plan.new_content, original, metadata)
             reread = normalize_markdown_attributes(parse_markdown(content).front_matter, schemas)
             if reread != metadata:
-                # BUG-098: name the keys that did not survive the round trip, so the
+                # bug-docs-new-integer-attribute-rejected: name the keys that did not survive the round trip, so the
                 # caller knows which value to pass as a string or declare in a schema.
                 lost = sorted(key for key in set(metadata) | set(reread) if reread.get(key) != metadata.get(key))
                 raise ValidationError("Some attributes cannot be represented in Markdown: "
@@ -254,7 +254,7 @@ def _fill_path_template(template: str, record_id: str, slug: str) -> str:
 
 
 def _check_new_record_relations(record: dict[str, Any], known_ids: set[str], relation_types: set[str]) -> None:
-    """Refuse a new record whose relations ``validate`` would report (BUG-102).
+    """Refuse a new record whose relations ``validate`` would report (bug-records-create-skips-relation-targets).
 
     Malformed shapes (non-list ``relations``, non-object entries, no ``target.id``)
     are left to the schema and to ``validate``; this check covers what only the
@@ -293,7 +293,7 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     and places the ``path_template`` result under ``projects/<project>/``.
     ``target_path`` (``flows clone --path``) replaces the template result as is:
     the caller has already checked it against the dataset and the project window.
-    ``relation_types`` (BUG-102), when given, makes the declared ``relations``
+    ``relation_types`` (bug-records-create-skips-relation-targets), when given, makes the declared ``relations``
     validation real: every ``type_id`` must be a known relation type and every
     ``target.id`` an existing record id (or the new record itself).
     """
@@ -437,7 +437,7 @@ def bump_front_matter_updated(text: str, today: str | None = None) -> tuple[str,
 
 def plan_edit_ops(root: Path, rel_path: str, ops: list[dict[str, Any]], expected_hash: str | None = None,
                   *, bump_updated: bool = False, dataset_id: str = "") -> tuple[WritePlan, str, bool]:
-    r"""Plan line-based edit ops (BUG-004: не только замена).
+    r"""Plan line-based edit ops (bug-docs-edit-line-ops: не только замена).
 
     Формы op (применяются последовательно; номера строк относятся к состоянию
     файла после предыдущих op):
@@ -748,7 +748,7 @@ def create_document_plan(dataset: dict[str, Any], doc_types: dict[str, Any], doc
         raise ConflictError(f"Target already exists: {target_path}", "docs.target_exists")
     content = render_template(template_text, values or {}) if template_text else f"# {title}\n\n"
     if content.lstrip("\ufeff").split("\n", 1)[0].rstrip("\r") == "---":
-        # BUG-085: движок пишет front matter сам; блок из шаблона оказался бы вторым,
+        # bug-template-front-matter-duplicated: движок пишет front matter сам; блок из шаблона оказался бы вторым,
         # в теле документа, а его ключи (name/description скила) — потеряны для индекса.
         raise ValidationError(
             f"The template of {doc_type_id!r} starts with its own front matter; the engine writes "

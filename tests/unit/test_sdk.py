@@ -291,7 +291,7 @@ def test_relations_list(root: Path) -> None:
     assert isinstance(page.items, list)
 
 
-# --- staleness namespace (BUG-011) ------------------------------------------
+# --- staleness namespace (bug-derived-from-drift-reanchoring) ------------------------------------------
 
 
 def test_staleness_list_empty_on_clean_dataset(root: Path) -> None:

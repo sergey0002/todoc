@@ -4,11 +4,11 @@ title: "Модуль todoc.application.tags"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-tags.json#/facts@sha256:eb9b20d808210be9114a67ed2c2e3af26a389b65b35223dc6eaaa877744d8c30"]
+derived_from: ["projects/todoc/records/code_modules/application-tags.json#/facts@sha256:1aa6f14cbeba6693b939b49db85ec4cd84f1d4ef2ce946d3a40de1a4de025776"]
 ---
 
 # Модуль `todoc.application.tags`

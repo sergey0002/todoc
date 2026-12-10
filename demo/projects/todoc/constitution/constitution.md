@@ -763,24 +763,73 @@ todoc-web/                           # отдельный пакет/репоз�
 
 ## 14. Открытые вопросы и решения по умолчанию
 
-| # | Вопрос | Рекомендация (default) |
-|---|---|---|
-| Q1 | Минимальный Python? | `>=3.12`; если нужен 3.11 — обход через совместимые API + CI на 3.11 |
-| Q2 | Где хранить dataset metadata? | `<DATA_ROOT>/.todoc/`; локальный override — `<folder>/.todoc.json`. Переименование (`todoc/`/`.agentdocs/`) — только до первого schema version |
-| Q3 | Generated type guide? | Общая справка по schema — в Skill `references/`; dataset-specific — stdout или явный `--out` в `.todoc/generated/`. Не писать dataset-specific guide в общий Skill по умолчанию |
-| Q4 | Запись и исправления? | Существующие sources review-first; сначала diagnostics + preview, затем безопасный `--apply`; create-only новые Markdown notes и JSON records допустимы по validated type/template. Нужна ли позже правка существующих CSV/JSON или достаточно проверки/чтения + новых записей? Первый vertical slice: `workout`, иной personal log или проектный entity type? |
-| Q5 | Идентичность и granularity? | `dataset_id` + stable document/record IDs; path не использовать как постоянную идентичность; один JSON-файл = одна запись в v1. Нужна ли позже поддержка множества records внутри CSV/table sources? |
-| Q5a | Отношения и граф? | Явные typed refs в record/front matter + derived graph index без отдельной graph DB. Первый набор relation types? Нужны ли cross-dataset references позже? |
-| Q6 | `harnes`/`harness`? | Каноническое `harness`; `harnes` — alias только если это существующий реальный путь |
-| Q7 | Несколько корней? | CLI принимает один или несколько `--root`, обрабатывает независимо. Multi-root check/scan не смешивает configs; объединённый поиск — явный режим с root/dataset ID в каждом результате |
-| Q8 | Главная персона/проблема? | Один автор vault, разработчик/аналитик с CSV/JSON + Markdown или maintainer базы для агента? Решить интервью и примерами из собственных папок, не архитектурой |
-| Q9 | Obsidian compatibility? | Базовый `.md` + YAML + relative links. Нужна ли проверка wikilinks/embeds/backlinks и какой реальный subset должен работать? |
-| Q10 | Добавление знаний? | Начать с `new`/`capture` в `inbox/` или копировать/import-ить существующие файлы? Рекомендация — capture first, import/copy только после preview; URL/LLM ingestion отложить |
-| Q11 | Поиск и представления? | Встроенный deterministic lexical/metadata или thin integration с QMD/другим движком? Какие bounded views нужны помимо исходного Markdown/JSON? Рекомендация — benchmark + retrieval/ranking/rerank ports; external vector/graph/reranker по умолчанию не реализовывать |
-| Q12 | Go/no-go? | Какую частоту и выгоду считать достаточными? Предложенные пороги пилота есть в §12, согласовать после baseline |
-| Q13 | Главная цель? | Source QA/search, typed records/aggregate или agent memory? Выбрать один проверяемый vertical slice. Если нужны задачи/планы/тренировки/персональные сущности/межсессионное состояние — какие schemas, units/metrics, связи, статусы/переходы, capture и запросы обязательны? Утвердить как отдельный профиль до реализации |
-| Q14 | Терминальный статус без фразы пользователя (DESIGN-Q01)? | **Решено 2026-12-03 (вариант «б»), допуск к G1:** тип может объявить `status_basis` (`true` — статусы фаз `done`/`dropped`, или явный список). Движок не блокирует смену статуса: `docs status`/`records status --basis "<фраза>"` пишут поле `status_basis`, без основания терминальный статус проходит с предупреждением `status.basis_missing` в ответе и в `validate`. Решение о закрытии остаётся за скилами и пользователем |
-| Q15 | Двойной вызов «предпросмотр → применение» дорог для агента (DESIGN-Q02)? | **Решено 2026-12-03 (вариант «б»):** принцип review-first остаётся, второй вызов сокращается. `--save-plan FILE` у пишущих команд с `--if-hash` сохраняет предпросмотр, `todoc plan apply --plan-file FILE` повторяет ту же команду с `--apply --if-hash <хэш>` — применяется ровно показанное, при изменённых данных отказ (exit 5) |
+### Q1. Минимальный Python? {#q-min-python}
+
+- Рекомендация (default): `>=3.12`; если нужен 3.11 — обход через совместимые API + CI на 3.11
+
+### Q2. Где хранить dataset metadata? {#q-dataset-metadata-location}
+
+- Рекомендация (default): `<DATA_ROOT>/.todoc/`; локальный override — `<folder>/.todoc.json`. Переименование (`todoc/`/`.agentdocs/`) — только до первого schema version
+
+### Q3. Generated type guide? {#q-generated-type-guide}
+
+- Рекомендация (default): Общая справка по schema — в Skill `references/`; dataset-specific — stdout или явный `--out` в `.todoc/generated/`. Не писать dataset-specific guide в общий Skill по умолчанию
+
+### Q4. Запись и исправления? {#q-writes-and-fixes}
+
+- Рекомендация (default): Существующие sources review-first; сначала diagnostics + preview, затем безопасный `--apply`; create-only новые Markdown notes и JSON records допустимы по validated type/template. Нужна ли позже правка существующих CSV/JSON или достаточно проверки/чтения + новых записей? Первый vertical slice: `workout`, иной personal log или проектный entity type?
+
+### Q5. Идентичность и granularity? {#q-identity-granularity}
+
+- Рекомендация (default): `dataset_id` + stable document/record IDs; path не использовать как постоянную идентичность; один JSON-файл = одна запись в v1. Нужна ли позже поддержка множества records внутри CSV/table sources?
+
+### Q5a. Отношения и граф?
+
+- Рекомендация (default): Явные typed refs в record/front matter + derived graph index без отдельной graph DB. Первый набор relation types? Нужны ли cross-dataset references позже?
+
+### Q6. `harnes`/`harness`? {#q-harness-name}
+
+- Рекомендация (default): Каноническое `harness`; `harnes` — alias только если это существующий реальный путь
+
+### Q7. Несколько корней? {#q-multiple-roots}
+
+- Рекомендация (default): CLI принимает один или несколько `--root`, обрабатывает независимо. Multi-root check/scan не смешивает configs; объединённый поиск — явный режим с root/dataset ID в каждом результате
+
+### Q8. Главная персона/проблема? {#q-persona-problem}
+
+- Рекомендация (default): Один автор vault, разработчик/аналитик с CSV/JSON + Markdown или maintainer базы для агента? Решить интервью и примерами из собственных папок, не архитектурой
+
+### Q9. Obsidian compatibility? {#q-obsidian-compat}
+
+- Рекомендация (default): Базовый `.md` + YAML + relative links. Нужна ли проверка wikilinks/embeds/backlinks и какой реальный subset должен работать?
+
+### Q10. Добавление знаний? {#q-adding-knowledge}
+
+- Рекомендация (default): Начать с `new`/`capture` в `inbox/` или копировать/import-ить существующие файлы? Рекомендация — capture first, import/copy только после preview; URL/LLM ingestion отложить
+
+### Q11. Поиск и представления? {#q-search-views}
+
+- Рекомендация (default): Встроенный deterministic lexical/metadata или thin integration с QMD/другим движком? Какие bounded views нужны помимо исходного Markdown/JSON? Рекомендация — benchmark + retrieval/ranking/rerank ports; external vector/graph/reranker по умолчанию не реализовывать
+
+### Q12. Go/no-go? {#q-go-no-go}
+
+- Рекомендация (default): Какую частоту и выгоду считать достаточными? Предложенные пороги пилота есть в §12, согласовать после baseline
+
+### Q13. Главная цель? {#q-main-goal}
+
+- Рекомендация (default): Source QA/search, typed records/aggregate или agent memory? Выбрать один проверяемый vertical slice. Если нужны задачи/планы/тренировки/персональные сущности/межсессионное состояние — какие schemas, units/metrics, связи, статусы/переходы, capture и запросы обязательны? Утвердить как отдельный профиль до реализации
+
+### Q14. Терминальный статус без фразы пользователя {#q-terminal-status}
+
+Терминальный статус без фразы пользователя ([[design-q-terminal-status-guard]])?
+
+- Рекомендация (default): **Решено 2026-12-03 (вариант «б»), допуск к G1:** тип может объявить `status_basis` (`true` — статусы фаз `done`/`dropped`, или явный список). Движок не блокирует смену статуса: `docs status`/`records status --basis "<фраза>"` пишут поле `status_basis`, без основания терминальный статус проходит с предупреждением `status.basis_missing` в ответе и в `validate`. Решение о закрытии остаётся за скилами и пользователем
+
+### Q15. Двойной вызов «предпросмотр → применение» дорог для агента {#q-review-first-cost}
+
+Двойной вызов «предпросмотр → применение» дорог для агента ([[design-q-review-first-cost]])?
+
+- Рекомендация (default): **Решено 2026-12-03 (вариант «б»):** принцип review-first остаётся, второй вызов сокращается. `--save-plan FILE` у пишущих команд с `--if-hash` сохраняет предпросмотр, `todoc plan apply --plan-file FILE` повторяет ту же команду с `--apply --if-hash <хэш>` — применяется ровно показанное, при изменённых данных отказ (exit 5)
 
 Полноценную реализацию CLI начинать только после отдельного решения пользователя.
 

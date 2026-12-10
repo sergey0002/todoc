@@ -4,11 +4,11 @@ title: "Модуль todoc.application.project_admin"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-project-admin.json#/facts@sha256:e2ae0ebfaf0db00f3ee292f59bb9abec337a883ecf6d0c7c5ca57785366af926"]
+derived_from: ["projects/todoc/records/code_modules/application-project-admin.json#/facts@sha256:1689d651412f81c8c7a0b3a976146b395043f5b4e16ddab4aaac48340528919c"]
 ---
 
 # Модуль `todoc.application.project_admin`

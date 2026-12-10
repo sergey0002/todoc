@@ -6,8 +6,8 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/markdown.py",
-    "loc": 579,
-    "sha256": "sha256:b15db5c5bd9877ab5fc5a2fbb88c5f4fe00f4bc0555ef6f551d699a80d964dfc",
+    "loc": 627,
+    "sha256": "sha256:25e420bae7a71463b02ad96ae044dbde02ce88f644d068c0aedcdeeb4291c1de",
     "public_symbols": [
       "Heading",
       "Link",
@@ -27,12 +27,14 @@
     "test_files": [
       "tests/cli/test_cli_coverage_gaps.py",
       "tests/unit/test_coverage_extra.py",
+      "tests/unit/test_dedupe.py",
       "tests/unit/test_demo_agent_roles.py",
       "tests/unit/test_demo_context_pack_flow.py",
       "tests/unit/test_demo_context_packs.py",
       "tests/unit/test_demo_team_task_flow.py",
       "tests/unit/test_entity_catalog_coverage.py",
       "tests/unit/test_formats_hardened.py",
+      "tests/unit/test_identity.py",
       "tests/unit/test_markdown.py",
       "tests/unit/test_metadata_predicates.py",
       "tests/unit/test_move_guards.py",
@@ -45,7 +47,7 @@
   },
   "responsibility": "Разбор Markdown на токенах markdown-it-py: заголовки, ссылки, front matter (YAML-lite), границы разделов и индекс бэклинков.",
   "invariants": [
-    "Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (ADR-0011).",
+    "Ссылки и заголовки берутся только из токенов; регулярки — для колонок найденной ссылки и wikilinks вне кода (adr-token-links).",
     "Front matter — безопасное подмножество YAML; повтор ключа — предупреждение со строкой."
   ],
   "gotchas": [

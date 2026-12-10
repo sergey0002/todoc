@@ -15,6 +15,7 @@ from todoc.adapters.formats.jsonfmt import parse_json, validate_against_schema
 from todoc.adapters.formats.metadata import get_attributes
 from todoc.adapters.formats.markdown import (body_text, doc_from_payload, doc_to_payload, parse_markdown,
                                              resolve_link_target)
+from todoc.application.identity import identity_issues, identity_specs
 from todoc.application.project_scope import scoped_link_candidates
 from todoc.domain.projects import project_relative
 from todoc.application.storage import ParseCache
@@ -88,7 +89,7 @@ def _wikilink_candidates(target: str, by_basename: dict[str, list[str]], *,
 
 
 def prefer_markdown(target: str, candidates: list[str]) -> list[str]:
-    """A short link without an extension means its one Markdown candidate over record twins (BUG-127).
+    """A short link without an extension means its one Markdown candidate over record twins (bug-docs-move-wikilink-ambiguous-record-twin).
 
     ``[[agent-contract]]`` with ``…/agent-contract.md`` and ``records/documents/agent-contract.json``
     is the document; two Markdown candidates stay ambiguous, and ``[[x.json]]`` keeps its meaning.
@@ -552,7 +553,7 @@ def _check_status_set(dataset_id: str, rel_path: str, front_matter: dict[str, An
 
 def _check_status_basis(dataset_id: str, rel_path: str, values: dict[str, Any],
                         descriptor: dict[str, Any], location: dict[str, Any] | None = None) -> list[Diagnostic]:
-    """Terminal status without a recorded basis → warning (DESIGN-Q01, option b).
+    """Terminal status without a recorded basis → warning (design-q-terminal-status-guard, option b).
 
     The engine does not block the change (constitution G1: the decision belongs to the
     skills and the user); it only makes a closure without the user's phrase visible.
@@ -810,12 +811,29 @@ def validate_dataset(
     records = _validate_records(dataset_id, root, scanned_files, doc_info, dataset, registry)
     diags.extend(_check_link_targets(dataset_id, scanned_files, parsed_docs, records[1], all_paths, overlay))
     diags.extend(_check_source_anchors(dataset_id, root, records[1], parsed_docs, all_paths, overlay))
+    diags.extend(_identity_diagnostics(dataset_id, doc_type_descriptors, doc_info, parsed_docs, by_basename))
     diags.extend(records[0])
     diags.extend(_agent_flow_diagnostics(dataset_id, root, dataset, registry, records[1], doc_info))
     diags.extend(_skills_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_folder_configs_diagnostics(dataset_id, root, ignore_matcher=ignore_matcher))
     diags.extend(_layout_diagnostics(dataset_id, root, dataset, ignore_matcher=ignore_matcher))
     return diags, doc_info
+
+
+def _identity_diagnostics(dataset_id: str, descriptors: dict[str, Any], doc_info: dict[str, dict[str, Any]],
+                          parsed_docs: dict[str, Any], by_basename: tuple[dict[str, list[str]], list[str]],
+                          ) -> list[Diagnostic]:
+    """``identity.*`` over the pass's own parse results (ADR adr-slug-identity): no file is read again."""
+    specs = identity_specs(descriptors)
+    if not specs:
+        return []
+    documents = {path: (info["doc_type"], info["front_matter"]) for path, info in doc_info.items()
+                 if info["doc_type"] in specs and info["format"] == specs[info["doc_type"]].format}
+    mentions = {path: doc.mentions for path, doc in parsed_docs.items() if doc.mentions}
+    stems = set(by_basename[0])  # names and stems of every scanned file
+    return [_diag(dataset_id, issue.path, issue.code, issue.message, severity=issue.severity,
+                  location=issue.location, evidence=issue.evidence)
+            for issue in identity_issues(specs, documents, mentions, stems)]
 
 
 #: Top-level entries that belong to the dataset itself, not to any project.
@@ -826,7 +844,7 @@ def entries_outside_projects(root: Path, *, ignore_matcher: Any = None) -> list[
     """Top-level data entries that do not belong to ``projects/`` (sorted by name).
 
     Shared by ``layout.outside_projects`` and the ``project init`` layout-switch
-    check (BUG-087): dataset control files, hard-excluded and ignored entries are
+    check (bug-project-init-flat-layout-hides-corpus): dataset control files, hard-excluded and ignored entries are
     not data.
     """
     names: list[str] = []
@@ -1071,7 +1089,7 @@ def _key_location(text: str, key: str) -> dict[str, Any]:
     for lineno, line in enumerate(text.splitlines(), start=1):
         if needle in line:
             return {"line": lineno, "column": line.index(needle) + 1}
-    # BUG-010: ключ может быть записан unicode-escape ("\u006frder") — литерала в тексте нет
+    # bug-config-location-unicode-escape: ключ может быть записан unicode-escape ("\u006frder") — литерала в тексте нет
     pattern = re.compile('"' + "".join(f"(?:{re.escape(ch)}|\\\\u{ord(ch):04x})" for ch in key) + '"',
                          re.IGNORECASE)
     for lineno, line in enumerate(text.splitlines(), start=1):

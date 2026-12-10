@@ -5,7 +5,7 @@ doc_type: explanation
 status: active
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-09
 diataxis: explanation
 audience: ["user", "agent", "developer"]
 tags: ["explanation", "docs", "user-docs", "review-first", "cas"]
@@ -46,7 +46,7 @@ Compare-and-swap: «запиши, только если состояние вс�
 - `change apply` — `base_hash` каждой цели дельты.
 
 Имя поля с хэшем пока различается по командам (`plan_hash`, `expected_hash`,
-`current_hash`) — это известный дефект BUG-107; значение всегда передаётся в
+`current_hash`) — это известный дефект [[bug-if-hash-token-differs-per-command]]; значение всегда передаётся в
 `--if-hash`.
 
 ## Что гарантирует применение

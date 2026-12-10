@@ -13,7 +13,7 @@
       "code_module:todoc-application-validator",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:454bdcd945b8cf2e0ba78c03dca01515f428ddae811a6104c5b78cc67f15614f"
+    "sha256": "sha256:1bb4b6cb0a78172f9f73a9fcc1bf44bffee520030e7fda6e7ced5079720e823c"
   },
   "relations": [
     {

@@ -44,7 +44,7 @@ def test_resolve_by_front_matter():
 
 
 def test_resolve_front_matter_miss():
-    """BUG-001: явный doc_type в front matter выше правил датасета — «other» резолвится как объявлено."""
+    """bug-fm-doc-type-unknown: явный doc_type в front matter выше правил датасета — «other» резолвится как объявлено."""
     rules = [{"id": "g", "match": {"kind": "file", "front_matter": {"doc_type": "glossary-entry"}}, "assign": {"doc_type": "glossary-entry"}, "priority": 200}]
     doc_type, source, _ = resolve_type(rules, "x.md", "x.md", {"doc_type": "other"}, "doc_type", {}, "unknown")
     assert doc_type == "other"

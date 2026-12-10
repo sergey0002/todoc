@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-domain-identity",
+  "entity_type": "code_module",
+  "title": "src/todoc/domain/identity.py",
+  "layer": "domain",
+  "facts": {
+    "path": "src/todoc/domain/identity.py",
+    "loc": 119,
+    "sha256": "sha256:5a69ee005074c08ab91cff5d7b432c3ef1a9e0b8dff96bd7d7ad4df08a0ece0f",
+    "public_symbols": [
+      "IdentitySpec",
+      "identity_config_problems",
+      "slug_problem"
+    ],
+    "imports_internal": [
+      "code_module:todoc-domain-projects"
+    ],
+    "test_files": [
+      "tests/unit/test_identity.py"
+    ],
+    "docstring": "Slug identity of documents (plan slug-ids-instead-of-numbers, ADR adr-slug-identity)."
+  },
+  "responsibility": null,
+  "invariants": [],
+  "gotchas": [],
+  "relations": []
+}

@@ -167,7 +167,7 @@ def main() -> int:
             kept += 1
             return
         all_options, description = parse_options(help_text)
-        # Окно per-command (BUG-097): команда принимает --project? Детект по help
+        # Окно per-command (bug-scope-flags-inconsistent): команда принимает --project? Детект по help
         # до фильтрации мостовых опций (их ставит мост, в форму не отдаём).
         window = any(opt.get("name") == "--project" for opt in all_options)
         options = [opt for opt in all_options if opt.get("name") not in SKIP_OPTIONS]

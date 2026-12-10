@@ -6,7 +6,7 @@ lang: en
 source: SKILL.md
 copied: true
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [skill, agent, todoc]
 ---
 
@@ -72,6 +72,24 @@ Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_
 - [Type system (generated)](references/type-system.generated.md)
 - [Ingest/query/write/lint](references/ingest-query-lint.md)
 - [Page templates](references/page-templates.md)
+
+## Merging with master (Слияние с master)
+
+Generated files are never merged by hand. Once per clone register the record merge driver:
+`tools/after_merge.sh --install`. Then:
+
+```bash
+git fetch origin master
+git show origin/master:demo/projects/todoc/attachments/id-migration.csv > /tmp/id-map.csv
+python3 tools/migrate_numbered_ids.py --catch-up --mapping /tmp/id-map.csv --apply   # only while branches forked before the slug migration live
+git merge origin/master
+tools/after_merge.sh
+```
+
+Resolve conflicts of hand-written files first; generated views (`-merge` in `.gitattributes`) keep the
+branch copy without markers and `tools/after_merge.sh` rebuilds records, views, counters and Kilo agents,
+syncs, runs the `--check` gates and stages the result. Ids of bugs and ADRs are file names
+(`bug-<slug>`, `adr-<slug>`): parallel branches no longer collide on numbers.
 
 ## Safe document moves
 

@@ -4,7 +4,7 @@ title: "Документация кода и продукта todoc внутри
 doc_type: plan
 lang: ru
 created: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-09
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
@@ -55,8 +55,8 @@ related: ["[[documentation-system]]", "[[документирование-соф
 [профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
 [мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
 [конституция](../constitution/constitution.md), [контракт агента](../references/agent-contract.md);
-баги-блокеры [BUG-086](../bugs/archive/bug-086-migrate-flat-term-schema-glossary-path.md) и
-[BUG-087](../bugs/archive/bug-087-project-init-flat-layout-hides-corpus.md).
+баги-блокеры [bug-migrate-flat-term-schema-glossary-path](../bugs/archive/bug-migrate-flat-term-schema-glossary-path.md) и
+[bug-project-init-flat-layout-hides-corpus](../bugs/archive/bug-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.
 Покрытие — 100 % веток `src/todoc`.
 
@@ -66,7 +66,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 
 | № | Вопрос | Варианты | Рекомендация |
 |---|---|---|---|
-| Р1 | Как завести проект в демо | **A.** `project migrate-flat --into todoc --extract-core`: весь демо → `projects/todoc/`, общее → `projects/core/`. **B.** Новая фича движка «смешанная раскладка» (плоские файлы — неявный проект). **C.** Отдельный корень `docs/` как второй DATA_ROOT (`--root demo --root docs`). | **A.** Проба 2026-12-06 на копии: после правки одной строки схемы (BUG-086) перенос проходит, `validate` = 0, 625 переносов, 55 ссылок; полный pytest — 18 failed + 4 errors в 10 файлах (жёсткие пути). Цена известна и мала, а демо начинает показывать мульти-проектность на себе. |
+| Р1 | Как завести проект в демо | **A.** `project migrate-flat --into todoc --extract-core`: весь демо → `projects/todoc/`, общее → `projects/core/`. **B.** Новая фича движка «смешанная раскладка» (плоские файлы — неявный проект). **C.** Отдельный корень `docs/` как второй DATA_ROOT (`--root demo --root docs`). | **A.** Проба 2026-12-06 на копии: после правки одной строки схемы ([[bug-migrate-flat-term-schema-glossary-path]]) перенос проходит, `validate` = 0, 625 переносов, 55 ссылок; полный pytest — 18 failed + 4 errors в 10 файлах (жёсткие пути). Цена известна и мала, а демо начинает показывать мульти-проектность на себе. |
 | Р2 | Кто источник истины для `docs/` | **A.** Демо — истина; `docs/` удаляется, вместо него `docs/README.md` со ссылками в демо. **B.** Демо — истина; `docs/` — генерируемая витрина (`tools/render_docs.py --check`). **C.** `docs/` — истина, демо — зеркала (как сейчас для `state/`). | **A** — один источник, ноль синхронизации. **B** — если `docs/` нужна людям на GitHub без демо. **C** — отказ от цели «todoc документирует себя». |
 | Р3 | Где живут генераторы фактов | **A.** `tools/gen_code_docs.py` (как `render_cli_reference.py`) с `--check`. **B.** Команда движка `todoc code scan`. | **A** на этот план; **B** — отдельной идеей после обкатки (движок не должен знать про Python-AST, пока не доказана польза для чужих репо). |
 | Р4 | Гранулярность записей кода | **A.** Модуль (93 файла `src/todoc/**/*.py`) + список публичных символов внутри. **B.** Символ (~1400 `def`/`class`). | **A.** Символ — шум и токены; публичный API видно в поле `facts.public_symbols`. |
@@ -102,7 +102,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 - **Jira/git-коллектор** из идеи documentation-system (очередь сбора по веткам) — уже
   описан там, к коду todoc не относится.
 - **MCP-адаптер, эмбеддинги, веб-UI** — `plan/after/*`.
-- **Изменения поведения CLI**, кроме исправлений BUG-086/BUG-087.
+- **Изменения поведения CLI**, кроме исправлений [[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]].
 
 ## 3. Глобальные ограничения
 
@@ -134,7 +134,7 @@ related: ["[[documentation-system]]", "[[документирование-соф
 | История | `log`, `blame`, `timeline`, `diff`, `revert`, `tag` | высокая |
 | Генерация справочников | `tools/render_cli_reference.py` → `docs/state/cli.md` (108 команд из Click) | средняя: справочник — один файл без типизации |
 | Массовая работа агента | `queues` (work_queue), `flows` (agent_flow `dev-lifecycle`), скилы BMAD/superpowers/softdoc | высокая |
-| Проекты | `project init/use/migrate-flat` | **блокеры BUG-086, BUG-087** |
+| Проекты | `project init/use/migrate-flat` | **блокеры [[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]]** |
 | Модель кода | — (нет модуля, команды, кода диагностики, настройки, требования, тестового набора) | **нет** |
 | Пользовательская документация | `guide` (для агентов), `reference`; нет tutorial/how-to/troubleshooting | низкая |
 | Покрытие документацией и исполняемые примеры | — | **нет** |
@@ -301,7 +301,7 @@ flowchart LR
 
 ### Волна 0 — проект в демо
 
-### Задача 1: BUG-086 — схема `term` допускает путь проекта
+### Задача 1: bug-migrate-flat-term-schema-glossary-path — схема `term` допускает путь проекта
 
 **Файлы:**
 - Modify: `demo/.todoc/entity_types/term/schema.json:63`
@@ -339,11 +339,11 @@ def test_demo_migrate_flat_preview_passes(tmp_path):
   Expected: FAIL, в `diagnostics` — `migration.validation_failed`.
 - [x] **Шаг 3: правка схемы** — `"pattern": "^(projects/[a-z0-9][a-z0-9-]*/)?glossary/[a-z0-9][a-z0-9-]*\\.md$"`.
 - [x] **Шаг 4: проверка** — тест PASS; `tools/todoc check-config --root demo` и
-  `tools/todoc validate --root demo --all` = 0; в BUG-086 `status: fixed` + заметка с датой
-  и коммитом; `tools/todoc sync --root demo demo/bugs/bug-086-migrate-flat-term-schema-glossary-path.md`.
-- [x] **Шаг 5: коммит** `fix(demo): term schema accepts project paths (BUG-086)`.
+  `tools/todoc validate --root demo --all` = 0; в [[bug-migrate-flat-term-schema-glossary-path]] `status: fixed` + заметка с датой
+  и коммитом; `tools/todoc sync --root demo demo/bugs/bug-migrate-flat-term-schema-glossary-path.md`.
+- [x] **Шаг 5: коммит** `fix(demo): term schema accepts project paths (bug-migrate-flat-term-schema-glossary-path)`.
 
-### Задача 2: BUG-087 — `project init` предупреждает о смене раскладки
+### Задача 2: bug-project-init-flat-layout-hides-corpus — `project init` предупреждает о смене раскладки
 
 **Файлы:**
 - Modify: `src/todoc/application/project_admin.py:113-160` (`plan_project_init`, `apply_project_init`)
@@ -363,8 +363,8 @@ def test_demo_migrate_flat_preview_passes(tmp_path):
 - [x] **Шаг 3: реализация** по интерфейсам выше; `next_actions` предпросмотра → `project migrate-flat --into <slug>`.
 - [x] **Шаг 4: проверка** — тесты PASS; полный pytest; `coverage report --fail-under=100`;
   `tools/render_cli_reference.py --check` (обновить справочник, если опция изменила вывод);
-  BUG-087 → `fixed` + `sync`.
-- [x] **Шаг 5: коммит** `fix(project): warn and require consent before layout switch (BUG-087)`.
+  [[bug-project-init-flat-layout-hides-corpus]] → `fixed` + `sync`.
+- [x] **Шаг 5: коммит** `fix(project): warn and require consent before layout switch (bug-project-init-flat-layout-hides-corpus)`.
 
 ### Задача 3: перенос демо в `projects/core` + `projects/todoc`
 
@@ -626,7 +626,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 ## 6. Definition of Done
 
 - [x] Р1–Р6 решены владельцем, решения записаны в §8.
-- [x] BUG-086, BUG-087 — `fixed`, пробы в `tools/bug_acceptance.py` (закрыты автоматически 2026-12-07, `bugs/archive/`).
+- [x] bug-migrate-flat-term-schema-glossary-path, bug-project-init-flat-layout-hides-corpus — `fixed`, пробы в `tools/bug_acceptance.py` (закрыты автоматически 2026-12-07, `bugs/archive/`).
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
@@ -649,21 +649,21 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 ## 8. Прогресс и отклонения
 
 - `2026-12-06` — черновик плана создан по запросу пользователя. Разведка: проба
-  `project init` на копии демо прячет все 550 документов (BUG-087); `migrate-flat` демо
-  падает на схеме `term` (BUG-086), после правки одной строки — `validate` = 0, 625
+  `project init` на копии демо прячет все 550 документов (bug-project-init-flat-layout-hides-corpus); `migrate-flat` демо
+  падает на схеме `term` (bug-migrate-flat-term-schema-glossary-path), после правки одной строки — `validate` = 0, 625
   переносов, 55 ссылок; полный pytest на перенесённом демо — 3084 passed, 18 failed,
   4 errors (10 файлов, жёсткие пути). Счётчики на дату: 550 индексируемых документов,
   235 записей; 108 листовых команд; 213 кодов guidance; 93 модуля `src/todoc`; 152 файла
   тестов; 3106 тестов. Ждём ответов по Р1–Р6.
-- `2026-12-06` — **волна 0 исполнена** (коммиты `54fedac`, `1546e59`, `fbbad5e`): BUG-086–092
+- `2026-12-06` — **волна 0 исполнена** (коммиты `54fedac`, `1546e59`, `fbbad5e`): bug-migrate-flat-term-schema-glossary-path, bug-project-init-flat-layout-hides-corpus, bug-sync-preview-default-agents-md, bug-template-h1-placeholder, bug-skills-tree-project-layers-depth, bug-pytest-addopts-q-hides-summary, bug-demo-skill-copy-drift
   исправлены; демо перенесено в `projects/` (`core` + `todoc`); пакеты `skill-manager` и
   `session-mining` и пилот `shop-demo` — отдельные проекты со своими `HOME.md`. Перенос дал
-  BUG-093–101: 099–101 (зеркала записей в проектах, `next_actions` без `--project`, глубина
+  bug-move-rewrites-source-provenance, bug-move-preview-ignores-write-scope, bug-move-rejects-dot-directories, bug-docs-move-slow-no-batch, bug-scope-flags-inconsistent, bug-docs-new-integer-attribute-rejected, bug-record-mirrors-in-projects-counted-as-documents, bug-next-actions-drop-project-scope, bug-docs-tree-depth-counts-from-dataset-root: 099–101 (зеркала записей в проектах, `next_actions` без `--project`, глубина
   `docs tree`) исправлены в `src/` с тестами, 093–098 открыты. Отклонение: `docs move` не
   переносит `.research/` и идёт ~45 с на файл — часть файлов перенесена `mv` + пересчёт ссылок.
 - `2026-12-06` — **волны 1–2 исполнены**: 7 entity-, 5 doc-, 3 relation- и 3 dir-типа созданы
   `types create`; схемы, шаблоны, `endpoints` и правила — скриптом (команды правки схем у CLI
-  нет, как в BUG-086), промпты пересобраны `build_prompts`. Генератор `tools/gen_code_docs.py`
+  нет, как в bug-migrate-flat-term-schema-glossary-path), промпты пересобраны `build_prompts`. Генератор `tools/gen_code_docs.py`
   записал факты по трём кодовым проектам: todoc — 108 команд, 387 кодов (213 из каталога
   guidance + литералы в коде), 93 модуля, 37 параметров, 157 файлов тестов; skill-manager —
   23/66/30/1/20; session-mining — 13/32/21/1/9; витрины `references/cli/*`, `diagnostics.md`,
@@ -685,8 +685,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `records create --project`, §4.1 J); рёбра `emits` и `implements` от
   `cli_command` не проставлены (генератор пока не предлагает пары); очередь `queues` для
   шагов не заводилась — спеки собраны одним проходом скрипта с той же проверкой шага
-  (`validate --all` = 0). Найден и исправлен BUG-102 (`records create` не проверял цели
-  отношений; `464f469`), исправлен BUG-098 (`tokens_extra_est: integer` в схеме `bug_report`).
+  (`validate --all` = 0). Найден и исправлен bug-records-create-skips-relation-targets (`records create` не проверял цели
+  отношений; `464f469`), исправлен bug-docs-new-integer-attribute-rejected (`tokens_extra_est: integer` в схеме `bug_report`).
   Тестовые фикстуры копирования демо выбрасывали любую папку `history` (в т.ч.
   `specs/history/`) — сужены до `.todoc/{history,index,cache}`.
 - `2026-12-06` — **волна 4 исполнена** (Р2=A). Задача 15 — импорт по §4.6 одним скриптом
@@ -703,7 +703,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   2026-12-03). Ссылки без цели в демо заменены абсолютными GitHub-URL (7). Задача 16 — файлы
   `docs/` удалены (остались карта `docs/README.md` и `research/skills-audit/`), удалены
   `tools/refresh_demo_state.py` с тестом, `tools/render_cli_reference.py` и `docs/state/cli.md`;
-  ссылки README/state/конституции/кода переведены в демо; BUG-059 — проба `fixed`, заметка в
+  ссылки README/state/конституции/кода переведены в демо; bug-refresh-demo-state-broken — проба `fixed`, заметка в
   репорте; запись `test_suite` удалённого теста осталась с `facts.removed: true`. Задача 17 —
   `gen_code_docs.py counters` (+ `--check`) пишет блок между маркерами в `HOME.md` и
   `README.md` из `status`, папок типов, записей `cli_command` и `pytest --collect-only`;
@@ -722,11 +722,11 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   выборка и правка записей, стейт сессии, здоровье датасета, сбой этапа очереди — ими закрыты
   команды без пользовательского текста. `coverage`: `commands_without_user_doc = 0`. Ссылки на
   explanation, которых ещё нет, временно ведут в `state/04` и `state/09` (задача 20 заменит).
-  Попутно найдено и исправлено: BUG-103 (`docs new` без начального статуса), BUG-104
-  (`show`/`diff` отдавали чужую версию для ревизий `sync`), BUG-105 (`interop export --write`
+  Попутно найдено и исправлено: bug-docs-new-omits-initial-status (`docs new` без начального статуса), bug-show-diff-wrong-version-for-sync-revisions
+  (`show`/`diff` отдавали чужую версию для ревизий `sync`), bug-interop-export-write-ignores-project-exports (`interop export --write`
   не принимал `projects/<slug>/exports/`; экспорты демо перегенерированы в `shop-demo`, `stale`
-  = 0), BUG-106 (`skills import` по умолчанию писал мимо хранилища проектов); заведён без
-  исправления BUG-107 (токен `--if-hash` называется по-разному: `plan_hash`, `expected_hash`,
+  = 0), bug-skills-import-default-vault-ignores-projects (`skills import` по умолчанию писал мимо хранилища проектов); заведён без
+  исправления bug-if-hash-token-differs-per-command (токен `--if-hash` называется по-разному: `plan_hash`, `expected_hash`,
   `current_hash`).
 - `2026-12-07` — **задача 20 исполнена.** У всех 387 записей `diagnostic_code` проекта todoc
   заполнены `cause` и `fix` (русский текст; источники — подсказка каталога guidance и
@@ -782,8 +782,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   ask-user «обновить прозу / подтвердить дрейф» → гейты; подключён к `dev-lifecycle` подфлоу
   между `q-gaps` («нет») и `q-close`; витрины `flows/agent/doc-sync.md` и `dev-lifecycle.md`
   перерендерены. `docs flow render` не видит записи проекта без `TODOC_PROJECT=todoc` и не
-  принимает `--project` — дописано в BUG-097 вместе с `docs links`/`docs suggest` (этим
-  закрыт вопрос о ссылках на BUG-097 в трёх пользовательских документах). `AGENTS.md` §6:
+  принимает `--project` — дописано в bug-scope-flags-inconsistent вместе с `docs links`/`docs suggest` (этим
+  закрыт вопрос о ссылках на bug-scope-flags-inconsistent в трёх пользовательских документах). `AGENTS.md` §6:
   гейт `validate` исправлен (`--project` у него нет), добавлены `gen_code_docs.py all --check`,
   `counters --check` и `stale`; `references/agent-contract.md` — раздел «Документация кода».
   Проба DoD на рабочей копии (без PR): в `src/todoc/domain/projects.py` добавлена публичная
@@ -797,13 +797,13 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   (17 452 строки, 6 558 ветвей). Первый прогон нашёл два дефекта, оба исправлены:
   `test_demo_pilots_are_wired` знал только хранилище скилов `core` и витрины по локальной части
   id (тест теперь принимает слой проекта и имя файла записи); ветка явного `--vault` у
-  `skills import` (исправление BUG-106) не была покрыта — добавлен тест.
-  `tools/bug_acceptance.py --gate` → exit 0: fixed=69, open=7 (BUG-023, BUG-093–097,
-  BUG-107), manual=2, n/a=5, duplicate=1, unverified=1; для BUG-093–097 добавлены пробы — без
+  `skills import` (исправление bug-skills-import-default-vault-ignores-projects) не была покрыта — добавлен тест.
+  `tools/bug_acceptance.py --gate` → exit 0: fixed=69, open=7 (bug-cli-not-reachable-from-harness, bug-move-rewrites-source-provenance, bug-move-preview-ignores-write-scope, bug-move-rejects-dot-directories, bug-docs-move-slow-no-batch, bug-scope-flags-inconsistent,
+  bug-if-hash-token-differs-per-command), manual=2, n/a=5, duplicate=1, unverified=1; для bug-move-rewrites-source-provenance, bug-move-preview-ignores-write-scope, bug-move-rejects-dot-directories, bug-docs-move-slow-no-batch, bug-scope-flags-inconsistent добавлены пробы — без
   них гейт падал на «non-terminal reports without a probe». Гейты данных: `validate --all` 0,
   linkcheck 0 из 3513, `gen_code_docs.py all --check` и `counters --check` — exit 0,
   `stale` = 0 во всех пяти проектах, `coverage --project todoc` — exit 0.
-  **Открытые пункты DoD (нужно решение владельца):** (1) BUG-086/087 — пробы `fixed`, но статус
+  **Открытые пункты DoD (нужно решение владельца):** (1) bug-migrate-flat-term-schema-glossary-path, bug-project-init-flat-layout-hides-corpus — пробы `fixed`, но статус
   репортов остаётся `open` до подтверждения закрытия пользователем (правило репортов);
   (2) `gen_code_docs.py coverage` без `--project` даёт exit 1 — пробелы пакетов `skill-manager`
   (23 команды без пользовательского текста и `purpose`, 66 кодов без `cause`/`fix`, 30 модулей
@@ -812,7 +812,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   копии, а не на реальном PR.
 - `2026-12-07` — **автозакрытие баг-репортов** (решение владельца: «такие репорты закрывай и в
   харнесе поправь, что их нужно автоматом закрывать и класть в архив»). `tools/bug_acceptance.py
-  --close-fixed --apply` закрыл 16 репортов с пробой `fixed` (BUG-086–092, 098–106) и перенёс 95
+  --close-fixed --apply` закрыл 16 репортов с пробой `fixed` (bug-migrate-flat-term-schema-glossary-path, bug-project-init-flat-layout-hides-corpus, bug-sync-preview-default-agents-md, bug-template-h1-placeholder, bug-skills-tree-project-layers-depth, bug-pytest-addopts-q-hides-summary, bug-demo-skill-copy-drift, bug-docs-new-integer-attribute-rejected, bug-record-mirrors-in-projects-counted-as-documents, bug-next-actions-drop-project-scope, bug-docs-tree-depth-counts-from-dataset-root, bug-records-create-skips-relation-targets, bug-docs-new-omits-initial-status, bug-show-diff-wrong-version-for-sync-revisions, bug-interop-export-write-ignores-project-exports, bug-skills-import-default-vault-ignores-projects) и перенёс 95
   терминальных репортов в `bugs/archive/` (`dir_type: archive`); пункт DoD (1) закрыт. Правило
   записано в AGENTS.md (правило 3), промпты `bug_report` (create/edit/read, шаблон), скилы
   `todoc-transitions` и `todoc-backlog`, контракт CLI («Баг-репорты: автозакрытие и архив»).
@@ -824,7 +824,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   восстановлены на справочник CLI, архив и GitHub-URL; генератор пишет оглавление
   `references/cli/README.md` (замена `docs/state/cli.md`); завершённые аудиты перенесены из
   `state/audits/` в `archive/audits/` (описание `state` исключает историю), устаревшая копия
-  `plan/audit-implementation.md` — в `archive/plan/`; закрытый BUG-082 skill-manager — в
+  `plan/audit-implementation.md` — в `archive/plan/`; закрытый bug-skill-manager-plan-stale-vs-cli-architecture skill-manager — в
   `bugs/archive/` (инвентарь `bug_acceptance.py` теперь читает все проекты); 61 неразрешённая
   `related`-ссылка (коллизии имён `folder-config`/`agent-state`/`agent-flows`/
   `multi-project-workspace` после появления `code/` и `user/`, старые плоские пути) переписана

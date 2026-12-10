@@ -498,7 +498,7 @@ def test_validator_reports_yaml_unsafe_front_matter(root):
     assert diags[0].location == {"line": 2, "column": 1}
 
 
-# BUG-084: повторный ключ front matter — предупреждение со строкой повтора, действует последнее значение.
+# bug-duplicate-front-matter-key-silent: повторный ключ front matter — предупреждение со строкой повтора, действует последнее значение.
 def test_duplicate_front_matter_key_is_flagged():
     doc = parse_markdown('---\ntitle: X\ntags: [a, b]\nlang: ru\ntags: [c]\n---\n\n# H\n')
     assert doc.front_matter["tags"] == ["c"]

@@ -455,7 +455,7 @@ def test_doc_type_schema_and_status_apply_to_creates_and_metadata_edits(root, tm
 
 
 def test_docs_new_refuses_a_template_with_its_own_front_matter(root):
-    # BUG-085: шаблон с блоком --- давал второй front matter в теле документа.
+    # bug-template-front-matter-duplicated: шаблон с блоком --- давал второй front matter в теле документа.
     _add_doc_type(root, "spec", {"schema_version": 1, "type_id": "spec", "version": "0.1", "kind": "doc_type",
                                  "description": "spec", "format": "markdown", "template": "template.md"},
                   "---\nname: {title}\n---\n\n# {title}\n")

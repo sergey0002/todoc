@@ -887,7 +887,7 @@ def test_dod_scenario_flat_to_projects_end_to_end(tmp_path, monkeypatch):
 
 
 def test_skills_tree_depth_and_sections_count_from_project_vault(projects_root):
-    """BUG-090: the projects/<slug>/harness/skills prefix spends neither depth nor the section count."""
+    """bug-skills-tree-project-layers-depth: the projects/<slug>/harness/skills prefix spends neither depth nor the section count."""
     vault = "projects/core/harness/skills"
     _skill(projects_root, vault, "top")
     _skill(projects_root, f"{vault}/process", "plan")

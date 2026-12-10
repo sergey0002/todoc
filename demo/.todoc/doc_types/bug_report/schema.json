@@ -7,6 +7,16 @@
       "type": "integer",
       "minimum": 0,
       "description": "Оценка лишних токенов агента из-за дефекта."
+    },
+    "legacy_id": {
+      "type": "string",
+      "pattern": "^(BUG-\\d{3}|DESIGN-Q\\d{2})$",
+      "description": "Номер до перехода на слаги (BUG-NNN, DESIGN-Qnn); таблица — attachments/id-migration.csv."
+    },
+    "duplicate_of": {
+      "type": "string",
+      "pattern": "^(bug|design-q)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Идентификатор основного репорта, когда status: duplicate."
     }
   }
 }

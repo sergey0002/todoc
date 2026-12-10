@@ -4,7 +4,7 @@ title: "Полное покрытие тестами: CLI контрактные
 doc_type: plan
 lang: ru
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-09
 ---
 
 # Полное покрытие тестами: CLI контрактные, property-based, интеграционные, mutation testing — план реализации
@@ -291,7 +291,7 @@ Expected: FAIL (тест написан, реализация в CLI уже ес
 ```python
 DOCS_SEARCH_CASES = [
     (["docs", "search", "--query", "план", "--limit", "5"], True, None),
-    (["docs", "search", "--query", "", "--limit", "5"], True, None),  # BUG-019: ok:true, total:0
+    (["docs", "search", "--query", "", "--limit", "5"], True, None),  # bug-docs-search-empty-query: ok:true, total:0
     (["docs", "search", "--type", "plan", "--query", "лимит"], True, None),
     (["docs", "search", "--type", "unknown", "--query", "x"], True, None),  # пустой результат, не ошибка
 ]

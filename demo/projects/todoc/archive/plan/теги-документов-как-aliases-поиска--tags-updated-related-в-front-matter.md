@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [tags, front-matter, search, metadata, obsidian]
-updated: 2026-12-07
+updated: 2026-12-09
 related: ["[[doc:folder-config-idea]]", "[[doc:agent-state-idea]]"]
 created: 2026-11-26
 ---
@@ -62,7 +62,7 @@ tags, related-wikilinks) во front matter; даты поддерживает м
 5. Документ **без** этих полей валиден (поля опциональны — конвенция
    folder-config: aliases папок опциональны, теги наследуют её).
 6. pytest зелёный (сейчас 1117 + ~15–20 новых), покрытие нового кода 100%;
-   метрики README — от замера (урок BUG-003).
+   метрики README — от замера (урок [[bug-readme-counters-stale]]).
 
 ## 2. Вне скоупа
 
@@ -232,7 +232,7 @@ git commit -m "feat(tags): теги в лексическом поиске (exac
 - Consumes: `create_document_plan` (write.py: шаблоны БЕЗ fm — движок строит
   fm-блок сам: `id: doc:<path>`, `title`, `doc_type`, `lang: ru`, `created`,
   `updated`; render_template рендерит тело как сейчас); `apply_edit_ops`
-  (write.py:164+ — BUG-004 ops).
+  (write.py:164+ — [[bug-docs-edit-line-ops]] ops).
 - Produces: `docs new` пишет fm-блок с `created: <UTC-дата>` = `updated: <UTC-дата>`;
   `docs edit --apply` бампит `updated: <сегодня>` в той же записи
   (`apply_edit_ops(..., bump_updated=True)` — модификация строк до записи,
@@ -324,7 +324,7 @@ Expected: тег-буст виден в выдаче; 0 диагностик
 **Файлы:**
 - Modify: `demo/ideas/folder-config.md` (кросс-ссылка: теги документов — doc-уровень
   той же весовой модели), `demo/HOME.md` (строка про теги), `demo/README.md`
-  (состав демо; строка types list уже от факта — BUG-003 исправлен PR #56),
+  (состав демо; строка types list уже от факта — [[bug-readme-counters-stale]] исправлен PR #56),
   `README.md` (метрики: тесты/покрытие от замера), `demo/references/state/01-overview.md`,
   `demo/references/state/13-demo-dataset.md` (состав, пример поиска),
   `bench/results/benchmark.md` (если метрики упомянуты) — все счётчики от факта
@@ -395,7 +395,7 @@ git commit -m "docs: счётчики и гайды после введения 
   чтением кода: score title ×10 уже есть (search.py:146-148), .gitignore без
   .obsidian/ (шаг задачи 3 реален), все 8 required_sections плана совместимы
   с будущим fm-правилом plan (проверено списком секций); 4) в Задачу 5 добавлен
-  demo/README.md (BUG-003) и риск параллельного мержа трёх планов. Проверено:
+  demo/README.md ([[bug-readme-counters-stale]]) и риск параллельного мержа трёх планов. Проверено:
   validate — 0 диагностик, plan-документ читается CLI. Готов к выполнению:
   первая задача — Задача 1, шаг 1.
 
@@ -418,7 +418,7 @@ git commit -m "docs: счётчики и гайды после введения 
   Obsidian-чек разделён: структурная часть — агент, визуальная — пользователь
   (Obsidian в sandbox недоступен); (6) З5: пути docs/state/* →
   demo/references/state/*, 15-benchmark → bench/results/benchmark.md, строка
-  «15 dir_types» уже исправлена (BUG-003 закрыт PR #56) — остаётся состав демо;
+  «15 dir_types» уже исправлена ([[bug-readme-counters-stale]] закрыт PR #56) — остаётся состав демо;
   git add-строки приведены к фактическим путям; (7) промпты: 22 дира
   prompts/create.md+edit.md подтверждены; .obsidian/ в .gitignore отсутствует —
   шаг реален. Отклонений семантики нет: 5 задач, DoD полон.
@@ -454,7 +454,7 @@ git commit -m "docs: счётчики и гайды после введения 
   `d45a064`), ещё 43 документа (30 багов, 5 скилов, 2 changes, идея, заметка,
   план) созданы после миграции без тегов. Исправлено: у 16 state-доков
   восстановлены исходные теги из `2f19ef8`, остальным назначены по словарю
-  (папка + doc_type + 2 тематических), у 2 новых untracked багов (BUG-068/069)
+  (папка + doc_type + 2 тематических), у 2 новых untracked багов ([[bug-docs-read-headings-bypass-budget]], [[bug-no-plans-ideas-implementation-overview]])
   теги тоже проставлены; все 62 файла финализированы `todoc sync`, `validate
   --root demo --all` = 0 диагностик, `grep -rL '^tags:'` по демо пуст.
   2) **Файл тестов З2**: `tests/cli/test_meta_tags_cli.py` отсутствовал —

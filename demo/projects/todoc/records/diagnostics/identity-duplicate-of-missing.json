@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-duplicate-of-missing",
+  "entity_type": "diagnostic_code",
+  "title": "identity.duplicate_of_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.duplicate_of_missing",
+    "family": "identity",
+    "hint": "Статус duplicate без поля duplicate_of. Репорт не удаляется: впишите `duplicate_of: bug-<слаг>` — идентификатор документа, который этот повторяет.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

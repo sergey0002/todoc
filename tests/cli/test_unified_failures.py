@@ -296,7 +296,7 @@ def test_skill_line_range_past_end_is_rejected(root):
 
 @pytest.mark.parametrize("fault", ["redirect", "unreadable", "changed-metadata"])
 def test_skill_read_refuses_changes_between_discovery_and_source_read(root, tmp_path, monkeypatch, fault):
-    import todoc.application.skills as entry  # BUG-081: use-case живёт в application
+    import todoc.application.skills as entry  # bug-skills-handlers-not-extracted-from-cli: use-case живёт в application
 
     target = root / "skills/example/SKILL.md"
     target.parent.mkdir(parents=True)
@@ -335,7 +335,7 @@ def test_skill_read_refuses_changes_between_discovery_and_source_read(root, tmp_
 
 @pytest.mark.parametrize("fault", ["planned-symlink", "late-symlink", "late-edit", "late-create"])
 def test_skill_attach_never_overwrites_concurrent_destination(root, tmp_path, monkeypatch, fault):
-    import todoc.application.skills as entry  # BUG-081: use-case живёт в application
+    import todoc.application.skills as entry  # bug-skills-handlers-not-extracted-from-cli: use-case живёт в application
 
     location = tmp_path / "agent"
     dest = location / "todoc/SKILL.md"
@@ -818,7 +818,7 @@ def test_attribute_options_respect_valid_names_and_option_delimiter(root, monkey
 
 
 def test_docs_new_invalid_patch_names_the_lost_attribute(root, tmp_path):
-    """BUG-098: the refusal names the key that did not survive the round trip."""
+    """bug-docs-new-integer-attribute-rejected: the refusal names the key that did not survive the round trip."""
     attrs = tmp_path / "attributes.json"
     attrs.write_text(json.dumps({"priority": 5, "tags": ["useful"]}), encoding="utf-8")
     preview = call(root, "docs", "new", "--title", "Example", "--path", "example.md",

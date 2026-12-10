@@ -102,7 +102,7 @@ def test_v2_doc_types_declare_sections_and_templates_carry_them(type_id, section
     """Wave 1, task 8: spec_doc (OpenSpec + Spec Kit), adr (MADR), architecture_doc (arc42)."""
     base = TYPES / "doc_types" / type_id
     descriptor = json.loads((base / "type.json").read_text(encoding="utf-8"))
-    assert descriptor["version"] == "0.2"
+    assert descriptor["version"] == {"adr": "0.4"}.get(type_id, "0.2")  # adr 0.3–0.4: slug identity, enforced
     assert descriptor["required_sections"] == sections
     template = (base / "template.md").read_text(encoding="utf-8")
     assert template.startswith("# {title}\n")

@@ -1,4 +1,4 @@
-"""Cross-type status overview of plans and ideas (``todoc plan portfolio``, BUG-069).
+"""Cross-type status overview of plans and ideas (``todoc plan portfolio``, bug-no-plans-ideas-implementation-overview).
 
 One read answers "what is open, deferred, done or dropped" across document types
 whose status words differ: each type maps its statuses onto shared phases through

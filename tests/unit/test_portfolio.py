@@ -1,5 +1,5 @@
 # tests/unit/test_portfolio.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задача 3 (BUG-069): build_portfolio — фазы и покрытие.
+# перепривязка якорей», Задача 3 (bug-no-plans-ideas-implementation-overview): build_portfolio — фазы и покрытие.
 import json
 from pathlib import Path
 

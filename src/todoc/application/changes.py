@@ -223,7 +223,7 @@ def open_change(root: Path, title: str, *, blocked_by: tuple[str, ...] = (),
 
 
 def _change_doc_front_matter(root: Path, path: Path, title: str, doc_type: str) -> str:
-    """Front matter of a materialised change document (BUG-113).
+    """Front matter of a materialised change document (bug-change-open-archive-schema-violating-files).
 
     Собственные типы ``change_proposal`` / ``change_tasks`` вместо ``note``: тип
     ``note`` — это неподтверждённое утверждение со своей схемой. Поля ``id``,

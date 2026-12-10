@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/project_admin.py",
     "loc": 188,
-    "sha256": "sha256:cfd1377599fe938990b116c5d142562b62af068331f4123f3d044a2dd8369858",
+    "sha256": "sha256:0316b8ae4ac14fa1a6bb2130318a8da6790931ef1402aa683a68884d5ef93283",
     "public_symbols": [
       "ProjectInitPlan",
       "apply_project_init",

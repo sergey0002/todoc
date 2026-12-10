@@ -280,7 +280,7 @@ Deterministic traversal without writing indexes.
 
 **Назначение:** Найти прозу, устаревшую из-за изменившихся источников, подтвердить дрейф или переякорить.
 
-Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011).
+Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (bug-derived-from-drift-reanchoring).
 
 - эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
 

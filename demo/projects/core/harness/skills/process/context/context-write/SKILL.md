@@ -42,7 +42,7 @@ tags: ["skill", "agent-skill", "context-pack", "team-task"]
 Строка раздела «Факты и ссылки»: `- Кэш индекса пересобирается при sync — research/<файл>.md, «Выводы».`
 
 ```json
-{"subject": ["task:todoc-bug-127-01-markdown-over-twin"], "purpose": "task", "budget": 8000,
+{"subject": ["task:todoc-wikilink-record-twin-01-markdown-over-twin"], "purpose": "task", "budget": 8000,
  "derived_from": ["projects/todoc/plan/<slug>/research/<файл>.md#section:Выводы@sha256:<хэш>"]}
 ```
 

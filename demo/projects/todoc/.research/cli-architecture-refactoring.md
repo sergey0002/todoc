@@ -13,8 +13,8 @@ tags: ["imported", "research-report", "research"]
 # Архитектурное предложение: модульный CLI и единые границы данных todoc
 
 > **Срез.** Предложение исполнено планом рефакторинга CLI из 17 этапов (2026-11-28…29); принятые решения —
-> [ADR-0017](../adr/0017-thin-cli-transport.md), [ADR-0018](../adr/0018-deprecated-synonyms.md),
-> [ADR-0019](../adr/0019-python-sdk-plane.md); устройство — [state/02](../state/02-cli-architecture.md).
+> [adr-thin-cli-transport](../adr/adr-thin-cli-transport.md), [adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md),
+> [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md); устройство — [state/02](../state/02-cli-architecture.md).
 
 **Статус:** предложение для обсуждения, не утверждённый план и не описание уже
 реализованной архитектуры. **Срез аудита:** рабочая ветка `arena/c379c82e-todoc`,
@@ -423,7 +423,7 @@ scope, права, план и повторно прочитанные пред�
 | Query и время | Фильтрация до limit, ranking/tie-break, счётчики, все страницы, изменение источника/config/порядка/cursor; точные tags, физическая и graph depth, закрытые records и relations, две временные оси как разные сценарии. |
 | Запись и повреждения | Fault injection на каждой стадии, stale plan, дубли, права, путь/symlink, corrupt/truncated JSONL, missing/damaged blob, git absent, GC и экспорт. Проверять фактическое частичное состояние и recovery. |
 | CLI-контракты | Весь inventory Click, группы и leaf, JSON/table/Markdown, Click parse errors и `main` в subprocess, stdout/stderr/exit, per-root изоляция, полные схемы и актуальные клиенты. |
-| Регрессии и benchmark | Сохранить тесты двух снимков, §0.6 BUG-011–038 и мастер-тесты, без вывода о неизвестном объединении по старому прогону. K1–K30 кроме K3 не менять без согласования; K19/K30 и изоляция результата — по §0.8 плана. |
+| Регрессии и benchmark | Сохранить тесты двух снимков, §0.6 [[bug-derived-from-drift-reanchoring]], [[bug-history-journal-git-pollution]], [[bug-id-resolve-output-contracts]], [[bug-edit-preview-no-line-numbers]], [[bug-yaml-lite-quote-escape]], [[bug-query-filters-undocumented]], [[bug-docs-tree-silent-truncation]], [[bug-docs-read-full-ignores-budget]], [[bug-docs-search-empty-query]], [[bug-records-list-wrong-namespace]], [[bug-usage-errors-without-guidance]], [[bug-no-type-overview-query]], [[bug-cli-not-reachable-from-harness]], [[bug-skills-noise-no-todocignore]], [[bug-idea-plan-deferral-unlinked]], [[bug-doctor-environment-checks-hardcoded-pass]], [[bug-skills-tree-crash-on-root-skill-md]], [[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-two-skill-stores-no-unified-listing]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-change-apply-target-outside-root]], [[bug-history-tests-windows-chmod-line-endings]], [[bug-history-path-outside-root]], [[bug-skills-tree-crash-root-skill-md]], [[bug-skills-import-outside-root]], [[bug-global-output-ignored]], [[bug-records-read-unknown-view]] и мастер-тесты, без вывода о неизвестном объединении по старому прогону. K1–K30 кроме K3 не менять без согласования; K19/K30 и изоляция результата — по §0.8 плана. |
 | Надёжность и производительность | Отдельно correctness и пиковая память, cold/warm p50/p95 на воспроизводимых корпусах, эффекты rebuild и объём вывода. Сравнить со снимком baseline; не выдавать примерные цифры идеи за SLA или гарантию O(Δ). |
 
 Единая граница может уменьшить связанность, но не гарантирует отсутствие
@@ -513,7 +513,7 @@ clean или иные разрушительные операции. Для не
 сценарий неполон — `не проверено` и вопрос пользователю, а не ложный PASS или
 вымышленное совпадение со старым тестом. Прежние результаты и 13 конфликтов/39
 падений диагностического слияния не являются baseline чистого master. Номера
-BUG-011–016 совпадают с другими репортами master: не смешивать их и не
+[[bug-derived-from-drift-reanchoring]], [[bug-history-journal-git-pollution]], [[bug-id-resolve-output-contracts]], [[bug-edit-preview-no-line-numbers]], [[bug-yaml-lite-quote-escape]], [[bug-query-filters-undocumented]] совпадают с другими репортами master: не смешивать их и не
 перезаписывать данные. Новый агент проверяет master, baseline и решения согласно
 мастер-плану; для реализации и Git-действий нужны отдельные разрешения.
 

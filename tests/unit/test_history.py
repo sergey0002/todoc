@@ -541,7 +541,7 @@ def test_content_at_falls_back_to_git(root, git_repo):
                    kind="doc.create", backend=backend)
     data, status = H.content_at(git_repo, first, "a.md", backend)
     assert status == "ok" and data == "первая\n".encode("utf-8")
-    # git at the recorded HEAD holds another state than the revision wrote (BUG-104)
+    # git at the recorded HEAD holds another state than the revision wrote (bug-show-diff-wrong-version-for-sync-revisions)
     other = H.record_write(git_repo, "a.md", None, "x\n".encode("utf-8"), kind="doc.create", backend=backend)
     H.record_write(git_repo, "a.md", None, "z\n".encode("utf-8"), kind="doc.create", backend=backend)
     assert H.content_at(git_repo, other, "a.md", backend) == (None, "not_recorded")
@@ -563,7 +563,7 @@ def test_invalid_utf8_reported_as_unreadable(root, doc):
     H.record_write(root, "notes/a.md", broken, broken, kind="doc.edit")
     text, status = H.show(root, journal.read_events(root)[-1]["rev"], "notes/a.md")
     assert text is None and status == "unreadable"
-    assert H.show(root, first, "notes/a.md") == (None, "not_recorded")   # BUG-104: not the binary
+    assert H.show(root, first, "notes/a.md") == (None, "not_recorded")   # bug-show-diff-wrong-version-for-sync-revisions: not the binary
     plan = H.revert_plan(root, journal.read_events(root)[-1]["rev"], "notes/a.md")
     assert plan["status"] == "unreadable"
 
@@ -1053,7 +1053,7 @@ def test_revert_warnings_reports_range_conflict():
 
 
 def test_content_at_never_answers_with_another_version(root, doc):
-    """BUG-104: direct edits fixed by sync keep no «before» image — say so, do not guess."""
+    """bug-show-diff-wrong-version-for-sync-revisions: direct edits fixed by sync keep no «before» image — say so, do not guess."""
     first = _edit(doc, 9, "первая")
     doc.write_text(doc.read_text(encoding="utf-8").replace("первая", "прямая"), encoding="utf-8")
     direct = H.record_write(root, "notes/a.md", None, doc.read_bytes(), kind="doc.sync")

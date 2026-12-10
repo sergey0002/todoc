@@ -1,4 +1,4 @@
-# tests/cli/test_bugfixes.py — регресс-тесты исправлений BUG-001..010 (исполнение репортов)
+# tests/cli/test_bugfixes.py — регресс-тесты исправлений bug-fm-doc-type-unknown..010 (исполнение репортов)
 import json
 import re
 from pathlib import PurePosixPath
@@ -32,7 +32,7 @@ def _skill(root, rel, name, body):
         f"---\nname: {name}\ndescription: {name} скил.\n---\n\n{body}\n", encoding="utf-8")
 
 
-# --- BUG-005: docs read --section учитывает --budget ---------------------------------
+# --- bug-section-ignores-budget: docs read --section учитывает --budget ---------------------------------
 
 def test_section_budget_extends_window(tmp_path):
     _init(tmp_path)
@@ -67,7 +67,7 @@ def test_section_budget_small_cuts_early(tmp_path):
     assert d["section_total_lines"] == 62
 
 
-# --- BUG-006: docs new транслитерирует кириллический заголовок -----------------------
+# --- bug-cyrillic-slug-docs-new: docs new транслитерирует кириллический заголовок -----------------------
 
 def test_docs_new_transliterates_cyrillic_title(tmp_path):
     _init(tmp_path)
@@ -88,7 +88,7 @@ def test_docs_new_punctuation_only_title_falls_back(tmp_path):
     assert _json(r)["data"]["result"]["path"] == "inbox/untitled.md"
 
 
-# --- BUG-008: skills tree — каскадный счётчик раздела --------------------------------
+# --- bug-skills-tree-section-count-own-only: skills tree — каскадный счётчик раздела --------------------------------
 
 def test_skills_tree_section_counts_include_descendants(tmp_path):
     _init(tmp_path)
@@ -99,7 +99,7 @@ def test_skills_tree_section_counts_include_descendants(tmp_path):
     assert "git/ (1)" in t.output
 
 
-# --- BUG-004: docs edit — вставка и удаление строк -----------------------------------
+# --- bug-docs-edit-line-ops: docs edit — вставка и удаление строк -----------------------------------
 
 def test_docs_edit_insert_and_delete_ops(tmp_path):
     _init(tmp_path)
@@ -124,7 +124,7 @@ def test_docs_edit_insert_and_delete_ops(tmp_path):
         "шапка1\nшапка2\n# Титул\n\nновая строка\nстрока3\n")
 
 
-# --- BUG-007: docs links — инвентаризация локальных ссылок ---------------------------
+# --- bug-linkcheck-command-missing: docs links — инвентаризация локальных ссылок ---------------------------
 
 def test_docs_links_counts_and_broken(tmp_path):
     _init(tmp_path)
@@ -147,7 +147,7 @@ def test_docs_links_counts_and_broken(tmp_path):
     assert issue["line"] >= 1 and issue["column"] >= 1
 
 
-# --- BUG-001/BUG-002: явный doc_type без правила + файлы change open -----------------
+# --- bug-fm-doc-type-unknown, bug-change-open-note-unknown: явный doc_type без правила + файлы change open -----------------
 
 def test_explain_path_explicit_doc_type_without_rule(tmp_path):
     _init(tmp_path)
@@ -163,7 +163,7 @@ def test_explain_path_explicit_doc_type_without_rule(tmp_path):
 
 
 def test_change_open_files_resolve_own_types(tmp_path):
-    """BUG-002 → BUG-113: файлы change open резолвятся в свои типы, а не в `note`/`unknown`."""
+    """bug-change-open-note-unknown → bug-change-open-archive-schema-violating-files: файлы change open резолвятся в свои типы, а не в `note`/`unknown`."""
     _init(tmp_path)
     runner = CliRunner()
     r = _run(runner, ["change", "open", "--apply", "--root", str(tmp_path), "--title", "Проверка"])
@@ -178,7 +178,7 @@ def test_change_open_files_resolve_own_types(tmp_path):
 
 
 def test_docs_new_starts_in_first_allowed_status(tmp_path):
-    """BUG-103: a type with allowed_statuses gives the new document its first status."""
+    """bug-docs-new-omits-initial-status: a type with allowed_statuses gives the new document its first status."""
     _init(tmp_path)
     runner = CliRunner()
     base = ["--root", str(tmp_path), "docs", "new", "--doc-type", "state_doc", "--apply", "--output", "json"]

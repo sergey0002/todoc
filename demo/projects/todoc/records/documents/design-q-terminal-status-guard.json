@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "record_id": "document:design-q-terminal-status-guard",
+  "entity_type": "document",
+  "title": "design-q-terminal-status-guard: терминальный статус записи — guard процедурный, движок молчит (дизайн-вопрос)",
+  "source_path": "projects/todoc/bugs/archive/design-q-terminal-status-guard.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-26"
+  ],
+  "relations": []
+}

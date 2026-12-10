@@ -327,7 +327,7 @@ def test_snippet_is_deterministic_regardless_of_term_order():
     ([{"type_id": "depends_on", "target": {"kind": "document", "id": "doc:a.md"}}], "relation.dangling_target"),
 ])
 def test_create_record_plan_refuses_relations_validate_would_report(relations, code):
-    """BUG-102: the declared ``relations`` validation runs before the write."""
+    """bug-records-create-skips-relation-targets: the declared ``relations`` validation runs before the write."""
     record = {"record_id": "w:1", "entity_type": "workout", "relations": relations}
     with pytest.raises(ValidationError) as caught:
         create_record_plan({"dataset_id": "ds"}, {"workout": {}}, record, {"w:0"}, set(),

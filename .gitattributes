@@ -6,3 +6,18 @@
 *.jpeg binary
 *.pdf binary
 *.pyc binary
+# Generated paths (plan slug-ids-instead-of-numbers, tasks 10–11). After `git merge` run
+# `tools/after_merge.sh`: it rebuilds them from the merged code and records and stages them.
+# Whole files the generators write: keep the current branch's copy, no conflict markers.
+demo/projects/*/references/cli/** -merge
+demo/projects/*/references/cli.md -merge
+demo/projects/*/references/diagnostics.md -merge
+demo/projects/*/references/config.md -merge
+.kilo/agents/*.md -merge
+demo/projects/todoc/state/counters.generated.md -merge
+# Records with generated `facts` and human keys: key-wise merge (driver: `tools/after_merge.sh --install`).
+demo/projects/*/records/cli_commands/*.json merge=todoc-record
+demo/projects/*/records/code_modules/*.json merge=todoc-record
+demo/projects/*/records/diagnostics/*.json merge=todoc-record
+demo/projects/*/records/config_options/*.json merge=todoc-record
+demo/projects/*/records/test_suites/*.json merge=todoc-record

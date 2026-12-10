@@ -349,7 +349,7 @@ def test_missing_root():
 
 
 def test_records_create_preview_refuses_a_dangling_relation(root, tmp_path):
-    """BUG-102: a relation that validate would report is refused at preview."""
+    """bug-records-create-skips-relation-targets: a relation that validate would report is refused at preview."""
     runner = CliRunner()
     draft = tmp_path / "draft.json"
     draft.write_text(json.dumps({"record_id": "workout:2026-11-25-02", "entity_type": "workout",

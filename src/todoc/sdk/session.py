@@ -302,7 +302,7 @@ class DatasetSession:
                       filters: dict[str, Any] | None = None,
                       limit: int = 50, offset: int = 0,
                       fields: tuple[str, ...] | None = None) -> Page[dict[str, Any]]:
-        """Query records with BUG-016 FilterOps contract (filters documented here).
+        """Query records with bug-query-filters-undocumented FilterOps contract (filters documented here).
 
         ``filters`` keys are record data fields; values are equality matchers.
         ``as_of`` slicing follows the temporal-truth semantics of
@@ -359,10 +359,10 @@ class DatasetSession:
         )
 
     # ------------------------------------------------------------------ #
-    # namespace: staleness (BUG-011: real anchors, not whole-file hashes)
+    # namespace: staleness (bug-derived-from-drift-reanchoring: real anchors, not whole-file hashes)
     # ------------------------------------------------------------------ #
     def staleness_list(self, *, limit: int = 50, offset: int = 0) -> Page[dict[str, Any]]:
-        """Stale documents: fragment-anchored dependency drift (BUG-011 fixed).
+        """Stale documents: fragment-anchored dependency drift (bug-derived-from-drift-reanchoring fixed).
 
         Computes diagnostics on demand with the same ``check_owner`` the CLI
         ``stale`` command uses, so agents see live drift without a rebuild.
@@ -395,7 +395,7 @@ class DatasetSession:
         )
 
     def staleness_inspect(self, ref: str) -> dict[str, Any]:
-        """BUG-011: old and computed actual anchors for one document.
+        """bug-derived-from-drift-reanchoring: old and computed actual anchors for one document.
 
         Returns ``{"path", "dependencies": [{"expected", "actual", "status"}]}``
         so an agent can re-anchor without recomputing hashes by hand.
@@ -445,7 +445,7 @@ class DatasetSession:
     # batch plans (PTC: no temp files, preview → CAS apply, one rebuild)
     # ------------------------------------------------------------------ #
     def batch_plan(self) -> "BatchPlanBuilder":
-        """Start a deterministic batch plan (DESIGN-Q02, P1-9 workaround)."""
+        """Start a deterministic batch plan (design-q-review-first-cost, P1-9 workaround)."""
         return BatchPlanBuilder(self)
 
     def apply_plan(self, plan: BatchPlan, *, expected_digest: str | None = None,

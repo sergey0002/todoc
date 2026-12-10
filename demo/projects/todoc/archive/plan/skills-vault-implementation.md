@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [skills, agent-skills, cli, validation, import, routing, dispatcher]
-updated: 2026-12-07
+updated: 2026-12-09
 related: ["[[skills-engine]]", "[[documentation-system]]", "[[constitution]]", "[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]"]
 created: 2026-11-26
 ---
@@ -329,7 +329,7 @@ def test_all_skill_codes(tmp_path):
   секций против doc_type `skill` с required_sections даёт
   5×`markdown.section.missing` — проверено аудитом 25.11.2026). Два правила в
   `document-rules.json` — glob-правило обязательно, потому что чужие SKILL.md
-  не декларируют doc_type (fm-матч их не поймает — BUG-001-семантика):
+  не декларируют doc_type (fm-матч их не поймает — [[bug-fm-doc-type-unknown]]-семантика):
 
 ```json
 {"id": "vault-skills-glob",
@@ -373,7 +373,7 @@ git commit -m "feat(skills): сканер хранилища скилов + ва
   root: путь к папке скила или к её SKILL.md (принимаются обе формы; с/без
   префикса `skills/`); путь резолвится ТОЛЬКО внутри vault (path-confinement,
   паттерн Popov); `--budget` ограничивает длину содержимого (приложение
-  BUG-005 к новой команде — бюджет здесь честный). JSON: `data: {path, name,
+  [[bug-section-ignores-budget]] к новой команде — бюджет здесь честный). JSON: `data: {path, name,
   description, muted, content, truncated}`. Ошибка вне vault/несуществующий →
   `skills.not_found` + suggested путь.
 
@@ -792,7 +792,7 @@ git commit -m "docs(skills): README/HOME/план — документирова
   принимает только `--id` (cli.py:952), а не `--path` — правило роутинга было
   бы нерабочим → добавлена команда `skills read` с path-confinement (Задача 2);
   (2) чужой SKILL.md не декларирует doc_type — fm-правило его не ловило бы
-  (BUG-001-семантика) → добавлено glob-правило `skills/**/SKILL.md` priority 60
+  ([[bug-fm-doc-type-unknown]]-семантика) → добавлено glob-правило `skills/**/SKILL.md` priority 60
   (Задача 1, шаг 7); (3) демо из 8 скилов не выполняло приёмку идеи «10+
   скилов» → 10 скилов/3 раздела; (4) тест Задачи 1 содержал дубль-папку вместо
   двух папок с одним name (duplicate_name был бы не покрыт) и тест Задачи 2 —
@@ -853,7 +853,7 @@ git commit -m "docs(skills): README/HOME/план — документирова
   ошибок за пределами CliRunner не печатает конверт); (5) фильтр диагностик
   import — по имени папки скила `Path(…).name`, не `parent.name` (поймано
   TDD-тестом test_import_reports_invalid_front_matter); (6) роутинг в копию
-  `demo/skill/SKILL.md` внесён edit_file, а не `docs edit` 1:1 — BUG-004
+  `demo/skill/SKILL.md` внесён edit_file, а не `docs edit` 1:1 — [[bug-docs-edit-line-ops]]
   (вставка строк невозможна); исключение задокументировано в AGENTS.md;
   (7) инцидент сессии: секционная правка этого плана partition-скриптом
   уронала файл (229/829 строк) до пуша — восстановлен из коммита c74b326

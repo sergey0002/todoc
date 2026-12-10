@@ -1,5 +1,5 @@
 /** Вид «Теги» (W11, замена плейсхолдера): `tags list` (без окна — эмпирика
- *  BUG-097) с счётчиками; клик по тегу подставляет `docs list --tag …` в
+ *  bug-scope-flags-inconsistent) с счётчиками; клик по тегу подставляет `docs list --tag …` в
  *  терминал (action.suggested, D16 — без авто-исполнения). */
 
 import { execCommand, resultOf } from '../api.js';

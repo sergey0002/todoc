@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-slug-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "identity.slug_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.slug_invalid",
+    "family": "identity",
+    "hint": "Слаг после префикса типа — латиница в нижнем регистре, цифры и одиночные дефисы, не длиннее 60 знаков, суть по-английски (`bug-docs-move-refuses-dot-folder`). Переименуйте файл через `todoc docs move`: ссылки перепишутся сами.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

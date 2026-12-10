@@ -265,7 +265,7 @@ final class Controller
             return;
         }
         /** @var array<string, mixed> $args */
-        // Окно per-command (BUG-097): дескриптор несёт window=true, если команда
+        // Окно per-command (bug-scope-flags-inconsistent): дескриптор несёт window=true, если команда
         // принимает --project (генератор парсит help); иначе окно не передаётся.
         $window = ($descriptor['window'] ?? false) === true && $this->bridge->project() !== '';
         $argv = $this->buildOpArgv(['argv' => $descriptor['argv']], $args);
@@ -399,7 +399,7 @@ final class Controller
         ]);
     }
 
-    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (BUG-097). */
+    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (bug-scope-flags-inconsistent). */
     private function logEnvelope(Request $request, bool $window): array
     {
         $argv = ['log'];

@@ -5,9 +5,9 @@
   "title": "tests/unit/test_gen_code_docs.py",
   "facts": {
     "path": "tests/unit/test_gen_code_docs.py",
-    "test_count": 8,
+    "test_count": 9,
     "imports_internal": [],
-    "sha256": "sha256:bc62d7c725b9a75425cdf23a53604a3ef2433461a8ecae1c4f967188e3a29f9f"
+    "sha256": "sha256:4d1966f5083ab24220bf57e1a55a7803e5b1634991540039ce287f2af8ebc09c"
   },
   "relations": []
 }

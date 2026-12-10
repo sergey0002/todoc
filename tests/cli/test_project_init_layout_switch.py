@@ -1,4 +1,4 @@
-"""BUG-087: the first project of a flat dataset switches the layout — preview warns, apply needs consent."""
+"""bug-project-init-flat-layout-hides-corpus: the first project of a flat dataset switches the layout — preview warns, apply needs consent."""
 import json
 
 import pytest

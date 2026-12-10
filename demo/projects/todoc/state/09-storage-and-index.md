@@ -161,7 +161,7 @@ derived_from: ["bench/results/benchmark.json#/meta/date@sha256:661df7…"]
 не помечает документ устаревшим. Без якоря (`путь@sha256:…`) хеш берётся от всего файла.
 
 `todoc stale` сравнивает заявленные хеши с фактическими и выдаёт
-`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`). Этих кодов пока нет в справочнике диагностик — [BUG-134](../bugs/bug-134-gen-code-docs-misses-wrapped-codes.md).
+`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`). Этих кодов пока нет в справочнике диагностик — [bug-gen-code-docs-misses-wrapped-codes](../bugs/bug-gen-code-docs-misses-wrapped-codes.md).
 Если указатель или заголовок перестал разрешаться, это тоже `dependency_changed`, но с сообщением
 «якорь не разрешается» — средство другое: переименованный якорь, а не изменившиеся данные.
 Путь зависимости вне DATA_ROOT (включая `..`, абсолютный путь и симлинк наружу) — ошибка
@@ -178,7 +178,7 @@ front matter полями `stale_acknowledged_at`, `stale_ack_reason`, `stale_ac
 хеши фрагментов **на момент подтверждения**: как только любой из них изменится снова,
 диагностика возвращается.
 
-Якорь и перепривязка без ручного sha256 (BUG-011):
+Якорь и перепривязка без ручного sha256 ([[bug-derived-from-drift-reanchoring]]):
 
 ```
 todoc stale --anchor <путь[#/указатель|#section:Заголовок]> [--anchor …] [--section Заголовок]
@@ -244,7 +244,7 @@ DATA_ROOT. Изменённый путь, который является markdo
 ## Хеши
 
 - `sha256:<hex>` идентифицирует содержимое файла и образ истории.
-- `--if-hash` связывает применение с тем, что вернул предпросмотр: хэшем исходника или плана; `--if-plan-hash` и `--expected-hash` — устаревшие синонимы ([ADR-0018](../adr/0018-deprecated-synonyms.md)).
+- `--if-hash` связывает применение с тем, что вернул предпросмотр: хэшем исходника или плана; `--if-plan-hash` и `--expected-hash` — устаревшие синонимы ([adr-deprecated-synonyms](../adr/adr-deprecated-synonyms.md)).
 - Повторный `record_id` и занятая цель отклоняются при создании. Параллельное занятие пути может вернуть `write.target_exists`.
 
 [Архитектура](02-cli-architecture.md) · [Контекст](18-agent-state-and-context.md) · Точные опции: [history](../references/cli/history.md), [index](../references/cli/index.md), [trace](../references/cli/trace.md)

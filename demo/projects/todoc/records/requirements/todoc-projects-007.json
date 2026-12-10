@@ -11,7 +11,7 @@
   "source_anchor": "requirement-req-007-перенос-плоского-датасета-одной-транзакцией",
   "statement": "Система SHALL выполнять `project migrate-flat --into <slug> [--extract-core]` как предпросмотр с `plan_hash`, а применять только с `--apply --if-hash <plan_hash>`; `project init` в плоском датасете, который сменил бы раскладку, отказывает `project.layout_switch`.",
   "acceptance": [
-    "`tests/integration/test_demo_migrate_flat.py`, проба BUG-087 в `tools/bug_acceptance.py`."
+    "`tests/integration/test_demo_migrate_flat.py`, проба bug-project-init-flat-layout-hides-corpus в `tools/bug_acceptance.py`."
   ],
   "relations": [
     {

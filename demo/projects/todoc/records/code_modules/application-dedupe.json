@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-dedupe",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/dedupe.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/dedupe.py",
+    "loc": 245,
+    "sha256": "sha256:11ea612961ef44122f9e77f1db412ed423a9c41937457f5f33aea99a213eb2f3",
+    "public_symbols": [
+      "Fingerprint",
+      "blocks",
+      "candidates",
+      "codes_of",
+      "commands_of",
+      "fingerprint",
+      "merge_note",
+      "score",
+      "words"
+    ],
+    "imports_internal": [
+      "code_module:todoc-adapters-formats-markdown"
+    ],
+    "test_files": [
+      "tests/unit/test_dedupe.py"
+    ],
+    "docstring": "Duplicate candidates among reports of one type (plan slug-ids-instead-of-numbers, задача 14)."
+  },
+  "responsibility": "Дубли среди репортов одного типа: отпечаток репорта (команды и флаги шагов, коды диагностик, компонент, слова слага и заголовка), взвешенная оценка пар (`docs dedupe`) и заметка о склейке для канонического репорта (`docs merge-duplicate`); чистые функции, файлов не пишет.",
+  "invariants": [
+    "Оценка — взвешенное среднее мер Жаккара по признакам, которые есть хотя бы у одной стороны; веса — `WEIGHTS` (шаги и коды весят больше слов).",
+    "Пара, уже связанная `duplicate_of` (по id-слагу или id документа), не кандидат.",
+    "Детерминированно: пары упорядочены по оценке, затем по путям.",
+    "`merge_note` переносит блок «Шагов воспроизведения» / «Доказательств» дубля, только если его текста (пробелы свёрнуты) нет в каноническом; заголовки внутри разделов не переносятся, код-блок — целиком."
+  ],
+  "gotchas": [
+    "Флаги, которые есть у любой команды (`--root`, `--apply`, `--output` …), в отпечаток не входят — иначе любые два репорта похожи.",
+    "Точечные пути Python (`todoc.application.move`, `inspect.signature`) и имена файлов — не коды диагностик."
+  ],
+  "relations": []
+}

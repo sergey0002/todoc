@@ -60,10 +60,10 @@ def test_demo_misplaced_documents_moved() -> None:
     assert _doc_type(TODOC / "audits/benchmark.md") == "audit_report"
     assert (TODOC / ".research/competitive-analysis.md").is_file()
     assert (TODOC / "constitution/constitution.md").is_file()
-    # docs intake 2026-12-09: the verbatim copy was retired (stage 7.5 "CI" was false → ADR-0006);
+    # docs intake 2026-12-09: the verbatim copy was retired (stage 7.5 "CI" was false → adr-no-ci);
     # the plan lives on as the docs/ snapshot on GitHub.
     assert not (TODOC / "archive/plan/implementation-plan.md").exists()
-    assert (TODOC / "adr/0006-no-ci.md").is_file()
+    assert (TODOC / "adr/adr-no-ci.md").is_file()
     explanations = sorted((TODOC / "user/explanation").glob("*.md"))
     assert len(explanations) == 6
     assert {_doc_type(path) for path in explanations} == {"explanation"}

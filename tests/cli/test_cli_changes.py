@@ -499,7 +499,7 @@ def test_change_list_refuses_incomplete_source(root, content):
 
 
 def test_open_materializes_typed_valid_proposal_and_tasks(root):
-    """BUG-113: proposal.md / tasks.md get own doc types and the full metadata of `docs new`."""
+    """bug-change-open-archive-schema-violating-files: proposal.md / tasks.md get own doc types and the full metadata of `docs new`."""
     runner = CliRunner()
     data = _json(_run(runner, ["--root", str(root), "change", "open", "--apply", "--title", "Типы \"изменения\""]))
     folder = root / "changes" / data["data"]["result"]["change_id"].split(":", 1)[-1]

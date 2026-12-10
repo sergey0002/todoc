@@ -18,7 +18,9 @@ tags: [state, as-is, диагностик, валидация]
 
 Коды, их причины и способы исправления не перечисляются здесь: полный список генерируется из кода и записей `diagnostic` — [справочник диагностик](../references/diagnostics.md) (`todoc records list --entity-type diagnostic`).
 
-Неблокирующие коды. Ошибки размещения и папки плана (`folder.doc_type_not_allowed`, `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced`) входят в `NON_BLOCKING_CODES` (`src/todoc/application/placement.py`): их показывают `sync`, `validate` и гейт (гейт требует 0), но писатели (`docs new`, `docs move`, `records create` и другие) из-за них не отказывают — отказ считается только по `blocking_errors` (AD-24, AD-26). `docs new` и `docs move` показывают `folder.doc_type_not_allowed` предупреждением, а в `suggested_fixes` кладут команду `docs move … --preview` ([размещение](04-config-and-types.md#размещение-документов-по-видам-папок)).
+Неблокирующие коды. Ошибки размещения и папки плана (`folder.doc_type_not_allowed`, `planning.context_duplicate`, `planning.task_ref_unresolved`, `planning.task_misplaced`) входят в `NON_BLOCKING_CODES` (`src/todoc/application/placement.py`): их показывают `sync`, `validate` и гейт (гейт требует 0), но писатели (`docs new`, `docs move`, `records create` и другие) из-за них не отказывают — отказ считается только по `blocking_errors` ([[architecture-spine#ad-placement-not-blocking|AD-24]], [[architecture-spine#ad-task-context-document|AD-26]]). `docs new` и `docs move` показывают `folder.doc_type_not_allowed` предупреждением, а в `suggested_fixes` кладут команду `docs move … --preview` ([размещение](04-config-and-types.md#размещение-документов-по-видам-папок)).
+
+Номер волны. Номер волны — атрибут `wave` плана, имя файла плана — слаг. Два плана одной дорожной карты с одним `wave` — предупреждение `planning.wave_duplicate` у каждого (`src/todoc/application/planning.py`): так ловится номер, который параллельные ветки взяли одновременно.
 
 ## Подсказки и исправления
 

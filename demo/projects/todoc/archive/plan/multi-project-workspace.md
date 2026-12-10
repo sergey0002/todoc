@@ -10,7 +10,7 @@ related: ["[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[doc:age
 covers: ["doc:projects/todoc/archive/ideas/multi-project-workspace.md"]
 derived_from: ["projects/todoc/archive/ideas/multi-project-workspace.md@sha256:e2c03448e3f9bab37a85ec50b97015177bbd16374a4a1f299b1cd0abd8cfaa8b"]
 created: 2026-11-28
-updated: 2026-12-07
+updated: 2026-12-09
 stale_acknowledged_at: "2026-12-01T18:21:40Z"
 stale_ack_reason: "У идеи сменился только статус на done (закрытие плана); содержание, от которого зависит план, не менялось."
 stale_ack_hashes: ["sha256:20201af537f4165a03b5b9ff7397fff39b997e2afc77a351b19ea4cfa5e309fa"]
@@ -142,7 +142,7 @@ def scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]
 - Фаза 3 (задачи 9–16) начинается после T9 плана
   [очереди](agent-flow-queue-implementation.md) (общий шов защиты записи и
   инвентарь всех мест записи) и после задач 2–3 [скил-менеджера](../../../skill-manager/archive/plan/skill-manager.md)
-  (use-cases `skills *` вынесены из `cli.py` в `application/skills.py`, BUG-081).
+  (use-cases `skills *` вынесены из `cli.py` в `application/skills.py`, [[bug-skills-handlers-not-extracted-from-cli]]).
 - Задача 17 — после фазы 3. Отсутствие пакетного `docs move` её больше не
   блокирует: см. **L**.
 - Ветки не ведутся параллельно с T9: обе добавляют leaf-команды и меняют счётчик
@@ -255,7 +255,7 @@ def scoped_link_candidates(source_path: str, candidates: list[str]) -> list[str]
 `record_id` шаблоном. Существующие id при миграции не переименовываются.
 
 **K. Слои харнеса (задача 15).** Слово «каскад» уже занято свёрткой `skills tree`
-по глубине (BUG-083, задача 0 скил-менеджера); здесь — «слои» (`layer`,
+по глубине ([[bug-skills-tree-depth-hides-sections]], задача 0 скил-менеджера); здесь — «слои» (`layer`,
 `shadowed_by`). `scan_skill_layers` — композиция `scan_skills(vault)` по активным
 проектам в `application/skills.py`; пакет skill-manager остаётся с одним
 хранилищем, адаптер его задачи 12 обязан сохранить композицию. `disabled_harness`
@@ -1575,7 +1575,7 @@ Expected: FAIL — `No such command 'migrate-flat'`.
 
 - [x] **Шаг 3: реализовать план и применение**
 
-**Уточнение аудита 2026-11-28 — gate перед задачей 17 (снят 2026-11-30 batch-контрактом ниже):** [пересмотренный план docs move](docs-move-implementation.md) даёт в v1 перенос **одного Markdown** в существующую папку; не даёт переноса JSON/CSV/ассетов, создания каталогов/config, виртуального переноса skills и общей batch-транзакции. Поэтому эта задача **не готова к исполнению только по факту появления `apply_move`**. Фазы 1–3 данного плана независимы; задача 17 ждёт отдельного проверяемого контракта пакетной миграции (см. [BUG-074](../../bugs/archive/bug-074-move-plan-execution-fixtures.md)).
+**Уточнение аудита 2026-11-28 — gate перед задачей 17 (снят 2026-11-30 batch-контрактом ниже):** [пересмотренный план docs move](docs-move-implementation.md) даёт в v1 перенос **одного Markdown** в существующую папку; не даёт переноса JSON/CSV/ассетов, создания каталогов/config, виртуального переноса skills и общей batch-транзакции. Поэтому эта задача **не готова к исполнению только по факту появления `apply_move`**. Фазы 1–3 данного плана независимы; задача 17 ждёт отдельного проверяемого контракта пакетной миграции (см. [bug-move-plan-execution-fixtures](../../bugs/archive/bug-move-plan-execution-fixtures.md)).
 
 `plan_migration` строит переносы: `skills/`, `skill/`, `guides/`, `glossary/` → `projects/core/...` при `--extract-core`; остальные папки (`ideas`, `plan`, `tasks`, `records`, `bugs`, `specs`, `architecture`, `contracts`, `notes`, `reports`, `changes`, `state`, `.research`) → `projects/<into>/...`. Для целевых проектов план также создаёт `.config.json` (`schema_version: 1`, `title` из slug) и `HOME.md`, если их нет. Это сохраняемый целевой scope, не обещание уже готового одиночного move.
 
@@ -1766,7 +1766,7 @@ env PYTHONPATH=src .venv/bin/python -m coverage report -m --fail-under=100
   Гейты: pytest 2647 passed, покрытие 100 %, validate 0, check-config 21 (базовые), linkcheck 0,
   `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, stale 0.
   Фаза 3 ждёт T9 очереди и задач 2–3 скил-менеджера (§4.1 A).
-- 2026-11-30 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` (BUG-080 `fixed`); use-cases `skills *` вынесены в `application/skills.py` (BUG-081 `fixed`). Фазу 3 (задачи 9–16) можно начинать.
+- 2026-11-30 — предусловия фазы 3 (§4.1 A) выполнены. T9 очереди слит в PR #119; план очереди закрыт как `done`. Задачи 2–3 скил-менеджера выполнены: guidance для `skills.*`/`attach.exists` ([[bug-skills-error-codes-missing-guidance]] `fixed`); use-cases `skills *` вынесены в `application/skills.py` ([[bug-skills-handlers-not-extracted-from-cli]] `fixed`). Фазу 3 (задачи 9–16) можно начинать.
 - 2026-11-30, фаза 3, задачи 9–11 (поручение «делай дальше по плану»). Отклонения от шагов §5:
   1. Задача 9: флаги `--project/--projects/--all-projects/--no-core` — общий декоратор
      `scope_options` (§4.1 E), скоуп резолвится один раз на команду (`_scope`). На плоском

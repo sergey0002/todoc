@@ -4,7 +4,7 @@ title: "Запись отклонена: устаревший план или з
 doc_type: troubleshooting
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["troubleshooting", "docs", "user-docs", "cas", "review-first"]
@@ -41,7 +41,7 @@ tags: ["troubleshooting", "docs", "user-docs", "cas", "review-first"]
 - изменились правила, типы, опции команды или дата (у переноса хэш покрывает весь план);
 - в `--if-hash` подставили хэш из другого ответа или из другого поля.
 
-Поле с хэшем у разных команд называется по-разному (BUG-107): `plan_hash` (`docs move`,
+Поле с хэшем у разных команд называется по-разному ([[bug-if-hash-token-differs-per-command]]): `plan_hash` (`docs move`,
 `folderize`, `docs new`, `interop export`, `change archive`, `records status`),
 `expected_hash` (`docs edit`, `records edit`, `tags set`, `stale --ack|--reanchor`),
 `current_hash` (`revert`). `write.busy` значит, что параллельно идёт другая запись — два

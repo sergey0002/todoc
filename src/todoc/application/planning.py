@@ -48,8 +48,9 @@ SUBJECT_UNRESOLVED = "context.subject_unresolved"
 PLACEHOLDER = "context.placeholder"
 CONTEXT_TOO_LONG = "context.too_long"
 ANCHOR_UNHASHED = "context.anchor_unhashed"
+WAVE_DUPLICATE = "planning.wave_duplicate"
 CODES = (CONTEXT_DUPLICATE, TASK_REF_UNRESOLVED, TASK_MISPLACED, SUBJECT_UNRESOLVED, PLACEHOLDER, CONTEXT_TOO_LONG,
-         ANCHOR_UNHASHED)
+         ANCHOR_UNHASHED, WAVE_DUPLICATE)
 #: Old code -> the code that reports the same finding now (wave 19 renamed the length check).
 SYNONYMS = {"planning.context_too_long": CONTEXT_TOO_LONG}
 
@@ -247,4 +248,43 @@ def planning_diagnostics(dataset_id: str, documents: list[dict[str, Any]], folde
         plan = data.get("plan") if record.get("entity_type") == TASK_ENTITY else None
         if isinstance(plan, str) and plan.strip():
             out.extend(_task_diagnostics(dataset_id, record, docs_by_id, documents))
+    out.extend(_wave_diagnostics(dataset_id, documents))
+    return out
+
+
+def _wave(value: Any) -> int | None:
+    """The ``wave`` attribute as a number (front matter gives strings); ``None`` for other shapes."""
+    if isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _wave_diagnostics(dataset_id: str, documents: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Two plans of one roadmap with one ``wave`` (plan slug-ids-instead-of-numbers, задача 9).
+
+    The wave number is an attribute, the file name a slug: a second plan with the same number is a
+    collision of parallel branches, not a second file name. A warning — renumbering is the owner's call.
+    """
+    groups: dict[tuple[str, str, int], list[str]] = {}
+    for document in documents:
+        attrs = document.get("attributes") or {}
+        wave = _wave(attrs.get("wave"))
+        roadmap = str(attrs.get("roadmap") or "")
+        if document.get("doc_type") != "plan" or wave is None or not roadmap:
+            continue  # no roadmap — no wave series to collide in
+        path = str(document["path"])
+        key = (_project_of(path) or "", roadmap, wave)
+        groups.setdefault(key, []).append(path)
+    out = []
+    for (_project, roadmap, wave), paths in sorted(groups.items()):
+        for path in sorted(paths) if len(paths) > 1 else ():
+            others = sorted(p for p in paths if p != path)
+            out.append(_diag(dataset_id, path, WAVE_DUPLICATE,
+                             f"Волна {wave} уже есть у плана {', '.join(others)}. Номер волны — атрибут `wave`; "
+                             "у двух планов одной дорожной карты он разный: перенумеруйте один из них.",
+                             {"wave": wave, "roadmap": roadmap, "others": others}, severity="warning",
+                             key=str(wave)))
     return out

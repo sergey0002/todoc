@@ -1,4 +1,4 @@
-"""Journal durability on every OS: LF newlines and size accounting (BUG-034)."""
+"""Journal durability on every OS: LF newlines and size accounting (bug-history-tests-windows-chmod-line-endings)."""
 
 from todoc.adapters.history import journal
 

@@ -13,15 +13,15 @@ current inside the demo DATA_ROOT:
 * ``render``       — generated reference views ``references/{cli,diagnostics,config}.md``;
 * ``coverage``     — documentation gaps (exit 1 unless every gap category is allowed);
 * ``counters``     — live counters (status, type folders, commands, collected tests) into the
-  marked blocks of ``demo/projects/todoc/HOME.md`` and the repository ``README.md``; not part
-  of ``all`` because every new document changes it — run it before a commit.
+  whole generated page ``demo/projects/todoc/state/counters.generated.md`` (README and HOME link
+  to it; ``-merge`` in ``.gitattributes``); not part of ``all`` because every new document
+  changes it — run it before a commit and after a merge (``tools/after_merge.sh``).
 
 The generator owns only the ``facts`` object of a record and whole files marked
 ``generated: true``; human fields (``responsibility``, ``purpose``, ``cause``,
 ``fix``, ``relations`` …) survive every run. A record whose code object
 disappeared is kept with ``facts.removed: true`` (append-only). Two runs on one
-commit give byte-identical files; no network; writes stay inside ``--root`` (except
-``counters``, which also owns the marked block of the repository ``README.md``).
+commit give byte-identical files; no network; writes stay inside ``--root``.
 After writing, the touched paths are finalized with ``todoc sync --apply``.
 """
 
@@ -494,7 +494,7 @@ def _type_label(param: dict[str, Any]) -> str:
     return param["type"]
 
 
-def _front_matter(doc_id: str, title: str, audience: list[str], existing: Path) -> str:
+def _front_matter(doc_id: str, title: str, audience: list[str], existing: Path, *, doc_type: str = "reference") -> str:
     keep = ""
     if existing.is_file():
         match = re.match(r"^---\n(.*?)\n---\n", existing.read_text(encoding="utf-8"), re.S)
@@ -504,9 +504,15 @@ def _front_matter(doc_id: str, title: str, audience: list[str], existing: Path) 
     if not keep:  # a new view: dates like `docs new` would set; later bumps belong to `todoc sync`
         today = datetime.date.today().isoformat()
         keep = f"created: {today}\nupdated: {today}\n"
-    return ("---\n" f"id: {doc_id}\n" f"title: \"{title}\"\n" "doc_type: reference\n" "lang: ru\n"
-            f"{keep}" "generated: true\n" "diataxis: reference\n" f"audience: [{', '.join(audience)}]\n"
-            "tags: [reference, generated]\n" "---\n\n")
+    if doc_type == "reference":
+        kind = "diataxis: reference\n"
+        tags = "tags: [reference, generated]\n"
+    else:
+        kind = "status: active\n"
+        tags = "tags: [state, generated, counters]\n"
+    return ("---\n" f"id: {doc_id}\n" f"title: \"{title}\"\n" f"doc_type: {doc_type}\n" "lang: ru\n"
+            f"{keep}" "generated: true\n" f"{kind}" f"audience: [{', '.join(audience)}]\n"
+            f"{tags}" "---\n\n")
 
 
 def render_cli(project: CodeProject, commands: list[dict[str, Any]]) -> dict[str, tuple[str, str]]:
@@ -673,8 +679,10 @@ def coverage(root: Path, project: CodeProject) -> dict[str, Any]:
 
 # --------------------------------------------------------------------------- counters
 
-COUNTER_BEGIN = "<!-- counters:begin (tools/gen_code_docs.py counters) -->"
-COUNTER_END = "<!-- counters:end -->"
+#: The one file the counters live in (plan slug-ids-instead-of-numbers, task 12): a whole generated page,
+#: so a merge never conflicts on numbers inside hand-written README/HOME text.
+COUNTERS_PAGE = "projects/todoc/state/counters.generated.md"
+COUNTERS_DOC_ID = "doc:todoc-counters"
 COUNTER_PROJECTS = ("core", "todoc", "skill-manager", "session-mining", "shop-demo")
 TYPE_KINDS = ("dir_type", "doc_type", "entity_type", "relation_type")
 
@@ -708,11 +716,20 @@ def measure(root: Path) -> dict[str, Any]:
             "bugs_archived": bugs_archived}
 
 
-def counter_blocks(m: dict[str, Any]) -> dict[str, str]:
-    """Rendered counter block per file (path relative to the repository)."""
+def counter_page(m: dict[str, Any]) -> str:
+    """Body of :data:`COUNTERS_PAGE` (without front matter)."""
     t = m["types"]
     types = f"{t['dir_type']} `dir_type`, {t['doc_type']} `doc_type`, {t['entity_type']} `entity_type`, {t['relation_type']} `relation_type`"
-    home = "\n".join([
+    return "\n".join([
+        "# Счётчики демо и репозитория",
+        "",
+        "## Назначение",
+        "",
+        "Живые числа демо-датасета и репозитория в одном месте. README и HOME ссылаются сюда, а не",
+        "держат числа в своём тексте.",
+        "",
+        "## Реализованное поведение",
+        "",
         "| Срез | Документов | Записей |",
         "|---|---|---|",
         *(f"| проект `{slug}` | {m['per_project'][slug]['documents']} | {m['per_project'][slug]['records']} |"
@@ -727,40 +744,28 @@ def counter_blocks(m: dict[str, Any]) -> dict[str, str]:
         f"| {m['bugs']} / {m['bugs_archived']} |",
         f"| Команды CLI (листовые / верхнего уровня) | {m['commands']} / {m['top_level']} |",
         f"| Тесты (`pytest --collect-only`) | {m['tests']} |",
+        "",
+        "## Контракты и инварианты",
+        "",
+        "- Файл целиком пишет `tools/gen_code_docs.py counters`; руками не править.",
+        "- В `.gitattributes` — `-merge`: при слиянии остаётся копия ветки, `tools/after_merge.sh`",
+        "  пересчитывает числа по слитому дереву.",
     ])
-    readme = "\n".join([
-        "| Показатель | Значение |",
-        "|---|---|",
-        f"| Команд CLI | {m['commands']} листовых ({m['top_level']} команд и групп верхнего уровня); справочник — "
-        "[`references/cli/`](demo/projects/todoc/HOME.md#документация-кода-generated) |",
-        "| Python Agent API | `todoc.sdk` — `open_session()`, план-first мутации (PTC) |",
-        f"| Тестов | {m['tests']} (гейт CI: покрытие строк и ветвей `src/todoc` — 100%) |",
-        "| Зависимости | `click`, `jsonschema`, `markdown-it-py`, `pathspec` |",
-        f"| Демо-датасет | [`demo/`](demo/projects/todoc/HOME.md): документов — {m['documents']} "
-        f"(+ {m['ignored']} в `.todocignore`), записей — {m['records']}; типы — {types} |",
-    ])
-    return {"demo/projects/todoc/HOME.md": home, "README.md": readme}
-
-
-def replace_block(text: str, block: str) -> str:
-    """Swap the content between the counter markers; text without markers is an error."""
-    start, end = text.find(COUNTER_BEGIN), text.find(COUNTER_END)
-    if start < 0 or end < start:
-        raise SystemExit("counter markers not found")
-    return text[:start + len(COUNTER_BEGIN)] + "\n" + block + "\n" + text[end:]
 
 
 def counters(root: Path, *, check: bool) -> list[str]:
-    changed = []
-    for rel_path, block in counter_blocks(measure(root)).items():
-        path = REPO / rel_path
-        old = path.read_text(encoding="utf-8")
-        new = replace_block(old, block)
-        if new != old:
-            changed.append(rel_path)
-            if not check:
-                path.write_text(new, encoding="utf-8")
-    return changed
+    """Rewrite :data:`COUNTERS_PAGE`; returns its path relative to ``root`` when it changed (or, with ``check``, is stale)."""
+    path = root / COUNTERS_PAGE
+    title, body = counter_page(measure(root)).split("\n", 1)
+    text = _front_matter(COUNTERS_DOC_ID, title.removeprefix("# "), ["user", "agent", "developer"], path,
+                         doc_type="state_doc") + title + "\n" + body.rstrip() + "\n"
+    old = path.read_text(encoding="utf-8") if path.is_file() else None
+    if old is not None and _strip_dates(old) == _strip_dates(text):
+        return []
+    if not check:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return [COUNTERS_PAGE]
 
 
 # --------------------------------------------------------------------------- CLI
@@ -803,7 +808,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "counters":
         changed = counters(root, check=args.check)
         if changed and not args.check and not args.no_sync:
-            sync(root, "todoc", [p.removeprefix("demo/") for p in changed if p.startswith("demo/")])
+            sync(root, "todoc", changed)
         print(json.dumps({"check": args.check, "changed": changed}, ensure_ascii=False, indent=2))
         return 1 if args.check and changed else 0
 

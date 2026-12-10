@@ -13,8 +13,8 @@ updated: 2026-12-09
 # План: tree-команды и «свежесть выдачи» (без индекса / без кэша)
 
 Статус: принят к реализации B1 (панель); B2 (CLI) — решение владельца.
-Связанные баги: BUG-128 (форма result на error-пути), BUG-129 (counts skills
-tree), BUG-130 (dir_type unknown), BUG-131 (словари полей list vs read).
+Связанные баги: [[bug-docs-tree-error-result-shape-items-empty]] (форма result на error-пути), [[bug-skills-tree-counts-not-filtered]] (counts skills
+tree), [[bug-docs-tree-dir-type-unknown-intermediate-folders]] (dir_type unknown), [[bug-fields-vocabulary-list-vs-read]] (словари полей list vs read).
 
 ## 0. Контекст
 
@@ -42,7 +42,7 @@ tree), BUG-130 (dir_type unknown), BUG-131 (словари полей list vs re
 - [x] B1 смержен и верифицирован на живом сервере (miss/hit/bypassed).
 - [x] План зафиксирован в датасете (этот документ).
 - [ ] B2 — решение владельца (принять/отклонить; при принятии — фазы в §11).
-- [ ] Документация cli.md по BUG-130/131 (задача A, владелец).
+- [ ] Документация cli.md по [[bug-docs-tree-dir-type-unknown-intermediate-folders]], [[bug-fields-vocabulary-list-vs-read]] (задача A, владелец).
 
 ## 2. Вне скоупа
 
@@ -69,15 +69,15 @@ tree), BUG-130 (dir_type unknown), BUG-131 (словари полей list vs re
 
 Часть уже зафиксирована баг-репортами; остаток — за владельцем:
 
-- [x] Формы result/counts/marker задокументированы как баги (BUG-128, 129, 130,
+- [x] Формы result/counts/marker задокументированы как баги ([[bug-docs-tree-error-result-shape-items-empty]], [[bug-skills-tree-counts-not-filtered]], [[bug-docs-tree-dir-type-unknown-intermediate-folders]],
   131 — с доказательствами и предложениями).
 - [x] Правило вывода dir_type найдено в индексе: `rule_source` у каждой записи
   (папка — правила по пути/`.config.json`; документ — по frontmatter,
-  `rule:fm-agent-skill` → dir_type `harness`). BUG-130 дополнен инстансами.
+  `rule:fm-agent-skill` → dir_type `harness`). [[bug-docs-tree-dir-type-unknown-intermediate-folders]] дополнен инстансами.
 - [ ] Владелец: описать словарь `fm-*`-правил → dir_type и маркер `unknown` в
-  `docs/state/cli.md` (предложения в BUG-130/131).
+  `docs/state/cli.md` (предложения в [[bug-docs-tree-dir-type-unknown-intermediate-folders]], [[bug-fields-vocabulary-list-vs-read]]).
 - [ ] Владелец: семантика counts skills tree — документировать или добавить
-  `counts.matched` (BUG-129).
+  `counts.matched` ([[bug-skills-tree-counts-not-filtered]]).
 
 ### Задача B: «свежесть выдачи» — атрибут без индекса/без кэша
 
@@ -129,6 +129,6 @@ tree), BUG-130 (dir_type unknown), BUG-131 (словари полей list vs re
 
 ## 8. Прогресс и отклонения
 
-- 2026-12-07: B1 реализован в панели; задача A записана баг-репортами BUG-128…131.
+- 2026-12-07: B1 реализован в панели; задача A записана баг-репортами [[bug-docs-tree-error-result-shape-items-empty]], [[bug-skills-tree-counts-not-filtered]], [[bug-docs-tree-dir-type-unknown-intermediate-folders]], [[bug-fields-vocabulary-list-vs-read]].
 - 2026-12-09: при слиянии с веткой приёма `docs/` документ получил front matter и разделы шаблона
   `plan` (содержание не менялось), иначе он не проходил проверку папки `plan/`.

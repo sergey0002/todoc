@@ -1,5 +1,5 @@
 # tests/cli/test_plan_portfolio_cli.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задача 3 (BUG-069): `todoc plan portfolio` — один вызов,
+# перепривязка якорей», Задача 3 (bug-no-plans-ideas-implementation-overview): `todoc plan portfolio` — один вызов,
 # только чтение, фазы и покрытие.
 import json
 from pathlib import Path

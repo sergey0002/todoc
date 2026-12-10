@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-identity",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_identity.py",
+  "facts": {
+    "path": "tests/cli/test_cli_identity.py",
+    "test_count": 8,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-errors",
+      "code_module:todoc-output-guidance"
+    ],
+    "sha256": "sha256:5e1191408474dc8d65c507d9f785711ddcf17a17bb6d19de98f475e0b6e8aeeb"
+  },
+  "relations": []
+}

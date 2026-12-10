@@ -4,7 +4,7 @@ title: "Пройти флоу"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "flows"]
@@ -78,4 +78,4 @@ todoc flows types install --root demo --output json
 
 - `flows.disabled` — флоу выключен (`enabled: false`) и не проходится.
 - Флоу — запись в проекте: `flows tree`/`flows step` без `--project` флоу проекта не видят.
-  `docs flow walk` флага `--project` не принимает и ищет по всему датасету (BUG-097).
+  `docs flow walk` флага `--project` не принимает и ищет по всему датасету ([[bug-scope-flags-inconsistent]]).

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.skills"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-skills.json#/facts@sha256:1ac4901d80c7fb3f957837d86ecdfe63d341f3e69a2ec0a051b6dc326438f385"]
+derived_from: ["projects/todoc/records/code_modules/application-skills.json#/facts@sha256:9efa920efd2d9f9eb80538fef595068d3c2162d013c7d50674196706d5f405e2"]
 ---
 
 # Модуль `todoc.application.skills`

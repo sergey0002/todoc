@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-dedupe-focus-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "docs.dedupe_focus_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.dedupe_focus_unknown",
+    "family": "docs",
+    "hint": "`--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`--id` у `docs dedupe` не называет документ выбранного типа (`--doc-type`) в выбранной области (`--within`, `--scope`).",
+  "fix": "Проверьте id (`todoc docs list --doc-type bug_report --scope all --fields path`), тип и `--scope`: закрытые репорты видны только с `--scope all` или `archive`.",
+  "relations": []
+}

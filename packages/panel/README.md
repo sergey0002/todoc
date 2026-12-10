@@ -69,9 +69,9 @@ python3 packages/panel/run.py --selfcheck
       лимит 300 узлов с честным предупреждением); `views/graph.js` (фильтры
       relation_type со свотчами, направление, глубина; клик по узлу →
       selection.changed; fallback-список без canvas).
-- [x] **W6** — история: `/api/log|show|diff` (без окна — BUG-097; show/diff —
+- [x] **W6** — история: `/api/log|show|diff` (без окна — [[bug-scope-flags-inconsistent]]; show/diff —
       позиционные REV), revert через rpc с позиционным `{'_': [rev]}` и CAS
-      `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, BUG-100
+      `--if-hash`; `views/history.js` (лента, show ревизии, diff A/B, [[bug-next-actions-drop-project-scope]]
       range_conflict — крупное предупреждение + danger-подтверждение);
       стаб php-тестов получил режим echo (meta.argv) — починен латентный баг.
 - [x] **W7** — инспектор: правый слот — таб-контейнер движка; `/api/inspector`
@@ -98,7 +98,7 @@ python3 packages/panel/run.py --selfcheck
       `python -m todoc`); `tools/fetch-runtime.py` — опциональный скачачик
       portable PHP (static-php-cli / pmmp, в git не хранится, офлайн-путь и
       лицензии в README); README: требования/конфиг/**безопасность**
-      (localhost-only, без авторизации)/Windows (BUG-030/032); датасет:
+      (localhost-only, без авторизации)/Windows ([[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]]); датасет:
       секция «Веб-панель» в HOME + абзац в references/agent-contract.md;
       selfcheck на Linux: cli/port/UTF-8 OK, отсутствие PHP честно отмечается
       (exit 1 в песочнице без PHP; зелёный при установленном PHP — машина
@@ -185,7 +185,7 @@ vis-network — Apache-2.0/MIT (`assets/vendor/vis-network.LICENSE`).
 
 ## Windows
 
-Полноценная приёмка Windows — после BUG-030/032 (UTF-8 консоли и stdout
+Полноценная приёмка Windows — после [[bug-unicode-encode-error-windows-stdout]], [[bug-cli-returns-windows-paths-with-backslash]] (UTF-8 консоли и stdout
 потомков; блокеры зафиксированы в плане §0). Лаунчер уже: пути через
 `pathlib` без POSIX-предположений, `encoding="utf-8"` на всех I/O и
 subprocess, `reconfigure` stdout/stderr, `PYTHONIOENCODING=utf-8` потомку,

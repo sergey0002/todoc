@@ -187,9 +187,9 @@
       "scope_projects",
       "session_id"
     ],
-    "help": "Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (BUG-011).",
+    "help": "Report documents whose dependencies drifted, acknowledge a drift, or re-anchor (bug-derived-from-drift-reanchoring).",
     "deprecated": false,
-    "sha256": "sha256:617056c983e691d1cac5c8402090cc2cda8240f974f40ae64727289a2f4c0a90"
+    "sha256": "sha256:4bf660df0f89bf16c6d28ce346d576c889352fc89941d50a839f1340d92696ac"
   },
   "purpose": "Найти прозу, устаревшую из-за изменившихся источников, подтвердить дрейф или переякорить.",
   "examples": [],

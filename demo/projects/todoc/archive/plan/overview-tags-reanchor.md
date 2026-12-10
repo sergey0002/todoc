@@ -1,19 +1,19 @@
 ---
 id: "doc:projects/todoc/archive/plan/overview-tags-reanchor.md"
-title: "План: обзор статусов, каталог тегов, перепривязка якорей и приёмка плана очереди (BUG-069, BUG-058, BUG-056, BUG-011, BUG-075–079)"
+title: "План: обзор статусов, каталог тегов, перепривязка якорей и приёмка плана очереди (bug-no-plans-ideas-implementation-overview, bug-routing-docs-gap, bug-no-tag-listing-or-record-filter, bug-derived-from-drift-reanchoring, bug-queue-error-policy, bug-queue-state-and-branches, bug-queue-preview-replay, bug-queue-install-and-generic-bypass, bug-queue-history-and-commit-contract)"
 doc_type: plan
 lang: ru
 created: 2026-11-30
-updated: 2026-12-06
+updated: 2026-12-09
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, tags, status, overview, staleness, cli, backlog]
 covers: ["doc:projects/todoc/archive/ideas/unified-tags-and-tag-graph.md"]
 derived_from: ["projects/todoc/archive/ideas/unified-tags-and-tag-graph.md#section:Предложение@sha256:e41b22d714c9d288568b390a068dfab78627e7805ccb099421a0166c3c2812b9"]
-related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-implementation-overview]]", "[[bug-058-routing-docs-gap]]", "[[bug-056-no-tag-listing-or-record-filter]]", "[[bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa]]", "[[unified-tags-and-tag-graph]]", "[[open-bug-backlog-closure]]", "[[bmad-wave-planning-skills]]", "[[wave-planning-cli-helpers]]"]
+related: ["[[agent-flow-queue-implementation]]", "[[bug-no-plans-ideas-implementation-overview]]", "[[bug-routing-docs-gap]]", "[[bug-no-tag-listing-or-record-filter]]", "[[bug-derived-from-drift-reanchoring]]", "[[unified-tags-and-tag-graph]]", "[[open-bug-backlog-closure]]", "[[bmad-wave-planning-skills]]", "[[wave-planning-cli-helpers]]"]
 ---
 
-# План: обзор статусов, каталог тегов, перепривязка якорей и приёмка плана очереди (BUG-069, BUG-058, BUG-056, BUG-011, BUG-075–079) — план реализации
+# План: обзор статусов, каталог тегов, перепривязка якорей и приёмка плана очереди (bug-no-plans-ideas-implementation-overview, bug-routing-docs-gap, bug-no-tag-listing-or-record-filter, bug-derived-from-drift-reanchoring, bug-queue-error-policy, bug-queue-state-and-branches, bug-queue-preview-replay, bug-queue-install-and-generic-bypass, bug-queue-history-and-commit-contract) — план реализации
 
 > **Исполнителю (агенту):** план самодостаточен — читай его, а не историю сессии.
 > Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же
@@ -22,17 +22,17 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 > **Сводный план (2026-11-30).** Собран по просьбе пользователя «свести в один
 > план» четыре открытых репорта одного класса — агенту дорого ответить на вопрос
 > «что есть / что не сделано / что изменилось»:
-> [BUG-069](../../bugs/archive/bug-069-no-plans-ideas-implementation-overview.md) (обзор планов и идей),
-> [BUG-058](../../bugs/archive/bug-058-routing-docs-gap.md) (маршрут к обзору в инструкциях),
-> [BUG-056](../../bugs/archive/bug-056-no-tag-listing-or-record-filter.md) (каталог тегов),
-> [BUG-011](../../bugs/archive/bug-011-dreyf-derived-from-pri-smene-statusa-tela-ishodnika-trebuet-ruchnogo-re-ankoringa.md) (перепривязка `derived_from`).
+> [bug-no-plans-ideas-implementation-overview](../../bugs/archive/bug-no-plans-ideas-implementation-overview.md) (обзор планов и идей),
+> [bug-routing-docs-gap](../../bugs/archive/bug-routing-docs-gap.md) (маршрут к обзору в инструкциях),
+> [bug-no-tag-listing-or-record-filter](../../bugs/archive/bug-no-tag-listing-or-record-filter.md) (каталог тегов),
+> [bug-derived-from-drift-reanchoring](../../bugs/archive/bug-derived-from-drift-reanchoring.md) (перепривязка `derived_from`).
 > До этого плана владельцы были разнесены: [план закрытия бэклога](open-bug-backlog-closure.md)
 > (блоки B1, B3, B4) принимал работу, а реализацию `plan portfolio` и `stale reanchor`
 > отдавал [BMAD-плану](bmad-wave-planning-skills.md) (Задачи 2 и 3), где они не начаты.
 > Теперь владелец этих частей — этот план (решение D1); в двух планах-источниках
 > оставлены отсылки сюда.
 >
-> **Дополнение (2026-11-30): BUG-075…079.** По просьбе пользователя сюда же
+> **Дополнение (2026-11-30): [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]].** По просьбе пользователя сюда же
 > добавлена фаза D. Эти пять репортов — дефекты текста [план очереди](agent-flow-queue-implementation.md); текст исправлен
 > аудитом 2026-11-28, а репорты открыты до регрессионных тестов задач T2–T9 того
 > плана (исполнены T1–T4). Реализация остаётся в плане очереди — он активен и
@@ -52,7 +52,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 > - **Чего ТОЧНО НЕ делаем:** граф тегов (`has_tag`, `tag:<name>`), подбор тегов
 >   за порогом 200, волновой линт BMAD, `plan bind`, Windows-блок.
 
-**Цель:** закрыть BUG-069, BUG-058, BUG-056 и BUG-011 штатными командами CLI —
+**Цель:** закрыть [[bug-no-plans-ideas-implementation-overview]], [[bug-routing-docs-gap]], [[bug-no-tag-listing-or-record-filter]] и [[bug-derived-from-drift-reanchoring]] штатными командами CLI —
 обзор статусов по нескольким типам, каталог и запись тегов, перепривязка якорей —
 и маршрутом к ним в `AGENTS.md` и скилах, проверенным исполнением примеров.
 **Спека:** [идея: сквозная система тегов](../ideas/unified-tags-and-tag-graph.md)
@@ -65,45 +65,45 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 
 ## 1. Критерии успеха
 
-1. **Обзор за один вызов (BUG-069).** `todoc plan portfolio --root demo` возвращает
+1. **Обзор за один вызов ([[bug-no-plans-ideas-implementation-overview]]).** `todoc plan portfolio --root demo` возвращает
    все документы типов `plan|idea|after_plan` с `doc_type`, `status` и сравнимой
    фазой `phase` (`open|deferred|done|dropped|unknown`) плюс раздел `coverage`
    (идеи без плана, `planned` без открытого плана, сделанные планы с открытыми
    идеями, двойные назначения, битые `covers`). Команда не пишет в исходники и в
    history. Ответ на демо — не больше 16 КБ JSON (замер записать в §8).
-2. **Отрицательный фильтр (BUG-069).** `docs list --doc-type 'plan|idea|after_plan'
+2. **Отрицательный фильтр ([[bug-no-plans-ideas-implementation-overview]]).** `docs list --doc-type 'plan|idea|after_plan'
    --status-not 'done|superseded|rejected'` отбирает всё незакрытое за один вызов;
    неизвестное значение даёт `docs.unknown_status`, сочетание с `--status` или
    `--status-missing` даёт `usage.error` (exit 2); фильтр применяется до лимита и курсора.
-3. **У `after_plan` есть статус (BUG-069).** Тип объявляет `allowed_statuses` и
+3. **У `after_plan` есть статус ([[bug-no-plans-ideas-implementation-overview]]).** Тип объявляет `allowed_statuses` и
    `status_phases`; шесть документов демо получили статус по проверке каждого,
    а не массовой заменой; `validate --all` = 0.
-4. **Каталог тегов (BUG-056).** `todoc tags list --root demo` отдаёт словарь тегов:
+4. **Каталог тегов ([[bug-no-tag-listing-or-record-filter]]).** `todoc tags list --root demo` отдаёт словарь тегов:
    `tag`, `count`, `docs`, `records`, `folders`, `mirrors`; JSON-зеркало и его
    md-исходник считаются одной сущностью; до 200 тегов — полный список без усечения.
-5. **Запись тегов (BUG-056).** `todoc tags set --id <doc:…|record_id|folder:…>
+5. **Запись тегов ([[bug-no-tag-listing-or-record-filter]]).** `todoc tags set --id <doc:…|record_id|folder:…>
    --tags 'a|b' --mode replace|add|remove` — preview по умолчанию, `--apply`,
    `--if-hash`; пишет front matter, JSON-запись или `.config.json` папки через
    существующие писатели (history, бамп `updated`); зеркало отклоняется с
    подсказкой на исходник; неверный тег отклоняется до записи.
-6. **Теговый фильтр дерева (BUG-056).** `docs tree --tag-in/--tag-all` оставляет
+6. **Теговый фильтр дерева ([[bug-no-tag-listing-or-record-filter]]).** `docs tree --tag-in/--tag-all` оставляет
    совпавшие документы и их родительские папки; фильтр до пагинации.
-7. **Перепривязка без внешнего sha256 (BUG-011).** `stale --anchor <путь|doc-id>
+7. **Перепривязка без внешнего sha256 ([[bug-derived-from-drift-reanchoring]]).** `stale --anchor <путь|doc-id>
    [--section H]` выдаёт готовый якорь; `stale --reanchor <владелец>` (preview →
    `--apply`) переписывает только дрейфнувшие якоря `derived_from`, сохраняя
    тело, остальные якоря и окончания строк; после apply `stale --path <владелец>` = 0.
    `docs status --apply` и `docs edit --apply` перечисляют дрейфнувших владельцев
    в `next_actions`.
-8. **Маршрут проверен исполнением (BUG-058).** Тест извлекает примеры команд из
+8. **Маршрут проверен исполнением ([[bug-routing-docs-gap]]).** Тест извлекает примеры команд из
    `AGENTS.md`, диспетчера и скилов `todoc-backlog` / `todoc-docs`, исполняет
    read-only примеры на копии демо: все дают exit 0 и не используют устаревшие
    флаги (`--type` у `docs list/search/new`).
 9. **Гейты:** полный `pytest`, покрытие 100 % branch, `validate --root demo --all` = 0,
    `tools/linkcheck.py` = 0, `tools/render_cli_reference.py --check` = 0,
-   `tools/bug_acceptance.py` показывает `fixed` для BUG-056/058/069/011.
+   `tools/bug_acceptance.py` показывает `fixed` для [[bug-no-tag-listing-or-record-filter]], [[bug-routing-docs-gap]], [[bug-no-plans-ideas-implementation-overview]], [[bug-derived-from-drift-reanchoring]].
 10. Статусы репортов меняются только после явного подтверждения пользователя;
     до этого — заметка с доказательствами.
-11. **Очередь (BUG-075…079).** `tools/bug_acceptance.py` содержит пробы пяти
+11. **Очередь ([[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]]).** `tools/bug_acceptance.py` содержит пробы пяти
     репортов: каждая запускает перечисленные в D12 тесты по node id и даёт `fixed`,
     только когда все существуют и проходят; иначе `open` со списком недостающих.
     Таблица D12 совпадает с задачами плана очереди.
@@ -127,14 +127,14 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `stale --git-range`, секционные операции `docs edit`, 6 скилов `process/bmad`.
 - Автоматическая смена статусов по результатам `plan portfolio` — команда только
   показывает расхождения; переходы делает скил `todoc-transitions`.
-- Windows/WSL (BUG-028, BUG-030–034) — отложено пользователем.
+- Windows/WSL ([[bug-no-runtime-contract-for-windows-wsl-harness]], [[bug-unicode-encode-error-windows-stdout]], [[bug-windows-path-separator-test-failure]], [[bug-cli-returns-windows-paths-with-backslash]], [[bug-history-revert-line-endings-windows]], [[bug-history-tests-windows-chmod-line-endings]]) — отложено пользователем.
 - Реализация очереди (T5–T12) и правка её спецификации — владелец план очереди;
   фаза D только отслеживает и принимает.
 
 ## 3. Глобальные ограничения
 
 1. Без новых runtime-зависимостей; новые модули — в `src/todoc/application/`,
-   обработчики в `src/todoc/cli.py` — тонкие (урок BUG-081: логика не в `cli.py`).
+   обработчики в `src/todoc/cli.py` — тонкие (урок [[bug-skills-handlers-not-extracted-from-cli]]: логика не в `cli.py`).
 2. Изменение контракта только аддитивное: новые команды, флаги и ключи; прежние
    ответы без новых флагов байт-в-байт те же. Новый ключ в ответе существующей
    команды добавляется только когда он непуст, чтобы не ломать тесты точного
@@ -178,9 +178,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 и у всех есть `source_path` (зеркала md-документов). Планы ссылаются на идеи
 полем `covers` (6 планов). У `bug-069` во front matter два ключа `tags:` —
 дефект данных, проверить при Задаче 5 (риск R4).
-`todoc stale --root demo` = 2 уже на `master` — живые примеры BUG-011:
+`todoc stale --root demo` = 2 уже на `master` — живые примеры [[bug-derived-from-drift-reanchoring]]:
 `plan/interop-exports-dmn-asl-rasa.md` ← `ideas/interop-exports.md` и
-`plan/metadata-overview-and-harness-efficiency.md` ← `bugs/bug-022-no-type-overview-query.md`.
+`plan/metadata-overview-and-harness-efficiency.md` ← `bugs/bug-no-type-overview-query.md`.
 
 ### 4.2 Решения
 
@@ -290,7 +290,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   указывают на изменённый путь и теперь дрейфуют; результат получает ключ
   `dependents_drifted` (только если непуст), `next_actions` — до 5 команд
   `stale --reanchor <владелец>` в порядке пути.
-- **D12. Трассировка BUG-075…079.** Репорт закрывается, когда все его тесты
+- **D12. Трассировка [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]].** Репорт закрывается, когда все его тесты
   существуют, проходят и соответствующие задачи плана очереди отмечены. Снимок
   2026-11-30 (`master` `9674fa0`): 8 из 22 тестов есть (один — под другим именем), прогон — 11 passed с параметризацией.
   Обновлено 2026-11-29 по ветке `arena/a2e79220-todoc` (`3ca3a88`, T1–T11 очереди, в `master`
@@ -300,24 +300,24 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 
   | Репорт | Задачи очереди | Тест | Состояние |
   |---|---|---|---|
-  | BUG-075 политика ошибок | T5, T9 | `test_cli_error_routes_to_recovery` | есть, `tests/unit/test_queue_execution.py` |
+  | [[bug-queue-error-policy]] политика ошибок | T5, T9 | `test_cli_error_routes_to_recovery` | есть, `tests/unit/test_queue_execution.py` |
   | | | `test_error_falls_back_to_user` | есть, `tests/unit/test_queue_execution.py` |
   | | | `test_used_handler_falls_back_without_losing_error` ¹ | есть, `tests/unit/test_queue_execution.py` |
   | | | `test_invalid_queue_mutation_does_not_route` | есть, `tests/cli/test_cli_queues.py` |
-  | BUG-076 ветвления и статусы | T4, T5 | `test_unresolved_branch_is_not_inactive` | есть, `tests/unit/test_queue_model.py` |
+  | [[bug-queue-state-and-branches]] ветвления и статусы | T4, T5 | `test_unresolved_branch_is_not_inactive` | есть, `tests/unit/test_queue_model.py` |
   | | | `test_selected_branch_join` | есть, `tests/unit/test_queue_model.py` |
   | | | `test_repair_does_not_complete_required_source` | есть, `tests/unit/test_queue_execution.py` |
   | | | `test_human_answer_needs_no_fake_file` | есть, `tests/unit/test_queue_execution.py` |
-  | BUG-077 preview и replay | T7 | `test_replay_uses_original_hash` | есть, `tests/unit/test_queue_write.py` |
+  | [[bug-queue-preview-replay]] preview и replay | T7 | `test_replay_uses_original_hash` | есть, `tests/unit/test_queue_write.py` |
   | | | `test_changed_payload_conflicts_before_replay` | есть, `tests/unit/test_queue_write.py` |
   | | | `test_apply_clock_only_allowed_pointers` | есть, `tests/unit/test_queue_write.py` |
   | | | `test_history_gc_does_not_repeat_operation` | есть, `tests/unit/test_queue_write.py` |
-  | BUG-078 установка и generic-обходы | T3, T9 | `test_custom_entity_type_directory_install` | есть, `tests/unit/test_queue_assets.py` |
+  | [[bug-queue-install-and-generic-bypass]] установка и generic-обходы | T3, T9 | `test_custom_entity_type_directory_install` | есть, `tests/unit/test_queue_assets.py` |
   | | | `test_modified_or_partial_bundle_refused` ² | есть, `tests/unit/test_queue_assets.py` |
   | | | `test_docs_json_edit_cannot_bypass` | есть, `tests/cli/test_cli_queues.py` |
   | | | `test_entity_type_change_cannot_bypass` | есть, `tests/cli/test_cli_queues.py` |
   | | | `test_sync_reports_invalid_external_state` | есть, `tests/cli/test_cli_queues.py` |
-  | BUG-079 history и commit | T2, T8 | `test_queue_metadata_roundtrip`, `test_move_error_contract_unchanged`, `test_commit_lock_order` | есть, `tests/unit/test_source_commit.py` |
+  | [[bug-queue-history-and-commit-contract]] history и commit | T2, T8 | `test_queue_metadata_roundtrip`, `test_move_error_contract_unchanged`, `test_commit_lock_order` | есть, `tests/unit/test_source_commit.py` |
   | | | `test_control_install_reloads_context` | есть, `tests/unit/test_queue_assets.py` |
   | | | `test_queue_postcommit_failure_and_replay` | есть, `tests/unit/test_queue_write.py` |
 
@@ -360,15 +360,15 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 | `tests/unit/test_published_examples.py` | создать | 4 |
 | `tests/unit/test_tags_catalog.py`, `tests/cli/test_tags_cli.py` | создать | 5, 6 |
 | `tests/unit/test_staleness.py`, `tests/cli/test_cli_stale.py` | перепривязка, подсказки | 8, 9 |
-| `tools/bug_acceptance.py` | предметные пробы BUG-056/058/069/011; пробы BUG-075…079 по node id | 4, 7, 9, 11 |
+| `tools/bug_acceptance.py` | предметные пробы [[bug-no-tag-listing-or-record-filter]], [[bug-routing-docs-gap]], [[bug-no-plans-ideas-implementation-overview]], [[bug-derived-from-drift-reanchoring]]; пробы [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] по node id | 4, 7, 9, 11 |
 | `docs/state/04-config-and-types.md`, `07-search-and-read.md`, `03-cli-reference.md`, `11-known-issues.md` (+ demo-копии) | описание | 1–10 |
 
 ## 5. Задачи
 
-Порядок: фаза A (Задачи 1–4, BUG-069 и BUG-058) → фаза B (5–7, BUG-056) →
-фаза C (8–9, BUG-011) → Задача 10. Каждая фаза сливается отдельным PR и
+Порядок: фаза A (Задачи 1–4, [[bug-no-plans-ideas-implementation-overview]] и [[bug-routing-docs-gap]]) → фаза B (5–7, [[bug-no-tag-listing-or-record-filter]]) →
+фаза C (8–9, [[bug-derived-from-drift-reanchoring]]) → Задача 10. Каждая фаза сливается отдельным PR и
 закрывает свои репорты; фазы B и C не зависят от A и друг от друга.
-Фаза D (Задача 11, BUG-075…079) не зависит от A–C: шаг 1 делается сразу,
+Фаза D (Задача 11, [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]]) не зависит от A–C: шаг 1 делается сразу,
 шаги 2–3 — по мере исполнения задач плана очереди.
 
 ### Задача 1: фазы статусов в дескрипторе и статусы `after_plan`
@@ -395,7 +395,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   прямая правка + `todoc sync --root demo <путь>`. `validate --all` = 0.
 - [x] **Шаг 5:** абзац про `status_phases` в `docs/state/04-config-and-types.md`,
   `python3 tools/refresh_demo_state.py`; гейты; коммит
-  `feat(types): status_phases and after_plan statuses (BUG-069)`.
+  `feat(types): status_phases and after_plan statuses (bug-no-plans-ideas-implementation-overview)`.
 
 ### Задача 2: `docs list --status-not`
 
@@ -432,7 +432,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `list_documents` до среза, `status_not` в ключе курсора.
 - [x] **Шаг 3:** справка опции и абзац в `docs/state/07-search-and-read.md`;
   `render_cli_reference.py` (перегенерировать `docs/state/cli.md`); гейты; коммит
-  `feat(docs): docs list --status-not (BUG-069)`.
+  `feat(docs): docs list --status-not (bug-no-plans-ideas-implementation-overview)`.
 
 ### Задача 3: `plan portfolio`
 
@@ -462,7 +462,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 4:** замер на демо (`--output json | wc -c`, ≤ 16 КБ) и итоговые
   `coverage` — в §8; найденные расхождения статусов не исправлять в этой
   задаче, а перечислить в §8 для решения пользователя. Гейты; коммит
-  `feat(plan): plan portfolio — cross-type status overview (BUG-069)`.
+  `feat(plan): plan portfolio — cross-type status overview (bug-no-plans-ideas-implementation-overview)`.
 
 ### Задача 4: маршрут и исполняемые примеры; закрытие фазы A
 
@@ -486,13 +486,13 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `todoc docs list --root demo --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --fields id,doc_type,status`;
   в `description` скила `todoc-backlog` — слова «plans/ideas overview, portfolio».
   Прямая правка + `todoc sync`. Тест зелёный.
-- [x] **Шаг 3:** пробы `tools/bug_acceptance.py`: BUG-069 — `plan portfolio`
-  exit 0 + наличие фаз у всех `after_plan` + `--status-not`; BUG-058 — запуск
-  `pytest tests/unit/test_published_examples.py` (как проба BUG-053).
+- [x] **Шаг 3:** пробы `tools/bug_acceptance.py`: [[bug-no-plans-ideas-implementation-overview]] — `plan portfolio`
+  exit 0 + наличие фаз у всех `after_plan` + `--status-not`; [[bug-routing-docs-gap]] — запуск
+  `pytest tests/unit/test_published_examples.py` (как проба [[bug-contract-tests-missing-nested-leaves]]).
   Обе дают `fixed`.
-- [x] **Шаг 4:** заметки с доказательствами в BUG-069 и BUG-058; статус `fixed` —
+- [x] **Шаг 4:** заметки с доказательствами в [[bug-no-plans-ideas-implementation-overview]] и [[bug-routing-docs-gap]]; статус `fixed` —
   только после явного «да» пользователя; `todoc sync`; гейты; коммит
-  `docs(agents): executable overview route, --doc-type examples (BUG-058, BUG-069)`;
+  `docs(agents): executable overview route, --doc-type examples (bug-routing-docs-gap, bug-no-plans-ideas-implementation-overview)`;
   PR фазы A.
 
 ### Задача 5: `tags list`
@@ -520,7 +520,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 4:** на демо: `tags list --root demo --limit 1000` — записать
   `total_tags`, топ-10 и размер ответа в §8; проверить дубль `tags:` у `bug-069`
   (R4) и, если валидатор его не ловит, завести репорт (поиск дублей заранее).
-  Документация, гейты, коммит `feat(tags): tags list catalog (BUG-056)`.
+  Документация, гейты, коммит `feat(tags): tags list catalog (bug-no-tag-listing-or-record-filter)`.
 
 ### Задача 6: `tags set`
 
@@ -546,7 +546,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `write.hash_mismatch`; неверный тег → `tags.invalid` без записи; новый тег →
   `new_tags`; после apply `tags list` видит изменение.
 - [x] **Шаг 3:** реализация через писатели §3 п. 3.
-- [x] **Шаг 4:** документация, гейты, коммит `feat(tags): tags set for documents, records, folders (BUG-056)`.
+- [x] **Шаг 4:** документация, гейты, коммит `feat(tags): tags set for documents, records, folders (bug-no-tag-listing-or-record-filter)`.
 
 ### Задача 7: теговый фильтр `docs tree`; закрытие фазы B
 
@@ -560,12 +560,12 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 2:** реализация: те же `--tag`/`--tag-in`/`--tag-all` и
   `tag_matches` (`src/todoc/application/filters.py:471`), что у `docs list`;
   теги — в ключе курсора.
-- [x] **Шаг 3:** проба BUG-056: `tags list` exit 0 с `count`/`mirrors`, `tags set`
+- [x] **Шаг 3:** проба [[bug-no-tag-listing-or-record-filter]]: `tags list` exit 0 с `count`/`mirrors`, `tags set`
   preview exit 0, `docs tree --tag-in` exit 0 → `fixed`.
-- [x] **Шаг 4:** заметка в BUG-056, статус — после «да» пользователя; в идее
+- [x] **Шаг 4:** заметка в [[bug-no-tag-listing-or-record-filter]], статус — после «да» пользователя; в идее
   [сквозной системы тегов](../ideas/unified-tags-and-tag-graph.md) — абзац «фазы
   2–3 выпущены, граф и подбор открыты»; гейты; коммит
-  `feat(docs): docs tree tag filters (BUG-056)`; PR фазы B.
+  `feat(docs): docs tree tag filters (bug-no-tag-listing-or-record-filter)`; PR фазы B.
 
 ### Задача 8: `stale --anchor` и `stale --reanchor`
 
@@ -597,7 +597,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   preview: записать `changes` в §8. Apply или `stale --ack` — решение
   пользователя по содержанию (перепривязка = согласие с новым текстом источника, R6).
 - [x] **Шаг 5:** документация (`docs/state/03-cli-reference.md`, `cli.md`), гейты,
-  коммит `feat(stale): --anchor and --reanchor without external sha256 (BUG-011)`.
+  коммит `feat(stale): --anchor and --reanchor without external sha256 (bug-derived-from-drift-reanchoring)`.
 
 ### Задача 9: подсказки о дрейфе после записи; закрытие фазы C
 
@@ -615,10 +615,10 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   для `docs edit --apply` (строки и метаданные); без зависимых ключа нет;
   больше 5 владельцев → 5 действий, ключ — полный список.
 - [x] **Шаг 2:** реализация по D10.
-- [x] **Шаг 3:** проба BUG-011 — сценарий шага 2 Задачи 8 во временном датасете →
+- [x] **Шаг 3:** проба [[bug-derived-from-drift-reanchoring]] — сценарий шага 2 Задачи 8 во временном датасете →
   `fixed`.
-- [x] **Шаг 4:** заметка в BUG-011; статус — после «да» пользователя; гейты;
-  коммит `feat(docs): drift hints after status/edit apply (BUG-011)`; PR фазы C.
+- [x] **Шаг 4:** заметка в [[bug-derived-from-drift-reanchoring]]; статус — после «да» пользователя; гейты;
+  коммит `feat(docs): drift hints after status/edit apply (bug-derived-from-drift-reanchoring)`; PR фазы C.
 
 ### Задача 10: документация и сверка
 
@@ -631,7 +631,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [x] **Шаг 4:** статус этого плана `done` — только после явного подтверждения
   пользователя; `validate --all` = 0, linkcheck = 0.
 
-### Задача 11: сопровождение BUG-075…079 (фаза D)
+### Задача 11: сопровождение bug-queue-error-policy, bug-queue-state-and-branches, bug-queue-preview-replay, bug-queue-install-and-generic-bypass, bug-queue-history-and-commit-contract (фаза D)
 
 **Файлы:** `tools/bug_acceptance.py`; `demo/bugs/bug-075…079-*.md` (заметки);
 таблица D12 в этом плане. Код очереди и [план очереди](agent-flow-queue-implementation.md) здесь не меняются.
@@ -641,7 +641,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   не находит) → `open` с перечнем недостающих; все есть и `pytest -q` exit 0 →
   `fixed`. Проверка: сейчас все пять дают `open`, а в evidence — ровно
   «нет»-строки таблицы D12. Коммит `chore(bugs): acceptance probes for queue plan
-  reports BUG-075..079`.
+  reports [[bug-queue-error-policy]]..079`.
 - [x] **Шаг 2:** после слияния каждой из задач T5, T7, T8, T9 плана очереди —
   прогнать пять проб, обновить столбец «Состояние» D12 и §8. Если исполнитель
   очереди переименовал тест — заменить node id в пробе и таблице и дописать
@@ -656,9 +656,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - Полный `pytest`, покрытие 100 % branch, `validate --root demo --all` = 0,
   `tools/linkcheck.py` = 0, `render_cli_reference.py --check` = 0,
   `check-config --root demo` = 0.
-- Пробы BUG-056/058/069/011 дают `fixed`; статусы репортов изменены с
+- Пробы [[bug-no-tag-listing-or-record-filter]], [[bug-routing-docs-gap]], [[bug-no-plans-ideas-implementation-overview]], [[bug-derived-from-drift-reanchoring]] дают `fixed`; статусы репортов изменены с
   подтверждением пользователя.
-- Пробы BUG-075…079 есть в матрице; их закрытие зависит от плана очереди и не
+- Пробы [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] есть в матрице; их закрытие зависит от плана очереди и не
   блокирует статус `done` этого плана после фаз A–C, если пользователь так решит
   (иначе план ждёт фазу D).
 - Ответы прежних команд без новых флагов не изменились (существующие тесты,
@@ -686,7 +686,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   В планах-источниках оставлены отсылки (D1). Статус идеи тегов не менялся
   (`captured`); перевод в `planned` — после подтверждения пользователя.
 
-- 2026-11-30 — добавлена фаза D (BUG-075…079) по просьбе пользователя «туда же».
+- 2026-11-30 — добавлена фаза D ([[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]]) по просьбе пользователя «туда же».
   Проверено: текст плана очереди исправлен аудитом 2026-11-28, исполнены T1–T4;
   из 22 тестов репортов есть 8, прогон — 11 passed; два теста названы в плане
   очереди иначе, чем в репортах (сноски D12); в матрице приёмки проб этих
@@ -750,12 +750,12 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   тоже устарел — заменён на `--entity-type`. Попутно `--doc-type` — в шпаргалке
   `todoc-docs/references/query-cheatsheet.md` и подсказках `docs.unknown_type` /
   `docs.unknown_status`. Пакетный диспетчер не менялся — `skills attach` не нужен.
-  Пробы: BUG-069 — `plan portfolio` + фазы всех `after_plan` + `--status-not`;
-  BUG-058 — маршрут в `AGENTS.md` + прогон теста примеров. Обе → `fixed`.
-  Проба BUG-011 указывает на фазу C этого плана. Шаг 4: заметки в BUG-069 и
-  BUG-058 записаны; статусы `fixed` — после подтверждения пользователя.
+  Пробы: [[bug-no-plans-ideas-implementation-overview]] — `plan portfolio` + фазы всех `after_plan` + `--status-not`;
+  [[bug-routing-docs-gap]] — маршрут в `AGENTS.md` + прогон теста примеров. Обе → `fixed`.
+  Проба [[bug-derived-from-drift-reanchoring]] указывает на фазу C этого плана. Шаг 4: заметки в [[bug-no-plans-ideas-implementation-overview]] и
+  [[bug-routing-docs-gap]] записаны; статусы `fixed` — после подтверждения пользователя.
 
-- 2026-11-30 — по решению пользователя: BUG-069 и BUG-058 закрыты (`fixed`);
+- 2026-11-30 — по решению пользователя: [[bug-no-plans-ideas-implementation-overview]] и [[bug-routing-docs-gap]] закрыты (`fixed`);
   в `plan/multi-project-workspace.md` добавлено `covers: ["doc:ideas/multi-project-workspace.md"]`
   — расхождение `planned_without_plan` из замера Задачи 3 устранено. Фаза A закрыта (PR #112).
 
@@ -777,9 +777,9 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   skill 39 (1), plan 36 (2), agent_skill 31, competitor_card 30 (30),
   competitors 30, ideas 27, idea 26. Риск R4 подтвердился шире: повтор ключа
   front matter молча перекрывается (last wins), `validate` молчит; в демо три
-  файла — BUG-068 и BUG-069 (`tags`), `plan/interop-exports-dmn-asl-rasa.md`
+  файла — [[bug-docs-read-headings-bypass-budget]] и [[bug-no-plans-ideas-implementation-overview]] (`tags`), `plan/interop-exports-dmn-asl-rasa.md`
   (`derived_from`). Дублей репорта не нашлось — заведён
-  [BUG-084](../../bugs/archive/bug-084-duplicate-front-matter-key-silent.md) (open);
+  [bug-duplicate-front-matter-key-silent](../../bugs/archive/bug-duplicate-front-matter-key-silent.md) (open);
   перекрытые первые строки удалены, итоговые значения не изменились.
 
 - 2026-11-30 — Задача 7: `--tag`/`--tag-in`/`--tag-all` в `docs tree`
@@ -788,15 +788,15 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   (1) папка остаётся, если совпадение лежит глубже `--depth` — иначе свёрнутая
   ветка с совпадением пропала бы; (2) корень области (`.` или `--within`) остаётся
   и без совпадений, как пустой корень обычного дерева. Ключ курсора меняется
-  только при заданных тегах — курсоры без флагов прежние. Проба BUG-056 → `fixed`
+  только при заданных тегах — курсоры без флагов прежние. Проба [[bug-no-tag-listing-or-record-filter]] → `fixed`
   (`tags list` 465 тегов, 350 зеркальных вхождений; `tags set` preview,
   `docs tree --tag-in`, `records list --tag-in` — exit 0). Шаг 4: заметки в
-  BUG-056 и идее записаны, статус — после «да» пользователя.
+  [[bug-no-tag-listing-or-record-filter]] и идее записаны, статус — после «да» пользователя.
 
-- 2026-11-30 — по решению пользователя: BUG-056 закрыт (`fixed`), PR #113 фазы B
-  мержится в `master`; BUG-084 чинится сразу, до фазы C.
+- 2026-11-30 — по решению пользователя: [[bug-no-tag-listing-or-record-filter]] закрыт (`fixed`), PR #113 фазы B
+  мержится в `master`; [[bug-duplicate-front-matter-key-silent]] чинится сразу, до фазы C.
 
-- 2026-11-30 — BUG-084 исправлен вне задач плана (решение пользователя: до фазы C):
+- 2026-11-30 — [[bug-duplicate-front-matter-key-silent]] исправлен вне задач плана (решение пользователя: до фазы C):
   повтор ключа front matter даёт warning `markdown.front_matter.duplicate_key`;
   проба → `fixed`, статус — после подтверждения.
 
@@ -816,28 +816,28 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   Шаг 4 Задачи 8 — preview на двух живых дрейфах демо (только чтение):
   `plan/interop-exports-dmn-asl-rasa.md` (`status: done`) — `ideas/interop-exports.md@sha256:8d928c77…`
   → `@sha256:841bcf59…`; `plan/metadata-overview-and-harness-efficiency.md`
-  (`status: superseded`) — `bugs/bug-022-no-type-overview-query.md@sha256:518608bd…`
+  (`status: superseded`) — `bugs/bug-no-type-overview-query.md@sha256:518608bd…`
   → `@sha256:f48cca98…`; `unresolved` пусты. Apply или `stale --ack` — решение
-  пользователя (R6). Проба BUG-011 → `fixed`.
+  пользователя (R6). Проба [[bug-derived-from-drift-reanchoring]] → `fixed`.
 
 - 2026-11-30 — Задача 10: (1) `docs/state/11-known-issues.md` оставлен полным реестром
   (так он устроен: статусы всех репортов с датасета), закрытые не удалены — статусы
-  сверены с датасетом, добавлены BUG-068…084; `refresh_demo_state.py` и
+  сверены с датасетом, добавлены [[bug-docs-read-headings-bypass-budget]], [[bug-no-plans-ideas-implementation-overview]], [[bug-move-link-spans]], [[bug-move-history-transaction-contract]], [[bug-move-provenance-reanchoring]], [[bug-move-review-readset]], [[bug-move-plan-execution-fixtures]], [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]], [[bug-skills-error-codes-missing-guidance]], [[bug-skills-handlers-not-extracted-from-cli]], [[bug-skill-manager-plan-stale-vs-cli-architecture]], [[bug-skills-tree-depth-hides-sections]], [[bug-duplicate-front-matter-key-silent]]; `refresh_demo_state.py` и
   `render_cli_reference.py --check` = 0. (2) Полный `tools/bug_acceptance.py`:
-  `duplicate=1 fixed=45 manual=2 not_applicable=5 open=1 unverified=1` (open — BUG-023,
-  unverified — BUG-028, manual — DESIGN-Q01/Q02; BUG-011 переведён из manual в
+  `duplicate=1 fixed=45 manual=2 not_applicable=5 open=1 unverified=1` (open — [[bug-cli-not-reachable-from-harness]],
+  unverified — [[bug-no-runtime-contract-for-windows-wsl-harness]], manual — [[design-q-terminal-status-guard]], [[design-q-review-first-cost]]; [[bug-derived-from-drift-reanchoring]] переведён из manual в
   предметную пробу). (3) В [плане закрытия бэклога](open-bug-backlog-closure.md) B1, B3,
   B4 отмечены; в [BMAD-плане](bmad-wave-planning-skills.md) §8 записано, что выпущено из
   Задач 2–3 и с каким интерфейсом. Шаг 4 (статус плана `done`) — после подтверждения
   пользователя; фаза D (Задача 11) не начата.
 
-- 2026-11-30 — Задача 11, шаг 1 (фаза D): пять проб BUG-075…079 в
+- 2026-11-30 — Задача 11, шаг 1 (фаза D): пять проб [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] в
   `tools/bug_acceptance.py` (`QUEUE_REPORT_TESTS` + `queue_report_probe`): тест ищется
   по имени функции в `tests/`, найденные запускаются pytest по node id. Отклонение:
   поиск по имени, а не `pytest --collect-only` — быстрее и не зависит от файла, в
   который исполнитель очереди положит тест. Сейчас все пять → `open`, недостающие
-  совпадают с «нет»-строками D12: BUG-075 0/4, BUG-076 2/4, BUG-077 0/4, BUG-078 2/5,
-  BUG-079 4/5. Попутно для BUG-080/081 добавлены manual-строки (план skill-manager,
+  совпадают с «нет»-строками D12: [[bug-queue-error-policy]] 0/4, [[bug-queue-state-and-branches]] 2/4, [[bug-queue-preview-replay]] 0/4, [[bug-queue-install-and-generic-bypass]] 2/5,
+  [[bug-queue-history-and-commit-contract]] 4/5. Попутно для [[bug-skills-error-codes-missing-guidance]], [[bug-skills-handlers-not-extracted-from-cli]] добавлены manual-строки (план skill-manager,
   Задачи 2–3): без них `bug_acceptance.py --gate` падал на «non-terminal reports without
   a probe»; теперь `--gate` проходит — `duplicate=1 fixed=45 manual=4 not_applicable=5
   open=6 unverified=1`. Шаги 2–3 ждут задач T5, T7, T8, T9 плана очереди.
@@ -847,7 +847,7 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
   `8d928c77…` → `841bcf59…`; в идее добавлен только раздел-ссылка на выпуск единого CLI);
   `plan/metadata-overview-and-harness-efficiency.md` (`superseded`) получил
   `stale --ack` с причиной «план заменён, источник закрыт; план не сопровождается».
-  `todoc stale --root demo` = 0. BUG-011 закрыт (`fixed`, PR #116).
+  `todoc stale --root demo` = 0. [[bug-derived-from-drift-reanchoring]] закрыт (`fixed`, PR #116).
 
 Таблица миграции `after_plan` (Задача 1, шаг 4; поиск в `src/`, `docs/state/` и по `plan|idea`):
 
@@ -865,18 +865,18 @@ related: ["[[agent-flow-queue-implementation]]", "[[bug-069-no-plans-ideas-imple
 - [План закрытия бэклога](open-bug-backlog-closure.md) — B1, B3, B4 переданы сюда.
 - [BMAD-план](bmad-wave-planning-skills.md) — Задачи 2–3 частично переданы сюда.
 - [План скил-менеджера](../../../skill-manager/archive/plan/skill-manager.md) — `--tag-in` в `skills tree` остаётся там.
-- [план очереди](agent-flow-queue-implementation.md) — владелец реализации по BUG-075…079 (фаза D только принимает).
+- [план очереди](agent-flow-queue-implementation.md) — владелец реализации по [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] (фаза D только принимает).
 
 - 2026-11-29 — Задача 11, сверка D12 на ветке `arena/a2e79220-todoc` (план очереди T1–T11
   выполнены, финальный аудит T12; слияния в `master` пока нет): все 22 теста D12 существуют
   и проходят (34 passed вместе с тестами матрицы §1 плана очереди);
-  `tools/bug_acceptance.py --only BUG-075,…,BUG-079` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5,
+  `tools/bug_acceptance.py --only bug-queue-error-policy,…,bug-queue-history-and-commit-contract` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5,
   pytest exit 0). Столбец «Состояние» D12 обновлён. Шаг 2 не отмечен: его условие —
   слияние задач очереди; после слияния повторить пробы. Шаг 3: в репорты добавлены
   заметки с доказательствами, статусы `open` не менялись — `fixed` только после явного «да».
 - 2026-11-29 — Задача 11, шаг 2: задачи очереди T5–T12 слиты в `master` (PR #119), затем
   переименование типов (PR #120). На `master` `2877fc1` пробы `bug_acceptance.py --only
-  BUG-075,…,BUG-079` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5; pytest exit 0). Шаг 2 отмечен.
+  [[bug-queue-error-policy]],…,[[bug-queue-history-and-commit-contract]]` → `fixed` 5/5 (4/4, 4/4, 4/4, 5/5, 5/5; pytest exit 0). Шаг 2 отмечен.
   Шаг 3 (статусы `fixed`) ждёт явного «да» пользователя.
-- 2026-11-29 — Задача 11, шаг 3: по явному подтверждению пользователя BUG-075…079 переведены в `fixed` (заметки с доказательствами в репортах), план очереди и идея — `done`. Фаза D исполнена; статус этого плана (шаг 4) меняется только по отдельному подтверждению.
-- 2026-11-29 — план закрыт как `done` по явному подтверждению пользователя («переноси в дон»). Все шаги отмечены. Шаг 4 Задачи 9 был исполнен раньше (заметка и `fixed` в BUG-011, коммит `0430c56`, PR #115), а чекбокс отмечен только сейчас. Фазы A–D слиты в `master` (PR #111–#121). Гейты на `master` `c3f8aac`: validate 0, check-config 0, linkcheck 0, stale 0, pytest 2717 passed, покрытие 100 %.
+- 2026-11-29 — Задача 11, шаг 3: по явному подтверждению пользователя [[bug-queue-error-policy]], [[bug-queue-state-and-branches]], [[bug-queue-preview-replay]], [[bug-queue-install-and-generic-bypass]], [[bug-queue-history-and-commit-contract]] переведены в `fixed` (заметки с доказательствами в репортах), план очереди и идея — `done`. Фаза D исполнена; статус этого плана (шаг 4) меняется только по отдельному подтверждению.
+- 2026-11-29 — план закрыт как `done` по явному подтверждению пользователя («переноси в дон»). Все шаги отмечены. Шаг 4 Задачи 9 был исполнен раньше (заметка и `fixed` в [[bug-derived-from-drift-reanchoring]], коммит `0430c56`, PR #115), а чекбокс отмечен только сейчас. Фазы A–D слиты в `master` (PR #111–#121). Гейты на `master` `c3f8aac`: validate 0, check-config 0, linkcheck 0, stale 0, pytest 2717 passed, покрытие 100 %.

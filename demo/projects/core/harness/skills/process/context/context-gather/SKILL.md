@@ -38,8 +38,8 @@ tags: ["skill", "agent-skill", "context-pack"]
 ## Example
 
 ```bash
-todoc docs list --root KB --project todoc --doc-type task_context --attribute subject task:todoc-bug-127-01-markdown-over-twin
-todoc context --root KB --project todoc --for task:todoc-bug-127-01-markdown-over-twin --purpose task
+todoc docs list --root KB --project todoc --doc-type task_context --attribute subject task:todoc-wikilink-record-twin-01-markdown-over-twin
+todoc context --root KB --project todoc --for task:todoc-wikilink-record-twin-01-markdown-over-twin --purpose task
 ```
 
 ## Verification

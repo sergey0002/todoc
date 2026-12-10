@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from todoc.domain.identity import IDENTITY_KEY, identity_config_problems
 from todoc.errors import ValidationError
 
 TYPE_ID_MAX: int = 40
@@ -112,7 +113,7 @@ KIND_FIELDS: dict[str, set[str]] = {
     "doc_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                  "template", "prompts", "required_sections", "section_rules",
                  "any_of_sections", "schema", "allowed_statuses", "status_phases", "status_basis",
-                 "generated", "flows"},
+                 "generated", "flows", IDENTITY_KEY},
     "entity_type": {"schema_version", "type_id", "version", "kind", "description", "format",
                     "required_fields", "path_template", "views", "metric_fields",
                     "template", "prompts", "schema", "flows", "status_basis", "toggle_field"},
@@ -133,7 +134,7 @@ METRIC_FIELD_KEYS: set[str] = {"unit", "prompt"}
 
 #: Comparable lifecycle phases a doc_type maps its own statuses onto
 #: (``status_phases``): one vocabulary for "open / deferred / done / dropped"
-#: across types whose status words differ (BUG-069).
+#: across types whose status words differ (bug-no-plans-ideas-implementation-overview).
 PHASES: tuple[str, ...] = ("open", "deferred", "done", "dropped")
 
 #: Phase reported for a missing status or a status the type does not map.
@@ -152,7 +153,7 @@ def status_phase(descriptor: dict[str, Any], status: str | None) -> str:
     return phase if phase in PHASES else UNKNOWN_PHASE
 
 
-#: Front-matter / record field holding the basis of the last status change (DESIGN-Q01).
+#: Front-matter / record field holding the basis of the last status change (design-q-terminal-status-guard).
 STATUS_BASIS_FIELD = "status_basis"
 
 #: Phases whose statuses are terminal for ``status_basis: true``.
@@ -160,7 +161,7 @@ TERMINAL_PHASES: tuple[str, ...] = ("done", "dropped")
 
 
 def terminal_statuses(descriptor: dict[str, Any]) -> frozenset[str]:
-    """Statuses that need a recorded basis under the type's ``status_basis`` (DESIGN-Q01).
+    """Statuses that need a recorded basis under the type's ``status_basis`` (design-q-terminal-status-guard).
 
     ``true`` takes the statuses whose ``status_phases`` phase is done or dropped; a list
     names them explicitly (entity types have no phases). Anything else switches it off:
@@ -312,6 +313,8 @@ def descriptor_diagnostics(root: Path, dataset: dict[str, Any], kind: str,
         out.extend(_status_phases_diagnostics(descriptor, rel_config))
     if "status_basis" in descriptor:
         out.extend(_status_basis_diagnostics(descriptor, rel_config))
+    if kind == "doc_type" and IDENTITY_KEY in descriptor:
+        out.extend(_identity_diagnostics(descriptor, rel_config))
     metric_fields = descriptor.get("metric_fields")
     if metric_fields is not None:
         if not isinstance(metric_fields, dict):
@@ -411,6 +414,19 @@ def _toggle_field_diagnostics(descriptor: dict[str, Any], schema: Path | None,
         return [{"code": "config.invalid_schema", "path": rel_config,
                  "message": f"toggle_field {name!r} must be a boolean property of the type schema."}]
     return []
+
+
+def _identity_diagnostics(descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:
+    """Shape of ``identity`` (slug ids, ADR adr-slug-identity); ``duplicate_status`` must be a type status."""
+    value = descriptor[IDENTITY_KEY]
+    out = [{"code": "config.invalid_schema", "path": rel_config, "message": message}
+           for message in identity_config_problems(value)]
+    allowed = descriptor.get("allowed_statuses")
+    duplicate_status = value.get("duplicate_status") if isinstance(value, dict) else None
+    if isinstance(allowed, list) and isinstance(duplicate_status, str) and duplicate_status not in allowed:
+        out.append({"code": "config.invalid_schema", "path": rel_config,
+                    "message": f"identity.duplicate_status {duplicate_status!r} is not in allowed_statuses."})
+    return out
 
 
 def _status_phases_diagnostics(descriptor: dict[str, Any], rel_config: str) -> list[dict[str, Any]]:

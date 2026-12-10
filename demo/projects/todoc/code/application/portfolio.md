@@ -4,11 +4,11 @@ title: "Модуль todoc.application.portfolio"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/facts@sha256:d6c2ec9fd634eddc0e7a9ee72e5a6bfc3883d2630777991be631e1426c4cf083"]
+derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/facts@sha256:fd4a0056b48121fbebac8abac9e006dbc1f0c16b61b7e508a2546c7e590fffde"]
 ---
 
 # Модуль `todoc.application.portfolio`

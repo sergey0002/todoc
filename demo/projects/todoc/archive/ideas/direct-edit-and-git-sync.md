@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [ideas, idea, direct-edit, sync, rules, prompts, git, guidance]
 related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[sqlite-storage-drivers]]", "[[documentation-system]]", "[[action-logging]]", "[[docs-move]]", "[[constitution.md]]"]
 ---
@@ -27,7 +27,7 @@ related: ["[[direct-edit-and-sync]]", "[[cli-model-guidance-and-hint-catalog]]",
 ## Проблема
 
 1. **Редактирование через CLI (`docs edit --patch-file`) критически дорого по токенам и выводам.**
-   - Чтобы поправить план, идею, отчёт или JSON-запись через `todoc docs edit`, агенту приходится сначала вычитывать физические номера строк, затем генерировать отдельный JSON-файл патча `{"ops": [{"op": "replace|insert_after|delete", "line": N, ...}]}`, прогонять `--preview` (который печатает назад весь массив `ops` — [`BUG-014`](../../bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)) и отдельно вызывать `--apply` ([`BUG-004`](../../bugs/archive/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)).
+   - Чтобы поправить план, идею, отчёт или JSON-запись через `todoc docs edit`, агенту приходится сначала вычитывать физические номера строк, затем генерировать отдельный JSON-файл патча `{"ops": [{"op": "replace|insert_after|delete", "line": N, ...}]}`, прогонять `--preview` (который печатает назад весь массив `ops` — [`bug-edit-preview-no-line-numbers`](../../bugs/archive/bug-edit-preview-no-line-numbers.md)) и отдельно вызывать `--apply` ([`bug-docs-edit-line-ops`](../../bugs/archive/bug-docs-edit-line-ops.md)).
    - На больших документах это сжигает в `5–10` раз больше входных и выходных токенов и провоцирует промахи по номерам строк, тогда как нативный `Edit` агента делает ту же правку за один шаг.
    - При этом сейчас требование использовать `docs edit --patch-file` размножено во всех `32` промптах `.todoc/doc_types/*/prompts/edit.md`, `25` промптах `.todoc/entity_types/*/prompts/edit.md`, в `AGENTS.md`, `SKILL.md` и скилах `todoc-capture` / `todoc-plan` / `todoc-execute`.
 2. **Но если просто править файлы напрямую без завершающего вызова CLI, выпадают 4 системных механизма `todoc`:**
@@ -110,7 +110,7 @@ todoc sync --root KB <path> --if-hash sha256:...
 2. **Пост-коммитный агентный конвейер поверх непроверенных коммитов (отдельные будущие идеи и `agent_flow`):**
    - **авто-документирование (`auto-docs`):** отслеживание коммитов в `src/`, изменивших CLI, схемы или бизнес-логику, с подготовкой черновиков обновлений для `state/` (`AS-IS`), `specs/`, `flow_doc`, `HOME.md` и `task_report` (в связке с [`documentation-system`](documentation-system.md));
    - **авто-код-ревью и секьюрити-аудит (`auto-review`):** прогон новых коммитов `last_reviewed_head..HEAD` через скилы `code-review` и `security-review` (соблюдение Конституции `P1–P15`, покрытие тестами, отсутствие секретов) с генерацией отчёта или баг-репортов;
-   - **авто-сверка с активным планом (`plan-drift`) и извлечение уроков:** сопоставление закоммиченных правок с задачами активного плана `plan/<slug>/`, контроль счётчиков `README.md` (`BUG-003`), починка входящих ссылок после ручного `git mv` и кристаллизация фиксов `fix(...)` в базу инцидентов/правил.
+   - **авто-сверка с активным планом (`plan-drift`) и извлечение уроков:** сопоставление закоммиченных правок с задачами активного плана `plan/<slug>/`, контроль счётчиков `README.md` (`bug-readme-counters-stale`), починка входящих ссылок после ручного `git mv` и кристаллизация фиксов `fix(...)` в базу инцидентов/правил.
 
 ## План внедрения (для Этапа 1)
 
@@ -123,7 +123,7 @@ todoc sync --root KB <path> --if-hash sha256:...
 
 ## Решённые вопросы (закрыты при переходе в план)
 
-- **Хранение служебного журнала локальных правок в Git (`BUG-012`):** решено спрятать служебную папку локальной истории `**/.todoc/history/` от Git через `.gitignore` (и снять `demo/.todoc/history/journal.jsonl` с индекса Git без удаления локального файла, плюс поддержать флаг `--no-history`), чтобы частый вызов `todoc sync` не засорял `git status`.
+- **Хранение служебного журнала локальных правок в Git (`bug-history-journal-git-pollution`):** решено спрятать служебную папку локальной истории `**/.todoc/history/` от Git через `.gitignore` (и снять `demo/.todoc/history/journal.jsonl` с индекса Git без удаления локального файла, плюс поддержать флаг `--no-history`), чтобы частый вызов `todoc sync` не засорял `git status`.
 - **Поведение при случайной ручной правке автособираемых файлов-витрин (`export`, рендеры `flow_doc`):** решено помечать автогенерируемые типы флагом `"generated": true` в `type.json` (не путая их с авторскими планами, использующими `derived_from` для контроля свежести) и останавливать `todoc sync` с понятной ошибкой `docs.derived_edited_directly` и подсказкой в `guidance`, какой исходный файл нужно править вместо копии (аварийный обход — явно через `--allow-derived`).
 
 ## Связанные документы
@@ -135,10 +135,10 @@ todoc sync --root KB <path> --if-hash sha256:...
 - [Идея: переключаемые драйверы хранения кэша поиска и истории (`index.sqlite` и `history.sqlite`)](../../ideas/sqlite-storage-drivers.md)
 - [Идея: `todoc docs move` — транзакционный перенос документа с автоправкой ссылок](docs-move.md)
 - [Идея: настраиваемое логирование действий и вызовов CLI вне данных](action-logging.md)
-- [`BUG-004`: `docs edit` не умеет вставку и удаление строк](../../bugs/archive/bug-004--docs-edit-не-умеет-вставку-и-удаление-строк.md)
-- [`BUG-012`: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md)
-- [`BUG-014`: `docs edit --preview` не показывает нумерацию результата](../../bugs/archive/bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata.md)
+- [`bug-docs-edit-line-ops`: `docs edit` не умеет вставку и удаление строк](../../bugs/archive/bug-docs-edit-line-ops.md)
+- [`bug-history-journal-git-pollution`: ревизии мутирующих команд в `.todoc/history/` загрязняют `git status`](../../bugs/archive/bug-history-journal-git-pollution.md)
+- [`bug-edit-preview-no-line-numbers`: `docs edit --preview` не показывает нумерацию результата](../../bugs/archive/bug-edit-preview-no-line-numbers.md)
 
 ## Статус
 
-- **Этап 1 реализован (`status: done`, 2026-11-26)** по плану [`direct-edit-and-sync`](../plan/direct-edit-and-sync.md) (Задачи 1–5, DoD 7/7, `BUG-012` → `fixed`). Этап 2 (`--from-git`, `auto-docs`, `auto-review`) отложен в следующую волну.
+- **Этап 1 реализован (`status: done`, 2026-11-26)** по плану [`direct-edit-and-sync`](../plan/direct-edit-and-sync.md) (Задачи 1–5, DoD 7/7, `bug-history-journal-git-pollution` → `fixed`). Этап 2 (`--from-git`, `auto-docs`, `auto-review`) отложен в следующую волну.

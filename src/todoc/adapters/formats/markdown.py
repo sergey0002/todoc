@@ -21,15 +21,21 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 
 # Shared projection/cache version; bump when parsing semantics change.
-PARSER_VERSION = "todoc-0.2.1-code-span-lines"
+PARSER_VERSION = "todoc-0.2.3-explicit-anchors"
 
 _MD = MarkdownIt("commonmark")  # shared parser instance (parse is stateless per call)
 _MD_OUTLINE = MarkdownIt("commonmark").disable("inline")
 
 # Only for column location of token-confirmed inline links, never for discovery.
 _INLINE_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-_WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#([^\]|]*))?(?:\|[^\]]*)?\]\]")
+#: ``[[target#fragment|alias]]``; in a table cell the alias bar is escaped as ``\|`` (Obsidian).
+_WIKILINK_RE = re.compile(r"\[\[([^\]|#\\]+)(?:#([^\]|\\]*))?(?:\\?\|[^\]]*)?\]\]")
 _EXTERNAL_PREFIXES = ("http://", "https://", "mailto:")
+#: Bare identifier-like word of prose: three or more lowercase ASCII words joined by hyphens, not part of
+#: a path, an anchor, a file name or a longer word (plan slug-ids-instead-of-numbers, задача 2).
+_MENTION_RE = re.compile(r"(?<![\w/.#-])[a-z0-9]+(?:-[a-z0-9]+){2,}(?![\w/-]|\.\w)")
+#: Markup a mention never sits in: inline-link destinations ``](…)`` and autolinks ``<…>``.
+_LINK_MARKUP_RE = re.compile(r"\]\([^)]*\)|<[^>\s]+>")
 
 
 @dataclass
@@ -62,6 +68,25 @@ class MarkdownDoc:
     text: str
     errors: list[str] = field(default_factory=list)
     warnings: list[tuple[int, str, str]] = field(default_factory=list)  # (строка, текст, код)
+    #: Bare identifier-like words of prose ``(word, line, column)``: input of ``identity.mention_unresolved``.
+    mentions: list[tuple[str, int, int]] = field(default_factory=list)
+
+
+#: Explicit anchor at the end of a heading: ``### AD-28. Тонкий транспорт {#ad-thin-transport}``
+#: (plan slug-ids-instead-of-numbers, задача 9). A reference to an item of another document goes by
+#: this anchor, so the number inside the document can change.
+_EXPLICIT_ANCHOR_RE = re.compile(r"\s*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}\s*$")
+
+
+def _heading_anchor(title: str, raw: str) -> tuple[str, str | None]:
+    """``(title without the attribute, explicit anchor)``; ``None`` when the heading carries none.
+
+    ``raw`` is the heading source: an attribute inside a code span is text, not an anchor.
+    """
+    match = _EXPLICIT_ANCHOR_RE.search(title)
+    if match is None or _EXPLICIT_ANCHOR_RE.search(raw) is None:
+        return title, None
+    return title[:match.start()].rstrip(), match.group(1)
 
 
 def _slugify(title: str) -> str:
@@ -96,7 +121,7 @@ def _parse_front_matter(text: str) -> tuple[dict[str, Any], str, int, list[tuple
     YAML-lite subset: ``key: value`` pairs, ``true``/``false`` booleans and
     inline ``[a, b]`` lists and inline JSON objects. Bare numbers stay strings
     for compatibility. Multiline YAML blocks remain unsupported.
-    Duplicate keys: last wins, with a ``duplicate_key`` warning (BUG-084). Warnings
+    Duplicate keys: last wins, with a ``duplicate_key`` warning (bug-duplicate-front-matter-key-silent). Warnings
     carry (1-based line, message, code) for input a real YAML parser would reject.
     """
     lines = text.splitlines()
@@ -201,7 +226,7 @@ def _inline_code_spans(line_text: str) -> list[tuple[int, int]]:
 def _code_span_newlines(source: str) -> list[int]:
     """Newlines inside each backtick code span of an inline source, in order (CommonMark runs).
 
-    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (BUG-133).
+    markdown-it turns such newlines into spaces and emits no ``softbreak`` for them (bug-link-line-drift-after-multiline-code-span).
     """
     found: list[int] = []
     i, n = 0, len(source)
@@ -320,6 +345,23 @@ def _locate_columns(
     return links
 
 
+def _mentions(body_lines: list[str], body_start: int, regions: list[tuple[int, int]]) -> list[tuple[str, int, int]]:
+    """Bare identifier-like words outside code blocks, code spans, wikilinks and link destinations."""
+    found: list[tuple[str, int, int]] = []
+    for offset, raw_line in enumerate(body_lines):
+        lineno = body_start + offset
+        if _in_regions(lineno, regions):
+            continue
+        masked = list(raw_line)
+        spans = [*_inline_code_spans(raw_line),
+                 *((m.start(), m.end()) for m in _WIKILINK_RE.finditer(raw_line)),
+                 *((m.start(), m.end()) for m in _LINK_MARKUP_RE.finditer(raw_line))]
+        for start, end in spans:
+            masked[start:end] = " " * (end - start)
+        found.extend((m.group(0), lineno, m.start() + 1) for m in _MENTION_RE.finditer("".join(masked)))
+    return found
+
+
 def _wikilinks(body_lines: list[str], body_start: int, regions: list[tuple[int, int]]) -> list[Link]:
     links: list[Link] = []
     for offset, raw_line in enumerate(body_lines):
@@ -363,8 +405,9 @@ def parse_markdown(text: str, *, include_links: bool = True) -> MarkdownDoc:
                 children = _MD.parseInline(inline.content, env)[0].children
             else:
                 children = inline.children if inline is not None else None
-            title = _inline_text(children or []).strip()
-            base = _slugify(title)
+            title, explicit = _heading_anchor(_inline_text(children or []).strip(),
+                                              inline.content if inline is not None else "")
+            base = explicit or _slugify(title)
             count = seen_anchors.get(base, 0)
             anchor = base if count == 0 else f"{base}-{count}"
             seen_anchors[base] = count + 1
@@ -380,12 +423,15 @@ def parse_markdown(text: str, *, include_links: bool = True) -> MarkdownDoc:
             headings[h.parent_index].children.append(h)
 
     links = []
+    mentions: list[tuple[str, int, int]] = []
     if include_links:
         body_lines = body.splitlines()
         raw_links = _token_links(tokens, body_start)
         links = _locate_columns(raw_links, body_lines, body_start)
-        links.extend(_wikilinks(body_lines, body_start, _code_regions(tokens, body_start)))
+        regions = _code_regions(tokens, body_start)
+        links.extend(_wikilinks(body_lines, body_start, regions))
         links.sort(key=lambda link: (link.line, link.column))
+        mentions = _mentions(body_lines, body_start, regions)
 
     title = ""
     if front_matter.get("title"):
@@ -393,7 +439,7 @@ def parse_markdown(text: str, *, include_links: bool = True) -> MarkdownDoc:
     elif headings:
         title = headings[0].title
     return MarkdownDoc(title=title, front_matter=front_matter, headings=headings, links=links,
-                       text=text, warnings=fm_warnings)
+                       text=text, warnings=fm_warnings, mentions=mentions)
 
 
 def resolve_link_target(source_path: str, target: str, *, parsed: bool = False) -> str | None:
@@ -475,7 +521,7 @@ def section_bounds(text: str, selector: str) -> tuple[int, int] | None:
 #: Версия формы кэша. Любое изменение состава полей обязано её поднять: кэш
 #: производный и пересобираемый, а молча прочитанная запись старой формы дала бы
 #: диагностику не по тому разбору.
-DOC_PAYLOAD_VERSION = 3  # 2: Link.fragment (план entity-catalog З1); 3: код предупреждения (BUG-084)
+DOC_PAYLOAD_VERSION = 4  # 2: Link.fragment (план entity-catalog З1); 3: код предупреждения (bug-duplicate-front-matter-key-silent); 4: mentions
 
 
 def doc_to_payload(doc: MarkdownDoc) -> dict[str, Any]:
@@ -496,6 +542,7 @@ def doc_to_payload(doc: MarkdownDoc) -> dict[str, Any]:
                    link.end_column, link.fragment] for link in doc.links],
         "warnings": [[lineno, message, code] for lineno, message, code in doc.warnings],
         "errors": list(doc.errors),
+        "mentions": [list(item) for item in doc.mentions],
     }
 
 
@@ -520,7 +567,8 @@ def doc_from_payload(payload: dict[str, Any]) -> MarkdownDoc:
     return MarkdownDoc(title=payload["title"], front_matter=payload["front_matter"],
                        headings=headings, links=links, text="",
                        errors=list(payload["errors"]),
-                       warnings=[(int(row[0]), str(row[1]), str(row[2])) for row in payload["warnings"]])
+                       warnings=[(int(row[0]), str(row[1]), str(row[2])) for row in payload["warnings"]],
+                       mentions=[(str(row[0]), int(row[1]), int(row[2])) for row in payload["mentions"]])
 
 
 @dataclass(frozen=True)

@@ -66,6 +66,24 @@ Multi-step agent processes (TRIZ, idea preparation, research…) live as `agent_
 - [Ingest/query/write/lint](references/ingest-query-lint.md)
 - [Page templates](references/page-templates.md)
 
+## Merging with master (Слияние с master)
+
+Generated files are never merged by hand. Once per clone register the record merge driver:
+`tools/after_merge.sh --install`. Then:
+
+```bash
+git fetch origin master
+git show origin/master:demo/projects/todoc/attachments/id-migration.csv > /tmp/id-map.csv
+python3 tools/migrate_numbered_ids.py --catch-up --mapping /tmp/id-map.csv --apply   # only while branches forked before the slug migration live
+git merge origin/master
+tools/after_merge.sh
+```
+
+Resolve conflicts of hand-written files first; generated views (`-merge` in `.gitattributes`) keep the
+branch copy without markers and `tools/after_merge.sh` rebuilds records, views, counters and Kilo agents,
+syncs, runs the `--check` gates and stages the result. Ids of bugs and ADRs are file names
+(`bug-<slug>`, `adr-<slug>`): parallel branches no longer collide on numbers.
+
 ## Safe document moves
 
 Use `todoc docs move --root <PATH> --from <old.md> --to <new.md>` instead of a manual rename. Inspect preview and apply with `--apply --if-hash <plan_hash>`; a modified corpus needs a fresh preview. `--keep-id` preserves identity; `--pin-type` fixes the inferred type. Move already finalizes its files: do not run a second sync. To undo, preview `todoc revert --root <PATH> --change <change_id>`, then apply with its own hash. Never repeat an apply blindly after exit 6: `committed=true` means sources were saved; rebuild the index. v1 rejects affected unsupported link forms, existing validation errors, active deltas and SKILL.md moves. Multi-file rollback is not crash-atomic.

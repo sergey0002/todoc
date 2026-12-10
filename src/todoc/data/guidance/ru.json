@@ -1,6 +1,9 @@
 {
   "cursor.invalid": "Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа.",
   "change.delta_target_outside_root": "Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета.",
+  "docs.dedupe_focus_unknown": "`--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`.",
+  "docs.merge_duplicate_invalid": "`docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно.",
+  "docs.merge_duplicate_keep_newer": "Канонический — более ранний по `found`: если выбор не намеренный, поменяйте местами `--keep` и `--duplicate`.",
   "docs.invalid_scope": "Укажите путь относительно DATA_ROOT, например ideas.",
   "docs.read.metadata_budget": {
     "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",
@@ -1053,6 +1056,15 @@
       "doc:state-validation"
     ]
   },
+  "planning.wave_duplicate": {
+    "hint": "Два плана одной дорожной карты с одним номером волны. Номер волны — атрибут `wave` в front matter, имя файла — слаг (`wave-18-team-task.md`); совпадение обычно значит, что параллельные ветки взяли один номер. Перенумеруйте поздний план (поле `wave` и ссылки «волна N» в дорожной карте) — имя файла менять не нужно.",
+    "skills": [
+      "process/team-task"
+    ],
+    "docs": [
+      "doc:state-validation"
+    ]
+  },
   "planning.context_duplicate": {
     "hint": "В папке плана больше одного контекста задачи. Контекст один: оставьте главный task_context, нужное из второго перенесите в него (кратко, ссылками на разделы исследований), остальное — в research/ или notes/. Писатели не блокируются, но гейт требует 0 таких ошибок.",
     "skills": [
@@ -1147,6 +1159,86 @@
     ],
     "docs": [
       "doc:state-validation"
+    ]
+  },
+  "identity.duplicate": {
+    "hint": "Два документа одного типа и одной области носят одно имя файла (часто: копия в bugs/ и в bugs/archive/ или одинаковый слаг из двух веток). Идентификатор — имя файла, он должен быть уникальным: если это одно и то же — оставьте один файл; если разное — переименуйте один через `todoc docs move` с новым слагом. Дубль по сути склеивайте статусом duplicate и полем duplicate_of.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.slug_invalid": {
+    "hint": "Слаг после префикса типа — латиница в нижнем регистре, цифры и одиночные дефисы, не длиннее 60 знаков, суть по-английски (`bug-docs-move-refuses-dot-folder`). Переименуйте файл через `todoc docs move`: ссылки перепишутся сами.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.prefix_missing": {
+    "hint": "Имя файла без префикса типа (`bug-`, `adr-`, `design-q-` — см. identity.prefix в type.json). Переименуйте файл в `<префикс><слаг>.md` через `todoc docs move`; старый номер сохраните в поле legacy_id.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.duplicate_of_missing": {
+    "hint": "Статус duplicate без поля duplicate_of. Репорт не удаляется: впишите `duplicate_of: bug-<слаг>` — идентификатор документа, который этот повторяет.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.duplicate_of_unresolved": {
+    "hint": "duplicate_of не называет существующий документ того же типа в той же области или указывает на сам документ. Проверьте имя (`todoc docs list --doc-type <тип> --scope all`) и впишите идентификатор живого документа — имя файла без .md.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.mention_unresolved": {
+    "hint": "В тексте Markdown вне кода упомянут идентификатор с префиксом типа (`bug-…`, `adr-…`), но файла с таким именем нет. Проверьте написание; старый номер ищется по legacy_id и таблице attachments/id-migration.csv. Ссылку в тексте лучше оформить как `[[bug-<слаг>]]`.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.taken": {
+    "hint": "Идентификатор уже занят: в сообщении путь существующего документа. Скорее всего это тот же баг или решение — откройте его и дополните, вместо нового файла. Если суть другая — выберите другой слаг (`--slug`).",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
+    ]
+  },
+  "identity.slug_required": {
+    "hint": "Тип идентифицирует документы слагом (identity в type.json): передайте `--slug <суть-по-английски>` — файл получит имя `<префикс><слаг>.md`, без номера. Перед созданием поищите похожий документ: занятый слаг вернёт identity.taken.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:state-validation",
+      "doc:projects/todoc/adr/adr-slug-identity.md"
     ]
   }
 }

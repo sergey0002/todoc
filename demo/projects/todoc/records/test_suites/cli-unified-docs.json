@@ -10,7 +10,7 @@
       "code_module:todoc-cli",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:7ebdeb6bfca089e4422dc6b0f98204926c260a7c2d5a488b93a0d592c5833740"
+    "sha256": "sha256:2af9410d71f36466f5d0c5172046fb0037f60246991ef3ed3bff4e4512b387d0"
   },
   "relations": [
     {

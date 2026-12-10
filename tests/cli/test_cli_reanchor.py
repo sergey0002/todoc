@@ -1,5 +1,5 @@
 # tests/cli/test_cli_reanchor.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задачи 8–9 (BUG-011): `stale --anchor`, `stale --reanchor`
+# перепривязка якорей», Задачи 8–9 (bug-derived-from-drift-reanchoring): `stale --anchor`, `stale --reanchor`
 # и подсказки о дрейфе после `docs status --apply` / `docs edit --apply`.
 import json
 from pathlib import Path

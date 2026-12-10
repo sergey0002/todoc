@@ -4,7 +4,7 @@ title: "Спланировать идею: idea → plan → task"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "ideas", "plans"]
@@ -60,7 +60,7 @@ todoc docs status --root demo --project todoc --id doc:projects/todoc/plan/prime
 
 ## Подводные камни
 
-- `plan bind` и `plan portfolio` не принимают `--project` (BUG-097): окно у них — весь
+- `plan bind` и `plan portfolio` не принимают `--project` ([[bug-scope-flags-inconsistent]]): окно у них — весь
   датасет.
 - `--apply` без `--if-hash` отклоняется: применяйте через `--save-plan` + `plan apply`
   или берите хэш из предпросмотра.

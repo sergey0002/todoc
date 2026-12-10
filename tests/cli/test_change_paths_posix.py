@@ -1,4 +1,4 @@
-"""Regression: change commands emit POSIX paths on every platform (BUG-032).
+"""Regression: change commands emit POSIX paths on every platform (bug-cli-returns-windows-paths-with-backslash).
 
 ``tests/`` is not a package, so the CLI helpers are duplicated locally instead of
 imported from ``tests.cli.test_cli_changes``.

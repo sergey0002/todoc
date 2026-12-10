@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/folder_config.py",
     "loc": 331,
-    "sha256": "sha256:f7adfaa69c96d6389f6ce04e92cd1188aeddbc4f435e5cbf64574ce10ecefe71",
+    "sha256": "sha256:052f224f8993c0a85ddc07f9625d8b948912fe04a1a845966b8406a5b0a7024e",
     "public_symbols": [
       "FolderConfig",
       "check_config_text",

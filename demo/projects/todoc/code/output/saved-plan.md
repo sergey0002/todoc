@@ -8,7 +8,7 @@ updated: 2026-12-09
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "output"]
-derived_from: ["projects/todoc/records/code_modules/output-saved-plan.json#/facts@sha256:ea0511869b9ea7583b60e3880ab6de85bf9b81927f0fa3231fc365a055c57f3b"]
+derived_from: ["projects/todoc/records/code_modules/output-saved-plan.json#/facts@sha256:ac6e21baf3d0816a9d6bc514f3e421fa8173d3df2cd0be3405f2002448b67594"]
 ---
 
 # Модуль `todoc.output.saved_plan`

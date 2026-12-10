@@ -1,6 +1,6 @@
 <!-- name и description скила передайте через --attributes-file:
      {"name": "<имя-папки-скила>", "description": "Что делает скил + когда использовать (WHAT + WHEN + NOT-WHEN)."}
-     Движок сам пишет front matter; свой блок --- в шаблоне оказался бы вторым, в теле (BUG-085). -->
+     Движок сам пишет front matter; свой блок --- в шаблоне оказался бы вторым, в теле ([[bug-template-front-matter-duplicated]]). -->
 
 # {title}
 

@@ -94,7 +94,7 @@ tags: [state, as-is, оглавление, домены]
 
 | Слой | Каталог | Ответственность |
 |---|---|---|
-| Интерфейс | `cli.py`, `__main__.py`, `errors.py` | дерево Click, 108 leaf-команд; только парсинг и делегация |
+| Интерфейс | `cli.py`, `__main__.py`, `errors.py` | дерево Click (число команд — в [счётчиках](counters.generated.md)); только парсинг и делегация |
 | Вывод | ``output/`` | конверт v2, таблицы/Markdown/Mermaid, guidance, capabilities, saved plan |
 | Композиция | ``composition.py``, ``service.py`` | `build_service → ServiceBundle`: индекс, parse-кэш, history, модули |
 | Приложение | ``application/`` | бизнес-логика (домены ниже) |
@@ -182,7 +182,7 @@ OpenSpec-дельты), откат `revert`.
 `plan apply --plan-file` повторяет ровно показанный план.
 
 **Где.** [09-storage-and-index.md](09-storage-and-index.md) · [03-cli-reference.md](03-cli-reference.md) ·
-[ADR-0004](../adr/0004-append-only-history.md) (исходник — [снимок](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md)).
+[adr-append-only-history](../adr/adr-append-only-history.md) (исходник — [снимок](https://github.com/sergey0002/todoc/blob/master/docs/plan/history-and-changes.md)).
 
 ---
 
@@ -351,7 +351,7 @@ in-memory фейки портов в `testing/fakes.py`; бенчмарк коп
 
 ## CLI: карта поверхности
 
-38 команд/групп верхнего уровня, 108 листовых команд. Единичные: `init`, `check-config`, `check`,
+Число команд верхнего уровня и листовых — в [счётчиках](counters.generated.md). Единичные: `init`, `check-config`, `check`,
 `scan`, `validate`, `sync`, `stale`, `log`, `show`, `diff`, `blame`, `timeline`, `revert`, `tag`,
 `context`, `explain-path`, `fix`, `doctor`, `status`, `folderize`, `tree`. Группы: `index`, `skills`,
 `history`, `change`, `ignore`, `docs`, `records`, `interop`, `relations`, `types`, `state`, `project`,

@@ -4,13 +4,13 @@ title: "Прямое редактирование файлов, команда �
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-09
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 covers: ["doc:projects/todoc/archive/ideas/direct-edit-and-git-sync.md"]
-derived_from: ["projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Суть@sha256:1505299b674277e48f5ea8a2592df3c3d93618ecc032f4c69bf42d11ab9df0c5", "projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Предложение@sha256:885618969a8d226b352d3e58468f182fbf6d711a560f10d3839c956328f7909f", "projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:bef7a0348ea4ca8dd14e10235e206a82b8e16c0b563ff0d8a13d499d77618052"]
+derived_from: ["projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Суть@sha256:1505299b674277e48f5ea8a2592df3c3d93618ecc032f4c69bf42d11ab9df0c5", "projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Предложение@sha256:885618969a8d226b352d3e58468f182fbf6d711a560f10d3839c956328f7909f", "projects/todoc/archive/ideas/direct-edit-and-git-sync.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:77c3c7ba6b7d2022bf950ccd33df4489fcccd6c3d3d6a3322a87716087d7dfc7"]
 tags: [plan, direct-edit, sync, cli, prompts, rules, history, guidance]
-related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[agent-contract]]", "[[constitution.md]]", "[[bug-004--docs-edit-не-умеет-вставку-и-удаление-строк]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]", "[[bug-014-docs-edit-preview-ne-pokazyvaet-numeraciyu-rezultata]]"]
+related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog]]", "[[agent-contract]]", "[[constitution.md]]", "[[bug-docs-edit-line-ops]]", "[[bug-history-journal-git-pollution]]", "[[bug-edit-preview-no-line-numbers]]"]
 ---
 
 # Прямое редактирование файлов, команда финализации `todoc sync` и отказ от обязательного `docs edit` в правилах и промптах — план реализации
@@ -25,15 +25,15 @@ related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog
 > Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
-**Цель:** реализовать ядро `todoc.application.sync` и CLI-команду `todoc sync`, исключить служебный каталог локальной истории `**/.todoc/history/` из трекинга Git и дайджеста конфигурации (`BUG-012`), защитить автособираемые файлы-витрины от случайной ручной правки с понятной подсказкой `guidance` (`P15`) и перевести все правила (`AGENTS.md`, `SKILL.md`, `agent-contract.md`), скилы и стартовые промпты всех 56 типов (`31 doc_types + 25 entity_types`) с обязательного `docs edit --patch-file` на связку «прямая правка + `todoc sync <path>`».
-**Спека:** [Идея: прямое редактирование файлов и короткая команда финализации `todoc sync <path>`](../ideas/direct-edit-and-git-sync.md) (`doc:ideas/direct-edit-and-git-sync.md`), [Конституция `todoc` (`P1`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:agent-contract`), [`BUG-012`](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
+**Цель:** реализовать ядро `todoc.application.sync` и CLI-команду `todoc sync`, исключить служебный каталог локальной истории `**/.todoc/history/` из трекинга Git и дайджеста конфигурации (`bug-history-journal-git-pollution`), защитить автособираемые файлы-витрины от случайной ручной правки с понятной подсказкой `guidance` (`P15`) и перевести все правила (`AGENTS.md`, `SKILL.md`, `agent-contract.md`), скилы и стартовые промпты всех 56 типов (`31 doc_types + 25 entity_types`) с обязательного `docs edit --patch-file` на связку «прямая правка + `todoc sync <path>`».
+**Спека:** [Идея: прямое редактирование файлов и короткая команда финализации `todoc sync <path>`](../ideas/direct-edit-and-git-sync.md) (`doc:ideas/direct-edit-and-git-sync.md`), [Конституция `todoc` (`P1`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:agent-contract`), [`bug-history-journal-git-pollution`](../../bugs/archive/bug-history-journal-git-pollution.md).
 **Стек:** Python 3.11+ (`click`, `jsonschema`, `markdown-it-py` — без новых runtime-зависимостей; `pytest` + `coverage` со `100%` branch coverage на новых и изменённых модулях `src/todoc/`).
 
 ## 1. Критерии успеха
 
 1. Команда `todoc sync --root <PATH> [PATHS...] [--dirty] [--if-hash H] [--allow-derived] [--no-history]` работает как с путями от корня базы (`ideas/foo.md`), так и с путями от текущей рабочей директории (`demo/ideas/foo.md`), за один вызов бампит `updated:` при содержательном изменении `.md`, пишет событие истории `before/after + ranges`, сбрасывает `parse_cache`, обновляет индекс и возвращает компактный JSON-конверт (`ok`, `data.synced`, `diagnostics`, `guidance`).
 2. При прямой ручной правке автособираемого файла-витрины (тип с `"generated": true` в `type.json`, документ с `generated: true` во front matter или рендер `flow render --write` с маркером `<!-- СГЕНЕРИРОВАНО:`) `todoc sync` без флага `--allow-derived` останавливается с ошибкой `docs.derived_edited_directly` (код выхода `3`, `EXIT_VALIDATION`) и заполненным полем `guidance`, указывающим на записи-источники из `derived_from`, при этом обычные авторские документы с якорями свежести `derived_from` (`doc_type: plan`) синхронизируются без блокировки.
-3. Служебная папка `**/.todoc/history/` добавлена в `.gitignore` и исключена из `_config_digest` в `registry.py`, файл `demo/.todoc/history/journal.jsonl` снят с индекса Git (`git rm --cached`), повторные вызовы `todoc sync` / `docs status` оставляют `git status --porcelain` полностью чистым (`BUG-012` переведён в `fixed`), а `GitBackend.read_at` корректно читает `HEAD:./<rel_path>`, когда `DATA_ROOT` расположен в подпапке репозитория (`demo/`).
+3. Служебная папка `**/.todoc/history/` добавлена в `.gitignore` и исключена из `_config_digest` в `registry.py`, файл `demo/.todoc/history/journal.jsonl` снят с индекса Git (`git rm --cached`), повторные вызовы `todoc sync` / `docs status` оставляют `git status --porcelain` полностью чистым (`bug-history-journal-git-pollution` переведён в `fixed`), а `GitBackend.read_at` корректно читает `HEAD:./<rel_path>`, когда `DATA_ROOT` расположен в подпапке репозитория (`demo/`).
 4. Генератор дефолтных препромптов `src/todoc/typing_system/prompts.py`, `AGENTS.md`, `SKILL.md`, `demo/skill/SKILL.md`, `demo/notes/agent-contract.md`, скилы в `demo/skills/` и `demo/skill/` и все `56` типов в `demo/.todoc/{doc_types,entity_types}/` (`12` стандартных + `43` кастомных + `doc_types/export/prompts/edit.md`) переведены на прямую правку + `todoc sync <path>` с полным сохранением предметных правил в `43` кастомных типах.
 5. Все тесты `pytest` проходят со **`100%` branch coverage** на `src/todoc/application/sync.py` и всех изменённых модулях `src/todoc/`, `todoc check-config --root demo` — `0` диагностик, `todoc validate --root demo --all` — `0` диагностик, `todoc stale --root demo` — `0` устаревших документов, `tools/linkcheck.py` — `0` битых ссылок.
 
@@ -50,7 +50,7 @@ related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog
 - **Тонкий слой CLI** (шов прямой совместимости с `docs/plan/todoc-master-refactoring-plan.md` Э2–Э3): модуль `src/todoc/application/sync.py` не импортирует `click` и не пишет в `stdout`/`stderr`, возвращая чистую структуру результата, список `Diagnostic` и словарь `guidance`.
 - Поля `created` и `updated` во front matter существующих документов `demo/` руками не редактируются — их обновляет только движок (`todoc sync` / `docs new`).
 - В `43` кастомных файлах `demo/.todoc/{doc_types,entity_types}/*/prompts/{create,edit}.md` запрещено затирать предметные секции (`Правила`, `Типичные правки`, `Запрещено`, `Структура`) шаблонной рыбой `build_prompts` — меняется строго инструкция механики правки (`## Как` / `## Как править`) и примечание о бампe `updated`.
-- Счётчики в корневом `README.md` (число листовых и верхнеуровневых команд CLI, число документов и записей в `demo/`) обязаны совпадать с фактическим выводом CLI (`BUG-003`).
+- Счётчики в корневом `README.md` (число листовых и верхнеуровневых команд CLI, число документов и записей в `demo/`) обязаны совпадать с фактическим выводом CLI (`bug-readme-counters-stale`).
 
 ## 4. Архитектура и файловая карта
 
@@ -58,7 +58,7 @@ related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog
 
 | Файл | Действие | Ответственность |
 |---|---|---|
-| `.gitignore` | Modify (`:18-23`) | Исключение `**/.todoc/history/` из трекинга Git наравне с `index/`, `cache/`, `generated/` (`BUG-012`). |
+| `.gitignore` | Modify (`:18-23`) | Исключение `**/.todoc/history/` из трекинга Git наравне с `index/`, `cache/`, `generated/` (`bug-history-journal-git-pollution`). |
 | `src/todoc/application/registry.py` | Modify (`:17-27`) | Исключение `.todoc/history/*.json` (`refs.json`) из `_config_digest`, чтобы запись в локальную историю не сбрасывала `corpus_digest` индекса. |
 | `src/todoc/adapters/history/backends.py` | Modify (`:76-88`) | Починка `GitBackend.read_at`: вызов `git show {revision}:./{rel_path}` для работы `DATA_ROOT` в подпапках репозитория. |
 | `src/todoc/typing_system/descriptors.py` | Modify (`:93-105`, `:235-265`) | Разрешение опционального поля `"generated": bool` в `KIND_FIELDS["doc_type"]` и его проверка в `descriptor_diagnostics`. |
@@ -69,12 +69,12 @@ related: ["[[direct-edit-and-git-sync]]", "[[cli-model-guidance-and-hint-catalog
 | `src/todoc/cli.py` | Modify (`:45-75`, `:610-625`) | Регистрация верхнеуровневой команды `todoc sync` и проброс поля `guidance` в конверт ответа. |
 | `src/todoc/typing_system/prompts.py` | Modify (`:95-225`) | Новые шаблоны `create_prompt` и `edit_prompt`: прямая правка файла + `todoc sync --root KB <path>` вместо сборки `patch.json` и пересоздания записей через удаление. |
 | `demo/.todoc/doc_types/export/type.json` и `demo/.todoc/doc_types/export/prompts/edit.md` | Modify / Create | Пометка `"generated": true` на `export` и явная шпаргалка о запрете ручной правки автособираемой витрины. |
-| `AGENTS.md`, `SKILL.md`, `demo/skill/SKILL.md`, `demo/skill/doc-flow-capture/SKILL.md`, `demo/skill/doc-spec-write/SKILL.md`, `demo/notes/agent-contract.md`, `demo/skills/docs/todoc-docs/SKILL.md`, `demo/skills/process/{todoc-capture,todoc-plan,todoc-execute}/SKILL.md`, `demo/.todoc/{doc_types,entity_types}/*/prompts/{create,edit}.md`, `README.md`, `demo/bugs/bug-012-*.md` | Modify | Перевод правил, скилов и всех 56 типов на прямую правку + `todoc sync`, закрытие `BUG-012` и синхронизация фактических счётчиков `README.md` (`64` листовых команды). |
+| `AGENTS.md`, `SKILL.md`, `demo/skill/SKILL.md`, `demo/skill/doc-flow-capture/SKILL.md`, `demo/skill/doc-spec-write/SKILL.md`, `demo/notes/agent-contract.md`, `demo/skills/docs/todoc-docs/SKILL.md`, `demo/skills/process/{todoc-capture,todoc-plan,todoc-execute}/SKILL.md`, `demo/.todoc/{doc_types,entity_types}/*/prompts/{create,edit}.md`, `README.md`, `demo/bugs/bug-012-*.md` | Modify | Перевод правил, скилов и всех 56 типов на прямую правку + `todoc sync`, закрытие `bug-history-journal-git-pollution` и синхронизация фактических счётчиков `README.md` (`64` листовых команды). |
 | `tests/unit/test_sync_foundations.py`, `tests/unit/test_sync.py`, `tests/cli/test_cli_sync.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_demo_prompts_policy.py` | Create / Modify | Полное модульное, CLI- и политическое покрытие (`100%` веток) без единой заглушки. |
 
 ## 5. Задачи
 
-### Задача 1: Починка `GitBackend.read_at` в подпапке репозитория, изоляция `.todoc/history/` из `_config_digest` и Git (`BUG-012`) и флаг `"generated": bool` в `doc_type`
+### Задача 1: Починка `GitBackend.read_at` в подпапке репозитория, изоляция `.todoc/history/` из `_config_digest` и Git (`bug-history-journal-git-pollution`) и флаг `"generated": bool` в `doc_type`
 
 **Файлы:**
 - Modify: `.gitignore:18-23`
@@ -205,7 +205,7 @@ Expected: PASS, `.venv/bin/todoc check-config --root demo` возвращает 
 
 ```bash
 git add .gitignore src/todoc/application/registry.py src/todoc/adapters/history/backends.py src/todoc/typing_system/descriptors.py src/todoc/application/write.py demo/.todoc/doc_types/export/ tests/unit/test_sync_foundations.py
-git commit -m "feat(core): fix subdir GitBackend.read_at, isolate .todoc/history (BUG-012), and add doc_type generated flag"
+git commit -m "feat(core): fix subdir GitBackend.read_at, isolate .todoc/history (bug-history-journal-git-pollution), and add doc_type generated flag"
 ```
 
 ---
@@ -594,13 +594,13 @@ git commit -m "feat(prompts): switch default type create/edit prompts from docs 
 
 ---
 
-### Задача 5: Перевод правил, скилов, всех 56 типов в `demo/.todoc/`, закрытие `BUG-012` и финальная сверка счётчиков
+### Задача 5: Перевод правил, скилов, всех 56 типов в `demo/.todoc/`, закрытие `bug-history-journal-git-pollution` и финальная сверка счётчиков
 
 **Файлы:**
 - Modify: `AGENTS.md`, `SKILL.md`, `demo/skill/SKILL.md`, `demo/notes/agent-contract.md`
 - Modify: `demo/skills/docs/todoc-docs/SKILL.md`, `demo/skills/process/todoc-capture/SKILL.md`, `demo/skills/process/todoc-plan/SKILL.md`, `demo/skills/process/todoc-execute/SKILL.md`, `demo/skill/doc-flow-capture/SKILL.md`, `demo/skill/doc-spec-write/SKILL.md`
 - Modify: `demo/.todoc/doc_types/*/prompts/{create,edit}.md` (`31` тип) и `demo/.todoc/entity_types/*/prompts/{create,edit}.md` (`25` типов): `12` стандартных перегенерируются из `build_prompts`; в `43` кастомных хирургически заменяется только блок `docs edit --patch-file` / `records create` при правке на прямую правку + `todoc sync --root KB <path>`, с полным сохранением секций `Правила`, `Типичные правки`, `Запрещено`; для `export` и `flow_doc` в `edit.md` явно прописывается запрет ручной правки автособираемой витрины и пересборка из записи-источника
-- Modify: `demo/bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md` (`status: fixed`)
+- Modify: `demo/bugs/bug-history-journal-git-pollution.md` (`status: fixed`)
 - Modify: `README.md`
 - Test: `tests/unit/test_demo_prompts_policy.py`
 
@@ -659,10 +659,10 @@ def test_rules_contracts_and_skills_reference_todoc_sync_without_patch_file_mand
 Run: `.venv/bin/pytest tests/unit/test_demo_prompts_policy.py -v`
 Expected: FAIL (промпты и скилы ещё содержат `--patch-file` и не упоминают `todoc sync`).
 
-- [x] **Шаг 3: обновить правила, скилы, все `56` типов в `demo/.todoc/`, закрыть `BUG-012` и прогнать `todoc sync --root demo` на живом датасете**
+- [x] **Шаг 3: обновить правила, скилы, все `56` типов в `demo/.todoc/`, закрыть `bug-history-journal-git-pollution` и прогнать `todoc sync --root demo` на живом датасете**
   1. Обновить `AGENTS.md` (правила 1 и 4 + таблица команд), `SKILL.md`, `demo/skill/SKILL.md`, `demo/notes/agent-contract.md`, `demo/skills/docs/todoc-docs/SKILL.md`, `demo/skills/process/{todoc-capture,todoc-plan,todoc-execute}/SKILL.md` и `demo/skill/{doc-flow-capture,doc-spec-write}/SKILL.md`.
   2. Обновить `12` стандартных и `43` кастомных `prompts/{create,edit}.md` в `demo/.todoc/` (сохранив все доменные правила типов), а в `export/prompts/edit.md` и `flow-doc/prompts/edit.md` зафиксировать правку источника + пересборку витрины.
-  3. Перевести `demo/bugs/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md` в `status: fixed`.
+  3. Перевести `demo/bugs/bug-history-journal-git-pollution.md` в `status: fixed`.
   4. Вычислить точные счётчики команд и тестов для корневого `README.md` (`64 листовых (29 верхнего уровня, 10 групп)` + фактическое число тестов `pytest` и документов `demo/`):
      ```bash
      .venv/bin/python -c 'import click; from todoc.cli import cli; leaves = lambda g: sum(leaves(c) if isinstance(c, click.Group) else 1 for c in g.commands.values()); grps = sum(isinstance(c, click.Group) for c in cli.commands.values()); print(f"{leaves(cli)} листовых ({len(cli.commands)} верхнего уровня, {grps} групп)")'
@@ -708,5 +708,5 @@ git commit -m "docs(rules,prompts): adopt direct file editing + todoc sync acros
 
 - `2026-11-27` — План создан на основе зафиксированной и согласованной спеки `doc:ideas/direct-edit-and-git-sync.md` (`status: planned`).
 - `2026-11-27` — Проведён финальный предреализационный аудит плана против реального кода репозитория (`src/todoc/`, `tests/`, `demo/.todoc/`): устранены 7 скрытых ловушек (утечка `.todoc/history/refs.json` в `registry.py:_config_digest`, детекция рендеров `flow render --write` вне папки `flows/` по метке `<!-- СГЕНЕРИРОВАНО:`, точная сигнатура `@dataclass Envelope`, хелпер `_run` для `TodocError` в `CliRunner`, точные пути скилов в `demo/skill/` и отсутствие `export/prompts/edit.md` — все `56` типов учтены, полные коды всех тестов без текстовых сокращений, фактический счётчик `64` листовых команд CLI для `README.md`). План на `100%` готов к пошаговой реализации с Задачи 1.
-- `2026-11-26` — Выполнены Задачи 1–5 end-to-end (коммиты `ae23822`, `c99381f`, `d385b16`, `098198d` + финальный коммит Задачи 5): реализованы ядро `src/todoc/application/sync.py` и команда `todoc sync`, исключён `**/.todoc/history/` из Git (`BUG-012` → `fixed`), добавлена блокировка ручной правки автособираемых витрин (`"generated": true` + `guidance` `P15`), переведены правила, скилы и все `56` типов в `demo/.todoc/`. Покрытие `src/todoc/` — `100%` инструкций и веток (`6481` stmts, `2432` branches). В тестовом окружении вместо отсутствующего плагина `pytest-cov` для замера покрытия использован установленный пакет `coverage run --branch --source=todoc -m pytest`.
+- `2026-11-26` — Выполнены Задачи 1–5 end-to-end (коммиты `ae23822`, `c99381f`, `d385b16`, `098198d` + финальный коммит Задачи 5): реализованы ядро `src/todoc/application/sync.py` и команда `todoc sync`, исключён `**/.todoc/history/` из Git (`bug-history-journal-git-pollution` → `fixed`), добавлена блокировка ручной правки автособираемых витрин (`"generated": true` + `guidance` `P15`), переведены правила, скилы и все `56` типов в `demo/.todoc/`. Покрытие `src/todoc/` — `100%` инструкций и веток (`6481` stmts, `2432` branches). В тестовом окружении вместо отсутствующего плагина `pytest-cov` для замера покрытия использован установленный пакет `coverage run --branch --source=todoc -m pytest`.
 

@@ -1,4 +1,4 @@
-"""Tag catalog and tag writes (``todoc tags list`` / ``tags set``, BUG-056).
+"""Tag catalog and tag writes (``todoc tags list`` / ``tags set``, bug-no-tag-listing-or-record-filter).
 
 The unit of counting is an entity: a document, a typed JSON record, or a folder
 described by ``.config.json``. A JSON record whose ``source_path`` names an

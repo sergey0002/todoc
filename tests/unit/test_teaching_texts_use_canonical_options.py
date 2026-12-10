@@ -1,11 +1,11 @@
-"""BUG-135: blanks, skills and entry pages teach canonical options, not deprecated synonyms (ADR-0018)."""
+"""bug-prompts-teach-deprecated-options: blanks, skills and entry pages teach canonical options, not deprecated synonyms (adr-deprecated-synonyms)."""
 import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 TEACHING = ("demo/.todoc/doc_types", "demo/.todoc/entity_types", "demo/projects/core/harness",
             "src/todoc/data", "SKILL.md", "AGENTS.md", "README.md")
-# `trace clear` has only --if-plan-hash (BUG-112) — the one allowed spelling.
+# `trace clear` has only --if-plan-hash (bug-cas-token-differs-docs-status-tags-set) — the one allowed spelling.
 DEPRECATED = re.compile(r"--type [a-z_<\"]|--expected-hash|--if-plan-hash")
 
 

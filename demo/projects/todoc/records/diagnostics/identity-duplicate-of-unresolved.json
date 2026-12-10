@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-duplicate-of-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "identity.duplicate_of_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.duplicate_of_unresolved",
+    "family": "identity",
+    "hint": "duplicate_of не называет существующий документ того же типа в той же области или указывает на сам документ. Проверьте имя (`todoc docs list --doc-type <тип> --scope all`) и впишите идентификатор живого документа — имя файла без .md.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

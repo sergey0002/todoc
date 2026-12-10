@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "record_id": "document:bug-readme-counters-stale",
+  "entity_type": "document",
+  "title": "bug-readme-counters-stale: Счётчики демо в README разошлись с фактом",
+  "source_path": "projects/todoc/bugs/archive/bug-readme-counters-stale.md",
+  "doc_type": "bug_report",
+  "lang": "ru",
+  "origin": "authored",
+  "tags": [
+    "bug-report",
+    "session-2026-11-25"
+  ],
+  "relations": [
+    {
+      "type_id": "references",
+      "target": {
+        "kind": "record",
+        "id": "document:plan-softdoc-profile"
+      }
+    }
+  ],
+  "agent_impact": [
+    "friction"
+  ],
+  "tokens_extra_est": 2000
+}

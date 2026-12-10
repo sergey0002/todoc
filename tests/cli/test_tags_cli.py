@@ -1,5 +1,5 @@
 # tests/cli/test_tags_cli.py — сводный план «обзор статусов, каталог тегов,
-# перепривязка якорей», Задачи 5–6 (BUG-056): `todoc tags list` и `todoc tags set`.
+# перепривязка якорей», Задачи 5–6 (bug-no-tag-listing-or-record-filter): `todoc tags list` и `todoc tags set`.
 import json
 from pathlib import Path
 from shutil import copytree

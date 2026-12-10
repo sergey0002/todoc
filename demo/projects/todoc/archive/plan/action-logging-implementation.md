@@ -6,11 +6,11 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-08
+updated: 2026-12-09
 covers: ["doc:projects/todoc/archive/ideas/action-logging.md"]
 derived_from: ["projects/todoc/archive/ideas/action-logging.md#section:Суть@sha256:3b4bffc0e8041ac61dfaefead52c3874bc935ef89c17556f0364fbb341e7aa02", "projects/todoc/archive/ideas/action-logging.md#section:Предложение@sha256:b67ccfbcb5aa736c6d40bc24024b9e0f979df37d3cbbbe9afd8ceb56e1567196", "projects/todoc/archive/ideas/action-logging.md#section:Решённые вопросы (закрыты при переходе в план)@sha256:73e8c36981a568aa23f62e22efda6a68a5e8ef13a64ce72b142fa70794bde926"]
 tags: [plan, logging, trace, cli, observability, session, state, debug]
-related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]", "[[agent-contract]]", "[[unified-cli-release]]", "[[bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status]]"]
+related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]", "[[agent-contract]]", "[[unified-cli-release]]", "[[bug-history-journal-git-pollution]]"]
 ---
 
 # Настраиваемое логирование действий и вызовов CLI вне данных: `action_log` и `todoc trace` — план реализации
@@ -26,7 +26,7 @@ related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
 
 **Цель:** реализовать прикладной модуль `src/todoc/application/action_log.py`, сквозной перехват вызовов и метрик CLI с уровнями `off | error | warning | notice | all` и корреляцией `session_id` в JSONL-файлы вне данных (`{XDG_STATE_HOME|~/.local/state}/todoc/logs/`), а также группу команд `todoc trace` (`tail`, `stats`, `clear`).
-**Спека:** [Идея: настраиваемое логирование всех действий и вызовов CLI вне данных](../ideas/action-logging.md) (`doc:ideas/action-logging.md`), [Идея: агентский стейт — `state.json` вне данных](../ideas/agent-state.md) (`doc:agent-state-idea`), [Конституция `todoc` (`P1`, `P8`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`), [Единый CLI: выпуск и результаты приёмки](../../reports/unified-cli-release.md) (`doc:notes/unified-cli-release.md`), [BUG-012](../../bugs/archive/bug-012-history-revizii-mutiruyuschih-komand-zagryaznyayut-git-status.md).
+**Спека:** [Идея: настраиваемое логирование всех действий и вызовов CLI вне данных](../ideas/action-logging.md) (`doc:ideas/action-logging.md`), [Идея: агентский стейт — `state.json` вне данных](../ideas/agent-state.md) (`doc:agent-state-idea`), [Конституция `todoc` (`P1`, `P8`, `P11`, `P15`)](../../constitution/constitution.md) (`doc:constitution`), [Контракт CLI для агента](../../references/agent-contract.md) (`doc:note-agent-contract`), [Единый CLI: выпуск и результаты приёмки](../../reports/unified-cli-release.md) (`doc:notes/unified-cli-release.md`), [bug-history-journal-git-pollution](../../bugs/archive/bug-history-journal-git-pollution.md).
 **Стек:** Python 3.11+ (`logging.handlers.RotatingFileHandler`, `contextvars`, `time.perf_counter`), `click`, `jsonschema`, `markdown-it-py` — ноль новых runtime-зависимостей; `pytest` + `coverage` со `100%` branch coverage на всех новых и затронутых модулях `src/todoc/`.
 
 ## 1. Критерии успеха
@@ -42,7 +42,7 @@ related: ["[[action-logging]]", "[[doc:agent-state-idea]]", "[[constitution.md]]
 
 ## 2. Вне скоупа
 
-- **Запись операционных логов внутрь `<DATA_ROOT>/.todoc/`** — запрещена архитектурно (`P1`, `BUG-012`); внутри датасета живёт только контентная история мутаций `.todoc/history/`.
+- **Запись операционных логов внутрь `<DATA_ROOT>/.todoc/`** — запрещена архитектурно (`P1`, `bug-history-journal-git-pollution`); внутри датасета живёт только контентная история мутаций `.todoc/history/`.
 - **Парсинг транскриптов IDE/харнесов и текстовые маркеры `#session-…#` / `#skill-…#` в ответах модели** — предмет отдельной идеи [`context-marking-and-session-mining.md`](../../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md).
 - **Хранение операционного лога в SQLite (`trace.sqlite`)** — не входит в этот план; ротируемый JSONL достаточен при потолке `4 × 10 МБ` на датасет (возможный SQLite-драйвер относится к идее [`sqlite-storage-drivers.md`](../../ideas/sqlite-storage-drivers.md)).
 - **Сетевая отправка логов / OpenTelemetry / фоновые демоны-коллекторы** — запрещено границей проекта (локальный детерминированный CLI без скрытой сети и фоновых процессов).

@@ -1,0 +1,76 @@
+---
+id: "doc:projects/p/bugs/bug-if-hash-token-differs-per-command.md"
+title: "токен --if-hash называется по-разному в разных командах"
+doc_type: bug_report
+lang: ru
+created: 2026-12-07
+updated: 2026-12-07
+status: "open"
+severity: "minor"
+agent_impact: ["friction"]
+component: "cli"
+found: "2026-12-07"
+tags: ["bugs", "bug-report", "cas", "if-hash", "review-first", "contract"]
+---
+
+# токен --if-hash называется по-разному в разных командах
+
+| Поле | Значение |
+|---|---|
+| Bug ID | bug-if-hash-token-differs-per-command |
+| Компонент | cli: контракт review-first (предпросмотр → `--apply --if-hash`) |
+| Обнаружено | 2026-12-07 — волна 5 плана code-documentation-sdd, исполняемые how-to |
+| Окружение | todoc 0.1.0, Python 3.11.2, Linux; ветка `arena/cb2cea85-todoc` |
+
+## Сводка
+
+Все пишущие команды принимают `--if-hash`, но значение для него предпросмотр отдаёт под
+разными именами, а подставить «похожее» поле нельзя — запись отказывает. Агенту приходится
+помнить таблицу соответствий или искать `next_actions`.
+
+| Команда | Поле предпросмотра для `--if-hash` | `plan_hash` в ответе |
+|---|---|---|
+| `docs move`, `folderize`, `interop export`, `records undo-relation`, `change archive`, `state set` | `plan_hash` | есть |
+| `records status` | `plan_hash` (`expected_hash` отвергается: «status plan is stale») | есть |
+| `tags set`, `records edit`, `stale --ack`, `stale --reanchor` | `expected_hash` | нет |
+| `revert` | `current_hash` | нет |
+| `change apply` | `PATH=sha256:…` на каждый файл | нет |
+
+## Шаги воспроизведения
+
+1. `todoc tags set --root demo --project todoc --id doc:projects/todoc/HOME.md --tags x --mode add` — в ответе нет `plan_hash`.
+2. `todoc records status --root kb --id workout:2026-12-01 --set done` → `--apply --if-hash <expected_hash>` — `write.hash_mismatch`.
+
+## Ожидаемое поведение
+
+Единый токен: каждый предпросмотр отдаёт `plan_hash`, и `--apply --if-hash <plan_hash>`
+принимается любой пишущей командой (`state/03-cli-reference.md`: «canonical CAS precondition
+hash»). Прежние поля можно оставить для совместимости.
+
+## Фактическое поведение
+
+См. таблицу: четыре разных соглашения; ошибка выбора поля — `write.hash_mismatch`
+без подсказки, какое поле нужно.
+
+## Доказательства
+
+- Исполняемые how-to `user/howto/{tags,history-and-revert,query-and-edit-records,stale-and-reanchor}.md`
+  — в каждом своё поле в `--if-hash`.
+- Проба `tools/bug_acceptance.py` `previews without plan_hash: ['tags set', 'stale --reanchor']`.
+
+## Воздействие
+
+Каждая новая команда стоит агенту лишнего цикла «предпросмотр → отказ → чтение справки»
+(friction, ~1000 токенов на эпизод). Обходится через `next_actions`, где готовая команда есть
+не у всех.
+
+## Предложение по исправлению
+
+Добавить `plan_hash` в предпросмотры `tags set`, `records edit`, `stale --ack/--reanchor`,
+`revert`, `change apply` и принимать его в `--if-hash` наравне с нынешним полем; в
+`write.hash_mismatch` называть ожидаемое поле. Отдельный план: затрагивает контракт ~10 команд
+и golden-тесты.
+
+## Заметки
+
+- Снимок до склейки пары (коммит 34736e7): заметки о слиянии убраны.

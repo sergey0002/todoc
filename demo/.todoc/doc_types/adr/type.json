@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "type_id": "adr",
-  "version": "0.2",
+  "version": "0.4",
   "description": "Архитектурное решение в формате MADR: контекст и проблема, рассмотренные варианты, решение с обоснованием, последствия.",
   "format": "markdown",
   "template": "template.md",
@@ -11,5 +11,11 @@
     "## Варианты",
     "## Решение",
     "## Последствия"
-  ]
+  ],
+  "identity": {
+    "prefix": "adr-",
+    "scope": "project",
+    "legacy_field": "legacy_id"
+  },
+  "schema": "schema.json"
 }

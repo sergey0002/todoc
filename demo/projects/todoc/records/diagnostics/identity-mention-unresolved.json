@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-identity-mention-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "identity.mention_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "identity.mention_unresolved",
+    "family": "identity",
+    "hint": "В тексте Markdown вне кода упомянут идентификатор с префиксом типа (`bug-…`, `adr-…`), но файла с таким именем нет. Проверьте написание; старый номер ищется по legacy_id и таблице attachments/id-migration.csv. Ссылку в тексте лучше оформить как `[[bug-<слаг>]]`.",
+    "skills": [
+      "docs/todoc-docs"
+    ],
+    "docs": [
+      "doc:projects/todoc/adr/adr-slug-identity.md",
+      "doc:state-validation"
+    ],
+    "emitted_in": [
+      "src/todoc/application/identity.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": null,
+  "fix": null,
+  "relations": []
+}

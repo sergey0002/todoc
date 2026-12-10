@@ -30,7 +30,7 @@ status: "open"
 - С тех пор многофайловая запись вне `change` появилась: `docs move` переносит файл и
   перезаписывает ссылки в других документах («single Markdown move with automatic link rewrites»,
   `todoc docs move --help`); `plan apply --plan-file` применяет пакет операций по нескольким путям
-  ([ADR-0016](../adr/0016-save-plan.md), [ADR-0019](../adr/0019-python-sdk-plane.md)).
+  ([adr-save-plan](../adr/adr-save-plan.md), [adr-python-sdk-plane](../adr/adr-python-sdk-plane.md)).
 - Флага в коде нет: `grep -rn require_change_for_multi_file src` → пусто. Значит, основание отказа
   устарело, а решение о флаге не пересмотрено.
 

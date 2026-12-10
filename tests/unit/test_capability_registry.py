@@ -50,7 +50,7 @@ def test_registry_matches_click_tree() -> None:
     click_leaves = {" ".join(path) for path in _leaves()}
     registry_leaves = {" ".join(entry.path) for entry in leaves}
     assert click_leaves == registry_leaves
-    assert len(leaves) == 108
+    assert len(leaves) == 110
 
 
 def test_every_command_has_valid_metadata() -> None:
@@ -84,7 +84,7 @@ def test_registry_vs_cli_reference_document() -> None:
     headings = {heading for page in REFERENCE.glob("*.md")
                 for heading in re.findall(r"^## `todoc (.+)`$", page.read_text(encoding="utf-8"), re.M)}
     assert registry_leaves.issubset(headings)
-    assert len(registry_leaves) == 108
+    assert len(registry_leaves) == 110
 
 
 def test_canonical_launch_keys_exist() -> None:

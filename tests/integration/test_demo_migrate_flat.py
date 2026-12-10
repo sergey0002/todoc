@@ -1,4 +1,4 @@
-"""BUG-086: the demo dataset lives in the projects layout produced by `project migrate-flat`.
+"""bug-migrate-flat-term-schema-glossary-path: the demo dataset lives in the projects layout produced by `project migrate-flat`.
 
 The move itself is covered on a synthetic dataset in tests/unit/test_migrate.py; here the
 outcome on the real demo is pinned: projects core + todoc, glossary terms that point into

@@ -104,9 +104,9 @@
       "roots",
       "session_id"
     ],
-    "help": "Read-only overview of plans and ideas: comparable phases and plan/idea coverage (BUG-069).",
+    "help": "Read-only overview of plans and ideas: comparable phases and plan/idea coverage (bug-no-plans-ideas-implementation-overview).",
     "deprecated": false,
-    "sha256": "sha256:2d9ae84c2229538847db206d15d5b1c9f2b8b9d7a484c5b9c21d568d89eb997a"
+    "sha256": "sha256:653cdd0e76aca51ab6e689a1cccac9c22fc3f07af1ce0c338c5032a3c2e3c739"
   },
   "purpose": "Увидеть сквозной статус планов и идей через общие фазы и расхождения покрытия.",
   "examples": [],

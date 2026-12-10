@@ -1,4 +1,4 @@
-"""Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (DESIGN-Q02, option b).
+"""Saved previews: ``--save-plan FILE`` now, ``todoc plan apply --plan-file FILE`` later (design-q-review-first-cost, option b).
 
 A preview of any write command that answers with a CAS hash can be saved to a file:
 the command line (without ``--preview``/``--save-plan``), the working directory, the

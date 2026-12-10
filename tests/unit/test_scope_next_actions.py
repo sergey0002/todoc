@@ -1,4 +1,4 @@
-"""BUG-100: next actions of a scoped call keep its project window (``--project`` & co.)."""
+"""bug-next-actions-drop-project-scope: next actions of a scoped call keep its project window (``--project`` & co.)."""
 from __future__ import annotations
 
 import json
@@ -90,7 +90,7 @@ def test_docs_read_budget_retry_keeps_the_project(tmp_path: Path, monkeypatch) -
 
 
 def test_docs_tree_depth_counts_from_the_project_folder(tmp_path: Path, monkeypatch) -> None:
-    """BUG-101: the default depth 3 reaches project documents two levels deep, like a flat dataset."""
+    """bug-docs-tree-depth-counts-from-dataset-root: the default depth 3 reaches project documents two levels deep, like a flat dataset."""
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     monkeypatch.delenv("TODOC_PROJECT", raising=False)
     monkeypatch.delenv("TODOC_PROJECTS", raising=False)

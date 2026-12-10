@@ -128,7 +128,7 @@ final class CliBridge
     }
 
     /**
-     * Фаза 2 мутации (D14, DESIGN-Q02): `plan apply --plan-file` применяет ровно
+     * Фаза 2 мутации (D14, design-q-review-first-cost): `plan apply --plan-file` применяет ровно
      * сохранённый preview (CAS бесплатно). Токен одноразовый; кэш сбрасывается.
      */
     public function mutateApply(string $token): array
@@ -400,7 +400,7 @@ final class CliBridge
                         $expected,
                     ),
                     502,
-                    'Защита от BUG-086: сверка meta.command с запрошенной командой',
+                    'Защита от bug-incomplete-command-call-returns-descriptor: сверка meta.command с запрошенной командой',
                 );
             }
         } else {

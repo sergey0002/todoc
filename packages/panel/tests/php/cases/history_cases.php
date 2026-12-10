@@ -1,5 +1,5 @@
 <?php
-/** Тесты /api/log, /api/show, /api/diff (W6): позиционные REV, окно BUG-097. */
+/** Тесты /api/log, /api/show, /api/diff (W6): позиционные REV, окно bug-scope-flags-inconsistent. */
 
 declare(strict_types=1);
 
@@ -32,7 +32,7 @@ test('Controller: /api/log — --path/--kind, без окна; /api/show — REV
     $t->ok(($envelope['ok'] ?? null) === true, 'log ok');
     $t->ok(in_array('--path', $argv, true) && in_array('projects/todoc/HOME.md', $argv, true), 'log: --path');
     $t->ok(in_array('--kind', $argv, true), 'log: --kind');
-    $t->ok(!in_array('--project', $argv, true), 'log: БЕЗ --project (BUG-097)');
+    $t->ok(!in_array('--project', $argv, true), 'log: БЕЗ --project (bug-scope-flags-inconsistent)');
 
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/show',
         ['path' => 'projects/todoc/HOME.md', 'rev' => 'bf013cd059ca'], null)));

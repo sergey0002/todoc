@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-cli-dedupe",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_cli_dedupe.py",
+  "facts": {
+    "path": "tests/cli/test_cli_dedupe.py",
+    "test_count": 3,
+    "imports_internal": [],
+    "sha256": "sha256:4c961282d15c47d7948506f8c5768cb0b74c910bb87ad1c74f68c0873fd17d15"
+  },
+  "relations": []
+}

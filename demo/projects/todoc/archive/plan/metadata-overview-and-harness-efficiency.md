@@ -4,12 +4,12 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-10
 status: superseded
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
-derived_from: ["projects/todoc/bugs/archive/bug-022-no-type-overview-query.md@sha256:44200deb01d45ee6c397f40bf211dd5a03f35e8d902fc0ae11fef943f6c2dd4f"]
+derived_from: ["projects/todoc/bugs/archive/bug-no-type-overview-query.md@sha256:bdb1e6d2a569dd5e0cb6bc80ad939086e700c9ae7aa4b90e2eb93df13ac62a3b"]
 tags: [plan, cli, metadata, status, harness, performance]
-related: ["[[bug-022-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]
+related: ["[[bug-no-type-overview-query]]", "[[unified-cli-release]]", "[[bmad-wave-planning-skills]]"]
 stale_acknowledged_at: "2026-11-30T12:58:19Z"
 stale_ack_reason: "план заменён, источник закрыт; план не сопровождается"
 stale_ack_hashes: ["sha256:f48cca98dac03086714e5251391f8536a4ca34b9577d1177524ae6d6329f9b3f"]
@@ -25,11 +25,11 @@ stale_ack_hashes: ["sha256:f48cca98dac03086714e5251391f8536a4ca34b9577d1177524ae
 > Результат для пользователя: вопрос «какие идеи не выполнены?» получает полный
 > список со статусами и источниками за один запрос данных после discovery.
 > Ошибка первой команды не превращается в двадцать одинаковых ошибок.
-> Основание — BUG-022; планирование запрошено 2026-11-28.
+> Основание — [[bug-no-type-overview-query]]; планирование запрошено 2026-11-28.
 > На момент исследования команды docs list не было. Текущий выпуск содержит обзор.
 
 **Цель:** устранить N отдельных чтений документов для обзора типа и доказать стоимость сценария на воспроизводимой проверке CLI и маршрута агента.
-**Спека:** [BUG-022](../../bugs/archive/bug-022-no-type-overview-query.md), особенно «Повторный эпизод 2026-11-28».
+**Спека:** [bug-no-type-overview-query](../../bugs/archive/bug-no-type-overview-query.md), особенно «Повторный эпизод 2026-11-28».
 **Стек:** Python 3.11+, Click, существующий парсер Markdown, pytest/coverage; без новых runtime-зависимостей.
 **Статус:** active означает готовность плана к последующему исполнению, а не начало реализации.
 
@@ -82,7 +82,7 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 - Любые изменения demo — CLI, preview → apply → обратное чтение → validate.
 - Чужие импортированные superpowers-скилы не менять. Диспетчер и собственные
   todoc-docs/agent-contract — допустимые точки адаптации.
-- Статус fixed/done не выставлять автоматически; закрытие BUG-022 — после
+- Статус fixed/done не выставлять автоматически; закрытие [[bug-no-type-overview-query]] — после
   проверки результата и явного подтверждения пользователя.
 
 ## 4. Архитектура и файловая карта
@@ -91,9 +91,9 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 
 | Источник | Вывод | Применение |
 |---|---|---|
-| [BUG-022](../../bugs/archive/bug-022-no-type-overview-query.md), разделы «Воздействие», «Повторный эпизод» | 54 запуска, 20 неверных + 20 отдельных корректных read | З1 baseline, З3 список, З6 маршрут |
-| [BUG-021](../../bugs/archive/bug-021-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
-| [BUG-028](../../bugs/bug-028-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
+| [bug-no-type-overview-query](../../bugs/archive/bug-no-type-overview-query.md), разделы «Воздействие», «Повторный эпизод» | 54 запуска, 20 неверных + 20 отдельных корректных read | З1 baseline, З3 список, З6 маршрут |
+| [bug-usage-errors-without-guidance](../../bugs/archive/bug-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
+| [bug-no-runtime-contract-for-windows-wsl-harness](../../bugs/archive/bug-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
 | [Идея единого CLI](../ideas/unified-cli-output.md), «Принципы», «Поля, ограничения и фильтры» | Все поля по умолчанию; явная проекция; отбор до лимита | Не скрывать поля ради метрики; --fields и общий pipeline |
 | [План единого CLI](../../reports/unified-cli-release.md), §4, З0-S, З2–З5, З9 | Уже владеет общей архитектурой views/capabilities/read-only/миграции | Этот план — ограниченный инкремент З3/З5/З9, а не второй универсальный CLI |
 | [Guidance/i18n](../ideas/cli-model-guidance-and-hint-catalog.md), «Предложение» | Коды отдельно от текстов; compact при успехе | З5 использует один каталог и envelope |
@@ -362,7 +362,7 @@ scripted сценарии стенда; внешнюю платформу Codex 
 
 **Файлы:** tools/eval_metadata_overview.py, tests/cli/test_metadata_overview_e2e.py,
 docs/state/03-cli-reference.md, README.md; через CLI
-demo/references/state/03-cli-reference.md, demo/HOME.md и BUG-022.
+demo/references/state/03-cli-reference.md, demo/HOME.md и [[bug-no-type-overview-query]].
 **Consumes:** З1–З6; общие гейты §6.
 **Produces:** отчёт с baseline/result/delta и матрица требований → проверок.
 
@@ -375,7 +375,7 @@ demo/references/state/03-cli-reference.md, demo/HOME.md и BUG-022.
 - [ ] До реализации обзора baseline может требовать N read; не воспроизводить
   20 неверных команд ради замера. Исторические 54 — evidence эпизода, не
   целевая baseline-команда и не инструментально измеренный usage.
-- [ ] Обновить справку, карту, BUG-022 и раздел 8 фактическими результатами;
+- [ ] Обновить справку, карту, [[bug-no-type-overview-query]] и раздел 8 фактическими результатами;
   связать большой план (З3/З5/З9) и план волн (З2), не закрывая их целиком.
 - [ ] Пройти гейты §6; до закрытия бага предоставить результат пользователю.
 
@@ -419,12 +419,12 @@ diff --check без ошибок. linkcheck сейчас возвращает 0 
 
 ## 8. Прогресс и отклонения
 
-- 2026-11-28: пользователь запросил исследованный план на основе BUG-022.
+- 2026-11-28: пользователь запросил исследованный план на основе [[bug-no-type-overview-query]].
   Изучены связанные идеи, канонический контракт, два действующих плана и код
   models/service/validator/registry/CLI/envelope; новые внешние источники не нужны.
 - План создан через docs new, заполнен review-first docs edit;
   реализация и создание task-записей не запускались.
-- Самопроверка: BUG-022 → З1–З4/З7, BUG-021/P15 → З5,
+- Самопроверка: [[bug-no-type-overview-query]] → З1–З4/З7, [[bug-usage-errors-without-guidance]]/P15 → З5,
   ошибки пакетного запуска/WSL → З6, no-write и свежесть → З2.
 - Отличие от предложения в баге: не скрывать legacy lines/text по умолчанию,
   использовать явную проекцию; не подменять существующий tree.status.

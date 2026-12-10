@@ -100,7 +100,7 @@
         "required": false,
         "multiple": false,
         "default": null,
-        "help": "Allow the first project of a flat dataset to switch the layout to projects (BUG-087)."
+        "help": "Allow the first project of a flat dataset to switch the layout to projects (bug-project-init-flat-layout-hides-corpus)."
       },
       {
         "name": "save_plan",
@@ -126,7 +126,7 @@
     ],
     "help": "Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/, plan/, state/, tasks/).",
     "deprecated": false,
-    "sha256": "sha256:8776c6fc6254e87de2eca4a6bf49988d52b56f37453ccf3e8389f987846d057d"
+    "sha256": "sha256:3de3cda123601c8717ff80c49f8f9658a6cbac0950beac0a96facb8643f9ab83"
   },
   "purpose": "Создать каркас нового проекта `projects/<slug>/`.",
   "examples": [],

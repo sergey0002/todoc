@@ -431,7 +431,7 @@ def test_show_binary_content_reports_unreadable(root, kb):
     result = _run(runner, ["--root", str(root), "show", "--path", "notes/a.md"])   # current = binary
     assert isinstance(result.exception, TodocError)
     assert result.exception.code == "history.journal_unreadable"
-    # the first revision recorded another state: the binary is not its content (BUG-104)
+    # the first revision recorded another state: the binary is not its content (bug-show-diff-wrong-version-for-sync-revisions)
     result = _run(runner, ["--root", str(root), "show", rev, "--path", "notes/a.md"])
     assert isinstance(result.exception, TodocError) and result.exception.code == "history.revision_unknown"
 

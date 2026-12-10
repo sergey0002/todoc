@@ -4,7 +4,7 @@ title: "Сквозной флоу разработки: от идеи до пр�
 doc_type: plan
 lang: ru
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-09
 status: done
 status_basis: "да закрывай"
 tags: ["plan", "agent-flow", "folderize", "lifecycle", "audit", "tasks"]
@@ -48,7 +48,7 @@ derived_from: ["projects/todoc/archive/ideas/dev-lifecycle-flow.md#section:Пр�
 
 - Правила `AGENTS.md` репозитория: навигация через CLI, прямая правка + `todoc sync --apply`, новые документы — `docs new`, имена файлов — английский kebab-case, `created`/`updated` руками не трогать.
 - Любая запись — review-first: предпросмотр → `--apply --if-hash` (или `--save-plan` → `plan apply --plan-file`).
-- Терминальные статусы (`done`, `cancelled`) — только с `--basis "<фраза пользователя>"` (DESIGN-Q01); без фразы — предупреждение `status.basis_missing`, гейт данных его не пропускает.
+- Терминальные статусы (`done`, `cancelled`) — только с `--basis "<фраза пользователя>"` ([[design-q-terminal-status-guard]]); без фразы — предупреждение `status.basis_missing`, гейт данных его не пропускает.
 - Тип и имена флоу: `agent_flow:<kebab-slug>`; id узлов `^[A-Za-z0-9][A-Za-z0-9_-]*$`; узел `end` не использовать (зарезервирован в mermaid).
 - Архитектурный тест: `cli.py` и `application/*` не импортируют `todoc.adapters.history.*` и `todoc.application.registry`.
 - Без CI в репозитории; все гейты — локально до коммита.
@@ -63,7 +63,7 @@ derived_from: ["projects/todoc/archive/ideas/dev-lifecycle-flow.md#section:Пр�
 |---|---|
 | Где папка плана | По правилу идеи: план одной идеи — внутри её папки (`ideas/<idea>/plan/<plan>.md`, папка `plan` получает `dir_type: plan` по маске `**/plan`); план нескольких идей — `plan/<plan>/` со ссылками `covers` на все идеи. Узел `folderize-idea` выбирает ветку по числу идей в `covers`. |
 | Быстрая ветка для микро-задач | Да (ответ самой идеи): первый узел `q-scale` — `ask-user` «микро-правка в 1–2 файла без плана / фича»; микро-ветка сразу идёт в `task-exec` без папок-доменов. |
-| Когда задача «закрыта» внутри цикла | Задача после зелёного гейта получает `stage: verified` и остаётся `in_progress`; `done` всем задачам, плану и идее ставится одним шагом в конце, после фразы пользователя на узле `q-close` (требование DESIGN-Q01; решение пользователя 2026-12-03: «Одним вопросом в конце»). |
+| Когда задача «закрыта» внутри цикла | Задача после зелёного гейта получает `stage: verified` и остаётся `in_progress`; `done` всем задачам, плану и идее ставится одним шагом в конце, после фразы пользователя на узле `q-close` (требование [[design-q-terminal-status-guard]]; решение пользователя 2026-12-03: «Одним вопросом в конце»). |
 | Точка отсчёта «мир изменился» | Последний коммит, менявший файл плана (`git log -1 --format=%H -- <путь плана>`) или предыдущей задачи; проверка — `todoc stale --path <папка плана> --git-range <база>..HEAD` плюс `todoc stale --path <план>` по якорям. |
 | Связь задачи с планом | Ребро `implements` на зеркало плана `document:<slug>` (как у существующих задач): `folderize` переписывает `source_path` зеркала, ребро не рвётся. Ссылка на `doc:` id в `relations` записи при переносе не переписывается — не использовать. |
 
@@ -203,7 +203,7 @@ derived_from: ["projects/todoc/archive/ideas/dev-lifecycle-flow.md#section:Пр�
 | A4 | `todoc flows render --write` | Команда называется `todoc docs flow render --id … --write …` | Используем существующую |
 | A5 | Привязать флоу к `idea` и `plan` | У `idea` — `idea-prep`, `brainstorm`; у `plan` поля `flows` нет; дескрипторы `entity_type` тоже принимают `flows` | Задачи 2–3 + привязка `task-exec` к `task` |
 | A6 | `props.skill: "test-driven-development"` | Скил лежит в `process/superpowers/test-driven-development`; есть `verification-before-completion`, `systematic-debugging` | Полные пути скилов в узлах |
-| A7 | Перевод плана и идеи в `done` в конце | С DESIGN-Q01 терминальный статус требует `--basis` с фразой пользователя; `records status` — один `--id` за вызов | Узел `q-close` (`ask-user`) даёт фразу, `close` ставит `done` всем; задачам внутри цикла — `stage: verified` |
+| A7 | Перевод плана и идеи в `done` в конце | С [[design-q-terminal-status-guard]] терминальный статус требует `--basis` с фразой пользователя; `records status` — один `--id` за вызов | Узел `q-close` (`ask-user`) даёт фразу, `close` ставит `done` всем; задачам внутри цикла — `stage: verified` |
 | A8 | «Аудит против мира»: `git log`, `src/`, `stale` | Есть `todoc stale --path <папка> --git-range BASE..HEAD` — документы, которые упоминают изменённые файлы, а сами не менялись | Основа узлов `plan-audit/start` и `task-exec/entry-audit` |
 | A9 | Связь задачи с планом `implements` | Существующие задачи ссылаются на зеркало `document:<slug>`; `folderize` переписывает `source_path` зеркала, а `doc:` id в `relations` записей — нет | Ребро только на зеркало (§4.1) |
 | A10 | Отчёты в `reports/` домена плана | Правило типа `reports/**` → `task_report` действует только от корня датасета | Ход задачи — строка в §8 плана; отдельный отчёт — `docs new --doc-type task_report --path <папка>/reports/…` (тип из front matter) |

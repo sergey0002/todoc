@@ -70,10 +70,10 @@ def test_task_context_prompts_v2() -> None:
 
 
 def test_bug_127_context_is_v2() -> None:
-    path = REPO_ROOT / "demo" / "projects" / "todoc" / "plan" / "bug-127-wikilink-twin" / "context.md"
+    path = REPO_ROOT / "demo" / "projects" / "todoc" / "plan" / "wikilink-record-twin" / "context.md"
     text = path.read_text(encoding="utf-8")
     assert re.findall(r"^## .+$", text, re.M) == CONTEXT_SECTIONS
-    assert 'subject: ["doc:projects/todoc/plan/bug-127-wikilink-twin/bug-127-wikilink-twin.md"]' in text
+    assert 'subject: ["doc:projects/todoc/plan/wikilink-record-twin/wikilink-record-twin.md"]' in text
     assert 'purpose: "task"' in text and "<!--" not in text
 
 

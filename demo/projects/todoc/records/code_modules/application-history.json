@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/history.py",
     "loc": 835,
-    "sha256": "sha256:e6fb2e8f4c5f8b08c71200eb8124ea066645071dcf935fc8fe729a39fcc304ad",
+    "sha256": "sha256:84588e21bf0c657bef0307f525eea857f74ccb290bd7446ac6b0b449d1c3da89",
     "public_symbols": [
       "add_tag",
       "adopt",

@@ -199,7 +199,7 @@ def test_skills_tree_surfaces_an_incomplete_scan_and_empty_scoped_query(tmp_path
 
 
 def test_tree_depth_collapses_sections(tmp_path):
-    """BUG-083: --depth сворачивает разделы (каскад), а не прячет их вместе со скилами."""
+    """bug-skills-tree-depth-hides-sections: --depth сворачивает разделы (каскад), а не прячет их вместе со скилами."""
     _vault(tmp_path)
     base = ["skills", "tree", "--root", str(tmp_path)]
     env = _json(_run(CliRunner(), base + ["--depth", "1"]))

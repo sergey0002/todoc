@@ -4,7 +4,7 @@ title: "Спека: перенос документов и folderize"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -60,4 +60,4 @@ tags: ["specs", "spec-doc", "capability", "move-folderize"]
 
 ## Открытые вопросы
 
-- Перенос медленный и не пакетный — [BUG-096](../../bugs/bug-096-docs-move-slow-no-batch.md).
+- Перенос медленный и не пакетный — [bug-docs-move-slow-no-batch](../../bugs/bug-docs-move-slow-no-batch.md).

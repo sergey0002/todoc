@@ -4,7 +4,7 @@ title: "Спека: валидация и диагностики"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -44,7 +44,7 @@ tags: ["specs", "spec-doc", "capability", "validation"]
 
 ### Requirement: req-004 — отношения проверяются по типу и цели
 
-Система SHALL сообщать `relation.unknown_type` для незарегистрированного `type_id` и `relation.dangling_target` для цели, которой нет среди `record_id`; `records create` отказывает в таких отношениях до записи (BUG-102).
+Система SHALL сообщать `relation.unknown_type` для незарегистрированного `type_id` и `relation.dangling_target` для цели, которой нет среди `record_id`; `records create` отказывает в таких отношениях до записи ([[bug-records-create-skips-relation-targets]]).
 
 - **Проверка:** `test_validate_relations_dangling`, `test_validate_relations_ok`, `test_validate_relations_reports_lines_when_texts_given` и ещё 4 (`tests/unit/test_validator.py`, `tests/unit/test_search_write.py`).
 

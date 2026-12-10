@@ -145,7 +145,7 @@ def validate_skills(vault_root: Path, skills: list[SkillInfo]) -> list[dict[str,
     return [_house(d) for d in check_duplicates(skills)]
 
 
-# --- use-cases of ``todoc skills *`` (BUG-081) ---------------------------------
+# --- use-cases of ``todoc skills *`` (bug-skills-handlers-not-extracted-from-cli) ---------------------------------
 #
 # Перенос из ``cli.py`` буквальный: порядок проверок и исключений сохранён.
 # Обработчики CLI только разбирают опции, проверяют CAS, собирают envelope и
@@ -241,7 +241,7 @@ def _vault_relative(section: str, vault: str) -> str:
 def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     """Живой скан vault и срез дерева (P1: без индекса).
 
-    Срез (``within``, мьют, ``query``) отделён от глубины (BUG-083): глубина
+    Срез (``within``, мьют, ``query``) отделён от глубины (bug-skills-tree-depth-hides-sections): глубина
     ограничивает только строки скилов, разделы глубже неё сворачиваются.
     """
     scope = normalize_scope(req.within or ".")
@@ -251,7 +251,7 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
         vault_root = ctx.root
         layers, scan_diags = scan_skill_layers(ctx.root, req.scope, ignore_matcher=ctx.ignore_matcher)
         skills_list = [layer.skill for layer in layers]
-        # BUG-090: глубина и счётчик разделов — от корня хранилища проекта, а не от DATA_ROOT;
+        # bug-skills-tree-project-layers-depth: глубина и счётчик разделов — от корня хранилища проекта, а не от DATA_ROOT;
         # уровни префикса projects/<slug>/harness/skills, не покрытые within, глубину не тратят.
         depth += max(0, len(PurePosixPath(project_vault("x")).parts) - len(PurePosixPath(scope).parts))
         counted = [replace(layer.skill, section=_vault_relative(layer.skill.section, layer.vault))

@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/application/staleness.py",
     "loc": 445,
-    "sha256": "sha256:cb3f43877a8102f699c7de9ad90fafbf43da90d949ba2fbf37dc58371d6aaf98",
+    "sha256": "sha256:b1623df037d07d1f5777e4609773f24a9f68ff10ad2e91865200c6a344800fef",
     "public_symbols": [
       "anchors_for",
       "check_all",
