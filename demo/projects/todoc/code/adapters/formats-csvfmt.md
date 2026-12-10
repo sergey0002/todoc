@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.formats.csvfmt"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-formats-csvfmt.json#/facts@sha256:3adedcb38879aa15f6b545905e2ce0616c723bcfbdbaa07116a5f6d0920a5170"]
+derived_from: ["projects/todoc/records/code_modules/adapters-formats-csvfmt.json#/facts@sha256:89270c232b502fb1a7e671b1e87c84fe79cfbac0339313416d34bbd136397858"]
 ---
 
 # Модуль `todoc.adapters.formats.csvfmt`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-csvfmt.json
 
 Разбор CSV с явным диалектом: проверка заголовка и ширины строк, координаты строк для диагностик.
 
-Файл `src/todoc/adapters/formats/csvfmt.py` (строк кода: 63), слой `adapters`.
+Файл `src/todoc/adapters/formats/csvfmt.py` (строк кода: 67), слой `adapters`.
 
 ## Устройство
 
@@ -34,7 +34,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-formats-csvfmt.json
 
 ## Подводные камни
 
-- Диалект не угадывается: нестандартный разделитель даст ошибки разбора.
+- Разделитель (`,`, `;`, табуляция) угадывает `csv.Sniffer`; на строках разной ширины он отказывает, и тогда разделитель берётся по строке заголовка — иначе файл с `;` читался бы одним столбцом и `csv.wrong_width` терялся.
 
 ## Связи
 

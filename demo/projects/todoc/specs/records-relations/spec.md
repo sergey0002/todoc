@@ -76,7 +76,7 @@ QuerySpec SHALL принимать `schema_version: 1`, `entity_type`, `filters`
 #### Scenario: тип другого пространства
 
 - **WHEN** `records list --entity-type bug_report`
-- **THEN** `query.namespace_mismatch` с подсказкой `docs list --doc-type`.
+- **THEN** `query.namespace_mismatch` сообщение направляет к `todoc docs list` / `docs search` и `types list`.
 
 ## Критерии успеха
 

@@ -6,8 +6,8 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/formats/csvfmt.py",
-    "loc": 63,
-    "sha256": "sha256:c0e118ebc809ca581ed1ae12783fc2691e734e0de913b1d01309f72291054717",
+    "loc": 67,
+    "sha256": "sha256:efe3e9977b72cc7e9f1daf6403e5032d4f51727353bcc2af9034812c1de2dacf",
     "public_symbols": [
       "CsvDoc",
       "parse_csv"

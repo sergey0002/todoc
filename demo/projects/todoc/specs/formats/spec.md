@@ -4,7 +4,7 @@ title: "Спека: форматы источников"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 status: "draft"
 audience: [agent, developer]
 diataxis: reference
@@ -36,16 +36,16 @@ tags: ["specs", "spec-doc", "capability", "formats"]
 
 ### Requirement: req-003 — CSV
 
-Адаптер CSV SHALL определять разделитель, диагностировать дубли заголовков и неверную ширину строк и применять `--where` до `--rows`.
+Адаптер CSV SHALL определять разделитель (при строках разной ширины — по строке заголовка), диагностировать дубли заголовков и неверную ширину строк и применять `--where` до `--rows`.
 
-- **Проверка:** `test_csv_comma`, `test_csv_semicolon_and_tab`, `test_csv_bom` и ещё 6 (`tests/unit/test_csv_json.py`).
+- **Проверка:** `test_csv_comma`, `test_csv_semicolon_and_tab`, `test_csv_bom` и ещё 8, в том числе `test_csv_wrong_width_semicolon_and_tab_keep_their_delimiter` (`tests/unit/test_csv_json.py`).
 
 ## Сценарии
 
 #### Scenario: JSON-фрагмент
 
 - **WHEN** `docs read --id doc:x.json --pointer /a/b`
-- **THEN** ответ содержит только значение по указателю и его координаты.
+- **THEN** `result.value` содержит только значение по указателю, рядом — `id`, `path`, `hash` документа (строки и колонки нет).
 
 ## Критерии успеха
 

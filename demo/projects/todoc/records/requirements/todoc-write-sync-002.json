@@ -9,7 +9,7 @@
   "status": "proposed",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-002-применение-только-по-хешу",
-  "statement": "`--apply` SHALL проверять `--if-hash`/`--if-plan-hash` против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.",
+  "statement": "`--apply` SHALL проверять `--if-hash` (устаревший синоним — `--if-plan-hash`) против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.",
   "acceptance": [
     "test_execute_metadata_patch_requires_hash, test_execute_metadata_patch_stale_hash"
   ],

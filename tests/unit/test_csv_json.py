@@ -31,6 +31,22 @@ def test_csv_wrong_width():
     assert any("wrong_width" in e for e in doc.errors)
 
 
+def test_csv_wrong_width_semicolon_and_tab_keep_their_delimiter():
+    # Sniffer gives up on ragged rows; the header line must still pick the delimiter.
+    for text, dialect in (("a;b;c\n1;2;3\n4;5\n", "semicolon"), ("a\tb\n1\t2\n3\n", "tab")):
+        doc = parse_csv(text)
+        assert doc.dialect == dialect
+        assert doc.headers == (["a", "b", "c"] if dialect == "semicolon" else ["a", "b"])
+        assert [e for e in doc.errors if "wrong_width" in e] == [
+            f"csv.wrong_width: row {3} has {2 if dialect == 'semicolon' else 1} fields, expected {3 if dialect == 'semicolon' else 2}"]
+
+
+def test_csv_dialect_fallback_without_delimiter_in_header():
+    from todoc.adapters.formats.csvfmt import _detect_dialect
+    assert _detect_dialect("") == "comma"
+    assert _detect_dialect("single\nx;y\n") == "comma"
+
+
 def test_csv_empty():
     doc = parse_csv("")
     assert doc.errors == ["csv.empty"]
