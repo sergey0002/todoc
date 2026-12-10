@@ -639,7 +639,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
 - [x] Карта §4.6: 78/78 файлов со статусом.
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
-- [ ] Скил и флоу сопровождения проходят на реальном PR (проба: изменить модуль → `stale` ловит прозу).
+- [x] Скил и флоу сопровождения проходят на реальном PR (проба: изменить модуль → `stale` ловит прозу).
+  Проверено на PR #218 (2026-12-10, §8).
 
 ## 7. Риски и митигации
 
@@ -866,3 +867,23 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `work_queue:todoc-specs-review` (14 шагов ревью + закрытие, `queues validate` чисто,
   `queues next` → 14 готовых шагов). Открыто: ревью спек владельцем; пробелы пакетов
   (`coverage` без `--project` → exit 1); проба сопровождения на реальном PR — следующим PR.
+- `2026-12-10` — **остаток плана, часть 2: проба сопровождения на реальном PR** (PR #218).
+  Изменение кода — исправление `bug-blame-silent-empty-for-missing-path`: `blame` и `log --path`
+  сопровождают пустой ответ предупреждением `history.path_not_found` или
+  `history.section_not_found` (`scope_diagnostics` в `application/history.py`, вызов в
+  `cli.py`, подсказки в `ru.json`, 9 тестов). Документация проведена по скилу
+  `docs/code-docs-maintainer`, путь флоу `agent_flow:todoc-doc-sync`: changes → regen → gaps →
+  q-stale → q-prose («обновить») → update → gates → done. Числа: `stale --git-range` на
+  коммите кода — 113 документов упоминают изменённые файлы (`cli.py` упомянут почти везде —
+  сигнал широкий); `all --check` → exit 1, 6 записей (2 модуля, 2 новых кода, 2 набора тестов);
+  `coverage --project todoc` → 2 кода без `cause`/`fix`, заполнены; **`stale --project todoc`
+  → 2 документа** `staleness.dependency_changed` — `code/application/history.md` и
+  `code/root/cli.md`: проза поправлена (новый символ, инвариант, коды, строки кода),
+  `stale --reanchor`. Поведенческие места найдены по диффу, как велит подводный камень скила
+  (якорь на `#/facts` не ловит смысл): требование `req-005` спеки истории с рёбрами `verifies`
+  от двух наборов тестов, doctest-блоки в рецепте и разборе ошибок истории, абзац в
+  `state/09`. Проба в `tools/bug_acceptance.py` → `fixed`; `--close-fixed --apply` закрыл
+  репорт и перенёс его в `bugs/archive/`. Гейты: `all --check` 0, `coverage --project todoc` 0,
+  `validate --all` 0, linkcheck 0 битых из 4045, `stale` 0; полный pytest с покрытием — 3499 passed, 8 skipped (26 мин), `coverage report --fail-under=100` → TOTAL 100 % (18 667 строк, 7 038 ветвей).
+  Открыто: ревью 14 спек владельцем (очередь `work_queue:todoc-specs-review`); пробелы
+  пакетов `skill-manager` и `session-mining` — решение владельца.
