@@ -6,7 +6,7 @@
   "capability": "capability:todoc-staleness",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/staleness/spec.md",
   "source_anchor": "requirement-req-001-обнаружение-дрейфа",
   "statement": "`stale [--path P] [--severity S]` SHALL сравнивать хеши якорей `derived_from` с текущими фрагментами источников и сообщать устаревшую прозу диагностикой `staleness.dependency_changed`; изменение вне якорного фрагмента дрейфом не считается; зависимость вне DATA_ROOT — ошибка `staleness.dependency_outside_root`; `--path` и `--severity` фильтруют; правка исходного флоу делает его витрину устаревшей.",

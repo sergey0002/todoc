@@ -6,7 +6,7 @@
   "capability": "capability:todoc-staleness",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/staleness/spec.md",
   "source_anchor": "requirement-req-004-проверка-по-диапазону-git",
   "statement": "`stale --git-range A..B` SHALL ограничивать проверку файлами, изменёнными в диапазоне коммитов (`changed`), и сообщать устаревшие документы только по ним; вне репозитория git — `staleness.git_unavailable` (exit 1).",

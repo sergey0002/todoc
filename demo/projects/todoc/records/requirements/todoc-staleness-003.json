@@ -6,7 +6,7 @@
   "capability": "capability:todoc-staleness",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/staleness/spec.md",
   "source_anchor": "requirement-req-003-переякоривание",
   "statement": "`stale --anchor TARGET [--section S]` SHALL выдавать якорь `путь#фрагмент@sha256:…` текущего состояния фрагмента, а `stale --reanchor PATH [--only DEP]` — переписывать разрешимые сдвинувшиеся якоря Markdown-владельца на текущие хеши (предпросмотр, затем `--apply --if-hash`); правка источника (`docs edit`, `docs status`) подсказывает `stale --reanchor` для затронутых документов; JSON-владелец — `staleness.reanchor_unsupported`.",

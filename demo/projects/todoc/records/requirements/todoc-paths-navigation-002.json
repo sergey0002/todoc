@@ -6,7 +6,7 @@
   "capability": "capability:todoc-paths-navigation",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/paths-navigation/spec.md",
   "source_anchor": "requirement-req-002-исключён-ли-путь",
   "statement": "`ignore check PATH … | --stdin` SHALL для каждого пути сообщать `ignored`, источник (`.todocignore` с номером строки и шаблоном или `system` для `.todoc/` и `.git/`) и итог `ignored_count`; без путей — `usage.error`; запись в исключённый путь отклоняется `write.path_ignored`, а ссылка на исключённый файл вне скилов — предупреждение `markdown.link.target_ignored`.",

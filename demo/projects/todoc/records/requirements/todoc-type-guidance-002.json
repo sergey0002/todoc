@@ -6,7 +6,7 @@
   "capability": "capability:todoc-type-guidance",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/type-guidance/spec.md",
   "source_anchor": "requirement-req-002-инструкция-типа-для-операции",
   "statement": "`types prompt TYPE --op read|create|edit|delete [--kind K]` SHALL отдавать текст инструкции типа для операции с путём файла и числом символов; для типа записи инструкция учит `records create`; нет файла инструкции — `types.prompt_missing`, неизвестный тип — `types.unknown` (оба exit 3), другая операция — ошибка синтаксиса (exit 2).",

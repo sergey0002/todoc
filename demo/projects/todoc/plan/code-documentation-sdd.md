@@ -933,3 +933,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `state *`, `types *`, `show`/`diff`/`tag`/`timeline`, `plan bind`, `docs flow *`); пакеты
   `context --for` к разным спекам получают один путь `contexts/spec-task.md`. Статус спек —
   `draft` до ревью владельцем.
+- 2026-12-10 — владелец: «да делай» (ревью девяти спек по командам без спеки). `work-queues`,
+  `history-ops`, `dataset-health`, `paths-navigation`, `staleness`, `type-guidance`,
+  `flows-authoring`, `records-ops`, `context-planning` — `active` (`docs status --set active`),
+  их 40 требований — `active`; пометки «черновик» сняты в `HOME.md` и arc42. Все 26 спек и
+  126 требований — `active`.

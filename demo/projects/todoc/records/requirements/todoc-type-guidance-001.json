@@ -6,7 +6,7 @@
   "capability": "capability:todoc-type-guidance",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/type-guidance/spec.md",
   "source_anchor": "requirement-req-001-дескриптор-типа-и-его-ассеты",
   "statement": "`types show TYPE [--kind K]` SHALL возвращать дескриптор типа с расположением и наличием ассетов — шаблона (`template: {path, exists}`), схемы записи (`schema`) и инструкций CRUD (`prompts.read|create|edit|delete`); у вида папки ассетов нет (`template: null`, `prompts: {}`); путь ассета вне DATA_ROOT показывается как есть; неизвестный тип — `types.unknown` (exit 3); следующим действием предлагается `types prompt … --op create`.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-context-planning",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/context-planning/spec.md",
   "source_anchor": "requirement-req-003-привязка-идей-к-плану",
   "statement": "`plan bind --plan P --idea I … [--section S] [--set-status S]` SHALL одним вызовом добавлять идеи в `covers` плана, якоря `derived_from` на разделы идей и менять статус идей (предпросмотр со списком `files`, затем `--apply --if-hash`); повторный вызов ничего не меняет, а сдвинувшийся якорь заменяется (`anchors_replaced`); повтор идеи или `--preview` с `--apply` — `usage.error`, нет документа — `docs.not_found`, цель — не план (`plan.bind_not_plan`), «идея» — не документ идеи (`plan.bind_not_idea`), нет раздела — `staleness.anchor_unresolved`, недопустимый статус — `docs.status_not_allowed`.",

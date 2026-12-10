@@ -6,7 +6,7 @@
   "capability": "capability:todoc-dataset-health",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/dataset-health/spec.md",
   "source_anchor": "requirement-req-004-doctor-окружение-датасет-починка-индекса",
   "statement": "`doctor [--scope environment|dataset] [--check ID …]` SHALL выполнять проверки окружения (`entrypoint`, `python`, `venv`, `encoding`, `data_root`) и датасета (`config`, `index`) со статусами `pass|warn|fail`, работать без корня в режиме окружения и сообщать устаревший `TODOC_ROOT` предупреждением; неизвестная группа — `usage.error`; починка индекса `--fix` — сначала предпросмотр, затем `--apply --if-hash` (иначе `write.hash_mismatch`), `--apply` без починки — `usage.error`.",

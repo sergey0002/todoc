@@ -6,7 +6,7 @@
   "capability": "capability:todoc-context-planning",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/context-planning/spec.md",
   "source_anchor": "requirement-req-002-запись-пакета-и-отказы",
   "statement": "`context --for … --write` SHALL создавать документ `task_context` как `docs new` (предпросмотр с `target_path`, затем `--apply --if-hash`, иначе `write.hash_mismatch`); неразрешимый субъект — `context.subject_unresolved`, субъект вне окна проектов — `project.out_of_scope`, недопустимые сочетания флагов — `usage.error`; в датасете без типа `task_context` запись — `types.unknown`.",

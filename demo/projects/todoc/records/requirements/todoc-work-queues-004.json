@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-004-переходы-этапа-повтор-и-поздний-отчёт",
   "statement": "`queues steps status --set` SHALL проводить этап только по разрешённой матрице переходов (старт создаёт попытку; ожидание, `done`, `failed`, отмена) и отклонять остальные, как и матрица статусов самой очереди (`queues status --set`); `queues steps retry` повторяет только упавший или отменённый этап, не переоткрывает успешный и не обходит инцидент `awaiting_user` или остановку; `queues steps report` закрывает попытку, начатую до паузы или отмены, сохраняя исход `cancelled` и записывая опоздавший результат в `late_reports`; отмена очереди сохраняет завершённые попытки байт в байт.",

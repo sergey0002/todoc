@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history-ops",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history-ops/spec.md",
   "source_anchor": "requirement-req-003-хронология-событий-и-фактов",
   "statement": "`timeline [--as-of T] [--path P] [--limit N]` SHALL сливать события журнала и интервалы фактов (записей с интервалом действия) в хронологическом порядке; `--as-of` срезает оба времени (закрытый к моменту факт скрыт), `--path` фильтрует, усечение по `--limit` видно в `meta`; нераспознаваемый `--as-of` — `temporal.invalid_instant` (exit 3), а не пустой ответ.",

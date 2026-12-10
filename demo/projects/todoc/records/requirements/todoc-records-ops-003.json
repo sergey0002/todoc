@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-ops",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-ops/spec.md",
   "source_anchor": "requirement-req-003-структурная-правка",
   "statement": "`records edit --id ID --patch-file F` SHALL применять структурированную правку по схеме предпросмотр → `--apply --if-hash`: результат проверяется схемой типа (`document.schema_violation`), нет записи — `records.not_found`; запись с семантическим владельцем (`work_queue`) правится только своими командами.",

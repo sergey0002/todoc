@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history-ops",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history-ops/spec.md",
   "source_anchor": "requirement-req-002-сравнение-ревизий",
   "statement": "`diff REV_A [REV_B] --path P [--context N] [--budget N]` SHALL сравнивать две ревизии файла или ревизию с текущим состоянием: одинаковые версии — `changed: false`, иначе строки унифицированного диффа и их число; `--budget` обрезает дифф с `truncated: true`; недоступная сторона — `history.revision_unknown`.",

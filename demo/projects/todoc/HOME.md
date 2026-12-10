@@ -59,35 +59,35 @@ tags: [moc, содержимого, датасета]
 `requirement` (`records/requirements/`), способность = `capability` (`records/capabilities/`),
 проверка = ребро `verifies` от `test_suite`, реализация = `implements` от `code_module`.
 Граф одной способности: `todoc relations graph --root demo --project todoc --from
-capability:todoc-search-read --depth 2`. Спеки — `status: active` после ревью владельцем (2026-12-10), кроме девяти черновиков (`draft`) по командам, у которых не было спеки: их требования — `proposed` до ревью.
+capability:todoc-search-read --depth 2`. Все спеки — `status: active` после ревью владельцем (2026-12-10).
 
 | Спека | Способность | Требований |
 |---|---|---|
 | [изменения и дельты](specs/changes/spec.md) | `capability:todoc-changes` | 6 |
-| [контекст-пакеты, привязка планов и чтение стейта](specs/context-planning/spec.md) (черновик) | `capability:todoc-context-planning` | 4 |
-| [инициализация и здоровье датасета](specs/dataset-health/spec.md) (черновик) | `capability:todoc-dataset-health` | 4 |
-| [агентные флоу: выбор, обход, витрина, клон](specs/flows-authoring/spec.md) (черновик) | `capability:todoc-flows-authoring` | 4 |
+| [контекст-пакеты, привязка планов и чтение стейта](specs/context-planning/spec.md) | `capability:todoc-context-planning` | 4 |
+| [инициализация и здоровье датасета](specs/dataset-health/spec.md) | `capability:todoc-dataset-health` | 4 |
+| [агентные флоу: выбор, обход, витрина, клон](specs/flows-authoring/spec.md) | `capability:todoc-flows-authoring` | 4 |
 | [агентные флоу и очереди работ](specs/flows-queues/spec.md) | `capability:todoc-flows-queues` | 5 |
 | [форматы источников](specs/formats/spec.md) | `capability:todoc-formats` | 3 |
 | [история изменений](specs/history/spec.md) | `capability:todoc-history` | 5 |
-| [ревизии, метки и обслуживание истории](specs/history-ops/spec.md) (черновик) | `capability:todoc-history-ops` | 5 |
+| [ревизии, метки и обслуживание истории](specs/history-ops/spec.md) | `capability:todoc-history-ops` | 5 |
 | [идентичность документов, размещение и дубли](specs/identity-placement/spec.md) | `capability:todoc-identity-placement` | 6 |
 | [интероп-экспорты и операционный лог](specs/interop-trace/spec.md) | `capability:todoc-interop-trace` | 3 |
 | [перенос документов и folderize](specs/move-folderize/spec.md) | `capability:todoc-move-folderize` | 4 |
-| [разбор путей, размещение и дерево](specs/paths-navigation/spec.md) (черновик) | `capability:todoc-paths-navigation` | 4 |
+| [разбор путей, размещение и дерево](specs/paths-navigation/spec.md) | `capability:todoc-paths-navigation` | 4 |
 | [управление проектами и окном](specs/project-admin/spec.md) | `capability:todoc-project-admin` | 3 |
 | [мульти-проектное пространство (projects)](specs/projects/spec.md) | `capability:todoc-projects` | 9 |
-| [чтение, статус, правка и агрегирование записей](specs/records-ops/spec.md) (черновик) | `capability:todoc-records-ops` | 4 |
+| [чтение, статус, правка и агрегирование записей](specs/records-ops/spec.md) | `capability:todoc-records-ops` | 4 |
 | [записи, отношения и время](specs/records-relations/spec.md) | `capability:todoc-records-relations` | 7 |
 | [обзор, поиск и чтение](specs/search-read/spec.md) | `capability:todoc-search-read` | 7 |
 | [скилы и хранилище скилов](specs/skills/spec.md) | `capability:todoc-skills` | 4 |
-| [устаревание прозы и переякоривание](specs/staleness/spec.md) (черновик) | `capability:todoc-staleness` | 4 |
+| [устаревание прозы и переякоривание](specs/staleness/spec.md) | `capability:todoc-staleness` | 4 |
 | [агентский стейт и контекст](specs/state-context/spec.md) | `capability:todoc-state-context` | 2 |
 | [хранилище, индекс и кэш](specs/storage-index/spec.md) | `capability:todoc-storage-index` | 4 |
-| [справка по типам и создание типа](specs/type-guidance/spec.md) (черновик) | `capability:todoc-type-guidance` | 4 |
+| [справка по типам и создание типа](specs/type-guidance/spec.md) | `capability:todoc-type-guidance` | 4 |
 | [конфигурация, типы и общая схема метаданных](specs/types-config/spec.md) | `capability:todoc-types-config` | 6 |
 | [валидация и диагностики](specs/validation/spec.md) | `capability:todoc-validation` | 7 |
-| [очереди работ: команды](specs/work-queues/spec.md) (черновик) | `capability:todoc-work-queues` | 7 |
+| [очереди работ: команды](specs/work-queues/spec.md) | `capability:todoc-work-queues` | 7 |
 | [запись по контракту review-first и прямая правка с sync](specs/write-sync/spec.md) | `capability:todoc-write-sync` | 6 |
 
 ## Нормативный слой

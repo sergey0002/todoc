@@ -6,7 +6,7 @@
   "capability": "capability:todoc-dataset-health",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/dataset-health/spec.md",
   "source_anchor": "requirement-req-002-сводка-и-обход-без-записи",
   "statement": "`check` SHALL отдавать короткую сводку здоровья (`documents`, `errors`, `warnings`, `status`) и общие диагностики; `scan` SHALL обходить датасет детерминированно без записи индекса и сообщать число папок, документов и диагностик, пропуская символические ссылки наружу и слишком большие файлы; нечитаемый обход — неполный результат с кодом выхода 6, а не частичный ответ.",

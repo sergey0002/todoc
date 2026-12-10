@@ -6,7 +6,7 @@
   "capability": "capability:todoc-staleness",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/staleness/spec.md",
   "source_anchor": "requirement-req-002-подтверждение-дрейфа",
   "statement": "`stale --ack PATH --reason R` SHALL без `--apply` показывать план, а с `--apply` фиксировать подтверждение в документе, сохраняя байты тела (включая CRLF); без `--reason` — `usage.error`, для записи — `staleness.ack_unsupported`, устаревший `--expected-hash` — `write.hash_mismatch`.",

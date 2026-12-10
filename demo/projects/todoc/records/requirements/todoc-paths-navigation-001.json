@@ -6,7 +6,7 @@
   "capability": "capability:todoc-paths-navigation",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/paths-navigation/spec.md",
   "source_anchor": "requirement-req-001-тип-и-правило-пути",
   "statement": "`explain-path PATH` SHALL называть для файла `doc_type`, формат и правило (`rule_source`, например `rule:fm-moc`), для папки — `dir_type`, правило и `allowed_doc_types`, для исключённого пути — `ignored: true`, источник и шаблон игнора; путь, которого нет, — `explain.path_not_found` (exit 3) с действием `docs tree --limit 20`, путь с лишним префиксом корня — подсказка рабочего argv.",

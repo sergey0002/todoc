@@ -6,7 +6,7 @@
   "capability": "capability:todoc-dataset-health",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/dataset-health/spec.md",
   "source_anchor": "requirement-req-001-инициализация-без-затирания",
   "statement": "`init [--dataset-id ID]` SHALL создавать управляющую папку `.todoc/` (`dataset.json`, ассеты типов внутри папок типов, `.todocignore` без затирания существующего) и не трогать данные; без `--apply` — только план; повторный `init` — `config.already_initialized`, пустой `--dataset-id` — `config.invalid_schema`, символическая ссылка на месте `.todoc/` — `access.outside_data_root`, устаревший план — `write.hash_mismatch`.",

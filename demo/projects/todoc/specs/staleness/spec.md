@@ -5,7 +5,8 @@ doc_type: spec_doc
 lang: ru
 created: 2026-12-10
 updated: 2026-12-10
-status: draft
+status: active
+status_basis: "владелец: «да делай» — ревью 9 черновиков (PR #222)"
 audience: [agent, developer]
 diataxis: reference
 tags: ["specs", "spec-doc", "capability", "staleness"]

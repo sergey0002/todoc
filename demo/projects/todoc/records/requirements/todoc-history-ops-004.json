@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history-ops",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history-ops/spec.md",
   "source_anchor": "requirement-req-004-метки-релиза",
   "statement": "`tag NAME [--rev R] [--message M]` SHALL без `--apply` показывать план (метка на последнее событие, `applied: false`, `refs.json` не создаётся), а с `--apply --if-hash` записывать метку в `.todoc/history/refs.json`; в пустом журнале — `history.revision_unknown`; событие с меткой `history gc` не удаляет (`history.tagged_revision`).",

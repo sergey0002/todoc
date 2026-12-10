@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history-ops",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history-ops/spec.md",
   "source_anchor": "requirement-req-001-содержимое-на-ревизии",
   "statement": "`show REV --path P [--budget N]` SHALL возвращать текст файла на ревизии журнала (без ревизии — текущие байты); `--budget` режет вывод; неизвестная ревизия или путь — `history.revision_unknown`, потерянный снимок — `history.object_missing`, нечитаемое как UTF-8 содержимое — `history.journal_unreadable`; ответ никогда не подменяется другой версией файла.",
