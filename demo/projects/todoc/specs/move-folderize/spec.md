@@ -25,7 +25,7 @@ tags: ["specs", "spec-doc", "capability", "move-folderize"]
 
 ### Requirement: req-001 — перенос с пересчётом ссылок
 
-`docs move` SHALL возвращать предпросмотр с `plan_hash`, пересчитывать ссылки, `covers`, `source_path`, `derived_from` и wikilinks по всему DATA_ROOT и применять только с `--apply --if-plan-hash`.
+`docs move` SHALL возвращать предпросмотр с `plan_hash`, пересчитывать ссылки, `covers`, `source_path`, `derived_from` и wikilinks по всему DATA_ROOT и применять только с `--apply --if-hash` (`--if-plan-hash` — устаревший синоним с `DeprecationWarning`).
 
 - **Проверка:** `test_plan_readonly_and_identity`, `test_bad_paths`, `test_bad_targets` и ещё 14 (`tests/unit/test_move.py`, `tests/unit/test_move_rewrite.py`).
 
@@ -51,7 +51,7 @@ tags: ["specs", "spec-doc", "capability", "move-folderize"]
 
 #### Scenario: перенос со ссылками
 
-- **WHEN** `docs move --from a.md --to notes/a.md --apply --if-plan-hash H`
+- **WHEN** `docs move --from a.md --to notes/a.md --apply --if-hash H`
 - **THEN** документы, ссылавшиеся на `a.md`, ссылаются на `notes/a.md`; `docs links` не находит битых.
 
 ## Критерии успеха

@@ -32,7 +32,7 @@ tags: ["specs", "spec-doc", "capability", "write-sync"]
 
 ### Requirement: req-002 — применение только по хешу
 
-`--apply` SHALL проверять `--if-hash`/`--if-plan-hash` против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.
+`--apply` SHALL проверять `--if-hash` (устаревший синоним — `--if-plan-hash`) против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.
 
 - **Проверка:** `test_execute_metadata_patch_requires_hash`, `test_execute_metadata_patch_stale_hash` (`tests/unit/test_write_usecases.py`, `tests/cli/test_cli_sync.py`).
 

@@ -62,8 +62,8 @@ tags: ["specs", "spec-doc", "capability", "history"]
 
 #### Scenario: опечатка в пути
 
-- **WHEN** `log --path demo/HOME.md` (путь от cwd) при корне `demo`
-- **THEN** `items: []`, предупреждение `history.path_not_found` называет путь `HOME.md`.
+- **WHEN** `log --path demo/projects/todoc/HOME.md` (путь от cwd) при корне `demo`
+- **THEN** `ok: true`, `items: []`, предупреждение `history.path_not_found` предлагает путь от DATA_ROOT `projects/todoc/HOME.md`.
 
 ## Критерии успеха
 

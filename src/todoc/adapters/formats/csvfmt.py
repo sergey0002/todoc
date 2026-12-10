@@ -15,19 +15,23 @@ class CsvDoc:
     dialect: str = "comma"
 
 
-def _detect_dialect(sample: str) -> str:
-    try:
-        dialect = csv.Sniffer().sniff(sample, delimiters=[",", ";", "\t"])
-        if dialect.delimiter == ";":
-            return "semicolon"
-        if dialect.delimiter == "\t":
-            return "tab"
-    except csv.Error:
-        pass
-    return "comma"
-
-
 _DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t"}
+
+
+def _detect_dialect(sample: str) -> str:
+    """Sniff the delimiter; when rows disagree in width, trust the header line.
+
+    ``csv.Sniffer`` gives up on ragged rows, and a silent fallback to comma would read a
+    semicolon file as one column and hide ``csv.wrong_width`` for the very short row.
+    """
+    try:
+        delimiter = csv.Sniffer().sniff(sample, delimiters=[",", ";", "\t"]).delimiter
+    except csv.Error:
+        header = sample.splitlines()[0] if sample else ""
+        counts = {name: header.count(char) for name, char in _DELIMITERS.items()}
+        best = max(counts, key=lambda name: counts[name])
+        return best if counts[best] else "comma"
+    return {";": "semicolon", "\t": "tab"}.get(delimiter, "comma")
 
 
 def parse_csv(text: str, max_rows: int = 1000000) -> CsvDoc:

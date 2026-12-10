@@ -9,7 +9,7 @@
   "status": "proposed",
   "source_path": "projects/todoc/specs/move-folderize/spec.md",
   "source_anchor": "requirement-req-001-перенос-с-пересчётом-ссылок",
-  "statement": "`docs move` SHALL возвращать предпросмотр с `plan_hash`, пересчитывать ссылки, `covers`, `source_path`, `derived_from` и wikilinks по всему DATA_ROOT и применять только с `--apply --if-plan-hash`.",
+  "statement": "`docs move` SHALL возвращать предпросмотр с `plan_hash`, пересчитывать ссылки, `covers`, `source_path`, `derived_from` и wikilinks по всему DATA_ROOT и применять только с `--apply --if-hash` (`--if-plan-hash` — устаревший синоним с `DeprecationWarning`).",
   "acceptance": [
     "test_plan_readonly_and_identity, test_bad_paths, test_bad_targets, test_target_folder_keep_id_no_front_matter, test_symlinks_and_target_exists"
   ],

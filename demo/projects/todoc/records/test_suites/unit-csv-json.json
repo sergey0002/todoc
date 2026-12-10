@@ -5,13 +5,13 @@
   "title": "tests/unit/test_csv_json.py",
   "facts": {
     "path": "tests/unit/test_csv_json.py",
-    "test_count": 29,
+    "test_count": 31,
     "imports_internal": [
       "code_module:todoc-adapters-formats-csvfmt",
       "code_module:todoc-adapters-formats-init",
       "code_module:todoc-adapters-formats-jsonfmt"
     ],
-    "sha256": "sha256:33d07dadd2a66bf063fac986702c14bc87ecf94627c332b5dd179f087c0f30c5"
+    "sha256": "sha256:5ce973688fffcac9237b5323ca6db3a0b426c3d1209fa047aab29ecff2dc82be"
   },
   "relations": [
     {
