@@ -6,7 +6,7 @@
   "capability": "capability:todoc-formats",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/formats/spec.md",
   "source_anchor": "requirement-req-003-csv",
   "statement": "Адаптер CSV SHALL определять разделитель (при строках разной ширины — по строке заголовка), диагностировать дубли заголовков и неверную ширину строк и применять `--where` до `--rows`.",

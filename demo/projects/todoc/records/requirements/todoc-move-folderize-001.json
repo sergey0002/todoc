@@ -6,7 +6,7 @@
   "capability": "capability:todoc-move-folderize",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/move-folderize/spec.md",
   "source_anchor": "requirement-req-001-перенос-с-пересчётом-ссылок",
   "statement": "`docs move` SHALL возвращать предпросмотр с `plan_hash`, пересчитывать ссылки, `covers`, `source_path`, `derived_from` и wikilinks по всему DATA_ROOT и применять только с `--apply --if-hash` (`--if-plan-hash` — устаревший синоним с `DeprecationWarning`).",

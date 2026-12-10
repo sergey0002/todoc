@@ -6,7 +6,7 @@
   "capability": "capability:todoc-storage-index",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/storage-index/spec.md",
   "source_anchor": "requirement-req-001-индекс-и-кэш-производные",
   "statement": "Система SHALL держать индекс в `.todoc/index/` и кэш в `.todoc/cache/parse/` как пересобираемые данные; `index rebuild --apply` восстанавливает их из источников.",

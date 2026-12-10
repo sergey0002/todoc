@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-003-форма-диагностики",
   "statement": "Каждая диагностика SHALL содержать `code`, `severity`, `path`, `message`; диагностика валидатора дополнительно — `dataset_id`, стабильный `id`, `location` (строка и колонка или JSON Pointer) и `evidence`.",

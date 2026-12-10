@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-006-fix-по-предложенному-исправлению",
   "statement": "`fix --diagnostic ID` SHALL строить план из `suggested_fixes` диагностики, отказывать при неоднозначном доказательстве и применять план только с хешем предпросмотра.",

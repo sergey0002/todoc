@@ -6,7 +6,7 @@
   "capability": "capability:todoc-storage-index",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/storage-index/spec.md",
   "source_anchor": "requirement-req-003-атомарная-публикация",
   "statement": "Запись SHALL идти через временный файл и `os.replace` (перезапись) или `os.link` (create-only, отклоняет занятую цель); сбой публикации указателя индекса восстанавливает прежний каталог.",

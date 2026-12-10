@@ -6,7 +6,7 @@
   "capability": "capability:todoc-projects",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/projects/spec.md",
   "source_anchor": "requirement-req-002-окно-по-умолчанию-только-core",
   "statement": "Система SHALL без флагов, переменных и стейта открывать только проект `core`; источник окна выбирается в порядке «флаг CLI → `TODOC_PROJECT(S)` → стейт → умолчание».",

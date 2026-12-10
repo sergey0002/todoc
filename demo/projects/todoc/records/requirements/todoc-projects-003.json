@@ -6,7 +6,7 @@
   "capability": "capability:todoc-projects",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/projects/spec.md",
   "source_anchor": "requirement-req-003-фокус-и-core-в-окне",
   "statement": "Система SHALL при `--project <slug>` делать проект фокусом и добавлять `core` в окно на чтение последним (если не задан `--no-core`); списки группируются: фокус → прочие активные → `core`.",

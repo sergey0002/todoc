@@ -6,7 +6,7 @@
   "capability": "capability:todoc-skills",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/skills/spec.md",
   "source_anchor": "requirement-req-004-установка-диспетчера-и-импорт",
   "statement": "`skills attach --to DIR` и `skills import --src PATH --into SECTION` SHALL работать по контракту preview → `--apply`; существующая цель обновляется только с `--force`.",

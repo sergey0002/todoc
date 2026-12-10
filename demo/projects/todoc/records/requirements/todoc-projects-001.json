@@ -6,7 +6,7 @@
   "capability": "capability:todoc-projects",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/projects/spec.md",
   "source_anchor": "requirement-req-001-раскладка-определяется-папкой-projects",
   "statement": "Система SHALL считать датасет мульти-проектным (`layout: projects`), если в корне есть папка `projects/` или `dataset.json` явно задаёт раскладку; иначе — плоским (`legacy_flat`), и флаги окна на плоском датасете не меняют вывод.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-002-применение-только-по-хешу",
   "statement": "`--apply` SHALL проверять `--if-hash` (устаревший синоним — `--if-plan-hash`) против текущего состояния и отказывать `write.hash_mismatch`, если источник или план изменились.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-types-config",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/types-config/spec.md",
   "source_anchor": "requirement-req-006-общая-схема-метаданных",
   "statement": "Общая JSON Schema `.todoc/document-metadata.schema.json` и схема типа SHALL проверять front matter Markdown и `/meta` JSON-документов; значения YAML-lite нормализуются по объявленным типам.",

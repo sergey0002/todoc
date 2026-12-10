@@ -4,10 +4,10 @@
   "entity_type": "work_queue",
   "title": "Ревью 14 capability-спек todoc до status: active",
   "goal": "Каждая из 14 спек projects/todoc/specs/*/spec.md проверена владельцем против фактического поведения и переведена из draft в active (план code-documentation-sdd, задача 13).",
-  "status": "open",
-  "revision": 1,
+  "status": "done",
+  "revision": 32,
   "created": "2026-12-10T10:18:52Z",
-  "updated": "2026-12-10T10:18:52Z",
+  "updated": "2026-12-10T14:32:25Z",
   "created_by": {
     "kind": "agent",
     "id": "orchestrator",
@@ -35,8 +35,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-95a215114a3e0092",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:05:24Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:07:04Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/flows-queues/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -59,8 +85,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-84a0e78c1d2ce9ef",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:07:53Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:08:47Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/formats/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -83,8 +135,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-6574f9e473769dfa",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:09:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:10:34Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/history/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -107,8 +185,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2c8c71e3e1be3e93",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:11:30Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:12:26Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/interop-trace/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -131,8 +235,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-f6d9a7995acdded1",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:13:22Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:14:15Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/move-folderize/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -155,8 +285,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-2296695e1203d0da",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:15:08Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:15:58Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/projects/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -179,8 +335,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-13c15a9f7b966b22",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:16:49Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:17:42Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/records-relations/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -203,8 +385,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-a6996d6bea81e903",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:18:35Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:19:27Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/search-read/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -227,8 +435,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-b840d1f95d3ae82b",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:20:18Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:21:10Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/skills/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -251,8 +485,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-86b7208fe35477b4",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:22:01Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:22:51Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/state-context/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -275,8 +535,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-1dea8d835ba56c4f",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:23:42Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:24:31Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/storage-index/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -299,8 +585,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-e0d60139269af1be",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:25:23Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:26:17Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/types-config/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -323,8 +635,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-5b24111b7192c705",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:27:10Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:28:02Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/validation/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -347,8 +685,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-baea974f6d0f9908",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:28:53Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:29:47Z",
+              "result": {
+                "summary": "Сверено с поведением (PR #219); владелец: «переводи все» — status: active.",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/specs/write-sync/spec.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -366,8 +730,34 @@
           }
         ],
         "execution": {
-          "status": "pending",
-          "attempts": []
+          "status": "done",
+          "attempts": [
+            {
+              "attempt_id": "att-ee759596bae7e1d2",
+              "actor": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "started_at": "2026-12-10T14:30:39Z",
+              "outcome": "done",
+              "finished_by": {
+                "kind": "agent",
+                "id": "orchestrator",
+                "session_id": "arena-cb2cea85"
+              },
+              "finished_at": "2026-12-10T14:31:28Z",
+              "result": {
+                "summary": "Чекбоксы задачи 13 отмечены, §8 дополнен; владелец подтвердил закрытие фразой «переводи все».",
+                "evidence_refs": [
+                  {
+                    "kind": "file",
+                    "path": "projects/todoc/plan/code-documentation-sdd.md"
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     ],
@@ -472,6 +862,485 @@
         "revision": 1,
         "queue_status": "open"
       }
+    },
+    {
+      "request_id": "todoc-specs-review-review-flows-queues-in_progress",
+      "request_digest": "sha256:24a5c1a95a9f6a26805b85910981dc0936fc28d8625801397ebd08e3e13ea797",
+      "plan_hash": "829cc3a38ca85efd1cb4e5a0b89e4631c9596d958f16289e5ff53c3e7240a890",
+      "revision": 2,
+      "change_id": "queue:718d9f3f3b9b4c44d2a8992f3cdfb389",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-95a215114a3e0092",
+        "node_id": "review-flows-queues",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 2,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-flows-queues-done",
+      "request_digest": "sha256:ee8618f17e99fbe88fbbf892fc145c49f0f613bf34a43f38f04d00d1db64a383",
+      "plan_hash": "b9a11d0f8bc5c5d08d1fa1ce432a01cadffb80b856a0d1290897af070e0cb2f4",
+      "revision": 3,
+      "change_id": "queue:466dd75e700265c4f30b91178f3c0275",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-flows-queues",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 3,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-formats-in_progress",
+      "request_digest": "sha256:a8c2d48d2c8808aeec8eb96d2e0e2c3195aafcc714ef6f59168984419b8c0916",
+      "plan_hash": "8c71b093f9abb67fa3cec30a5b5ae25f21907f6420ea4e6c5d4f702002fb27e9",
+      "revision": 4,
+      "change_id": "queue:1a18b2e75e5359c4352250c37fb90aec",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-84a0e78c1d2ce9ef",
+        "node_id": "review-formats",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 4,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-formats-done",
+      "request_digest": "sha256:c262ddb71aacc0c5b1b935ea4e49921d2c0af732ad37c31cb905b45ff7af1025",
+      "plan_hash": "c091ce6c931d1beb70e7b9db79e8ef18c7e86bc9b1761ffb250028c852b54a8e",
+      "revision": 5,
+      "change_id": "queue:238265156e4859ece474608209b60607",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-formats",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 5,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-history-in_progress",
+      "request_digest": "sha256:a0f127cfc0b672b09739de81a44712d7b0ec5a7576b2cdf28bb1e70670914227",
+      "plan_hash": "545286f34152bf1e0fea36274e7edaa4e7af9c28ffd3b1be1083157a96b24949",
+      "revision": 6,
+      "change_id": "queue:249b33caad67ce2c6e2299cfa1fb02f4",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-6574f9e473769dfa",
+        "node_id": "review-history",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 6,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-history-done",
+      "request_digest": "sha256:e75f15d7e0fceb98c99c9b09f8e35298469aff4caf278aaf5825ce3125c5557f",
+      "plan_hash": "b588c8ebde5042d563617644f1f619aa4ce4fa4a4b33d358d798064ed6e72cd5",
+      "revision": 7,
+      "change_id": "queue:28a1f9384e3228887e84036c62595fda",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-history",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 7,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-interop-trace-in_progress",
+      "request_digest": "sha256:66fdf14ae65b4c19469200157b22e5865d436b8ec01ad99795af44f7886bf6b1",
+      "plan_hash": "bf74319b2d0bd0e72a5a9792bbb7ad5f1618b248d93be255e9f5d5d6e2efd159",
+      "revision": 8,
+      "change_id": "queue:4453111491066bb3ebcf80bcd23bf7dd",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2c8c71e3e1be3e93",
+        "node_id": "review-interop-trace",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 8,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-interop-trace-done",
+      "request_digest": "sha256:a5e38598747f0c761c9578c2b74e405434e6e8a8addad19fb972b6b85f6166b1",
+      "plan_hash": "d38617a387a03a42129ee0f6fce943f14d9fd02e0930200e6c778a18e93a0fe0",
+      "revision": 9,
+      "change_id": "queue:6fe9294135c11f11ff4a37a18036a6c0",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-interop-trace",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 9,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-move-folderize-in_progress",
+      "request_digest": "sha256:dd59774a32e50698709396929c83c39e519e845e2fc4e85bde87886f7e8f3384",
+      "plan_hash": "d2af44f144a08dce373d296ac13c789bfac875f56e9b863105a3d54630614881",
+      "revision": 10,
+      "change_id": "queue:6a45db151e7ec397a517940e872b4af8",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-f6d9a7995acdded1",
+        "node_id": "review-move-folderize",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 10,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-move-folderize-done",
+      "request_digest": "sha256:1c70ace7e8da5004b1b6bf858b57b3df7add073aa6016dfb73871d0cafa830f0",
+      "plan_hash": "d65088316b3e7d9daca09766148317443fee4131c79d3f0fb66e8590d691e6ea",
+      "revision": 11,
+      "change_id": "queue:41d3b436a300f2e4ca2db424b15823a5",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-move-folderize",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 11,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-projects-in_progress",
+      "request_digest": "sha256:7f17e6816c5510f53308e9da3340e628982c9cd153dd9fec1e7f6f2d75317e5d",
+      "plan_hash": "9974e441fe014356feb0096acc88929fff8a066e7cabe543216b78c3fa3956f2",
+      "revision": 12,
+      "change_id": "queue:acc8a91cbd78151a478d4943532f075b",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-2296695e1203d0da",
+        "node_id": "review-projects",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 12,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-projects-done",
+      "request_digest": "sha256:60a108d8b794be138abc50815a230879144b674c1aff7c87d40ace20efd75152",
+      "plan_hash": "9a417cde8e25af79fe9f5b52ba48e4bdbdbd3f11868dd1756cd93b93703a5a77",
+      "revision": 13,
+      "change_id": "queue:236dd449c748f5cee296d5a63b3815de",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-projects",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 13,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-records-relations-in_progress",
+      "request_digest": "sha256:e8e1f74c3411130f0ec9d9d2e6f324f7a2286a636c2faccbc5a874c27751f6e5",
+      "plan_hash": "26d5498a15f4bc6efd828db15db5e3ff01a5c0870bc2d778c8e348be434adf50",
+      "revision": 14,
+      "change_id": "queue:1e8031985dd1849d95aa1dbab7f3ed9f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-13c15a9f7b966b22",
+        "node_id": "review-records-relations",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 14,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-records-relations-done",
+      "request_digest": "sha256:cc0de34588d8acaa7d246146e05d097f0508d0251c59f37cf987ed3efb5f439d",
+      "plan_hash": "3d3ef4d444c00c3df449433225f966eccee8568929f0e06fb8275c6c68b92b83",
+      "revision": 15,
+      "change_id": "queue:e97dd281cf9aa17a732f3efcd47701b1",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-records-relations",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 15,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-search-read-in_progress",
+      "request_digest": "sha256:ea3b6fac3a8fcd69b2fa75ed7de02dec79b7dfc069debad93a4bc3f83e0eb604",
+      "plan_hash": "821b08a4a7108d13161352afe1d8eef5865412de86b8ec02a4579846ee11c77f",
+      "revision": 16,
+      "change_id": "queue:7fa966bb912ebdd48d03ade4c1cc2121",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-a6996d6bea81e903",
+        "node_id": "review-search-read",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 16,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-search-read-done",
+      "request_digest": "sha256:7eb5aea744a95b8a084dfc0887d4b70ecf481b52571be1d8dd319d4dd3361b99",
+      "plan_hash": "340258621d6e92d1214bc2677f7430a3764e4bfa7a4a294fb7f25cc71388cba3",
+      "revision": 17,
+      "change_id": "queue:f1e6d6dbb96f0e01ac846ab17cb7cade",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-search-read",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 17,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-skills-in_progress",
+      "request_digest": "sha256:8c0ede3a70e018bf7a7c802dffb9a667613d76d6b4f4393d28f48245b9f8832e",
+      "plan_hash": "ca19a821a406c58fe4acfe39d0ae18dd44864f717475809b56f3e76a1080859d",
+      "revision": 18,
+      "change_id": "queue:c447b40f76224497db32134da767b78a",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-b840d1f95d3ae82b",
+        "node_id": "review-skills",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 18,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-skills-done",
+      "request_digest": "sha256:035c8861a01b05ddd560f1801c7dac2eed750ced7c13f7c3041d7766c5955d54",
+      "plan_hash": "0f3c4caf4e476a2160dc0e9346b258a49f10f3b3c8ea0724f151865542960acd",
+      "revision": 19,
+      "change_id": "queue:d8d0b7377e73945b4a2f3f76d1fe3cb0",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-skills",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 19,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-state-context-in_progress",
+      "request_digest": "sha256:943d701b498ee90013a3e56c09f8d11c44ed5d0c3f72af7be9221dff26d335c5",
+      "plan_hash": "e379d2cc64f3e8543ac99263b4e2c8c49d36a9a8f7d379a0d690a642d4cb21b0",
+      "revision": 20,
+      "change_id": "queue:a2d045e38f5643bdb6030617ba444153",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-86b7208fe35477b4",
+        "node_id": "review-state-context",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 20,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-state-context-done",
+      "request_digest": "sha256:f7360c46770821b9076dcccfa527704500de22069e3b31d16914c874d2503662",
+      "plan_hash": "520e30d8b86bc729c4491e40c489f7b8f77ca99ad1b02f78724ed9ceeb1d1ffc",
+      "revision": 21,
+      "change_id": "queue:a3c252cc557e039c2dadf613fc1e3399",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-state-context",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 21,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-storage-index-in_progress",
+      "request_digest": "sha256:cb33ebaeef231122232ee707562ae28eef63b05857a8d7ce8e33839c21776d3d",
+      "plan_hash": "254efb602cca85cb7e349b0aef90d9426cd49935cec59c7e4809dc3c7172a221",
+      "revision": 22,
+      "change_id": "queue:e6b5a2cbcf815879a810850cb1aa1288",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-1dea8d835ba56c4f",
+        "node_id": "review-storage-index",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 22,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-storage-index-done",
+      "request_digest": "sha256:1c9c45c65acffc87fc84284084daf92d8d51672db1ca4131697523ec2c80d938",
+      "plan_hash": "c380ee50887a914cccf2c88c1768d392cf3dbe8db267dd76b25075910512ce46",
+      "revision": 23,
+      "change_id": "queue:9e24fa9bfde10431188ef8c4e0652832",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-storage-index",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 23,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-types-config-in_progress",
+      "request_digest": "sha256:260c15ffaaf11926ff84687c30ad3c5dd98053ecf19769f5000265c51ace01f1",
+      "plan_hash": "4e41203927f460e91dffaa8a01461b1ed7e146b62fdf208385e75c9452ccc159",
+      "revision": 24,
+      "change_id": "queue:5cb59347765ad6bbbeb1f968f2ae22c5",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-e0d60139269af1be",
+        "node_id": "review-types-config",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 24,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-types-config-done",
+      "request_digest": "sha256:e488a17ce27ee97aa5e0868bdf998a8cc77962102081a4742d9bd3ef58bd4f9d",
+      "plan_hash": "616b7250af5f408b8e44d2a881ffdbf135c52850a80d8b72c902f34c4d759223",
+      "revision": 25,
+      "change_id": "queue:34ca7dcfc7a50e8319822b663780802f",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-types-config",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 25,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-validation-in_progress",
+      "request_digest": "sha256:53526f1efc3b7dfae52a75f813b563e75a8ed2ec74d9b06bbe0f1d62da7bde83",
+      "plan_hash": "a6a4fa48c639a01bf14d30c8ac04db8af752039e5ac342223fdb3641e902541c",
+      "revision": 26,
+      "change_id": "queue:7084b233cfe2f2d11840e96ba3504425",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-5b24111b7192c705",
+        "node_id": "review-validation",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 26,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-validation-done",
+      "request_digest": "sha256:a4978da4e5dae5579e73ace261d99526cf7d18d2ab32b413ff5d74ff9adae9bc",
+      "plan_hash": "887274e1528c6bcd7277b1cd8d9554440bbb67650f1eb0ce38b963fbc798b663",
+      "revision": 27,
+      "change_id": "queue:b1f55746cac0a0e3f06309e48d049ee5",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-validation",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 27,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-write-sync-in_progress",
+      "request_digest": "sha256:1d4c85cb86d57bd31eb510d308a1fa307e517a44d3e0a92564c0e58bf06226f1",
+      "plan_hash": "1391fef7c127fa4e8f7d6af8a1bb1d4a95d0aae41a0b0e46c426aeecaa8c2f64",
+      "revision": 28,
+      "change_id": "queue:271a8d616179034c780cc9c1a50b1710",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-baea974f6d0f9908",
+        "node_id": "review-write-sync",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 28,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-review-write-sync-done",
+      "request_digest": "sha256:62ae684c73f5688be15eff5a75287886c7b644500f4171f8a3851ca68c51957f",
+      "plan_hash": "06e687ef4113b541c9b9f3645c5d119cdb6a3502fb42193a6605037f99047f7a",
+      "revision": 29,
+      "change_id": "queue:0bf1749be2eb64d346da333f996ed3cc",
+      "result": {
+        "operation": "step.status",
+        "node_id": "review-write-sync",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 29,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-close-in_progress",
+      "request_digest": "sha256:7e70f9392a0b8fcab55fe64ac5475ecba69bd216c8297cc553ce9115eed91c73",
+      "plan_hash": "73f5cb2ee06784607231dd14bc1db39666d2836e3d265853c03d66b4513d9998",
+      "revision": 30,
+      "change_id": "queue:257e56f4e827d89813d46a6a2a2dfb9f",
+      "result": {
+        "operation": "step.status",
+        "attempt_id": "att-ee759596bae7e1d2",
+        "node_id": "close",
+        "status": "in_progress",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 30,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review-close-done",
+      "request_digest": "sha256:bd8c33ebd3d55ea010d056564f980d6595f0c34c00692c4bfe19d03dc94da655",
+      "plan_hash": "d34c4cd7d2fbb2adfef3db32067ef7adbaed16f2360ab031daa0285899c2530c",
+      "revision": 31,
+      "change_id": "queue:a389257f0e379ad9d4eae727bad592b4",
+      "result": {
+        "operation": "step.status",
+        "node_id": "close",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 31,
+        "queue_status": "in_progress"
+      }
+    },
+    {
+      "request_id": "todoc-specs-review--queue-done",
+      "request_digest": "sha256:8559188eac8d6bacecf9774a376a7c69ff5900554b9c089e28304d0117395eb2",
+      "plan_hash": "f0d2d6eb2ab5f937476c2f2030cb2f53ff9178d417efa8a9053912a203d149ae",
+      "revision": 32,
+      "change_id": "queue:c5dd40ed68dce411bb02109b67072d7b",
+      "result": {
+        "operation": "status",
+        "status": "done",
+        "queue_id": "work_queue:todoc-specs-review",
+        "revision": 32,
+        "queue_status": "done"
+      }
     }
   ],
   "incidents": [],
@@ -481,5 +1350,12 @@
       "kind": "ask_user",
       "prompt": "Ревью спеки упало: исправить спеку, отложить или снять требование?"
     }
+  },
+  "confirmation": {
+    "actor": {
+      "kind": "human",
+      "id": "owner"
+    },
+    "reason": "Владелец: «переводи все» — 14 спек переведены в active."
   }
 }

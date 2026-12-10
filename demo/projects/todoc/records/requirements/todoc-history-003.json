@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history/spec.md",
   "source_anchor": "requirement-req-003-внешние-правки",
   "statement": "В режиме `observed` публикация SHALL записывать `external.change` для пути, чей хеш разошёлся с журналом, и не дописывать повторно без новых расхождений.",

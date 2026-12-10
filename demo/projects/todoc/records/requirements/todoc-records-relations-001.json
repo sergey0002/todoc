@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-001-создание-записи-по-схеме",
   "statement": "`records create` SHALL проверять схему типа, обязательные поля и отношения до записи, класть файл по `path_template` (или `--path`) и отказывать при повторном `record_id` (`record.duplicate_id`) или занятом пути.",

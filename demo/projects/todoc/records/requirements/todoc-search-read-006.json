@@ -6,7 +6,7 @@
   "capability": "capability:todoc-search-read",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/search-read/spec.md",
   "source_anchor": "requirement-req-006-портфель-планов",
   "statement": "`plan portfolio` SHALL только читать и возвращать фазы `open|deferred|done|dropped|unknown` по `status_phases` типа, `counts.by_phase` и `coverage` (`orphan_ideas`, `planned_without_plan`, `duplicate_assignments`, `dangling_covers`) по явному полю `covers`.",

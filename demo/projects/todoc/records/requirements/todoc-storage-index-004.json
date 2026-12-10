@@ -6,7 +6,7 @@
   "capability": "capability:todoc-storage-index",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/storage-index/spec.md",
   "source_anchor": "requirement-req-004-блокировка-параллельной-записи",
   "statement": "Параллельные публикации SHALL защищаться блокировкой; второй писатель получает `write.busy`.",

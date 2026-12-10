@@ -6,7 +6,7 @@
   "capability": "capability:todoc-search-read",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/search-read/spec.md",
   "source_anchor": "requirement-req-002-архив-скрыт-по-умолчанию",
   "statement": "Команды выборки SHALL выполняться со `--scope active` и скрывать всё внутри `dir_type: archive`; `--scope archive|all` открывает архив, `--within` в архиве без `--scope` даёт `usage.scope_conflict`, прямое чтение по id работает всегда.",

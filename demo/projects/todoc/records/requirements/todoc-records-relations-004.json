@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-004-граф-и-дерево-отношений",
   "statement": "`relations graph|tree` SHALL сохранять направление и происхождение рёбер (путь и JSON Pointer), показывать циклы и сохранять контекст предков при пагинации.",

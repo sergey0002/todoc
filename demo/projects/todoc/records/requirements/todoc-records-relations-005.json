@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-005-поиск-связанных-из-четырёх-источников",
   "statement": "`relations search` SHALL строить один граф из типизированных связей, упоминаний в тексте, `related` и `covers` с однозначной вершиной на сущность и списком `unresolved` для неразрешённых ссылок.",

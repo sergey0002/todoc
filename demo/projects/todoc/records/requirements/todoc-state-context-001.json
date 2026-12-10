@@ -6,7 +6,7 @@
   "capability": "capability:todoc-state-context",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/state-context/spec.md",
   "source_anchor": "requirement-req-001-стейт-вне-data-root",
   "statement": "Стейт SHALL храниться в `$XDG_STATE_HOME/todoc/state-<dataset_id>.json` (по умолчанию `~/.local/state`) и принимать только разрешённые ключи версии 1; `state set|unset` пишут только с `--apply`.",

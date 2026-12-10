@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-002-выборка-до-пагинации",
   "statement": "`records list` и `records query` SHALL применять фильтры типа, дат, отношения `TYPE=ID`, тегов, атрибутов и `--within` до лимита; неизвестный тип — `query.unknown_type`, тип другого пространства имён — `query.namespace_mismatch`.",

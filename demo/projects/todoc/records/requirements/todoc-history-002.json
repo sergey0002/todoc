@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history/spec.md",
   "source_anchor": "requirement-req-002-откат-ревизии",
   "statement": "`revert` SHALL готовить план отката по ревизии и пути и применять его по хешу; затёртый снимок даёт `history.object_missing`.",

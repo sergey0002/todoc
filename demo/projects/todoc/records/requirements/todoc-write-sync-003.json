@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-003-сохранённый-план",
   "statement": "`--save-plan FILE` SHALL сохранять командную строку, каталог, хеш и ответ предпросмотра; `plan apply --plan-file FILE` повторяет её с `--apply --if-hash`.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-projects",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/projects/spec.md",
   "source_anchor": "requirement-req-006-записи-проекта-получают-префикс",
   "statement": "Система SHALL при создании записи в проекте добавлять к локальной части `record_id` префикс `<project>-` ровно один раз (`task:0001` → `task:billing-0001`).",

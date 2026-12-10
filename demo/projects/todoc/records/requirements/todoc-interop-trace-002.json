@@ -6,7 +6,7 @@
   "capability": "capability:todoc-interop-trace",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/interop-trace/spec.md",
   "source_anchor": "requirement-req-002-запись-выгрузки-только-вне-базы",
   "statement": "`--write` SHALL писать сырой артефакт (без front matter) только в файл вне корня базы знаний, после предпросмотра с `plan_hash` и `--apply --if-hash`; путь внутри базы SHALL отклоняться кодом `interop.write_inside_dataset`.",

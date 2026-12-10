@@ -539,7 +539,10 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `work_queue:todoc-specs-review` (`queues/todoc-specs-review.json`) ведёт их ревью — 14 шагов
   «спека → `status: active`» и шаг закрытия; флага `--only` у `coverage` нет, проверка шага —
   `coverage --project todoc` = 0.
-- [ ] Ревью каждой спеки владельцем до `status: active`.
+- [x] Ревью каждой спеки владельцем до `status: active`.
+  Сделано 2026-12-10: сверка с поведением (PR #219, 6 правок текста и баг CSV), владелец —
+  «переводи все»; 14 спек `status: active` с `status_basis`, 72 записи `req:` → `active`,
+  очередь `work_queue:todoc-specs-review` закрыта с подтверждением владельца.
 
 ### Задача 14: трассировка
 
@@ -887,3 +890,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `validate --all` 0, linkcheck 0 битых из 4045, `stale` 0; полный pytest с покрытием — 3499 passed, 8 skipped (26 мин), `coverage report --fail-under=100` → TOTAL 100 % (18 667 строк, 7 038 ветвей).
   Открыто: ревью 14 спек владельцем (очередь `work_queue:todoc-specs-review`); пробелы
   пакетов `skill-manager` и `session-mining` — решение владельца.
+- 2026-12-10 — ревью спек. Сверка 14 спек с поведением на копии `demo`: совпало по основным
+  сценариям 11 спек; расхождения текста — формат JSON-фрагмента (нет координат), `--if-plan-hash`
+  вместо канона `--if-hash` (move-folderize, write-sync), подсказка `query.namespace_mismatch`,
+  сценарий опечатки пути истории; найден баг: CSV с `;` и рваными строками читался одним
+  столбцом (`csv.Sniffer` отказывал) — разделитель теперь по строке заголовка, +2 теста (PR #219,
+  3501 passed, 100 %). Владелец: «переводи все» — 14 спек `active`, 72 `req:` `active`, очередь
+  ревью закрыта. Без спеки остаются: `change *`, `project *`, `types *`, `queues *` (обобщённо),
+  `docs dedupe|merge-duplicate|flow *`, `history adopt|export|gc`, slug-идентичность, placement,
+  `context --for`.

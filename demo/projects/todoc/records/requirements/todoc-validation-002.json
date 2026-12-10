@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-002-validate-all-читает-исходники",
   "statement": "Система SHALL в `validate --all` читать исходные файлы, применять правила, проверять обязательные разделы типа, схемы метаданных и записей, локальные ссылки и отношения.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-search-read",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/search-read/spec.md",
   "source_anchor": "requirement-req-005-чтение-не-пишет",
   "statement": "Команды чтения и предпросмотра SHALL не публиковать индекс, не обновлять кэш и не дописывать журнал истории.",
