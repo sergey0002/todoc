@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Документ в статусе дубля (`identity.duplicate_status`, у баг-репортов — `duplicate`) без поля `duplicate_of`.",
+  "fix": "Впишите `duplicate_of: bug-<слаг>` — идентификатор документа, который этот повторяет; репорт не удаляйте.",
   "relations": []
 }

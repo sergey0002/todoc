@@ -21,8 +21,24 @@
     ],
     "docstring": "Slug identity of documents (plan slug-ids-instead-of-numbers, ADR adr-slug-identity)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
-  "relations": []
+  "responsibility": "Слаговая идентичность документов: разбор и проверка объявления `identity` в `type.json`, форма слага, разбиение имени файла на префикс и слаг, область уникальности (проект или датасет); чистые функции без файловой системы и реестра.",
+  "invariants": [
+    "Идентификатор — основа имени файла (`<префикс><слаг>`); он не меняется при переносе в архивную папку.",
+    "Слаг — `[a-z0-9]+(-[a-z0-9]+)*`, не длиннее `SLUG_MAX` (60) знаков; префикс в длину не входит.",
+    "Некорректное объявление не даёт `IdentitySpec` (`from_descriptor` → `None`): его называет `check-config` через `identity_config_problems`, а не валидатор документов.",
+    "Из нескольких префиксов типа сначала пробуется самый длинный (`design-q-` раньше более короткого совпадения)."
+  ],
+  "gotchas": [
+    "Запись-двойник в другом формате (`records/documents/<id>.json`) описывает документ и не считается вторым именем — поле `format` спеки.",
+    "`name_for` не добавляет префикс, если `--slug` уже начинается с префикса типа: `--slug bug-x` и `--slug x` дают одно имя."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
 }

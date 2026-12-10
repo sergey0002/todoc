@@ -38,5 +38,13 @@
     "Флаги, которые есть у любой команды (`--root`, `--apply`, `--output` …), в отпечаток не входят — иначе любые два репорта похожи.",
     "Точечные пути Python (`todoc.application.move`, `inspect.signature`) и имена файлов — не коды диагностик."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
 }

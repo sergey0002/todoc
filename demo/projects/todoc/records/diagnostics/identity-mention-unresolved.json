@@ -20,7 +20,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В прозе Markdown вне кода упомянуто слово с префиксом типа (`bug-…`, `adr-…`), но файла с таким именем в датасете нет (warning).",
+  "fix": "Исправьте написание; старый номер ищите по `legacy_id` (`docs list --attribute legacy_id <номер>`) и `attachments/id-migration.csv`; ссылку оформите `[[bug-<слаг>]]`.",
   "relations": []
 }
