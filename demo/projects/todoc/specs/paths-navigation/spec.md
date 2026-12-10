@@ -72,4 +72,4 @@ tags: ["specs", "spec-doc", "capability", "paths-navigation"]
 
 ## Открытые вопросы
 
-- `tree --within projects/<slug>` без фокус-проекта отказывает `project.out_of_scope` (exit 4), хотя путь явный (проверено вживую); `explain-path`, `ignore check` и `docs suggest` `--project` не принимают вовсе.
+- `tree --within projects/<slug>` без фокус-проекта отказывает `project.out_of_scope` (exit 4), хотя путь явный (проверено вживую); `explain-path`, `ignore check` и `docs suggest` `--project` не принимают вовсе. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

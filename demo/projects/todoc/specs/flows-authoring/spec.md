@@ -67,4 +67,4 @@ tags: ["specs", "spec-doc", "capability", "flows-authoring"]
 
 ## Открытые вопросы
 
-- `docs flow render|walk` и `flows types install` не принимают `--project`, а `flows clone` без фокус-проекта отказывает (проверено вживую); префикс проекта в id клона не виден из `--to`.
+- `docs flow render|walk` и `flows types install` не принимают `--project`, а `flows clone` без фокус-проекта отказывает (проверено вживую); префикс проекта в id клона не виден из `--to`. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

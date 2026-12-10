@@ -67,4 +67,4 @@ tags: ["specs", "spec-doc", "capability", "records-ops"]
 
 ## Открытые вопросы
 
-- `records read --id requirement:todoc-…` без фокус-проекта отказывает `project.out_of_scope` (exit 4), а `records status` по тому же id читает (проверено вживую); `records aggregate` `--project` не принимает.
+- `records read --id requirement:todoc-…` без фокус-проекта отказывает `project.out_of_scope` (exit 4), а `records status` по тому же id читает (проверено вживую); `records aggregate` `--project` не принимает. Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

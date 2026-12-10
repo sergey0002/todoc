@@ -67,4 +67,4 @@ tags: ["specs", "spec-doc", "capability", "type-guidance"]
 
 ## Открытые вопросы
 
-- `types create` принимает только `--if-plan-hash`, а не канонический `--if-hash` (проверено по справке команды); `types *` не принимают `--project`.
+- `types create` принимает только `--if-plan-hash`, а не канонический `--if-hash` (проверено по справке команды); `types *` не принимают `--project`. Решение владельца (2026-12-10): оставить как есть и задокументировать — [bug-cas-token-differs-docs-status-tags-set](../../bugs/bug-cas-token-differs-docs-status-tags-set.md). Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

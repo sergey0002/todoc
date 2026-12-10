@@ -72,4 +72,4 @@ tags: ["specs", "spec-doc", "capability", "context-planning"]
 
 ## Открытые вопросы
 
-- Путь пакета строится из имени файла субъекта: все спеки называются `spec.md`, поэтому пакеты к разным спекам получают один путь `contexts/spec-task.md` (проверено вживую); `plan bind` не принимает `--project`.
+- Путь пакета строится из имени файла субъекта: все спеки называются `spec.md`, поэтому пакеты к разным спекам получают один путь `contexts/spec-task.md` (проверено вживую); `plan bind` не принимает `--project`. Решение владельца (2026-12-10): путь не менять, а отказ `docs.target_exists` снабдить подсказкой и действием с другим `--purpose` — [bug-context-for-spec-docs-share-one-path](../../bugs/bug-context-for-spec-docs-share-one-path.md). Решение владельца (2026-12-10): `--project` — во все команды; исправление — по репорту [bug-scope-flags-inconsistent](../../bugs/bug-scope-flags-inconsistent.md).

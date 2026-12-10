@@ -127,3 +127,13 @@ plan_hash, а в превью `tags set` добавить plan_hash), либо �
 
   Проба `probe_bug_112` в `tools/bug_acceptance.py` (бывшая проба [[bug-if-hash-token-differs-per-command]]): `open`, пока
   предпросмотры `tags set` и `stale --reanchor` не отдают `plan_hash`.
+- 2026-12-10 — ещё одна строка карты: `types create` принимает **только** `--if-plan-hash`
+  (без канонического `--if-hash`; справка: `--kind --id --description --preview --apply
+  --if-plan-hash`), тогда как `--if-plan-hash` у остальных команд — устаревший синоним
+  ([bug-prompts-teach-deprecated-options](archive/bug-prompts-teach-deprecated-options.md)).
+  Найдено при написании спеки [type-guidance](../specs/type-guidance/spec.md).
+  **Решение владельца** (вопрос с вариантами «добавить `--if-hash`, старое оставить / заменить /
+  оставить как есть»): **оставить как есть**, задокументировать — в записи команды
+  `records/cli_commands/types-create.json` (из неё генерируется `references/cli/types.md`) и в спеке type-guidance (req-004 и открытый
+  вопрос) явно указать, что у этой команды токен передаётся `--if-plan-hash`. Правка
+  документации — отдельной командой; на пробу `probe_bug_112` решение не влияет.

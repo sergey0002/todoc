@@ -23,17 +23,17 @@ tags: [state, generated, counters]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1784 | 1264 |
+| проект `todoc` | 1785 | 1264 |
 | проект `skill-manager` | 148 | 140 |
 | проект `session-mining` | 93 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2194** | **1507** |
+| **весь `demo/`** (`todoc status`) | **2195** | **1507** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 105 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 105 |
 | Команды CLI (листовые / верхнего уровня) | 110 / 38 |
 | Тесты (`pytest --collect-only`) | 3509 |
 
