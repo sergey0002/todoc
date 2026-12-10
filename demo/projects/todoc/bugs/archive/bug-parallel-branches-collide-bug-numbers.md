@@ -1,12 +1,12 @@
 ---
-id: doc:projects/todoc/bugs/bug-parallel-branches-collide-bug-numbers.md
+id: doc:projects/todoc/bugs/archive/bug-parallel-branches-collide-bug-numbers.md
 title: "баг-репорты плохо сливаются при параллельной работе — ветки выдают одинаковые BUG-NNN, git сливает их молча, дубликаты по сути не склеиваются"
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 legacy_id: "BUG-125"
-status: "open"
+status: fixed
 severity: "major"
 agent_impact: ["friction", "token_overrun"]
 component: "bugs"
@@ -139,20 +139,20 @@ BUG-112 как дубликат.
 
 | `master` | новый | `master` | новый |
 |---|---|---|---|
-| BUG-086 | [BUG-108](bug-incomplete-command-call-returns-descriptor.md) | BUG-095 | [BUG-117](bug-saved-plan-pinned-to-argv-root.md) |
-| BUG-087 | [BUG-109](bug-blame-silent-empty-for-missing-path.md) | BUG-096 | [BUG-118](bug-validate-diagnostics-in-envelope-only.md) |
-| BUG-088 | [BUG-110](bug-change-open-preview-id-unresolvable.md) | BUG-097 | [BUG-119](bug-records-query-as-of-truth-time-only.md) |
-| BUG-089 | [BUG-111](bug-docs-read-section-inline-code-headings.md) | BUG-098 | [BUG-120](bug-sdk-idempotent-replay-missing-generation-id.md) |
-| BUG-090 | [BUG-112](bug-cas-token-differs-docs-status-tags-set.md) | BUG-099 | [BUG-121](bug-docs-tree-view-fallback-info-only.md) |
-| BUG-091 | [BUG-113](archive/bug-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](bug-revert-range-conflict-reports-applied.md) |
-| BUG-092 | [BUG-114](bug-change-revert-empty-change-revision-unknown.md) | BUG-101 | [BUG-123](bug-types-list-default-limit-truncates.md) |
-| BUG-093 | [BUG-115](bug-sync-outside-git-empty-before-revert-impossible.md) | BUG-102 | [BUG-124](bug-stale-result-summary-only.md) |
-| BUG-094 | [BUG-116](bug-plan-apply-saved-preview-no-apply-flag.md) | | |
+| BUG-086 | [BUG-108](../bug-incomplete-command-call-returns-descriptor.md) | BUG-095 | [BUG-117](../bug-saved-plan-pinned-to-argv-root.md) |
+| BUG-087 | [BUG-109](../bug-blame-silent-empty-for-missing-path.md) | BUG-096 | [BUG-118](../bug-validate-diagnostics-in-envelope-only.md) |
+| BUG-088 | [BUG-110](../bug-change-open-preview-id-unresolvable.md) | BUG-097 | [BUG-119](../bug-records-query-as-of-truth-time-only.md) |
+| BUG-089 | [BUG-111](../bug-docs-read-section-inline-code-headings.md) | BUG-098 | [BUG-120](../bug-sdk-idempotent-replay-missing-generation-id.md) |
+| BUG-090 | [BUG-112](../bug-cas-token-differs-docs-status-tags-set.md) | BUG-099 | [BUG-121](../bug-docs-tree-view-fallback-info-only.md) |
+| BUG-091 | [BUG-113](bug-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](../bug-revert-range-conflict-reports-applied.md) |
+| BUG-092 | [BUG-114](../bug-change-revert-empty-change-revision-unknown.md) | BUG-101 | [BUG-123](../bug-types-list-default-limit-truncates.md) |
+| BUG-093 | [BUG-115](../bug-sync-outside-git-empty-before-revert-impossible.md) | BUG-102 | [BUG-124](../bug-stale-result-summary-only.md) |
+| BUG-094 | [BUG-116](../bug-plan-apply-saved-preview-no-apply-flag.md) | | |
 
 Почему перенумерованы номера `master`, а не ветки: на номера ветки 086–107 уже
-ссылаются пробы, тесты, план [документации кода](../plan/code-documentation-sdd.md),
+ссылаются пробы, тесты, план [документации кода](../../plan/code-documentation-sdd.md),
 коммиты и сгенерированные записи; у репортов `master` ссылок — только HOME и два
-соседних репорта. Склеены как дубли: BUG-107 → [BUG-112](bug-cas-token-differs-docs-status-tags-set.md).
+соседних репорта. Склеены как дубли: BUG-107 → [BUG-112](../bug-cas-token-differs-docs-status-tags-set.md).
 Транслитерированные слаги `master` заменены короткими английскими (как у остальных
 репортов). Прочие пары 086–102 по содержанию разные (проверено по сводкам).
 
@@ -161,7 +161,8 @@ BUG-112 как дубликат.
 замена 128→132, потом 132→136 склеила бы два бага. Вариант А из «Предложения» отклонён, как и
 «короткий max+1, уступает ветка»: при параллельной работе он сталкивается почти на каждом слиянии.
 Решение владельца — **идентификатор-слаг без номера**, со всеми старыми номерами в `legacy_id`:
-[ADR про слаг](../adr/adr-slug-identity.md). План —
-[слаг вместо номера](../plan/slug-ids-instead-of-numbers.md); в нём же якоря для пунктов внутри
+[ADR про слаг](../../adr/adr-slug-identity.md). План —
+[слаг вместо номера](../../plan/slug-ids-instead-of-numbers.md); в нём же якоря для пунктов внутри
 документов и пересборка сгенерированных файлов после слияния. По файлам посчитано: в датасете
 остаются две старые пары с одним номером — BUG-034 и BUG-035 (задача 5 плана).
+- 2026-12-10 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-parallel-branches-collide-bug-numbers) → `fixed` (identity.duplicate errors=2; dedupe ranks the pair first; merge-duplicate --apply exit=0 glued=True); перенесён в `bugs/archive/` (`--close-fixed --apply`).

@@ -1,10 +1,10 @@
 ---
-id: "doc:projects/todoc/bugs/bug-unicode-encode-error-windows-stdout.md"
+id: "doc:projects/todoc/bugs/archive/bug-unicode-encode-error-windows-stdout.md"
 title: "UnicodeEncodeError на Windows при выводе JSON/table с не-ASCII символами"
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bugs, bug-report, windows, unicode]
 legacy_id: BUG-030
 status: fixed

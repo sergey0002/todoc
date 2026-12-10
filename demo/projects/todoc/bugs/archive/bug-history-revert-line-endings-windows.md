@@ -1,10 +1,10 @@
 ---
-id: "doc:projects/todoc/bugs/bug-history-revert-line-endings-windows.md"
+id: "doc:projects/todoc/bugs/archive/bug-history-revert-line-endings-windows.md"
 title: "History revert не сохраняет line endings (CRLF на Windows)"
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bugs, bug-report, history, line-endings]
 legacy_id: BUG-033
 status: fixed

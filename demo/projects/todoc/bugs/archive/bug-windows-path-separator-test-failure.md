@@ -1,10 +1,10 @@
 ---
-id: "doc:projects/todoc/bugs/bug-windows-path-separator-test-failure.md"
+id: "doc:projects/todoc/bugs/archive/bug-windows-path-separator-test-failure.md"
 title: "Тест test_open_reports_path_and_status падает на Windows из-за разделителей путей"
 doc_type: bug_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bugs, bug-report, windows, tests]
 legacy_id: BUG-031
 status: fixed

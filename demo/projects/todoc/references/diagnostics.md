@@ -4,7 +4,7 @@ title: "Справочник диагностик todoc"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Кодов: 407 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
+Кодов: 409 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
 
 ## access
 
@@ -114,6 +114,8 @@ tags: [reference, generated]
 | `docs.invalid_json` | — | JSON-файл не разбирается — проекция невозможна. | Исправьте синтаксис JSON и повторите чтение. |
 | `docs.invalid_scope` | Укажите путь относительно DATA_ROOT, например ideas. | `--within` не путь относительно DATA_ROOT. | = подсказка |
 | `docs.invalid_selector` | Выбери селектор формата: section или line-range для Markdown, pointer для JSON, columns и where для CSV. | Селектор не подходит к формату файла (например `--section` для CSV). | = подсказка |
+| `docs.merge_duplicate_invalid` | `docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно. | `docs merge-duplicate` не может склеить пару: `--keep` и `--duplicate` — один документ, документы разных видов, у вида нет `identity.duplicate_status`, или дубль уже указывает на канонический (`duplicate_of`). | Передайте два разных репорта одного вида с `identity` (`todoc types show bug_report`); уже склеенную пару не склеивают повторно — проверьте `duplicate_of` дубля (`todoc docs read --id <дубль> --fields attributes`). |
+| `docs.merge_duplicate_keep_newer` | Канонический — более ранний по `found`: если выбор не намеренный, поменяйте местами `--keep` и `--duplicate`. | Канонический (`--keep`) найден позже дубля по полю `found`; правило склейки — канонический тот, что найден раньше. | Поменяйте местами `--keep` и `--duplicate`, если выбор не намеренный; иначе предупреждение можно оставить — склейка от него не отменяется. |
 | `docs.multiple_roots` | Укажите один --root для обзора документов. | Обзор документов получил несколько `--root`. | = подсказка |
 | `docs.no_status_field` | — | У документа нет front matter или поля `status`; `docs status --set` не добавляет поле молча. | Добавьте `status:` во front matter правкой и `sync --apply`, затем повторите. |
 | `docs.not_document` | — | Ссылка разрешилась не в документ (запись, папка, связь). | Передайте `doc:<id>` или путь Markdown-документа; записи читает `records read`. |

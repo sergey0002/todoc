@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-merge-duplicate-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "docs.merge_duplicate_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.merge_duplicate_invalid",
+    "family": "docs",
+    "hint": "`docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "`docs merge-duplicate` не может склеить пару: `--keep` и `--duplicate` — один документ, документы разных видов, у вида нет `identity.duplicate_status`, или дубль уже указывает на канонический (`duplicate_of`).",
+  "fix": "Передайте два разных репорта одного вида с `identity` (`todoc types show bug_report`); уже склеенную пару не склеивают повторно — проверьте `duplicate_of` дубля (`todoc docs read --id <дубль> --fields attributes`).",
+  "relations": []
+}

@@ -137,3 +137,31 @@ def test_known_pair_is_found_and_twenty_different_reports_stay_below_threshold()
 ])
 def test_codes_of(text, expected):
     assert dedupe.codes_of(text) == expected
+
+
+def test_blocks_keep_fences_whole():
+    from todoc.application.dedupe import blocks
+    body = "a\nb\n\n```\nx\n\ny\n```\n\n~~~\nopen fence\n"
+    assert blocks(body) == ["a\nb", "```\nx\n\ny\n```", "~~~\nopen fence"]
+    assert blocks("") == []
+
+
+def test_merge_note_carries_only_new_blocks():
+    from todoc.application.dedupe import merge_note
+    keep = "# A\n\n## Шаги воспроизведения\n\n1. общий шаг\n\n## Заметки\n\nстарое\n\n\n## Хвост\n\nт\n"
+    dup = ("# B\n\n## Шаги воспроизведения\n\n1.   общий   шаг\n\n2. новый шаг\n\n### Подраздел\n\n"
+           "## Доказательства\n\n1. общий шаг\n")
+    text, carried = merge_note(keep, dup, "bug-b", "2026-12-10")
+    assert carried == {"Шаги воспроизведения": 1, "Доказательства": 0}
+    assert text == ("# A\n\n## Шаги воспроизведения\n\n1. общий шаг\n\n## Заметки\n\nстарое\n\n"
+                    "**Дубль [[bug-b]]** склеен сюда 2026-12-10 (`docs merge-duplicate`).\n\n"
+                    "Из его «Шаги воспроизведения» — того, чего здесь не было:\n\n2. новый шаг\n\n## Хвост\n\nт\n")
+
+
+def test_merge_note_adds_notes_section_and_appends_at_end():
+    from todoc.application.dedupe import merge_note
+    text, carried = merge_note("# A\n\nтекст\n", "# B\n", "bug-b", "2026-12-10")
+    assert carried == {"Шаги воспроизведения": 0, "Доказательства": 0}
+    assert text == "# A\n\nтекст\n\n## Заметки\n\n**Дубль [[bug-b]]** склеен сюда 2026-12-10 (`docs merge-duplicate`).\n"
+    last, _ = merge_note("# A\n\n## Заметки\n\nx\n", "# B\n", "bug-b", "2026-12-10")
+    assert last.endswith("x\n\n**Дубль [[bug-b]]** склеен сюда 2026-12-10 (`docs merge-duplicate`).\n")

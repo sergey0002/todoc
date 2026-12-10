@@ -115,9 +115,11 @@ from todoc.application.tags import (KINDS as TAG_KINDS, MODES as TAG_MODES, Mirr
 from todoc.application.sync import sync_files
 from todoc.application.identity import DUPLICATE_OF_FIELD, find_identifier, identifier_value, identity_specs
 from todoc.application.dedupe import (DEFAULT_LIMIT as DEDUPE_LIMIT, DEFAULT_MIN_SCORE as DEDUPE_MIN_SCORE,
-                                      candidates as dedupe_candidates, fingerprint as dedupe_fingerprint)
+                                      candidates as dedupe_candidates, fingerprint as dedupe_fingerprint,
+                                      merge_note as dedupe_merge_note)
+from todoc.application.move_rewrite import rewrite_links, set_metadata, wikilink_indexes
 from todoc.domain.identity import IdentitySpec, slug_problem
-from todoc.application.write import (apply_undo_relation, apply_write_plan,
+from todoc.application.write import (apply_undo_relation, apply_write_plan, bump_front_matter_updated,
                                      create_record_plan, execute_metadata_patch,
                                      load_input_record, load_patch_file, plan_document_creation,
                                      plan_edit_ops, plan_undo_relation, rel_todoc,
@@ -3099,6 +3101,113 @@ def docs_dedupe(roots: tuple[str, ...], output: str, no_input: bool, doc_type: s
              "purpose": "Сравнить шаги воспроизведения первой пары"},
         ]
     emit(response, output)
+
+
+@docs.command("merge-duplicate", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--keep", "keep_id", required=True, help="Canonical report (document id); usually the earlier `found`.")
+@click.option("--duplicate", "duplicate_id", required=True, help="Report that repeats it (document id).")
+@click.option("--preview", is_flag=True)
+@click.option("--apply", "apply_", is_flag=True)
+@click.option("--if-hash", "if_hash", default=None, help="Canonical CAS precondition hash.")
+def docs_merge_duplicate(roots: tuple[str, ...], output: str, no_input: bool, keep_id: str, duplicate_id: str,
+                         preview: bool, apply_: bool, if_hash: str | None) -> None:
+    """Склеить дубль: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического —
+    ссылка на дубль и его шаги и доказательства, которых там нет; живые ссылки на дубль — на канонический.
+
+    План slug-ids-instead-of-numbers, задача 15. Без --apply — превью с `plan_hash`; запись —
+    `--apply --if-hash <plan_hash>`. Архивные документы и сгенерированные витрины не правятся;
+    `duplicate_of` других дублей дубля переводится на канонический (без цепочек).
+    """
+    del no_input
+    _check_action_flags(preview, apply_)
+    ctx = _single_context(roots, "docs")
+    payload = ctx.read_index(sections=("folders", "records"))
+    keep, dup = _status_document(payload, keep_id), _status_document(payload, duplicate_id)
+    spec = identity_specs(ctx.registry_types.doc_types).get(dup["doc_type"])
+    problem = ("--keep и --duplicate называют один документ" if keep_id == duplicate_id
+               else "оба документа должны быть одного вида" if keep["doc_type"] != dup["doc_type"]
+               else f"у вида {dup['doc_type']!r} нет identity.duplicate_status"
+               if spec is None or not spec.duplicate_status else None)
+    if problem is not None:
+        raise ValidationError(f"docs merge-duplicate: {problem}.", "docs.merge_duplicate_invalid")
+    keep_ref, dup_ref = spec.identifier(keep["path"]), spec.identifier(dup["path"])
+    dup_attrs = dup.get("attributes") or {}
+    if identifier_value(dup_attrs.get(DUPLICATE_OF_FIELD)) in (keep_ref, keep_id):
+        raise ValidationError(f"{duplicate_id} уже дубль {keep_ref}.", "docs.merge_duplicate_invalid")
+    descriptor = ctx.registry_types.doc_types.get(dup["doc_type"]) or {}
+    allowed = descriptor.get("allowed_statuses")
+    if isinstance(allowed, list) and allowed and spec.duplicate_status not in allowed:
+        raise ValidationError(f"Статус {spec.duplicate_status!r} не входит в allowed_statuses типа "
+                              f"{dup['doc_type']!r}", "docs.status_not_allowed")
+    texts = {doc["path"]: read_verified_text(ctx.root, doc["path"], doc["hash"]) for doc in (keep, dup)}
+    today = utc_date()
+    changed: dict[str, tuple[str, str]] = {}
+    dup_text = set_metadata(set_metadata(texts[dup["path"]], "status", spec.duplicate_status),
+                            DUPLICATE_OF_FIELD, keep_ref)
+    changed[dup["path"]] = (texts[dup["path"]], bump_front_matter_updated(dup_text, today)[0])
+    keep_text, carried = dedupe_merge_note(texts[keep["path"]], texts[dup["path"]], PurePosixPath(dup["path"]).stem,
+                                           today)
+    changed[keep["path"]] = (texts[keep["path"]], bump_front_matter_updated(keep_text, today)[0])
+    folder_types = {f["path"]: f["dir_type"] for f in payload["folders"]}
+    paths = {d["path"] for d in payload["documents"]}
+    records = {r["record_id"] for r in payload.get("records", [])}
+    indexes = wikilink_indexes(paths, dup["path"], keep["path"])
+    links = retargeted = 0
+    for doc in payload["documents"]:
+        path, attrs = doc["path"], doc.get("attributes") or {}
+        if path in changed or doc["format"] != "markdown" or attrs.get("generated") is True:
+            continue
+        chain = (doc["doc_type"] == dup["doc_type"]
+                 and identifier_value(attrs.get(DUPLICATE_OF_FIELD)) in (dup_ref, duplicate_id))
+        archived = is_archived_path(path, folder_types)
+        if archived and not chain:
+            continue
+        before = read_verified_text(ctx.root, path, doc["hash"])
+        after, count = (before, 0) if archived else rewrite_links(before, path, dup["path"], keep["path"], paths,
+                                                                 records, indexes=indexes)
+        if count:  # a link labelled with the old identifier keeps no stale label
+            after = after.replace(f"[{dup_ref}](", f"[{keep_ref}](")
+        if chain:
+            after = set_metadata(after, DUPLICATE_OF_FIELD, keep_ref)
+            retargeted += 1
+        if after != before:
+            links += count
+            changed[path] = (before, bump_front_matter_updated(after, today)[0])
+    plans = [WritePlan(dataset_id=ctx.dataset_id, target_path=path, new_content=after,
+                       expected_hash="sha256:" + hashlib.sha256(before.encode("utf-8")).hexdigest(),
+                       new_hash="sha256:" + hashlib.sha256(after.encode("utf-8")).hexdigest(),
+                       basis=f"docs merge-duplicate --keep {keep_id} --duplicate {duplicate_id}")
+             for path, (before, after) in changed.items()]
+    plan_hash = selection_key([ctx.dataset_id, [plan.to_dict() for plan in plans]])
+    if if_hash is not None and if_hash != plan_hash:
+        raise ConflictError("The merge-duplicate plan is stale.", "write.hash_mismatch")
+    warnings = []
+    keep_found, dup_found = str((keep.get("attributes") or {}).get("found") or ""), str(dup_attrs.get("found") or "")
+    if keep_found and dup_found and keep_found > dup_found:
+        warnings.append({"dataset_id": ctx.dataset_id, "id": stable_id(keep["path"], "docs.merge_duplicate_keep_newer"),
+                         "code": "docs.merge_duplicate_keep_newer", "severity": "warning", "path": keep["path"],
+                         "message": f"Канонический обычно — более ранний по found: {keep_ref} найден {keep_found}, "
+                                    f"{dup_ref} — {dup_found}. Поменяйте --keep и --duplicate, если это не намеренно."})
+    result = {"keep": keep_id, "duplicate": duplicate_id, "duplicate_of": keep_ref,
+              "status": spec.duplicate_status, "carried": carried, "links_rewritten": links,
+              "duplicates_retargeted": retargeted, "files": [plan.target_path for plan in plans],
+              "plan_hash": plan_hash, "applied": False}
+    if not apply_:
+        _emit_command_result(ctx, result, output, warnings or None, next_actions=[
+            {"argv": _root_argv(roots) + ["docs", "merge-duplicate", "--keep", keep_id, "--duplicate", duplicate_id,
+                                          "--apply", "--if-hash", plan_hash],
+             "purpose": "Записать склейку по этому превью"}])
+        return
+    for plan in plans:
+        apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
+    ctx.ensure_index()
+    _emit_command_result(ctx, {**result, "applied": True}, output, warnings or None, next_actions=[
+        {"argv": _root_argv(roots) + ["validate", "--root", str(ctx.root), "--all"],
+         "purpose": "Проверить набор после склейки"}])
 
 
 @docs.command("tree", cls=UnifiedCommand)

@@ -5,13 +5,13 @@
   "title": "tests/unit/test_dedupe.py",
   "facts": {
     "path": "tests/unit/test_dedupe.py",
-    "test_count": 6,
+    "test_count": 9,
     "imports_internal": [
       "code_module:todoc-adapters-formats-markdown",
       "code_module:todoc-application-dedupe",
       "code_module:todoc-application-init"
     ],
-    "sha256": "sha256:7c183faee15d1d9cf1e5225b6a956782e07d4066898a7e4b71fc39e7caefda34"
+    "sha256": "sha256:baa36de0ef0376dbb57e2f2d60b959e11b7de7119ec252ea77a4a01230b12bda"
   },
   "relations": []
 }

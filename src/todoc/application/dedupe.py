@@ -19,7 +19,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from todoc.adapters.formats.markdown import parse_markdown
+from todoc.adapters.formats.markdown import parse_markdown, section_bounds
 
 #: Weight of each feature in the score: what a report reproduces outweighs how it is worded.
 WEIGHTS: dict[str, float] = {"commands": 3.0, "codes": 3.0, "flags": 1.0, "tokens": 2.0, "component": 0.5}
@@ -171,3 +171,75 @@ def candidates(prints: list[Fingerprint], *, focus: str | None = None,
                             "a_title": a.title, "b_title": b.title, "shared": shared})
     out.sort(key=lambda row: (-row["score"], row["a_path"], row["b_path"]))
     return out
+
+
+#: Sections of a duplicate whose new material moves into the kept report (задача 15).
+CARRY_SECTIONS = ("Шаги воспроизведения", "Доказательства")
+NOTES_HEADING = "## Заметки"
+
+
+def blocks(body: str) -> list[str]:
+    """Blank-line separated blocks of a section body; a fenced code block stays one block."""
+    out: list[str] = []
+    current: list[str] = []
+    fence: str | None = None
+    for line in body.splitlines():
+        stripped = line.lstrip()
+        if fence is not None:
+            current.append(line)
+            if stripped.startswith(fence):
+                fence = None
+            continue
+        if stripped.startswith(("```", "~~~")):
+            fence = stripped[:3]
+            current.append(line)
+            continue
+        if not line.strip():
+            if current:
+                out.append("\n".join(current))
+                current = []
+            continue
+        current.append(line)
+    if current:
+        out.append("\n".join(current))
+    return out
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _section_body(text: str, name: str) -> str:
+    lines = text.splitlines()
+    bounds = section_bounds(text, f"## {name}")
+    return "\n".join(lines[bounds[0]:bounds[1]]) if bounds else ""
+
+
+def merge_note(keep_text: str, duplicate_text: str, duplicate_ref: str, today: str) -> tuple[str, dict[str, int]]:
+    """``keep_text`` with a «Заметки» note on the merged duplicate and its new steps and evidence.
+
+    A block of the duplicate's «Шаги воспроизведения» / «Доказательства» moves when its text
+    (whitespace folded) is not already in the kept report; headings inside sections stay behind.
+    Returns the new text and the number of carried blocks per section.
+    """
+    have = _norm(keep_text)
+    parts = [f"**Дубль [[{duplicate_ref}]]** склеен сюда {today} (`docs merge-duplicate`)."]
+    carried: dict[str, int] = {}
+    for name in CARRY_SECTIONS:
+        new = [block for block in blocks(_section_body(duplicate_text, name))
+               if not block.lstrip().startswith("#") and _norm(block) not in have]
+        carried[name] = len(new)
+        if new:
+            parts.append(f"Из его «{name}» — того, чего здесь не было:")
+            parts.extend(new)
+    note = "\n\n".join(parts)
+    lines = keep_text.splitlines()
+    bounds = section_bounds(keep_text, NOTES_HEADING)
+    if bounds is None:
+        return keep_text.rstrip("\n") + f"\n\n{NOTES_HEADING}\n\n{note}\n", carried
+    start, end = bounds
+    last = end
+    while last > start and not lines[last - 1].strip():
+        last -= 1
+    tail = ["", *lines[end:]] if end < len(lines) else []
+    return "\n".join([*lines[:last], "", note, *tail]) + "\n", carried

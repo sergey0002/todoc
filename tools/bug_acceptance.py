@@ -1000,7 +1000,7 @@ def probe_bug_098(ctx: Ctx) -> tuple[str, str]:
         attrs = Path(tmp) / "attrs.json"
         attrs.write_text(json.dumps({"tokens_extra_est": 6000}), encoding="utf-8")
         code, body, _ = call(ctx.live, "docs", "new", "--doc-type", "bug_report", "--title", "probe",
-                             "--path", "bugs/zz-probe-098.md", "--attributes-file", str(attrs))
+                             "--path", "bugs/bug-zz-probe-098.md", "--attributes-file", str(attrs))
     ok = code == 0 and (result(body).get("attributes") or {}).get("tokens_extra_est") == 6000
     return (FIXED if ok else OPEN, f"docs new preview tokens_extra_est=6000 exit={code} codes={codes(body)}")
 
@@ -1094,11 +1094,13 @@ def probe_bug_112(ctx: Ctx) -> tuple[str, str]:
 
 
 def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
-    """The live ``bug_report`` type makes ``validate`` refuse one slug id in two folders (``identity.duplicate``).
+    """One slug id in two folders is an ``identity.duplicate`` error, and a duplicate by substance is glued.
 
     Ids are file names (ADR adr-slug-identity): two branches that file the same slug meet as a git
-    add/add conflict, or — in different folders — as this error. Fixed once the live type declares
-    ``identity`` and enforces it.
+    add/add conflict, or — in different folders — as this error. The second half of the report — the
+    same defect filed twice under different slugs — needs ``docs dedupe`` to rank the pair first and
+    ``docs merge-duplicate --apply --if-hash`` to set ``status: duplicate`` + ``duplicate_of`` and
+    carry the steps (plan slug-ids-instead-of-numbers, задачи 14–15).
     """
     root = ctx.fresh("bug125")
     shutil.copytree(ctx.live / ".todoc" / "doc_types" / "bug_report", root / ".todoc" / "doc_types" / "bug_report")
@@ -1109,7 +1111,25 @@ def probe_bug_125(ctx: Ctx) -> tuple[str, str]:
     code, body, _ = call(root, "validate", "--all")
     hits = [d for d in (body or {}).get("diagnostics", [])
             if d.get("code") == "identity.duplicate" and d.get("severity") == "error"]
-    return (FIXED if len(hits) == 2 else OPEN, f"validate exit={code} identity.duplicate errors={len(hits)} (expected 2)")
+    if len(hits) != 2:
+        return OPEN, f"validate exit={code} identity.duplicate errors={len(hits)} (expected 2)"
+    fixtures = REPO / "tests" / "fixtures" / "dedupe"
+    for name in ("bug-cas-token-differs-docs-status-tags-set.md", "bug-if-hash-token-differs-per-command.md"):
+        _md(root / "dup" / name, (fixtures / name).read_text(encoding="utf-8").replace("doc:projects/p/bugs/", "doc:dup/"))
+    call(root, "sync", "--apply")
+    keep, dup = "doc:dup/bug-cas-token-differs-docs-status-tags-set.md", "doc:dup/bug-if-hash-token-differs-per-command.md"
+    _code, body, _ = call(root, "docs", "dedupe", "--within", "dup")
+    items = (((body or {}).get("data") or {}).get("result") or {}).get("items") or []
+    if not items or {items[0].get("a"), items[0].get("b")} != {keep, dup}:
+        return OPEN, f"docs dedupe does not rank the duplicate pair first: {items[:1]}"
+    _code, body, _ = call(root, "docs", "merge-duplicate", "--keep", keep, "--duplicate", dup)
+    plan_hash = (((body or {}).get("data") or {}).get("result") or {}).get("plan_hash")
+    code, body, _ = call(root, "docs", "merge-duplicate", "--keep", keep, "--duplicate", dup,
+                         "--apply", "--if-hash", str(plan_hash))
+    text = (root / "dup" / "bug-if-hash-token-differs-per-command.md").read_text(encoding="utf-8")
+    glued = code == 0 and 'status: "duplicate"' in text and "duplicate_of: \"bug-cas-token-differs-docs-status-tags-set\"" in text
+    return (FIXED if glued else OPEN,
+            f"identity.duplicate errors=2; dedupe ranks the pair first; merge-duplicate --apply exit={code} glued={glued}")
 
 
 def probe_bug_127(ctx: Ctx) -> tuple[str, str]:
@@ -1300,17 +1320,17 @@ def probe_registry() -> list[Probe]:
         Probe("bug-docs-search-empty-query", "projects/todoc/bugs/archive/bug-docs-search-empty-query.md", "any", probe_bug_019),
         Probe("bug-records-list-wrong-namespace", "projects/todoc/bugs/archive/bug-records-list-wrong-namespace.md", "any", probe_bug_020),
         Probe("bug-usage-errors-without-guidance", "projects/todoc/bugs/archive/bug-usage-errors-without-guidance.md", "any", probe_bug_021),
-        Probe("bug-cli-not-reachable-from-harness", "projects/todoc/bugs/bug-cli-not-reachable-from-harness.md", "any", probe_bug_023),
+        Probe("bug-cli-not-reachable-from-harness", "projects/todoc/bugs/archive/bug-cli-not-reachable-from-harness.md", "any", probe_bug_023),
         Probe("bug-skills-noise-no-todocignore", "projects/todoc/bugs/archive/bug-skills-noise-no-todocignore.md", "any", probe_bug_024),
         Probe("bug-idea-plan-deferral-unlinked", "projects/todoc/bugs/archive/bug-idea-plan-deferral-unlinked.md", "any", probe_bug_025),
         Probe("bug-doctor-environment-checks-hardcoded-pass", "projects/todoc/bugs/archive/bug-doctor-environment-checks-hardcoded-pass.md", "any", probe_bug_026),
         Probe("bug-skills-tree-crash-on-root-skill-md", "projects/todoc/bugs/archive/bug-skills-tree-crash-on-root-skill-md.md", "any", probe_bug_027),
-        Probe("bug-no-runtime-contract-for-windows-wsl-harness", "projects/todoc/bugs/bug-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
+        Probe("bug-no-runtime-contract-for-windows-wsl-harness", "projects/todoc/bugs/archive/bug-no-runtime-contract-for-windows-wsl-harness.md", "any", probe_bug_028),
         Probe("bug-two-skill-stores-no-unified-listing", "projects/todoc/bugs/archive/bug-two-skill-stores-no-unified-listing.md", "any", probe_bug_029),
-        Probe("bug-unicode-encode-error-windows-stdout", "projects/todoc/bugs/bug-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("bug-windows-path-separator-test-failure", "projects/todoc/bugs/bug-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-unicode-encode-error-windows-stdout", "projects/todoc/bugs/archive/bug-unicode-encode-error-windows-stdout.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-windows-path-separator-test-failure", "projects/todoc/bugs/archive/bug-windows-path-separator-test-failure.md", "windows", windows_only("Windows-only: needs a Windows run")),
         Probe("bug-cli-returns-windows-paths-with-backslash", "projects/todoc/bugs/bug-cli-returns-windows-paths-with-backslash.md", "windows", windows_only("Windows-only: needs a Windows run")),
-        Probe("bug-history-revert-line-endings-windows", "projects/todoc/bugs/bug-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
+        Probe("bug-history-revert-line-endings-windows", "projects/todoc/bugs/archive/bug-history-revert-line-endings-windows.md", "windows", windows_only("Windows-only: needs a Windows run")),
         Probe("bug-change-apply-target-outside-root", "projects/todoc/bugs/archive/bug-change-apply-target-outside-root.md", "any", probe_bug_034_change),
         Probe("bug-history-tests-windows-chmod-line-endings", "projects/todoc/bugs/bug-history-tests-windows-chmod-line-endings.md", "windows", windows_only("Windows-only: needs a Windows run")),
         Probe("bug-history-path-outside-root", "projects/todoc/bugs/archive/bug-history-path-outside-root.md", "any", probe_bug_035_history),
@@ -1408,7 +1428,7 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-101); no automated probe yet")),
         Probe("bug-stale-result-summary-only", "projects/todoc/bugs/bug-stale-result-summary-only.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-102); no automated probe yet")),
-        Probe("bug-parallel-branches-collide-bug-numbers", "projects/todoc/bugs/bug-parallel-branches-collide-bug-numbers.md", "any",
+        Probe("bug-parallel-branches-collide-bug-numbers", "projects/todoc/bugs/archive/bug-parallel-branches-collide-bug-numbers.md", "any",
               probe_bug_125),
         Probe("bug-docs-move-wikilink-ambiguous-record-twin", "projects/todoc/bugs/archive/bug-docs-move-wikilink-ambiguous-record-twin.md", "any",
               probe_bug_127),

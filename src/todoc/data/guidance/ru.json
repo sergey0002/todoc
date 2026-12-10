@@ -2,6 +2,8 @@
   "cursor.invalid": "Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа.",
   "change.delta_target_outside_root": "Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета.",
   "docs.dedupe_focus_unknown": "`--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`.",
+  "docs.merge_duplicate_invalid": "`docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно.",
+  "docs.merge_duplicate_keep_newer": "Канонический — более ранний по `found`: если выбор не намеренный, поменяйте местами `--keep` и `--duplicate`.",
   "docs.invalid_scope": "Укажите путь относительно DATA_ROOT, например ideas.",
   "docs.read.metadata_budget": {
     "hint": "При явном --budget объёмные headings, tags и related опущены по умолчанию. Лимит считает символы текста, не байты JSON; координаты и lines сохраняются. Для метаданных используйте --fields из next_actions. Их явный запрос не ограничен бюджетом текста.",

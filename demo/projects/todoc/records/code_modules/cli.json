@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/cli.py",
-    "loc": 7035,
-    "sha256": "sha256:48b48f3f870464cfd9b71ee1af481b4b72c1998ca86f673b3af2b8a7a8205628",
+    "loc": 7144,
+    "sha256": "sha256:f1c122e2012cc3ecda3bea771b274959de06156cebb8a859a64e33ddc08a05c2",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",
@@ -34,6 +34,7 @@
       "docs_flow_walk",
       "docs_links",
       "docs_list",
+      "docs_merge_duplicate",
       "docs_move",
       "docs_new",
       "docs_read",
@@ -164,6 +165,7 @@
       "code_module:todoc-application-interop",
       "code_module:todoc-application-migrate",
       "code_module:todoc-application-move",
+      "code_module:todoc-application-move-rewrite",
       "code_module:todoc-application-paging",
       "code_module:todoc-application-placement",
       "code_module:todoc-application-plan-bind",

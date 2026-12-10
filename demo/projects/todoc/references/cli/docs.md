@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: docs"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 13. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+Команд: 14. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc docs dedupe`
 
@@ -149,6 +149,26 @@ List current document metadata. Filter with --attr-NAME 'value1|value2'.
 | `--disabled-only` | boolean |  | — | Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field). |
 
 Запись: `cli_command:todoc-docs-list`.
+
+## `todoc docs merge-duplicate`
+
+**Назначение:** Склеить дубль с каноническим репортом: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического — ссылка и недостающие шаги и доказательства, живые ссылки на дубль — на канонический (превью → `--apply --if-hash`).
+
+Склеить дубль: у дубля `status: duplicate` и `duplicate_of`, в «Заметки» канонического —
+    ссылка на дубль и его шаги и доказательства, которых там нет; живые ссылки на дубль — на канонический.
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--keep` | text | да | — | Canonical report (document id); usually the earlier `found`. |
+| `--duplicate` | text | да | — | Report that repeats it (document id). |
+| `--preview` | boolean |  | — | — |
+| `--apply` | boolean |  | — | — |
+| `--if-hash` | text |  | — | Canonical CAS precondition hash. |
+| `--save-plan` | text |  | — | Save this preview to FILE (outside the dataset); apply it later with `todoc plan apply --plan-file FILE`. |
+
+Запись: `cli_command:todoc-docs-merge-duplicate`.
 
 ## `todoc docs move`
 

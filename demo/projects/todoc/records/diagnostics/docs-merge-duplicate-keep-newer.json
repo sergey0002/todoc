@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-docs-merge-duplicate-keep-newer",
+  "entity_type": "diagnostic_code",
+  "title": "docs.merge_duplicate_keep_newer",
+  "program": "todoc",
+  "facts": {
+    "code": "docs.merge_duplicate_keep_newer",
+    "family": "docs",
+    "hint": "Канонический — более ранний по `found`: если выбор не намеренный, поменяйте местами `--keep` и `--duplicate`.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Канонический (`--keep`) найден позже дубля по полю `found`; правило склейки — канонический тот, что найден раньше.",
+  "fix": "Поменяйте местами `--keep` и `--duplicate`, если выбор не намеренный; иначе предупреждение можно оставить — склейка от него не отменяется.",
+  "relations": []
+}

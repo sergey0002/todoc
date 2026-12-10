@@ -21,7 +21,7 @@ updated: 2026-12-10
 Идентификатор документа — слаг, а не номер. Внешние ссылки на пункты внутри документа идут по якорю.
 Сгенерированные файлы при слиянии пересобираются, а не сливаются руками.
 **Спека:** [ADR: слаг вместо номера](../adr/adr-slug-identity.md) — решение и отвергнутые варианты;
-[баг про параллельные ветки](../bugs/bug-parallel-branches-collide-bug-numbers.md) — дефект и
+[баг про параллельные ветки](../bugs/archive/bug-parallel-branches-collide-bug-numbers.md) — дефект и
 история столкновений. Образец переписывания ссылок — `docs move` (`application/move.py`,
 `move_rewrite.py`).
 **Стек:** Python 3.11+, Click, pytest, git (`.gitattributes`); новых зависимостей нет.
@@ -312,13 +312,13 @@ updated: 2026-12-10
 
 #### Задача 15: `docs merge-duplicate --keep A --duplicate B`
 
-- [ ] Шаг 1: превью:
+- [x] Шаг 1: превью:
   - у B — `status: duplicate` и `duplicate_of: A`;
   - в «Заметки» A — ссылка на B и перенесённые шаги или доказательства, которых у A нет;
   - ссылки HOME на B → на A.
 
   Канонический — более ранний по `found`.
-- [ ] Шаг 2: `--apply --if-hash`; проба; баг про ветки → `fixed`
+- [x] Шаг 2: `--apply --if-hash`; проба; баг про ветки → `fixed`
   (`tools/bug_acceptance.py --close-fixed --apply`); коммит.
 
 ## 6. Definition of Done
@@ -564,3 +564,29 @@ updated: 2026-12-10
     (`bug-queue-*`, бюджеты `docs read`); с `--id` нового репорта пара — первая.
   - Тесты: `tests/unit/test_dedupe.py` (7), `tests/cli/test_cli_dedupe.py` (3); покрытие модуля 100 %.
     How-to `file-bug-report` — шаг 4 с `docs dedupe --id`.
+
+- `2026-12-10` — **задача 15 исполнена.** `todoc docs merge-duplicate --keep A --duplicate B`.
+  - Превью — `plan_hash`, `files`, `carried` (сколько блоков перенесено по разделам),
+    `links_rewritten`, `duplicates_retargeted`; запись — `--apply --if-hash`, устаревший план —
+    `write.hash_mismatch`.
+  - У B — `status: duplicate` (из `identity.duplicate_status` вида) и `duplicate_of: A`; в «Заметки»
+    A — строка «Дубль `[[B]]` склеен сюда» и блоки «Шагов воспроизведения» и «Доказательств» B,
+    текста которых в A нет (функция `merge_note` в `application/dedupe.py`).
+  - Ссылки на B переводятся на A во всех живых документах (не только HOME): архив — история, его
+    текст не правится; сгенерированные витрины пересобираются сами. `duplicate_of` других дублей B
+    переводится на A — цепочек не остаётся. Подпись ссылки, равная id B, меняется на id A.
+  - «Канонический — более ранний по `found`» — предупреждение `docs.merge_duplicate_keep_newer`, а
+    не отказ (владелец может выбрать иначе). Отказы: `docs.merge_duplicate_invalid` (один документ,
+    разные виды, вид без `identity.duplicate_status`, пара уже склеена), `docs.status_not_allowed`.
+  - Проба `bug-parallel-branches-collide-bug-numbers` дополнена: `docs dedupe` ставит пару из фикстуры
+    первой, `merge-duplicate --apply --if-hash` склеивает её → `fixed`; `--close-fixed --apply` закрыл
+    репорт и перенёс в архив. Тот же прогон закрыл `bug-cli-not-reachable-from-harness` (его проба —
+    `fixed`) и перенёс в архив четыре уже терминальных Windows-репорта — по правилу харнесса.
+  - Попутно: проба `bug-docs-new-integer-attribute-rejected` создавала `bugs/zz-probe-098.md` без
+    префикса и после задачи 6 падала на `identity.prefix_missing` — путь исправлен на `bug-zz-probe-098`;
+    в шаблоне `bug_report` строка «Bug ID» — `bug-{слаг}`, в бланке «Именование файла» — `--dir --slug`
+    вместо `--path`, шаги 1 и 6 бланка — `docs merge-duplicate` и `docs dedupe`.
+  - Не тронуто: проба `bug-refresh-demo-state-broken` даёт `open` из-за копий в снимке `docs/state`
+    (снимок `docs/` только для чтения) — не связано с планом.
+  - Тесты: `tests/cli/test_cli_merge_duplicate.py` (3), `tests/unit/test_dedupe.py` (+3); покрытие
+    новых блоков 100 %.

@@ -1,17 +1,17 @@
 ---
-id: "doc:projects/todoc/bugs/bug-cli-not-reachable-from-harness.md"
+id: "doc:projects/todoc/bugs/archive/bug-cli-not-reachable-from-harness.md"
 title: "CLI недоступен из харнеса — нет venv и entrypoint"
 doc_type: bug_report
 lang: ru
 legacy_id: BUG-023
-status: open
+status: fixed
 severity: major
 agent_impact: [friction, token_overrun]
 tokens_extra_est: 4000
 component: engine
 found: 2026-11-28
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bugs, bug-report, harness, environment, entrypoint, wsl]
 ---
 
@@ -112,7 +112,7 @@ logging|todoc: line 1: action: command not found
 
 Поиск перед созданием (2026-11-28): `--type bug_report --query "entrypoint PATH venv"` — совпадений нет.
 Связанные: [[bug-history-journal-git-pollution]] (гигиена `git status`), идея
-[`ideas/action-logging.md`](../archive/ideas/action-logging.md) (отладка сессий агента
+[`ideas/action-logging.md`](../../archive/ideas/action-logging.md) (отладка сессий агента
 невозможна без рабочего entrypoint).
 
 - 2026-11-30, сверка статуса: исправлено частично, статус остаётся `open`.
@@ -127,3 +127,4 @@ logging|todoc: line 1: action: command not found
   не выполнен. Проба `tools/bug_acceptance.py --only bug-cli-not-reachable-from-harness` переписана:
   искала несуществующий `tools/todoc-wsl.sh`, теперь проверяет лаунчеры и
   установку зависимостей в `bootstrap.sh`.
+- 2026-12-10 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-cli-not-reachable-from-harness) → `fixed` (sh_provisions=True ps1_provisions=True launcher_exit=0); перенесён в `bugs/archive/` (`--close-fixed --apply`).

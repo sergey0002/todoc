@@ -1,10 +1,10 @@
 ---
-id: "doc:projects/todoc/bugs/bug-no-runtime-contract-for-windows-wsl-harness.md"
+id: "doc:projects/todoc/bugs/archive/bug-no-runtime-contract-for-windows-wsl-harness.md"
 title: "нет runtime-контракта для Windows/WSL-харнесса — пути и кодировка"
 doc_type: bug_report
 lang: ru
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bugs, bug-report, windows, wsl]
 legacy_id: BUG-028
 status: fixed

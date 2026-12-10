@@ -5,7 +5,7 @@ doc_type: adr
 status: accepted
 lang: ru
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["adr", "идентификатор", "слаг", "нумерация", "ветки", "слияние"]
@@ -26,7 +26,7 @@ tags: ["adr", "идентификатор", "слаг", "нумерация", "�
 
 Столкновения уже были: 17 пар BUG-086…102, 4 пары BUG-128…131 и две старые пары BUG-034 и BUG-035,
 которые до сих пор лежат в датасете
-([баг про параллельные ветки](../bugs/bug-parallel-branches-collide-bug-numbers.md)).
+([баг про параллельные ветки](../bugs/archive/bug-parallel-branches-collide-bug-numbers.md)).
 Каждый раз разводили вручную, ≈40 вызовов. Реестр резервов не нужен: он лишь переносит конфликт в
 другое место. CI для выдачи номеров при слиянии нет ([ADR про отказ от CI](adr-no-ci.md)).
 

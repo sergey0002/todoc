@@ -4,7 +4,7 @@ title: "Обзор знаний за один запрос: метаданные
 doc_type: plan
 lang: ru
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-10
 status: superseded
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 derived_from: ["projects/todoc/bugs/archive/bug-no-type-overview-query.md@sha256:bdb1e6d2a569dd5e0cb6bc80ad939086e700c9ae7aa4b90e2eb93df13ac62a3b"]
@@ -93,7 +93,7 @@ todoc docs list --root demo --type idea --fields id,path,title,status --limit 10
 |---|---|---|
 | [bug-no-type-overview-query](../../bugs/archive/bug-no-type-overview-query.md), разделы «Воздействие», «Повторный эпизод» | 54 запуска, 20 неверных + 20 отдельных корректных read | З1 baseline, З3 список, З6 маршрут |
 | [bug-usage-errors-without-guidance](../../bugs/archive/bug-usage-errors-without-guidance.md) | Ошибки ведут на общий help, нет конкретного исправления | З5 локальная guidance |
-| [bug-no-runtime-contract-for-windows-wsl-harness](../../bugs/bug-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
+| [bug-no-runtime-contract-for-windows-wsl-harness](../../bugs/archive/bug-no-runtime-contract-for-windows-wsl-harness.md) | Не определён единый запуск PowerShell/WSL | З6 argv и проверка реальной среды |
 | [Идея единого CLI](../ideas/unified-cli-output.md), «Принципы», «Поля, ограничения и фильтры» | Все поля по умолчанию; явная проекция; отбор до лимита | Не скрывать поля ради метрики; --fields и общий pipeline |
 | [План единого CLI](../../reports/unified-cli-release.md), §4, З0-S, З2–З5, З9 | Уже владеет общей архитектурой views/capabilities/read-only/миграции | Этот план — ограниченный инкремент З3/З5/З9, а не второй универсальный CLI |
 | [Guidance/i18n](../ideas/cli-model-guidance-and-hint-catalog.md), «Предложение» | Коды отдельно от текстов; compact при успехе | З5 использует один каталог и envelope |

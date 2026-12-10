@@ -4,7 +4,7 @@ title: "Счётчики демо и репозитория"
 doc_type: state_doc
 lang: ru
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 status: active
 audience: [user, agent, developer]
@@ -23,19 +23,19 @@ tags: [state, generated, counters]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1693 | 1188 |
+| проект `todoc` | 1697 | 1192 |
 | проект `skill-manager` | 147 | 140 |
 | проект `session-mining` | 92 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2101** | **1431** |
+| **весь `demo/`** (`todoc status`) | **2105** | **1435** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 98 |
-| Команды CLI (листовые / верхнего уровня) | 109 / 38 |
-| Тесты (`pytest --collect-only`) | 3486 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 104 |
+| Команды CLI (листовые / верхнего уровня) | 110 / 38 |
+| Тесты (`pytest --collect-only`) | 3494 |
 
 ## Контракты и инварианты
 

@@ -4,7 +4,7 @@ title: "разнобой CAS у пишущих команд — docs status тр
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 status: open
 severity: minor
 agent_impact: friction
@@ -111,7 +111,7 @@ plan_hash, а в превью `tags set` добавить plan_hash), либо �
 
 - 2026-12-07 — при слиянии ветки `arena/cb2cea85-todoc` в `master` репорт перенумерован
   BUG-090 → BUG-112 (номера 086–107 к этому времени заняла параллельная ветка, см.
-  [bug-parallel-branches-collide-bug-numbers](bug-parallel-branches-collide-bug-numbers.md)).
+  [bug-parallel-branches-collide-bug-numbers](archive/bug-parallel-branches-collide-bug-numbers.md)).
 - 2026-12-07 — **склеен с дубликатом [bug-if-hash-token-differs-per-command](archive/bug-if-hash-token-differs-per-command.md)**
   (тот же разнобой, найден независимо). Из [[bug-if-hash-token-differs-per-command]] перенесена полная карта полей превью для
   `--if-hash`:

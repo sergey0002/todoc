@@ -308,7 +308,7 @@ wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/sk
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc types prompt bug_report --op create --root demo"
 
 # финализация прямой правки файла: updated, история, индекс, валидация
-wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --apply --root demo projects/todoc/bugs/bug-cli-not-reachable-from-harness.md"
+wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc sync --apply --root demo projects/todoc/bugs/archive/bug-cli-not-reachable-from-harness.md"
 
 # гейт данных: 0 диагностик
 wsl -d Ubuntu -- bash -lc "cd ~/projects/todoc && env PYTHONPATH=src:packages/skill-manager/src python3 -m todoc validate --root demo --all"

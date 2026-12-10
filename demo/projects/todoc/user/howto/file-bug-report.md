@@ -50,7 +50,10 @@ grep -E '^## ' demo/projects/todoc/bugs/bug-example-report.md
 4. Сверьте заполненный репорт с похожими: `docs dedupe` сравнивает команды из «Шагов
    воспроизведения», коды диагностик, компонент и слова заголовка и показывает пары с оценкой
    от `--min-score` (по умолчанию 0.3). Пара с высокой оценкой — повод прочитать второй репорт:
-   тот же дефект — отметьте дубль (`status: duplicate`, `duplicate_of`).
+   тот же дефект — склейте пару `docs merge-duplicate --keep <основной> --duplicate <дубль>`
+   (превью, затем `--apply --if-hash <plan_hash>`): у дубля `status: duplicate` и `duplicate_of`,
+   в «Заметки» основного — ссылка и недостающие шаги и доказательства. Основной — более ранний
+   по `found`.
 
 ```bash doctest
 todoc docs dedupe --root demo --project todoc --id doc:projects/todoc/bugs/bug-example-report.md --output json
