@@ -24,8 +24,24 @@
     ],
     "docstring": "Identity checks over one validate pass and identifier lookup (plan slug-ids-instead-of-numbers)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
-  "relations": []
+  "responsibility": "Проверки слаговой идентичности за один проход `validate`: группировка документов по типу, области и идентификатору (`identity.duplicate`), форма имени (`identity.prefix_missing`, `identity.slug_invalid`), разрешение `duplicate_of` и голых упоминаний `bug-…` в прозе; поиск занятого идентификатора для `docs new`/`docs move`. Файлов не читает.",
+  "invariants": [
+    "Файлы не читаются: валидатор передаёт front matter и слова прозы из своего единственного прохода разбора.",
+    "Пока `identity.enforce` = false (окно миграции), находки по имени и дублям — warning, затем error; `identity.mention_unresolved` — всегда warning.",
+    "Упоминание разрешено, если совпадает с основой имени любого файла датасета, а не только документа того же типа.",
+    "Порядок находок детерминирован: группы и пути отсортированы."
+  ],
+  "gotchas": [
+    "`duplicate_of` принимает и голый идентификатор, и вики-ссылку `[[bug-x]]` (якорь и подпись отбрасываются); ссылка на сам документ — `identity.duplicate_of_unresolved`.",
+    "Голое слово с префиксом типа в прозе (`bug-report`) — упоминание, если хвост проходит форму слага и такого файла нет; блоки и спаны кода, вики-ссылки и адреса ссылок не сканируются — примеры имён пишите в обратных кавычках."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-validation"
+      }
+    }
+  ]
 }

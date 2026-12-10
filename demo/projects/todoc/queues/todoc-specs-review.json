@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "record_id": "work_queue:todoc-specs-review",
+  "entity_type": "work_queue",
+  "title": "Ревью 14 capability-спек todoc до status: active",
+  "goal": "Каждая из 14 спек projects/todoc/specs/*/spec.md проверена владельцем против фактического поведения и переведена из draft в active (план code-documentation-sdd, задача 13).",
+  "status": "open",
+  "revision": 1,
+  "created": "2026-12-10T10:18:52Z",
+  "updated": "2026-12-10T10:18:52Z",
+  "created_by": {
+    "kind": "agent",
+    "id": "orchestrator",
+    "session_id": "arena-cb2cea85"
+  },
+  "tree": {
+    "nodes": [
+      {
+        "id": "review-flows-queues",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/flows-queues/spec.md («Спека: агентные флоу и очереди работ», требований: 5). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/flows-queues/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/flows-queues/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-flows-queues.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-formats",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/formats/spec.md («Спека: форматы источников», требований: 3). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/formats/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/formats/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-formats.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-history",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/history/spec.md («Спека: история изменений», требований: 4). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/history/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/history/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-history.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-interop-trace",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/interop-trace/spec.md («Спека: интероп-экспорты и операционный лог», требований: 3). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/interop-trace/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/interop-trace/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-interop-trace.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-move-folderize",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/move-folderize/spec.md («Спека: перенос документов и folderize», требований: 4). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/move-folderize/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/move-folderize/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-move-folderize.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-projects",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/projects/spec.md («Спека: мульти-проектное пространство (projects)», требований: 9). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/projects/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/projects/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-projects.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-records-relations",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/records-relations/spec.md («Спека: записи, отношения и время», требований: 7). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/records-relations/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/records-relations/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-records-relations.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-search-read",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/search-read/spec.md («Спека: обзор, поиск и чтение», требований: 7). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/search-read/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/search-read/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-search-read.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-skills",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/skills/spec.md («Спека: скилы и хранилище скилов», требований: 4). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/skills/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/skills/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-skills.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-state-context",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/state-context/spec.md («Спека: агентский стейт и контекст», требований: 2). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/state-context/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/state-context/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-state-context.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-storage-index",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/storage-index/spec.md («Спека: хранилище, индекс и кэш», требований: 4). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/storage-index/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/storage-index/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-storage-index.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-types-config",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/types-config/spec.md («Спека: конфигурация, типы и общая схема метаданных», требований: 6). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/types-config/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/types-config/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-types-config.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-validation",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/validation/spec.md («Спека: валидация и диагностики», требований: 7). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/validation/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/validation/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-validation.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "review-write-sync",
+        "type": "action",
+        "entry": "normal",
+        "prompt": "Владелец: ревью спеки projects/todoc/specs/write-sync/spec.md («Спека: запись по контракту review-first и прямая правка с sync», требований: 6). Сверить каждое требование SHALL и сценарий с фактическим поведением (state, --help, тесты из рёбер verifies); замечания — правкой спеки и записей req:, согласие — `docs status --path projects/todoc/specs/write-sync/spec.md --set active`.",
+        "props": {
+          "required": true,
+          "acceptance": "status: active у спеки; validate --all = 0; gen_code_docs.py coverage --project todoc = 0 (нет требований без verifies, нет capability без требований)."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/specs/write-sync/spec.md"
+          },
+          {
+            "kind": "file",
+            "path": "projects/todoc/records/capabilities/todoc-write-sync.json"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      },
+      {
+        "id": "close",
+        "type": "action",
+        "prompt": "Агент: отметить чекбоксы «Очередь работ» и «Ревью каждой спеки владельцем» задачи 13 в плане code-documentation-sdd, строка в §8; закрыть очередь с подтверждением владельца.",
+        "props": {
+          "required": true,
+          "acceptance": "Чекбоксы задачи 13 отмечены, §8 дополнен, queues validate = 0."
+        },
+        "input_refs": [
+          {
+            "kind": "file",
+            "path": "projects/todoc/plan/code-documentation-sdd.md"
+          }
+        ],
+        "execution": {
+          "status": "pending",
+          "attempts": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "review-flows-queues-close",
+        "from": "review-flows-queues",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-formats-close",
+        "from": "review-formats",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-history-close",
+        "from": "review-history",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-interop-trace-close",
+        "from": "review-interop-trace",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-move-folderize-close",
+        "from": "review-move-folderize",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-projects-close",
+        "from": "review-projects",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-records-relations-close",
+        "from": "review-records-relations",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-search-read-close",
+        "from": "review-search-read",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-skills-close",
+        "from": "review-skills",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-state-context-close",
+        "from": "review-state-context",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-storage-index-close",
+        "from": "review-storage-index",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-types-config-close",
+        "from": "review-types-config",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-validation-close",
+        "from": "review-validation",
+        "to": "close",
+        "kind": "requires"
+      },
+      {
+        "id": "review-write-sync-close",
+        "from": "review-write-sync",
+        "to": "close",
+        "kind": "requires"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "request_id": "todoc-specs-review-create",
+      "request_digest": "sha256:c8879e869110439e8c0d7c7350599ef9ad0c0c4920ebe7aa0605e9b4c2955172",
+      "plan_hash": "896f00199a53109c33db1275ae82c0fc097419f25b02d39d8a9aba7924d76c43",
+      "revision": 1,
+      "change_id": "queue:ba28c6faac5d21021824bc16f2986bdf",
+      "result": {
+        "operation": "create",
+        "queue_id": "work_queue:todoc-specs-review",
+        "status": "open",
+        "revision": 1,
+        "queue_status": "open"
+      }
+    }
+  ],
+  "incidents": [],
+  "on_error": {
+    "rules": [],
+    "default": {
+      "kind": "ask_user",
+      "prompt": "Ревью спеки упало: исправить спеку, отложить или снять требование?"
+    }
+  }
+}

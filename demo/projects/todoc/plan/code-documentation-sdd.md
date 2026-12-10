@@ -4,7 +4,7 @@ title: "Документация кода и продукта todoc внутри
 doc_type: plan
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 status: "active"
 status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
@@ -533,8 +533,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   (`docs new --doc-type spec_doc --path …`), требования **только из фактического
   поведения** (источник — `state/NN`, тесты, `--help`); каждое требование — запись
   `req:<slug>-NNN` с `source_path`/`source_anchor` и `derived_from` на секцию.
-- [ ] Очередь работ: `tools/todoc queues …` (скил `process/queue-builder`) — один шаг на спеку,
+- [x] Очередь работ: `tools/todoc queues …` (скил `process/queue-builder`) — один шаг на спеку,
   проверка шага: `validate --all` = 0 и `gen_code_docs.py coverage --only specs`.
+  Сделано 2026-12-10: спеки к этому времени уже написаны, поэтому очередь
+  `work_queue:todoc-specs-review` (`queues/todoc-specs-review.json`) ведёт их ревью — 14 шагов
+  «спека → `status: active`» и шаг закрытия; флага `--only` у `coverage` нет, проверка шага —
+  `coverage --project todoc` = 0.
 - [ ] Ревью каждой спеки владельцем до `status: active`.
 
 ### Задача 14: трассировка
@@ -628,7 +632,10 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Р1–Р6 решены владельцем, решения записаны в §8.
 - [x] bug-migrate-flat-term-schema-glossary-path, bug-project-init-flat-layout-hides-corpus — `fixed`, пробы в `tools/bug_acceptance.py` (закрыты автоматически 2026-12-07, `bugs/archive/`).
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
-- [ ] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage` = 0 без `--allow`.
+- [x] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage --project todoc` = 0 без `--allow`
+  (скоуп критерия 2 — `src/todoc`; проверено 2026-12-10, §8).
+- [ ] `gen_code_docs.py coverage` без `--project` = 0 — пробелы пакетов `skill-manager` и
+  `session-mining`; входит ли их документирование в этот план — решение владельца (§8, 2026-12-07).
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
 - [x] Карта §4.6: 78/78 файлов со статусом.
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
@@ -846,3 +853,16 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   session-mining → `archive/tasks/`. Ссылки, path-id, якоря и `source_path` переписаны,
   6 зависимых документов переякорены, `validate`/linkcheck/stale = 0. Из master влит план
   веб-панели; он лежал в плоском `demo/plan/` и перенесён в `projects/todoc/plan/`.
+- `2026-12-10` — **остаток плана, часть 1** (запрос владельца «продолжи что осталось не
+  реализованным»). Слаговая идентичность (план `slug-ids-instead-of-numbers`) вернула пробелы
+  покрытия: `coverage --project todoc` давал exit 1 — 9 кодов без `cause`/`fix`
+  (`identity.*`, `planning.wave_duplicate`) и 2 модуля без `responsibility`
+  (`domain/identity.py`, `application/identity.py`); у них и у `application/dedupe.py` не было
+  `module_doc`. Заполнены причины и исправления, ответственность, инварианты, подводные камни и
+  ребро `implements` → `capability:todoc-validation`; написаны `code/domain/identity.md`,
+  `code/application/identity.md`, `code/application/dedupe.md` с якорями на `#/facts`.
+  Итог: `coverage --project todoc` → exit 0, `gen_code_docs.py all --check` → 0,
+  `validate --all` 0, linkcheck 0 битых из 4043, `stale` 0. Создана очередь
+  `work_queue:todoc-specs-review` (14 шагов ревью + закрытие, `queues validate` чисто,
+  `queues next` → 14 готовых шагов). Открыто: ревью спек владельцем; пробелы пакетов
+  (`coverage` без `--project` → exit 1); проба сопровождения на реальном PR — следующим PR.

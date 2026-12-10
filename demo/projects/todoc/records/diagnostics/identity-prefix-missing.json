@@ -21,7 +21,7 @@
     ],
     "in_catalogue": true
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Имя файла типа со слаговой идентичностью не начинается с префикса из `identity.prefix` в `type.json` (`bug-`, `adr-`, `design-q-`).",
+  "fix": "Переименуйте файл в `<префикс><слаг>.md` через `docs move`; старый номер сохраните в `legacy_id`.",
   "relations": []
 }
