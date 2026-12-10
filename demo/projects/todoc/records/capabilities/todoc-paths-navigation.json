@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-paths-navigation",
+  "entity_type": "capability",
+  "title": "разбор путей, размещение и дерево",
+  "spec_path": "projects/todoc/specs/paths-navigation/spec.md",
+  "summary": "explain-path, ignore check, docs suggest, tree: какой тип и правило у пути, исключён ли он, куда положить новый документ и дерево только нужных типов.",
+  "relations": []
+}

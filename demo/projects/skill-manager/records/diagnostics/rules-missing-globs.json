@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`activation: globs` без непустого списка `globs`.",
+  "fix": "Добавьте `globs` или смените активацию.",
   "relations": []
 }

@@ -73,8 +73,14 @@
     ],
     "docstring": "Standalone command line interface ``skill-manager``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Отдельный CLI `skill-manager`: каждая команда печатает один JSON-конверт `{ok, command, result, diagnostics}`, ошибка — `error {code, message, kind}` с кодом выхода по виду.",
+  "invariants": [
+    "Коды выхода: 1 операция, 2 синтаксис, 3 валидация, 4 доступ, 5 конфликт, 6 неполное чтение; `validate` — 3 при диагностике `error`.",
+    "Пишущие команды без `--apply` только показывают план с `plan_hash`; `--if-hash`, отличный от свежего плана, останавливает запись (`write.hash_mismatch`)."
+  ],
+  "gotchas": [
+    "`enable` заглушённого префиксом `!` скила — `skills.muted`: прежний механизм снимается переименованием папки, а не профилем.",
+    "`install --apply` при находках сканеров не ниже `--fail-on` ничего не ставит (`skills.scan_blocked`)."
+  ],
   "relations": []
 }

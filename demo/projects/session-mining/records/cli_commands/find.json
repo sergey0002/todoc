@@ -83,7 +83,7 @@
     "deprecated": false,
     "sha256": "sha256:171a5ee9f332ef868d0356c39cc196f2d921ad40b6c77917fb6ab179ebca3ab9"
   },
-  "purpose": null,
+  "purpose": "Найти сессии, где встречается текст (заголовок, текст, ввод и вывод инструментов), новые первыми.",
   "examples": [],
   "relations": []
 }

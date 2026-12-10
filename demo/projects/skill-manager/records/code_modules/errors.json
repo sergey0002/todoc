@@ -30,8 +30,10 @@
     ],
     "docstring": "Errors of the package: a stable situation ``code`` plus a ``kind`` mapped to an exit code."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Ошибка пакета `SkillError`: стабильный `code` ситуации и вид (`kind`), который CLI переводит в код выхода.",
+  "invariants": [
+    "Коды совпадают с кодами хост-CLI (`skills.not_found`, `skills.path_exists` …), поэтому потребитель пробрасывает их без таблицы перевода."
+  ],
   "gotchas": [],
   "relations": []
 }

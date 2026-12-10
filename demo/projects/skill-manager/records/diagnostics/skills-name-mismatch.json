@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`name` не совпадает с именем папки скила.",
+  "fix": "Сделайте `name` равным имени папки или переименуйте папку.",
   "relations": []
 }

@@ -22,8 +22,11 @@
     ],
     "docstring": "Deterministic quality lint of skills (``validate --lint``): warnings only, no LLM."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Детерминированный линт качества скилов (`validate --lint`): только предупреждения, без модели.",
+  "invariants": [
+    "Четыре проверки: условие применения в description (`skills.lint_when`), короткое description, длинное тело, нет примера.",
+    "Заглушённые скилы не линтуются."
+  ],
   "gotchas": [],
   "relations": []
 }

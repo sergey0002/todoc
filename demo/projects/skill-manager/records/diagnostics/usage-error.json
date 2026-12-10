@@ -17,7 +17,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Неверный аргумент: `--set` без `KEY=VALUE`, спецификация без `SKILL@LABEL` и т. п.",
+  "fix": "Исправьте аргумент по справке команды.",
   "relations": []
 }

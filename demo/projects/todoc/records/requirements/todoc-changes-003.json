@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-003-применимость-дельт-к-живому-состоянию",
   "statement": "`change validate ID` SHALL проверять каждую дельту (`target` в шапке, операции `ADDED|MODIFIED|REMOVED: <якорь>`) против текущих файлов: цель вне DATA_ROOT — `change.delta_target_outside_root`, нет цели — `change.delta_target_missing`, нет якоря — `change.delta_anchor_missing`, цель ушла от базовой линии — `change.base_hash_mismatch`, две дельты к одному файлу без `order` — `change.apply_order_ambiguous`, неразрешённый `blocked_by` — `change.blocked_by_unresolved`; документ после применения проверяется на структуру и схему своего типа (`change.post_apply_invalid`).",

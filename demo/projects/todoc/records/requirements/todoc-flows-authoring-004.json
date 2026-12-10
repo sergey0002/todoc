@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-authoring-004",
+  "entity_type": "requirement",
+  "title": "req-004: клон и установка пакета типа",
+  "capability": "capability:todoc-flows-authoring",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-authoring/spec.md",
+  "source_anchor": "requirement-req-004-клон-и-установка-пакета-типа",
+  "statement": "`flows clone --from F --to agent_flow:ID [--path P]` SHALL делать агентный флоу из бизнес-флоу или копию агентного по плану (предпросмотр с `target_path`, затем `--apply --if-hash`); идентификатор получает префикс фокус-проекта (`agent_flow:<проект>-<ID>`), без фокус-проекта — `project.not_selected`; цель не `agent_flow:` или `--apply` без хеша — `usage.error`, нет источника — `flows.not_found`. `flows types install` SHALL ставить пакет типа `agent_flow` по плану (уже установлен — `already_installed`, пустые `next_actions`); устаревший хеш — `flows.plan_stale`, чужой пакет на месте — `flows.bundle_conflict`.",
+  "acceptance": [
+    "test_clone_preview_apply_and_refusals, test_types_install_preview_apply_and_refusals, test_fresh_init_installs_the_bundle"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-authoring"
+      }
+    }
+  ]
+}

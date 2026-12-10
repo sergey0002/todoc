@@ -29,8 +29,13 @@
     ],
     "docstring": "Normalizer: a raw session becomes a flat, ordered list of events (see ``references/event-model.md``)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Нормализатор: сырая сессия превращается в плоский упорядоченный список событий (модель событий в `references/event-model.md`).",
+  "invariants": [
+    "Только счёт и структура, без догадок: отсутствующий сигнал — `unknown`.",
+    "События дочерних сессий идут после родителя."
+  ],
+  "gotchas": [
+    "Префиксы `cd …`, `VAR=value` и `env` отбрасываются при определении команды шага."
+  ],
   "relations": []
 }

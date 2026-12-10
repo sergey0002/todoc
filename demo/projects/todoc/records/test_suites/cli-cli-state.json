@@ -19,6 +19,13 @@
         "kind": "record",
         "id": "requirement:todoc-state-context-001"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-context-planning-004"
+      }
     }
   ]
 }

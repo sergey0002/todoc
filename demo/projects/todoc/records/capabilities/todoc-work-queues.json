@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-work-queues",
+  "entity_type": "capability",
+  "title": "очереди работ: команды",
+  "spec_path": "projects/todoc/specs/work-queues/spec.md",
+  "summary": "queues create/edit/list/read/next/status/history/validate, steps list/read/status/report/retry/decide, types install: поверхность команд очереди работ поверх семантики CAS, инцидентов и подтверждения из flows-queues.",
+  "relations": []
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-flows-authoring",
+  "entity_type": "capability",
+  "title": "агентные флоу: выбор, обход, витрина, клон",
+  "spec_path": "projects/todoc/specs/flows-authoring/spec.md",
+  "summary": "flows tree, docs flow walk/render, flows clone, flows types install: выбор агентного флоу, обход дерева решений, производная витрина, клон из бизнес-флоу и установка пакета типа.",
+  "relations": []
+}

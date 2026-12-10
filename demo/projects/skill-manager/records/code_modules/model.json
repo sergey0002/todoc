@@ -19,8 +19,11 @@
     ],
     "docstring": "Data model and ports of the package."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Модель данных и порты пакета: `SkillInfo`, `SectionMeta` и вызываемые порты `FrontMatterParser`, `IgnorePredicate`.",
+  "invariants": [
+    "Порты — обычные функции: хост внедряет поведение, пакет хост не импортирует.",
+    "Исключение парсера front matter означает `skills.missing_front_matter`."
+  ],
   "gotchas": [],
   "relations": []
 }

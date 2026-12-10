@@ -83,7 +83,7 @@
     "deprecated": false,
     "sha256": "sha256:c4103050f1491890087f00e9412bd6430694d9a6cbbf661a942c37f00a83c780"
   },
-  "purpose": null,
+  "purpose": "Прочитать тело одного скила под бюджет символов или диапазон строк.",
   "examples": [],
   "relations": []
 }

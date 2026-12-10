@@ -21,8 +21,13 @@
     ],
     "docstring": "Verified reads and atomic writes."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Проверенное чтение и атомарная запись файлов хранилища.",
+  "invariants": [
+    "`read_verified` возвращает текст, только если байты всё ещё совпадают с ожидаемым хешем; переводы строк приводятся к LF.",
+    "`atomic_write` публикует файл целиком; `exclusive` требует отсутствующей цели."
+  ],
+  "gotchas": [
+    "Файл, ушедший за пределы корня или изменившийся между хешем и чтением, — `read.changed`."
+  ],
   "relations": []
 }

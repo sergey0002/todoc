@@ -96,7 +96,7 @@
     "deprecated": false,
     "sha256": "sha256:ef0f1b417f75420167bfaec2722af18fe4b7d8e55e5d28fe6d593946b4432295"
   },
-  "purpose": null,
+  "purpose": "Проверить хранилище по стандарту Agent Skills; `--lint`, `--strict`, экспорт SARIF/agnix.",
   "examples": [],
   "relations": []
 }

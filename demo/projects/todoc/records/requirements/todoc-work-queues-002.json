@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-work-queues-002",
+  "entity_type": "requirement",
+  "title": "req-002: чтение очереди и этапов",
+  "capability": "capability:todoc-work-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/work-queues/spec.md",
+  "source_anchor": "requirement-req-002-чтение-очереди-и-этапов",
+  "statement": "`queues list` SHALL перечислять очереди со статусом, ревизией и счётчиками этапов, фильтровать по `--status`, `--actor` (исполнитель этапа или попытки) и `--within`, а битую очередь показывать строкой с `invalid: queue.schema_invalid`, не роняя список; `queues read --id Q` — сводку с `--fields`/`--exclude-fields` и `--budget` (обрезанные поля — в `truncated_fields`, `complete: false`); неизвестное поле — `fields.unknown`, неизвестная очередь или этап — `queue.not_found` (exit 3); `queues steps list|read` и `steps status` без `--set` — этапы с вычисленным статусом, блокерами, попытками и инцидентами. Курсор коллекции привязан к снимку источника.",
+  "acceptance": [
+    "test_list_reports_invalid_queue_rows, test_read_fields_budget_and_filters, test_collection_cursor_binds_source_snapshot, test_json_table_markdown_success_failure_partial, test_queue_failure_envelopes"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
+}

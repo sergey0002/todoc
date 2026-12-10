@@ -109,7 +109,7 @@
     "deprecated": false,
     "sha256": "sha256:11138abb23d2790e4c6c77a1b81da4aff4bcfd134cdc3d19c988e2f70c363565"
   },
-  "purpose": null,
+  "purpose": "Записать рабочую папку раннера с вариантами и тестами скила.",
   "examples": [],
   "relations": []
 }

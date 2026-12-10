@@ -36,8 +36,13 @@
     ],
     "docstring": "Rules: ``<vault>/rules/<name>/RULE.md`` — invariants an agent keeps while it works."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Правила `<vault>/rules/<name>/RULE.md`: инварианты для агента с активацией `always|globs|description|manual`, приоритетом и привязкой к ролям; рендеринг блока правил и каталога.",
+  "invariants": [
+    "Правило без `roles` — правило всего проекта; с `roles` — только этих ролей.",
+    "Блок правил вставляется между маркерами и удаляется, когда правил нет."
+  ],
+  "gotchas": [
+    "`activation: globs` без непустого `globs` — `rules.missing_globs`; ссылки на несуществующие роли и правила — предупреждения `rules.unknown_role`/`roles.unknown_rule`."
+  ],
   "relations": []
 }

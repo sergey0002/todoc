@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-002-docs-new-slug-для-типов-с-идентичностью",
   "statement": "`docs new` для типа с `identity` SHALL требовать `--slug` (`identity.slug_required`), отклонять плохую форму (`identity.slug_invalid`) и занятый в области уникальности идентификатор (`identity.taken`) до записи, а явный `--path` проверять по тем же правилам; `--slug` с префиксом типа и без него дают одно имя; для типов без `identity` `--slug` только называет файл.",

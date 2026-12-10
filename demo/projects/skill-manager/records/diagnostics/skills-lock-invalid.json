@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Lock-файл или его раздел `mounts` неверной формы.",
+  "fix": "Восстановите `lock.json` из git или удалите битую запись и переустановите.",
   "relations": []
 }

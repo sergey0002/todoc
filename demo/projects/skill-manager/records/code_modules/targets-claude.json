@@ -27,8 +27,13 @@
     ],
     "docstring": "Claude Code: ``.claude/skills/<name>/`` and ``skillOverrides`` in ``.claude/settings.json``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Цель Claude Code: скилы в `.claude/skills/<name>/`, состояния в `skillOverrides` файла `.claude/settings.json`, правила в `.claude/rules/<name>.md`, агенты ролей в `.claude/agents/`.",
+  "invariants": [
+    "Правило `globs` получает `paths:` и загружается только при работе с подходящим файлом.",
+    "Бюджет листинга — около 1 % окна контекста; одно описание обрезается на 1536 символах."
+  ],
+  "gotchas": [
+    "`skillOverrides` не действуют на скилы плагинов."
+  ],
   "relations": []
 }

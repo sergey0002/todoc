@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:15bf3a6b22aeefa5239b4526d452455181a46543485c8cac0555632dba947d47"
   },
-  "purpose": null,
+  "purpose": "Найти тупики сессии и записать `out/<session>/findings.json`.",
   "examples": [],
   "relations": []
 }

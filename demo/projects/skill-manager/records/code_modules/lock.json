@@ -34,8 +34,13 @@
     ],
     "docstring": "Lock file of installed skills: ``<vault>/.skill-manager/lock.json``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Lock-файл установленных скилов `<vault>/.skill-manager/lock.json`: источник и хеш каждого файла на момент установки — база трёхстороннего обновления.",
+  "invariants": [
+    "Lock коммитится вместе с хранилищем; ключи сортируются ради стабильного диффа.",
+    "Разделы `skills` и `mounts` пишут разные модули; каждый писатель сохраняет чужой раздел нетронутым."
+  ],
+  "gotchas": [
+    "Отсутствующий lock — пустой; битый — `skills.lock_invalid`."
+  ],
   "relations": []
 }

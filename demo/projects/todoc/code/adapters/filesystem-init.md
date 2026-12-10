@@ -4,7 +4,7 @@ title: "Модуль todoc.adapters.filesystem.__init__"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
@@ -36,5 +36,6 @@ derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-init.jso
 ## Связи
 
 - Запись: [`code_module:todoc-adapters-filesystem-init`](../../records/code_modules/adapters-filesystem-init.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-dataset-health`](../../records/capabilities/todoc-dataset-health.json), спека — [dataset-health](../../specs/dataset-health/spec.md).
 - Тесты: `tests/unit/test_changes.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

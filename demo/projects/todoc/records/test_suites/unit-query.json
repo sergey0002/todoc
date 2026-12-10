@@ -26,6 +26,13 @@
         "kind": "record",
         "id": "requirement:todoc-records-relations-003"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-ops-004"
+      }
     }
   ]
 }

@@ -56,7 +56,7 @@
     "deprecated": false,
     "sha256": "sha256:75861096f4c3effcbf29294483c401180abfa8cf7894c7c55aff8c12bc166417"
   },
-  "purpose": null,
+  "purpose": "Проверить грамматику, парность и вложенность маркеров транскрипта ассистента.",
   "examples": [],
   "relations": []
 }

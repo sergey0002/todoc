@@ -4,7 +4,7 @@ title: "Справочник диагностик skill-manager"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -21,109 +21,109 @@ tags: [reference, generated]
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `access.outside_data_root` | — | — | — |
+| `access.outside_data_root` | — | Путь цели или источника выходит за корень (папку диспетчера, хранилище или проект харнесса), в том числе через символическую ссылку. | Передайте путь внутри корня; уберите символические ссылки из пакета или хранилища. |
 
 ## attach
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `attach.exists` | — | — | — |
+| `attach.exists` | — | Папка назначения `attach` уже существует или появилась между предпросмотром и записью. | Повторите с `--force`, чтобы обновить установленный пакет, или выберите другое `--name`. |
 
 ## file
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `file.not_found` | — | — | — |
-| `file.unreadable` | — | — | — |
-| `file.write_failed` | — | — | — |
+| `file.not_found` | — | Файл отчёта для `eval import` не читается. | Проверьте путь `--report`. |
+| `file.unreadable` | — | Исходный файл не декодируется как UTF-8 (например, `SKILL.md` пакета или файл индекса). | Пересохраните файл в UTF-8. |
+| `file.write_failed` | — | Ошибка ОС при записи папки экспорта оценок; частично записанная папка удалена. | Проверьте права и место на диске, повторите `eval export`. |
 
 ## read
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `read.changed` | — | — | — |
+| `read.changed` | — | Файл изменился между снятием хеша и чтением или вышел за корень. | Повторите команду: план или чтение будут построены по новому состоянию. |
 
 ## roles
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `roles.bad_list` | — | — | — |
-| `roles.bad_mode` | — | — | — |
-| `roles.bad_name` | — | — | — |
-| `roles.empty_mask` | — | — | — |
-| `roles.missing_description` | — | — | — |
-| `roles.missing_front_matter` | — | — | — |
-| `roles.not_found` | — | — | — |
-| `roles.skill_not_allowed` | — | — | — |
-| `roles.unknown_rule` | — | — | — |
-| `roles.unknown_target` | — | — | — |
+| `roles.bad_list` | — | Поле `ROLE.md` (`skills`, `deny`, `rules`, `tools`, `targets`) не список строк, или `model` не строка. | Исправьте тип поля во front matter роли. |
+| `roles.bad_mode` | — | `mode` роли не из допустимых (`primary`, `subagent`). | Укажите `mode: primary` или `mode: subagent`. |
+| `roles.bad_name` | — | `name` роли не совпадает с именем папки или нарушает правила имён Agent Skills. | Сделайте `name` равным имени папки: строчные латинские буквы, цифры и дефисы. |
+| `roles.empty_mask` | — | Маска `skills`/`deny` роли не совпадает ни с одним скилом (предупреждение). | Исправьте маску или уберите её. |
+| `roles.missing_description` | — | У роли нет `description`: роль не выбрать по описанию. | Добавьте `description` в `ROLE.md`. |
+| `roles.missing_front_matter` | — | В `ROLE.md` нет читаемого front matter. | Добавьте блок `---` с полями роли в начало файла. |
+| `roles.not_found` | — | Роли с таким именем в хранилище нет. | Проверьте имя через `role list`. |
+| `roles.skill_not_allowed` | — | Роль не может читать этот скил: нет разрешающей маски или есть запрещающая. | Читайте без `--role` или поправьте маски `skills`/`deny` роли. |
+| `roles.unknown_rule` | — | Роль ссылается на правило, которого нет в хранилище (предупреждение). | Создайте правило `rules/<name>/RULE.md` или уберите имя из `rules` роли. |
+| `roles.unknown_target` | — | В `targets` роли цель, которую пакет не знает (предупреждение). | Используйте известные цели (`claude`, `opencode`, `kilo`). |
 
 ## rules
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `rules.bad_activation` | — | — | — |
-| `rules.bad_list` | — | — | — |
-| `rules.bad_name` | — | — | — |
-| `rules.bad_priority` | — | — | — |
-| `rules.missing_description` | — | — | — |
-| `rules.missing_front_matter` | — | — | — |
-| `rules.missing_globs` | — | — | — |
-| `rules.not_found` | — | — | — |
-| `rules.shared_block` | — | — | — |
-| `rules.unknown_role` | — | — | — |
+| `rules.bad_activation` | — | `activation` правила не из `always\|globs\|description\|manual`. | Укажите допустимую активацию. |
+| `rules.bad_list` | — | Поле правила (`globs`, `roles`) не список строк. | Исправьте тип поля во front matter правила. |
+| `rules.bad_name` | — | `name` правила не совпадает с папкой или нарушает правила имён. | Сделайте `name` равным имени папки. |
+| `rules.bad_priority` | — | `priority` правила не из `must\|should`. | Укажите `priority: must` или `priority: should`. |
+| `rules.missing_description` | — | У правила нет `description`. | Добавьте `description` в `RULE.md`. |
+| `rules.missing_front_matter` | — | В `RULE.md` нет читаемого front matter. | Добавьте блок `---` с полями правила. |
+| `rules.missing_globs` | — | `activation: globs` без непустого списка `globs`. | Добавьте `globs` или смените активацию. |
+| `rules.not_found` | — | Правила с таким именем нет. | Проверьте имя через `rule list`. |
+| `rules.shared_block` | — | Несколько целей пишут один файл правил, но им нужны разные правила. | Сузьте правила через `--target`, чтобы они совпали, или проецируйте цели по одной. |
+| `rules.unknown_role` | — | Правило ссылается на роль, которой нет (предупреждение). | Создайте роль или уберите имя из `roles` правила. |
 
 ## skills
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `skills.bad_allowed_tools` | — | — | — |
-| `skills.bad_metadata` | — | — | — |
-| `skills.bad_name` | — | — | — |
-| `skills.duplicate_name` | — | — | — |
-| `skills.empty_description` | — | — | — |
-| `skills.evals_duplicate` | — | — | — |
-| `skills.evals_format_gap` | — | — | — |
-| `skills.evals_invalid` | — | — | — |
-| `skills.evals_missing` | — | — | — |
-| `skills.evals_neighbour` | — | — | — |
-| `skills.evals_report_mismatch` | — | — | — |
-| `skills.evals_report_unknown` | — | — | — |
-| `skills.evals_skill_name` | — | — | — |
-| `skills.index_markers` | — | — | — |
-| `skills.index_stale` | — | — | — |
-| `skills.lint_body_long` | — | — | — |
-| `skills.lint_description_short` | — | — | — |
-| `skills.lint_no_example` | — | — | — |
-| `skills.lint_when` | — | — | — |
-| `skills.lock_invalid` | — | — | — |
-| `skills.long_body` | — | — | — |
-| `skills.long_compatibility` | — | — | — |
-| `skills.long_description` | — | — | — |
-| `skills.missing_front_matter` | — | — | — |
-| `skills.missing_reference` | — | — | — |
-| `skills.muted` | — | — | — |
-| `skills.name_mismatch` | — | — | — |
-| `skills.not_found` | — | — | — |
-| `skills.path_exists` | — | — | — |
-| `skills.profile_invalid` | — | — | — |
-| `skills.scan_blocked` | — | — | — |
-| `skills.scan_failed` | — | — | — |
-| `skills.unknown_target` | — | — | — |
-| `skills.unsupported_source` | — | — | — |
-| `skills.update_conflict` | — | — | — |
-| `skills.variant_label` | — | — | — |
-| `skills.variant_not_found` | — | — | — |
+| `skills.bad_allowed_tools` | — | `allowed-tools` не строка с именами инструментов через пробел. | Запишите `allowed-tools` одной строкой. |
+| `skills.bad_metadata` | — | `metadata` не карта «строка → строка». | Приведите `metadata` к плоской карте строк. |
+| `skills.bad_name` | — | `name` скила нарушает стандарт Agent Skills (символы или длина). | Используйте строчные латинские буквы, цифры и дефисы, не длиннее 64 знаков. |
+| `skills.duplicate_name` | — | Два скила с одинаковым `name`; стандарт требует уникальности. | Переименуйте один из скилов (и его папку). |
+| `skills.empty_description` | — | `description` пуст. | Опишите, что делает скил и когда его применять. |
+| `skills.evals_duplicate` | — | Повтор `id` теста в `evals.json` или повтор фразы в `triggers.json`. | Сделайте id и фразы уникальными. |
+| `skills.evals_format_gap` | — | Формат экспорта не умеет часть набора (skillgrade — проверки триггеров), она выпала (предупреждение). | Экспортируйте триггеры в другом формате (`agentskills`, `promptfoo`). |
+| `skills.evals_invalid` | — | Файл набора оценок не JSON или поле теста неверной формы. | Исправьте файл по формату skill-creator. |
+| `skills.evals_missing` | — | У скила нет ни `evals/evals.json`, ни `evals/triggers.json`. | Добавьте хотя бы один набор перед экспортом. |
+| `skills.evals_neighbour` | — | Near-miss триггер ссылается не на соседний скил хранилища (предупреждение). | Укажите имя другого существующего скила. |
+| `skills.evals_report_mismatch` | — | Импортируемый отчёт относится к другому скилу. | Передайте отчёт этого скила или правильное `--name`. |
+| `skills.evals_report_unknown` | — | Формат отчёта не распознан: ожидаются skill-creator `benchmark.json`, результаты promptfoo или отчёты skillgrade. | Передайте отчёт поддерживаемого раннера. |
+| `skills.evals_skill_name` | — | `skill_name` в `evals.json` не равен имени скила. | Исправьте `skill_name`. |
+| `skills.index_markers` | — | В файле индекса нет маркеров skill-manager или они в неверном порядке. | Верните пару маркеров BEGIN/END или удалите блок и постройте заново. |
+| `skills.index_stale` | — | Производный индекс расходится с хранилищем. | Пересоберите индекс командой из подсказки (`index --apply` или `session-mining index`). |
+| `skills.lint_body_long` | — | Тело скила длиннее порога линта (предупреждение). | Вынесите подробности в `references/` и сошлитесь на них. |
+| `skills.lint_description_short` | — | `description` короче порога линта (предупреждение). | Опишите скил подробнее: что делает и когда. |
+| `skills.lint_no_example` | — | В теле нет примера: ни заголовка «Example»/«Пример», ни блока кода (предупреждение). | Добавьте пример использования. |
+| `skills.lint_when` | — | `description` не говорит, когда применять скил (предупреждение). | Добавьте «Use when …» с ситуациями применения. |
+| `skills.lock_invalid` | — | Lock-файл или его раздел `mounts` неверной формы. | Восстановите `lock.json` из git или удалите битую запись и переустановите. |
+| `skills.long_body` | — | Тело `SKILL.md` длиннее рекомендации стандарта. | Вынесите детали в `references/`. |
+| `skills.long_compatibility` | — | `compatibility` длиннее лимита стандарта. | Сократите поле. |
+| `skills.long_description` | — | `description` длиннее лимита стандарта (1024 символа). | Опишите скил одной строкой: что, когда, когда нет. |
+| `skills.missing_front_matter` | — | `SKILL.md` не читается как UTF-8 или его front matter не разбирается. | Исправьте кодировку и блок `---`. |
+| `skills.missing_reference` | — | Тело ссылается на файл ресурса, которого нет в папке скила. | Добавьте файл или исправьте ссылку. |
+| `skills.muted` | — | `enable` для скила, заглушённого префиксом `!` в имени папки. | Переименуйте папку без `!`; профиль этот механизм не снимает. |
+| `skills.name_mismatch` | — | `name` не совпадает с именем папки скила. | Сделайте `name` равным имени папки или переименуйте папку. |
+| `skills.not_found` | — | Скил (или пакет диспетчера) не найден по имени или пути. | Проверьте имя через `tree`/`router` или путь пакета. |
+| `skills.path_exists` | — | Цель уже существует: все цели импорта заняты или папка экспорта не пуста. | Используйте `--update`/`--adopt` или выберите пустую папку. |
+| `skills.profile_invalid` | — | `profile.json` неверной формы (ключ назван в сообщении). | Исправьте названный ключ профиля. |
+| `skills.scan_blocked` | — | Сканеры нашли находки не ниже `--fail-on`; ничего не установлено. | Разберите находки или поднимите порог осознанно. |
+| `skills.scan_failed` | — | Внешний сканер не запустился, упал или выдал не SARIF (предупреждение). | Проверьте команду сканера в профиле. |
+| `skills.unknown_target` | — | Неизвестное имя цели харнесса. | Используйте цель из списка в сообщении. |
+| `skills.unsupported_source` | — | Источник импорта — не обычный файл (символическая ссылка, устройство). | Импортируйте из папки с обычными файлами. |
+| `skills.update_conflict` | — | Файл изменён и локально, и в источнике. | Слейте правки вручную или повторите с `--force-conflicts`. |
+| `skills.variant_label` | — | Метка варианта не из строчных букв, цифр и дефисов или равна `main`. | Выберите другую метку. |
+| `skills.variant_not_found` | — | Варианта `SKILL@LABEL` нет. | Проверьте через `variant list`. |
 
 ## usage
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `usage.error` | — | — | — |
-| `usage.invalid_line_range` | — | — | — |
+| `usage.error` | — | Неверный аргумент: `--set` без `KEY=VALUE`, спецификация без `SKILL@LABEL` и т. п. | Исправьте аргумент по справке команды. |
+| `usage.invalid_line_range` | — | `--line-range` не `N` или `N-M` с `N ≥ 1`, `M ≥ N`. | Передайте корректный диапазон. |
 
 ## write
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `write.hash_mismatch` | — | — | — |
+| `write.hash_mismatch` | — | План изменился после предпросмотра или цель записи ушла от хеша плана. | Повторите предпросмотр и передайте новый `plan_hash`. |

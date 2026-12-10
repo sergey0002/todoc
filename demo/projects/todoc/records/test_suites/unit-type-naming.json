@@ -20,6 +20,13 @@
         "kind": "record",
         "id": "requirement:todoc-validation-001"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-type-guidance-004"
+      }
     }
   ]
 }

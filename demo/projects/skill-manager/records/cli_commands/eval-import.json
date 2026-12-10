@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:3cddbaa7f60ea902809741e829cd9e8bf77b0623f7d8062e1f72aa190cd7f4c4"
   },
-  "purpose": null,
+  "purpose": "Прочитать отчёт раннера, сохранить его и порекомендовать, что делать с каждым вариантом.",
   "examples": [],
   "relations": []
 }

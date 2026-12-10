@@ -20,8 +20,11 @@
     ],
     "docstring": "Section metadata of a standalone vault: a lenient subset of ``.config.json``."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Метаданные разделов автономного хранилища: снисходительное подмножество `.config.json` (`title`, `description`, `order`, `aliases`, `tags`).",
+  "invariants": [
+    "Чтение никогда не падает: нечитаемый JSON пропускает папку, поле не того типа игнорируется.",
+    "Скрытые папки не читаются и не обходятся, символические ссылки на папки не разыменовываются."
+  ],
   "gotchas": [],
   "relations": []
 }

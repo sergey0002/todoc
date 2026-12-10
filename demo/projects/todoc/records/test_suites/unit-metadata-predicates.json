@@ -30,6 +30,13 @@
         "kind": "record",
         "id": "requirement:todoc-types-config-006"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-type-guidance-003"
+      }
     }
   ]
 }

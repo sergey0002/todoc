@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-001-идентификатор-основа-имени-файла",
   "statement": "Для типа с объявлением `identity` в `type.json` (`prefix`, `scope: project|dataset`, `legacy_field`, `duplicate_status`, `enforce`) идентификатор SHALL быть основой имени файла `<префикс><слаг>` (слаг — `[a-z0-9]+(-[a-z0-9]+)*`, до 60 знаков), не меняющейся при переносе в архив; `validate` сообщает `identity.duplicate` (одинаковый идентификатор в области уникальности), `identity.prefix_missing`, `identity.slug_invalid`; при `enforce: false` эти находки — warning; форму самого объявления проверяет `check-config`.",

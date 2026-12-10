@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Формат экспорта не умеет часть набора (skillgrade — проверки триггеров), она выпала (предупреждение).",
+  "fix": "Экспортируйте триггеры в другом формате (`agentskills`, `promptfoo`).",
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Поле `ROLE.md` (`skills`, `deny`, `rules`, `tools`, `targets`) не список строк, или `model` не строка.",
+  "fix": "Исправьте тип поля во front matter роли.",
   "relations": []
 }

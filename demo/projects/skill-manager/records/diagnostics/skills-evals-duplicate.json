@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Повтор `id` теста в `evals.json` или повтор фразы в `triggers.json`.",
+  "fix": "Сделайте id и фразы уникальными.",
   "relations": []
 }

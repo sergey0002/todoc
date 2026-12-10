@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`.gitignore` рабочей папки не игнорирует `out/` (предупреждение).",
+  "fix": "Добавьте строку `out/` в `.gitignore`.",
   "relations": []
 }

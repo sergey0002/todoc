@@ -24,8 +24,12 @@
     ],
     "docstring": "Parse artefacts in ``out/<session>/``: ``session.json`` (tree), ``steps.jsonl`` (flat), ``session.md``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Артефакты разбора в `out/<session>/`: `session.json` (дерево), `steps.jsonl` (плоско), `session.md` (читаемый план).",
+  "invariants": [
+    "Каждая строка проходит редактирование перед записью."
+  ],
+  "gotchas": [
+    "Сессия ищется по ключу `out/<key>` или по пути к папке/`session.json`; иначе — `session.not_parsed`."
+  ],
   "relations": []
 }

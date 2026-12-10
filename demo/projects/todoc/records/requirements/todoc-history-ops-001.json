@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-history-ops-001",
+  "entity_type": "requirement",
+  "title": "req-001: содержимое на ревизии",
+  "capability": "capability:todoc-history-ops",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/history-ops/spec.md",
+  "source_anchor": "requirement-req-001-содержимое-на-ревизии",
+  "statement": "`show REV --path P [--budget N]` SHALL возвращать текст файла на ревизии журнала (без ревизии — текущие байты); `--budget` режет вывод; неизвестная ревизия или путь — `history.revision_unknown`, потерянный снимок — `history.object_missing`, нечитаемое как UTF-8 содержимое — `history.journal_unreadable`; ответ никогда не подменяется другой версией файла.",
+  "acceptance": [
+    "test_show_returns_content, test_show_budget_limits_output, test_show_unknown_revision_envelope, test_show_missing_path, test_show_reports_lost_snapshot"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history-ops"
+      }
+    }
+  ]
+}

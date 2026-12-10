@@ -4,7 +4,7 @@ title: "Модуль todoc.application.plan_bind"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -43,6 +43,7 @@ derived_from: ["projects/todoc/records/code_modules/application-plan-bind.json#/
 ## Связи
 
 - Запись: [`code_module:todoc-application-plan-bind`](../../records/code_modules/application-plan-bind.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-context-planning`](../../records/capabilities/todoc-context-planning.json), спека — [context-planning](../../specs/context-planning/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_wave_cli_helpers.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

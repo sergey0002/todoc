@@ -68,7 +68,7 @@
     "deprecated": false,
     "sha256": "sha256:bd901fc9c8436d0afdeff97e57f299bfd326dd4ad7b9f330abc6bcb20df060c0"
   },
-  "purpose": null,
+  "purpose": "Правила хранилища; с `--role` — правила `always` проекта и правила роли.",
   "examples": [],
   "relations": []
 }

@@ -44,6 +44,13 @@
         "kind": "record",
         "id": "capability:todoc-write-sync"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-ops"
+      }
     }
   ]
 }

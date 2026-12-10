@@ -33,8 +33,13 @@
     ],
     "docstring": "Skill variants: ``<vault>/.skill-manager/variants/<skill>@<label>/``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Варианты скилов `<vault>/.skill-manager/variants/<skill>@<label>/`: полные альтернативные папки, активная метка — в профиле.",
+  "invariants": [
+    "Вариант лежит в служебной папке, поэтому сканер, дерево и lock не видят его вторым скилом; `main` — сама папка хранилища.",
+    "`read` принимает путь варианта, чтобы `shim` активного варианта загружал его тело."
+  ],
+  "gotchas": [
+    "Метка — строчные буквы, цифры и дефисы, `main` зарезервирована (`skills.variant_label`); неизвестный вариант — `skills.variant_not_found`."
+  ],
   "relations": []
 }

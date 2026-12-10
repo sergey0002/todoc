@@ -12,5 +12,13 @@
     ],
     "sha256": "sha256:de9fc2f48d87b28118a86c69b0f67a25c32f6c3e93dc3b4b8709c5bf6876eaa3"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-paths-navigation-001"
+      }
+    }
+  ]
 }

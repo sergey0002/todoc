@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`find` с драйвером без хранилища (`file`, `stdin`).",
+  "fix": "Используйте `--driver kilo` или ищите по файлам обычным поиском.",
   "relations": []
 }

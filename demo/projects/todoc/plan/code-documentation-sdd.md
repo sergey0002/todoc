@@ -637,8 +637,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [x] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage --project todoc` = 0 без `--allow`
   (скоуп критерия 2 — `src/todoc`; проверено 2026-12-10, §8).
-- [ ] `gen_code_docs.py coverage` без `--project` = 0 — пробелы пакетов `skill-manager` и
-  `session-mining`; входит ли их документирование в этот план — решение владельца (§8, 2026-12-07).
+- [x] `gen_code_docs.py coverage` без `--project` = 0 — пробелы пакетов `skill-manager` и
+  `session-mining` закрыты (владелец включил их в план 2026-12-10; проверено 2026-12-10, §8).
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
 - [x] Карта §4.6: 78/78 файлов со статусом.
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
@@ -906,3 +906,30 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   размещение, `docs dedupe`, `docs merge-duplicate`). Сценарии проверены вживую на копии `demo`;
   записи `capability`/`requirement` (`proposed`), рёбра `verifies` от 15 наборов тестов,
   `implements` от 6 модулей. Статус — `draft` до ревью владельцем.
+- 2026-12-10 — владелец: «1 да 2 да 3 да доделай». (1) Спеки `changes`, `project-admin`,
+  `identity-placement` — `active` (`docs status --set active`), их 15 требований — `active`;
+  пометки «черновик» сняты в `HOME.md` и arc42. (2) Пакеты задокументированы: авторские поля
+  записей заполнены — skill-manager 30 модулей (`responsibility`/`invariants`/`gotchas`),
+  23 команды (`purpose`), 66 кодов (`cause`/`fix`); session-mining 21, 13 и 32; рецепты
+  `projects/skill-manager/user/howto/vault-workflow.md` и
+  `projects/session-mining/user/howto/mining-workflow.md` называют каждую команду (сценарии
+  прогнаны вживую на временном хранилище и рабочей папке); справочники перегенерированы.
+  `gen_code_docs.py coverage` без `--project` — 0 по всем трём проектам, `validate --all` — 0.
+- 2026-12-10 — (3) спеки на команды, которых не называла ни одна спека (49 из 110): девять
+  черновых спек — `work-queues` (7 требований: создание и правка, чтение, `queues next`, переходы
+  этапа, история и проверка, решение по инциденту, запись только переходами и установка типа),
+  `history-ops` (5: `show`, `diff`, `timeline`, `tag`, `history adopt|export|gc`),
+  `dataset-health` (4: `init`, `check`/`scan`, `index status`, `doctor`), `paths-navigation`
+  (4: `explain-path`, `ignore check`, `docs suggest`, `tree`), `staleness` (4: дрейф, `--ack`,
+  переякоривание, `--git-range`), `type-guidance` (4: `types show|prompt|guide|metadata|create`),
+  `flows-authoring` (4: `flows tree`, `docs flow walk|render`, `flows clone`, `flows types
+  install`), `records-ops` (4: `records read|status|edit|aggregate`) и `context-planning`
+  (4: `context --for` черновик и запись, `plan bind`, `state get|list`). 40 записей
+  `requirement` (`proposed`), у каждой — ребро `verifies` от набора тестов, названного в
+  «Проверке» (все имена тестов сверены с файлами); `implements` от 26 модулей и строка
+  «Возможность» в их описаниях. Коды отказов и примеры сверены с кодом и вживую на копии
+  `demo`. Теперь каждую из 110 команд называет хотя бы одна спека. Расхождение, вынесенное в
+  открытые вопросы спек: часть команд не принимает `--project` (`queues list|read|next|history`,
+  `state *`, `types *`, `show`/`diff`/`tag`/`timeline`, `plan bind`, `docs flow *`); пакеты
+  `context --for` к разным спекам получают один путь `contexts/spec-task.md`. Статус спек —
+  `draft` до ревью владельцем.

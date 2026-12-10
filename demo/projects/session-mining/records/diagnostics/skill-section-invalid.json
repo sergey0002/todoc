@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Раздел пустой, содержит `..` или равен `_system`.",
+  "fix": "Укажите обычный раздел внутри `skills/`.",
   "relations": []
 }

@@ -42,8 +42,10 @@
     ],
     "docstring": "skill-manager: management of an Agent Skills vault."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Корень пакета skill-manager: публичный API управления хранилищем Agent Skills.",
+  "invariants": [
+    "Пакет самодостаточен и не импортирует потребителей: парсер front matter, правила игнора и метаданные разделов хост подключает через порты `skill_manager.model`."
+  ],
   "gotchas": [],
   "relations": []
 }

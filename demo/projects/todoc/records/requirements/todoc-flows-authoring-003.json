@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-authoring-003",
+  "entity_type": "requirement",
+  "title": "req-003: витрина флоу",
+  "capability": "capability:todoc-flows-authoring",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-authoring/spec.md",
+  "source_anchor": "requirement-req-003-витрина-флоу",
+  "statement": "`docs flow render --id F [--section S]` SHALL собирать детерминированную витрину (жизненный цикл в Mermaid, шаги, таблица решений); `--write P` без `--apply` — план с `plan_hash`, с `--apply` — производный документ с `derived_from` и пометкой «не править руками»; ручной файл не перезаписывается (exit 5), путь вне DATA_ROOT отклоняется; витрина агентного флоу получает тип `agentflow_doc`, бизнес-флоу — без `doc_type`; правка витрины напрямую — `docs.derived_edited_directly`.",
+  "acceptance": [
+    "test_view_sections_present_and_deterministic, test_cli_render_envelope, test_cli_render_write_refuses_manual_file, test_cli_render_write_outside_root, test_render_write_reports_preview_conflicts_before_publication"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-authoring"
+      }
+    }
+  ]
+}

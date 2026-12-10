@@ -22,5 +22,13 @@
     "Не содержит логики."
   ],
   "gotchas": [],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-dataset-health"
+      }
+    }
+  ]
 }

@@ -59,7 +59,7 @@
     "deprecated": false,
     "sha256": "sha256:51d612357c4c37c64eaab0d30607aa8e29799a7efc42375ed8ab87e63b3918ea"
   },
-  "purpose": null,
+  "purpose": "Собрать компактную ленту сессии для анализирующей модели в `out/<session>/feed.json`.",
   "examples": [],
   "relations": []
 }

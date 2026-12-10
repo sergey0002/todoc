@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-records-ops",
+  "entity_type": "capability",
+  "title": "чтение, статус, правка и агрегирование записей",
+  "spec_path": "projects/todoc/specs/records-ops/spec.md",
+  "summary": "records read/status/edit/aggregate: чтение записи с источниками, смена только статуса, структурная правка по схеме, суммы объявленных метрик по группам.",
+  "relations": []
+}

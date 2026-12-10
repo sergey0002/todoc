@@ -31,7 +31,7 @@
     "deprecated": false,
     "sha256": "sha256:69340811beec9ae94e1e9f93dc05d069bbbd0f3131b7679b1b0cbd05488483fb"
   },
-  "purpose": null,
+  "purpose": "Показать драйверы: доступность, версию хранилища и число сессий.",
   "examples": [],
   "relations": []
 }

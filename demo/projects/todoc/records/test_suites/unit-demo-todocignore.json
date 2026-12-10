@@ -12,5 +12,13 @@
     ],
     "sha256": "sha256:5175697834664c2d30b276f9cd14f38a451a8b18fe8e899b46f28cda9f684878"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-dataset-health-001"
+      }
+    }
+  ]
 }

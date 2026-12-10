@@ -44,6 +44,13 @@
         "kind": "record",
         "id": "capability:todoc-history"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history-ops"
+      }
     }
   ]
 }

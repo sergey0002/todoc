@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Закрывающий маркер без открывающего.",
+  "fix": "Добавьте `#skill-<name>#` перед ним или уберите лишний.",
   "relations": []
 }

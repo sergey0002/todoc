@@ -19,6 +19,27 @@
         "kind": "record",
         "id": "requirement:todoc-write-sync-005"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-dataset-health-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-paths-navigation-004"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-ops-003"
+      }
     }
   ]
 }

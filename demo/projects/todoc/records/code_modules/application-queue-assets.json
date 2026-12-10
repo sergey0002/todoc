@@ -25,5 +25,13 @@
     "Существующие датасеты получают тип только через транзакционный установщик, не через этот модуль."
   ],
   "gotchas": [],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
 }

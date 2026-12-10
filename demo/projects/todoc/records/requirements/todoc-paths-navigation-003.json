@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-paths-navigation-003",
+  "entity_type": "requirement",
+  "title": "req-003: кандидаты папки для документа",
+  "capability": "capability:todoc-paths-navigation",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/paths-navigation/spec.md",
+  "source_anchor": "requirement-req-003-кандидаты-папки-для-документа",
+  "statement": "`docs suggest --query Q [--limit N] [--within P] [--dir-type T]` SHALL детерминированно (байт в байт) ранжировать папки по заголовкам, описаниям, тегам и псевдонимам: кандидаты не ниже порога `meta.threshold` (0.25) — в `items` со `score` и `reason` (точный псевдоним — «exact alias …»), остальные — в `discarded`; пустой запрос — `usage.error`; первым действием предлагается `explain-path` лучшего кандидата.",
+  "acceptance": [
+    "test_suggest_exact_alias_top_with_reason, test_suggest_miss_returns_all_discarded, test_suggest_deterministic_byte_for_byte, test_suggest_empty_query_usage_error"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
+    }
+  ]
+}

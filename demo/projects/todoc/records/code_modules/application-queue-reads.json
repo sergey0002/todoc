@@ -42,5 +42,13 @@
   "gotchas": [
     "Из списков append-only при бюджете возвращаются самые новые элементы (хвост)."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
 }

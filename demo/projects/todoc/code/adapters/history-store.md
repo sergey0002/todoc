@@ -4,7 +4,7 @@ title: "Модуль todoc.adapters.history.store"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
@@ -43,7 +43,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-history-store.json#
 ## Связи
 
 - Запись: [`code_module:todoc-adapters-history-store`](../../records/code_modules/adapters-history-store.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-history`](../../records/capabilities/todoc-history.json), спека — [history](../../specs/history/spec.md).
+- Возможность: [`capability:todoc-history`](../../records/capabilities/todoc-history.json), спека — [history](../../specs/history/spec.md); [`capability:todoc-history-ops`](../../records/capabilities/todoc-history-ops.json), спека — [history-ops](../../specs/history-ops/spec.md).
 - Используется в: [`todoc.composition`](../../code/root/composition.md).
 - Тесты: `tests/unit/test_history.py`, `tests/unit/test_history_move.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_storage_contracts.py`, `tests/unit/test_storage_fakes.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

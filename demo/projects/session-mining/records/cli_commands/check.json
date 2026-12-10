@@ -31,7 +31,7 @@
     "deprecated": false,
     "sha256": "sha256:8f88f2762102b83a20b23324e1a1e5cf34f8d03eb0fb0c405e27b50aa16a9f81"
   },
-  "purpose": null,
+  "purpose": "Проверить рабочую папку: скилы (строго), свежесть индекса, наличие протокола, игнор `out/`.",
   "examples": [],
   "relations": []
 }

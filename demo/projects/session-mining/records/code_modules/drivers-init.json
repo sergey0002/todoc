@@ -23,8 +23,12 @@
     ],
     "docstring": "Session drivers: each reads one harness store into the raw session shape of :mod:`.base`."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Реестр драйверов сессий: каждый читает хранилище одного харнесса в форму сырой сессии.",
+  "invariants": [
+    "Драйвер выбирается по имени."
+  ],
+  "gotchas": [
+    "Неизвестное имя — `driver.unknown`."
+  ],
   "relations": []
 }

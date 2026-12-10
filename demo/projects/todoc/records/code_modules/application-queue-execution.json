@@ -45,6 +45,13 @@
         "kind": "record",
         "id": "capability:todoc-flows-queues"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
     }
   ]
 }

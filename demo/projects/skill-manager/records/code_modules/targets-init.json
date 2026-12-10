@@ -31,8 +31,13 @@
     ],
     "docstring": "Harness targets of ``project``: one module per harness, a shared :class:`Target` contract."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Контракт целей `project`: модуль на харнесс, общий `Target` — где харнесс читает скилы, какой конфиг держит переключатели и как выражается каждое состояние видимости.",
+  "invariants": [
+    "Состояние, которое харнесс не умеет выразить (`supported=False`), монтируется как `on` с предупреждением, без догадок.",
+    "`read_section` отдаёт `None`, если форму конфига нельзя слить; тогда конфиг не трогается."
+  ],
+  "gotchas": [
+    "Неизвестное имя цели — `skills.unknown_target` (синтаксис)."
+  ],
   "relations": []
 }

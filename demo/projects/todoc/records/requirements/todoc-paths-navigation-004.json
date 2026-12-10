@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-paths-navigation-004",
+  "entity_type": "requirement",
+  "title": "req-004: дерево нужных типов",
+  "capability": "capability:todoc-paths-navigation",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/paths-navigation/spec.md",
+  "source_anchor": "requirement-req-004-дерево-нужных-типов",
+  "statement": "`tree [--within P] [--doc-type|--dir-type|--entity-type T …] [--tag-in|--tag-all G] [--lineage-for P] [--max-depth N] [--limit N]` SHALL строить дерево только из папок и файлов нужных типов, схлопывая промежуточные папки (`skipped_dirs`) и объединяя фильтры документов и записей; `--lineage-for` показывает цепочку предков; архив скрыт без `--scope archive|all` (`--within archive` без него — `usage.scope_conflict`); курсор не переносится на другую выборку; неполный скан — отказ `file.unreadable` с `complete: false`.",
+  "acceptance": [
+    "test_contracted_tree_with_skipped_dirs, test_records_and_union_of_doc_and_entity_types, test_tags_filter, test_lineage_mode, test_depth_and_limit"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
+    }
+  ]
+}

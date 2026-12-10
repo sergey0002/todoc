@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Тело скила длиннее порога линта (предупреждение).",
+  "fix": "Вынесите подробности в `references/` и сошлитесь на них.",
   "relations": []
 }

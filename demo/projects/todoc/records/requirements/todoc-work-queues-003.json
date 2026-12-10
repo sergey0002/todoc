@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-work-queues-003",
+  "entity_type": "requirement",
+  "title": "req-003: готовность к старту",
+  "capability": "capability:todoc-work-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/work-queues/spec.md",
+  "source_anchor": "requirement-req-003-готовность-к-старту",
+  "statement": "`queues next --id Q` SHALL только читать (байты файла очереди и журнал не меняются) и возвращать готовые этапы; при пустом ответе `meta.empty_reason` называет причину: `terminal` (с `queue_status`), `paused`, `awaiting_user` (с открытыми инцидентами), `in_progress` (с этапами в работе), `can_finish` или `blocked_by_conditions`. Статус задачи, на которую ссылается этап, читается насквозь без записи в очередь.",
+  "acceptance": [
+    "test_next_readonly, test_explain_next_reasons, test_queue_no_available_step_explains_block, test_queue_task_read_through"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
+}

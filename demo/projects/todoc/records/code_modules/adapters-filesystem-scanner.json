@@ -65,6 +65,13 @@
         "kind": "record",
         "id": "capability:todoc-storage-index"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-dataset-health"
+      }
     }
   ]
 }

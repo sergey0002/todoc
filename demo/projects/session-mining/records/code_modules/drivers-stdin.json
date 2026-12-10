@@ -19,8 +19,10 @@
     "test_files": [],
     "docstring": "Transcripts pasted on standard input: the formats of :mod:`.file`."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Драйвер транскриптов со стандартного ввода: те же форматы, что у файлового драйвера.",
+  "invariants": [
+    "Поиск по хранилищу не поддерживается (`driver.find_unsupported`)."
+  ],
   "gotchas": [],
   "relations": []
 }

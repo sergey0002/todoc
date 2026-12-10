@@ -113,7 +113,7 @@
     "deprecated": false,
     "sha256": "sha256:7569dc2a8cd62ab85e1141d50eceaf17a15cb5441cc4dfff22dc8756c734561f"
   },
-  "purpose": null,
+  "purpose": "Отключить скил, правило или роль в профиле, не трогая файлы (предпросмотр первым).",
   "examples": [],
   "relations": []
 }

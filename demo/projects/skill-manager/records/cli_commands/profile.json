@@ -31,7 +31,7 @@
     "deprecated": false,
     "sha256": "sha256:490618635dc4c896e16c4a15f654b6e058bfe94642e6502b69649fef7f71b2db"
   },
-  "purpose": null,
+  "purpose": "Показать действующий профиль: отключённое (включая заглушённое) и активные варианты.",
   "examples": [],
   "relations": []
 }

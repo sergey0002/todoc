@@ -54,5 +54,13 @@
     "Нерезолвящийся якорь — `staleness.anchor_unresolved` (exit 3).",
     "Переякорение неоднозначного раздела — `staleness.reanchor_ambiguous`."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-staleness"
+      }
+    }
+  ]
 }

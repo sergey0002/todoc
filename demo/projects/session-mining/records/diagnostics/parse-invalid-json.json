@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл `kilo export` не является JSON.",
+  "fix": "Повторите экспорт `kilo export <id>` и передайте файл целиком.",
   "relations": []
 }

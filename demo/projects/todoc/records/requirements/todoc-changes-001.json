@@ -6,7 +6,7 @@
   "capability": "capability:todoc-changes",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/changes/spec.md",
   "source_anchor": "requirement-req-001-открытие-изменения",
   "statement": "`change open --title T [--artifact P …] [--blocked-by ID …]` SHALL без `--apply` показывать план с `plan_hash` и ничего не писать, а с `--apply --if-hash` создавать запись `change` (`status: proposed`) с базовой линией артефактов, папку `deltas/`, `proposal.md` и `tasks.md` в `changes/<id>/` фокус-проекта; `id` — детерминированный слаг заголовка с транслитерацией и префиксом проекта; повтор заголовка — `change.id_invalid`.",

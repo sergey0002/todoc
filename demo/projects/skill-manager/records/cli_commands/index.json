@@ -107,7 +107,7 @@
     "deprecated": false,
     "sha256": "sha256:5e3ae20ea7b033bbe27e6c3a02d11a21b3b2fa71bd2cfb012e33e61a23272f3d"
   },
-  "purpose": null,
+  "purpose": "Построить производное оглавление хранилища (Markdown или блок `AGENTS.md`), с `--apply` — записать.",
   "examples": [],
   "relations": []
 }

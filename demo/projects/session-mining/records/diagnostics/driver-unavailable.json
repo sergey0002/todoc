@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Файл хранилища харнесса не существует по разрешённому пути.",
+  "fix": "Задайте путь в `config.json` (`drivers.kilo.db`) или `$KILO_DB`.",
   "relations": []
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-history-ops-005",
+  "entity_type": "requirement",
+  "title": "req-005: базовая линия, выгрузка и очистка",
+  "capability": "capability:todoc-history-ops",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/history-ops/spec.md",
+  "source_anchor": "requirement-req-005-базовая-линия-выгрузка-и-очистка",
+  "statement": "`history adopt` SHALL брать текущее состояние файлов базовой линией (событие `snapshot`): предпросмотр ничего не публикует, изменение файлов после плана — `write.hash_mismatch`. `history export --to DIR` SHALL копировать журнал и снимки в новую папку внутри DATA_ROOT (вне — `access.outside_data_root`, exit 4), предпросмотр называет число файлов. `history gc` с `--dry-run` или без `--apply` только считает; `--purge-before T` удаляет события раньше момента, `--keep-objects N` ограничивает снимки, битый журнал не трогается (`history.journal_truncated_line`).",
+  "acceptance": [
+    "test_history_adopt, test_history_adopt_preview_does_not_publish_and_detects_changes, test_history_export, test_history_export_outside_root_refused, test_history_gc_dry_run_and_apply"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history-ops"
+      }
+    }
+  ]
+}

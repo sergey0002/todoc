@@ -4,7 +4,7 @@ title: "Модуль todoc.typing_system.resolver"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
@@ -46,7 +46,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-resolver.json#
 ## Связи
 
 - Запись: [`code_module:todoc-typing-system-resolver`](../../records/code_modules/typing-system-resolver.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
+- Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md); [`capability:todoc-paths-navigation`](../../records/capabilities/todoc-paths-navigation.json), спека — [paths-navigation](../../specs/paths-navigation/spec.md).
 - Используется в: [`todoc.application.sync`](../../code/application/sync.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.service`](../../code/root/service.md), [`todoc.typing_system.__init__`](../../code/typing-system/init.md).
 - Тесты: `tests/unit/test_archive_snapshot.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_project_rules.py`, `tests/unit/test_resolver.py`, `tests/unit/test_state_taxonomy.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

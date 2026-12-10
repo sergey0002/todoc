@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-staleness-003",
+  "entity_type": "requirement",
+  "title": "req-003: переякоривание",
+  "capability": "capability:todoc-staleness",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/staleness/spec.md",
+  "source_anchor": "requirement-req-003-переякоривание",
+  "statement": "`stale --anchor TARGET [--section S]` SHALL выдавать якорь `путь#фрагмент@sha256:…` текущего состояния фрагмента, а `stale --reanchor PATH [--only DEP]` — переписывать разрешимые сдвинувшиеся якоря Markdown-владельца на текущие хеши (предпросмотр, затем `--apply --if-hash`); правка источника (`docs edit`, `docs status`) подсказывает `stale --reanchor` для затронутых документов; JSON-владелец — `staleness.reanchor_unsupported`.",
+  "acceptance": [
+    "test_report_scenario_status_then_reanchor, test_anchor_section_and_only, test_stale_reanchor_errors, test_reanchor_json_owner_unsupported, test_edit_apply_hints_and_limit"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-staleness"
+      }
+    }
+  ]
+}

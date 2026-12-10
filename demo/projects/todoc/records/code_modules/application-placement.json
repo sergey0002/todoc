@@ -50,6 +50,13 @@
         "kind": "record",
         "id": "capability:todoc-identity-placement"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
     }
   ]
 }

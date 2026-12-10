@@ -4,7 +4,7 @@ title: "Модуль todoc.application.agent_flows"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -62,7 +62,7 @@ derived_from: ["projects/todoc/records/code_modules/application-agent-flows.json
 ## Связи
 
 - Запись: [`code_module:todoc-application-agent-flows`](../../records/code_modules/application-agent-flows.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md).
+- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md); [`capability:todoc-flows-authoring`](../../records/capabilities/todoc-flows-authoring.json), спека — [flows-authoring](../../specs/flows-authoring/spec.md).
 - Используется в: [`todoc.application.queues`](../../code/application/queues.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md).
 - Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_demo_team_task_flow.py`, `tests/unit/test_flow_runner_skill.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

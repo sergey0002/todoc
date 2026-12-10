@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-context-planning",
+  "entity_type": "capability",
+  "title": "контекст-пакеты, привязка планов и чтение стейта",
+  "spec_path": "projects/todoc/specs/context-planning/spec.md",
+  "summary": "context --for (черновик и запись task_context), plan bind (covers, якоря и статус идей одним вызовом), state get/list.",
+  "relations": []
+}

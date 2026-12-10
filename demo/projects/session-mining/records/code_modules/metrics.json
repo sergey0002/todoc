@@ -25,8 +25,10 @@
     ],
     "docstring": "Session metrics by level: whole session, question–answer turns and skills."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Метрики сессии по уровням: вся сессия, ходы «вопрос — ответ», скилы (явные по маркерам и неявные по загрузкам скилов).",
+  "invariants": [
+    "Без маркеров спаны скилов берутся из загрузок (`skill`, чтение `SKILL.md`)."
+  ],
   "gotchas": [],
   "relations": []
 }

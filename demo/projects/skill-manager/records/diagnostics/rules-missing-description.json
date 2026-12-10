@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У правила нет `description`.",
+  "fix": "Добавьте `description` в `RULE.md`.",
   "relations": []
 }

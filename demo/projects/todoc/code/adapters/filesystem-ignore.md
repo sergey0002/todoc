@@ -4,7 +4,7 @@ title: "Модуль todoc.adapters.filesystem.ignore"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
@@ -46,6 +46,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-ignore.j
 ## Связи
 
 - Запись: [`code_module:todoc-adapters-filesystem-ignore`](../../records/code_modules/adapters-filesystem-ignore.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-paths-navigation`](../../records/capabilities/todoc-paths-navigation.json), спека — [paths-navigation](../../specs/paths-navigation/spec.md).
 - Используется в: [`todoc.adapters.filesystem.scanner`](../../code/adapters/filesystem-scanner.md), [`todoc.application.folder_config`](../../code/application/folder-config.md), [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.application.skills`](../../code/application/skills.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md), [`todoc.service`](../../code/root/service.md).
 - Тесты: `tests/unit/test_ignore_matcher.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

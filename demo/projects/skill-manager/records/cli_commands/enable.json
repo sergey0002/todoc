@@ -113,7 +113,7 @@
     "deprecated": false,
     "sha256": "sha256:3c7eee27cd966a91c83ebfe45f72025c134d9f82e312bdf8503766fbaa1961fc"
   },
-  "purpose": null,
+  "purpose": "Включить скил, правило или роль в профиле (предпросмотр первым).",
   "examples": [],
   "relations": []
 }

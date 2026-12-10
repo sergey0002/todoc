@@ -14,5 +14,20 @@
     ],
     "sha256": "sha256:df9a782b387f804895d22a5edec7337f0600551df1715f9265642bd4c2fd0c8c"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-context-planning-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-context-planning-002"
+      }
+    }
+  ]
 }

@@ -28,8 +28,12 @@
     ],
     "docstring": "Bounded, verified read of one skill (progressive disclosure)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Ограниченное проверенное чтение одного скила (прогрессивное раскрытие): тело `SKILL.md` под бюджет символов или диапазон строк.",
+  "invariants": [
+    "Хеш берётся первым, байты должны совпасть, а front matter — по-прежнему нести отсканированные `name` и `description`."
+  ],
+  "gotchas": [
+    "Неверный `--line-range` — `usage.invalid_line_range`; чтение роли, которой скил запрещён, — `roles.skill_not_allowed`."
+  ],
   "relations": []
 }

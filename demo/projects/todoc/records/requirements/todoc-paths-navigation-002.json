@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-paths-navigation-002",
+  "entity_type": "requirement",
+  "title": "req-002: исключён ли путь",
+  "capability": "capability:todoc-paths-navigation",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/paths-navigation/spec.md",
+  "source_anchor": "requirement-req-002-исключён-ли-путь",
+  "statement": "`ignore check PATH … | --stdin` SHALL для каждого пути сообщать `ignored`, источник (`.todocignore` с номером строки и шаблоном или `system` для `.todoc/` и `.git/`) и итог `ignored_count`; без путей — `usage.error`; запись в исключённый путь отклоняется `write.path_ignored`, а ссылка на исключённый файл вне скилов — предупреждение `markdown.link.target_ignored`.",
+  "acceptance": [
+    "test_ignore_check_explain_path_status_and_write_guard, test_links_to_ignored_files_silent_in_skills_and_warn_outside"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
+    }
+  ]
+}

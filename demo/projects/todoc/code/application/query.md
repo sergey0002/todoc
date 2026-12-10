@@ -4,7 +4,7 @@ title: "Модуль todoc.application.query"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -47,7 +47,7 @@ derived_from: ["projects/todoc/records/code_modules/application-query.json#/fact
 ## Связи
 
 - Запись: [`code_module:todoc-application-query`](../../records/code_modules/application-query.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md).
+- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md); [`capability:todoc-records-ops`](../../records/capabilities/todoc-records-ops.json), спека — [records-ops](../../specs/records-ops/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md), [`todoc.sdk.session`](../../code/sdk/session.md).
 - Тесты: `tests/unit/test_coverage_extra.py`, `tests/unit/test_coverage_final.py`, `tests/unit/test_entity_catalog_coverage.py`, `tests/unit/test_query.py`, `tests/unit/test_temporal.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

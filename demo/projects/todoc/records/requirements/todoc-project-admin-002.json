@@ -6,7 +6,7 @@
   "capability": "capability:todoc-project-admin",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/project-admin/spec.md",
   "source_anchor": "requirement-req-002-создание-проекта",
   "statement": "`project init SLUG [--title] [--description]` SHALL быть create-only: предпросмотр перечисляет `projects/<slug>/.config.json` и `HOME.md` с `plan_hash`, `--apply` пишет их одним событием журнала и публикует индекс; занятый слаг — `project.exists`, недопустимый — `project.invalid_slug`; смена раскладки плоского датасета требует `--allow-layout-switch` (иначе `project.layout_switch`, см. [projects req-007](../projects/spec.md)).",

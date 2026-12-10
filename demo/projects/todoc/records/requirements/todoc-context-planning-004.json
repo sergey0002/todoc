@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-context-planning-004",
+  "entity_type": "requirement",
+  "title": "req-004: чтение стейта",
+  "capability": "capability:todoc-context-planning",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/context-planning/spec.md",
+  "source_anchor": "requirement-req-004-чтение-стейта",
+  "statement": "`state get KEY` SHALL возвращать значение разрешённого ключа (`null`, если не задано), неизвестный ключ — `state.unknown_key` (exit 3); `state list [--prefix P]` перечисляет заданные переменные стейта датасета; файл стейта лежит вне DATA_ROOT, чтение датасет не меняет.",
+  "acceptance": [
+    "test_state_set_get_roundtrip, test_state_get_missing_returns_null, test_state_unknown_key_json_diagnostic, test_state_list_full_and_prefix, test_state_file_outside_dataset_root"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-context-planning"
+      }
+    }
+  ]
+}

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`priority` правила не из `must|should`.",
+  "fix": "Укажите `priority: must` или `priority: should`.",
   "relations": []
 }

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-identity-placement",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/identity-placement/spec.md",
   "source_anchor": "requirement-req-003-duplicate-of-и-упоминания-в-прозе",
   "statement": "`validate` SHALL разрешать `duplicate_of` (голый идентификатор или `[[вики-ссылка]]`) среди документов того же типа: документ со статусом `duplicate_status` без поля — `identity.duplicate_of_missing`, неразрешимая цель или ссылка на себя — `identity.duplicate_of_unresolved`; голое слово с префиксом типа в прозе без такого файла — `identity.mention_unresolved` (всегда warning); код, вики-ссылки и адреса ссылок не сканируются; у каждого кода `identity.*` — своя подсказка guidance.",

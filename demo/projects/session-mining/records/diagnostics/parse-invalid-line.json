@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Строка JSON Lines не является JSON (номер строки — в сообщении).",
+  "fix": "Исправьте или удалите эту строку.",
   "relations": []
 }

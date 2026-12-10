@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`config.json` рабочей папки не JSON-объект, или шаблон редактирования пуст или не компилируется.",
+  "fix": "Исправьте `config.json`; шаблон проверьте как регулярное выражение Python.",
   "relations": []
 }

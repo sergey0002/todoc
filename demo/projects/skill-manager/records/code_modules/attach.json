@@ -24,8 +24,14 @@
     ],
     "docstring": "Install a dispatcher package into a platform skills directory."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Установка пакета-диспетчера (для todoc — его скил-диспетчер) в папку скилов платформы `<to_dir>/<name>`: подстановки только в `SKILL.md`, остальные файлы — байт в байт.",
+  "invariants": [
+    "План чистый: `plan_attach` ничего не пишет; `apply_attach` перепроверяет каждую цель.",
+    "Скилы хранилища в платформу не монтируются — только переданный пакет."
+  ],
+  "gotchas": [
+    "Существующий файл обязан иметь хеш из плана (`write.hash_mismatch`); файл, появившийся между планом и записью, — `attach.exists`; обновление — только с `--force`.",
+    "Символическая ссылка в пакете — `access.outside_data_root`."
+  ],
   "relations": []
 }

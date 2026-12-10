@@ -24,8 +24,13 @@
     ],
     "docstring": "File transcripts: ``kilo-export`` (``kilo export <id>``), ``jsonl`` and ``md``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Драйвер файловых транскриптов: `kilo-export` (`kilo export <id>`), JSON Lines и Markdown; формат определяется или задаётся `--format`.",
+  "invariants": [
+    "Строки инструментов JSON Lines прикрепляются к предыдущему сообщению ассистента.",
+    "Идентификатор сессии не из Kilo — хеш содержимого."
+  ],
+  "gotchas": [
+    "Нераспознанный формат — `parse.format_unknown`; строка JSONL не JSON — `parse.invalid_line`; `kilo export` не JSON — `parse.invalid_json`; нечитаемый файл — `parse.unreadable`."
+  ],
   "relations": []
 }

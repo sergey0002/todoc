@@ -20,8 +20,10 @@
     ],
     "docstring": "Compact feed for an analysing model: priority selection under a token budget."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Компактная лента для анализирующей модели: приоритетный отбор шагов под бюджет токенов вместе с находками и метриками.",
+  "invariants": [
+    "Бюджет по умолчанию — 8000 токенов; всё, что попадает в ленту, проходит редактирование секретов."
+  ],
   "gotchas": [],
   "relations": []
 }

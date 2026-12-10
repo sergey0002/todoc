@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:1fb24c3d8203a31c4bde39e72415e168237c23ecc11fb323fcf39cd3b8fe7ac6"
   },
-  "purpose": null,
+  "purpose": "Показать тесты и фразы-триггеры скила с их диагностиками.",
   "examples": [],
   "relations": []
 }
