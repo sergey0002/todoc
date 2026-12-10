@@ -35,7 +35,7 @@ tags: [state, generated, counters]
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
 | Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 104 |
 | Команды CLI (листовые / верхнего уровня) | 110 / 38 |
-| Тесты (`pytest --collect-only`) | 3497 |
+| Тесты (`pytest --collect-only`) | 3498 |
 
 ## Контракты и инварианты
 

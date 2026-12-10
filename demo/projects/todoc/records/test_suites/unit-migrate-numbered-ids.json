@@ -5,9 +5,9 @@
   "title": "tests/unit/test_migrate_numbered_ids.py",
   "facts": {
     "path": "tests/unit/test_migrate_numbered_ids.py",
-    "test_count": 9,
+    "test_count": 10,
     "imports_internal": [],
-    "sha256": "sha256:84bedc0db9943291e316fa1134a368144b7757c577982bd1f3bd539f2299cc0d"
+    "sha256": "sha256:3889350144688214bb8061876bd88e22cd8a5f0fa3e44c30eae4e2e1790daec0"
   },
   "relations": []
 }
