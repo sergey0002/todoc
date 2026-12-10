@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-001-создание-и-правка-структуры",
   "statement": "`queues create --input-file F` SHALL без `--apply` показывать план с `plan_hash`, а с `--apply --if-hash` создавать запись `work_queue` ревизии 1; файл, которого нет или который не JSON-объект, — `queue.request_invalid`, `--preview` вместе с `--apply` — `usage.error`. `queues edit --id Q --input-file F` SHALL применять операции над структурой одной ревизией, сохраняя попытки, квитанции и гейты пройденных этапов; граф, невалидный после правки, отклоняется до записи.",

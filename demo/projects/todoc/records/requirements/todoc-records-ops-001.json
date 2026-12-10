@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-ops",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-ops/spec.md",
   "source_anchor": "requirement-req-001-чтение-записи",
   "statement": "`records read --id ID [--view V]` SHALL возвращать запись целиком (`data`), её путь и ссылки на источники; неизвестный вид представления — ошибка синтаксиса, противоречивые `--view` и `--record-view` — `view.conflict`, неизвестная запись — exit 3; заглушённая запись помечается, а не скрывается.",

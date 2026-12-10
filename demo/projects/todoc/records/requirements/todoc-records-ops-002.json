@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-ops",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-ops/spec.md",
   "source_anchor": "requirement-req-002-смена-только-статуса",
   "statement": "`records status --id ID` SHALL читать поле `status`, а с `--set S` (предпросмотр, затем `--apply --if-hash`) менять только его — остальные поля сохраняются по значению, ответ несёт `new_hash`; значение вне перечисления схемы типа — `records.status_not_allowed`, у типа без схемы допустимо любое значение; значение с пробелами по краям — `usage.error`; нет записи — `records.not_found`.",

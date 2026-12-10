@@ -6,7 +6,7 @@
   "capability": "capability:todoc-paths-navigation",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/paths-navigation/spec.md",
   "source_anchor": "requirement-req-003-кандидаты-папки-для-документа",
   "statement": "`docs suggest --query Q [--limit N] [--within P] [--dir-type T]` SHALL детерминированно (байт в байт) ранжировать папки по заголовкам, описаниям, тегам и псевдонимам: кандидаты не ниже порога `meta.threshold` (0.25) — в `items` со `score` и `reason` (точный псевдоним — «exact alias …»), остальные — в `discarded`; пустой запрос — `usage.error`; первым действием предлагается `explain-path` лучшего кандидата.",

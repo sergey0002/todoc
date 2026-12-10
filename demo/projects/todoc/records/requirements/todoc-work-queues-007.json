@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-007-запись-только-переходами-и-установка-типа",
   "statement": "Запись `work_queue` SHALL меняться только командами `queues`: `records edit`, `records status --set`, `records create` с типом `work_queue`, правка JSON через `docs` и смена `entity_type` отклоняются `queue.semantic_write_required` (чтение `records status` разрешено), подсказка ведёт к отмене через статус `cancelled` и к `queues history`. `queues types install` SHALL показывать план установки пакета типа (`already_installed: true` и пустые `next_actions`, если он уже есть); `--apply` без `--if-hash` — `usage.error`, устаревший хеш — `queue.plan_stale`; изменённый или частичный пакет не перезаписывается.",

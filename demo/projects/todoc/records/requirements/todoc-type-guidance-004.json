@@ -6,7 +6,7 @@
   "capability": "capability:todoc-type-guidance",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/type-guidance/spec.md",
   "source_anchor": "requirement-req-004-создание-типа",
   "statement": "`types create --kind K --id ID --description D` SHALL создавать дескриптор нового типа с шаблоном и четырьмя инструкциями CRUD (для `doc_type`: `type.json`, `template.md`, `prompts/{create,delete,edit,read}.md`) по схеме предпросмотр → `--apply --if-plan-hash`; идентификатор вне `snake_case` — `config.invalid_type_id`, занятый — `types.exists`, устаревший план — `write.hash_mismatch`.",

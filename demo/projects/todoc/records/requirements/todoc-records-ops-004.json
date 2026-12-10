@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-ops",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-ops/spec.md",
   "source_anchor": "requirement-req-004-агрегирование-метрики",
   "statement": "`records aggregate --metric M --entity-type T [--group-by F]` SHALL суммировать числовое поле, объявленное метрикой типа, по группам с единицами (`units`, `group_units`), формулой (`sum(M)`), инструкцией метрики (`prompt`), источниками (`incoming_ids`) и полнотой; необъявленная, нечисловая или бесконечная метрика — `query.unknown_metric`, разные единицы в одной группе — `query.unit_mismatch`, переполнение суммы — `query.aggregate_overflow`.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-authoring",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-authoring/spec.md",
   "source_anchor": "requirement-req-001-выбор-флоу",
   "statement": "`flows tree [--within P] [--query Q] [--for-type T]` SHALL перечислять агентные флоу с назначением (`description`), числом узлов, типами, к которым флоу относится (`for_types`), и признаком `enabled`; заглушённые скрыты без `--include-disabled` (`--disabled-only` — только они, оба флага вместе — `usage.error`); выборка детерминированно пагинируется.",

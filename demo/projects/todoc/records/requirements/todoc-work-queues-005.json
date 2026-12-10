@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-005-история-и-проверка-очереди",
   "statement": "`queues history --id Q [--step N]` SHALL перечислять события файла очереди (семантические переходы с `operation`, `request_id`, `attempt_id`) с пагинацией; курсор другой выборки — `cursor.invalid`. `queues validate --id Q` SHALL проверять структуру, инварианты и привязки: недостающая привязка — предупреждение `queue.binding_missing`, обязательство соответствия без проверяющего — предупреждение `queue.conformance_unverified` при `valid: true`; статус `verified` без проверяющего не присваивается, а `based_on` не означает соответствия шаблону.",

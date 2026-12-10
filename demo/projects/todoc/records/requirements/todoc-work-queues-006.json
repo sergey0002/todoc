@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-006-решение-по-инциденту",
   "statement": "`queues steps decide --queue Q --id STEP --input-file F` SHALL записывать решение по инциденту упавшего этапа — `route` (в обработчик-этап с входом `on_error`), `retry` или `stop` — с причиной и исполнителем в журнале решений инцидента: `route` без цели или с целью не-обработчиком — `queue.request_invalid`, уже использованный обработчик — `queue.handler_unavailable`, решение до завершения назначенного обработчика — `queue.precondition_failed`, решение не человеком по инциденту `awaiting_user` или остановленному — `queue.human_required`, в паузе или по решённому инциденту — `queue.transition_invalid`, инцидент другого этапа — `queue.not_found`; пока инцидент ждёт человека, `queues next` отвечает `awaiting_user`.",

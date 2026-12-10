@@ -6,7 +6,7 @@
   "capability": "capability:todoc-context-planning",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/context-planning/spec.md",
   "source_anchor": "requirement-req-004-чтение-стейта",
   "statement": "`state get KEY` SHALL возвращать значение разрешённого ключа (`null`, если не задано), неизвестный ключ — `state.unknown_key` (exit 3); `state list [--prefix P]` перечисляет заданные переменные стейта датасета; файл стейта лежит вне DATA_ROOT, чтение датасет не меняет.",

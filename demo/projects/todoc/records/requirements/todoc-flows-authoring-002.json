@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-authoring",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-authoring/spec.md",
   "source_anchor": "requirement-req-002-обход-дерева-решений",
   "statement": "`docs flow walk --id F [--at NODE] [--all-paths]` SHALL без записи проходить дерево решений `flow` или `agent_flow`: по умолчанию — путь по ветвям минимального приоритета до терминала, `--at` — от узла, `--all-paths` — пути до каждого терминала; цикл разрывается; неизвестный флоу — ошибка валидации (exit 3); следующим действием предлагается `docs flow render`.",

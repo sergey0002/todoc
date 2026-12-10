@@ -6,7 +6,7 @@
   "capability": "capability:todoc-work-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/work-queues/spec.md",
   "source_anchor": "requirement-req-002-чтение-очереди-и-этапов",
   "statement": "`queues list` SHALL перечислять очереди со статусом, ревизией и счётчиками этапов, фильтровать по `--status`, `--actor` (исполнитель этапа или попытки) и `--within`, а битую очередь показывать строкой с `invalid: queue.schema_invalid`, не роняя список; `queues read --id Q` — сводку с `--fields`/`--exclude-fields` и `--budget` (обрезанные поля — в `truncated_fields`, `complete: false`); неизвестное поле — `fields.unknown`, неизвестная очередь или этап — `queue.not_found` (exit 3); `queues steps list|read` и `steps status` без `--set` — этапы с вычисленным статусом, блокерами, попытками и инцидентами. Курсор коллекции привязан к снимку источника.",

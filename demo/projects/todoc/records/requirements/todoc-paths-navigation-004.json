@@ -6,7 +6,7 @@
   "capability": "capability:todoc-paths-navigation",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/paths-navigation/spec.md",
   "source_anchor": "requirement-req-004-дерево-нужных-типов",
   "statement": "`tree [--within P] [--doc-type|--dir-type|--entity-type T …] [--tag-in|--tag-all G] [--lineage-for P] [--max-depth N] [--limit N]` SHALL строить дерево только из папок и файлов нужных типов, схлопывая промежуточные папки (`skipped_dirs`) и объединяя фильтры документов и записей; `--lineage-for` показывает цепочку предков; архив скрыт без `--scope archive|all` (`--within archive` без него — `usage.scope_conflict`); курсор не переносится на другую выборку; неполный скан — отказ `file.unreadable` с `complete: false`.",
