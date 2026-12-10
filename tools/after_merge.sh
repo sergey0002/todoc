@@ -38,7 +38,9 @@ projects="$(cd demo/projects && ls -d */ | tr -d / | paste -sd '|' -)"
 
 "$PY" tools/gen_code_docs.py all --no-sync
 "$PY" tools/gen_kilo_agents.py
-"$PY" -m todoc --root demo sync --projects "$projects" --apply --output json > /dev/null
+# `--allow-derived`: git itself has just rewritten generated views (counters, -merge copies); they are
+# rebuilt right below, so `docs.derived_edited_directly` is expected here and must not stop the script.
+"$PY" -m todoc --root demo sync --projects "$projects" --apply --allow-derived --output json > /dev/null
 # Counters read the index, so they go after `sync`; twice — the page counts itself.
 "$PY" tools/gen_code_docs.py counters > /dev/null
 "$PY" tools/gen_code_docs.py counters > /dev/null

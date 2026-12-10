@@ -162,7 +162,7 @@ BUG-112 как дубликат.
 «короткий max+1, уступает ветка»: при параллельной работе он сталкивается почти на каждом слиянии.
 Решение владельца — **идентификатор-слаг без номера**, со всеми старыми номерами в `legacy_id`:
 [ADR про слаг](../../adr/adr-slug-identity.md). План —
-[слаг вместо номера](../../plan/slug-ids-instead-of-numbers.md); в нём же якоря для пунктов внутри
+[слаг вместо номера](../../archive/plan/slug-ids-instead-of-numbers.md); в нём же якоря для пунктов внутри
 документов и пересборка сгенерированных файлов после слияния. По файлам посчитано: в датасете
 остаются две старые пары с одним номером — BUG-034 и BUG-035 (задача 5 плана).
 - 2026-12-10 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-parallel-branches-collide-bug-numbers) → `fixed` (identity.duplicate errors=2; dedupe ranks the pair first; merge-duplicate --apply exit=0 glued=True); перенесён в `bugs/archive/` (`--close-fixed --apply`).

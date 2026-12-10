@@ -137,7 +137,8 @@ HISTORICAL: tuple[str, ...] = (r"перенумер", r"renumber", r"merged from
 
 #: Files about the numbering itself: their numbers are the subject, only paths change.
 KEEP_NUMBERS: tuple[str, ...] = (
-    _T + "plan/slug-ids-instead-of-numbers.md", _T + "adr/adr-slug-identity.md",
+    _T + "plan/slug-ids-instead-of-numbers.md", _T + "archive/plan/slug-ids-instead-of-numbers.md",
+    _T + "adr/adr-slug-identity.md",
     _T + "bugs/bug-125-parallel-branches-collide-bug-numbers.md",
     _T + "bugs/bug-parallel-branches-collide-bug-numbers.md",  # the same report after the rename
     _T + "bugs/archive/bug-parallel-branches-collide-bug-numbers.md")  # … and after closing (задача 15)
@@ -428,8 +429,18 @@ class Rewriter:
             return True
         return False
 
+    def _stem(self, match: re.Match[str], line: str) -> str:
+        """New name of an old stem; kept when its line already names the new one (a rename record "old → new").
+
+        Makes a catch-up on an already migrated tree a no-op: the §8 log of a migration lists old paths
+        next to their new names on purpose.
+        """
+        old = match.group("stem")
+        new = self.stems[old]
+        return old if new != old and new in line.replace(old, "") else new
+
     def _stems_only(self, line: str) -> str:
-        return self.pattern.sub(lambda m: self.stems[m.group("stem")] if m.group("stem") else m.group(0), line)
+        return self.pattern.sub(lambda m: self._stem(m, line) if m.group("stem") else m.group(0), line)
 
     def _line(self, rel: str, lineno: int, line: str, context: str, own_id: str | None) -> str:
         bare_spans: list[tuple[int, int]] = []
@@ -439,7 +450,7 @@ class Rewriter:
 
         def replace(match: re.Match[str]) -> str:
             if match.group("stem"):
-                return self.stems[match.group("stem")]
+                return self._stem(match, line)
             ids, consumed = self.expand(rel, lineno, match, line)
             if ids is None:
                 return match.group(0)

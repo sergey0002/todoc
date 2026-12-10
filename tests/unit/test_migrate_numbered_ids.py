@@ -216,3 +216,24 @@ def test_catch_up_then_merge_without_rename_conflicts(tmp_path):
     delta = _read(root, f"{BUGS}/bug-delta-thing.md")
     assert "legacy_id: BUG-150" in delta and "Похож на [[bug-alpha-thing]]." in delta
     assert "<<<<<<<" not in _read(root, "demo/projects/todoc/plan/p.md")
+
+
+def test_catch_up_keeps_rename_records_and_is_idempotent(tmp_path):
+    """A line naming the old stem next to its new name is a rename record: catch-up leaves it (rehearsal 2026-12-10)."""
+    root = _tree(tmp_path)
+    table = tmp_path / "id-migration.csv"
+    table.write_text("legacy_id,new_id,path,project,status,legacy_path\n"
+                     "BUG-128,bug-alpha-renamed,projects/todoc/bugs/bug-alpha-renamed.md,todoc,open,"
+                     "projects/todoc/bugs/bug-128-alpha-thing.md\n", encoding="utf-8")
+    log = "demo/projects/todoc/plan/log.md"
+    (root / log).write_text("# Log\n\nПереименовано: `bug-128-alpha-thing.md` → `bug-alpha-renamed.md`.\n"
+                            "Ссылка: [old](../bugs/bug-128-alpha-thing.md)\n", encoding="utf-8")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "log")
+    assert mig.main(["--repo", str(root), "--catch-up", "--mapping", str(table), "--apply"]) == 0
+    text = _read(root, log)
+    assert "`bug-128-alpha-thing.md` → `bug-alpha-renamed.md`" in text
+    assert "(../bugs/bug-alpha-renamed.md)" in text
+    snapshot = {p: p.read_bytes() for p in root.rglob("*") if p.is_file() and ".git" not in p.parts}
+    assert mig.main(["--repo", str(root), "--catch-up", "--mapping", str(table), "--apply"]) == 0
+    assert {p: p.read_bytes() for p in root.rglob("*") if p.is_file() and ".git" not in p.parts} == snapshot
