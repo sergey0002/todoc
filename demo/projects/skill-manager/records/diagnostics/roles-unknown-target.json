@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В `targets` роли цель, которую пакет не знает (предупреждение).",
+  "fix": "Используйте известные цели (`claude`, `opencode`, `kilo`).",
   "relations": []
 }

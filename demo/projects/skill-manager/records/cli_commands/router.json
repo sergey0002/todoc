@@ -67,7 +67,7 @@
     "deprecated": false,
     "sha256": "sha256:5ac646885ea1a61f9103fc8b1e67e8b1e29a42be8f49c74b86787c8dddc9ddbd"
   },
-  "purpose": null,
+  "purpose": "Прямые дети раздела: сначала разделы, затем скилы, только описания.",
   "examples": [],
   "relations": []
 }

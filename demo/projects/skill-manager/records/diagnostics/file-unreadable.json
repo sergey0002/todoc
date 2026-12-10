@@ -19,7 +19,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Исходный файл не декодируется как UTF-8 (например, `SKILL.md` пакета или файл индекса).",
+  "fix": "Пересохраните файл в UTF-8.",
   "relations": []
 }

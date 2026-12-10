@@ -4,7 +4,7 @@ title: "Справочник диагностик session-mining"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -21,85 +21,85 @@ tags: [reference, generated]
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `config.invalid` | — | — | — |
+| `config.invalid` | — | `config.json` рабочей папки не JSON-объект, или шаблон редактирования пуст или не компилируется. | Исправьте `config.json`; шаблон проверьте как регулярное выражение Python. |
 
 ## driver
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `driver.find_unsupported` | — | — | — |
-| `driver.store_unknown` | — | — | — |
-| `driver.unavailable` | — | — | — |
-| `driver.unknown` | — | — | — |
+| `driver.find_unsupported` | — | `find` с драйвером без хранилища (`file`, `stdin`). | Используйте `--driver kilo` или ищите по файлам обычным поиском. |
+| `driver.store_unknown` | — | В хранилище харнесса нет ожидаемых таблиц или колонок (другая версия схемы). | Проверьте версию харнесса через `drivers`; сообщите о новой схеме. |
+| `driver.unavailable` | — | Файл хранилища харнесса не существует по разрешённому пути. | Задайте путь в `config.json` (`drivers.kilo.db`) или `$KILO_DB`. |
+| `driver.unknown` | — | Неизвестное имя драйвера. | Используйте `kilo`, `file` или `stdin` (список — `drivers`). |
 
 ## marker
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `marker.duplicate_session` | — | — | — |
-| `marker.invalid` | — | — | — |
-| `marker.nesting` | — | — | — |
-| `marker.no_session` | — | — | — |
-| `marker.unbalanced` | — | — | — |
-| `marker.unclosed` | — | — | — |
+| `marker.duplicate_session` | — | Второй маркер сессии в одном транскрипте. | Оставьте один `#session-<id>#` в начале сессии. |
+| `marker.invalid` | — | Строка похожа на маркер, но не соответствует грамматике. | Исправьте строку по протоколу или экранируйте её `\#`. |
+| `marker.nesting` | — | Закрывающий маркер поверх открытого вложенного скила. | Закройте вложенный скил раньше внешнего. |
+| `marker.no_session` | — | В транскрипте нет маркера сессии (предупреждение). | Напечатайте `marker new-session` и вставьте строку в первый ответ. |
+| `marker.unbalanced` | — | Закрывающий маркер без открывающего. | Добавьте `#skill-<name>#` перед ним или уберите лишний. |
+| `marker.unclosed` | — | Скил открыт и так и не закрыт. | Добавьте `#/skill-<name>#` в конце работы со скилом. |
 
 ## parse
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `parse.format_unknown` | — | — | — |
-| `parse.invalid_json` | — | — | — |
-| `parse.invalid_line` | — | — | — |
-| `parse.unreadable` | — | — | — |
+| `parse.format_unknown` | — | Формат транскрипта не распознан автоматически. | Укажите `--format kilo-export\|jsonl\|md`. |
+| `parse.invalid_json` | — | Файл `kilo export` не является JSON. | Повторите экспорт `kilo export <id>` и передайте файл целиком. |
+| `parse.invalid_line` | — | Строка JSON Lines не является JSON (номер строки — в сообщении). | Исправьте или удалите эту строку. |
+| `parse.unreadable` | — | Файл транскрипта не читается (права или кодировка). | Проверьте путь, права и кодировку UTF-8. |
 
 ## plan
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `plan.hash_mismatch` | — | — | — |
+| `plan.hash_mismatch` | — | План изменился после предпросмотра. | Повторите предпросмотр и передайте новый `plan_hash` в `--if-hash`. |
 
 ## segment
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `segment.not_found` | — | — | — |
-| `segment.not_successful` | — | — | — |
+| `segment.not_found` | — | Сегмента с таким номером нет. | Посмотрите номера через `segments <key>`. |
+| `segment.not_successful` | — | Скил можно набросать только из сегмента с вердиктом `success`. | Выберите успешный сегмент в `segments <key>`. |
 
 ## session
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `session.not_found` | — | — | — |
-| `session.not_parsed` | — | — | — |
+| `session.not_found` | — | В хранилище нет сессии с таким идентификатором. | Найдите идентификатор через `find`. |
+| `session.not_parsed` | — | Анализ сессии, которая ещё не разобрана в `out/`. | Сначала выполните `parse` и используйте напечатанный ключ. |
 
 ## skill
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `skill.exists` | — | — | — |
-| `skill.invalid_description` | — | — | — |
-| `skill.invalid_name` | — | — | — |
-| `skill.section_ambiguous` | — | — | — |
-| `skill.section_invalid` | — | — | — |
+| `skill.exists` | — | Скил с таким именем уже есть в рабочей папке. | Выберите другое `--name` или правьте существующий скил. |
+| `skill.invalid_description` | — | Описание пустое или длиннее лимита. | Дайте одно предложение «что делает; Use when …» в пределах лимита. |
+| `skill.invalid_name` | — | Имя скила не из строчных латинских букв, цифр и дефисов. | Переименуйте, например `fix-failing-test`. |
+| `skill.section_ambiguous` | — | `--section auto` не нашёл кандидата или нашёл равных (`details.candidates`). | Укажите раздел явно `--section <раздел>`. |
+| `skill.section_invalid` | — | Раздел пустой, содержит `..` или равен `_system`. | Укажите обычный раздел внутри `skills/`. |
 
 ## skills
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `skills.index_stale` | — | — | — |
+| `skills.index_stale` | — | `index.md` рабочей папки расходится со скилами. | Выполните `session-mining index`. |
 
 ## usage
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `usage.if_hash_required` | — | — | — |
-| `usage.source` | — | — | — |
+| `usage.if_hash_required` | — | `--apply` без `--if-hash`. | Сначала предпросмотр, затем `--apply --if-hash <plan_hash>`. |
+| `usage.source` | — | `parse` или `marker validate` получили не ровно один источник. | Передайте одно из: `--driver` с `--session`, `--file`, `--stdin` (для `marker validate` — файл или `--stdin`). |
 
 ## workspace
 
 | Код | Подсказка | Причина | Исправление |
 |---|---|---|---|
-| `workspace.exists` | — | — | — |
-| `workspace.missing` | — | — | — |
-| `workspace.out_not_ignored` | — | — | — |
-| `workspace.protocol_missing` | — | — | — |
+| `workspace.exists` | — | Цель `init` существует и не пуста. | Выберите пустую или новую папку. |
+| `workspace.missing` | — | По разрешённому пути нет рабочей папки. | Создайте её `init` или укажите `--workspace` / `$SESSION_MINING_HOME`. |
+| `workspace.out_not_ignored` | — | `.gitignore` рабочей папки не игнорирует `out/` (предупреждение). | Добавьте строку `out/` в `.gitignore`. |
+| `workspace.protocol_missing` | — | Нет файла протокола разметки `skills/_system/context-mining/references/marking-protocol.md`. | Восстановите файл из git или скопируйте его из свежей папки, созданной `init`. |

@@ -19,7 +19,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Скил (или пакет диспетчера) не найден по имени или пути.",
+  "fix": "Проверьте имя через `tree`/`router` или путь пакета.",
   "relations": []
 }

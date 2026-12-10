@@ -50,8 +50,14 @@
     ],
     "docstring": "``session-mining`` command line: a JSON envelope ``{ok, command, result, diagnostics}`` on stdout."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "CLI `session-mining`: каждая команда печатает JSON-конверт `{ok, command, result, diagnostics}` (или читаемый вид с `--text`) и переводит `MiningError` в код выхода.",
+  "invariants": [
+    "Коды выхода: 0 успех, 1 операция, 2 синтаксис, 3 валидация (или диагностики с ошибками), 4 доступ, 5 конфликт.",
+    "Пишущие команды (`init`, `skill draft`) без `--apply` печатают план с `plan_hash`; `--apply` без `--if-hash` — `usage.if_hash_required`."
+  ],
+  "gotchas": [
+    "`parse` и `marker validate` требуют ровно один источник (`usage.source`).",
+    "Анализ (`stats`, `findings`, `feed`, `segments`) работает только по разобранной сессии: сначала `parse` (`session.not_parsed`)."
+  ],
   "relations": []
 }

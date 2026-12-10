@@ -17,8 +17,10 @@
     ],
     "docstring": "Path boundary helpers."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Проверка границы путей: `within` — путь после разрешения символических ссылок лежит внутри корня.",
+  "invariants": [
+    "Ссылки разрешаются до сравнения, поэтому символическая ссылка наружу корня не проходит."
+  ],
   "gotchas": [],
   "relations": []
 }

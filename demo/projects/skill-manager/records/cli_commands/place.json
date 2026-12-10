@@ -55,7 +55,7 @@
     "deprecated": false,
     "sha256": "sha256:b2ec390004ad8531a291889c6a9eed43e66974d47b7050c8ab5ccfd4d19f9c31"
   },
-  "purpose": null,
+  "purpose": "Предложить разделы для нового скила по имени и описанию.",
   "examples": [],
   "relations": []
 }

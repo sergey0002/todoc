@@ -34,8 +34,12 @@
     ],
     "docstring": "Vault validation: scanner findings, duplicate names, a stale derived index; SARIF export."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Валидация хранилища: находки сканера, дубликаты имён, роли и правила, устаревший производный индекс; экспорт в SARIF и формат agnix.",
+  "invariants": [
+    "Файл с маркерами `AGENTS.md` сравнивается по блоку, любой другой индекс — целиком с `render_index`."
+  ],
+  "gotchas": [
+    "Расхождение индекса — `skills.index_stale` с командой пересборки в подсказке."
+  ],
   "relations": []
 }

@@ -28,8 +28,11 @@
     ],
     "docstring": "Slice, cascade and text tree of a vault."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Срез, каскад и текстовое дерево хранилища: `within`, заглушение и `query` отдельно от глубины.",
+  "invariants": [
+    "Глубина ограничивает только печатаемые строки скилов; разделы глубже сворачиваются с каскадным счётчиком.",
+    "`router` (API) и `fold_sections` (дерево CLI) — один каскад: для узла дают одинаковых детей с одинаковыми счётчиками."
+  ],
   "gotchas": [],
   "relations": []
 }

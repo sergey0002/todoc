@@ -22,8 +22,11 @@
     ],
     "docstring": "Front matter parsers for ``SKILL.md``."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Парсеры front matter `SKILL.md`: `parse_yaml_lite` повторяет семантику YAML-lite хоста, `parse_front_matter` — автономный парсер по умолчанию с блочными скалярами, списками и картами одного уровня.",
+  "invariants": [
+    "Текст без открывающей или закрывающей строки `---` не имеет front matter и даёт `{}`.",
+    "У YAML-lite числа остаются строками, строки без двоеточия пропускаются, последний дубликат ключа выигрывает; тесты паритета гоняют сканер с этим парсером."
+  ],
   "gotchas": [],
   "relations": []
 }

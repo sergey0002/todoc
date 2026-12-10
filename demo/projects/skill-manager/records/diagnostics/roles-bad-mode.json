@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`mode` роли не из допустимых (`primary`, `subagent`).",
+  "fix": "Укажите `mode: primary` или `mode: subagent`.",
   "relations": []
 }

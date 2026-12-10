@@ -637,8 +637,8 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Демо в раскладке `projects/`; `validate --all` = 0; `linkcheck` = 0; `stale` = 0.
 - [x] `gen_code_docs.py --check` = 0; `gen_code_docs.py coverage --project todoc` = 0 без `--allow`
   (скоуп критерия 2 — `src/todoc`; проверено 2026-12-10, §8).
-- [ ] `gen_code_docs.py coverage` без `--project` = 0 — пробелы пакетов `skill-manager` и
-  `session-mining`; входит ли их документирование в этот план — решение владельца (§8, 2026-12-07).
+- [x] `gen_code_docs.py coverage` без `--project` = 0 — пробелы пакетов `skill-manager` и
+  `session-mining` закрыты (владелец включил их в план 2026-12-10; проверено 2026-12-10, §8).
 - [x] Полный pytest, включая `tests/docs/test_doc_examples.py`; `coverage report --fail-under=100`.
 - [x] Карта §4.6: 78/78 файлов со статусом.
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
@@ -906,3 +906,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   размещение, `docs dedupe`, `docs merge-duplicate`). Сценарии проверены вживую на копии `demo`;
   записи `capability`/`requirement` (`proposed`), рёбра `verifies` от 15 наборов тестов,
   `implements` от 6 модулей. Статус — `draft` до ревью владельцем.
+- 2026-12-10 — владелец: «1 да 2 да 3 да доделай». (1) Спеки `changes`, `project-admin`,
+  `identity-placement` — `active` (`docs status --set active`), их 15 требований — `active`;
+  пометки «черновик» сняты в `HOME.md` и arc42. (2) Пакеты задокументированы: авторские поля
+  записей заполнены — skill-manager 30 модулей (`responsibility`/`invariants`/`gotchas`),
+  23 команды (`purpose`), 66 кодов (`cause`/`fix`); session-mining 21, 13 и 32; рецепты
+  `projects/skill-manager/user/howto/vault-workflow.md` и
+  `projects/session-mining/user/howto/mining-workflow.md` называют каждую команду (сценарии
+  прогнаны вживую на временном хранилище и рабочей папке); справочники перегенерированы.
+  `gen_code_docs.py coverage` без `--project` — 0 по всем трём проектам, `validate --all` — 0.

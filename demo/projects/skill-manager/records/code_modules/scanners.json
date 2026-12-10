@@ -26,8 +26,13 @@
     ],
     "docstring": "External security scanners: a signal in the install plan, not a gate of trust."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Внешние сканеры безопасности (SARIF 2.1.0) по списку профиля: сигнал в плане установки, а не гейт доверия.",
+  "invariants": [
+    "Сканеры запускаются, только если профиль их называет; серьёзность — из `properties.severity`, затем `security-severity`, затем `level`.",
+    "Сканер, который не стартовал, упал по таймауту или выдал не SARIF, — результат `failed`, а не исключение."
+  ],
+  "gotchas": [
+    "Блокирует установку только `--fail-on`: находки не ниже порога — `skills.scan_blocked`; сбой сканера — предупреждение `skills.scan_failed`."
+  ],
   "relations": []
 }

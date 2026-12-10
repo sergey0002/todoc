@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:d7a400235fb84a6e04a2fed3a3bd46a0c1cc9619943c866e99ac0ec34e6d2cce"
   },
-  "purpose": null,
+  "purpose": "Посчитать метрики по уровням: сессия, ходы, скилы.",
   "examples": [],
   "relations": []
 }

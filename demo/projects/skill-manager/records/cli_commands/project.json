@@ -84,7 +84,7 @@
     "deprecated": false,
     "sha256": "sha256:f864dd0ed7233c3c0b5fe27fab676b9049fd498b046f050394e6a357f1ed4891"
   },
-  "purpose": null,
+  "purpose": "Смонтировать скилы и агентов ролей в харнессы по профилю (предпросмотр первым).",
   "examples": [],
   "relations": []
 }

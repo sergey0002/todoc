@@ -116,7 +116,7 @@
     "deprecated": false,
     "sha256": "sha256:1c11261341b3c7251738e5fbff8790fd85b75ecd4d2e2d5a755331b03bc51208"
   },
-  "purpose": null,
+  "purpose": "Набросать `skills/<section>/<name>/SKILL.md` из успешного сегмента (предпросмотр первым).",
   "examples": [],
   "relations": []
 }

@@ -31,8 +31,13 @@
     ],
     "docstring": "Live vault scanner and cross-file checks."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Живой сканер хранилища и проверки между файлами: папка с `SKILL.md` — скил, любая другая — раздел; проверки по стандарту Agent Skills.",
+  "invariants": [
+    "Неизвестные ключи front matter игнорируются: пакет не единственный читатель скила.",
+    "Сообщения и исправления совпадают с хост-сканером слово в слово; служебные папки `.skill-manager/` пропускаются до предиката игнора."
+  ],
+  "gotchas": [
+    "Дубликат имени виден только между файлами — `check_duplicates` (`skills.duplicate_name`); имя считается без префикса заглушения `!`."
+  ],
   "relations": []
 }

@@ -68,7 +68,7 @@
     "deprecated": false,
     "sha256": "sha256:8568a7568d876279c886b069654157fd9fe6f548e16f5a8da8bd4ad615d94af6"
   },
-  "purpose": null,
+  "purpose": "Сделать `SKILL@LABEL` вариантом, который монтирует `project` (`main` — папка хранилища).",
   "examples": [],
   "relations": []
 }

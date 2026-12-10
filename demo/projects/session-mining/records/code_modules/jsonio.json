@@ -22,8 +22,10 @@
     ],
     "docstring": "Deterministic JSON and text helpers: same input, same bytes."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Детерминированные помощники JSON и текста: тот же вход — те же байты.",
+  "invariants": [
+    "Канонический JSON с сортировкой ключей и завершающим переводом строки; JSON Lines тоже с сортировкой."
+  ],
   "gotchas": [],
   "relations": []
 }

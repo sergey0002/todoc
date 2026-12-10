@@ -16,7 +16,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Варианта `SKILL@LABEL` нет.",
+  "fix": "Проверьте через `variant list`.",
   "relations": []
 }

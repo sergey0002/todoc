@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:ccc0a23a308eadfba8bcdd70604bdc7ac573e50b38202c4099668adcc13a5525"
   },
-  "purpose": null,
+  "purpose": "Прочитать одно правило: поля и текст.",
   "examples": [],
   "relations": []
 }

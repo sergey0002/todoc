@@ -18,8 +18,12 @@
     ],
     "docstring": "Lenient reader of JSON with comments (``.jsonc``): harness configs such as ``kilo.jsonc``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Снисходительное чтение JSON с комментариями (`.jsonc`) — конфиги харнессов вроде `kilo.jsonc`.",
+  "invariants": [
+    "Комментарии `//` и `/* */` вне строк и висячие запятые выбрасываются до `json.loads`."
+  ],
+  "gotchas": [
+    "Запись — обычный `json.dumps`: комментарии при перезаписи теряются, вызывающий код обязан предупредить об этом до записи."
+  ],
   "relations": []
 }

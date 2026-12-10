@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В файле индекса нет маркеров skill-manager или они в неверном порядке.",
+  "fix": "Верните пару маркеров BEGIN/END или удалите блок и постройте заново.",
   "relations": []
 }

@@ -21,8 +21,13 @@
     ],
     "docstring": "Marking protocol: boundary markers written by the agent as plain lines of its reply."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Протокол разметки: строки-маркеры ответа агента `#session-<id>#`, `#skill-<name>#` … `#/skill-<name>#`, `#rules-<path>#`; сканирование и проверка последовательности.",
+  "invariants": [
+    "Маркер стоит на отдельной строке с первой колонки; строки в блоках кода, цитатах и экранированные `\\#…#` не считаются.",
+    "Маркер сессии — ровно один, скилы сбалансированы и правильно вложены."
+  ],
+  "gotchas": [
+    "Нет маркера сессии — только предупреждение `marker.no_session`; остальные нарушения (`marker.unbalanced`, `marker.nesting`, `marker.unclosed`, `marker.duplicate_session`, `marker.invalid`) — ошибки."
+  ],
   "relations": []
 }

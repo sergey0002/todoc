@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:6c4d867effa1cbcda5f95cf276805e0e0ae6a2e932d9df7e246bc0bb2ee239c9"
   },
-  "purpose": null,
+  "purpose": "Сухой прогон обновления установленных скилов против lock: что изменилось локально и в источнике.",
   "examples": [],
   "relations": []
 }

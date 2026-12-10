@@ -17,8 +17,10 @@
     "test_files": [],
     "docstring": "The driver protocol and the raw session shape shared by all drivers."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Протокол драйвера и форма «сырой» сессии, общие для всех драйверов: сообщения с частями `text`, `tool`, `compaction`, `subtask`, `patch` и дочерние сессии.",
+  "invariants": [
+    "Сырая сессия — простые JSON-совместимые данные; статус инструмента `ok|error|unknown`, без догадок."
+  ],
   "gotchas": [],
   "relations": []
 }

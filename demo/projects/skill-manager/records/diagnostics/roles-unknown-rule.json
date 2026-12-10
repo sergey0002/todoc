@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Роль ссылается на правило, которого нет в хранилище (предупреждение).",
+  "fix": "Создайте правило `rules/<name>/RULE.md` или уберите имя из `rules` роли.",
   "relations": []
 }

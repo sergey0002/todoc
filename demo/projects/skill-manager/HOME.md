@@ -4,7 +4,7 @@ title: "skill-manager: управление хранилищем Agent Skills"
 doc_type: moc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [moc, skill-manager, скилы, пакет]
 ---
 
@@ -29,6 +29,10 @@ harness-ы, роли, правила, оценки (evals), сканеры и li
 - Ресёрч `.research/skill-management-validation-testing-landscape.md` — механизмы управления,
   валидации и тестирования скилов в средах агентов.
 
+## Как пользоваться
+
+- [Рецепт: работа с хранилищем скилов](user/howto/vault-workflow.md) — работа с хранилищем: установка, поиск, проверка, роли и правила, проекция в харнессы, варианты и оценки.
+
 ## Исходники и справка
 
 README, AGENTS и CHANGELOG пакета — `packages/skill-manager/`. Сгенерированный справочник
@@ -39,5 +43,5 @@ README, AGENTS и CHANGELOG пакета — `packages/skill-manager/`. Сген
 - [конфигурация](references/config.md).
 
 Факты кода — записи `records/cli_commands/`, `records/diagnostics/`, `records/code_modules/`,
-`records/config_options/`, `records/test_suites/`; авторские поля (`purpose`, `cause`/`fix`,
-`responsibility`) заполняются по мере документирования.
+`records/config_options/`, `records/test_suites/`; авторские поля (`purpose` команд,
+`cause`/`fix` кодов, `responsibility`/`invariants`/`gotchas` модулей) заполнены (2026-12-10).

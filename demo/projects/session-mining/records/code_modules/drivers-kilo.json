@@ -24,8 +24,14 @@
     ],
     "docstring": "Kilo Code driver: the local SQLite store ``kilo.db`` (tables ``session``, ``message``, ``part``)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Драйвер Kilo Code: локальное SQLite-хранилище `kilo.db` (таблицы `session`, `message`, `part`) и та же форма сообщений из `kilo export`.",
+  "invariants": [
+    "Хранилище открывается только для чтения на месте (`mode=ro` и `PRAGMA query_only`): работающий Kilo не мешается, оригинал не пишется.",
+    "Путь: `drivers.kilo.db` конфига, иначе `$KILO_DB`, иначе `$XDG_DATA_HOME/kilo/kilo.db`."
+  ],
+  "gotchas": [
+    "WAL-хранилище без читаемого `-shm` копируется во временную папку перед открытием.",
+    "Нет файла — `driver.unavailable`; нет ожидаемых таблиц или колонок — `driver.store_unknown`; нет сессии — `session.not_found`."
+  ],
   "relations": []
 }

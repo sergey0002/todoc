@@ -22,8 +22,11 @@
     ],
     "docstring": "Deterministic section candidates for a new skill."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Детерминированные кандидаты раздела для нового скила по пересечению слов имени и описания с метаданными разделов.",
+  "invariants": [
+    "Пакет не угадывает: ранжирует разделы и говорит, когда выбор неоднозначен; раздел выбирает агент или пользователь.",
+    "Вес: 3 × совпадения с `aliases`/`tags`, 2 × с `title`, 1 × с `description` и именами скилов раздела."
+  ],
   "gotchas": [],
   "relations": []
 }

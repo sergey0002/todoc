@@ -18,8 +18,10 @@
     ],
     "docstring": "Hashes shared with the host: content hash of a file and canonical hash of a plan."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Хеши, общие с хостом: `sha256:<hex>` содержимого файла и канонический хеш плана.",
+  "invariants": [
+    "Хеш плана — голый hex sha256 от `json.dumps(payload, sort_keys=True)`: та же формула, что у хоста, поэтому `plan_hash` сравним между ними."
+  ],
   "gotchas": [],
   "relations": []
 }

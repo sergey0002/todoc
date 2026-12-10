@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--section auto` не нашёл кандидата или нашёл равных (`details.candidates`).",
+  "fix": "Укажите раздел явно `--section <раздел>`.",
   "relations": []
 }

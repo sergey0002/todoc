@@ -4,7 +4,7 @@ title: "Справочник CLI session-mining"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -19,6 +19,8 @@ tags: [reference, generated]
 
 ## `session-mining check`
 
+**Назначение:** Проверить рабочую папку: скилы (строго), свежесть индекса, наличие протокола, игнор `out/`.
+
 Workspace check: skills (strict), index freshness, protocol, ignored out/.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -29,6 +31,8 @@ Workspace check: skills (strict), index freshness, protocol, ignored out/.
 
 ## `session-mining drivers`
 
+**Назначение:** Показать драйверы: доступность, версию хранилища и число сессий.
+
 Drivers: availability, store version and number of sessions.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -38,6 +42,8 @@ Drivers: availability, store version and number of sessions.
 Запись: `cli_command:session-mining-drivers`.
 
 ## `session-mining feed`
+
+**Назначение:** Собрать компактную ленту сессии для анализирующей модели в `out/<session>/feed.json`.
 
 Compact feed for an analysing model → out/<session>/feed.json.
 
@@ -50,6 +56,8 @@ Compact feed for an analysing model → out/<session>/feed.json.
 Запись: `cli_command:session-mining-feed`.
 
 ## `session-mining find`
+
+**Назначение:** Найти сессии, где встречается текст (заголовок, текст, ввод и вывод инструментов), новые первыми.
 
 Sessions where NEEDLE occurs (title, text, tool input and output), newest first.
 
@@ -65,6 +73,8 @@ Sessions where NEEDLE occurs (title, text, tool input and output), newest first.
 
 ## `session-mining findings`
 
+**Назначение:** Найти тупики сессии и записать `out/<session>/findings.json`.
+
 Dead-end findings → out/<session>/findings.json.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -76,6 +86,8 @@ Dead-end findings → out/<session>/findings.json.
 
 ## `session-mining index`
 
+**Назначение:** Пересобрать (или проверить с `--check`) производный `index.md` скилов рабочей папки.
+
 Rebuild (or check) the derived index.md of the workspace skills.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -86,6 +98,8 @@ Rebuild (or check) the derived index.md of the workspace skills.
 Запись: `cli_command:session-mining-index`.
 
 ## `session-mining init`
+
+**Назначение:** Создать рабочую папку (предпросмотр, затем `--apply --if-hash`).
 
 Create the workspace (preview first).
 
@@ -100,6 +114,8 @@ Create the workspace (preview first).
 
 ## `session-mining marker new-session`
 
+**Назначение:** Напечатать свежую строку-маркер сессии.
+
 Print a fresh session marker line.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -109,6 +125,8 @@ Print a fresh session marker line.
 Запись: `cli_command:session-mining-marker-new-session`.
 
 ## `session-mining marker validate`
+
+**Назначение:** Проверить грамматику, парность и вложенность маркеров транскрипта ассистента.
 
 Check marker grammar, pairing and nesting of an assistant transcript.
 
@@ -121,6 +139,8 @@ Check marker grammar, pairing and nesting of an assistant transcript.
 Запись: `cli_command:session-mining-marker-validate`.
 
 ## `session-mining parse`
+
+**Назначение:** Нормализовать одну сессию в `out/<session>/`: `session.json`, `steps.jsonl`, `session.md`.
 
 Normalize one session into out/<session>/: session.json, steps.jsonl, session.md.
 
@@ -138,6 +158,8 @@ Normalize one session into out/<session>/: session.json, steps.jsonl, session.md
 
 ## `session-mining segments`
 
+**Назначение:** Показать кандидатов-сегменты с вердиктом success, failure или unknown.
+
 Candidate segments with verdict success | failure | unknown.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -148,6 +170,8 @@ Candidate segments with verdict success | failure | unknown.
 Запись: `cli_command:session-mining-segments`.
 
 ## `session-mining skill draft`
+
+**Назначение:** Набросать `skills/<section>/<name>/SKILL.md` из успешного сегмента (предпросмотр первым).
 
 Draft skills/<section>/<name>/SKILL.md from a successful segment (preview first).
 
@@ -165,6 +189,8 @@ Draft skills/<section>/<name>/SKILL.md from a successful segment (preview first)
 Запись: `cli_command:session-mining-skill-draft`.
 
 ## `session-mining stats`
+
+**Назначение:** Посчитать метрики по уровням: сессия, ходы, скилы.
 
 Metrics by level: session, turns, skills.
 

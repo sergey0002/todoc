@@ -67,7 +67,7 @@
     "deprecated": false,
     "sha256": "sha256:2b11e7939309863e7c9c40922fcd29a2c5cf08bcc82475d50ccfcf47afb03ceb"
   },
-  "purpose": null,
+  "purpose": "Создать рабочую папку (предпросмотр, затем `--apply --if-hash`).",
   "examples": [],
   "relations": []
 }

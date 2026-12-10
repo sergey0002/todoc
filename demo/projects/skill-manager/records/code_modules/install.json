@@ -34,8 +34,14 @@
     ],
     "docstring": "Import skills into a vault section: preview first, never overwrite, adopt, update."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Импорт скилов в раздел хранилища: сначала предпросмотр, без перезаписи; режимы `adopt` и `update` (трёхсторонняя сверка base/local/upstream по lock).",
+  "invariants": [
+    "Без `update` копируются только папки с `SKILL.md`, непустая существующая цель пропускается.",
+    "`update` правит установленные скилы пофайлово: локальная правка сохраняется, правка источника применяется, удаление — только с `prune`."
+  ],
+  "gotchas": [
+    "Когда все цели уже существуют — `skills.path_exists`; правка и локально, и в источнике — `skills.update_conflict` (перезапись — только `--force-conflicts`).",
+    "Источник, который не обычный файл, — `skills.unsupported_source`."
+  ],
   "relations": []
 }

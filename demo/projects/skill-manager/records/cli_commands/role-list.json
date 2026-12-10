@@ -32,7 +32,7 @@
     "deprecated": false,
     "sha256": "sha256:3336aa806c1066f42ac9197aa0429e5eb499f50f1199132ed94cec2f66cdfeda"
   },
-  "purpose": null,
+  "purpose": "Перечислить роли хранилища.",
   "examples": [],
   "relations": []
 }

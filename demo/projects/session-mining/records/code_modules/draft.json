@@ -26,8 +26,13 @@
     ],
     "docstring": "Draft child skill from a successful segment (review-first; the agent supplies name, description, section)."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Черновик дочернего скила из успешного сегмента: агент даёт имя, описание и раздел, пакет рендерит `skills/<section>/<name>/SKILL.md` после ревью плана.",
+  "invariants": [
+    "Скилом становится только сегмент с вердиктом `success` (`segment.not_successful`).",
+    "Запись — по плану с `plan_hash`; существующий скил не перезаписывается (`skill.exists`)."
+  ],
+  "gotchas": [
+    "`--section auto` без однозначного кандидата — `skill.section_ambiguous` с кандидатами в `details`; раздел `_system`, пустой или с `..` — `skill.section_invalid`."
+  ],
   "relations": []
 }

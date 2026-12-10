@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Нет файла протокола разметки `skills/_system/context-mining/references/marking-protocol.md`.",
+  "fix": "Восстановите файл из git или скопируйте его из свежей папки, созданной `init`.",
   "relations": []
 }

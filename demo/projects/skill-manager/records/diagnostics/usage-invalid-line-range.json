@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`--line-range` не `N` или `N-M` с `N ≥ 1`, `M ≥ N`.",
+  "fix": "Передайте корректный диапазон.",
   "relations": []
 }

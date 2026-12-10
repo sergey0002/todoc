@@ -39,8 +39,14 @@
     ],
     "docstring": "Evaluation layer without an agent runner: check test sets, export them to external runners, import reports."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Слой оценок без агентного раннера: проверка наборов `evals/evals.json` и `evals/triggers.json`, экспорт рабочей папки для внешних раннеров (skill-creator, promptfoo, skillgrade) и импорт их отчётов с рекомендацией по вариантам.",
+  "invariants": [
+    "Наборы оценок — файлы скила: в харнессы не монтируются, в lock записываются как любые другие.",
+    "Рекомендация по порогам профиля (`evals.keep`, `evals.rework`) только предлагается (`variant activate`), никогда не применяется сама."
+  ],
+  "gotchas": [
+    "Отчёт другого скила — `skills.evals_report_mismatch`; нераспознанный формат — `skills.evals_report_unknown`.",
+    "skillgrade не умеет проверки триггеров: набор триггеров при экспорте в этот формат выпадает с предупреждением `skills.evals_format_gap`."
+  ],
   "relations": []
 }

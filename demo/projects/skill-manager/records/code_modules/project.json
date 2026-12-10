@@ -39,8 +39,14 @@
     ],
     "docstring": "Project vault skills into harnesses: preview first, hashes in the lock, local edits kept."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Проекция скилов хранилища в харнессы по профилю: режимы `copy`, `shim` и `dispatch`, состояния видимости в `SKILL.md` или конфиге харнесса, агенты ролей и правила.",
+  "invariants": [
+    "Хранилище — источник истины; каждый записанный файл попадает в раздел lock `mounts` с хешем, и локальные правки в харнессе сохраняются.",
+    "Применение сверяет каждую цель, конфиг и раздел lock с планом."
+  ],
+  "gotchas": [
+    "Цели, которым нужны разные правила в одном файле, — `rules.shared_block`: сузить правила `--target` или проецировать цели по одной.",
+    "Битая запись `mounts` в lock — `skills.lock_invalid`."
+  ],
   "relations": []
 }

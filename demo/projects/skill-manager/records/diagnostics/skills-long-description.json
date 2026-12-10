@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`description` длиннее лимита стандарта (1024 символа).",
+  "fix": "Опишите скил одной строкой: что, когда, когда нет.",
   "relations": []
 }

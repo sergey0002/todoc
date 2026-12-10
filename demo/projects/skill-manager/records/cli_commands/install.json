@@ -158,7 +158,7 @@
     "deprecated": false,
     "sha256": "sha256:26d0c870092742d588b1c3830f0ca49c486dfc1f64a4ffa18cb29c037f31dd17"
   },
-  "purpose": null,
+  "purpose": "Импортировать скилы в раздел хранилища: предпросмотр, без перезаписи; `--adopt`, `--update`, `--prune`.",
   "examples": [],
   "relations": []
 }

@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "У скила нет ни `evals/evals.json`, ни `evals/triggers.json`.",
+  "fix": "Добавьте хотя бы один набор перед экспортом.",
   "relations": []
 }

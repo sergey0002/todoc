@@ -92,7 +92,7 @@
     "deprecated": false,
     "sha256": "sha256:678df526be5a7862cba3994569ae3c5d6b48c411a07b23f631945c8582b6f395"
   },
-  "purpose": null,
+  "purpose": "Скопировать скил (или `--from DIR`) как новый вариант.",
   "examples": [],
   "relations": []
 }

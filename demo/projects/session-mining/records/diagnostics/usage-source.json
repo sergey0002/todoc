@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`parse` или `marker validate` получили не ровно один источник.",
+  "fix": "Передайте одно из: `--driver` с `--session`, `--file`, `--stdin` (для `marker validate` — файл или `--stdin`).",
   "relations": []
 }

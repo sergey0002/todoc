@@ -24,10 +24,10 @@ tags: [state, generated, counters]
 |---|---|---|
 | проект `core` | 151 | 4 |
 | проект `todoc` | 1726 | 1215 |
-| проект `skill-manager` | 147 | 140 |
-| проект `session-mining` | 92 | 85 |
+| проект `skill-manager` | 148 | 140 |
+| проект `session-mining` | 93 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2134** | **1458** |
+| **весь `demo/`** (`todoc status`) | **2136** | **1458** |
 
 | Показатель | Значение |
 |---|---|

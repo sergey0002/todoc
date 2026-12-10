@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:c95e69c4b5ede1a8e1a1bc9f8343061983f1983022015f9603182ef4d23eee08"
   },
-  "purpose": null,
+  "purpose": "Варианты каждого скила (или одного) с активной меткой.",
   "examples": [],
   "relations": []
 }

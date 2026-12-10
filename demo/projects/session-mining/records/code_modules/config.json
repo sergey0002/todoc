@@ -23,8 +23,12 @@
     ],
     "docstring": "Workspace configuration: defaults merged with ``<workspace>/config.json``."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Конфигурация рабочей папки: значения по умолчанию, перекрытые `<workspace>/config.json`.",
+  "invariants": [
+    "Отсутствующий `config.json` — только умолчания."
+  ],
+  "gotchas": [
+    "`config.json` не объект или пустой/неверный шаблон редактирования — `config.invalid`."
+  ],
   "relations": []
 }

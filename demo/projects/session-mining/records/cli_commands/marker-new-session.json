@@ -32,7 +32,7 @@
     "deprecated": false,
     "sha256": "sha256:ccfc94bda9a8eec5550ccba2a568deb0562a64d7fa326a7d94b08118b73b2404"
   },
-  "purpose": null,
+  "purpose": "Напечатать свежую строку-маркер сессии.",
   "examples": [],
   "relations": []
 }

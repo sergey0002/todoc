@@ -103,7 +103,7 @@
     "deprecated": false,
     "sha256": "sha256:4855cfe7b848964c76102b96c451051eb379e258bbae80cb55dc5be87f580515"
   },
-  "purpose": null,
+  "purpose": "Установить пакет-диспетчер в папку скилов платформы (предпросмотр, затем `--apply --if-hash`).",
   "examples": [],
   "relations": []
 }

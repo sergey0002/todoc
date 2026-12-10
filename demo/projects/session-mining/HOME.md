@@ -4,7 +4,7 @@ title: "session-mining: разбор сессий агентов"
 doc_type: moc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 tags: [moc, session-mining, сессии, пакет]
 ---
 
@@ -28,6 +28,10 @@ tags: [moc, session-mining, сессии, пакет]
   — `in_progress`; задачи T1–T8 выполнены (`done`) и с 2026-12-07 лежат в архиве `archive/tasks/` (`--scope archive|all`).
 - Ресёрч `.research/self-improving-agents-and-session-mining.md` — механизмы самоулучшения агентов.
 
+## Как пользоваться
+
+- [Рецепт: разбор сессии агента](user/howto/mining-workflow.md) — рабочая папка, разбор сессии, анализ, черновик скила, протокол разметки.
+
 ## Исходники и справка
 
 README, AGENTS и CHANGELOG пакета — `packages/session-mining/`. Сгенерированный справочник
@@ -38,5 +42,5 @@ README, AGENTS и CHANGELOG пакета — `packages/session-mining/`. Сге�
 - [конфигурация](references/config.md).
 
 Факты кода — записи `records/cli_commands/`, `records/diagnostics/`, `records/code_modules/`,
-`records/config_options/`, `records/test_suites/`; авторские поля (`purpose`, `cause`/`fix`,
-`responsibility`) заполняются по мере документирования.
+`records/config_options/`, `records/test_suites/`; авторские поля (`purpose` команд,
+`cause`/`fix` кодов, `responsibility`/`invariants`/`gotchas` модулей) заполнены (2026-12-10).

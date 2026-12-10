@@ -24,8 +24,12 @@
     ],
     "docstring": "OpenCode and Kilo: ``.opencode/skills`` / ``.kilo/skills`` and ``permission.skill`` in the config."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Цели OpenCode и Kilo: `.opencode/skills` / `.kilo/skills`, `permission.skill` в конфиге, агенты ролей.",
+  "invariants": [
+    "`off` → `deny` в `permission.skill`; `user-only` → `disable-model-invocation: true` в смонтированном `SKILL.md`; `name-only` эквивалента не имеет и монтируется как `on` с предупреждением."
+  ],
+  "gotchas": [
+    "Конфиг с новым списком правил OpenCode (`permissions: [...]`) или не-картой `permission.skill` считается несливаемым и остаётся нетронутым; комментарии `kilo.jsonc` при записи теряются."
+  ],
   "relations": []
 }

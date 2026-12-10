@@ -21,8 +21,11 @@
     ],
     "docstring": "Candidate segments of a session with a verdict ``success | failure | unknown``."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Кандидаты-сегменты сессии с вердиктом `success | failure | unknown`.",
+  "invariants": [
+    "Сегменты — явные спаны скилов верхнего уровня, если есть маркеры, иначе ходы «вопрос — ответ».",
+    "`success` — проверочный шаг успешен после последнего успешного изменения состояния; `failure` — сегмент кончается неудачным шагом или скил не закрыт."
+  ],
   "gotchas": [],
   "relations": []
 }

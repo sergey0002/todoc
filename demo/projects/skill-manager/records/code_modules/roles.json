@@ -29,8 +29,13 @@
     ],
     "docstring": "Roles: ``<vault>/roles/<name>/ROLE.md`` — who sees which skills."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Роли `<vault>/roles/<name>/ROLE.md`: какие скилы видит роль (маски `skills` — разрешение, `deny` — запрет, он сильнее), режим, модель, правила и цели.",
+  "invariants": [
+    "Связь идёт роль → скилы; подсказка `metadata.roles` в `SKILL.md` разрешением не считается.",
+    "Битая роль пропускается с диагностикой, остальные работают."
+  ],
+  "gotchas": [
+    "Маска, которая не совпадает ни с одним скилом, — предупреждение `roles.empty_mask`; неизвестная цель — `roles.unknown_target`."
+  ],
   "relations": []
 }

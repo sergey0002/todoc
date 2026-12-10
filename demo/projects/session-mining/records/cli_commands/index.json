@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:6dbf3fb4a2218b37ab1891e923e228c493d75311c9c693c8228be89a5287aa7f"
   },
-  "purpose": null,
+  "purpose": "Пересобрать (или проверить с `--check`) производный `index.md` скилов рабочей папки.",
   "examples": [],
   "relations": []
 }

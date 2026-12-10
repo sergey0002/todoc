@@ -43,7 +43,7 @@
     "deprecated": false,
     "sha256": "sha256:d9e23c66283da4ff2d2aa492cf542db0d9c9fb6b1ccb534c10eb037551cfa84f"
   },
-  "purpose": null,
+  "purpose": "Показать кандидатов-сегменты с вердиктом success, failure или unknown.",
   "examples": [],
   "relations": []
 }

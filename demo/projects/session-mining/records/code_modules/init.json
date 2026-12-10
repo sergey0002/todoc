@@ -16,8 +16,10 @@
     ],
     "docstring": "session-mining: mining of AI agent sessions."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Корень пакета session-mining: драйверы, нормализатор, детекторы, лента и черновики скилов.",
+  "invariants": [
+    "Пакет самодостаточен: хост-приложение не импортирует; механика скилов — из пакета skill-manager."
+  ],
   "gotchas": [],
   "relations": []
 }

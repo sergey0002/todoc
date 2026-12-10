@@ -22,8 +22,11 @@
     ],
     "docstring": "Dead-end detectors (deterministic, thresholds in ``config.json`` → ``detectors``)."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Детерминированные детекторы тупиков (`blind_retry`, `flailing`, `orientation_loop`, `context_thrash`, `abandoned_skill`, `token_overrun`, `dead_end`) с порогами в `config.json` → `detectors`.",
+  "invariants": [
+    "Каждая находка указывает на шаги-доказательства; `wasted_steps` входят в итог сессии без двойного счёта.",
+    "`token_overrun` помечает дорогие шаги, а не лишние: его превышение над порогом добавляется отдельно."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -44,7 +44,7 @@
     "deprecated": false,
     "sha256": "sha256:cb8f5d9abd6a6f111ddb9c7a58aa9f186643a8cbf16b66579ef6cfe47ff9b020"
   },
-  "purpose": null,
+  "purpose": "Показать роль и скилы, которые ей доступны.",
   "examples": [],
   "relations": []
 }

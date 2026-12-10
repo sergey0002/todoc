@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Роли с таким именем в хранилище нет.",
+  "fix": "Проверьте имя через `role list`.",
   "relations": []
 }

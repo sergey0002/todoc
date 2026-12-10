@@ -20,8 +20,10 @@
     ],
     "docstring": "Machine-readable failures with stable codes and exit statuses."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Машинные ошибки `MiningError` со стабильными кодами и статусами выхода.",
+  "invariants": [
+    "`code` — стабильный API (таблица кодов в README пакета)."
+  ],
   "gotchas": [],
   "relations": []
 }

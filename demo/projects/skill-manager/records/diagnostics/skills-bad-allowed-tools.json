@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`allowed-tools` не строка с именами инструментов через пробел.",
+  "fix": "Запишите `allowed-tools` одной строкой.",
   "relations": []
 }

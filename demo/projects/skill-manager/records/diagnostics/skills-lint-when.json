@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "`description` не говорит, когда применять скил (предупреждение).",
+  "fix": "Добавьте «Use when …» с ситуациями применения.",
   "relations": []
 }

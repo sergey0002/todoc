@@ -21,8 +21,10 @@
     ],
     "docstring": "Secret redaction for everything that may leave ``out/``: feed, session.md, evidence."
   },
-  "responsibility": null,
-  "invariants": [],
+  "responsibility": "Редактирование секретов во всём, что может покинуть `out/`: лента, `session.md`, доказательства.",
+  "invariants": [
+    "Дайджесты берутся с сырого текста до редактирования."
+  ],
   "gotchas": [],
   "relations": []
 }

@@ -4,7 +4,7 @@ title: "Справочник CLI skill-manager"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -18,6 +18,8 @@ tags: [reference, generated]
 Команд: 23.
 
 ## `skill-manager attach`
+
+**Назначение:** Установить пакет-диспетчер в папку скилов платформы (предпросмотр, затем `--apply --if-hash`).
 
 Install a dispatcher skill into a platform skills directory.
 
@@ -35,6 +37,8 @@ Install a dispatcher skill into a platform skills directory.
 
 ## `skill-manager check`
 
+**Назначение:** Сухой прогон обновления установленных скилов против lock: что изменилось локально и в источнике.
+
 Dry-run an update of installed skills against the lock file.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -45,6 +49,8 @@ Dry-run an update of installed skills against the lock file.
 Запись: `cli_command:skill-manager-check`.
 
 ## `skill-manager disable`
+
+**Назначение:** Отключить скил, правило или роль в профиле, не трогая файлы (предпросмотр первым).
 
 Disable a skill, rule or role in the profile without touching its files (preview first).
 
@@ -62,6 +68,8 @@ Disable a skill, rule or role in the profile without touching its files (preview
 
 ## `skill-manager enable`
 
+**Назначение:** Включить скил, правило или роль в профиле (предпросмотр первым).
+
 Enable a skill, rule or role in the profile (preview first).
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -77,6 +85,8 @@ Enable a skill, rule or role in the profile (preview first).
 Запись: `cli_command:skill-manager-enable`.
 
 ## `skill-manager eval export`
+
+**Назначение:** Записать рабочую папку раннера с вариантами и тестами скила.
 
 Write a runner workspace with the variants and the tests of a skill.
 
@@ -94,6 +104,8 @@ Write a runner workspace with the variants and the tests of a skill.
 
 ## `skill-manager eval import`
 
+**Назначение:** Прочитать отчёт раннера, сохранить его и порекомендовать, что делать с каждым вариантом.
+
 Read a runner report, store it and recommend what to do with each variant.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -109,6 +121,8 @@ Read a runner report, store it and recommend what to do with each variant.
 
 ## `skill-manager eval show`
 
+**Назначение:** Показать тесты и фразы-триггеры скила с их диагностиками.
+
 Test cases and trigger phrases of a skill with their diagnostics.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -119,6 +133,8 @@ Test cases and trigger phrases of a skill with their diagnostics.
 Запись: `cli_command:skill-manager-eval-show`.
 
 ## `skill-manager index`
+
+**Назначение:** Построить производное оглавление хранилища (Markdown или блок `AGENTS.md`), с `--apply` — записать.
 
 Render a derived table of contents of the vault.
 
@@ -135,6 +151,8 @@ Render a derived table of contents of the vault.
 Запись: `cli_command:skill-manager-index`.
 
 ## `skill-manager install`
+
+**Назначение:** Импортировать скилы в раздел хранилища: предпросмотр, без перезаписи; `--adopt`, `--update`, `--prune`.
 
 Import skills into the vault (preview first).
 
@@ -156,6 +174,8 @@ Import skills into the vault (preview first).
 
 ## `skill-manager place`
 
+**Назначение:** Предложить разделы для нового скила по имени и описанию.
+
 Suggest sections for a new skill.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -168,6 +188,8 @@ Suggest sections for a new skill.
 
 ## `skill-manager profile`
 
+**Назначение:** Показать действующий профиль: отключённое (включая заглушённое) и активные варианты.
+
 Show the effective profile: disabled items (mutes included) and active variants.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -177,6 +199,8 @@ Show the effective profile: disabled items (mutes included) and active variants.
 Запись: `cli_command:skill-manager-profile`.
 
 ## `skill-manager project`
+
+**Назначение:** Смонтировать скилы и агентов ролей в харнессы по профилю (предпросмотр первым).
 
 Mount vault skills and role agents into harnesses by the profile (preview first).
 
@@ -192,6 +216,8 @@ Mount vault skills and role agents into harnesses by the profile (preview first)
 
 ## `skill-manager read`
 
+**Назначение:** Прочитать тело одного скила под бюджет символов или диапазон строк.
+
 Read the body of one skill with a bounded budget.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -206,6 +232,8 @@ Read the body of one skill with a bounded budget.
 
 ## `skill-manager role list`
 
+**Назначение:** Перечислить роли хранилища.
+
 List the roles of the vault.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -215,6 +243,8 @@ List the roles of the vault.
 Запись: `cli_command:skill-manager-role-list`.
 
 ## `skill-manager role show`
+
+**Назначение:** Показать роль и скилы, которые ей доступны.
 
 Show one role with the skills it may use.
 
@@ -226,6 +256,8 @@ Show one role with the skills it may use.
 Запись: `cli_command:skill-manager-role-show`.
 
 ## `skill-manager router`
+
+**Назначение:** Прямые дети раздела: сначала разделы, затем скилы, только описания.
 
 List the direct children of a section: sections first, then skills.
 
@@ -240,6 +272,8 @@ List the direct children of a section: sections first, then skills.
 
 ## `skill-manager rule list`
 
+**Назначение:** Правила хранилища; с `--role` — правила `always` проекта и правила роли.
+
 Rules of the vault; --role R: the always rules of the project plus the rules of R.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -253,6 +287,8 @@ Rules of the vault; --role R: the always rules of the project plus the rules of 
 
 ## `skill-manager rule read`
 
+**Назначение:** Прочитать одно правило: поля и текст.
+
 Read one rule: its fields and text.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -263,6 +299,8 @@ Read one rule: its fields and text.
 Запись: `cli_command:skill-manager-rule-read`.
 
 ## `skill-manager tree`
+
+**Назначение:** Показать хранилище деревом разделов и скилов со срезом и глубиной.
 
 Show the vault as a tree of sections and skills.
 
@@ -280,6 +318,8 @@ Show the vault as a tree of sections and skills.
 
 ## `skill-manager validate`
 
+**Назначение:** Проверить хранилище по стандарту Agent Skills; `--lint`, `--strict`, экспорт SARIF/agnix.
+
 Validate the vault against the Agent Skills specification.
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -295,6 +335,8 @@ Validate the vault against the Agent Skills specification.
 
 ## `skill-manager variant activate`
 
+**Назначение:** Сделать `SKILL@LABEL` вариантом, который монтирует `project` (`main` — папка хранилища).
+
 Make SKILL@LABEL the variant `project` mounts (LABEL main: the vault folder).
 
 | Параметр | Тип | Обяз. | По умолчанию | Описание |
@@ -307,6 +349,8 @@ Make SKILL@LABEL the variant `project` mounts (LABEL main: the vault folder).
 Запись: `cli_command:skill-manager-variant-activate`.
 
 ## `skill-manager variant add`
+
+**Назначение:** Скопировать скил (или `--from DIR`) как новый вариант.
 
 Copy a skill (or --from DIR) as a new variant.
 
@@ -322,6 +366,8 @@ Copy a skill (or --from DIR) as a new variant.
 Запись: `cli_command:skill-manager-variant-add`.
 
 ## `skill-manager variant list`
+
+**Назначение:** Варианты каждого скила (или одного) с активной меткой.
 
 Variants of every skill (or one) with the active label.
 

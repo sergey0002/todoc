@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "В хранилище нет сессии с таким идентификатором.",
+  "fix": "Найдите идентификатор через `find`.",
   "relations": []
 }

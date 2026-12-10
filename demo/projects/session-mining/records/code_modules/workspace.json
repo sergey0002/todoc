@@ -31,8 +31,13 @@
     ],
     "docstring": "The system workspace: a folder with the contract, config, skills and the derived index."
   },
-  "responsibility": null,
-  "invariants": [],
-  "gotchas": [],
+  "responsibility": "Системная рабочая папка: `CONTRACT.md`, `config.json`, `.gitignore`, `index.md`, `skills/_system/`, дочерние скилы и `out/`; создание, индекс и проверка.",
+  "invariants": [
+    "Папка: `--workspace`, иначе `$SESSION_MINING_HOME`, иначе `./session-mining`.",
+    "`out/` (сырые артефакты) должна игнорироваться git."
+  ],
+  "gotchas": [
+    "Нет папки — `workspace.missing`; непустая цель `init` — `workspace.exists`; `check` сообщает `workspace.protocol_missing` и предупреждение `workspace.out_not_ignored`."
+  ],
   "relations": []
 }

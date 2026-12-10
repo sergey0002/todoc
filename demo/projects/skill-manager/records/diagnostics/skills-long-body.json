@@ -15,7 +15,7 @@
     ],
     "in_catalogue": false
   },
-  "cause": null,
-  "fix": null,
+  "cause": "Тело `SKILL.md` длиннее рекомендации стандарта.",
+  "fix": "Вынесите детали в `references/`.",
   "relations": []
 }
