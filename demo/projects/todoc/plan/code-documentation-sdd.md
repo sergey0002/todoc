@@ -915,3 +915,21 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `projects/session-mining/user/howto/mining-workflow.md` называют каждую команду (сценарии
   прогнаны вживую на временном хранилище и рабочей папке); справочники перегенерированы.
   `gen_code_docs.py coverage` без `--project` — 0 по всем трём проектам, `validate --all` — 0.
+- 2026-12-10 — (3) спеки на команды, которых не называла ни одна спека (49 из 110): девять
+  черновых спек — `work-queues` (7 требований: создание и правка, чтение, `queues next`, переходы
+  этапа, история и проверка, решение по инциденту, запись только переходами и установка типа),
+  `history-ops` (5: `show`, `diff`, `timeline`, `tag`, `history adopt|export|gc`),
+  `dataset-health` (4: `init`, `check`/`scan`, `index status`, `doctor`), `paths-navigation`
+  (4: `explain-path`, `ignore check`, `docs suggest`, `tree`), `staleness` (4: дрейф, `--ack`,
+  переякоривание, `--git-range`), `type-guidance` (4: `types show|prompt|guide|metadata|create`),
+  `flows-authoring` (4: `flows tree`, `docs flow walk|render`, `flows clone`, `flows types
+  install`), `records-ops` (4: `records read|status|edit|aggregate`) и `context-planning`
+  (4: `context --for` черновик и запись, `plan bind`, `state get|list`). 40 записей
+  `requirement` (`proposed`), у каждой — ребро `verifies` от набора тестов, названного в
+  «Проверке» (все имена тестов сверены с файлами); `implements` от 26 модулей и строка
+  «Возможность» в их описаниях. Коды отказов и примеры сверены с кодом и вживую на копии
+  `demo`. Теперь каждую из 110 команд называет хотя бы одна спека. Расхождение, вынесенное в
+  открытые вопросы спек: часть команд не принимает `--project` (`queues list|read|next|history`,
+  `state *`, `types *`, `show`/`diff`/`tag`/`timeline`, `plan bind`, `docs flow *`); пакеты
+  `context --for` к разным спекам получают один путь `contexts/spec-task.md`. Статус спек —
+  `draft` до ревью владельцем.

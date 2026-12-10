@@ -17,5 +17,13 @@
     ],
     "sha256": "sha256:38c91431d518a924f6cd23f9a81102282e3dc1b1323241e268dc389334f66542"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-work-queues-001"
+      }
+    }
+  ]
 }

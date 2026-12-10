@@ -19,6 +19,27 @@
         "kind": "record",
         "id": "requirement:todoc-types-config-005"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-dataset-health-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-type-guidance-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-type-guidance-002"
+      }
     }
   ]
 }

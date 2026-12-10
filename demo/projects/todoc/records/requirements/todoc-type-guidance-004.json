@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-type-guidance-004",
+  "entity_type": "requirement",
+  "title": "req-004: создание типа",
+  "capability": "capability:todoc-type-guidance",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/type-guidance/spec.md",
+  "source_anchor": "requirement-req-004-создание-типа",
+  "statement": "`types create --kind K --id ID --description D` SHALL создавать дескриптор нового типа с шаблоном и четырьмя инструкциями CRUD (для `doc_type`: `type.json`, `template.md`, `prompts/{create,delete,edit,read}.md`) по схеме предпросмотр → `--apply --if-plan-hash`; идентификатор вне `snake_case` — `config.invalid_type_id`, занятый — `types.exists`, устаревший план — `write.hash_mismatch`.",
+  "acceptance": [
+    "test_create_rejects_non_snake_case_and_hyphenated_ids, test_check_config_warns_on_legacy_kebab_and_errors_on_invalid_or_dir_mismatch"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-type-guidance"
+      }
+    }
+  ]
+}

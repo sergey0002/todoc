@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-dataset-health",
+  "entity_type": "capability",
+  "title": "инициализация и здоровье датасета",
+  "spec_path": "projects/todoc/specs/dataset-health/spec.md",
+  "summary": "init, check, scan, index status, doctor: создание управляющей папки, сводка здоровья, детерминированный обход без записи, состояние индекса и проверки окружения с починкой индекса.",
+  "relations": []
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-history-ops-004",
+  "entity_type": "requirement",
+  "title": "req-004: метки релиза",
+  "capability": "capability:todoc-history-ops",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/history-ops/spec.md",
+  "source_anchor": "requirement-req-004-метки-релиза",
+  "statement": "`tag NAME [--rev R] [--message M]` SHALL без `--apply` показывать план (метка на последнее событие, `applied: false`, `refs.json` не создаётся), а с `--apply --if-hash` записывать метку в `.todoc/history/refs.json`; в пустом журнале — `history.revision_unknown`; событие с меткой `history gc` не удаляет (`history.tagged_revision`).",
+  "acceptance": [
+    "test_tag_on_last_event, test_tag_on_empty_journal, test_history_gc_preserves_tagged_events, test_tag_and_resolve"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-history-ops"
+      }
+    }
+  ]
+}

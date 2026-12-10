@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-staleness-004",
+  "entity_type": "requirement",
+  "title": "req-004: проверка по диапазону git",
+  "capability": "capability:todoc-staleness",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/staleness/spec.md",
+  "source_anchor": "requirement-req-004-проверка-по-диапазону-git",
+  "statement": "`stale --git-range A..B` SHALL ограничивать проверку файлами, изменёнными в диапазоне коммитов (`changed`), и сообщать устаревшие документы только по ним; вне репозитория git — `staleness.git_unavailable` (exit 1).",
+  "acceptance": [
+    "test_stale_git_range_cli, test_stale_git_range_errors, test_stale_git_range_outside_git"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-staleness"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-staleness",
+  "entity_type": "capability",
+  "title": "устаревание прозы и переякоривание",
+  "spec_path": "projects/todoc/specs/staleness/spec.md",
+  "summary": "stale: дрейф якорей derived_from, подтверждение дрейфа --ack, переякоривание --reanchor/--anchor, проверка по диапазону git.",
+  "relations": []
+}

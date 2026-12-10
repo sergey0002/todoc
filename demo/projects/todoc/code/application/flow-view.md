@@ -4,7 +4,7 @@ title: "Модуль todoc.application.flow_view"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -39,7 +39,7 @@ derived_from: ["projects/todoc/records/code_modules/application-flow-view.json#/
 ## Связи
 
 - Запись: [`code_module:todoc-application-flow-view`](../../records/code_modules/application-flow-view.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md).
+- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md); [`capability:todoc-flows-authoring`](../../records/capabilities/todoc-flows-authoring.json), спека — [flows-authoring](../../specs/flows-authoring/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_agent_flows.py`, `tests/unit/test_flow_render.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

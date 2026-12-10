@@ -4,7 +4,7 @@ title: "Модуль todoc.application.metadata_patch"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -45,7 +45,7 @@ derived_from: ["projects/todoc/records/code_modules/application-metadata-patch.j
 ## Связи
 
 - Запись: [`code_module:todoc-application-metadata-patch`](../../records/code_modules/application-metadata-patch.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-write-sync`](../../records/capabilities/todoc-write-sync.json), спека — [write-sync](../../specs/write-sync/spec.md).
+- Возможность: [`capability:todoc-write-sync`](../../records/capabilities/todoc-write-sync.json), спека — [write-sync](../../specs/write-sync/spec.md); [`capability:todoc-records-ops`](../../records/capabilities/todoc-records-ops.json), спека — [records-ops](../../specs/records-ops/spec.md).
 - Используется в: [`todoc.application.plan_bind`](../../code/application/plan-bind.md), [`todoc.application.tags`](../../code/application/tags.md), [`todoc.application.write`](../../code/application/write.md).
 - Тесты: `tests/unit/test_metadata_predicates.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_write_usecases.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

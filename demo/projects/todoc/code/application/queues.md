@@ -4,7 +4,7 @@ title: "Модуль todoc.application.queues"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -56,7 +56,7 @@ derived_from: ["projects/todoc/records/code_modules/application-queues.json#/fac
 ## Связи
 
 - Запись: [`code_module:todoc-application-queues`](../../records/code_modules/application-queues.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md).
+- Возможность: [`capability:todoc-flows-queues`](../../records/capabilities/todoc-flows-queues.json), спека — [flows-queues](../../specs/flows-queues/spec.md); [`capability:todoc-work-queues`](../../records/capabilities/todoc-work-queues.json), спека — [work-queues](../../specs/work-queues/spec.md).
 - Используется в: [`todoc.application.queue_reads`](../../code/application/queue-reads.md), [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/cli/test_cli_queues.py`, `tests/cli/test_flows_cli.py`, `tests/unit/test_queue_assets.py`, `tests/unit/test_queue_write.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

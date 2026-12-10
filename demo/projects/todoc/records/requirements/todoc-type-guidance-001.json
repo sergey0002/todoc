@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-type-guidance-001",
+  "entity_type": "requirement",
+  "title": "req-001: дескриптор типа и его ассеты",
+  "capability": "capability:todoc-type-guidance",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/type-guidance/spec.md",
+  "source_anchor": "requirement-req-001-дескриптор-типа-и-его-ассеты",
+  "statement": "`types show TYPE [--kind K]` SHALL возвращать дескриптор типа с расположением и наличием ассетов — шаблона (`template: {path, exists}`), схемы записи (`schema`) и инструкций CRUD (`prompts.read|create|edit|delete`); у вида папки ассетов нет (`template: null`, `prompts: {}`); путь ассета вне DATA_ROOT показывается как есть; неизвестный тип — `types.unknown` (exit 3); следующим действием предлагается `types prompt … --op create`.",
+  "acceptance": [
+    "test_types_show_reports_template_and_prompt_locations, test_types_show_for_a_dir_type_has_no_assets, test_types_show_for_a_type_without_a_declared_template, test_types_show_unknown_type, test_types_show_reports_the_schema_of_an_entity_type"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-type-guidance"
+      }
+    }
+  ]
+}

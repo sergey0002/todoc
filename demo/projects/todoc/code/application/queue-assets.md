@@ -4,7 +4,7 @@ title: "Модуль todoc.application.queue_assets"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -39,6 +39,7 @@ derived_from: ["projects/todoc/records/code_modules/application-queue-assets.jso
 ## Связи
 
 - Запись: [`code_module:todoc-application-queue-assets`](../../records/code_modules/application-queue-assets.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-work-queues`](../../records/capabilities/todoc-work-queues.json), спека — [work-queues](../../specs/work-queues/spec.md).
 - Используется в: [`todoc.application.queue_execution`](../../code/application/queue-execution.md), [`todoc.application.queue_model`](../../code/application/queue-model.md), [`todoc.application.queues`](../../code/application/queues.md), [`todoc.config`](../../code/root/config.md).
 - Тесты: `tests/unit/test_queue_assets.py`, `tests/unit/test_queue_bindings.py`, `tests/unit/test_queue_model.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

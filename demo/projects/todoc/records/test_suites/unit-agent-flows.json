@@ -30,6 +30,13 @@
         "kind": "record",
         "id": "requirement:todoc-flows-queues-002"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-authoring-004"
+      }
     }
   ]
 }

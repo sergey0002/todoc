@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-ops-002",
+  "entity_type": "requirement",
+  "title": "req-002: смена только статуса",
+  "capability": "capability:todoc-records-ops",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-ops/spec.md",
+  "source_anchor": "requirement-req-002-смена-только-статуса",
+  "statement": "`records status --id ID` SHALL читать поле `status`, а с `--set S` (предпросмотр, затем `--apply --if-hash`) менять только его — остальные поля сохраняются по значению, ответ несёт `new_hash`; значение вне перечисления схемы типа — `records.status_not_allowed`, у типа без схемы допустимо любое значение; значение с пробелами по краям — `usage.error`; нет записи — `records.not_found`.",
+  "acceptance": [
+    "test_records_status_get_and_set_only_status_changes, test_records_status_set_outside_enum, test_records_status_not_found, test_records_status_with_schemaless_type_sets_openly, test_records_status_set_rejects_padded_value"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-ops"
+      }
+    }
+  ]
+}

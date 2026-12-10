@@ -12,5 +12,20 @@
     ],
     "sha256": "sha256:fef19824ce1d4d05678a9ff90990a93073064ed538e2ce5e63e4fc4f36fa7900"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-flows-authoring-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-ops-001"
+      }
+    }
+  ]
 }

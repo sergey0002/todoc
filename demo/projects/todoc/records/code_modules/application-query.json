@@ -45,6 +45,13 @@
         "kind": "record",
         "id": "capability:todoc-records-relations"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-ops"
+      }
     }
   ]
 }

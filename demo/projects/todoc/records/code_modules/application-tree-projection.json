@@ -43,6 +43,13 @@
         "kind": "record",
         "id": "capability:todoc-move-folderize"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@ title: "Модуль todoc.typing_system.document_metadata"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
@@ -45,7 +45,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-document-metad
 ## Связи
 
 - Запись: [`code_module:todoc-typing-system-document-metadata`](../../records/code_modules/typing-system-document-metadata.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
+- Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md); [`capability:todoc-type-guidance`](../../records/capabilities/todoc-type-guidance.json), спека — [type-guidance](../../specs/type-guidance/spec.md).
 - Используется в: [`todoc.application.metadata_patch`](../../code/application/metadata-patch.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md).
 - Тесты: `tests/unit/test_demo_agent_roles.py`, `tests/unit/test_metadata_predicates.py`, `tests/unit/test_release_contracts.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

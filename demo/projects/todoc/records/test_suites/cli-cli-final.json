@@ -13,5 +13,13 @@
     ],
     "sha256": "sha256:7db5f11073d42efed7075dbcb775089a56ab98176dde34e9c97f288000a6bf4f"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-records-ops-001"
+      }
+    }
+  ]
 }

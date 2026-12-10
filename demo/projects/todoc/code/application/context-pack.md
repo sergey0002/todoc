@@ -4,7 +4,7 @@ title: "Модуль todoc.application.context_pack"
 doc_type: module_doc
 lang: ru
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -61,7 +61,7 @@ derived_from: ["projects/todoc/records/code_modules/application-context-pack.jso
 ## Связи
 
 - Запись: [`code_module:todoc-application-context-pack`](../../records/code_modules/application-context-pack.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-state-context`](../../records/capabilities/todoc-state-context.json).
+- Возможность: [`capability:todoc-state-context`](../../records/capabilities/todoc-state-context.json); [`capability:todoc-context-planning`](../../records/capabilities/todoc-context-planning.json), спека — [context-planning](../../specs/context-planning/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_context_pack.py`, `tests/cli/test_cli_context_for.py`.
 - Архитектура: решение AD-27 в [каркасе архитектуры](../../architecture/architecture-spine.md); бланк — вид `task_context` v2 (§4.20 спеки).

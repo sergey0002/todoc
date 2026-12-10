@@ -42,6 +42,13 @@
         "kind": "record",
         "id": "capability:todoc-types-config"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
     }
   ]
 }

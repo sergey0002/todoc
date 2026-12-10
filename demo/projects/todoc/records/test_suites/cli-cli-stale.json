@@ -14,5 +14,27 @@
     ],
     "sha256": "sha256:42d54eb512f03fc30f89ca4b0954d9beabf45fece997a956b8422a02615e8850"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-dataset-health-003"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-staleness-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-staleness-002"
+      }
+    }
+  ]
 }

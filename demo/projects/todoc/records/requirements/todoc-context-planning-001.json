@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-context-planning-001",
+  "entity_type": "requirement",
+  "title": "req-001: черновик контекст-пакета",
+  "capability": "capability:todoc-context-planning",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/context-planning/spec.md",
+  "source_anchor": "requirement-req-001-черновик-контекст-пакета",
+  "statement": "`context --for SUBJECT [--purpose task|review|research|onboarding|handoff] [--recipient ROLE] [--budget N]` SHALL собирать черновик пакета `task_context` к документу, записи или проекту: разделы по типу субъекта (постановка, цель и критерий готовности, где смотреть, как проверить, принятые решения, термины), атрибуты `subject`, `purpose`, `prepared_by`/`prepared_for` (роль получателя — из задачи, по `--purpose` или `--recipient`) и путь будущего файла; хвост сверх бюджета отрезается с `truncated: true` и строкой «Не вошло в бюджет»; в датасете без типа разделы помечаются «ЗАПОЛНИ».",
+  "acceptance": [
+    "test_draft_for_plan, test_draft_for_task, test_draft_for_bug, test_draft_for_project, test_recipient_overrides_role"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-context-planning"
+      }
+    }
+  ]
+}

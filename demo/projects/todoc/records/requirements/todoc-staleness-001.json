@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-staleness-001",
+  "entity_type": "requirement",
+  "title": "req-001: обнаружение дрейфа",
+  "capability": "capability:todoc-staleness",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/staleness/spec.md",
+  "source_anchor": "requirement-req-001-обнаружение-дрейфа",
+  "statement": "`stale [--path P] [--severity S]` SHALL сравнивать хеши якорей `derived_from` с текущими фрагментами источников и сообщать устаревшую прозу диагностикой `staleness.dependency_changed`; изменение вне якорного фрагмента дрейфом не считается; зависимость вне DATA_ROOT — ошибка `staleness.dependency_outside_root`; `--path` и `--severity` фильтруют; правка исходного флоу делает его витрину устаревшей.",
+  "acceptance": [
+    "test_stale_clean_corpus, test_stale_reports_drift, test_stale_ignores_unrelated_change, test_stale_path_filter, test_stale_severity_filter"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-staleness"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-work-queues-005",
+  "entity_type": "requirement",
+  "title": "req-005: история и проверка очереди",
+  "capability": "capability:todoc-work-queues",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/work-queues/spec.md",
+  "source_anchor": "requirement-req-005-история-и-проверка-очереди",
+  "statement": "`queues history --id Q [--step N]` SHALL перечислять события файла очереди (семантические переходы с `operation`, `request_id`, `attempt_id`) с пагинацией; курсор другой выборки — `cursor.invalid`. `queues validate --id Q` SHALL проверять структуру, инварианты и привязки: недостающая привязка — предупреждение `queue.binding_missing`, обязательство соответствия без проверяющего — предупреждение `queue.conformance_unverified` при `valid: true`; статус `verified` без проверяющего не присваивается, а `based_on` не означает соответствия шаблону.",
+  "acceptance": [
+    "test_queue_argv_roundtrip, test_collection_cursor_binds_source_snapshot, test_validate_reports_bindings_and_conformance, test_queue_conformance_never_claimed_without_checker, test_queue_based_on_not_tied_to_template"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
+}

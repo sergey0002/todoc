@@ -45,6 +45,20 @@
         "kind": "record",
         "id": "requirement:todoc-history-005"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-history-ops-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-history-ops-004"
+      }
     }
   ]
 }

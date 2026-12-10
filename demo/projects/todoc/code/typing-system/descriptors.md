@@ -4,7 +4,7 @@ title: "Модуль todoc.typing_system.descriptors"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "typing-system"]
@@ -57,7 +57,7 @@ derived_from: ["projects/todoc/records/code_modules/typing-system-descriptors.js
 ## Связи
 
 - Запись: [`code_module:todoc-typing-system-descriptors`](../../records/code_modules/typing-system-descriptors.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
+- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md); [`capability:todoc-type-guidance`](../../records/capabilities/todoc-type-guidance.json), спека — [type-guidance](../../specs/type-guidance/spec.md).
 - Возможность: [`capability:todoc-types-config`](../../records/capabilities/todoc-types-config.json), спека — [types-config](../../specs/types-config/spec.md).
 - Используется в: [`todoc.application.portfolio`](../../code/application/portfolio.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.application.write`](../../code/application/write.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.config`](../../code/root/config.md), [`todoc.service`](../../code/root/service.md), [`todoc.typing_system.document_metadata`](../../code/typing-system/document-metadata.md), [`todoc.typing_system.__init__`](../../code/typing-system/init.md), [`todoc.typing_system.prompts`](../../code/typing-system/prompts.md).
 - Тесты: `tests/cli/test_cli_status_basis.py`, `tests/unit/test_agent_flows.py`, `tests/unit/test_config_envelope.py`, `tests/unit/test_coverage_extra.py`, `tests/unit/test_identity.py`, `tests/unit/test_placement.py`, `tests/unit/test_queue_assets.py`, `tests/unit/test_status_phases.py`, `tests/unit/test_status_validation.py`, `tests/unit/test_sync_foundations.py`, `tests/unit/test_type_assets.py`, `tests/unit/test_type_naming.py`.

@@ -12,5 +12,13 @@
     ],
     "sha256": "sha256:9609f3282fdf50ceed44c3d2befd61ccb427ab1c64f5254e93592edba4c38ef0"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-staleness-003"
+      }
+    }
+  ]
 }

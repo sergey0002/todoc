@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-ops-003",
+  "entity_type": "requirement",
+  "title": "req-003: структурная правка",
+  "capability": "capability:todoc-records-ops",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-ops/spec.md",
+  "source_anchor": "requirement-req-003-структурная-правка",
+  "statement": "`records edit --id ID --patch-file F` SHALL применять структурированную правку по схеме предпросмотр → `--apply --if-hash`: результат проверяется схемой типа (`document.schema_violation`), нет записи — `records.not_found`; запись с семантическим владельцем (`work_queue`) правится только своими командами.",
+  "acceptance": [
+    "test_records_edit_requires_an_existing_record_and_honors_its_schema, test_records_metadata_filters_and_review_first_edit, test_generic_record_routes_cannot_bypass_transition"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-ops"
+      }
+    }
+  ]
+}

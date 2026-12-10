@@ -4,7 +4,7 @@ title: "Модуль todoc.application.state"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -48,7 +48,7 @@ derived_from: ["projects/todoc/records/code_modules/application-state.json#/fact
 ## Связи
 
 - Запись: [`code_module:todoc-application-state`](../../records/code_modules/application-state.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-state-context`](../../records/capabilities/todoc-state-context.json), спека — [state-context](../../specs/state-context/spec.md).
+- Возможность: [`capability:todoc-state-context`](../../records/capabilities/todoc-state-context.json), спека — [state-context](../../specs/state-context/spec.md); [`capability:todoc-context-planning`](../../records/capabilities/todoc-context-planning.json), спека — [context-planning](../../specs/context-planning/spec.md).
 - Используется в: [`todoc.application.action_log`](../../code/application/action-log.md), [`todoc.application.project_admin`](../../code/application/project-admin.md), [`todoc.application.project_scope`](../../code/application/project-scope.md), [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_action_log_config.py`, `tests/unit/test_project_scope.py`, `tests/unit/test_release_contracts.py`, `tests/unit/test_state.py`, `tests/unit/test_wave_cli_helpers.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

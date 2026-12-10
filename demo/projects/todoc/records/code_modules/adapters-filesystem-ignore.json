@@ -28,5 +28,13 @@
     "Нечитаемый `.todocignore` даёт `ignore.unreadable`, а не молчаливое игнорирование правил.",
     "Служебные hard-excludes (`.todoc`, `.git`) применяются сканером до этих правил."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-paths-navigation"
+      }
+    }
+  ]
 }

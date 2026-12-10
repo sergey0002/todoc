@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-work-queues-001",
+  "entity_type": "requirement",
+  "title": "req-001: создание и правка структуры",
+  "capability": "capability:todoc-work-queues",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/work-queues/spec.md",
+  "source_anchor": "requirement-req-001-создание-и-правка-структуры",
+  "statement": "`queues create --input-file F` SHALL без `--apply` показывать план с `plan_hash`, а с `--apply --if-hash` создавать запись `work_queue` ревизии 1; файл, которого нет или который не JSON-объект, — `queue.request_invalid`, `--preview` вместе с `--apply` — `usage.error`. `queues edit --id Q --input-file F` SHALL применять операции над структурой одной ревизией, сохраняя попытки, квитанции и гейты пройденных этапов; граф, невалидный после правки, отклоняется до записи.",
+  "acceptance": [
+    "test_mutation_usage_and_request_errors, test_edit_retry_decide_report_commands, test_create_validation_and_preview_slots, test_edit_preserves_attempts_receipts_and_gates, test_edit_branch_edges_and_required_upgrade"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-work-queues"
+      }
+    }
+  ]
+}

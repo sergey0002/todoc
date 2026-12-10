@@ -44,6 +44,13 @@
         "kind": "record",
         "id": "capability:todoc-state-context"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-context-planning"
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-type-guidance-003",
+  "entity_type": "requirement",
+  "title": "req-003: справочник типов и общая схема",
+  "capability": "capability:todoc-type-guidance",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/type-guidance/spec.md",
+  "source_anchor": "requirement-req-003-справочник-типов-и-общая-схема",
+  "statement": "`types guide [--format markdown] [--out F]` SHALL генерировать справочник по всем видам типов датасета (`dir_type`, `doc_type`, `entity_type`, `relation_type`); файл пишется только по плану, путь вне DATA_ROOT — `access.outside_data_root` (exit 4). `types metadata` SHALL предпросматривать подключение общей схемы метаданных: число проверенных управляемых документов (`inspected`), нарушения по каждому и признак `installed`; документы без управляемого типа не проверяются, изменившийся или нечитаемый источник отклоняет предпросмотр.",
+  "acceptance": [
+    "test_types_guide_absolute_out, test_types_guide_out_outside_root_refused, test_types_guide_out_relative_escape_refused, test_types_guide_markdown_stdout, test_metadata_preview_reports_violations_on_managed_documents"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-type-guidance"
+      }
+    }
+  ]
+}

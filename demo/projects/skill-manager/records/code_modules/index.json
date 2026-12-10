@@ -22,7 +22,7 @@
     ],
     "docstring": "Derived skill index: a Markdown table of contents and an AGENTS.md block."
   },
-  "responsibility": "Производный оглавление хранилища: Markdown-таблица и блок для `AGENTS.md`, чистые рендеринги в порядке `router`.",
+  "responsibility": "Производное оглавление хранилища: Markdown-таблица и блок для `AGENTS.md`, чистые рендеринги в порядке `router`.",
   "invariants": [
     "Здесь ничего не пишется; блок `AGENTS.md` вставляется между маркерами skill-manager.",
     "Скилы перечисляются, только пока хранилище мало (`LIST_LIMIT`); большое остаётся каскадом разделов."

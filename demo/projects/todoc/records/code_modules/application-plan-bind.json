@@ -31,5 +31,13 @@
   "gotchas": [
     "Цель не план или источник не идея — `plan.bind_not_plan` / `plan.bind_not_idea`."
   ],
-  "relations": []
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-context-planning"
+      }
+    }
+  ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-flows-authoring-002",
+  "entity_type": "requirement",
+  "title": "req-002: обход дерева решений",
+  "capability": "capability:todoc-flows-authoring",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/flows-authoring/spec.md",
+  "source_anchor": "requirement-req-002-обход-дерева-решений",
+  "statement": "`docs flow walk --id F [--at NODE] [--all-paths]` SHALL без записи проходить дерево решений `flow` или `agent_flow`: по умолчанию — путь по ветвям минимального приоритета до терминала, `--at` — от узла, `--all-paths` — пути до каждого терминала; цикл разрывается; неизвестный флоу — ошибка валидации (exit 3); следующим действием предлагается `docs flow render`.",
+  "acceptance": [
+    "test_walk_default_path_to_terminal, test_walk_all_paths_covers_every_terminal, test_walk_from_node, test_cli_walk_envelope, test_walk_cycle_guard_bfs"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-flows-authoring"
+      }
+    }
+  ]
+}

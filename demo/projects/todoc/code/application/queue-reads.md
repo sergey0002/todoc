@@ -4,7 +4,7 @@ title: "Модуль todoc.application.queue_reads"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -52,6 +52,7 @@ derived_from: ["projects/todoc/records/code_modules/application-queue-reads.json
 ## Связи
 
 - Запись: [`code_module:todoc-application-queue-reads`](../../records/code_modules/application-queue-reads.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
+- Возможность: [`capability:todoc-work-queues`](../../records/capabilities/todoc-work-queues.json), спека — [work-queues](../../specs/work-queues/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/cli/test_cli_queues.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

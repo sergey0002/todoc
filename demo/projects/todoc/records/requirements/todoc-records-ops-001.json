@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-records-ops-001",
+  "entity_type": "requirement",
+  "title": "req-001: чтение записи",
+  "capability": "capability:todoc-records-ops",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/records-ops/spec.md",
+  "source_anchor": "requirement-req-001-чтение-записи",
+  "statement": "`records read --id ID [--view V]` SHALL возвращать запись целиком (`data`), её путь и ссылки на источники; неизвестный вид представления — ошибка синтаксиса, противоречивые `--view` и `--record-view` — `view.conflict`, неизвестная запись — exit 3; заглушённая запись помечается, а не скрывается.",
+  "acceptance": [
+    "test_records_list_query_aggregate_read, test_records_read_missing, test_records_read_view, test_records_read_unknown_view, test_records_read_marks_and_flows_step_refuses"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-records-ops"
+      }
+    }
+  ]
+}

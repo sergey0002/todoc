@@ -4,7 +4,7 @@ title: "Модуль todoc.application.temporal"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -52,7 +52,7 @@ derived_from: ["projects/todoc/records/code_modules/application-temporal.json#/f
 ## Связи
 
 - Запись: [`code_module:todoc-application-temporal`](../../records/code_modules/application-temporal.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md).
+- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md); [`capability:todoc-history-ops`](../../records/capabilities/todoc-history-ops.json), спека — [history-ops](../../specs/history-ops/spec.md).
 - Используется в: [`todoc.application.query`](../../code/application/query.md), [`todoc.application.validator`](../../code/application/validator.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
 - Тесты: `tests/unit/test_temporal.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md).

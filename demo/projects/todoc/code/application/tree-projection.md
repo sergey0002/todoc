@@ -4,7 +4,7 @@ title: "Модуль todoc.application.tree_projection"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -45,7 +45,7 @@ derived_from: ["projects/todoc/records/code_modules/application-tree-projection.
 ## Связи
 
 - Запись: [`code_module:todoc-application-tree-projection`](../../records/code_modules/application-tree-projection.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md).
+- Возможность: [`capability:todoc-records-relations`](../../records/capabilities/todoc-records-relations.json), спека — [records-relations](../../specs/records-relations/spec.md); [`capability:todoc-paths-navigation`](../../records/capabilities/todoc-paths-navigation.json), спека — [paths-navigation](../../specs/paths-navigation/spec.md).
 - Возможность: [`capability:todoc-move-folderize`](../../records/capabilities/todoc-move-folderize.json), спека — [move-folderize](../../specs/move-folderize/spec.md).
 - Используется в: [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_tree_projection.py`.

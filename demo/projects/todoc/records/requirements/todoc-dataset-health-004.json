@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-dataset-health-004",
+  "entity_type": "requirement",
+  "title": "req-004: doctor: окружение, датасет, починка индекса",
+  "capability": "capability:todoc-dataset-health",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/dataset-health/spec.md",
+  "source_anchor": "requirement-req-004-doctor-окружение-датасет-починка-индекса",
+  "statement": "`doctor [--scope environment|dataset] [--check ID …]` SHALL выполнять проверки окружения (`entrypoint`, `python`, `venv`, `encoding`, `data_root`) и датасета (`config`, `index`) со статусами `pass|warn|fail`, работать без корня в режиме окружения и сообщать устаревший `TODOC_ROOT` предупреждением; неизвестная группа — `usage.error`; починка индекса `--fix` — сначала предпросмотр, затем `--apply --if-hash` (иначе `write.hash_mismatch`), `--apply` без починки — `usage.error`.",
+  "acceptance": [
+    "test_doctor_status, test_doctor_reports_deprecated_todoc_root, test_doctor_scope_selects_check_group, test_doctor_environment_works_without_root, test_doctor_unknown_scope_is_usage_error"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-dataset-health"
+      }
+    }
+  ]
+}
