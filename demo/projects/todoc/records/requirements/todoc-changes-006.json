@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-changes-006",
+  "entity_type": "requirement",
+  "title": "req-006: откат и архив",
+  "capability": "capability:todoc-changes",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/changes/spec.md",
+  "source_anchor": "requirement-req-006-откат-и-архив",
+  "statement": "`change revert ID` SHALL работать только для `applied` и возвращать файлы к базовой линии открытия (без `--apply` — план), статус — `reverted`; `change archive ID [--tag T]` переводит изменение в `archived`, переносит папку в `changes/archive/<дата>-<id>/`, где `change show` её находит, и с `--tag` ставит метку на последнее событие журнала.",
+  "acceptance": [
+    "test_revert_restores_original, test_revert_requires_applied, test_archive_with_tag, test_revert_requires_applied_status, test_revert_preview_and_apply"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-changes"
+      }
+    }
+  ]
+}

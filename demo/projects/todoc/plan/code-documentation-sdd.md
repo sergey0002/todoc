@@ -899,3 +899,10 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   ревью закрыта. Без спеки остаются: `change *`, `project *`, `types *`, `queues *` (обобщённо),
   `docs dedupe|merge-duplicate|flow *`, `history adopt|export|gc`, slug-идентичность, placement,
   `context --for`.
+- 2026-12-10 — новые черновые спеки по пробелам покрытия (владелец: «Напиши»): `changes`
+  (6 требований: открытие, список/показ, применимость дельт, транзакция, `verify`, откат и архив),
+  `project-admin` (3: инвентарь и сводка окна, `project init`, команды окна) и
+  `identity-placement` (6: слаговая идентичность, `docs new --slug`, `duplicate_of` и упоминания,
+  размещение, `docs dedupe`, `docs merge-duplicate`). Сценарии проверены вживую на копии `demo`;
+  записи `capability`/`requirement` (`proposed`), рёбра `verifies` от 15 наборов тестов,
+  `implements` от 6 модулей. Статус — `draft` до ревью владельцем.

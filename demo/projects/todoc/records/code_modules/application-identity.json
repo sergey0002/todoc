@@ -42,6 +42,13 @@
         "kind": "record",
         "id": "capability:todoc-validation"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
     }
   ]
 }

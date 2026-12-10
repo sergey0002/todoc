@@ -46,6 +46,13 @@
         "kind": "record",
         "id": "capability:todoc-projects"
       }
+    },
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-project-admin"
+      }
     }
   ]
 }

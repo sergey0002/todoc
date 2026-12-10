@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-project-admin-003",
+  "entity_type": "requirement",
+  "title": "req-003: команды окна",
+  "capability": "capability:todoc-project-admin",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/project-admin/spec.md",
+  "source_anchor": "requirement-req-003-команды-окна",
+  "statement": "`project use|add|remove|focus SLUG…` SHALL без `--apply` показывать новое окно с `plan_hash` и не писать стейт, а с `--apply --if-hash` записывать `context.current_project`/`context.projects` одной атомарной записью файла стейта вне DATA_ROOT; устаревший хеш — `write.hash_mismatch`; неизвестный проект — `project.not_found`; `remove core` — `project.core_protected`; удаление фокуса переносит фокус на следующий активный проект; `use --with-related` подключает `related_projects` первого проекта.",
+  "acceptance": [
+    "test_project_use_preview_does_not_write, test_project_use_sets_focus_and_active, test_project_use_stale_hash_is_refused, test_project_use_with_related_expands, test_project_use_unknown_slug_is_refused"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-project-admin"
+      }
+    }
+  ]
+}

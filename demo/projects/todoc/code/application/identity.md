@@ -51,7 +51,7 @@ derived_from: ["projects/todoc/records/code_modules/application-identity.json#/f
 ## Связи
 
 - Запись: [`code_module:todoc-application-identity`](../../records/code_modules/application-identity.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
+- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md); [`capability:todoc-identity-placement`](../../records/capabilities/todoc-identity-placement.json), спека — [identity-placement](../../specs/identity-placement/spec.md).
 - Используется в: [`todoc.application.validator`](../../code/application/validator.md), [`todoc.cli`](../../code/root/cli.md).
 - Тесты: `tests/unit/test_identity.py`.
 - Связанные документы: [ADR о слаговой идентичности](../../adr/adr-slug-identity.md), план [slug-ids-instead-of-numbers](../../archive/plan/slug-ids-instead-of-numbers.md).

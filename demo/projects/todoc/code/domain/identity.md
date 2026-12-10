@@ -46,7 +46,7 @@ derived_from: ["projects/todoc/records/code_modules/domain-identity.json#/facts@
 ## Связи
 
 - Запись: [`code_module:todoc-domain-identity`](../../records/code_modules/domain-identity.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
+- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md); [`capability:todoc-identity-placement`](../../records/capabilities/todoc-identity-placement.json), спека — [identity-placement](../../specs/identity-placement/spec.md).
 - Используется в: [`todoc.application.identity`](../../code/application/identity.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md).
 - Тесты: `tests/unit/test_identity.py`.
 - Связанные документы: [ADR о слаговой идентичности](../../adr/adr-slug-identity.md), план [slug-ids-instead-of-numbers](../../archive/plan/slug-ids-instead-of-numbers.md).

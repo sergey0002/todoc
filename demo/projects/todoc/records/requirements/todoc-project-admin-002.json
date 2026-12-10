@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-project-admin-002",
+  "entity_type": "requirement",
+  "title": "req-002: создание проекта",
+  "capability": "capability:todoc-project-admin",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/project-admin/spec.md",
+  "source_anchor": "requirement-req-002-создание-проекта",
+  "statement": "`project init SLUG [--title] [--description]` SHALL быть create-only: предпросмотр перечисляет `projects/<slug>/.config.json` и `HOME.md` с `plan_hash`, `--apply` пишет их одним событием журнала и публикует индекс; занятый слаг — `project.exists`, недопустимый — `project.invalid_slug`; смена раскладки плоского датасета требует `--allow-layout-switch` (иначе `project.layout_switch`, см. [projects req-007](../projects/spec.md)).",
+  "acceptance": [
+    "test_project_init_preview_then_apply, test_project_init_apply_without_hash, test_project_init_is_create_only, test_project_init_errors, test_preview_warns_about_layout_switch"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-project-admin"
+      }
+    }
+  ]
+}

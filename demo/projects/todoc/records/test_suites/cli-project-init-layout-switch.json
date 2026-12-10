@@ -20,6 +20,13 @@
         "kind": "record",
         "id": "requirement:todoc-projects-007"
       }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-project-admin-002"
+      }
     }
   ]
 }

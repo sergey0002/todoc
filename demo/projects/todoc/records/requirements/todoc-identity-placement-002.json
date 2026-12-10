@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-002",
+  "entity_type": "requirement",
+  "title": "req-002: `docs new --slug` для типов с идентичностью",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-002-docs-new-slug-для-типов-с-идентичностью",
+  "statement": "`docs new` для типа с `identity` SHALL требовать `--slug` (`identity.slug_required`), отклонять плохую форму (`identity.slug_invalid`) и занятый в области уникальности идентификатор (`identity.taken`) до записи, а явный `--path` проверять по тем же правилам; `--slug` с префиксом типа и без него дают одно имя; для типов без `identity` `--slug` только называет файл.",
+  "acceptance": [
+    "test_docs_new_requires_slug_for_identity_type, test_docs_new_slug_names_file_and_refuses_taken_id, test_docs_new_path_checked_against_identity, test_docs_new_slug_for_plain_type, test_name_for_keeps_given_prefix_or_takes_first"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

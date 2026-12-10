@@ -4,7 +4,7 @@ title: "Модуль todoc.application.placement"
 doc_type: module_doc
 lang: ru
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-10
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
@@ -52,7 +52,7 @@ derived_from: ["projects/todoc/records/code_modules/application-placement.json#/
 ## Связи
 
 - Запись: [`code_module:todoc-application-placement`](../../records/code_modules/application-placement.json) — факты генератора (`facts`), от них зависит этот текст через `derived_from`.
-- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md).
+- Возможность: [`capability:todoc-validation`](../../records/capabilities/todoc-validation.json), спека — [validation](../../specs/validation/spec.md); [`capability:todoc-identity-placement`](../../records/capabilities/todoc-identity-placement.json), спека — [identity-placement](../../specs/identity-placement/spec.md).
 - Используется в: [`todoc.application.folderize`](../../code/application/folderize.md), [`todoc.application.migrate`](../../code/application/migrate.md), [`todoc.application.move`](../../code/application/move.md), [`todoc.application.read`](../../code/application/read.md), [`todoc.cli`](../../code/root/cli.md), [`todoc.service`](../../code/root/service.md).
 - Тесты: `tests/cli/test_cli_placement.py`, `tests/unit/test_placement.py`.
 - Архитектура: [arc42](../../architecture/arc42.md), [слои и адаптеры](../../architecture/system-architecture.md), решение AD-24 в [каркасе архитектуры](../../architecture/architecture-spine.md).

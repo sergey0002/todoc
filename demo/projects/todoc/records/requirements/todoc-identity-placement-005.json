@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-005",
+  "entity_type": "requirement",
+  "title": "req-005: поиск дублей репортов",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-005-поиск-дублей-репортов",
+  "statement": "`docs dedupe [--doc-type T] [--id DOC] [--min-score X] [--scope active|archive|all]` SHALL только читать и отдавать пары с оценкой не ниже порога (по умолчанию 0.3), лучшие первыми: взвешенное среднее мер Жаккара по командам и флагам шагов, кодам диагностик, компоненту и словам; общие флаги (`--root`, `--apply` …) не учитываются, пары, уже связанные `duplicate_of`, не предлагаются; порядок детерминирован; `next_actions` предлагает сравнить шаги первой пары.",
+  "acceptance": [
+    "test_fingerprint_features, test_score_weights_and_shared, test_candidates_order_focus_threshold_and_joined_pairs, test_known_pair_is_found_and_twenty_different_reports_stay_below_threshold, test_codes_of"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

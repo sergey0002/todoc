@@ -13,5 +13,27 @@
     ],
     "sha256": "sha256:5e1191408474dc8d65c507d9f785711ddcf17a17bb6d19de98f475e0b6e8aeeb"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-identity-placement-001"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-identity-placement-002"
+      }
+    },
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-identity-placement-003"
+      }
+    }
+  ]
 }

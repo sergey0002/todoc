@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-003",
+  "entity_type": "requirement",
+  "title": "req-003: `duplicate_of` и упоминания в прозе",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-003-duplicate-of-и-упоминания-в-прозе",
+  "statement": "`validate` SHALL разрешать `duplicate_of` (голый идентификатор или `[[вики-ссылка]]`) среди документов того же типа: документ со статусом `duplicate_status` без поля — `identity.duplicate_of_missing`, неразрешимая цель или ссылка на себя — `identity.duplicate_of_unresolved`; голое слово с префиксом типа в прозе без такого файла — `identity.mention_unresolved` (всегда warning); код, вики-ссылки и адреса ссылок не сканируются; у каждого кода `identity.*` — своя подсказка guidance.",
+  "acceptance": [
+    "test_identifier_value_forms, test_no_duplicate_status_means_no_duplicate_of_check, test_markdown_mentions_skip_code_links_and_paths, test_identity_guidance_is_specific, test_every_identity_code_has_own_guidance"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

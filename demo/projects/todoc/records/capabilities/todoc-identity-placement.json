@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "record_id": "capability:todoc-identity-placement",
+  "entity_type": "capability",
+  "title": "идентичность документов, размещение и дубли",
+  "spec_path": "projects/todoc/specs/identity-placement/spec.md",
+  "summary": "Слаговая идентичность (identity в type.json, docs new --slug, identity.*), проверка размещения по allowed_doc_types, поиск и склейка дублей репортов (docs dedupe, docs merge-duplicate).",
+  "relations": []
+}

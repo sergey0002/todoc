@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-changes-005",
+  "entity_type": "requirement",
+  "title": "req-005: детерминированная проверка результата",
+  "capability": "capability:todoc-changes",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/changes/spec.md",
+  "source_anchor": "requirement-req-005-детерминированная-проверка-результата",
+  "statement": "`change verify ID` SHALL без модели и воспроизводимо отдавать находки трёх измерений: `completeness` — незакрытые задачи `tasks.md` (error) и артефакт, не менявшийся с открытия (warning); `correctness` — после применения цель и якоря совпадают с дельтами; `coherence` — новые диагностики относительно базовой линии; `clean: true`, когда находок нет.",
+  "acceptance": [
+    "test_verify_flags_unchecked_tasks, test_verify_flags_untouched_artifact, test_verify_correctness_reports_missing_anchor, test_verify_correctness_reports_still_present_removed, test_verify_skips_correctness_before_apply"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-changes"
+      }
+    }
+  ]
+}

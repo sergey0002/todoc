@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-identity-placement-006",
+  "entity_type": "requirement",
+  "title": "req-006: склейка пары дублей",
+  "capability": "capability:todoc-identity-placement",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/identity-placement/spec.md",
+  "source_anchor": "requirement-req-006-склейка-пары-дублей",
+  "statement": "`docs merge-duplicate --keep A --duplicate B` SHALL предпросмотром с `plan_hash` показывать изменения, а с `--apply --if-hash` ставить дублю статус `duplicate_status` и `duplicate_of: <идентификатор A>`, переносить в «Заметки» канонического репорта только новые блоки шагов и доказательств, переписывать ссылки и перенаправлять дубли дубля; пара из одного документа, разных типов или типа без `identity` — `docs.merge_duplicate_invalid` (exit 3), статус, который тип не разрешает, — `docs.status_not_allowed`; канонический новее дубля — предупреждение `docs.merge_duplicate_keep_newer`.",
+  "acceptance": [
+    "test_preview_then_apply_glues_the_pair, test_keep_newer_warns, test_refusals, test_merge_note_carries_only_new_blocks, test_merge_note_adds_notes_section_and_appends_at_end"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-identity-placement"
+      }
+    }
+  ]
+}

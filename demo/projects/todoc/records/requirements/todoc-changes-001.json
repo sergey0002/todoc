@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-changes-001",
+  "entity_type": "requirement",
+  "title": "req-001: открытие изменения",
+  "capability": "capability:todoc-changes",
+  "kind": "functional",
+  "priority": "P1",
+  "status": "proposed",
+  "source_path": "projects/todoc/specs/changes/spec.md",
+  "source_anchor": "requirement-req-001-открытие-изменения",
+  "statement": "`change open --title T [--artifact P …] [--blocked-by ID …]` SHALL без `--apply` показывать план с `plan_hash` и ничего не писать, а с `--apply --if-hash` создавать запись `change` (`status: proposed`) с базовой линией артефактов, папку `deltas/`, `proposal.md` и `tasks.md` в `changes/<id>/` фокус-проекта; `id` — детерминированный слаг заголовка с транслитерацией и префиксом проекта; повтор заголовка — `change.id_invalid`.",
+  "acceptance": [
+    "test_open_reports_path_and_status, test_open_preview_does_not_write_and_detects_changed_artifact, test_open_cyrillic_title_is_transliterated, test_open_duplicate_refused, test_open_materializes_typed_valid_proposal_and_tasks"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-changes"
+      }
+    }
+  ]
+}

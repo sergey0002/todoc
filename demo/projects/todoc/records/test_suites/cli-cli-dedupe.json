@@ -9,5 +9,13 @@
     "imports_internal": [],
     "sha256": "sha256:4c961282d15c47d7948506f8c5768cb0b74c910bb87ad1c74f68c0873fd17d15"
   },
-  "relations": []
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-identity-placement-005"
+      }
+    }
+  ]
 }
