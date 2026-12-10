@@ -139,7 +139,8 @@ HISTORICAL: tuple[str, ...] = (r"перенумер", r"renumber", r"merged from
 KEEP_NUMBERS: tuple[str, ...] = (
     _T + "plan/slug-ids-instead-of-numbers.md", _T + "adr/adr-slug-identity.md",
     _T + "bugs/bug-125-parallel-branches-collide-bug-numbers.md",
-    _T + "bugs/bug-parallel-branches-collide-bug-numbers.md")  # the same report after the rename
+    _T + "bugs/bug-parallel-branches-collide-bug-numbers.md",  # the same report after the rename
+    _T + "bugs/archive/bug-parallel-branches-collide-bug-numbers.md")  # … and after closing (задача 15)
 
 #: Words that tell the two reports of a doubled number apart on one line.
 HINTS = {

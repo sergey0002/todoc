@@ -116,7 +116,7 @@ C4Container
   title todoc — контейнеры
   Person(agent, "Агент или пользователь")
   System_Boundary(b, "todoc") {
-    Container(cli, "CLI", "Python, Click", "cli.py: 108 листовых команд, разбор флагов, коды выхода")
+    Container(cli, "CLI", "Python, Click", "cli.py: листовые команды, разбор флагов, коды выхода")
     Container(sdk, "Python SDK", "todoc.sdk", "Сессии readonly/readwrite, пакетные планы")
     Container(engine, "Движок", "application/ + domain/ + typing_system/", "Use-case: чтение, поиск, запись, история, очереди, проекты")
     Container(output, "Вывод", "output/", "Конверт v2, представления, guidance")

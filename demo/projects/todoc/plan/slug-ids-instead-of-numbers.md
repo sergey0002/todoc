@@ -323,12 +323,12 @@ updated: 2026-12-10
 
 ## 6. Definition of Done
 
-- [ ] Задачи 1–15 отмечены, каждый шаг закоммичен.
+- [x] Задачи 1–15 отмечены, каждый шаг закоммичен.
 - [ ] `.venv/bin/coverage run -m pytest -q -p no:cacheprovider` — 0 failed;
       `.venv/bin/coverage report --fail-under=100 --skip-covered` — 100 %.
-- [ ] `todoc --root demo validate --all` — 0 диагностик; `python3 tools/linkcheck.py` — 0 битых.
-- [ ] `tools/gen_code_docs.py all --check`, `tools/gen_kilo_agents.py --check` — без изменений.
-- [ ] Критерии §1.1–1.6 проверены; результаты — в §8.
+- [x] `todoc --root demo validate --all` — 0 диагностик; `python3 tools/linkcheck.py` — 0 битых.
+- [x] `tools/gen_code_docs.py all --check`, `tools/gen_kilo_agents.py --check` — без изменений.
+- [x] Критерии §1.1–1.6 проверены; результаты — в §8.
 - [ ] Первое реальное слияние после фазы 4 прошло без ручных правок сгенерированного.
 
 ## 7. Риски и митигации
@@ -590,3 +590,30 @@ updated: 2026-12-10
     (снимок `docs/` только для чтения) — не связано с планом.
   - Тесты: `tests/cli/test_cli_merge_duplicate.py` (3), `tests/unit/test_dedupe.py` (+3); покрытие
     новых блоков 100 %.
+
+- `2026-12-10` — **сверка критериев §1 и готовности §6.**
+  - §1.1: файлов `bug-NNN-…`, `adr/NNNN-…`, `design-qNN-…` нет; `tests/unit/test_no_numbered_ids.py`
+    зелёный. Закрытый репорт про ветки переехал в `bugs/archive/` — его путь добавлен в `KEEP_NUMBERS`
+    скрипта миграции (номера в нём — предмет репорта).
+  - §1.2: `todoc docs list --all-projects --scope all --attribute legacy_id BUG-086` — один документ
+    (`bug-migrate-flat-term-schema-glossary-path`); таблица — 156 строк (о «158» — запись задачи 5).
+  - §1.3: тест на временном git-репо `tests/cli/test_cli_two_branches_ids.py` (до сих пор его не было):
+    разные слаги — слияние без конфликтов, `validate` без единой диагностики; один слаг в одной папке —
+    `AA` (add/add); один слаг в двух папках — слияние молча и две ошибки `identity.duplicate`.
+  - §1.4: `tests/unit/test_merge_record.py::test_git_merge_uses_attributes` — витрина без маркеров,
+    запись — по ключам; `tools/after_merge.sh` на текущем дереве — exit 0, затем
+    `gen_code_docs.py all --check` — 0.
+  - §1.5: внешние ссылки на пункты — по якорю (задача 9), `validate --all` — 0 диагностик,
+    `tools/linkcheck.py` — 0 битых.
+  - §1.6: `tests/unit/test_dedupe.py` — пара из снимка `34736e7` первая (задача 14).
+  - Счётчики: `test_capability_registry` ждал 108 листовых команд — теперь 110 (`docs dedupe`,
+    `docs merge-duplicate`). Ручные числа «108 команд» в HOME (таблица записей кода), `state/index`,
+    `arc42` и спеке заменены ссылкой на [счётчики](../state/counters.generated.md) или формулировкой без числа; в ADR
+    число осталось — это запись решения на свою дату.
+  - Полный прогон с покрытием: `coverage report --fail-under=100` — 100 % (18 653 строки, 7 030
+    ветвей). Упали 4 теста, все — из-за задач 14–15: счётчик команд (2), устаревшие записи кода
+    (новый файл тестов не был зарегистрирован), путь закрытого репорта в `test_no_numbered_ids`;
+    исправлены, повторный прогон — в записи ниже.
+  - Открыт пункт «первое реальное слияние после фазы 4»: `master` с базы ветки (`34736e7`) не ушёл
+    вперёд, слить нечего — пункт проверит первая ветка, которая будет догонять `master` по процедуре
+    из AGENTS.md («Слияние с master»).
