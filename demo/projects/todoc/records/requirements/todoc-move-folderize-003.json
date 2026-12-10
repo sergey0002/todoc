@@ -6,7 +6,7 @@
   "capability": "capability:todoc-move-folderize",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/move-folderize/spec.md",
   "source_anchor": "requirement-req-003-обратный-перенос",
   "statement": "`revert --change move:ID` SHALL готовить отдельный план и блокироваться, если затронутые файлы менялись после переноса.",

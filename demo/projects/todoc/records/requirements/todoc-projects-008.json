@@ -6,7 +6,7 @@
   "capability": "capability:todoc-projects",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/projects/spec.md",
   "source_anchor": "requirement-req-008-подсказки-сохраняют-окно",
   "statement": "Система SHALL дописывать флаги окна вызова (`--project`, `--projects`, `--all-projects`, `--no-core`) в каждую подсказку `next_actions` с командой `todoc …`, которая принимает эти флаги и не задаёт своих; справочные argv (`--help`, `--fields-help`) не меняются.",

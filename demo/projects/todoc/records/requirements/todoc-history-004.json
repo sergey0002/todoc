@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history/spec.md",
   "source_anchor": "requirement-req-004-многопутевые-события-переноса",
   "statement": "Перенос и `folderize` SHALL писать одно событие на набор путей с `before_exists`/`after_exists` и снимками «до» для существовавших файлов.",

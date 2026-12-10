@@ -6,7 +6,7 @@
   "capability": "capability:todoc-move-folderize",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/move-folderize/spec.md",
   "source_anchor": "requirement-req-004-folderize",
   "statement": "`folderize` SHALL переносить сущность в `<имя>/<имя>.<ext>` и создавать `.config.json` в том же наборе изменений, закрепляя тип (`type_pinned`) или отказывая `folderize.type_changed`.",

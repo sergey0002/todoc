@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-005-docs-new-из-шаблона-типа",
   "statement": "`docs new` SHALL создавать документ из шаблона типа (create-only), проверять шаблон против обязательных разделов (`types.template_invalid`) и атрибуты из `--attributes-file` против схем (`metadata.invalid_patch` с перечнем полей).",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-001-предпросмотр-по-умолчанию",
   "statement": "Пишущие команды SHALL без `--apply` возвращать предпросмотр с `plan_hash` или `expected_hash` и ничего не менять.",

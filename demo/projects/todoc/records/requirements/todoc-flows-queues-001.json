@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-queues/spec.md",
   "source_anchor": "requirement-req-001-шаг-флоу",
   "statement": "`flows step` SHALL отдавать текущий узел со скилом и проверкой, варианты из рёбер и `quiz` для узла `ask-user`; `--save-cursor` сохраняет позицию в `flow.active`.",

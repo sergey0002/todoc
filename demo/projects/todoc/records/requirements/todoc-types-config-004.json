@@ -6,7 +6,7 @@
   "capability": "capability:todoc-types-config",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/types-config/spec.md",
   "source_anchor": "requirement-req-004-основание-терминального-статуса",
   "statement": "При `status_basis` смена на терминальный статус SHALL записывать основание `--basis`; смена без него убирает прежнее основание.",

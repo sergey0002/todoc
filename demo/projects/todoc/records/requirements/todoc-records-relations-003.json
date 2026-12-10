@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-003-queryspec",
   "statement": "QuerySpec SHALL принимать `schema_version: 1`, `entity_type`, `filters` с операторами `$in`, `$gte`, `$lte` и `limit`; неизвестный оператор или лишний ключ — `query.invalid_file` до чтения индекса.",

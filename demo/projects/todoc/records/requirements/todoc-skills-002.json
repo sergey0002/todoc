@@ -6,7 +6,7 @@
   "capability": "capability:todoc-skills",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/skills/spec.md",
   "source_anchor": "requirement-req-002-проверенное-чтение",
   "statement": "`skills read --path P` SHALL возвращать проверенное содержимое с бюджетом в символах Unicode; режим `guided` доклеивает `references/worked-example.md`.",

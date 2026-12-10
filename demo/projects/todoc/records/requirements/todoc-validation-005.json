@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-005-подсказки-guidance-по-каталогу-кодов",
   "statement": "Ответ с ошибкой SHALL содержать `guidance` из поставляемого каталога `ru.json` с подсказками по кодам и ссылками на скилы и документы; у каждого кода, который выпускает код skills/project, есть запись каталога.",

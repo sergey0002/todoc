@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-queues/spec.md",
   "source_anchor": "requirement-req-005-подтверждение-закрытия",
   "statement": "`status --set done|cancelled` SHALL требовать `confirmation{actor,reason}` (`queue.confirmation_required`, exit 4), а `done` — пустых `finish_blockers`.",

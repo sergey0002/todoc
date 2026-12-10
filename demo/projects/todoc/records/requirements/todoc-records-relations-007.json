@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-007-записи-с-семантическим-владельцем",
   "statement": "Система SHALL отклонять generic-создание, правку и удаление записи `work_queue` кодом `queue.semantic_write_required` (exit 4) с подсказкой команды `queues`.",

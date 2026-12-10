@@ -4,8 +4,9 @@ title: "Спека: агентные флоу и очереди работ"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
-status: "draft"
+updated: 2026-12-10
+status: active
+status_basis: "владелец: «переводи все» (ревью 14 спек, PR #219)"
 audience: [agent, developer]
 diataxis: reference
 tags: ["specs", "spec-doc", "capability", "flows-queues"]

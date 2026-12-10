@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history/spec.md",
   "source_anchor": "requirement-req-005-пустой-ответ-отличим-от-опечатки",
   "statement": "`blame` и `log --path` SHALL сопровождать пустой ответ предупреждением `history.path_not_found` (пути нет ни в датасете, ни в журнале) или `history.section_not_found` (раздела нет в текущем файле); ответ остаётся `ok: true`, удалённый файл с событиями — без предупреждения.",

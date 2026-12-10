@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-queues/spec.md",
   "source_anchor": "requirement-req-002-проверка-графа-флоу",
   "statement": "`validate` SHALL проверять граф `agent_flow`: `node_duplicate`, `edge_dangling`, `dead_end`, `no_terminal`, `default_branch_invalid`, `subflow_target`.",

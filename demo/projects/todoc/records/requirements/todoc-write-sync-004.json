@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-004-прямая-правка-и-sync",
   "statement": "`sync --apply PATH…` SHALL регистрировать прямую правку: обновлять `updated`, индекс и историю и проверять валидность; без `--apply` — предпросмотр, а запрет на `created`/`updated` вручную сохраняется.",

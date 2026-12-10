@@ -6,7 +6,7 @@
   "capability": "capability:todoc-formats",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/formats/spec.md",
   "source_anchor": "requirement-req-002-json",
   "statement": "Адаптер JSON SHALL выявлять дубликаты ключей, нечисловые константы и превышение глубины, классифицировать объект с `record_id` как запись и выдавать фрагмент по `--pointer` (RFC 6901).",

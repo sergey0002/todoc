@@ -6,7 +6,7 @@
   "capability": "capability:todoc-interop-trace",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/interop-trace/spec.md",
   "source_anchor": "requirement-req-003-журнал-вызовов",
   "statement": "Вызовы CLI уровня не ниже `notice` SHALL записываться по строке JSONL в `$XDG_STATE_HOME/todoc/logs/<dataset_id>.jsonl`; `trace tail|stats` читают его с фильтрами, `trace clear` — по контракту preview.",

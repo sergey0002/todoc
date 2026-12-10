@@ -6,7 +6,7 @@
   "capability": "capability:todoc-write-sync",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/write-sync/spec.md",
   "source_anchor": "requirement-req-006-структурированная-правка-и-expect",
   "statement": "`docs edit` SHALL применять патч `{ops}` с нумерацией результата в предпросмотре; операция с `expect` при несовпадении строки отклоняется `edit.expect_mismatch` без изменения файла.",

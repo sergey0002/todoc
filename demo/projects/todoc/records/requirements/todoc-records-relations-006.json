@@ -6,7 +6,7 @@
   "capability": "capability:todoc-records-relations",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/records-relations/spec.md",
   "source_anchor": "requirement-req-006-время-правды",
   "statement": "`records query --as-of` SHALL учитывать интервалы `valid_from`/`valid_to`/`superseded_at`; `records undo-relation` SHALL восстанавливать отношение по истории с `--if-hash`.",

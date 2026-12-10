@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-001-check-config-проверяет-конфигурацию-и-имена-типов",
   "statement": "Система SHALL проверять загрузку `dataset.json`, правил и типов командой `check-config` отдельно от данных: имя нового типа вне `snake_case` — `config.invalid_type_id`, легаси дефисное — предупреждение `config.legacy_type_id`, расхождение папки и `type_id` — `config.type_dir_mismatch`.",

@@ -6,7 +6,7 @@
   "capability": "capability:todoc-storage-index",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/storage-index/spec.md",
   "source_anchor": "requirement-req-002-проверка-частей-снимка",
   "statement": "Чтение SHALL парсить только запрошенные части снимка, проверять их хеши и сверять указатель повторно; устаревший или недоступный снимок допускает сборку проекции в памяти.",

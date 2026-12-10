@@ -6,7 +6,7 @@
   "capability": "capability:todoc-move-folderize",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/move-folderize/spec.md",
   "source_anchor": "requirement-req-002-защиты-переноса",
   "statement": "Перенос SHALL отклонять неподтверждённые span, ссылки внутри `SKILL.md` и change-дельт и цели под `.todocignore`.",

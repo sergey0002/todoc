@@ -6,7 +6,7 @@
   "capability": "capability:todoc-state-context",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/state-context/spec.md",
   "source_anchor": "requirement-req-002-контекст-с-бюджетом",
   "statement": "`context --change ID|--tag NAME` SHALL объединять события, сведения об изменении и файлы в пределах `--budget` (8000 символов по умолчанию) и сообщать `used_chars`.",

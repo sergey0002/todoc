@@ -6,7 +6,7 @@
   "capability": "capability:todoc-search-read",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/search-read/spec.md",
   "source_anchor": "requirement-req-007-каталог-и-правка-тегов",
   "statement": "`tags list` SHALL считать теги по сущностям (документ, запись, папка), относя зеркала в `mirrors`; `tags set` SHALL нормализовать набор, проверять его правилом `validate_tag_list` и писать только с `--apply --if-hash`.",

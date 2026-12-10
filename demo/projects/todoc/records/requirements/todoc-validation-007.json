@@ -6,7 +6,7 @@
   "capability": "capability:todoc-validation",
   "kind": "functional",
   "priority": "P2",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/validation/spec.md",
   "source_anchor": "requirement-req-007-проверки-хранилища-скилов-в-validate",
   "statement": "Система SHALL проверять хранилища скилов (`skills/`, `harness/skills` проектов) проверками пакета skill-manager: стандарт `SKILL.md`, дубликаты имён, роли и наборы оценок; `validate --lint` добавляет предупреждения `skills.lint_*`.",

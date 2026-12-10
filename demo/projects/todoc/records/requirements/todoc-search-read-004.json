@@ -6,7 +6,7 @@
   "capability": "capability:todoc-search-read",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/search-read/spec.md",
   "source_anchor": "requirement-req-004-чтение-фрагмента-и-текстовый-бюджет",
   "statement": "`docs read` SHALL выдавать секцию, якорь или диапазон строк с координатами и хешем; явный `--budget N` ограничивает текст в символах Unicode, опускает объёмные поля и сообщает `data.meta.budget` с подсказкой `docs.read.metadata_budget`.",

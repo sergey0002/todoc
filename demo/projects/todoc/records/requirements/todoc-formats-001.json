@@ -6,7 +6,7 @@
   "capability": "capability:todoc-formats",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/formats/spec.md",
   "source_anchor": "requirement-req-001-markdown",
   "statement": "Адаптер Markdown SHALL разбирать front matter ограниченного YAML-профиля, заголовки с якорями, ссылки и wikilinks; повтор ключа front matter даёт предупреждение `markdown.front_matter.duplicate_key`.",

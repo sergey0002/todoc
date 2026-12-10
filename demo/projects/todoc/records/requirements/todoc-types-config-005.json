@@ -6,7 +6,7 @@
   "capability": "capability:todoc-types-config",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/types-config/spec.md",
   "source_anchor": "requirement-req-005-ассеты-типа",
   "statement": "Тип SHALL иметь папку с `type.json`, необязательными `schema.json`, шаблоном и `prompts/`; `check-config` сообщает об объявленном, но отсутствующем ассете (`config.template_missing`, `config.schema_missing`, `config.prompt_missing`).",

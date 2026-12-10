@@ -6,7 +6,7 @@
   "capability": "capability:todoc-history",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/history/spec.md",
   "source_anchor": "requirement-req-001-событие-на-запись-файла",
   "statement": "Журнал SHALL получать одно событие на запись файла (не на запуск команды) с образом «до» в `objects/`, дедуплицированным по содержимому; чтение и пересборка индекса событий не добавляют.",

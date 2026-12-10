@@ -6,7 +6,7 @@
   "capability": "capability:todoc-skills",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/skills/spec.md",
   "source_anchor": "requirement-req-003-единственная-точка-импорта-пакета",
   "statement": "Только `application/skills.py` SHALL импортировать пакет `skill_manager`; ошибки пакета переводятся в ошибки todoc с тем же кодом и классом выхода.",

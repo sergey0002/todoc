@@ -6,7 +6,7 @@
   "capability": "capability:todoc-flows-queues",
   "kind": "functional",
   "priority": "P1",
-  "status": "proposed",
+  "status": "active",
   "source_path": "projects/todoc/specs/flows-queues/spec.md",
   "source_anchor": "requirement-req-003-cas-и-replay-переходов-очереди",
   "statement": "Переход очереди SHALL проверять `expected_revision` и хеш (`queue.plan_stale`, exit 5); повтор того же `request_id` — replay без изменения файла.",
