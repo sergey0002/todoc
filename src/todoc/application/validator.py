@@ -1134,7 +1134,7 @@ def _validate_records(
         if (entity_descriptor := _entity_types_of(registry).get(entity_type)):
             location = {"pointer": "/status", "entity_type": entity_type, **_key_location(text, "status")}
             diags.extend(_check_status_basis(dataset_id, scanned.rel_path, value, entity_descriptor, location))
-        if entity_type == "agent_flow":
+        if entity_type in ("agent_flow", "flow"):  # flow.tree — аудит process-skills-limits, находка 6
             from todoc.application.agent_flows import graph_findings
             for finding in graph_findings(value):
                 location = {**finding["location"], "entity_type": entity_type}
@@ -1187,6 +1187,7 @@ def validate_relations(
     """
     diags: list[Diagnostic] = []
     known = {r["record_id"] for r in records}
+    status_of = {r["record_id"]: r["data"].get("status") for r in records if isinstance(r.get("data"), dict)}
     for record in records:
         text = (texts or {}).get(record["path"], "")
 
@@ -1216,6 +1217,13 @@ def validate_relations(
             if target and target not in known:
                 diags.append(_diag(dataset_id, record["path"], "relation.dangling_target",
                                    f"Relation target not found: {target}",
+                                   location=located(f"/relations/{index}/target/id")))
+            elif (type_id == "supersedes" and status_of.get(target) == "active"
+                  and record["data"].get("status") not in ("rejected", "superseded")):
+                # Аудит process-skills-limits, находка 2: две версии не могут быть активны обе.
+                diags.append(_diag(dataset_id, record["path"], "relation.superseded_target_active",
+                                   f"{target} is superseded by {record['record_id']} but still has status: active; "
+                                   "set its status to superseded.", severity="warning",
                                    location=located(f"/relations/{index}/target/id")))
             elif not target:
                 diags.append(_diag(dataset_id, record["path"], "relation.missing_target",

@@ -253,7 +253,8 @@ def _fill_path_template(template: str, record_id: str, slug: str) -> str:
     return re.sub(r"\{(record_id|slug)\}", lambda m: values[m.group(1)], template)
 
 
-def _check_new_record_relations(record: dict[str, Any], known_ids: set[str], relation_types: set[str]) -> None:
+def _check_new_record_relations(record: dict[str, Any], known_ids: set[str], relation_types: set[str],
+                                project: str | None = None) -> None:
     """Refuse a new record whose relations ``validate`` would report (bug-records-create-skips-relation-targets).
 
     Malformed shapes (non-list ``relations``, non-object entries, no ``target.id``)
@@ -273,9 +274,32 @@ def _check_new_record_relations(record: dict[str, Any], known_ids: set[str], rel
         target = rel.get("target")
         target_id = target.get("id") if isinstance(target, dict) else None
         if isinstance(target_id, str) and target_id and target_id not in known_ids:
-            raise ValidationError(f"/relations/{index}/target/id: relation target not found: {target_id} "
-                                  "(a target must be an existing record_id; link documents by a path field)",
+            hint = "a target must be an existing record_id; link documents by a path field"
+            namespaced = namespace_record_id(target_id, project)
+            if namespaced != target_id and namespaced in known_ids:
+                # Аудит process-skills-limits, находка 1: id в проекте получают префикс проекта.
+                hint = f"did you mean {namespaced}? record ids in project {project!r} carry the project prefix"
+            raise ValidationError(f"/relations/{index}/target/id: relation target not found: {target_id} ({hint})",
                                   "relation.dangling_target")
+
+
+GRAPH_TYPES = ("flow", "agent_flow")
+
+
+def _check_graph(record: dict[str, Any]) -> None:
+    """Refuse a flow whose ``tree`` ``validate`` would report as an error (аудит process-skills-limits, находки 5–6).
+
+    The same structural checks as ``validate`` (``agent_flows.graph_findings``):
+    duplicate nodes, dangling edges, dead ends, ``default_branch``, a reachable
+    terminal. Warnings (quiz size) stay with ``validate``; cross-record checks
+    (subflow targets, step skills) need the corpus and stay there too.
+    """
+    from todoc.application.agent_flows import graph_findings
+
+    errors = [f for f in graph_findings(record) if f["severity"] == "error"]
+    if errors:
+        raise ValidationError("; ".join(f"{f['location']['pointer']}: {f['message'].rstrip('.')}" for f in errors),
+                              errors[0]["code"])
 
 
 def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], record: dict[str, Any],
@@ -319,8 +343,10 @@ def create_record_plan(dataset: dict[str, Any], entity_types: dict[str, Any], re
     for field_name in descriptor.get("required_fields") or []:
         if field_name not in record:
             raise ValidationError(f"Missing required field: {field_name}", "record.missing_field")
+    if entity_type in GRAPH_TYPES:
+        _check_graph(record)
     if relation_types is not None:
-        _check_new_record_relations(record, existing_ids | {record_id}, relation_types)
+        _check_new_record_relations(record, existing_ids | {record_id}, relation_types, project)
     path_template = str(descriptor.get("path_template") or f"records/{entity_type}/{{record_id}}.json")
     # "type:local-part" — split on the first colon only, so an id whose local
     # part itself contains one (``note:2026:11:25``) keeps all of it.

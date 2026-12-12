@@ -13,7 +13,7 @@
    todoc validate --root KB --all   # 0 диагностик
    ```
 
-3. Наполнить по шаблону (`.todoc/doc_types/api-contract/template.md`); правки —
+3. Наполнить по шаблону (`.todoc/doc_types/api_contract/template.md`); правки —
    прямую правку файла + `todoc sync --apply --root KB <путь>`; чтение назад — `docs read --section`.
 
 - **Источник истины**: spec в репо сервиса; KB хранит карту и смысл, не дубликат файла; spec_url обязателен.

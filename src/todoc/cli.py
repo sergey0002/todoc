@@ -3842,7 +3842,9 @@ def records_create(roots: tuple[str, ...], output: str, no_input: bool, entity_t
     if if_hash is not None and if_hash != plan_hash:
         raise ConflictError("The record creation plan is stale.", "write.hash_mismatch")
     if not apply_:
-        _emit_command_result(ctx, {"preview": True, "plan": plan.preview_dict(), "plan_hash": plan_hash}, output)
+        # record_id — итоговый id после префикса проекта (аудит process-skills-limits, находка 1).
+        _emit_command_result(ctx, {"preview": True, "record_id": json.loads(plan.new_content)["record_id"],
+                                   "plan": plan.preview_dict(), "plan_hash": plan_hash}, output)
         return
     new_hash = apply_write_plan(ctx.root, plan, history=ctx.history_recorder(), parse_cache=ctx.parse_cache)
     ctx.ensure_index()
@@ -6270,6 +6272,10 @@ def flows_clone(roots: tuple[str, ...], output: str, no_input: bool, source_id: 
                    and r.get("entity_type") in ("flow", AGENT_FLOW_TYPE)), None)
     if source is None:
         raise ValidationError(f"Flow not found: {source_id}", "flows.not_found")
+    tree = (source.get("data") or {}).get("tree")
+    if not (isinstance(tree, dict) and tree.get("nodes")):  # аудит process-skills-limits, находка 3
+        raise ValidationError(f"Flow {source_id} has no decision tree (tree.nodes): there is no graph to clone. "
+                              "Add tree.nodes and tree.edges to the source record first.", "flows.source_no_tree")
     project_scope = _scope(ctx)
     _ensure_in_scope(project_scope, source["path"])
     project = new_record_project(project_scope)

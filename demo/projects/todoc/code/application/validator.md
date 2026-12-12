@@ -4,11 +4,11 @@ title: "Модуль todoc.application.validator"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-12
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:6133ab99fb9bdae0e2125bcb39173573ba9714bdfb526b2b5a93b818169851a8"]
+derived_from: ["projects/todoc/records/code_modules/application-validator.json#/facts@sha256:5b01807546a9aa8981bad7401e66738079c05a03aba33177d0f6343854f30d95"]
 ---
 
 # Модуль `todoc.application.validator`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 
 Валидация датасета: разбор, схемы типов, обязательные разделы, ссылки и связи → диагностики; индекс упоминаний.
 
-Файл `src/todoc/application/validator.py` (строк кода: 1206), слой `application`.
+Файл `src/todoc/application/validator.py` (строк кода: 1237), слой `application`.
 
 ## Устройство
 
@@ -46,11 +46,12 @@ derived_from: ["projects/todoc/records/code_modules/application-validator.json#/
 ## Подводные камни
 
 - Неоднозначное правило типа — `config.ambiguous_rule`; статус вне перечня типа — `docs.status_not_allowed`.
+- Проверки графа (`agent_flows.graph_findings`) идут и по `tree` бизнес-флоу `flow`, не только `agent_flow`; ребро `supersedes` на запись со `status: active` — предупреждение `relation.superseded_target_active` ([аудит](../../audits/process-skills-limits.md), находки 2 и 6).
 - Самый большой модуль application-слоя (≈1160 строк) — правка требует прогона тестов валидатора целиком.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 
-[`agent_flow.type_flow_unknown`](../../records/diagnostics/agent-flow-type-flow-unknown.json), [`config.ambiguous_rule`](../../records/diagnostics/config-ambiguous-rule.json), [`docs.status_not_allowed`](../../records/diagnostics/docs-status-not-allowed.json), [`document.metadata_conflict`](../../records/diagnostics/document-metadata-conflict.json), [`document.metadata_type`](../../records/diagnostics/document-metadata-type.json), [`document.schema_violation`](../../records/diagnostics/document-schema-violation.json), [`file.permission_denied`](../../records/diagnostics/file-permission-denied.json), [`file.unreadable`](../../records/diagnostics/file-unreadable.json), [`file.unsupported`](../../records/diagnostics/file-unsupported.json), [`folder.config.unknown_harness_id`](../../records/diagnostics/folder-config-unknown-harness-id.json), [`layout.outside_projects`](../../records/diagnostics/layout-outside-projects.json), [`markdown.anchor_not_found`](../../records/diagnostics/markdown-anchor-not-found.json), [`markdown.link.target_ignored`](../../records/diagnostics/markdown-link-target-ignored.json), [`markdown.link.target_missing`](../../records/diagnostics/markdown-link-target-missing.json), [`markdown.pointer_invalid`](../../records/diagnostics/markdown-pointer-invalid.json), [`markdown.record_not_found`](../../records/diagnostics/markdown-record-not-found.json), [`markdown.related_invalid`](../../records/diagnostics/markdown-related-invalid.json), [`markdown.section.empty`](../../records/diagnostics/markdown-section-empty.json), [`markdown.section.missing`](../../records/diagnostics/markdown-section-missing.json), [`markdown.tags_invalid`](../../records/diagnostics/markdown-tags-invalid.json), [`markdown.unreadable`](../../records/diagnostics/markdown-unreadable.json), [`record.duplicate_id`](../../records/diagnostics/record-duplicate-id.json), [`record.missing_entity_type`](../../records/diagnostics/record-missing-entity-type.json), [`record.schema_violation`](../../records/diagnostics/record-schema-violation.json), [`relation.dangling_target`](../../records/diagnostics/relation-dangling-target.json), [`relation.malformed`](../../records/diagnostics/relation-malformed.json), [`relation.missing_target`](../../records/diagnostics/relation-missing-target.json), [`relation.unknown_type`](../../records/diagnostics/relation-unknown-type.json), [`status.basis_missing`](../../records/diagnostics/status-basis-missing.json).
+[`agent_flow.type_flow_unknown`](../../records/diagnostics/agent-flow-type-flow-unknown.json), [`config.ambiguous_rule`](../../records/diagnostics/config-ambiguous-rule.json), [`docs.status_not_allowed`](../../records/diagnostics/docs-status-not-allowed.json), [`document.metadata_conflict`](../../records/diagnostics/document-metadata-conflict.json), [`document.metadata_type`](../../records/diagnostics/document-metadata-type.json), [`document.schema_violation`](../../records/diagnostics/document-schema-violation.json), [`file.permission_denied`](../../records/diagnostics/file-permission-denied.json), [`file.unreadable`](../../records/diagnostics/file-unreadable.json), [`file.unsupported`](../../records/diagnostics/file-unsupported.json), [`folder.config.unknown_harness_id`](../../records/diagnostics/folder-config-unknown-harness-id.json), [`layout.outside_projects`](../../records/diagnostics/layout-outside-projects.json), [`markdown.anchor_not_found`](../../records/diagnostics/markdown-anchor-not-found.json), [`markdown.link.target_ignored`](../../records/diagnostics/markdown-link-target-ignored.json), [`markdown.link.target_missing`](../../records/diagnostics/markdown-link-target-missing.json), [`markdown.pointer_invalid`](../../records/diagnostics/markdown-pointer-invalid.json), [`markdown.record_not_found`](../../records/diagnostics/markdown-record-not-found.json), [`markdown.related_invalid`](../../records/diagnostics/markdown-related-invalid.json), [`markdown.section.empty`](../../records/diagnostics/markdown-section-empty.json), [`markdown.section.missing`](../../records/diagnostics/markdown-section-missing.json), [`markdown.tags_invalid`](../../records/diagnostics/markdown-tags-invalid.json), [`markdown.unreadable`](../../records/diagnostics/markdown-unreadable.json), [`record.duplicate_id`](../../records/diagnostics/record-duplicate-id.json), [`record.missing_entity_type`](../../records/diagnostics/record-missing-entity-type.json), [`record.schema_violation`](../../records/diagnostics/record-schema-violation.json), [`relation.dangling_target`](../../records/diagnostics/relation-dangling-target.json), [`relation.malformed`](../../records/diagnostics/relation-malformed.json), [`relation.missing_target`](../../records/diagnostics/relation-missing-target.json), [`relation.superseded_target_active`](../../records/diagnostics/relation-superseded-target-active.json), [`relation.unknown_type`](../../records/diagnostics/relation-unknown-type.json), [`status.basis_missing`](../../records/diagnostics/status-basis-missing.json).
 
 ## Связи
 

@@ -4,7 +4,7 @@
 
 ## Как создавать
 
-1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/after-plan/template.md`.
+1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/after_plan/template.md`.
 2. Создать документ одной командой (create-only, без перезаписи), сразу со статусом:
    `todoc docs new --apply --doc-type after_plan --title "<Заголовок>" --path <папка>/<english-slug>.after.md --attributes-file <файл>`,
    где файл — JSON `{"status": "deferred"}`. Шаблон без front matter, поэтому статус

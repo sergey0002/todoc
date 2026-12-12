@@ -162,6 +162,10 @@ def test_clone_preview_apply_and_refusals(root):
         == "usage.error"
     assert code(run(root, "flows", "clone", "--from", "flow:biz", "--to", "agent_flow:x", "--apply")) == "usage.error"
     assert code(run(root, "flows", "clone", "--from", "flow:none", "--to", "agent_flow:x")) == "flows.not_found"
+    write(root, "records/flows/bare.json", {"schema_version": 1, "record_id": "flow:bare", "entity_type": "flow",
+                                            "title": "Без дерева", "actor": "Покупатель", "states": ["a", "b"],
+                                            "outcomes": ["ok"]})
+    assert code(run(root, "flows", "clone", "--from", "flow:bare", "--to", "agent_flow:x")) == "flows.source_no_tree"
     preview = body(run(root, "flows", "clone", "--from", "flow:biz", "--to", "agent_flow:biz-triage",
                        "--path", "anywhere/triage.json"))
     plan_hash = preview["data"]["result"]["plan_hash"]

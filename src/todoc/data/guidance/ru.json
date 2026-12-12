@@ -933,6 +933,15 @@
       "doc:state-skills-vault"
     ]
   },
+  "flows.source_no_tree": {
+    "hint": "У исходного флоу нет дерева решений (tree.nodes) — клонировать нечего. Добавьте в запись-источник tree.nodes и tree.edges (промпт: todoc types prompt flow --op create) и повторите clone.",
+    "skills": [
+      "process/agent-flow-author"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ]
+  },
   "flows.node_not_found": {
     "hint": "Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла.",
     "skills": [
