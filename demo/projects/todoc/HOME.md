@@ -4,7 +4,7 @@ title: "HOME: карта содержимого демо-датасета"
 doc_type: moc
 lang: ru
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 tags: [moc, содержимого, датасета]
 ---
 
@@ -507,5 +507,5 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [bug-no-tag-listing-or-record-filter: Нужна CLI-команда для списка тегов и фильтра записей по тегу (команды нет)](bugs/archive/bug-no-tag-listing-or-record-filter.md) — `major`, fixed, friction.
 - [bug-open-bugs-list-not-discoverable: Обзор открытых баг-репортов не получается одной командой](bugs/archive/bug-open-bugs-list-not-discoverable.md) — `minor`, fixed, friction + token_overrun.
 - [bug-routing-docs-gap: Инструкции и маршрутизация скилов не выводят на обзор статусов](bugs/archive/bug-routing-docs-gap.md) — `minor`, fixed, friction + token_overrun.
-- [bug-refresh-demo-state-broken: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](bugs/archive/bug-refresh-demo-state-broken.md) — `minor`, fixed, friction + token_overrun.
+- [bug-refresh-demo-state-broken: tools/refresh_demo_state.py не запускается и расходится с demo-копиями](bugs/bug-refresh-demo-state-broken.md) — `minor`, triaged (рецидив), friction + token_overrun.
 - [bug-status-filter-pipe-rejected: docs list --status не принимает альтернативы через pipe](bugs/archive/bug-status-filter-pipe-rejected.md) — `minor`, fixed, friction + token_overrun.
