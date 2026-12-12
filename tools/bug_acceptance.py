@@ -1360,6 +1360,94 @@ def probe_bug_081(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"fat_handlers={fat} missing_usecases={missing} skills tree exit={code}")
 
 
+# --- audit process-skills-limits (2026-12-12): software-process records ------
+
+
+def _graph_refusal(entity_type: str) -> str | None:
+    """Code of the ``create_record_plan`` refusal for a broken decision tree, ``None`` when accepted."""
+    from todoc.application.write import create_record_plan
+    from todoc.errors import ValidationError
+
+    nodes = [{"id": "q", "type": "question", "prompt": "?", "props": {"default_branch": "zz"}},
+             {"id": "end", "type": "terminal", "prompt": "конец"}]
+    record = {"record_id": f"{entity_type}:g", "entity_type": entity_type,
+              "tree": {"nodes": nodes, "edges": [{"from": "q", "to": "end"}, {"from": "q", "to": "ghost"}]}}
+    try:
+        create_record_plan({"dataset_id": "ds"}, {entity_type: {}}, record, set(), set())
+    except ValidationError as exc:
+        return exc.code
+    return None
+
+
+def probe_record_id_prefix_hint(ctx: Ctx) -> tuple[str, str]:
+    """Inside a project the id gets the project prefix; a link to the bare id must name the prefixed one."""
+    from todoc.application.write import create_record_plan
+    from todoc.errors import ValidationError
+
+    record = {"record_id": "rule:a-v1", "entity_type": "rule",
+              "relations": [{"type_id": "belongs_to", "target": {"id": "flow:refund"}}]}
+    try:
+        create_record_plan({"dataset_id": "ds"}, {"rule": {}}, record, {"flow:shop-refund"}, set(),
+                           project="shop", relation_types={"belongs_to"})
+        message = ""
+    except ValidationError as exc:
+        message = exc.message
+    hint = "did you mean flow:shop-refund?" in message
+    draft = ctx.base / "prefix-probe-rule.json"
+    draft.parent.mkdir(parents=True, exist_ok=True)
+    draft.write_text(json.dumps({
+        "schema_version": 1, "record_id": "rule:probe-prefix-v1", "entity_type": "rule", "title": "Проба префикса",
+        "statement": "Проба SHALL получить префикс проекта в id.", "status": "active",
+        "examples": [{"given": "проект shop-demo", "then": "id с префиксом"}],
+        "origin": {"task": None, "project": "shop-demo", "external_id": None}}),
+                     encoding="utf-8")
+    code, body, _ = call_args(["records", "create", "--entity-type", "rule", "--input-file", str(draft),
+                               "--root", str(ctx.live), "--project", "shop-demo"])
+    preview_id = result(body).get("record_id")
+    ok = hint and preview_id == "rule:shop-demo-probe-prefix-v1"
+    return (FIXED if ok else OPEN, f"prefix_hint={hint} preview exit={code} record_id={preview_id}")
+
+
+def probe_flow_render_treeless(ctx: Ctx) -> tuple[str, str]:
+    """``flows render`` of a flow without ``tree``/rules keeps every required ``flow_doc`` section."""
+    from todoc.application.flow_view import build_flow_view
+
+    record = {"schema_version": 1, "record_id": "flow:bare", "entity_type": "flow", "title": "Без дерева",
+              "actor": "Покупатель", "states": ["a", "b"], "outcomes": ["ok"]}
+    markdown = build_flow_view(record, rules=[], terms=[])["markdown"]
+    missing = [h for h in ("## Жизненный цикл", "## Таблица решений", "## Диаграмма исходов", "## Lineage")
+               if h not in markdown]
+    return (OPEN if missing else FIXED, f"missing_sections={missing}")
+
+
+def probe_agent_flow_create_graph(ctx: Ctx) -> tuple[str, str]:
+    """``records create agent_flow`` refuses a broken graph in the preview, not only in ``validate``."""
+    code = _graph_refusal("agent_flow")
+    ok = bool(code) and code.startswith("agent_flow.")
+    return (FIXED if ok else OPEN, f"agent_flow preview refusal={code}")
+
+
+def probe_flow_tree_checked(ctx: Ctx) -> tuple[str, str]:
+    """A business ``flow`` declares ``tree`` in its schema and its graph is checked like ``agent_flow``."""
+    schema = json.loads((ctx.live / ".todoc" / "entity_types" / "flow" / "schema.json").read_text(encoding="utf-8"))
+    declared = "tree" in (schema.get("properties") or {})
+    code = _graph_refusal("flow")
+    ok = declared and bool(code) and code.startswith("agent_flow.")
+    return (FIXED if ok else OPEN, f"schema_tree={declared} flow preview refusal={code}")
+
+
+def probe_doc_skills_in_vault(ctx: Ctx) -> tuple[str, str]:
+    """The software-documentation skills are in the main vault: ``skills read`` finds them by path."""
+    legacy = sorted(p.parent.name for p in (ctx.live / "projects" / "core" / "harness" / "skill").glob("*/SKILL.md"))
+    found = []
+    for name in ("doc-flow-capture", "doc-rule-capture", "doc-spec-write", "doc-release-notes", "doc-task-report"):
+        code, _body, _ = call(ctx.live, "skills", "read", "--path", f"docs/software/{name}/SKILL.md")
+        if code == 0:
+            found.append(name)
+    ok = not legacy and len(found) == 5
+    return (FIXED if ok else OPEN, f"left_in_legacy_skill={legacy} readable_in_vault={len(found)}/5")
+
+
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
     return lambda ctx: (MANUAL, evidence)
 
@@ -1507,6 +1595,15 @@ def probe_registry() -> list[Probe]:
         Probe("bug-queue-preview-replay", "projects/todoc/bugs/archive/bug-queue-preview-replay.md", "any", queue_report_probe("bug-queue-preview-replay")),
         Probe("bug-queue-install-and-generic-bypass", "projects/todoc/bugs/archive/bug-queue-install-and-generic-bypass.md", "any", queue_report_probe("bug-queue-install-and-generic-bypass")),
         Probe("bug-queue-history-and-commit-contract", "projects/todoc/bugs/archive/bug-queue-history-and-commit-contract.md", "any", queue_report_probe("bug-queue-history-and-commit-contract")),
+        Probe("bug-record-id-prefix-silent-dangling-hint", "projects/todoc/bugs/archive/bug-record-id-prefix-silent-dangling-hint.md", "any",
+              probe_record_id_prefix_hint),
+        Probe("bug-flow-render-treeless-breaks-validate", "projects/todoc/bugs/archive/bug-flow-render-treeless-breaks-validate.md", "any",
+              probe_flow_render_treeless),
+        Probe("bug-records-create-skips-agent-flow-graph", "projects/todoc/bugs/archive/bug-records-create-skips-agent-flow-graph.md", "any",
+              probe_agent_flow_create_graph),
+        Probe("bug-flow-tree-not-validated", "projects/todoc/bugs/archive/bug-flow-tree-not-validated.md", "any", probe_flow_tree_checked),
+        Probe("bug-doc-skills-outside-vault-invisible", "projects/todoc/bugs/archive/bug-doc-skills-outside-vault-invisible.md", "any",
+              probe_doc_skills_in_vault),
         Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
         Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
         Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),

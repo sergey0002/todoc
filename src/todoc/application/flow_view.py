@@ -117,6 +117,12 @@ def _flow_rules(record: dict[str, Any], rules: list[dict[str, Any]]) -> list[dic
                    for r in (rule.get("relations") or []))]
 
 
+def _status_note(rule: dict[str, Any]) -> str:
+    """Пометка неактивной версии правила (``superseded``/``rejected``) для витрины."""
+    status = rule.get("status")
+    return f" ({status})" if status not in (None, "", "active") else ""
+
+
 def _rule_condition(rule: dict[str, Any]) -> str:
     examples = rule.get("examples") or []
     if examples:
@@ -169,7 +175,7 @@ def _table_section(record: dict[str, Any], rules: list[dict[str, Any]]) -> str:
         condition = edge.get("when") or source.get("prompt") or edge.get("from", "")
         outcome = str((target.get("props") or {}).get("error_code") or target.get("prompt") or target["id"])
         rule_id = "—"
-        for rule in rules:
+        for rule in sorted(rules, key=lambda r: _status_note(r) != ""):  # активные версии — первыми
             codes = {str(ex.get("then", "")).strip() for ex in rule.get("examples") or []}
             if outcome in codes:
                 rule_id = f"`{rule['record_id']}`"
@@ -217,7 +223,7 @@ def _lineage_section(record: dict[str, Any], rules: list[dict[str, Any]]) -> str
     if deps:
         lines += ["", "Зависимости:", *[f"- `{d}`" for d in deps]]
     if flow_rules:
-        lines += ["", "Правила флоу:", *[f"- `{r['record_id']}`" for r in flow_rules]]
+        lines += ["", "Правила флоу:", *[f"- `{r['record_id']}`" + _status_note(r) for r in flow_rules]]
     return "\n".join(lines)
 
 
@@ -278,6 +284,26 @@ def _all_paths(edges: list[dict[str, Any]], by_id: dict[str, dict[str, Any]], st
     return paths
 
 
+_MISSING = {
+    "table": ("## Таблица решений", "нет: у записи `{id}` нет дерева решений `tree` (узлы и рёбра) — "
+              "добавь его в запись и перерисуй витрину."),
+    "mermaid": ("## Диаграмма исходов", "нет: диаграмма строится из дерева решений `tree` записи `{id}`."),
+    "lineage": ("## Lineage", "нет: ни одно правило не ссылается на `{id}` ребром `belongs_to`, "
+                "зависимостей `depends_on` нет."),
+}
+
+
+def _missing_sections(record_id: str, sections: dict[str, str]) -> dict[str, str]:
+    """Обязательные секции ``flow_doc`` без данных — с пометкой «нет» (аудит process-skills-limits, находка 4).
+
+    Витрина бизнес-флоу без ``tree`` иначе теряет «Таблицу решений» и «Диаграмму
+    исходов», и ``--write`` пишет документ, который тут же ломает ``validate``.
+    Ключи ``sections`` остаются пустыми: пометка — только в полном markdown.
+    """
+    return {key: f"{heading}\n\n{text.format(id=record_id)}"
+            for key, (heading, text) in _MISSING.items() if not sections[key]}
+
+
 def build_flow_view(record: dict[str, Any], rules: list[dict[str, Any]] | None = None,
                     terms: list[dict[str, Any]] | None = None,
                     at: str | None = None) -> dict[str, Any]:
@@ -300,8 +326,9 @@ def build_flow_view(record: dict[str, Any], rules: list[dict[str, Any]] | None =
         "lineage": _lineage_section(record, rules),
         "terms": _terms_section(record, terms),
     }
-    present = [k for k in ("state", "steps", "table", "mermaid", "lineage", "terms") if sections[k]]
-    body = "\n\n".join(sections[k] for k in present)
+    shown = sections if _is_agent(record) else {**sections, **_missing_sections(record_id, sections)}
+    present = [k for k in ("state", "steps", "table", "mermaid", "lineage", "terms") if shown[k]]
+    body = "\n\n".join(shown[k] for k in present)
     markdown = f"# {title}\n\n**Запись:** `{record_id}`" + (f" · **Актор:** {actor}" if actor else "") + "\n\n" + body
     tree = record.get("tree") or {}
     by_id = {n["id"]: n for n in tree.get("nodes", [])}

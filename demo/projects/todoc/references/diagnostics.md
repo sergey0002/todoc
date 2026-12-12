@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Кодов: 411 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
+Кодов: 413 в 56 семействах. Подсказка — из каталога guidance; причина и исправление — человеческие поля записи `diagnostic_code` («= подсказка» — исправление совпадает с подсказкой). Разбор частых ситуаций — `user/troubleshooting/`.
 
 ## access
 
@@ -198,6 +198,7 @@ tags: [reference, generated]
 | `flows.node_not_found` | Узла с таким id нет во флоу. Узлы и рёбра видны в todoc docs flow render --id <flow>; без --at шаг начинается со стартового узла. | Узла `--at` нет во флоу. | = подсказка |
 | `flows.not_found` | Агентный флоу не найден. Список — todoc flows tree (с --include-disabled — и выключенные); id имеет вид agent_flow:<slug>. | Агентный флоу с таким id не найден. | = подсказка |
 | `flows.plan_stale` | Превью устарело: запросите новое превью и примените с его --if-hash. | Предпросмотр флоу устарел. | = подсказка |
+| `flows.source_no_tree` | У исходного флоу нет дерева решений (tree.nodes) — клонировать нечего. Добавьте в запись-источник tree.nodes и tree.edges (промпт: todoc types prompt flow --op create) и повторите clone. | Источник `flows clone` — бизнес-флоу без дерева решений: в записи нет `tree.nodes`, графа для агентного флоу нет. | Добавьте в запись-источник `tree.nodes` и `tree.edges` (лимиты — `todoc types prompt flow --op create`), затем повторите `flows clone`. |
 
 ## folder
 
@@ -551,6 +552,7 @@ tags: [reference, generated]
 | `relation.dangling_target` | — | Цель связи не существует. | Исправьте `target.id` или создайте целевую запись/документ. |
 | `relation.malformed` | — | Поле `relations` — не список объектов. | Приведите `relations` к списку `{type_id, target:{id}}`. |
 | `relation.missing_target` | — | У связи нет `target.id`. | Добавьте `target.id` к связи. |
+| `relation.superseded_target_active` | — | Запись заменена другой (ребро `supersedes`), но у прежней версии всё ещё `status: active` — активны обе версии. | Поставьте прежней версии `status: superseded` (единственная правка версионной записи) и выполните `todoc sync --apply <путь>`. |
 | `relation.unknown_type` | — | Тип связи не объявлен. | Используйте тип из `todoc types list --kind relation_type` или объявите новый. |
 
 ## relations

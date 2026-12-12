@@ -34,8 +34,8 @@ def test_rules_contracts_and_skills_reference_todoc_sync_without_patch_file_mand
         "demo/projects/core/harness/skills/process/todoc-capture/SKILL.md",
         "demo/projects/core/harness/skills/process/todoc-plan/SKILL.md",
         "demo/projects/core/harness/skills/process/todoc-execute/SKILL.md",
-        "demo/projects/core/harness/skill/doc-flow-capture/SKILL.md",
-        "demo/projects/core/harness/skill/doc-spec-write/SKILL.md",
+        "demo/projects/core/harness/skills/docs/software/doc-flow-capture/SKILL.md",
+        "demo/projects/core/harness/skills/docs/software/doc-spec-write/SKILL.md",
     ):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         assert "todoc sync" in text, f"{rel} must document todoc sync"

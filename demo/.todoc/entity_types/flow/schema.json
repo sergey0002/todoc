@@ -50,6 +50,89 @@
       },
       "description": "Терминальные исходы флоу (успех и коды ошибок — как в таблице решений)."
     },
+    "tree": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "prompt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+              },
+              "type": {
+                "enum": [
+                  "question",
+                  "action",
+                  "terminal"
+                ]
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "props": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "auto",
+                      "ask-user"
+                    ]
+                  },
+                  "default_branch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "error_code": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "when": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
     "origin": {
       "type": "object",
       "properties": {

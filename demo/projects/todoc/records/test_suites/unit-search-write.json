@@ -5,7 +5,7 @@
   "title": "tests/unit/test_search_write.py",
   "facts": {
     "path": "tests/unit/test_search_write.py",
-    "test_count": 42,
+    "test_count": 45,
     "imports_internal": [
       "code_module:todoc-adapters-filesystem-scanner",
       "code_module:todoc-application-registry",
@@ -16,7 +16,7 @@
       "code_module:todoc-domain-models",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:4726010d1a92a35e8bd2a073b54df5fdd46747c2b66985db8cccf16b27af825d"
+    "sha256": "sha256:2a435c32b7318c041ba258a2a31652f534613f249d84659bb73457ecdc3b27f6"
   },
   "relations": [
     {

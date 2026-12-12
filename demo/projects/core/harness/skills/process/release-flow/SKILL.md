@@ -3,9 +3,9 @@ id: doc:skill-release-flow
 title: "Скил: merge-forward релиза"
 doc_type: agent_skill
 lang: ru
-updated: 2026-11-30
+updated: 2026-12-12
 name: release-flow
-description: "Проводит merge-forward релиза без конфликтов: порядок мержей, rebase, проверки. Use when merging release branches."
+description: "Use when several feature branches or plans must reach master one after another: runs a conflict-free merge-forward with a fixed merge order, sync from master before each merge and full checks after each. Not for the release summary itself (docs/software/doc-release-notes)."
 created: 2026-11-26
 tags: [skill, agent-skill, forward, релиза]
 ---
@@ -23,6 +23,14 @@ tags: [skill, agent-skill, forward, релиза]
 3. Конфликтующие зоны known заранее (cli.py, validator.py, document-rules.json) — читай обе стороны, не бери «нашу» вслепую.
 4. После каждого мержа: полный pytest + validate до push; PR мержится, затем fetch перед следующим.
 5. Если план мержа сломался (не mergeable) — синхронизируй ветку с master и повтори.
+
+## Example
+
+```bash
+git fetch origin && git merge origin/master      # в фича-ветке, конфликты — здесь
+python -m pytest -q && todoc validate --root KB --all
+gh pr merge <номер> --merge                       # затем fetch перед следующей веткой
+```
 
 ## Pitfalls
 
