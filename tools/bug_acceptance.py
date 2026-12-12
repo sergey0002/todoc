@@ -1448,6 +1448,17 @@ def probe_doc_skills_in_vault(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"left_in_legacy_skill={legacy} readable_in_vault={len(found)}/5")
 
 
+def probe_agents_md_bug_rule(ctx: Ctx) -> tuple[str, str]:
+    """The bug rule teaches slug ids and records the owner's «bug reports first» rule."""
+    agents = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+    contract = (REPO / "demo" / "projects" / "todoc" / "references" / "agent-contract.md").read_text(encoding="utf-8")
+    numbers = [name for name, text in (("AGENTS.md", agents), ("agent-contract.md", contract))
+               if "BUG-NNN" in text or "Номер NNN" in text]
+    bugs_first = "сначала баг-репорт" in agents.lower() and "сначала баг-репорт" in contract.lower()
+    ok = not numbers and bugs_first
+    return (FIXED if ok else OPEN, f"numbered_rule_in={numbers} bugs_first_rule={bugs_first}")
+
+
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
     return lambda ctx: (MANUAL, evidence)
 
@@ -1604,6 +1615,8 @@ def probe_registry() -> list[Probe]:
         Probe("bug-flow-tree-not-validated", "projects/todoc/bugs/archive/bug-flow-tree-not-validated.md", "any", probe_flow_tree_checked),
         Probe("bug-doc-skills-outside-vault-invisible", "projects/todoc/bugs/archive/bug-doc-skills-outside-vault-invisible.md", "any",
               probe_doc_skills_in_vault),
+        Probe("bug-agents-md-bug-rule-teaches-numbers", "projects/todoc/bugs/bug-agents-md-bug-rule-teaches-numbers.md", "any",
+              probe_agents_md_bug_rule),
         Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
         Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
         Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),
