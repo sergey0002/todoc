@@ -53,7 +53,8 @@ from todoc.application.documents import (FIELDS as DOCUMENT_LIST_FIELDS, within_
                                          select_document_attributes, within_depth)
 from todoc.application.paging import cursor_offset, next_page_cursor, page, selection_key
 from todoc.application.portfolio import (ALL_PHASES, DEFAULT_TYPES as PORTFOLIO_TYPES,
-                                         FIELDS as PORTFOLIO_FIELDS, build_portfolio, coverage_is_empty,
+                                         FIELDS as PORTFOLIO_FIELDS, REPORT_PHASES, build_plan_report,
+                                         build_portfolio, coverage_is_empty, plan_report_candidates,
                                          wave_candidates, wave_cards_failing, wave_report)
 from todoc.application.filters import (OPERATORS, SCOPES, compile_conditions, compile_expression,
                                        filter_file_expression, matches_conditions,
@@ -6881,6 +6882,63 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
             "purpose": "Сверить статусы планов и идей по скилу переходов",
         })
     emit(envelope, output)
+
+
+@plan.command("report", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--doc-type", "types", multiple=True,
+              help="Document types, separated by | (default: plan|idea|after_plan).")
+@click.option("--phase", "phases", multiple=True,
+              help="Phases to report (open|deferred|done|dropped|unknown); default: open|deferred|unknown.")
+@click.option("--limit", type=click.IntRange(1, 1000), default=200, show_default=True)
+@click.option("--cursor")
+def plan_report(roots: tuple[str, ...], output: str, no_input: bool, types: tuple[str, ...],
+                phases: tuple[str, ...], limit: int, cursor: str | None) -> None:
+    """Read-only plan report: checkbox progress, next step, grouped by project."""
+    del no_input
+    meta = _collection_meta("plan report")
+    try:
+        doc_types = split_values(types) or PORTFOLIO_TYPES
+        wanted_phases = split_values(phases) or REPORT_PHASES
+        if unknown := sorted(set(wanted_phases) - set(ALL_PHASES)):
+            raise TodocError(f"Unknown phases: {', '.join(unknown)} (allowed: {'|'.join(ALL_PHASES)}).",
+                             EXIT_USAGE, "usage.unknown_value")
+        ctx = _single_context(roots, "plan")
+        scope = _scope(ctx)
+        meta["scope"] = {"dataset_id": ctx.dataset_id, **_scope_meta(scope)}
+        payload = ctx.read_index()
+        known_types = set(ctx.registry_types.doc_types) | {doc["doc_type"] for doc in payload["documents"]}
+        if unknown := sorted(set(doc_types) - known_types):
+            raise TodocError(f"Unknown document types: {', '.join(unknown)}. See types list.",
+                             EXIT_USAGE, "docs.unknown_type")
+        allowed = None if scope.layout != "projects" or scope.all_projects else set(scope.active_projects)
+        candidates = plan_report_candidates(payload["documents"], ctx.registry_types.doc_types,
+                                            types=doc_types, phases=wanted_phases, projects=allowed)
+        result = build_plan_report(payload["documents"], ctx.registry_types.doc_types,
+                                   _read_texts(ctx.root, candidates), types=doc_types,
+                                   phases=wanted_phases, projects=allowed)
+        selection: list[Any] = [1, "plan report", payload["dataset_id"], payload["corpus_digest"],
+                                doc_types, sorted(set(wanted_phases))]
+        if scope.layout == "projects":
+            selection.append(_scope_selection(scope))
+        rows, next_cursor = page(result["items"], selection, limit, cursor)
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=len(result["items"]), returned=len(rows),
+                truncated=next_cursor is not None, next_cursor=next_cursor)
+    rendered: dict[str, Any] = {"types": result["types"], "phases": result["phases"],
+                                "counts": result["counts"], "items": rows}
+    if scope.layout == "projects":
+        totals: dict[str | None, int] = {}
+        for item in result["items"]:
+            slug = project_of(item["path"])
+            totals[slug] = totals.get(slug, 0) + 1
+        rendered["groups"] = group_by_project(rows, scope, totals)
+    emit(Envelope.result(meta, rendered, diagnostics=result["warnings"]), output)
 
 
 @plan.command("bind", cls=UnifiedCommand)

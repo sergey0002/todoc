@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-17
 id: doc:state-cli
 title: "Состояние: справочник CLI, 27 команд"
 doc_type: state_doc
@@ -39,6 +39,7 @@ todoc --root demo docs list --doc-type bug_report --status open --origin documen
 todoc --root demo docs list --doc-type idea --filter-fields
 todoc --root demo docs list --doc-type 'plan|idea|after_plan' --status-not 'done|superseded|rejected' --origin document
 todoc --root demo plan portfolio --phase 'open|deferred'
+todoc --root demo plan report --all-projects --output markdown
 todoc --root demo plan bind --plan doc:plan/wave-01.md --idea doc:ideas/a.md --section Предложение --set-status planned
 todoc --root demo docs status --id doc:ideas/a.md --id doc:ideas/b.md --set planned
 todoc --root demo docs status --id doc:plan/wave-01.md --set done --basis "да, закрывай"   # основание в status_basis

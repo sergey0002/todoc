@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "src/todoc/cli.py",
-    "loc": 7149,
-    "sha256": "sha256:586c80e09710dfbdd4b5851af7c69d421c38028ed8fc886a616554904f4aa1ab",
+    "loc": 7207,
+    "sha256": "sha256:eb652e87796b0a4a0618d4d9e9e8ded8e8a4ba8a3866f5916f1f48003d35a938",
     "public_symbols": [
       "DiscoverableGroup",
       "blame_cmd",
@@ -71,6 +71,7 @@
       "plan_apply",
       "plan_bind",
       "plan_portfolio",
+      "plan_report",
       "project",
       "project_add",
       "project_focus",
@@ -248,6 +249,7 @@
       "tests/cli/test_ignore_cli.py",
       "tests/cli/test_meta_tags_cli.py",
       "tests/cli/test_plan_portfolio_cli.py",
+      "tests/cli/test_plan_report_cli.py",
       "tests/cli/test_project_init_layout_switch.py",
       "tests/cli/test_records_create_path.py",
       "tests/cli/test_relations_search_cli.py",

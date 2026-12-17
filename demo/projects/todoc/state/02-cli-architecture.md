@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-17
 id: doc:state-architecture
 title: "Состояние: архитектура, слои и модули"
 doc_type: state_doc
@@ -74,7 +74,7 @@ tags: [state, as-is, архитектура, слои, use-case, порт, compo
 | Перемещение | `move.py`, `move_rewrite.py` | Review-first перемещение документа; pure byte-preserving Markdown transformations. |
 | Очереди | `queues.py`, `queue_model.py`, `queue_assets.py`, `queue_execution.py`, `queue_bindings.py`, `queue_reads.py` | Оркестрация очередей, инварианты `work_queue` и готовность DAG, безопасный пакет; чистые переходы этапов; честные привязки; ограниченное чтение без побочных эффектов. |
 | Агентные флоу | `agent_flows.py` | Пакет типа `agent_flow`, проверки графа и навигатор шагов. |
-| Планы и волны | `planning.py`, `plan_bind.py`, `portfolio.py`, `placement.py` | Проверки папки плана (контекст задачи, ссылки), привязка идей к волне, обзор статусов `plan portfolio`, размещение `doc_type` по `allowed_doc_types` папки. |
+| Планы и волны | `planning.py`, `plan_bind.py`, `portfolio.py`, `placement.py` | Проверки папки плана (контекст задачи, ссылки), привязка идей к волне, обзор статусов `plan portfolio`, отчёт `plan report` с прогрессом и следующим шагом, размещение `doc_type` по `allowed_doc_types` папки. |
 | Контекст-пакеты | `context_pack.py` | `todoc context --for <id>` — черновик контекст-пакета из связей объекта. |
 | Проекты | `project_scope.py`, `project_admin.py`, `migrate.py` | Раскладка `projects/` и окно проектов; команды `todoc project`; перенос плоского датасета в `projects/`. |
 | Дерево и связи | `tree_projection.py`, `related_search.py`, `folderize.py` | Типизированное дерево `todoc tree`; граф «всё связанное» для `relations search`; документ → одноимённая папка. |

@@ -4,7 +4,7 @@ title: "Спека: обзор, поиск и чтение"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-17
 status: active
 status_basis: "владелец: «переводи все» (ревью 14 спек, PR #219)"
 audience: [agent, developer]
@@ -21,7 +21,7 @@ tags: ["specs", "spec-doc", "capability", "search-read"]
 
 - **P1.** Как агент, я нахожу нужный документ поиском и читаю только нужную секцию в пределах бюджета.
 - **P1.** Как агент, я фильтрую выборку по типу, статусу, тегам и полям без чтения файлов.
-- **P2.** Как владелец, я одним вызовом вижу портфель планов и идей с расхождениями покрытия.
+- **P2.** Как владелец, я одним вызовом вижу портфель планов и идей с расхождениями покрытия, а также отчёт с прогрессом, следующим шагом и группировкой по проектам.
 
 ## Требования
 
@@ -67,6 +67,12 @@ tags: ["specs", "spec-doc", "capability", "search-read"]
 
 - **Проверка:** `test_plan_tags_modes`, `test_validate_tag_list`, `test_tags_list_catalog` и ещё 5 (`tests/unit/test_tags_catalog.py`, `tests/cli/test_tags_cli.py`).
 
+### Requirement: req-008 — отчёт по планам и идеям
+
+`plan report` SHALL одним read-only вызовом возвращать отчёт по планам и идеям выбранного окна проектов, типов и фаз: плоские поля `updated`, `steps_done`, `steps_total`, `progress_percent`, `next_step` по чекбоксам вне блоков кода, `counts`, `groups` по проектам в раскладке `projects`, фильтры `--doc-type`/`--phase`/`--limit`/`--cursor` и стандартные флаги окна с `meta.scope`.
+
+- **Проверка:** `test_progress_of_counts_only_real_checkbox_lines`, `test_progress_of_without_heading_and_empty_checkbox`, `test_plan_report_candidates_filters_types_phases_projects_and_mirrors`, `test_build_plan_report_fields_phases_projects_and_stripped_coverage` (`tests/unit/test_plan_report.py`), `test_plan_report_json_groups_progress_and_read_only`, `test_plan_report_default_window_phase_type_and_flat_layout`, `test_plan_report_scope_cursor_and_errors`, `test_plan_report_markdown_table_warning_and_help` (`tests/cli/test_plan_report_cli.py`).
+
 ## Сценарии
 
 #### Scenario: компактное чтение
@@ -79,9 +85,14 @@ tags: ["specs", "spec-doc", "capability", "search-read"]
 - **WHEN** между страницами `docs list` изменился файл
 - **THEN** курсор отклоняется `cursor.invalid`, выборку начинают с первой страницы.
 
+#### Scenario: отчёт по планам одной командой
+
+- **WHEN** агент вызывает `plan report --root demo --all-projects --output markdown`
+- **THEN** ответ содержит группы по проектам, плоские поля прогресса и строки таблицы с `next_step`; `ok: true`.
+
 ## Критерии успеха
 
-- Каждое требование req-001…req-007 — запись `requirement` с ребром `verifies` от `test_suite`; `gen_code_docs.py coverage` не показывает требований без проверки.
+- Каждое требование req-001…req-008 — запись `requirement` с ребром `verifies` от `test_suite`; `gen_code_docs.py coverage` не показывает требований без проверки.
 
 ## Открытые вопросы
 

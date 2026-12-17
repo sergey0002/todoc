@@ -6,11 +6,14 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/portfolio.py",
-    "loc": 298,
-    "sha256": "sha256:03b619263ba105c54c12d65bdc4003fa1d4ca7cc067880cbada787f993ceab40",
+    "loc": 409,
+    "sha256": "sha256:8e566241607985697ceb6428e76ef3611c3e33d6fe086a27142a03460617ce8c",
     "public_symbols": [
+      "build_plan_report",
       "build_portfolio",
       "coverage_is_empty",
+      "plan_report_candidates",
+      "progress_of",
       "wave_candidates",
       "wave_cards_failing",
       "wave_report"
@@ -18,22 +21,27 @@
     "imports_internal": [
       "code_module:todoc-adapters-formats-markdown",
       "code_module:todoc-application-documents",
+      "code_module:todoc-domain-projects",
       "code_module:todoc-typing-system-descriptors"
     ],
     "test_files": [
+      "tests/unit/test_plan_report.py",
       "tests/unit/test_portfolio.py",
       "tests/unit/test_roadmap_doc_type.py",
       "tests/unit/test_wave_cli_helpers.py"
     ],
     "docstring": "Cross-type status overview of plans and ideas (``todoc plan portfolio``, bug-no-plans-ideas-implementation-overview)."
   },
-  "responsibility": "`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн.",
+  "responsibility": "`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн; `plan report`: чистый расчёт прогресса по чекбоксам, `next_step`, `updated` и отбор кандидатов по типам, фазам и окну проектов.",
   "invariants": [
     "Каждый тип отображает свои статусы на общие фазы через `status_phases`.",
-    "Раздел покрытия только сообщает о расхождениях, статусы не меняет."
+    "Раздел покрытия только сообщает о расхождениях, статусы не меняет.",
+    "`plan report` не возвращает `coverage`, `covers` и волновые ключи и не читает файлы сам: тексты передаёт CLI.",
+    "Поля прогресса плоские (`steps_done`, `steps_total`, `progress_percent`, `next_step`), у идеи/плана без чекбоксов — `null`."
   ],
   "gotchas": [
-    "Статус без фазы — `portfolio.unmapped_status`; ссылка на неизвестную волну — `portfolio.unknown_wave_dependency`."
+    "Статус без фазы — `portfolio.unmapped_status`; ссылка на неизвестную волну — `portfolio.unknown_wave_dependency`.",
+    "Чекбоксы внутри fenced-блоков не считаются; заголовки `parse_markdown` нумеруются с 1, `next_step` берёт ближайший предыдущий заголовок."
   ],
   "relations": [
     {

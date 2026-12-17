@@ -4,7 +4,7 @@ title: "Справочник CLI todoc"
 doc_type: reference
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-17
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 110 в 18 группах. Каждая страница — параметры, эффект, область и примеры команд группы; машиночитаемый источник — записи `cli_command` (`todoc records list --type cli_command --project todoc`).
+Команд: 111 в 18 группах. Каждая страница — параметры, эффект, область и примеры команд группы; машиночитаемый источник — записи `cli_command` (`todoc records list --type cli_command --project todoc`).
 
 | Группа | Команд |
 |---|---|
@@ -27,7 +27,7 @@ tags: [reference, generated]
 | [ignore](ignore.md) | 1 |
 | [index](index.md) | 2 |
 | [interop](interop.md) | 1 |
-| [plan](plan.md) | 3 |
+| [plan](plan.md) | 4 |
 | [project](project.md) | 8 |
 | [queues](queues.md) | 15 |
 | [records](records.md) | 8 |

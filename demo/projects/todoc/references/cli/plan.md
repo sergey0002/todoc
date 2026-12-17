@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: plan"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-17
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 3. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+Команд: 4. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc plan apply`
 
@@ -72,3 +72,20 @@ Read-only overview of plans and ideas: comparable phases and plan/idea coverage 
 | `--cursor` | text |  | — | — |
 
 Запись: `cli_command:todoc-plan-portfolio`.
+
+## `todoc plan report`
+
+**Назначение:** Показать отчёт по планам и идеям: прогресс, следующий шаг и группировка по проектам.
+
+Read-only plan report: checkbox progress, next step, grouped by project.
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--doc-type` | text … |  | — | Document types, separated by \| (default: plan\|idea\|after_plan). |
+| `--phase` | text … |  | — | Phases to report (open\|deferred\|done\|dropped\|unknown); default: open\|deferred\|unknown. |
+| `--limit` | integer range 1–1000 |  | 200 | — |
+| `--cursor` | text |  | — | — |
+
+Запись: `cli_command:todoc-plan-report`.

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-plan-report-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_plan_report_cli.py",
+  "facts": {
+    "path": "tests/cli/test_plan_report_cli.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:2a23945166d2ff5f641ae73d6c3d0ee7adb708cb299b01608905399e5a8fa199"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-008"
+      }
+    }
+  ]
+}

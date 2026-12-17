@@ -4,6 +4,6 @@
   "entity_type": "capability",
   "title": "обзор, поиск и чтение",
   "spec_path": "projects/todoc/specs/search-read/spec.md",
-  "summary": "docs list/search/tree, фильтры метаданных и --scope, чтение фрагмента с бюджетом, plan portfolio, tags.",
+  "summary": "docs list/search/tree, фильтры метаданных и --scope, чтение фрагмента с бюджетом, plan portfolio, plan report, tags.",
   "relations": []
 }

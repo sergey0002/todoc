@@ -42,6 +42,7 @@
       "tests/cli/test_disabled_selection.py",
       "tests/cli/test_flows_cli.py",
       "tests/cli/test_folderize_cli.py",
+      "tests/cli/test_plan_report_cli.py",
       "tests/cli/test_project_init_layout_switch.py",
       "tests/cli/test_records_create_path.py",
       "tests/cli/test_relations_search_cli.py",

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "requirement:todoc-search-read-008",
+  "entity_type": "requirement",
+  "title": "req-008: отчёт по планам и идеям",
+  "capability": "capability:todoc-search-read",
+  "kind": "functional",
+  "priority": "P2",
+  "status": "active",
+  "source_path": "projects/todoc/specs/search-read/spec.md",
+  "source_anchor": "requirement-req-008-отчёт-по-планам-и-идеям",
+  "statement": "`plan report` SHALL одним read-only вызовом возвращать отчёт по планам и идеям выбранного окна проектов, типов и фаз: плоские поля `updated`, `steps_done`, `steps_total`, `progress_percent`, `next_step` по чекбоксам вне блоков кода, `counts`, `groups` по проектам в раскладке `projects`, фильтры `--doc-type`/`--phase`/`--limit`/`--cursor` и стандартные флаги окна с `meta.scope`.",
+  "acceptance": [
+    "test_progress_of_counts_only_real_checkbox_lines, test_progress_of_without_heading_and_empty_checkbox, test_plan_report_candidates_filters_types_phases_projects_and_mirrors, test_build_plan_report_fields_phases_projects_and_stripped_coverage",
+    "test_plan_report_json_groups_progress_and_read_only, test_plan_report_default_window_phase_type_and_flat_layout, test_plan_report_scope_cursor_and_errors, test_plan_report_markdown_table_warning_and_help"
+  ],
+  "relations": [
+    {
+      "type_id": "belongs_to",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-plan-report",
+  "entity_type": "cli_command",
+  "title": "todoc plan report",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "plan",
+      "report"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "types",
+        "spellings": [
+          "--doc-type"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Document types, separated by | (default: plan|idea|after_plan)."
+      },
+      {
+        "name": "phases",
+        "spellings": [
+          "--phase"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": true,
+        "default": null,
+        "help": "Phases to report (open|deferred|done|dropped|unknown); default: open|deferred|unknown."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 1000
+        },
+        "required": false,
+        "multiple": false,
+        "default": 200,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Read-only plan report: checkbox progress, next step, grouped by project.",
+    "deprecated": false,
+    "sha256": "sha256:edf19933ada495da7c7f2d853e902bb7c5295fb90ad015a651aafb846f7db29c"
+  },
+  "purpose": "Показать отчёт по планам и идеям: прогресс, следующий шаг и группировка по проектам.",
+  "examples": [],
+  "relations": []
+}

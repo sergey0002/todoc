@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-unit-plan-report",
+  "entity_type": "test_suite",
+  "title": "tests/unit/test_plan_report.py",
+  "facts": {
+    "path": "tests/unit/test_plan_report.py",
+    "test_count": 4,
+    "imports_internal": [
+      "code_module:todoc-application-portfolio"
+    ],
+    "sha256": "sha256:d2c39620808090168e2780b7eec2b7a8d3c19c7dbed6c96e2c8d2211dc5711f6"
+  },
+  "relations": [
+    {
+      "type_id": "verifies",
+      "target": {
+        "kind": "record",
+        "id": "requirement:todoc-search-read-008"
+      }
+    }
+  ]
+}
