@@ -17,6 +17,7 @@ from typing import Any
 
 from todoc.adapters.formats.markdown import parse_markdown
 from todoc.application.documents import document_origin
+from todoc.domain.projects import project_of
 from todoc.typing_system.descriptors import PHASES, UNKNOWN_PHASE, status_phase
 
 #: Types reported when ``--doc-type`` is not given.
@@ -135,6 +136,116 @@ def build_portfolio(documents: list[dict[str, Any]], descriptors: dict[str, dict
 
 def coverage_is_empty(coverage: dict[str, list[Any]]) -> bool:
     return not any(coverage.values())
+
+
+# --- отчёт по планам и идеям (план plan-report-command, задача 1) -------------
+
+#: Phases shown by ``plan report`` when ``--phase`` is not given.
+REPORT_PHASES: tuple[str, ...] = ("open", "deferred", "unknown")
+
+_CHECKBOX_RE = re.compile(r"^\s*[-*+]\s*\[([ xX])\](?:\s+(.*))?$")
+_FENCE_RE = re.compile(r"^\s*(```|~~~)")
+
+
+def progress_of(text: str) -> dict[str, Any]:
+    """Checkbox progress of one Markdown document, ignoring fenced code blocks.
+
+    Returns flat fields for ``plan report`` items: counts, rounded percent and
+    the first unchecked checkbox with the nearest preceding heading. With no
+    checkboxes the counts are zero and ``progress_percent``/``next_step`` are
+    ``None``.
+    """
+    headings = [(heading.line, heading.title) for heading in parse_markdown(text).headings]
+    done = total = 0
+    next_step: str | None = None
+    in_fence = False
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if _FENCE_RE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = _CHECKBOX_RE.match(line)
+        if match is None:
+            continue
+        total += 1
+        if match.group(1).lower() == "x":
+            done += 1
+            continue
+        if next_step is None:
+            label = (match.group(2) or "").strip()
+            section = next((title for heading_line, title in reversed(headings) if heading_line <= lineno), None)
+            next_step = f"{section}: {label}" if section else label
+    return {
+        "steps_done": done,
+        "steps_total": total,
+        "progress_percent": round(done * 100 / total) if total else None,
+        "next_step": next_step,
+    }
+
+
+def plan_report_candidates(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]], *,
+                           types: tuple[str, ...] = DEFAULT_TYPES, phases: tuple[str, ...] = REPORT_PHASES,
+                           projects: set[str] | frozenset[str] | None = None) -> list[dict[str, Any]]:
+    """Authored markdown documents of the selected types/phases/projects — texts to read for the report."""
+    wanted_types = {_type_key(type_id) for type_id in types}
+    wanted_phases = set(phases)
+    allowed = None if projects is None else set(projects)
+    result: list[dict[str, Any]] = []
+    for doc in sorted(documents, key=lambda item: item["path"]):
+        if (document_origin(doc) != "document" or doc.get("format") != "markdown"
+                or _type_key(doc["doc_type"]) not in wanted_types):
+            continue
+        phase = status_phase(descriptors.get(doc["doc_type"], {}), doc.get("lifecycle_status"))
+        if phase not in wanted_phases:
+            continue
+        if allowed is not None and project_of(doc["path"]) not in allowed:
+            continue
+        result.append(doc)
+    return result
+
+
+def build_plan_report(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]],
+                      texts: dict[str, str], *, types: tuple[str, ...] = DEFAULT_TYPES,
+                      phases: tuple[str, ...] = REPORT_PHASES,
+                      projects: set[str] | frozenset[str] | None = None) -> dict[str, Any]:
+    """Flat report items with project, updated date, checkbox progress and next step.
+
+    Reuses :func:`build_portfolio` for phases/type mapping/warnings, filters by
+    phases and projects, attaches progress from ``texts``, and drops coverage and
+    idea-link fields (they stay with ``plan portfolio``).
+    """
+    portfolio = build_portfolio(documents, descriptors, types=types)
+    wanted_phases = set(phases)
+    allowed = None if projects is None else set(projects)
+    docs_by_path = {doc["path"]: doc for doc in documents if document_origin(doc) == "document"}
+    items: list[dict[str, Any]] = []
+    by_phase = dict.fromkeys(ALL_PHASES, 0)
+    for entry in portfolio["items"]:
+        if entry["phase"] not in wanted_phases:
+            continue
+        project = project_of(entry["path"])
+        if allowed is not None and project not in allowed:
+            continue
+        item = {**entry, "project": project, "updated": docs_by_path[entry["path"]].get("updated")}
+        progress = progress_of(texts[entry["path"]]) if entry["path"] in texts else None
+        if progress is not None and progress["steps_total"]:
+            item.update(progress)
+        else:
+            item.update({"steps_done": None, "steps_total": None,
+                         "progress_percent": None, "next_step": None})
+        item.pop("covers", None)
+        item.pop("covered_by", None)
+        items.append(item)
+        by_phase[entry["phase"]] += 1
+    items.sort(key=lambda item: (item["project"] or "", item["path"], item["id"]))
+    return {
+        "types": portfolio["types"],
+        "phases": list(phases),
+        "counts": {"total": len(items), "by_phase": by_phase},
+        "items": items,
+        "warnings": portfolio["warnings"],
+    }
 
 
 # --- волновые ключи (план bmad-wave-planning-skills, задача 3) -----------------
