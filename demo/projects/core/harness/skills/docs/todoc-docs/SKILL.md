@@ -3,7 +3,7 @@ id: doc:skill-todoc-docs
 title: "Скил: поиск и чтение KB датасета через CLI"
 doc_type: agent_skill
 lang: ru
-updated: 2026-12-09
+updated: 2026-12-17
 name: todoc-docs
 description: "Ищет, перечисляет и читает knowledge base датасета todoc через CLI: обзор документов по типу и статусу (docs list), bounded search/read. Use when answering from the KB, listing documents by type/status, or turning a growing document into its own folder (todoc folderize)."
 created: 2026-11-26
@@ -27,9 +27,10 @@ tags: [skill, agent-skill, датасета, чтение, обзор, стат�
    Для нескольких типов используй `--doc-type 'plan|idea|agent_skill'`.
    Исключить закрытые: `--status-not 'done|superseded|rejected'` (документы без статуса входят).
    Обзор планов и идей с фазами и покрытием: `todoc plan portfolio --root demo` (скил `process/todoc-backlog`).
+   Отчёт по планам с прогрессом и следующим шагом: `todoc plan report --root demo --all-projects --output markdown` (скил `process/todoc-backlog`).
    Условия по записанным полям передавай как `--attr-<имя> 'значение1|значение2'`.
    Список полей выбранного типа узнай одним вызовом `docs list --doc-type <тип> --filter-fields`.
-2. Для поиска по содержимому используй `docs search --query "<термины>" --limit 5`. При наличии фильтра по метаданным `--query` можно опустить. По умолчанию все выборки (`docs search`, `docs list`, `docs tree`, `docs suggest`, `records list/query/aggregate`) работают со `--scope active` и скрывают архивные папки (`dir_type: archive`); для поиска по архиву передай `--scope archive` или `--scope all`, а для фильтра по типу папки — `--dir-type 'state|plan'`.
+2. Для поиска по содержимому используй `docs search --query "<термины>" --limit 5`. При наличии фильтра по метаданным `--query` можно опустить. По умолчанию все выборки (`docs search`, `docs list`, `docs tree`, `docs suggest`, `records list/query/aggregate`) работают со `--scope active` и скрывают архивные папки (`dir_type: archive`); для поиска по архиву передай `--scope archive` или `--scope all`, а для фильтра по типу папки — `--dir-type 'state|plan'`. Выключенное (`!`-папки, `.config.json` с `enabled: false`, профиль skill-manager, `enabled: false` у флоу) тоже скрыто по умолчанию: для ревизии добавь `--disabled-only` (`disabled_by`: `mute|folder|profile|field`), для показа вместе с включённым — `--include-disabled` (в `skills tree` алиас `--all`); прямое чтение помечает выключенное в результате.
 3. Читай нужный фрагмент через `docs read --section` или `--line-range A-B` (прямое чтение по `--id` читает и архивные документы). Поля фрагмента находятся в `data.result`. `--budget` ограничивает символы текста. Для диагностики правил `.todocignore` используй `todoc ignore check <path>`.
 4. Записи читай через `records list/query`. Используй сохранённый `--query-file` или общий `--filter-file`. Строки находятся в `data.result.items`. Помни: `records list` не видит документы по `doc_type` — для них только `docs list`.
 5. Существующие файлы (`md`/`json`/`csv`) правь напрямую штатным редактором, затем сразу `todoc sync --apply --root demo <path>` (обновит `updated`, историю, индекс, валидацию). `docs edit`/`records edit` — для внешних скриптов, агенту не навязываются.

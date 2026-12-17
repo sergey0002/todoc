@@ -4,7 +4,7 @@ title: Контракт CLI для агента
 doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [references, reference, контракт, агента]
 ---
 
@@ -212,6 +212,10 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - **Приоритет уровня** (`off | error | warning | notice | all`): `--log-level` → `TODOC_LOG_LEVEL` → `state.json:log.level` (`todoc state set log.level all --apply`) → `.todoc/dataset.json:logging` → дефолт `notice` (пишутся сбои, предупреждения, урезанная выдача `truncated`, предпросмотры и мутации).
 - **Корреляция сессии и вывод:** задайте `export TODOC_SESSION_ID=<id>` (или `--session-id <id>`), чтобы связать серию вызовов агента. В `stdout` логгер не пишет никогда; `--log-stderr` (или `TODOC_LOG_STDERR=1`) дублирует JSONL-строку в `stderr`. Передача `--log-file` внутри `DATA_ROOT` запрещена (`trace.log_inside_data_root`).
 - **Анализ и очистка:** `todoc trace tail --root demo [--level warning] [--session ID] [--since D] [--until D]`, `todoc trace stats --root demo [--session ID]` и review-first очистка `todoc trace clear --root demo --preview` → `--apply --if-plan-hash <hash>`.
+
+## Отчёт по планам и идеям (`plan report`)
+
+- «Что по планам», прогресс и следующий шаг — одна команда: `todoc plan report --root demo --all-projects --output markdown` (машиночитаемо — `--output json`). Группы по проектам, `updated`, `steps_done/steps_total`, `progress_percent` и `next_step` уже внутри; не читай тела планов циклами и не считай чекбоксы скриптом. Покрытие, волновые карточки и коллизии — `plan portfolio`; рецепт — скил `process/todoc-backlog`.
 
 ## Поиск связанных документов (`relations search`)
 

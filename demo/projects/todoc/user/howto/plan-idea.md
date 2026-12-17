@@ -4,7 +4,7 @@ title: "Спланировать идею: idea → plan → task"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-17
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "ideas", "plans"]
@@ -38,11 +38,17 @@ todoc plan apply --root demo --plan-file bind.json --output json
 # expect: "applied": true
 ```
 
-3. Посмотрите портфель — все планы и идеи по фазам:
+3. Посмотрите портфель — все планы и идеи по фазам, а отчёт — с прогрессом и следующим шагом:
 
 ```bash doctest
 todoc plan portfolio --root demo --output json
 # expect: "by_phase"
+```
+
+```bash doctest
+todoc plan report --root demo --all-projects --output json
+# expect: "groups"
+# expect: "progress_percent"
 ```
 
 4. Статус документа читается и меняется `docs status`; терминальный статус (`done`)

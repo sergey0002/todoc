@@ -4,10 +4,10 @@ title: "Скил: обзор бэклога репортов и идей"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [skill, agent-skill, backlog, reports]
 name: todoc-backlog
-description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio. Builds the list in one docs list call with --status/--fields, separates md documents from records/documents JSON mirrors, and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter."
+description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio, plan report. Builds the list in one docs list call with --status/--fields or one plan report/plan portfolio call; separates md documents from records/documents JSON mirrors and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter or parses plan checkboxes by script."
 ---
 
 # Скил: обзор бэклога репортов и идей
@@ -16,10 +16,24 @@ description: "Use when asked «what is still open / what is not fixed / what to 
 
 - «Какие багфиксы не закрыты», «что открыто», «что чинить следующим»,
   «какие идеи не реализованы» — обзор по типу и статусу.
+- Отчёт по планам и идеям — «что по планам», прогресс и следующий шаг.
 - Не использовать для: одной записи (`docs read`), планирования
   (`todoc-plan`), смены статуса (`todoc-transitions`).
 
 ## Procedure
+
+0. Отчёт по планам и идеям («что по планам») — **одна команда**:
+
+   ```bash
+   todoc plan report --root demo --all-projects --output markdown
+   ```
+
+   Для машиночитаемого ответа — `--output json`; на выбранном проекте — `--project <slug>`
+   или `TODOC_PROJECT` (без `--all-projects` окно по умолчанию — `core`). Вывод уже содержит
+   группы по проектам, `title`, `status`, `phase`, `updated`, `steps_done/steps_total/progress_percent`
+   и `next_step`; по умолчанию без `done|dropped`, закрытые — `--phase 'done|dropped'`.
+   **Не** читай тела планов циклами `grep/sed/awk` и не считай чекбоксы Python-скриптом.
+   `plan portfolio` остаётся для покрытия (`coverage`), волновых карточек и коллизий файлов.
 
 1. Один обзор метаданных, без чтения тел:
 
@@ -72,9 +86,15 @@ description: "Use when asked «what is still open / what is not fixed / what to 
   теряется ([[bug-no-runtime-contract-for-windows-wsl-harness]]). Один `docs list` дешевле и безопаснее.
 - Один и тот же вопрос не перепроверяй повторным обходом: для read-only
   достаточно `complete`/`truncated`/`next_cursor`.
+- `progress_percent: null` у идеи или плана без чекбоксов — не баг: смотри
+  `next_step`/`docs read` выбранного плана.
+- Без `--all-projects` в демо окно по умолчанию — `core`, поэтому для отчёта по
+  всем проектам флаг обязателен.
 
 ## Verification
 
 - Число открытых в ответе совпадает с `data.meta.total` вызова `docs list`
   с тем же фильтром; источник каждого числа назван.
 - Для каждого упомянутого пункта есть `path`/`id`, открываемый `docs read`.
+- `todoc plan report --root demo --all-projects --output markdown` даёт отчёт по
+  проектам одной командой (группы, прогресс, `next_step`).
