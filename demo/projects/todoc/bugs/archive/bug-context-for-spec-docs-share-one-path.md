@@ -1,11 +1,11 @@
 ---
-id: doc:projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md
+id: doc:projects/todoc/bugs/archive/bug-context-for-spec-docs-share-one-path.md
 title: "context --for пишет пакеты всех спек в один файл contexts/spec-task.md — вторая запись получает docs.target_exists без подсказки"
 doc_type: bug_report
 lang: ru
 created: 2026-12-10
-updated: 2026-12-10
-status: triaged
+updated: 2026-12-18
+status: fixed
 severity: minor
 agent_impact: friction
 component: cli
@@ -19,7 +19,7 @@ tags: [bugs, bug-report, context, task-context, guidance]
 |---|---|
 | Bug ID | bug-context-for-spec-docs-share-one-path |
 | Компонент | cli: `context --for … --write` (`src/todoc/application/context_pack.py`, `subject_slug`/`target_path`) |
-| Обнаружено | 2026-12-10 — проба сценариев спеки [context-planning](../specs/context-planning/spec.md) на копии `demo` |
+| Обнаружено | 2026-12-10 — проба сценариев спеки [context-planning](../../specs/context-planning/spec.md) на копии `demo` |
 | Окружение | todoc 0.1.0, Python 3.11.2, Linux (песочница Arena); копия демо в раскладке projects |
 
 ## Сводка
@@ -87,9 +87,10 @@ create-only), поэтому `minor`.
    нет — отказ падает на общий текст `usage.error`).
 3. Проверка: проба `probe_context_for_shared_path` → `fixed`; тест в
    `tests/cli/test_cli_context_for.py` на второй `spec.md` (код, подсказка, действие с `--purpose`).
-4. Снять открытый вопрос в спеке [context-planning](../specs/context-planning/spec.md).
+4. Снять открытый вопрос в спеке [context-planning](../../specs/context-planning/spec.md).
 
 ## Заметки
 
 - Поиск перед созданием (2026-12-10): `--doc-type bug_report --scope all --query "context --for путь"`, `"spec-task"`, `"target_exists"` — совпадений по сути нет (ближайший — архивный bug-create-only-concurrent-overwrite про гонку create-only, другой дефект).
 - 2026-12-10 — вопрос задан владельцу с вариантами (имя папки для типовых имён / правило в типе / слаг полного пути / оставить путь и улучшить отказ). Выбрано: **оставить путь, улучшить отказ**; исправление — отдельной командой после репорта. `status: triaged`.
+- 2026-12-18 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-context-for-spec-docs-share-one-path) → `fixed` (exit=5 codes=['docs.target_exists'] hint='Документ с таким путём уже существует: прочитайте его (`todo' purpose_actions=1); перенесён в `bugs/archive/` (`--close-fixed --apply`).

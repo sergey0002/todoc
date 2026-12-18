@@ -745,6 +745,12 @@ def test_collection_error_routes_to_docs_list(capsys):
     envelope = json.loads(capsys.readouterr().out)
     assert envelope["next_actions"][0]["argv"] == ["todoc", "docs", "list", "--fields-help"]
 
+    custom = [{"argv": ["todoc", "docs", "read", "--id", "doc:taken.md"], "purpose": "Прочитать занятое"}]
+    _emit_collection_error({"command": "context", "scope": None}, "docs.target_exists", "taken", "json",
+                           next_actions=custom)
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["next_actions"] == custom
+
 
 def test_unknown_field_routes_to_docs_list_fields_help(root):
     result = call(root, "docs", "search", "--query", "design", "--fields", "ghost")

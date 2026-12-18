@@ -2109,10 +2109,38 @@ def _context_for(ctx: DatasetContext, roots: tuple[str, ...], output: str, subje
         check_write_paths([rel])
     # The draft body becomes the template; render() made template placeholders in quoted text inert.
     body = pack["markdown"]
-    _create_document(ctx, roots, output, rel=rel, title=pack["title"], slug=PurePosixPath(rel).stem,
-                     content=lambda: (type_id, body, source, dict(pack["attributes"]), False),
-                     apply_=apply_, if_hash=if_hash,
-                     result_extra={"subject": pack["subject"], "chars": pack["chars"], "omitted": pack["omitted"]})
+    try:
+        _create_document(ctx, roots, output, rel=rel, title=pack["title"], slug=PurePosixPath(rel).stem,
+                         content=lambda: (type_id, body, source, dict(pack["attributes"]), False),
+                         apply_=apply_, if_hash=if_hash,
+                         result_extra={"subject": pack["subject"], "chars": pack["chars"], "omitted": pack["omitted"]})
+    except ConflictError as exc:
+        if exc.code == "docs.target_exists":
+            exc.next_actions = _context_target_exists_actions(ctx, roots, rel, subject, purpose, budget,
+                                                             recipient)
+        raise
+
+
+def _context_target_exists_actions(ctx: DatasetContext, roots: tuple[str, ...], rel: str, subject: str,
+                                   purpose: str, budget: int, recipient: str | None) -> list[dict[str, Any]]:
+    """bug-context-for-spec-docs-share-one-path: named occupied package and a free ``--purpose`` alternative."""
+    actions = [{"argv": [*_root_argv(roots), "docs", "read", "--id", f"doc:{rel}"],
+                "purpose": f"Прочитать занятый контекст-пакет {rel}"}]
+    suffix = f"-{purpose}.md"
+    if rel.endswith(suffix):
+        base = rel[:-len(suffix)]
+        for alternative in PURPOSES:
+            if alternative == purpose:
+                continue
+            candidate = f"{base}-{alternative}.md"
+            if candidate != rel and not (ctx.root / candidate).exists():
+                argv = [*_root_argv(roots), "context", "--for", subject, "--purpose", alternative,
+                        "--budget", str(budget), *(["--recipient", recipient] if recipient else []),
+                        "--write", "--preview"]
+                actions.append({"argv": argv,
+                                "purpose": f"Собрать пакет с другим --purpose {alternative} в {candidate}"})
+                break
+    return actions
 
 
 def _write_whole(ctx: DatasetContext, rel_path: str, text: str, expected_hash: str, *,
@@ -2624,7 +2652,8 @@ def _view_diagnostics(meta: dict[str, Any]) -> list[dict[str, Any]]:
              "message": f"View {requested!r} is unavailable. Returned {actual} output."}]
 
 
-def _emit_collection_error(meta: dict[str, Any], code: str, message: str, output: str) -> None:
+def _emit_collection_error(meta: dict[str, Any], code: str, message: str, output: str, *,
+                          next_actions: list[dict[str, Any]] | None = None) -> None:
     envelope = Envelope.collection(meta, [], diagnostics=[
         {"code": code, "severity": "error", "message": message, "path": ""}
     ])
@@ -2638,6 +2667,8 @@ def _emit_collection_error(meta: dict[str, Any], code: str, message: str, output
         envelope.next_actions.insert(0, {
             "argv": ["todoc", "docs", "list", "--origin", "document"],
             "purpose": "Обзор документов вместо записей"})
+    if next_actions:
+        envelope.next_actions = next_actions
     emit(envelope, output)
 
 
@@ -6851,11 +6882,12 @@ def _revert_move(ctx, change, apply_, if_plan_hash, roots, output):
         _move_failure(exc, 'revert', output, roots)
 
 
-def _emit_unified_error(ctx: click.Context, code: str, message: str, exit_code: int) -> None:
+def _emit_unified_error(ctx: click.Context, code: str, message: str, exit_code: int, *,
+                        extra_next_actions: list[dict[str, Any]] | None = None) -> None:
     name = command_name(ctx) or "todoc"
     default = {"docs tree": "tree", "skills tree": "tree", "relations tree": "tree", "relations graph": "graph"}
     meta = _collection_meta(name, default.get(name, "flat"))
-    _emit_collection_error(meta, code, message, resolved_output(ctx))
+    _emit_collection_error(meta, code, message, resolved_output(ctx), next_actions=extra_next_actions)
     sys.exit(exit_code)
 
 
@@ -7393,8 +7425,9 @@ def main() -> None:
                 sys.exit(result)
         except TodocError as exc:
             ctx = getattr(exc, "cli_context", None)
+            extra_actions = getattr(exc, "next_actions", None)
             if ctx is not None:
-                _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code)
+                _emit_unified_error(ctx, exc.code, exc.message, exc.exit_code, extra_next_actions=extra_actions)
             _emit_error(exc.code, exc.message, exc.exit_code)
         except click.ClickException as exc:
             ctx = getattr(exc, "ctx", None)

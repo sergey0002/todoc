@@ -5,6 +5,7 @@
   "json.too_deep": "Вложенность JSON превышает допустимый предел; упростите структуру или разбейте файл на части.",
   "path.out_of_root": "Путь выходит за DATA_ROOT: используйте относительный путь внутри датасета без `..` и без абсолютного пути.",
   "path.scope_violation": "Область выходит за DATA_ROOT: сузьте путь до папки датасета (или --within внутри проекта).",
+  "docs.target_exists": "Документ с таким путём уже существует: прочитайте его (`todoc docs read --id doc:<путь>`), выберите другое имя или другой `--purpose` (у `context --for` — task|review|research|onboarding|handoff), либо перенесите существующий файл. Для `context --for` в next_actions есть чтение занятого пакета и тот же вызов с другим `--purpose`.",
   "change.delta_target_outside_root": "Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета.",
   "docs.dedupe_focus_unknown": "`--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`.",
   "docs.merge_duplicate_invalid": "`docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно.",

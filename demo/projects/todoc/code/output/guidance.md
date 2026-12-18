@@ -4,11 +4,11 @@ title: "Модуль todoc.output.guidance"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-18
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "output"]
-derived_from: ["projects/todoc/records/code_modules/output-guidance.json#/facts@sha256:796494fe257bcbf0abeae354d001b0cc5b688c9cf9d3a2e8daf42733a08dd7eb"]
+derived_from: ["projects/todoc/records/code_modules/output-guidance.json#/facts@sha256:ea0b0b505ff3d9e33141aa82ab9f60ff7a094df7bfde776546c1b481c0a12034"]
 ---
 
 # Модуль `todoc.output.guidance`

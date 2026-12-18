@@ -7,7 +7,7 @@
   "facts": {
     "code": "docs.target_exists",
     "family": "docs",
-    "hint": null,
+    "hint": "Документ с таким путём уже существует: прочитайте его (`todoc docs read --id doc:<путь>`), выберите другое имя или другой `--purpose` (у `context --for` — task|review|research|onboarding|handoff), либо перенесите существующий файл. Для `context --for` в next_actions есть чтение занятого пакета и тот же вызов с другим `--purpose`.",
     "skills": [],
     "docs": [],
     "emitted_in": [
@@ -15,9 +15,9 @@
       "src/todoc/cli.py",
       "src/todoc/sdk/session.py"
     ],
-    "in_catalogue": false
+    "in_catalogue": true
   },
-  "cause": "Файл по целевому пути уже существует.",
-  "fix": "Выберите другой `--path`/`--title` или правьте существующий документ.",
+  "cause": "Документ или контекст-пакет с таким путём уже существует (create-only запись не перезаписывает).",
+  "fix": "Прочитайте занятый файл (`todoc docs read --id doc:<путь>`), выберите другое имя или другой `--purpose`; для `context --for` в next_actions есть чтение пакета и тот же вызов с другим `--purpose`.",
   "relations": []
 }

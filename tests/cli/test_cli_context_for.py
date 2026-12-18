@@ -271,6 +271,53 @@ def test_flat_dataset_without_type(tmp_path, monkeypatch):
     assert preview["plan"]["target_path"] == "contexts/n-task.md"
 
 
+def test_target_exists_offers_read_and_other_purpose(root):
+    """bug-context-for-spec-docs-share-one-path: second spec.md names the occupied package and a free purpose."""
+    from todoc.output.guidance import _catalog
+
+    _doc_type(root, "note")
+    for name in ("a", "b"):
+        _write(root, f"projects/p/specs/{name}/spec.md",
+               f"---\ntitle: Спека {name}\ndoc_type: note\n---\n# Спека {name}\n\nТекст {name}.\n")
+    base = ["context", "--project", "p"]
+    preview = ok(run(root, *base, "--for", "projects/p/specs/a/spec.md", "--write", "--preview"))
+    applied = ok(run(root, *base, "--for", "projects/p/specs/a/spec.md", "--write", "--apply",
+                     "--if-hash", preview["plan_hash"]))
+    assert applied["path"] == "projects/p/contexts/spec-task.md"
+    _write(root, "projects/p/contexts/spec-review.md",
+           "---\ntitle: Занятый обзор\ndoc_type: note\n---\n# Занятый обзор\n")
+    conflict = run(root, *base, "--for", "projects/p/specs/b/spec.md", "--write", "--preview")
+    assert conflict.exit_code != 0
+    exc = conflict.exception
+    assert exc.code == "docs.target_exists"
+    read_actions = [a for a in exc.next_actions if "docs" in a["argv"] and "read" in a["argv"]]
+    assert read_actions and "doc:projects/p/contexts/spec-task.md" in read_actions[0]["argv"]
+    purpose_actions = [a for a in exc.next_actions if "--purpose" in a["argv"]]
+    assert purpose_actions
+    alternative = purpose_actions[0]["argv"][purpose_actions[0]["argv"].index("--purpose") + 1]
+    assert alternative == "research"  # task is current, review is taken
+    assert _catalog()["docs.target_exists"] != _catalog()["usage.error"]
+    alt_preview = ok(run(root, *base, "--for", "projects/p/specs/b/spec.md", "--purpose", alternative,
+                         "--write", "--preview"))
+    assert alt_preview["plan"]["target_path"] == f"projects/p/contexts/spec-{alternative}.md"
+    # plan folder has a fixed context.md: no alternative purpose, only reading the occupied package
+    plan_preview = ok(run(root, *base, "--for", "projects/p/plan/w/w.md", "--write", "--preview"))
+    assert plan_preview["plan"]["target_path"] == "projects/p/plan/w/context.md"
+    ok(run(root, *base, "--for", "projects/p/plan/w/w.md", "--write", "--apply",
+           "--if-hash", plan_preview["plan_hash"]))
+    plan_conflict = run(root, *base, "--for", "projects/p/plan/w/w.md", "--recipient", "tester",
+                        "--write", "--preview")
+    assert plan_conflict.exception.code == "docs.target_exists"
+    assert [a for a in plan_conflict.exception.next_actions if "read" in a["argv"]]
+    assert not [a for a in plan_conflict.exception.next_actions if "--purpose" in a["argv"]]
+    # non-empty recipient is kept in the alternative-purpose action
+    recursive = run(root, *base, "--for", "projects/p/specs/b/spec.md", "--recipient", "tester",
+                    "--write", "--preview")
+    assert recursive.exception.code == "docs.target_exists"
+    alt_action = [a for a in recursive.exception.next_actions if "--purpose" in a["argv"]][0]
+    assert "--recipient" in alt_action["argv"]
+
+
 def test_markdown_output(root):
     result = run(root, "context", "--project", "p", "--for", "projects/p/bugs/bug-1.md", "--output", "markdown")
     assert result.exit_code == 0 and "## Постановка" in result.output

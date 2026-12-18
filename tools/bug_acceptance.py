@@ -1791,7 +1791,7 @@ def probe_registry() -> list[Probe]:
               probe_shop_demo_view_generated),
         Probe("bug-order-placement-retry-loop-no-exit", "projects/todoc/bugs/bug-order-placement-retry-loop-no-exit.md", "any",
               probe_order_placement_retry),
-        Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
+        Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/archive/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
         Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
         Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),
     ]

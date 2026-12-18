@@ -8,7 +8,7 @@ updated: 2026-12-18
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "root"]
-derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:565f1ee9abf8ffaac3c0a44253652fcf1f476c5042b18eb647c4e591594f9f02"]
+derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:b1eec6961e5b30b953213fe053a5a04747053577e6f7fed7f05e6f04b9d53515"]
 ---
 
 # Модуль `todoc.cli`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/cli.json#/facts@sha256:565f1
 
 Слой Click: определение всех команд, сквозные опции, сбор конверта, коды выхода; делегирует application-слою.
 
-Файл `src/todoc/cli.py` (строк кода: 7414), слой `root`.
+Файл `src/todoc/cli.py` (строк кода: 7447), слой `root`.
 
 ## Устройство
 
