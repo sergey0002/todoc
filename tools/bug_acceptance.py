@@ -1227,6 +1227,21 @@ def probe_bug_134(ctx: Ctx) -> tuple[str, str]:
             f"codes={len(expected)} missing_literals={missing_literals} missing_records={missing_records}")
 
 
+def probe_change_open_preview(ctx: Ctx) -> tuple[str, str]:
+    """Preview ``change open`` offers a ready ``--apply`` action for the pending change_id."""
+    root = ctx.fresh("open-preview")
+    code, body, _ = call(root, "change", "open", "--title", "Черновик", "--artifact", "notes/x.md")
+    data = result(body)
+    actions = [a.get("argv") or [] for a in (body or {}).get("next_actions") or []]
+    apply_action = next((argv for argv in actions if "--apply" in argv), None)
+    if code != 0 or not data.get("pending_apply") or not apply_action:
+        return OPEN, f"preview exit={code} pending={data.get('pending_apply')} actions={len(actions)}"
+    code2, body2, _ = call(root, *apply_action[1:])
+    ok = code2 == 0 and result(body2).get("applied") is True
+    return (FIXED if ok else OPEN,
+            f"preview pending=True apply_actions=1 apply exit={code2} applied={result(body2).get('applied')}")
+
+
 def probe_revert_empty(ctx: Ctx) -> tuple[str, str]:
     """``change revert`` of an applied change without deltas is a clean no-op, not history.revision_unknown."""
     root = ctx.fresh("revert-empty")
@@ -1739,8 +1754,8 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-086); no automated probe yet")),
         Probe("bug-blame-silent-empty-for-missing-path", "projects/todoc/bugs/archive/bug-blame-silent-empty-for-missing-path.md", "any",
               probe_blame_silent_empty),
-        Probe("bug-change-open-preview-id-unresolvable", "projects/todoc/bugs/bug-change-open-preview-id-unresolvable.md", "any",
-              manual("CLI audit 2026-12-06/07 (merged from master as BUG-088); no automated probe yet")),
+        Probe("bug-change-open-preview-id-unresolvable", "projects/todoc/bugs/archive/bug-change-open-preview-id-unresolvable.md", "any",
+              probe_change_open_preview),
         Probe("bug-docs-read-section-inline-code-headings", "projects/todoc/bugs/bug-docs-read-section-inline-code-headings.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
         Probe("bug-change-open-archive-schema-violating-files", "projects/todoc/bugs/archive/bug-change-open-archive-schema-violating-files.md", "any",

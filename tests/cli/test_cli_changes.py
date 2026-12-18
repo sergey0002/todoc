@@ -73,6 +73,21 @@ def test_open_preview_does_not_write_and_detects_changed_artifact(root, sample_m
     assert not (root / "changes").exists()
 
 
+def test_open_preview_offers_apply_action(root):
+    """bug-change-open-preview-id-unresolvable: preview change_id is pending until --apply."""
+    runner = CliRunner()
+    envelope = _json(_run(runner, ["--root", str(root), "change", "open", "--title", "Новое",
+                                    "--artifact", "notes/a.md"]))
+    data = envelope["data"]["result"]
+    assert data["preview"] is True and data["pending_apply"] is True
+    action = next(a for a in envelope["next_actions"] if "--apply" in a["argv"])
+    assert "--title" in action["argv"] and "Новое" in action["argv"]
+    assert "--if-hash" in action["argv"] and data["plan_hash"] in action["argv"]
+    applied = _run(runner, action["argv"][1:])
+    assert applied.exit_code == 0, applied.output
+    assert _json(applied)["data"]["result"]["applied"] is True
+
+
 def test_open_cyrillic_title_is_transliterated(root):
     data = _json(_run(CliRunner(), ["--root", str(root), "change", "open", "--apply",
                                     "--title", "Журнал и откат"]))["data"]["result"]

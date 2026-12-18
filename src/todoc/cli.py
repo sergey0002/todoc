@@ -1877,9 +1877,20 @@ def change_open(roots: tuple[str, ...], output: str, no_input: bool, title: str,
     if apply_:
         open_change(ctx.root, title, blocked_by=blocked_by, artifacts=artifacts,
                     baseline=baseline, history=ctx.history_recorder(change_id), base=base, change_id=change_id)
+    actions = None
+    if not apply_:
+        argv = [*_root_argv(roots), "change", "open", "--title", title]
+        for item in blocked_by:
+            argv += ["--blocked-by", item]
+        for item in artifact:
+            argv += ["--artifact", item]
+        argv += ["--apply", "--if-hash", plan_hash]
+        actions = [{"argv": argv,
+                    "purpose": f"Создать запись {change_id}: до --apply она не существует (change show вернёт change.not_found)"}]
     _emit_command_result(ctx, {"change_id": change_id, "path": path.relative_to(ctx.root).as_posix(),
                                "status": "proposed", "artifacts": list(artifacts), "baseline": baseline,
-                               "plan_hash": plan_hash, "applied": apply_, "preview": not apply_}, output)
+                               "plan_hash": plan_hash, "applied": apply_, "preview": not apply_, "pending_apply": not apply_},
+                         output, next_actions=actions)
 
 
 @change.command("show", cls=UnifiedCommand)

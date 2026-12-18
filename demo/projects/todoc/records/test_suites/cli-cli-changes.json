@@ -5,13 +5,13 @@
   "title": "tests/cli/test_cli_changes.py",
   "facts": {
     "path": "tests/cli/test_cli_changes.py",
-    "test_count": 45,
+    "test_count": 46,
     "imports_internal": [
       "code_module:todoc-cli",
       "code_module:todoc-errors",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:7f9e0fa26f0cf49e97d5a13cb4ced70333f9827a701d936df920274bc8a0a9e4"
+    "sha256": "sha256:1675c57f022fd564392ebfd5bc09cadca67f490d2439659171e005fcdc01f6ad"
   },
   "relations": [
     {

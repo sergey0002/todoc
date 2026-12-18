@@ -141,7 +141,7 @@ BUG-112 как дубликат.
 |---|---|---|---|
 | BUG-086 | [BUG-108](../bug-incomplete-command-call-returns-descriptor.md) | BUG-095 | [BUG-117](../bug-saved-plan-pinned-to-argv-root.md) |
 | BUG-087 | [BUG-109](bug-blame-silent-empty-for-missing-path.md) | BUG-096 | [BUG-118](../bug-validate-diagnostics-in-envelope-only.md) |
-| BUG-088 | [BUG-110](../bug-change-open-preview-id-unresolvable.md) | BUG-097 | [BUG-119](../bug-records-query-as-of-truth-time-only.md) |
+| BUG-088 | [BUG-110](bug-change-open-preview-id-unresolvable.md) | BUG-097 | [BUG-119](../bug-records-query-as-of-truth-time-only.md) |
 | BUG-089 | [BUG-111](../bug-docs-read-section-inline-code-headings.md) | BUG-098 | [BUG-120](../bug-sdk-idempotent-replay-missing-generation-id.md) |
 | BUG-090 | [BUG-112](../bug-cas-token-differs-docs-status-tags-set.md) | BUG-099 | [BUG-121](../bug-docs-tree-view-fallback-info-only.md) |
 | BUG-091 | [BUG-113](bug-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](../bug-revert-range-conflict-reports-applied.md) |

@@ -33,9 +33,9 @@ tags: [state, generated, counters]
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 38 / 112 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 37 / 113 |
 | Команды CLI (листовые / верхнего уровня) | 112 / 38 |
-| Тесты (`pytest --collect-only`) | 3558 |
+| Тесты (`pytest --collect-only`) | 3559 |
 
 ## Контракты и инварианты
 

@@ -1,11 +1,11 @@
 ---
-id: "doc:projects/todoc/bugs/bug-change-open-preview-id-unresolvable.md"
+id: "doc:projects/todoc/bugs/archive/bug-change-open-preview-id-unresolvable.md"
 title: "превью change open возвращает change_id, который не резолвится до --apply, без подсказки"
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
-status: open
+updated: 2026-12-18
+status: fixed
 severity: minor
 agent_impact: friction
 tags: [bugs, bug-report, change, preview, ids]
@@ -89,3 +89,4 @@ guidance по коду ситуации (P15: подсказки хранятс�
 без исполнения). Замечено при аудите, где полный жизненный цикл
 open → show → validate → verify → apply → revert → archive на копии датасета
 пройден успешно после `--apply`.
+- 2026-12-18 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-change-open-preview-id-unresolvable) → `fixed` (preview pending=True apply_actions=1 apply exit=0 applied=True); перенесён в `bugs/archive/` (`--close-fixed --apply`).
