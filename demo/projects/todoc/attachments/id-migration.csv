@@ -130,7 +130,7 @@ BUG-110,bug-change-open-preview-id-unresolvable,projects/todoc/bugs/bug-change-o
 BUG-111,bug-docs-read-section-inline-code-headings,projects/todoc/bugs/bug-docs-read-section-inline-code-headings.md,todoc,open,projects/todoc/bugs/bug-111-docs-read-section-inline-code-headings.md
 BUG-112,bug-cas-token-differs-docs-status-tags-set,projects/todoc/bugs/bug-cas-token-differs-docs-status-tags-set.md,todoc,open,projects/todoc/bugs/bug-112-cas-token-differs-docs-status-tags-set.md
 BUG-113,bug-change-open-archive-schema-violating-files,projects/todoc/bugs/archive/bug-change-open-archive-schema-violating-files.md,todoc,fixed,projects/todoc/bugs/archive/bug-113-change-open-archive-schema-violating-files.md
-BUG-114,bug-change-revert-empty-change-revision-unknown,projects/todoc/bugs/bug-change-revert-empty-change-revision-unknown.md,todoc,open,projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md
+BUG-114,bug-change-revert-empty-change-revision-unknown,projects/todoc/bugs/archive/bug-change-revert-empty-change-revision-unknown.md,todoc,open,projects/todoc/bugs/bug-114-change-revert-empty-change-revision-unknown.md
 BUG-115,bug-sync-outside-git-empty-before-revert-impossible,projects/todoc/bugs/bug-sync-outside-git-empty-before-revert-impossible.md,todoc,open,projects/todoc/bugs/bug-115-sync-outside-git-empty-before-revert-impossible.md
 BUG-116,bug-plan-apply-saved-preview-no-apply-flag,projects/todoc/bugs/bug-plan-apply-saved-preview-no-apply-flag.md,todoc,open,projects/todoc/bugs/bug-116-plan-apply-saved-preview-no-apply-flag.md
 BUG-117,bug-saved-plan-pinned-to-argv-root,projects/todoc/bugs/bug-saved-plan-pinned-to-argv-root.md,todoc,open,projects/todoc/bugs/bug-117-saved-plan-pinned-to-argv-root.md

@@ -4,11 +4,11 @@ title: "Модуль todoc.application.changes"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-18
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:45a6719c72f82c3002605a24f7455a6d47b31ea33e6de19528750222a02925e2"]
+derived_from: ["projects/todoc/records/code_modules/application-changes.json#/facts@sha256:c613c7ff139de65a80cab28cbb4d1f8101135572d110ce03d8c5940db64f6afa"]
 ---
 
 # Модуль `todoc.application.changes`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-changes.json#/fa
 
 Записи изменений (`change`) и дельты (`delta`): жизненный цикл, проверка применимости, применение и откат, архивирование.
 
-Файл `src/todoc/application/changes.py` (строк кода: 809), слой `application`.
+Файл `src/todoc/application/changes.py` (строк кода: 824), слой `application`.
 
 ## Устройство
 
@@ -60,6 +60,7 @@ derived_from: ["projects/todoc/records/code_modules/application-changes.json#/fa
 
 - Повторное применение — `change.already_applied`; неразрешённые `blocked_by` — `change.blocked_by_unresolved`.
 - Неоднозначный порядок дельт к одному файлу — `change.apply_order_ambiguous`.
+- Откат изменения без изменившихся артефактов — честный no-op (`no_changes: true`, статус `reverted`, файлы не трогаются и история не требуется).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

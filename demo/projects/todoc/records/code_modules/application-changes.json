@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/changes.py",
-    "loc": 824,
-    "sha256": "sha256:cff83c37ba7d8b6fdbd727eb6b9ee6ab9a0c0584bb8374f2a444d2c6e5cb4fcb",
+    "loc": 831,
+    "sha256": "sha256:0bf1f6c4a0c8673be660a73280d9b20a7298a6e2b821645c4807035f30979678",
     "public_symbols": [
       "apply_change",
       "apply_ops",

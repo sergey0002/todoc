@@ -5,7 +5,7 @@
   "title": "tests/unit/test_changes.py",
   "facts": {
     "path": "tests/unit/test_changes.py",
-    "test_count": 87,
+    "test_count": 88,
     "imports_internal": [
       "code_module:todoc-adapters-filesystem-init",
       "code_module:todoc-adapters-filesystem-scanner",
@@ -16,7 +16,7 @@
       "code_module:todoc-application-init",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:0374eca896ff71a52d00db232c5e71dcabc4e70433530ac1c9cb4c71556c37dc"
+    "sha256": "sha256:4673f855fbbf98c87096d7755ce96e97dba260fe0902cfdb121745be82fc7876"
   },
   "relations": [
     {

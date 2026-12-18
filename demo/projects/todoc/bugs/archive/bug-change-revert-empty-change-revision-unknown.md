@@ -1,11 +1,11 @@
 ---
-id: "doc:projects/todoc/bugs/bug-change-revert-empty-change-revision-unknown.md"
+id: "doc:projects/todoc/bugs/archive/bug-change-revert-empty-change-revision-unknown.md"
 title: "change revert пустого изменения (без дельт) падает history.revision_unknown вместо честного отказа"
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
-status: open
+updated: 2026-12-18
+status: fixed
 severity: minor
 agent_impact: friction
 tags: [bugs, bug-report, change, revert, history]
@@ -88,3 +88,4 @@ ok без `history.*` ошибок.
 Связь: [[bug-change-open-archive-schema-violating-files]] (change open создаёт невалидные proposal/tasks), [[bug-change-apply-target-outside-root]],
 [[bug-change-id-grammar]]. Проверено в том же аудите: полный цикл с дельтой (ADDED) работает —
 дефект касается только вырожденного случая без дельт.
+- 2026-12-18 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-change-revert-empty-change-revision-unknown) → `fixed` (revert apply exit=0 status=reverted files=[] codes=[]); перенесён в `bugs/archive/` (`--close-fixed --apply`).

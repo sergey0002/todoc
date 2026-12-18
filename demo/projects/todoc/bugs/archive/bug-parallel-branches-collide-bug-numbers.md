@@ -4,7 +4,7 @@ title: "баг-репорты плохо сливаются при паралл�
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-17
+updated: 2026-12-18
 legacy_id: "BUG-125"
 status: fixed
 severity: "major"
@@ -145,7 +145,7 @@ BUG-112 как дубликат.
 | BUG-089 | [BUG-111](../bug-docs-read-section-inline-code-headings.md) | BUG-098 | [BUG-120](../bug-sdk-idempotent-replay-missing-generation-id.md) |
 | BUG-090 | [BUG-112](../bug-cas-token-differs-docs-status-tags-set.md) | BUG-099 | [BUG-121](../bug-docs-tree-view-fallback-info-only.md) |
 | BUG-091 | [BUG-113](bug-change-open-archive-schema-violating-files.md) | BUG-100 | [BUG-122](../bug-revert-range-conflict-reports-applied.md) |
-| BUG-092 | [BUG-114](../bug-change-revert-empty-change-revision-unknown.md) | BUG-101 | [BUG-123](../bug-types-list-default-limit-truncates.md) |
+| BUG-092 | [BUG-114](bug-change-revert-empty-change-revision-unknown.md) | BUG-101 | [BUG-123](../bug-types-list-default-limit-truncates.md) |
 | BUG-093 | [BUG-115](../bug-sync-outside-git-empty-before-revert-impossible.md) | BUG-102 | [BUG-124](../bug-stale-result-summary-only.md) |
 | BUG-094 | [BUG-116](../bug-plan-apply-saved-preview-no-apply-flag.md) | | |
 

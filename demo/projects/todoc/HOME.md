@@ -444,7 +444,7 @@ bug_report --title "BUG-NNN: суть" --dir bugs`.
 - [bug-docs-read-section-inline-code-headings: docs read --section не находит заголовки с инлайн-кодом](bugs/bug-docs-read-section-inline-code-headings.md) — `minor`, open.
 - [bug-cas-token-differs-docs-status-tags-set: разнобой CAS у пишущих команд (+ карта CAS)](bugs/bug-cas-token-differs-docs-status-tags-set.md) — `minor`, open.
 - [bug-change-open-archive-schema-violating-files: change open/archive материализует файлы, нарушающие схему; каскад блокирует move](bugs/archive/bug-change-open-archive-schema-violating-files.md) — `major`, fixed.
-- [bug-change-revert-empty-change-revision-unknown: change revert пустого изменения → history.revision_unknown](bugs/bug-change-revert-empty-change-revision-unknown.md) — `minor`, open.
+- [bug-change-revert-empty-change-revision-unknown: change revert пустого изменения → history.revision_unknown](bugs/archive/bug-change-revert-empty-change-revision-unknown.md) — `minor`, fixed.
 - [bug-sync-outside-git-empty-before-revert-impossible: sync вне git-бэкенда пишет событие с пустым before — revert невозможен](bugs/bug-sync-outside-git-empty-before-revert-impossible.md) — `major`, open.
 - [bug-plan-apply-saved-preview-no-apply-flag: plan apply сохранённого превью применяет сразу, флага --apply нет](bugs/bug-plan-apply-saved-preview-no-apply-flag.md) — `minor`, open.
 - [bug-saved-plan-pinned-to-argv-root: сохранённый план прибит к root из argv — --root молча игнорируется](bugs/bug-saved-plan-pinned-to-argv-root.md) — `minor`, open.

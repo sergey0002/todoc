@@ -777,15 +777,22 @@ def revert_change(root: Path, change_id: str, *, apply: bool = False,
         files.append({"path": str(artifact), "exists": path.is_file(),
                       "current_hash": file_hash(path) if path.is_file() else "",
                       "baseline_hash": hashes.get(str(artifact), "")})
+    changed = [item for item in files if item["current_hash"] != item["baseline_hash"]]
+    if not changed:
+        if not apply:
+            return {"change_id": change_id, "applied": False, "preview": True, "files": [], "no_changes": True}
+        record = set_status(root, change_id, "reverted", reverted_at=_utc_now())
+        return {"change_id": change_id, "applied": True, "status": record["status"], "files": [],
+                "no_changes": True}
     if not apply:
-        return {"change_id": change_id, "applied": False, "preview": True, "files": files}
+        return {"change_id": change_id, "applied": False, "preview": True, "files": changed}
 
     events = store.read_events(strict=True) if store is not None else None
     backend = history.backend if store is not None and history is not None else None
     restored: list[tuple[Path, bytes]] = []
     try:
         planned: list[tuple[dict[str, Any], Path, bytes]] = []
-        for item in files:
+        for item in changed:
             path = root / item["path"]
             data, status = first_before(root, item["path"], store=store, events=events, backend=backend)
             if data is None:
@@ -817,7 +824,7 @@ def revert_change(root: Path, change_id: str, *, apply: bool = False,
         raise ValidationError(f"Откат {change_id} отклонён: {exc}", "change.post_apply_invalid") from exc
 
     record = set_status(root, change_id, "reverted", reverted_at=_utc_now())
-    return {"change_id": change_id, "applied": True, "status": record["status"], "files": files}
+    return {"change_id": change_id, "applied": True, "status": record["status"], "files": changed}
 
 
 def _baseline_content(root: Path, rel_path: str) -> tuple[bytes | None, str]:

@@ -671,6 +671,25 @@ def test_revert_preview_and_apply(change_root):
     assert (root / "notes" / "a.md").read_bytes() == original
 
 
+def test_revert_empty_change_without_deltas_is_noop(root):
+    notes = root / "notes"
+    notes.mkdir()
+    path = notes / "a.md"
+    path.write_text('---\ntitle: "Д"\ndoc_type: note\n---\n\n# Д\n\n## Суть\n\nстарое\n', encoding="utf-8")
+    record = C.open_change(root, "Пустое", artifacts=("notes/a.md",),
+                           baseline={"artifacts": {"notes/a.md": C.file_hash(path)}, "diagnostics": []})
+    cid = record["record_id"]
+    applied = C.apply_change(root, cid, apply=True, history=_Recorder(root))
+    assert applied["applied"] is True and applied["files"] == []
+    preview = C.revert_change(root, cid)
+    assert preview["applied"] is False and preview["preview"] is True
+    assert preview["files"] == [] and preview["no_changes"] is True
+    result = C.revert_change(root, cid, apply=True)
+    assert result["applied"] is True and result["status"] == "reverted"
+    assert result["files"] == [] and result["no_changes"] is True
+    assert C.load_change(root, cid)["status"] == "reverted"
+
+
 def test_revert_without_history_reports_missing(change_root):
     root, change_id = change_root
     _write_delta(root, change_id, "d.md", DELTA)

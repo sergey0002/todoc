@@ -1227,6 +1227,28 @@ def probe_bug_134(ctx: Ctx) -> tuple[str, str]:
             f"codes={len(expected)} missing_literals={missing_literals} missing_records={missing_records}")
 
 
+def probe_revert_empty(ctx: Ctx) -> tuple[str, str]:
+    """``change revert`` of an applied change without deltas is a clean no-op, not history.revision_unknown."""
+    root = ctx.fresh("revert-empty")
+    _md(root / "notes" / "a.md", '---\ntitle: "Д"\ndoc_type: note\n---\n\n# Д\n\n## Суть\n\nстарое\n')
+    code, body, _ = call(root, "change", "open", "--title", "Пустое", "--artifact", "notes/a.md", "--apply")
+    cid = result(body).get("change_id")
+    if code != 0 or not cid:
+        return ERROR, f"change open exit={code} codes={codes(body)}"
+    code, body, _ = call(root, "change", "apply", cid, "--apply")
+    if code != 0 or not result(body).get("applied"):
+        return OPEN, f"change apply exit={code} codes={codes(body)}"
+    code, body, _ = call(root, "change", "revert", cid)
+    preview = result(body)
+    if code != 0 or not preview.get("no_changes") or preview.get("files"):
+        return OPEN, f"revert preview exit={code} codes={codes(body)} files={preview.get('files')}"
+    code, body, _ = call(root, "change", "revert", cid, "--apply")
+    data = result(body)
+    ok = code == 0 and data.get("status") == "reverted" and not data.get("files") and not codes(body)
+    return (FIXED if ok else OPEN,
+            f"revert apply exit={code} status={data.get('status')} files={data.get('files')} codes={codes(body)}")
+
+
 def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
     """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
     root = ctx.base / "bug113"
@@ -1723,8 +1745,8 @@ def probe_registry() -> list[Probe]:
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-089); no automated probe yet")),
         Probe("bug-change-open-archive-schema-violating-files", "projects/todoc/bugs/archive/bug-change-open-archive-schema-violating-files.md", "any",
               probe_bug_113),
-        Probe("bug-change-revert-empty-change-revision-unknown", "projects/todoc/bugs/bug-change-revert-empty-change-revision-unknown.md", "any",
-              manual("CLI audit 2026-12-06/07 (merged from master as BUG-092); no automated probe yet")),
+        Probe("bug-change-revert-empty-change-revision-unknown", "projects/todoc/bugs/archive/bug-change-revert-empty-change-revision-unknown.md", "any",
+              probe_revert_empty),
         Probe("bug-sync-outside-git-empty-before-revert-impossible", "projects/todoc/bugs/bug-sync-outside-git-empty-before-revert-impossible.md", "any",
               manual("CLI audit 2026-12-06/07 (merged from master as BUG-093); no automated probe yet")),
         Probe("bug-plan-apply-saved-preview-no-apply-flag", "projects/todoc/bugs/bug-plan-apply-saved-preview-no-apply-flag.md", "any",
