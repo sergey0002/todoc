@@ -364,3 +364,26 @@ def test_render_write_reports_preview_conflicts_before_publication(tmp_path):
     assert not (tmp_path / "flows/preview.md").exists()
     assert _run(runner, args + ["--section", "state"]).exception.code == "usage.error"
     assert _run(runner, args + ["--apply", "--if-plan-hash", "stale"]).exception.code == "write.hash_mismatch"
+
+
+def test_flow_without_tree_keeps_required_sections_in_markdown():
+    """Аудит process-skills-limits, находка 4: витрина без tree не теряет обязательные секции flow_doc."""
+    bare = {k: v for k, v in FLOW.items() if k not in ("tree", "relations")}
+    markdown = build_flow_view(bare, rules=[], terms=[])["markdown"]
+    for heading in ("## Жизненный цикл", "## Таблица решений", "## Диаграмма исходов", "## Lineage"):
+        assert heading in markdown
+    assert "нет: у записи `flow:order-placement` нет дерева решений `tree`" in markdown
+    full = build_flow_view(FLOW, rules=[], terms=[])["markdown"]
+    assert "нет:" not in full  # с деревом и depends_on пометок нет
+
+
+def test_superseded_rule_marked_and_active_version_wins_the_table():
+    """Аудит process-skills-limits, находка 2: неактивная версия помечена, таблица берёт активную."""
+    def rule(rid, status):
+        return {"record_id": rid, "entity_type": "rule", "status": status,
+                "examples": [{"given": "г", "when": "к", "then": "ACC_BLOCKED"}],
+                "relations": [{"type_id": "belongs_to", "target": {"id": "flow:order-placement"}}]}
+    view = build_flow_view(FLOW, rules=[rule("rule:acc-v1", "superseded"), rule("rule:acc-v2", "active")])
+    assert "- `rule:acc-v1` (superseded)" in view["sections"]["lineage"]
+    assert "- `rule:acc-v2`\n" in view["sections"]["lineage"] + "\n"
+    assert "`rule:acc-v2`" in view["sections"]["table"] and "rule:acc-v1" not in view["sections"]["table"]

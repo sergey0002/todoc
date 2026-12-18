@@ -4,11 +4,11 @@ title: "Модуль todoc.application.write"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-12
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-write.json#/facts@sha256:686d2648d3105cbce936a520f4e281a6e40b4a3e0b348648d3a529b9c1e7fcd3"]
+derived_from: ["projects/todoc/records/code_modules/application-write.json#/facts@sha256:808962e8e720fefb14147b01b86aa4ea4555b68d64c4e7594ee22163d2832a0b"]
 ---
 
 # Модуль `todoc.application.write`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-write.json#/fact
 
 Запись по схеме review-first: `WritePlan`, создание записей и документов, `fix`, `edit`, правка атрибутов, хук истории.
 
-Файл `src/todoc/application/write.py` (строк кода: 798), слой `application`.
+Файл `src/todoc/application/write.py` (строк кода: 824), слой `application`.
 
 ## Устройство
 
@@ -54,6 +54,8 @@ derived_from: ["projects/todoc/records/code_modules/application-write.json#/fact
 
 - Существующая цель — `docs.target_exists` (exit 5); небезопасный путь — `docs.unsafe_path`.
 - Поле CAS-хэша называется по-разному в разных командах ([[bug-if-hash-token-differs-per-command]]).
+- `create_record_plan` у `flow` и `agent_flow` гоняет структурные проверки графа `agent_flows.graph_findings` ещё до записи (`_check_graph`): ошибка графа — отказ с её кодом `agent_flow.*`, предупреждения остаются `validate` ([аудит](../../audits/process-skills-limits.md), находки 5–6).
+- В проекте id новой записи получает префикс проекта; `relation.dangling_target` подсказывает такой id, если цель без префикса не найдена (находка 1).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

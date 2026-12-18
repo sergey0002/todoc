@@ -12,7 +12,7 @@
 
    ```bash
    mkdir -p KB/skill/<имя-скила>
-   # SKILL.md по шаблону .todoc/doc_types/agent-skill/template.md
+   # SKILL.md по шаблону .todoc/doc_types/agent_skill/template.md
    todoc validate --root KB --all   # 0 диагностик
    ```
 

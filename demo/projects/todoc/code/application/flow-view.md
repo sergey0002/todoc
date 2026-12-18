@@ -4,11 +4,11 @@ title: "Модуль todoc.application.flow_view"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-12
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-flow-view.json#/facts@sha256:e904568402d0479c9d2a0393d92daa1971cff8c39042dd48554368abf341c3b5"]
+derived_from: ["projects/todoc/records/code_modules/application-flow-view.json#/facts@sha256:3adea0fc8c92309cfa2ae1b0efec1f84cc043636e44c7eb5c812d4ddc33b9aab"]
 ---
 
 # Модуль `todoc.application.flow_view`
@@ -17,7 +17,7 @@ derived_from: ["projects/todoc/records/code_modules/application-flow-view.json#/
 
 Витрина и навигатор флоу: markdown из записи `flow`/`agent_flow` — state machine, таблица решений, Mermaid, lineage, термины, шаги.
 
-Файл `src/todoc/application/flow_view.py` (строк кода: 316), слой `application`.
+Файл `src/todoc/application/flow_view.py` (строк кода: 343), слой `application`.
 
 ## Устройство
 
@@ -35,6 +35,7 @@ derived_from: ["projects/todoc/records/code_modules/application-flow-view.json#/
 ## Подводные камни
 
 - Витрина — производный файл: прямую правку отклонит `sync` (`docs.derived_edited_directly`); править надо запись.
+- У бизнес-флоу без `tree` или без правил полный markdown всё равно несёт обязательные секции `flow_doc` с пометкой «нет» (`_missing_sections`), ключи `sections` остаются пустыми; неактивная версия правила помечена `(superseded)` и не попадает в таблицу решений ([аудит](../../audits/process-skills-limits.md), находки 2 и 4).
 
 ## Связи
 

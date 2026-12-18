@@ -13,7 +13,7 @@
    todoc validate --root KB --all   # 0 диагностик
    ```
 
-3. Наполнить тело по шаблону (`.todoc/doc_types/flow-doc/template.md`):
+3. Наполнить тело по шаблону (`.todoc/doc_types/flow_doc/template.md`):
    заменить плейсхолдеры фактами, комментарии-подсказки удалить.
    Правка после создания — прямую правку файла + `todoc sync --apply --root KB <путь>`,
    чтение назад — `docs read --section ...`.

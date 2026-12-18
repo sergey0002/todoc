@@ -34,7 +34,7 @@ todoc --root demo skills tree --vault skills --limit 1000
 todoc --root demo skills tree --vault skill --limit 1000
 ```
 
-`--vault` принимает ровно один путь внутри DATA_ROOT; `all` не является специальным значением. Legacy `skill/` содержит предупреждения `skills.bad_name`/`skills.empty_description` и сохраняется как историческая копия — новые скилы кладутся в `skills/`. Поле `vault` в ответе различает источники при совпадающих путях.
+`--vault` принимает ровно один путь внутри DATA_ROOT; `all` не является специальным значением. Legacy `skill/` хранит только копию входного скила (диспетчер `SKILL.md` и его `references/`, отсюда предупреждения `skills.bad_name`/`skills.empty_description`); скилы профиля документирования софта (`doc-flow-capture`, `doc-rule-capture`, `doc-spec-write`, `doc-release-notes`, `doc-task-report`) перенесены в `skills/docs/software/` и видны `skills tree`/`skills read` без `--vault` ([[bug-doc-skills-outside-vault-invisible]]). Новые скилы кладутся в `skills/`. Поле `vault` в ответе различает источники при совпадающих путях.
 
 ## Агентные флоу
 

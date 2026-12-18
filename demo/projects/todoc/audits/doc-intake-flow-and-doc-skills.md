@@ -22,11 +22,11 @@ OpenSpec и Spec Kit.
   - их зависимости по [дорожной карте](../plan/roadmap-agent-code-orientation.md).
 - 13 действующих скилов документирования:
   - точка входа [skill](../../core/harness/skill/SKILL.md);
-  - [doc-spec-write](../../core/harness/skill/doc-spec-write/SKILL.md),
-    [doc-flow-capture](../../core/harness/skill/doc-flow-capture/SKILL.md),
-    [doc-rule-capture](../../core/harness/skill/doc-rule-capture/SKILL.md),
-    [doc-release-notes](../../core/harness/skill/doc-release-notes/SKILL.md),
-    [doc-task-report](../../core/harness/skill/doc-task-report/SKILL.md);
+  - [doc-spec-write](../../core/harness/skills/docs/software/doc-spec-write/SKILL.md),
+    [doc-flow-capture](../../core/harness/skills/docs/software/doc-flow-capture/SKILL.md),
+    [doc-rule-capture](../../core/harness/skills/docs/software/doc-rule-capture/SKILL.md),
+    [doc-release-notes](../../core/harness/skills/docs/software/doc-release-notes/SKILL.md),
+    [doc-task-report](../../core/harness/skills/docs/software/doc-task-report/SKILL.md);
   - [todoc-docs](../../core/harness/skills/docs/todoc-docs/SKILL.md),
     [jira-fetch](../../core/harness/skills/docs/jira-fetch/SKILL.md),
     [todoc-capture](../../core/harness/skills/process/todoc-capture/SKILL.md),

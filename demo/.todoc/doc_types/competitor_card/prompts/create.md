@@ -4,7 +4,7 @@
 
 ## Как создавать
 
-1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/competitor-card/template.md`.
+1. Взять стартовый шаблон: он лежит в `.todoc/doc_types/competitor_card/template.md`.
 2. Создать документ одной командой (create-only, без перезаписи):
    `todoc docs new --apply --doc-type competitor_card --title "<Заголовок>" --dir <папка>`.
    Шаблоны подставляются как текст: {title} — заголовок, {slug} — имя файла, {date} — дата UTC, {type_id} — тип, {id} — идентификатор документа, {format} — формат.

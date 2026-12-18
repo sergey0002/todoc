@@ -109,3 +109,16 @@ def test_demo_pilots_are_wired() -> None:
     for flow_id in flows:
         view = (DEMO / 'projects' / 'todoc' / 'flows' / 'agent' / (stems[flow_id] + '.md')).read_text(encoding='utf-8')
         assert 'doc_type: agentflow_doc' in view and 'derived_from:' in view
+
+
+def test_every_core_vault_skill_uses_real_argv() -> None:
+    """Аудит process-skills-limits, находка 10: каждый `todoc …` в скилах хранилища — реальная команда и флаги."""
+    vault = DEMO / 'projects' / 'core' / 'harness' / 'skills'
+    skills = sorted(vault.rglob('SKILL.md'))
+    assert len(skills) > 40
+    for path in skills:
+        for tokens in _commands(path.read_text(encoding='utf-8')):
+            try:
+                _check(tokens)
+            except AssertionError as exc:
+                raise AssertionError(f'{path.relative_to(vault)}: {exc}') from exc

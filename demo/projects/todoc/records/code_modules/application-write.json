@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/write.py",
-    "loc": 798,
-    "sha256": "sha256:9ae0a236fcf288d6d14bd72749f85d7ac5d358003a428a9b461a11d52e56d73b",
+    "loc": 824,
+    "sha256": "sha256:4e77d79c563be06fd709f10a1472974d3bfdbcf3b3ec80e4b6e8cc1b286d5623",
     "public_symbols": [
       "apply_edit_ops",
       "apply_fix",
@@ -33,6 +33,7 @@
       "code_module:todoc-adapters-filesystem-scanner",
       "code_module:todoc-adapters-formats-jsonfmt",
       "code_module:todoc-adapters-formats-markdown",
+      "code_module:todoc-application-agent-flows",
       "code_module:todoc-application-changes",
       "code_module:todoc-application-history",
       "code_module:todoc-application-metadata-patch",

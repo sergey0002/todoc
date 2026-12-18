@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/flow_view.py",
-    "loc": 316,
-    "sha256": "sha256:01bf90cf6ae1351b453fbdc1d4f11723625e7ba37fda1a7cd87d7669af7537ed",
+    "loc": 343,
+    "sha256": "sha256:e2228d402c1b6ebde22918889dde5d4558bbd1964e5aac3b05d17576638bf0e3",
     "public_symbols": [
       "build_flow_view"
     ],

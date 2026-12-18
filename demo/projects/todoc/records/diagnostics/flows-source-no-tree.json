@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-flows-source-no-tree",
+  "entity_type": "diagnostic_code",
+  "title": "flows.source_no_tree",
+  "program": "todoc",
+  "facts": {
+    "code": "flows.source_no_tree",
+    "family": "flows",
+    "hint": "У исходного флоу нет дерева решений (tree.nodes) — клонировать нечего. Добавьте в запись-источник tree.nodes и tree.edges (промпт: todoc types prompt flow --op create) и повторите clone.",
+    "skills": [
+      "process/agent-flow-author"
+    ],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Источник `flows clone` — бизнес-флоу без дерева решений: в записи нет `tree.nodes`, графа для агентного флоу нет.",
+  "fix": "Добавьте в запись-источник `tree.nodes` и `tree.edges` (лимиты — `todoc types prompt flow --op create`), затем повторите `flows clone`.",
+  "relations": []
+}

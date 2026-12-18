@@ -89,6 +89,45 @@ def test_create_record_plan_accepts_schema_conformant_record():
     assert plan.target_path == "records/note/note-2.json"
 
 
+def _graph_record(entity_type, nodes, edges):
+    return {"record_id": f"{entity_type}:g", "entity_type": entity_type, "tree": {"nodes": nodes, "edges": edges}}
+
+
+@pytest.mark.parametrize("entity_type", ["flow", "agent_flow"])
+def test_create_record_plan_refuses_graph_errors(entity_type):
+    """Аудит process-skills-limits, находки 5–6: граф проверяется до записи, не только в validate."""
+    nodes = [{"id": "q", "type": "question", "prompt": "?", "props": {"default_branch": "zz"}},
+             {"id": "end", "type": "terminal", "prompt": "конец"}]
+    with pytest.raises(ValidationError) as exc:
+        create_record_plan({"dataset_id": "ds"}, {entity_type: {}}, _graph_record(entity_type, nodes, [
+            {"from": "q", "to": "end"}, {"from": "q", "to": "ghost"}]), set(), set())
+    assert exc.value.code == "agent_flow.edge_dangling"
+    assert "/tree/nodes/0/props/default_branch: default_branch 'zz'" in exc.value.message
+
+
+def test_create_record_plan_keeps_graph_warnings_for_validate():
+    nodes = [{"id": "q", "type": "question", "prompt": "?", "props": {"mode": "ask-user"}},
+             {"id": "end", "type": "terminal", "prompt": "конец"}]
+    plan = create_record_plan({"dataset_id": "ds"}, {"flow": {}}, _graph_record("flow", nodes, [
+        {"from": "q", "to": "end"}]), set(), set())  # квиз из одного варианта — warning, не отказ
+    assert plan.target_path == "records/flow/flow-g.json"
+
+
+def test_create_record_plan_dangling_target_suggests_project_prefix():
+    """Аудит process-skills-limits, находка 1: подсказка id с префиксом проекта."""
+    record = {"record_id": "rule:a-v1", "entity_type": "rule",
+              "relations": [{"type_id": "belongs_to", "target": {"id": "flow:refund"}}]}
+    with pytest.raises(ValidationError) as exc:
+        create_record_plan({"dataset_id": "ds"}, {"rule": {}}, record, {"flow:shop-refund"}, set(),
+                           project="shop", relation_types={"belongs_to"})
+    assert exc.value.code == "relation.dangling_target"
+    assert "did you mean flow:shop-refund?" in exc.value.message
+    with pytest.raises(ValidationError) as exc:
+        create_record_plan({"dataset_id": "ds"}, {"rule": {}}, record, set(), set(),
+                           project="shop", relation_types={"belongs_to"})
+    assert "a target must be an existing record_id" in exc.value.message
+
+
 def test_create_record_plan_unknown_type():
     with pytest.raises(ValidationError):
         create_record_plan({"dataset_id": "ds"}, {}, {"record_id": "x:1", "entity_type": "ghost"}, set(), set())

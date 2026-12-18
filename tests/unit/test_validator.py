@@ -85,6 +85,20 @@ def test_validate_relations_dangling():
     assert diags[0].code == "relation.dangling_target"
 
 
+def test_validate_relations_superseded_target_still_active():
+    """Аудит process-skills-limits, находка 2: прежняя версия под supersedes не должна оставаться active."""
+    def rec(rid, status, *targets):
+        return {"record_id": rid, "path": f"{rid}.json", "data": {
+            "status": status, "relations": [{"type_id": "supersedes", "target": {"id": t}} for t in targets]}}
+    diags = validate_relations("ds", [rec("rule:a-v1", "active"), rec("rule:a-v2", "active", "rule:a-v1")],
+                               {"supersedes"})
+    assert [(d.code, d.severity) for d in diags] == [("relation.superseded_target_active", "warning")]
+    assert validate_relations("ds", [rec("rule:a-v1", "superseded"), rec("rule:a-v2", "active", "rule:a-v1")],
+                              {"supersedes"}) == []
+    assert validate_relations("ds", [rec("rule:a-v1", "active"), rec("rule:a-v2", "rejected", "rule:a-v1")],
+                              {"supersedes"}) == []
+
+
 def test_validate_relations_ok():
     records = [
         {"record_id": "w:1", "path": "w.json", "data": {"relations": [{"type_id": "performed_by", "target": {"id": "p:1"}}]}},

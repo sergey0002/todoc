@@ -13,7 +13,7 @@
    todoc validate --root KB --all   # 0 диагностик
    ```
 
-3. Наполнить тело по шаблону (`.todoc/doc_types/release-note/template.md`):
+3. Наполнить тело по шаблону (`.todoc/doc_types/release_note/template.md`):
    заменить плейсхолдеры фактами, комментарии-подсказки удалить.
    Правка после создания — прямую правку файла + `todoc sync --apply --root KB <путь>`,
    чтение назад — `docs read --section ...`.

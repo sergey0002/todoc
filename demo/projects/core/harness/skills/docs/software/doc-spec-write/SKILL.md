@@ -1,24 +1,24 @@
 ---
-id: "doc:projects/core/harness/skill/doc-spec-write/SKILL.md"
+id: "doc:projects/core/harness/skills/docs/software/doc-spec-write/SKILL.md"
 title: "Написание спеки"
 name: doc-spec-write
 description: >
-  Написание capability-спеки SHALL + WHEN/THEN с дельтой ADDED/MODIFIED/REMOVED и сверкой с конституцией до сохранения. Применять, когда новое требование фиксируется нормативно.
+  Use when a new requirement must be fixed normatively: writes a capability spec with SHALL statements and WHEN/THEN scenarios, an ADDED/MODIFIED/REMOVED delta for the change, and checks it against the constitution before saving. Not for business rules (doc-rule-capture).
 doc_type: agent_skill
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-12
 tags: [skill, documentation, agent]
 ---
 
 # Написание спеки
 
-## Когда применять
+## When to Use
 
 - Требование фиксируется нормативно (SHALL) с проверяемыми сценариями;
 - изменение вводит дельту требований (OpenSpec-интероп).
 
-## Шаги
+## Procedure
 
 1. Эталон: `todoc types prompt spec_doc --op create --root KB`.
 2. Гейт до сохранения: сверка с конституцией — `todoc docs read --root KB --id doc:constitution`
@@ -30,7 +30,20 @@ tags: [skill, documentation, agent]
    (added/modified/removed) прямой правкой файла + `todoc sync --apply --root KB <путь>`.
 5. Проверка: `validate --all` — 0 диагностик; скан заглушек; THEN наблюдаем.
 
-## Стоп-условия
+## Example
+
+```markdown
+### Requirement: Окно возврата
+
+Система SHALL отклонять возврат позже 30 дней после доставки.
+Проверка: `pytest tests/test_refund.py::test_window`.
+
+#### Scenario: 1
+- **WHEN** покупатель запрашивает возврат через 40 дней
+- **THEN** ответ содержит код `REFUND_DENIED`
+```
+
+## Pitfalls
 
 - Требование не проверяемо — вернись к пользователю за критерием.
 - Противоречие конституции — не сохраняй, доложи конфликт.

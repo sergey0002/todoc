@@ -5,14 +5,14 @@
   "title": "tests/unit/test_validator.py",
   "facts": {
     "path": "tests/unit/test_validator.py",
-    "test_count": 17,
+    "test_count": 18,
     "imports_internal": [
       "code_module:todoc-adapters-filesystem-scanner",
       "code_module:todoc-application-registry",
       "code_module:todoc-application-validator",
       "code_module:todoc-config"
     ],
-    "sha256": "sha256:4a0a954ccaa5507d31a8e486b02c1dd99336c453d63b1fa3752c1d2e99099e60"
+    "sha256": "sha256:c131d66b1524f521e3d550c0d64440ea256e0177dbc80c54496878b3b43ec374"
   },
   "relations": [
     {

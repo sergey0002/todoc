@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-relation-superseded-target-active",
+  "entity_type": "diagnostic_code",
+  "title": "relation.superseded_target_active",
+  "program": "todoc",
+  "facts": {
+    "code": "relation.superseded_target_active",
+    "family": "relation",
+    "hint": null,
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/validator.py"
+    ],
+    "in_catalogue": false
+  },
+  "cause": "Запись заменена другой (ребро `supersedes`), но у прежней версии всё ещё `status: active` — активны обе версии.",
+  "fix": "Поставьте прежней версии `status: superseded` (единственная правка версионной записи) и выполните `todoc sync --apply <путь>`.",
+  "relations": []
+}

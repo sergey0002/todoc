@@ -1402,6 +1402,221 @@ def probe_bug_081(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if ok else OPEN, f"fat_handlers={fat} missing_usecases={missing} skills tree exit={code}")
 
 
+# --- audit process-skills-limits (2026-12-12): software-process records ------
+
+
+def _graph_refusal(entity_type: str) -> str | None:
+    """Code of the ``create_record_plan`` refusal for a broken decision tree, ``None`` when accepted."""
+    from todoc.application.write import create_record_plan
+    from todoc.errors import ValidationError
+
+    nodes = [{"id": "q", "type": "question", "prompt": "?", "props": {"default_branch": "zz"}},
+             {"id": "end", "type": "terminal", "prompt": "конец"}]
+    record = {"record_id": f"{entity_type}:g", "entity_type": entity_type,
+              "tree": {"nodes": nodes, "edges": [{"from": "q", "to": "end"}, {"from": "q", "to": "ghost"}]}}
+    try:
+        create_record_plan({"dataset_id": "ds"}, {entity_type: {}}, record, set(), set())
+    except ValidationError as exc:
+        return exc.code
+    return None
+
+
+def probe_record_id_prefix_hint(ctx: Ctx) -> tuple[str, str]:
+    """Inside a project the id gets the project prefix; a link to the bare id must name the prefixed one."""
+    from todoc.application.write import create_record_plan
+    from todoc.errors import ValidationError
+
+    record = {"record_id": "rule:a-v1", "entity_type": "rule",
+              "relations": [{"type_id": "belongs_to", "target": {"id": "flow:refund"}}]}
+    try:
+        create_record_plan({"dataset_id": "ds"}, {"rule": {}}, record, {"flow:shop-refund"}, set(),
+                           project="shop", relation_types={"belongs_to"})
+        message = ""
+    except ValidationError as exc:
+        message = exc.message
+    hint = "did you mean flow:shop-refund?" in message
+    draft = ctx.base / "prefix-probe-rule.json"
+    draft.parent.mkdir(parents=True, exist_ok=True)
+    draft.write_text(json.dumps({
+        "schema_version": 1, "record_id": "rule:probe-prefix-v1", "entity_type": "rule", "title": "Проба префикса",
+        "statement": "Проба SHALL получить префикс проекта в id.", "status": "active",
+        "examples": [{"given": "проект shop-demo", "then": "id с префиксом"}],
+        "origin": {"task": None, "project": "shop-demo", "external_id": None}}),
+                     encoding="utf-8")
+    code, body, _ = call_args(["records", "create", "--entity-type", "rule", "--input-file", str(draft),
+                               "--root", str(ctx.live), "--project", "shop-demo"])
+    preview_id = result(body).get("record_id")
+    ok = hint and preview_id == "rule:shop-demo-probe-prefix-v1"
+    return (FIXED if ok else OPEN, f"prefix_hint={hint} preview exit={code} record_id={preview_id}")
+
+
+def probe_flow_render_treeless(ctx: Ctx) -> tuple[str, str]:
+    """``flows render`` of a flow without ``tree``/rules keeps every required ``flow_doc`` section."""
+    from todoc.application.flow_view import build_flow_view
+
+    record = {"schema_version": 1, "record_id": "flow:bare", "entity_type": "flow", "title": "Без дерева",
+              "actor": "Покупатель", "states": ["a", "b"], "outcomes": ["ok"]}
+    markdown = build_flow_view(record, rules=[], terms=[])["markdown"]
+    missing = [h for h in ("## Жизненный цикл", "## Таблица решений", "## Диаграмма исходов", "## Lineage")
+               if h not in markdown]
+    return (OPEN if missing else FIXED, f"missing_sections={missing}")
+
+
+def probe_agent_flow_create_graph(ctx: Ctx) -> tuple[str, str]:
+    """``records create agent_flow`` refuses a broken graph in the preview, not only in ``validate``."""
+    code = _graph_refusal("agent_flow")
+    ok = bool(code) and code.startswith("agent_flow.")
+    return (FIXED if ok else OPEN, f"agent_flow preview refusal={code}")
+
+
+def probe_flow_tree_checked(ctx: Ctx) -> tuple[str, str]:
+    """A business ``flow`` declares ``tree`` in its schema and its graph is checked like ``agent_flow``."""
+    schema = json.loads((ctx.live / ".todoc" / "entity_types" / "flow" / "schema.json").read_text(encoding="utf-8"))
+    declared = "tree" in (schema.get("properties") or {})
+    code = _graph_refusal("flow")
+    ok = declared and bool(code) and code.startswith("agent_flow.")
+    return (FIXED if ok else OPEN, f"schema_tree={declared} flow preview refusal={code}")
+
+
+def probe_doc_skills_in_vault(ctx: Ctx) -> tuple[str, str]:
+    """The software-documentation skills are in the main vault: ``skills read`` finds them by path."""
+    legacy = sorted(p.parent.name for p in (ctx.live / "projects" / "core" / "harness" / "skill").glob("*/SKILL.md"))
+    found = []
+    for name in ("doc-flow-capture", "doc-rule-capture", "doc-spec-write", "doc-release-notes", "doc-task-report"):
+        code, _body, _ = call(ctx.live, "skills", "read", "--path", f"docs/software/{name}/SKILL.md")
+        if code == 0:
+            found.append(name)
+    ok = not legacy and len(found) == 5
+    return (FIXED if ok else OPEN, f"left_in_legacy_skill={legacy} readable_in_vault={len(found)}/5")
+
+
+def probe_agents_md_bug_rule(ctx: Ctx) -> tuple[str, str]:
+    """The bug rule teaches slug ids and records the owner's «bug reports first» rule."""
+    agents = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+    contract = (REPO / "demo" / "projects" / "todoc" / "references" / "agent-contract.md").read_text(encoding="utf-8")
+    numbers = [name for name, text in (("AGENTS.md", agents), ("agent-contract.md", contract))
+               if "BUG-NNN" in text or "Номер NNN" in text]
+    bugs_first = "сначала баг-репорт" in agents.lower() and "сначала баг-репорт" in contract.lower()
+    ok = not numbers and bugs_first
+    return (FIXED if ok else OPEN, f"numbered_rule_in={numbers} bugs_first_rule={bugs_first}")
+
+
+# --- audit process-registry (2026-12-12): processes of every kind ------------
+
+
+def probe_process_docs_argv(ctx: Ctx) -> tuple[str, str]:
+    """Type prompts and state docs teach only real commands and options."""
+    bad: dict[str, int] = {}
+    prompts = sorted((ctx.live / ".todoc").glob("*/*/prompts/*.md"))
+    for path in prompts:
+        text = path.read_text(encoding="utf-8")
+        for needle in ("relations graph --id", "change show --root KB --id"):
+            if needle in text:
+                bad[needle] = bad.get(needle, 0) + 1
+    generator = (REPO / "src" / "todoc" / "typing_system" / "prompts.py").read_text(encoding="utf-8")
+    if "relations graph --id" in generator:
+        bad["prompts.py generator"] = 1
+    if "todoc skills install" in (STATE / "17-skills-and-vault.md").read_text(encoding="utf-8"):
+        bad["skills install"] = 1
+    return (OPEN if bad else FIXED, f"non-existent argv: {bad} (prompts scanned: {len(prompts)})")
+
+
+def probe_guidance_for_emitted_codes(ctx: Ctx) -> tuple[str, str]:
+    """Every code the engine emits has its own guidance hint (P15), not the generic usage.error text."""
+    from todoc.output.guidance import _catalog
+
+    catalog = _catalog()
+    emitted: set[str] = set()
+    for path in (ctx.live / "projects" / "todoc" / "records" / "diagnostics").glob("*.json"):
+        facts = json.loads(path.read_text(encoding="utf-8")).get("facts") or {}
+        if facts.get("emitted_in"):
+            emitted.add(facts["code"])
+    missing = sorted(code for code in emitted if code not in catalog)
+    return (OPEN if missing else FIXED, f"emitted={len(emitted)} without_hint={len(missing)} e.g. {missing[:4]}")
+
+
+def probe_flows_bug_report_step(ctx: Ctx) -> tuple[str, str]:
+    """Execution flows route a defect found on the way to a bug report before the fix (rule 3, owner rule)."""
+    names = ("task-exec", "team-task", "dev-lifecycle")
+    without = []
+    for name in names:
+        record = json.loads((ctx.live / "projects" / "todoc" / "records" / "agent_flows" / f"{name}.json")
+                            .read_text(encoding="utf-8"))
+        text = json.dumps(record, ensure_ascii=False).lower()
+        if "bug_report" not in text and "баг-репорт" not in text:
+            without.append(name)
+    return (OPEN if without else FIXED, f"flows without a bug-report step: {without}")
+
+
+def probe_step_skills_budget(ctx: Ctx) -> tuple[str, str]:
+    """A flow step gets its whole skill: own step skills fit the read budget, the runner asks for more."""
+    skills: set[str] = set()
+    for path in ctx.live.rglob("*.json"):
+        if "/.todoc/" in str(path) or '"agent_flow"' not in path.read_text(encoding="utf-8", errors="ignore"):
+            continue
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("entity_type") != "agent_flow":
+            continue
+        skills |= {(n.get("props") or {}).get("skill") for n in record["tree"]["nodes"]} - {None}
+    truncated = []
+    for name in sorted(skills):
+        if "/bmad/" in name or "/superpowers/" in name:
+            continue
+        code, body, _ = call(ctx.live, "skills", "read", "--path", f"{name}/SKILL.md")
+        if code == 0 and result(body).get("truncated"):
+            truncated.append(name)
+    runner = (ctx.live / "projects" / "core" / "harness" / "skills" / "process" / "flow-runner" / "SKILL.md")
+    budget_rule = "--budget" in runner.read_text(encoding="utf-8")
+    ok = not truncated and budget_rule
+    return (FIXED if ok else OPEN, f"own step skills truncated: {truncated}; runner names --budget: {budget_rule}")
+
+
+def probe_recurrence_gated(ctx: Ctx) -> tuple[str, str]:
+    """A recurrence (closed report, open probe) stops --gate instead of a warning nobody acts on."""
+    import inspect
+
+    gated = "recurrence" in inspect.getsource(run_gate)
+    blame = inspect.getsource(probe_blame_silent_empty)
+    blame_local = "ctx.fresh" in blame or "fresh(" in blame
+    ok = gated and blame_local
+    return (FIXED if ok else OPEN, f"gate checks recurrence: {gated}; blame probe on a fresh dataset: {blame_local}")
+
+
+def probe_reports_without_probe(ctx: Ctx) -> tuple[str, str]:
+    """The bug rule and the gate agree: every non-terminal report has a registry entry, the gate is green on that."""
+    report = inventory(ctx.live)
+    registry = {probe.doc_id for probe in probe_registry()}
+    uncovered = sorted(path for path, status in report.items()
+                       if status not in TERMINAL_REPORT_STATUSES and path not in registry)
+    agents = (REPO / "AGENTS.md").read_text(encoding="utf-8")
+    every = "каждый репорт" in agents.lower() and "probe_registry" in agents
+    ok = not uncovered and every
+    return (FIXED if ok else OPEN, f"reports without probe: {len(uncovered)}; rule 3 asks a probe for every report: {every}")
+
+
+def probe_shop_demo_view_generated(ctx: Ctx) -> tuple[str, str]:
+    """The business showcase is produced by `docs flow render --write`, not written by hand."""
+    view = (ctx.live / "projects" / "shop-demo" / "flows" / "order-placement.md").read_text(encoding="utf-8")
+    head = view.split("\n---\n", 1)[0]
+    derived = "derived_from" in head
+    stale_note = "в перспективе" in view
+    ok = derived and not stale_note
+    return (FIXED if ok else OPEN, f"derived_from={derived} stale 'в перспективе' note={stale_note}")
+
+
+def probe_order_placement_retry(ctx: Ctx) -> tuple[str, str]:
+    """The payment retry loop has an exit (attempt limit → terminal outcome) and a rejected state exists."""
+    record = json.loads((ctx.live / "projects" / "shop-demo" / "records" / "flows" / "order-placement.json")
+                        .read_text(encoding="utf-8"))
+    nodes = {n["id"]: n for n in record["tree"]["nodes"]}
+    edges = record["tree"]["edges"]
+    retry = [n for n in nodes.values() if (n.get("props") or {}).get("error_code") == "PAYMENT_RETRY"]
+    exits = [e for e in edges if retry and e["from"] == retry[0]["id"] and nodes.get(e["to"], {}).get("type") == "terminal"]
+    rejected = any(s in record.get("states", []) for s in ("rejected", "cancelled", "failed"))
+    ok = bool(exits) and rejected
+    return (FIXED if ok else OPEN, f"retry exits to a terminal: {bool(exits)}; rejected state: {rejected}; states={record.get('states')}")
+
+
 def manual(evidence: str) -> Callable[[Ctx], tuple[str, str]]:
     return lambda ctx: (MANUAL, evidence)
 
@@ -1460,7 +1675,7 @@ def probe_registry() -> list[Probe]:
         Probe("bug-no-tag-listing-or-record-filter", "projects/todoc/bugs/archive/bug-no-tag-listing-or-record-filter.md", "any", probe_bug_056),
         Probe("bug-open-bugs-list-not-discoverable", "projects/todoc/bugs/archive/bug-open-bugs-list-not-discoverable.md", "any", probe_bug_057),
         Probe("bug-routing-docs-gap", "projects/todoc/bugs/archive/bug-routing-docs-gap.md", "any", probe_bug_058),
-        Probe("bug-refresh-demo-state-broken", "projects/todoc/bugs/archive/bug-refresh-demo-state-broken.md", "any", probe_bug_059),
+        Probe("bug-refresh-demo-state-broken", "projects/todoc/bugs/bug-refresh-demo-state-broken.md", "any", probe_bug_059),
         Probe("bug-status-filter-pipe-rejected", "projects/todoc/bugs/archive/bug-status-filter-pipe-rejected.md", "any", probe_bug_060),
         Probe("bug-docs-read-headings-bypass-budget", "projects/todoc/bugs/archive/bug-docs-read-headings-bypass-budget.md", "any", probe_bug_068),
         Probe("bug-no-plans-ideas-implementation-overview", "projects/todoc/bugs/archive/bug-no-plans-ideas-implementation-overview.md", "any", probe_bug_069),
@@ -1549,6 +1764,33 @@ def probe_registry() -> list[Probe]:
         Probe("bug-queue-preview-replay", "projects/todoc/bugs/archive/bug-queue-preview-replay.md", "any", queue_report_probe("bug-queue-preview-replay")),
         Probe("bug-queue-install-and-generic-bypass", "projects/todoc/bugs/archive/bug-queue-install-and-generic-bypass.md", "any", queue_report_probe("bug-queue-install-and-generic-bypass")),
         Probe("bug-queue-history-and-commit-contract", "projects/todoc/bugs/archive/bug-queue-history-and-commit-contract.md", "any", queue_report_probe("bug-queue-history-and-commit-contract")),
+        Probe("bug-record-id-prefix-silent-dangling-hint", "projects/todoc/bugs/archive/bug-record-id-prefix-silent-dangling-hint.md", "any",
+              probe_record_id_prefix_hint),
+        Probe("bug-flow-render-treeless-breaks-validate", "projects/todoc/bugs/archive/bug-flow-render-treeless-breaks-validate.md", "any",
+              probe_flow_render_treeless),
+        Probe("bug-records-create-skips-agent-flow-graph", "projects/todoc/bugs/archive/bug-records-create-skips-agent-flow-graph.md", "any",
+              probe_agent_flow_create_graph),
+        Probe("bug-flow-tree-not-validated", "projects/todoc/bugs/archive/bug-flow-tree-not-validated.md", "any", probe_flow_tree_checked),
+        Probe("bug-doc-skills-outside-vault-invisible", "projects/todoc/bugs/archive/bug-doc-skills-outside-vault-invisible.md", "any",
+              probe_doc_skills_in_vault),
+        Probe("bug-agents-md-bug-rule-teaches-numbers", "projects/todoc/bugs/bug-agents-md-bug-rule-teaches-numbers.md", "any",
+              probe_agents_md_bug_rule),
+        Probe("bug-process-docs-teach-nonexistent-argv", "projects/todoc/bugs/bug-process-docs-teach-nonexistent-argv.md", "any",
+              probe_process_docs_argv),
+        Probe("bug-guidance-missing-for-emitted-codes", "projects/todoc/bugs/bug-guidance-missing-for-emitted-codes.md", "any",
+              probe_guidance_for_emitted_codes),
+        Probe("bug-agent-flows-skip-bug-report-step", "projects/todoc/bugs/bug-agent-flows-skip-bug-report-step.md", "any",
+              probe_flows_bug_report_step),
+        Probe("bug-flow-step-skills-exceed-read-budget", "projects/todoc/bugs/bug-flow-step-skills-exceed-read-budget.md", "any",
+              probe_step_skills_budget),
+        Probe("bug-acceptance-recurrence-not-gated", "projects/todoc/bugs/bug-acceptance-recurrence-not-gated.md", "any",
+              probe_recurrence_gated),
+        Probe("bug-acceptance-gate-red-reports-without-probe", "projects/todoc/bugs/bug-acceptance-gate-red-reports-without-probe.md", "any",
+              probe_reports_without_probe),
+        Probe("bug-shop-demo-flow-view-hand-written", "projects/todoc/bugs/bug-shop-demo-flow-view-hand-written.md", "any",
+              probe_shop_demo_view_generated),
+        Probe("bug-order-placement-retry-loop-no-exit", "projects/todoc/bugs/bug-order-placement-retry-loop-no-exit.md", "any",
+              probe_order_placement_retry),
         Probe("bug-context-for-spec-docs-share-one-path", "projects/todoc/bugs/bug-context-for-spec-docs-share-one-path.md", "any", probe_context_for_shared_path),
         Probe("design-q-terminal-status-guard", "projects/todoc/bugs/archive/design-q-terminal-status-guard.md", "any", manual("decision required: records status transition policy")),
         Probe("design-q-review-first-cost", "projects/todoc/bugs/archive/design-q-review-first-cost.md", "any", manual("decision required: review-first cost vs control")),

@@ -167,6 +167,7 @@ def test_records_create_preview_apply(root, tmp_path):
     draft.write_text(json.dumps({"record_id": "workout:2026-11-25-01", "entity_type": "workout", "date": "2026-11-25"}))
     result = _run(runner, ["--root", str(root), "records", "create", "--type", "workout", "--input-file", str(draft), "--preview", "--output", "json"])
     assert result.exit_code == 0, result.output
+    assert _json(result)["data"]["result"]["record_id"] == "workout:2026-11-25-01"  # итоговый id уже в превью
     result = _run(runner, ["--root", str(root), "records", "create", "--type", "workout", "--input-file", str(draft), "--apply", "--output", "json"])
     assert result.exit_code == 0, result.output
 

@@ -7,7 +7,7 @@
     "path": "tests/unit/test_demo_prompts_policy.py",
     "test_count": 5,
     "imports_internal": [],
-    "sha256": "sha256:8045749394e22e082f7d28268b08ad7e92b2d9908dfb5207981ffa60be43b8eb"
+    "sha256": "sha256:15a8f063dd8528b3cb80b55b68b543a3e92d9c8f8e181cdd3bc40d6e733c1907"
   },
   "relations": []
 }
