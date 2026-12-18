@@ -2,7 +2,7 @@
  *  глубина 1–3, направление; клик по узлу — selection.changed (D8); лимит 300 —
  *  честное предупреждение. Если canvas недоступен — табличный fallback (D15-стиль). */
 
-import { rpc, resultOf } from '../api.js';
+import { get, resultOf } from '../api.js';
 import { getSelection } from '../selection.js';
 import { renderDiagnostics } from './common.js';
 
@@ -57,8 +57,11 @@ async function loadGraph(box, options) {
   fromLabel.title = 'Корневая сущность — берётся из выбора слева (D8)';
   controls.append(fromLabel, depthLabel, dirLabel, reload);
 
-  const { envelope, diagnostics } = await rpc('center.graph', 'graph', {
-    '--from': from, '--depth': String(options.depth),
+  // Контракт T5: GET /api/relations/graph конвертирует CLI-строки узлов в
+  // vis-узлы/рёбра (палитра/relation_types/лимит 300). rpc-путь отдавал сырой
+  // конверт CLI — граф рендерился без узлов/цветов.
+  const { envelope, diagnostics } = await get('relations/graph', {
+    from, depth: String(options.depth),
   });
   if (diagnostics.length > 0) {
     renderDiagnostics(status, diagnostics, envelope);
@@ -72,6 +75,17 @@ async function loadGraph(box, options) {
     warning.textContent = result.warning ?? 'Граф обрезан.';
     status.append(warning);
   }
+
+  // Корневой узел: CLI отдаёт пути, а selection — doc:<id>; сервер кладёт root.
+  const rootId = result.root ?? (result.from === from && (result.nodes ?? []).some((n) => n.id === from)
+    ? from : (result.nodes ?? [])[0]?.id ?? from);
+  const effective = { ...result, root: rootId, from: rootId };
+  const applyDirection = (edges) => {
+    if (direction.value === 'out') return edges.filter((edge) => edge.from === rootId);
+    if (direction.value === 'in') return edges.filter((edge) => edge.to === rootId);
+    return edges;
+  };
+  const rerender = () => renderGraphBody(status, effective, activeTypes, direction.value, applyDirection);
 
   // Фильтры по relation_type + направление (шаг 3 T5).
   const relationTypes = Array.isArray(result.relation_types) ? result.relation_types : [];
@@ -87,7 +101,7 @@ async function loadGraph(box, options) {
       checkbox.checked = activeTypes.has(type);
       checkbox.addEventListener('change', () => {
         if (checkbox.checked) activeTypes.add(type); else activeTypes.delete(type);
-        renderGraphBody(status, { ...result, from }, activeTypes, options.direction !== undefined ? direction.value : 'both');
+        rerender();
       });
       const swatch = document.createElement('span');
       const edge = (result.edges ?? []).find((e) => e.label === type);
@@ -99,13 +113,8 @@ async function loadGraph(box, options) {
     status.append(filterBar);
   }
 
-  const applyDirection = (edges) => {
-    if (direction.value === 'out') return edges.filter((edge) => edge.from === from);
-    if (direction.value === 'in') return edges.filter((edge) => edge.to === from);
-    return edges;
-  };
   direction.addEventListener('change', () => {
-    renderGraphBody(status, { ...result, from }, activeTypes, direction.value);
+    rerender();
   });
   depth.addEventListener('change', () => {
     loadGraph(box, { depth: Number(depth.value), direction: direction.value, types: [...activeTypes] });
@@ -113,7 +122,7 @@ async function loadGraph(box, options) {
   reload.addEventListener('click', () => {
     loadGraph(box, { depth: Number(depth.value), direction: direction.value, types: [...activeTypes] });
   });
-  renderGraphBody(status, { ...result, from }, activeTypes, direction.value, applyDirection);
+  rerender();
 }
 
 /** Тело графа: vis-network при доступном canvas, иначе честный список (D15). */
@@ -159,14 +168,18 @@ function renderVis(host, vis, nodes, edges, from) {
   const container = document.createElement('div');
   container.className = 'graph-canvas';
   host.append(container);
-  const dataSet = new vis.DataSet({
-    nodes: nodes.map((node) => ({
-      id: node.id, label: node.label, title: node.id, shape: node.shape,
-      color: node.color, font: node.font,
-    })),
-    edges,
-  });
-  const network = new vis.Network(container, dataSet, {
+  // vis-data v10: DataSet принимает массив элементов; объект {nodes,edges} в
+  // одном DataSet даёт пустой граф (канвас без единого пикселя). Network ждёт
+  // отдельные DataSet'ы узлов и рёбер (или массивы).
+  const nodesDataSet = new vis.DataSet(nodes.map((node) => ({
+    id: node.id, label: node.label, title: node.id, shape: node.shape,
+    color: node.color, font: node.font,
+  })));
+  const edgesDataSet = new vis.DataSet(edges.map((edge, index) => ({
+    ...edge,
+    id: edge.id ? `${edge.id}#${index}` : `edge-${index}`,
+  })));
+  const network = new vis.Network(container, { nodes: nodesDataSet, edges: edgesDataSet }, {
     layout: { improvedLayout: true },
     physics: { solver: 'forceAtlas2Based', forceAtlas2Based: { gravitationalConstant: -60 } },
     interaction: { hover: true, tooltipDelay: 150 },
@@ -174,11 +187,34 @@ function renderVis(host, vis, nodes, edges, from) {
   network.on('click', (params) => {
     const nodeId = params?.nodes?.[0];
     if (!nodeId) return;
-    import('../selection.js').then(({ setSelection }) => {
-      setSelection({ kind: String(nodeId).startsWith('rec:') ? 'record' : 'doc', id: String(nodeId) });
-    });
+    void selectGraphNode(String(nodeId));
   });
-  network.focus(from, { scale: 0.8 });
+  // focus() в vis-network 10 логирует ошибку «Node ... cannot be found» для
+  // узлов-путей CLI (id не совпадает с doc:<path>) — не зовём: граф сам
+  // укладывается и центрируется штатным improvedLayout.
+}
+
+/** Узел CLI отдаётся путём/видом (projects/...md, term:...); выбор сущности
+ *  понимает doc:<id>. Для пути спрашиваем explain-path (document_id), иначе
+ *  документ с явным legacy-id (doc:home) не открывался бы. */
+async function selectGraphNode(nodeId) {
+  const { setSelection } = await import('../selection.js');
+  let id = nodeId;
+  let path = null;
+  if (!id.startsWith('doc:') && !id.startsWith('rec:') && !id.startsWith('term:')
+      && !id.startsWith('folder:') && !id.startsWith('capability:') && id.endsWith('.md')) {
+    try {
+      const { envelope } = await get('resolve', { path: id });
+      const resolved = envelope?.data?.result ?? {};
+      const documentId = resolved.document_id;
+      path = typeof resolved.path === 'string' ? resolved.path : id;
+      id = typeof documentId === 'string' && documentId !== '' ? documentId : `doc:${id}`;
+    } catch {
+      id = `doc:${id}`;
+      path = nodeId;
+    }
+  }
+  setSelection({ kind: id.startsWith('rec:') ? 'record' : 'doc', id, path });
 }
 
 /** Fallback: список рёбер (canvas недоступен — jsdom/старый браузер), D15-честно. */
@@ -203,8 +239,7 @@ function renderFallback(host, nodes, edges, from) {
     row.append(swatch, text);
     row.addEventListener('click', () => {
       const target = edge.from === from ? edge.to : edge.from;
-      const kind = target.startsWith('rec:') ? 'record' : 'doc';
-      import('../selection.js').then(({ setSelection }) => setSelection({ kind, id: target }));
+      void selectGraphNode(String(target));
     });
     list.append(row);
   }

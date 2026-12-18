@@ -352,7 +352,16 @@ def test_ready_waves_and_dependency_warnings():
 
 def test_wave_report_skips_unread_candidates():
     assert wave_report([_doc("plan/a.md", wave=1)], DESCRIPTORS, {}) == {
-        "file_collisions": [], "wave_cards_lint": [], "ready_waves": [], "warnings": []}
+        "file_collisions": [], "done_collisions": [], "wave_cards_lint": [], "ready_waves": [], "warnings": []}
+
+
+def test_done_plan_collisions():
+    docs = [_doc("plan/new.md", files_touched=["src/x.py"]),
+            _doc("plan/shipped.md", status="done", files_touched=["src/x.py"])]
+    report = wave_report(docs, DESCRIPTORS, {"plan/new.md": "", "plan/shipped.md": ""})
+    assert report["done_collisions"] == [
+        {"file": "src/x.py", "open": ["doc:plan/new.md"], "done": ["doc:plan/shipped.md"]}]
+    assert report["file_collisions"] == []
 
 
 def _plan_dataset(tmp_path: Path) -> Path:

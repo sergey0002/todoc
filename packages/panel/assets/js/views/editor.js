@@ -25,7 +25,16 @@ export default async function editorView(host) {
 
 async function renderEditor(box, selection) {
   const isDoc = selection.kind !== 'record';
-  const { envelope, diagnostics } = await rpc('center.editor', 'load', { '--id': selection.id });
+  // docs read без --budget отдаёт только первые 4000 символов (truncated) —
+  // редактору нужен полный текст, иначе хвост документа не виден и не правится.
+  const loadParams = { '--id': selection.id };
+  if (isDoc) {
+    loadParams['--budget'] = '1000000';
+    loadParams['--fields'] = 'id,title,doc_type,hash,path,format,updated,tags,headings,related,text,truncated';
+  }
+  const loadOp = isDoc ? 'load' : 'loadRecord';
+  const { envelope, diagnostics } = await rpc('center.editor', loadOp, loadParams, null, null, { group: 'selection' });
+  if (getSelection()?.id !== selection.id) return;
   const status = document.createElement('div');
   if (diagnostics.length > 0) {
     renderDiagnostics(status, diagnostics, envelope);
@@ -56,7 +65,9 @@ function entityOf(envelope) {
 
 /** Патч-режим записи: поля → {metadata:[{op:'set'|'remove',field,value}]}. */
 async function renderRecordEditor(box, selection, entity) {
-  const attributes = entity.attributes ?? entity.meta ?? {};
+  const attributes = entity.data && typeof entity.data === 'object'
+    ? entity.data
+    : (entity.attributes ?? entity.meta ?? {});
   const form = document.createElement('div');
   form.className = 'record-editor';
   const fields = Object.keys(attributes).filter((name) => name !== 'updated');

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-history-backend-unavailable",
+  "entity_type": "diagnostic_code",
+  "title": "history.backend_unavailable",
+  "program": "todoc",
+  "facts": {
+    "code": "history.backend_unavailable",
+    "family": "history",
+    "hint": "Настроенный git-бэкенд истории недоступен: todoc перешёл на embedded. Проверьте git в каталоге датасета или смените бэкенд в dataset.json.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/history.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Настроенный git-бэкенд истории недоступен в каталоге датасета.",
+  "fix": "Проверьте наличие git в каталоге датасета или переключите history backend на embedded в dataset.json.",
+  "relations": []
+}

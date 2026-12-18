@@ -1,9 +1,13 @@
-/** Аккордеон — единый общий компонент (D9): секции, одиночное/множественное раскрытие. */
+/** Аккордеон — единый общий компонент (D9): секции, одиночное/множественное раскрытие.
+ *  Визуальный шаблон секции — общий TreeNode (engine/tree.js): родитель с
+ *  дочерними элементами или деталь без детей оформлены одной карточкой. */
+
+import { createTreeNode, setTreeNodeCount } from './tree.js';
 
 export class Accordion {
   /**
    * @param {HTMLElement} host
-   * @param {Array<{id: string, title: string, badge?: string, content?: HTMLElement}>} sections
+   * @param {Array<{id: string, title: string, badge?: string, childCount?: number, canHaveChildren?: boolean, content?: HTMLElement, load?: Function}>} sections
    * @param {{multiple?: boolean, open?: string[], onToggle?: (id: string, open: boolean) => void}} options
    */
   constructor(host, sections, { multiple = false, open = [], onToggle = null } = {}) {
@@ -13,38 +17,44 @@ export class Accordion {
     this.open = new Set(open);
     this.buttons = new Map();
     host.classList.add('accordion');
+    host.classList.add('tree');
     host.replaceChildren(...sections.map((section) => this.buildSection(section)));
     for (const id of this.open) this.apply(id, true);
   }
 
-  buildSection({ id, title, badge, content, load }) {
-    const item = document.createElement('div');
-    item.className = 'accordion__item';
-    item.dataset.section = id;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'accordion__head';
-    button.setAttribute('aria-expanded', 'false');
-    const caret = document.createElement('span');
-    caret.className = 'accordion__caret';
-    caret.textContent = '▸';
-    const label = document.createElement('span');
-    label.className = 'accordion__title';
-    label.textContent = title;
-    button.append(caret, label);
-    if (badge !== undefined && badge !== null && badge !== '') {
-      const badgeEl = document.createElement('span');
-      badgeEl.className = 'accordion__badge';
-      badgeEl.textContent = String(badge);
-      button.append(badgeEl);
-    }
-    const body = document.createElement('div');
-    body.className = 'accordion__body';
-    if (content) body.append(content);
-    button.addEventListener('click', () => this.toggle(id));
-    this.buttons.set(id, { button, caret, item, body, load, loaded: false, loading: false });
-    item.append(button, body);
-    return item;
+  buildSection({ id, title, badge, childCount, canHaveChildren, canHave, content, load }) {
+    const node = createTreeNode({
+      id,
+      title,
+      badge,
+      childCount,
+      canHaveChildren: canHaveChildren ?? canHave ?? true,
+      expandable: true,
+      manualToggle: true,
+      content,
+      load,
+      open: false,
+      nodeClassName: 'accordion__item',
+      headClassName: 'accordion__head',
+      bodyClassName: 'accordion__body',
+      caretClassName: 'accordion__caret',
+      titleClassName: 'accordion__title',
+      badgeClassName: 'accordion__badge',
+      onToggle: () => this.toggle(id),
+    });
+    const controller = node.treeNode;
+    this.buttons.set(id, {
+      button: controller.head,
+      caret: controller.caret,
+      item: node,
+      body: controller.body,
+      load,
+      loaded: false,
+      loading: false,
+      countEl: controller.countEl,
+      controller,
+    });
+    return node;
   }
 
   toggle(id, force = null) {
@@ -69,53 +79,32 @@ export class Accordion {
   apply(id, open) {
     const entry = this.buttons.get(id);
     if (!entry) return;
-    entry.button.setAttribute('aria-expanded', String(open));
+    entry.controller.setOpen(open, { notify: false });
     entry.item.classList.toggle('accordion__item--open', open);
-    entry.caret.textContent = open ? '▾' : '▸';
-    if (open) this.ensureLoaded(id);
   }
 
-  /** Ленивая загрузка секции (T3.5/D9): content секции может быть async —
-   *  load() вызывается при первом раскрытии; может вернуть узел синхронно
-   *  или Promise<узел>, результат кэшируется. */
+  /** Ленивая загрузка секции (T3.5/D9): load() вызывается при первом раскрытии;
+   *  может вернуть узел синхронно или Promise<узел>, результат кэшируется. */
   ensureLoaded(id) {
     const entry = this.buttons.get(id);
-    if (!entry?.load || entry.loaded || entry.loading) return;
-    entry.loading = true;
-    const stub = document.createElement('div');
-    stub.className = 'accordion__loading muted';
-    stub.textContent = 'Загрузка…';
-    entry.body.append(stub);
-    Promise.resolve(entry.load()).then((node) => {
-      stub.remove();
-      if (node) entry.body.append(node);
-      entry.loaded = true;
-      entry.loading = false;
-    }).catch((cause) => {
-      stub.remove();
-      entry.loaded = true;
-      entry.loading = false;
-      const error = document.createElement('div');
-      error.className = 'view-error';
-      error.textContent = `Секция ${id}: ${cause?.message ?? cause}`;
-      entry.body.append(error);
-    });
+    if (!entry) return;
+    void entry.controller.ensureLoaded();
   }
 
-  /** Обновить бейдж секции (например, счётчик записей). */
+  /** Обновить бейдж секции (статусный значок: 🔒, !, flow). */
   badge(id, value) {
     const entry = this.buttons.get(id);
     if (!entry) return;
-    let badgeEl = entry.button.querySelector('.accordion__badge');
-    if (value === null || value === undefined || value === '') {
-      badgeEl?.remove();
+    entry.controller.setBadge(value);
+  }
+
+  /** Обновить количество дочерних элементов секции (единый шаблон родителя/листа). */
+  setChildCount(id, count, opts = {}) {
+    const entry = this.buttons.get(id);
+    if (entry) {
+      entry.controller.setChildCount(count, opts);
       return;
     }
-    if (!badgeEl) {
-      badgeEl = document.createElement('span');
-      badgeEl.className = 'accordion__badge';
-      entry.button.append(badgeEl);
-    }
-    badgeEl.textContent = String(value);
+    setTreeNodeCount(this.host, id, count, opts);
   }
 }

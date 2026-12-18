@@ -7,6 +7,15 @@
   "description": "Finalize direct file edits: bump updated, record history, refresh index, and",
   "kind": "mutate",
   "window": true,
+  "positionals": [
+    {
+      "name": "PATHS",
+      "label": "PATHS",
+      "type": "text",
+      "required": false,
+      "multiple": true
+    }
+  ],
   "options": [
     {
       "name": "--out",
@@ -20,7 +29,7 @@
     {
       "name": "--dirty",
       "label": "dirty",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -38,7 +47,7 @@
     {
       "name": "--allow-derived",
       "label": "allow-derived",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -47,7 +56,7 @@
     {
       "name": "--no-history",
       "label": "no-history",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

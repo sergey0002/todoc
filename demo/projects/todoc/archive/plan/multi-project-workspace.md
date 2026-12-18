@@ -8,9 +8,9 @@ status_basis: "Подтверждено пользователем до введ
 tags: [plan, projects, workspace, scope, cli, state, harness, migration]
 related: ["[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[type-naming-and-state-dir]]"]
 covers: ["doc:projects/todoc/archive/ideas/multi-project-workspace.md"]
-derived_from: ["projects/todoc/archive/ideas/multi-project-workspace.md@sha256:e2c03448e3f9bab37a85ec50b97015177bbd16374a4a1f299b1cd0abd8cfaa8b"]
+derived_from: ["projects/todoc/archive/ideas/multi-project-workspace.md@sha256:cd4ef792db4767adf12132545ca331e17c69fc4c984638f3f359fb366a5aa270"]
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-17
 stale_acknowledged_at: "2026-12-01T18:21:40Z"
 stale_ack_reason: "У идеи сменился только статус на done (закрытие плана); содержание, от которого зависит план, не менялось."
 stale_ack_hashes: ["sha256:20201af537f4165a03b5b9ff7397fff39b997e2afc77a351b19ea4cfa5e309fa"]
@@ -40,7 +40,7 @@ stale_ack_hashes: ["sha256:20201af537f4165a03b5b9ff7397fff39b997e2afc77a351b19ea
 - **SQLite-драйвер и FTS5/BM25.** Идея ссылается на `index.sqlite` из [`sqlite-storage-drivers`](../../ideas/sqlite-storage-drivers.md), но драйвер в коде отсутствует. План добавляет поле `project` в строки JSON-снапшота и фильтрует в Python; SQLite-колонка `items.project` с индексами — отдельная волна.
 - **Пакетный `todoc docs move`.** Публичный `docs move` переносит один Markdown ([docs-move-implementation](docs-move-implementation.md), выполнен). Задача 17 переиспользует его чистые помощники переписывания ссылок и общий `commit_sources` (§4.1 L); второй движок ссылок не создаётся.
 - **`todoc tree`.** Команды нет; скоуп применяется к `docs tree`. Команды `tags list|set` уже есть и получают скоуп по §4.1 F; граф тегов — из [`unified-tags-and-tag-graph`](../ideas/unified-tags-and-tag-graph.md).
-- **`rules disable/enable` и `--include-disabled`.** Команд нет. План только хранит, валидирует и учитывает `disabled_harness`; переключение `enabled` в файлах правил — из [`toggleable-rules`](../../ideas/toggleable-rules.md), отдельная волна.
+- **`rules disable/enable` и `--include-disabled`.** Команд нет. План только хранит, валидирует и учитывает `disabled_harness`; переключение `enabled` в файлах правил — из [`toggleable-rules`](../ideas/toggleable-rules.md), отдельная волна.
 - **Автоподключение `related_projects`.** Решение пользователя (2026-11-28): связанные проекты подключаются только явным `--with-related`.
 - **Жёсткий лимит числа проектов.** Решение пользователя (2026-11-28): вместо warning при `>5` проектов каждый результат обязан показывать `project` и группироваться по проектам.
 - **`docs flow render --write` и витрины флоу.** Пишут в корневые `flows/`; перенос витрин в `projects/<p>/harness/flows/` — отдельная задача после появления `dir_type` для флоу.

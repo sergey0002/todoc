@@ -1,7 +1,7 @@
 /** Топбар (D10): вкладка слота top — kind=header; справа — окно проектов (D13). */
 
 import { emit, on } from '../bus.js';
-import { get } from '../api.js';
+import { get, getCached, setPanelFocus } from '../api.js';
 import { historyFor, activeJobs, statsSnapshot, cancelAll } from '../engine/ajax.js';
 
 export class Topbar {
@@ -40,7 +40,8 @@ export class Topbar {
     }
     this.meta = meta;
     this.project = meta?.project || null;
-    this.projectEl.textContent = `Проект: ${this.project ?? 'все'}`;
+    const allProjects = meta?.all_projects === true;
+    this.projectEl.textContent = `Проект: ${this.project ?? (allProjects ? 'все' : 'core')}`;
     const digestShort = meta?.corpus_digest ? String(meta.corpus_digest).slice(0, 8) : '—';
     this.metaEl.textContent = `digest ${digestShort}${meta?.readonly ? ' · read-only' : ''}`;
     emit('meta.loaded', { meta });
@@ -50,7 +51,9 @@ export class Topbar {
   renderProgress(stats) {
     const finished = stats.done + stats.failed + stats.cancelled;
     const active = stats.pending + stats.running;
-    if (stats.total === 0) {
+    // Показываем полосу только пока есть активные вызовы: иначе накопленный
+    // за сессию total выглядел как «вечный прогрессбар».
+    if (stats.total === 0 || active === 0) {
       this.progressEl.classList.add('topbar__progress--hidden');
       return;
     }
@@ -140,14 +143,14 @@ export class Topbar {
       this.popover = null;
       return;
     }
-    const { envelope, diagnostics } = await get('projects');
+    const { envelope, diagnostics } = await getCached('projects');
     if (diagnostics.length > 0) {
       this.projectEl.textContent = `Проект: ошибка (${diagnostics[0]?.code ?? '?'})`;
       return;
     }
     const items = envelope?.data?.result?.items ?? [];
     const names = items
-      .map((item) => (typeof item === 'string' ? item : item?.name))
+      .map((item) => (typeof item === 'string' ? item : item?.project ?? item?.name))
       .filter((name) => typeof name === 'string' && name !== '');
     const popover = document.createElement('div');
     popover.className = 'topbar__popover';
@@ -160,6 +163,8 @@ export class Topbar {
       button.addEventListener('click', () => {
         this.project = value === '' ? null : value;
         this.projectEl.textContent = `Проект: ${this.project ?? 'все'}`;
+        // '' → '*' (все проекты, только чтение на сервере; D13).
+        setPanelFocus(value === '' ? '*' : value);
         popover.remove();
         this.popover = null;
         emit('project.changed', { project: this.project });

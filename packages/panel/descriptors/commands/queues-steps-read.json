@@ -9,6 +9,7 @@
   "description": "Этап: определение, вычисленный статус, блокеры, последняя попытка,",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--queue",
@@ -49,7 +50,7 @@
     {
       "name": "--budget",
       "label": "budget",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

@@ -8,13 +8,14 @@
   "description": "Оглавление хранилища скилов на лету (live-scan, без индекса — P1).",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--vault",
       "label": "vault",
       "type": "text",
       "required": false,
-      "default": null,
+      "default": "skills",
       "choices": null,
       "choices_from": null
     },
@@ -39,7 +40,7 @@
     {
       "name": "--all",
       "label": "all",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -48,18 +49,18 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": null,
+      "default": "100",
       "choices": null,
       "choices_from": null
     },
     {
-      "name": "--depth",
-      "label": "depth",
-      "type": "text",
+      "name": "--max-depth",
+      "label": "max-depth",
+      "type": "integer",
       "required": false,
-      "default": null,
+      "default": "6",
       "choices": null,
       "choices_from": null
     },
@@ -94,6 +95,24 @@
       "name": "--cursor",
       "label": "cursor",
       "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--include-disabled",
+      "label": "include-disabled",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--disabled-only",
+      "label": "disabled-only",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

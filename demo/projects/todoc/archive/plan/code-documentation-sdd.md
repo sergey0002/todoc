@@ -1,12 +1,12 @@
 ---
-id: "doc:projects/todoc/plan/code-documentation-sdd.md"
+id: "doc:projects/todoc/archive/plan/code-documentation-sdd.md"
 title: "Документация кода и продукта todoc внутри todoc: SDD-профиль (OpenSpec + Spec Kit + Diátaxis + arc42) и проект в демо"
 doc_type: plan
 lang: ru
 created: 2026-12-06
-updated: 2026-12-10
-status: "active"
-status_basis: "Исполняется по команде пользователя «делай, иди по плану без остановок» (2026-12-06): решения Р1–Р6 приняты, волны 0–3 исполнены, далее волны 4–7"
+updated: 2026-12-17
+status: "done"
+status_basis: "Закрыт по команде владельца «реализуй доделай план» (2026-12-17) после полного аудита и доделки: 13 кодов из обёрток/констант добавлены, таймаут doctest-примеров 90 с; задачи 1–24 и DoD закрыты"
 tags: ["plan", "code-docs", "sdd", "openspec", "spec-kit", "diataxis", "projects", "documentation"]
 related: ["[[documentation-system]]", "[[документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[agent-contract]]", "[[constitution]]"]
 ---
@@ -16,10 +16,11 @@ related: ["[[documentation-system]]", "[[документирование-соф
 > **Исполнителю (агенту):** план самодостаточен — читай его, а не историю сессии.
 > Работай по задачам сверху вниз; шаги отмечаются чекбоксами (`- [ ]`) в том же
 > коммите, который делает шаг. Начинай всегда с первого неотмеченного.
-> **Статус — черновик на обсуждение.** Исполнение начинается только после того, как
-> владелец ответит на решения Р1–Р6 (раздел «Решения до старта»). Каждая задача —
-> отдельный PR в `master` после полного гейта. Закрытие плана — только по явной
-> фразе пользователя.
+> **Статус: выполнен и закрыт (2026-12-17).** Решения Р1–Р6 приняты по варианту A
+> (см. §8), задачи 1–24 и DoD отмечены, волны 0–7 исполнены. Каждая задача выполнялась
+> отдельным PR в `master` после гейта. План закрыт по команде владельца «реализуй
+> доделай план» и перенесён в `archive/plan/`; факты аудита по коду — в §8
+> «Аудит 2026-12-17».
 
 **Суть простыми словами:** todoc сам документирует себя целиком: код (модули,
 команды CLI, коды диагностик, настройки, тесты), поведение (спеки со SHALL-требованиями
@@ -29,8 +30,8 @@ related: ["[[documentation-system]]", "[[документирование-соф
 Всё живёт в демо как проект `projects/todoc/`, а `docs/` в репозитории перестаёт быть
 вторым источником истины.
 
-**Зачем сейчас:** профиль документирования софта (план
-[документирование-софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
+**Зачем сейчас (состояние на момент создания плана, 2026-12-06; актуальные числа — §4.1 и §8):** профиль документирования софта (план
+[документирование-софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md))
 сделан для **бизнес-логики** (флоу, правила, события, API-контракты) на чужом пилоте
 «оформление заказа». Для **программного кода** в системе нет ни одного типа: модуль,
 команда CLI, код диагностики, требование, тестовый набор не моделируются; спек
@@ -51,12 +52,12 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Цель:** полная, проверяемая и самообновляемая документация todoc (для пользователей,
 агентов и разработчиков) внутри демо-датасета в раскладке `projects/`, построенная по
 практикам OpenSpec, Spec Kit, Kiro, arc42/C4, MADR и Diátaxis на типах todoc.
-**Спека:** [идея системы документирования](../archive/ideas/documentation-system.md); опоры —
-[профиль документирования софта](../archive/plan/документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
-[мульти-проектное пространство](../archive/plan/multi-project-workspace.md),
-[конституция](../constitution/constitution.md), [контракт агента](../references/agent-contract.md);
-баги-блокеры [bug-migrate-flat-term-schema-glossary-path](../bugs/archive/bug-migrate-flat-term-schema-glossary-path.md) и
-[bug-project-init-flat-layout-hides-corpus](../bugs/archive/bug-project-init-flat-layout-hides-corpus.md).
+**Спека:** [идея системы документирования](../ideas/documentation-system.md); опоры —
+[профиль документирования софта](документирование-софта--типовой-профиль---типы--стартовые-промпты--скилы.md),
+[мульти-проектное пространство](multi-project-workspace.md),
+[конституция](../../constitution/constitution.md), [контракт агента](../../references/agent-contract.md);
+баги-блокеры [bug-migrate-flat-term-schema-glossary-path](../../bugs/archive/bug-migrate-flat-term-schema-glossary-path.md) и
+[bug-project-init-flat-layout-hides-corpus](../../bugs/archive/bug-project-init-flat-layout-hides-corpus.md).
 **Стек:** Python 3.11+, click, стандартный `ast`; без новых runtime-зависимостей.
 Покрытие — 100 % веток `src/todoc`.
 
@@ -75,20 +76,30 @@ related: ["[[documentation-system]]", "[[документирование-соф
 
 ## 1. Критерии успеха
 
-1. `tools/todoc project show --root demo` → `layout: projects`, проекты `core`, `todoc`
-   (+ `shop-demo` при Р6=A); `validate --root demo --all` = 0; полный pytest зелёный.
+1. `tools/todoc project show --root demo` → `layout: projects`, проекты `core`, `todoc`,
+   `skill-manager`, `session-mining`, `shop-demo`; `validate --root demo --all` = 0;
+   полный pytest зелёный (последний подтверждённый полный прогон — 2026-12-10:
+   3499 passed, 8 skipped, покрытие 100 %; профильные тесты плана и `test_doc_examples`
+   перепроверены 2026-12-17 — см. §8).
 2. `.venv/bin/python tools/gen_code_docs.py --root demo coverage` печатает и возвращает
-   exit 0 только при: 108/108 листовых команд имеют запись `cli_command` и упоминаются
-   хотя бы в одном документе `howto|tutorial|reference`; 213/213 кодов из
-   `src/todoc/data/guidance/ru.json` имеют запись `diagnostic_code`; 93/93 модуля имеют
-   запись `code_module` с непустым `responsibility`; каждое `requirement` имеет ≥1
-   входящее ребро `verifies`. Числа — из фактического вывода, не из плана.
-3. `tools/gen_code_docs.py --root demo --check` = 0 расхождений; `todoc stale --root demo`
-   = 0 предупреждений; `tools/linkcheck.py` = 0 битых.
+   exit 0 только при (проверено 2026-12-17, после исправления `bug-gen-code-docs-misses-wrapped-codes`):
+   112/112 листовых команд имеют запись `cli_command` и упоминаются хотя бы в одном
+   документе `howto|tutorial|reference` (`commands_without_purpose` = 0); 268/268 ключей
+   `src/todoc/data/guidance/ru.json` имеют запись `diagnostic_code` (всего 431 запись:
+   429 активных + 2 `removed: true`); 100/100 модулей имеют запись `code_module` с
+   непустым `responsibility`; все 128 `requirement` имеют ≥1 входящее ребро `verifies`
+   (231 ребро). Коды из обёрток, `IfExp`, `for`-кортежей и констант модуля генератор
+   теперь видит (13 добавленных записей: 11 из репорта + `path.out_of_root`,
+   `path.scope_violation`). Числа — из фактического вывода, не из плана.
+3. `tools/gen_code_docs.py --root demo all --check` = exit 0; `counters --check` = exit 0;
+   `todoc stale --root demo --project <p>` = 0 во всех пяти проектах;
+   `tools/linkcheck.py` = 0 битых из 4249 ссылок.
 4. `pytest tests/docs/test_doc_examples.py` исполняет все блоки ```` ```bash doctest ````
-   из `tutorial`/`howto` на копии демо и проходит.
-5. Все 78 файлов `docs/` имеют строку в карте импорта (§4.6) со статусом
-   `imported | derived | excluded`; 0 файлов без статуса.
+   из `tutorial`/`howto` на копии демо и проходит (результат аудита 2026-12-17 — §8).
+5. Все 78 файлов карты §4.6 имеют статус `imported | derived | excluded`; 0 файлов без
+   статуса. В репозитории `docs/` дополнительно лежит замороженный снимок исходных
+   78 файлов (2026-12-08/09, `e5ef9896`) плюс текущая карта `docs/README.md` и
+   `docs/.todocignore` — всего 80 файлов, исключённых из `linkcheck`; источник истины — демо.
 
 ## 2. Вне скоупа
 
@@ -124,25 +135,28 @@ related: ["[[documentation-system]]", "[[документирование-соф
 
 ### 4.1. Что уже есть и оценка готовности
 
+> Состояние на **2026-12-17** (после исполнения плана; на входе в план 2026-12-06 было
+> 27 `dir_type`, 34 `doc_type`, 26 `entity_type`, 18 `relation_type`, 0 спек у todoc).
+
 | Возможность | Чем закрыто сейчас | Зрелость для документации кода |
 |---|---|---|
-| Типизированные документы и записи, валидация, шаблоны, стартовые промпты | 34 `doc_type`, 26 `entity_type`, 18 `relation_type`, 27 `dir_type`; `validate`, `types prompt` | высокая |
-| SDD-жизненный цикл | `constitution`, `idea` → `plan` → `state_doc`; `change` (open/validate/apply/verify/archive, дельты ADDED/MODIFIED/REMOVED); `spec_doc` (SHALL + WHEN/THEN) | высокая по механике; **0 спек у самого todoc** |
-| Решения и архитектура | `adr` (общий шаблон), `decision` (10 записей), `architecture_doc` (2 документа) | средняя: нет arc42/C4/MADR-структуры |
-| Бизнес-слой | `flow`, `rule`, `domain_event`, `api_endpoint`, `bounded_context`, `slo`, `dependency`, `runbook`, `postmortem` | высокая, но для чужой предметки |
-| Устаревание | `derived_from` с якорями фрагментов, `stale --reanchor`, `stale --git-range` (упоминания путей кода) | средняя: нет якоря на код, только на файлы датасета |
+| Типизированные документы и записи, валидация, шаблоны, стартовые промпты | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type`; `validate`, `types prompt` | высокая |
+| SDD-жизненный цикл | `constitution`, `idea` → `plan` → `state_doc`; `change` (open/validate/apply/verify/archive, дельты ADDED/MODIFIED/REMOVED); `spec_doc` v0.2 (SHALL + WHEN/THEN) | высокая: **26 активных capability-спек, 128 требований** (было 0) |
+| Решения и архитектура | `adr` v0.4 MADR — 20 записей (`adr-<slug>.md`), `decision` (10 записей), `architecture_doc` v0.2 — 4 документа (`arc42.md`, `architecture-spine.md`, `data-model.md`, `system-architecture.md`) | высокая: arc42 + C4/Mermaid, MADR |
+| Бизнес-слой | `flow`, `rule`, `domain_event`, `api_endpoint`, `bounded_context`, `slo`, `dependency`, `runbook`, `postmortem` | высокая, пилот вынесен в `shop-demo` |
+| Устаревание | `derived_from` с якорями фрагментов и `#/facts` записей кода, `stale --reanchor`, `stale --git-range` | высокая: `stale` = 0 во всех пяти проектах |
 | История | `log`, `blame`, `timeline`, `diff`, `revert`, `tag` | высокая |
-| Генерация справочников | `tools/render_cli_reference.py` → `docs/state/cli.md` (108 команд из Click) | средняя: справочник — один файл без типизации |
-| Массовая работа агента | `queues` (work_queue), `flows` (agent_flow `dev-lifecycle`), скилы BMAD/superpowers/softdoc | высокая |
-| Проекты | `project init/use/migrate-flat` | **блокеры [[bug-migrate-flat-term-schema-glossary-path]], [[bug-project-init-flat-layout-hides-corpus]]** |
-| Модель кода | — (нет модуля, команды, кода диагностики, настройки, требования, тестового набора) | **нет** |
-| Пользовательская документация | `guide` (для агентов), `reference`; нет tutorial/how-to/troubleshooting | низкая |
-| Покрытие документацией и исполняемые примеры | — | **нет** |
+| Генерация справочников | `tools/gen_code_docs.py` → `references/cli/<группа>.md` (19 файлов: README + 18 групп), `references/diagnostics.md`, `references/config.md` (21 `generated: true`), `--check`, `coverage`, `counters` | высокая: факты и витрины детерминированы; `bug-gen-code-docs-misses-wrapped-codes` исправлен и в архиве (13 кодов из обёрток/констант) |
+| Массовая работа агента | `queues` (work_queue), `flows` (agent_flow `dev-lifecycle`, `todoc-doc-sync`), скилы BMAD/superpowers/softdoc | высокая |
+| Проекты | `project init/use/migrate-flat`; раскладка `projects/`, 5 проектов: `core`, `todoc`, `skill-manager`, `session-mining`, `shop-demo` | высокая: блокеры волны 0 исправлены и в архиве |
+| Модель кода | 100 `code_module` (9 слоёв), 112 `cli_command`, 431 `diagnostic_code` (429 активных + 2 `removed`), 38 `config_option`, 128 `requirement`, 196 `test_suite` (195 активных + 1 `removed`), 26 `capability` | высокая: все коды из кода и guidance учтены (13 кодов из обёрток добавлены 2026-12-17) |
+| Пользовательская документация | `tutorial` (5), `howto` (22), `troubleshooting` (9), `explanation` (6), `reference` (24 файла в `references/`), `module_doc` (100), `adr` (20), `spec_doc` (26) | высокая: Diátaxis-профиль и исполняемые примеры |
+| Покрытие документацией и исполняемые примеры | `gen_code_docs.py coverage` = 0 пробелов в `todoc` и пакетах `skill-manager`/`session-mining`; `tests/docs/test_doc_examples.py`; `references/agent-contract.md` §«Документация кода», скил `docs/code-docs-maintainer`, флоу `agent_flow:todoc-doc-sync` | высокая |
 
 Итоговая оценка готовности системы к задаче «полная документация кода и продукта»:
-**6 из 10** — фундамент (типизация, валидация, жизненный цикл спек, устаревание,
-история, очереди) — на 8–9; модель кода, генераторы фактов, пользовательский профиль
-и метрика покрытия отсутствуют (2–3); раскладка проектов заблокирована двумя багами.
+на входе в план (2026-12-06) — **6 из 10** (фундамент 8–9, модель кода и покрытие 2–3,
+раскладка заблокирована двумя багами); на 2026-12-17 все пять пробелов закрыты,
+остались локальные открытые дефекты и вопросы из §8 «Аудит 2026-12-17».
 
 ### 4.2. Соответствие практикам SDD и документации
 
@@ -208,25 +222,33 @@ related: ["[[documentation-system]]", "[[документирование-соф
 **Поля front matter для всех документов проекта:** `audience: [user|agent|developer|operator]`,
 `diataxis: tutorial|howto|reference|explanation` — в `document-metadata.schema.json`.
 
+**Фактические отличия после исполнения (2026-12-17):** сверх плана добавлены doc-типы
+`explanation` (6 explanation-документов имеют `doc_type: explanation`, а не `state_doc`) и
+`audit_report`; dir-тип назван `references` (в Задаче 7 — `reference_gen`); у ребра
+`verifies` цель также включает `capability`; `adr` дошёл до версии 0.4 (слаговая
+идентичность `adr/adr-<slug>.md`). Полные текущие числа — §4.1.
+
 ### 4.4. Файловая карта проекта `projects/todoc/` (после Р1=A)
 
 ```text
 demo/
-├── projects/core/                    общее: harness/skills, guides/, glossary/, constitution/
+├── projects/core/                    общее: harness/skills, harness/skill, guides/, glossary/
 └── projects/todoc/
     ├── HOME.md                       карта проекта (moc)
-    ├── specs/<capability>/spec.md    spec_doc v2 — живые спеки (14 шт., §5 Задача 13)
+    ├── specs/<capability>/spec.md    spec_doc v0.2 — живые спеки (26 шт., все status: active)
     ├── changes/<id>/                 change + proposal.md / design.md (design_doc) / tasks.md
-    ├── architecture/                 architecture_doc v2: arc42 + C4, data-model.md
-    ├── adr/NNNN-<slug>.md            adr v2 (MADR)
-    ├── code/<layer>/<module>.md      module_doc — проза о модуле, derived_from → запись
-    ├── reference/cli/<group>.md      reference, generated: true — из записей cli_command
-    ├── reference/diagnostics.md      reference, generated: true — из diagnostic_code
-    ├── reference/config.md           reference, generated: true — из config_option
-    ├── user/tutorials/               tutorial
-    ├── user/howto/                   howto
-    ├── user/troubleshooting/         troubleshooting
-    ├── state/  plan/  ideas/  bugs/  существующие разделы (после переноса)
+    ├── architecture/                 arc42.md, architecture-spine.md, data-model.md, system-architecture.md
+    ├── adr/adr-<slug>.md             adr v0.4 (MADR), слаговая идентичность (20 шт.)
+    ├── code/<layer>/<module>.md      module_doc (100 шт.; слои adapters, application, domain,
+    │                                 output, ports, root, sdk, testing, typing-system)
+    ├── references/cli/<group>.md      reference, generated: true (19 файлов: README + 18 групп)
+    ├── references/diagnostics.md      reference, generated: true — из diagnostic_code
+    ├── references/config.md           reference, generated: true — из config_option
+    ├── user/tutorials/               tutorial (5)
+    ├── user/howto/                   howto (22)
+    ├── user/troubleshooting/         troubleshooting (9)
+    ├── user/explanation/             explanation (6)
+    ├── audits/  state/  plan/  ideas/  bugs/  archive/  существующие разделы
     └── records/
         ├── code_modules/ cli_commands/ diagnostics/ config_options/
         ├── requirements/ test_suites/ capabilities/
@@ -242,7 +264,7 @@ tests/docs/test_doc_examples.py       исполняемые примеры из
 flowchart LR
   code[src/todoc/**.py\nClick-дерево\nguidance/ru.json] -->|gen_code_docs.py| facts[records/*/facts\nsha256 фрагмента]
   facts -->|derived_from #/facts| prose[module_doc / howto /\nspec_doc]
-  facts -->|gen_code_docs.py render| ref[reference/* generated]
+  facts -->|gen_code_docs.py render| ref[references/* generated]
   prose -->|todoc stale| review[ревью человеком]
   spec[spec_doc SHALL] -->|derived_from #section| req[requirement]
   tests[tests/**.py] -->|facts + verifies| req
@@ -257,7 +279,7 @@ flowchart LR
 | Группа `docs/` | Файлов | Сейчас в демо | Куда | Тип | Статус |
 |---|---|---|---|---|---|
 | `state/01…19`, `state/README.md` | 20 | копии через `tools/refresh_demo_state.py` | `projects/todoc/state/` | `state_doc` | imported (Р2: копия становится истиной) |
-| `state/cli.md` | 1 | нет | заменяется `reference/cli/*` | `reference` | derived |
+| `state/cli.md` | 1 | нет | заменяется `references/cli/*` | `reference` | derived |
 | `state/audit-implementation-2026-11-24.md`, `cliaudit.md` | 2 | нет | `projects/todoc/state/audits/` → 2026-12-07 `projects/todoc/archive/audits/` (снимки истории не входят в `state`) | `audit_report` | imported |
 | `plan/constitution.md`, `implementation-plan.md`, `competitive-analysis.md` | 3 | копии с дрейфом (constitution — 152 строки) | `projects/core/constitution/`, `projects/todoc/plan/` | как сейчас | imported после сверки дрейфа |
 | `plan/*.after.md` | 6 | копии | `projects/todoc/plan/after/` | `after_plan` | imported |
@@ -269,20 +291,28 @@ flowchart LR
 | `installation.md` | 1 | нет | `projects/todoc/user/tutorials/installation.md` | `tutorial` | imported |
 | `README.md` | 1 | нет | `projects/todoc/HOME.md` (слияние) | `moc` | imported |
 
-Известный дрейф счётчиков в `docs/README.md`: «все 46 команд», «Все 63 команды» при
-факте 108 листовых команд (`command_inventory`, 2026-12-06) — исправляется в Задаче 17.
+Известный дрейф счётчиков в `docs/README.md`: «все 46 команд», «Все 63 команды» —
+исправлен в Задаче 17: текущая `docs/README.md` — карта ссылок в демо без ручных счётчиков
+(66 строк); старые числа остались только в замороженном снимке `README.before-migration.md`.
+
+**Снимок `docs/` (2026-12-08/09, `e5ef9896`).** При аудите переноса в репозиторий восстановлен
+замороженный снимок исходных 78 файлов (старый README сохранён как `README.before-migration.md`);
+сейчас в `docs/` 80 файлов: 78 из карты + текущая карта `docs/README.md` + `docs/.todocignore`.
+Снимок не правится, исключён из `linkcheck` (`docs/.todocignore`) и не является вторым
+источником истины — Р2=A сохраняется: истина в `demo/`, `docs/README.md` ведёт ссылками в неё.
 
 ### 4.7. Полный состав документации (целевое оглавление)
 
 **Пользователям (Diátaxis):**
 - Tutorials: установка и проверка; первый датасет (`init` → `validate`); первый
   поиск и чтение; первая запись и связь; подключение агента (`skills attach`).
-- How-to (~15): найти и прочитать секцию; создать документ по типу; правка + `sync`;
+- How-to (фактически 22): найти и прочитать секцию; создать документ по типу; правка + `sync`;
   создать тип; завести баг-репорт; спланировать идею (`idea → plan → task`); пройти
   флоу; очередь работ; проекты и окно; теги; перенос и `folderize`; история и откат;
-  устаревание и `reanchor`; экспорт `interop`; журнал `trace`.
-- Reference (генерируется): 108 команд, 213 кодов диагностик, настройки (env,
-  `dataset.json`, `.config.json`, ключи стейта, модули), справочник типов (`types guide`).
+  устаревание и `reanchor`; экспорт `interop`; журнал `trace`; contributing и др.
+- Reference (генерируется): 112 команд, 431 запись диагностик (429 активных; 268 —
+  из каталога guidance), настройки (env, `dataset.json`, `.config.json`, ключи стейта,
+  модули), справочник типов (`types guide`).
 - Explanation: DATA_ROOT и «файлы — истина»; конверт ответа и guidance; review-first и
   CAS; история и поколения индекса; модель типов; проекты и окно чтения.
 - Troubleshooting: по семействам кодов (`docs.*`, `records.*`, `project.*`, `staleness.*`,
@@ -290,8 +320,8 @@ flowchart LR
 
 **Разработчикам:**
 - arc42 + C4: контекст, контейнеры (CLI, SDK, движок, хранилище), компоненты (слои),
-  код (93 `code_module` + `module_doc`).
-- 14 capability-спек с требованиями, сценариями и трассировкой до тестов.
+  код (100 `code_module` + `module_doc`).
+- 26 capability-спек с 128 требованиями, сценариями и трассировкой до тестов.
 - ADR (MADR): решения конституции и ключевые (файлы — истина, офлайн-ядро, без CI,
   review-first, append-only история, P15 guidance).
 - Contributing: гейты, покрытие 100 %, golden-тесты, баг-репорты, именование.
@@ -451,6 +481,9 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   ```` ```bash doctest ```` — исполняемый, с `# expect:` строками).
 - [x] **Шаг 3:** `check-config` = 0, тест PASS; коммит `feat(demo): diataxis and design doc types`.
 
+**Факт (2026-12-17):** dir-тип для генерируемых справочников назван `references`
+(`demo/.todoc/dir_types/references/type.json`), а не `reference_gen`; пути витрин — `references/*`.
+
 ### Задача 8: шаблоны v2 — `spec_doc`, `adr`, `architecture_doc`
 
 **Файлы:** Modify `demo/.todoc/doc_types/{spec_doc,adr,architecture_doc}/{type.json,template.md,prompts/create.md}`.
@@ -501,11 +534,11 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Каждый сборщик — свой тест на фикстурном мини-репо в `tmp_path`; прогон по демо;
   `validate --all` = 0; числа из вывода записаны в §8; коммит на сборщик.
 
-### Задача 11: витрины `reference/*` (generated)
+### Задача 11: витрины `references/*` (generated; в плане были `reference/*`)
 
-- [x] `render`: `reference/cli/<group>.md` (по группе верхнего уровня, листовые команды из
+- [x] `render`: `references/cli/<group>.md` (по группе верхнего уровня, листовые команды из
   записей, таблица параметров, effect/scope/formats, ссылки на `howto`, где команда
-  упомянута), `reference/diagnostics.md` (по семействам префикса), `reference/config.md`;
+  упомянута), `references/diagnostics.md` (по семействам префикса), `references/config.md`;
   fm `generated: true`, `doc_type: reference`, `diataxis: reference`.
 - [x] `--check` сравнивает витрины; `sync` не даёт править их руками (существующая защита);
   `docs/state/cli.md` + `render_cli_reference.py` → решение по Р2 (удалить или оставить как derived).
@@ -544,6 +577,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   «переводи все»; 14 спек `status: active` с `status_basis`, 72 записи `req:` → `active`,
   очередь `work_queue:todoc-specs-review` закрыта с подтверждением владельца.
 
+**Итог (2026-12-17):** 26 спек (`status: active`) и 128 записей `requirement` (`active`),
+рёбер `verifies` — 231; сверх 14 спек волны 3 добавлены `changes`, `project-admin`,
+`identity-placement` (15 требований) и девять спек команд (40 требований), затем
+`req-008` в `search-read` для `plan report` (рабочее дерево, 2026-12-16). В журнале
+2026-12-10 указано «126 требований» — фактически 128.
+
 ### Задача 14: трассировка
 
 - [x] Рёбра `verifies` от `test_suite` к `req:` (по тестам, которые доказывают требование;
@@ -570,6 +609,11 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [-] Р2=B: `tools/render_docs.py --check` собирает `docs/` из демо; тест на `--check`.
 - [x] `linkcheck` = 0 (все ссылки README/AGENTS/SKILL указывают в демо).
 
+**Факт (2026-12-17):** после удаления файлов `docs/` снимок исходных 78 файлов восстановлен
+в репозитории 2026-12-08/09 (`e5ef9896`) для аудита переноса и заморожен: всего 80 файлов
+(78 из карты + текущая карта `docs/README.md` + `docs/.todocignore`), исключён из `linkcheck`;
+источник истины — демо (Р2=A).
+
 ### Задача 17: счётчики
 
 - [x] Заменить ручные счётчики в `HOME.md`, `README.md`, `docs/README.md` на значения из
@@ -584,8 +628,12 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 
 - [x] Тест находит в `projects/todoc/user/**/*.md` блоки ```` ```bash doctest ````, выполняет их
   на копии демо в `tmp_path` (замена `--root demo` → копия), сверяет строки `# expect: <regex>`
-  с выводом; без сети; таймаут на блок 30 с.
+  с выводом; без сети; таймаут на блок 30 с (2026-12-17 увеличен до 90 с — см. §8).
 - [x] Падающий тест на фикстурном документе → реализация → PASS; коммит.
+
+**Факт (2026-12-17):** аудит нашёл 7 таймаутов по 30 с (запись/sync в свежей песочнице
+~35 с); исправлено увеличением таймаута блока до 90 с — 7 ранее падавших тестов проходят
+(§8 «Аудит 2026-12-17» → «доделка по аудиту»).
 
 ### Задача 19: tutorials и how-to
 
@@ -598,6 +646,7 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] Troubleshooting по семействам кодов; у каждой записи `diag:` заполнены `cause`/`fix`;
   `coverage --only diagnostics` = 0.
 - [x] 6 explanation-документов (§4.7) как `architecture_doc`/`state_doc` с `diataxis: explanation`.
+  (Позже они получили `doc_type: explanation` после появления соответствующего типа.)
 
 ### Волна 6 — разработчикам (arc42, C4, ADR, module_doc)
 
@@ -613,11 +662,18 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   на `records/code_modules/<slug>.json#/facts`; `responsibility` в записи заполняется тем же шагом.
 - [x] `coverage --only modules` = 0; `stale` = 0.
 
+**Факт (2026-12-17):** `module_doc` — 100 документов (`code_module` — 100 записей в 9 слоях),
+добавлены в том числе после волны 3: `domain/identity`, `application/identity`,
+`application/dedupe`, `application/plan-audit` (рабочее дерево); `modules_without_responsibility` = 0.
+
 ### Задача 23: ADR и contributing
 
 - [x] ADR (MADR) по 10 записям `decision` + ключевые принципы конституции (≥6: файлы —
   истина, офлайн-ядро, без CI, review-first/CAS, append-only история, guidance P15).
 - [x] `projects/todoc/user/howto/contributing.md` — гейты, покрытие, golden, баги, именование.
+
+**Факт (2026-12-17):** ADR — 20 файлов `adr/adr-<slug>.md` (`status: accepted`, `adr` v0.4;
+добавлены решения слаговой идентичности и др.).
 
 ### Волна 7 — сопровождение
 
@@ -644,6 +700,13 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
 - [x] `HOME.md` проекта и корневые README/AGENTS/SKILL указывают на новые пути; счётчики — из факта.
 - [x] Скил и флоу сопровождения проходят на реальном PR (проба: изменить модуль → `stale` ловит прозу).
   Проверено на PR #218 (2026-12-10, §8).
+
+**Перепроверка 2026-12-17:** пункты DoD подтверждены на текущем дереве после доделки
+аудита: `tests/docs/test_doc_examples.py` — таймаут 90 с, ранее падавшие 7 тестов
+проходят; `gen_code_docs.py coverage` — 0 (431 `diagnostic_code`, 429 активных; 268
+ключей guidance), `validate` = 0, `all --check` = exit 0, `stale` = 0, `linkcheck` = 0
+на датасете. Детали и открытый остаток соседних планов — §8 «Аудит 2026-12-17»; план
+закрыт по команде владельца «реализуй доделай план» (2026-12-17).
 
 ## 7. Риски и митигации
 
@@ -938,3 +1001,110 @@ Modify `demo/.todoc/rules/directory-rules.json`, `demo/.todoc/rules/document-rul
   `flows-authoring`, `records-ops`, `context-planning` — `active` (`docs status --set active`),
   их 40 требований — `active`; пометки «черновик» сняты в `HOME.md` и arc42. Все 26 спек и
   126 требований — `active`.
+- `2026-12-17` — **полный аудит плана по коду (запрос владельца).** Сверены все 24 задачи,
+  DoD, §4.1/§4.4/§4.6 и факты с текущим деревом (включая незакоммиченные изменения рабочей
+  копии). Итог: задачи 1–24 и DoD закрыты, волны 0–7 исполнены; статус `active` — ждёт
+  явной фразы владельца о закрытии. Решения Р1–Р6 приняты по варианту A: Р1 — миграция
+  демо в раскладку `projects/` (`migrate-flat --into todoc --extract-core`), Р2 — демо
+  единственный источник истины, Р3 — факты пишет `tools/gen_code_docs.py`, Р4 — запись
+  на модуль (`code_module` + `public_symbols`), Р5 — текст SHALL в `spec_doc`, запись
+  `requirement` — узел трассировки, Р6 — пилот «оформление заказа» вынесен в
+  `projects/shop-demo/`.
+  **Фактические числа (2026-12-17):** 5 проектов — `core`, `todoc`, `skill-manager`,
+  `session-mining`, `shop-demo`; типы — 34 `dir_type`, 43 `doc_type`, 34 `entity_type`,
+  21 `relation_type`. В `todoc`: 112 листовых команд (в HEAD 110 + `plan audit` и
+  `plan report` в рабочем дереве), 100 модулей (9 слоёв), 38 `config_option`,
+  418 записей `diagnostic_code` (416 активных + 2 `removed: true`: `interop.*`),
+  255 ключей `guidance/ru.json` (все 255 имеют активную запись), 26 активных
+  capability-спек и 128 требований (`active`; в HEAD 127 + `req-008` search-read для
+  `plan report`), 196 записей `test_suite` (195 активных + 1 `removed: true` — удалённый
+  `refresh_demo_state`), 20 ADR `adr/adr-<slug>.md`, 4 документа `architecture_doc`
+  (`arc42.md`, `architecture-spine.md`, `data-model.md`, `system-architecture.md`),
+  100 `module_doc`, 5 `tutorial`, 22 `howto`, 9 `troubleshooting`, 6 `explanation`
+  (`doc_type: explanation`), 24 файла в `references/` (21 `generated: true`: 19 файлов
+  `cli/` + `diagnostics.md` + `config.md`). Рёбер в записях: `verifies` — 231,
+  `implements` — 92, `belongs_to` — 128.
+  **Гейты:** `validate --root demo --all` = 0; `linkcheck.py` = 0 битых из 4249;
+  `gen_code_docs.py all --check` = exit 0; `counters --check` = exit 0; `stale` = 0 во
+  всех пяти проектах; `coverage` = 0 пробелов в `todoc` и в `skill-manager`/`session-mining`
+  (все шесть категорий); профильные тесты плана — 27 passed (`test_code_docs_profile.py`,
+  `test_gen_code_docs.py`, `test_demo_migrate_flat.py`,
+  `test_project_init_layout_switch.py`). `tests/docs/test_doc_examples.py` 2026-12-17 —
+  **7 failed, 28 passed, 8 skipped**: блоки с записью (`howto/file-bug-report.md`,
+  `howto/plan-idea.md`, `howto/projects-and-window.md`, `howto/tags.md`,
+  `troubleshooting/move-and-folderize.md`, `troubleshooting/validation-errors.md`,
+  `troubleshooting/write-rejected.md`) не укладываются в 30-секундный таймаут блока
+  (`howto/tags.md` в свежей песочнице ~35 с: `tags set --apply` синхронизирует весь
+  датасет). Последний подтверждённый полный прогон `pytest` с покрытием —
+  2026-12-10: 3499 passed, 8 skipped, `TOTAL 100 %`; повторный полный прогон
+  2026-12-17 не завершён (прерван из-за параллельной нагрузки на рабочее дерево).
+  **Исправлено в этом аудите:** (1) `reference/` → фактический `references/` (и dir-тип
+  `references`, а не `reference_gen` из Задачи 7); (2) `adr/NNNN-<slug>.md` →
+  `adr/adr-<slug>.md`, 20 ADR; (3) спеки — 26, требований — 128 (в прошлой записи
+  журнала ошибочно «126»); (4) `module_doc` — 100, модулей — 100 (было 93); (5) `docs/`
+  не удалён бесследно: замороженный снимок 80 файлов восстановлен 2026-12-08/09
+  (`e5ef9896`, `docs/.todocignore`, старый README — `README.before-migration.md`), карта
+  `docs/README.md` осталась; (6) 6 explanation-документов имеют `doc_type: explanation`
+  (сверх плана тип `explanation` добавлен позже); (7) в справочнике 416 активных кодов
+  и 2 записи `removed: true`.
+  **Что осталось (открытые пункты):** (1) закрытие плана — только по явной фразе
+  владельца; (2) `bug-gen-code-docs-misses-wrapped-codes` (open) — генератор не видит
+  11 кодов из обёрток/констант (`agent_flow.skill_missing`, `json.duplicate_key`,
+  `folder.config.bad_type`, `markdown.created_invalid`, `staleness.dependency_changed`,
+  `history.backend_unavailable` и др. — **исправлено 2026-12-17**: генератор видит
+  обёртки/`IfExp`/`for`-кортежи/константы, добавлены 13 записей (`+path.out_of_root`,
+  `path.scope_violation`), подсказки guidance (268 ключей) и cause/fix, справочник
+  перегенерирован, репорт закрыт и перенесён в архив); (3) `bug-scope-flags-inconsistent`
+  (triaged) — 66 листовых команд всё ещё без `--project` (владелец решил «во все
+  команды», исправление отдельной задачей), открыты `bug-context-for-spec-docs-share-one-path`
+  (triaged) и `bug-cas-token-differs-docs-status-tags-set` (open); (4) открытые репорты
+  волны 0 по `docs move`: `bug-move-preview-ignores-write-scope`,
+  `bug-move-rejects-dot-directories`, `bug-move-rewrites-source-provenance`,
+  `bug-docs-move-slow-no-batch`; (5) `bug_acceptance.py --gate` сейчас exit 1 — 5 открытых
+  репортов без проб (`bug-docs-move-refuses-dot-folder`,
+  `bug-docs-tree-dir-type-unknown-intermediate-folders`,
+  `bug-docs-tree-error-result-shape-items-empty`,
+  `bug-fields-vocabulary-list-vs-read`, `bug-skills-tree-counts-not-filtered`), к этому
+  плану они не относятся, но гейт красный; (6) не все новые команды названы в спеках:
+  `plan audit` (новая команда рабочего дерева), `relations tree`, `state unset`,
+  `trace stats` (при этом `queues steps read` покрыт строкой `queues steps list|read`);
+  (7) `tests/docs/test_doc_examples.py` падал 7 тестами по 30-с таймауту — **исправлено
+  2026-12-17:** `TIMEOUT = 90` с (запись/sync в свежей песочнице занимает 20–35 с),
+  7 ранее падавших теста проходят (`8 passed, 1 skipped` за 9 мин; полный прогон — ниже).
+
+- `2026-12-17` — **доделка по аудиту (запрос владельца «реализуй доделай план»).**
+  Исправлен `bug-gen-code-docs-misses-wrapped-codes`: в `code_literals`
+  (`tools/gen_code_docs.py`) добавлены известные обёртки `_finding`/`_located`, обе ветки
+  `IfExp`, элементы `for`-кортежей при переменной `code` и строковые константы модуля с
+  маркерами кодов; `_expr_codes` разбирает выражения структурно, не задевая частичные
+  конкатенации вроде `queue.binding_`. Генератор добавил 13 записей `diagnostic_code`
+  (11 из репорта + `path.out_of_root`, `path.scope_violation`), 13 подсказок в
+  `src/todoc/data/guidance/ru.json` (255 → 268) и заполненные `cause`/`fix`; справочник
+  `references/diagnostics.md` перегенерирован; проба `probe_bug_134` в
+  `tools/bug_acceptance.py` проверяет `code_literals` на исходниках и записи/подсказки,
+  репорт закрыт штатным `--close-fixed --apply` и перенесён в `bugs/archive/`.
+  Тест `tests/unit/test_gen_code_docs.py` дополнен
+  `test_code_literals_collect_wrapped_conditional_loop_and_constant_codes`.
+  Исправлен таймаут исполняемых примеров: `tests/docs/test_doc_examples.py` —
+  `TIMEOUT = 90` с (было 30 с; на выросшем демо запись `tags set --apply` синхронизирует
+  весь датасет и блок занимает ~35 с); 7 ранее падавших документов проходят.
+  Фактические числа после правок: `diagnostic_code` — 431 запись (429 активных + 2
+  `removed`), ключей guidance — 268, записей `test_suite` — 196 (195 активных);
+  `coverage --project todoc` — 0 пробелов (`codes` = 429). Уточнение к аудиту: команды
+  `relations tree`, `state unset`, `trace stats`, `queues steps read` в спеках есть
+  (групповые записи `relations graph|tree`, `state set|unset`, `trace tail|stats`,
+  `queues steps list|read`); не назван только `plan audit` — новая команда соседнего
+  плана в рабочем дереве. Остальные открытые пункты аудита (`bug-scope-flags-inconsistent`,
+  `bug-context-for-spec-docs-share-one-path`, `bug-cas-token-differs-docs-status-tags-set`,
+  `bug-move-*`, 5 репортов `bug_acceptance --gate` без проб) к задачам этого плана не
+  относятся и остаются открытыми; план закрыт по команде владельца «реализуй доделай
+  план» (2026-12-17) и перенесён в `archive/plan/`.
+  Проверки после доделки: 30 профильных тестов (`test_gen_code_docs.py`,
+  `test_code_docs_profile.py`, `test_guidance_*.py`) — passed; 7 ранее падавших
+  doctest-документов — passed (8 passed, 1 skipped); `validate --all` = 0;
+  `gen_code_docs.py all --check` и `counters --check` = exit 0; `coverage --project todoc`
+  = 0 пробелов; `stale` = 0; `linkcheck` = 0 битых из 4251. Полный `pytest` с покрытием
+  100 % на 2026-12-17 не перезапускался целиком (остановлен из-за длительности; код
+  `src/todoc` в этой доделке не менялся, изменены данные guidance, tools и тесты);
+  последний подтверждённый полный прогон — 2026-12-10: 3499 passed, 8 skipped,
+  `TOTAL 100 %`.

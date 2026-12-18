@@ -4,7 +4,7 @@ title: "Архитектура todoc (arc42 + C4)"
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-17
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["architecture", "architecture-doc", "arc42", "c4", "docs"]
@@ -356,5 +356,5 @@ DATA_ROOT — любая локальная папка; служебные да�
 - [Архитектура: слои и адаптеры](system-architecture.md), [модель данных](data-model.md)
 - [02. Архитектура CLI](../state/02-cli-architecture.md), [09. Хранилище](../state/09-storage-and-index.md)
 - [Конституция](../constitution/constitution.md), [ADR](../adr/adr-files-are-truth.md)
-- [План документации кода](../plan/code-documentation-sdd.md)
+- [План документации кода](../archive/plan/code-documentation-sdd.md)
 - [Справочник CLI](../references/cli/docs.md) (по группе на файл), [справочник диагностик](../references/diagnostics.md)

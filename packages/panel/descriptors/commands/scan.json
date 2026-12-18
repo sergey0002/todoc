@@ -7,5 +7,6 @@
   "description": "Deterministic traversal without writing indexes.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": []
 }

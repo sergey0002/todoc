@@ -36,6 +36,19 @@ if (str_starts_with($request->path, '/api/')) {
     $project = getenv('PANEL_PROJECT') ?: (string) ($config['project'] ?? '');
     $readonly = getenv('PANEL_READONLY') === '1' || (bool) ($config['readonly'] ?? false);
     $timeoutS = (int) ($config['cli_timeout_s'] ?? 60);
+    // D13: фокус окна переключается из топбара без перезагрузки — фронтенд шлёт
+    // заголовок X-Panel-Project ('*' = все проекты, только чтение).
+    $focusHeader = $_SERVER['HTTP_X_PANEL_PROJECT'] ?? null;
+    $allProjects = false;
+    if (is_string($focusHeader) && $focusHeader !== '') {
+        if ($focusHeader === '*') {
+            $project = '';
+            $allProjects = true;
+            $readonly = true;
+        } else {
+            $project = $focusHeader;
+        }
+    }
 
     // todoc_cli — строка или массив токенов; относительный путь — от packages/panel/.
     $cliRaw = $config['todoc_cli'] ?? 'tools/todoc';
@@ -58,6 +71,7 @@ if (str_starts_with($request->path, '/api/')) {
         $readonly,
         $timeoutS,
         new Cache($root, $cacheDir),
+        $allProjects,
     );
     $controller = new Controller(
         $bridge,

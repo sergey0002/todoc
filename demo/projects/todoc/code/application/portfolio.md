@@ -8,14 +8,14 @@ updated: 2026-12-17
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/facts@sha256:7629a13ec090c038e2a0e29cc440b37e5d7894d6aa6fde3bf69c2be191ac6e20"]
+derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/facts@sha256:cce22b22c349077ba45b8180840be011b69db89a85d3ba38ebe8bd0d387dc495"]
 ---
 
 # Модуль `todoc.application.portfolio`
 
 ## Ответственность
 
-`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия и готовности волн; `plan report`: чистый расчёт прогресса по чекбоксам, `next_step`, `updated` и отбор кандидатов по типам, фазам и окну проектов.
+`todoc plan portfolio`: сквозной обзор статусов планов и идей через общие фазы, проверка покрытия, готовности волн и коллизий open↔open и open↔done; `plan report`: чистый расчёт прогресса по чекбоксам, `next_step`, `updated` и отбор кандидатов по типам, фазам и окну проектов.
 
 Файл `src/todoc/application/portfolio.py` (строк кода: 409), слой `application`.
 
@@ -28,8 +28,9 @@ derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/
 - `coverage_is_empty`
 - `plan_report_candidates` — Authored markdown documents of the selected types/phases/projects — texts to read for the report.
 - `progress_of` — Checkbox progress of one Markdown document, ignoring fenced code blocks.
-- `wave_candidates` — Authored ``plan`` / ``roadmap`` documents in the ``open`` phase — the texts the CLI must read.
-- `wave_report` — ``file_collisions``, ``wave_cards_lint``, ``ready_waves`` and dependency warnings.
+- `touched_files` — Files a plan declares in ``files_touched`` or ``- Create:/Modify:`` lines.
+- `wave_candidates` — Authored ``plan`` / ``roadmap`` documents in the selected phases (default ``open``) — the texts the CLI must read.
+- `wave_report` — ``file_collisions``, ``done_collisions``, ``wave_cards_lint``, ``ready_waves`` and dependency warnings.
 - `wave_cards_failing`
 
 Импортирует модули todoc: [`todoc.adapters.formats.markdown`](../../code/adapters/formats-markdown.md), [`todoc.application.documents`](../../code/application/documents.md), [`todoc.domain.projects`](../../code/domain/projects.md), [`todoc.typing_system.descriptors`](../../code/typing-system/descriptors.md).
@@ -40,6 +41,7 @@ derived_from: ["projects/todoc/records/code_modules/application-portfolio.json#/
 - Раздел покрытия только сообщает о расхождениях, статусы не меняет.
 - `plan report` не возвращает `coverage`, `covers` и волновые ключи и не читает файлы сам: тексты передаёт CLI.
 - Поля прогресса плоские (`steps_done`, `steps_total`, `progress_percent`, `next_step`), у идеи/плана без чекбоксов — `null`.
+- `file_collisions` сравнивает только открытые планы (open↔open); `done_collisions` — пересечения файлов открытых и завершённых планов (`{file, open, done}`), `ready_waves` и карточки считаются по открытым.
 
 ## Подводные камни
 

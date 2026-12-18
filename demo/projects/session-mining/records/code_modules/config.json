@@ -7,7 +7,7 @@
   "facts": {
     "path": "packages/session-mining/src/session_mining/config.py",
     "loc": 60,
-    "sha256": "sha256:5a8c30cb2dc4afa8621087dd06fd105385f9a0ef0362f6f7d51745de8fcce965",
+    "sha256": "sha256:4fd57d3129e5d51cca010f683b14211dc6aa3dbb8ff1d983825a0bd8cca12278",
     "public_symbols": [
       "load_config"
     ],

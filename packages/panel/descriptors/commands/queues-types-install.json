@@ -9,6 +9,7 @@
   "description": "Установить пакет типа work_queue (только отсутствующий; изменённый —",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--preview",
@@ -38,8 +39,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

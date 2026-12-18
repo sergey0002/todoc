@@ -4,9 +4,10 @@
     "context"
   ],
   "title": "context",
-  "description": "Весь контекст задачи одним вызовом, в пределах бюджета в символах.",
+  "description": "Весь контекст задачи одним вызовом, в пределах бюджета в символах; --for —",
   "kind": "read",
-  "window": false,
+  "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--change",
@@ -27,11 +28,44 @@
       "choices_from": null
     },
     {
-      "name": "--budget",
-      "label": "budget",
+      "name": "--for",
+      "label": "for",
       "type": "text",
       "required": false,
-      "default": "8000; x>=1",
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--purpose",
+      "label": "purpose",
+      "type": "text",
+      "required": false,
+      "default": "task",
+      "choices": [
+        "task",
+        "review",
+        "research",
+        "onboarding",
+        "handoff"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--budget",
+      "label": "budget",
+      "type": "integer",
+      "required": false,
+      "default": "8000",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--recipient",
+      "label": "recipient",
+      "type": "text",
+      "required": false,
+      "default": null,
       "choices": null,
       "choices_from": null
     },
@@ -39,6 +73,51 @@
       "name": "--with-diff",
       "label": "with-diff",
       "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--write",
+      "label": "write",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
       "required": false,
       "default": null,
       "choices": null,

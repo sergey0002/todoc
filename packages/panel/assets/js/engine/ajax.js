@@ -53,7 +53,7 @@ export function historyFor(scope = 'global') {
  * результат (не бросает); {cancelled: true} в результате помечает отмену.
  * Резолвится значением run() (при сбое — null).
  */
-export function submit({ label, tab = null, slot = null, run }) {
+export function submit({ label, tab = null, slot = null, group = null, run }) {
   const id = `job-${++seq}`;
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   const job = {
@@ -61,6 +61,7 @@ export function submit({ label, tab = null, slot = null, run }) {
     label: label ?? id,
     tab,
     slot,
+    group,
     status: 'pending',
     at: new Date().toISOString(),
     durationMs: null,
@@ -94,6 +95,31 @@ export function cancelAll() {
   }
   for (const job of jobs.values()) {
     if (job.status === 'running') job.controller?.abort();
+  }
+  publish();
+}
+
+/** Отмена группы (например, 'selection' при смене выбранной сущности):
+ *  снимает ожидающие в очереди и обрывает fetch выполняющихся — старые клики
+ *  больше не занимают воркеры и не копят «в полёте» минутами. */
+export function cancelGroup(group) {
+  if (!group) return;
+  for (const id of [...queue]) {
+    const job = jobs.get(id);
+    if (!job || job.group !== group) continue;
+    const index = queue.indexOf(id);
+    if (index >= 0) queue.splice(index, 1);
+    job.status = 'cancelled';
+    stats.pending -= 1;
+    stats.cancelled += 1;
+    job.resolve({
+      envelope: null,
+      cancelled: true,
+      diagnostics: [{ code: 'panel.cancelled', severity: 'notice', message: 'Вызов отменён' }],
+    });
+  }
+  for (const job of jobs.values()) {
+    if (job.group === group && job.status === 'running') job.controller?.abort();
   }
   publish();
 }

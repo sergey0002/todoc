@@ -86,6 +86,34 @@ def test_tests_and_diagnostics_collectors(mini) -> None:
     assert "pkg.broken" in codes
 
 
+def test_code_literals_collect_wrapped_conditional_loop_and_constant_codes() -> None:
+    """bug-gen-code-docs-misses-wrapped-codes: wrappers, IfExp, loop tuples and constants."""
+    import ast
+
+    tree = ast.parse('''
+DEPENDENCY_MISSING = "pkg.dep_missing"
+BACKEND_UNAVAILABLE = "pkg.backend_down"
+EXTERNAL_CHANGE = "external.change"
+CONFIG_NAME = "config.json"
+CURRENT_KEY = "context.current_project"
+
+def f(path, text, cond):
+    _finding("pkg.finding", "message", "/pointer")
+    _located(text, "pkg.located", "message", None)
+    _diag(path, "pkg.side_a" if cond else "pkg.side_b", "message")
+    for key, code in (("created", "pkg.created_bad"), ("updated", "pkg.updated_bad")):
+        _diag(path, code, "message")
+    _diag(path, DEPENDENCY_MISSING, "message")
+    raise Error("pkg.broken")
+    d = {"code": "pkg.dict"}
+''')
+    codes = gen.code_literals(tree)
+    assert {"pkg.finding", "pkg.located", "pkg.side_a", "pkg.side_b",
+            "pkg.created_bad", "pkg.updated_bad", "pkg.dep_missing",
+            "pkg.backend_down", "pkg.broken", "pkg.dict"} <= codes
+    assert not ({"external.change", "config.json", "context.current_project"} & codes)
+
+
 def test_diagnostics_render_marks_fix_equal_to_hint(mini) -> None:
     project, _root = mini
     codes = [

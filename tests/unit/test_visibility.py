@@ -134,3 +134,26 @@ def test_sdk_search_keeps_hiding_muted_documents(tmp_path) -> None:
     assert [hit.path for hit in search_documents(tmp_path, docs, "деплой")[0]] == ["new/a.md"]
     hits = search_documents(tmp_path, docs, "деплой", disabled_mode="include")[0]
     assert sorted(hit.path for hit in hits) == ["!old/a.md", "new/a.md"]
+
+
+def test_attach_and_remember_disabled_warnings_dedupe():
+    from todoc.cli import (_DISABLED_WARNINGS_KEY, _attach_disabled_warnings, _remember_disabled_warnings)
+    from todoc.output.envelope import Envelope
+
+    warning = {"code": "skills.profile_invalid", "severity": "warning", "path": "skills/.skill-manager/profile.json",
+               "message": "bad"}
+    other = {**warning, "path": "other/.skill-manager/profile.json"}
+    _remember_disabled_warnings([warning])  # outside a click context is a no-op
+
+    @click.command()
+    def probe() -> None:
+        _remember_disabled_warnings([warning, warning])
+        _remember_disabled_warnings([warning, other])
+        envelope = Envelope(True, {}, diagnostics=[warning])
+        _attach_disabled_warnings(envelope)
+        click.echo(len(envelope.diagnostics))
+
+    assert CliRunner().invoke(probe, []).output.strip() == "2"
+    outside = Envelope(True, {})
+    _attach_disabled_warnings(outside)  # no click context: nothing to attach
+    assert outside.diagnostics == []

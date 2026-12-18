@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/skills.py",
-    "loc": 451,
-    "sha256": "sha256:fa2683180809552e03d0356bb15798888b4842e543dc8601d6f30a9bb28c6ef2",
+    "loc": 556,
+    "sha256": "sha256:91d6ff001adb85c22d88032d29d16227f762501aa57b5fa3e13c922c02a8f75f",
     "public_symbols": [
       "AttachPlan",
       "ImportPlan",
@@ -22,6 +22,7 @@
       "find_layered_skill",
       "plan_attach",
       "plan_import",
+      "profile_disabled_skill_dirs",
       "project_vault",
       "read_skill",
       "scan_skill_layers",
@@ -38,6 +39,7 @@
       "code_module:todoc-application-folder-config",
       "code_module:todoc-application-paging",
       "code_module:todoc-application-policy",
+      "code_module:todoc-application-visibility",
       "code_module:todoc-errors"
     ],
     "test_files": [

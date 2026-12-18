@@ -5,9 +5,14 @@
 import { on } from '../bus.js';
 import { TabRegistry } from '../engine/tabs.js';
 import { Accordion } from '../engine/accordion.js';
+import { createTreeNode } from '../engine/tree.js';
 import { Topbar } from './topbar.js';
 import { renderView } from '../views/fallback.js';
+// Побочный эффект: подписка на terminal.append/action.suggested и буфер вывода
+// пульта живут на уровне модуля — грузим заранее, до открытия вкладки «Терминал».
+import '../views/terminal.js';
 import { mountResizers } from './split.js';
+import { cancelGroup } from '../engine/ajax.js';
 
 const SLOT_LAYOUT = [
   ['top', 'topbar-slot'],
@@ -82,6 +87,9 @@ async function boot() {
   // повторный выбор той же сущности — обновление контента (renderCenter заново).
   on('selection.changed', (event) => {
     // Выбор сущности открывает «Обзор» в центре и обновляет инспектор (D8).
+    // Старые запросы прошлого выбора отменяем, чтобы быстрые клики не копили
+    // очередь тяжёлых CLI-вызовов.
+    cancelGroup('selection');
     if (event?.selection && centerTabs.length > 0) activeViewId = centerTabs[0].id;
     registry.slotRenderers?.right?.();
     renderCenter();
@@ -94,6 +102,7 @@ async function boot() {
     }
   });
   on('project.changed', async () => {
+    await topbar?.refresh();
     const { tabs: freshTabs, errors: freshErrors } = await registry.load();
     renderSlots(registry, slots, freshTabs, freshErrors);
     await renderCenter();
@@ -192,7 +201,8 @@ function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
     const sections = inSlot.map((item) => ({
       id: item.id,
       title: item.title,
-      badge: item.children?.length ? String(item.children.length) : '',
+      childCount: item.children?.length ?? 0,
+      canHaveChildren: (item.children?.length ?? 0) > 0,
       content: document.createDocumentFragment(),
     }));
     new Accordion(host, sections, { multiple: false });
@@ -204,12 +214,14 @@ function renderAccordionSlot(registry, slots, slot, tabs, errors = []) {
       const list = document.createElement('div');
       list.className = 'tab-children';
       for (const child of children) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'tab-children__item';
-        button.textContent = child.title;
-        button.addEventListener('click', () => registry.select(child.id));
-        list.append(button);
+        list.append(createTreeNode({
+          id: child.id,
+          title: child.title,
+          canHaveChildren: false,
+          expandable: false,
+          nodeClassName: 'tab-children__item-node',
+          onSelect: () => registry.select(child.id),
+        }));
       }
       childHost.append(list);
     }

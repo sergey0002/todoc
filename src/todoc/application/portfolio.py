@@ -263,12 +263,13 @@ _JARGON = re.compile(r"[\w./-]+\.py\b|\bdoc:[^\s`)\]]*|sha256:[0-9a-f]*")
 _TOUCH_LINE = re.compile(r"^\s*[-*]\s*(?:\*\*)?(?:Create|Modify|Delete|Test)(?::\*\*|\*\*:|:)\s*`([^`\s]+)`")
 
 
-def wave_candidates(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Authored ``plan`` / ``roadmap`` documents in the ``open`` phase — the texts the CLI must read."""
+def wave_candidates(documents: list[dict[str, Any]], descriptors: dict[str, dict[str, Any]],
+                    *, phases: tuple[str, ...] = ("open",)) -> list[dict[str, Any]]:
+    """Authored ``plan`` / ``roadmap`` documents in the selected phases — the texts the CLI must read."""
     return [doc for doc in sorted(documents, key=lambda doc: doc["path"])
             if document_origin(doc) == "document" and doc.get("format") == "markdown"
             and _type_key(doc["doc_type"]) in WAVE_TYPES
-            and status_phase(descriptors.get(doc["doc_type"], {}), doc.get("lifecycle_status")) == "open"]
+            and status_phase(descriptors.get(doc["doc_type"], {}), doc.get("lifecycle_status")) in phases]
 
 
 def _theses(lines: list[str]) -> tuple[list[str], list[str]]:
@@ -337,6 +338,11 @@ def _touched(doc: dict[str, Any], text: str) -> list[str]:
     return list(dict.fromkeys(found))
 
 
+def touched_files(doc: dict[str, Any], text: str) -> list[str]:
+    """Files a plan declares in ``files_touched`` or ``- Create:/Modify:`` lines."""
+    return _touched(doc, text)
+
+
 def _depends(doc: dict[str, Any]) -> list[str]:
     value = doc.get("attributes", {}).get("depends_on_waves")
     items = [value] if isinstance(value, (str, int)) else value if isinstance(value, list) else []
@@ -367,13 +373,22 @@ def wave_report(documents: list[dict[str, Any]], descriptors: dict[str, dict[str
     lines between open plans. A wave plan is ready when every ``depends_on_waves`` entry
     resolves to a plan in the ``done`` phase.
     """
-    candidates = [doc for doc in wave_candidates(documents, descriptors) if doc["path"] in texts]
-    owners: dict[str, list[str]] = {}
+    open_docs = [doc for doc in wave_candidates(documents, descriptors) if doc["path"] in texts]
+    done_docs = [doc for doc in wave_candidates(documents, descriptors, phases=("done",))
+                 if doc["path"] in texts]
+
+    def owners_of(docs: list[dict[str, Any]]) -> dict[str, list[str]]:
+        result: dict[str, list[str]] = {}
+        for doc in docs:
+            for path in touched_files(doc, texts[doc["path"]]):
+                result.setdefault(path, []).append(doc["document_id"])
+        return result
+
+    owners = owners_of(open_docs)
+    done_owners = owners_of(done_docs)
     cards: list[dict[str, Any]] = []
-    for doc in candidates:
+    for doc in open_docs:
         text = texts[doc["path"]]
-        for path in _touched(doc, text):
-            owners.setdefault(path, []).append(doc["document_id"])
         if _type_key(doc["doc_type"]) == "roadmap":
             cards += _roadmap_cards(doc, text)
         elif str(doc.get("attributes", {}).get("wave", "")).strip():
@@ -382,7 +397,7 @@ def wave_report(documents: list[dict[str, Any]], descriptors: dict[str, dict[str
              if document_origin(doc) == "document" and _type_key(doc["doc_type"]) in WAVE_TYPES]
     ready: list[str] = []
     warnings: list[dict[str, Any]] = []
-    for doc in candidates:
+    for doc in open_docs:
         if not str(doc.get("attributes", {}).get("wave", "")).strip() and not _depends(doc):
             continue
         closed = True
@@ -399,6 +414,10 @@ def wave_report(documents: list[dict[str, Any]], descriptors: dict[str, dict[str
             ready.append(doc["document_id"])
     return {
         "file_collisions": [{"file": path, "plans": ids} for path, ids in sorted(owners.items()) if len(ids) > 1],
+        "done_collisions": [
+            {"file": path, "open": owners[path], "done": done_owners[path]}
+            for path in sorted(set(owners) & set(done_owners))
+        ],
         "wave_cards_lint": cards,
         "ready_waves": ready,
         "warnings": warnings,

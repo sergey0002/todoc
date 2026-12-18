@@ -8,6 +8,7 @@
   "description": "Sum a numeric field with units and source records for each group.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--metric",
@@ -37,8 +38,8 @@
       "choices_from": "types.entity_type"
     },
     {
-      "name": "--entity-type.",
-      "label": "entity-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -88,9 +89,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "50; 1<=x<=1000",
+      "default": "50",
       "choices": null,
       "choices_from": null
     },

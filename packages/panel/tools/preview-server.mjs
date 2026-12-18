@@ -300,6 +300,27 @@ function scanTabs() {
   return { slots, errors };
 }
 
+function treeEnvelope() {
+  const manifest = scanTabs();
+  const normalize = (node) => {
+    const children = (Array.isArray(node?.children) ? node.children : []).map(normalize);
+    return {
+      id: String(node?.id ?? ''),
+      title: String(node?.title ?? ''),
+      kind: String(node?.kind ?? ''),
+      slot: String(node?.slot ?? ''),
+      canHaveChildren: children.length > 0,
+      childCount: children.length,
+      children,
+    };
+  };
+  const slots = {};
+  for (const [slot, nodes] of Object.entries(manifest.slots ?? {})) {
+    slots[slot] = (nodes ?? []).map(normalize);
+  }
+  return wrap({ command: 'panel.tree', slots, errors: manifest.errors ?? [] });
+}
+
 function findNode(nodes, id) {
   for (const node of nodes) {
     if (node?.id === id) return node;
@@ -914,6 +935,7 @@ function readBody(req) {
 const GET_ROUTES = {
   '/api/meta': (query) => metaEnvelope(),
   '/api/manifest': () => wrap({ command: 'panel.manifest', ...scanTabs() }),
+  '/api/tree': () => treeEnvelope(),
   '/api/projects': () => projectsEnvelope(),
   '/api/types': (query) => typesEnvelope(query),
   '/api/documents': (query) => documentsEnvelope(query),

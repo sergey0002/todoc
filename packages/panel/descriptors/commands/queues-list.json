@@ -8,6 +8,7 @@
   "description": "Очереди датасета: статус, ревизия, прогресс (без попыток и квитанций).",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--status",
@@ -57,7 +58,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

@@ -75,6 +75,7 @@
       "tests/unit/test_move_guards.py",
       "tests/unit/test_move_overlay.py",
       "tests/unit/test_operator_tree.py",
+      "tests/unit/test_plan_audit.py",
       "tests/unit/test_policy.py",
       "tests/unit/test_project_scope.py",
       "tests/unit/test_query.py",

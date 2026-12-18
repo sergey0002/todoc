@@ -8,6 +8,7 @@
   "description": "List active and archived changes, with filters applied before pagination.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--status",
@@ -48,9 +49,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "50; 1<=x<=1000",
+      "default": "50",
       "choices": null,
       "choices_from": null
     },

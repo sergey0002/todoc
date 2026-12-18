@@ -8,12 +8,13 @@
   "description": "Чтение/смена статуса md-документа: fm `status`, набор — allowed_statuses его",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
       "label": "id",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null
@@ -64,8 +65,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

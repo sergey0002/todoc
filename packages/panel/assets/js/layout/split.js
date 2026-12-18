@@ -33,11 +33,21 @@ export function mountResizers(ide) {
   const reposition = () => {
     const center = ide.querySelector('[data-slot="center"]');
     if (!center) return;
+    const bottomSlot = ide.querySelector('[data-slot="bottom"]');
     const c = center.getBoundingClientRect();
     const box = ide.getBoundingClientRect();
     left.style.left = `${c.left - box.left - 6}px`;
     right.style.left = `${c.right - box.left - 1}px`;
-    bottom.style.top = `${c.bottom - box.top - 6}px`;
+    // Горизонтальный хэндл — только по ширине нижней панели (center/bottom),
+    // по центру зазора между center и bottom; не заезжает на left/right.
+    const bottomRect = bottomSlot?.getBoundingClientRect() ?? null;
+    const bottomTop = bottomRect?.top ?? c.bottom;
+    const gapMid = bottomTop >= c.bottom ? (c.bottom + bottomTop) / 2 : c.bottom;
+    const handleLeft = bottomRect ? bottomRect.left : c.left;
+    const handleWidth = bottomRect ? bottomRect.width : c.width;
+    bottom.style.left = `${handleLeft - box.left}px`;
+    bottom.style.width = `${handleWidth}px`;
+    bottom.style.top = `${gapMid - box.top - 5}px`;
   };
 
   left.addEventListener('pointerdown', (e) => drag(e, 'v', (event) => {
@@ -52,16 +62,31 @@ export function mountResizers(ide) {
     applySplits(ide, { ...readSplits(), right: width / box.width }, true);
     reposition();
   }));
-  bottom.addEventListener('pointerdown', (e) => drag(e, 'h', (event) => {
+  bottom.addEventListener('pointerdown', (e) => {
     const box = ide.getBoundingClientRect();
-    const center = ide.querySelector('[data-slot="center"]');
-    const rowsBottom = Math.min(Math.max(box.bottom - event.clientY, MIN_BOTTOM), box.height * MAX_BOTTOM_FRAC);
-    applySplits(ide, { ...readSplits(), bottom: rowsBottom }, true);
-    void center;
-    reposition();
-  }));
+    const bottomSlot = ide.querySelector('[data-slot="bottom"]');
+    const startHeight = bottomSlot?.getBoundingClientRect().height ?? MIN_BOTTOM;
+    const startY = e.clientY;
+    const maxBottom = Math.max(MIN_BOTTOM, Math.min(box.height * MAX_BOTTOM_FRAC, box.height - 240));
+    drag(e, 'h', (event) => {
+      const rowsBottom = Math.min(Math.max(startHeight + (startY - event.clientY), MIN_BOTTOM), maxBottom);
+      applySplits(ide, { ...readSplits(), bottom: rowsBottom }, true);
+      reposition();
+    });
+  });
 
   window.addEventListener('resize', reposition);
+  // Высота строки bottom может измениться после асинхронной загрузки
+  // содержимого вкладки (Output/Diagnostics/Terminal) — хэндл обязан следовать
+  // за актуальной границей center/bottom, иначе первый drag скачет.
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(() => reposition());
+    observer.observe(ide);
+    const centerSlot = ide.querySelector('[data-slot="center"]');
+    const bottomSlot = ide.querySelector('[data-slot="bottom"]');
+    if (centerSlot) observer.observe(centerSlot);
+    if (bottomSlot) observer.observe(bottomSlot);
+  }
   requestAnimationFrame(reposition);
   return { reposition };
 }
@@ -103,9 +128,15 @@ export function applySplits(ide, splits, persist) {
     const center = Math.max(1 - left - right, 0.2);
     style.gridTemplateColumns = `${(left * 100).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(right * 100).toFixed(2)}fr`;
   } else if (splits.left) {
-    style.gridTemplateColumns = `${(splits.left * 100).toFixed(2)}fr 1fr 1fr`;
+    const left = Math.min(Math.max(splits.left, 0.1), 0.45);
+    const right = 0.22;
+    const center = Math.max(1 - left - right, 0.2);
+    style.gridTemplateColumns = `${(left * 100).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(right * 100).toFixed(2)}fr`;
   } else if (splits.right) {
-    style.gridTemplateColumns = `1fr 1fr ${(splits.right * 100).toFixed(2)}fr`;
+    const left = 0.24;
+    const right = Math.min(Math.max(splits.right, 0.1), 0.45);
+    const center = Math.max(1 - left - right, 0.2);
+    style.gridTemplateColumns = `${(left * 100).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(center * 50).toFixed(2)}fr ${(right * 100).toFixed(2)}fr`;
   }
   if (splits.bottom) {
     style.gridTemplateRows = `auto 1fr ${Math.round(splits.bottom)}px`;

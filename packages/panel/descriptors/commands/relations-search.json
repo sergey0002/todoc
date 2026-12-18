@@ -8,6 +8,7 @@
   "description": "Набор документов или записей и всё, что с ними связано (связи, упоминания,",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--from",
@@ -28,13 +29,13 @@
       "choices_from": "types.doc_type"
     },
     {
-      "name": "--doc-type",
-      "label": "doc-type",
+      "name": "--entity-type",
+      "label": "entity-type",
       "type": "text",
       "required": false,
       "default": null,
       "choices": null,
-      "choices_from": "types.doc_type"
+      "choices_from": "types.entity_type"
     },
     {
       "name": "--status",
@@ -106,9 +107,9 @@
     {
       "name": "--depth",
       "label": "depth",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "1; 0<=x<=100",
+      "default": "1",
       "choices": null,
       "choices_from": null
     },
@@ -127,9 +128,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": null,
+      "default": "20",
       "choices": null,
       "choices_from": null
     },

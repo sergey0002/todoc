@@ -8,11 +8,16 @@ $mode = getenv('STUB_MODE') ?: 'ok';
 $argvRaw = $argv ?? [];
 $tokens = array_slice($argvRaw, 1);
 $command = [];
-foreach ($tokens as $token) {
-    if ($token !== '' && $token[0] === '-') {
-        break;
+$positional = ['show', 'diff', 'revert', 'explain-path'];
+if (in_array($tokens[0] ?? null, $positional, true)) {
+    $command[] = (string) $tokens[0];
+} else {
+    foreach ($tokens as $token) {
+        if ($token !== '' && $token[0] === '-') {
+            break;
+        }
+        $command[] = $token;
     }
-    $command[] = $token;
 }
 $commandName = $command === [] ? 'todoc' : implode(' ', $command);
 
@@ -69,10 +74,10 @@ if ($mode === 'wrongcmd') {
     exit(0);
 }
 if ($mode === 'diag') {
-    if ($commandName === 'validate --all') {
+    if ($commandName === 'validate') {
         echo json_encode([
             'ok' => true,
-            'data' => ['meta' => ['command' => 'validate --all'], 'result' => []],
+            'data' => ['meta' => ['command' => 'validate'], 'result' => []],
             'diagnostics' => [
                 ['code' => 'markdown.link.target_missing', 'severity' => 'error', 'message' => 'цель не найдена', 'path' => 'projects/todoc/HOME.md'],
             ],

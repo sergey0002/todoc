@@ -7,6 +7,7 @@
   "description": "Дерево по типам: только папки и файлы нужных типов, промежуточные папки",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--within",
@@ -45,13 +46,13 @@
       "choices_from": "types.doc_type"
     },
     {
-      "name": "--doc-type",
-      "label": "doc-type",
+      "name": "--entity-type",
+      "label": "entity-type",
       "type": "text",
       "required": false,
       "default": null,
       "choices": null,
-      "choices_from": "types.doc_type"
+      "choices_from": "types.entity_type"
     },
     {
       "name": "--format",
@@ -83,7 +84,7 @@
     {
       "name": "--keep-empty",
       "label": "keep-empty",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -92,7 +93,7 @@
     {
       "name": "--max-depth",
       "label": "max-depth",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -101,7 +102,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -123,7 +124,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -132,7 +133,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

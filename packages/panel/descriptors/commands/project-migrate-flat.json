@@ -8,12 +8,13 @@
   "description": "Перенести плоский датасет в projects/<into>/ одной транзакцией (preview →",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--into",
       "label": "into",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null
@@ -21,7 +22,7 @@
     {
       "name": "--extract-core",
       "label": "extract-core",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

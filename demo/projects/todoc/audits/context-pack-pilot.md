@@ -4,7 +4,7 @@ title: "Пилот контекст-пакетов: план, задача, ба
 doc_type: audit_report
 lang: ru
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-17
 ---
 
 # Пилот контекст-пакетов: план, задача, баг (волна 19)
@@ -92,3 +92,10 @@ updated: 2026-12-09
 - [[agent-friendly-product-spec#q-task-context-fresh|Q28]] — тест на копии демо (`tests/unit/test_demo_context_packs.py`), 1/1 на каждом из трёх объектов.
 - Осталось владельцу: прогон в Kilo — умная модель решает задачу [[bug-stale-result-summary-only]] с пакетом и без него.
   Записать токены, дочитывания сверх пакета и возвраты в этот отчёт, раздел «Вердикт».
+- Для замера критерия 16 подготовлен скрипт `tools/kilo_context_pack_metrics.py`:
+  после пары сессий Kilo (с пакетом и без) запустить из корня репозитория
+  `python3 tools/kilo_context_pack_metrics.py --with-pack <ses_...> --without-pack <ses_...> --pack-file demo/projects/todoc/contexts/stale-result-summary-only-task.md`
+  (база читается только на чтение из `/host-kilo/kilo.db` или `~/.local/share/kilo/kilo.db`, флаг `--db` — другой путь;
+  скрипт печатает токены, шаги, вызовы инструментов, чтения и дочитывания сверх пакета, повторы и вызовы `question`,
+  `--json FILE`/`--markdown FILE` сохраняют отчёт, `--detail` — пути дочитываний). Результат пары сессий записать в
+  раздел «Вердикт» этого отчёта и закрыть шаг замера в задаче 18 плана.

@@ -249,3 +249,19 @@ def test_project_config_bad_values_exclude_config(tmp_path, key, value):
     assert configs == {}
     assert [d["code"] for d in diags] == ["folder.config.bad_type"]
     assert key in diags[0]["message"] and diags[0]["location"].get("line") == 1
+
+
+def test_enabled_false_is_parsed_and_non_boolean_is_a_config_error(tmp_path):
+    _cfg(tmp_path, "skills/off", '{"schema_version": 1, "title": "Off", "enabled": false}')
+    _cfg(tmp_path, "skills/on", '{"schema_version": 1, "title": "On", "enabled": true}')
+    configs, diags = load_folder_configs(tmp_path)
+    assert diags == []
+    assert configs["skills/off"].enabled is False
+    assert configs["skills/on"].enabled is True
+    _cfg(tmp_path, "skills/bad", '{"schema_version": 1, "title": "Bad", "enabled": "no"}')
+    configs, diags = load_folder_configs(tmp_path)
+    assert "skills/bad" not in configs and "skills/off" in configs
+    found = [(d["code"], d["path"], d["severity"]) for d in diags]
+    assert found == [("folder.config.bad_type", "skills/bad/.config.json", "error")]
+    assert "enabled" in diags[0]["message"]
+    assert diags[0]["location"].get("line") == 1

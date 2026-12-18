@@ -12,7 +12,6 @@ final class CliBridge
 {
     /** @var array<string, array{argv: list<string>, planFile: string}> */
     private array $pendingMutations = [];
-    private int $tokenSeq = 0;
 
     /** Статус кэша последнего run(): off | bypassed | miss | hit (план cli-freshness). */
     private string $lastCacheStatus = 'off';
@@ -33,6 +32,7 @@ final class CliBridge
         private readonly bool $readonly = false,
         private readonly int $timeoutS = 60,
         private readonly ?Cache $cache = null,
+        private readonly bool $allProjects = false,
     ) {
     }
 
@@ -63,22 +63,56 @@ final class CliBridge
         }
         $full = $this->buildArgv($argv, $window);
         $key = ($useCache && !$isMutation) ? $this->cacheKey($full) : null;
+        $lock = null;
         if ($key !== null) {
             $hit = $this->cache?->get($key);
             if ($hit !== null) {
                 $this->lastCacheStatus = 'hit';
-                $hit['panel'] = ($hit['panel'] ?? []) + ['cache' => 'hit'];
+                // Не array-union: в кэше лежит cache=miss с прошлого вызова,
+                // union сохранил бы его и hit маскировался под miss.
+                $hit['panel'] = is_array($hit['panel'] ?? null) ? $hit['panel'] : [];
+                $hit['panel']['cache'] = 'hit';
                 return $hit;
             }
+            // Single-flight: параллельные запросы панели часто просят один и
+            // тот же CLI-вызов (обзор + инспектор, несколько секций аккордеона).
+            // Второй ждёт на flock, затем читает кэш первого вместо запуска
+            // второго тяжёлого процесса.
+            if ($this->cache !== null) {
+                $handle = @fopen($this->cache->dir() . '/lock-' . sha1($key) . '.lock', 'c');
+                if (is_resource($handle)) {
+                    if (@flock($handle, LOCK_EX)) {
+                        $lock = $handle;
+                        $hit = $this->cache->get($key);
+                        if ($hit !== null) {
+                            @flock($lock, LOCK_UN);
+                            fclose($lock);
+                            $this->lastCacheStatus = 'hit';
+                            $hit['panel'] = is_array($hit['panel'] ?? null) ? $hit['panel'] : [];
+                            $hit['panel']['cache'] = 'hit';
+                            return $hit;
+                        }
+                    } else {
+                        fclose($handle);
+                    }
+                }
+            }
         }
-        $envelope = $this->exec($full);
-        $envelope['panel'] = ($envelope['panel'] ?? []) + ['window' => $window, 'cache' => $this->lastCacheStatus];
-        if ($isMutation && $this->cache !== null) {
-            $this->cache->clear();
-        } elseif ($key !== null && ($envelope['ok'] ?? false)) {
-            $this->cache?->set($key, $envelope);
+        try {
+            $envelope = $this->exec($full);
+            $envelope['panel'] = ($envelope['panel'] ?? []) + ['window' => $window, 'cache' => $this->lastCacheStatus];
+            if ($isMutation && $this->cache !== null) {
+                $this->cache->clear();
+            } elseif ($key !== null && ($envelope['ok'] ?? false)) {
+                $this->cache?->set($key, $envelope);
+            }
+            return $envelope;
+        } finally {
+            if (is_resource($lock)) {
+                @flock($lock, LOCK_UN);
+                fclose($lock);
+            }
         }
-        return $envelope;
     }
 
     /** Статус кэша последнего run(): off | bypassed | miss | hit. */
@@ -99,6 +133,29 @@ final class CliBridge
         if ($this->readonly) {
             throw PanelException::readonly();
         }
+        $isRevert = ($argv[0] ?? '') === 'revert';
+        if ($isRevert) {
+            // revert не принимает --save-plan: его preview — сам вызов без --apply
+            // (конверт с current_hash/new_hash); apply — тот же argv + --apply
+            // --if-hash <current_hash из preview> (нативный двухфазный CAS CLI).
+            $previewArgv = $argv;
+            if ($expectedHash !== null) {
+                $previewArgv[] = '--if-hash';
+                $previewArgv[] = $expectedHash;
+            }
+            $envelope = $this->run($previewArgv, ['window' => true, 'cache' => false]);
+            if (!($envelope['ok'] ?? false)) {
+                return $envelope;
+            }
+            $previewResult = $envelope['data']['result'] ?? [];
+            $currentHash = is_array($previewResult) && is_string($previewResult['current_hash'] ?? null)
+                ? $previewResult['current_hash'] : $expectedHash;
+            $token = 'mut-' . bin2hex(random_bytes(8));
+            $pending = ['argv' => $argv, 'planFile' => '', 'expectedHash' => $currentHash, 'patchFile' => null, 'revert' => true];
+            $this->storePending($token, $pending);
+            $envelope['panel'] = ($envelope['panel'] ?? []) + ['token' => $token];
+            return $envelope;
+        }
         // CAS (D14): CLI не принимает --if-hash вместе с --save-plan, поэтому
         // хэш проверяется на стороне панели — на preview и на apply (аудит 2026-12-08).
         if ($expectedHash !== null && !$this->assertFreshHash($argv, $expectedHash)) {
@@ -118,13 +175,36 @@ final class CliBridge
             @unlink($planFile);
             return $envelope;
         }
-        $this->tokenSeq += 1;
-        $token = 'mut-' . $this->tokenSeq . '-' . bin2hex(random_bytes(4));
+        $token = 'mut-' . bin2hex(random_bytes(8));
         $patchIndex = array_search('--patch-file', $argv, true);
         $patchFile = is_int($patchIndex) ? ($argv[$patchIndex + 1] ?? null) : null;
-        $this->pendingMutations[$token] = ['argv' => $argv, 'planFile' => $planFile, 'expectedHash' => $expectedHash, 'patchFile' => $patchFile];
+        $pending = ['argv' => $argv, 'planFile' => $planFile, 'expectedHash' => $expectedHash, 'patchFile' => $patchFile];
+        // PHP-запросы не разделяют память (router.php создаёт новый CliBridge
+        // на каждый запрос, к тому же php -S с воркерами): токен preview обязан
+        // пережить запрос до Apply — храним его файлом в .cache/mutations/.
+        $this->storePending($token, $pending);
         $envelope['panel'] = ($envelope['panel'] ?? []) + ['token' => $token];
         return $envelope;
+    }
+
+    /**
+     * Сохраняет pending-мутацию: файлом в .cache/mutations (переживает запросы
+     * PHP) или в памяти, если Cache не передан (юнит-тесты без кэша).
+     *
+     * @param array<string, mixed> $pending
+     */
+    private function storePending(string $token, array $pending): void
+    {
+        $dir = $this->cache?->dir();
+        if ($dir !== null) {
+            $mutationsDir = $dir . '/mutations';
+            if (!is_dir($mutationsDir)) {
+                @mkdir($mutationsDir, 0777, true);
+            }
+            @file_put_contents($mutationsDir . '/' . $token . '.json', json_encode($pending, JSON_UNESCAPED_UNICODE));
+        } else {
+            $this->pendingMutations[$token] = $pending;
+        }
     }
 
     /**
@@ -136,7 +216,24 @@ final class CliBridge
         if ($this->readonly) {
             throw PanelException::readonly();
         }
-        $pending = $this->pendingMutations[$token] ?? null;
+        $pending = null;
+        $dir = $this->cache?->dir();
+        if ($dir !== null) {
+            if (preg_match('/^[A-Za-z0-9_-]+$/', $token) === 1) {
+                $tokenFile = $dir . '/mutations/' . $token . '.json';
+                $raw = @file_get_contents($tokenFile);
+                if (is_string($raw)) {
+                    @unlink($tokenFile); // одноразовый: второй Apply не найдёт
+                    $decoded = json_decode($raw, true);
+                    if (is_array($decoded)) {
+                        $pending = $decoded;
+                    }
+                }
+            }
+        } else {
+            $pending = $this->pendingMutations[$token] ?? null;
+            unset($this->pendingMutations[$token]);
+        }
         if ($pending === null) {
             throw new PanelException(
                 'panel.token_unknown',
@@ -145,8 +242,19 @@ final class CliBridge
                 'Создайте preview заново — данные могли измениться',
             );
         }
-        unset($this->pendingMutations[$token]);
         $expectedHash = $pending['expectedHash'] ?? null;
+        if (($pending['revert'] ?? false) === true) {
+            $applyArgv = [...$pending['argv'], '--apply'];
+            if (is_string($expectedHash) && $expectedHash !== '') {
+                $applyArgv[] = '--if-hash';
+                $applyArgv[] = $expectedHash;
+            }
+            $envelope = $this->run($applyArgv, ['window' => true, 'cache' => false]);
+            if (($envelope['ok'] ?? false) && $this->cache !== null) {
+                $this->cache->clear();
+            }
+            return $envelope;
+        }
         if ($expectedHash !== null && !$this->assertFreshHash($pending['argv'], $expectedHash)) {
             @unlink($pending['planFile']);
             throw new PanelException(
@@ -212,6 +320,11 @@ final class CliBridge
         return $this->readonly;
     }
 
+    public function allProjects(): bool
+    {
+        return $this->allProjects;
+    }
+
     /**
      * Запись вызова в кольцевой журнал: JSONL, при превышении 250 строк файл
      * ужимается до последних 200 (честное «кольцо» на файлах).
@@ -224,9 +337,12 @@ final class CliBridge
         if ($dir === null) {
             return;
         }
+        // В журнал — argv команды без пути к бинарнику CLI (для UI «Вывод»);
+        // полный argv с --root/--output остаётся в meta.argv конверта.
+        $commandArgv = array_values(array_slice($full, count($this->cliCommand)));
         $entry = [
             'at' => gmdate('Y-m-d\TH:i:s\Z'),
-            'argv' => $full,
+            'argv' => $commandArgv,
             'ok' => $ok,
             'duration_ms' => (int) round($durationMs),
         ];
@@ -289,7 +405,9 @@ final class CliBridge
     private function buildArgv(array $argv, bool $window): array
     {
         $full = [...$this->cliCommand, ...$argv, '--root', $this->root, '--output', 'json'];
-        if ($window && $this->project !== '') {
+        if ($window && $this->allProjects) {
+            $full[] = '--all-projects';
+        } elseif ($window && $this->project !== '') {
             $full[] = '--project';
             $full[] = $this->project;
         }
@@ -361,15 +479,52 @@ final class CliBridge
         if (!is_resource($process)) {
             throw new PanelException('cli.spawn', 'Не удалось запустить процесс CLI', 500);
         }
-        stream_set_timeout($pipes[1], $this->timeoutS);
-        $stdout = (string) stream_get_contents($pipes[1]);
-        $meta = stream_get_meta_data($pipes[1]);
-        $stderr = (string) stream_get_contents($pipes[2]);
+        // Таймаут: неблокирующий цикл чтения stdout/stderr с дедлайном.
+        // stream_set_timeout не прерывает stream_get_contents на pipe — без
+        // цикла повисший CLI блокировал PHP-воркер до собственного выхода.
+        stream_set_blocking($pipes[1], false);
+        stream_set_blocking($pipes[2], false);
+        $stdout = '';
+        $stderr = '';
+        $deadline = microtime(true) + max(1, $this->timeoutS);
+        $exit = null;
+        $timedOut = false;
+        while (true) {
+            $read = [$pipes[1], $pipes[2]];
+            $write = null;
+            $except = null;
+            $changed = @stream_select($read, $write, $except, 0, 200000);
+            if (is_int($changed) && $changed > 0) {
+                foreach ($read as $stream) {
+                    $chunk = stream_get_contents($stream);
+                    if (!is_string($chunk) || $chunk === '') {
+                        continue;
+                    }
+                    if ($stream === $pipes[1]) {
+                        $stdout .= $chunk;
+                    } else {
+                        $stderr .= $chunk;
+                    }
+                }
+            }
+            $status = proc_get_status($process);
+            if (!($status['running'] ?? false)) {
+                $exit = is_int($status['exitcode'] ?? null) ? $status['exitcode'] : null;
+                // Дочитываем буферы после выхода процесса.
+                $stdout .= (string) stream_get_contents($pipes[1]);
+                $stderr .= (string) stream_get_contents($pipes[2]);
+                break;
+            }
+            if (microtime(true) >= $deadline) {
+                $timedOut = true;
+                proc_terminate($process);
+                break;
+            }
+        }
         fclose($pipes[1]);
         fclose($pipes[2]);
-        if (!empty($meta['timed_out'])) {
-            proc_terminate($process);
-            proc_close($process);
+        $closed = proc_close($process);
+        if ($timedOut) {
             throw new PanelException(
                 'cli.timeout',
                 sprintf('CLI не ответил за %d с', $this->timeoutS),
@@ -377,7 +532,11 @@ final class CliBridge
                 'Увеличьте cli_timeout_s в config.json или проверьте корень датасета',
             );
         }
-        $exit = proc_close($process);
+        if (!is_int($exit)) {
+            $exit = $closed;
+        } elseif ($closed !== -1 && $exit === -1) {
+            $exit = $closed;
+        }
         $data = json_decode($stdout, true);
         if (!is_array($data) || !array_key_exists('ok', $data)) {
             $fragment = $stdout !== '' ? $stdout : $stderr;
@@ -442,6 +601,21 @@ final class CliBridge
                     }
                 }
             }
+        }
+        // Команды с позиционными аргументами (REV/PATH/TYPE_ID/…): CLI кладёт
+        // в meta.command только путь команды, позиционные значения в него не
+        // входят — поэтому отрезаем их по известным путям из Click-дерева.
+        $positionalTwo = ['change apply', 'change archive', 'change revert', 'change show',
+            'change validate', 'change verify', 'ignore check', 'project add', 'project focus',
+            'project init', 'project remove', 'project use', 'state get', 'state set',
+            'state unset', 'types prompt', 'types show'];
+        $positionalOne = ['diff', 'explain-path', 'revert', 'show', 'sync', 'tag'];
+        $pair = ($tokens[0] ?? '') . ' ' . ($tokens[1] ?? '');
+        if (in_array($pair, $positionalTwo, true)) {
+            return $pair;
+        }
+        if (in_array($tokens[0] ?? null, $positionalOne, true)) {
+            return (string) $tokens[0];
         }
         $command = [];
         foreach ($tokens as $token) {

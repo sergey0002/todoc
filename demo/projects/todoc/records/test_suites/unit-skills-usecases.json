@@ -5,7 +5,7 @@
   "title": "tests/unit/test_skills_usecases.py",
   "facts": {
     "path": "tests/unit/test_skills_usecases.py",
-    "test_count": 2,
+    "test_count": 3,
     "imports_internal": [
       "code_module:todoc-application-skills",
       "code_module:todoc-cli",
@@ -13,7 +13,7 @@
       "code_module:todoc-init",
       "code_module:todoc-service"
     ],
-    "sha256": "sha256:5d31f187c2ad77c4d7f5591506a9f853cc95ac69976048d16b481f7a9ae18615"
+    "sha256": "sha256:94118ef6bfa029f31c2cca30d1800c94a53e5f59cf276d7c0001f7e62388cf27"
   },
   "relations": [
     {

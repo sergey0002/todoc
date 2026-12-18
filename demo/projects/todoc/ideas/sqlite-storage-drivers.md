@@ -5,7 +5,7 @@ doc_type: idea
 lang: ru
 status: captured
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-15
 tags: [ideas, idea, sqlite, storage, cache, history, bm25, драйверы]
 related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[typed-tree-projection]]", "[[bitemporal-clocks]]", "[[docs-move]]", "[[entity-to-folder]]", "[[todocignore]]", "[[constitution.md]]"]
 ---
@@ -16,6 +16,7 @@ related: ["[[bm25-ranking-python-libs]]", "[[unified-tags-and-tag-graph]]", "[[t
 - Создан: 2026-11-26
 - Идентификатор: `doc:projects/todoc/ideas/sqlite-storage-drivers.md`
 - Статус: `captured` (идея зафиксирована, не перешла в план)
+- **На паузе**: владелец отложил SQLite-драйвер в пользу графового [LadybugDB-драйвера](ladybugdb-storage-driver.md) (та же плагинная архитектура, граф — ядро, эмбеддинги — следующей фазой). Документ сохранён как предистория и запасной вариант; статус не меняется, пока LadybugDB не пройдёт спайк из той идеи.
 
 ## Суть
 

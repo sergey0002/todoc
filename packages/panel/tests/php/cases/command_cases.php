@@ -45,7 +45,7 @@ test('Controller: /api/descriptors — группы по первому токе
     $t->ok(($envelope['ok'] ?? null) === true, 'descriptors ok');
     $t->ok(($result['total'] ?? 0) === 2, 'descriptors: total=2');
     $t->ok(array_keys($result['groups'] ?? []) === ['docs'], 'группа docs');
-    $t->ok(($result['groups']['docs'][0]['id'] ?? '') === 'docs read', 'команда в группе');
+    $t->ok(in_array('docs read', array_column($result['groups']['docs'] ?? [], 'id'), true), 'команда в группе');
 
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/descriptor', ['id' => 'docs read'], null)));
     $t->ok(($envelope['data']['result']['id'] ?? '') === 'docs read', 'descriptor?id отдаёт полный дескриптор');
@@ -69,7 +69,8 @@ test('Controller: /api/exec — read исполняется, mutate → panel.mu
     $t->ok(in_array('docs', $argv, true) && in_array('read', $argv, true), 'exec: argv из дескриптора');
     $t->ok(in_array('--id', $argv, true) && in_array('doc:home', $argv, true), 'exec: args подставлены');
     $t->ok(!in_array('--project', $argv, true), 'exec: пульт без окна (честно)');
-    $t->ok(!in_array('--root', $argv, true), 'exec: мост сам ставит --root');
+    $rootIdx = array_search('--root', $argv, true);
+    $t->ok($rootIdx !== false && ($argv[$rootIdx + 1] ?? '') !== '', 'exec: мост сам ставит --root');
 
     $envelope = capture(fn () => $c->dispatch(new Request('POST', '/api/exec', [], ['id' => 'docs edit'])));
     $t->ok(($envelope['diagnostics'][0]['code'] ?? '') === 'panel.mutator_forbidden', 'mutate → panel.mutator_forbidden');

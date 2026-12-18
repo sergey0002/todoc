@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-skills-profile-invalid",
+  "entity_type": "diagnostic_code",
+  "title": "skills.profile_invalid",
+  "program": "todoc",
+  "facts": {
+    "code": "skills.profile_invalid",
+    "family": "skills",
+    "hint": "Профиль хранилища .skill-manager/profile.json битый: проверьте JSON (schema_version 1 и корректные записи disabled). Пока профиль невалиден, выключение скилов из него не учитывается, выборка продолжает работать.",
+    "skills": [],
+    "docs": [
+      "doc:state-skills-vault"
+    ],
+    "emitted_in": [
+      "src/todoc/application/skills.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Файл .skill-manager/profile.json не читается как JSON нужной схемы (schema_version 1, корректные записи disabled).",
+  "fix": "Исправьте JSON профиля (schema_version 1, entries disabled с kind skill|rule|role и name); пока профиль битый, выключение скилов из него не учитывается, выборка продолжает работать.",
+  "relations": []
+}

@@ -8,6 +8,15 @@
   "description": "Bundle-транзакция: без --apply показывает план, с --apply пишет всё или",
   "kind": "mutate",
   "window": true,
+  "positionals": [
+    {
+      "name": "CHANGE_ID",
+      "label": "CHANGE_ID",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--preview",

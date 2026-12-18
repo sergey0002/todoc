@@ -4,7 +4,7 @@ title: "session-mining: разбор сессий агентов"
 doc_type: moc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-16
 tags: [moc, session-mining, сессии, пакет]
 ---
 
@@ -17,15 +17,14 @@ tags: [moc, session-mining, сессии, пакет]
 вместо всего транскрипта. Механику скилов берёт у [skill-manager](../skill-manager/HOME.md).
 
 Принципы: самодостаточность (папка workspace + пакет), «не угадывать» (исход — из статуса
-инструмента и кода выхода, иначе `unknown`), хранилища harness-ов только на чтение (копия во
-временную папку), предпросмотр → `--apply --if-hash`, приватность по умолчанию (`out/` в
+инструмента и кода выхода, иначе `unknown`), хранилища harness-ов только на чтение (read-only на месте, копия — fallback), предпросмотр → `--apply --if-hash`, приватность по умолчанию (`out/` в
 `.gitignore`, редактирование всего вывода).
 
 ## Документы проекта
 
-- [Идея: маркировка контекста и майнинг сессий](ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — `planned`.
+- [Идея: маркировка контекста и майнинг сессий](ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — `done`.
 - [План первой поставки](ideas/context-marking-and-session-mining/plan/context-marking-and-session-mining-implementation.md)
-  — `in_progress`; задачи T1–T8 выполнены (`done`) и с 2026-12-07 лежат в архиве `archive/tasks/` (`--scope archive|all`).
+  — `done`; задачи T1–T8 выполнены (`done`) и с 2026-12-07 лежат в архиве `archive/tasks/` (`--scope archive|all`); полевой прогон на живой базе Kilo — §8.0 плана.
 - Ресёрч `.research/self-improving-agents-and-session-mining.md` — механизмы самоулучшения агентов.
 
 ## Как пользоваться

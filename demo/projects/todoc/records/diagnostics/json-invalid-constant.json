@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-json-invalid-constant",
+  "entity_type": "diagnostic_code",
+  "title": "json.invalid_constant",
+  "program": "todoc",
+  "facts": {
+    "code": "json.invalid_constant",
+    "family": "json",
+    "hint": "В JSON встретились NaN или Infinity — это недопустимые константы JSON; замените их конечными числами или null.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/formats/jsonfmt.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В JSON используется NaN или Infinity — недопустимые константы JSON.",
+  "fix": "Замените недопустимую константу на конечное число, null или строку.",
+  "relations": []
+}

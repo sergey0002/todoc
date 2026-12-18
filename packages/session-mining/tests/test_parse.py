@@ -20,6 +20,9 @@ def test_helpers() -> None:
     assert is_mutating("echo x > f.txt", patterns) and is_mutating("git commit -m x", patterns)
     assert not is_mutating("ls 2>/dev/null", patterns) and not is_mutating("pytest 2>&1", patterns)
     assert not is_mutating("echo x > f", ["rm "])
+    assert not is_mutating("git merge-base --is-ancestor a b", patterns)
+    assert is_mutating("git merge origin/master", patterns)
+    assert is_mutating("git update-ref -d refs/tmp/x", patterns)
 
 
 def test_tool_kinds_and_outcomes() -> None:

@@ -1,0 +1,99 @@
+{
+  "id": "docs dedupe",
+  "argv": [
+    "docs",
+    "dedupe"
+  ],
+  "title": "docs dedupe",
+  "description": "Rank likely duplicate pairs by steps, codes, component and wording (read-",
+  "kind": "read",
+  "window": true,
+  "positionals": [],
+  "options": [
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": "bug_report",
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--id",
+      "label": "id",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--min-score",
+      "label": "min-score",
+      "type": "float",
+      "required": false,
+      "default": "0.3",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "integer",
+      "required": false,
+      "default": "10",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--within",
+      "label": "within",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--scope",
+      "label": "scope",
+      "type": "text",
+      "required": false,
+      "default": "all",
+      "choices": [
+        "active",
+        "archive",
+        "all"
+      ],
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--fields",
+      "label": "fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--exclude-fields",
+      "label": "exclude-fields",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

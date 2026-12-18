@@ -23,19 +23,19 @@ tags: [state, generated, counters]
 | Срез | Документов | Записей |
 |---|---|---|
 | проект `core` | 151 | 4 |
-| проект `todoc` | 1789 | 1268 |
+| проект `todoc` | 1816 | 1291 |
 | проект `skill-manager` | 148 | 140 |
 | проект `session-mining` | 93 | 85 |
 | проект `shop-demo` | 18 | 14 |
-| **весь `demo/`** (`todoc status`) | **2199** | **1511** |
+| **весь `demo/`** (`todoc status`) | **2226** | **1534** |
 
 | Показатель | Значение |
 |---|---|
 | Исключено `.todocignore` | 74 |
 | Типы | 34 `dir_type`, 43 `doc_type`, 34 `entity_type`, 21 `relation_type` |
-| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 31 / 105 |
-| Команды CLI (листовые / верхнего уровня) | 111 / 38 |
-| Тесты (`pytest --collect-only`) | 3519 |
+| Баг-репорты: активные `projects/*/bugs/bug-*.md` / закрытые в `bugs/archive/` | 30 / 106 |
+| Команды CLI (листовые / верхнего уровня) | 112 / 38 |
+| Тесты (`pytest --collect-only`) | 3548 |
 
 ## Контракты и инварианты
 

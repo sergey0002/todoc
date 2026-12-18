@@ -8,6 +8,7 @@
   "description": "Tag catalog: each tag with counts of documents, records, folders and JSON",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--kind",
@@ -51,9 +52,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "200; 1<=x<=1000",
+      "default": "200",
       "choices": null,
       "choices_from": null
     },

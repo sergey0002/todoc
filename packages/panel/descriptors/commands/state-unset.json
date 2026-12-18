@@ -8,6 +8,15 @@
   "description": "Показать или применить удаление переменной стейта.",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "KEY",
+      "label": "KEY",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--preview",
@@ -37,8 +46,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

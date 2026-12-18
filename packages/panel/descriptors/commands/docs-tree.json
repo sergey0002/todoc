@@ -8,6 +8,7 @@
   "description": "Compact derived outline (folders + documents).",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--within",
@@ -41,9 +42,9 @@
       "choices_from": null
     },
     {
-      "name": "--max-depth",
-      "label": "max-depth",
-      "type": "text",
+      "name": "--depth",
+      "label": "depth",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -52,7 +53,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -133,7 +134,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -142,7 +143,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

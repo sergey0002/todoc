@@ -83,9 +83,12 @@ JSON Schemas ship in `session_mining/data/schema/`.
 ## Detectors
 
 `blind_retry`, `flailing`, `orientation_loop`, `context_thrash`, `abandoned_skill`,
-`token_overrun`, `dead_end`; thresholds in `config.json` → `detectors`. A wasted step costs its
-own tokens plus its share of the model step that issued it (`step_tokens`, harness counts only);
-the session total counts every step once.
+`token_overrun`, `dead_end`; thresholds in `config.json` → `detectors`. `flailing` compares
+distinct option-flag sets, so reading different files with the same flags is not flailing;
+`dead_end` works inside one user turn (empty user messages are continuations) and is cleared by a
+successful state change or a final assistant reply. `mutating_patterns` and `verify_patterns`
+match whole words. A wasted step costs its own tokens plus its share of the model step that
+issued it (`step_tokens`, harness counts only); the session total counts every step once.
 
 ## Marking protocol
 

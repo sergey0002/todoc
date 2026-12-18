@@ -11,7 +11,7 @@ tokens_extra_est: 4000
 component: docs
 found: 2026-11-28
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [bugs, bug-report, docs, demo, tooling, refresh-demo-state]
 ---
 
@@ -123,4 +123,4 @@ demo-копий), [[bug-linkcheck-command-missing]] (`docs links` вместо l
 
 В рабочем дереве исправлено: разбор ограничен настоящим front matter, шапка сохраняется целиком; незакрытый блок отклоняется без записи. Удалённые этим запуском теги восстановлены из исходных версий; повторная генерация меняет только 03/07. `.venv/bin/python -m pytest tests/unit/test_refresh_demo_state.py` — 8 passed; `refresh_demo_state.py --check` — 20 copies up to date. Эпизод потребовал просмотра diff, восстановления и повторной генерации (agent_impact: friction/token_overrun; оценка дополнительных затрат около 2000 токенов). Реализация пока без нового коммита; статус репорта этим дополнением не меняется.
 - 2026-11-28: в рамках плана [`plan/todocignore-state-and-archive-taxonomy.md`](../../archive/plan/todocignore-state-and-archive-taxonomy.md) (Задача 7) целевой каталог `tools/refresh_demo_state.py` переведён с `demo/references/state/` на `demo/state/` (`doc_type: state_doc`, сохранение всей шапки front matter, пересчёт глубины ссылок).
-- 2026-12-06: причина устранена окончательно — второй копии больше нет. По решению Р2 плана [документации кода](../../plan/code-documentation-sdd.md) демо стало единственным источником истины: файлы `docs/state/*` удалены (в `docs/` осталась карта `README.md`), `tools/refresh_demo_state.py`, `tests/unit/test_refresh_demo_state.py`, `tools/render_cli_reference.py` и `docs/state/cli.md` удалены; справочник команд генерирует `tools/gen_code_docs.py` в `references/cli/`. Проба `tools/bug_acceptance.py` bug-refresh-demo-state-broken проверяет отсутствие инструмента и копий.
+- 2026-12-06: причина устранена окончательно — второй копии больше нет. По решению Р2 плана [документации кода](../../archive/plan/code-documentation-sdd.md) демо стало единственным источником истины: файлы `docs/state/*` удалены (в `docs/` осталась карта `README.md`), `tools/refresh_demo_state.py`, `tests/unit/test_refresh_demo_state.py`, `tools/render_cli_reference.py` и `docs/state/cli.md` удалены; справочник команд генерирует `tools/gen_code_docs.py` в `references/cli/`. Проба `tools/bug_acceptance.py` bug-refresh-demo-state-broken проверяет отсутствие инструмента и копий.

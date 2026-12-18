@@ -7,6 +7,15 @@
   "description": "Откат файла к ревизии. Без --apply — только план (review-first).",
   "kind": "mutate",
   "window": true,
+  "positionals": [
+    {
+      "name": "REV",
+      "label": "REV",
+      "type": "text",
+      "required": false,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--path",
@@ -36,8 +45,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,
@@ -63,8 +72,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--expected-hash",
+      "label": "expected-hash",
       "type": "text",
       "required": false,
       "default": null,

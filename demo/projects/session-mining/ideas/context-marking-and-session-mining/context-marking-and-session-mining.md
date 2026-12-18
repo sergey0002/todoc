@@ -3,12 +3,12 @@ id: "doc:projects/session-mining/ideas/context-marking-and-session-mining/contex
 title: "Идея: независимая маркировка контекста и майнинг сессий (session-mining) для поиска тупиковых шагов агентов"
 doc_type: idea
 lang: ru
-status: planned
-status_basis: "приступай к реализации по итогу протестируй"
+status: done
+status_basis: "закрывай"
 tags: [ideas, idea, сессии, маркировка, скилы, токены, тупики]
 related: ["[[projects/todoc/archive/ideas/action-logging]]", "[[doc:agent-state-idea]]", "[[doc:skills-engine-idea]]"]
 created: 2026-11-28
-updated: 2026-12-08
+updated: 2026-12-16
 ---
 
 # Идея: независимая маркировка контекста и майнинг сессий (session-mining) для поиска тупиковых шагов агентов

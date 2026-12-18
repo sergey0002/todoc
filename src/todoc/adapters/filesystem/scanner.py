@@ -14,7 +14,8 @@ from todoc.adapters.filesystem.ignore import (
 )
 from todoc.errors import IncompleteError
 
-HARD_EXCLUDE_DIRS = {".todoc", ".git", "__pycache__", "node_modules", ".obsidian", ".venv", "venv", "tmp_kb_skills_audit"}
+HARD_EXCLUDE_DIRS = {".todoc", ".git", ".skill-manager", "__pycache__", "node_modules", ".obsidian", ".venv",
+                     "venv", "tmp_kb_skills_audit"}
 
 FORMAT_BY_SUFFIX: dict[str, str] = {
     ".md": "markdown",

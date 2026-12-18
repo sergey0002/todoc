@@ -8,6 +8,7 @@
   "description": "List current document metadata. Filter with --attr-NAME 'value1|value2'.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--doc-type",
@@ -19,8 +20,8 @@
       "choices_from": "types.doc_type"
     },
     {
-      "name": "--doc-type.",
-      "label": "doc-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -120,7 +121,7 @@
     {
       "name": "--filter-fields",
       "label": "filter-fields",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -204,9 +205,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "50; 1<=x<=1000",
+      "default": "50",
       "choices": null,
       "choices_from": null
     },
@@ -222,7 +223,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -231,7 +232,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

@@ -1,12 +1,12 @@
 ---
-id: "doc:projects/todoc/ideas/toggleable-rules.md"
+id: "doc:projects/todoc/archive/ideas/toggleable-rules.md"
 title: "Идея: отключаемые правила харнеса (doc_type rules, переключатель enable/disable и скрытие отключённых в выборках без --include-disabled)"
 doc_type: idea
 lang: ru
-status: planned
-status_basis: "создай планы подготовь их аудит подготовь их к реализации"
+status: done
+status_basis: "закрывай ложи в архив"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-17
 tags: [ideas, idea, rules, harness, skills, flows, cli, правила]
 related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-state-dir]]", "[[unified-tags-and-tag-graph]]", "[[sqlite-storage-drivers]]", "[[entity-catalog]]"]
 ---
@@ -21,7 +21,7 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
 ## Переформулировка (решение 4 плана skill-manager, 2026-12-01)
 
 Владелец правил сменился: по решению 4 плана
-[skill-manager](../../skill-manager/archive/plan/skill-manager.md) формат правил, их включение и
+[skill-manager](../../../skill-manager/archive/plan/skill-manager.md) формат правил, их включение и
 выключение и проекция в харнесы — в пакете skill-manager, а todoc своего
 типа `doc_type: rules` не вводит и читает правила через адаптер
 `application/skills.py`, как скилы. Из исходной формулировки ниже это
@@ -67,7 +67,7 @@ related: ["[[skills-engine]]", "[[typed-tree-projection]]", "[[type-naming-and-s
    - `rules` — *инварианты и ограничения* («какие правила соблюдать при работе в корне или домене»).
 2. **Включение/выключение — метаданное состояния (`enabled: bool`), а не переименование файла.** Поле `enabled: true | false` во front matter `.md` (и в JSON-записи `flow`) по умолчанию равно `true`. Переключение `enable` / `disable` не меняет `id` и `path` документа, поэтому ни одна ссылка в базе не бьётся. Существующий мьют папки `!<folder>` у скилов продолжает поддерживаться и в индексе сводится к тому же единому признаку `enabled = false`.
 3. **Fail-safe по умолчанию для агента: выключенное невидимо без спецфлага.** В обычном рабочем цикле агент вызывает поиск, `tree` или выборку правил домена и получает **только включённые (`enabled: true`)** правила, флоу и скилы — не тратя токены на отключённые инструкции и случайно не применяя устаревшие/экспериментальные правила.
-4. **Разведение с предметным `entity_type: rule`.** Имя нового типа файла и папки — **`rules`** (`1` слово в строгом соответствии со стандартом [`type-naming-and-state-dir`](../archive/ideas/type-naming-and-state-dir.md)), чтобы не конфликтовать с JSON-записями предметных бизнес-правил `entity_type: rule`.
+4. **Разведение с предметным `entity_type: rule`.** Имя нового типа файла и папки — **`rules`** (`1` слово в строгом соответствии со стандартом [`type-naming-and-state-dir`](type-naming-and-state-dir.md)), чтобы не конфликтовать с JSON-записями предметных бизнес-правил `entity_type: rule`.
 
 ## Предложение
 
@@ -123,7 +123,7 @@ todoc docs disable --root KB --id doc:flows/checkout-v1.md
 todoc records disable --root KB --id flow:checkout-v1
 ```
 
-- Команды `enable` / `disable` атомарно обновляют `enabled: true|false` во front matter или JSON-записи, бампят `updated`, пишут событие в историю и за `O(1)` (`~2–3 мс` в `index.sqlite`, см. [`sqlite-storage-drivers`](sqlite-storage-drivers.md)) обновляют колонку `enabled` в индексе.
+- Команды `enable` / `disable` атомарно обновляют `enabled: true|false` во front matter или JSON-записи, бампят `updated`, пишут событие в историю и за `O(1)` (`~2–3 мс` в `index.sqlite`, см. [`sqlite-storage-drivers`](../../ideas/sqlite-storage-drivers.md)) обновляют колонку `enabled` в индексе.
 
 ### 3. Поведение всех выборок и поиска CLI (`--include-disabled` / `--disabled-only`)
 
@@ -138,7 +138,7 @@ todoc records disable --root KB --id flow:checkout-v1
 
 ### 4. Совместная работа с `todoc tree` в харнесе домена
 
-В связке с [`todoc tree`](../archive/ideas/typed-tree-projection.md) агент при старте задачи в папке проекта `projects/shop/checkout` может одной командой собрать все **активные** правила вдоль ветки папок или внутри поддерева:
+В связке с [`todoc tree`](typed-tree-projection.md) агент при старте задачи в папке проекта `projects/shop/checkout` может одной командой собрать все **активные** правила вдоль ветки папок или внутри поддерева:
 
 ```bash
 todoc tree --root KB --lineage-for projects/shop/checkout --doc-type "rules"
@@ -166,14 +166,19 @@ todoc tree --root KB --within projects/shop --doc-type "rules|flow_doc|skill"
 
 ## Связанные документы
 
-- [Идея: движок скилов (`skills-engine`) и мьют скилов](../archive/ideas/skills-engine.md)
-- [Идея: `todoc tree` — типизированная проекция дерева в CLI](../archive/ideas/typed-tree-projection.md)
-- [Идея: стандарт именования типов (`snake_case`) и тип папки `state`](../archive/ideas/type-naming-and-state-dir.md)
-- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](../archive/ideas/unified-tags-and-tag-graph.md)
-- [Идея: переключаемые драйверы хранения (`index.sqlite` и `history.sqlite`)](sqlite-storage-drivers.md)
-- [Идея: справочник сущностей и витрины `flow`](../archive/ideas/entity-catalog.md)
+- [Идея: движок скилов (`skills-engine`) и мьют скилов](skills-engine.md)
+- [Идея: `todoc tree` — типизированная проекция дерева в CLI](typed-tree-projection.md)
+- [Идея: стандарт именования типов (`snake_case`) и тип папки `state`](type-naming-and-state-dir.md)
+- [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](unified-tags-and-tag-graph.md)
+- [Идея: переключаемые драйверы хранения (`index.sqlite` и `history.sqlite`)](../../ideas/sqlite-storage-drivers.md)
+- [Идея: справочник сущностей и витрины `flow`](entity-catalog.md)
 
 ## Связь с выпущенным CLI
 
-Оглавление скилов поддерживает mute. Включение и отключение правил харнеса остаётся открытым.
-[Результаты выпуска](../reports/unified-cli-release.md).
+Оглавление скилов поддерживает mute. Единое скрытие выключенного реализовано планом
+[toggleable-rules-implementation](../plan/toggleable-rules-implementation.md): `docs search|list|tree`,
+`tree`, `skills tree`, `records list|query` и `flows tree` скрывают выключенное по умолчанию
+(`!`-путь, `enabled: false` папки, глобальный профиль skill-manager, `toggle_field` записи), показывают
+с `--include-disabled`/`--disabled-only` и помечают прямое чтение; `relations` помечает выключенные
+вершины без изменения рёбер. Включение и отключение правил харнеса остаётся за skill-manager.
+[Результаты выпуска](../../reports/unified-cli-release.md).

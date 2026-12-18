@@ -8,6 +8,7 @@
   "description": "События очереди: переходы (semantic) и прочие записи её файла (sync, move).",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -30,7 +31,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

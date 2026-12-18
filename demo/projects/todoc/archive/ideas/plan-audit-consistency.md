@@ -1,11 +1,12 @@
 ---
-id: doc:projects/todoc/ideas/plan-audit-consistency.md
+id: "doc:projects/todoc/archive/ideas/plan-audit-consistency.md"
 title: "Аудит плана против связанных и реализованных планов: derived_from в графе, здоровье ссылок и команда plan audit"
 doc_type: idea
 lang: ru
 created: 2026-12-05
-updated: 2026-12-09
-status: planned
+updated: 2026-12-17
+status: done
+status_basis: "делай — закрыть план plan-audit-implementation и перенести в архив (2026-12-17)"
 tags: [ideas, plan, audit, relations, graph, staleness, cli]
 related: ["[[related-search-implementation]]", "[[bmad-wave-planning-skills]]", "[[overview-tags-reanchor]]", "[[agent-contract]]"]
 ---
@@ -15,7 +16,7 @@ related: ["[[related-search-implementation]]", "[[bmad-wave-planning-skills]]", 
 - Тип: `idea`
 - Создан: 2026-12-05
 - Идентификатор: `doc:ideas/plan-audit-consistency.md`
-- Статус: идея (не перешла в план)
+- Статус: реализована (fm done, 2026-12-17 — [план](../plan/plan-audit-implementation.md) исполнен и закрыт)
 
 ## Суть
 

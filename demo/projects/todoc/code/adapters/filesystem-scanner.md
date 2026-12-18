@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.filesystem.scanner"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-16
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-scanner.json#/facts@sha256:4f53de00cdd56c83aa804cb067cc4d5c817b5542a318931cb47a2633ab0e344c"]
+derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-scanner.json#/facts@sha256:4f0ba5b88f26557301a779100122ad872352d4c3e5e8130a842b816383834cf9"]
 ---
 
 # Модуль `todoc.adapters.filesystem.scanner`
@@ -36,7 +36,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-scanner.
 ## Инварианты
 
 - Обход отсортирован — одинаковое дерево даёт одинаковый порядок.
-- Hard-excludes и проверка вложенности применяются до классификации.
+- Hard-excludes (включая служебную папку `.skill-manager` с профилем) и проверка вложенности применяются до классификации.
 - `atomic_write` публикует файл целиком (временный файл + замена), опционально требуя отсутствия цели.
 
 ## Подводные камни

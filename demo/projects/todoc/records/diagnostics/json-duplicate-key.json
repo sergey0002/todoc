@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-json-duplicate-key",
+  "entity_type": "diagnostic_code",
+  "title": "json.duplicate_key",
+  "program": "todoc",
+  "facts": {
+    "code": "json.duplicate_key",
+    "family": "json",
+    "hint": "В JSON-объекте повторяется ключ: оставьте один — иначе значение неоднозначно.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/formats/jsonfmt.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В JSON-файле повторяется ключ объекта.",
+  "fix": "Удалите или объедините повторяющийся ключ, оставив одно значение.",
+  "relations": []
+}

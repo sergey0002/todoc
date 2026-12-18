@@ -5,12 +5,12 @@
   "title": "tests/cli/test_disabled_selection.py",
   "facts": {
     "path": "tests/cli/test_disabled_selection.py",
-    "test_count": 13,
+    "test_count": 21,
     "imports_internal": [
       "code_module:todoc-cli",
       "code_module:todoc-config"
     ],
-    "sha256": "sha256:fef19824ce1d4d05678a9ff90990a93073064ed538e2ce5e63e4fc4f36fa7900"
+    "sha256": "sha256:6f9b675ef8b2c092b6890d76f0916ee4eec7fca1ab3049c1c042084687d2e43c"
   },
   "relations": [
     {

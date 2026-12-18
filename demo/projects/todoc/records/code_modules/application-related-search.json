@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/related_search.py",
-    "loc": 233,
-    "sha256": "sha256:349e02800c979c9356d4e09541e9ab7ad0001e2da4a7e7500ccb050b0aebe1f1",
+    "loc": 294,
+    "sha256": "sha256:8b907e7abf053c0f2906b08ec8784e0caa9bf03bc2054cc6a0daf86622641ce4",
     "public_symbols": [
       "Graph",
       "Traversal",

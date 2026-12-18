@@ -4,11 +4,11 @@ title: "Модуль todoc.output.envelope"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-16
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "output"]
-derived_from: ["projects/todoc/records/code_modules/output-envelope.json#/facts@sha256:6d2c5c0e59194cbb81fd7a19a67a27b41cc7c21395044d4f8cf5f97df18e8655"]
+derived_from: ["projects/todoc/records/code_modules/output-envelope.json#/facts@sha256:0dc1232c898b9d55b3d1931a107a16312193795e5cc852586d04bae41c19f3ca"]
 ---
 
 # Модуль `todoc.output.envelope`

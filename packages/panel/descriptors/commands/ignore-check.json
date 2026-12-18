@@ -8,11 +8,20 @@
   "description": "Проверить, какие пути исключены каскадом .todocignore или системными",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "PATHS",
+      "label": "PATHS",
+      "type": "text",
+      "required": false,
+      "multiple": true
+    }
+  ],
   "options": [
     {
       "name": "--stdin",
       "label": "stdin",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

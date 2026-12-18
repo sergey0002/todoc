@@ -8,6 +8,7 @@
   "description": "Оглавление агентных флоу: что делает каждый и когда применять (по пути).",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--within",
@@ -57,9 +58,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "100; 0<=x<=1000",
+      "default": "100",
       "choices": null,
       "choices_from": null
     },
@@ -75,7 +76,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -84,7 +85,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

@@ -8,6 +8,7 @@
   "description": "Browse directed typed relations and source mentions.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--from",
@@ -28,8 +29,8 @@
       "choices_from": "types.entity_type"
     },
     {
-      "name": "--entity-type.",
-      "label": "entity-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -39,7 +40,7 @@
     {
       "name": "--depth",
       "label": "depth",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -48,7 +49,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

@@ -8,6 +8,7 @@
   "description": "List dataset-scoped session variables.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--prefix",
@@ -39,7 +40,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

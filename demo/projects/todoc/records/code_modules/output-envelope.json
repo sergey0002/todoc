@@ -27,7 +27,8 @@
       "tests/unit/test_coverage_extra.py",
       "tests/unit/test_release_contracts.py",
       "tests/unit/test_scope_next_actions.py",
-      "tests/unit/test_sync.py"
+      "tests/unit/test_sync.py",
+      "tests/unit/test_visibility.py"
     ],
     "docstring": "JSON envelope {schema_version, ok, data, diagnostics, next_actions}."
   },

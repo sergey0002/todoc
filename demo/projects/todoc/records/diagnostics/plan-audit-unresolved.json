@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-audit-unresolved",
+  "entity_type": "diagnostic_code",
+  "title": "plan.audit_unresolved",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.audit_unresolved",
+    "family": "plan",
+    "hint": "В окрестности плана есть битая или неоднозначная ссылка derived_from/related/covers. Разберите её через relations search --from <план> --scope all или поправьте ссылку в источнике.",
+    "skills": [
+      "process/todoc-plan"
+    ],
+    "docs": [
+      "doc:state-records"
+    ],
+    "emitted_in": [
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "В окрестности плана найдена ссылка derived_from/related/covers, которую не удалось разрешить однозначно.",
+  "fix": "Разберите ссылку через relations search --from <план> --scope all (поле unresolved с кандидатами) и исправьте источник вручную.",
+  "relations": []
+}

@@ -154,5 +154,5 @@ def test_plan_report_markdown_table_warning_and_help(tmp_path, monkeypatch):
     portfolio = CliRunner().invoke(cli, ["plan", "portfolio", "--root", str(root)])
     assert portfolio.exit_code == 0
     assert set(json.loads(portfolio.stdout)["data"]["result"]) == {
-        "types", "counts", "items", "coverage", "file_collisions",
+        "types", "counts", "items", "coverage", "file_collisions", "done_collisions",
         "wave_cards_lint", "ready_waves"}

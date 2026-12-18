@@ -8,6 +8,7 @@
   "description": "Bind ideas to a plan: covers, derived_from anchors and optional idea status",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--plan",
@@ -67,15 +68,6 @@
       "name": "--if-hash",
       "label": "if-hash",
       "type": "text",
-      "required": false,
-      "default": null,
-      "choices": null,
-      "choices_from": null
-    },
-    {
-      "name": "--apply).",
-      "label": "apply).",
-      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

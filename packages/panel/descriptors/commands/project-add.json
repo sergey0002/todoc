@@ -8,6 +8,15 @@
   "description": "Добавить проекты в окно, не меняя фокус (пустой фокус получает первый).",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "SLUGS",
+      "label": "SLUGS",
+      "type": "text",
+      "required": true,
+      "multiple": true
+    }
+  ],
   "options": [
     {
       "name": "--preview",

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "record_id": "code_module:todoc-application-plan-audit",
+  "entity_type": "code_module",
+  "title": "src/todoc/application/plan_audit.py",
+  "layer": "application",
+  "facts": {
+    "path": "src/todoc/application/plan_audit.py",
+    "loc": 164,
+    "sha256": "sha256:6c563f526b85c5aa5f715a38efc81e2131b5f8261bea35d5f3912a6d45a86304",
+    "public_symbols": [
+      "build_plan_audit"
+    ],
+    "imports_internal": [
+      "code_module:todoc-application-portfolio",
+      "code_module:todoc-application-related-search",
+      "code_module:todoc-errors",
+      "code_module:todoc-typing-system-descriptors"
+    ],
+    "test_files": [
+      "tests/unit/test_plan_audit.py"
+    ],
+    "docstring": "One read-only audit of a plan and everything related (plan plan-audit-consistency)."
+  },
+  "responsibility": "Read-only аудит плана: граф связанных планов/идей/задач и бизнес-узлов, участки контрактных секций, коллизии файлов с открытыми и реализованными планами, история supersedes, битые ссылки и stale-якоря; ничего не пишет и не меняет статусы.",
+  "invariants": [
+    "Функции чистые: граф строится из снимка индекса, тексты и stale-диагностики передаёт CLI.",
+    "Роли связей выводятся из направленного ребра: derived_from → source/dependent, covers → covered_idea, implements → implementer/implemented, related → sibling.",
+    "Фаза записи берётся из собственного словаря RECORD_PHASES, а не из status_phases документа; неизвестный статус — unknown.",
+    "Ссылка на устаревшую версию — предупреждение plan.audit_superseded_dependency, не ошибка."
+  ],
+  "gotchas": [
+    "Зеркало records/documents/*.json сливается с md по source_path; derived_from разрешается по алиасам графа и кладёт нерезолвимые цели в unresolved.",
+    "История business.history — только рёбра supersedes, у которых хотя бы один конец в окрестности плана; sections сопоставляет нумерованные заголовки контрактных секций."
+  ],
+  "relations": [
+    {
+      "type_id": "implements",
+      "target": {
+        "kind": "record",
+        "id": "capability:todoc-search-read"
+      }
+    }
+  ]
+}

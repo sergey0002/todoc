@@ -8,12 +8,13 @@
   "description": "Создать дескриптор нового типа (строго snake_case, preview по умолчанию).",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--kind",
       "label": "kind",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": [
         "dir_type",
@@ -27,7 +28,7 @@
       "name": "--id",
       "label": "id",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null

@@ -4,7 +4,7 @@ title: "Ориентация агента в коде и продукте"
 doc_type: roadmap
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-16
 status: "active"
 tags: ["roadmap", "waves", "bmad", "code-map", "state", "glossary", "processes"]
 related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[architecture-spine]]"]
@@ -410,7 +410,7 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - `[[cli-guidance-profiles-en]]` — английский профиль подсказок; отдельная идея. Шов: каждая волна добавляет подсказку к новому коду в том же коммите ([[architecture-spine#ad-diagnostic-families|AD-9]]), английский профиль позже переводит их без перестройки.
 - `[[toggleable-rules]]` — покрыта своим планом `[[toggleable-rules-implementation]]` (идёт); здесь только зависимость волны 4 от его задачи 5.
 - Веб-панель — свой план `[[web-panel-php-js-over-cli]]`; новые поля только добавляются.
-- План `[[code-documentation-sdd]]` — его открытые пункты поглощены: очередь 14 спек → волна 7, «проба на реальном PR» → волна 14; закрыть его можно только по фразе владельца.
+- План `[[code-documentation-sdd]]` — открытые пункты поглощены и на 2026-12-16 уже выполнены в нём самом (81/81: 26 спек и 128 требований `active`, очередь ревью закрыта, `coverage` = 0, проба на PR #218); закрыть его можно только по фразе владельца.
 - Карта кода пакетов `skill-manager` и `session-mining` — отдельные проекты, своими планами после todoc ([[agent-friendly-product-spec#p-separate-projects|П8]]).
 - Описание каждой внутренней функции отдельным шагом процесса — покрыта публичной функцией-владельцем (вне скоупа плана, §2).
 - Эмбеддинги, трассировка вызовов во время работы, генерация требований, `INDEX.md` — вне скоупа плана (§2).
@@ -451,3 +451,5 @@ related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[ar
 - Хребет: [[architecture-spine]] ([[architecture-spine#ad-generator-writes-facts|AD-1]]…[[architecture-spine#ad-task-context-document|AD-26]]).
 - Соседние планы: [[toggleable-rules-implementation]], [[web-panel-php-js-over-cli]], [[code-documentation-sdd]].
 - Отложенные идеи: [[bitemporal-clocks]], [[sqlite-storage-drivers]], [[cli-guidance-profiles-en]].
+
+- 2026-12-16 — аудит плана `[[agent-friendly-product-spec]]` (отчёт [agent-friendly-product-spec-audit-2026-12-16](../audits/agent-friendly-product-spec-audit-2026-12-16.md)): цифры и объём обновлены; задача 13 согласована с `context --for`; в задаче 18 появился незакрытый шаг замера в Kilo (критерий 16), поэтому волна 19 остаётся `active`; пересечения с `plan-audit-implementation`, `plan-report-command` и `toggleable-rules-implementation` зафиксированы.

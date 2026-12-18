@@ -8,5 +8,14 @@
   "description": "Применимость дельт к живому состоянию: цель, якорь, base_hash, структура",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "CHANGE_ID",
+      "label": "CHANGE_ID",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": []
 }

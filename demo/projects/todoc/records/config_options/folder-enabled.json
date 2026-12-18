@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "record_id": "config_option:todoc-folder-enabled",
+  "entity_type": "config_option",
+  "title": "enabled (folder)",
+  "scope": "folder",
+  "facts": {
+    "name": "enabled",
+    "read_in": [
+      "src/todoc/application/agent_flows.py",
+      "src/todoc/application/folder_config.py",
+      "src/todoc/application/modules.py",
+      "src/todoc/cli.py"
+    ]
+  },
+  "default": "true",
+  "effect": "false в .config.json папки (включая раздел vault и паспорт проекта) скрывает папку и всё её содержимое в выборках todoc; не-boolean даёт folder.config.bad_type (конфиг fail-open не применяется).",
+  "relations": []
+}

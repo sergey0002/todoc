@@ -8,5 +8,14 @@
   "description": "Прочитать переменную стейта (value: null — не установлена).",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "KEY",
+      "label": "KEY",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": []
 }

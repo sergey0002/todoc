@@ -4,7 +4,7 @@ title: "Система ориентации агента в коде и прод
 doc_type: plan
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-17
 status: "active"
 status_basis: "Создан по запросу владельца (2026-12-07): «сделаем полноценный ресёрч… и подготовим план по новым форматам файлов и связей». Редакция 2 — по ответам на П1–П7 («какой к чертям генератор», П3/П4 — да, «одинаково для всех, полное покрытие», «нет, у нас же cli есть»; state — только реализованное; добавить типы папок research и audit). Редакция 3 — «давай полноценную систему, идеальную для агента, чтобы он отлично по коду ориентировался: форматы спец и прочее». Редакция 4 — «в заметки неподтверждённые переходят, notes — это новый тип папки и файла»; план приведён к скилу todoc-plan (идея, derived_from, covers). Удаление exports/ решено владельцем («Удалить файлы и тип»). Редакция 5 — тип note и «1 да используй план как идею». Утверждён владельцем 2026-12-07: «да да» (маршрут Full Portfolio, хребет architecture-spine)"
 tags: ["plan", "sdd", "spec", "code-map", "state", "notes", "traceability", "agent-docs"]
@@ -17,9 +17,11 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 
 **Спека:** `doc:projects/todoc/ideas/agent-code-orientation.md` ([идея](../ideas/agent-code-orientation.md)).
 **Хребет:** [architecture-spine](../architecture/architecture-spine.md) ([[architecture-spine#ad-generator-writes-facts|AD-1]]…[[architecture-spine#ad-planning-from-graph|AD-20]]) — выше этого плана; где §4.5.1 и §4.6 расходятся с [[architecture-spine#ad-edge-stored-once|AD-3]]/[[architecture-spine#ad-endpoints-extension|AD-4]] (направление рёбер, ключ `endpoints`), действует хребет.
-**Поглощает** открытые пункты плана [code-documentation-sdd](code-documentation-sdd.md): очередь и ревью
-14 спек (его задача 13) и DoD «coverage = 0», «проба на реальном PR». Закрыть тот план можно
-только по фразе владельца (скил `todoc-transitions`).
+**Было поглощено** открытые пункты плана [code-documentation-sdd](../archive/plan/code-documentation-sdd.md) (очередь и ревью
+14 спек, DoD «coverage = 0», «проба на реальном PR»). На 2026-12-16 они уже выполнены в самом
+`code-documentation-sdd`: 81/81 чекбоксов, 26 спек и 128 требований `active`, очередь ревью закрыта,
+`coverage` = 0 по трём проектам, проба на PR #218 пройдена; его статус `active` — только до фразы
+владельца о закрытии (скил `todoc-transitions`).
 
 > **Исполнителю (агенту):** план самодостаточен. Основание —
 > [ресёрч](../.research/agent-friendly-product-spec-formats.md) (§4, §4.1) и документы самого
@@ -43,17 +45,17 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 - проверен: факт — генератором фактов кода (`--check`), смысл — ручной сверкой с кодом и
   аудитом.
 
-Что уже есть и на что система опирается (проверено 2026-12-07):
+Что уже есть и на что система опирается (проверено 2026-12-07; цифры и статусы сверены с кодом 2026-12-16):
 
 | Есть | Сколько (todoc / skill-manager / session-mining) | Чего не хватает |
 |---|---|---|
-| `code_module`: путь, слой, LOC, sha, публичные имена, внутренние импорты, тест-файлы + ручные `responsibility`/`invariants`/`gotchas` | 93 / 30 / 21; у двух пакетов ручные поля пусты (51) | сигнатур и вида символа, обратных импортов, внешних импортов, ссылок на владельца-capability |
-| `cli_command`: argv, параметры, эффект + ручной `purpose` | 108 / 23 / 13; у пакетов `purpose` пуст (36) | обработчика и вызываемых функций приложения, кодов, которые команда выдаёт, тестов, которые её вызывают |
-| `diagnostic_code`: код, `emitted_in` по файлам + ручные `cause`/`fix` | 387 / 66 / 32; у пакетов `cause`/`fix` пусты (98) | функции, которая выдаёт код |
+| `code_module`: путь, слой, LOC, sha, публичные имена, внутренние импорты, тест-файлы + ручные `responsibility`/`invariants`/`gotchas` | 99 / 30 / 21; ручные поля заполнены во всех трёх проектах (0 пустых `responsibility`) | сигнатур и вида символа, обратных импортов, внешних импортов, ссылок на владельца-capability |
+| `cli_command`: argv, параметры, эффект + ручной `purpose` | 111 / 23 / 13; `purpose` заполнен во всех трёх проектах (0 пустых) | обработчика и вызываемых функций приложения, кодов, которые команда выдаёт, тестов, которые её вызывают |
+| `diagnostic_code`: код, `emitted_in` по файлам + ручные `cause`/`fix` | 413 / 66 / 32; `cause`/`fix` заполнены во всех трёх проектах (0 пустых) | функции, которая выдаёт код |
 | `config_option`: имя, `read_in` | 37 / 1 / 1; `effect` пуст у всех (39) | смысла настройки |
-| `test_suite`: путь, число тестов, импорты | 160 / 20 / 9; без `verifies` — 80 / 20 / 9 | имён тестов, маркеров требований, вызываемых команд |
-| `capability` + `spec_doc` + `requirement` | 14 спек `draft`, 71 требование `proposed`; у пакетов нет | сверки с кодом (пример расхождения — §4.11), владения файлами |
-| `module_doc` (вид записи, генерируется) | 93 / 30 / 21 | — |
+| `test_suite`: путь, число тестов, импорты | 194 / 20 / 9; без `verifies` — 79 / 20 / 9 | имён тестов, маркеров требований, вызываемых команд |
+| `capability` + `spec_doc` + `requirement` | 26 спек `active`, 128 требований `active`; у пакетов нет | сверки с кодом (пример расхождения — §4.11), владения файлами |
+| `module_doc` (вид записи, генерируется) | 99 / 30 / 21 | — |
 | Слои архитектуры | только проза (`architecture/system-architecture.md`, `state/02`) | машинных правил импорта |
 | Навигация CLI | `tree`, `docs search/read`, `records read/query`, `relations tree`, `explain-path` | фильтров рёбер по типу и направлению, входа по пути файла |
 
@@ -240,7 +242,7 @@ related: ["[[agent-friendly-product-spec-formats]]", "[[code-documentation-sdd]]
 Решения В1, В2 и В4 подтверждены владельцем 2026-12-07.
 
 **Маршрут по скилу `todoc-plan`.** Идея одна, но со сквозными развилками: поля fm (`verified`,
-`relations:`, `claim`), имена типов (`audit`, `note`, связи v2), флаги CLI (`--edge-type`,
+`relations:`, `claim`), имена типов (`audits`, `note`, связи v2), флаги CLI (`--edge-type`,
 `--from-path`), правила валидатора. По скилу это маршрут `Full Portfolio`:
 1. `bmad-architecture-spine` — решения AD-n из §4;
 2. `bmad-slice-roadmap` — волны из задач §5;
@@ -973,7 +975,7 @@ relations:
 `move-folderize-001` в [спеке](../specs/move-folderize/spec.md) говорит «применять только с
 `--apply --if-plan-hash`». В коде (`docs_move`) канонический флаг — `--if-hash`, а
 `--if-plan-hash` помечен `deprecated`. Ещё пример: заголовок `state/03-cli-reference` говорит
-«27 команд», а листовых команд 108. Эти расхождения — довод за ручную сверку (П2).
+«27 команд», а листовых команд 111. Эти расхождения — довод за ручную сверку (П2).
 
 ### 4.13. Процессы системы (П11, П12)
 
@@ -1057,7 +1059,7 @@ relations:
 - Где ответ: `steps[].outcomes`, `steps[].writes`, `results`
 - Вызов CLI: `records read --id process:… --fields steps.outcomes,steps.writes,results` †
 
-**Объём.** Оценка до сверки: ~108 сценариев команд (многие — один-два шага плюс ссылка на
+**Объём.** Оценка до сверки: ~111 сценариев команд (многие — один-два шага плюс ссылка на
 механизм), ~10 механизмов, 11 жизненных циклов, ~5 скриптов, сценарии SDK — порядка 130–150
 записей. Пишутся руками по коду (П2), по одной capability за коммит, через `work_queue`.
 
@@ -1110,7 +1112,7 @@ When to Use / Procedure / Pitfalls / Verification, пишутся по скил�
 | Флоу `agent_flow` | маршрут: шаги, развилки, когда спросить человека, чем проверить выход; инструкция шага — 1–3 предложения | «классифицируй документ → докажи по коду → запиши в тип» |
 | Скил | подробная методика шага и спорные случаи | `code-docs-describe`, `code-docs-processes` |
 | Бланк и инструкции типа | поля, разделы, откуда брать факты, запрещённые заглушки, самопроверка (`types prompt <тип> --op create`) | `spec_doc`, `requirement`, `system_process`, `term`, `note` |
-| Очередь `work_queue` | конкретный прогон: список документов или процессов, исполнитель, статус, ошибки, продолжение в новой сессии (скил `queue-builder`) | «38 документов todoc к разбору», «108 сценариев команд» |
+| Очередь `work_queue` | конкретный прогон: список документов или процессов, исполнитель, статус, ошибки, продолжение в новой сессии (скил `queue-builder`) | «38 документов todoc к разбору», «111 сценариев команд» |
 | Ключ `flows` у типа | открыв или создавая запись типа, агент получает предложение пройти флоу (`flows.available`) | `system_process` → описание процесса кода |
 
 **Где лежат: флоу и его скилы — одной папкой.** Папка флоу — раздел хранилища скилов `core`:
@@ -1367,29 +1369,26 @@ projects/core/harness/skills/docs/glossary-term/   glossary-term.json
 Из термина одним вызовом видны процессы, записи и документы, которые его используют; из процесса
 или документа — его термины. В разделе глоссария эти связи печатает генератор.
 
-**Что сейчас — расхождения с замыслом `core`:**
-1. `todoc/state/14-glossary.md` — страница-таблица на 35 терминов и «Сокращения», написана руками;
-   27 терминов есть только здесь, сослаться на них нельзя;
-2. `core/glossary/*.md` — 10 отдельных страниц, по одной на термин (место верное, форма — нет);
-3. их 10 записей лежат в другом проекте — `todoc/records/terms/` — и без префикса проекта в id
-   (`term:write-plan`); 8 из них есть и в таблице п. 1 — определения в двух местах.
+**Что сейчас — расхождения с замыслом `core` (сверено 2026-12-16):**
+1. `core/glossary/*.md` — 53 отдельные страницы терминов (место верное, форма — нет);
+2. 53 записи лежат в `todoc/records/terms/` в старой форме — без префикса проекта в id
+   (`term:write-plan`) и без общего `glossary.md` проекта;
+3. ручной таблицы `state/14-glossary.md` в датасете уже нет.
 
 Конституция (`todoc/plan/constitution.md`) расхождением не считается: это конституция продукта todoc
 (миссия, требования FR/NFR, принципы), а не общие правила всех проектов, — её место в `todoc`.
 
 **Что делает план (задача 8):**
-- 10 существующих терминов — уровень `core` (все видны пользователю CLI): записи переезжают в
-  `core/glossary/terms/`, id `term:<slug>` → `term:core-<slug>`, все ссылки (`uses_term`, `[[term:…]]`,
-  `relations`) переписываются; `validate` = 0 подтверждает, что битых ссылок нет;
-- 27 терминов таблицы и сокращения → записи по правилу уровня (`core/glossary/terms/` или
-  `todoc/glossary/terms/`); сокращения — `term_type: concept`, сокращение в `aliases`; у всех записей —
-  `code_names` (у терминов `core` — если понятие видно в коде todoc), `verified`, `part_of`, где есть
-  иерархия;
+- 53 существующие записи сверить и разнести по правилу уровня (`core/glossary/terms/` или
+  `todoc/glossary/terms/`), id получает префикс проекта (`term:core-<slug>`), все ссылки (`uses_term`,
+  `[[term:…]]`, `relations`) переписываются; `validate` = 0 подтверждает, что битых ссылок нет;
+- недостающие термины и сокращения → записи по правилу уровня; сокращения — `term_type: concept`,
+  сокращение в `aliases`; у всех записей — `code_names` (у терминов `core` — если понятие видно в коде
+  todoc), `verified`, `part_of`, где есть иерархия;
 - `gen_code_docs.py glossary --project <P>` собирает `core/glossary/glossary.md` и
   `todoc/glossary/glossary.md`;
-- таблица `state/14-glossary.md` и 10 страниц `core/glossary/*.md` — в архив, ссылки на них
-  переписываются на глоссарий проекта или на `[[term:…]]`; папка `todoc/records/terms/` пустеет и
-  удаляется;
+- старые 53 страницы `core/glossary/*.md` — в архив, ссылки на них переписываются на глоссарий проекта
+  или на `[[term:…]]`; папка `todoc/records/terms/` пустеет и удаляется;
 - потребители: шаги процессов — `steps[].terms` (П14); требования, модули, capability — `uses_term`;
   документы `state`, спеки, howto, скилы — `[[term:…]]` при первом употреблении термина в разделе.
 
@@ -1447,7 +1446,7 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 | # | Что | Поверхность CLI | Как устроено |
 |---|---|---|---|
 | У1 | Сводка «где я и что дальше» | `status --project P` (новые разделы, бюджет `--budget`) | собирается из готового: краткая сводка `check`, обзор и этапы `plan portfolio`, курсор `flow.active` из стейта, открытые очереди, `change list`; плюс прогресс записей `task` по планам (У5) и готовность (У3), открытые баги и заметки, `stale`; `next_actions` — argv следующего шага каждого незакрытого элемента |
-| У2 | Всё для задачи одним вызовом | `context --task <task-id> \| --plan <id> \| --requirement <id> \| --path <файл> \| --wave N`, `--budget` (расширение существующей `context --change`) | ранжированные разделы в пределах бюджета: запись задачи и её шаги, требования из `covers` (текст текущего `rev`), домен и модули из `files` и `targets` (`responsibility`, `invariants`, `gotchas`), команды, решения ADR по `decided_by` требований (показываются, не проверяются), статьи конституции, термины, процессы, баги (`affected_by`), заметки, устаревшие документы, argv `pytest` (Q9); усечение — с `truncated` и `next_cursor` |
+| У2 | Всё для задачи одним вызовом | `context --for <id> [--purpose] [--budget]` (есть с волны 19; волна 15 расширяет выдачу по таблице У2 и при необходимости добавляет `--wave N`) | ранжированные разделы в пределах бюджета: запись задачи и её шаги, требования из `covers` (текст текущего `rev`), домен и модули из `files` и `targets` (`responsibility`, `invariants`, `gotchas`), команды, решения ADR по `decided_by` требований (показываются, не проверяются), статьи конституции, термины, процессы, баги (`affected_by`), заметки, устаревшие документы, argv `pytest` (Q9); усечение — с `truncated` и `next_cursor` |
 | У3 | Цепочка артефактов с готовностью | ключ `artifacts` в описателе типа: `requires` (тип, связь), `next` (скил или флоу); `status --plan <id>` | цепочка `idea` → `plan` → хребет → `roadmap` → план волны → `change` → `state` объявлена в типах, а не в скилах; ответ — что готово, чего нет и чем сделать следующий шаг; проверка `artifact.requires_missing` при переходе статуса |
 | У4 | Пометка «нужно уточнить» | разметка `[УТОЧНИТЬ: вопрос]` (синоним `[NEEDS CLARIFICATION: …]`) в тексте Markdown и в `description` записей `task` | разбор Markdown (`adapters/formats/markdown.py`; пометки в блоках кода и во встроенном коде — примеры, не считаются) выдаёт пометки с координатами, кэш разбора — новая версия; `clarify.open`: ошибка у плана `in_progress`, спеки `active` и задачи `in_progress`, иначе предупреждение; ответ вшивается на место пометки (скил `todoc-capture`); вопрос, переживший план, — в `note` |
 | У5 | Задачи плана — отдельные записи в папке плана | тип `task` v2 в `plan/<slug>/tasks/` (план разворачивается `todoc folderize` при первой задаче); `records create/edit/status`; пакет задач — одним сохранённым пакетом (`--save-plan` → `plan apply`) | §4.17.1: id `task:<P>-<план>-<N>`, поля `order`, `parallel`, `files{create,modify,test}`, `steps[{title,done}]`, `status`, `stage`; принадлежность плану — ребро `part_of` → документ плана (П21) и место в его `tasks/`, рёбра `covers` → требование и домен, `blocked_by` → задача; список задач — `records list --entity-type task --within plan/<slug>`, все задачи с группировкой по планам — `tree --entity-type task` (уже есть) и `records list --entity-type task --group-by plan` (новое; в тексте плана списка нет); `planning.task_misplaced` (задача плана-папки лежит вне его `tasks/`), `planning.plan_not_folder` (у плана-файла есть задачи); прогресс = закрытые шаги и задачи |
@@ -1461,7 +1460,7 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 | Улучшение | На что опирается в коде | Что добавляется |
 |---|---|---|
 | У1 сводка | `check` (краткая сводка), `plan portfolio` (фазы, этапы, пересечения файлов), стейт `flow.active`, чтение очередей, `change list` | раздел `status --project` и сборка из этих источников |
-| У2 контекст | `application/context.py` (бюджет, порядок «структура → текст», усечение) | источники `task`, план, требование, путь; данные — из индекса связей (волна 4) |
+| У2 контекст | `application/context_pack.py` и `context.py` (бюджет, порядок «структура → текст», усечение; `context --for <id>` с волны 19) | расширение выдачи по видам объектов (план, задача, требование, путь, этап) из индекса связей (волна 4) |
 | У3 цепочка | `status_phases` и `covers` в описателях, `plan bind`, `types prompt --op create` (аналог `instructions` OpenSpec) | ключ `artifacts.requires/next`, проверка `artifact.requires_missing` |
 | У4 пометки | разбор Markdown с координатами и областями кода, кэш разбора | пометки в `MarkdownDoc`, версия кэша, `clarify.open` |
 | У5 задачи | тип `task` и тип папки `tasks` (по имени папки), `todoc folderize` (план → папка с переписью ссылок и откатом), `records create --path`, `records list/query --within`, `tree --entity-type task` (группирует по папкам), запись = один файл, флоу `task-exec` уже читает запись задачи, `records status`, связи `implements`, `blocked_by`, план §4.6 `covers` | схема `task` v2; правило папки по типу главного файла (`match.main_doc_type`) → `plan_folder`; ребро `part_of` на документ плана (§4.6.1), поле `plan` по ребру, `records list --group-by plan`, `records create --plan` (ребро + место), проверки совпадения места и ребра, перенос записи (`docs move` понимает только Markdown); проверки `planning.task_misplaced`, `planning.plan_not_folder` |
@@ -1555,7 +1554,7 @@ OpenSpec (`interop export` знает только `dmn|asl|rasa`), «analyze = 
 Дай всё, что нужно для задачи T
 
 - Где ответ: контекст У2
-- Вызов CLI: `context --task task:P-<план>-<N> --budget 6000`
+- Вызов CLI: `context --for task:P-<план>-<N> --budget 6000`
 
 ##### Q23. Готов ли план к реализации? {#q-plan-ready}
 
@@ -1982,7 +1981,7 @@ subject <id>` (совпадение с элементом списка пров�
 | Файл | Изменение | Задача |
 |---|---|---|
 | `src/todoc/cli.py` (`interop export`); `doc_types/export/`; `projects/*/exports/` | stdout по умолчанию; удалить | 0 |
-| `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `dir_types/*`, `rules/*` | `allowed_doc_types`, типы `audit` и `notes`, полноценный `doc_type: note` (`doc_types/note/`), зарезервированные `ideas`/`audits`/`notes`, описания | 1 |
+| `src/todoc/typing_system/descriptors.py`, `src/todoc/config.py`, `dir_types/*`, `rules/*` | `allowed_doc_types`, типы `audits` и `notes`, полноценный `doc_type: note` (`doc_types/note/`), зарезервированные `ideas`/`audits`/`notes`, описания | 1 |
 | `tools/gen_code_docs.py` (`modules`, `commands`, `diagnostics`, `config`, `tests`) | факты v2 (§4.4) | 2 |
 | `entity_types/{code_module,cli_command,diagnostic_code,config_option,test_suite}/schema.json` | поля фактов v2, ручные `extension`, `verified` | 2, 4 |
 | `relation_types/*/type.json`, индексатор связей (`src/todoc/application/…relations…`) | связи v2, `fact_source`, рёбра из fm, обратные | 3 |
@@ -2007,7 +2006,18 @@ subject <id>` (совпадение с элементом списка пров�
 | `projects/core/harness/skills/process/{todoc-plan,todoc-execute,todoc-transitions}/`, `bmad-wave-plan`, скил `todoc-navigate` (Q21–Q24) | формат задач, сверка с конституцией, путь планирования | 13–15 |
 | `projects/todoc/{user,references}/**` → `projects/core/{user,references}/`; `projects/todoc/dev/howto/`; `src/todoc/data/book/` (встроенная копия), манифест поставки, `tools/build_book.py`, `pyproject.toml`; встроенный слой `core` в индексе и чтении; `validator.py` (`book.internal_reference`, `book.overridden`, `book.builtin_readonly`); `tools/gen_code_docs.py` (витрины → `core/references/`) | две книги (§4.18) | 16 |
 | `projects/core/harness/skills/docs/usage-book/{usage-book-sync.json,usage-page.json,usage-write/,usage-verify/}`; тип связи `relation_types/documented_in/`; поле `user_doc` у `cli_command` и `config_option`; `tools/gen_code_docs.py coverage` (покрытие по связям, `config_without_user_doc`); `tests/docs/test_doc_examples.py` (книга `projects/core/user/`, `--root KB`); `validator.py` (`book.example_missing`); флоу `doc-sync` и узел `route` у `doc-intake-one` зовут `usage-page` | свой флоу и скилы книги использования, общие факты (П23) | 16 |
-| `doc_types/task_context/` (схема `subject`, `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`; бланк v2, промпты), `dir_types/contexts/`, зарезервированное имя `contexts`; `src/todoc/application/context.py` и `cli.py` (`context --for --purpose --write`); `validator.py` (`context.*`); `ru.json`; флоу `projects/core/harness/skills/process/context/context-pack.json`, скилы `context-gather`, `context-write`, `context-verify`; роль `context-manager`; флоу `team-task` (узел `context` → подфлоу) | контекст-пакет (§4.20) | 18 |
+| `doc_types/task_context/` (схема `subject`, `purpose`, `prepared_by`, `prepared_for`, `budget`, `as_of`; бланк v2, промпты), `dir_types/contexts/`, зарезервированное имя `contexts`; `src/todoc/application/context_pack.py` (черновик и запись) и `context.py`; `cli.py` (`context --for --purpose --write`); `validator.py` (`context.*`); `ru.json`; флоу `projects/core/harness/skills/process/context/context-pack.json`, скилы `context-gather`, `context-write`, `context-verify`; роль `context-manager`; флоу `team-task` (узел `context` → подфлоу) | контекст-пакет (§4.20) | 18 |
+
+**Сверка с кодом 2026-12-16.** Волны 1–2 и задачи 1–8 волны 18 реализованы; волна 19 реализована,
+кроме замера в Kilo (критерий 16). Фактические файлы новых волн, не попавшие в строки выше:
+`src/todoc/application/planning.py`, `folderize.py`, `agent_flows.py`, `context_pack.py`;
+`tools/gen_kilo_agents.py`, `.kilo/agents/*.md`, `projects/core/harness/agents/*.md`; типы
+`plan_folder`, `agents`, `contexts`, `task_context`, `agent_role`, `note`, `audit_report`, `explanation`;
+поля схемы `task` v2 (`plan`, `context`, `plan_section`, `agent`, `files`, `steps`) и `task_context` v2.
+Пересекающиеся активные планы: `plan-audit-implementation` (`plan audit` пока нет, 0/38; меняет
+`portfolio.py`) и `plan-report-command` (реализация `plan report` в `portfolio.py`/`cli.py` в рабочем
+дереве, 12/15); `toggleable-rules-implementation`, задача 5 — до волны 4 (9/23);
+`code-documentation-sdd` — 81/81, его пункты уже выполнены, закрытие по фразе владельца.
 
 ## 5. Задачи
 
@@ -2130,11 +2140,11 @@ subject <id>` (совпадение с элементом списка пров�
       `doc-intake-one` разведены по виду источника.
 - [ ] Пилот: один реальный документ todoc по `doc-intake-one` с замером — доля размещённых утверждений
       (цель 100%), расхождения повторной проверки, проверка вопросом (цель 100%); итог — в журнале.
-- [ ] Домены (§4.5.4): `domain_kind` и `part_of` у 14 capability и `todoc-platform` по коду; связи `part_of`
+- [ ] Домены (§4.5.4): `domain_kind` и `part_of` у всех capability (сейчас 26) и `todoc-platform` по коду; связи `part_of`
       (расширить `endpoints` на `capability`, [[architecture-spine#ad-endpoints-extension|AD-4]]), `realizes` (новая, `capability` → `bounded_context`),
       вычисляемое `uses_domain`; проверки `architecture.domain_inversion`, `capability.domain_invalid`.
-- [ ] `targets` и `entry_points` у 14 capability и новой `todoc-platform` (`errors`, `service`,
-      `composition`, `output`, `config`, `sdk` — по сверке). Каждый из 93 модулей и каждая из 108
+- [ ] `targets` и `entry_points` у всех capability (сейчас 26) и новой `todoc-platform` (`errors`, `service`,
+      `composition`, `output`, `config`, `sdk` — по сверке). Каждый из 99 модулей и каждая из 111
       команд — ровно у одного владельца.
 - [ ] `layers.json` todoc по фактическим импортам; нарушения — починить или оформить исключением с
       ADR.
@@ -2176,7 +2186,7 @@ subject <id>` (совпадение с элементом списка пров�
       содержание поглощено разбираемыми планами — дубль проверяется по ссылке плана на идею; идея без
       плана идёт в ту же очередь) и 12 записей задач (статусы, знаний нет). Журнал —
       `audits/docs-intake-<дата>-archive-plans.md`.
-- [ ] Решения — одно место (П18): 10 записей `decision` todoc сверить с 14 ADR (недостающее дописать в
+- [ ] Решения — одно место (П18): 10 записей `decision` todoc сверить с 20 ADR (недостающее дописать в
       ADR), записи — в архив, ссылки — на ADR. Тип `decision` в реестре остаётся (им пользуются
       бенчмарк и тесты как примером записи); бенчмарк `records list --type decision` перепроверить.
 - [ ] Якоря `derived_from` у всего под `state`; включить M10 и проверки задачи 4. `stale` = 0.
@@ -2187,13 +2197,13 @@ subject <id>` (совпадение с элементом списка пров�
 - [ ] Регистрация маркера `req`. Неизвестный id или неверный `rev` роняет сбор тестов
       (`conftest.py` читает записи `requirement`).
 - [ ] Маркеры руками: тест, названный доказательством в аудите, получает маркер. Модуль тестов
-      целиком — `pytestmark`. 160 файлов `test_suite` todoc.
+      целиком — `pytestmark`. 194 файла `test_suite` todoc.
 - [ ] Удалить старые рёбра `verifies` на уровне файла и тексты `acceptance`. Включить M5 и M8.
       Гейт, коммит.
 
 ### Задача 8. Смысловой слой todoc до полноты (M3, M4, M6, M7, M9, M12)
 
-- [ ] `effect` у 37 настроек. `extension` и `verified` у 93 модулей (проверить существующие
+- [ ] `effect` у 37 настроек. `extension` и `verified` у 99 модулей (проверить существующие
       `responsibility`/`invariants`/`gotchas` по коду). `examples` у команд, которые нужны
       рецептам Q14.
 - [ ] Команды без теста-вызова и модули без требования: дописать требования (руками, по коду) или
@@ -2202,12 +2212,12 @@ subject <id>` (совпадение с элементом списка пров�
       добавить команду, код диагностики, настройку, тип, модуль, изменить требование. Примеры проходят
       doctest-харнесс.
 - [ ] Первым шагом глоссария — флоу `glossary-term` (§4.16), привязка `flows` у `term`.
-- [ ] Глоссарий (§4.15), два уровня: 10 записей `todoc/records/terms/` → `core/glossary/terms/`, id
-      `term:core-<slug>`, ссылки переписаны; 27 терминов таблицы и сокращения → записи по правилу уровня
-      (`code_names`, `verified`, `part_of`); `gen_code_docs.py glossary` собирает `core/glossary/glossary.md`
-      и `todoc/glossary/glossary.md`; таблица и 10 страниц `core/glossary/*.md` — в архив, ссылки
-      переписаны; `uses_term` у требований, модулей, capability; `[[term:…]]` в документах `state`,
-      спеках и скилах.
+- [ ] Глоссарий (§4.15), два уровня: 53 записи `todoc/records/terms/` сверить и разнести по уровню
+      (`core/glossary/terms/` или `todoc/glossary/terms/`) с префиксом id `<проект>-`; недостающие термины
+      и сокращения — записями по правилу уровня (`code_names`, `verified`, `part_of`);
+      `gen_code_docs.py glossary` собирает `core/glossary/glossary.md` и `todoc/glossary/glossary.md`;
+      старые 53 страницы `core/glossary/*.md` — в архив, ссылки переписаны, `todoc/records/terms/` удалена;
+      `uses_term` у требований, модулей, capability; `[[term:…]]` в документах `state`, спеках и скилах.
 - [ ] Включить M3, M4, M6, M7, M9, M12, M19 для todoc-уровня данных. Гейт, коммит.
 
 ### Задача 9. ~~skill-manager и session-mining — полная карта~~ — вынесена
@@ -2270,8 +2280,9 @@ subject <id>` (совпадение с элементом списка пров�
       `change`; проверка `artifact.requires_missing` при переходе статуса; тесты.
 - [ ] `status --project P [--plan <id>] [--budget]`: разделы §4.17 У1 и готовность У3, `next_actions`;
       поля только добавляются (панель).
-- [ ] `context --plan/--task/--requirement/--path/--wave` по графу с бюджетом (У2); тест на усечение
-      с `next_cursor`.
+- [ ] Расширить `context --for <id>` (есть с волны 19) разделами §4.17 У2 по графу и бюджету:
+      требования из `covers`, домен и модули, команды, ADR, конституция, термины, процессы, баги, заметки,
+      `stale`, argv `pytest`; при необходимости `--wave`; тест на усечение с `next_cursor`.
 - [ ] Рецепты Q21, Q22 в `todoc-navigate`; эталоны в бенчмарк. Гейт, коммит.
 
 ### Задача 14. Пометки, задачи-записи, проверки до и после, действия на переходах (У4–У8, волна 16)
@@ -2331,13 +2342,16 @@ subject <id>` (совпадение с элементом списка пров�
 - [ ] Книга использования без внутренностей кода: правка рецептов (`--root KB` вместо `--root demo`,
       без путей `src/`, `tools/`), `book.internal_reference` = 0.
 - [ ] Doctest-харнесс читает `projects/core/user/`, `--root KB` указывает на копию демо; связь `documented_in`
-      и поле `user_doc`; связи у 108 команд и 37 настроек (по существующим страницам; недостающие страницы —
+      и поле `user_doc`; связи у 111 команд и 37 настроек (по существующим страницам; недостающие страницы —
       `check`, `relations search`, `tree`, `types guide` и непокрытые настройки — по `usage-page`); в `coverage`
       справочник не засчитывается.
 - [ ] Ссылки в `AGENTS.md`, `README.md`, `HOME.md` проектов на новые места. Гейт (+ `build_book.py
       --check`), коммит.
 
 ### Задача 17. Задача командой: роли, контекст задачи, конфиг Kilo (П25, волна 18)
+
+> Детальный план — [subagent-team-task](subagent-team-task.md) (на 2026-12-16: 27/32, задачи 1–8
+> реализованы, остались пилот и закрытие; чекбоксы ниже закрываются его задачей 10).
 
 - [ ] Тип папки `plan_folder` и правило `match.main_doc_type` (папка — папка плана по главному файлу);
       `allowed_doc_types` по §4.19; тип папки `agents` с `agent_role`.
@@ -2365,6 +2379,8 @@ subject <id>` (совпадение с элементом списка пров�
 - [x] Флоу `context-pack`, скилы `context-gather`, `context-write` (из `task-context`), `context-verify` по
       `superpowers/writing-skills`; узел `context` флоу `team-task` → подфлоу; роль `context-manager`.
 - [x] Q28 в бенчмарке; пилот трёх пакетов, отчёт `audits/context-pack-pilot.md`. Гейт, коммит.
+- [ ] Замер в Kilo (владелец, вместе с пилотом задачи 9 волны 18): расход токенов и дочитывания умной
+      модели с пакетом и без него, критерий 16. Без него волна 19 остаётся `active` в дорожной карте.
 
 ## 6. Definition of Done
 
@@ -2378,7 +2394,7 @@ subject <id>` (совпадение с элементом списка пров�
 
 | Риск | Митигация |
 |---|---|
-| Объём ручной работы: 71 требование, 19 документов и сверка ручных полей todoc (пакеты вынесены, П8) | одна capability или одна группа записей за коммит; аудит — журнал прогресса; задачи 6–8 ведутся через `work_queue` между сессиями |
+| Объём ручной работы: 128 требований, документы state/ и сверка ручных полей todoc (пакеты вынесены, П8) | одна capability или одна группа записей за коммит; аудит — журнал прогресса; задачи 6–8 ведутся через `work_queue` между сессиями |
 | Полнота `error` блокирует работу | правила включаются по одному, только при 0 нарушений во всех проектах с картой кода (П9); до этого — отчёт `coverage` |
 | Факты шумят в диффах | имена вместо строк (§4.1, п. 3); сигнатуры меняются только при реальной смене API |
 | Эвристика `tests[].commands` пропускает вызовы | совпадение только с известными путями команд; пропуск ловит M4 (`map.command_untested`) — тогда агент добавляет маркер или тест |
@@ -2583,3 +2599,16 @@ subject <id>` (совпадение с элементом списка пров�
   и без него не измерены — нужен прогон в Kilo (владелец, вместе с пилотом задачи 9 волны 18). Попутно: правило
   демо `flows-by-front-matter` — записи `agent_flow` в папках скилов (§4.16) видны как `record`, а не `unknown`
   (падал `test_demo_todocignore` с волны разбора документации).
+
+- `2026-12-16` — **аудит плана против кода и активных планов**; отчёт — [agent-friendly-product-spec-audit-2026-12-16](../audits/agent-friendly-product-spec-audit-2026-12-16.md).
+  Сверено: `validate` 0, linkcheck 0 битых, 92 изменения в рабочем дереве. Обновлены факты и объём:
+  99 модулей, 111 команд, 194 набора тестов, 413 кодов диагностик, 26 спек и 128 требований `active`,
+  20 ADR, 53 записи терминов; ручные поля пакетов заполнены. Пункты `code-documentation-sdd` (26 спек,
+  очередь ревью, `coverage` = 0, проба PR #218) уже выполнены — план остаётся `active` до фразы владельца.
+  Задача 13 согласована с реализованным `context --for <id>` (волна 19); отдельные флаги `--plan/--task/--wave`
+  не вводятся. Задача 18: добавлен незакрытый шаг замера в Kilo — критерий 16 без него не подтверждён.
+  §4.12 дополнена фактическими модулями волн 18–19 (`planning.py`, `context_pack.py`, `gen_kilo_agents.py`,
+  `.kilo/agents`, `plan_folder`/`agents`/`contexts`), `audit` исправлен на `audits`; зафиксированы пересечения
+  с `plan-audit-implementation` (0/38, `plan audit` ещё нет), `plan-report-command` (`plan report` в рабочем
+  дереве, 12/15) и зависимость волны 4 от задачи 5 `toggleable-rules-implementation`. §4.15 обновлена под
+  фактические 53 записи `todoc/records/terms/` и отсутствие `state/14-glossary.md`.

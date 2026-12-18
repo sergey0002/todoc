@@ -4,7 +4,7 @@ title: README демо-датасета todoc
 doc_type: demo_readme
 lang: ru
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [demo-readme, датасета, readme]
 ---
 
@@ -100,7 +100,7 @@ TODOC_PROJECT=shop-demo todoc change show --root demo change:pilot-profil-dokume
 
 Документация проекта живёт **здесь**, а не в `docs/` репозитория: 2026-12-06 каталоги
 `docs/state/`, `docs/plan/`, `docs/archive/`, `docs/guides/` и прочие перенесены в проект
-(решение Р2 плана [документации кода](plan/code-documentation-sdd.md), карта переноса — его §4.6),
+(решение Р2 плана [документации кода](archive/plan/code-documentation-sdd.md), карта переноса — его §4.6),
 а `docs/README.md` оставлен картой-указателем. Поле `repo_source` во front matter хранит прежний
 путь файла (provenance). Справочники `references/` и записи кода генерирует
 `tools/gen_code_docs.py` — руками их не правят.

@@ -8,6 +8,7 @@
   "description": "List records with optional filters.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--entity-type",
@@ -19,8 +20,8 @@
       "choices_from": "types.entity_type"
     },
     {
-      "name": "--entity-type.",
-      "label": "entity-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -79,7 +80,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -160,7 +161,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -169,7 +170,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

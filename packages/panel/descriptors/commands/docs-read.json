@@ -8,6 +8,7 @@
   "description": "Bounded projection read (section/pointer/columns).",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -84,7 +85,7 @@
     {
       "name": "--budget",
       "label": "budget",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

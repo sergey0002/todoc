@@ -18,6 +18,7 @@
       "src/todoc/application/folderize.py",
       "src/todoc/application/interop.py",
       "src/todoc/application/migrate.py",
+      "src/todoc/application/plan_audit.py",
       "src/todoc/application/planning.py",
       "src/todoc/application/portfolio.py",
       "src/todoc/application/project_admin.py",

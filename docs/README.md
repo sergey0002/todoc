@@ -2,7 +2,7 @@
 
 Документация `todoc` живёт **в демо-датасете** и ведётся самим `todoc`: каждый документ имеет
 тип, front matter и проверяется `validate`. Здесь, в `docs/`, только эта карта (решение Р2 плана
-[документации кода](../demo/projects/todoc/plan/code-documentation-sdd.md)). Прежние файлы
+[документации кода](../demo/projects/todoc/archive/plan/code-documentation-sdd.md)). Прежние файлы
 `docs/` перенесены в демо 2026-12-06; у импортированных документов поле `repo_source`
 хранит старый путь.
 

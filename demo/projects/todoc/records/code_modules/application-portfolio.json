@@ -6,14 +6,15 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/portfolio.py",
-    "loc": 409,
-    "sha256": "sha256:8e566241607985697ceb6428e76ef3611c3e33d6fe086a27142a03460617ce8c",
+    "loc": 428,
+    "sha256": "sha256:50c9f4d98eadb0b9ef9e0131dea63f11f793e149c190e858524bc6104e46782d",
     "public_symbols": [
       "build_plan_report",
       "build_portfolio",
       "coverage_is_empty",
       "plan_report_candidates",
       "progress_of",
+      "touched_files",
       "wave_candidates",
       "wave_cards_failing",
       "wave_report"

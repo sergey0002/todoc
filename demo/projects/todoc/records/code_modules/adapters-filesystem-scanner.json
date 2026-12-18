@@ -6,8 +6,8 @@
   "layer": "adapters",
   "facts": {
     "path": "src/todoc/adapters/filesystem/scanner.py",
-    "loc": 197,
-    "sha256": "sha256:176f0ba600268c0182b9767bd9a0560cd892b4caeaafb456c55d9f301da63347",
+    "loc": 198,
+    "sha256": "sha256:9125fc73c91c7b0b2dbea4d5e3e4680b919eed5038cdc2fdc316dc7137488b0c",
     "public_symbols": [
       "ScannedFile",
       "ScannedFolder",

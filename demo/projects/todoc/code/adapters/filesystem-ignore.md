@@ -4,11 +4,11 @@ title: "Модуль todoc.adapters.filesystem.ignore"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-16
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "adapters"]
-derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-ignore.json#/facts@sha256:0f00572faccf38e489b11fa5c8efcba8f5f1184eb94d50753e47ea9c7496e075"]
+derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-ignore.json#/facts@sha256:7132ff85e17e5f4c2e5a8af683ff05c7e1c91cc5d2e1ea37e8557dad83170f98"]
 ---
 
 # Модуль `todoc.adapters.filesystem.ignore`
@@ -37,7 +37,7 @@ derived_from: ["projects/todoc/records/code_modules/adapters-filesystem-ignore.j
 ## Подводные камни
 
 - Нечитаемый `.todocignore` даёт `ignore.unreadable`, а не молчаливое игнорирование правил.
-- Служебные hard-excludes (`.todoc`, `.git`) применяются сканером до этих правил.
+- Служебные hard-excludes (`.todoc`, `.git`, `.skill-manager`) применяются сканером до этих правил.
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

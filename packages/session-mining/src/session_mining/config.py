@@ -19,7 +19,7 @@ DEFAULTS: dict[str, Any] = {
     "verify_patterns": ["pytest", "unittest", "npm test", "make test", "cargo test", "go test", "validate", "check",
                         "check-config", "linkcheck", "mypy", "ruff", "git diff", "cat", "diff", "test", "ls"],
     "mutating_patterns": [">", "tee ", "mv ", "cp ", "rm ", "mkdir ", "touch ", "sed -i", "git commit",
-                          "git add", "git push", "git merge", "--apply", "pip install", "npm install"],
+                          "git add", "git push", "git merge", "git update-ref", "--apply", "pip install", "npm install"],
     "orientation_patterns": ["--help", "-h", "types list", "tree", "help"],
     "detectors": {
         "blind_retry": {"window": 2},

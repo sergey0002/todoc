@@ -13,6 +13,28 @@
       ],
       "kind": "read",
       "window": true
+    },
+    {
+      "op": "search",
+      "argv": [
+        "docs",
+        "search"
+      ],
+      "kind": "read",
+      "window": true
+    },
+    {
+      "op": "catalog",
+      "argv": [
+        "docs",
+        "list",
+        "--origin",
+        "document",
+        "--limit",
+        "1000"
+      ],
+      "kind": "read",
+      "window": true
     }
   ],
   "params": [

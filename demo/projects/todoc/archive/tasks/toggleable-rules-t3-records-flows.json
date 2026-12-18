@@ -4,7 +4,7 @@
   "entity_type": "task",
   "title": "Задача 3: выключенные записи и флоу — toggle_field, records list|query|read, flows tree|step",
   "source": "user",
-  "status": "open",
+  "status": "done",
   "created": "2026-12-03",
   "description": "План plan/toggleable-rules-implementation.md, раздел 5, Задача 3. Полевой прогон флоу agent_flow:dev-lifecycle (выбор пользователя «Следующая задача выключаемых правил»).",
   "origin": {
@@ -19,5 +19,6 @@
       }
     }
   ],
-  "stage": "verified"
+  "stage": "verified",
+  "status_basis": "закрывай ложи в архив"
 }

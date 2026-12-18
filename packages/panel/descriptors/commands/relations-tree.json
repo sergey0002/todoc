@@ -8,6 +8,7 @@
   "description": "Return a page of relation traversal with ancestor context.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--from",
@@ -28,8 +29,8 @@
       "choices_from": "types.entity_type"
     },
     {
-      "name": "--entity-type.",
-      "label": "entity-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -39,18 +40,18 @@
     {
       "name": "--depth",
       "label": "depth",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "1; 0<=x<=100",
+      "default": "1",
       "choices": null,
       "choices_from": null
     },
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "100; 1<=x<=1000",
+      "default": "100",
       "choices": null,
       "choices_from": null
     },

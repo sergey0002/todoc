@@ -5,7 +5,7 @@
 import { execCommand, resultOf } from '../api.js';
 import { Accordion } from '../engine/accordion.js';
 import { setSelection } from '../selection.js';
-import { renderDiagnostics } from './common.js';
+import { renderDiagnostics, setHostChildCount } from './common.js';
 
 export default async function flowsView(host) {
   const box = document.createElement('div');
@@ -26,12 +26,18 @@ export default async function flowsView(host) {
     box.append(note);
     return;
   }
-  new Accordion(box, items.map((flow) => ({
-    id: flow.record_id ?? flow.id,
-    title: flow.title ?? flow.record_id,
-    badge: flow.entity_type === 'agent_flow' ? 'flow' : '',
-    load: () => mountFlow(flow),
-  })), { multiple: false });
+  new Accordion(box, items.map((flow) => {
+    const data = flow.data && typeof flow.data === 'object' ? flow.data : {};
+    const title = flow.title ?? data.title ?? flow.record_id ?? flow.id;
+    return {
+      id: flow.record_id ?? flow.id,
+      title,
+      childCount: undefined,
+      canHave: false,
+      load: () => mountFlow(flow),
+    };
+  }), { multiple: false });
+  setHostChildCount(host, items.length);
 }
 
 /** Содержимое флоу: мета + шаг (flows step). Клик по записи — выбор сущности
@@ -44,7 +50,8 @@ async function mountFlow(flow) {
   open.className = 'btn';
   open.textContent = 'Открыть запись флоу в Обзоре';
   open.addEventListener('click', () => {
-    setSelection({ kind: 'record', id: flow.record_id ?? flow.id, title: flow.title ?? flow.record_id });
+    const data = flow.data && typeof flow.data === 'object' ? flow.data : {};
+    setSelection({ kind: 'record', id: flow.record_id ?? flow.id, title: flow.title ?? data.title ?? flow.record_id });
   });
   box.append(open);
   const stepBox = document.createElement('div');
@@ -63,16 +70,23 @@ async function mountFlow(flow) {
   const head = document.createElement('div');
   head.className = 'flows-view__step';
   const title = document.createElement('strong');
-  title.textContent = String(result.node?.title ?? result.node?.id ?? result.node ?? 'шаг');
+  title.textContent = String(result.node?.prompt ?? result.node?.title ?? result.node?.id ?? result.node ?? 'шаг');
   head.append(title);
-  const skill = result.skill?.name ?? result.skill;
+  if (result.node?.id) {
+    const nodeLine = document.createElement('div');
+    nodeLine.className = 'muted';
+    nodeLine.textContent = `шаг: ${result.node.id}${result.node.type ? ` (${result.node.type})` : ''}${result.node.mode ? ` · ${result.node.mode}` : ''}`;
+    head.append(nodeLine);
+  }
+  const skillRaw = result.node?.skill ?? result.skill;
+  const skill = typeof skillRaw === 'object' && skillRaw !== null ? skillRaw.name ?? skillRaw.id ?? JSON.stringify(skillRaw) : skillRaw;
   if (skill) {
     const skillLine = document.createElement('div');
     skillLine.className = 'muted';
     skillLine.textContent = `скил шага: ${skill}`;
     head.append(skillLine);
   }
-  const check = result.check;
+  const check = result.node?.check ?? result.check;
   if (check) {
     const checkLine = document.createElement('div');
     checkLine.className = 'muted';

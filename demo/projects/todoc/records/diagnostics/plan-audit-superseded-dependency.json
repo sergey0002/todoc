@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-audit-superseded-dependency",
+  "entity_type": "diagnostic_code",
+  "title": "plan.audit_superseded_dependency",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.audit_superseded_dependency",
+    "family": "plan",
+    "hint": "План опирается на устаревшую версию правила/решения/спеки (superseded|rejected|archived|reverted|deprecated). Прочитайте запись и цепочку supersedes, затем обновите ссылку в плане или осознанно оставьте миграцию.",
+    "skills": [
+      "process/todoc-plan"
+    ],
+    "docs": [
+      "doc:state-records"
+    ],
+    "emitted_in": [
+      "src/todoc/application/plan_audit.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "План связан с узлом (правилом, решением, спекой, записью) в статусе superseded|rejected|archived|reverted|deprecated.",
+  "fix": "Прочитайте запись и цепочку supersedes (records read, business.history), обновите ссылку в плане на актуальную версию или осознанно оставьте миграцию; это предупреждение, не ошибка.",
+  "relations": []
+}

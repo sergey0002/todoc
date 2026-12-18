@@ -8,12 +8,13 @@
   "description": "Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--plan-file",
       "label": "plan-file",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null

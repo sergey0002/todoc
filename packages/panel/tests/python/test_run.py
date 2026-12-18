@@ -24,7 +24,7 @@ import run  # noqa: E402  (packages/panel/run.py)
 
 from helpers import make_cli_stub, make_php_stub, stub_env  # noqa: E402
 
-REPO_ROOT = Path("/home/user/todoc")
+REPO_ROOT = PANEL_DIR.parents[1]
 DEMO_ROOT = REPO_ROOT / "demo"
 
 
@@ -619,7 +619,8 @@ class TestSelfcheck(Base):
 
     def test_php_missing(self) -> None:
         cfg = self._cfg(str(self.cli))
-        code, out = self._report(cfg, self.no_external)
+        with mock.patch("shutil.which", return_value=None):
+            code, out = self._report(cfg, self.no_external)
         self.assertEqual(code, 1)
         self.assertIn("php: НЕ НАЙДЕН", out)
         self.assertIn("apt install php-cli", out)

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-path-scope-violation",
+  "entity_type": "diagnostic_code",
+  "title": "path.scope_violation",
+  "program": "todoc",
+  "facts": {
+    "code": "path.scope_violation",
+    "family": "path",
+    "hint": "Область выходит за DATA_ROOT: сузьте путь до папки датасета (или --within внутри проекта).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/policy.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Область выборки выходит за пределы DATA_ROOT.",
+  "fix": "Сузьте --within до папки внутри DATA_ROOT или используйте корректный путь датасета.",
+  "relations": []
+}

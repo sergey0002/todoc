@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-folder-config-bad-type",
+  "entity_type": "diagnostic_code",
+  "title": "folder.config.bad_type",
+  "program": "todoc",
+  "facts": {
+    "code": "folder.config.bad_type",
+    "family": "folder",
+    "hint": "Поле .config.json имеет неверный тип: сверьте типы полей с описанием конфигурации папки и исправьте значение.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/folder_config.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Поле .config.json имеет тип, не предусмотренный схемой конфигурации папки.",
+  "fix": "Исправьте значение поля на ожидаемый тип (или удалите поле).",
+  "relations": []
+}

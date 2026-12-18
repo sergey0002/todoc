@@ -29,7 +29,7 @@ test('CliBridge::run строит argv: root/output в конец, project то�
     $t->covers('Panel\Api\CliBridge', 'Panel\Api\CliBridge::__construct', 'Panel\Api\CliBridge::run',
         'Panel\Api\CliBridge::buildArgv', 'Panel\Api\CliBridge::exec', 'Panel\Api\CliBridge::expectedCommand',
         'Panel\Api\CliBridge::childEnv', 'Panel\Api\CliBridge::cwd', 'Panel\Api\CliBridge::root',
-        'Panel\Api\CliBridge::project', 'Panel\Api\CliBridge::readonly');
+        'Panel\Api\CliBridge::project', 'Panel\Api\CliBridge::readonly', 'Panel\Api\CliBridge::allProjects');
     $bridge = new CliBridge(stubCli(), '/data/root', 'todoc', false, 20);
     $t->ok($bridge->root() === '/data/root', 'акцессор root()');
     $t->ok($bridge->project() === 'todoc', 'акцессор project()');
@@ -39,8 +39,14 @@ test('CliBridge::run строит argv: root/output в конец, project то�
     $t->ok(($withWindow['ok'] ?? null) === true, 'окно: конверт ok');
     $t->ok(($withWindow['data']['meta']['command'] ?? '') === 'docs read', 'окно: meta.command');
     $t->ok(($withWindow['data']['meta']['argv'] ?? []) === [
-        ...stubCli(), 'docs', 'read', '--root', '/data/root', '--output', 'json', '--project', 'todoc',
+        'docs', 'read', '--root', '/data/root', '--output', 'json', '--project', 'todoc',
     ], 'окно: argv с --project в конце');
+    $t->ok($bridge->allProjects() === false, 'allProjects()=false по умолчанию');
+    $all = new CliBridge(stubCli(), '/data/root', '', true, 20, null, true);
+    $allEnv = $all->run(['docs', 'list'], ['window' => true]);
+    $allArgv = $allEnv['data']['meta']['argv'] ?? [];
+    $t->ok($all->allProjects() === true && in_array('--all-projects', $allArgv, true), 'все проекты: --all-projects');
+    $t->ok(!in_array('--project', $allArgv, true), 'все проекты: без --project');
     $t->ok(($withWindow['panel']['window'] ?? null) === true, 'panel.window=true');
 
     $noWindow = $bridge->run(['docs', 'read'], ['window' => false]);
@@ -211,7 +217,8 @@ test('CliBridge: мутация минует кэш и сбрасывает ег
 });
 
 test('CliBridge: mutatePreview→mutateApply — одноразовый токен и файл плана', function (T $t): void {
-    $t->covers('Panel\Api\CliBridge::mutatePreview', 'Panel\Api\CliBridge::mutateApply');
+    $t->covers('Panel\Api\CliBridge::mutatePreview', 'Panel\Api\CliBridge::mutateApply',
+        'Panel\Api\CliBridge::storePending');
     $tmpRoot = tmpDir('panel-root3');
     $cacheDir = tmpDir('panel-cache3');
     @mkdir($tmpRoot . '/.todoc/index', 0777, true);
@@ -234,7 +241,10 @@ test('CliBridge: mutatePreview→mutateApply — одноразовый токе
     $t->throws(fn () => $bridge->mutateApply('mut-nope'), 'panel.token_unknown', 'неизвестный токен');
 
     putenv('STUB_MODE=planapply');
-    $applied = $bridge->mutateApply($token);
+    // Apply приходит отдельным HTTP-запросом (новый CliBridge): токен должен
+    // переживать запрос через файл .cache/mutations, а не память объекта.
+    $bridgeRequest2 = new CliBridge(stubCli(), $tmpRoot, 'todoc', false, 20, new Cache($tmpRoot, $cacheDir));
+    $applied = $bridgeRequest2->mutateApply($token);
     $t->ok(($applied['ok'] ?? null) === true, 'apply ok (план существовал)');
     $t->ok(($applied['data']['meta']['command'] ?? '') === 'plan apply', 'apply идёт через plan apply');
     $t->ok(!is_file($savedPlan), 'файл плана удалён после apply');

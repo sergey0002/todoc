@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-17
+updated: 2026-12-16
 id: doc:state-search-read
 title: "Состояние: поиск и чтение"
 doc_type: state_doc

@@ -8,6 +8,7 @@
   "description": "Preview or apply a structured patch to a typed record.",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",

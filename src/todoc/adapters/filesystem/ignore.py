@@ -10,7 +10,7 @@ from typing import Any
 
 import pathspec
 
-SYSTEM_RESERVED_DIRS: frozenset[str] = frozenset({".todoc", ".git"})
+SYSTEM_RESERVED_DIRS: frozenset[str] = frozenset({".todoc", ".git", ".skill-manager"})
 SYSTEM_CONTROL_FILES: frozenset[str] = frozenset({".todoc.json", ".config.json", ".todocignore"})
 
 DEFAULT_TODOCIGNORE_TEXT = (

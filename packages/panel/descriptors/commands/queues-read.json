@@ -8,6 +8,7 @@
   "description": "Сводка очереди: статус, прогресс, условия завершения, привязки (без попыток",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -39,7 +40,7 @@
     {
       "name": "--budget",
       "label": "budget",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

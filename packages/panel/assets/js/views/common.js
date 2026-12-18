@@ -2,6 +2,7 @@
 
 import { get, execCommand } from '../api.js';
 import { setSelection } from '../selection.js';
+import { childCountBadge, updateChildCount } from '../childCount.js';
 
 /** Диагностики; при переданном конверте — guidance.items (кликабельные скилы/
  *  доки) и next_actions как подсказки без auto-execution (P15, adr-guidance-p15, D16). */
@@ -118,19 +119,44 @@ export function chip(text, className = 'chip') {
   return el;
 }
 
+/** Обновляет единый счётчик дочерних элементов у ближайшего родителя-
+ *  дерева (TreeNode/Accordion) для вида, смонтированного в его теле. */
+export function setHostChildCount(host, count, opts = {}) {
+  const item = host?.closest?.('.tree-node, .accordion__item');
+  if (!item) return;
+  if (item.treeNode) {
+    item.treeNode.setChildCount(count, opts);
+    return;
+  }
+  const head = item.querySelector(':scope > .tree-node__head, :scope > .accordion__head');
+  if (!head) return;
+  let badge = head.querySelector(':scope > .child-count');
+  if (!badge) {
+    badge = childCountBadge({ count, canHave: opts.canHave ?? true, loading: opts.loading ?? false });
+    const extra = head.querySelector(':scope > .tree-node__badge, :scope > .accordion__badge');
+    if (extra) head.insertBefore(badge, extra);
+    else head.append(badge);
+  } else {
+    updateChildCount(badge, { count, canHave: opts.canHave ?? true, loading: opts.loading ?? false });
+  }
+}
+
 /** Read-only причины (D14): readonly-режим, generated:true, work_queue, core без фокуса. */
 export async function readOnlyReasons(entity) {
   const reasons = [];
   const { envelope } = await get('meta');
   const meta = envelope?.data?.result ?? null;
   if (meta?.readonly) reasons.push('панель в read-only режиме');
-  if (entity?.generated === true) {
+  const data = entity?.data && typeof entity.data === 'object' && !Array.isArray(entity.data)
+    ? entity.data
+    : entity;
+  if ((entity?.generated ?? data?.generated) === true) {
     reasons.push('generated: true — файл правится генератором (references/, exports/)');
   }
-  if (entity?.entity_type === 'work_queue' || entity?.doc_type === 'work_queue') {
+  if (data?.entity_type === 'work_queue' || data?.doc_type === 'work_queue' || entity?.doc_type === 'work_queue') {
     reasons.push('work_queue правится только через очереди (queue.semantic_write_required)');
   }
-  if (entity?.project === 'core' && meta?.project !== 'core') {
+  if ((entity?.project ?? data?.project) === 'core' && meta?.project !== 'core') {
     reasons.push('сущность из core, а окно проектов — не core');
   }
   const path = typeof entity?.path === 'string' ? entity.path : '';

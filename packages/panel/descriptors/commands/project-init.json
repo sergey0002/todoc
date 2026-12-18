@@ -8,6 +8,15 @@
   "description": "Создать каркас projects/<slug>/ (.config.json, HOME.md, harness/, ideas/,",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "SLUG",
+      "label": "SLUG",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--title",
@@ -57,7 +66,7 @@
     {
       "name": "--allow-layout-switch",
       "label": "allow-layout-switch",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

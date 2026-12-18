@@ -7,6 +7,7 @@
   "description": "Preview/apply a supported fix (review-first).",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--diagnostic",
@@ -45,8 +46,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

@@ -4,7 +4,7 @@ title: "Архитектурный хребет: система ориентац
 doc_type: architecture_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-17
 tags: ["architecture", "architecture-doc", "spine", "bmad", "code-map", "state", "notes", "relations"]
 related: ["[[agent-code-orientation]]", "[[agent-friendly-product-spec]]", "[[arc42]]"]
 ---
@@ -286,8 +286,8 @@ AD-4 (§4.5.1 и §4.6: `implemented_by` у требования, `source_types`
 ## Связи
 
 - Идея: [agent-code-orientation](../ideas/agent-code-orientation.md).
-- План: [agent-friendly-product-spec](../plan/agent-friendly-product-spec.md); поглощённый план — [code-documentation-sdd](../plan/code-documentation-sdd.md).
+- План: [agent-friendly-product-spec](../plan/agent-friendly-product-spec.md); поглощённый план — [code-documentation-sdd](../archive/plan/code-documentation-sdd.md).
 - Исследование форматов: [agent-friendly-product-spec-formats](../.research/agent-friendly-product-spec-formats.md).
-- Соседние работы: [отключаемые правила](../plan/toggleable-rules-implementation.md), [веб-панель](../plan/web-panel-php-js-over-cli.md), [драйверы хранилища](../ideas/sqlite-storage-drivers.md), [битемпоральные часы](../ideas/bitemporal-clocks.md), [английский профиль подсказок](../ideas/cli-guidance-profiles-en.md).
+- Соседние работы: [отключаемые правила](../archive/plan/toggleable-rules-implementation.md), [веб-панель](../plan/web-panel-php-js-over-cli.md), [драйверы хранилища](../ideas/sqlite-storage-drivers.md), [битемпоральные часы](../ideas/bitemporal-clocks.md), [английский профиль подсказок](../ideas/cli-guidance-profiles-en.md).
 - Архитектура: [arc42](arc42.md), [adr-files-are-truth](../adr/adr-files-are-truth.md), [adr-guidance-p15](../adr/adr-guidance-p15.md), [adr-no-lsp](../adr/adr-no-lsp.md).
 - Следующий шаг: скил `bmad-slice-roadmap` — нарезка волн из задач 0–11.

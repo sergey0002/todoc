@@ -43,7 +43,14 @@ final class Request
             return null;
         }
         $decoded = json_decode($raw, true);
-        return is_array($decoded) ? $decoded : null;
+        if (!is_array($decoded)) {
+            return null;
+        }
+        // Верхнеуровневый JSON-массив ([1,2]) — не объект запроса.
+        if ($decoded !== [] && array_is_list($decoded)) {
+            return null;
+        }
+        return $decoded;
     }
 
     /** @return mixed */

@@ -8,6 +8,7 @@
   "description": "Review-first patch edit (preview default, --apply to write).",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",

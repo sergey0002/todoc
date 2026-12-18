@@ -4,7 +4,7 @@ title: "баг-репорты плохо сливаются при паралл�
 doc_type: bug_report
 lang: ru
 created: 2026-12-07
-updated: 2026-12-10
+updated: 2026-12-17
 legacy_id: "BUG-125"
 status: fixed
 severity: "major"
@@ -150,7 +150,7 @@ BUG-112 как дубликат.
 | BUG-094 | [BUG-116](../bug-plan-apply-saved-preview-no-apply-flag.md) | | |
 
 Почему перенумерованы номера `master`, а не ветки: на номера ветки 086–107 уже
-ссылаются пробы, тесты, план [документации кода](../../plan/code-documentation-sdd.md),
+ссылаются пробы, тесты, план [документации кода](../../archive/plan/code-documentation-sdd.md),
 коммиты и сгенерированные записи; у репортов `master` ссылок — только HOME и два
 соседних репорта. Склеены как дубли: BUG-107 → [BUG-112](../bug-cas-token-differs-docs-status-tags-set.md).
 Транслитерированные слаги `master` заменены короткими английскими (как у остальных

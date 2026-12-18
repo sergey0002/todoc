@@ -4,18 +4,18 @@ title: "Модуль todoc.application.folder_config"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-16
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-folder-config.json#/facts@sha256:749a67b353a8f18e6262a3dc180bbb227a4526114bcfcf76b006acabdba5761f"]
+derived_from: ["projects/todoc/records/code_modules/application-folder-config.json#/facts@sha256:0ed42c21225bf6e881416568b1b907475d264ee1abbb072bbcca9fb9b4512c53"]
 ---
 
 # Модуль `todoc.application.folder_config`
 
 ## Ответственность
 
-Самоописание папок `.config.json`: загрузка, проверка, кросс-папочные коллизии псевдонимов и скоринг папок по запросу.
+Самоописание папок `.config.json`: загрузка, проверка (включая `enabled: false` для скрытия папки), кросс-папочные коллизии псевдонимов и скоринг папок по запросу.
 
 Файл `src/todoc/application/folder_config.py` (строк кода: 331), слой `application`.
 
@@ -40,6 +40,7 @@ derived_from: ["projects/todoc/records/code_modules/application-folder-config.js
 ## Подводные камни
 
 - Неизвестное поле — `folder.config.unknown_field`; повтор псевдонима в разных папках — `folder.config.alias_collision`.
+- `enabled` — только boolean; иначе `folder.config.bad_type`, конфиг fail-open исключается из применения (`enabled: false` скрывает папку и потомков в выборках).
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 

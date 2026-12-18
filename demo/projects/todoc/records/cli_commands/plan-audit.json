@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "record_id": "cli_command:todoc-plan-audit",
+  "entity_type": "cli_command",
+  "title": "todoc plan audit",
+  "program": "todoc",
+  "facts": {
+    "argv": [
+      "todoc",
+      "plan",
+      "audit"
+    ],
+    "effect": "read",
+    "scope": "single-root",
+    "formats": [
+      "json",
+      "table",
+      "markdown"
+    ],
+    "parameters": [
+      {
+        "name": "plan_id",
+        "spellings": [
+          "--id"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": true,
+        "multiple": false,
+        "default": null,
+        "help": "Plan or roadmap document id or path."
+      },
+      {
+        "name": "depth",
+        "spellings": [
+          "--depth"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "range": {
+          "min": 0,
+          "max": 10
+        },
+        "required": false,
+        "multiple": false,
+        "default": 2,
+        "help": null
+      },
+      {
+        "name": "archive_scope",
+        "spellings": [
+          "--scope"
+        ],
+        "kind": "option",
+        "type": "choice",
+        "choices": [
+          "active",
+          "archive",
+          "all"
+        ],
+        "required": false,
+        "multiple": false,
+        "default": "all",
+        "help": "Archive: active, archive, all. The audit sees shipped plans by default."
+      },
+      {
+        "name": "limit",
+        "spellings": [
+          "--limit"
+        ],
+        "kind": "option",
+        "type": "integer range",
+        "range": {
+          "min": 1,
+          "max": 500
+        },
+        "required": false,
+        "multiple": false,
+        "default": 100,
+        "help": null
+      },
+      {
+        "name": "cursor",
+        "spellings": [
+          "--cursor"
+        ],
+        "kind": "option",
+        "type": "text",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": null
+      }
+    ],
+    "common_options": [
+      "log_file",
+      "log_level",
+      "log_stderr",
+      "no_input",
+      "output",
+      "roots",
+      "scope_all_projects",
+      "scope_no_core",
+      "scope_project",
+      "scope_projects",
+      "session_id"
+    ],
+    "help": "Read-only audit of a plan: related plans and ideas, sections, collisions, stale anchors.",
+    "deprecated": false,
+    "sha256": "sha256:845e764b294d75575ec587b7bb34e3fa8b1bd051d3bee691e6baa15151acfe21"
+  },
+  "purpose": "Read-only аудит плана: связанные планы, идеи и задачи по фазам и ролям, участки для чтения, коллизии файлов с открытыми и реализованными планами, бизнес-слой и история, битые ссылки и дрейф якорей.",
+  "examples": [],
+  "relations": []
+}

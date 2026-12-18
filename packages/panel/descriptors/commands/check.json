@@ -7,11 +7,12 @@
   "description": "Short health summary + general diagnostics (multi-root isolated).",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--strict",
       "label": "strict",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

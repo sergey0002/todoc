@@ -137,6 +137,11 @@ def resolve_config(args: argparse.Namespace, env: dict,
         merged["port_mode"] = "auto"
     if getattr(args, "no_browser", False):
         merged["open_browser"] = False
+    if merged.get("root"):
+        # Корень передаётся PHP-серверу через env, а php -S стартует в
+        # packages/panel/server: относительный путь там указывал бы в пустоту
+        # (config.missing_dataset у всех вызовов). Фиксируем абсолютный путь.
+        merged["root"] = str(Path(str(merged["root"])).expanduser().resolve())
     try:
         merged["port"] = int(merged["port"])
     except (TypeError, ValueError):
@@ -255,6 +260,9 @@ def check_root(cli_cmd: list[str] | None, root, timeout_s: int) -> tuple[bool, s
 def probe_port(host: str, port: int) -> bool:
     """Свободен ли TCP-порт (pre-flight probe до spawn; §4.2)."""
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        # TIME_WAIT от прошлого запуска панели не должен выглядеть «занято»:
+        # перезапуск на том же порту сразу после остановки — штатный сценарий.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             sock.bind((host, port))
         except OSError:

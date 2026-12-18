@@ -8,6 +8,7 @@
   "description": "Проверить одну очередь: структура, инварианты, привязки (exit 3 при",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--id",

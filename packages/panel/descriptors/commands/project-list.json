@@ -8,6 +8,7 @@
   "description": "Проекты из projects/*: паспорт, маркеры focus/active/core, число документов.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--fields",
@@ -30,7 +31,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

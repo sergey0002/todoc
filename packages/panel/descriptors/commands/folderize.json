@@ -7,6 +7,7 @@
   "description": "Превратить документ или запись в одноимённую папку с .config.json (preview →",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--path",
@@ -56,7 +57,7 @@
     {
       "name": "--order",
       "label": "order",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -65,7 +66,7 @@
     {
       "name": "--keep-id",
       "label": "keep-id",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -101,7 +102,7 @@
     {
       "name": "--verbose",
       "label": "verbose",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

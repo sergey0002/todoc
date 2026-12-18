@@ -87,7 +87,7 @@ python3 packages/panel/run.py --selfcheck
       `views/output.js` (таблица/фильтр ошибок/раскрытие конверта),
       `views/diagnostics.js` (кликабельные пути), `views/terminal.js`
       (история ↑/↓, action.suggested без исполнения — v1.5).
-- [x] **W9** — командный пульт: `tools/gen-descriptors.py` → 108 сид-JSON
+- [x] **W9** — командный пульт: `tools/gen-descriptors.py` → 111 сид-JSON
       (`descriptors/commands/`, D12; seed-описания — docstring, кураторство
       по-русски вручную); `/api/descriptors|descriptor|exec` (exec только
       read, мутаторы → `panel.mutator_forbidden`, D14); `views/command.js`
@@ -103,8 +103,19 @@ python3 packages/panel/run.py --selfcheck
       selfcheck на Linux: cli/port/UTF-8 OK, отсутствие PHP честно отмечается
       (exit 1 в песочнице без PHP; зелёный при установленном PHP — машина
       владельца, T9 шаг 4).
-- [ ] Дальше — приёмки на машине владельца (§9 чеклист: сценарий §1.3 в
-      браузере, Windows, полный pytest гейт).
+- [x] **W12 (аудит 2026-12-16, PHP 8.5 + реальный браузер):** починены скрытые
+      интеграционные дефекты master — синтаксическая ошибка `Controller.php` (500 на
+      всех `/api/*`), дочерние вкладки `TabManifest`, относительный `--root` в `php -S`,
+      файловый токен preview→apply (раньше `panel.token_unknown` в PHP), revert без
+      `--save-plan`, позиционные REV/PATH в guard `meta.command`, кэш-хит
+      (`panel.cache=hit`), граф через `/api/relations/graph` без ошибок `focus`,
+      полный текст редактора/обзора, `stale` без `--limit`, pass-through REST-чтений,
+      буфер терминала, динамические `choices_from`, поиск/курсор списков, переключатель
+      проекта D13 (`X-Panel-Project` + `--all-projects` read-only), гейт покрытия
+      `--rcfile=/dev/null` в `tests/run.sh`; `tests/run.sh` зелёный (Python 100%,
+      PHP 248 ok, Reflection 89/89), сценарий §1.3 проверен на копии demo, см. план §13.
+- [ ] Дальше — остаточные приёмки из плана §13.2 (T3 `types create` live, T7 GT-дрейф,
+      T10 MD-рендер пульта, bundled PHP runtime, Windows, полный pytest гейт).
 
 ## API панелей: вертикальный аккордеон (D9, T3.5)
 
@@ -121,6 +132,13 @@ new Accordion(host, [
   { id, title, load: () => nodeOrPromiseOfNode },      // ленивая секция
 ], { multiple: false });
 ```
+
+Единый шаблон ветки дерева — `engine/tree.js` (`createTreeNode`): одна карточка
+для родителя с детьми (стрелка + число детей + тело) и листа без детей (`—` без
+стрелки детей; тело-детали — у команд/скилов/флоу/`relation_type` та же карточка
+со стрелкой, но счётчик `—`). На нём собраны аккордеон секций, типы и их сущности,
+списки, очереди, теги и fallback-дети вкладок. Серверный каркас дерева —
+`GET /api/tree` (нормализованные слоты вкладок с `canHaveChildren`/`childCount`).
 
 Дети-списки дополнительно гнездятся «по типам»: секции «Все» + типы из
 `/api/types` (бейджи — счётчики), секция типа лениво монтирует список,

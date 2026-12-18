@@ -8,6 +8,7 @@
   "description": "Rank folders using their declared titles, tags and aliases.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--query",
@@ -21,7 +22,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

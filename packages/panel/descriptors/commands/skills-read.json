@@ -8,6 +8,7 @@
   "description": "Read one bounded skill source and its metadata.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--vault",
@@ -39,9 +40,9 @@
     {
       "name": "--budget",
       "label": "budget",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "4000; x>=1",
+      "default": "4000",
       "choices": null,
       "choices_from": null
     },

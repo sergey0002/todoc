@@ -8,12 +8,13 @@
   "description": "Агентный флоу из бизнес-флоу (или копия агентного): граф, состояния, исходы;",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--from",
       "label": "from",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null

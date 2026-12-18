@@ -22,6 +22,7 @@ final class Controller
     private const ROUTES = [
         '/api/meta' => ['method' => 'GET', 'window' => false],
         '/api/manifest' => ['method' => 'GET', 'window' => false],
+        '/api/tree' => ['method' => 'GET', 'window' => false],
         '/api/projects' => ['method' => 'GET', 'window' => false],
         '/api/types' => ['method' => 'GET', 'window' => false],
         '/api/documents' => ['method' => 'GET', 'window' => true],
@@ -32,11 +33,12 @@ final class Controller
         '/api/calls' => ['method' => 'GET', 'window' => false],
         '/api/descriptors' => ['method' => 'GET', 'window' => false],
         '/api/descriptor' => ['method' => 'GET', 'window' => false],
-        '/api/diagnostics' => ['method' => 'GET', 'window' => false],
+        '/api/diagnostics' => ['method' => 'GET', 'window' => true],
         '/api/inspector' => ['method' => 'GET', 'window' => true],
         '/api/log' => ['method' => 'GET', 'window' => false],
         '/api/show' => ['method' => 'GET', 'window' => false],
         '/api/diff' => ['method' => 'GET', 'window' => false],
+        '/api/resolve' => ['method' => 'GET', 'window' => false],
     ];
 
     /** fresh=1 в query — обход кэша чтений этого запроса (план cli-freshness, B1). */
@@ -93,6 +95,7 @@ final class Controller
         return match ($request->path) {
             '/api/meta' => $this->metaEnvelope(),
             '/api/manifest' => $this->manifestEnvelope(),
+            '/api/tree' => $this->treeEnvelope(),
             '/api/projects' => $this->projectsEnvelope(),
             '/api/types' => $this->typesEnvelope($request),
             '/api/documents' => $this->documentsEnvelope($request, $window),
@@ -108,6 +111,7 @@ final class Controller
             '/api/log' => $this->logEnvelope($request, $window),
             '/api/show' => $this->showEnvelope($request, $window),
             '/api/diff' => $this->diffEnvelope($request, $window),
+            '/api/resolve' => $this->resolveEnvelope($request),
             default => throw new PanelException('panel.not_found', 'Маршрут не найден', 404),
         };
     }
@@ -136,6 +140,7 @@ final class Controller
             'php' => PHP_VERSION,
             'root' => $this->bridge->root(),
             'project' => $this->bridge->project(),
+            'all_projects' => $this->bridge->allProjects(),
             'readonly' => $this->bridge->readonly(),
             'todoc_version' => null,
             'corpus_digest' => is_string($digest) ? $digest : null,
@@ -154,6 +159,51 @@ final class Controller
         ]);
     }
 
+    /**
+     * GET /api/tree — нормализованный каркас дерева вкладок для единого
+     * клиентского TreeNode: каждый узел несёт canHaveChildren/childCount по
+     * числу дочерних вкладок (контентные счётчики секций догружают виды).
+     *
+     * @return array<string, mixed>
+     */
+    private function treeEnvelope(): array
+    {
+        $manifest = $this->manifest->build();
+        $normalize = static function (array $node) use (&$normalize): array {
+            /** @var list<array<string, mixed>> $children */
+            $children = [];
+            foreach (is_array($node['children'] ?? null) ? $node['children'] : [] as $child) {
+                if (is_array($child)) {
+                    $children[] = $normalize($child);
+                }
+            }
+            return [
+                'id' => (string) ($node['id'] ?? ''),
+                'title' => (string) ($node['title'] ?? ''),
+                'kind' => (string) ($node['kind'] ?? ''),
+                'slot' => (string) ($node['slot'] ?? ''),
+                'canHaveChildren' => $children !== [],
+                'childCount' => count($children),
+                'children' => $children,
+            ];
+        };
+        /** @var array<string, list<array<string, mixed>>> $slots */
+        $slots = [];
+        foreach ($manifest['slots'] ?? [] as $slot => $nodes) {
+            $slots[(string) $slot] = [];
+            foreach (is_array($nodes) ? $nodes : [] as $node) {
+                if (is_array($node)) {
+                    $slots[(string) $slot][] = $normalize($node);
+                }
+            }
+        }
+        return $this->wrap([
+            'command' => 'panel.tree',
+            'slots' => $slots,
+            'errors' => $manifest['errors'] ?? [],
+        ]);
+    }
+
     /** @return array<string, mixed> */
     private function projectsEnvelope(): array
     {
@@ -167,23 +217,42 @@ final class Controller
     {
         $kinds = ['dir_type', 'doc_type', 'entity_type', 'relation_type'];
         $cursor = $request->queryParam('cursor');
-        $lists = [];
-        foreach ($kinds as $kind) {
-            $argv = ['types', 'list', '--kind', $kind, '--limit', '1000'];
-            if (is_string($cursor) && $cursor !== '') {
-                $argv[] = '--cursor';
-                $argv[] = $cursor;
+        // Один вызов types list (все kind'ы сразу) вместо четырёх.
+        $argv = ['types', 'list', '--limit', '1000'];
+        if (is_string($cursor) && $cursor !== '') {
+            $argv[] = '--cursor';
+            $argv[] = $cursor;
+        }
+        $envelope = $this->run($argv, ['window' => false]);
+        $items = $envelope['data']['result']['items'] ?? [];
+        $lists = array_fill_keys($kinds, []);
+        foreach (is_array($items) ? $items : [] as $item) {
+            if (!is_array($item)) {
+                continue;
             }
-            $envelope = $this->run($argv, ['window' => false]);
-            $items = $envelope['data']['result']['items'] ?? [];
-            $lists[$kind] = is_array($items) ? $items : [];
+            $kind = (string) ($item['kind'] ?? '');
+            if (isset($lists[$kind])) {
+                $lists[$kind][] = $item;
+            }
         }
         // Счётчики документов/записей по типам (шаг 1 T3): один list + группировка
         // --origin document (JSON-зеркала records/documents не задваивают счётчики).
+        // Для документов считаем сразу doc_type и dir_type (карточки «Типы папок»
+        // тоже должны показывать число дочерних документов, включая 0).
+        // counts=0 — быстрый первый рендер без тяжёлых list-вызовов.
         $counts = [
-            'doc_type' => $this->countByType(['docs', 'list', '--origin', 'document'], 'doc_type'),
-            'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
+            'doc_type' => [],
+            'dir_type' => [],
+            'entity_type' => [],
         ];
+        if ((string) $request->queryParam('counts') !== '0') {
+            $docCounts = $this->countByType(['docs', 'list', '--origin', 'document'], ['doc_type', 'dir_type']);
+            $counts = [
+                'doc_type' => is_array($docCounts['doc_type'] ?? null) ? $docCounts['doc_type'] : [],
+                'dir_type' => is_array($docCounts['dir_type'] ?? null) ? $docCounts['dir_type'] : [],
+                'entity_type' => $this->countByType(['records', 'list'], 'entity_type'),
+            ];
+        }
         return $this->wrap(['command' => 'panel.types', 'types' => $lists, 'counts' => $counts]);
     }
 
@@ -245,7 +314,7 @@ final class Controller
         }
         $args = is_array($body['args'] ?? null) ? $body['args'] : [];
         foreach ($args as $name => $value) {
-            if (in_array((string) $name, ['--apply', '--ack'], true) && $value !== null && $value !== false) {
+            if (in_array((string) $name, ['--apply', '--ack', '--write', '--save-plan'], true) && $value !== null && $value !== false) {
                 Response::error(
                     'panel.mutator_forbidden',
                     sprintf('%s — мутатор: выполняйте через preview→Apply с CAS-токеном (D14)', $id),
@@ -318,7 +387,8 @@ final class Controller
     private function diagnosticsEnvelope(bool $window): array
     {
         $validate = $this->run(['validate', '--all'], ['window' => false, 'cache' => false]);
-        $stale = $this->run(['stale', '--limit', '500'], ['window' => $window]);
+        // У stale нет --limit (usage.error); окно --project — из маршрута.
+        $stale = $this->run(['stale'], ['window' => $window]);
         $manifest = $this->manifest->build();
         return $this->wrap([
             'command' => 'panel.diagnostics',
@@ -343,16 +413,54 @@ final class Controller
     private function inspectorEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $meta = $this->run(
-            ['docs', 'read', '--id', $id, '--fields', 'id,title,doc_type,hash,path,updated,tags,truncated'],
-            ['window' => $window],
-        );
-        $metaResult = $meta['data']['result'] ?? [];
+        $kind = (string) $request->queryParam('kind');
+        $wantMeta = (string) $request->queryParam('meta') !== '0';
+        $wantLinks = (string) $request->queryParam('links') !== '0';
+        $meta = ['data' => ['result' => []], 'next_actions' => []];
+        $metaResult = [];
+        if ($wantMeta) {
+            if ($kind === 'record') {
+                $meta = $this->run(['records', 'read', '--id', $id], ['window' => $window]);
+                $rawMeta = $meta['data']['result'] ?? [];
+                $data = is_array($rawMeta['data'] ?? null) ? $rawMeta['data'] : [];
+                $metaResult = is_array($rawMeta) && $rawMeta !== [] ? [
+                    'id' => (string) ($rawMeta['record_id'] ?? $id),
+                    'record_id' => (string) ($rawMeta['record_id'] ?? $id),
+                    'title' => (string) ($data['title'] ?? $rawMeta['record_id'] ?? $id),
+                    'entity_type' => (string) ($data['entity_type'] ?? 'record'),
+                    'path' => (string) ($rawMeta['path'] ?? ''),
+                    'tags' => is_array($data['tags'] ?? null) ? $data['tags'] : [],
+                    'truncated' => false,
+                ] : [];
+            } else {
+                // Точный argv обзора (--budget 2000 + те же поля): single-flight
+                // кэша CliBridge объединяет обзор и инспектор в один CLI-вызов.
+                $meta = $this->run(
+                    ['docs', 'read', '--id', $id,
+                        '--fields', 'id,title,doc_type,hash,path,format,updated,tags,headings,related,text,truncated',
+                        '--budget', '2000'],
+                    ['window' => $window],
+                );
+                if (($meta['ok'] ?? true) === false) {
+                    $codes = array_map(
+                        static fn ($item) => is_array($item) ? (string) ($item['code'] ?? '') : '',
+                        is_array($meta['diagnostics'] ?? null) ? $meta['diagnostics'] : [],
+                    );
+                    if (array_intersect($codes, ['docs.budget_not_applicable', 'fields.unknown']) !== []) {
+                        $meta = $this->run(['docs', 'read', '--id', $id], ['window' => $window]);
+                    }
+                }
+                $metaResult = $meta['data']['result'] ?? [];
+            }
+        }
         $path = is_string($metaResult['path'] ?? null) ? $metaResult['path'] : '';
-        $graph = $this->run(
-            ['relations', 'graph', '--from', $id, '--depth', '1', '--limit', '1000'],
-            ['window' => $window],
-        );
+        $graph = ['data' => ['result' => []], 'next_actions' => []];
+        if ($wantLinks && is_array($metaResult) && $metaResult !== []) {
+            $graph = $this->run(
+                ['relations', 'graph', '--from', $id, '--depth', '1', '--limit', '1000'],
+                ['window' => $window],
+            );
+        }
         $graphResult = $graph['data']['result'] ?? [];
         /** @var list<array<string, mixed>> $mentions */
         $mentions = [];
@@ -372,8 +480,10 @@ final class Controller
             }
         }
         $drifts = [];
-        if ($path !== '') {
-            $stale = $this->run(['stale', '--path', $path, '--limit', '100'], ['window' => $window]);
+        // Дрейф (stale) дорогой — фронтенд по умолчанию просит без него
+        // (drift=0) и догружает кнопкой «Проверить дрейф» (drift=1).
+        if ($path !== '' && (string) $request->queryParam('drift') !== '0') {
+            $stale = $this->run(['stale', '--path', $path], ['window' => $window]);
             $items = $stale['data']['result']['items'] ?? [];
             if (is_array($items)) {
                 $drifts = array_values(array_filter($items, static fn ($item): bool => is_array($item)));
@@ -399,7 +509,9 @@ final class Controller
         ]);
     }
 
-    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (bug-scope-flags-inconsistent). */
+    /** GET /api/log — лента истории (опционально по пути); log БЕЗ --project (bug-scope-flags-inconsistent).
+     *  Отдаёт конверт CLI как есть (+ panel-блок моста): фронтенд читает data.result.items,
+     *  диагностики/guidance сохраняются. */
     private function logEnvelope(Request $request, bool $window): array
     {
         $argv = ['log'];
@@ -413,8 +525,15 @@ final class Controller
             $argv[] = '--kind';
             $argv[] = $kind;
         }
-        $envelope = $this->listEnvelope($argv, $request, $window, 'panel.log');
-        return $envelope;
+        $limit = $request->queryParam('limit');
+        $argv[] = '--limit';
+        $argv[] = is_numeric($limit) ? (string) (int) $limit : '50';
+        $cursor = $request->queryParam('cursor');
+        if (is_string($cursor) && $cursor !== '') {
+            $argv[] = '--cursor';
+            $argv[] = $cursor;
+        }
+        return $this->run($argv, ['window' => $window]);
     }
 
     /** GET /api/show?path&rev — содержимое файла на ревизии (REV — позиционный). */
@@ -428,8 +547,7 @@ final class Controller
         }
         $argv[] = '--path';
         $argv[] = $path;
-        $envelope = $this->run($argv, ['window' => $window]);
-        return $this->wrap(['command' => 'panel.show'] + ($envelope['data'] ?? []));
+        return $this->run($argv, ['window' => $window]);
     }
 
     /** GET /api/diff?path&rev_a[&rev_b] — разница ревизий; без rev_b — с текущим. */
@@ -447,8 +565,15 @@ final class Controller
         }
         $argv[] = '--path';
         $argv[] = $path;
-        $envelope = $this->run($argv, ['window' => $window]);
-        return $this->wrap(['command' => 'panel.diff'] + ($envelope['data'] ?? []));
+        return $this->run($argv, ['window' => $window]);
+    }
+
+    /** GET /api/resolve?path — путь узла графа → document_id (explain-path;
+     *  иначе клик по узлу-пути не открывает документ с явным legacy-id вроде doc:home). */
+    private function resolveEnvelope(Request $request): array
+    {
+        $path = $this->requireParam($request, 'path');
+        return $this->run(['explain-path', $path], ['window' => false]);
     }
 
     /** Лимит узлов графа (шаг 4 T5: ≤300, при превышении — предупреждение). */
@@ -534,9 +659,19 @@ final class Controller
                 'font' => ['size' => $isRoot ? 16 : 11],
             ];
         }
+        // Идентификатор корневого узла в графе: CLI может вернуть путь
+        // (`projects/.../HOME.md`) вместо запрошенного `doc:home` — направление
+        // «входящие/исходящие» должно сравнивать с реальным id узла.
+        $rootId = $nodeIds[0] ?? $from;
+        if (in_array($from, $nodeIds, true)) {
+            $rootId = $from;
+        } elseif (str_starts_with($from, 'doc:') && in_array(substr($from, 4), $nodeIds, true)) {
+            $rootId = substr($from, 4);
+        }
         $result = [
             'command' => 'panel.graph',
             'from' => $from,
+            'root' => $rootId,
             'depth' => $depth,
             'nodes' => $nodes,
             'edges' => $edges,
@@ -620,59 +755,79 @@ final class Controller
 
     /**
      * Группировка списка по полю типа: {тип: число} (для бейджей аккордеона).
+     * Можно передать одно поле или список полей — тогда возвращается карта
+     * {поле: {тип: число}} за один проход по выборке.
      *
      * @param list<string> $argv
-     * @return array<string, int>
+     * @param string|list<string> $field
+     * @return array<string, mixed>
      */
-    private function countByType(array $argv, string $field): array
+    private function countByType(array $argv, string|array $field): array
     {
-        $envelope = $this->run([...$argv, '--limit', '1000'], ['window' => true]);
-        $items = $envelope['data']['result']['items'] ?? [];
-        if (!is_array($items)) {
-            return [];
-        }
-        /** @var array<string, int> $counts */
-        $counts = [];
+        // Лимит CLI — 1000; на больших выборках (records >1000) дочитываем
+        // курсором, иначе счётчики типов занижены.
+        $items = [];
+        $cursor = null;
+        $pages = 0;
+        do {
+            $call = [...$argv, '--limit', '1000'];
+            if (is_string($cursor) && $cursor !== '') {
+                $call[] = '--cursor';
+                $call[] = $cursor;
+            }
+            $envelope = $this->run($call, ['window' => true]);
+            $page = $envelope['data']['result']['items'] ?? [];
+            if (is_array($page)) {
+                $items = array_merge($items, $page);
+            }
+            $cursor = $envelope['data']['meta']['next_cursor'] ?? null;
+            $pages++;
+        } while (is_string($cursor) && $cursor !== '' && $pages < 5);
+        $fields = is_array($field) ? array_values($field) : [$field];
+        /** @var array<string, array<string, int>> $counts */
+        $counts = array_fill_keys($fields, []);
         foreach ($items as $item) {
             if (!is_array($item)) {
                 continue;
             }
-            $type = $item[$field] ?? null;
-            if (is_string($type) && $type !== '') {
-                $counts[$type] = ($counts[$type] ?? 0) + 1;
+            foreach ($fields as $name) {
+                $type = $item[$name] ?? null;
+                if (is_string($type) && $type !== '') {
+                    $counts[$name][$type] = ($counts[$name][$type] ?? 0) + 1;
+                }
             }
         }
-        return $counts;
+        return is_array($field) ? $counts : ($counts[$field] ?? []);
     }
 
     /** @return array<string, mixed> */
     private function documentsEnvelope(Request $request, bool $window): array
     {
-        $argv = ['docs', 'list'];
+        $query = $request->queryParam('query');
+        $hasQuery = is_string($query) && $query !== '';
+        // У docs list нет --query: поиск идёт через docs search (--origin там нет).
+        $argv = $hasQuery ? ['docs', 'search', '--query', $query] : ['docs', 'list', '--origin', 'document'];
         $docType = $request->queryParam('doc_type');
         if (is_string($docType) && $docType !== '') {
             $argv[] = '--doc-type';
             $argv[] = $docType;
         }
-        $query = $request->queryParam('query');
-        if (is_string($query) && $query !== '') {
-            $argv[] = '--query';
-            $argv[] = $query;
+        $dirType = $request->queryParam('dir_type');
+        if (is_string($dirType) && $dirType !== '') {
+            $argv[] = '--dir-type';
+            $argv[] = $dirType;
         }
-        $argv[] = '--origin';
-        $argv[] = 'document';
-        return $this->listEnvelope($argv, $request, $window, 'panel.documents');
+        return $this->listEnvelope($argv, $request, $window);
     }
 
     /** @return array<string, mixed> */
     private function documentEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $envelope = $this->run(
+        return $this->run(
             ['docs', 'read', '--id', $id],
             ['window' => $window],
         );
-        return $this->wrap(['command' => 'panel.document'] + ($envelope['data'] ?? []));
     }
 
     /** @return array<string, mixed> */
@@ -684,27 +839,27 @@ final class Controller
             $argv[] = '--entity-type';
             $argv[] = $entityType;
         }
-        return $this->listEnvelope($argv, $request, $window, 'panel.records');
+        return $this->listEnvelope($argv, $request, $window);
     }
 
     /** @return array<string, mixed> */
     private function recordEnvelope(Request $request, bool $window): array
     {
         $id = $this->requireParam($request, 'id');
-        $envelope = $this->run(
+        return $this->run(
             ['records', 'read', '--id', $id],
             ['window' => $window],
         );
-        return $this->wrap(['command' => 'panel.record'] + ($envelope['data'] ?? []));
     }
 
     /**
      * Общий список: limit/cursor/fields поверх готовых argv (обе стороны окна).
+     * Возвращает конверт CLI как есть (+ panel-блок моста).
      *
      * @param list<string> $argv
      * @return array<string, mixed>
      */
-    private function listEnvelope(array $argv, Request $request, bool $window, string $command): array
+    private function listEnvelope(array $argv, Request $request, bool $window): array
     {
         $limit = $request->queryParam('limit');
         $argv[] = '--limit';
@@ -714,8 +869,7 @@ final class Controller
             $argv[] = '--cursor';
             $argv[] = $cursor;
         }
-        $envelope = $this->run($argv, ['window' => $window]);
-        return $this->wrap(['command' => $command] + ($envelope['data'] ?? []));
+        return $this->run($argv, ['window' => $window]);
     }
 
     /**
@@ -767,11 +921,11 @@ final class Controller
             // argv с --patch-file, apply перечитывает его. Удалит mutateApply.
             try {
                 $envelope = $this->mutateEnvelope($op, $params, $token, $expectedHash);
-            } catch (PanelException) {
+            } catch (PanelException $e) {
                 if (isset($patchFile) && is_string($patchFile) && is_file($patchFile)) {
                     @unlink($patchFile);
                 }
-                throw;
+                throw $e;
             }
             Response::json($envelope);
             return;

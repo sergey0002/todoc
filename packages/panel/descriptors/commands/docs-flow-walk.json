@@ -9,6 +9,7 @@
   "description": "Пройти дерево решений флоу: ветви по приоритету, props развилок, пути до",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -31,7 +32,7 @@
     {
       "name": "--all-paths",
       "label": "all-paths",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

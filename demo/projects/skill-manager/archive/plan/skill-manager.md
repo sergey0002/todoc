@@ -7,7 +7,7 @@ status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 tags: [plan, skills, skill-manager, architecture, refactoring]
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-17
 related: ["[[plan-skills-vault]]", "[[context-marking-and-session-mining]]", "[[doc:folder-config-idea]]", "[[agent-flow-queue]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[bug-skills-error-codes-missing-guidance]]", "[[bug-skills-handlers-not-extracted-from-cli]]", "[[bug-skill-manager-plan-stale-vs-cli-architecture]]", "[[bug-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]", "[[skill-management-validation-testing-landscape]]"]
 ---
 
@@ -1496,7 +1496,7 @@ false`; новый формат правил — список `permissions`) и 
 файлов — в skill-manager; todoc читает правила через адаптер
 `application/skills.py` (как скилы) и своего формата правил не вводит.
 Предусловие исполнения — переформулировать идею
-[toggleable-rules](../../../todoc/ideas/toggleable-rules.md) под это решение.
+[toggleable-rules](../../../todoc/archive/ideas/toggleable-rules.md) под это решение.
 
 **Интерфейсы (эскиз):** `<vault>/rules/<name>/RULE.md` — `description`,
 `activation: always | globs | description | manual`, `globs`, `roles`,
@@ -1505,7 +1505,7 @@ false`; новый формат правил — список `permissions`) и 
 AGENTS.md между маркерами `<!-- skill-manager:rules -->`.
 
 **Детализация (ревизия 5, 2026-12-01).** Предусловие выполнено: идея
-[toggleable-rules](../../../todoc/ideas/toggleable-rules.md) переформулирована под
+[toggleable-rules](../../../todoc/archive/ideas/toggleable-rules.md) переформулирована под
 решение 4. Форматы сверены: Claude Code читает `.claude/rules/*.md`, `paths:`
 во front matter принимает YAML-список масок (CHANGELOG); OpenCode грузит
 `AGENTS.md` и `instructions`, масок для правил у него нет (`rules.mdx`,
@@ -2462,7 +2462,7 @@ todoc не защитило бы автономный режим.
   соответствует модели трёх репозиториев (§12 идеи).
 - [action-logging-implementation.md](../../../todoc/archive/plan/action-logging-implementation.md) — трасса вызовов CLI,
   `skills attach/import` в списке write-команд.
-- [ideas/toggleable-rules.md](../../../todoc/ideas/toggleable-rules.md) (captured) — отключаемые правила
+- [ideas/toggleable-rules.md](../../../todoc/archive/ideas/toggleable-rules.md) (captured) — отключаемые правила
   харнеса; переформулировать под решение 4 ревизии 4 (формат — в skill-manager) до Задачи 16.
 - [bugs/bug-skills-tree-depth-hides-sections.md](../../../todoc/bugs/archive/bug-skills-tree-depth-hides-sections.md) —
   каскад `skills tree`, исправляется Задачей 0.

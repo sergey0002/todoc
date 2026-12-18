@@ -21,7 +21,7 @@ DETAILS = ("minimal", "brief", "full")
 _BRIEF = ("kind", "type", "title", "status")
 _FULL = (*_BRIEF, "tags", "dir_type", "archived", "updated", "format")
 #: Edge kinds this module adds to the typed relation types of a dataset.
-DERIVED_TYPES = ("mention", "related", "covers")
+DERIVED_TYPES = ("mention", "related", "covers", "derived_from")
 
 
 @dataclass
@@ -39,6 +39,26 @@ def _as_list(value: Any) -> list[str]:
     if isinstance(value, str):
         return [value]
     return [str(item) for item in value] if isinstance(value, list) else []
+
+
+def _raw_list(value: Any) -> list[Any]:
+    """The raw items of a front-matter/record field (objects stay objects)."""
+    if isinstance(value, str):
+        return [value]
+    return value if isinstance(value, list) else []
+
+
+def _anchor_path(value: Any) -> str | None:
+    """``path#section:H@sha256:…`` or ``{path: …}`` → path; anything else → None."""
+    if isinstance(value, dict):
+        path = value.get("path")
+        return str(path) if isinstance(path, str) and path else None
+    if not isinstance(value, str):
+        return None
+    head, sep, tail = value.rpartition("@")
+    if sep and tail.startswith("sha256:"):
+        value = head
+    return value.partition("#")[0] or None
 
 
 def _names(paths: Iterable[str]) -> dict[str, list[str]]:
@@ -79,10 +99,19 @@ def build_graph(documents: Sequence[dict[str, Any]], records: Sequence[dict[str,
     """Nodes and deduplicated edges of a whole index snapshot (§4.2, steps 1–3)."""
     graph = Graph()
     by_path = {record["path"]: record for record in records}
+    doc_by_path = {doc["path"]: doc for doc in documents}
+    mirror_targets: dict[str, str] = {}
+    for record in records:
+        source = (record.get("data") or {}).get("source_path")
+        if record.get("entity_type") == "document" and isinstance(source, str) and source in doc_by_path:
+            mirror_targets[record["path"]] = source
     # Files with a record first: a record owns its id even when a Markdown card
     # declares the same id in front matter (demo competitor cards); the card
     # then becomes ``doc:<path>``.
     for doc in sorted(documents, key=lambda row: row["path"] not in by_path):
+        if doc["path"] in mirror_targets:
+            by_path.pop(doc["path"], None)
+            continue
         record = by_path.pop(doc["path"], None)
         node_id = record["record_id"] if record else doc["document_id"]
         if node_id in graph.nodes:
@@ -107,6 +136,12 @@ def build_graph(documents: Sequence[dict[str, Any]], records: Sequence[dict[str,
             "title": data.get("title"), "status": data.get("status"), "dir_type": record.get("dir_type"),
             "archived": bool(record.get("archived", False)), "format": "json"}
         graph.aliases.update({record["record_id"]: record["record_id"], path: record["record_id"]})
+    for record in records:
+        source = mirror_targets.get(record["path"])
+        target = graph.aliases.get(source) if source else None
+        if target is not None:
+            graph.aliases[record["record_id"]] = target
+            graph.aliases[record["path"]] = target
     seen: set[tuple[str, str, str]] = set()
 
     def add(type_id: str, source: str, target: str, via: str, provenance: dict[str, Any]) -> None:
@@ -141,6 +176,25 @@ def build_graph(documents: Sequence[dict[str, Any]], records: Sequence[dict[str,
             else:
                 graph.unresolved.append({"source": graph.canonical(doc["path"]), "field": "covers",
                                          "value": value, "candidates": []})
+        for value in _raw_list(attributes.get("derived_from")):
+            target_path = _anchor_path(value)
+            target = graph.aliases.get(target_path) if target_path else None
+            if target is None:
+                graph.unresolved.append({"source": graph.canonical(doc["path"]), "field": "derived_from",
+                                         "value": str(value), "candidates": []})
+            else:
+                add("derived_from", doc["path"], target, "front_matter",
+                    {"path": doc["path"], "field": "derived_from"})
+    for record in records:
+        for value in _raw_list((record.get("data") or {}).get("derived_from")):
+            target_path = _anchor_path(value)
+            target = graph.aliases.get(target_path) if target_path else None
+            if target is None:
+                graph.unresolved.append({"source": record["record_id"], "field": "derived_from",
+                                         "value": str(value), "candidates": []})
+            else:
+                add("derived_from", record["record_id"], target, "record",
+                    {"path": record["path"], "field": "derived_from"})
     return graph
 
 
@@ -205,10 +259,17 @@ def build_tree(seed: str, discovery: Sequence[tuple[str, str, str, str]]) -> dic
     return {"id": seed, "children": expand(seed)}
 
 
-def project_node(node: dict[str, Any], detail: str) -> dict[str, Any]:
-    """``minimal`` → id + path; ``brief`` → + kind, type, title, status; ``full`` → + tags and file facts."""
+def project_node(node: dict[str, Any], detail: str, *, disabled_by: str | None = None) -> dict[str, Any]:
+    """``minimal`` → id + path; ``brief`` → + kind, type, title, status; ``full`` → + tags and file facts.
+
+    A disabled node carries ``disabled: true`` and ``disabled_by`` at every detail level;
+    enabled nodes keep the exact previous shape (plan toggleable-rules, task 5).
+    """
     keys = {"minimal": (), "brief": _BRIEF, "full": _FULL}[detail]
-    return {"id": node["id"], "path": node["path"], **{key: node[key] for key in keys}}
+    out = {"id": node["id"], "path": node["path"], **{key: node[key] for key in keys}}
+    if disabled_by is not None:
+        out.update(disabled=True, disabled_by=disabled_by)
+    return out
 
 
 def tree_outline(trees: Sequence[dict[str, Any]], nodes: dict[str, dict[str, Any]]) -> str:

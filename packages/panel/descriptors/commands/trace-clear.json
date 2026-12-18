@@ -8,11 +8,12 @@
   "description": "Review-first removal of operational log and rotated backups.",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--global",
       "label": "global",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

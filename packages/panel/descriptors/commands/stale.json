@@ -7,10 +7,11 @@
   "description": "Report documents whose dependencies drifted, acknowledge a drift, or re-",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
-      "name": "--git-",
-      "label": "git-",
+      "name": "--path",
+      "label": "path",
       "type": "text",
       "required": false,
       "default": null,
@@ -45,15 +46,6 @@
       "choices_from": null
     },
     {
-      "name": "--ack).",
-      "label": "ack).",
-      "type": "flag",
-      "required": false,
-      "default": null,
-      "choices": null,
-      "choices_from": null
-    },
-    {
       "name": "--preview",
       "label": "preview",
       "type": "flag",
@@ -65,7 +57,7 @@
     {
       "name": "--apply",
       "label": "apply",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -81,8 +73,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--expected-hash",
+      "label": "expected-hash",
       "type": "text",
       "required": false,
       "default": null,
@@ -99,8 +91,8 @@
       "choices_from": null
     },
     {
-      "name": "--anchor",
-      "label": "anchor",
+      "name": "--section",
+      "label": "section",
       "type": "text",
       "required": false,
       "default": null,
@@ -117,8 +109,8 @@
       "choices_from": null
     },
     {
-      "name": "--reanchor:",
-      "label": "reanchor:",
+      "name": "--only",
+      "label": "only",
       "type": "text",
       "required": false,
       "default": null,

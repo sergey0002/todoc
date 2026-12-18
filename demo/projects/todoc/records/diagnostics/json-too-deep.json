@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-json-too-deep",
+  "entity_type": "diagnostic_code",
+  "title": "json.too_deep",
+  "program": "todoc",
+  "facts": {
+    "code": "json.too_deep",
+    "family": "json",
+    "hint": "Вложенность JSON превышает допустимый предел; упростите структуру или разбейте файл на части.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/adapters/formats/jsonfmt.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Вложенность JSON превышает допустимый предел парсера.",
+  "fix": "Упростите структуру JSON или разбейте данные на несколько файлов.",
+  "relations": []
+}

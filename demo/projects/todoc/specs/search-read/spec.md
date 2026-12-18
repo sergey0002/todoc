@@ -4,7 +4,7 @@ title: "Спека: обзор, поиск и чтение"
 doc_type: spec_doc
 lang: ru
 created: 2026-12-06
-updated: 2026-12-17
+updated: 2026-12-16
 status: active
 status_basis: "владелец: «переводи все» (ревью 14 спек, PR #219)"
 audience: [agent, developer]

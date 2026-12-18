@@ -8,6 +8,7 @@
   "description": "Read-only overview of plans and ideas: comparable phases and plan/idea",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--doc-type",
@@ -48,9 +49,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "200; 1<=x<=1000",
+      "default": "200",
       "choices": null,
       "choices_from": null
     },

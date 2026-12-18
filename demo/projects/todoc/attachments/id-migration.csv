@@ -149,7 +149,7 @@ BUG-130,bug-docs-tree-dir-type-unknown-intermediate-folders,projects/todoc/bugs/
 BUG-131,bug-fields-vocabulary-list-vs-read,projects/todoc/bugs/bug-fields-vocabulary-list-vs-read.md,todoc,open,projects/todoc/bugs/bug-131-fields-vocabulary-list-vs-read.md
 BUG-132,bug-docs-move-refuses-dot-folder,projects/todoc/bugs/bug-docs-move-refuses-dot-folder.md,todoc,open,projects/todoc/bugs/bug-132-docs-move-refuses-dot-folder.md
 BUG-133,bug-link-line-drift-after-multiline-code-span,projects/todoc/bugs/archive/bug-link-line-drift-after-multiline-code-span.md,todoc,fixed,projects/todoc/bugs/archive/bug-133-link-line-drift-after-multiline-code-span.md
-BUG-134,bug-gen-code-docs-misses-wrapped-codes,projects/todoc/bugs/bug-gen-code-docs-misses-wrapped-codes.md,todoc,open,projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md
+BUG-134,bug-gen-code-docs-misses-wrapped-codes,projects/todoc/bugs/archive/bug-gen-code-docs-misses-wrapped-codes.md,todoc,open,projects/todoc/bugs/bug-134-gen-code-docs-misses-wrapped-codes.md
 BUG-135,bug-prompts-teach-deprecated-options,projects/todoc/bugs/archive/bug-prompts-teach-deprecated-options.md,todoc,fixed,projects/todoc/bugs/archive/bug-135-prompts-teach-deprecated-options.md
 BUG-136,bug-benchmark-ignores-projects-layout,projects/todoc/bugs/bug-benchmark-ignores-projects-layout.md,todoc,open,projects/todoc/bugs/bug-136-benchmark-ignores-projects-layout.md
 BUG-137,bug-queue-finish-rechecks-consumed-input-refs,projects/todoc/bugs/bug-queue-finish-rechecks-consumed-input-refs.md,todoc,open,projects/todoc/bugs/bug-137-queue-finish-rechecks-consumed-input-refs.md

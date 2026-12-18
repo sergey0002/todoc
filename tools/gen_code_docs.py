@@ -316,22 +316,72 @@ def collect_commands(project: CodeProject) -> list[dict[str, Any]]:
     return items
 
 
+#: Module constant names that hold diagnostic codes (even if unused yet): ``CODE``,
+#: ``DEPENDENCY_MISSING``, ``BACKEND_UNAVAILABLE``; not file names or state keys.
+CODE_CONSTANT_TOKENS = ("CODE", "DIAG", "MISSING", "CHANGED", "UNAVAILABLE", "UNKNOWN", "INVALID",
+                        "FAILED", "ERROR", "UNSAFE", "DUPLICATE", "UNSUPPORTED", "AMBIGUOUS",
+                        "UNRESOLVED", "VIOLATION", "DENIED", "CORRUPT", "DISALLOWED", "OUTSIDE")
+
+
+def _module_code_constants(tree: ast.AST) -> dict[str, str]:
+    """String constants assigned at module level whose value looks like a diagnostic code."""
+    out: dict[str, str] = {}
+    for node in getattr(tree, "body", ()):
+        if isinstance(node, ast.Assign):
+            targets, value = node.targets, node.value
+        elif isinstance(node, ast.AnnAssign):
+            targets, value = [node.target], node.value
+        else:
+            continue
+        if not (isinstance(value, ast.Constant) and isinstance(value.value, str)
+                and CODE_RE.match(value.value)):
+            continue
+        for target in targets:
+            if isinstance(target, ast.Name):
+                out[target.id] = value.value
+    return out
+
+
+def _expr_codes(node: ast.AST | None, constants: dict[str, str]) -> set[str]:
+    """Code strings in a value expression: constants, names, both ``IfExp`` branches, tuple/list items."""
+    if node is None:
+        return set()
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return {node.value} if CODE_RE.match(node.value) else set()
+    if isinstance(node, ast.Name):
+        return {constants[node.id]} if node.id in constants else set()
+    if isinstance(node, ast.IfExp):
+        return _expr_codes(node.body, constants) | _expr_codes(node.orelse, constants)
+    if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+        return set().union(*(_expr_codes(item, constants) for item in node.elts))
+    return set()
+
+
 def code_literals(tree: ast.AST) -> set[str]:
-    """Strings used as codes: second positional arg of ``*Error(...)``, ``code=...``, ``{"code": ...}``."""
+    """Diagnostic codes of a module: literals in ``*Error``/``*Exception``/``diag``/wrappers,
+    ``code=...``, ``{"code": ...}``, ``IfExp``/loop-tuple values and module code constants."""
+    constants = _module_code_constants(tree)
     out: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             func = node.func
             name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else ""
             candidates = [kw.value for kw in node.keywords if kw.arg == "code"]
-            if name.endswith(("Error", "Exception")) or name in {"diag", "diagnostic", "Diagnostic", "_diag"}:
+            if name.endswith(("Error", "Exception")) or name in {
+                    "diag", "diagnostic", "Diagnostic", "_diag", "_finding", "_located"}:
                 candidates += node.args[:3]
-            out.update(c.value for c in candidates if isinstance(c, ast.Constant) and isinstance(c.value, str))
+            for candidate in candidates:
+                out.update(_expr_codes(candidate, constants))
         elif isinstance(node, ast.Dict):
             for key, value in zip(node.keys, node.values):
-                if isinstance(key, ast.Constant) and key.value == "code" and isinstance(value, ast.Constant) \
-                        and isinstance(value.value, str):
-                    out.add(value.value)
+                if isinstance(key, ast.Constant) and key.value == "code":
+                    out.update(_expr_codes(value, constants))
+        elif isinstance(node, (ast.For, ast.AsyncFor)):
+            names = {child.id for child in ast.walk(node.target) if isinstance(child, ast.Name)}
+            if any("code" in name.lower() or "diag" in name.lower() for name in names):
+                out.update(_expr_codes(node.iter, constants))
+    out.update(value for name, value in constants.items()
+               if any(token in name.upper() for token in CODE_CONSTANT_TOKENS))
     return {code for code in out if CODE_RE.match(code)}
 
 

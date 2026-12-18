@@ -72,8 +72,12 @@ def matches_words(argv: Sequence[str], patterns: Sequence[str]) -> bool:
 
 
 def matches_any(command: str, patterns: list[str]) -> bool:
-    lowered = f" {command.lower()} "
-    return any(p.lower() in lowered for p in patterns)
+    """Whole-word (phrase) patterns: ``git merge`` matches ``git merge x``, not ``git merge-base``."""
+    lowered = command.lower()
+    return any(
+        re.search(rf"(?<![a-z0-9_-]){re.escape(p.strip().lower())}(?![a-z0-9_-])", lowered)
+        for p in patterns if p.strip()
+    )
 
 
 def is_mutating(command: str, patterns: list[str]) -> bool:

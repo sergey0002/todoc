@@ -8,6 +8,15 @@
   "description": "Заменить окно: первый проект — фокус, остальные — активные (core",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "SLUGS",
+      "label": "SLUGS",
+      "type": "text",
+      "required": true,
+      "multiple": true
+    }
+  ],
   "options": [
     {
       "name": "--preview",
@@ -39,7 +48,7 @@
     {
       "name": "--with-related",
       "label": "with-related",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

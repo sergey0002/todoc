@@ -5,6 +5,8 @@
         "actual_view": "tree",
         "command": "skills tree",
         "complete": false,
+        "disabled_mode": "hide",
+        "hidden_disabled": 1,
         "next_cursor": null,
         "requested_view": "tree",
         "returned": 0,

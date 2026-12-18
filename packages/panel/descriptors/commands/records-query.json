@@ -8,6 +8,7 @@
   "description": "Run a saved QuerySpec and optional metadata conditions.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--query-file",
@@ -124,7 +125,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -133,7 +134,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

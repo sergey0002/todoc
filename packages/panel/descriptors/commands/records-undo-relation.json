@@ -8,6 +8,7 @@
   "description": "Точечный откат ребра из ревизий журнала (preview по умолчанию).",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -55,8 +56,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,
@@ -64,8 +65,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--expected-hash",
+      "label": "expected-hash",
       "type": "text",
       "required": false,
       "default": null,

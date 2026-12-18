@@ -8,6 +8,15 @@
   "description": "Starter prompt of a type for one CRUD operation (read/create/edit/delete).",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "TYPE_ID",
+      "label": "TYPE_ID",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--kind",

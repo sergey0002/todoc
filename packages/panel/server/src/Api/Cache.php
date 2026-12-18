@@ -33,21 +33,34 @@ final class Cache
         if ($mtime === false) {
             return null;
         }
-        $raw = @file_get_contents($this->dir . '/digest.json');
-        $memo = $raw === false ? null : json_decode($raw, true);
-        if (is_array($memo)
-            && ($memo['mtime'] ?? null) === $mtime
-            && is_string($memo['digest'] ?? null)) {
-            return $memo['digest'];
+        // Одиночный fetch index status при параллельных запросах после смены
+        // датасета: flock + повторная проверка memo под замком.
+        $lock = @fopen($this->dir . '/digest.lock', 'c');
+        if (is_resource($lock)) {
+            @flock($lock, LOCK_EX);
         }
-        $digest = $fetchStatus();
-        if (is_string($digest) && $digest !== '') {
-            @file_put_contents($this->dir . '/digest.json', json_encode([
-                'mtime' => $mtime,
-                'digest' => $digest,
-            ]));
+        try {
+            $raw = @file_get_contents($this->dir . '/digest.json');
+            $memo = $raw === false ? null : json_decode($raw, true);
+            if (is_array($memo)
+                && ($memo['mtime'] ?? null) === $mtime
+                && is_string($memo['digest'] ?? null)) {
+                return $memo['digest'];
+            }
+            $digest = $fetchStatus();
+            if (is_string($digest) && $digest !== '') {
+                @file_put_contents($this->dir . '/digest.json', json_encode([
+                    'mtime' => $mtime,
+                    'digest' => $digest,
+                ]));
+            }
+            return $digest;
+        } finally {
+            if (is_resource($lock)) {
+                @flock($lock, LOCK_UN);
+                fclose($lock);
+            }
         }
-        return $digest;
     }
 
     private function path(string $key): string

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-agent-flow-quiz-options",
+  "entity_type": "diagnostic_code",
+  "title": "agent_flow.quiz_options",
+  "program": "todoc",
+  "facts": {
+    "code": "agent_flow.quiz_options",
+    "family": "agent_flow",
+    "hint": "У узла ask-user вопроса (quiz) должно быть от 2 до 4 исходящих рёбер-вариантов; добавьте или уберите варианты в узле.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/agent_flows.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "У узла ask-user вопроса число исходящих рёбер вне диапазона 2–4.",
+  "fix": "Оставьте у вопроса от 2 до 4 вариантов-рёбер; точный диапазон — QUIZ_MIN–QUIZ_MAX в agent_flows.",
+  "relations": []
+}

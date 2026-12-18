@@ -10,7 +10,7 @@
       "code_module:todoc-cli",
       "code_module:todoc-output-capabilities"
     ],
-    "sha256": "sha256:3b455865499c085a65762a57cad65ccb51466a611b82f966ee1763287753dbdc"
+    "sha256": "sha256:b5d6349d5da94dc4f2720869b4f17adf53c45fe48b69c2a5fc8d95b8dd047430"
   },
   "relations": []
 }

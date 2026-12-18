@@ -6,8 +6,8 @@
   "layer": "root",
   "facts": {
     "path": "packages/session-mining/src/session_mining/detectors.py",
-    "loc": 184,
-    "sha256": "sha256:231ab3b7628a2bd0ede3d5bf3e598dc5c4851fdff2f59e3eed358b6cfdc3e4fb",
+    "loc": 207,
+    "sha256": "sha256:6dcc02dddc82bd1c49f49c303f9c84638a28694e7f2b98bdbe1721e6799a635a",
     "public_symbols": [
       "detect",
       "wasted_total"

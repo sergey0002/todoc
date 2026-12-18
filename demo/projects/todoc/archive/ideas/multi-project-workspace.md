@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-26
-updated: 2026-12-07
+updated: 2026-12-17
 tags: [ideas, idea, projects, workspace, harness, state, cli, микросервисы]
 related: ["[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[typed-tree-projection]]", "[[sqlite-storage-drivers]]", "[[unified-tags-and-tag-graph]]", "[[docs-move]]", "[[entity-to-folder]]", "[[type-naming-and-state-dir]]"]
 ---
@@ -147,7 +147,7 @@ related: ["[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-en
 
 | Группа команд CLI | Поведение без доп. флагов |
 |---|---|
-| **Поиск и списки данных** (`docs search`, `todoc tree`, `docs tree`, `records list`, `records query`, `stale`) | Выборка автоматически ограничена `project IN ('billing', 'auth', 'core')` и `enabled == true` (см. [`toggleable-rules`](../../ideas/toggleable-rules.md)). `crm` полностью исключён. Относительный `--within specs` ищет в `projects/billing/specs/**`, `projects/auth/specs/**` и `projects/core/specs/**`; явный `--within projects/auth/specs` — только в `auth`. |
+| **Поиск и списки данных** (`docs search`, `todoc tree`, `docs tree`, `records list`, `records query`, `stale`) | Выборка автоматически ограничена `project IN ('billing', 'auth', 'core')` и `enabled == true` (см. [`toggleable-rules`](toggleable-rules.md)). `crm` полностью исключён. Относительный `--within specs` ищет в `projects/billing/specs/**`, `projects/auth/specs/**` и `projects/core/specs/**`; явный `--within projects/auth/specs` — только в `auth`. |
 | **Харнес: `skills tree/read`, `rules list`, выборка `flows`** | Собирает каскад в порядке приоритета слоёв **`billing → auth → core`**, отбрасывая `enabled == false` и элементы из `projects/billing/.config.json -> disabled_harness`. При совпадении имени скила побеждает верхний слой (`billing`). |
 | **Сквозные теги (`todoc tags list`)** | Считает словарь тегов, частоты и порог `200` тегов (см. [`unified-tags-and-tag-graph`](unified-tags-and-tag-graph.md)) **только по активным проектам** (`billing`, `auth`, `core`), не смешивая их с тегами `crm`. |
 | **Чтение по точному `--id`** (`docs read`, `records read`) | Если объект в `billing`, `auth` или `core` — читается штатно. Если `--id` указывает в закрытый `crm` (`doc:projects/crm/...`) без `--project crm` / `--all-projects` — ошибка `project.out_of_scope` с подсказкой `todoc project add crm`. |
@@ -244,7 +244,7 @@ related: ["[[doc:agent-state-idea]]", "[[doc:folder-config-idea]]", "[[skills-en
 - [Идея: агентский стейт — `state.json` в движке (v1 — текущий проект)](agent-state.md)
 - [Идея: `.config.json` — самоописание папок](folder-config.md)
 - [Идея: хранилище-движок скилов (`skills-engine`)](skills-engine.md)
-- [Идея: отключаемые правила харнеса (`doc_type: rules` и `--include-disabled`)](../../ideas/toggleable-rules.md)
+- [Идея: отключаемые правила харнеса (`doc_type: rules` и `--include-disabled`)](toggleable-rules.md)
 - [Идея: `todoc tree` — типизированная проекция дерева в CLI](typed-tree-projection.md)
 - [Идея: переключаемые драйверы хранения (`index.sqlite` + `FTS5 BM25`)](../../ideas/sqlite-storage-drivers.md)
 - [Идея: сквозная система тегов (`todoc tags` и `--tag-in`)](unified-tags-and-tag-graph.md)

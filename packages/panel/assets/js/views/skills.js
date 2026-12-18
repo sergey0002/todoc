@@ -5,7 +5,7 @@
 
 import { execCommand, resultOf } from '../api.js';
 import { Accordion } from '../engine/accordion.js';
-import { renderDiagnostics } from './common.js';
+import { renderDiagnostics, setHostChildCount } from './common.js';
 
 export default async function skillsView(host) {
   const box = document.createElement('div');
@@ -28,9 +28,10 @@ export default async function skillsView(host) {
   new Accordion(box, [...bySection.entries()].map(([section, list]) => ({
     id: section,
     title: meta[section]?.title ?? section.split('/').pop(),
-    badge: String(list.length),
+    childCount: list.length,
     load: () => mountSkills(list),
   })), { multiple: false });
+  setHostChildCount(host, bySection.size);
 }
 
 function mountSkills(list) {
@@ -39,6 +40,8 @@ function mountSkills(list) {
   new Accordion(wrap, list.map((skill) => ({
     id: skill.path,
     title: skill.name,
+    childCount: undefined,
+    canHave: false,
     badge: skill.muted ? '!' : '',
     load: () => mountSkillBody(skill),
   })), { multiple: false });

@@ -8,12 +8,13 @@
   "description": "Set, add or remove tags of a document, record or folder (preview by",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
       "label": "id",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null
@@ -43,7 +44,7 @@
     {
       "name": "--preview",
       "label": "preview",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

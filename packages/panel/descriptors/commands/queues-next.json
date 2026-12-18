@@ -8,6 +8,7 @@
   "description": "Готовые к старту этапы в порядке дерева; пустой ответ объясняет причину.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -21,7 +22,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

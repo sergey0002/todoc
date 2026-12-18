@@ -1,0 +1,68 @@
+{
+  "id": "docs merge-duplicate",
+  "argv": [
+    "docs",
+    "merge-duplicate"
+  ],
+  "title": "docs merge-duplicate",
+  "description": "Склеить дубль: у дубля `status: duplicate` и `duplicate_of`, в «Заметки»",
+  "kind": "mutate",
+  "window": true,
+  "positionals": [],
+  "options": [
+    {
+      "name": "--keep",
+      "label": "keep",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--duplicate",
+      "label": "duplicate",
+      "type": "text",
+      "required": true,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--preview",
+      "label": "preview",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--apply",
+      "label": "apply",
+      "type": "flag",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--if-hash",
+      "label": "if-hash",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--save-plan",
+      "label": "save-plan",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

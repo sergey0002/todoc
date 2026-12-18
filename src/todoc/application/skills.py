@@ -16,6 +16,7 @@ keeps a standard-valid ``name`` inside.
 from __future__ import annotations
 
 import sys
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from importlib import resources
 from pathlib import Path, PurePosixPath
@@ -24,9 +25,9 @@ from typing import Any, Callable
 from skill_manager import AttachPlan as PackageAttachPlan
 from skill_manager import SectionMeta, SkillError, SkillInfo
 from skill_manager import apply_attach as package_apply_attach
-from skill_manager import apply_install, check_duplicates, effective_name, lint_skills, match_skills, plan_install, \
-    render_tree_text, resolve_skill, scan_vault, section_sort_key, skills_fold, validate_vault, vault_counts, \
-    within_depth
+from skill_manager import apply_install, check_duplicates, effective_name, lint_skills, load_profile, match_skills, \
+    plan_install, render_tree_text, resolve_skill, scan_vault, section_sort_key, skills_fold, validate_vault, \
+    vault_counts, within_depth
 from skill_manager import plan_attach as package_plan_attach
 from skill_manager import read_skill as package_read_skill
 
@@ -37,6 +38,7 @@ from todoc.application.documents import normalize_scope
 from todoc.application.folder_config import load_folder_configs
 from todoc.application.paging import selection_key
 from todoc.application.policy import resolve_output_within
+from todoc.application.visibility import disabled_folders, disabled_reason_for_path, select
 from todoc.errors import (EXIT_OPERATION, EXIT_USAGE, AccessError, ConflictError, IncompleteError, TodocError,
                           ValidationError)
 
@@ -145,6 +147,78 @@ def validate_skills(vault_root: Path, skills: list[SkillInfo]) -> list[dict[str,
     return [_house(d) for d in check_duplicates(skills)]
 
 
+#: Vault profile inside a skills vault (skill-manager public format).
+PROFILE_FILE = ".skill-manager/profile.json"
+
+
+def _data_path(vault_rel: str, inner: str) -> str:
+    """DATA_ROOT-relative path from a vault-relative path."""
+    clean = vault_rel.rstrip("/")
+    if clean in ("", "."):
+        return inner
+    return f"{clean}/{inner}"
+
+
+def _profile_warning(vault_rel: str, message: str) -> dict[str, Any]:
+    """House warning for a malformed skill-manager profile; the selection keeps working."""
+    return _house({
+        "code": "skills.profile_invalid",
+        "severity": "warning",
+        "path": _data_path(vault_rel, PROFILE_FILE),
+        "message": message,
+        "location": {},
+        "evidence": "",
+        "suggested_fixes": [
+            "Проверьте JSON профиля .skill-manager/profile.json (schema_version 1, корректные записи disabled).",
+            "Пока профиль битый, выключение скилов из него не учитывается; исправьте и повторите команду.",
+        ],
+    })
+
+
+def profile_disabled_skill_dirs(
+    root: Path,
+    vaults: Iterable[str],
+    *,
+    skills_by_vault: Mapping[str, Sequence[tuple[str, str]]] | None = None,
+    ignore_matcher: IgnoreMatcher | None = None,
+) -> tuple[set[str], list[dict[str, Any]]]:
+    """DATA_ROOT-relative skill folders disabled by global ``skill-manager`` profile entries.
+
+    Only ``kind == "skill"`` entries without ``role``/``target`` narrow the whole
+    todoc selection (the CLI has no role/target to narrow them to). Each vault has
+    its own profile; a broken profile yields a ``skills.profile_invalid`` warning
+    and contributes no disabled folders, so --include-disabled/--disabled-only and
+    ordinary selections stay usable. ``skills_by_vault`` maps a vault rel-path to
+    ``(name, DATA_ROOT-relative skill folder)`` pairs already scanned by the caller
+    (project layers); without it the vault is scanned only when the profile really
+    disables something.
+    """
+    root = Path(root)
+    preloaded = {normalize_scope(str(key)): list(value) for key, value in (skills_by_vault or {}).items()}
+    paths: set[str] = set()
+    warnings: list[dict[str, Any]] = []
+    for raw_vault in dict.fromkeys(str(item) for item in vaults):
+        vault_rel = normalize_scope(raw_vault)
+        vault_root = root if vault_rel == "." else root / vault_rel
+        if not vault_root.is_dir():
+            continue
+        try:
+            profile = load_profile(vault_root)
+        except SkillError as exc:
+            warnings.append(_profile_warning(vault_rel, exc.message))
+            continue
+        names = {entry.name for entry in profile.disabled
+                 if entry.kind == "skill" and entry.role is None and entry.target is None}
+        if not names:
+            continue
+        pairs = preloaded.get(vault_rel)
+        if pairs is None:
+            scanned, _diags = scan_skills(vault_root, ignore_matcher=ignore_matcher, vault_rel=vault_rel)
+            pairs = [(skill.name, _data_path(vault_rel, skill.path)) for skill in scanned]
+        paths.update(path for name, path in pairs if name in names)
+    return paths, warnings
+
+
 # --- use-cases of ``todoc skills *`` (bug-skills-handlers-not-extracted-from-cli) ---------------------------------
 #
 # Перенос из ``cli.py`` буквальный: порядок проверок и исключений сохранён.
@@ -167,6 +241,8 @@ class TreeRequest:
     max_depth: int
     #: ``EffectiveScope`` of a projects dataset → project layers instead of one vault (task 15).
     scope: Any = None
+    #: Visibility mode (toggleable-rules, task 4): hide|include|only; None → include if show_all else hide.
+    disabled_mode: str | None = None
 
 
 @dataclass
@@ -179,6 +255,7 @@ class TreeResult:
     lost_source: list[dict[str, Any]]      # skills.missing_front_matter / access.outside_data_root → exit 6
     config_diags: list[dict[str, Any]]
     large_vault: bool                      # > LARGE_VAULT скилов → предупреждение в stderr
+    hidden_disabled: int = 0               # сколько выключенных скилов скрыто режимом hide
 
     @property
     def cascade(self) -> dict[str, int]:
@@ -242,11 +319,14 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
     """Живой скан vault и срез дерева (P1: без индекса).
 
     Срез (``within``, мьют, ``query``) отделён от глубины (bug-skills-tree-depth-hides-sections): глубина
-    ограничивает только строки скилов, разделы глубже неё сворачиваются.
+    ограничивает только строки скилов, разделы глубже неё сворачиваются. Выключенные скилы
+    (мьют, ``enabled: false`` папки/профиля, глобальный профиль skill-manager) скрыты по
+    умолчанию и видны с ``include``/``only`` (план toggleable-rules, задача 4).
     """
     scope = normalize_scope(req.within or ".")
     layer_meta: dict[str, dict[str, Any]] = {}
     depth = req.max_depth
+    skills_by_vault: dict[str, list[tuple[str, str]]] = {}
     if req.scope is not None:  # слои проектов: пути от DATA_ROOT, корневой vault не нужен
         vault_root = ctx.root
         layers, scan_diags = scan_skill_layers(ctx.root, req.scope, ignore_matcher=ctx.ignore_matcher)
@@ -264,6 +344,10 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
             configs, diags = load_folder_configs(ctx.root / vault, ignore_matcher=ctx.ignore_matcher, prefix=vault)
             vault_configs.update({f"{vault}/{rel}": fc for rel, fc in configs.items()})
             config_diags.extend({**diag, "path": f"{vault}/{diag['path']}"} for diag in diags)
+        for layer in layers:
+            skills_by_vault.setdefault(layer.vault, []).append((layer.skill.name, layer.skill.path))
+        vaults = [project_vault(slug) for slug in req.scope.active_projects]
+        data_paths = {skill.path: skill.path for skill in skills_list}
     else:
         vault_root = resolve_output_within(ctx.root, req.vault)
         vault_rel = vault_root.relative_to(ctx.root).as_posix()
@@ -275,19 +359,39 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
         vault_configs, config_diags = load_folder_configs(vault_root, ignore_matcher=ctx.ignore_matcher,
                                                           prefix=prefix)
         counted = skills_list
+        vaults = [vault_rel]
+        data_paths = {skill.path: _data_path(vault_rel, skill.path) for skill in skills_list}
+        skills_by_vault[vault_rel] = [(skill.name, data_paths[skill.path]) for skill in skills_list]
     section_meta = {rel: {"title": fc.title, "description": fc.description, "order": fc.order}
                     for rel, fc in vault_configs.items()}
     search_meta = {rel: SectionMeta(rel, title=fc.title, description=fc.description,
                                     aliases=tuple(fc.aliases), tags=tuple(fc.tags))
                    for rel, fc in vault_configs.items()}
-    matched = match_skills(skills_list, within=scope, show_all=req.show_all, query=req.query, sections=search_meta)
+    folders_disabled = disabled_folders(load_folder_configs(ctx.root, ignore_matcher=ctx.ignore_matcher)[0])
+    profile_dirs, profile_warnings = profile_disabled_skill_dirs(
+        ctx.root, vaults, skills_by_vault=skills_by_vault, ignore_matcher=ctx.ignore_matcher)
+    mode = req.disabled_mode or ("include" if req.show_all else "hide")
+    matched_all = match_skills(skills_list, within=scope, show_all=True, query=req.query, sections=search_meta)
+    reasons = {
+        skill.path: disabled_reason_for_path(data_paths.get(skill.path, skill.path),
+                                             disabled_folders=folders_disabled,
+                                             disabled_skill_dirs=profile_dirs)
+        for skill in matched_all
+    }
+
+    def item_for(skill: SkillInfo) -> dict[str, Any]:
+        return {"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
+                "section": skill.section, "description": skill.description, "muted": skill.muted,
+                "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets,
+                **layer_meta.get(skill.path, {})}
+
+    selected_items, hidden = select([item_for(skill) for skill in matched_all], mode,
+                                    lambda item: reasons.get(item["path"]))
+    marks = {item["path"]: item for item in selected_items}
+    matched = [skill for skill in matched_all if skill.path in marks]
     shown = [skill for skill in matched if within_depth(skill.path, scope, depth)]
     cascade, collapsed = skills_fold(scope, depth, [s.path for s in matched])
-    items = [{"id": f"skill:{skill.path}", "name": skill.name, "path": skill.path,
-              "section": skill.section, "description": skill.description, "muted": skill.muted,
-              "refs": skill.refs, "scripts": skill.scripts, "assets": skill.assets,
-              **layer_meta.get(skill.path, {})}
-             for skill in shown]
+    items = [marks[skill.path] for skill in shown]
     relevant = [finding for finding in scan_diags
                 if within_depth(PurePosixPath(finding["path"]).parent.as_posix(), scope, depth)]
     folders = [{"path": path, "count": count, "collapsed": path in collapsed,
@@ -299,7 +403,8 @@ def build_skills_tree(ctx: Any, req: TreeRequest) -> tuple[Path, TreeResult]:
         items=items, folders=folders, counts=counts, section_meta=section_meta,
         warnings=[{**finding, "severity": "warning"} for finding in relevant],
         lost_source=[finding for finding in relevant if finding["code"] in _LOST_SOURCE_CODES],
-        config_diags=config_diags, large_vault=len(skills_list) > LARGE_VAULT,
+        config_diags=[*config_diags, *profile_warnings], large_vault=len(skills_list) > LARGE_VAULT,
+        hidden_disabled=hidden,
     )
 
 

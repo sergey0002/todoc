@@ -4,7 +4,7 @@ title: "Спланировать идею: idea → plan → task"
 doc_type: howto
 lang: ru
 created: 2026-12-07
-updated: 2026-12-17
+updated: 2026-12-16
 diataxis: howto
 audience: ["user", "agent"]
 tags: ["howto", "docs", "user-docs", "ideas", "plans"]

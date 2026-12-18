@@ -7,7 +7,7 @@
   "facts": {
     "path": "src/todoc/adapters/filesystem/ignore.py",
     "loc": 186,
-    "sha256": "sha256:e01c52e58ebf0d9d3d923569be8b0d887a664c60ca9726c865265880f52555ba",
+    "sha256": "sha256:f5cfb3d0054f89871c011e1a98c6408a8cdbf21b525361bf7dfef2851c3eafe4",
     "public_symbols": [
       "IgnoreMatcher",
       "IgnoreRuleHit",

@@ -70,10 +70,12 @@ def _flailing(tools: list[dict[str, Any]], cfg: Mapping[str, Any]) -> list[dict[
 
     def flush(key: tuple[str, ...]) -> None:
         run = runs.pop(key)
-        if len({tuple(e["argv"]) for e in run}) >= int(cfg["min_variants"]):
+        variants = {tuple(sorted(t for t in e["argv"] if t.startswith("-"))) for e in run}
+        if len(variants) >= int(cfg["min_variants"]):
             wasted = run[:-1]
             found.append(_finding("flailing", [e["seq"] for e in run], [e["seq"] for e in wasted],
-                                  sum(waste_cost(e) for e in wasted), f"{len(run)} variants of `{' '.join(key)}`"))
+                                  sum(waste_cost(e) for e in wasted),
+                                  f"{len(variants)} flag variants of `{' '.join(key)}`"))
 
     for event in tools:
         if event["state_change"]:
@@ -140,23 +142,44 @@ def _token_overrun(tools: list[dict[str, Any]], cfg: Mapping[str, Any]) -> list[
             for e in tools if cost(e) > threshold]
 
 
-def _dead_end(tools: list[dict[str, Any]], cfg: Mapping[str, Any]) -> list[dict[str, Any]]:
-    found = []
+def _dead_end(events: Sequence[dict[str, Any]], tools: list[dict[str, Any]],
+              cfg: Mapping[str, Any]) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = []
     run: list[dict[str, Any]] = []
+    min_steps = int(cfg["min_steps"])
+    # Empty user messages (harness continuations) do not start a new turn.
+    effective: dict[int, int] = {}
+    turn = 0
+    for event in events:
+        if event["kind"] == "message.user" and str(event.get("text") or "").strip():
+            turn += 1
+        effective[event["seq"]] = turn
 
-    def flush(tail: bool) -> None:
-        # A dead end leads nowhere: the session ends without a change, or the user had to step in.
-        if len(run) >= int(cfg["min_steps"]) and (tail or run[0]["turn"] != run[-1]["turn"]):
+    def replied(last_seq: int, boundary: int | None) -> bool:
+        for event in events:
+            if event["seq"] <= last_seq or (boundary is not None and event["seq"] >= boundary):
+                continue
+            if event["kind"] == "message.user" and str(event.get("text") or "").strip():
+                return False
+            if event["kind"] == "message.assistant" and str(event.get("text") or "").strip():
+                return True
+        return False
+
+    def close(boundary: int | None) -> None:
+        # A dead end leads nowhere: the run ends without a change and the agent never answered.
+        if len(run) >= min_steps and not replied(run[-1]["seq"], boundary):
             found.append(_finding("dead_end", [run[0]["seq"], run[-1]["seq"]], [e["seq"] for e in run],
                                   sum(waste_cost(e) for e in run), f"{len(run)} steps without a successful change"))
+        run.clear()
 
     for event in tools:
+        if run and effective[event["seq"]] != effective[run[-1]["seq"]]:
+            close(event["seq"])
         if event["state_change"]:
-            flush(False)
-            run = []
+            run.clear()
         else:
             run.append(event)
-    flush(True)
+    close(None)
     return found
 
 
@@ -172,7 +195,7 @@ def detect(events: Sequence[dict[str, Any]], config: Mapping[str, Any]) -> list[
         found += _context_thrash(tools, cfg["context_thrash"])
         found += _abandoned(own, tools)
         found += _token_overrun(tools, cfg["token_overrun"])
-        found += _dead_end(tools, cfg["dead_end"])
+        found += _dead_end(own, tools, cfg["dead_end"])
     return sorted(found, key=lambda f: (f["step_refs"][0], f["type"]))
 
 

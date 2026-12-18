@@ -4,7 +4,7 @@ title: "Скил: обзор бэклога репортов и идей"
 doc_type: agent_skill
 lang: ru
 created: 2026-11-28
-updated: 2026-12-17
+updated: 2026-12-16
 tags: [skill, agent-skill, backlog, reports]
 name: todoc-backlog
 description: "Use when asked «what is still open / what is not fixed / what to do next» over bug reports, ideas, or plans; plans/ideas overview, portfolio, plan report. Builds the list in one docs list call with --status/--fields or one plan report/plan portfolio call; separates md documents from records/documents JSON mirrors and reports counts with the source of each number. Never uses records list for doc_type and never greps front matter or parses plan checkboxes by script."

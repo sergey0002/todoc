@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-audit-unknown",
+  "entity_type": "diagnostic_code",
+  "title": "plan.audit_unknown",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.audit_unknown",
+    "family": "plan",
+    "hint": "--id плана не найден. Укажите id или путь существующего markdown-документа типа plan/roadmap; список — plan report или docs list --doc-type 'plan|roadmap'.",
+    "skills": [
+      "process/todoc-plan"
+    ],
+    "docs": [
+      "doc:state-records"
+    ],
+    "emitted_in": [
+      "src/todoc/application/plan_audit.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Переданный --id плана не найден среди документов датасета.",
+  "fix": "Укажите id или путь существующего markdown-документа типа plan/roadmap; список — plan report или docs list --doc-type \"plan|roadmap\".",
+  "relations": []
+}

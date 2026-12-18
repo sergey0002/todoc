@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-dependency-missing",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.dependency_missing",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.dependency_missing",
+    "family": "staleness",
+    "hint": "Файл или заголовок зависимости derived_from не найден: исправьте путь или якорь либо уберите зависимость.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Файл или заголовок, указанный в derived_from, не найден.",
+  "fix": "Исправьте путь/якорь в derived_from или уберите устаревшую зависимость.",
+  "relations": []
+}

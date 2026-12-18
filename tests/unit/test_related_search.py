@@ -168,3 +168,59 @@ def test_record_owns_an_id_shared_with_a_markdown_card():
     assert graph.nodes["doc:competitors/x.md"]["type"] == "competitor_card"
     assert graph.canonical("competitor:x") == "competitor:x"
     assert edge_set(graph.edges) == {("mention", "doc:notes/n.md", "doc:competitors/x.md")}
+
+
+def test_project_node_marks_only_disabled_nodes(graph):
+    node = graph.nodes["task:t"]
+    marked = project_node(node, "minimal", disabled_by="field")
+    assert marked == {"id": "task:t", "path": "tasks/t.json", "disabled": True, "disabled_by": "field"}
+    assert "disabled" not in project_node(node, "full")
+
+
+# Plan plan-audit-implementation, tasks 1–2: document mirror and derived_from edges.
+
+def test_document_mirror_merges_with_its_markdown_source():
+    plan = doc("plan/p.md", "plan", status="active")
+    mirror = doc("records/documents/plan-p.json", "plan", status="active")
+    records = [{"record_id": "document:plan-p", "entity_type": "document",
+                "path": "records/documents/plan-p.json",
+                "data": {"source_path": "plan/p.md", "doc_type": "plan"}}]
+    relations = [{"type_id": "implements", "source_id": "task:t",
+                  "target_id": "document:plan-p", "source_path": "tasks/t.json",
+                  "source_pointer": "/relations/0"}]
+    graph = build_graph([plan, mirror, doc("tasks/t.json", "record")], records, relations, [])
+    assert "doc:records/documents/plan-p.json" not in graph.nodes
+    assert graph.canonical("document:plan-p") == "doc:plan/p.md"
+    assert graph.canonical("records/documents/plan-p.json") == "doc:plan/p.md"
+    assert ("implements", "task:t", "doc:plan/p.md") in edge_set(graph.edges)
+
+
+def test_derived_from_edges_from_front_matter_and_records():
+    docs = [doc("plan/p.md", "plan", derived_from=["ideas/i.md#section:Предложение@sha256:abc"]),
+            doc("ideas/i.md", "idea"), doc("plan/r.md", "plan"),
+            doc("records/documents/plan-r.json", "plan")]
+    records = [{"record_id": "document:plan-r", "entity_type": "document",
+                "path": "records/documents/plan-r.json",
+                "data": {"source_path": "plan/r.md", "derived_from": [{"path": "ideas/i.md"}]}}]
+    graph = build_graph(docs, records, [], [])
+    assert ("derived_from", "doc:plan/p.md", "doc:ideas/i.md") in edge_set(graph.edges)
+    assert ("derived_from", "doc:plan/r.md", "doc:ideas/i.md") in edge_set(graph.edges)
+
+
+def test_derived_from_unresolved_target_is_reported():
+    graph = build_graph([doc("plan/p.md", "plan",
+                             derived_from=["ideas/gone.md#section:X@sha256:abc"])], [], [], [])
+    assert graph.unresolved == [{"source": "doc:plan/p.md", "field": "derived_from",
+                                 "value": "ideas/gone.md#section:X@sha256:abc", "candidates": []}]
+
+
+def test_derived_from_string_invalid_and_unresolved_record_values():
+    graph = build_graph([doc("plan/p.md", "plan", derived_from="ideas/i.md"), doc("ideas/i.md", "idea")], [], [], [])
+    assert ("derived_from", "doc:plan/p.md", "doc:ideas/i.md") in edge_set(graph.edges)
+    graph = build_graph([doc("plan/p.md", "plan", derived_from=[42])], [], [], [])
+    assert graph.unresolved[0]["value"] == "42"
+    graph = build_graph([doc("plan/p.md", "plan"), doc("records/rules/r.json", "record")],
+                        [{"record_id": "rule:r", "entity_type": "rule", "path": "records/rules/r.json",
+                          "data": {"derived_from": [{"path": "ideas/gone.md"}]}}], [], [])
+    assert graph.unresolved == [{"source": "rule:r", "field": "derived_from", "value": "{'path': 'ideas/gone.md'}",
+                                 "candidates": []}]

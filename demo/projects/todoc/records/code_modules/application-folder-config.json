@@ -6,8 +6,8 @@
   "layer": "application",
   "facts": {
     "path": "src/todoc/application/folder_config.py",
-    "loc": 331,
-    "sha256": "sha256:052f224f8993c0a85ddc07f9625d8b948912fe04a1a845966b8406a5b0a7024e",
+    "loc": 340,
+    "sha256": "sha256:98725c564efbfbd8168d89e77e044fcf5d0560a37e8514c0c44d563a53aeac67",
     "public_symbols": [
       "FolderConfig",
       "check_config_text",

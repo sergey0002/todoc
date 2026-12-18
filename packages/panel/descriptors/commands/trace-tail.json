@@ -8,11 +8,12 @@
   "description": "Bounded newest-first tail of operational CLI trace entries.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--global",
       "label": "global",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -93,9 +94,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "50; 1<=x<=1000",
+      "default": "50",
       "choices": null,
       "choices_from": null
     },

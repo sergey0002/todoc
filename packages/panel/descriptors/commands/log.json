@@ -7,6 +7,7 @@
   "description": "List matching history events in reverse journal order.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--path",
@@ -36,8 +37,8 @@
       "choices_from": null
     },
     {
-      "name": "--tag",
-      "label": "tag",
+      "name": "--history-tag",
+      "label": "history-tag",
       "type": "text",
       "required": false,
       "default": null,
@@ -74,7 +75,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

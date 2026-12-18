@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-17
 tags: [ideas, idea, agent-flow, flow, quiz, harness, skills, cli]
 related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]", "[[projects/todoc/archive/ideas/multi-project-workspace]]", "[[cli-model-guidance-and-hint-catalog]]", "[[decision-tree-formats]]", "[[entity-catalog]]", "[[constitution.md]]"]
 ---
@@ -38,7 +38,7 @@ related: ["[[dev-lifecycle-flow]]", "[[skills-engine]]", "[[toggleable-rules]]",
 2. **Разделение ролей в триаде харнеса (`skills + agent_flow + rules`):**
    - `agent_skill` — **как делать** конкретную операцию (методика шага);
    - `agent_flow` — **куда идти дальше**, когда идти молча (`auto`), когда поднять квиз (`ask-user`) и когда вернуться по петле цикла;
-   - `rules` — **какие ограничения** соблюдать в проекте/домене ([`toggleable-rules`](../../ideas/toggleable-rules.md)).
+   - `rules` — **какие ограничения** соблюдать в проекте/домене ([`toggleable-rules`](toggleable-rules.md)).
 3. **Свобода размещения в любой папке (`P4` Конституции) и полная независимость от разработки/планов.** Путь — это локация, а не идентичность: `agent_flow` опознаётся по `"entity_type": "agent_flow"` и может лежать в `harness/flows/`, `projects/core/harness/flows/`, `.research/`, папке ТРИЗ, тренировок или конкретного домена. Агентные флоу **не привязаны ни к планам, ни к коду** — это универсальный механизм для любых когнитивных и операционных процессов.
 4. **Два базовых режима (`auto | ask-user`), квиз рождается прямо из рёбер `edges`.** Новые режимы не плодятся:
    - если нужно «проверить молча и спросить человека только при проблеме», в дереве ставятся подряд два обычных узла: `question (mode: auto)` → при `всё чисто` сразу следующий шаг, а при `есть расхождения / развилка` → переход в `question (mode: ask-user)`;
@@ -146,7 +146,7 @@ todoc flows render --root KB --id agent_flow:triz [--write flows/triz.md]
 - [Идея: сквозной флоу разработки на базе `agent_flow` и папок-доменов `folderize`](dev-lifecycle-flow.md)
 - [Ресёрч: машиночитаемые форматы деревьев решений (`DMN`, `BPMN`, `ASL`, `XState`, `Rasa`)](../../.research/decision-tree-formats.md)
 - [Идея: хранилище-движок скилов (`skills-engine`) и роутер `skills tree`](skills-engine.md)
-- [Идея: отключаемые правила и триада харнеса (`skills + flows + rules`)](../../ideas/toggleable-rules.md)
+- [Идея: отключаемые правила и триада харнеса (`skills + flows + rules`)](toggleable-rules.md)
 - [Идея: мульти-проектное рабочее пространство и каскадный харнес `projects/*`](multi-project-workspace.md)
 - [Идея: самодокументируемое поле `guidance` для моделей (`P15`)](cli-model-guidance-and-hint-catalog.md)
 - [Идея: справочник сущностей и витрины `flow` (`entity-catalog`)](entity-catalog.md)

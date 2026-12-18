@@ -37,6 +37,9 @@ def test_flailing() -> None:
     assert "flailing" not in types(events_of(user("x"), asst(base[0], base[1], sh("touch f"), base[2])))
     assert "flailing" not in types(events_of(user("x"), asst(base[0], sh("pytest -k zz yy ww vv"), base[1])))
     assert "flailing" not in types(events_of(user("x"), asst(base[0], tool("read", {"filePath": "a"}), base[1])))
+    same_flags = [sh("git show 86566f3b8:lib/A.php | nl -ba"), sh("git show 86566f3b8:lib/B.php | nl -ba"),
+                  sh("git show 86566f3b8:lib/C.php | nl -ba")]
+    assert "flailing" not in types(events_of(user("x"), asst(*same_flags)))
 
 
 def test_orientation_and_thrash() -> None:
@@ -69,8 +72,16 @@ def test_token_overrun_and_dead_end() -> None:
     cfg["detectors"]["dead_end"]["min_steps"] = 3
     tail = events_of(user("x"), asst(sh("a"), sh("b"), sh("c")))
     assert types(tail, cfg) == ["dead_end"]
-    redirected = events_of(user("x"), asst(sh("a"), sh("b")), user("try again"), asst(sh("c"), sh("touch f")))
-    assert types(redirected, cfg) == ["dead_end"]
+    short_interrupt = events_of(user("x"), asst(sh("a"), sh("b")), user("try again"), asst(sh("c"), sh("touch f")))
+    assert types(short_interrupt, cfg) == []
+    redirected = events_of(user("x"), asst(sh("a"), sh("b"), sh("c")), user("try again"), asst(sh("touch f")))
+    assert types(redirected, cfg) == ["dead_end"] and len(detect(redirected, cfg)[0]["step_refs"]) == 2
+    answered = events_of(user("x"), asst(sh("a"), sh("b"), sh("c")), asst(text="done"))
+    assert types(answered, cfg) == []
+    silent = events_of(user("x"), asst(sh("a"), sh("b"), sh("c")), asst(text=""))
+    assert types(silent, cfg) == ["dead_end"]
+    continued = events_of(user("x"), asst(sh("a"), sh("b")), user(""), asst(sh("c")))
+    assert types(continued, cfg) == ["dead_end"]
     fixed = events_of(user("x"), asst(sh("a"), sh("b"), sh("c"), sh("touch f")))
     assert types(fixed, cfg) == []
     both = detect(events_of(user("x"), asst(sh("a -z", 2), sh("a -z", 2), sh("b"))), cfg)

@@ -11,6 +11,7 @@
       "src/todoc/adapters/history/objects.py",
       "src/todoc/application/fingerprint.py",
       "src/todoc/application/history.py",
+      "src/todoc/application/plan_audit.py",
       "src/todoc/application/queues.py",
       "src/todoc/application/source_commit.py",
       "src/todoc/cli.py",

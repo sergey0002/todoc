@@ -4,7 +4,7 @@ title: "Шпаргалка: поиск и чтение KB (todoc)"
 doc_type: reference
 lang: ru
 created: 2026-11-26
-updated: 2026-12-06
+updated: 2026-12-16
 tags: [skill, reference, шпаргалка, чтение, обзор, статус]
 ---
 
@@ -30,7 +30,8 @@ tags: [skill, reference, шпаргалка, чтение, обзор, стат�
 | Список записей | `todoc records list --root demo --entity-type task --limit 20` (только `entity_type`, не `doc_type`) |
 | Фильтр багов | `todoc records query --root demo --query-file demo/.todoc/queries/bugs-agent-friction.json` |
 | Чтение записи | `todoc records read --root demo --id <record_id>` |
-| Дерево скилов | `todoc skills tree --root demo` |
+| Дерево скилов | `todoc skills tree --root demo` (выключенное скрыто; `--include-disabled`/`--all`, ревизия `--disabled-only`) |
+| Ревизия выключенного | `todoc docs list --root demo --disabled-only --fields id,path,disabled_by`; `--include-disabled` показывает вместе с включённым |
 | Тело скила | `todoc skills read --root demo --path <путь из дерева>` |
 | Дрейф зависимостей | `todoc stale --root demo` → `todoc stale --root demo --reanchor <владелец.md>` (preview) → `--apply --if-hash <expected_hash>` |
 | Якорь для derived_from | `todoc stale --root demo --anchor ideas/x.md --section Суть` (без ручного sha256) |

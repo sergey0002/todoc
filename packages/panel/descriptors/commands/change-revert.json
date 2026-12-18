@@ -8,6 +8,15 @@
   "description": "Откат применения к базовой линии изменения. Без --apply — только план.",
   "kind": "mutate",
   "window": true,
+  "positionals": [
+    {
+      "name": "CHANGE_ID",
+      "label": "CHANGE_ID",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--preview",

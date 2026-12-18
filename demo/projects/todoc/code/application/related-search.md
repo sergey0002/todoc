@@ -4,18 +4,18 @@ title: "Модуль todoc.application.related_search"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-17
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-related-search.json#/facts@sha256:9aa10fa622b4dbd5b636daf39b9410e2cb9db898a99eee90abc1c9211d8b2f67"]
+derived_from: ["projects/todoc/records/code_modules/application-related-search.json#/facts@sha256:a68d595550877c6e7d7a55d2378325524911350417e81d9ddf480354cc5d1c01"]
 ---
 
 # Модуль `todoc.application.related_search`
 
 ## Ответственность
 
-Единый граф всего связанного для `todoc relations search`: типизированные связи, упоминания, wikilinks и `covers`.
+Единый граф всего связанного для `todoc relations search`: типизированные связи, упоминания, wikilinks, `covers` и `derived_from`; JSON-зеркала документов сливаются с md по `source_path`.
 
 Файл `src/todoc/application/related_search.py` (строк кода: 233), слой `application`.
 
@@ -29,7 +29,7 @@ derived_from: ["projects/todoc/records/code_modules/application-related-search.j
 - `Traversal` (класс)
 - `traverse` — Breadth-first walk from ``seeds`` over edges in both directions (§4.2, step 4).
 - `build_tree` — Spanning tree of one seed from the discovery order of ``traverse``.
-- `project_node` — ``minimal`` → id + path; ``brief`` → + kind, type, title, status; ``full`` → + tags and file facts.
+- `project_node` — ``minimal`` → id + path; ``brief`` → + kind, type, title, status; ``full`` → + tags and file facts; `disabled_by` добавляет `disabled: true` только выключенной вершине.
 - `tree_outline` — Indented text of ``--view tree`` for ``--output table|markdown``.
 
 Импортирует модули todoc: [`todoc.application.project_scope`](../../code/application/project-scope.md).
@@ -39,10 +39,13 @@ derived_from: ["projects/todoc/records/code_modules/application-related-search.j
 - Чистые функции над строками индекса.
 - Все концы связей приводятся к одному каноническому id узла; рёбра дедуплицируются.
 - Обход в ширину в обе стороны от затравок.
+- Зеркало `records/documents/*.json` с `entity_type: document` и существующим `data.source_path` не образует отдельную вершину: его `record_id` и путь ведут на `doc:<путь>` md-документа.
+- `derived_from` — ребро владелец → источник; якорь `path#section:…@sha256:…`/`path#/pointer@sha256:…` или объект `{path: …}` разрешается по алиасам графа, неразрешимый попадает в `unresolved`.
 
 ## Подводные камни
 
 - Неоднозначный wikilink возвращает кандидатов вместо узла.
+- `project_node` не фильтрует: выключенные вершины графа остаются, `disabled_nodes` в CLI — аддитивная пометка.
 
 ## Связи
 

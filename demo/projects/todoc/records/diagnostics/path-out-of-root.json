@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-path-out-of-root",
+  "entity_type": "diagnostic_code",
+  "title": "path.out_of_root",
+  "program": "todoc",
+  "facts": {
+    "code": "path.out_of_root",
+    "family": "path",
+    "hint": "Путь выходит за DATA_ROOT: используйте относительный путь внутри датасета без `..` и без абсолютного пути.",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/policy.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Путь выходит за пределы DATA_ROOT.",
+  "fix": "Передайте путь относительно DATA_ROOT без `..` и абсолютного пути.",
+  "relations": []
+}

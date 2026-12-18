@@ -4,7 +4,7 @@ title: "Справочник конфигурации todoc"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-17
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Параметров: 37.
+Параметров: 38.
 
 ## Переменные окружения
 
@@ -55,7 +55,7 @@ tags: [reference, generated]
 | `limits` | — | — | `queues.py`, `validator.py`, `cli.py`, `config.py` … |
 | `logging` | — | — | `cli.py`, `config.py`, `service.py` |
 | `queries` | — | — | `config.py` |
-| `relation_types` | — | — | `cli.py`, `config.py`, `descriptors.py` |
+| `relation_types` | — | — | `plan_audit.py`, `cli.py`, `config.py`, `descriptors.py` |
 | `schema_version` | — | — | `action_log.py`, `agent_flows.py`, `changes.py`, `filters.py` … |
 | `trusted_workflows` | — | — | `config.py` |
 
@@ -66,6 +66,7 @@ tags: [reference, generated]
 | `aliases` | — | — | `folder_config.py`, `folderize.py` |
 | `description` | — | — | `agent_flows.py`, `context_pack.py`, `folder_config.py`, `folderize.py` … |
 | `disabled_harness` | — | — | `folder_config.py` |
+| `enabled` | true | false в .config.json папки (включая раздел vault и паспорт проекта) скрывает папку и всё её содержимое в выборках todoc; не-boolean даёт folder.config.bad_type (конфиг fail-open не применяется). | `agent_flows.py`, `folder_config.py`, `modules.py`, `cli.py` |
 | `icon` | — | — | `folder_config.py` |
 | `lang` | — | — | `folder_config.py`, `folderize.py`, `write.py`, `cli.py` |
 | `order` | — | — | `changes.py`, `context.py`, `folder_config.py`, `folderize.py` … |

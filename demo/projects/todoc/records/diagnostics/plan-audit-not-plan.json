@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-plan-audit-not-plan",
+  "entity_type": "diagnostic_code",
+  "title": "plan.audit_not_plan",
+  "program": "todoc",
+  "facts": {
+    "code": "plan.audit_not_plan",
+    "family": "plan",
+    "hint": "--id указывает не на план/roadmap, а на документ другого типа. Аудит работает только для plan/roadmap; выберите план из plan report.",
+    "skills": [
+      "process/todoc-plan"
+    ],
+    "docs": [
+      "doc:state-records"
+    ],
+    "emitted_in": [
+      "src/todoc/application/plan_audit.py",
+      "src/todoc/cli.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "--id указывает на существующий markdown-документ, но его doc_type не plan и не roadmap.",
+  "fix": "Передайте --id плана или дорожной карты (doc:plan/… или путь plan/…); список — plan report/plan portfolio.",
+  "relations": []
+}

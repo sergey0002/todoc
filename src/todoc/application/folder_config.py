@@ -31,6 +31,8 @@ CONFIG_NAME = ".config.json"
 
 _KNOWN_FIELDS = {"schema_version", "title", "aliases", "description",
                  "order", "icon", "lang", "tags",
+                 # Visibility switch (plan toggleable-rules): hides the folder and its descendants.
+                 "enabled",
                  # Project passport (projects/<slug>/.config.json): read by the project scope.
                  "related_projects", "disabled_harness"}
 
@@ -252,6 +254,13 @@ def check_config_text(rel_cfg: str, text: str) -> tuple[FolderConfig | None, lis
             _bad("disabled_harness", "disabled_harness: список id вида doc:<путь>.")
         else:
             disabled = list(dict.fromkeys(disabled_raw))
+    enabled_raw = value.get("enabled")
+    enabled = True
+    if enabled_raw is not None:
+        if not isinstance(enabled_raw, bool):
+            _bad("enabled", "enabled должен быть boolean (true|false).")
+        else:
+            enabled = enabled_raw
     if broken:
         return None, diags  # fail-open: конфиг с error-диагностикой не участвует в выводе/скоринге
     return FolderConfig(
@@ -259,7 +268,7 @@ def check_config_text(rel_cfg: str, text: str) -> tuple[FolderConfig | None, lis
         title=str(title), aliases=aliases, description=str(description or ""),
         order=order, icon=icon if isinstance(icon, str) else None,
         lang=lang if isinstance(lang, str) else None, tags=tags,
-        related_projects=related, disabled_harness=disabled), diags
+        related_projects=related, disabled_harness=disabled, enabled=enabled), diags
 
 
 def validate_folder_configs(root: Path, *, ignore_matcher: IgnoreMatcher | None = None) -> list[dict[str, Any]]:

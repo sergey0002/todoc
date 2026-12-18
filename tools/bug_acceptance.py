@@ -1185,6 +1185,48 @@ def probe_bug_136(ctx: Ctx) -> tuple[str, str]:
     return (FIXED if selects else OPEN, f"project selection in run_benchmark.py: {selects}")
 
 
+def probe_bug_134(ctx: Ctx) -> tuple[str, str]:
+    """``gen_code_docs.code_literals`` sees wrapper/IfExp/loop/constant codes and records have hints."""
+    import ast
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gen_code_docs_probe", REPO / "tools" / "gen_code_docs.py")
+    gen = importlib.util.module_from_spec(spec)
+    sys.modules["gen_code_docs_probe"] = gen
+    spec.loader.exec_module(gen)
+    expected = {
+        "agent_flow.quiz_options": "src/todoc/application/agent_flows.py",
+        "agent_flow.skill_missing": "src/todoc/application/agent_flows.py",
+        "json.duplicate_key": "src/todoc/adapters/formats/jsonfmt.py",
+        "json.invalid_constant": "src/todoc/adapters/formats/jsonfmt.py",
+        "json.too_deep": "src/todoc/adapters/formats/jsonfmt.py",
+        "folder.config.bad_type": "src/todoc/application/folder_config.py",
+        "markdown.created_invalid": "src/todoc/application/validator.py",
+        "markdown.updated_invalid": "src/todoc/application/validator.py",
+        "staleness.dependency_changed": "src/todoc/application/staleness.py",
+        "staleness.dependency_missing": "src/todoc/application/staleness.py",
+        "history.backend_unavailable": "src/todoc/application/history.py",
+        "path.out_of_root": "src/todoc/application/policy.py",
+        "path.scope_violation": "src/todoc/application/policy.py",
+    }
+    missing_literals = []
+    for code, rel in expected.items():
+        tree = ast.parse((REPO / rel).read_text(encoding="utf-8"))
+        if code not in gen.code_literals(tree):
+            missing_literals.append(code)
+    records = {}
+    for path in sorted((ctx.live / "projects" / "todoc" / "records" / "diagnostics").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        code = (data.get("facts") or {}).get("code")
+        if code:
+            records[code] = data
+    missing_records = [code for code in expected
+                       if code not in records or not records[code]["facts"].get("hint")
+                       or not records[code].get("cause") or not records[code].get("fix")]
+    ok = not missing_literals and not missing_records
+    return (FIXED if ok else OPEN,
+            f"codes={len(expected)} missing_literals={missing_literals} missing_records={missing_records}")
+
+
 def probe_bug_113(ctx: Ctx) -> tuple[str, str]:
     """``change open`` + ``change archive`` leave a schema-valid dataset (own types, full metadata)."""
     root = ctx.base / "bug113"
@@ -1494,8 +1536,8 @@ def probe_registry() -> list[Probe]:
               probe_bug_127),
         Probe("bug-link-line-drift-after-multiline-code-span", "projects/todoc/bugs/archive/bug-link-line-drift-after-multiline-code-span.md", "any",
               probe_bug_133),
-        Probe("bug-gen-code-docs-misses-wrapped-codes", "projects/todoc/bugs/bug-gen-code-docs-misses-wrapped-codes.md", "any",
-              manual("docs intake 2026-12-09: 11 codes missing from diagnostic_code records; no automated probe yet")),
+        Probe("bug-gen-code-docs-misses-wrapped-codes", "projects/todoc/bugs/archive/bug-gen-code-docs-misses-wrapped-codes.md", "any",
+              probe_bug_134),
         Probe("bug-prompts-teach-deprecated-options", "projects/todoc/bugs/archive/bug-prompts-teach-deprecated-options.md", "any", probe_bug_135),
         Probe("bug-benchmark-ignores-projects-layout", "projects/todoc/bugs/bug-benchmark-ignores-projects-layout.md", "any", probe_bug_136),
         Probe("bug-queue-finish-rechecks-consumed-input-refs", "projects/todoc/bugs/bug-queue-finish-rechecks-consumed-input-refs.md", "any",

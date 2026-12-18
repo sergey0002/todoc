@@ -1,6 +1,6 @@
 ---
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-16
 id: doc:state-skills-vault
 title: "Состояние: скилы — vault и жизненный цикл"
 doc_type: state_doc
@@ -16,14 +16,14 @@ tags: [state, as-is, скилы, vault, skill-manager, профиль, lock]
 
 | Команда | Контракт |
 |---|---|
-| `skills tree` | Живой обход без индекса. `--query`, `--within`, `--depth`, `--limit`, `--cursor` и проекции. Доступны `tree` и `flat`, неизвестный вид даёт fallback к дереву |
-| `skills read --path P` | Проверенное содержимое `data.result.content`. Поддерживает `--line-range`, Unicode-бюджет и `--mode auto\|compact\|guided`: `guided` доклеивает `references/worked-example.md` скила через `\n\n---\n\n` до применения бюджета (`guided_example_included: true`); у скила без образца, с `--line-range` и в `auto`/`compact` отдаётся только `SKILL.md`. Без `--mode` берётся ключ стейта `agent.guidance_mode`, иначе `auto` |
+| `skills tree` | Живой обход без индекса. `--query`, `--within`, `--depth`, `--limit`, `--cursor`, `--include-disabled`/`--disabled-only` и проекции; `--all` — алиас `--include-disabled`. Доступны `tree` и `flat`, неизвестный вид даёт fallback к дереву. Выключенные (мьют, `enabled: false` папки, глобальный профиль skill-manager) скрыты по умолчанию; в `meta` — `disabled_mode` и `hidden_disabled`, у выключенных строк — `disabled`/`disabled_by` |
+| `skills read --path P` | Проверенное содержимое `data.result.content`. Поддерживает `--line-range`, Unicode-бюджет и `--mode auto\|compact\|guided`: `guided` доклеивает `references/worked-example.md` скила через `\n\n---\n\n` до применения бюджета (`guided_example_included: true`); у скила без образца, с `--line-range` и в `auto`/`compact` отдаётся только `SKILL.md`. Без `--mode` берётся ключ стейта `agent.guidance_mode`, иначе `auto`. Прямое чтение не фильтрует и добавляет `disabled`/`disabled_by`, если скил выключен |
 | `skills attach --to DIR` | Предпросмотр установки диспетчера во внешнюю цель. `--apply` выполняет план, `--force` разрешает обновить существующую цель |
 | `skills import --src PATH --into SECTION` | Предпросмотр импорта. `--apply` копирует выбранный скил, `--adopt` управляет принятием существующего назначения согласно справке |
 
 **Каскад (`--depth`).** Срез (`--within`, мьют, `--query`) и глубина разделены: глубина ограничивает только строки скилов, а разделы глубже неё сворачиваются. Каждая папка дерева в JSON получает каскадный `count` (скилы среза на всех глубинах) и `collapsed`; свёрнут раздел на границе глубины, под которым есть скрытые скилы. В тексте он печатается как `имя/ — title: description (N) ▸`, а `next_actions` содержит до пяти команд `skills tree --within <раздел> --depth 1` в порядке `order`. Поэтому меню хранилища — `skills tree --depth 1` (только разделы), дальше `--within <раздел> --depth 1` до уровня скилов; диспетчер учит именно этой процедуре.
 
-Папка с префиксом `!` скрывает скил и потомков до передачи `--all`. Оглавление сохраняет структурные `id` и `path` при проекции. Для подключения агента устанавливается диспетчер, а навигация по хранилищу происходит через CLI.
+Папка с префиксом `!` скрывает скил и потомков по умолчанию; `--include-disabled` (старый алиас `--all`) показывает выключенное в том числе по папке `.config.json` с `"enabled": false` и по профилю skill-manager, `--disabled-only` — только выключенное. Оглавление сохраняет структурные `id` и `path` при проекции; у muted сохранён признак `muted`/`[!]`, у выключенных добавляются `disabled`/`disabled_by`. Для подключения агента устанавливается диспетчер, а навигация по хранилищу происходит через CLI.
 
 ## Два хранилища в демо
 
@@ -71,16 +71,17 @@ todoc --root demo skills tree --vault skill --limit 1000
 | `place` (кандидаты раздела для нового скила) | Размещение в todoc делает агент по `skills tree`; команда добавится вместе с ролями и наборами (фаза D). |
 | `index` (оглавление и блок AGENTS.md) | Оглавление хранилища в todoc — живой `skills tree`; производные файлы пишутся только по явному решению. |
 | `validate --strict`, SARIF, `--format agnix` | `todoc validate` вызывает `validate_vault` пакета (сканер, дубликаты, роли, правила, наборы оценок), `todoc validate --lint` добавляет предупреждения `skills.lint_*`; строгие проверки, SARIF и форма agnix доступны через `skill-manager validate`. |
-| `project` и профиль `.skill-manager/profile.json` (монтирование `copy`/`shim`/`dispatch` в Claude Code, OpenCode, Kilo; видимость `on`/`name-only`/`user-only`/`off`; отчёт о бюджете листинга) | Фаза D плана: пишет нативные файлы харнесов вне датасета; запускается как `skill-manager project --vault demo/skills --target claude`. Обёртка `shim` по умолчанию зовёт `skill-manager read`; для todoc в профиле задаётся `read_command`. |
+| `project` и профиль `.skill-manager/profile.json` (монтирование `copy`/`shim`/`dispatch` в Claude Code, OpenCode, Kilo; видимость `on`/`name-only`/`user-only`/`off`; отчёт о бюджете листинга) | Фаза D плана: пишет нативные файлы харнесов вне датасета; запускается как `skill-manager project --vault demo/skills --target claude`. Обёртка `shim` по умолчанию зовёт `skill-manager read`; для todoc в профиле задаётся `read_command`. Todoc читает профиль только для видимости скилов (`disabled` глобальные записи `kind: skill` без `role`/`target`), см. [04](04-config-and-types.md). |
 | Роли `roles/<name>/ROLE.md`, `role list\|show`, `tree\|router\|read --role`, файлы агентов (`.claude/agents`, `.opencode/agents`, `.kilo/agent`) | Фаза D плана: роли и их проекция — механика скилов; todoc получит `--role` через адаптер, когда понадобится в контракте агента. |
-| `enable\|disable`, `profile`, варианты `variant add\|list\|activate`, `metadata.version` и `source.rev` в `check` | Фаза D плана: состояние хранится в `.skill-manager/profile.json` хранилища; в todoc скил выключают мьютом `!` или `disabled_harness` проекта, а профиль пакета todoc пока не читает. |
+| `enable\|disable`, `profile`, варианты `variant add\|list\|activate`, `metadata.version` и `source.rev` в `check` | Профиль `.skill-manager/profile.json` хранилища пишет пакет (preview → `--apply`); todoc читает из него глобальные `disabled` записи `kind: skill` для скрытия скила (`disabled_by: profile`), суженные `role`/`target` не учитывает и битый профиль отдаёт предупреждением `skills.profile_invalid`, не ломая выборку. Мьют `!` и `disabled_harness` проекта работают по-прежнему. Служебная папка `.skill-manager/` исключена из индекса документов. |
 | Правила `rules/<name>/RULE.md`, `rule list\|read`, проекция правил в `project` (`.claude/rules/`, блок `AGENTS.md`, раздел «Rules» агентов) | Фаза D плана (решение 4): todoc читает правила через адаптер, когда понадобится; своего типа `doc_type: rules` не вводит (идея `ideas/toggleable-rules` переформулирована). |
 | `eval show\|export\|import` | Фаза D плана: команды только в CLI пакета; сами наборы `evals/evals.json` и `evals/triggers.json` проверяет и `todoc validate` (`skills.evals_*`), файлы `evals/` переносятся `install` вместе со скилом. |
 | Внешние сканеры из профиля (`scanners`, SARIF) в `install`/`check`, `install --fail-on`, `LockEntry.scans` | Фаза D плана: только в CLI пакета. `todoc skills install` вызывает `plan_install`/`apply_install` без сканеров. |
 
-Сверка при переходе (план skill-manager, Задачи 12–13): эталоны
-`tests/cli/golden/skills/*` не изменились; `skills tree` обоих хранилищ демо
-(`skills` — 32 скила, 3 раздела, 1 мьют; `skill` — 6) и `validate --all`
-до и после перехода совпали байт в байт.
+После плана toggleable-rules (задача 4) эталоны `tests/cli/golden/skills/*`
+обновлены осознанно: в `meta` ответов `skills tree` добавлены `disabled_mode` и
+`hidden_disabled`, у выключенных строк — `disabled`/`disabled_by` (у muted также
+сохранены `muted` и маркер `[!]`); справочник обновлён генератором. `skills tree`
+обоих хранилищ демо и `validate --all` проходят без диагностик.
 
 [Полные опции](../references/cli/skills.md) · [Контракт агента](../references/agent-contract.md)

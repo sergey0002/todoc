@@ -8,6 +8,7 @@
   "description": "Read one record and its source references.",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",

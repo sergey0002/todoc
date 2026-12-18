@@ -4,7 +4,7 @@ title: "project migrate-flat демо падает — схема term жёст�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-17
 legacy_id: "BUG-086"
 status: fixed
 severity: "major"
@@ -78,7 +78,7 @@ tags: ["bugs", "bug-report", "migrate-flat", "projects", "term", "schema"]
 ## Заметки
 
 - 2026-12-06 — репорт заведён при разведке плана
-  [документирования кода](../../plan/code-documentation-sdd.md) (волна 0).
+  [документирования кода](../../archive/plan/code-documentation-sdd.md) (волна 0).
 - 2026-12-06, исправление: в `.todoc/entity_types/term/schema.json` шаблон `source_path` принимает и проектный путь — `^(projects/<slug>/)?glossary/<slug>.md$` (правка руками: команды правки схемы типа нет, проверено `check-config` = 0). Тест `tests/integration/test_demo_migrate_flat.py` — превью `migrate-flat --into todoc --extract-core` на копии демо проходит без `migration.validation_failed`. Проверка: полный `pytest` 3118 passed, покрытие 100%; `validate --all` 0; linkcheck 0 broken; проба `tools/bug_acceptance.py --only 086` → `fixed` (на HEAD `1a2d5bc` → `open`). Не закоммичено (ветка `arena/cb2cea85-todoc`). Статус остаётся `open` до решения пользователя о закрытии.
 - 2026-12-06 — исправление в коммите `54fedac`; после переноса демо в `projects/` проба `tools/bug_acceptance.py` → `fixed`, полный pytest 3125 passed, покрытие 100%. Статус `open` до подтверждения закрытия пользователем.
 - 2026-12-07 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-migrate-flat-term-schema-glossary-path) → `fixed` (validate exit=0 codes=[]; terms=10 projected=True); перенесён в `bugs/archive/` (`--close-fixed --apply`).

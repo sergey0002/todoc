@@ -32,5 +32,5 @@ Kinds: `marker.session`, `marker.skill.open`, `marker.skill.close`, `marker.rule
 
 Rules: `outcome` comes from the tool status and the exit code (a Kilo `bash` call keeps status
 `completed` on a non-zero exit; the exit code wins). `state_change` needs a write/edit tool, a
-harness patch, or a command matching `mutating_patterns`; `verify` needs a command matching
-`verify_patterns`. Nothing is guessed: no signal means `unknown`.
+harness patch, or a command matching `mutating_patterns` as whole words (`git merge` does not match
+`git merge-base`); `verify` needs a command matching `verify_patterns`. Nothing is guessed: no signal means `unknown`.

@@ -64,7 +64,7 @@
         "required": false,
         "multiple": false,
         "default": null,
-        "help": "Показать мьютнутые (!-папки) с пометкой [!]."
+        "help": "Deprecated alias for --include-disabled (also muted ! folders)."
       },
       {
         "name": "limit",
@@ -146,6 +146,30 @@
         "multiple": false,
         "default": null,
         "help": null
+      },
+      {
+        "name": "include_disabled",
+        "spellings": [
+          "--include-disabled"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Also show disabled items, marked disabled: true with disabled_by."
+      },
+      {
+        "name": "disabled_only",
+        "spellings": [
+          "--disabled-only"
+        ],
+        "kind": "option",
+        "type": "boolean",
+        "required": false,
+        "multiple": false,
+        "default": null,
+        "help": "Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field)."
       }
     ],
     "common_options": [
@@ -163,7 +187,7 @@
     ],
     "help": "Оглавление хранилища скилов на лету (live-scan, без индекса — P1).",
     "deprecated": false,
-    "sha256": "sha256:5e25013259833471c9b8ed7b4a2cc7a44e5650342ecb8ff1fa5511e2171097db"
+    "sha256": "sha256:f242609fd6be92b24f5d9427caf08bafb8e1a824c1bcae9f9fdda5dc663c3fdf"
   },
   "purpose": "Выбрать скил по оглавлению хранилища, собранному на лету.",
   "examples": [],

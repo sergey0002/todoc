@@ -7,6 +7,7 @@
   "facts": {
     "name": "relation_types",
     "read_in": [
+      "src/todoc/application/plan_audit.py",
       "src/todoc/cli.py",
       "src/todoc/config.py",
       "src/todoc/typing_system/descriptors.py"

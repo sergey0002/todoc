@@ -8,6 +8,15 @@
   "description": "Сменить фокус (проект записи по умолчанию) и добавить его в окно.",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "SLUG",
+      "label": "SLUG",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--preview",

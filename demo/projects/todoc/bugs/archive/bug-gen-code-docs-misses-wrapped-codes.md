@@ -1,16 +1,16 @@
 ---
-id: doc:projects/todoc/bugs/bug-gen-code-docs-misses-wrapped-codes.md
+id: doc:projects/todoc/bugs/archive/bug-gen-code-docs-misses-wrapped-codes.md
 title: "gen_code_docs не видит коды диагностик из обёрток — 11 кодов без записи и подсказки"
 doc_type: bug_report
 lang: ru
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-17
 legacy_id: "BUG-134"
 severity: "minor"
 agent_impact: ["friction"]
 component: "tools"
 found: "2026-12-09"
-status: "open"
+status: fixed
 tags: ["bugs", "bug-report", "gen-code-docs", "diagnostics", "docs-intake"]
 ---
 
@@ -93,3 +93,4 @@ $ grep -n 'def code_literals' tools/gen_code_docs.py
 ## Заметки
 
 - Найдено при сверке `intake_check` (команды, опции, символы, пути, коды) документов `state/*`.
+- 2026-12-17 — закрыт автоматически: проба `tools/bug_acceptance.py` (bug-gen-code-docs-misses-wrapped-codes) → `fixed` (codes=13 missing_literals=[] missing_records=[]); перенесён в `bugs/archive/` (`--close-fixed --apply`).

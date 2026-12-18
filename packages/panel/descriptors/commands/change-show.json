@@ -8,5 +8,14 @@
   "description": "Запись изменения и её дельты.",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "CHANGE_ID",
+      "label": "CHANGE_ID",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": []
 }

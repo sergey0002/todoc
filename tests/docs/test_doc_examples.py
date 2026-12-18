@@ -10,7 +10,9 @@ working directory is the copy's parent) with ``todoc`` on ``PATH``. Inside a blo
 Blocks of one document share the sandbox in order, like one shell session; ``HOME`` and
 ``XDG_STATE_HOME`` point into the sandbox, so window/state/trace writes stay there.
 
-No network; each block has a 30 s timeout. A document without doctest blocks is skipped.
+No network; each block has a 90 s timeout (a write/sync on a demo copy takes ~20–35 s on
+the growing dataset, so 30 s timed out — bug found by the 2026-12-17 audit). A document
+without doctest blocks is skipped.
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 USER_DOCS = REPO / "demo" / "projects" / "todoc" / "user"
 FENCE = re.compile(r"^```bash doctest[^\n]*\n(.*?)^```\s*$", re.S | re.M)
-TIMEOUT = 30
+TIMEOUT = 90
 
 
 @dataclass

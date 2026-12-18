@@ -4,7 +4,7 @@ title: "Ресёрч: системы управления, валидации и
 doc_type: research_report
 lang: ru
 created: 2026-11-30
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [research, skills, skill-manager, validation, evals, security, harness]
 related: ["[[projects/skill-manager/archive/plan/skill-manager]]", "[[context-marking-and-session-mining]]", "[[bug-skills-tree-depth-hides-sections]]", "[[projects/todoc/ideas/toggleable-rules]]"]
 ---
@@ -342,5 +342,5 @@ Claude Code с `description: >`), каскад сломан ([[bug-skills-tree-d
 - [План skill-manager](../archive/plan/skill-manager.md) — ревизия 3, фазы A–D.
 - [bug-skills-tree-depth-hides-sections](../../todoc/bugs/archive/bug-skills-tree-depth-hides-sections.md) — каскад `skills tree`.
 - [Идея session-mining](../../session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md) — §11.7–§12, семья из трёх репозиториев.
-- [Идея toggleable-rules](../../todoc/ideas/toggleable-rules.md) — отключаемые правила харнеса.
+- [Идея toggleable-rules](../../todoc/archive/ideas/toggleable-rules.md) — отключаемые правила харнеса.
 - [Ресёрч: самоулучшение агентов](../../session-mining/.research/self-improving-agents-and-session-mining.md) — метрики использования скилов.

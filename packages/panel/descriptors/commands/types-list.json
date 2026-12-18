@@ -8,6 +8,7 @@
   "description": "List registered types with their kind and descriptor summary.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--kind",
@@ -44,7 +45,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

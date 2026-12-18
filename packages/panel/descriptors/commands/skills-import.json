@@ -8,12 +8,13 @@
   "description": "Офлайн-импорт чужих скилов: папки со SKILL.md, обвязка пакетов не",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--src",
       "label": "src",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null
@@ -31,7 +32,7 @@
       "name": "--into",
       "label": "into",
       "type": "text",
-      "required": false,
+      "required": true,
       "default": null,
       "choices": null,
       "choices_from": null
@@ -46,9 +47,9 @@
       "choices_from": null
     },
     {
-      "name": "--preview",
-      "label": "preview",
-      "type": "text",
+      "name": "--dry-run",
+      "label": "dry-run",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -57,7 +58,7 @@
     {
       "name": "--adopt",
       "label": "adopt",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -82,8 +83,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

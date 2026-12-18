@@ -8,11 +8,12 @@
   "description": "Audit broken local Markdown links with source coordinates.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,

@@ -8,6 +8,7 @@
   "description": "Создать очередь из черновика (payload: record_id, title, goal, tree, …).",
   "kind": "mutate",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--input-file",
@@ -46,8 +47,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

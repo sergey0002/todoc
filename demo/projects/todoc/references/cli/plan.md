@@ -15,7 +15,7 @@ tags: [reference, generated]
 
 <!-- Сгенерировано tools/gen_code_docs.py из записей проекта; руками не править — правьте записи (purpose, cause, fix, effect) и перезапустите `render`. -->
 
-Команд: 4. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
+Команд: 5. Общие для всех команд опции (`--root`, `--output`, `--project`, `--log-*` …) перечислены в `facts.common_options` записей.
 
 ## `todoc plan apply`
 
@@ -32,6 +32,24 @@ Apply a saved plan: a preview saved with --save-plan, or an SDK batch plan.
 | `--idempotency-key` | text |  | — | Replay guard: same key re-applies idempotently. |
 
 Запись: `cli_command:todoc-plan-apply`.
+
+## `todoc plan audit`
+
+**Назначение:** Read-only аудит плана: связанные планы, идеи и задачи по фазам и ролям, участки для чтения, коллизии файлов с открытыми и реализованными планами, бизнес-слой и история, битые ссылки и дрейф якорей.
+
+Read-only audit of a plan: related plans and ideas, sections, collisions, stale anchors.
+
+- эффект `read`; область `single-root`; форматы `json`, `table`, `markdown`
+
+| Параметр | Тип | Обяз. | По умолчанию | Описание |
+|---|---|---|---|---|
+| `--id` | text | да | — | Plan or roadmap document id or path. |
+| `--depth` | integer range 0–10 |  | 2 | — |
+| `--scope` | choice: active\|archive\|all |  | all | Archive: active, archive, all. The audit sees shipped plans by default. |
+| `--limit` | integer range 1–500 |  | 100 | — |
+| `--cursor` | text |  | — | — |
+
+Запись: `cli_command:todoc-plan-audit`.
 
 ## `todoc plan bind`
 

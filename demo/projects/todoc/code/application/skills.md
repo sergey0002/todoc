@@ -4,18 +4,18 @@ title: "Модуль todoc.application.skills"
 doc_type: module_doc
 lang: ru
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-16
 diataxis: explanation
 audience: ["developer", "agent"]
 tags: ["code", "module-doc", "application"]
-derived_from: ["projects/todoc/records/code_modules/application-skills.json#/facts@sha256:9efa920efd2d9f9eb80538fef595068d3c2162d013c7d50674196706d5f405e2"]
+derived_from: ["projects/todoc/records/code_modules/application-skills.json#/facts@sha256:22a6786596be928ec44fa4d274733709eac588e73390c3f29094a020c139f315"]
 ---
 
 # Модуль `todoc.application.skills`
 
 ## Ответственность
 
-Хранилище скилов todoc — тонкий адаптер над пакетом `skill-manager` плюс проектные слои, `.todocignore` и границы DATA_ROOT.
+Хранилище скилов todoc — тонкий адаптер над пакетом `skill-manager` плюс проектные слои, профиль видимости, `.todocignore` и границы DATA_ROOT.
 
 Файл `src/todoc/application/skills.py` (строк кода: 451), слой `application`.
 
@@ -30,6 +30,7 @@ derived_from: ["projects/todoc/records/code_modules/application-skills.json#/fac
 - `scan_skill_layers` — Skills of every active project, in scope order (focus → others → core), §4.1 K.
 - `scan_skills` — Walk the vault live (package scanner), return ``(skills, per-file diagnostics)``.
 - `validate_skills` — Cross-file checks that per-file scanning cannot see (duplicate names).
+- `profile_disabled_skill_dirs` — глобальные `disabled` записи профиля skill-manager по каждому vault → папки скилов (DATA_ROOT-relative) + предупреждение `skills.profile_invalid`.
 - `TreeRequest` (класс)
 - `TreeResult` (класс)
 - `SkillRead` (класс)
@@ -49,6 +50,7 @@ derived_from: ["projects/todoc/records/code_modules/application-skills.json#/fac
 ## Инварианты
 
 - Механика скилов живёт только в пакете; модуль переводит его ошибки в `TodocError` с тем же `code`.
+- Профиль `.skill-manager/profile.json` читается по каждому vault; суженные `role`/`target` не учитываются, битый профиль — предупреждение и пустой набор выключенных.
 - Порядок слоёв: фокус → другие проекты → `core`.
 
 ## Подводные камни
@@ -57,7 +59,7 @@ derived_from: ["projects/todoc/records/code_modules/application-skills.json#/fac
 
 Коды отказа, которые испускает модуль (причина и исправление — в записях диагностик):
 
-[`access.outside_data_root`](../../records/diagnostics/access-outside-data-root.json), [`file.unreadable`](../../records/diagnostics/file-unreadable.json), [`skills.missing_front_matter`](../../records/diagnostics/skills-missing-front-matter.json), [`skills.not_found`](../../records/diagnostics/skills-not-found.json).
+[`access.outside_data_root`](../../records/diagnostics/access-outside-data-root.json), [`file.unreadable`](../../records/diagnostics/file-unreadable.json), [`skills.missing_front_matter`](../../records/diagnostics/skills-missing-front-matter.json), [`skills.not_found`](../../records/diagnostics/skills-not-found.json), [`skills.profile_invalid`](../../records/diagnostics/skills-profile-invalid.json).
 
 ## Связи
 

@@ -1,0 +1,50 @@
+{
+  "id": "plan report",
+  "argv": [
+    "plan",
+    "report"
+  ],
+  "title": "plan report",
+  "description": "Read-only plan report: checkbox progress, next step, grouped by project.",
+  "kind": "read",
+  "window": true,
+  "positionals": [],
+  "options": [
+    {
+      "name": "--doc-type",
+      "label": "doc-type",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": "types.doc_type"
+    },
+    {
+      "name": "--phase",
+      "label": "phase",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--limit",
+      "label": "limit",
+      "type": "integer",
+      "required": false,
+      "default": "200",
+      "choices": null,
+      "choices_from": null
+    },
+    {
+      "name": "--cursor",
+      "label": "cursor",
+      "type": "text",
+      "required": false,
+      "default": null,
+      "choices": null,
+      "choices_from": null
+    }
+  ]
+}

@@ -14,6 +14,15 @@
       ],
       "kind": "read",
       "window": true
+    },
+    {
+      "op": "readRecord",
+      "argv": [
+        "records",
+        "read"
+      ],
+      "kind": "read",
+      "window": true
     }
   ]
 }

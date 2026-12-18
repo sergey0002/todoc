@@ -11,9 +11,11 @@ else
 fi
 
 echo "== python: лаунчер (unittest + coverage, гейт 100% строк/веток) =="
-"$PY" -m coverage run --branch --include="*/packages/panel/run.py" \
+# --rcfile=/dev/null: корневой pyproject задаёт coverage source=["src/todoc"],
+# иначе run.py в отчёт не попадает (аудит 2026-12-16).
+"$PY" -m coverage run --rcfile=/dev/null --branch --include="*/packages/panel/run.py" \
   -m unittest discover -s "$HERE/python" -q
-"$PY" -m coverage report -m --include="*/packages/panel/run.py" --fail-under=100
+"$PY" -m coverage report --rcfile=/dev/null -m --include="*/packages/panel/run.py" --fail-under=100
 
 echo "== python: статический гейт покрытия PHP-кода (§10.3, исполняется всегда) =="
 "$PY" "$HERE/python/static_php_gate.py"

@@ -8,6 +8,7 @@
   "description": "Удаляет события и снимки согласно плану очистки.",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--keep-objects",
@@ -28,9 +29,9 @@
       "choices_from": null
     },
     {
-      "name": "--preview",
-      "label": "preview",
-      "type": "text",
+      "name": "--dry-run",
+      "label": "dry-run",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -39,7 +40,7 @@
     {
       "name": "--apply",
       "label": "apply",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -55,8 +56,8 @@
       "choices_from": null
     },
     {
-      "name": "--if-hash.",
-      "label": "if-hash.",
+      "name": "--if-plan-hash",
+      "label": "if-plan-hash",
       "type": "text",
       "required": false,
       "default": null,

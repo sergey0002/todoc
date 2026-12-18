@@ -3,7 +3,7 @@
 
 import { get } from '../api.js';
 import { setSelection } from '../selection.js';
-import { chip } from './common.js';
+import { chip, renderDiagnostics, setHostChildCount } from './common.js';
 
 export default async function diagnosticsView(host) {
   const box = document.createElement('div');
@@ -18,6 +18,10 @@ export default async function diagnosticsView(host) {
   }
   const result = envelope?.data?.result ?? {};
   const validate = result.validate ?? { ok: true, diagnostics: [] };
+  const problemCount = (Array.isArray(validate.diagnostics) ? validate.diagnostics.length : 0)
+    + (Array.isArray(result.stale) ? result.stale.length : 0)
+    + (Array.isArray(result.manifest_errors) ? result.manifest_errors.length : 0);
+  setHostChildCount(host, problemCount);
   const head = document.createElement('div');
   head.className = 'diagnostics-view__head';
   head.append(chip(validate.ok ? 'validate: чисто' : `validate: ${validate.diagnostics.length} проблем`,

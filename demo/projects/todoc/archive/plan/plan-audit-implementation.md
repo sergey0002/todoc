@@ -1,15 +1,16 @@
 ---
-id: "doc:projects/todoc/plan/plan-audit-implementation.md"
+id: "doc:projects/todoc/archive/plan/plan-audit-implementation.md"
 title: "Аудит плана против связанных и реализованных планов: derived_from в графе, коллизии и команда todoc plan audit"
 doc_type: plan
 lang: ru
 created: 2026-12-05
-updated: 2026-12-09
-status: active
+updated: 2026-12-17
+status: done
+status_basis: "делай — закрыть план plan-audit-implementation и перенести в архив (2026-12-17)"
 tags: [plan, audit, relations, graph, derived-from, collisions, cli]
 related: ["[[related-search-implementation]]", "[[bmad-wave-planning-skills]]", "[[overview-tags-reanchor]]", "[[agent-contract]]"]
-covers: ["doc:projects/todoc/ideas/plan-audit-consistency.md"]
-derived_from: ["projects/todoc/ideas/plan-audit-consistency.md#section:Предложение@sha256:e45acc26935ba8a75a31cf610fb245866b63a3c9ca53b9a5b859dba1d3d18dba"]
+covers: ["doc:projects/todoc/archive/ideas/plan-audit-consistency.md"]
+derived_from: ["projects/todoc/archive/ideas/plan-audit-consistency.md#section:Предложение@sha256:e45acc26935ba8a75a31cf610fb245866b63a3c9ca53b9a5b859dba1d3d18dba"]
 ---
 
 # Аудит плана против связанных и реализованных планов: derived_from в графе, коллизии и команда todoc plan audit — план реализации
@@ -24,8 +25,8 @@ derived_from: ["projects/todoc/ideas/plan-audit-consistency.md#section:Пред�
 реализованными планами, дрейф якорей и битые ссылки, чтобы сверка нового плана
 не требовала полного перечитывания корпуса.
 **Спека:** [идея plan-audit-consistency](../ideas/plan-audit-consistency.md);
-опоры — [план related-search](../archive/plan/related-search-implementation.md),
-[BMAD-план](../archive/plan/bmad-wave-planning-skills.md), [контракт агента](../references/agent-contract.md).
+опоры — [план related-search](related-search-implementation.md),
+[BMAD-план](bmad-wave-planning-skills.md), [контракт агента](../../references/agent-contract.md).
 **Стек:** Python 3.11+, click; без новых runtime-зависимостей. Coverage — 100 % веток всего `src/todoc`.
 
 ## 1. Критерии успеха
@@ -215,7 +216,7 @@ todoc plan audit --root KB --id 'doc:plan/<slug>.md' \
 - Produces: та же сигнатура; `graph.canonical(record_id)` и
   `graph.canonical(mirror_path)` указывают на `document_id` md-документа.
 
-- [ ] **Шаг 1: падающий тест**
+- [x] **Шаг 1: падающий тест**
 
 ```python
 def test_document_mirror_merges_with_its_markdown_source():
@@ -234,12 +235,12 @@ def test_document_mirror_merges_with_its_markdown_source():
     assert ("implements", "task:t", "doc:plan/p.md") in edge_set(graph.edges)
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `pytest tests/unit/test_related_search.py::test_document_mirror_merges_with_its_markdown_source -v`
 Expected: FAIL — `doc:records/documents/plan-p.json` присутствует, ребро ведёт в `document:plan-p`.
 
-- [ ] **Шаг 3: реализовать слияние**
+- [x] **Шаг 3: реализовать слияние**
 
 Перед циклом документов в `build_graph`:
 
@@ -271,7 +272,7 @@ for record in records:
         graph.aliases[record["path"]] = target
 ```
 
-- [ ] **Шаг 4: тест проходит**
+- [x] **Шаг 4: тест проходит**
 
 Run: `pytest tests/unit/test_related_search.py -v`
 Expected: PASS, прежние тесты зеркал и карточек конкурентов зелёные.
@@ -294,7 +295,7 @@ git commit -m "feat(relations): merge document mirrors with their markdown sourc
 - Produces: ребро `derived_from` (владелец → источник); `DERIVED_TYPES`
   содержит `"derived_from"`.
 
-- [ ] **Шаг 1: падающие тесты**
+- [x] **Шаг 1: падающие тесты**
 
 ```python
 def test_derived_from_edges_from_front_matter_and_records():
@@ -315,12 +316,12 @@ def test_derived_from_unresolved_target_is_reported():
                                  "value": "ideas/gone.md#section:X@sha256:abc", "candidates": []}]
 ```
 
-- [ ] **Шаг 2: убедиться, что тесты падают**
+- [x] **Шаг 2: убедиться, что тесты падают**
 
 Run: `pytest tests/unit/test_related_search.py -k derived_from -v`
 Expected: FAIL — рёбер `derived_from` нет.
 
-- [ ] **Шаг 3: реализовать**
+- [x] **Шаг 3: реализовать**
 
 Расширить `DERIVED_TYPES`:
 
@@ -371,7 +372,7 @@ for record in records:
                 {"path": record["path"], "field": "derived_from"})
 ```
 
-- [ ] **Шаг 4: тесты проходят**
+- [x] **Шаг 4: тесты проходят**
 
 Run: `pytest tests/unit/test_related_search.py -v`
 Expected: PASS; `test_traverse_depths_and_filters` и `test_edges_from_every_source_are_merged` не сломались.
@@ -394,7 +395,7 @@ git commit -m "feat(relations): traverse derived_from anchors as graph edges"
 - Produces: `wave_candidates(documents, descriptors, *, phases=("open",))`;
   `touched_files(doc, text) -> list[str]`; `wave_report(...)["done_collisions"]`.
 
-- [ ] **Шаг 1: падающий тест**
+- [x] **Шаг 1: падающий тест**
 
 ```python
 def test_done_plan_collisions():
@@ -405,12 +406,12 @@ def test_done_plan_collisions():
         {"file": "src/x.py", "open": ["doc:plan/new.md"], "done": ["doc:plan/shipped.md"]}]
 ```
 
-- [ ] **Шаг 2: убедиться, что тест падает**
+- [x] **Шаг 2: убедиться, что тест падает**
 
 Run: `pytest tests/unit/test_wave_cli_helpers.py::test_done_plan_collisions -v`
 Expected: FAIL — `KeyError: 'done_collisions'`.
 
-- [ ] **Шаг 3: реализовать**
+- [x] **Шаг 3: реализовать**
 
 `wave_candidates`:
 
@@ -458,7 +459,7 @@ open_owners, done_owners = owners_of(open_docs), owners_of(done_docs)
 ],
 ```
 
-- [ ] **Шаг 4: тесты проходят**
+- [x] **Шаг 4: тесты проходят**
 
 Run: `pytest tests/unit/test_wave_cli_helpers.py tests/cli/test_plan_portfolio_cli.py -v`
 Expected: PASS; в `test_wave_report_skips_unread_candidates` добавлен `"done_collisions": []`.
@@ -484,7 +485,7 @@ git commit -m "feat(portfolio): report collisions between open and shipped plans
   `AUDIT_NOT_PLAN`, `PLAN_TYPES`, `BUSINESS_GROUPS`, `RECORD_PHASES`,
   `BUSINESS_POINTERS`, `STALE_BUSINESS_STATUSES`.
 
-- [ ] **Шаг 1: падающие тесты**
+- [x] **Шаг 1: падающие тесты**
 
 ```python
 from todoc.application.plan_audit import build_plan_audit
@@ -559,12 +560,12 @@ def test_plan_audit_rejects_unknown_and_non_plan():
     assert exc.value.code == "plan.audit_not_plan"
 ```
 
-- [ ] **Шаг 2: тест падает**
+- [x] **Шаг 2: тест падает**
 
 Run: `pytest tests/unit/test_plan_audit.py -v`
 Expected: FAIL — модуль `plan_audit` не найден.
 
-- [ ] **Шаг 3: реализовать модуль**
+- [x] **Шаг 3: реализовать модуль**
 
 ```python
 """One read-only audit of a plan and everything related (plan plan-audit-consistency)."""
@@ -714,7 +715,7 @@ def build_plan_audit(
     }
 ```
 
-- [ ] **Шаг 4: тесты проходят**
+- [x] **Шаг 4: тесты проходят**
 
 Run: `pytest tests/unit/test_plan_audit.py -v`
 Expected: PASS.
@@ -739,7 +740,7 @@ git commit -m "feat(plan): add read-only plan audit core"
 - Produces: листовая команда `plan audit` (109-я), коды `plan.audit_unknown`,
   `plan.audit_not_plan`.
 
-- [ ] **Шаг 1: падающие CLI-тесты**
+- [x] **Шаг 1: падающие CLI-тесты**
 
 ```python
 def test_plan_audit_cli_reports_related_and_collisions(root):
@@ -754,12 +755,12 @@ def test_plan_audit_cli_unknown_and_not_plan(root):
     assert code(run(root, "plan", "audit", "--root", str(root), "--id", "doc:notes/n.md")) == "plan.audit_not_plan"
 ```
 
-- [ ] **Шаг 2: тесты падают**
+- [x] **Шаг 2: тесты падают**
 
 Run: `pytest tests/cli/test_plan_audit_cli.py -v`
 Expected: FAIL — команда `audit` не зарегистрирована.
 
-- [ ] **Шаг 3: реализовать CLI**
+- [x] **Шаг 3: реализовать CLI**
 
 Вставить после `plan_portfolio`:
 
@@ -842,11 +843,11 @@ waves = wave_report(payload["documents"], ctx.registry_types.doc_types,
                                                           phases=("open", "done"))))
 ```
 
-- [ ] **Шаг 4: обновить счётчик команд**
+- [x] **Шаг 4: обновить счётчик команд**
 
 В `tests/unit/test_capability_registry.py` заменить оба `108` на `109`.
 
-- [ ] **Шаг 5: тесты проходят**
+- [x] **Шаг 5: тесты проходят**
 
 Run: `pytest tests/cli/test_plan_audit_cli.py tests/unit/test_capability_registry.py -v`
 Expected: PASS.
@@ -873,7 +874,7 @@ git commit -m "feat(plan): add todoc plan audit command"
 - Consumes: всё из задач 1–5.
 - Produces: маршрут агента «перед планом — `plan audit`», документация команды.
 
-- [ ] **Шаг 1: документация команды**
+- [x] **Шаг 1: документация команды**
 
 В `docs/state/03-cli-reference.md` добавить раздел:
 
@@ -900,7 +901,7 @@ Read-only: связанные планы, идеи и задачи по фаза
 план) и `plan.audit_superseded_dependency` (план опирается на устаревшую версию
 правила/решения/спеки — `records read` этой версии и `supersedes`-цепочка).
 
-- [ ] **Шаг 2: флоу и скил**
+- [x] **Шаг 2: флоу и скил**
 
 В `demo/records/agent_flows/plan-audit.json` в `start.prompt` добавить после
 проверки портфеля: `связанные и реализованные планы/идеи — todoc plan audit
@@ -915,13 +916,13 @@ todoc docs flow render --root demo --id agent_flow:plan-audit --write flows/agen
 плана `todoc plan audit --root KB --id <план-владелец>` (если план есть) или
 `todoc plan portfolio --root KB --phase open` (если плана ещё нет).
 
-- [ ] **Шаг 3: HOME и контракт**
+- [x] **Шаг 3: HOME и контракт**
 
 `demo/HOME.md` — строка плана в разделе «Планы и выпуски»; в
 `demo/notes/agent-contract.md` — bullet «перед подготовкой плана к реализации —
 `plan audit`, только чтение».
 
-- [ ] **Шаг 4: сгенерированные файлы**
+- [x] **Шаг 4: сгенерированные файлы**
 
 ```bash
 env PYTHONPATH=src python3 tools/render_cli_reference.py
@@ -929,7 +930,7 @@ env PYTHONPATH=src python3 tools/refresh_demo_state.py
 todoc sync --root demo --apply demo/notes/agent-contract.md demo/skills/process/todoc-plan/SKILL.md demo/HOME.md
 ```
 
-- [ ] **Шаг 5: полевой прогон на демо**
+- [x] **Шаг 5: полевой прогон на демо**
 
 ```bash
 todoc plan audit --root demo --id doc:plan/toggleable-rules-implementation.md --scope all
@@ -956,18 +957,18 @@ git commit -m "docs(plan): document plan audit and wire it into the plan-audit f
 
 ## 6. Definition of Done
 
-- [ ] `relations search` traverses `derived_from`; зеркало документа не создаёт
+- [x] `relations search` traverses `derived_from`; зеркало документа не создаёт
   отдельную вершину; ребро `implements` от задачи приходит в md-план.
-- [ ] `plan portfolio` отдаёт `done_collisions`; `file_collisions` не изменился.
-- [ ] `todoc plan audit` реализован, документирован, встроен в `agent_flow:plan-audit`
+- [x] `plan portfolio` отдаёт `done_collisions`; `file_collisions` не изменился.
+- [x] `todoc plan audit` реализован, документирован, встроен в `agent_flow:plan-audit`
   и `process/todoc-plan`; `validate --all` = 0, `docs links` = 0.
-- [ ] `business.by_group` покрывает `term|rule|decision|change|flow|domain|spec`;
+- [x] `business.by_group` покрывает `term|rule|decision|change|flow|domain|spec`;
   `business.history` показывает `supersedes`-цепочки; ссылка на
   `superseded|rejected|archived|reverted|deprecated` даёт
   `plan.audit_superseded_dependency` (warning, не error).
 - [ ] Полный `pytest` зелёный; покрытие `src/todoc` 100 % веток; счётчик
   листовых команд 109; `docs/state/cli.md` перегенерирован.
-- [ ] Полевой прогон на демо записан в §8 с числами (связанные узлы, коллизии,
+- [x] Полевой прогон на демо записан в §8 с числами (связанные узлы, коллизии,
   unresolved, stale).
 
 ## 7. Риски и митигации
@@ -995,3 +996,33 @@ git commit -m "docs(plan): document plan audit and wire it into the plan-audit f
   `superseded|rejected|archived|reverted|deprecated` версию. Новых хранилищ нет:
   используются существующие `term`, `rule`, `decision`, `change`, `state_doc`,
   `adr`, `spec_doc` и битемпоральные поля записей.
+
+- `2026-12-16..17` — реализация по актуальным путям датасета: документация
+  живёт в `demo/projects/todoc/...` и `demo/projects/core/...` (старые
+  `docs/state/*`, `demo/notes/agent-contract.md`,
+  `demo/skills/process/todoc-plan/SKILL.md`, `demo/HOME.md` в шагах — это
+  исторические пути плана). Листовых команд CLI фактически 112 (до `plan
+  audit` было 111 после параллельного `plan report`), счётчик
+  `tests/unit/test_capability_registry.py` обновлён на 112;
+  `state/counters.generated.md` перегенерирован (112 / 38).
+- `2026-12-17` — полевой прогон на демо (`plan audit --root demo --project
+  todoc --scope all`):
+  - `doc:projects/todoc/plan/plan-report-command.md`: `related.by_phase =
+    {open: 20, deferred: 6, done: 52, dropped: 1, unknown: 311}`, `items: 100`
+    (лимит), `collisions = {open: 2, done: 2}`, `business.by_group = {term: 26,
+    rule: 0, decision: 1, change: 0, flow: 0, domain: 0, spec: 66}`,
+    `unresolved: 2`, `stale: 0`.
+  - `doc:projects/todoc/plan/plan-audit-implementation.md`: `related.by_phase =
+    {open: 20, deferred: 6, done: 51, dropped: 1, unknown: 308}`, `items: 100`,
+    `collisions = {open: 3, done: 10}`, `business.by_group = {term: 20, rule: 0,
+    decision: 1, change: 0, flow: 0, domain: 0, spec: 66}`, `unresolved: 6`,
+    `stale: 0`.
+  - `plan portfolio --root demo`: `file_collisions: 3`,
+    `done_collisions: 15` (открытые планы пересекаются с завершёнными по
+    `demo/HOME.md`, правилам `.todoc` и т.п.).
+  - `validate --root demo --all`: 0 диагностик; `linkcheck`: 0 битых на 4248
+    ссылок; `gen_code_docs all --check` и `counters --check`: OK; `stale
+    --project todoc`: 0.
+- `2026-12-17` — коммит по шагам плана не выполнялся: пользователь просил
+  только реализацию и проверки без коммита/PR; шаги «коммит» оставлены
+  открытыми. В рабочем дереве есть параллельные изменения других задач.

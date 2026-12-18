@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "record_id": "diagnostic_code:todoc-staleness-dependency-changed",
+  "entity_type": "diagnostic_code",
+  "title": "staleness.dependency_changed",
+  "program": "todoc",
+  "facts": {
+    "code": "staleness.dependency_changed",
+    "family": "staleness",
+    "hint": "Фрагмент зависимости derived_from изменился относительно якоря: перечитайте источник и обновите документ (или подтвердите дрейф через `todoc stale --ack`).",
+    "skills": [],
+    "docs": [],
+    "emitted_in": [
+      "src/todoc/application/staleness.py"
+    ],
+    "in_catalogue": true
+  },
+  "cause": "Фрагмент, на который ссылается derived_from, изменился или не разрешается.",
+  "fix": "Перечитайте зависимость и обновите документ либо подтвердите дрейф через `todoc stale --ack --reason`.",
+  "relations": []
+}

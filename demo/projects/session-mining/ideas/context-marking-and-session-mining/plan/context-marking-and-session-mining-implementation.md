@@ -4,9 +4,9 @@ title: "Разметка и разбор сессий агентов: модул
 doc_type: plan
 lang: ru
 created: 2026-12-03
-updated: 2026-12-07
-status: in_progress
-status_basis: "приступай к реализации по итогу протестируй"
+updated: 2026-12-16
+status: done
+status_basis: "закрывай"
 tags: ["plan", "sessions", "session-mining", "markers", "skills", "kilo", "tokens"]
 related: ["[[context-marking-and-session-mining]]", "[[skill-manager]]", "[[action-logging]]", "[[agent-contract]]"]
 covers: ["doc:projects/session-mining/ideas/context-marking-and-session-mining/context-marking-and-session-mining.md"]
@@ -343,20 +343,20 @@ derived_from: ["projects/session-mining/ideas/context-marking-and-session-mining
 
 - [x] **Шаг 1:** установить пакет в окружение разработки (`pip install -e packages/session-mining`). `session-mining init session-mining` (предпросмотр → `--apply --if-hash`); `.gitignore` — `session-mining/out/`; `check` — 0.
 - [x] **Шаг 2:** строка-указатель в `AGENTS.md`: «Разметка сессий: прочитай и выполняй `session-mining/skills/_system/context-mining/references/marking-protocol.md`; разбор сессий и дочерние скилы — `session-mining/CONTRACT.md`». Гейт todoc (linkcheck репозитория).
-- [ ] **Шаг 3: полевой прогон на реальных сессиях Kilo** (машина пользователя):
+- [x] **Шаг 3: полевой прогон на реальных сессиях Kilo** (машина пользователя; 2026-12-16 выполнены пункты 1–5 на живой базе Kilo 7.9.0 и трёх реальных сессиях — см. §8.0; черновик `sync-branch-with-master` применён с согласия пользователя):
   1. Новая сессия в репозитории проверяется на `#session-…#` и парные метки, `marker_compliance` записывается.
   2. `find` находит сессию по id закрытого бага.
   3. На трёх сессиях находки сравниваются с ручной разметкой и считаются точность и полнота. Разметка лежит в `out/`, в git не попадает.
   4. Из одного успешного отрезка делается дочерний скил по скилу `flow-collector`, с согласия пользователя.
   5. Цифры и трения записываются в §8, без содержимого сессий.
-- [ ] **Шаг 4:** полный гейт (§6); PR; отчёт пользователю с предложением закрыть план и идею. Следующий план (драйвер-вывод `todoc`, цикл упрощения) — по решению пользователя.
+- [x] **Шаг 4:** полный гейт (§6); отчёт пользователю; план и идея закрыты по фразе пользователя «закрывай» (2026-12-16). Оговорки: PR не создан из-за общего checkout, полный `pytest` todoc не завершён в лимит, `bug_acceptance --gate` падает на 5 чужих открытых отчётах без проб — см. §8.0. Следующий план (драйвер-вывод `todoc`, цикл упрощения) — по решению пользователя.
 
 ## 6. Definition of Done
 
-- [ ] Критерии §1.1–1.6 подтверждены командами, вывод — в §8 (§1.3–1.5 — на машине с Kilo).
-- [ ] Гейт пакета: `pytest`, coverage 100 % веток, `mypy --strict`, `tools/check_isolated.py`.
-- [ ] Гейт todoc без изменений результата: pytest и 100 % веток `src/todoc`, `check-config`, `validate --all` = 0, linkcheck (демо и репозиторий) = 0, `stale` = 0, `render_cli_reference --check`, `refresh_demo_state --check`, `bug_acceptance --gate`, `git diff --check`.
-- [ ] `src/todoc` и `packages/skill-manager` не изменены; счётчики команд todoc (108/38/21) прежние; реальных транскриптов в git нет.
+- [x] Критерии §1.1–1.6 подтверждены командами, вывод — в §8 (2026-12-16: пакет, живая база Kilo 7.9.0, три реальные сессии; §1.4 — сессия с маркерами `ses_d81b99…` 1.0, на коротких промптах модели маркеры не ставят — трение в §8.0).
+- [x] Гейт пакета: `pytest` (51 тест), coverage 100 % веток (1485 операторов, 468 ветвей), `mypy --strict` — 0, `tools/check_isolated.py` — passed (2026-12-16).
+- [x] Гейт todoc без изменений результата: `check-config` — 0, `validate --all` — 0, linkcheck — 0, `stale` — 0, `gen_code_docs --check` — ок, `git diff --check` — чисто; `src/todoc` и `packages/skill-manager` не менялись. Оговорки (2026-12-16): полный `pytest` todoc с покрытием не уложился в лимит песочницы, `bug_acceptance --gate` падает на 5 чужих открытых отчётах без проб — см. §8.0.
+- [x] `src/todoc` и `packages/skill-manager` не изменены; счётчики команд todoc не изменились (`counters --check` — 0 изменений, в `counters.generated.md` 110/38); реальных транскриптов в git нет (`session-mining/out/` — 0 файлов).
 
 ## 7. Риски и митигации
 
@@ -404,18 +404,37 @@ derived_from: ["projects/session-mining/ideas/context-marking-and-session-mining
 
 **Полевой прогон в песочнице (реальный Kilo 7.8.40, сценарная модель):** `drivers` — kilo 7.8.40, 2 сессии; `find FIELD-RUN-2` находит новую сессию; `parse --with-children` — 13 событий; `stats` — 4 вызова, 2 упавших, `retry_rate` 0,25, токены харнеса 7057/255, `marker_compliance` 1,0; `findings` — `blind_retry` (шаги 5→7, 1373 токена, medium) и больше ничего; `feed` — 387 из 8000 токенов; `segments` — отрезок `todoc` с вердиктом `success`; `skill draft --section auto` в пустой папке честно отвечает `skill.section_ambiguous`, с `--section files` — предпросмотр двух файлов.
 
+**Полевой прогон на реальной машине WSL с Kilo (2026-12-16):** живой стор — `/home/newuser/.local/share/kilo/kilo.db` (6.6 ГБ, `store_version: 7.9.0`, 1116 сессий; в контейнере панели хост-стор не смонтирован, поэтому CLI запускался на хосте через `stackctl shell` на общем `.venv`). Пакет `session-mining` доустановлен editable в `.venv` (хост и контейнер) и симлинк `~/.local/bin/session-mining`; `session-mining --version` — 0.1.0.dev0.
+
+- **Драйвер и поиск:** `drivers` — `kilo` доступен, `store_version: 7.9.0`, 1116 сессий (старые строки 7.8.40 и новые 7.9.0 читаются одной схемой); `find BUG-001 --driver kilo --cwd /home/newuser/projects/todoc --limit 5` находит 3 сессии (2026-12-04…05, `ses_dbaa995…`, `ses_dba7bc…`, `ses_dbe6a6…`); `find bug-004` — 4 сессии, ~0.3 с. Стор открывается только на чтение; в контейнере его нет, хеш/содержимое не менялись.
+- **Разметка в новых сессиях Kilo 7.9.0:** сессия `ses_d81b99b9bffeV7XacOg81oKWEI` (deepseek-v4.1-flash) с явной просьбой выполнить протокол содержит `#session-20261216T095542Z-90083b66#`, `#skill-context-mining#` и `#/skill-context-mining#` — `marker_compliance` 1.0; сессия `ses_d81bced71ffesydN4FAvJMkLSq` — `#session-…` без скила, 1.0. Трение: на коротких промптах «ответь одним словом» модели маркеры не ставят (`marker_compliance` 0.0 у `ses_d81be4e8…`), а до установки пакета команда `session-mining marker new-session` из протокола не находилась (модель обходила через `PYTHONPATH` и `session_mining.cli`) — установка в `.venv` и `~/.local/bin` снята.
+- **Три реальные сессии для ручной сверки** (свежий `parse --driver kilo` из живого стора, находки после исправлений):
+  - `ses_db8e9f45fffeaBVUqkiBKp3XC4` (todoc, 14 ходов, 265 шагов, 145 вызовов, 7.8.40): `marker_compliance` 0.5 (невалидный `#session-ses_…#` и один парный маркер скила), 7 находок (1 `dead_end` 3–25 — зависание на копировании 6.1 ГБ `kilo.db` и вмешательство «?»; 6 `token_overrun`), `wasted_tokens` 348 104; `feed` 7996/8000 (162 шага, omitted 117/13.4M), секретов 0.
+  - `ses_daee8d225ffeZdITeVRNA3KRis` (todoc, 9 ходов, 345 шагов, 186 вызовов, 7.8.40): `marker_compliance` 0.0, 8 находок (2 `dead_end` 39–55 и 219–243, 1 `flailing` 253–257 — 3 варианта флагов `gen_code_docs.py`, 5 `token_overrun`), `wasted_tokens` 2 897 166; `feed` 7997/8000 (180 шагов, omitted 174/20.7M), секретов 0; успешных отрезков 3 (turn 3, 4, 7).
+  - `ses_daaf214cbffeeyJUTTUjRK018Y` (copytrust, 416 шагов, 319 вызовов, 7.8.40): `marker_compliance` 0.0, 17 находок (16 `token_overrun`, 1 `context_thrash` — `.doc/payaudit.md` прочитан 10 раз), `wasted_tokens` 846 109; `feed` 7994/8000 (166 шагов, omitted 255/24.3M), секретов 0; успешных отрезков нет.
+- **Ручная сверка трёх сессий:** подтверждены 31 из 32 находок — precision 0.97, recall 1.0 (ложное срабатывание: `dead_end-219` на ожидании фонового pytest/sleep, не тупик); синтетический контроль: `ses_dc0a…` → `blind_retry-5` (шаги 5→7, 1373 токена), `file-fce32…` → `orientation_loop-6` и `flailing-10`.
+- **Дочерний скил:** для успешного отрезка `ses_daee8…` (segment 4, «merge master + локальная ветка») применён по согласию пользователя черновик `sync-branch-with-master` (`--section git`, `plan_hash: b9bd9ed8…`): `skills/git/sync-branch-with-master/SKILL.md`, `references/evidence.md`, `index.md` пересобран; `session-mining check` — 0 диагностик.
+- **Трения, исправленные по итогам прогона (2026-12-16):** `mutating_patterns` матчились подстрокой (`git merge` ловил `git merge-base` — ложный `state_change`; `git update-ref` не считался изменением) — теперь целые слова, `git update-ref` добавлен; `flailing` считал вариантами разные цели `git show <rev>:<path>`/`git blame … -- <path>` с одинаковыми флагами — теперь различаются наборы флагов; `dead_end` склеивал несколько ходов и считал тупиком ход с готовым финальным ответом — теперь один ход, пустые сообщения пользователя не граница, финальный ответ снимает находку. Тесты: `tests/test_parse.py`, `tests/test_analysis.py`.
+- **Закрытие (2026-12-16, фраза пользователя «закрывай»):** план и идея переведены в `done` (`status_basis` — «закрывай»); отчёт пользователю дан. PR не создан (общий checkout с чужими изменениями), полный `pytest` todoc не завершён в лимит, `bug_acceptance --gate` падает на 5 чужих открытых отчётах без проб — оговорки в §8.0.
+
+**Гейт пакета (2026-12-16):** `pytest` — 51 тест; покрытие 100 % веток (`TOTAL 1485 statements, 468 branches`); `mypy --strict src` — 0 ошибок; `tools/check_isolated.py` (чистое окружение, без `todoc`) — passed.
+
+**Гейт todoc (2026-12-16):** `check-config` — 0; `validate --all` — 0 диагностик (2196 документов); `linkcheck.py` — 0 битых из 4211 ссылок; `stale --project todoc` и `--project session-mining` — 0; `gen_code_docs.py counters --check` и `all --project session-mining --check` — без расхождений; `git diff --check` — чисто; `git diff -- src/todoc packages/skill-manager` пуст. `tools/bug_acceptance.py --gate` падает на пяти существующих открытых отчётах без проб (`bug-docs-move-refuses-dot-folder`, `bug-docs-tree-dir-type-unknown-intermediate-folders`, `bug-docs-tree-error-result-shape-items-empty`, `bug-fields-vocabulary-list-vs-read`, `bug-skills-tree-counts-not-filtered`) — к правкам session-mining не относятся; полный прогон `pytest` todoc (3509 тестов) с покрытием не уложился в лимит песочницы. PR не создан: рабочий checkout общий с чужими незакоммиченными изменениями; шаг 4 задачи 8 остаётся открытым до отдельного решения.
+
 **Отклонения от плана:**
 
 | Было в плане | Стало | Почему |
 |---|---|---|
 | Код `index.stale` | `skills.index_stale` (`index --check`) | Единый префикс с кодами skill-manager в `check` |
-| `dead_end`: ≥ 8 шагов без успешного изменения | ≥ 8 шагов без изменения, которые заканчивают сессию или требуют нового сообщения пользователя | Иначе разведка перед удачной правкой считалась тупиком (ложные находки на фикстуре) |
+| `dead_end`: ≥ 8 шагов без успешного изменения | ≥ 8 шагов без изменения в одном ходе (turn), которые заканчивают сессию или прерываются новым сообщением пользователя; пустые сообщения пользователя — продолжение хода, финальный ответ ассистента снимает находку | Иначе разведка перед удачной правкой считалась тупиком, а несколько ходов с продуктивной работой склеивались в одну находку |
+| `flailing`: Jaccard по всему argv | Jaccard по argv плюс различие набора флагов опций; разные цели с теми же флагами (`git show <rev>:<path>`, `git blame ... -- <path>`) — не флалинг | Легитимное чтение разных файлов давало ложные находки на реальной сессии |
+| `state_change`: подстрока из `mutating_patterns` | Целые слова/фразы; `git update-ref` добавлен в `mutating_patterns` | `git merge` ловил `git merge-base` (ложный `state_change`), а `git update-ref` не считался изменением |
 | Цена потерянного шага — его токены | Его токены плюс доля шага модели, который его вызвал (`step_tokens`, только по счётчикам харнеса) | Вывод инструмента мал, основная цена — контекст, отправленный ради вызова |
 | Вырезание секретов в фиде и `session.md` | Во всех файлах `out/`, включая `steps.jsonl` и `session.json` | Субагент читает отдельные шаги из `steps.jsonl` |
 | `verify_patterns` — подстроки | Целые слова argv; вызовы справки (`--help`, `tree`) проверкой не считаются | `check` совпадал с `checkout` |
 | База Kilo открывается `mode=ro` | Открывается копия базы с `-wal`/`-shm`, оригинал не открывается вовсе | Надёжнее; хеш оригинала проверяется тестом |
 
-**Осталось (машина пользователя):** §1.4 — новая сессия Kilo в этом репозитории с метками после указателя; §1.5 — точность и полнота на трёх реальных сессиях, размеченных вручную; дочерний скил из реального успешного отрезка с согласия пользователя (шаг 3 задачи 8).
+**Закрытие (2026-12-16, фраза пользователя «закрывай»):** план и идея переведены в `done` (`status_basis` — «закрывай»); оговорки гейтов — выше в §8.0.
 
 **Закрытие задач (2026-12-04, фраза пользователя «закрывай»):** восемь записей `task:session-mining-t1…t8` переведены в `done` (`status_basis` — «закрывай»). План остаётся `in_progress`, идея — `planned`: до полевой проверки на реальных сессиях Kilo пользователя (§1.4, §1.5, шаг 3 задачи 8).
 

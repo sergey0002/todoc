@@ -7,5 +7,14 @@
   "description": "Show resolved type/rule for a path — документы И папки (с .config.json-метой",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "PATH",
+      "label": "PATH",
+      "type": "text",
+      "required": true,
+      "multiple": false
+    }
+  ],
   "options": []
 }

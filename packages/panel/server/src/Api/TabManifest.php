@@ -95,7 +95,7 @@ final class TabManifest
             'entity' => isset($conf['entity']) && is_string($conf['entity']) ? $conf['entity'] : null,
             'flags' => is_array($conf['flags'] ?? null) ? $conf['flags'] : [],
             'params' => is_array($conf['params'] ?? null) ? $conf['params'] : [],
-            'children' => $this->collectChildren($dir, $errors),
+            'children' => $this->collectChildren($slot, $dir, $errors),
         ];
     }
 
@@ -142,14 +142,14 @@ final class TabManifest
      * @param list<array<string, string>> $errors
      * @return list<array<string, mixed>>
      */
-    private function collectChildren(string $dir, array &$errors): array
+    private function collectChildren(string $slot, string $dir, array &$errors): array
     {
         /** @var list<array<string, mixed>> $children */
         $children = [];
         /** @var list<string>|false $entries */
         $entries = glob($dir . '/tab.*/') ?: [];
         foreach ($entries as $childDir) {
-            $child = $this->loadConf($dir, rtrim($childDir, '/'), $errors);
+            $child = $this->loadConf($slot, rtrim($childDir, '/'), $errors);
             if ($child !== null) {
                 $children[] = $child;
             }

@@ -20,7 +20,14 @@ export default async function inspectorView(host) {
     box.append(note);
     return;
   }
-  const { envelope, diagnostics } = await get('inspector', { id: selection.id });
+  const baseParams = { id: selection.id, kind: selection.kind ?? 'doc' };
+  // Два параллельных запроса: мета (тот же argv, что у Обзора → single-flight
+  // кэша = один CLI) и связи (relations graph, отдельный CLI параллельно).
+  const linksPromise = get('inspector', { ...baseParams, meta: '0', links: '1', drift: '0' },
+    { group: 'selection' });
+  const { envelope, diagnostics } = await get('inspector', { ...baseParams, links: '0', drift: '0' },
+    { group: 'selection' });
+  if (getSelection()?.id !== selection.id) return;
   if (diagnostics.length > 0) {
     renderDiagnostics(box, diagnostics, envelope);
     return;
@@ -40,10 +47,27 @@ export default async function inspectorView(host) {
   }
   box.append(head);
 
-  box.append(section('Упоминания', mentionsSection(result.mentions ?? [])));
-  box.append(section('Соседи', neighborsSection(result.neighbors ?? [])));
-  box.append(section('Дрейф пути', driftSection(result.drifts ?? [])));
+  const mentionsHost = document.createElement('div');
+  mentionsHost.append(muted('загрузка…'));
+  const neighborsHost = document.createElement('div');
+  neighborsHost.append(muted('загрузка…'));
+  box.append(section('Упоминания', mentionsHost));
+  box.append(section('Соседи', neighborsHost));
+  box.append(section('Дрейф пути', driftSection(result.drifts ?? [], baseParams)));
   box.append(section('Дальше', nextActionsSection(result.next_actions ?? [], box)));
+
+  void linksPromise.then(({ envelope: linksEnvelope, diagnostics: linksDiag }) => {
+    if (getSelection()?.id !== selection.id) return;
+    if (linksDiag.length > 0) {
+      if (linksDiag.some((d) => d.code === 'panel.cancelled')) return;
+      renderDiagnostics(mentionsHost, linksDiag, linksEnvelope);
+      neighborsHost.replaceChildren();
+      return;
+    }
+    const linksResult = linksEnvelope?.data?.result ?? {};
+    mentionsHost.replaceChildren(...mentionsSection(linksResult.mentions ?? []).childNodes);
+    neighborsHost.replaceChildren(...neighborsSection(linksResult.neighbors ?? []).childNodes);
+  });
 }
 
 function section(title, content) {
@@ -98,11 +122,11 @@ function neighborsSection(neighbors) {
   return box;
 }
 
-function driftSection(drifts) {
-  const box = document.createElement('div');
+function driftRows(box, drifts) {
+  box.replaceChildren();
   if (drifts.length === 0) {
     box.append(muted('дрейфа нет'));
-    return box;
+    return;
   }
   for (const drift of drifts) {
     const row = document.createElement('div');
@@ -110,6 +134,30 @@ function driftSection(drifts) {
     row.append(chip(String(drift.severity ?? 'warning'), 'chip chip--count'));
     row.append(document.createTextNode(String(drift.reason ?? drift.message ?? JSON.stringify(drift))));
     box.append(row);
+  }
+}
+
+function driftSection(drifts, baseParams) {
+  const box = document.createElement('div');
+  driftRows(box, drifts);
+  if (baseParams) {
+    // stale тоже дорогой (иногда 7-10 с): проверяем дрейф по явной кнопке.
+    const check = document.createElement('button');
+    check.type = 'button';
+    check.className = 'btn';
+    check.textContent = 'Проверить дрейф';
+    check.addEventListener('click', async () => {
+      check.disabled = true;
+      const { envelope, diagnostics } = await get('inspector', { ...baseParams, drift: '1' });
+      check.disabled = false;
+      if (diagnostics.length > 0) {
+        renderDiagnostics(box, diagnostics, envelope);
+        return;
+      }
+      driftRows(box, envelope?.data?.result?.drifts ?? []);
+      if (!box.querySelector('button')) box.append(check);
+    });
+    box.append(check);
   }
   return box;
 }

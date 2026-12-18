@@ -23,11 +23,25 @@ export default async function overviewView(host) {
 async function renderEntity(box, selection, full) {
   const isDoc = selection.kind !== 'record';
   const params = { '--id': selection.id };
-  if (isDoc && !full) {
-    params['--budget'] = String(BUDGET);
+  if (isDoc) {
+    // Без явного --fields/--budget CLI режет текст дефолтным бюджетом 4000;
+    // «показать целиком» должен реально читать без усечения.
     params['--fields'] = FIELDS;
+    params['--budget'] = full ? '1000000' : String(BUDGET);
   }
-  const { envelope, diagnostics } = await rpc('center.overview', 'read', params);
+  const opName = isDoc ? 'read' : 'readRecord';
+  let { envelope, diagnostics } = await rpc('center.overview', opName, params, null, null, { group: 'selection' });
+  if (getSelection()?.id !== selection.id) return;
+  // Структурированные документы (CSV/JSON/opaque) читаются не текстовой
+  // проекцией: --fields/--budget к ним неприменимы — повторяем базовым read.
+  if (isDoc && diagnostics.some((item) => ['docs.budget_not_applicable', 'fields.unknown'].includes(String(item?.code ?? '')))) {
+    diagnostics = [];
+    ({ envelope } = await rpc('center.overview', opName, { '--id': selection.id }, null, null, { group: 'selection' }));
+    if (getSelection()?.id !== selection.id) return;
+    const retryEnvelope = envelope;
+    const retryOk = retryEnvelope?.ok === true;
+    diagnostics = retryOk ? [] : (Array.isArray(retryEnvelope?.diagnostics) ? retryEnvelope.diagnostics : []);
+  }
   const status = document.createElement('div');
   if (diagnostics.length > 0) {
     renderDiagnostics(status, diagnostics, envelope);
@@ -36,20 +50,22 @@ async function renderEntity(box, selection, full) {
   }
   const result = resultOf(envelope) ?? {};
   const entity = result?.data?.result ?? result ?? {};
+  const data = entity.data && typeof entity.data === 'object' && !Array.isArray(entity.data) ? entity.data : entity;
   box.replaceChildren(status);
 
   const head = document.createElement('header');
   head.className = 'overview-view__head';
   const title = document.createElement('h3');
-  title.textContent = entity.title ?? selection.title ?? selection.id;
+  title.textContent = entity.title || data.title || selection.title || selection.path || selection.id;
   head.append(title);
   const chips = document.createElement('div');
   chips.className = 'overview-view__chips';
   if (entity.doc_type) chips.append(chip(String(entity.doc_type), 'chip chip--type'));
-  if (entity.entity_type) chips.append(chip(String(entity.entity_type), 'chip chip--type'));
+  if (entity.entity_type ?? data.entity_type) chips.append(chip(String(entity.entity_type ?? data.entity_type), 'chip chip--type'));
   if (entity.hash) chips.append(chip(String(entity.hash).slice(0, 12), 'chip chip--hash'));
-  if (entity.updated) chips.append(chip(String(entity.updated), 'chip'));
-  if (Array.isArray(entity.tags)) for (const tag of entity.tags) chips.append(chip(`#${tag}`, 'chip chip--tag'));
+  if (entity.updated ?? data.updated) chips.append(chip(String(entity.updated ?? data.updated), 'chip'));
+  const tags = Array.isArray(entity.tags) ? entity.tags : Array.isArray(data.tags) ? data.tags : [];
+  for (const tag of tags) chips.append(chip(`#${tag}`, 'chip chip--tag'));
   if (entity.path) chips.append(chip(String(entity.path), 'chip chip--path'));
   head.append(chips);
   box.append(head);
@@ -61,9 +77,54 @@ async function renderEntity(box, selection, full) {
   }
 
   if (isDoc) {
-    renderDocument(box, entity, full);
+    if (Array.isArray(entity.columns) && Array.isArray(entity.rows)) {
+      renderStructured(box, entity);
+    } else {
+      renderDocument(box, entity, full);
+    }
   } else {
     renderRecord(box, entity);
+  }
+}
+
+function renderStructured(box, entity) {
+  const meta = document.createElement('div');
+  meta.className = 'muted';
+  const total = entity.total ?? entity.rows.length;
+  meta.textContent = `${entity.format ?? 'structured'} · строк: ${total}${entity.matched !== undefined ? ` · совпало: ${entity.matched}` : ''}${entity.truncated ? ' · показано фрагментом' : ''}`;
+  box.append(meta);
+  const wrap = document.createElement('div');
+  wrap.className = 'structured-table-wrap';
+  const table = document.createElement('table');
+  table.className = 'structured-table';
+  const columns = entity.columns.map((column) => String(column));
+  const head = document.createElement('thead');
+  const headRow = document.createElement('tr');
+  for (const column of columns) {
+    const th = document.createElement('th');
+    th.textContent = column;
+    headRow.append(th);
+  }
+  head.append(headRow);
+  const body = document.createElement('tbody');
+  for (const row of entity.rows.slice(0, 300)) {
+    const tr = document.createElement('tr');
+    for (const column of columns) {
+      const td = document.createElement('td');
+      const value = row?.[column];
+      td.textContent = value === null || value === undefined ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  table.append(head, body);
+  wrap.append(table);
+  box.append(wrap);
+  if (entity.rows.length > 300) {
+    const note = document.createElement('p');
+    note.className = 'muted';
+    note.textContent = `Показаны первые 300 строк из ${entity.rows.length}; полный structured-read доступен через docs read с --rows/--pointer.`;
+    box.append(note);
   }
 }
 
@@ -132,7 +193,7 @@ function sectionTitle(text) {
 }
 
 /** Простой markdown-рендер: заголовки, код, списки, инлайн-код/ссылки/жирный. */
-function renderMarkdown(host, text) {
+export function renderMarkdown(host, text) {
   const lines = text.split('\n');
   let inCode = false;
   let listEl = null;

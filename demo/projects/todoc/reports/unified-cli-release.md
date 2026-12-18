@@ -4,7 +4,7 @@ title: "Единый CLI: выпуск и результаты приёмки"
 doc_type: task_report
 lang: ru
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [reports, task-report, cli, release]
 ---
 
@@ -56,5 +56,5 @@ tags: [reports, task-report, cli, release]
   Каталог и граф тегов остаются открытыми.
 - [Волновое планирование](../archive/ideas/wave-planning-cli-helpers.md),
   [агентные флоу](../archive/ideas/agent-flows.md), [жизненный цикл разработки](../archive/ideas/dev-lifecycle-flow.md),
-  [мультипроектность](../archive/ideas/multi-project-workspace.md) и [отключаемые правила](../ideas/toggleable-rules.md)
+  [мультипроектность](../archive/ideas/multi-project-workspace.md) и [отключаемые правила](../archive/ideas/toggleable-rules.md)
   используют общий контракт CLI и сохраняют собственные условия приёмки.

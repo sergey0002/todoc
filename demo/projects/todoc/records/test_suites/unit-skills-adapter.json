@@ -5,12 +5,12 @@
   "title": "tests/unit/test_skills_adapter.py",
   "facts": {
     "path": "tests/unit/test_skills_adapter.py",
-    "test_count": 2,
+    "test_count": 3,
     "imports_internal": [
       "code_module:todoc-application-skills",
       "code_module:todoc-errors"
     ],
-    "sha256": "sha256:35f6504d047c909d630bac381261655f2c9047d28dba9043a55b0fef460640f7"
+    "sha256": "sha256:955d95eea82e158f27d4ce202b2da791e2701f9c6a370358e32cd0b073f94d6d"
   },
   "relations": [
     {

@@ -7,6 +7,7 @@
   "description": "List changes to a file or one of its sections.",
   "kind": "read",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--path",
@@ -47,9 +48,9 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
-      "default": "50; 1<=x<=1000",
+      "default": "50",
       "choices": null,
       "choices_from": null
     },

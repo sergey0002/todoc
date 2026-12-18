@@ -8,6 +8,7 @@
   "description": "Один шаг агентного флоу: узел, скил шага, проверка, варианты и готовый квиз",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--id",
@@ -30,7 +31,7 @@
     {
       "name": "--save-cursor",
       "label": "save-cursor",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

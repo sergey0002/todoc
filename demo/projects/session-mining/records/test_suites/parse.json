@@ -10,7 +10,7 @@
       "code_module:session-mining-config",
       "code_module:session-mining-parse"
     ],
-    "sha256": "sha256:3f707849a512992bf5198a948ea2b7d4a61242949a30af9c04dff9082dd7ac27"
+    "sha256": "sha256:a213bd21c1fbbeb92a14e353c80bba3303cf9b1fde7ba3f9a1683c3d91776e18"
   },
   "relations": []
 }

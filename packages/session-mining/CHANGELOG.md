@@ -5,6 +5,15 @@ All notable changes of `session-mining` are recorded here. Versions follow
 
 ## [Unreleased] — 0.1.0.dev0
 
+### Fixed
+
+- `mutating_patterns` now match whole words/phrases: `git merge` no longer matches
+  `git merge-base` (false `state_change`), and `git update-ref` is recognised as a state change.
+- `flailing` counts distinct option-flag sets: reading different files with the same flags
+  (`git show <rev>:<path>`, `git blame ... -- <path>`) is no longer a finding.
+- `dead_end` stays within one user turn (empty user messages are continuations) and is cleared
+  by a successful state change or a final assistant reply instead of spanning turns.
+
 ### Changed
 
 - Kilo driver opens the store read-only in place (`file:...?mode=ro` + `PRAGMA query_only`)

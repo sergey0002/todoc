@@ -7,6 +7,22 @@
   "description": "Разница между двумя ревизиями файла; без rev_b — против текущего состояния.",
   "kind": "read",
   "window": false,
+  "positionals": [
+    {
+      "name": "REV_A",
+      "label": "REV_A",
+      "type": "text",
+      "required": false,
+      "multiple": false
+    },
+    {
+      "name": "REV_B",
+      "label": "REV_B",
+      "type": "text",
+      "required": false,
+      "multiple": false
+    }
+  ],
   "options": [
     {
       "name": "--path",

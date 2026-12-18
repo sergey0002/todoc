@@ -1,6 +1,6 @@
 ---
 created: 2026-11-24
-updated: 2026-12-10
+updated: 2026-12-17
 id: doc:state-storage
 title: "Состояние: индекс, поколения, кэш"
 doc_type: state_doc
@@ -167,7 +167,7 @@ derived_from: ["bench/results/benchmark.json#/meta/date@sha256:661df7…"]
 не помечает документ устаревшим. Без якоря (`путь@sha256:…`) хеш берётся от всего файла.
 
 `todoc stale` сравнивает заявленные хеши с фактическими и выдаёт
-`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`). Этих кодов пока нет в справочнике диагностик — [bug-gen-code-docs-misses-wrapped-codes](../bugs/bug-gen-code-docs-misses-wrapped-codes.md).
+`staleness.dependency_changed` либо `staleness.dependency_missing` (severity `warning`). Этих кодов пока нет в справочнике диагностик — [bug-gen-code-docs-misses-wrapped-codes](../bugs/archive/bug-gen-code-docs-misses-wrapped-codes.md).
 Если указатель или заголовок перестал разрешаться, это тоже `dependency_changed`, но с сообщением
 «якорь не разрешается» — средство другое: переименованный якорь, а не изменившиеся данные.
 Путь зависимости вне DATA_ROOT (включая `..`, абсолютный путь и симлинк наружу) — ошибка

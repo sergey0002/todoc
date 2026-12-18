@@ -8,6 +8,7 @@
   "description": "Search document text or apply metadata filters with --attr-NAME",
   "kind": "read",
   "window": true,
+  "positionals": [],
   "options": [
     {
       "name": "--doc-type",
@@ -19,8 +20,8 @@
       "choices_from": "types.doc_type"
     },
     {
-      "name": "--doc-type.",
-      "label": "doc-type.",
+      "name": "--type",
+      "label": "type",
       "type": "text",
       "required": false,
       "default": null,
@@ -61,7 +62,7 @@
     {
       "name": "--budget",
       "label": "budget",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -70,7 +71,7 @@
     {
       "name": "--limit",
       "label": "limit",
-      "type": "text",
+      "type": "integer",
       "required": false,
       "default": null,
       "choices": null,
@@ -183,7 +184,7 @@
     {
       "name": "--include-disabled",
       "label": "include-disabled",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,
@@ -192,7 +193,7 @@
     {
       "name": "--disabled-only",
       "label": "disabled-only",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

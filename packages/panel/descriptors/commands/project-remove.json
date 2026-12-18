@@ -8,6 +8,15 @@
   "description": "Убрать проекты из окна (core защищён; фокус переходит к следующему",
   "kind": "mutate",
   "window": false,
+  "positionals": [
+    {
+      "name": "SLUGS",
+      "label": "SLUGS",
+      "type": "text",
+      "required": true,
+      "multiple": true
+    }
+  ],
   "options": [
     {
       "name": "--preview",

@@ -75,18 +75,32 @@ test('Controller: /api/types — 4 списка + курсор + счётчик�
     $types = $envelope['data']['result']['types'] ?? [];
     $t->ok(array_keys($types) === ['dir_type', 'doc_type', 'entity_type', 'relation_type'], 'четыре списка типов');
     $t->ok(($envelope['data']['result']['counts'] ?? null) !== null, 'счётчики присутствуют');
+    $t->ok(array_key_exists('dir_type', $envelope['data']['result']['counts'] ?? []), 'счётчики dir_type присутствуют');
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/types', [], null)));
     $types = $envelope['data']['result']['types'] ?? [];
     $t->ok(array_keys($types) === ['dir_type', 'doc_type', 'entity_type', 'relation_type'], 'без курсора тоже четыре списка');
 
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/documents',
         ['doc_type' => 'plan', 'limit' => '7', 'cursor' => 'abc'], null)));
-    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $argv = $envelope['data']['meta']['argv'] ?? [];
     $t->ok(in_array('--doc-type', $argv, true) && in_array('plan', $argv, true), 'documents: --doc-type');
     $t->ok(in_array('--origin', $argv, true) && in_array('document', $argv, true), 'documents: --origin document (анти-дубль зеркал)');
     $t->ok(in_array('--limit', $argv, true) && in_array('7', $argv, true), 'documents: limit');
     $t->ok(in_array('--cursor', $argv, true) && in_array('abc', $argv, true), 'documents: cursor');
     $t->ok(in_array('--project', $argv, true) && in_array('todoc', $argv, true), 'documents: окно (per-route)');
+});
+
+test('Controller: /api/resolve — explain-path по пути узла графа', function (T $t): void {
+    $t->covers('Panel\Api\Controller::resolveEnvelope');
+    $c = controllerFor(tmpDir('panel-resolve'), tmpDir('panel-resolve-tabs'), 'echo');
+    $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/resolve',
+        ['path' => 'projects/todoc/HOME.md'], null)));
+    $argv = $envelope['data']['meta']['argv'] ?? [];
+    $t->ok(($envelope['ok'] ?? null) === true, 'resolve ok');
+    $t->ok(in_array('explain-path', $argv, true) && in_array('projects/todoc/HOME.md', $argv, true),
+        'resolve: explain-path с позиционным путём');
+    $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/resolve', [], null)));
+    $t->ok(($envelope['diagnostics'][0]['code'] ?? '') === 'panel.param_required', 'resolve без path → param_required');
 });
 
 test('Controller: /api/document и /api/records; обязательный id', function (T $t): void {
@@ -95,12 +109,12 @@ test('Controller: /api/document и /api/records; обязательный id', f
         'Panel\Api\Controller::projectsEnvelope');
     $c = controllerFor(tmpDir('panel-x2'), tmpDir('panel-x2'), 'echo');
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/document', ['id' => 'doc:home'], null)));
-    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $argv = $envelope['data']['meta']['argv'] ?? [];
     $t->ok(in_array('doc:home', $argv, true), 'document: id в argv');
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/document', [], null)));
     $t->ok(($envelope['diagnostics'][0]['code'] ?? '') === 'panel.param_required', 'document без id → panel.param_required');
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/records', ['entity_type' => 'term'], null)));
-    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $argv = $envelope['data']['meta']['argv'] ?? [];
     $t->ok(in_array('--entity-type', $argv, true), 'records: entity-type в argv');
     $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/projects', [], null)));
     $t->ok(($envelope['ok'] ?? null) === true, 'projects ok');
@@ -119,6 +133,26 @@ test('Controller: /api/manifest — слоты, errors из TabManifest', functi
     $t->ok(array_keys($result['slots'] ?? []) === ['top', 'left', 'center', 'right', 'bottom'], 'manifest: пять слотов');
     $t->ok(array_map(static fn ($n) => $n['id'], $result['slots']['left'] ?? []) === ['g'], 'manifest: валидная вкладка на месте');
     $t->ok(count($result['errors'] ?? []) === 1, 'manifest: ошибка битого conf пробрасывается');
+});
+
+test('Controller: /api/tree — нормализованное дерево вкладок (canHaveChildren/childCount)', function (T $t): void {
+    $t->covers('Panel\Api\Controller::treeEnvelope');
+    $tabs = makeTabsDir('panel-ctrl-tabs-tree', [
+        'left/tab.parent/conf.json' => ['id' => 'p', 'title' => 'P', 'kind' => 'accordion'],
+        'left/tab.parent/tab.child/conf.json' => ['id' => 'c', 'title' => 'C', 'kind' => 'list'],
+    ]);
+    $c = controllerFor(tmpDir('panel-ctrl-tree-root'), $tabs, 'ok');
+    $envelope = capture(fn () => $c->dispatch(new Request('GET', '/api/tree', [], null)));
+    $t->ok(($envelope['ok'] ?? null) === true, 'tree ok');
+    $result = $envelope['data']['result'] ?? [];
+    $left = $result['slots']['left'] ?? [];
+    $t->ok(count($left) === 1 && ($left[0]['id'] ?? '') === 'p', 'tree: родитель в left');
+    $t->ok(($left[0]['canHaveChildren'] ?? null) === true, 'tree: родитель canHaveChildren=true');
+    $t->ok(($left[0]['childCount'] ?? null) === 1, 'tree: родитель childCount=1');
+    $child = $left[0]['children'][0] ?? [];
+    $t->ok(($child['id'] ?? '') === 'c', 'tree: дочерний узел');
+    $t->ok(($child['canHaveChildren'] ?? null) === false, 'tree: лист canHaveChildren=false');
+    $t->ok(($child['childCount'] ?? null) === 0, 'tree: лист childCount=0');
 });
 
 test('Controller: /api/rpc — read op, unknown tab/op, invalid body', function (T $t): void {
@@ -168,20 +202,23 @@ test('Controller: rpc mutate с patch — временный --patch-file, ко�
     );
     $envelope = capture(fn () => $c->dispatch(new Request('POST', '/api/rpc', [],
         ['tab' => 'ed2', 'op' => 'save', 'params' => ['--id' => 'doc:home'], 'patch' => $patch])));
-    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $argv = $envelope['data']['meta']['argv'] ?? [];
     $t->ok(($envelope['ok'] ?? null) === true, 'rpc с patch ok');
     $patchIdx = array_search('--patch-file', $argv, true);
     $t->ok($patchIdx !== false, 'argv содержит --patch-file');
     $patchPath = $patchIdx !== false ? ($argv[$patchIdx + 1] ?? '') : '';
     $t->ok(is_string($patchPath) && str_starts_with($patchPath, sys_get_temp_dir()), 'патч во временном каталоге вне датасета');
-    $t->ok(!is_file($patchPath), 'временный патч удалён после exec');
+    // W11: патч живёт до Apply (сохранённый план повторяет --patch-file).
+    $t->ok(is_string($patchPath) && is_file($patchPath), 'патч сохранён до apply');
+    if (is_string($patchPath) && is_file($patchPath)) unlink($patchPath);
     // путь от клиента игнорируется: params --patch-file перетирается
     $envelope = capture(fn () => $c->dispatch(new Request('POST', '/api/rpc', [],
         ['tab' => 'ed2', 'op' => 'save', 'params' => ['--patch-file' => '/etc/passwd'], 'patch' => $patch])));
-    $argv = $envelope['data']['result']['data']['meta']['argv'] ?? [];
+    $argv = $envelope['data']['meta']['argv'] ?? [];
     $idx = array_search('--patch-file', $argv, true);
     $path2 = $idx !== false ? ($argv[$idx + 1] ?? '') : '';
     $t->ok($path2 !== '/etc/passwd', 'путь патча от клиента отброшен (не trust client)');
+    if (is_string($path2) && $path2 !== '' && is_file($path2)) unlink($path2);
 });
 
 test('Controller: /api/rpc mutate — preview с токеном, apply по токену, readonly', function (T $t): void {

@@ -75,8 +75,46 @@ def parse_subcommands(text: str) -> list[str]:
     return commands
 
 
+OPTION_START_RE = re.compile(r"^  -{1,2}\S")
+INTEGER_RANGE_RE = re.compile(r"\bINTEGER\b|(?:\d|\[)\s*<=?\s*x|x\s*[<>]=?\s*\d")
+
+
+def parse_positionals(text: str) -> list[dict]:
+    """Позиционные аргументы из строки Usage: [PATHS]..., SLUGS..., TYPE_ID."""
+    usage = next((line for line in text.splitlines() if line.startswith("Usage:")), "")
+    tail = usage.split("[OPTIONS]", 1)[1].strip() if "[OPTIONS]" in usage else ""
+    positionals: list[dict] = []
+    for raw in tail.split():
+        if raw == "[OPTIONS]":
+            continue
+        token = raw
+        multiple = token.endswith("...")
+        if multiple:
+            token = token[:-3]
+        required = True
+        if token.startswith("[") and token.endswith("]"):
+            required = False
+            token = token[1:-1]
+        token = token.strip("[]")
+        if not token:
+            continue
+        positionals.append({
+            "name": token,
+            "label": token,
+            "type": "text",
+            "required": required,
+            "multiple": multiple,
+        })
+    return positionals
+
+
 def parse_options(text: str) -> tuple[list[dict], str]:
-    """Опции из секции «Options:» + первая строка описания."""
+    """Опции из секции «Options:» + первая строка описания.
+
+    Строка опции Click начинается ровно с двух пробелов и дефиса; продолжения
+    описания имеют больший отступ и могут начинаться с «--» (например,
+    «--apply).» или «--if-hash.»), поэтому их нельзя считать новой опцией.
+    """
     options: list[dict] = []
     description = ""
     in_options = False
@@ -92,51 +130,71 @@ def parse_options(text: str) -> tuple[list[dict], str]:
         stripped = line.strip()
         if not stripped:
             continue
-        if stripped.startswith("-"):
+        if OPTION_START_RE.match(line):
             if current is not None:
                 options.append(current)
-            tokens = stripped.split()
-            names = [tok for tok in tokens if tok.startswith("-")]
-            value_type = next((tok for tok in tokens if not tok.startswith("-") and "[" not in tok), "flag")
+            spec = re.split(r"\s{2,}", line[2:], maxsplit=1)[0].strip()
+            parts = spec.split()
+            names = [tok.rstrip(",") for tok in parts if tok.startswith("-")]
             if not names:
                 current = None
                 continue
+            name = next((tok for tok in names if tok.startswith("--")), names[-1])
+            metavar = " ".join(parts[len(names):])
             current = {
-                "name": names[-1],
-                "label": names[-1].lstrip("-"),
-                "type": "flag" if "[required]" not in stripped and value_type == names[0] and not any(
-                    tok not in ("TEXT", "INTEGER", "FLOAT", "PATH", "TEXT|", "INTEGER|") for tok in tokens[1:]
-                ) or value_type in ("flag",) and False else ("flag" if len(tokens) <= 1 or all(tok.startswith("-") or tok in names for tok in tokens[1:]) else "text"),
-                "required": "[required]" in stripped,
+                "name": name,
+                "label": name.lstrip("-"),
+                "type": "flag" if metavar == "" else "text",
+                "required": "[required]" in line,
                 "default": None,
                 "choices": None,
-                "choices_from": CHOICES_FROM.get(names[-1]),
+                "choices_from": CHOICES_FROM.get(name),
+                "_metavar": metavar,
+                "_full": stripped,
             }
-            if current["type"] != "flag" and "[x>=" in stripped or "[x<=" in stripped:
-                current["type"] = "integer"
-            match = CHOICES_RE.search(stripped)
-            if match:
-                current["choices"] = match.group(1).split("|")
-            default = DEFAULT_RE.search(stripped)
-            if default:
-                current["default"] = default.group(1).strip()
         elif current is not None:
-            match = DEFAULT_RE.search(stripped)
-            if match and current["default"] is None:
-                current["default"] = match.group(1).strip()
+            current["_full"] = current["_full"] + " " + stripped
+            if "[required]" in stripped:
+                current["required"] = True
     if current is not None:
         options.append(current)
-    return options, description
+    finalized: list[dict] = []
+    seen: set[str] = set()
+    for option in options:
+        full = option.pop("_full")
+        metavar = option.pop("_metavar")
+        if option["type"] != "flag" and "FLOAT" in metavar:
+            option["type"] = "float"
+        elif option["type"] != "flag" and (INTEGER_RANGE_RE.search(metavar) or INTEGER_RANGE_RE.search(full)):
+            option["type"] = "integer"
+        match = CHOICES_RE.search(metavar) or CHOICES_RE.search(full)
+        if match:
+            option["choices"] = match.group(1).split("|")
+        default = DEFAULT_RE.search(full)
+        if default:
+            raw_default = default.group(1).strip()
+            # Click печатает «[default: 50; 1<=x<=1000]» — значение до ';'.
+            option["default"] = raw_default.split(";", 1)[0].strip()
+        if option["name"] in seen:
+            continue
+        seen.add(option["name"])
+        finalized.append(option)
+    return finalized, description
 
 
 def classify(argv: list[str], options: list[dict]) -> str:
     full = " ".join(argv)
     if full in READ_ONLY_EXACT:
         return "mutate"
+    # Рендер флоу и сбор контекста по умолчанию read-only; мутирующие флаги
+    # (--write/--apply) отсекает guard /api/exec, поэтому пульт может
+    # исполнить безопасный вызов без них.
+    if full in {"context", "docs flow render"}:
+        return "read"
     leaf = argv[-1]
     if any(marker in leaf for marker in MUTATION_MARKERS):
         return "mutate"
-    if any(opt.get("name") in ("--apply", "--ack") for opt in options):
+    if any(opt.get("name") in ("--apply", "--ack", "--write") for opt in options):
         return "mutate"
     return "read"
 
@@ -167,6 +225,7 @@ def main() -> int:
             kept += 1
             return
         all_options, description = parse_options(help_text)
+        positionals = parse_positionals(help_text)
         # Окно per-command (bug-scope-flags-inconsistent): команда принимает --project? Детект по help
         # до фильтрации мостовых опций (их ставит мост, в форму не отдаём).
         window = any(opt.get("name") == "--project" for opt in all_options)
@@ -178,6 +237,7 @@ def main() -> int:
             "description": description or "Описание будет куратором (T10).",
             "kind": classify(argv, options),
             "window": window,
+            "positionals": positionals,
             "options": options,
         }
         target.write_text(json.dumps(descriptor, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

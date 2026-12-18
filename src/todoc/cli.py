@@ -98,8 +98,8 @@ from todoc.application.write_guard import guard_text_write, refuse_owned_record
 from todoc.application.queues import (AGENT_FLOW_BUNDLE, QueueFailure, apply_queue_operation,
                                       apply_queue_type_install, plan_queue_operation, plan_queue_type_install)
 from todoc.application.skills import (GUIDANCE_MODES, TreeRequest, apply_attach, apply_import, build_skills_tree,
-                                     find_layered_skill, plan_attach, plan_import, project_vault, read_skill,
-                                     render_tree_text, section_sort_key)
+                                     find_layered_skill, plan_attach, plan_import, profile_disabled_skill_dirs,
+                                     project_vault, read_skill, render_tree_text, section_sort_key)
 from todoc.application.plan_bind import plan_binding
 from todoc.application.placement import CODE as PLACEMENT_CODE, allowed_doc_types as placement_allowed_doc_types
 from todoc.application.context_pack import PURPOSES, build_pack, template_hints
@@ -276,6 +276,7 @@ def _carry_scope(envelope: Envelope) -> None:
 def emit(envelope: Envelope, output: str, out_path: str | None = None) -> None:
     """Emit an envelope; next actions inherit the project window of this call."""
     _carry_scope(envelope)
+    _attach_disabled_warnings(envelope)
     _emit_envelope(envelope, output, out_path)
 
 
@@ -310,6 +311,22 @@ def scope_options(fn):
 
 
 _DISABLED_MODE_KEY = "todoc.disabled_mode"
+_DISABLED_WARNINGS_KEY = "todoc.disabled_warnings"
+
+
+def _attach_disabled_warnings(envelope: Envelope) -> None:
+    """Add profile warnings gathered by the visibility helpers to the emitted envelope."""
+    context = click.get_current_context(silent=True)
+    pending = context.meta.get(_DISABLED_WARNINGS_KEY) if context is not None else None
+    if not pending:
+        return
+    seen = {(item.get("code"), item.get("path"), item.get("message")) for item in envelope.diagnostics}
+    for warning in pending:
+        key = (warning.get("code"), warning.get("path"), warning.get("message"))
+        if key in seen:
+            continue
+        envelope.diagnostics.append(warning)
+        seen.add(key)
 
 
 def disabled_options(fn):
@@ -344,18 +361,58 @@ def _disabled_mode() -> str:
 _MARK_FIELDS = ("disabled", "disabled_by")
 
 
+def _disabled_skill_vaults(ctx: DatasetContext) -> list[str]:
+    """Existing skills vaults of the dataset (flat roots and projects' harness/skills)."""
+    vaults: list[str] = []
+    for name in ("skills", "skill"):
+        if (ctx.root / name).is_dir():
+            vaults.append(name)
+    container = ctx.root / PROJECTS_DIR
+    if container.is_dir():
+        for child in sorted(container.iterdir(), key=lambda item: item.name):
+            if child.is_dir() and (child / "harness" / "skills").is_dir():
+                vaults.append(project_vault(child.name))
+    return list(dict.fromkeys(vaults))
+
+
+def _remember_disabled_warnings(warnings: list[dict[str, Any]]) -> None:
+    context = click.get_current_context(silent=True)
+    if context is None or not warnings:
+        return
+    bucket = context.meta.setdefault(_DISABLED_WARNINGS_KEY, [])
+    seen = {(item.get("code"), item.get("path"), item.get("message")) for item in bucket}
+    for warning in warnings:
+        key = (warning.get("code"), warning.get("path"), warning.get("message"))
+        if key not in seen:
+            bucket.append(warning)
+            seen.add(key)
+
+
+def _disabled_sets(ctx: DatasetContext) -> tuple[set[str], set[str], list[dict[str, Any]]]:
+    """Disabled folders, profile-disabled skill dirs and profile warnings, cached per context."""
+    cached = getattr(ctx, "_todoc_disabled_sets", None)
+    if cached is None:
+        folders = disabled_folders(load_folder_configs(ctx.root, ignore_matcher=ctx.ignore_matcher)[0])
+        skill_dirs, warnings = profile_disabled_skill_dirs(
+            ctx.root, _disabled_skill_vaults(ctx), ignore_matcher=ctx.ignore_matcher)
+        cached = (folders, skill_dirs, warnings)
+        setattr(ctx, "_todoc_disabled_sets", cached)
+    _remember_disabled_warnings(cached[2])
+    return cached
+
+
 def _disabled_reason(ctx: DatasetContext) -> Callable[[str], str | None]:
-    """Path → why it is disabled: ``!``-mute or a folder passport with ``enabled: false``."""
-    folders = disabled_folders(load_folder_configs(ctx.root)[0])
-    return lambda path: disabled_reason_for_path(path, disabled_folders=folders)
+    """Path → why it is disabled: ``!``-mute, ``enabled: false`` folder or skill-manager profile."""
+    folders, skill_dirs, _warnings = _disabled_sets(ctx)
+    return lambda path: disabled_reason_for_path(path, disabled_folders=folders, disabled_skill_dirs=skill_dirs)
 
 
 def _record_disabled_reason(ctx: DatasetContext) -> Callable[[dict[str, Any]], str | None]:
     """Index record → why it is disabled: path marks, then the type's ``toggle_field``."""
-    folders = disabled_folders(load_folder_configs(ctx.root)[0])
+    folders, skill_dirs, _warnings = _disabled_sets(ctx)
     types = ctx.registry_types.entity_types
     return lambda record: disabled_reason_for_record(record, types.get(str(record.get("entity_type"))),
-                                                     disabled_folders=folders)
+                                                     disabled_folders=folders, disabled_skill_dirs=skill_dirs)
 
 
 def _write_window(roots: tuple[str, ...], flags: dict[str, Any]) -> Any:
@@ -820,11 +877,12 @@ def skills() -> None:
 
 @skills.command("tree", cls=UnifiedCommand)
 @scope_options
+@disabled_options
 @click.option("--root", "roots", multiple=True)
 @click.option("--vault", default="skills", show_default=True, help="Vault dir relative to DATA_ROOT.")
 @click.option("--within", default=None, help="Срез раздела: префикс пути секции (напр. coding/git).")
 @click.option("--query", default=None, help="Lowercase-подстрока по name+description+пути (кириллица работает).")
-@click.option("--all", "show_all", is_flag=True, help="Показать мьютнутые (!-папки) с пометкой [!].")
+@click.option("--all", "show_all", is_flag=True, help="Deprecated alias for --include-disabled (also muted ! folders).")
 @click.option("--limit", type=click.IntRange(1, 1000), default=100, show_default=True, help="Bounded output (P7).")
 @click.option("--max-depth", "--depth", type=click.IntRange(min=0), default=6, show_default=True, help="Глубина печатаемого дерева.")
 @click.option("--view", default="tree", show_default=True)
@@ -837,24 +895,31 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
                 show_all: bool, limit: int, max_depth: int, view: str, include: str | None,
                 exclude: str | None, cursor: str | None, output: str, no_input: bool) -> None:
     """Оглавление хранилища скилов на лету (live-scan, без индекса — P1)."""
+    mode = _disabled_mode()
+    if show_all:
+        if mode == "only":
+            raise click.UsageError("--all and --disabled-only are mutually exclusive.")
+        mode = "include"
     meta = _collection_meta("skills tree", view)
     actual_view = view if view in ("tree", "flat") else "tree"
     meta["actual_view"] = actual_view
     fields = selected_fields(
         ("id", "path", "name", "section", "description", "muted", "refs", "scripts", "assets",
-         "project", "shadowed_by"),
+         "project", "shadowed_by", *_MARK_FIELDS),
         include, exclude, structural=("id", "path"),
     )
     ctx = _single_context(roots, "skills")
     layered = _skill_layers(ctx)
     if layered is None:
         fields = tuple(field for field in fields if field not in ("project", "shadowed_by"))
-    _, tree = build_skills_tree(ctx, TreeRequest(vault, within or ".", query, show_all, max_depth, layered))
+    _, tree = build_skills_tree(ctx, TreeRequest(vault, within or ".", query, show_all, max_depth, layered,
+                                                 disabled_mode=mode))
     scope = normalize_scope(within or ".")
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "within": scope}
     if layered is not None:
         meta["scope"].update(_scope_meta(layered), vault=None,
                              layers=[project_vault(slug) for slug in layered.active_projects])
+    meta.update(disabled_mode=mode, hidden_disabled=tree.hidden_disabled)
     if tree.large_vault:  # порог идеи: живой скан всегда, предупреждение вместо индекса
         sys.stderr.write(f"warning: {tree.counts['skills']} skills in vault — live scan may be slow\n")
     items, section_meta = tree.items, tree.section_meta
@@ -863,13 +928,13 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         emit(Envelope.collection(meta, [], diagnostics=tree.lost_source), output)
         raise click.exceptions.Exit(EXIT_INCOMPLETE)
     rows, next_cursor = page(
-        items, [2, "skills tree", ctx.dataset_id, vault, scope, query, show_all, max_depth,
+        items, [2, "skills tree", ctx.dataset_id, vault, scope, query, show_all, max_depth, mode,
                 items, section_meta, *([_scope_selection(layered)] if layered is not None else [])], limit, cursor,
     )
     truncated = next_cursor is not None
     meta.update(complete=True, total=len(items), returned=len(rows),
                 truncated=truncated, next_cursor=next_cursor, max_depth=max_depth)
-    projected = [project_fields(item, fields) for item in rows]
+    projected = [project_fields(item, fields + _MARK_FIELDS) for item in rows]
     visible_paths = {item["path"] for item in rows} | (collapsed - {scope})
     visible_section_meta = {
         path: value for path, value in section_meta.items()
@@ -896,8 +961,8 @@ def skills_tree(roots: tuple[str, ...], vault: str, within: str | None, query: s
         )
         _annotate_folds(data["root"], cascade, collapsed)
         if output != "json":
-            data["tree_text"] = render_tree_text(rows, data["counts"], truncated, visible_section_meta, fields,
-                                                 cascade=cascade, collapsed=collapsed)
+            data["tree_text"] = render_tree_text(rows, data["counts"], truncated, visible_section_meta,
+                                                 fields + _MARK_FIELDS, cascade=cascade, collapsed=collapsed)
     diagnostics = tree.config_diags + tree.warnings
     if actual_view != view:
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
@@ -972,12 +1037,17 @@ def skills_read(roots: tuple[str, ...], vault: str, p: str | None, line_range: s
     shown_path = f"{vault}/{skill.skill_md}" if layered is not None else skill.skill_md
     meta["scope"] = {"dataset_id": ctx.dataset_id, "vault": vault, "path": shown_path,
                      **(_scope_meta(layered) if layered is not None else {})}
-    response = Envelope.result(meta, {
+    data_path = shown_path if layered is not None else (
+        skill.skill_md if vault in ("", ".") else f"{vault}/{skill.skill_md}")
+    result = {
         "path": shown_path, "name": skill.name, "description": skill.description,
         "muted": skill.muted, "content": skill.content, "hash": skill.hash, "truncated": skill.truncated,
         "mode": mode, "guided_example_included": skill.guided_example_included,
         **extra,
-    })
+    }
+    if (reason := _disabled_reason(ctx)(data_path)) is not None:
+        result.update(disabled=True, disabled_by=reason)
+    response = Envelope.result(meta, result)
     if skill.truncated:
         args = _root_argv(roots) + ["skills", "read", "--vault", vault, "--path", skill.skill_path,
                                     "--budget", str(skill.source_len), "--mode", mode]
@@ -4538,6 +4608,46 @@ def relations(ctx: click.Context) -> None:
     """Typed relations."""
 
 
+def _node_disabled_reason(ctx: DatasetContext, payload: dict[str, Any]) -> Callable[[str], tuple[str | None, str | None]]:
+    """Resolver ``node_id|path → (path, disabled_by)`` over one index snapshot (graphs, mentions, records)."""
+    records = payload.get("records") or []
+    documents = payload.get("documents") or []
+    path_reason = _disabled_reason(ctx)
+    record_reason = _record_disabled_reason(ctx)
+    known: dict[str, tuple[str | None, str | None]] = {}
+    for doc in documents:
+        path = str(doc.get("path"))
+        reason = path_reason(path)
+        known[str(doc.get("document_id"))] = (path, reason)
+        known[path] = (path, reason)
+    for record in records:
+        path = str(record.get("path"))
+        reason = record_reason(record)
+        known[str(record.get("record_id"))] = (path, reason)
+        known[path] = (path, reason)
+
+    def resolve(node_id: str) -> tuple[str | None, str | None]:
+        token = str(node_id)
+        if token in known:
+            return known[token]
+        return token, path_reason(token)
+
+    return resolve
+
+
+def _relation_tree_ids(tree: dict[str, Any]) -> list[str]:
+    """All node ids of a ``relations tree`` result (root + edge ids, recursively), unique in order."""
+    ids: list[str] = [str(tree["root"])]
+
+    def walk(groups: Any) -> None:
+        for group in groups:
+            for edge in group.get("edges", []):
+                ids.append(str(edge["id"]))
+                walk(edge.get("children", []))
+
+    walk(tree.get("groups", []))
+    return list(dict.fromkeys(ids))
+
 def _mention_anchor(payload: dict[str, Any], from_id: str) -> tuple[str, list[dict[str, Any]]]:
     """``--from doc:<id>`` of a plain document → its path (plan related-search, task 3).
 
@@ -4623,6 +4733,14 @@ def relations_graph(roots: tuple[str, ...], output: str, no_input: bool, from_id
                 for node in nodes if closed(node)]
     if boundary:
         result["boundary"] = boundary
+    resolve_reason = _node_disabled_reason(ctx, payload)
+    disabled_nodes = []
+    for node in nodes:
+        path, reason = resolve_reason(node)
+        if reason is not None:
+            disabled_nodes.append({"id": node, "path": path, "disabled": True, "disabled_by": reason})
+    if disabled_nodes:
+        result["disabled_nodes"] = disabled_nodes
     diagnostics = []
     if meta["actual_view"] != view:
         diagnostics.append({"code": "view.fallback", "severity": "info", "path": "",
@@ -4756,7 +4874,11 @@ def relations_search(roots, output, no_input, from_ids, doc_types_opt, entity_ty
             result = {"trees": trees, "nodes": []}
             if output != "json":
                 result["tree_outline"] = tree_outline(trees, graph.nodes)
-        result["nodes"] = [project_node(graph.nodes[node_id], detail) for node_id in reached]
+        resolve_reason = _node_disabled_reason(ctx, payload)
+        result["nodes"] = [
+            project_node(graph.nodes[node_id], detail, disabled_by=resolve_reason(node_id)[1])
+            for node_id in reached
+        ]
         in_answer = set(reached)
         result["unresolved"] = [item for item in graph.unresolved if item["source"] in in_answer]
         boundary = [{"id": node_id, "project": project_of(graph.nodes[node_id]["path"]), "in_active_scope": False}
@@ -4816,6 +4938,14 @@ def relations_tree(roots: tuple[str, ...], output: str, no_input: bool, from_id:
     result = {"tree": tree}
     if output != "json":
         result["outline"] = relations_tree_text(tree)
+    resolve_reason = _node_disabled_reason(ctx, payload)
+    disabled_nodes = []
+    for node_id in _relation_tree_ids(tree):
+        path, reason = resolve_reason(node_id)
+        if reason is not None:
+            disabled_nodes.append({"id": node_id, "path": path, "disabled": True, "disabled_by": reason})
+    if disabled_nodes:
+        result["disabled_nodes"] = disabled_nodes
     emit(Envelope.result(meta, result), output)
 
 
@@ -6853,7 +6983,8 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
         result = build_portfolio(payload["documents"], ctx.registry_types.doc_types, types=doc_types)
         waves = wave_report(payload["documents"], ctx.registry_types.doc_types,
                             _read_texts(ctx.root, wave_candidates(payload["documents"],
-                                                                  ctx.registry_types.doc_types)))
+                                                                  ctx.registry_types.doc_types,
+                                                                  phases=("open", "done"))))
         items = [item for item in result["items"] if not wanted_phases or item["phase"] in wanted_phases]
         selection = [1, "plan portfolio", payload["dataset_id"], payload["corpus_digest"],
                      doc_types, sorted(set(wanted_phases))]
@@ -6866,8 +6997,8 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
     envelope = Envelope.result(meta, {
         "types": result["types"], "counts": result["counts"],
         "items": [project_fields(item, fields) for item in rows], "coverage": result["coverage"],
-        "file_collisions": waves["file_collisions"], "wave_cards_lint": waves["wave_cards_lint"],
-        "ready_waves": waves["ready_waves"],
+        "file_collisions": waves["file_collisions"], "done_collisions": waves["done_collisions"],
+        "wave_cards_lint": waves["wave_cards_lint"], "ready_waves": waves["ready_waves"],
     }, diagnostics=[*result["warnings"], *waves["warnings"]])
     if wave_cards_failing(waves["wave_cards_lint"]):
         # Поведенческая эскалация (план bmad §4.2): карточка волны не прошла — работать по образцу.
@@ -6883,6 +7014,76 @@ def plan_portfolio(roots: tuple[str, ...], output: str, no_input: bool, types: t
         })
     emit(envelope, output)
 
+
+
+@plan.command("audit", cls=UnifiedCommand)
+@scope_options
+@click.option("--root", "roots", multiple=True)
+@click.option("--output", type=click.Choice(["json", "table", "markdown"]), default="json", show_default=True)
+@click.option("--no-input", is_flag=True)
+@click.option("--id", "plan_id", required=True, help="Plan or roadmap document id or path.")
+@click.option("--depth", type=click.IntRange(0, 10), default=2, show_default=True)
+@click.option("--scope", "archive_scope", type=click.Choice(list(SCOPES)), default="all", show_default=True,
+              help="Archive: active, archive, all. The audit sees shipped plans by default.")
+@click.option("--limit", type=click.IntRange(1, 500), default=100, show_default=True)
+@click.option("--cursor")
+def plan_audit(roots: tuple[str, ...], output: str, no_input: bool, plan_id: str, depth: int,
+               archive_scope: str, limit: int, cursor: str | None) -> None:
+    """Read-only audit of a plan: related plans and ideas, sections, collisions, stale anchors."""
+    del no_input, archive_scope
+    from todoc.application.plan_audit import build_plan_audit
+    from todoc.application.staleness import check_all
+
+    meta = _collection_meta("plan audit")
+    try:
+        ctx = _single_context(roots, "plan")
+        meta["scope"] = {"dataset_id": ctx.dataset_id}
+        payload = ctx.read_index(sections=("folders", "relations", "mentions", "records"))
+        document = next((doc for doc in payload["documents"]
+                         if doc["document_id"] == plan_id or doc["path"] == plan_id), None)
+        if document is None:
+            raise TodocError(f"Unknown plan: {plan_id}", EXIT_USAGE, "plan.audit_unknown")
+        if document["doc_type"] not in ("plan", "roadmap"):
+            raise TodocError(f"Not a plan document: {plan_id}", EXIT_USAGE, "plan.audit_not_plan")
+        candidates = [doc for doc in payload["documents"] if doc.get("format") == "markdown"
+                      and doc.get("doc_type") in ("plan", "roadmap", "idea", "after_plan")]
+        texts = _read_texts(ctx.root, candidates)
+        stale = [diag.to_dict() for diag in check_all(ctx.dataset_id, ctx.root, payload)]
+        result = build_plan_audit(payload["documents"], payload["records"], payload["relations"],
+                                  payload.get("mentions") or [], ctx.registry_types.doc_types,
+                                  texts, plan_id=plan_id, depth=depth, stale=stale)
+        selection = [2, "plan audit", ctx.dataset_id, payload["corpus_digest"], result["plan"]["id"], depth]
+        related_total = len(result["related"]["items"])
+        rows, next_cursor = page(result["related"]["items"], selection, limit, cursor)
+        result["related"]["items"] = rows
+        diagnostics = [*result["stale"],
+                       *({"code": "plan.audit_unresolved", "severity": "warning",
+                          "path": result["plan"]["path"],
+                          "message": f"{item['field']}: {item['value']}",
+                          "evidence": item["value"]} for item in result["unresolved"]),
+                       *({"code": item["code"], "severity": "warning",
+                          "path": result["plan"]["path"],
+                          "message": f"{item['id']} is {item['status']}",
+                          "evidence": item["id"]} for item in result["business"]["warnings"])]
+    except TodocError as exc:
+        _emit_collection_error(meta, exc.code, exc.message, output)
+        raise click.exceptions.Exit(exc.exit_code) from exc
+    meta.update(complete=True, total=related_total, returned=len(rows),
+                truncated=next_cursor is not None, next_cursor=next_cursor)
+    envelope = Envelope.result(meta, result, diagnostics=diagnostics)
+    if result["unresolved"]:
+        envelope.next_actions.append({"argv": _root_argv(roots) + [
+            "relations", "search", "--from", result["plan"]["id"], "--scope", "all"],
+            "purpose": "Разобрать битые и неоднозначные ссылки окрестности плана"})
+    if result["collisions"]["done"]:
+        envelope.next_actions.append({"argv": _root_argv(roots) + [
+            "plan", "portfolio", "--doc-type", "plan", "--phase", "done"],
+            "purpose": "Сверить файловую карту с реализованными планами"})
+    if stale:
+        envelope.next_actions.append({"argv": _root_argv(roots) + [
+            "stale", "--path", result["plan"]["path"]],
+            "purpose": "Перепривязать дрейфующие якоря derived_from"})
+    emit(envelope, output)
 
 @plan.command("report", cls=UnifiedCommand)
 @scope_options

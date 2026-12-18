@@ -1,5 +1,10 @@
 {
   "cursor.invalid": "Запросите первую страницу с текущими фильтрами и используйте курсор из её ответа.",
+  "json.duplicate_key": "В JSON-объекте повторяется ключ: оставьте один — иначе значение неоднозначно.",
+  "json.invalid_constant": "В JSON встретились NaN или Infinity — это недопустимые константы JSON; замените их конечными числами или null.",
+  "json.too_deep": "Вложенность JSON превышает допустимый предел; упростите структуру или разбейте файл на части.",
+  "path.out_of_root": "Путь выходит за DATA_ROOT: используйте относительный путь внутри датасета без `..` и без абсолютного пути.",
+  "path.scope_violation": "Область выходит за DATA_ROOT: сузьте путь до папки датасета (или --within внутри проекта).",
   "change.delta_target_outside_root": "Укажите target относительно DATA_ROOT без `..` и без абсолютного пути; дельта не может менять файлы вне датасета.",
   "docs.dedupe_focus_unknown": "`--id` у `docs dedupe` — документ типа `--doc-type` в выбранной области; закрытые репорты видны с `--scope all`.",
   "docs.merge_duplicate_invalid": "`docs merge-duplicate` склеивает два разных репорта одного вида с `identity`; уже склеенную пару (дубль с `duplicate_of` на канонический) не склеивают повторно.",
@@ -40,6 +45,11 @@
   "file.unsupported": "Проверьте ограничения размера и формат файла из диагностики.",
   "generation.incomplete": "Проверьте доступ к датасету и повторите запрос после завершения текущих правок.",
   "markdown.front_matter.yaml_unsafe": "Проверьте front matter файла из диагностики.",
+  "history.backend_unavailable": "Настроенный git-бэкенд истории недоступен: todoc перешёл на embedded. Проверьте git в каталоге датасета или смените бэкенд в dataset.json.",
+  "markdown.created_invalid": "Поле created во front matter должно быть датой YYYY-MM-DD; исправьте формат и повторите sync.",
+  "markdown.updated_invalid": "Поле updated во front matter должно быть датой YYYY-MM-DD; исправьте формат и повторите sync.",
+  "staleness.dependency_changed": "Фрагмент зависимости derived_from изменился относительно якоря: перечитайте источник и обновите документ (или подтвердите дрейф через `todoc stale --ack`).",
+  "staleness.dependency_missing": "Файл или заголовок зависимости derived_from не найден: исправьте путь или якорь либо уберите зависимость.",
   "usage.error": "Проверьте синтаксис в справке команды.",
   "staleness.dependency_outside_root": "Укажите в derived_from путь относительно DATA_ROOT; зависимости вне датасета не поддерживаются.",
   "usage.invalid_id": "Идентификатор изменения имеет вид change:<id>, где <id> — латиница, цифры, точка, дефис или подчёркивание. Пути, `..` и абсолютные пути недопустимы.",
@@ -632,6 +642,26 @@
   "plan.bind_not_plan": "--plan должен указывать на markdown-документ типа plan или roadmap; id смотрите в plan portfolio.",
   "plan.bind_not_idea": "--idea должен указывать на markdown-документ типа idea; список идей — plan portfolio --doc-type idea.",
   "plan.bind_nothing": "Привязывать нечего: план уже содержит эти идеи в covers и актуальные якоря в derived_from, статусы совпадают. Файлы не изменены.",
+  "plan.audit_unknown": {
+    "hint": "--id плана не найден. Укажите id или путь существующего markdown-документа типа plan/roadmap; список — plan report или docs list --doc-type 'plan|roadmap'.",
+    "skills": ["process/todoc-plan"],
+    "docs": ["doc:state-records"]
+  },
+  "plan.audit_not_plan": {
+    "hint": "--id указывает не на план/roadmap, а на документ другого типа. Аудит работает только для plan/roadmap; выберите план из plan report.",
+    "skills": ["process/todoc-plan"],
+    "docs": ["doc:state-records"]
+  },
+  "plan.audit_unresolved": {
+    "hint": "В окрестности плана есть битая или неоднозначная ссылка derived_from/related/covers. Разберите её через relations search --from <план> --scope all или поправьте ссылку в источнике.",
+    "skills": ["process/todoc-plan"],
+    "docs": ["doc:state-records"]
+  },
+  "plan.audit_superseded_dependency": {
+    "hint": "План опирается на устаревшую версию правила/решения/спеки (superseded|rejected|archived|reverted|deprecated). Прочитайте запись и цепочку supersedes, затем обновите ссылку в плане или осознанно оставьте миграцию.",
+    "skills": ["process/todoc-plan"],
+    "docs": ["doc:state-records"]
+  },
   "portfolio.unmapped_status": {
     "hint": "Статус документа не отображён на фазу: добавьте его в status_phases дескриптора типа (.todoc/doc_types/<тип>/type.json) или исправьте статус документа. Фаза unknown не означает «не сделано».",
     "skills": [
@@ -800,6 +830,11 @@
     "skills": [],
     "docs": ["doc:state-skills-vault"]
   },
+  "skills.profile_invalid": {
+    "hint": "Профиль хранилища .skill-manager/profile.json битый: проверьте JSON (schema_version 1 и корректные записи disabled). Пока профиль невалиден, выключение скилов из него не учитывается, выборка продолжает работать.",
+    "skills": [],
+    "docs": ["doc:state-skills-vault"]
+  },
   "attach.exists": {
     "hint": "Диспетчер уже установлен в целевой каталог. Для обновления повторите skills attach с --force, сначала preview.",
     "skills": [],
@@ -834,6 +869,7 @@
   "migration.ignore_changed": "После миграции у перечисленных файлов меняется статус ignore (данные ↔ исключённые). Проверьте правила .todocignore до --apply.",
   "folder.config.unknown_harness_id": "disabled_harness ссылается на id без файла: проверьте путь doc:<path к SKILL.md> (todoc skills list) или удалите элемент. Выдача не падает, это предупреждение."
 ,
+  "folder.config.bad_type": "Поле .config.json имеет неверный тип: сверьте типы полей с описанием конфигурации папки и исправьте значение.",
   "folderize.already_folderized": {
     "hint": "Файл уже лежит в одноимённой папке (ideas/x/x.md): сворачивать дальше некуда. Работайте внутри папки — docs tree --within <папка>, docs new в ней.",
     "skills": [
@@ -943,7 +979,7 @@
     ]
   },
   "flows.disabled": {
-    "hint": "Флоу выключен (enabled: false). Включите его правкой записи и todoc sync --apply <путь> или выберите другой флоу в todoc flows tree.",
+    "hint": "Флоу выключен (enabled: false, путь с ! или выключенная папка enabled: false). Включите его правкой записи/папки и todoc sync --apply <путь>, посмотрите выключенные через todoc flows tree --include-disabled или выберите другой флоу.",
     "skills": [
       "process/flow-runner"
     ],
@@ -1041,6 +1077,8 @@
       "doc:state-skills-vault"
     ]
   },
+  "agent_flow.quiz_options": "У узла ask-user вопроса (quiz) должно быть от 2 до 4 исходящих рёбер-вариантов; добавьте или уберите варианты в узле.",
+  "agent_flow.skill_missing": "Узел skill ссылается на скил, которого нет в хранилище: укажите существующий id скила или добавьте скил в projects/<project>/harness/skills.",
   "agent_flow.type_flow_unknown": {
     "hint": "Дескриптор типа предлагает в flows несуществующий агентный флоу. Исправьте id или создайте флоу.",
     "skills": [

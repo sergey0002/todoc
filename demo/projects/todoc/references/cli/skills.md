@@ -4,7 +4,7 @@ title: "Справочник CLI todoc: skills"
 doc_type: reference
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-16
 generated: true
 diataxis: reference
 audience: [user, agent, developer]
@@ -91,12 +91,14 @@ Read one bounded skill source and its metadata.
 | `--vault` | text |  | skills | Vault dir relative to DATA_ROOT. |
 | `--within` | text |  | — | Срез раздела: префикс пути секции (напр. coding/git). |
 | `--query` | text |  | — | Lowercase-подстрока по name+description+пути (кириллица работает). |
-| `--all` | boolean |  | — | Показать мьютнутые (!-папки) с пометкой [!]. |
+| `--all` | boolean |  | — | Deprecated alias for --include-disabled (also muted ! folders). |
 | `--limit` | integer range 1–1000 |  | 100 | Bounded output (P7). |
 | `--depth`, `--max-depth` | integer range 0– |  | 6 | Глубина печатаемого дерева. |
 | `--view` | text |  | tree | — |
 | `--fields` | text |  | — | — |
 | `--exclude-fields` | text |  | — | — |
 | `--cursor` | text |  | — | — |
+| `--include-disabled` | boolean |  | — | Also show disabled items, marked disabled: true with disabled_by. |
+| `--disabled-only` | boolean |  | — | Only disabled items (mute !, folder enabled: false, skill-manager profile, toggle field). |
 
 Запись: `cli_command:todoc-skills-tree`.

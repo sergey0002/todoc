@@ -122,10 +122,20 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 Подходящего нет — работай без него; чужие скилы не модифицируй.
 ```
 
-- **Мьют:** папка `!имя` исключена из дефолтного дерева и из `docs search`, `docs list`,
-  `docs tree`, `tree`, `records list|query`, `flows tree` (там же скрыт флоу с `enabled: false`); `--include-disabled` показывает её с `"disabled": true`, `--disabled-only` —
-  только выключенное (`data.meta.hidden_disabled` — сколько скрыто); `docs read` не фильтрует, а
-  помечает. `todoc skills tree --all` показывает с пометкой `[!]`. Содержимое не меняется.
+- **Выключенное скрыто по умолчанию:** `docs search|list|tree`, `tree`, `skills tree`, `records list|query`,
+  `flows tree` не показывают элементы, выключенные любым признаком: сегмент `!имя` (мьют),
+  `"enabled": false` в `.config.json` папки (включая паспорт проекта), глобальная запись
+  `disabled` (`kind: skill`, без `role`/`target`) в `.skill-manager/profile.json` vault,
+  поле `toggle_field` записи равно `false` (у `agent_flow` — `enabled: false`).
+  `--include-disabled` показывает выключенное с `"disabled": true` и `disabled_by`
+  (`mute|folder|profile|field`), `--disabled-only` — только его; вместе — `usage.error`;
+  `data.meta` несёт `disabled_mode` и `hidden_disabled`. В `skills tree` старый `--all` —
+  алиас `--include-disabled` (muted сохраняют `[!]`). Прямое чтение (`docs read`,
+  `records read`, `skills read`) не фильтрует, а помечает `disabled`/`disabled_by`.
+  Битый профиль даёт предупреждение `skills.profile_invalid` и не ломает выборку.
+  В `relations search` выключенные вершины в `nodes[]` помечены `disabled`/`disabled_by`,
+  в `relations graph|tree` при наличии выключенных добавлен `disabled_nodes`; рёбра не
+  скрываются и не меняются. Содержимое выключенного не меняется.
 - **Два хранилища:** `skills/` — основное, `skill/` — legacy. Единого обзора нет:
   выполняй `todoc skills tree --vault skills` и `todoc skills tree --vault skill`
   по отдельности; `--vault all` не поддерживается.
@@ -212,6 +222,10 @@ SKILL.md = скил; опционально `references/` и `scripts/`). Под
 - **Приоритет уровня** (`off | error | warning | notice | all`): `--log-level` → `TODOC_LOG_LEVEL` → `state.json:log.level` (`todoc state set log.level all --apply`) → `.todoc/dataset.json:logging` → дефолт `notice` (пишутся сбои, предупреждения, урезанная выдача `truncated`, предпросмотры и мутации).
 - **Корреляция сессии и вывод:** задайте `export TODOC_SESSION_ID=<id>` (или `--session-id <id>`), чтобы связать серию вызовов агента. В `stdout` логгер не пишет никогда; `--log-stderr` (или `TODOC_LOG_STDERR=1`) дублирует JSONL-строку в `stderr`. Передача `--log-file` внутри `DATA_ROOT` запрещена (`trace.log_inside_data_root`).
 - **Анализ и очистка:** `todoc trace tail --root demo [--level warning] [--session ID] [--since D] [--until D]`, `todoc trace stats --root demo [--session ID]` и review-first очистка `todoc trace clear --root demo --preview` → `--apply --if-plan-hash <hash>`.
+
+## Аудит плана (`plan audit`)
+
+- Перед подготовкой плана к реализации — один read-only вызов `todoc plan audit --root demo --id <план> --scope all` (если план уже есть): он отдаёт связанные планы/идеи/задачи по фазам и ролям, участки для чтения, `collisions.open|done` с открытыми и реализованными планами, `business.by_group|history`, `unresolved` и `stale`. При наличии `collisions.done` спросите о пересечении файлов; сам план по `plan audit` не правится.
 
 ## Отчёт по планам и идеям (`plan report`)
 

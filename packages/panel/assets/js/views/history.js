@@ -4,7 +4,7 @@
 
 import { rpc, get } from '../api.js';
 import { getSelection, setSelection } from '../selection.js';
-import { renderDiagnostics } from './common.js';
+import { renderDiagnostics, setHostChildCount } from './common.js';
 
 export default async function historyView(host) {
   const box = document.createElement('div');
@@ -29,7 +29,7 @@ async function loadFeed(box, state) {
 
   const params = { limit: '50' };
   if (path) params.path = path;
-  const { envelope, diagnostics } = await get('log', params);
+  const { envelope, diagnostics } = await get('log', params, { group: 'selection' });
   const status = document.createElement('div');
   box.append(status);
   if (diagnostics.length > 0) {
@@ -37,6 +37,7 @@ async function loadFeed(box, state) {
     return;
   }
   const items = envelope?.data?.result?.items ?? [];
+  setHostChildCount(host, Array.isArray(items) ? items.length : 0);
   if (!Array.isArray(items) || items.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'muted';
@@ -215,7 +216,10 @@ async function renderDetail(detail, item, path) {
     revertOut.append(applyBtn);
   });
   revertBar.append(revertBtn);
-  detail.append(revertBar, revertOut);
+  const revertHint = document.createElement('div');
+  revertHint.className = 'muted';
+  revertHint.textContent = 'Для файлов вне git-бэкенда откат может быть недоступен; revert переписывает provenance (bug-move-rewrites-source-provenance) и не синхронизирует копии скилов (bug-demo-skill-copy-drift).';
+  detail.append(revertBar, revertHint, revertOut);
 }
 
 /** Раскраска unified diff. */

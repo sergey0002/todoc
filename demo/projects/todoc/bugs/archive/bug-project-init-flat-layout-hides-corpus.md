@@ -4,7 +4,7 @@ title: "project init в плоском датасете молча перекл�
 doc_type: bug_report
 lang: ru
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-17
 legacy_id: "BUG-087"
 status: fixed
 severity: "major"
@@ -81,7 +81,7 @@ tags: ["bugs", "bug-report", "project-init", "projects", "layout"]
 ## Заметки
 
 - 2026-12-06 — репорт заведён при разведке плана
-  [документирования кода](../../plan/code-documentation-sdd.md) (волна 0). Связан с
+  [документирования кода](../../archive/plan/code-documentation-sdd.md) (волна 0). Связан с
   [[bug-migrate-flat-term-schema-glossary-path]]: штатный обход (`migrate-flat`) на демо тоже не проходит.
 - 2026-12-06, исправление: `project init` в плоском датасете с контентом и без явного `layout` в `dataset.json` показывает `result.layout_switch` (`from/to/entries_outside/documents_outside`), warning `project.layout_switch` с guidance и `next_actions` (`migrate-flat --into <slug>` или `--allow-layout-switch`); `--apply` без согласия отказывает кодом `project.layout_switch`, ничего не записав. Общий хелпер `entries_outside_projects` в `validator.py`, логика — `project_admin._layout_switch`. Тесты `tests/cli/test_project_init_layout_switch.py`. Проверка: полный `pytest` 3118 passed, покрытие 100%; `validate --all` 0; linkcheck 0 broken; проба `tools/bug_acceptance.py --only 087` → `fixed` (на HEAD `1a2d5bc` → `open`). Не закоммичено (ветка `arena/cb2cea85-todoc`). Статус остаётся `open` до решения пользователя о закрытии.
 - 2026-12-06 — исправление в коммите `54fedac`; после переноса демо в `projects/` проба `tools/bug_acceptance.py` → `fixed`, полный pytest 3125 passed, покрытие 100%. Статус `open` до подтверждения закрытия пользователем.

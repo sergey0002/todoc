@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "record_id": "test_suite:todoc-cli-plan-audit-cli",
+  "entity_type": "test_suite",
+  "title": "tests/cli/test_plan_audit_cli.py",
+  "facts": {
+    "path": "tests/cli/test_plan_audit_cli.py",
+    "test_count": 3,
+    "imports_internal": [
+      "code_module:todoc-cli",
+      "code_module:todoc-config"
+    ],
+    "sha256": "sha256:ebdf0fca6f29e53e506cbfae06bbcde5e51e24177a913ec0fa8c72b9d6d90c23"
+  },
+  "relations": []
+}

@@ -8,11 +8,12 @@
   "description": "Preview or publish a rebuilt index.",
   "kind": "mutate",
   "window": false,
+  "positionals": [],
   "options": [
     {
       "name": "--force",
       "label": "force",
-      "type": "text",
+      "type": "flag",
       "required": false,
       "default": null,
       "choices": null,

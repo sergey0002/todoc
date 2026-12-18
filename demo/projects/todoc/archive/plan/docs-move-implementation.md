@@ -6,7 +6,7 @@ lang: ru
 status: done
 status_basis: "Подтверждено пользователем до введения поля status_basis (2026-12-03); основание — в истории PR и сессий"
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-17
 covers: ["doc:projects/todoc/archive/ideas/docs-move.md"]
 tags: [plan, move, rename, links, wikilinks, history, revert, cli]
 related: ["[[docs-move]]", "[[entity-to-folder]]", "[[direct-edit-and-git-sync]]", "[[todocignore]]", "[[agent-contract]]", "[[constitution.md]]"]
@@ -369,7 +369,7 @@ todoc revert --change ID [--preview|--apply] [--if-plan-hash H]
 | [todocignore](../ideas/todocignore.md) — captured | будущий общий matcher; v1 hard-exclude. Не вводить отдельную move-only интерпретацию ignore |
 | [type-naming-and-state-dir](../ideas/type-naming-and-state-dir.md) — captured | потребитель будущего batch move references/state; v1 не переименовывает типы и не переносит каталог одной командой |
 | [archive-dir-type](../ideas/archive-dir-type.md) — captured | архив не меняет doc_type; integrity видит архивные backlinks, исторические дельты не модифицируются молча |
-| [toggleable-rules](../../ideas/toggleable-rules.md) — captured | enabled-фильтры не могут скрывать ссылки от move; enabled/status не меняем |
+| [toggleable-rules](../ideas/toggleable-rules.md) — captured | enabled-фильтры не могут скрывать ссылки от move; enabled/status не меняем |
 | [typed-tree-projection](../ideas/typed-tree-projection.md) — captured | read-only потребитель обновлённого индекса; новый tree не нужен для v1 |
 | [unified-tags-and-tag-graph](../ideas/unified-tags-and-tag-graph.md) — captured | не менять tags при смене папки; виртуальные tag-edges пересобираемы |
 | [bitemporal-clocks](../../ideas/bitemporal-clocks.md) — captured | valid/known/observed/superseded не переписывать; историю старых фактов не «освежать» |

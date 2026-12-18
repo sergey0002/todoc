@@ -43,7 +43,9 @@ test('TabManifest: изоляция ошибок — битый json, нет id,
     $manifest = (new TabManifest($dir))->build();
     $t->ok(count($manifest['errors']) === 3, 'три ошибки (чужой каталог слотов игнорируется)');
     $t->ok($manifest['slots']['left'] === [], 'сбойные вкладки не попали в слот');
-    $t->ok(array_count_values(array_map(static fn ($e) => $e['path'], $manifest['errors']))['left/tab.bad/conf.json'] === 1, 'ошибка ссылается на путь');
+    $badPaths = array_filter(array_map(static fn ($e) => $e['path'], $manifest['errors']),
+        static fn ($path) => str_ends_with($path, '/left/tab.bad/conf.json'));
+    $t->ok(count($badPaths) === 1, 'ошибка ссылается на путь');
 });
 
 test('TabManifest: ops нормализуются, мусор отбрасывается', function (T $t): void {
